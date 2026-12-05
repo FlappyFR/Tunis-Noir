@@ -1,0 +1,680 @@
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+/// <summary>
+/// Contrôleur de voiture simple basé sur des WheelColliders.
+/// À placer sur l'objet racine de la voiture (celui qui porte le Rigidbody).
+///
+/// Commandes (clavier : positions physiques des touches, donc ZQSD sur AZERTY) :
+///   Accélérer / reculer : Z / S, flèches haut / bas, gâchettes droite / gauche de la manette
+///   Tourner             : Q / D, flèches gauche / droite, stick gauche
+///   Frein à main        : Espace, bouton A (Xbox) / Croix (PlayStation)
+/// </summary>
+[RequireComponent(typeof(Rigidbody))]
+public class CarController : MonoBehaviour
+{
+    [System.Serializable]
+    public class Wheel
+    {
+        [Tooltip("Le WheelCollider de cette roue.")]
+        public WheelCollider collider;
+
+        [Tooltip("Le Transform de la roue visible (optionnel). Il suit le WheelCollider.")]
+        public Transform mesh;
+
+        [Tooltip("Étrier de frein visible (optionnel). Il suit la suspension et le braquage, mais ne tourne pas avec la roue.")]
+        public Transform brakeMesh;
+
+        [Tooltip("Cette roue tourne avec le volant (roues avant en général).")]
+        public bool steer;
+
+        [Tooltip("Cette roue reçoit la puissance du moteur.")]
+        public bool motor;
+
+        // Calculés au lancement : orientation de départ des meshes et centre réel de la roue,
+        // pour que la roue tourne autour de son axe même si son pivot n'est pas parfaitement placé.
+        [System.NonSerialized] public Quaternion meshRotationOffset;
+        [System.NonSerialized] public Vector3 meshLocalCenter;
+        [System.NonSerialized] public Quaternion brakeRotationOffset;
+        [System.NonSerialized] public Vector3 brakeLocalCenter;
+        [System.NonSerialized] public float baseSidewaysStiffness;
+    }
+
+    [Header("Roues")]
+    [SerializeField] private Wheel[] wheels = new Wheel[4];
+    [Tooltip("Au lancement, place les WheelColliders au centre des roues visibles et ajuste le Box Collider à la carrosserie.")]
+    [SerializeField] private bool fitCollidersToModel = true;
+
+    [Header("Moteur")]
+    [Tooltip("Vitesse maximale en marche avant, en km/h.")]
+    [SerializeField] private float maxSpeedKmh = 110f;
+    [Tooltip("Temps pour passer de 0 à 100 km/h, en secondes (sur sol plat, sans patinage). " +
+             "Si la vitesse max est sous 100 km/h : temps pour atteindre 90 % de la vitesse max.")]
+    [SerializeField] private float zeroTo100Time = 8f;
+    [Tooltip("Vitesse maximale en marche arrière, en km/h.")]
+    [SerializeField] private float reverseMaxSpeedKmh = 30f;
+
+    [Header("Freins")]
+    [SerializeField] private float brakeTorque = 3000f;
+    [SerializeField] private float handbrakeTorque = 5000f;
+
+    [Header("Drift (frein à main)")]
+    [Tooltip("Vitesse minimale pour qu'un coup de frein à main fasse partir l'arrière, en km/h.")]
+    [SerializeField] private float handbrakeSlideSpeedKmh = 25f;
+    [Tooltip("Adhérence latérale des roues arrière tant que le frein à main est tiré (1 = normale).")]
+    [Range(0.1f, 1f)]
+    [SerializeField] private float handbrakeRearGrip = 0.45f;
+    [Tooltip("Adhérence arrière minimale pendant la glisse, une fois le frein à main lâché. " +
+             "Elle remonte vers 1 à mesure que la voiture se réaligne.")]
+    [Range(0.1f, 1f)]
+    [SerializeField] private float slidingRearGrip = 0.7f;
+    [Tooltip("Vitesse de retour de l'adhérence, par seconde. Trop rapide = l'arrière « raccroche » d'un coup.")]
+    [SerializeField] private float gripRecoveryRate = 1.5f;
+    [Tooltip("Angle de glisse (en degrés) sous lequel la voiture est considérée comme réalignée.")]
+    [SerializeField] private float slideEndAngle = 6f;
+
+    [Header("Aide au contrôle de la glisse")]
+    [Tooltip("Aide quand on contre-braque : la voiture se réaligne plus facilement (0 = aucune aide, physique pure).")]
+    [Range(0f, 1f)]
+    [SerializeField] private float counterSteerAssist = 0.5f;
+    [Tooltip("Angle de glisse (en degrés) au-delà duquel l'anti tête-à-queue commence à agir.")]
+    [SerializeField] private float spinProtectionAngle = 45f;
+    [Tooltip("Force de l'anti tête-à-queue au-delà de cet angle (0 = aucune).")]
+    [Range(0f, 1f)]
+    [SerializeField] private float spinProtection = 0.6f;
+
+    [Header("Direction")]
+    [Tooltip("Angle de braquage max à l'arrêt, en degrés.")]
+    [SerializeField] private float maxSteerAngle = 30f;
+    [Tooltip("Angle de braquage à vitesse max : plus petit pour rester stable à haute vitesse.")]
+    [SerializeField] private float steerAngleAtMaxSpeed = 10f;
+    [Tooltip("Vitesse de rotation des roues avant, en degrés par seconde. Plus petit = plus doux.")]
+    [SerializeField] private float steerSpeed = 60f;
+    [Tooltip("Vitesse de retour des roues au centre quand on lâche la direction, en degrés par seconde.")]
+    [SerializeField] private float steerReturnSpeed = 90f;
+
+    [Header("Suspension")]
+    [Tooltip("Débattement total de la suspension, en mètres.")]
+    [SerializeField] private float suspensionDistance = 0.2f;
+    [Tooltip("Fermeté, en oscillations par seconde (Hz). 1 = très souple, 1.5 = berline, 2.5 = sportive, 4+ = course.")]
+    [SerializeField] private float suspensionFrequency = 1.5f;
+    [Tooltip("Amortissement. 0.2 = rebondit longtemps, 0.5 = un petit rebond, 1 = aucun rebond.")]
+    [Range(0.05f, 1.5f)]
+    [SerializeField] private float suspensionDamping = 0.45f;
+    [Tooltip("Position de repos dans le débattement : 0 = détendue à fond, 1 = comprimée à fond.")]
+    [Range(0f, 1f)]
+    [SerializeField] private float suspensionRestPosition = 0.5f;
+    [Tooltip("Barre antiroulis avant, en newtons. Limite la prise de roulis dans les virages.")]
+    [SerializeField] private float antiRollFront = 6000f;
+    [Tooltip("Barre antiroulis arrière, en newtons. Plus forte qu'à l'avant = la voiture survire plus.")]
+    [SerializeField] private float antiRollRear = 4000f;
+
+    [Header("Stabilité")]
+    [Tooltip("Déplace le centre de gravité par rapport au centre de la carrosserie. Y négatif = plus bas, plus stable.")]
+    [SerializeField] private Vector3 centerOfMassOffset = new Vector3(0f, -0.5f, 0f);
+
+    private Rigidbody rb;
+    private float currentSteerAngle;
+    private float rearGrip = 1f;
+    private bool driftActive;
+    private WheelCollider frontLeft, frontRight, rearLeft, rearRight;   // pour les barres antiroulis
+    private InputAction throttleAction;
+    private InputAction steerAction;
+    private InputAction handbrakeAction;
+
+    // ------------------------------------------------------------------
+    // Réglages modifiables depuis d'autres scripts (bonus de vitesse, améliorations, etc.)
+    // Exemple : GetComponent<CarController>().MaxSpeedKmh = 150f;
+    // ------------------------------------------------------------------
+
+    /// <summary>Vitesse maximale en marche avant, en km/h.</summary>
+    public float MaxSpeedKmh { get => maxSpeedKmh; set => maxSpeedKmh = Mathf.Max(1f, value); }
+
+    /// <summary>Temps de 0 à 100 km/h en secondes. Plus petit = accélération plus forte.</summary>
+    public float ZeroTo100Time { get => zeroTo100Time; set => zeroTo100Time = Mathf.Max(0.5f, value); }
+
+    /// <summary>Vitesse maximale en marche arrière, en km/h.</summary>
+    public float ReverseMaxSpeedKmh { get => reverseMaxSpeedKmh; set => reverseMaxSpeedKmh = Mathf.Max(1f, value); }
+
+    // ------------------------------------------------------------------
+    // État de la voiture, en lecture seule (utilisé par la caméra)
+    // ------------------------------------------------------------------
+
+    /// <summary>Vitesse vers l'avant en m/s (négative en marche arrière).</summary>
+    public float ForwardSpeed => Vector3.Dot(rb.linearVelocity, transform.forward);
+
+    /// <summary>Vitesse en km/h, toujours positive.</summary>
+    public float SpeedKmh => rb.linearVelocity.magnitude * 3.6f;
+
+    /// <summary>Angle entre la direction de la voiture et sa trajectoire, en degrés (signé).</summary>
+    public float SlipAngle { get; private set; }
+
+    /// <summary>Intensité du drift, de 0 (aucun) à 1 (glisse à 35° ou plus).</summary>
+    public float DriftAmount { get; private set; }
+
+    public bool IsDrifting => driftActive;
+
+    public float ThrottleInput { get; private set; }
+    public float SteerInput { get; private set; }
+    public Rigidbody Body => rb;
+
+    private void Awake()
+    {
+        rb = GetComponent<Rigidbody>();
+
+        foreach (var w in wheels)
+            if (w == null || w.collider == null)
+                Debug.LogError($"{name} : une roue de CarController n'a pas de WheelCollider assigné.", this);
+
+        ApplySuspensionGeometry();
+        if (fitCollidersToModel)
+            FitCollidersToModel();
+
+        // Centre de gravité : centre de la carrosserie + décalage
+        var box = GetComponent<BoxCollider>();
+        if (box != null)
+            rb.centerOfMass = box.center + centerOfMassOffset;
+        else
+        {
+            rb.ResetCenterOfMass();
+            rb.centerOfMass += centerOfMassOffset;
+        }
+
+        foreach (var w in wheels)
+            if (w != null && w.collider != null)
+                w.baseSidewaysStiffness = w.collider.sidewaysFriction.stiffness;
+
+        RecordWheelVisuals();
+        FindAntiRollPairs();
+        CreateInputActions();
+    }
+
+    private void OnEnable()
+    {
+        throttleAction.Enable();
+        steerAction.Enable();
+        handbrakeAction.Enable();
+    }
+
+    private void OnDisable()
+    {
+        throttleAction.Disable();
+        steerAction.Disable();
+        handbrakeAction.Disable();
+    }
+
+    private void OnDestroy()
+    {
+        throttleAction.Dispose();
+        steerAction.Dispose();
+        handbrakeAction.Dispose();
+    }
+
+    // La physique se fait dans FixedUpdate
+    private void FixedUpdate()
+    {
+        float throttle = throttleAction.ReadValue<float>();
+        float steer = steerAction.ReadValue<float>();
+        bool handbrake = handbrakeAction.IsPressed();
+        ThrottleInput = throttle;
+        SteerInput = steer;
+
+        float forwardSpeed = ForwardSpeed;
+        float maxSpeed = maxSpeedKmh / 3.6f;
+        float speedFactor = Mathf.Clamp01(Mathf.Abs(forwardSpeed) / maxSpeed);
+
+        // On braque moins quand on va vite
+        float targetSteerAngle = steer * Mathf.Lerp(maxSteerAngle, steerAngleAtMaxSpeed, speedFactor);
+
+        // Les roues avant tournent progressivement vers l'angle voulu au lieu d'y sauter d'un coup
+        bool returningToCenter = Mathf.Abs(targetSteerAngle) < Mathf.Abs(currentSteerAngle);
+        float speed = returningToCenter ? steerReturnSpeed : steerSpeed;
+        currentSteerAngle = Mathf.MoveTowards(currentSteerAngle, targetSteerAngle, speed * Time.fixedDeltaTime);
+
+        // Appuyer dans le sens opposé au mouvement = freiner (puis reculer une fois arrêté)
+        bool braking = Mathf.Abs(forwardSpeed) > 0.5f
+                       && Mathf.Abs(throttle) > 0.01f
+                       && Mathf.Sign(throttle) != Mathf.Sign(forwardSpeed);
+
+        // Puissance : la force diminue à l'approche de la vitesse max (en avant ou en arrière)
+        bool reversing = throttle < 0f && !braking;
+        float directionMaxSpeed = reversing ? reverseMaxSpeedKmh / 3.6f : maxSpeed;
+        float powerFactor = 1f - Mathf.Clamp01(Mathf.Abs(forwardSpeed) / directionMaxSpeed);
+        float wheelTorque = GetMotorTorquePerWheel();
+
+        UpdateDrift(handbrake, throttle);
+
+        foreach (var w in wheels)
+        {
+            if (w == null || w.collider == null) continue;
+
+            if (w.steer)
+                w.collider.steerAngle = currentSteerAngle;
+
+            if (w.motor)
+                w.collider.motorTorque = braking ? 0f : throttle * wheelTorque * powerFactor;
+
+            if (!w.steer)
+            {
+                WheelFrictionCurve friction = w.collider.sidewaysFriction;
+                friction.stiffness = w.baseSidewaysStiffness * rearGrip;
+                w.collider.sidewaysFriction = friction;
+            }
+
+            float brake = braking ? brakeTorque * Mathf.Abs(throttle) : 0f;
+            if (handbrake && !w.steer)                  // frein à main sur les roues non directrices (arrière)
+                brake = handbrakeTorque;
+            w.collider.brakeTorque = brake;
+        }
+
+        ApplySlideAssist(steer);
+        UpdateSuspensionSprings();
+        ApplyAntiRoll(frontLeft, frontRight, antiRollFront);
+        ApplyAntiRoll(rearLeft, rearRight, antiRollRear);
+    }
+
+    // Les roues visibles suivent la position et la rotation calculées par les WheelColliders
+    private void LateUpdate()
+    {
+        foreach (var w in wheels)
+        {
+            if (w == null || w.collider == null) continue;
+
+            w.collider.GetWorldPose(out Vector3 position, out Quaternion rotation);
+
+            if (w.mesh != null)
+                PlaceAroundWheelCenter(w.mesh, rotation * w.meshRotationOffset, w.meshLocalCenter, position);
+
+            if (w.brakeMesh != null)
+                PlaceAroundWheelCenter(w.brakeMesh,
+                    w.collider.transform.rotation * Quaternion.Euler(0f, w.collider.steerAngle, 0f) * w.brakeRotationOffset,
+                    w.brakeLocalCenter, position);
+        }
+    }
+
+    // ------------------------------------------------------------------
+    // Moteur
+    // ------------------------------------------------------------------
+
+    // Couple par roue motrice pour obtenir le 0-100 km/h demandé.
+    // La force baisse linéairement avec la vitesse : v(t) = vmax × (1 - e^(-a0·t / vmax)),
+    // donc l'accélération au démarrage doit être a0 = -vmax / t × ln(1 - v / vmax).
+    private float GetMotorTorquePerWheel()
+    {
+        float vmax = maxSpeedKmh / 3.6f;
+        float targetSpeed = Mathf.Min(100f / 3.6f, 0.9f * vmax);
+        float a0 = -vmax / Mathf.Max(0.5f, zeroTo100Time) * Mathf.Log(1f - targetSpeed / vmax);
+
+        int motorCount = 0;
+        float radius = 0f;
+        foreach (var w in wheels)
+        {
+            if (w == null || w.collider == null || !w.motor) continue;
+            motorCount++;
+            radius += w.collider.radius;
+        }
+        if (motorCount == 0) return 0f;
+        radius /= motorCount;
+
+        // Force totale = masse × accélération, répartie sur les roues motrices ; couple = force × rayon
+        return rb.mass * a0 * radius / motorCount;
+    }
+
+    // ------------------------------------------------------------------
+    // Drift
+    // ------------------------------------------------------------------
+
+    // Repère quand l'arrière glisse et règle son adhérence.
+    // Signe des angles : SlipAngle > 0 quand la trajectoire part à droite du nez de la voiture.
+    private void UpdateDrift(bool handbrake, float throttle)
+    {
+        Vector3 flatVelocity = Vector3.ProjectOnPlane(rb.linearVelocity, transform.up);
+        float speed = flatVelocity.magnitude;
+        bool movingForward = speed > 3f && Vector3.Dot(flatVelocity, transform.forward) > 0f;
+        SlipAngle = speed > 3f ? Vector3.SignedAngle(transform.forward, flatVelocity, transform.up) : 0f;
+        float absSlip = Mathf.Abs(SlipAngle);
+        if (absSlip > 90f) absSlip = 180f - absSlip;      // en marche arrière, on mesure par rapport à l'arrière
+
+        // Le frein à main fait partir l'arrière ; la glisse dure tant que la voiture n'est pas réalignée
+        if (handbrake && movingForward && speed * 3.6f >= handbrakeSlideSpeedKmh)
+            driftActive = true;
+        if (driftActive && (!movingForward || (!handbrake && absSlip < slideEndAngle)))
+            driftActive = false;
+
+        // Adhérence arrière visée :
+        //  - frein à main tiré : faible, l'arrière décroche ;
+        //  - frein à main lâché : plus l'angle est grand, moins l'arrière accroche (la glisse se tient
+        //    à l'accélérateur), et l'adhérence revient à mesure que la voiture se réaligne.
+        //    Elle revient progressivement pour éviter que l'arrière raccroche d'un coup et fasse partir la voiture de l'autre côté.
+        float targetGrip = 1f;
+        if (driftActive)
+            targetGrip = handbrake ? handbrakeRearGrip
+                                   : Mathf.Lerp(1f, slidingRearGrip, Mathf.Clamp01(absSlip / 30f));
+        float rate = targetGrip < rearGrip ? 4f : gripRecoveryRate;
+        rearGrip = Mathf.MoveTowards(rearGrip, targetGrip, rate * Time.fixedDeltaTime);
+
+        DriftAmount = driftActive ? Mathf.Clamp01((absSlip - 5f) / 30f) : 0f;
+    }
+
+    // Aide discrète pendant une glisse : n'ajoute aucune vitesse, agit seulement sur la rotation de la voiture.
+    //  - Contre-braquer (tourner les roues du côté où part la voiture) aide à la réaligner.
+    //  - Au-delà d'un certain angle, un anti tête-à-queue freine la rotation.
+    private void ApplySlideAssist(float steer)
+    {
+        if (!driftActive) return;
+
+        float absSlip = Mathf.Abs(SlipAngle);
+        if (absSlip < 3f || absSlip > 90f) return;
+
+        Vector3 up = transform.up;
+        float side = Mathf.Sign(SlipAngle);                  // côté vers lequel il faut tourner pour se réaligner
+        float yawRate = Vector3.Dot(rb.angularVelocity, up); // rad/s, positif = vers la droite
+        float torque = 0f;
+
+        // Contre-braquage : steer du même signe que la glisse
+        float counterSteer = Mathf.Max(0f, steer * side);
+        torque += side * counterSteer * counterSteerAssist * 4f * Mathf.Clamp01(absSlip / 20f);
+
+        // Anti tête-à-queue : au-delà de l'angle limite, ramène le nez et freine la rotation qui aggrave la glisse
+        if (absSlip > spinProtectionAngle)
+        {
+            float excess = Mathf.Clamp01((absSlip - spinProtectionAngle) / 20f);
+            torque += side * excess * spinProtection * 6f;
+            if (yawRate * side < 0f)
+                torque -= yawRate * excess * spinProtection * 4f;
+        }
+
+        if (torque != 0f)
+            rb.AddTorque(up * torque, ForceMode.Acceleration);
+    }
+
+    // ------------------------------------------------------------------
+    // Suspension
+    // ------------------------------------------------------------------
+
+    private void ApplySuspensionGeometry()
+    {
+        foreach (var w in wheels)
+        {
+            if (w == null || w.collider == null) continue;
+            w.collider.suspensionDistance = suspensionDistance;
+            JointSpring spring = w.collider.suspensionSpring;
+            spring.targetPosition = suspensionRestPosition;
+            w.collider.suspensionSpring = spring;
+        }
+    }
+
+    // Raideur et amortissement calculés à partir de la masse portée par chaque roue :
+    // la fréquence et l'amortissement restent les mêmes quelle que soit la masse de la voiture.
+    private void UpdateSuspensionSprings()
+    {
+        int count = 0;
+        foreach (var w in wheels) if (w != null && w.collider != null) count++;
+        if (count == 0) return;
+
+        foreach (var w in wheels)
+        {
+            if (w == null || w.collider == null) continue;
+            var wc = w.collider;
+            float sprungMass = wc.sprungMass > 0f ? wc.sprungMass : rb.mass / count;
+            float omega = 2f * Mathf.PI * suspensionFrequency;
+
+            JointSpring spring = wc.suspensionSpring;
+            spring.spring = sprungMass * omega * omega;
+            spring.damper = 2f * suspensionDamping * Mathf.Sqrt(spring.spring * sprungMass);
+            spring.targetPosition = suspensionRestPosition;
+            wc.suspensionSpring = spring;
+            wc.suspensionDistance = suspensionDistance;
+        }
+    }
+
+    // Barre antiroulis : quand une roue s'enfonce plus que l'autre sur le même essieu,
+    // on pousse la carrosserie vers le haut du côté comprimé et vers le bas de l'autre.
+    private void ApplyAntiRoll(WheelCollider left, WheelCollider right, float stiffness)
+    {
+        if (left == null || right == null || stiffness <= 0f) return;
+
+        bool leftGrounded = TryGetSuspensionTravel(left, out float leftTravel);
+        bool rightGrounded = TryGetSuspensionTravel(right, out float rightTravel);
+        float force = (leftTravel - rightTravel) * stiffness;
+
+        if (leftGrounded)
+            rb.AddForceAtPosition(left.transform.up * -force, left.transform.position);
+        if (rightGrounded)
+            rb.AddForceAtPosition(right.transform.up * force, right.transform.position);
+    }
+
+    // 0 = suspension comprimée à fond, 1 = détendue à fond (ou roue en l'air)
+    private static bool TryGetSuspensionTravel(WheelCollider wc, out float travel)
+    {
+        travel = 1f;
+        if (!wc.GetGroundHit(out WheelHit hit)) return false;
+        float hitHeight = wc.transform.InverseTransformPoint(hit.point).y - wc.center.y;
+        travel = Mathf.Clamp01((-hitHeight - wc.radius) / wc.suspensionDistance);
+        return true;
+    }
+
+    private void FindAntiRollPairs()
+    {
+        foreach (var w in wheels)
+        {
+            if (w == null || w.collider == null) continue;
+            float x = transform.InverseTransformPoint(w.collider.transform.position).x;
+            if (w.steer)
+            {
+                if (x < 0f && (frontLeft == null || x < LocalX(frontLeft))) frontLeft = w.collider;
+                if (x > 0f && (frontRight == null || x > LocalX(frontRight))) frontRight = w.collider;
+            }
+            else
+            {
+                if (x < 0f && (rearLeft == null || x < LocalX(rearLeft))) rearLeft = w.collider;
+                if (x > 0f && (rearRight == null || x > LocalX(rearRight))) rearRight = w.collider;
+            }
+        }
+    }
+
+    private float LocalX(WheelCollider wc) => transform.InverseTransformPoint(wc.transform.position).x;
+
+    // ------------------------------------------------------------------
+    // Alignement sur le modèle 3D
+    // ------------------------------------------------------------------
+
+    // Place chaque WheelCollider au centre réel de sa roue visible, et le Box Collider sur la carrosserie
+    private void FitCollidersToModel()
+    {
+        var wheelVisuals = new List<Transform>();
+        float wheelCenterY = float.MinValue;
+        float frontZ = 0f, rearZ = 0f;
+        int frontCount = 0, rearCount = 0;
+
+        foreach (var w in wheels)
+        {
+            if (w == null || w.mesh == null) continue;
+            wheelVisuals.Add(w.mesh);
+            if (w.brakeMesh != null) wheelVisuals.Add(w.brakeMesh);
+            if (!TryGetWorldBounds(w.mesh, out Bounds wb))
+            {
+                Debug.LogWarning($"{w.mesh.name} ne contient aucun mesh visible : roue ignorée.", w.mesh);
+                continue;
+            }
+
+            Vector3 center = wb.center;   // une roue est symétrique : le centre de sa boîte est son axe
+            Vector3 localCenter = transform.InverseTransformPoint(center);
+            wheelCenterY = Mathf.Max(wheelCenterY, localCenter.y);
+            if (w.steer) { frontZ += localCenter.z; frontCount++; }
+            else         { rearZ += localCenter.z;  rearCount++; }
+
+            if (w.collider != null)
+            {
+                var wc = w.collider;
+                wc.radius = wb.extents.y;
+                // Au repos, la roue est descendue de (1 - targetPosition) × suspensionDistance sous le collider
+                float drop = wc.suspensionDistance * (1f - wc.suspensionSpring.targetPosition);
+                wc.transform.SetPositionAndRotation(
+                    center + transform.up * drop - transform.rotation * wc.center,
+                    transform.rotation);
+            }
+        }
+
+        // Box Collider = carrosserie sans les roues, au-dessus de l'axe des roues
+        var box = GetComponent<BoxCollider>();
+        if (box != null && TryGetLocalBounds(transform, wheelVisuals, out Bounds body))
+        {
+            float bottom = wheelCenterY > float.MinValue ? Mathf.Max(body.min.y, wheelCenterY) : body.min.y;
+            Vector3 min = new Vector3(body.min.x, bottom, body.min.z);
+            box.center = (min + body.max) / 2f;
+            box.size = body.max - min;
+        }
+
+        if (frontCount > 0 && rearCount > 0 && frontZ / frontCount < rearZ / rearCount)
+            Debug.LogWarning("Les roues directrices sont à l'arrière : le modèle est tourné dans le mauvais sens. " +
+                             "Ajoutez 180 à la rotation Y du modèle.", this);
+    }
+
+    // Mémorise, pour chaque roue visible, son orientation de départ et la position de son centre réel
+    private void RecordWheelVisuals()
+    {
+        foreach (var w in wheels)
+        {
+            if (w == null || w.collider == null) continue;
+
+            Vector3 center = w.mesh != null && TryGetWorldBounds(w.mesh, out Bounds b) ? b.center
+                           : w.mesh != null ? w.mesh.position
+                           : w.collider.transform.position;
+            Quaternion restRotation = w.collider.transform.rotation;
+
+            if (w.mesh != null)
+            {
+                w.meshRotationOffset = Quaternion.Inverse(restRotation) * w.mesh.rotation;
+                w.meshLocalCenter = w.mesh.InverseTransformPoint(center);
+            }
+            if (w.brakeMesh != null)
+            {
+                w.brakeRotationOffset = Quaternion.Inverse(restRotation) * w.brakeMesh.rotation;
+                w.brakeLocalCenter = w.brakeMesh.InverseTransformPoint(center);
+            }
+        }
+    }
+
+    // Oriente "t", puis le déplace pour que le centre de la roue tombe exactement sur la position du WheelCollider
+    private static void PlaceAroundWheelCenter(Transform t, Quaternion rotation, Vector3 localCenter, Vector3 wheelPosition)
+    {
+        t.rotation = rotation;
+        t.position += wheelPosition - t.TransformPoint(localCenter);
+    }
+
+    private static bool TryGetWorldBounds(Transform root, out Bounds bounds)
+    {
+        bounds = default;
+        bool found = false;
+        foreach (var r in root.GetComponentsInChildren<Renderer>())
+        {
+            if (!found) { bounds = r.bounds; found = true; }
+            else bounds.Encapsulate(r.bounds);
+        }
+        return found;
+    }
+
+    // Boîte englobante des meshes, exprimée dans le repère de "space", en ignorant ceux sous "exclude"
+    private bool TryGetLocalBounds(Transform space, List<Transform> exclude, out Bounds bounds)
+    {
+        bounds = default;
+        bool found = false;
+        foreach (var r in GetComponentsInChildren<Renderer>())
+        {
+            if (exclude != null && exclude.Exists(e => r.transform.IsChildOf(e))) continue;
+            Bounds lb = r.localBounds;
+            for (int i = 0; i < 8; i++)
+            {
+                Vector3 corner = lb.center + Vector3.Scale(lb.extents,
+                    new Vector3((i & 1) == 0 ? -1 : 1, (i & 2) == 0 ? -1 : 1, (i & 4) == 0 ? -1 : 1));
+                Vector3 p = space.InverseTransformPoint(r.transform.TransformPoint(corner));
+                if (!found) { bounds = new Bounds(p, Vector3.zero); found = true; }
+                else bounds.Encapsulate(p);
+            }
+        }
+        return found;
+    }
+
+    // ------------------------------------------------------------------
+    // Commandes
+    // ------------------------------------------------------------------
+
+    private void CreateInputActions()
+    {
+        // Accélérateur : -1 (reculer) à +1 (avancer)
+        throttleAction = new InputAction("Throttle", InputActionType.Value);
+        throttleAction.AddCompositeBinding("1DAxis")
+            .With("Negative", "<Keyboard>/s")
+            .With("Positive", "<Keyboard>/w");          // "w" = touche Z sur un clavier AZERTY
+        throttleAction.AddCompositeBinding("1DAxis")
+            .With("Negative", "<Keyboard>/downArrow")
+            .With("Positive", "<Keyboard>/upArrow");
+        throttleAction.AddCompositeBinding("1DAxis")
+            .With("Negative", "<Gamepad>/leftTrigger")
+            .With("Positive", "<Gamepad>/rightTrigger");
+
+        // Direction : -1 (gauche) à +1 (droite)
+        steerAction = new InputAction("Steer", InputActionType.Value);
+        steerAction.AddCompositeBinding("1DAxis")
+            .With("Negative", "<Keyboard>/a")           // "a" = touche Q sur un clavier AZERTY
+            .With("Positive", "<Keyboard>/d");
+        steerAction.AddCompositeBinding("1DAxis")
+            .With("Negative", "<Keyboard>/leftArrow")
+            .With("Positive", "<Keyboard>/rightArrow");
+        steerAction.AddBinding("<Gamepad>/leftStick/x");
+
+        handbrakeAction = new InputAction("Handbrake", InputActionType.Button);
+        handbrakeAction.AddBinding("<Keyboard>/space");
+        handbrakeAction.AddBinding("<Gamepad>/buttonSouth");
+    }
+
+#if UNITY_EDITOR
+    // ------------------------------------------------------------------
+    // Outil d'éditeur : Inspector → menu ⋮ du composant → "Aligner la voiture sur le modèle".
+    // Fait le même alignement qu'au lancement, mais l'enregistre dans la scène.
+    // ------------------------------------------------------------------
+    [ContextMenu("Aligner la voiture sur le modèle")]
+    private void AlignToModel()
+    {
+        var allTransforms = GetComponentsInChildren<Transform>(true);
+        UnityEditor.Undo.RegisterCompleteObjectUndo(allTransforms, "Aligner la voiture");
+        foreach (var w in wheels)
+            if (w != null && w.collider != null)
+                UnityEditor.Undo.RecordObject(w.collider, "Aligner la voiture");
+        var box = GetComponent<BoxCollider>();
+        if (box != null) UnityEditor.Undo.RecordObject(box, "Aligner la voiture");
+
+        // Centrer l'objet racine sur le modèle (la voiture ne bouge pas, seul son point d'origine se déplace)
+        if (TryGetLocalBounds(transform, null, out Bounds carBounds))
+        {
+            Vector3 delta = transform.TransformVector(new Vector3(carBounds.center.x, 0f, carBounds.center.z));
+            var children = new List<Transform>();
+            foreach (Transform child in transform) children.Add(child);
+            transform.position += delta;
+            foreach (var child in children) child.position -= delta;
+        }
+
+        // Placer chaque pivot au centre réel de sa roue
+        foreach (var w in wheels)
+        {
+            if (w == null || w.mesh == null || !TryGetWorldBounds(w.mesh, out Bounds wb)) continue;
+            MovePivotKeepingChildren(w.mesh, wb.center);
+            if (w.brakeMesh != null) MovePivotKeepingChildren(w.brakeMesh, wb.center);
+        }
+
+        ApplySuspensionGeometry();
+        FitCollidersToModel();
+        Debug.Log("Voiture alignée sur le modèle.", this);
+    }
+
+    private void MovePivotKeepingChildren(Transform pivot, Vector3 worldPosition)
+    {
+        var children = new List<(Transform t, Vector3 pos, Quaternion rot)>();
+        foreach (Transform child in pivot) children.Add((child, child.position, child.rotation));
+        pivot.SetPositionAndRotation(worldPosition, transform.rotation);
+        foreach (var c in children) c.t.SetPositionAndRotation(c.pos, c.rot);
+    }
+#endif
+}

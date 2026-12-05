@@ -1,0 +1,176 @@
+using UnityEngine;
+
+/// <summary>
+/// Caméra de poursuite qui réagit aux mouvements de la voiture :
+/// suit en douceur, recule et élargit le champ de vision avec la vitesse,
+/// penche dans les virages, s'enfonce aux freinages, encaisse les bosses,
+/// regarde dans le sens de la glisse pendant un drift et tremble légèrement à haute vitesse.
+///
+/// À placer sur la Main Camera (qui ne doit PAS être enfant de la voiture).
+/// </summary>
+[RequireComponent(typeof(Camera))]
+public class CarCamera : MonoBehaviour
+{
+    [SerializeField] private CarController car;
+
+    [Header("Placement")]
+    [Tooltip("Distance derrière la voiture à l'arrêt, en mètres.")]
+    [SerializeField] private float distance = 4.5f;
+    [Tooltip("Hauteur de la caméra au-dessus de la voiture, en mètres.")]
+    [SerializeField] private float height = 1.5f;
+    [Tooltip("Hauteur du point visé sur la voiture.")]
+    [SerializeField] private float lookHeight = 0.9f;
+    [Tooltip("Rapidité avec laquelle la caméra se replace derrière la voiture. Plus petit = plus de retard dans les virages.")]
+    [SerializeField] private float rotationSmoothing = 4f;
+    [Tooltip("Rapidité avec laquelle les effets (recul, inclinaison...) s'appliquent.")]
+    [SerializeField] private float effectSmoothing = 6f;
+
+    [Header("Vitesse")]
+    [Tooltip("Champ de vision à l'arrêt.")]
+    [SerializeField] private float baseFov = 60f;
+    [Tooltip("Champ de vision à la vitesse de référence.")]
+    [SerializeField] private float fastFov = 80f;
+    [Tooltip("Vitesse (km/h) à laquelle les effets de vitesse sont au maximum.")]
+    [SerializeField] private float referenceSpeedKmh = 120f;
+    [Tooltip("Recul supplémentaire de la caméra à la vitesse de référence, en mètres.")]
+    [SerializeField] private float extraDistanceAtSpeed = 1f;
+    [Tooltip("La caméra vise un peu devant la voiture quand elle roule vite, en mètres.")]
+    [SerializeField] private float lookAheadAtSpeed = 2.5f;
+
+    [Header("Accélération et freinage")]
+    [Tooltip("Recul de la caméra par m/s² d'accélération (elle se rapproche au freinage).")]
+    [SerializeField] private float accelerationPull = 0.12f;
+    [Tooltip("Recul / rapprochement maximal dû à l'accélération, en mètres.")]
+    [SerializeField] private float maxAccelerationPull = 1.2f;
+
+    [Header("Virages")]
+    [Tooltip("Inclinaison de la caméra par m/s² d'accélération latérale, en degrés.")]
+    [SerializeField] private float rollPerG = 0.5f;
+    [Tooltip("Inclinaison maximale, en degrés.")]
+    [SerializeField] private float maxRoll = 7f;
+
+    [Header("Drift")]
+    [Tooltip("Pendant un drift, la caméra se tourne vers la trajectoire réelle de la voiture (0 = jamais, 1 = complètement).")]
+    [Range(0f, 1f)]
+    [SerializeField] private float driftFollowTrajectory = 0.6f;
+    [Tooltip("Champ de vision ajouté pendant un drift.")]
+    [SerializeField] private float driftExtraFov = 7f;
+
+    [Header("Bosses et secousses")]
+    [Tooltip("Déplacement vertical de la caméra par m/s² d'accélération verticale (bosses, atterrissages).")]
+    [SerializeField] private float bumpAmount = 0.02f;
+    [Tooltip("Déplacement vertical maximal dû aux bosses, en mètres.")]
+    [SerializeField] private float maxBump = 0.4f;
+    [Tooltip("Intensité des tremblements à la vitesse de référence, en degrés.")]
+    [SerializeField] private float shakeAtSpeed = 0.35f;
+    [Tooltip("Fréquence des tremblements.")]
+    [SerializeField] private float shakeFrequency = 12f;
+
+    private Camera cam;
+    private Rigidbody carBody;
+    private BoxCollider carBox;
+    private Quaternion heading;
+    private Vector3 lastVelocity;
+    private Vector3 localAcceleration;        // accélération filtrée, dans le repère de la voiture
+    private float currentPull, currentRoll, currentBump;
+
+    private void Start()
+    {
+        cam = GetComponent<Camera>();
+        if (car == null)
+        {
+            car = FindAnyObjectByType<CarController>();
+            if (car == null)
+            {
+                Debug.LogError("CarCamera : aucune voiture assignée.", this);
+                enabled = false;
+                return;
+            }
+        }
+
+        if (transform.IsChildOf(car.transform))
+        {
+            Debug.LogWarning("CarCamera : la caméra ne doit pas être enfant de la voiture. Elle est détachée automatiquement.", this);
+            transform.SetParent(null, true);
+        }
+
+        carBody = car.GetComponent<Rigidbody>();
+        carBox = car.GetComponent<BoxCollider>();
+        heading = FlatRotation(car.transform.forward);
+        lastVelocity = carBody.linearVelocity;
+    }
+
+    // L'accélération se mesure au rythme de la physique, sinon elle serait saccadée
+    private void FixedUpdate()
+    {
+        if (carBody == null) return;
+
+        Vector3 acceleration = (carBody.linearVelocity - lastVelocity) / Time.fixedDeltaTime;
+        lastVelocity = carBody.linearVelocity;
+
+        Vector3 local = car.transform.InverseTransformDirection(acceleration);
+        localAcceleration = Vector3.Lerp(localAcceleration, local, 1f - Mathf.Exp(-10f * Time.fixedDeltaTime));
+    }
+
+    private void LateUpdate()
+    {
+        if (carBody == null) return;
+
+        float dt = Time.deltaTime;
+        float speedFactor = Mathf.Clamp01(car.SpeedKmh / referenceSpeedKmh);
+        Vector3 up = Vector3.up;
+
+        // Direction suivie : l'avant de la voiture, tourné vers la trajectoire pendant un drift
+        Vector3 forward = car.transform.forward;
+        Vector3 flatVelocity = Vector3.ProjectOnPlane(carBody.linearVelocity, up);
+        if (flatVelocity.magnitude > 3f && car.ForwardSpeed > 0f)
+            forward = Vector3.Slerp(forward, flatVelocity.normalized, car.DriftAmount * driftFollowTrajectory);
+        heading = Quaternion.Slerp(heading, FlatRotation(forward), 1f - Mathf.Exp(-rotationSmoothing * dt));
+
+        // Effets lissés
+        float k = 1f - Mathf.Exp(-effectSmoothing * dt);
+        float targetPull = Mathf.Clamp(localAcceleration.z * accelerationPull, -maxAccelerationPull, maxAccelerationPull);
+        float targetRoll = Mathf.Clamp(-localAcceleration.x * rollPerG, -maxRoll, maxRoll);
+        float targetBump = Mathf.Clamp(-localAcceleration.y * bumpAmount, -maxBump, maxBump);
+        currentPull = Mathf.Lerp(currentPull, targetPull, k);
+        currentRoll = Mathf.Lerp(currentRoll, targetRoll, k);
+        currentBump = Mathf.Lerp(currentBump, targetBump, k);
+
+        // Position
+        float totalDistance = distance + extraDistanceAtSpeed * speedFactor + currentPull;
+        // Point suivi : le centre du Box Collider (vu de dessus), à la hauteur de l'origine de la voiture
+        Vector3 carPosition = carBox != null
+            ? car.transform.TransformPoint(new Vector3(carBox.center.x, 0f, carBox.center.z))
+            : car.transform.position;
+        Vector3 position = carPosition
+                           - heading * Vector3.forward * totalDistance
+                           + up * (height + currentBump);
+        transform.position = position;
+
+        // Orientation : vise la voiture (un peu devant à haute vitesse), puis inclinaison et tremblements
+        Vector3 lookTarget = carPosition + up * lookHeight + heading * Vector3.forward * (lookAheadAtSpeed * speedFactor);
+        Quaternion rotation = Quaternion.LookRotation(lookTarget - position, up) * Quaternion.Euler(0f, 0f, currentRoll);
+
+        float shake = shakeAtSpeed * (speedFactor * speedFactor + car.DriftAmount * 0.5f);
+        if (shake > 0f)
+        {
+            float t = Time.time * shakeFrequency;
+            rotation *= Quaternion.Euler(
+                (Mathf.PerlinNoise(t, 0f) - 0.5f) * 2f * shake,
+                (Mathf.PerlinNoise(0f, t) - 0.5f) * 2f * shake,
+                0f);
+        }
+        transform.rotation = rotation;
+
+        // Champ de vision
+        float targetFov = Mathf.Lerp(baseFov, fastFov, speedFactor)
+                          + driftExtraFov * car.DriftAmount;
+        cam.fieldOfView = Mathf.Lerp(cam.fieldOfView, targetFov, k);
+    }
+
+    private static Quaternion FlatRotation(Vector3 direction)
+    {
+        direction = Vector3.ProjectOnPlane(direction, Vector3.up);
+        return direction.sqrMagnitude > 0.0001f ? Quaternion.LookRotation(direction, Vector3.up) : Quaternion.identity;
+    }
+}
