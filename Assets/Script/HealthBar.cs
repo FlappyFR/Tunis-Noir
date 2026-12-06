@@ -17,6 +17,11 @@ public class HealthBar : MonoBehaviour
     [Tooltip("Hauteur au-dessus de la tête, en mètres.")]
     [SerializeField] private float heightAboveHead = 0.45f;
 
+    /// <summary>Vrai : la barre n'apparaît qu'après avoir perdu de la vie.</summary>
+    public bool OnlyWhenDamaged { get => onlyWhenDamaged; set => onlyWhenDamaged = value; }
+    /// <summary>Hauteur de la barre au-dessus de l'objet quand ce n'est pas un personnage, en mètres.</summary>
+    public float HeightOverride { get; set; } = -1f;
+
     private Health health;
     private HumanoidRagdoll ragdoll;
     private CharacterController characterController;
@@ -39,7 +44,7 @@ public class HealthBar : MonoBehaviour
     private Vector3 HeadPosition()
     {
         if (ragdoll != null && ragdoll.IsValid) return ragdoll.Head.position;
-        float height = characterController != null ? characterController.height : 1.8f;
+        float height = HeightOverride >= 0f ? HeightOverride : characterController != null ? characterController.height : 1.8f;
         return transform.position + Vector3.up * height;
     }
 

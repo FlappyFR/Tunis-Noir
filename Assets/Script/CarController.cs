@@ -179,6 +179,75 @@ public class CarController : MonoBehaviour
     /// <summary>Vrai quand le joueur conduit cette voiture. Sinon, elle ignore les touches et reste freinée.</summary>
     public bool HasDriver { get; set; }
 
+    /// <summary>
+    /// Vrai quand une IA conduit (TrafficCar). Elle passe ses commandes par SetAIInput ;
+    /// si le joueur prend le volant (HasDriver), ce sont ses touches qui comptent.
+    /// </summary>
+    public bool AIControlled { get; set; }
+
+    /// <summary>Moteur cassé (voiture détruite) : plus aucune puissance, seuls les freins et le volant répondent.</summary>
+    public bool EngineBroken { get; set; }
+
+    private float aiThrottle, aiSteer;
+    private bool aiHandbrake;
+
+    /// <summary>Commandes de l'IA : throttle -1..1 (négatif en roulant = freiner), steer -1..1.</summary>
+    public void SetAIInput(float throttle, float steer, bool handbrake = false)
+    {
+        aiThrottle = Mathf.Clamp(throttle, -1f, 1f);
+        aiSteer = Mathf.Clamp(steer, -1f, 1f);
+        aiHandbrake = handbrake;
+    }
+
+    /// <summary>Angle de braquage maximal (degrés) à la vitesse actuelle : steer = 1 donne cet angle.</summary>
+    public float CurrentMaxSteerAngle =>
+        Mathf.Lerp(maxSteerAngle, steerAngleAtMaxSpeed, Mathf.Clamp01(Mathf.Abs(ForwardSpeed) / (maxSpeedKmh / 3.6f)));
+
+    /// <summary>Accélération obtenue avec l'accélérateur à fond à cette vitesse (m/s), sur sol plat.</summary>
+    public float MaxAccelerationAt(float speed)
+    {
+        float vmax = maxSpeedKmh / 3.6f;
+        float targetSpeed = Mathf.Min(100f / 3.6f, 0.9f * vmax);
+        float a0 = -vmax / Mathf.Max(0.5f, zeroTo100Time) * Mathf.Log(1f - targetSpeed / vmax);
+        return Mathf.Max(0.1f, a0 * (1f - Mathf.Clamp01(Mathf.Abs(speed) / vmax)));
+    }
+
+    /// <summary>Décélération (m/s²) obtenue avec la pédale de frein à fond, limitée par l'adhérence.</summary>
+    public float MaxBrakeDeceleration
+    {
+        get
+        {
+            int count = 0;
+            float radius = 0f;
+            foreach (var w in wheels)
+            {
+                if (w == null || w.collider == null) continue;
+                count++;
+                radius += w.collider.radius;
+            }
+            if (count == 0 || rb == null) return 8f;
+            radius /= count;
+            return Mathf.Clamp(brakeTorque * count / (radius * rb.mass), 1f, 8f);
+        }
+    }
+
+    /// <summary>Distance entre essieux avant et arrière, en mètres.</summary>
+    public float Wheelbase
+    {
+        get
+        {
+            float front = 0f, rear = 0f;
+            int nf = 0, nr = 0;
+            foreach (var w in wheels)
+            {
+                if (w == null || w.collider == null) continue;
+                float z = transform.InverseTransformPoint(w.collider.transform.position).z;
+                if (w.steer) { front += z; nf++; } else { rear += z; nr++; }
+            }
+            return nf > 0 && nr > 0 ? Mathf.Max(1f, front / nf - rear / nr) : 2.6f;
+        }
+    }
+
     public float ThrottleInput { get; private set; }
     public float SteerInput { get; private set; }
     public Rigidbody Body => rb;
@@ -229,6 +298,9 @@ public class CarController : MonoBehaviour
         // Toute voiture peut accueillir le joueur : la portière est ajoutée automatiquement si elle manque
         if (!TryGetComponent<EnterableVehicle>(out _))
             gameObject.AddComponent<EnterableVehicle>();
+        // Et toute voiture a des points de vie (chocs, balles)
+        if (!TryGetComponent<VehicleDamage>(out _))
+            gameObject.AddComponent<VehicleDamage>();
     }
 
     private void OnEnable()
@@ -256,9 +328,12 @@ public class CarController : MonoBehaviour
     private void FixedUpdate()
     {
         // Sans conducteur, les touches ne font rien (elles servent au personnage à pied)
-        float throttle = HasDriver ? throttleAction.ReadValue<float>() : 0f;
-        float steer = HasDriver ? steerAction.ReadValue<float>() : 0f;
-        bool handbrake = HasDriver && handbrakeAction.IsPressed();
+        bool aiDriving = AIControlled && !HasDriver;
+        float throttle = HasDriver ? throttleAction.ReadValue<float>() : aiDriving ? aiThrottle : 0f;
+        float steer = HasDriver ? steerAction.ReadValue<float>() : aiDriving ? aiSteer : 0f;
+        bool handbrake = HasDriver ? handbrakeAction.IsPressed() : aiDriving && aiHandbrake;
+        if (EngineBroken && throttle > 0f && ForwardSpeed > -0.5f) throttle = 0f;           // plus de moteur : pas d'accélération
+        if (EngineBroken && throttle < 0f && ForwardSpeed < 0.5f) throttle = 0f;             // ni de marche arrière
         ThrottleInput = throttle;
         SteerInput = steer;
 
@@ -315,7 +390,7 @@ public class CarController : MonoBehaviour
             float brake = braking ? brakeTorque * Mathf.Abs(throttle) : 0f;
             if (w.motor) brake = Mathf.Max(brake, engineBrakeTorque);
             if (holdStopped) brake = Mathf.Max(brake, brakeTorque * 0.5f);
-            if (!HasDriver) brake = Mathf.Max(brake, brakeTorque * noDriverBrake);
+            if (!HasDriver && !aiDriving) brake = Mathf.Max(brake, brakeTorque * noDriverBrake);
             if (handbrake && !w.steer)                  // frein à main sur les roues non directrices (arrière)
                 brake = handbrakeTorque;
             w.collider.brakeTorque = brake;

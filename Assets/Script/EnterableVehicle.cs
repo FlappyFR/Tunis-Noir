@@ -35,7 +35,7 @@ public class EnterableVehicle : MonoBehaviour
     public float InteractionRadius => interactionRadius;
     /// <summary>Collider de la carrosserie (pour savoir si la voiture percute quelqu'un).</summary>
     public Collider BodyCollider => box;
-    public bool CanBeEntered => Car != null && Car.enabled && !Car.HasDriver && Car.SpeedKmh <= maxEnterSpeedKmh;
+    public bool CanBeEntered => Car != null && Car.enabled && !Car.HasDriver && !Car.EngineBroken && Car.SpeedKmh <= maxEnterSpeedKmh;
 
     private BoxCollider box;
 

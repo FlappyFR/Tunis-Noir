@@ -163,7 +163,7 @@ public class ThirdPersonCamera : MonoBehaviour
         yaw = target.transform.eulerAngles.y;
         pitch = 10f;
         currentDistance = distance;
-        smoothedTargetPosition = target.transform.position;
+        smoothedTargetPosition = target.CameraFollowPoint;
         smoothedHeight = target.CurrentHeight;
         initialized = true;
     }
@@ -198,11 +198,11 @@ public class ThirdPersonCamera : MonoBehaviour
 
         // --- Point suivi (lissé : marches, transition accroupi) ---
         float k = 1f - Mathf.Exp(-followSmoothing * dt);
-        smoothedTargetPosition = Vector3.Lerp(smoothedTargetPosition, target.transform.position, k);
+        smoothedTargetPosition = Vector3.Lerp(smoothedTargetPosition, target.CameraFollowPoint, k);
         // Le lissage ne doit jamais laisser le personnage s'éloigner : retard limité
-        Vector3 lag = smoothedTargetPosition - target.transform.position;
+        Vector3 lag = smoothedTargetPosition - target.CameraFollowPoint;
         if (lag.sqrMagnitude > maxFollowLag * maxFollowLag)
-            smoothedTargetPosition = target.transform.position + lag.normalized * maxFollowLag;
+            smoothedTargetPosition = target.CameraFollowPoint + lag.normalized * maxFollowLag;
         smoothedHeight = Mathf.Lerp(smoothedHeight, target.CurrentHeight, k);
 
         Vector3 head = smoothedTargetPosition + Vector3.up * (smoothedHeight * pivotHeightRatio);

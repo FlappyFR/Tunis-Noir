@@ -25,6 +25,13 @@ public class Health : MonoBehaviour
 
     private void Awake() => Current = maxHealth;
 
+    /// <summary>Change la vie maximale (utilisé par les scripts qui ajoutent Health eux-mêmes, comme VehicleDamage).</summary>
+    public void SetMax(float max, bool refill = true)
+    {
+        maxHealth = Mathf.Max(1f, max);
+        if (refill || Current > maxHealth) Current = maxHealth;
+    }
+
     public void TakeDamage(float amount)
     {
         if (IsDead || amount <= 0f) return;
@@ -38,6 +45,13 @@ public class Health : MonoBehaviour
             IsDead = true;
             Died?.Invoke();
         }
+    }
+
+    /// <summary>Remet en vie avec toute sa vie (réapparition du joueur).</summary>
+    public void Revive()
+    {
+        IsDead = false;
+        Current = maxHealth;
     }
 
     public void Heal(float amount)

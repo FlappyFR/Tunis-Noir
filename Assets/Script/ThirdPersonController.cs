@@ -81,6 +81,11 @@ public class ThirdPersonController : MonoBehaviour
     public float StandingHeight => standingHeight;
     /// <summary>Mis à vrai par PlayerWeapons pendant la visée : le corps suit la caméra et on se déplace en pas chassés.</summary>
     public bool IsAiming { get; set; }
+
+    /// <summary>Si renseigné, la caméra suit ce point au lieu du personnage (le corps au sol pendant un ragdoll).</summary>
+    public System.Func<Vector3> CameraFollowOverride { get; set; }
+    /// <summary>Point suivi par la caméra.</summary>
+    public Vector3 CameraFollowPoint => CameraFollowOverride != null ? CameraFollowOverride() : transform.position;
     public Animator Animator => animator;
     public float Radius => controller != null ? controller.radius : GetComponent<CharacterController>().radius;
 
@@ -126,6 +131,8 @@ public class ThirdPersonController : MonoBehaviour
         SetCapsuleHeight(standingHeight);
 
         if (animator == null) animator = GetComponentInChildren<Animator>();
+        // Le joueur peut être renversé par les voitures (ragdoll) : ajouté automatiquement
+        if (!TryGetComponent<PlayerRagdoll>(out _)) gameObject.AddComponent<PlayerRagdoll>();
         // Le script déplace le personnage lui-même : les animations ne doivent jamais le faire bouger
         if (animator != null)
         {

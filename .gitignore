@@ -136,3 +136,17 @@ crashlytics-build.properties
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+# Packs d'assets tiers (Asset Store / Unity), trop lourds pour GitHub : a reimporter localement
+/[Aa]ssets/3DFFS - Demo Optimized city buildings/
+/[Aa]ssets/3DFFS - Demo Optimized city buildings.meta
+/[Aa]ssets/ADG_Textures/
+/[Aa]ssets/ADG_Textures.meta
+/[Aa]ssets/ALP_Assets/
+/[Aa]ssets/ALP_Assets.meta
+/[Aa]ssets/Forst/
+/[Aa]ssets/Forst.meta
+/[Aa]ssets/Realistic Tree/
+/[Aa]ssets/Realistic Tree.meta
+/[Aa]ssets/TerrainSampleAssets/
+/[Aa]ssets/TerrainSampleAssets.meta

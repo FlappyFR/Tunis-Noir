@@ -2,8 +2,9 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// Population de passants sur une zone (par défaut l'objet "Plane" de la scène) :
-/// - au lancement, fait apparaître des passants au hasard sur la zone (les passants déjà placés dans la scène comptent) ;
+/// Population de passants sur le Terrain, autour d'un bâtiment (par défaut "SM_DemoBuilding_3_C") :
+/// - au lancement, fait apparaître des passants au hasard sur le Terrain, à moins de "Radius" mètres du bâtiment
+///   (jamais dans le bâtiment ni sur son toit ; les passants déjà placés dans la scène comptent) ;
 /// - les passants ne s'approchent pas à moins de "Edge Margin" du bord ;
 /// - un mort reste au sol au moins "Corpse Time" secondes ; ensuite, dès que le joueur ne voit plus le corps,
 ///   il disparaît et un nouveau passant apparaît à un endroit que le joueur ne voit pas.
@@ -16,9 +17,15 @@ public class PedestrianSpawner : MonoBehaviour
     [SerializeField] private PedestrianAI pedestrianPrefab = null;
     [Tooltip("Nombre de passants à garder en vie en permanence.")]
     [SerializeField] private int count = 10;
-    [Tooltip("Sol sur lequel vivent les passants. Vide = l'objet nommé \"Plane\".")]
-    [SerializeField] private Collider area = null;
-    [Tooltip("Distance minimale au bord de la zone, en mètres.")]
+    [Tooltip("Terrain sur lequel vivent les passants. Vide = le Terrain actif de la scène.")]
+    [SerializeField] private Terrain terrain = null;
+    [Tooltip("Bâtiment autour duquel vivent les passants. Vide = l'objet nommé comme ci-dessous.")]
+    [SerializeField] private Transform centerObject = null;
+    [Tooltip("Nom de l'objet cherché dans la scène si « Center Object » est vide.")]
+    [SerializeField] private string centerObjectName = "SM_DemoBuilding_3_C";
+    [Tooltip("Distance maximale entre les passants et les murs du bâtiment, en mètres.")]
+    [SerializeField] private float radius = 40f;
+    [Tooltip("Distance minimale au bord du Terrain, en mètres.")]
     [SerializeField] private float edgeMargin = 1f;
 
     [Header("Remplacement des morts")]
@@ -35,6 +42,7 @@ public class PedestrianSpawner : MonoBehaviour
 
     private readonly List<Entry> population = new List<Entry>();
     private Bounds walkArea;
+    private Bounds buildingFootprint;
     private Transform player;
     private int pendingSpawns;
     private float nextCheck;
@@ -42,20 +50,13 @@ public class PedestrianSpawner : MonoBehaviour
 
     private void Start()
     {
-        if (area == null)
+        if (!ComputeZone(out walkArea, out buildingFootprint))
         {
-            var plane = GameObject.Find("Plane");
-            if (plane != null) area = plane.GetComponent<Collider>();
-        }
-        if (area == null)
-        {
-            Debug.LogWarning("PedestrianSpawner : aucune zone (pas d'objet \"Plane\" avec un collider). Assigne « Area ».", this);
+            Debug.LogWarning("PedestrianSpawner : pas de Terrain ou pas de bâtiment « " + centerObjectName +
+                             " » dans la scène. Assigne « Terrain » et « Center Object ».", this);
             enabled = false;
             return;
         }
-
-        walkArea = area.bounds;
-        walkArea.Expand(new Vector3(-2f * edgeMargin, 0f, -2f * edgeMargin)); // retire la marge de chaque côté
 
         var playerController = FindAnyObjectByType<ThirdPersonController>();
         if (playerController != null) player = playerController.transform;
@@ -71,7 +72,7 @@ public class PedestrianSpawner : MonoBehaviour
         foreach (var existing in FindObjectsByType<PedestrianAI>(FindObjectsInactive.Exclude))
             Register(existing);
 
-        // On complète jusqu'au nombre voulu, n'importe où sur la zone
+        // On complète jusqu'au nombre voulu, n'importe où autour du bâtiment
         int missing = count - population.Count;
         for (int attempt = 0; attempt < missing * 20 && missing > 0; attempt++)
         {
@@ -156,12 +157,17 @@ public class PedestrianSpawner : MonoBehaviour
 
     private bool TryFindSpawnPoint(bool hiddenFromPlayer, out Vector3 point)
     {
-        point = new Vector3(Random.Range(walkArea.min.x, walkArea.max.x), walkArea.max.y, Random.Range(walkArea.min.z, walkArea.max.z));
+        // Un point au hasard à moins de "radius" mètres des murs (tirage dans la zone, puis on garde ceux assez proches)
+        point = new Vector3(Random.Range(walkArea.min.x, walkArea.max.x), 0f, Random.Range(walkArea.min.z, walkArea.max.z));
+        Vector3 closest = buildingFootprint.ClosestPoint(new Vector3(point.x, buildingFootprint.center.y, point.z));
+        float dx = point.x - closest.x, dz = point.z - closest.z;
+        if (dx * dx + dz * dz > radius * radius) return false;
 
-        // Le sol
-        if (!Physics.Raycast(point + Vector3.up * 20f, Vector3.down, out RaycastHit hit, 60f, ~0, QueryTriggerInteraction.Ignore))
-            return false;
-        point = hit.point;
+        // Ni dans le bâtiment, ni sur son toit : à au moins 0.5 m de son emprise au sol
+        if (IsInsideFootprint(point, 0.5f)) return false;
+
+        // Le sol = la surface du Terrain à cet endroit
+        point.y = terrain.SampleHeight(point) + terrain.transform.position.y;
 
         // Place libre (pas dans un mur, une voiture ou un autre passant)
         if (Physics.CheckCapsule(point + Vector3.up * 0.4f, point + Vector3.up * 1.5f, 0.35f, ~0, QueryTriggerInteraction.Ignore))
@@ -203,19 +209,75 @@ public class PedestrianSpawner : MonoBehaviour
         return true;
     }
 
+    private bool IsInsideFootprint(Vector3 p, float margin)
+    {
+        return p.x > buildingFootprint.min.x - margin && p.x < buildingFootprint.max.x + margin
+            && p.z > buildingFootprint.min.z - margin && p.z < buildingFootprint.max.z + margin;
+    }
+
+    /// <summary>
+    /// Zone de vie des passants : l'emprise du bâtiment agrandie de "radius" de chaque côté, limitée au Terrain.
+    /// </summary>
+    private bool ComputeZone(out Bounds zone, out Bounds footprint)
+    {
+        zone = default;
+        footprint = default;
+
+        if (terrain == null) terrain = Terrain.activeTerrain;
+        if (centerObject == null && !string.IsNullOrEmpty(centerObjectName))
+        {
+            var go = GameObject.Find(centerObjectName);
+            if (go == null) // copie renommée automatiquement, ex. "SM_DemoBuilding_3_C (1)"
+                foreach (var t in FindObjectsByType<Transform>(FindObjectsInactive.Exclude))
+                    if (t.name.StartsWith(centerObjectName)) { go = t.gameObject; break; }
+            if (go != null) centerObject = go.transform;
+        }
+        if (terrain == null || centerObject == null || terrain.terrainData == null) return false;
+
+        // Emprise du bâtiment : ses colliders, sinon ses meshes visibles, sinon un point
+        bool found = false;
+        foreach (var c in centerObject.GetComponentsInChildren<Collider>())
+        {
+            if (c.isTrigger) continue;
+            if (!found) { footprint = c.bounds; found = true; } else footprint.Encapsulate(c.bounds);
+        }
+        if (!found)
+            foreach (var r in centerObject.GetComponentsInChildren<Renderer>())
+            {
+                if (!found) { footprint = r.bounds; found = true; } else footprint.Encapsulate(r.bounds);
+            }
+        if (!found) footprint = new Bounds(centerObject.position, Vector3.zero);
+
+        Vector3 tPos = terrain.transform.position;
+        Vector3 tSize = terrain.terrainData.size;
+        float minX = Mathf.Max(footprint.min.x - radius, tPos.x + edgeMargin);
+        float maxX = Mathf.Min(footprint.max.x + radius, tPos.x + tSize.x - edgeMargin);
+        float minZ = Mathf.Max(footprint.min.z - radius, tPos.z + edgeMargin);
+        float maxZ = Mathf.Min(footprint.max.z + radius, tPos.z + tSize.z - edgeMargin);
+        if (maxX <= minX || maxZ <= minZ) return false;
+
+        zone = new Bounds();
+        zone.SetMinMax(new Vector3(minX, tPos.y, minZ), new Vector3(maxX, tPos.y + tSize.y, maxZ));
+        return true;
+    }
+
     private void OnDrawGizmos()
     {
-        Collider zone = area;
-        if (zone == null)
-        {
-            var plane = GameObject.Find("Plane");
-            if (plane != null) zone = plane.GetComponent<Collider>();
-        }
-        if (zone == null) return;
+        Terrain savedTerrain = terrain;
+        Transform savedCenter = centerObject;
+        bool ok = ComputeZone(out Bounds b, out Bounds footprint);
+        if (!Application.isPlaying) { terrain = savedTerrain; centerObject = savedCenter; }
+        if (!ok) return;
 
-        Bounds b = zone.bounds;
-        b.Expand(new Vector3(-2f * edgeMargin, 0f, -2f * edgeMargin));
         Gizmos.color = new Color(1f, 0.85f, 0f, 0.8f);
-        Gizmos.DrawWireCube(new Vector3(b.center.x, b.max.y + 0.05f, b.center.z), new Vector3(b.size.x, 0f, b.size.z));
+        float y = footprint.min.y + 0.1f;
+        Gizmos.DrawWireCube(new Vector3(b.center.x, y, b.center.z), new Vector3(b.size.x, 0f, b.size.z));
+        // Rayon autour du bâtiment
+        Vector3 c = new Vector3(footprint.center.x, y, footprint.center.z);
+        Vector3 half = new Vector3(footprint.extents.x + radius, 0f, footprint.extents.z + radius);
+        Gizmos.color = new Color(1f, 0.5f, 0f, 0.6f);
+        Gizmos.DrawWireCube(c, new Vector3(footprint.size.x, 0f, footprint.size.z));
+        Gizmos.DrawLine(c + new Vector3(-half.x, 0f, 0f), c + new Vector3(half.x, 0f, 0f));
+        Gizmos.DrawLine(c + new Vector3(0f, 0f, -half.z), c + new Vector3(0f, 0f, half.z));
     }
 }
