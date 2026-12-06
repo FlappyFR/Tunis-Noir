@@ -59,6 +59,27 @@ public class CarController : MonoBehaviour
     [SerializeField] private float brakeTorque = 3000f;
     [SerializeField] private float handbrakeTorque = 5000f;
 
+    [Header("Conducteur")]
+    [Tooltip("Coché : la voiture se conduit dès le lancement, sans avoir à monter dedans (pratique pour la tester seule). " +
+             "Décoché : il faut monter dedans avec E.")]
+    [SerializeField] private bool driverAtStart = false;
+    [Tooltip("Freinage quand personne ne conduit, en proportion du frein normal (la voiture s'arrête et reste garée).")]
+    [Range(0f, 1f)]
+    [SerializeField] private float noDriverBrake = 0.6f;
+
+    [Header("Ralentissement (pied levé)")]
+    [Tooltip("Frein moteur : décélération quand on lâche l'accélérateur, en m/s², à vitesse max. " +
+             "Il agit sur les roues motrices et diminue à basse vitesse (moteur à bas régime).")]
+    [SerializeField] private float engineBraking = 1.2f;
+    // Ces deux résistances ne s'appliquent que pied levé : en accélération, elles sont déjà comprises
+    // dans le calcul du moteur (sinon la vitesse max et le 0-100 réglés ne seraient plus respectés).
+    [Tooltip("Résistance au roulement des pneus, en m/s² (identique à toutes les vitesses).")]
+    [SerializeField] private float rollingResistance = 0.15f;
+    [Tooltip("Résistance de l'air à vitesse max, en m/s². Elle augmente avec le carré de la vitesse.")]
+    [SerializeField] private float airResistance = 0.8f;
+    [Tooltip("Sous cette vitesse (km/h), pied levé, la voiture finit de s'arrêter et reste immobile, même en pente.")]
+    [SerializeField] private float stopSpeedKmh = 3f;
+
     [Header("Drift (frein à main)")]
     [Tooltip("Vitesse minimale pour qu'un coup de frein à main fasse partir l'arrière, en km/h.")]
     [SerializeField] private float handbrakeSlideSpeedKmh = 25f;
@@ -155,9 +176,24 @@ public class CarController : MonoBehaviour
 
     public bool IsDrifting => driftActive;
 
+    /// <summary>Vrai quand le joueur conduit cette voiture. Sinon, elle ignore les touches et reste freinée.</summary>
+    public bool HasDriver { get; set; }
+
     public float ThrottleInput { get; private set; }
     public float SteerInput { get; private set; }
     public Rigidbody Body => rb;
+
+    /// <summary>Vrai si une des roues roule actuellement sur un objet enfant de "root" (un corps au sol par exemple).</summary>
+    public bool IsRunningOver(Transform root)
+    {
+        foreach (var w in wheels)
+        {
+            if (w == null || w.collider == null) continue;
+            if (w.collider.GetGroundHit(out WheelHit hit) && hit.collider != null && hit.collider.transform.IsChildOf(root))
+                return true;
+        }
+        return false;
+    }
 
     private void Awake()
     {
@@ -188,6 +224,11 @@ public class CarController : MonoBehaviour
         RecordWheelVisuals();
         FindAntiRollPairs();
         CreateInputActions();
+
+        HasDriver = driverAtStart;
+        // Toute voiture peut accueillir le joueur : la portière est ajoutée automatiquement si elle manque
+        if (!TryGetComponent<EnterableVehicle>(out _))
+            gameObject.AddComponent<EnterableVehicle>();
     }
 
     private void OnEnable()
@@ -214,9 +255,10 @@ public class CarController : MonoBehaviour
     // La physique se fait dans FixedUpdate
     private void FixedUpdate()
     {
-        float throttle = throttleAction.ReadValue<float>();
-        float steer = steerAction.ReadValue<float>();
-        bool handbrake = handbrakeAction.IsPressed();
+        // Sans conducteur, les touches ne font rien (elles servent au personnage à pied)
+        float throttle = HasDriver ? throttleAction.ReadValue<float>() : 0f;
+        float steer = HasDriver ? steerAction.ReadValue<float>() : 0f;
+        bool handbrake = HasDriver && handbrakeAction.IsPressed();
         ThrottleInput = throttle;
         SteerInput = steer;
 
@@ -243,6 +285,14 @@ public class CarController : MonoBehaviour
         float powerFactor = 1f - Mathf.Clamp01(Mathf.Abs(forwardSpeed) / directionMaxSpeed);
         float wheelTorque = GetMotorTorquePerWheel();
 
+        // Pied levé : frein moteur sur les roues motrices (plus fort à haut régime),
+        // et immobilisation une fois presque arrêté pour ne pas rouler indéfiniment
+        bool coasting = Mathf.Abs(throttle) < 0.05f;
+        float engineBrakeTorque = coasting
+            ? GetTorquePerMotorWheel(engineBraking * Mathf.Lerp(0.4f, 1f, speedFactor))
+            : 0f;
+        bool holdStopped = coasting && Mathf.Abs(forwardSpeed) < stopSpeedKmh / 3.6f;
+
         UpdateDrift(handbrake, throttle);
 
         foreach (var w in wheels)
@@ -263,12 +313,16 @@ public class CarController : MonoBehaviour
             }
 
             float brake = braking ? brakeTorque * Mathf.Abs(throttle) : 0f;
+            if (w.motor) brake = Mathf.Max(brake, engineBrakeTorque);
+            if (holdStopped) brake = Mathf.Max(brake, brakeTorque * 0.5f);
+            if (!HasDriver) brake = Mathf.Max(brake, brakeTorque * noDriverBrake);
             if (handbrake && !w.steer)                  // frein à main sur les roues non directrices (arrière)
                 brake = handbrakeTorque;
             w.collider.brakeTorque = brake;
         }
 
         ApplySlideAssist(steer);
+        if (coasting) ApplyRollingAndAirResistance(maxSpeed);
         UpdateSuspensionSprings();
         ApplyAntiRoll(frontLeft, frontRight, antiRollFront);
         ApplyAntiRoll(rearLeft, rearRight, antiRollRear);
@@ -305,7 +359,12 @@ public class CarController : MonoBehaviour
         float vmax = maxSpeedKmh / 3.6f;
         float targetSpeed = Mathf.Min(100f / 3.6f, 0.9f * vmax);
         float a0 = -vmax / Mathf.Max(0.5f, zeroTo100Time) * Mathf.Log(1f - targetSpeed / vmax);
+        return GetTorquePerMotorWheel(a0);
+    }
 
+    // Couple à appliquer sur chaque roue motrice pour accélérer (ou freiner) la voiture de "acceleration" m/s²
+    private float GetTorquePerMotorWheel(float acceleration)
+    {
         int motorCount = 0;
         float radius = 0f;
         foreach (var w in wheels)
@@ -318,7 +377,31 @@ public class CarController : MonoBehaviour
         radius /= motorCount;
 
         // Force totale = masse × accélération, répartie sur les roues motrices ; couple = force × rayon
-        return rb.mass * a0 * radius / motorCount;
+        return rb.mass * acceleration * radius / motorCount;
+    }
+
+    // Résistance des pneus (constante) et de l'air (proportionnelle au carré de la vitesse), pied levé
+    private void ApplyRollingAndAirResistance(float maxSpeed)
+    {
+        Vector3 velocity = rb.linearVelocity;
+        float speed = velocity.magnitude;
+        if (speed < 0.01f) return;
+
+        float relative = speed / maxSpeed;
+        float deceleration = airResistance * relative * relative;
+        if (IsAnyWheelGrounded()) deceleration += rollingResistance;
+
+        // Ne jamais freiner plus que la vitesse restante (sinon la voiture repartirait en arrière)
+        deceleration = Mathf.Min(deceleration, speed / Time.fixedDeltaTime);
+        rb.AddForce(-velocity / speed * deceleration, ForceMode.Acceleration);
+    }
+
+    private bool IsAnyWheelGrounded()
+    {
+        foreach (var w in wheels)
+            if (w != null && w.collider != null && w.collider.isGrounded)
+                return true;
+        return false;
     }
 
     // ------------------------------------------------------------------

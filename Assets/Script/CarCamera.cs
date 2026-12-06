@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 /// <summary>
 /// Caméra de poursuite qui réagit aux mouvements de la voiture :
@@ -6,7 +7,11 @@ using UnityEngine;
 /// penche dans les virages, s'enfonce aux freinages, encaisse les bosses,
 /// regarde dans le sens de la glisse pendant un drift et tremble légèrement à haute vitesse.
 ///
-/// À placer sur la Main Camera (qui ne doit PAS être enfant de la voiture).
+/// Regarder derrière : maintenir Ctrl (gauche ou droit) ou cliquer le stick droit de la manette.
+/// La caméra passe alors devant la voiture et regarde vers l'arrière.
+///
+/// À placer sur la Main Camera (qui ne doit PAS être enfant de la voiture), avec ThirdPersonCamera :
+/// PlayerVehicleInteraction active l'une ou l'autre et indique quelle voiture suivre.
 /// </summary>
 [RequireComponent(typeof(Camera))]
 public class CarCamera : MonoBehaviour
@@ -66,6 +71,25 @@ public class CarCamera : MonoBehaviour
     [Tooltip("Fréquence des tremblements.")]
     [SerializeField] private float shakeFrequency = 12f;
 
+    [Header("Pied levé et freinage")]
+    [Tooltip("Part des effets de vitesse (recul, champ de vision, visée devant, tremblements) gardée quand on lâche l'accélérateur. " +
+             "0 = la caméra revient au calme, 1 = elle reste comme en pleine accélération.")]
+    [Range(0f, 1f)]
+    [SerializeField] private float coastingEffects = 0.35f;
+    [Tooltip("Part des effets de vitesse gardée pendant un freinage.")]
+    [Range(0f, 1f)]
+    [SerializeField] private float brakingEffects = 0f;
+    [Tooltip("Rapidité avec laquelle la caméra passe d'un mode à l'autre (accélération / pied levé / freinage).")]
+    [SerializeField] private float throttleEffectSmoothing = 2f;
+
+    [Header("Regarder derrière")]
+    [Tooltip("Coché : une pression bascule la vue arrière, une autre la retire. Décoché : maintenir la touche.")]
+    [SerializeField] private bool lookBackToggle = false;
+
+    /// <summary>Vrai quand la caméra montre la vue inverse (devant la voiture, tournée vers l'arrière).</summary>
+    public bool IsLookingBack { get; private set; }
+
+    private InputAction lookBackAction;
     private Camera cam;
     private Rigidbody carBody;
     private BoxCollider carBox;
@@ -73,19 +97,48 @@ public class CarCamera : MonoBehaviour
     private Vector3 lastVelocity;
     private Vector3 localAcceleration;        // accélération filtrée, dans le repère de la voiture
     private float currentPull, currentRoll, currentBump;
+    private float throttleEngagement;         // 1 = on accélère, coastingEffects = pied levé, brakingEffects = freinage
 
-    private void Start()
+    /// <summary>Voiture actuellement suivie.</summary>
+    public CarController Car => car;
+
+    private void Awake()
     {
         cam = GetComponent<Camera>();
+        lookBackAction = new InputAction("LookBack", InputActionType.Button);
+        lookBackAction.AddBinding("<Keyboard>/leftCtrl");
+        lookBackAction.AddBinding("<Keyboard>/rightCtrl");
+        lookBackAction.AddBinding("<Gamepad>/rightStickPress");
+    }
+
+    private void OnEnable()
+    {
+        lookBackAction.Enable();
+        GameCursor.SetLocked(true);
+        SnapToCar(); // repart derrière la voiture quand la caméra est réactivée (en montant dans une voiture)
+    }
+
+    private void OnDisable()
+    {
+        lookBackAction.Disable();
+        IsLookingBack = false;
+    }
+
+    private void OnDestroy() => lookBackAction.Dispose();
+
+    /// <summary>Change la voiture suivie (utilisé en montant dans une voiture).</summary>
+    public void SetCar(CarController newCar)
+    {
+        car = newCar;
+        SnapToCar();
+    }
+
+    private void SnapToCar()
+    {
         if (car == null)
         {
-            car = FindAnyObjectByType<CarController>();
-            if (car == null)
-            {
-                Debug.LogError("CarCamera : aucune voiture assignée.", this);
-                enabled = false;
-                return;
-            }
+            carBody = null;
+            return;
         }
 
         if (transform.IsChildOf(car.transform))
@@ -98,6 +151,33 @@ public class CarCamera : MonoBehaviour
         carBox = car.GetComponent<BoxCollider>();
         heading = FlatRotation(car.transform.forward);
         lastVelocity = carBody.linearVelocity;
+        localAcceleration = Vector3.zero;
+        currentPull = currentRoll = currentBump = 0f;
+        throttleEngagement = 0f;
+    }
+
+    private void Update()
+    {
+        GameCursor.HandleInput();
+
+        if (lookBackToggle)
+        {
+            if (lookBackAction.WasPressedThisFrame()) IsLookingBack = !IsLookingBack;
+        }
+        else
+        {
+            IsLookingBack = lookBackAction.IsPressed();
+        }
+    }
+
+    private void Start()
+    {
+        // Sans voiture assignée (ni donnée par PlayerVehicleInteraction), on prend la première trouvée
+        if (car == null)
+        {
+            car = FindAnyObjectByType<CarController>();
+            SnapToCar();
+        }
     }
 
     // L'accélération se mesure au rythme de la physique, sinon elle serait saccadée
@@ -117,7 +197,15 @@ public class CarCamera : MonoBehaviour
         if (carBody == null) return;
 
         float dt = Time.deltaTime;
-        float speedFactor = Mathf.Clamp01(car.SpeedKmh / referenceSpeedKmh);
+        // Les effets de vitesse suivent la vitesse ET l'accélérateur : quand on lâche Z ou qu'on freine,
+        // la caméra se calme tout de suite au lieu de rester en "mode vitesse" pendant que la voiture ralentit.
+        float throttle = car.ThrottleInput;
+        float forwardSpeed = car.ForwardSpeed;
+        bool pushing = Mathf.Abs(throttle) > 0.05f && (Mathf.Abs(forwardSpeed) < 0.5f || Mathf.Sign(throttle) == Mathf.Sign(forwardSpeed));
+        bool braking = Mathf.Abs(throttle) > 0.05f && !pushing;
+        float targetEngagement = pushing ? 1f : braking ? brakingEffects : coastingEffects;
+        throttleEngagement = Mathf.Lerp(throttleEngagement, targetEngagement, 1f - Mathf.Exp(-throttleEffectSmoothing * dt));
+        float speedFactor = Mathf.Clamp01(car.SpeedKmh / referenceSpeedKmh) * throttleEngagement;
         Vector3 up = Vector3.up;
 
         // Direction suivie : l'avant de la voiture, tourné vers la trajectoire pendant un drift
@@ -136,20 +224,25 @@ public class CarCamera : MonoBehaviour
         currentRoll = Mathf.Lerp(currentRoll, targetRoll, k);
         currentBump = Mathf.Lerp(currentBump, targetBump, k);
 
+        // Vue arrière : la caméra passe instantanément devant la voiture, tournée vers l'arrière.
+        // Les effets d'accélération et de virage s'inversent pour rester cohérents avec ce point de vue.
+        Quaternion viewHeading = IsLookingBack ? heading * Quaternion.Euler(0f, 180f, 0f) : heading;
+        float viewSign = IsLookingBack ? -1f : 1f;
+
         // Position
-        float totalDistance = distance + extraDistanceAtSpeed * speedFactor + currentPull;
+        float totalDistance = distance + extraDistanceAtSpeed * speedFactor + currentPull * viewSign;
         // Point suivi : le centre du Box Collider (vu de dessus), à la hauteur de l'origine de la voiture
         Vector3 carPosition = carBox != null
             ? car.transform.TransformPoint(new Vector3(carBox.center.x, 0f, carBox.center.z))
             : car.transform.position;
         Vector3 position = carPosition
-                           - heading * Vector3.forward * totalDistance
+                           - viewHeading * Vector3.forward * totalDistance
                            + up * (height + currentBump);
         transform.position = position;
 
-        // Orientation : vise la voiture (un peu devant à haute vitesse), puis inclinaison et tremblements
-        Vector3 lookTarget = carPosition + up * lookHeight + heading * Vector3.forward * (lookAheadAtSpeed * speedFactor);
-        Quaternion rotation = Quaternion.LookRotation(lookTarget - position, up) * Quaternion.Euler(0f, 0f, currentRoll);
+        // Orientation : vise la voiture (un peu au-delà à haute vitesse), puis inclinaison et tremblements
+        Vector3 lookTarget = carPosition + up * lookHeight + viewHeading * Vector3.forward * (lookAheadAtSpeed * speedFactor);
+        Quaternion rotation = Quaternion.LookRotation(lookTarget - position, up) * Quaternion.Euler(0f, 0f, currentRoll * viewSign);
 
         float shake = shakeAtSpeed * (speedFactor * speedFactor + car.DriftAmount * 0.5f);
         if (shake > 0f)

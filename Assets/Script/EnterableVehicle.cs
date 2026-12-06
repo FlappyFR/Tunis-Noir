@@ -1,0 +1,96 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+/// <summary>
+/// Portière conducteur d'une voiture : là où le joueur doit se tenir pour monter (touche E),
+/// et là où il ressort.
+///
+/// Ajoutée automatiquement à toute voiture qui a un CarController : rien à faire pour une nouvelle voiture.
+/// L'ajouter soi-même sert seulement à régler la portière (côté, position, distance).
+/// Dans la vue Scene, la portière est dessinée en vert quand la voiture est sélectionnée.
+/// </summary>
+[RequireComponent(typeof(CarController))]
+public class EnterableVehicle : MonoBehaviour
+{
+    public enum Side { Left, Right }
+
+    [Tooltip("Côté du volant. Gauche pour une voiture européenne.")]
+    [SerializeField] private Side driverSide = Side.Left;
+    [Tooltip("Position de la portière d'avant en arrière, en proportion de la longueur de la voiture " +
+             "(0 = milieu, 0.5 = tout à l'avant, négatif = vers l'arrière).")]
+    [Range(-0.5f, 0.5f)]
+    [SerializeField] private float doorForwardPosition = 0.1f;
+    [Tooltip("Optionnel : un objet vide placé sur la portière. Remplace le calcul automatique ci-dessus.")]
+    [SerializeField] private Transform doorOverride = null;
+    [Tooltip("Distance à la portière à partir de laquelle on peut monter, en mètres.")]
+    [SerializeField] private float interactionRadius = 1.2f;
+    [Tooltip("Vitesse au-delà de laquelle on ne peut pas monter, en km/h.")]
+    [SerializeField] private float maxEnterSpeedKmh = 8f;
+
+    private static readonly List<EnterableVehicle> all = new List<EnterableVehicle>();
+    /// <summary>Toutes les voitures actives dans la scène.</summary>
+    public static IReadOnlyList<EnterableVehicle> All => all;
+
+    public CarController Car { get; private set; }
+    public float InteractionRadius => interactionRadius;
+    /// <summary>Collider de la carrosserie (pour savoir si la voiture percute quelqu'un).</summary>
+    public Collider BodyCollider => box;
+    public bool CanBeEntered => Car != null && Car.enabled && !Car.HasDriver && Car.SpeedKmh <= maxEnterSpeedKmh;
+
+    private BoxCollider box;
+
+    private void Awake()
+    {
+        Car = GetComponent<CarController>();
+        box = GetComponent<BoxCollider>();
+    }
+
+    private void OnEnable() => all.Add(this);
+    private void OnDisable() => all.Remove(this);
+
+    /// <summary>Position de la portière conducteur, au niveau du bas de la carrosserie.</summary>
+    public Vector3 DoorPosition => GetSidePoint(driverSide, 0f);
+
+    /// <summary>Point de sortie : à côté de la portière, à "clearance" mètres de la carrosserie.</summary>
+    public Vector3 GetExitPoint(bool driverSideExit, float clearance)
+    {
+        Side side = driverSideExit ? driverSide : (driverSide == Side.Left ? Side.Right : Side.Left);
+        return GetSidePoint(side, clearance);
+    }
+
+    private Vector3 GetSidePoint(Side side, float outward)
+    {
+        float sign = side == Side.Left ? -1f : 1f;
+
+        if (doorOverride != null && side == driverSide)
+            return doorOverride.position + transform.right * (sign * outward);
+
+        if (box == null) box = GetComponent<BoxCollider>();
+        if (box == null)
+            return transform.position + transform.right * (sign * (1f + outward));
+
+        Vector3 c = box.center, s = box.size;
+        Vector3 local = new Vector3(c.x + sign * s.x * 0.5f, c.y - s.y * 0.5f, c.z + s.z * doorForwardPosition);
+        return transform.TransformPoint(local) + transform.right * (sign * outward);
+    }
+
+    /// <summary>Distance horizontale entre un point et la portière conducteur.</summary>
+    public float DistanceToDoor(Vector3 position)
+    {
+        Vector3 d = position - DoorPosition;
+        if (Mathf.Abs(d.y) > 2f) return float.PositiveInfinity; // pas au même niveau
+        d.y = 0f;
+        return d.magnitude;
+    }
+
+    private void OnDrawGizmosSelected()
+    {
+        if (box == null) box = GetComponent<BoxCollider>();
+        Gizmos.color = Color.green;
+        Vector3 door = DoorPosition;
+        Gizmos.DrawWireSphere(door, 0.15f);
+        Gizmos.DrawLine(door, door + Vector3.up * 1.2f);
+        Gizmos.color = new Color(0f, 1f, 0f, 0.35f);
+        Gizmos.DrawWireSphere(door, interactionRadius);
+    }
+}
