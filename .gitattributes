@@ -1,0 +1,6 @@
+# Git LFS : gros fichiers binaires des packs d'assets utilisés par le Terrain
+Assets/TerrainSampleAssets/**/*.tif filter=lfs diff=lfs merge=lfs -text
+Assets/Forst/**/*.tif filter=lfs diff=lfs merge=lfs -text
+Assets/Forst/**/*.png filter=lfs diff=lfs merge=lfs -text
+Assets/Forst/**/*.asset filter=lfs diff=lfs merge=lfs -text
+Assets/ALP_Assets/**/*.tga filter=lfs diff=lfs merge=lfs -text
