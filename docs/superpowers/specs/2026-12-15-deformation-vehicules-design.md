@@ -122,6 +122,38 @@ Voiture (racine : Rigidbody, BoxCollider, CarController, VehicleDamage…)
 - **Outil de test** : menu contextuel de l'Inspector « Simuler un choc » (avant / arrière / côté, léger / moyen / fort),
   pour essayer sans conduire.
 
+### 5.1 bis Précision au point de contact réel (ajout du 2026-12-16)
+
+Demande de l'utilisateur : la déformation doit suivre le **vrai point de contact physique** (coin avant gauche
+→ coin avant gauche, poteau → bosse très localisée), sans déformer le reste de la carrosserie.
+
+Constat (mesuré sur le modèle) : la voiture n'a qu'une BoxCollider (ajustée par `CarController`). Ses flancs
+sont à environ 7 cm des portières (elle englobe les rétroviseurs) et ses angles sont carrés alors que la caisse
+est arrondie. Un point de contact peut donc tomber 10 à 20 cm à côté de la tôle.
+
+Approches : A) garder la boîte et recaler chaque contact sur la vraie tôle ; B) plusieurs boîtes (change
+l'inertie, donc la conduite) ; C) coque convexe modélisée dans Blender (change la conduite, travail Blender).
+**Choix de l'utilisateur : A.** C reste possible en phase 2.
+
+Règles :
+1. **Recalage sur la tôle** : depuis le point de contact, on cherche le point de carrosserie (forme actuelle,
+   bosses comprises) le plus proche de la droite qui part du contact vers l'intérieur de la voiture, au plus
+   à 0,35 m. La bosse est centrée sur la position **d'origine** de ce point, pour que les chocs répétés
+   s'additionnent au même endroit. Si rien n'est trouvé, on garde le point de contact brut.
+2. **Contacts par le dessous ignorés** : si la direction vers l'intérieur pointe vers le haut de la voiture
+   (produit scalaire avec l'axe vertical de la voiture > 0,7), c'est le sol, une bordure ou un atterrissage :
+   pas de déformation. Un atterrissage sur le toit, lui, déforme.
+3. **Angle d'impact** : la vitesse de choc est multipliée par un facteur entre 0,35 (choc rasant) et 1 (choc de face),
+   d'après l'angle entre la vitesse relative et la direction vers l'intérieur.
+4. **Taille de l'obstacle** : le rayon de la bosse est limité à la demi-largeur de l'obstacle, mesurée
+   perpendiculairement au choc (d'après la boîte englobante du collider touché), plus 0,15 m. Il ne descend
+   jamais sous 0,15 m. Un poteau donne une bosse étroite, un mur une bosse large.
+5. **Bosses visibles** : courbes plus fortes. Enfoncement (m) selon la vitesse (m/s) : (3 ; 0), (6 ; 0,04),
+   (10 ; 0,09), (15 ; 0,15), (25 ; 0,25). Rayon (m) : (3 ; 0,3), (10 ; 0,5), (20 ; 0,8), (30 ; 1,0).
+   Les champs sont renommés pour que ces valeurs remplacent celles déjà enregistrées dans le prefab.
+6. **Vitres non déformées** : ajoutées à « Ne pas déformer » sur la Lada (`Glass_4`). En phase 2, elles se briseront.
+7. Les messages de diagnostic temporaires sont retirés.
+
 ### 5.2 `VehiclePart` (sur chaque pièce découpée)
 
 Réglages dans l'Inspector :

@@ -22,18 +22,23 @@ public class VehicleDeformation : MonoBehaviour
     [Header("Violence du choc")]
     [Tooltip("En dessous de cette vitesse de choc (m/s), la tôle ne bouge pas. 3 m/s ≈ 11 km/h (comme VehicleDamage).")]
     [SerializeField] private float impactThreshold = 3f;
-    [Tooltip("Enfoncement au centre de la bosse (mètres) selon la vitesse du choc (m/s).")]
-    [SerializeField] private AnimationCurve depthBySpeed = new AnimationCurve(
-        new Keyframe(3f, 0f), new Keyframe(8f, 0.03f), new Keyframe(15f, 0.10f), new Keyframe(25f, 0.20f));
-    [Tooltip("Rayon de la bosse (mètres) selon la vitesse du choc (m/s).")]
-    [SerializeField] private AnimationCurve radiusBySpeed = new AnimationCurve(
-        new Keyframe(3f, 0.25f), new Keyframe(15f, 0.6f), new Keyframe(30f, 1.0f));
+    [Tooltip("Enfoncement au centre de la bosse (mètres) selon la vitesse du choc (m/s), angle d'impact compris.")]
+    [SerializeField] private AnimationCurve dentDepthBySpeed = new AnimationCurve(
+        new Keyframe(3f, 0f), new Keyframe(6f, 0.04f), new Keyframe(10f, 0.09f), new Keyframe(15f, 0.15f), new Keyframe(25f, 0.25f));
+    [Tooltip("Rayon de la bosse (mètres) selon la vitesse du choc (m/s). Il est réduit contre un obstacle étroit (poteau).")]
+    [SerializeField] private AnimationCurve dentRadiusBySpeed = new AnimationCurve(
+        new Keyframe(3f, 0.3f), new Keyframe(10f, 0.5f), new Keyframe(20f, 0.8f), new Keyframe(30f, 1.0f));
+    [Tooltip("Un choc rasant compte pour cette part d'un choc de face (0,35 = 35 %).")]
+    [Range(0f, 1f)] [SerializeField] private float glancingFactor = 0.35f;
 
     [Header("Limites")]
     [Tooltip("Enfoncement total maximal d'un endroit, en mètres : la tôle ne traverse jamais l'intérieur.")]
     [SerializeField] private float maxDisplacement = 0.25f;
     [Tooltip("Temps minimal entre deux déformations, en secondes (évite qu'un frottement contre un mur déforme à chaque instant).")]
     [SerializeField] private float cooldown = 0.1f;
+    [Tooltip("Distance maximale (m) entre le point de contact de la boîte de collision et la vraie tôle : " +
+             "le choc est recalé sur la tôle la plus proche dans cette limite.")]
+    [SerializeField] private float surfaceSearchDistance = 0.35f;
 
     [Header("Pièces")]
     [Tooltip("Objets qui ne se déforment jamais, avec tout ce qu'ils contiennent : roues, freins, intérieur, volant...")]
@@ -91,6 +96,12 @@ public class VehicleDeformation : MonoBehaviour
         return false;
     }
 
+    // Contacts dont la direction vers l'intérieur pointe vers le haut de la voiture : sol, bordure, atterrissage
+    private const float GroundDot = 0.7f;
+    // Le recalage ne s'écarte pas de plus de ça de la droite du choc
+    private const float SurfaceMaxOffset = 0.2f;
+    private const float MinDentRadius = 0.15f, ObstacleRadiusMargin = 0.15f;
+
     private void OnCollisionEnter(Collision collision)
     {
         var other = collision.collider;
@@ -115,49 +126,98 @@ public class VehicleDeformation : MonoBehaviour
         }
 
         Vector3 relative = collision.relativeVelocity;
+        Vector3 up = transform.up;
+        Vector3 obstacleExtents = other.bounds.extents;
+        int kept = 0;
         for (int i = 0; i < used; i++)
         {
             var contact = contactBuffer[i];
             Vector3 inward = contact.normal;
             if (Vector3.Dot(inward, rb.worldCenterOfMass - contact.point) < 0f) inward = -inward;
+            if (Vector3.Dot(inward, up) > GroundDot) continue; // par en dessous : pas de bosse
+
+            // Angle d'impact : de face = 100 %, rasant = glancingFactor
+            float angle = relative.sqrMagnitude > 0.01f ? Mathf.Abs(Vector3.Dot(relative.normalized, inward)) : 1f;
+            float speed = impactSpeed * Mathf.Lerp(glancingFactor, 1f, angle);
+            if (speed <= impactThreshold) continue;
+
+            // Taille de l'obstacle, mesurée en travers du choc : un poteau donne une bosse étroite
+            float radius = dentRadiusBySpeed.Evaluate(speed);
+            Vector3 across = Vector3.Cross(up, inward);
+            if (across.sqrMagnitude > 0.01f)
+            {
+                across.Normalize();
+                float halfWidth = Mathf.Abs(across.x) * obstacleExtents.x + Mathf.Abs(across.y) * obstacleExtents.y
+                                + Mathf.Abs(across.z) * obstacleExtents.z;
+                radius = Mathf.Min(radius, halfWidth + ObstacleRadiusMargin);
+            }
+
             Vector3 direction = relative.sqrMagnitude > 1f ? relative.normalized * 0.6f + inward * 0.4f : inward;
             if (Vector3.Dot(direction, inward) < 0f) direction = inward; // jamais vers l'extérieur
-            impactPoints[i] = contact.point;
-            impactDirections[i] = direction;
+
+            impactPoints[kept] = SnapToBody(contact.point, inward);
+            impactDirections[kept] = direction;
+            impactRadii[kept] = Mathf.Max(radius, MinDentRadius);
+            impactDepths[kept] = dentDepthBySpeed.Evaluate(speed);
+            kept++;
         }
-        if (Deform(impactPoints, impactDirections, used, impactSpeed)) nextDeformTime = Time.time + cooldown;
+        if (kept > 0 && Deform(impactPoints, impactDirections, impactRadii, impactDepths, kept, impactSpeed))
+            nextDeformTime = Time.time + cooldown;
+    }
+
+    /// <summary>
+    /// Recale un point de la boîte de collision sur la vraie tôle : le point de carrosserie le plus proche
+    /// de la droite qui entre dans la voiture, rendu dans sa position d'origine. Sans tôle à portée, rend le point tel quel.
+    /// </summary>
+    private Vector3 SnapToBody(Vector3 point, Vector3 inward)
+    {
+        if (inward.sqrMagnitude < 1e-8f) return point;
+        inward.Normalize();
+        float bestScore = float.PositiveInfinity;
+        Vector3 best = point;
+        foreach (var m in meshes)
+        {
+            Bounds bounds = m.WorldBounds;
+            bounds.Expand(surfaceSearchDistance * 2f);
+            if (bounds.Contains(point))
+                m.FindSurfacePoint(point, inward, surfaceSearchDistance, SurfaceMaxOffset, ref bestScore, ref best);
+        }
+        return best;
     }
 
     private static readonly Vector3[] impactPoints = new Vector3[MaxContactsPerImpact];
     private static readonly Vector3[] impactDirections = new Vector3[MaxContactsPerImpact];
-    private static readonly Vector3[] singlePoint = new Vector3[1], singleDirection = new Vector3[1];
+    private static readonly float[] impactRadii = new float[MaxContactsPerImpact];
+    private static readonly float[] impactDepths = new float[MaxContactsPerImpact];
 
     /// <summary>
-    /// Cabosse la tôle autour de worldPoint, enfoncée dans la direction worldDirection,
-    /// pour un choc à impactSpeed m/s. Renvoie vrai si quelque chose a bougé.
+    /// Cabosse la tôle autour de worldPoint, enfoncée dans la direction worldDirection, pour un choc de face
+    /// à impactSpeed m/s. Le point est d'abord recalé sur la vraie tôle. Renvoie vrai si quelque chose a bougé.
     /// </summary>
     public bool ApplyImpact(Vector3 worldPoint, Vector3 worldDirection, float impactSpeed)
     {
-        singlePoint[0] = worldPoint;
-        singleDirection[0] = worldDirection;
-        return Deform(singlePoint, singleDirection, 1, impactSpeed);
+        impactPoints[0] = SnapToBody(worldPoint, worldDirection);
+        impactDirections[0] = worldDirection;
+        impactRadii[0] = Mathf.Max(dentRadiusBySpeed.Evaluate(impactSpeed), MinDentRadius);
+        impactDepths[0] = dentDepthBySpeed.Evaluate(impactSpeed);
+        return Deform(impactPoints, impactDirections, impactRadii, impactDepths, 1, impactSpeed);
     }
 
     // Tous les points d'un même choc, avec un seul envoi de chaque mesh à la carte graphique
-    private bool Deform(Vector3[] points, Vector3[] directions, int count, float impactSpeed)
+    private bool Deform(Vector3[] points, Vector3[] directions, float[] radii, float[] depths, int count, float impactSpeed)
     {
-        float radius = radiusBySpeed.Evaluate(impactSpeed);
-        float depth = depthBySpeed.Evaluate(impactSpeed);
-        if (radius <= 0f || depth <= 0f || count <= 0) return false;
-
         bool deformed = false;
         foreach (var m in meshes)
         {
             Bounds bounds = m.WorldBounds;
-            bounds.Expand(radius * 2f);
             for (int i = 0; i < count; i++)
-                if (bounds.Contains(points[i]))
-                    m.AddDent(points[i], directions[i], radius, depth, maxDisplacement);
+            {
+                if (radii[i] <= 0f || depths[i] <= 0f) continue;
+                Bounds reach = bounds;
+                reach.Expand(radii[i] * 2f);
+                if (reach.Contains(points[i]))
+                    m.AddDent(points[i], directions[i], radii[i], depths[i], maxDisplacement);
+            }
             deformed |= m.Commit();
         }
         if (deformed) Impacted?.Invoke(points[0], impactSpeed);

@@ -75,6 +75,56 @@ public sealed class DeformableMesh
     public bool IsDeformed => copy != null;
 
     /// <summary>
+    /// Cherche la tôle sur la droite qui part de origin vers l'intérieur (inward, normalisé), jusqu'à maxDistance :
+    /// le point de ce mesh (forme actuelle, bosses comprises) le plus proche de cette droite, à au plus maxOffset d'elle.
+    /// Si ce point fait mieux que bestScore, met à jour bestScore et écrit dans bestOriginalPoint sa position
+    /// d'origine dans le monde (pour que les chocs répétés s'additionnent au même endroit). Renvoie vrai dans ce cas.
+    /// </summary>
+    public bool FindSurfacePoint(Vector3 origin, Vector3 inward, float maxDistance, float maxOffset,
+                                 ref float bestScore, ref Vector3 bestOriginalPoint)
+    {
+        if (filter == null) return false;
+        const float behind = 0.05f; // la tôle peut dépasser très légèrement du point de contact
+        Matrix4x4 toWorld = filter.transform.localToWorldMatrix;
+        Matrix4x4 toLocal = filter.transform.worldToLocalMatrix;
+        Vector3[] vertices = current ?? topology.originalVertices;
+        Vector3[] originalVertices = topology.originalVertices;
+        int[][] verticesOfWeld = topology.verticesOfWeld;
+
+        // Boîte (dans le repère du mesh) qui contient le segment de recherche élargi de maxOffset
+        Vector3 worldA = origin - inward * behind, worldB = origin + inward * maxDistance;
+        Vector3 a = toLocal.MultiplyPoint3x4(worldA), b = toLocal.MultiplyPoint3x4(worldB);
+        Vector3 localCenter = (a + b) * 0.5f;
+        float reach = (maxDistance + behind) * 0.5f + maxOffset;
+        Vector3 localExtent = new Vector3(
+            (Mathf.Abs(toLocal.m00) + Mathf.Abs(toLocal.m01) + Mathf.Abs(toLocal.m02)) * reach,
+            (Mathf.Abs(toLocal.m10) + Mathf.Abs(toLocal.m11) + Mathf.Abs(toLocal.m12)) * reach,
+            (Mathf.Abs(toLocal.m20) + Mathf.Abs(toLocal.m21) + Mathf.Abs(toLocal.m22)) * reach);
+
+        bool improved = false;
+        for (int g = 0; g < verticesOfWeld.Length; g++)
+        {
+            int r = verticesOfWeld[g][0];
+            Vector3 lo = vertices[r] - localCenter;
+            if (Mathf.Abs(lo.x) > localExtent.x || Mathf.Abs(lo.y) > localExtent.y || Mathf.Abs(lo.z) > localExtent.z) continue;
+
+            Vector3 rel = toWorld.MultiplyPoint3x4(vertices[r]) - origin;
+            float along = Vector3.Dot(rel, inward);
+            if (along < -behind || along > maxDistance) continue;
+            float offset = (rel - inward * along).magnitude;
+            if (offset > maxOffset) continue;
+
+            // Le plus près de la droite, et à égalité le premier rencontré en entrant dans la voiture
+            float score = offset + 0.25f * Mathf.Max(along, 0f);
+            if (score >= bestScore) continue;
+            bestScore = score;
+            bestOriginalPoint = toWorld.MultiplyPoint3x4(originalVertices[r]);
+            improved = true;
+        }
+        return improved;
+    }
+
+    /// <summary>
     /// Enfonce la tôle autour de worldPoint, dans la direction worldDirection, et met le mesh à jour.
     /// radius : rayon de la bosse (m) ; depth : enfoncement au centre (m) ; maxDisplacement : enfoncement total maximal (m).
     /// Renvoie vrai si au moins un sommet a bougé.
