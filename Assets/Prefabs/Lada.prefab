@@ -1886,6 +1886,7 @@ GameObject:
   - component: {fileID: 7082156363847593601}
   - component: {fileID: 3136055578587294523}
   - component: {fileID: 4684338886954712993}
+  - component: {fileID: 2063802472296178076}
   m_Layer: 0
   m_Name: Lada
   m_TagString: Untagged
@@ -2024,6 +2025,124 @@ MonoBehaviour:
   antiRollFront: 6000
   antiRollRear: 4000
   centerOfMassOffset: {x: 0, y: -0.5, z: 0}
+--- !u!114 &2063802472296178076
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2667560939555508641}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e3f4119246e44949708ba8973fc0c36, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VehicleDeformation
+  impactThreshold: 3
+  dentDepthBySpeed:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 3
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 6
+      value: 0.04
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 10
+      value: 0.09
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 15
+      value: 0.15
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 25
+      value: 0.25
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  dentRadiusBySpeed:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 3
+      value: 0.3
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 10
+      value: 0.5
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 20
+      value: 0.8
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 30
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  glancingFactor: 0.35
+  maxDisplacement: 0.25
+  cooldown: 0.1
+  surfaceSearchDistance: 0.35
+  doNotDeform:
+  - {fileID: 797150104066352074}
+  - {fileID: 5203013085956462122}
+  - {fileID: 665861573516075266}
+  - {fileID: 6184759780814758526}
+  - {fileID: 1810558728202194082}
+  - {fileID: 8573967236423946732}
+  - {fileID: 1277379062657767416}
 --- !u!1 &2751616685546267837
 GameObject:
   m_ObjectHideFlags: 0
