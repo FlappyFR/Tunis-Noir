@@ -33,13 +33,18 @@ public sealed class MeshDeformTopology
     public static MeshDeformTopology Get(Mesh source)
     {
         if (source == null || !source.isReadable) return null;
-        if (!cache.TryGetValue(source, out var topology))
+        // Modèle réimporté avec une autre géométrie (éditeur resté ouvert) : on recalcule
+        if (!cache.TryGetValue(source, out var topology) || topology.originalVertices.Length != source.vertexCount)
         {
             topology = new MeshDeformTopology(source);
             cache[source] = topology;
         }
         return topology;
     }
+
+    // Le projet ne recharge pas les scripts en entrant en Play : on vide le cache à chaque lancement
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetCache() => cache.Clear();
 
     private MeshDeformTopology(Mesh source)
     {

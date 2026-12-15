@@ -18,6 +18,10 @@ public sealed class DeformableMesh
 
     private static readonly HashSet<Mesh> warnedUnreadable = new HashSet<Mesh>();
 
+    // Le projet ne recharge pas les scripts en entrant en Play : l'avertissement doit pouvoir réapparaître
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetWarnings() => warnedUnreadable.Clear();
+
     private readonly MeshFilter filter;
     private readonly Renderer renderer;
     private readonly Mesh original;
@@ -71,13 +75,23 @@ public sealed class DeformableMesh
     public bool IsDeformed => copy != null;
 
     /// <summary>
-    /// Enfonce la tôle autour de worldPoint, dans la direction worldDirection.
+    /// Enfonce la tôle autour de worldPoint, dans la direction worldDirection, et met le mesh à jour.
     /// radius : rayon de la bosse (m) ; depth : enfoncement au centre (m) ; maxDisplacement : enfoncement total maximal (m).
     /// Renvoie vrai si au moins un sommet a bougé.
     /// </summary>
     public bool Dent(Vector3 worldPoint, Vector3 worldDirection, float radius, float depth, float maxDisplacement)
     {
-        if (filter == null || radius <= 0f || depth <= 0f || worldDirection.sqrMagnitude < 1e-8f) return false;
+        AddDent(worldPoint, worldDirection, radius, depth, maxDisplacement);
+        return Commit();
+    }
+
+    /// <summary>
+    /// Comme Dent, sans mettre le mesh à jour : pour plusieurs points d'un même choc,
+    /// appeler AddDent pour chacun puis Commit une seule fois (un seul envoi du mesh à la carte graphique).
+    /// </summary>
+    public void AddDent(Vector3 worldPoint, Vector3 worldDirection, float radius, float depth, float maxDisplacement)
+    {
+        if (filter == null || radius <= 0f || depth <= 0f || worldDirection.sqrMagnitude < 1e-8f) return;
 
         Vector3 dir = worldDirection.normalized;
         Matrix4x4 toWorld = filter.transform.localToWorldMatrix;
@@ -86,11 +100,20 @@ public sealed class DeformableMesh
         int[][] verticesOfWeld = topology.verticesOfWeld;
         float radiusSqr = radius * radius;
 
-        touchedWelds.Clear();
+        // Boîte de la sphère d'influence dans le repère du mesh : rejette vite les sommets lointains
+        Vector3 localCenter = toLocal.MultiplyPoint3x4(worldPoint);
+        Vector3 localExtent = new Vector3(
+            (Mathf.Abs(toLocal.m00) + Mathf.Abs(toLocal.m01) + Mathf.Abs(toLocal.m02)) * radius,
+            (Mathf.Abs(toLocal.m10) + Mathf.Abs(toLocal.m11) + Mathf.Abs(toLocal.m12)) * radius,
+            (Mathf.Abs(toLocal.m20) + Mathf.Abs(toLocal.m21) + Mathf.Abs(toLocal.m22)) * radius);
+
         for (int g = 0; g < verticesOfWeld.Length; g++)
         {
             int[] group = verticesOfWeld[g];
             int r = group[0];
+
+            Vector3 lo = originalVertices[r] - localCenter;
+            if (Mathf.Abs(lo.x) > localExtent.x || Mathf.Abs(lo.y) > localExtent.y || Mathf.Abs(lo.z) > localExtent.z) continue;
 
             // La distance se mesure depuis la forme d'origine : une bosse ne « glisse » pas au fil des chocs
             Vector3 worldOriginal = toWorld.MultiplyPoint3x4(originalVertices[r]);
@@ -111,7 +134,11 @@ public sealed class DeformableMesh
             for (int i = 0; i < group.Length; i++) current[group[i]] = local;
             touchedWelds.Add(g);
         }
+    }
 
+    /// <summary>Applique au mesh les bosses ajoutées par AddDent. Renvoie vrai si au moins un sommet a bougé.</summary>
+    public bool Commit()
+    {
         if (touchedWelds.Count == 0) return false;
 
         if (copy == null)
@@ -126,6 +153,7 @@ public sealed class DeformableMesh
         copy.SetVertices(current);
         copy.SetNormals(normals);
         copy.RecalculateBounds();
+        touchedWelds.Clear();
         return true;
     }
 
@@ -162,12 +190,13 @@ public sealed class DeformableMesh
         foreach (int g in touchedWelds)
             foreach (int t in trianglesOfWeld[g])
                 dirtyTriangles.Add(t);
+        // Tous les sommets placés au même endroit reçoivent leur normale ensemble (sinon une couture de texture
+        // garderait d'un côté l'ancienne normale : ligne d'éclairage visible)
+        int[][] verticesOfWeld = topology.verticesOfWeld;
         foreach (int t in dirtyTriangles)
-        {
-            dirtyVertices.Add(triangles[t * 3]);
-            dirtyVertices.Add(triangles[t * 3 + 1]);
-            dirtyVertices.Add(triangles[t * 3 + 2]);
-        }
+            for (int k = 0; k < 3; k++)
+                foreach (int s in verticesOfWeld[weldOf[triangles[t * 3 + k]]])
+                    dirtyVertices.Add(s);
 
         stamp++; // les normales de faces calculées pendant ce passage sont valables jusqu'au prochain
         foreach (int v in dirtyVertices)

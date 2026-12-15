@@ -114,7 +114,6 @@ public class VehicleDeformation : MonoBehaviour
             (contactBuffer[i], contactBuffer[best]) = (contactBuffer[best], contactBuffer[i]);
         }
 
-        bool deformed = false;
         Vector3 relative = collision.relativeVelocity;
         for (int i = 0; i < used; i++)
         {
@@ -123,10 +122,15 @@ public class VehicleDeformation : MonoBehaviour
             if (Vector3.Dot(inward, rb.worldCenterOfMass - contact.point) < 0f) inward = -inward;
             Vector3 direction = relative.sqrMagnitude > 1f ? relative.normalized * 0.6f + inward * 0.4f : inward;
             if (Vector3.Dot(direction, inward) < 0f) direction = inward; // jamais vers l'extérieur
-            deformed |= ApplyImpact(contact.point, direction, impactSpeed);
+            impactPoints[i] = contact.point;
+            impactDirections[i] = direction;
         }
-        if (deformed) nextDeformTime = Time.time + cooldown;
+        if (Deform(impactPoints, impactDirections, used, impactSpeed)) nextDeformTime = Time.time + cooldown;
     }
+
+    private static readonly Vector3[] impactPoints = new Vector3[MaxContactsPerImpact];
+    private static readonly Vector3[] impactDirections = new Vector3[MaxContactsPerImpact];
+    private static readonly Vector3[] singlePoint = new Vector3[1], singleDirection = new Vector3[1];
 
     /// <summary>
     /// Cabosse la tôle autour de worldPoint, enfoncée dans la direction worldDirection,
@@ -134,19 +138,29 @@ public class VehicleDeformation : MonoBehaviour
     /// </summary>
     public bool ApplyImpact(Vector3 worldPoint, Vector3 worldDirection, float impactSpeed)
     {
+        singlePoint[0] = worldPoint;
+        singleDirection[0] = worldDirection;
+        return Deform(singlePoint, singleDirection, 1, impactSpeed);
+    }
+
+    // Tous les points d'un même choc, avec un seul envoi de chaque mesh à la carte graphique
+    private bool Deform(Vector3[] points, Vector3[] directions, int count, float impactSpeed)
+    {
         float radius = radiusBySpeed.Evaluate(impactSpeed);
         float depth = depthBySpeed.Evaluate(impactSpeed);
-        if (radius <= 0f || depth <= 0f) return false;
+        if (radius <= 0f || depth <= 0f || count <= 0) return false;
 
         bool deformed = false;
         foreach (var m in meshes)
         {
             Bounds bounds = m.WorldBounds;
             bounds.Expand(radius * 2f);
-            if (!bounds.Contains(worldPoint)) continue;
-            deformed |= m.Dent(worldPoint, worldDirection, radius, depth, maxDisplacement);
+            for (int i = 0; i < count; i++)
+                if (bounds.Contains(points[i]))
+                    m.AddDent(points[i], directions[i], radius, depth, maxDisplacement);
+            deformed |= m.Commit();
         }
-        if (deformed) Impacted?.Invoke(worldPoint, impactSpeed);
+        if (deformed) Impacted?.Invoke(points[0], impactSpeed);
         return deformed;
     }
 
