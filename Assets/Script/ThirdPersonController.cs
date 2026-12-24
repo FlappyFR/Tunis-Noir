@@ -90,6 +90,7 @@ public class ThirdPersonController : MonoBehaviour
     public float Radius => controller != null ? controller.radius : GetComponent<CharacterController>().radius;
 
     private static readonly int SpeedHash = Animator.StringToHash("Speed");
+    private static readonly RaycastHit[] ceilingHits = new RaycastHit[16];
     private static readonly int CrouchHash = Animator.StringToHash("Crouch");
     private static readonly int GroundedHash = Animator.StringToHash("Grounded");
 
@@ -379,9 +380,9 @@ public class ThirdPersonController : MonoBehaviour
         float distance = standingHeight - controller.height + controller.skinWidth;
         if (distance <= 0f) return true;
 
-        var hits = Physics.SphereCastAll(origin, radius, Vector3.up, distance, ceilingLayers, QueryTriggerInteraction.Ignore);
-        foreach (var hit in hits)
-            if (!hit.collider.transform.IsChildOf(transform))
+        int count = Physics.SphereCastNonAlloc(origin, radius, Vector3.up, ceilingHits, distance, ceilingLayers, QueryTriggerInteraction.Ignore);
+        for (int i = 0; i < count; i++)
+            if (!ceilingHits[i].collider.transform.IsChildOf(transform))
                 return false;
         return true;
     }

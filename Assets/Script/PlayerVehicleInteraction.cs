@@ -197,13 +197,16 @@ public class PlayerVehicleInteraction : MonoBehaviour
         SetCameraMode(null);
     }
 
+    private static readonly RaycastHit[] groundHits = new RaycastHit[16];
+
     private bool FindGround(Vector3 point, EnterableVehicle vehicle, out float groundY)
     {
         groundY = point.y;
-        var hits = Physics.RaycastAll(point + Vector3.up * 1.5f, Vector3.down, 4f, obstacleLayers, QueryTriggerInteraction.Ignore);
+        int count = Physics.RaycastNonAlloc(point + Vector3.up * 1.5f, Vector3.down, groundHits, 4f, obstacleLayers, QueryTriggerInteraction.Ignore);
         float best = float.PositiveInfinity;
-        foreach (var hit in hits)
+        for (int i = 0; i < count; i++)
         {
+            var hit = groundHits[i];
             if (IsIgnored(hit.collider, vehicle)) continue;
             if (hit.distance < best)
             {
@@ -263,7 +266,7 @@ public class PlayerVehicleInteraction : MonoBehaviour
 
     private void OnGUI()
     {
-        if (!showPrompt) return;
+        if (!showPrompt || Event.current.type != EventType.Repaint) return;
 
         string text = null;
         if (!IsInVehicle && nearbyVehicle != null && !WeaponUsesInteract) text = "E : monter dans la voiture";

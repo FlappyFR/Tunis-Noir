@@ -261,13 +261,25 @@ public class PedestrianSpawner : MonoBehaviour
         return true;
     }
 
+    // Zone affichée dans la vue Scene : recalculée deux fois par seconde au plus
+    // (la recherche du bâtiment parcourt toute la scène, trop lent pour chaque rafraîchissement de l'éditeur)
+    private float gizmoNextCompute;
+    private bool gizmoOk;
+    private Bounds gizmoZone, gizmoFootprint;
+
     private void OnDrawGizmos()
     {
-        Terrain savedTerrain = terrain;
-        Transform savedCenter = centerObject;
-        bool ok = ComputeZone(out Bounds b, out Bounds footprint);
-        if (!Application.isPlaying) { terrain = savedTerrain; centerObject = savedCenter; }
-        if (!ok) return;
+        float now = Time.realtimeSinceStartup;
+        if (now >= gizmoNextCompute || now < gizmoNextCompute - 1f)
+        {
+            Terrain savedTerrain = terrain;
+            Transform savedCenter = centerObject;
+            gizmoOk = ComputeZone(out gizmoZone, out gizmoFootprint);
+            if (!Application.isPlaying) { terrain = savedTerrain; centerObject = savedCenter; }
+            gizmoNextCompute = now + 0.5f;
+        }
+        if (!gizmoOk) return;
+        Bounds b = gizmoZone, footprint = gizmoFootprint;
 
         Gizmos.color = new Color(1f, 0.85f, 0f, 0.8f);
         float y = footprint.min.y + 0.1f;

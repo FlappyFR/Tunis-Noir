@@ -75,6 +75,7 @@ public class ThirdPersonCamera : MonoBehaviour
     public bool IsAiming { get; set; }
 
     private Camera cam;
+    private static readonly RaycastHit[] castHits = new RaycastHit[32]; // réutilisé : pas d'allocation à chaque image
     private float yaw, pitch;
     private float currentDistance;
     private float smoothedHeight;
@@ -215,11 +216,12 @@ public class ThirdPersonCamera : MonoBehaviour
         float castLength = toDesired.magnitude;
         if (castLength > 0.001f)
         {
-            var hits = Physics.SphereCastAll(head, collisionRadius, toDesired / castLength, castLength,
-                                             collisionLayers, QueryTriggerInteraction.Ignore);
+            int hitCount = Physics.SphereCastNonAlloc(head, collisionRadius, toDesired / castLength, castHits, castLength,
+                                                      collisionLayers, QueryTriggerInteraction.Ignore);
             float closest = castLength;
-            foreach (var hit in hits)
+            for (int i = 0; i < hitCount; i++)
             {
+                var hit = castHits[i];
                 if (hit.collider.transform.IsChildOf(target.transform)) continue;
                 // Les passants qui passent devant la caméra ne la font pas sauter vers le joueur
                 if (hit.collider.GetComponentInParent<PedestrianAI>() != null) continue;

@@ -63,6 +63,7 @@ public class PlayerWeapons : MonoBehaviour
     private Animator animator;
     private Transform rightHand;
     private Camera cam;
+    private Camera thirdPersonCam; // la caméra de ThirdPersonCamera, cherchée une seule fois
 
     private InputAction interactAction, aimAction, fireAction, reloadAction, dropAction, scrollAction, nextAction, previousAction;
     private InputAction[] slotActions;
@@ -110,6 +111,7 @@ public class PlayerWeapons : MonoBehaviour
     private void Start()
     {
         thirdPersonCamera = FindAnyObjectByType<ThirdPersonCamera>();
+        if (thirdPersonCamera != null) thirdPersonCam = thirdPersonCamera.GetComponent<Camera>();
         animator = controller.Animator != null ? controller.Animator : GetComponentInChildren<Animator>();
         if (animator != null && animator.isHuman)
         {
@@ -126,7 +128,7 @@ public class PlayerWeapons : MonoBehaviour
 
     private void Update()
     {
-        cam = thirdPersonCamera != null ? thirdPersonCamera.GetComponent<Camera>() : Camera.main;
+        cam = thirdPersonCamera != null ? thirdPersonCam : Camera.main;
         bool onFoot = controller.isActiveAndEnabled;
 
         // En voiture : arme rangée, pas de visée
@@ -424,8 +426,12 @@ public class PlayerWeapons : MonoBehaviour
     // Affichage
     // ------------------------------------------------------------------
 
+    private static GUIStyle ammoStyle;
+
     private void OnGUI()
     {
+        // Rien d'interactif ici : on ne dessine qu'une fois par image (pas pendant les autres événements de l'interface)
+        if (Event.current.type != EventType.Repaint) return;
         if (!controller.isActiveAndEnabled) return;
 
         if (nearbyPickup != null)
@@ -436,9 +442,12 @@ public class PlayerWeapons : MonoBehaviour
         {
             // Nom de l'arme et munitions, en bas à droite
             string ammo = weapon.IsReloading ? "Rechargement..." : $"{weapon.AmmoInMagazine} / {weapon.ReserveAmmo}";
-            var style = new GUIStyle(GUI.skin.label) { fontSize = 22, alignment = TextAnchor.LowerRight, fontStyle = FontStyle.Bold };
-            style.normal.textColor = Color.white;
-            GUI.Label(new Rect(Screen.width - 320f, Screen.height - 90f, 300f, 70f), $"{weapon.WeaponName}\n{ammo}", style);
+            if (ammoStyle == null)
+            {
+                ammoStyle = new GUIStyle(GUI.skin.label) { fontSize = 22, alignment = TextAnchor.LowerRight, fontStyle = FontStyle.Bold };
+                ammoStyle.normal.textColor = Color.white;
+            }
+            GUI.Label(new Rect(Screen.width - 320f, Screen.height - 90f, 300f, 70f), $"{weapon.WeaponName}\n{ammo}", ammoStyle);
         }
 
         if (IsAiming && cam != null) DrawCrosshair();

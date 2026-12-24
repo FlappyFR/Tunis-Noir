@@ -127,6 +127,7 @@ public class TrafficCar : MonoBehaviour
         cruise = Random.Range(cruiseSpeedKmh.x, cruiseSpeedKmh.y) / 3.6f;
         headway = Random.Range(timeHeadway.x, timeHeadway.y);
         noiseSeed = Random.Range(0f, 1000f);
+        senseTimer = Random.Range(0f, 0.1f); // les voitures ne réfléchissent pas toutes à la même image
         damage = GetComponent<VehicleDamage>();
         if (damage != null) damage.Broken += OnBroken;
     }
@@ -429,9 +430,11 @@ public class TrafficCar : MonoBehaviour
         float limit = cruise;
         float horizon = Mathf.Max(30f, v * v / (2f * b) + 20f);
         float end = routeS[routeS.Count - 1] - 4f;
+        // Les points sont lus dans l'ordre le long de l'itinéraire : on reprend la recherche là où elle s'était arrêtée
+        int hintA = segment, hintM = segment, hintC = segment;
         for (float d = 0f; d <= horizon && s + d < end; d += 2f)
         {
-            float k = CurvatureAt(s + d);
+            float k = CurvatureAt(s + d, ref hintA, ref hintM, ref hintC);
             float vc = Mathf.Max(Mathf.Sqrt(latAcc / Mathf.Max(k, 1e-4f)), 2.5f);
             float ahead = Mathf.Max(0f, d - halfLength);
             limit = Mathf.Min(limit, Mathf.Sqrt(vc * vc + 2f * b * ahead));
@@ -448,9 +451,9 @@ public class TrafficCar : MonoBehaviour
         return limit;
     }
 
-    private float CurvatureAt(float sq)
+    private float CurvatureAt(float sq, ref int hintA, ref int hintM, ref int hintC)
     {
-        Vector3 a = PointAt(sq - 3f), m = PointAt(sq), c = PointAt(sq + 3f);
+        Vector3 a = PointAt(sq - 3f, ref hintA), m = PointAt(sq, ref hintM), c = PointAt(sq + 3f, ref hintC);
         Vector3 d1 = m - a, d2 = c - m;
         d1.y = 0f;
         d2.y = 0f;
@@ -641,15 +644,23 @@ public class TrafficCar : MonoBehaviour
         }
     }
 
+    // Listes réutilisées par ChooseNextLane (évite des allocations à chaque carrefour)
+    private static readonly List<RoadNetwork.Lane> laneOptions = new List<RoadNetwork.Lane>();
+    private static readonly List<float> laneWeights = new List<float>();
+    private static readonly HashSet<RoadNetwork.Edge> seenEdges = new HashSet<RoadNetwork.Edge>();
+
     // Choix de la route suivante au carrefour : de préférence tout droit, rarement vers un cul-de-sac, jamais demi-tour
     private RoadNetwork.Lane ChooseNextLane(RoadNetwork.Node node, RoadNetwork.Lane arriving)
     {
         if (node.Degree <= 1) return arriving.Opposite; // cul-de-sac : demi-tour
 
         Vector3 inDir = arriving.DirectionAt(arriving.Length - 0.5f);
-        var options = new List<RoadNetwork.Lane>();
-        var weights = new List<float>();
-        var seen = new HashSet<RoadNetwork.Edge>();
+        var options = laneOptions;
+        var weights = laneWeights;
+        var seen = seenEdges;
+        options.Clear();
+        weights.Clear();
+        seen.Clear();
         foreach (var e in node.edges)
         {
             if (!seen.Add(e)) continue;
@@ -790,12 +801,21 @@ public class TrafficCar : MonoBehaviour
 
     private Vector3 PointAt(float sq)
     {
+        int hint = segment;
+        return PointAt(sq, ref hint);
+    }
+
+    // Point de l'itinéraire à la distance sq. "hint" : segment où commencer à chercher (mis à jour),
+    // pour lire des points successifs sans tout reparcourir depuis la voiture à chaque fois.
+    private Vector3 PointAt(float sq, ref int hint)
+    {
         int last = route.Count - 1;
         if (sq <= routeS[0]) return route[0];
         if (sq >= routeS[last]) return route[last];
-        int i = Mathf.Clamp(segment, 0, last - 1);
+        int i = Mathf.Clamp(hint, 0, last - 1);
         while (i > 0 && routeS[i] > sq) i--;
         while (i < last - 1 && routeS[i + 1] < sq) i++;
+        hint = i;
         float len = routeS[i + 1] - routeS[i];
         return Vector3.Lerp(route[i], route[i + 1], len > 1e-4f ? (sq - routeS[i]) / len : 0f);
     }

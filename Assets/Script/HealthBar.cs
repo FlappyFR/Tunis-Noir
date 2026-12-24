@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
@@ -27,6 +28,10 @@ public class HealthBar : MonoBehaviour
     private CharacterController characterController;
     private float trail = 1f; // partie perdue, qui rattrape la vraie vie après un court délai
 
+    // Toutes les barres actives. Elles sont mises à jour et dessinées par un seul objet (HealthBarRenderer) :
+    // un OnGUI et un Update par personnage coûtent cher dès qu'il y a beaucoup de passants et de voitures.
+    private static readonly List<HealthBar> active = new List<HealthBar>();
+
     private void Awake()
     {
         health = GetComponent<Health>();
@@ -34,11 +39,36 @@ public class HealthBar : MonoBehaviour
         characterController = GetComponent<CharacterController>();
     }
 
-    private void Update()
+    private void OnEnable()
+    {
+        active.Add(this);
+        HealthBarRenderer.EnsureExists();
+    }
+
+    private void OnDisable() => active.Remove(this);
+
+    private void Tick(float dt)
     {
         if (Time.time - health.LastDamageTime > 0.6f)
-            trail = Mathf.MoveTowards(trail, health.Normalized, 0.5f * Time.deltaTime);
+            trail = Mathf.MoveTowards(trail, health.Normalized, 0.5f * dt);
         trail = Mathf.Max(trail, health.Normalized);
+    }
+
+    /// <summary>Met à jour toutes les barres (appelé une fois par image par HealthBarRenderer).</summary>
+    internal static void TickAll(float dt)
+    {
+        for (int i = 0; i < active.Count; i++) active[i].Tick(dt);
+    }
+
+    /// <summary>Dessine toutes les barres (appelé par HealthBarRenderer, pendant l'événement Repaint).</summary>
+    internal static void DrawAll()
+    {
+        if (active.Count == 0) return;
+        var cam = Camera.main;
+        if (cam == null) return;
+        Color previous = GUI.color;
+        for (int i = 0; i < active.Count; i++) active[i].Draw(cam);
+        GUI.color = previous;
     }
 
     private Vector3 HeadPosition()
@@ -48,14 +78,10 @@ public class HealthBar : MonoBehaviour
         return transform.position + Vector3.up * height;
     }
 
-    private void OnGUI()
+    private void Draw(Camera cam)
     {
-        if (Event.current.type != EventType.Repaint) return;
         if (health.IsDead) return;
         if (onlyWhenDamaged && health.Normalized >= 1f) return;
-
-        var cam = Camera.main;
-        if (cam == null) return;
 
         Vector3 screen = cam.WorldToScreenPoint(HeadPosition() + Vector3.up * heightAboveHead);
         if (screen.z <= 0f || screen.z > maxDistance) return; // derrière la caméra ou trop loin
@@ -66,7 +92,6 @@ public class HealthBar : MonoBehaviour
         float y = Screen.height - screen.y - h;
 
         Texture2D tex = Texture2D.whiteTexture;
-        Color previous = GUI.color;
 
         GUI.color = new Color(0f, 0f, 0f, 0.65f);
         GUI.DrawTexture(new Rect(x - 1f, y - 1f, w + 2f, h + 2f), tex);
@@ -78,7 +103,5 @@ public class HealthBar : MonoBehaviour
         GUI.color = n > 0.5f ? Color.Lerp(Color.yellow, new Color(0.2f, 0.85f, 0.2f), (n - 0.5f) * 2f)
                              : Color.Lerp(new Color(0.85f, 0.1f, 0.1f), Color.yellow, n * 2f);
         GUI.DrawTexture(new Rect(x, y, w * n, h), tex);
-
-        GUI.color = previous;
     }
 }

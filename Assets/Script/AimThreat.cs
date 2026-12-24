@@ -74,7 +74,7 @@ public class AimThreat : MonoBehaviour
 
     private void OnGUI()
     {
-        if (!testWithRightClick || !IsAiming || weapons != null) return;
+        if (!testWithRightClick || !IsAiming || weapons != null || Event.current.type != EventType.Repaint) return;
         if (crosshairStyle == null)
         {
             crosshairStyle = new GUIStyle(GUI.skin.label) { fontSize = 28, alignment = TextAnchor.MiddleCenter };
