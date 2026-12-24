@@ -71,8 +71,25 @@ public class VehicleDamage : MonoBehaviour
         if (other.GetComponentInParent<PedestrianAI>() != null) return;          // écraser un passant n'abîme pas la voiture
         if (other.GetComponentInParent<ThirdPersonController>() != null) return;
 
-        float impactSpeed = collision.impulse.magnitude / rb.mass;
-        if (impactSpeed <= impactThreshold) return;
+        // Une voiture faite de plusieurs formes de collision reçoit un message par forme : on additionne
+        // (le sens de "impulse" dépend de l'ordre des deux objets : on le remet du côté de la voiture)
+        if (collision.contactCount == 0) return;
+        Vector3 impulse = collision.impulse;
+        pendingImpulse += Vector3.Dot(impulse, collision.GetContact(0).normal) < 0f ? -impulse : impulse;
+    }
+
+    private Vector3 pendingImpulse, lastVelocity;
+
+    // Juste avant le pas de physique suivant : tous les messages du choc sont arrivés
+    private void FixedUpdate()
+    {
+        // L'impulsion annoncée peut dépasser le vrai choc : jamais plus que la variation de vitesse de la voiture
+        float speedChange = (rb.linearVelocity - lastVelocity).magnitude;
+        lastVelocity = rb.linearVelocity;
+        if (pendingImpulse == Vector3.zero) return;
+        float impactSpeed = Mathf.Min(pendingImpulse.magnitude / rb.mass, speedChange);
+        pendingImpulse = Vector3.zero;
+        if (IsBroken || impactSpeed <= impactThreshold) return;
         Health.TakeDamage((impactSpeed - impactThreshold) * damagePerImpactSpeed);
     }
 

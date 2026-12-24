@@ -35,8 +35,9 @@ public sealed class DeformableMesh
 
     // Réutilisés d'un choc à l'autre (pas d'allocation)
     private readonly List<int> touchedWelds = new List<int>();
-    private readonly HashSet<int> dirtyTriangles = new HashSet<int>();
-    private readonly HashSet<int> dirtyVertices = new HashSet<int>();
+    private readonly List<int> dirtyTriangles = new List<int>();
+    private readonly List<int> dirtyVertices = new List<int>();
+    private int[] triangleMark, vertexMark; // = stamp quand l'élément est déjà dans la liste
 
     private DeformableMesh(MeshFilter filter, Renderer renderer, MeshDeformTopology topology)
     {
@@ -44,6 +45,8 @@ public sealed class DeformableMesh
         this.renderer = renderer;
         original = filter.sharedMesh;
         this.topology = topology;
+        int lod = filter.name.LastIndexOf("_LOD", System.StringComparison.Ordinal);
+        IsDistantLod = lod >= 0 && !filter.name.EndsWith("_LOD0", System.StringComparison.Ordinal);
     }
 
     /// <summary>
@@ -71,6 +74,12 @@ public sealed class DeformableMesh
     /// <summary>Boîte englobante du mesh dans le monde (telle qu'affichée).</summary>
     public Bounds WorldBounds => renderer.bounds;
 
+    /// <summary>Vrai pour une version simplifiée affichée de loin (objet nommé « ..._LOD1 », « ..._LOD2 »...).</summary>
+    public bool IsDistantLod { get; }
+
+    /// <summary>Vrai si le mesh est affiché en ce moment par une caméra.</summary>
+    public bool IsVisible => renderer != null && renderer.isVisible;
+
     /// <summary>Vrai si ce mesh a déjà reçu sa propre copie (il a été déformé au moins une fois).</summary>
     public bool IsDeformed => copy != null;
 
@@ -81,7 +90,7 @@ public sealed class DeformableMesh
     /// d'origine dans le monde (pour que les chocs répétés s'additionnent au même endroit). Renvoie vrai dans ce cas.
     /// </summary>
     public bool FindSurfacePoint(Vector3 origin, Vector3 inward, float maxDistance, float maxOffset,
-                                 ref float bestScore, ref Vector3 bestOriginalPoint)
+                                 ref float bestScore, ref Vector3 bestOriginalPoint, ref Vector3 bestCurrentPoint)
     {
         if (filter == null) return false;
         const float behind = 0.05f; // la tôle peut dépasser très légèrement du point de contact
@@ -89,7 +98,6 @@ public sealed class DeformableMesh
         Matrix4x4 toLocal = filter.transform.worldToLocalMatrix;
         Vector3[] vertices = current ?? topology.originalVertices;
         Vector3[] originalVertices = topology.originalVertices;
-        int[][] verticesOfWeld = topology.verticesOfWeld;
 
         // Boîte (dans le repère du mesh) qui contient le segment de recherche élargi de maxOffset
         Vector3 worldA = origin - inward * behind, worldB = origin + inward * maxDistance;
@@ -102,9 +110,10 @@ public sealed class DeformableMesh
             (Mathf.Abs(toLocal.m20) + Mathf.Abs(toLocal.m21) + Mathf.Abs(toLocal.m22)) * reach);
 
         bool improved = false;
-        for (int g = 0; g < verticesOfWeld.Length; g++)
+        int[] first = topology.firstVertexOfWeld;
+        for (int g = 0; g < first.Length; g++)
         {
-            int r = verticesOfWeld[g][0];
+            int r = first[g];
             Vector3 lo = vertices[r] - localCenter;
             if (Mathf.Abs(lo.x) > localExtent.x || Mathf.Abs(lo.y) > localExtent.y || Mathf.Abs(lo.z) > localExtent.z) continue;
 
@@ -119,6 +128,7 @@ public sealed class DeformableMesh
             if (score >= bestScore) continue;
             bestScore = score;
             bestOriginalPoint = toWorld.MultiplyPoint3x4(originalVertices[r]);
+            bestCurrentPoint = toWorld.MultiplyPoint3x4(vertices[r]);
             improved = true;
         }
         return improved;
@@ -186,6 +196,87 @@ public sealed class DeformableMesh
         }
     }
 
+    private static readonly Vector4[] planes = new Vector4[16];
+
+    /// <summary>
+    /// Froisse la tôle contre un ou plusieurs obstacles (voir CrushImpact). Tout est exprimé dans le repère de la voiture.
+    /// Quand plusieurs contacts d'un même choc touchent un sommet, seul le plus fort compte (ils ne s'additionnent pas).
+    /// Renvoie vrai si au moins un sommet a bougé ; le mesh est mis à jour par Commit.
+    /// </summary>
+    public bool AddCrush(Transform car, CrushImpact[] impacts, int count, in CrushSettings settings)
+    {
+        if (filter == null) return false;
+        Matrix4x4 toCar = car.worldToLocalMatrix * filter.transform.localToWorldMatrix;
+        Matrix4x4 toMesh = toCar.inverse;
+        Vector3[] originalVertices = topology.originalVertices;
+        int[][] verticesOfWeld = topology.verticesOfWeld;
+
+        // Distance à chaque obstacle, écrite directement dans le repère du mesh : along = normale · sommet + décalage.
+        // Presque tous les sommets sont écartés par ce seul calcul.
+        Bounds bounds = original.bounds;
+        float nearest = float.PositiveInfinity;
+        for (int i = 0; i < count; i++)
+        {
+            Vector3 n = impacts[i].inward;
+            var normal = new Vector3(
+                toCar.m00 * n.x + toCar.m10 * n.y + toCar.m20 * n.z,
+                toCar.m01 * n.x + toCar.m11 * n.y + toCar.m21 * n.z,
+                toCar.m02 * n.x + toCar.m12 * n.y + toCar.m22 * n.z);
+            Vector3 origin = toCar.GetColumn(3);
+            float distance = Vector3.Dot(origin - impacts[i].point, n) - impacts[i].length;
+            planes[i] = new Vector4(normal.x, normal.y, normal.z, distance);
+            float extent = Mathf.Abs(normal.x) * bounds.extents.x + Mathf.Abs(normal.y) * bounds.extents.y
+                         + Mathf.Abs(normal.z) * bounds.extents.z;
+            nearest = Mathf.Min(nearest, Vector3.Dot(normal, bounds.center) + distance - extent - settings.MaxLimit);
+        }
+        if (nearest >= 0f) return false; // mesh entièrement hors de portée
+
+        int[] first = topology.firstVertexOfWeld;
+        Vector3[] shape = current ?? originalVertices;
+        bool moved = false;
+        for (int g = 0; g < first.Length; g++)
+        {
+            int r = first[g];
+            Vector3 v = shape[r];
+            bool inReach = false;
+            for (int i = 0; i < count; i++)
+            {
+                ref Vector4 plane = ref planes[i];
+                if (plane.x * v.x + plane.y * v.y + plane.z * v.z + plane.w < 0f) { inReach = true; break; }
+            }
+            if (!inReach) continue;
+
+            Vector3 now = toCar.MultiplyPoint3x4(v);
+            float push = 0f;
+            Vector3 direction = Vector3.zero;
+            for (int i = 0; i < count; i++)
+            {
+                float p = impacts[i].PushAt(now);
+                if (p > push) { push = p; direction = impacts[i].direction; }
+            }
+            if (push < 1e-4f) continue;
+
+            Vector3 rest = toCar.MultiplyPoint3x4(originalVertices[r]);
+            int[] group = verticesOfWeld[g];
+
+            // Tôle déjà enfoncée : elle résiste davantage, jusqu'à sa limite
+            float limit = settings.LimitAt(rest.z);
+            Vector3 offset = now - rest;
+            push *= 1f - settings.hardening * Mathf.Clamp01(offset.magnitude / limit);
+
+            offset += direction * push;
+            offset += settings.WrinkleAt(rest) * Mathf.Min(push, 0.2f);
+            offset = Vector3.ClampMagnitude(offset, limit);
+
+            EnsureBuffers();
+            Vector3 local = toMesh.MultiplyPoint3x4(rest + offset);
+            for (int i = 0; i < group.Length; i++) current[group[i]] = local;
+            touchedWelds.Add(g);
+            moved = true;
+        }
+        return moved;
+    }
+
     /// <summary>Applique au mesh les bosses ajoutées par AddDent. Renvoie vrai si au moins un sommet a bougé.</summary>
     public bool Commit()
     {
@@ -224,6 +315,8 @@ public sealed class DeformableMesh
         int triangleCount = topology.triangles.Length / 3;
         faceNormals = new Vector3[triangleCount];
         faceStamp = new int[triangleCount];
+        triangleMark = new int[triangleCount];
+        vertexMark = new int[current.Length];
     }
 
     // Normales recalculées seulement pour les sommets des triangles qui touchent la zone enfoncée
@@ -237,18 +330,18 @@ public sealed class DeformableMesh
 
         dirtyTriangles.Clear();
         dirtyVertices.Clear();
+        stamp++; // les marques et les normales de faces de ce passage sont valables jusqu'au prochain
         foreach (int g in touchedWelds)
             foreach (int t in trianglesOfWeld[g])
-                dirtyTriangles.Add(t);
+                if (triangleMark[t] != stamp) { triangleMark[t] = stamp; dirtyTriangles.Add(t); }
         // Tous les sommets placés au même endroit reçoivent leur normale ensemble (sinon une couture de texture
         // garderait d'un côté l'ancienne normale : ligne d'éclairage visible)
         int[][] verticesOfWeld = topology.verticesOfWeld;
         foreach (int t in dirtyTriangles)
             for (int k = 0; k < 3; k++)
                 foreach (int s in verticesOfWeld[weldOf[triangles[t * 3 + k]]])
-                    dirtyVertices.Add(s);
+                    if (vertexMark[s] != stamp) { vertexMark[s] = stamp; dirtyVertices.Add(s); }
 
-        stamp++; // les normales de faces calculées pendant ce passage sont valables jusqu'au prochain
         foreach (int v in dirtyVertices)
         {
             Vector3 reference = originalNormals[v];

@@ -163,6 +163,11 @@ public class PedestrianAI : MonoBehaviour
     private Vector3 pushVelocity;
     private float avoidSide = 1f;
 
+    // Évitement d'obstacles : recalculé quelques fois par seconde seulement (raycasts coûteux), pas à chaque image
+    private const float SteerInterval = 0.1f;
+    private float nextSteerTime;
+    private Vector3 steerDesired, steerResult;
+
     // Balade
     private Vector3 home, destination;
     private float pauseEnd, nextLookTime;
@@ -216,6 +221,8 @@ public class PedestrianAI : MonoBehaviour
         if (animator != null)
         {
             animator.applyRootMotion = false;
+            // Hors écran, l'Animator ne recalcule plus les os (le passant continue de se déplacer normalement)
+            animator.cullingMode = AnimatorCullingMode.CullUpdateTransforms;
             if (!animator.TryGetComponent<RootMotionBlocker>(out _))
                 animator.gameObject.AddComponent<RootMotionBlocker>();
             if (animator.transform != transform && animator.transform.IsChildOf(transform))
@@ -230,6 +237,7 @@ public class PedestrianAI : MonoBehaviour
         myWalkSpeed = walkSpeed * Random.Range(1f - speedVariation, 1f + speedVariation);
         myRunSpeed = runSpeed * Random.Range(1f - speedVariation * 0.5f, 1f + speedVariation * 0.5f);
         nextThreatCheck = Time.time + Random.Range(0f, 0.2f); // étale les vérifications entre passants
+        nextSteerTime = Time.time + Random.Range(0f, SteerInterval);
     }
 
     private void Start()
@@ -319,7 +327,7 @@ public class PedestrianAI : MonoBehaviour
             return;
         }
 
-        Vector3 direction = Steer(toDestination.normalized, 1.5f);
+        Vector3 direction = SteerThrottled(toDestination.normalized, 1.5f);
         Locomote(direction, myWalkSpeed * InjuryFactor, walkTurnTime, dt);
 
         // Coincé (contre un obstacle qu'il n'arrive pas à contourner) : il change d'idée
@@ -476,7 +484,7 @@ public class PedestrianAI : MonoBehaviour
         }
 
         Vector3 away = fromThreat.sqrMagnitude > 0.01f ? fromThreat.normalized : transform.forward;
-        Vector3 direction = Steer(away, 2.5f);
+        Vector3 direction = SteerThrottled(away, 2.5f);
         Locomote(direction, myRunSpeed * InjuryFactor, 0.15f, dt);
 
         if (fromThreat.magnitude > calmDistance && Time.time - lastThreatTime > calmDelay)
@@ -526,7 +534,7 @@ public class PedestrianAI : MonoBehaviour
             float speed = velocity.magnitude;
             if (speed < 1f) continue;
 
-            Vector3 closest = carCollider.ClosestPoint(center);
+            Vector3 closest = vehicle.ClosestBodyPoint(center);
             Vector3 offset = center - closest;
             float distance = offset.magnitude;
             // Marge : la distance que la voiture parcourt en un pas de physique (le choc a lieu juste avant le contact)
@@ -842,6 +850,21 @@ public class PedestrianAI : MonoBehaviour
 
         Vector3 velocity = transform.forward * currentSpeed + pushVelocity + Vector3.up * verticalSpeed;
         controller.Move(velocity * dt);
+    }
+
+    /// <summary>
+    /// Comme Steer, mais le résultat est réutilisé pendant SteerInterval secondes (un passant ne change pas d'avis
+    /// 60 fois par seconde). Recalculé tout de suite si la direction voulue change beaucoup (nouvelle destination, fuite).
+    /// </summary>
+    private Vector3 SteerThrottled(Vector3 desired, float lookAhead)
+    {
+        if (Time.time >= nextSteerTime || Vector3.Dot(desired, steerDesired) < 0.95f)
+        {
+            steerDesired = desired;
+            steerResult = Steer(desired, lookAhead);
+            nextSteerTime = Time.time + SteerInterval;
+        }
+        return steerResult;
     }
 
     /// <summary>Direction voulue corrigée : contourne les obstacles, évite les autres, ne tombe pas d'un bord.</summary>

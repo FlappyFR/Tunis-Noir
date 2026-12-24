@@ -39,6 +39,21 @@ public class EnterableVehicle : MonoBehaviour
 
     private BoxCollider box;
 
+    /// <summary>
+    /// Point de la carrosserie le plus proche de "point" (dans la boîte : le point lui-même).
+    /// Marche aussi quand la boîte est désactivée (voiture avec une forme de collision par pièce),
+    /// alors que Collider.ClosestPoint rendrait toujours "point".
+    /// </summary>
+    public Vector3 ClosestBodyPoint(Vector3 point)
+    {
+        if (box == null) return transform.position;
+        Vector3 local = transform.InverseTransformPoint(point) - box.center, half = box.size * 0.5f;
+        local.x = Mathf.Clamp(local.x, -half.x, half.x);
+        local.y = Mathf.Clamp(local.y, -half.y, half.y);
+        local.z = Mathf.Clamp(local.z, -half.z, half.z);
+        return transform.TransformPoint(local + box.center);
+    }
+
     private void Awake()
     {
         Car = GetComponent<CarController>();

@@ -167,7 +167,7 @@ public class PlayerRagdoll : MonoBehaviour
             float speed = velocity.magnitude;
             if (speed < 1f) continue;
 
-            Vector3 closest = carCollider.ClosestPoint(center);
+            Vector3 closest = vehicle.ClosestBodyPoint(center);
             Vector3 offset = center - closest;
             float distance = offset.magnitude;
             // Marge : la distance parcourue par la voiture en un pas de physique (le choc a lieu juste avant le contact)

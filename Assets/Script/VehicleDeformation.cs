@@ -24,21 +24,33 @@ public class VehicleDeformation : MonoBehaviour
     [SerializeField] private float impactThreshold = 3f;
     [Tooltip("Enfoncement au centre de la bosse (mètres) selon la vitesse du choc (m/s), angle d'impact compris.")]
     [SerializeField] private AnimationCurve dentDepthBySpeed = new AnimationCurve(
-        new Keyframe(3f, 0f), new Keyframe(6f, 0.04f), new Keyframe(10f, 0.09f), new Keyframe(15f, 0.15f), new Keyframe(25f, 0.25f));
+        new Keyframe(3f, 0f), new Keyframe(6f, 0.055f), new Keyframe(10f, 0.125f), new Keyframe(15f, 0.21f), new Keyframe(25f, 0.35f));
     [Tooltip("Rayon de la bosse (mètres) selon la vitesse du choc (m/s). Il est réduit contre un obstacle étroit (poteau).")]
     [SerializeField] private AnimationCurve dentRadiusBySpeed = new AnimationCurve(
-        new Keyframe(3f, 0.3f), new Keyframe(10f, 0.5f), new Keyframe(20f, 0.8f), new Keyframe(30f, 1.0f));
+        new Keyframe(3f, 0.35f), new Keyframe(10f, 0.58f), new Keyframe(20f, 0.9f), new Keyframe(30f, 1.1f));
     [Tooltip("Un choc rasant compte pour cette part d'un choc de face (0,35 = 35 %).")]
     [Range(0f, 1f)] [SerializeField] private float glancingFactor = 0.35f;
 
     [Header("Limites")]
     [Tooltip("Enfoncement total maximal d'un endroit, en mètres : la tôle ne traverse jamais l'intérieur.")]
-    [SerializeField] private float maxDisplacement = 0.25f;
+    [SerializeField] private float maxDisplacement = 0.35f;
     [Tooltip("Temps minimal entre deux déformations, en secondes (évite qu'un frottement contre un mur déforme à chaque instant).")]
     [SerializeField] private float cooldown = 0.1f;
     [Tooltip("Distance maximale (m) entre le point de contact de la boîte de collision et la vraie tôle : " +
              "le choc est recalé sur la tôle la plus proche dans cette limite.")]
     [SerializeField] private float surfaceSearchDistance = 0.35f;
+
+    [Header("Froissement avancé")]
+    [Tooltip("Froisse la tôle contre la vraie forme de l'obstacle, avec des zones souples et rigides. " +
+             "Prévu pour une voiture qui a une forme de collision par pièce. Décoché : bosses rondes (courbes ci-dessus).")]
+    [SerializeField] private bool advancedCrush = false;
+    [Tooltip("Recul de la tôle (mètres) selon la vitesse du choc (m/s), angle d'impact compris.")]
+    [SerializeField] private AnimationCurve crushDepthBySpeed = new AnimationCurve(
+        new Keyframe(3f, 0f), new Keyframe(6f, 0.07f), new Keyframe(10f, 0.18f), new Keyframe(15f, 0.32f), new Keyframe(25f, 0.55f));
+    [Tooltip("Étendue maximale de la zone écrasée autour d'un contact (mètres) selon la vitesse du choc (m/s).")]
+    [SerializeField] private AnimationCurve crushRadiusBySpeed = new AnimationCurve(
+        new Keyframe(3f, 0.3f), new Keyframe(8f, 0.8f), new Keyframe(14f, 1.6f));
+    [SerializeField] private CrushSettings crush = CrushSettings.Default;
 
     [Header("Pièces")]
     [Tooltip("Objets qui ne se déforment jamais, avec tout ce qu'ils contiennent : roues, freins, intérieur, volant...")]
@@ -87,6 +99,7 @@ public class VehicleDeformation : MonoBehaviour
     {
         foreach (var m in meshes) m.Dispose();
         meshes.Clear();
+        crushQueue.Clear();
     }
 
     private bool IsExcluded(Transform t)
@@ -108,6 +121,7 @@ public class VehicleDeformation : MonoBehaviour
         if (other.transform.IsChildOf(transform)) return;
         if (other.GetComponentInParent<PedestrianAI>() != null) return;          // écraser un passant ne cabosse pas la voiture
         if (other.GetComponentInParent<ThirdPersonController>() != null) return;
+        if (advancedCrush) { RecordCrushContacts(collision); return; }
 
         float impactSpeed = collision.impulse.magnitude / rb.mass;
         if (impactSpeed <= impactThreshold || Time.time < nextDeformTime) return;
@@ -174,13 +188,13 @@ public class VehicleDeformation : MonoBehaviour
         if (inward.sqrMagnitude < 1e-8f) return point;
         inward.Normalize();
         float bestScore = float.PositiveInfinity;
-        Vector3 best = point;
+        Vector3 best = point, bestCurrent = point;
         foreach (var m in meshes)
         {
             Bounds bounds = m.WorldBounds;
             bounds.Expand(surfaceSearchDistance * 2f);
             if (bounds.Contains(point))
-                m.FindSurfacePoint(point, inward, surfaceSearchDistance, SurfaceMaxOffset, ref bestScore, ref best);
+                m.FindSurfacePoint(point, inward, surfaceSearchDistance, SurfaceMaxOffset, ref bestScore, ref best, ref bestCurrent);
         }
         return best;
     }
@@ -195,7 +209,30 @@ public class VehicleDeformation : MonoBehaviour
     /// à impactSpeed m/s. Le point est d'abord recalé sur la vraie tôle. Renvoie vrai si quelque chose a bougé.
     /// </summary>
     public bool ApplyImpact(Vector3 worldPoint, Vector3 worldDirection, float impactSpeed)
+        => ApplyImpact(worldPoint, worldDirection, impactSpeed, float.PositiveInfinity);
+
+    /// <summary>
+    /// Comme ci-dessus, contre un obstacle de cette demi-largeur (m) : 0,1 = poteau, infini = mur.
+    /// La largeur ne compte qu'avec le froissement avancé.
+    /// </summary>
+    public bool ApplyImpact(Vector3 worldPoint, Vector3 worldDirection, float impactSpeed, float obstacleHalfWidth)
     {
+        if (advancedCrush)
+        {
+            Vector3 inward = transform.InverseTransformDirection(worldDirection).normalized;
+            if (inward == Vector3.zero) return false;
+            GetSurfaceAxes(inward, out Vector3 axisA, out _);
+            Vector3 local = transform.InverseTransformPoint(worldPoint);
+            float a = Vector3.Dot(local, axisA);
+            pendingContacts[0] = new CrushContact
+            {
+                point = local, inward = inward, direction = inward, angle = 1f,
+                minA = a - obstacleHalfWidth, maxA = a + obstacleHalfWidth,
+                minB = float.NegativeInfinity, maxB = float.PositiveInfinity
+            };
+            return Crush(1, impactSpeed);
+        }
+
         impactPoints[0] = SnapToBody(worldPoint, worldDirection);
         impactDirections[0] = worldDirection;
         impactRadii[0] = Mathf.Max(dentRadiusBySpeed.Evaluate(impactSpeed), MinDentRadius);
@@ -225,6 +262,195 @@ public class VehicleDeformation : MonoBehaviour
     }
 
     // ------------------------------------------------------------------
+    // Froissement avancé
+    // ------------------------------------------------------------------
+
+    // Contact mémorisé pendant le pas de physique, dans le repère de la voiture (elle bouge avant qu'on le traite)
+    private struct CrushContact
+    {
+        public Vector3 point, inward, direction;
+        public float angle;                     // part du choc qui compte : 1 de face, glancingFactor si rasant
+        public float minA, maxA, minB, maxB;    // étendue de l'obstacle le long de sa surface
+    }
+
+    private const int MaxCrushContacts = 8;
+    // Deux contacts plus proches que ça, orientés pareil, donnent le même froissement
+    private const float ContactMergeDistance = 0.25f;
+    // Temps de calcul maximal par image, pour qu'un gros choc ne fasse pas saccader le jeu
+    private const double CrushBudgetSeconds = 0.004;
+
+    private readonly CrushContact[] pendingContacts = new CrushContact[MaxCrushContacts];
+    private readonly CrushImpact[] crushImpacts = new CrushImpact[MaxCrushContacts];
+    private readonly List<DeformableMesh> crushQueue = new List<DeformableMesh>(); // meshes qui n'ont pas encore reçu le dernier choc
+    private int crushImpactCount;
+    private int pendingCount;
+    private Vector3 pendingImpulse, lastVelocity;
+
+    // Une voiture à plusieurs formes de collision reçoit un message par forme : on mémorise tout,
+    // et FixedUpdate traite le choc entier au pas suivant
+    private void RecordCrushContacts(Collision collision)
+    {
+        int count = collision.GetContacts(contactBuffer);
+        if (count == 0) return;
+        var other = collision.collider;
+        Vector3 impulse = collision.impulse;
+        if (Vector3.Dot(impulse, contactBuffer[0].normal) < 0f) impulse = -impulse;
+        Vector3 relative = transform.InverseTransformDirection(collision.relativeVelocity);
+
+        bool kept = false;
+        for (int i = 0; i < count; i++)
+        {
+            Vector3 inward = transform.InverseTransformDirection(contactBuffer[i].normal); // va de l'obstacle vers la voiture
+            if (inward.y > GroundDot) continue; // par en dessous : sol, bordure, atterrissage
+            kept = true;
+            Vector3 point = transform.InverseTransformPoint(contactBuffer[i].point);
+            if (pendingCount >= MaxCrushContacts || IsAlreadyPending(point, inward)) continue;
+
+            float facing = relative.sqrMagnitude > 0.01f ? Mathf.Abs(Vector3.Dot(relative.normalized, inward)) : 1f;
+            Vector3 direction = inward;
+            if (relative.sqrMagnitude > 1f && Vector3.Dot(relative, inward) > 0f)
+                direction = (relative.normalized * 0.4f + inward * 0.6f).normalized;
+
+            GetSurfaceAxes(inward, out Vector3 axisA, out Vector3 axisB);
+            GetObstacleSpan(other, axisA, out float minA, out float maxA);
+            GetObstacleSpan(other, axisB, out float minB, out float maxB);
+            pendingContacts[pendingCount++] = new CrushContact
+            {
+                point = point, inward = inward, direction = direction, angle = Mathf.Lerp(glancingFactor, 1f, facing),
+                minA = minA, maxA = maxA, minB = minB, maxB = maxB
+            };
+        }
+        if (kept) pendingImpulse += impulse;
+    }
+
+    private bool IsAlreadyPending(Vector3 point, Vector3 inward)
+    {
+        for (int i = 0; i < pendingCount; i++)
+            if ((pendingContacts[i].point - point).sqrMagnitude < ContactMergeDistance * ContactMergeDistance
+                && Vector3.Dot(pendingContacts[i].inward, inward) > 0.9f) return true;
+        return false;
+    }
+
+    private void FixedUpdate()
+    {
+        // L'impulsion annoncée peut dépasser le vrai choc (Unity y compte aussi la force qui dégage deux objets
+        // imbriqués) : la voiture n'a jamais encaissé plus que sa variation de vitesse
+        if (pendingCount > 0)
+            Crush(pendingCount, Mathf.Min(pendingImpulse.magnitude / rb.mass, (rb.linearVelocity - lastVelocity).magnitude));
+        lastVelocity = rb.linearVelocity;
+        pendingCount = 0;
+        pendingImpulse = Vector3.zero;
+    }
+
+    // Froisse la tôle pour les "count" premiers contacts mémorisés
+    private bool Crush(int count, float impactSpeed)
+    {
+        if (impactSpeed <= impactThreshold) return false;
+        ProcessCrushQueue(double.PositiveInfinity); // choc précédent pas encore fini : on le termine d'abord
+
+        int used = 0;
+        for (int i = 0; i < count; i++)
+        {
+            CrushContact c = pendingContacts[i];
+            float speed = impactSpeed * c.angle;
+            float depth = crushDepthBySpeed.Evaluate(speed);
+            if (speed <= impactThreshold || depth <= 0f) continue;
+
+            Vector3 point = SnapToCurrentBody(c.point, c.inward);
+            GetSurfaceAxes(c.inward, out Vector3 axisA, out Vector3 axisB);
+            float a = Vector3.Dot(point, axisA), b = Vector3.Dot(point, axisB);
+            crushImpacts[used++] = new CrushImpact
+            {
+                point = point, inward = c.inward, direction = c.direction, axisA = axisA, axisB = axisB,
+                minA = c.minA - a, maxA = c.maxA - a, minB = c.minB - b, maxB = c.maxB - b,
+                depth = depth, length = Mathf.Max(0.5f, depth * 2.6f), margin = 0.2f + depth * 0.6f,
+                radius = crushRadiusBySpeed.Evaluate(speed)
+            };
+        }
+        if (used == 0) return false;
+
+        crushImpactCount = used;
+        crushQueue.AddRange(meshes);
+        Impacted?.Invoke(transform.TransformPoint(crushImpacts[0].point), impactSpeed);
+        return true;
+    }
+
+    // La tôle dans sa forme actuelle : un deuxième choc au même endroit repart du fond de la bosse
+    private Vector3 SnapToCurrentBody(Vector3 localPoint, Vector3 localInward)
+    {
+        Vector3 point = transform.TransformPoint(localPoint), inward = transform.TransformDirection(localInward);
+        float reach = surfaceSearchDistance + crush.MaxLimit, bestScore = float.PositiveInfinity;
+        Vector3 best = point, bestCurrent = point;
+        foreach (var m in meshes)
+        {
+            if (m.IsDistantLod) continue; // même forme que la version détaillée, inutile de la chercher deux fois
+            Bounds bounds = m.WorldBounds;
+            bounds.Expand(reach * 2f);
+            if (bounds.Contains(point))
+                m.FindSurfacePoint(point, inward, reach, SurfaceMaxOffset, ref bestScore, ref best, ref bestCurrent);
+        }
+        return transform.InverseTransformPoint(bestCurrent);
+    }
+
+    // Les deux axes de la surface de contact (repère de la voiture)
+    private static void GetSurfaceAxes(Vector3 inward, out Vector3 axisA, out Vector3 axisB)
+    {
+        axisA = Vector3.Cross(Vector3.up, inward);
+        axisA = axisA.sqrMagnitude > 0.01f ? axisA.normalized : Vector3.right;
+        axisB = Vector3.Cross(inward, axisA).normalized;
+    }
+
+    // Étendue de l'obstacle le long d'un axe de la voiture (coordonnées de la voiture)
+    private void GetObstacleSpan(Collider obstacle, Vector3 localAxis, out float min, out float max)
+    {
+        Vector3 axis = transform.TransformDirection(localAxis);
+        Vector3 center;
+        float half;
+        Transform t = obstacle.transform;
+        if (obstacle is BoxCollider box) OrientedSpan(t, box.center, box.size * 0.5f, axis, out center, out half);
+        else if (obstacle is MeshCollider mesh && mesh.sharedMesh != null)
+            OrientedSpan(t, mesh.sharedMesh.bounds.center, mesh.sharedMesh.bounds.extents, axis, out center, out half);
+        else
+        {
+            Bounds b = obstacle.bounds;
+            center = b.center;
+            half = Mathf.Abs(axis.x) * b.extents.x + Mathf.Abs(axis.y) * b.extents.y + Mathf.Abs(axis.z) * b.extents.z;
+        }
+        float middle = Vector3.Dot(center - transform.position, axis);
+        min = middle - half;
+        max = middle + half;
+    }
+
+    private static void OrientedSpan(Transform t, Vector3 localCenter, Vector3 extents, Vector3 axis, out Vector3 center, out float half)
+    {
+        center = t.TransformPoint(localCenter);
+        half = Mathf.Abs(Vector3.Dot(t.TransformVector(new Vector3(extents.x, 0f, 0f)), axis))
+             + Mathf.Abs(Vector3.Dot(t.TransformVector(new Vector3(0f, extents.y, 0f)), axis))
+             + Mathf.Abs(Vector3.Dot(t.TransformVector(new Vector3(0f, 0f, extents.z)), axis));
+    }
+
+    private void LateUpdate()
+    {
+        if (crushQueue.Count > 0) ProcessCrushQueue(Time.realtimeSinceStartupAsDouble + CrushBudgetSeconds);
+    }
+
+    // Froisse les meshes en attente jusqu'à l'heure "end" ; le reste attend l'image suivante.
+    // Ceux qu'on voit passent d'abord : les versions lointaines (LOD) peuvent attendre.
+    private void ProcessCrushQueue(double end)
+    {
+        for (int pass = 0; pass < 2; pass++)
+            for (int i = crushQueue.Count - 1; i >= 0; i--)
+            {
+                var m = crushQueue[i];
+                if (pass == 0 && !m.IsVisible) continue;
+                crushQueue.RemoveAt(i);
+                if (!m.AddCrush(transform, crushImpacts, crushImpactCount, crush)) continue;
+                m.Commit();
+                if (Time.realtimeSinceStartupAsDouble > end) return;
+            }
+    }
+
+    // ------------------------------------------------------------------
     // Test sans conduire (Play mode) : menu ⋮ du composant dans l'Inspector
     // ------------------------------------------------------------------
 
@@ -236,9 +462,11 @@ public class VehicleDeformation : MonoBehaviour
     [ContextMenu("Simuler un choc/Arrière moyen")] private void TestRearMedium() => Simulate(Vector3.back, TestMedium);
     [ContextMenu("Simuler un choc/Côté gauche moyen")] private void TestLeftMedium() => Simulate(Vector3.left, TestMedium);
     [ContextMenu("Simuler un choc/Côté droit moyen")] private void TestRightMedium() => Simulate(Vector3.right, TestMedium);
+    [ContextMenu("Simuler un choc/Toit moyen")] private void TestRoofMedium() => Simulate(Vector3.up, TestMedium);
+    [ContextMenu("Simuler un choc/Poteau avant fort")] private void TestPoleStrong() => Simulate(Vector3.forward, TestStrong, 0.12f);
 
     // Choc sur la face de la boîte de collision de la voiture, à mi-hauteur, dirigé vers son centre
-    private void Simulate(Vector3 localSide, float impactSpeed)
+    private void Simulate(Vector3 localSide, float impactSpeed, float obstacleHalfWidth = float.PositiveInfinity)
     {
         if (!Application.isPlaying)
         {
@@ -252,9 +480,10 @@ public class VehicleDeformation : MonoBehaviour
             localSize = box.size;
         }
         Vector3 localPoint = localCenter + Vector3.Scale(localSide, localSize * 0.5f);
+        if (advancedCrush && localSide.y == 0f) localPoint.y = 0.55f; // à hauteur de pare-chocs
         Vector3 worldPoint = transform.TransformPoint(localPoint);
         Vector3 direction = -transform.TransformDirection(localSide);
-        if (!ApplyImpact(worldPoint, direction, impactSpeed))
+        if (!ApplyImpact(worldPoint, direction, impactSpeed, obstacleHalfWidth))
             Debug.Log("Simuler un choc : aucune tôle touchée (vérifie que le modèle est lisible et pas dans « Ne pas déformer »).", this);
     }
 }

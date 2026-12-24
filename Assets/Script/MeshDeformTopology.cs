@@ -22,6 +22,8 @@ public sealed class MeshDeformTopology
     public readonly int[] weldOf;
     /// <summary>Sommets de chaque groupe de soudure.</summary>
     public readonly int[][] verticesOfWeld;
+    /// <summary>Premier sommet de chaque groupe : verticesOfWeld[g][0], rangés à la suite (parcours bien plus rapide).</summary>
+    public readonly int[] firstVertexOfWeld;
     /// <summary>Triangles (index du triangle, pas du sommet) qui touchent chaque groupe de soudure.</summary>
     public readonly int[][] trianglesOfWeld;
     /// <summary>Normale unitaire de chaque triangle dans la forme d'origine.</summary>
@@ -93,6 +95,8 @@ public sealed class MeshDeformTopology
         }
         verticesOfWeld = new int[members.Count][];
         for (int w = 0; w < members.Count; w++) verticesOfWeld[w] = members[w].ToArray();
+        firstVertexOfWeld = new int[members.Count];
+        for (int w = 0; w < members.Count; w++) firstVertexOfWeld[w] = verticesOfWeld[w][0];
 
         // Triangles par groupe, et normales des faces d'origine
         var trianglesPerWeld = new List<int>[members.Count];

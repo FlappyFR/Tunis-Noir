@@ -39,6 +39,9 @@ public class CarController : MonoBehaviour
         [System.NonSerialized] public Quaternion brakeRotationOffset;
         [System.NonSerialized] public Vector3 brakeLocalCenter;
         [System.NonSerialized] public float baseSidewaysStiffness;
+        // Dernières valeurs données au WheelCollider : on ne les réécrit que si elles changent
+        [System.NonSerialized] public float appliedSprungMass = -1f;
+        [System.NonSerialized] public float appliedSidewaysStiffness = -1f;
     }
 
     [Header("Roues")]
@@ -138,6 +141,7 @@ public class CarController : MonoBehaviour
     private Rigidbody rb;
     private float currentSteerAngle;
     private float rearGrip = 1f;
+    private Vector4 appliedSuspensionSettings = new Vector4(-1f, -1f, -1f, -1f);
     private bool driftActive;
     private WheelCollider frontLeft, frontRight, rearLeft, rearRight;   // pour les barres antiroulis
     private InputAction throttleAction;
@@ -286,6 +290,18 @@ public class CarController : MonoBehaviour
             rb.centerOfMass += centerOfMassOffset;
         }
 
+        // Une forme de collision par pièce (boîte désactivée) : on garde l'inertie de la boîte,
+        // pour que la conduite ne dépende pas de ces formes ni des pièces perdues en route
+        if (box != null && !box.enabled)
+        {
+            Vector3 s = box.size, d = centerOfMassOffset;
+            rb.inertiaTensorRotation = Quaternion.identity;
+            rb.inertiaTensor = rb.mass * new Vector3(
+                (s.y * s.y + s.z * s.z) / 12f + d.y * d.y + d.z * d.z,
+                (s.x * s.x + s.z * s.z) / 12f + d.x * d.x + d.z * d.z,
+                (s.x * s.x + s.y * s.y) / 12f + d.x * d.x + d.y * d.y);
+        }
+
         foreach (var w in wheels)
             if (w != null && w.collider != null)
                 w.baseSidewaysStiffness = w.collider.sidewaysFriction.stiffness;
@@ -382,9 +398,14 @@ public class CarController : MonoBehaviour
 
             if (!w.steer)
             {
-                WheelFrictionCurve friction = w.collider.sidewaysFriction;
-                friction.stiffness = w.baseSidewaysStiffness * rearGrip;
-                w.collider.sidewaysFriction = friction;
+                float stiffness = w.baseSidewaysStiffness * rearGrip;
+                if (Mathf.Abs(stiffness - w.appliedSidewaysStiffness) > 1e-4f)
+                {
+                    WheelFrictionCurve friction = w.collider.sidewaysFriction;
+                    friction.stiffness = stiffness;
+                    w.collider.sidewaysFriction = friction;
+                    w.appliedSidewaysStiffness = stiffness;
+                }
             }
 
             float brake = braking ? brakeTorque * Mathf.Abs(throttle) : 0f;
@@ -412,13 +433,14 @@ public class CarController : MonoBehaviour
 
             w.collider.GetWorldPose(out Vector3 position, out Quaternion rotation);
 
-            if (w.mesh != null)
-                PlaceAroundWheelCenter(w.mesh, rotation * w.meshRotationOffset, w.meshLocalCenter, position);
-
+            // L'étrier d'abord : sur certains modèles la roue est son enfant, et le placer après la décalerait
             if (w.brakeMesh != null)
                 PlaceAroundWheelCenter(w.brakeMesh,
                     w.collider.transform.rotation * Quaternion.Euler(0f, w.collider.steerAngle, 0f) * w.brakeRotationOffset,
                     w.brakeLocalCenter, position);
+
+            if (w.mesh != null)
+                PlaceAroundWheelCenter(w.mesh, rotation * w.meshRotationOffset, w.meshLocalCenter, position);
         }
     }
 
@@ -571,11 +593,19 @@ public class CarController : MonoBehaviour
         foreach (var w in wheels) if (w != null && w.collider != null) count++;
         if (count == 0) return;
 
+        // Réglages modifiés (dans l'Inspector pendant le jeu par exemple) : on réapplique tout
+        var settings = new Vector4(suspensionFrequency, suspensionDamping, suspensionRestPosition, suspensionDistance);
+        bool settingsChanged = settings != appliedSuspensionSettings;
+        appliedSuspensionSettings = settings;
+
         foreach (var w in wheels)
         {
             if (w == null || w.collider == null) continue;
             var wc = w.collider;
             float sprungMass = wc.sprungMass > 0f ? wc.sprungMass : rb.mass / count;
+            // Rien n'a changé depuis la dernière fois : inutile de réécrire le ressort (coûteux à chaque pas de physique)
+            if (!settingsChanged && Mathf.Abs(sprungMass - w.appliedSprungMass) <= 0.001f * sprungMass) continue;
+            w.appliedSprungMass = sprungMass;
             float omega = 2f * Mathf.PI * suspensionFrequency;
 
             JointSpring spring = wc.suspensionSpring;

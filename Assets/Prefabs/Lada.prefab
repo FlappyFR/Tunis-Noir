@@ -2052,7 +2052,7 @@ MonoBehaviour:
       outWeight: 0
     - serializedVersion: 3
       time: 6
-      value: 0.04
+      value: 0.055
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -2061,7 +2061,7 @@ MonoBehaviour:
       outWeight: 0
     - serializedVersion: 3
       time: 10
-      value: 0.09
+      value: 0.125
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -2070,7 +2070,7 @@ MonoBehaviour:
       outWeight: 0
     - serializedVersion: 3
       time: 15
-      value: 0.15
+      value: 0.21
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -2079,7 +2079,7 @@ MonoBehaviour:
       outWeight: 0
     - serializedVersion: 3
       time: 25
-      value: 0.25
+      value: 0.35
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -2094,7 +2094,7 @@ MonoBehaviour:
     m_Curve:
     - serializedVersion: 3
       time: 3
-      value: 0.3
+      value: 0.35
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -2103,7 +2103,7 @@ MonoBehaviour:
       outWeight: 0
     - serializedVersion: 3
       time: 10
-      value: 0.5
+      value: 0.58
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -2112,7 +2112,7 @@ MonoBehaviour:
       outWeight: 0
     - serializedVersion: 3
       time: 20
-      value: 0.8
+      value: 0.9
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -2121,7 +2121,7 @@ MonoBehaviour:
       outWeight: 0
     - serializedVersion: 3
       time: 30
-      value: 1
+      value: 1.1
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -2132,7 +2132,7 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   glancingFactor: 0.35
-  maxDisplacement: 0.25
+  maxDisplacement: 0.35
   cooldown: 0.1
   surfaceSearchDistance: 0.35
   doNotDeform:
