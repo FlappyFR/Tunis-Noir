@@ -1,0 +1,211 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80c354d4a68178440af8e2c36f1eb967, type: 3}
+  m_Name: Carthago406_Damage
+  m_EditorClassIdentifier: Assembly-CSharp::VehicleDamageData
+  parts:
+  - partName: Mirror_L
+    mass: 1.2
+    loosenSpeed: 0
+    detachSpeed: 4
+    fragile: 1
+    plastic: 1
+    hangFromFarEnd: 0
+    hingeAxis: {x: 1, y: 0, z: 0}
+    minAngle: 0
+    maxAngle: 0
+    windArea: 0
+  - partName: Mirror_R
+    mass: 1.2
+    loosenSpeed: 0
+    detachSpeed: 4
+    fragile: 1
+    plastic: 1
+    hangFromFarEnd: 0
+    hingeAxis: {x: 1, y: 0, z: 0}
+    minAngle: 0
+    maxAngle: 0
+    windArea: 0
+  - partName: Bumper_F
+    mass: 9
+    loosenSpeed: 7
+    detachSpeed: 13
+    fragile: 0
+    plastic: 1
+    hangFromFarEnd: 1
+    hingeAxis: {x: 0, y: 0, z: 1}
+    minAngle: 0
+    maxAngle: 14
+    windArea: 0
+  - partName: Bumper_R
+    mass: 9
+    loosenSpeed: 7
+    detachSpeed: 13
+    fragile: 0
+    plastic: 1
+    hangFromFarEnd: 1
+    hingeAxis: {x: 0, y: 0, z: 1}
+    minAngle: 0
+    maxAngle: 14
+    windArea: 0
+  - partName: Hood
+    mass: 18
+    loosenSpeed: 9
+    detachSpeed: 20
+    fragile: 0
+    plastic: 0
+    hangFromFarEnd: 0
+    hingeAxis: {x: 1, y: 0, z: 0}
+    minAngle: -62
+    maxAngle: -8
+    windArea: 1.6
+  - partName: Trunk
+    mass: 14
+    loosenSpeed: 8
+    detachSpeed: 19
+    fragile: 0
+    plastic: 0
+    hangFromFarEnd: 0
+    hingeAxis: {x: 1, y: 0, z: 0}
+    minAngle: 8
+    maxAngle: 70
+    windArea: 0
+  - partName: Door_L
+    mass: 32
+    loosenSpeed: 6
+    detachSpeed: 13
+    fragile: 0
+    plastic: 0
+    hangFromFarEnd: 0
+    hingeAxis: {x: 0, y: 1, z: 0}
+    minAngle: 3
+    maxAngle: 68
+    windArea: 0
+  - partName: Door_R
+    mass: 32
+    loosenSpeed: 6
+    detachSpeed: 13
+    fragile: 0
+    plastic: 0
+    hangFromFarEnd: 0
+    hingeAxis: {x: 0, y: 1, z: 0}
+    minAngle: -68
+    maxAngle: -3
+    windArea: 0
+  - partName: Headlight_L
+    mass: 2.5
+    loosenSpeed: 0
+    detachSpeed: 15
+    fragile: 0
+    plastic: 0
+    hangFromFarEnd: 0
+    hingeAxis: {x: 1, y: 0, z: 0}
+    minAngle: 0
+    maxAngle: 0
+    windArea: 0
+  - partName: Headlight_R
+    mass: 2.5
+    loosenSpeed: 0
+    detachSpeed: 15
+    fragile: 0
+    plastic: 0
+    hangFromFarEnd: 0
+    hingeAxis: {x: 1, y: 0, z: 0}
+    minAngle: 0
+    maxAngle: 0
+    windArea: 0
+  - partName: Taillight_L
+    mass: 1.5
+    loosenSpeed: 0
+    detachSpeed: 15
+    fragile: 0
+    plastic: 0
+    hangFromFarEnd: 0
+    hingeAxis: {x: 1, y: 0, z: 0}
+    minAngle: 0
+    maxAngle: 0
+    windArea: 0
+  - partName: Taillight_R
+    mass: 1.5
+    loosenSpeed: 0
+    detachSpeed: 15
+    fragile: 0
+    plastic: 0
+    hangFromFarEnd: 0
+    hingeAxis: {x: 1, y: 0, z: 0}
+    minAngle: 0
+    maxAngle: 0
+    windArea: 0
+  glass:
+  - glassName: Glass_Windshield
+    kind: 1
+    crackSpeed: 3.5
+    breakSpeed: 26
+    shardGroup: Shards_Windshield
+  - glassName: Glass_Rear
+    kind: 0
+    crackSpeed: 4.5
+    breakSpeed: 6.5
+    shardGroup: 
+  - glassName: Glass_Door_L
+    kind: 0
+    crackSpeed: 4.5
+    breakSpeed: 6.5
+    shardGroup: 
+  - glassName: Glass_Door_R
+    kind: 0
+    crackSpeed: 4.5
+    breakSpeed: 6.5
+    shardGroup: 
+  - glassName: Glass_Quarter_L
+    kind: 0
+    crackSpeed: 5
+    breakSpeed: 7
+    shardGroup: 
+  - glassName: Glass_Quarter_R
+    kind: 0
+    crackSpeed: 5
+    breakSpeed: 7
+    shardGroup: 
+  - glassName: Glass_Headlight_L
+    kind: 3
+    crackSpeed: 0
+    breakSpeed: 7
+    shardGroup: 
+  - glassName: Glass_Headlight_R
+    kind: 3
+    crackSpeed: 0
+    breakSpeed: 7
+    shardGroup: 
+  - glassName: Glass_Taillight_L
+    kind: 3
+    crackSpeed: 0
+    breakSpeed: 7
+    shardGroup: 
+  - glassName: Glass_Taillight_R
+    kind: 3
+    crackSpeed: 0
+    breakSpeed: 7
+    shardGroup: 
+  - glassName: Glass_Fog_L
+    kind: 3
+    crackSpeed: 0
+    breakSpeed: 6
+    shardGroup: 
+  - glassName: Glass_Fog_R
+    kind: 3
+    crackSpeed: 0
+    breakSpeed: 6
+    shardGroup: 
+  debrisModel: {fileID: 919132149155446097, guid: ff7bf55a297e51d42a22e5a783ed6ff2, type: 3}
+  genericShardGroup: Shards_Quarter_L
+  bodyFlex: 0.35

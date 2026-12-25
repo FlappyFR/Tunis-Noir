@@ -24,9 +24,21 @@ public struct CrushImpact
     public float depth, length, margin;
     /// <summary>Distance maximale au point de contact, le long de la surface (m).</summary>
     public float radius;
+    /// <summary>Vitesse du choc à ce contact, angle d'impact compris (m/s).</summary>
+    public float speed;
 
     /// <summary>Distance de la surface de contact au-delà de laquelle rien ne bouge.</summary>
     public float Reach => radius + margin;
+
+    /// <summary>Part (0 à 1) du contact direct avec l'obstacle à cette position : là où la peinture frotte et s'écaille.</summary>
+    public float ContactAt(Vector3 position)
+    {
+        const float skin = 0.2f;
+        float along = Vector3.Dot(position - point, inward);
+        if (along >= skin || depth <= 0f) return 0f;
+        float push = PushAt(position - inward * Mathf.Max(along, 0f)) / depth;
+        return push * (1f - Mathf.Max(along, 0f) / skin);
+    }
 
     /// <summary>De combien recule la tôle à cette position (m).</summary>
     public float PushAt(Vector3 position)
@@ -80,6 +92,33 @@ public struct CrushSettings
 
     public readonly float MaxLimit => Mathf.Max(frontLimit, Mathf.Max(rearLimit, cabinLimit));
 
+    /// <summary>
+    /// Nouvelle position d'un point de tôle après un choc (repère de la voiture) : now = position actuelle, rest = d'origine.
+    /// Quand plusieurs contacts le touchent, seul le plus fort compte. Renvoie faux si le point ne bouge pas.
+    /// </summary>
+    public readonly bool TryCrush(Vector3 now, Vector3 rest, CrushImpact[] impacts, int count, out Vector3 crushed)
+    {
+        crushed = now;
+        float push = 0f;
+        Vector3 direction = Vector3.zero;
+        for (int i = 0; i < count; i++)
+        {
+            float p = impacts[i].PushAt(now);
+            if (p > push) { push = p; direction = impacts[i].direction; }
+        }
+        if (push < 1e-4f) return false;
+
+        // Tôle déjà enfoncée : elle résiste davantage, jusqu'à sa limite
+        float limit = LimitAt(rest.z);
+        Vector3 offset = now - rest;
+        push *= 1f - hardening * Mathf.Clamp01(offset.magnitude / limit);
+
+        offset += direction * push;
+        offset += WrinkleAt(rest) * Mathf.Min(push, 0.2f);
+        crushed = rest + Vector3.ClampMagnitude(offset, limit);
+        return true;
+    }
+
     /// <summary>Enfoncement maximal à cette position le long de la voiture (m).</summary>
     public readonly float LimitAt(float z)
     {
@@ -98,8 +137,9 @@ public struct CrushSettings
     {
         if (wrinkles <= 0f) return Vector3.zero;
         float f = 1f / Mathf.Max(wrinkleSize, 0.05f);
+        // Plis étirés en travers de la voiture, comme une tôle comprimée en accordéon (et non des bosses rondes).
         // +50 : PerlinNoise est symétrique autour de zéro
-        float x = p.x * f + 50f, y = p.y * f + 50f, z = p.z * f + 50f;
+        float x = p.x * f * 0.3f + 50f, y = p.y * f + 50f, z = p.z * f + 50f;
         return new Vector3(
             Mathf.PerlinNoise(y + z * 0.5f, z - y * 0.5f + 7.3f) - 0.5f,
             Mathf.PerlinNoise(x + 3.1f, z + 11.7f) - 0.5f,

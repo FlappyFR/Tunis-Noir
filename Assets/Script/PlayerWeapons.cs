@@ -285,6 +285,9 @@ public class PlayerWeapons : MonoBehaviour
             return;
         }
 
+        // Vitre, moteur... : ce qui réagit à l'endroit exact touché (avant les points de vie : la dernière balle peut mettre le feu)
+        foreach (var receiver in hit.collider.GetComponentsInParent<IShotReceiver>()) receiver.OnShot(hit.point, direction);
+
         var health = hit.collider.GetComponentInParent<Health>();
         if (health != null)
         {

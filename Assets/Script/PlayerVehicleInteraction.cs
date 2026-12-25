@@ -228,10 +228,11 @@ public class PlayerVehicleInteraction : MonoBehaviour
         return true;
     }
 
-    // On ignore la voiture qu'on quitte et le personnage lui-même
+    // On ignore la voiture qu'on quitte, ses pièces qui pendent ou sont tombées, et le personnage lui-même
     private bool IsIgnored(Collider col, EnterableVehicle vehicle)
     {
-        return col.transform.IsChildOf(vehicle.transform) || col.transform.IsChildOf(transform);
+        return col.transform.IsChildOf(vehicle.transform) || col.transform.IsChildOf(transform)
+            || col.GetComponentInParent<DetachedPart>() != null;
     }
 
     // ------------------------------------------------------------------

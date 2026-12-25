@@ -1302,6 +1302,15 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: d664beaa660d54742aa99455bdef9af1, type: 3}
       insertIndex: -1
       addedObject: {fileID: 3882818309652509904}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: d664beaa660d54742aa99455bdef9af1, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5223551550695925562}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: d664beaa660d54742aa99455bdef9af1, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7131020305980545712}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: d664beaa660d54742aa99455bdef9af1, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7352439370461291883}
   m_SourcePrefab: {fileID: 100100000, guid: d664beaa660d54742aa99455bdef9af1, type: 3}
 --- !u!4 &157505839040016813 stripped
 Transform:
@@ -1745,6 +1754,11 @@ MonoBehaviour:
     hardening: 0.6
     wrinkles: 0.2
     wrinkleSize: 0.2
+  crushColliders: 1
+  paintMaterialName: CarPaint
+  plasticParts:
+  - Bumper_F
+  - Bumper_R
   doNotDeform:
   - {fileID: 7424484324940852726}
   - {fileID: 6072819934072630151}
@@ -1754,6 +1768,45 @@ MonoBehaviour:
   - {fileID: 3046013628124287880}
   - {fileID: 157505839040016813}
   - {fileID: 3993511981738771705}
+--- !u!114 &5223551550695925562
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8527060470821435984}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e4ac27abb237144fbdf0a72d7cbaf08, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VehicleDetachableParts
+  keptSpeed: 0.35
+  windTearSpeedKmh: 100
+--- !u!114 &7131020305980545712
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8527060470821435984}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4da284a4a71ed54c9cc2652e32f1399, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VehicleGlassDamage
+--- !u!114 &7352439370461291883
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8527060470821435984}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f71feebe0f3f61b449f1dccc8c5d7e49, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VehicleDamageManager
+  data: {fileID: 11400000, guid: d8f7c8e5ba2998447b200758ec4516e9, type: 2}
 --- !u!4 &8731604068983233072 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 269017662481423665, guid: d664beaa660d54742aa99455bdef9af1, type: 3}

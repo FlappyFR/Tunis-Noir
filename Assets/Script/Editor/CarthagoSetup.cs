@@ -27,6 +27,7 @@ public static class CarthagoSetup
                               wheels.GetArrayElementAtIndex(0).FindPropertyRelative("collider").objectReferenceValue != null;
             if (!configured) Configure();
             if (prefab.GetComponent<VehicleDeformation>() == null) ConfigureDamage();
+            if (prefab.GetComponent<VehicleDamageManager>() == null) ConfigurePartsAndGlass();
         };
     }
 
@@ -189,6 +190,80 @@ public static class CarthagoSetup
             PrefabUtility.UnloadPrefabContents(root);
         }
     }
+
+    private const string DebrisPath = "Assets/Carthago/Carthago406_Debris.fbx";
+    private const string DamageDataPath = "Assets/Carthago/Carthago406_Damage.asset";
+
+    /// <summary>Étapes 2 et 3 des dégâts : pièces détachables et vitres. Remet les réglages du fichier à leurs valeurs de départ.</summary>
+    [MenuItem("Tools/Tunis Noir/Configurer les pièces et vitres de la Carthago406")]
+    public static void ConfigurePartsAndGlass()
+    {
+        MakeReadable(DebrisPath);
+
+        var data = AssetDatabase.LoadAssetAtPath<VehicleDamageData>(DamageDataPath);
+        if (data == null)
+        {
+            data = ScriptableObject.CreateInstance<VehicleDamageData>();
+            AssetDatabase.CreateAsset(data, DamageDataPath);
+        }
+        data.parts = DefaultParts();
+        data.glass = DefaultGlass();
+        data.debrisModel = AssetDatabase.LoadAssetAtPath<GameObject>(DebrisPath);
+        data.genericShardGroup = "Shards_Quarter_L";
+        EditorUtility.SetDirty(data);
+        AssetDatabase.SaveAssetIfDirty(data);
+
+        GameObject root = PrefabUtility.LoadPrefabContents(PrefabPath);
+        try
+        {
+            GetOrAdd<VehicleDetachableParts>(root);
+            GetOrAdd<VehicleGlassDamage>(root);
+            var so = new SerializedObject(GetOrAdd<VehicleDamageManager>(root));
+            so.FindProperty("data").objectReferenceValue = data;
+            so.ApplyModifiedPropertiesWithoutUndo();
+            PrefabUtility.SaveAsPrefabAsset(root, PrefabPath);
+            Debug.Log($"Carthago406 : {data.parts.Length} pièces détachables et {data.glass.Length} vitres configurées.");
+        }
+        finally
+        {
+            PrefabUtility.UnloadPrefabContents(root);
+        }
+    }
+
+    private static DetachablePartSettings[] DefaultParts() => new[]
+    {
+        new DetachablePartSettings { partName = "Mirror_L", plastic = true, mass = 1.2f, detachSpeed = 4f, fragile = true },
+        new DetachablePartSettings { partName = "Mirror_R", plastic = true, mass = 1.2f, detachSpeed = 4f, fragile = true },
+        new DetachablePartSettings { partName = "Bumper_F", plastic = true, mass = 9f, loosenSpeed = 7f, detachSpeed = 13f, hangFromFarEnd = true, hingeAxis = Vector3.forward, minAngle = 0f, maxAngle = 14f },
+        new DetachablePartSettings { partName = "Bumper_R", plastic = true, mass = 9f, loosenSpeed = 7f, detachSpeed = 13f, hangFromFarEnd = true, hingeAxis = Vector3.forward, minAngle = 0f, maxAngle = 14f },
+        // Capot : charnière près du pare-brise, l'avant se lève (rotation négative autour de X)
+        new DetachablePartSettings { partName = "Hood", mass = 18f, loosenSpeed = 9f, detachSpeed = 20f, hingeAxis = Vector3.right, minAngle = -62f, maxAngle = -8f, windArea = 1.6f },
+        new DetachablePartSettings { partName = "Trunk", mass = 14f, loosenSpeed = 8f, detachSpeed = 19f, hingeAxis = Vector3.right, minAngle = 8f, maxAngle = 70f },
+        new DetachablePartSettings { partName = "Door_L", mass = 32f, loosenSpeed = 6f, detachSpeed = 13f, hingeAxis = Vector3.up, minAngle = 3f, maxAngle = 68f },
+        new DetachablePartSettings { partName = "Door_R", mass = 32f, loosenSpeed = 6f, detachSpeed = 13f, hingeAxis = Vector3.up, minAngle = -68f, maxAngle = -3f },
+        new DetachablePartSettings { partName = "Headlight_L", mass = 2.5f, detachSpeed = 15f },
+        new DetachablePartSettings { partName = "Headlight_R", mass = 2.5f, detachSpeed = 15f },
+        new DetachablePartSettings { partName = "Taillight_L", mass = 1.5f, detachSpeed = 15f },
+        new DetachablePartSettings { partName = "Taillight_R", mass = 1.5f, detachSpeed = 15f }
+    };
+
+    private static GlassSettings[] DefaultGlass() => new[]
+    {
+        // Pare-brise feuilleté : il s'étoile et blanchit, et ne cède qu'à un choc extrême. Les autres vitres sont en verre trempé :
+        // mini-fissures partout, puis petits grains.
+        new GlassSettings { glassName = "Glass_Windshield", kind = GlassKind.Laminated, crackSpeed = 3.5f, breakSpeed = 26f, shardGroup = "Shards_Windshield" },
+        new GlassSettings { glassName = "Glass_Rear", kind = GlassKind.Tempered, crackSpeed = 4.5f, breakSpeed = 6.5f },
+        new GlassSettings { glassName = "Glass_Door_L", kind = GlassKind.Tempered, crackSpeed = 4.5f, breakSpeed = 6.5f },
+        new GlassSettings { glassName = "Glass_Door_R", kind = GlassKind.Tempered, crackSpeed = 4.5f, breakSpeed = 6.5f },
+        new GlassSettings { glassName = "Glass_Quarter_L", kind = GlassKind.Tempered, crackSpeed = 5f, breakSpeed = 7f },
+        new GlassSettings { glassName = "Glass_Quarter_R", kind = GlassKind.Tempered, crackSpeed = 5f, breakSpeed = 7f },
+        new GlassSettings { glassName = "Glass_Headlight_L", kind = GlassKind.Lens, breakSpeed = 7f },
+        new GlassSettings { glassName = "Glass_Headlight_R", kind = GlassKind.Lens, breakSpeed = 7f },
+        new GlassSettings { glassName = "Glass_Taillight_L", kind = GlassKind.Lens, breakSpeed = 7f },
+        new GlassSettings { glassName = "Glass_Taillight_R", kind = GlassKind.Lens, breakSpeed = 7f },
+        new GlassSettings { glassName = "Glass_Fog_L", kind = GlassKind.Lens, breakSpeed = 6f },
+        new GlassSettings { glassName = "Glass_Fog_R", kind = GlassKind.Lens, breakSpeed = 6f },
+    };
 
     // Read/Write : sans lui, le code ne peut pas lire les sommets du modèle
     private static void MakeReadable(string path)

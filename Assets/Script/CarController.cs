@@ -42,6 +42,9 @@ public class CarController : MonoBehaviour
         // Dernières valeurs données au WheelCollider : on ne les réécrit que si elles changent
         [System.NonSerialized] public float appliedSprungMass = -1f;
         [System.NonSerialized] public float appliedSidewaysStiffness = -1f;
+        // Dégâts de la roue (VehicleWheelDamage)
+        [System.NonSerialized] public float baseForwardStiffness = 1f, grip = 1f, appliedGrip = 1f;
+        [System.NonSerialized] public float steerOffset, appliedSteerOffset, visualTilt, drag;
     }
 
     [Header("Roues")]
@@ -140,6 +143,7 @@ public class CarController : MonoBehaviour
 
     private Rigidbody rb;
     private float currentSteerAngle;
+    private const float SteerOffsetRate = 20f; // degrés par seconde
     private float rearGrip = 1f;
     private Vector4 appliedSuspensionSettings = new Vector4(-1f, -1f, -1f, -1f);
     private bool driftActive;
@@ -203,9 +207,34 @@ public class CarController : MonoBehaviour
         aiHandbrake = handbrake;
     }
 
+    // ------------------------------------------------------------------
+    // Dégâts des roues (réglés par VehicleWheelDamage)
+    // ------------------------------------------------------------------
+
+    /// <summary>Part du braquage encore disponible : 1 = direction en bon état.</summary>
+    public float SteeringRange { get; set; } = 1f;
+    public int WheelCount => wheels.Length;
+    public WheelCollider GetWheelCollider(int i) => wheels[i] != null ? wheels[i].collider : null;
+    public Transform GetWheelMesh(int i) => wheels[i] != null ? wheels[i].mesh : null;
+    public bool IsSteerWheel(int i) => wheels[i] != null && wheels[i].steer;
+
+    /// <summary>
+    /// État d'une roue abîmée. steerOffset : décalage de braquage permanent (degrés) ; visualTilt : inclinaison de la roue visible
+    /// (degrés, le WheelCollider reste droit) ; grip : adhérence (1 = normale) ; drag : freinage permanent (N·m).
+    /// </summary>
+    public void SetWheelDamage(int i, float steerOffset, float visualTilt, float grip, float drag)
+    {
+        var w = wheels[i];
+        if (w == null || w.collider == null) return;
+        w.steerOffset = steerOffset;
+        w.visualTilt = visualTilt;
+        w.grip = grip;
+        w.drag = drag;
+    }
+
     /// <summary>Angle de braquage maximal (degrés) à la vitesse actuelle : steer = 1 donne cet angle.</summary>
     public float CurrentMaxSteerAngle =>
-        Mathf.Lerp(maxSteerAngle, steerAngleAtMaxSpeed, Mathf.Clamp01(Mathf.Abs(ForwardSpeed) / (maxSpeedKmh / 3.6f)));
+        SteeringRange * Mathf.Lerp(maxSteerAngle, steerAngleAtMaxSpeed, Mathf.Clamp01(Mathf.Abs(ForwardSpeed) / (maxSpeedKmh / 3.6f)));
 
     /// <summary>Accélération obtenue avec l'accélérateur à fond à cette vitesse (m/s), sur sol plat.</summary>
     public float MaxAccelerationAt(float speed)
@@ -304,7 +333,10 @@ public class CarController : MonoBehaviour
 
         foreach (var w in wheels)
             if (w != null && w.collider != null)
+            {
                 w.baseSidewaysStiffness = w.collider.sidewaysFriction.stiffness;
+                w.baseForwardStiffness = w.collider.forwardFriction.stiffness;
+            }
 
         RecordWheelVisuals();
         FindAntiRollPairs();
@@ -341,6 +373,16 @@ public class CarController : MonoBehaviour
     }
 
     // La physique se fait dans FixedUpdate
+    // Pneu crevé : il freine la voiture au point de contact, et la tire de son côté. Ce n'est pas un brakeTorque :
+    // avec le moteur, même un tout petit frein bloquerait la roue. Nul à l'arrêt, donc sans tremblement.
+    private void ApplyWheelDrag(Wheel w)
+    {
+        if (!w.collider.GetGroundHit(out WheelHit hit)) return;
+        Vector3 velocity = Vector3.ProjectOnPlane(rb.GetPointVelocity(hit.point), hit.normal);
+        float force = w.drag / Mathf.Max(w.collider.radius, 0.05f);
+        rb.AddForceAtPosition(-Vector3.ClampMagnitude(velocity, 1f) * force, hit.point);
+    }
+
     private void FixedUpdate()
     {
         // Sans conducteur, les touches ne font rien (elles servent au personnage à pied)
@@ -358,7 +400,7 @@ public class CarController : MonoBehaviour
         float speedFactor = Mathf.Clamp01(Mathf.Abs(forwardSpeed) / maxSpeed);
 
         // On braque moins quand on va vite
-        float targetSteerAngle = steer * Mathf.Lerp(maxSteerAngle, steerAngleAtMaxSpeed, speedFactor);
+        float targetSteerAngle = steer * SteeringRange * Mathf.Lerp(maxSteerAngle, steerAngleAtMaxSpeed, speedFactor);
 
         // Les roues avant tournent progressivement vers l'angle voulu au lieu d'y sauter d'un coup
         bool returningToCenter = Mathf.Abs(targetSteerAngle) < Mathf.Abs(currentSteerAngle);
@@ -390,22 +432,30 @@ public class CarController : MonoBehaviour
         {
             if (w == null || w.collider == null) continue;
 
-            if (w.steer)
-                w.collider.steerAngle = currentSteerAngle;
+            // Roue tordue : elle garde un décalage, atteint en douceur pour ne pas secouer la voiture
+            w.appliedSteerOffset = Mathf.MoveTowards(w.appliedSteerOffset, w.steerOffset, SteerOffsetRate * Time.fixedDeltaTime);
+            float wheelAngle = (w.steer ? currentSteerAngle : 0f) + w.appliedSteerOffset;
+            if (w.steer || wheelAngle != w.collider.steerAngle)
+                w.collider.steerAngle = wheelAngle;
 
             if (w.motor)
-                w.collider.motorTorque = braking ? 0f : throttle * wheelTorque * powerFactor;
+                // Pneu crevé ou roue tordue : elle transmet moins de couple, sinon elle patinerait dans le vide
+                w.collider.motorTorque = braking ? 0f : throttle * wheelTorque * powerFactor * w.grip;
 
-            if (!w.steer)
+            float stiffness = w.baseSidewaysStiffness * w.grip * (w.steer ? 1f : rearGrip);
+            if (Mathf.Abs(stiffness - w.appliedSidewaysStiffness) > 1e-4f)
             {
-                float stiffness = w.baseSidewaysStiffness * rearGrip;
-                if (Mathf.Abs(stiffness - w.appliedSidewaysStiffness) > 1e-4f)
-                {
-                    WheelFrictionCurve friction = w.collider.sidewaysFriction;
-                    friction.stiffness = stiffness;
-                    w.collider.sidewaysFriction = friction;
-                    w.appliedSidewaysStiffness = stiffness;
-                }
+                WheelFrictionCurve friction = w.collider.sidewaysFriction;
+                friction.stiffness = stiffness;
+                w.collider.sidewaysFriction = friction;
+                w.appliedSidewaysStiffness = stiffness;
+            }
+            if (Mathf.Abs(w.grip - w.appliedGrip) > 1e-4f)
+            {
+                WheelFrictionCurve friction = w.collider.forwardFriction;
+                friction.stiffness = w.baseForwardStiffness * w.grip;
+                w.collider.forwardFriction = friction;
+                w.appliedGrip = w.grip;
             }
 
             float brake = braking ? brakeTorque * Mathf.Abs(throttle) : 0f;
@@ -415,6 +465,7 @@ public class CarController : MonoBehaviour
             if (handbrake && !w.steer)                  // frein à main sur les roues non directrices (arrière)
                 brake = handbrakeTorque;
             w.collider.brakeTorque = brake;
+            if (w.drag > 0f) ApplyWheelDrag(w);
         }
 
         ApplySlideAssist(steer);
@@ -432,15 +483,17 @@ public class CarController : MonoBehaviour
             if (w == null || w.collider == null) continue;
 
             w.collider.GetWorldPose(out Vector3 position, out Quaternion rotation);
+            // Roue tordue : seule l'image penche, le WheelCollider reste droit
+            Quaternion tilt = w.visualTilt != 0f ? Quaternion.AngleAxis(w.visualTilt, w.collider.transform.forward) : Quaternion.identity;
 
             // L'étrier d'abord : sur certains modèles la roue est son enfant, et le placer après la décalerait
             if (w.brakeMesh != null)
                 PlaceAroundWheelCenter(w.brakeMesh,
-                    w.collider.transform.rotation * Quaternion.Euler(0f, w.collider.steerAngle, 0f) * w.brakeRotationOffset,
+                    tilt * w.collider.transform.rotation * Quaternion.Euler(0f, w.collider.steerAngle, 0f) * w.brakeRotationOffset,
                     w.brakeLocalCenter, position);
 
             if (w.mesh != null)
-                PlaceAroundWheelCenter(w.mesh, rotation * w.meshRotationOffset, w.meshLocalCenter, position);
+                PlaceAroundWheelCenter(w.mesh, tilt * rotation * w.meshRotationOffset, w.meshLocalCenter, position);
         }
     }
 

@@ -11,7 +11,7 @@ using UnityEngine;
 ///  - les sommets placés au même endroit bougent ensemble : pas de fente aux coutures ;
 ///  - l'éclairage (normales) est recalculé seulement autour de la bosse, en gardant les arêtes vives du modèle.
 /// </summary>
-public sealed class DeformableMesh
+public sealed class DeformableMesh : System.IDisposable
 {
     // Une normale n'est lissée qu'avec les faces orientées à moins de 60° de la sienne d'origine (cos 60° = 0,5)
     private const float CreaseCos = 0.5f;
@@ -38,6 +38,15 @@ public sealed class DeformableMesh
     private readonly List<int> dirtyTriangles = new List<int>();
     private readonly List<int> dirtyVertices = new List<int>();
     private int[] triangleMark, vertexMark; // = stamp quand l'élément est déjà dans la liste
+
+    // Peinture abîmée : une couche transparente (shader « Paint Damage ») redessinée par-dessus la peinture.
+    // Usure de chaque sommet : rouge = écailles, vert = rayures, bleu = traces sombres.
+    private Material paintLayer;
+    private int paintSubmesh = -1;
+    private Matrix4x4 restToCar;
+    private Color32[] wear;
+    private bool wearChanged;
+    private Material[] originalMaterials; // non nul quand la couche est en place
 
     private DeformableMesh(MeshFilter filter, Renderer renderer, MeshDeformTopology topology)
     {
@@ -71,6 +80,77 @@ public sealed class DeformableMesh
         return new DeformableMesh(filter, meshRenderer, topology);
     }
 
+    /// <summary>
+    /// Active les rayures et la peinture écaillée si ce mesh a de la peinture (matériau dont le nom contient paintName).
+    /// À appeler voiture intacte : le motif est placé d'après la position d'origine dans la voiture.
+    /// </summary>
+    public void EnablePaint(Transform car, string paintName, Material layer)
+    {
+        if (layer == null || string.IsNullOrEmpty(paintName)) return;
+        var materials = renderer.sharedMaterials;
+        for (int i = 0; i < materials.Length && i < original.subMeshCount; i++)
+            if (materials[i] != null && materials[i].name.Contains(paintName)) { paintSubmesh = i; break; }
+        if (paintSubmesh < 0) return;
+        paintLayer = layer;
+        restToCar = car.worldToLocalMatrix * filter.transform.localToWorldMatrix;
+    }
+
+    /// <summary>
+    /// Raye la peinture autour d'un point, sans déformer la tôle. Tout est dans le repère de la voiture ;
+    /// slide : sens du frottement. Appeler Commit ensuite.
+    /// </summary>
+    public void AddScrape(Transform car, Vector3 point, Vector3 inward, Vector3 slide, float amount)
+    {
+        if (filter == null || paintSubmesh < 0) return;
+        const float length = 0.4f, thickness = 0.22f, width = 0.09f; // trace allongée dans le sens du frottement
+        Vector3 across = Vector3.Cross(inward, slide);
+        Matrix4x4 toCar = car.worldToLocalMatrix * filter.transform.localToWorldMatrix;
+        Vector3[] shape = current ?? topology.originalVertices;
+        Vector3 local = toCar.inverse.MultiplyPoint3x4(point);
+        int[] first = topology.firstVertexOfWeld;
+        for (int g = 0; g < first.Length; g++)
+        {
+            Vector3 v = shape[first[g]];
+            if ((v - local).sqrMagnitude > length * length) continue;
+            Vector3 rel = toCar.MultiplyPoint3x4(v) - point;
+            float a = Vector3.Dot(rel, slide) / length, b = Vector3.Dot(rel, across) / width, c = Vector3.Dot(rel, inward) / thickness;
+            float near = 1f - (a * a + b * b + c * c);
+            if (near > 0f) AddWear(g, amount * 0.12f * near, amount * near, amount * 0.45f * near);
+        }
+    }
+
+    // Les chocs répétés s'ajoutent : la peinture ne se répare jamais toute seule
+    private void AddWear(int weld, float chip, float scratch, float grime)
+    {
+        EnsureBuffers();
+        wear ??= new Color32[current.Length];
+        foreach (int v in topology.verticesOfWeld[weld])
+        {
+            Color32 w = wear[v];
+            wear[v] = new Color32(Worn(w.r, chip), Worn(w.g, scratch), Worn(w.b, grime), 255);
+        }
+        wearChanged = true;
+    }
+
+    private static byte Worn(byte before, float added) => (byte)Mathf.Min(255f, Mathf.Ceil(before + 255f * Mathf.Clamp01(added) * (1f - before / 510f)));
+
+    // Ajoute la couche au mesh : une copie de la partie peinte, dessinée avec le matériau des rayures
+    private void ShowPaintLayer()
+    {
+        originalMaterials = renderer.sharedMaterials;
+        int layer = copy.subMeshCount;
+        if (originalMaterials.Length != layer) { paintSubmesh = -1; originalMaterials = null; return; }
+        var rest = new Vector3[current.Length];
+        for (int i = 0; i < rest.Length; i++) rest[i] = restToCar.MultiplyPoint3x4(topology.originalVertices[i]);
+        copy.SetUVs(3, rest);
+        copy.subMeshCount = layer + 1;
+        copy.SetTriangles(original.GetTriangles(paintSubmesh), layer, false);
+        var materials = new Material[layer + 1];
+        originalMaterials.CopyTo(materials, 0);
+        materials[layer] = paintLayer;
+        renderer.sharedMaterials = materials;
+    }
+
     /// <summary>Boîte englobante du mesh dans le monde (telle qu'affichée).</summary>
     public Bounds WorldBounds => renderer.bounds;
 
@@ -82,6 +162,9 @@ public sealed class DeformableMesh
 
     /// <summary>Vrai si ce mesh a déjà reçu sa propre copie (il a été déformé au moins une fois).</summary>
     public bool IsDeformed => copy != null;
+
+    /// <summary>Vrai si ce mesh fait partie de "root" (une pièce de la voiture).</summary>
+    public bool IsPartOf(Transform root) => filter != null && filter.transform.IsChildOf(root);
 
     /// <summary>
     /// Cherche la tôle sur la droite qui part de origin vers l'intérieur (inward, normalisé), jusqu'à maxDistance :
@@ -247,32 +330,25 @@ public sealed class DeformableMesh
             if (!inReach) continue;
 
             Vector3 now = toCar.MultiplyPoint3x4(v);
-            float push = 0f;
-            Vector3 direction = Vector3.zero;
-            for (int i = 0; i < count; i++)
-            {
-                float p = impacts[i].PushAt(now);
-                if (p > push) { push = p; direction = impacts[i].direction; }
-            }
-            if (push < 1e-4f) continue;
-
             Vector3 rest = toCar.MultiplyPoint3x4(originalVertices[r]);
+            if (!settings.TryCrush(now, rest, impacts, count, out Vector3 crushed)) continue;
+
             int[] group = verticesOfWeld[g];
-
-            // Tôle déjà enfoncée : elle résiste davantage, jusqu'à sa limite
-            float limit = settings.LimitAt(rest.z);
-            Vector3 offset = now - rest;
-            push *= 1f - settings.hardening * Mathf.Clamp01(offset.magnitude / limit);
-
-            offset += direction * push;
-            offset += settings.WrinkleAt(rest) * Mathf.Min(push, 0.2f);
-            offset = Vector3.ClampMagnitude(offset, limit);
-
             EnsureBuffers();
-            Vector3 local = toMesh.MultiplyPoint3x4(rest + offset);
+            Vector3 local = toMesh.MultiplyPoint3x4(crushed);
             for (int i = 0; i < group.Length; i++) current[group[i]] = local;
             touchedWelds.Add(g);
             moved = true;
+
+            if (paintSubmesh < 0) continue;
+            float contact = 0f, violence = 0f;
+            for (int i = 0; i < count; i++)
+            {
+                float c = impacts[i].ContactAt(now);
+                if (c * impacts[i].speed > contact * violence) { contact = c; violence = impacts[i].speed; }
+            }
+            float s = Mathf.Clamp01((violence - 3f) / 17f);
+            if (contact > 0.01f) AddWear(g, contact * Mathf.Lerp(0.12f, 0.6f, s), contact * Mathf.Lerp(0.3f, 0.75f, s), contact * Mathf.Lerp(0.15f, 0.5f, s));
         }
         return moved;
     }
@@ -280,7 +356,7 @@ public sealed class DeformableMesh
     /// <summary>Applique au mesh les bosses ajoutées par AddDent. Renvoie vrai si au moins un sommet a bougé.</summary>
     public bool Commit()
     {
-        if (touchedWelds.Count == 0) return false;
+        if (touchedWelds.Count == 0 && !wearChanged) return false;
 
         if (copy == null)
         {
@@ -290,11 +366,20 @@ public sealed class DeformableMesh
             filter.sharedMesh = copy;
         }
 
-        RecalculateNormalsAroundTouched();
-        copy.SetVertices(current);
-        copy.SetNormals(normals);
-        copy.RecalculateBounds();
-        touchedWelds.Clear();
+        if (touchedWelds.Count > 0)
+        {
+            RecalculateNormalsAroundTouched();
+            copy.SetVertices(current);
+            copy.SetNormals(normals);
+            copy.RecalculateBounds();
+            touchedWelds.Clear();
+        }
+        if (wearChanged && paintSubmesh >= 0)
+        {
+            copy.SetColors(wear);
+            if (originalMaterials == null) ShowPaintLayer();
+        }
+        wearChanged = false;
         return true;
     }
 
@@ -302,9 +387,14 @@ public sealed class DeformableMesh
     public void Dispose()
     {
         if (copy == null) return;
-        if (filter != null && filter.sharedMesh == copy) filter.sharedMesh = original;
+        if (filter != null && filter.sharedMesh == copy)
+        {
+            if (originalMaterials != null) renderer.sharedMaterials = originalMaterials;
+            filter.sharedMesh = original;
+        }
         Object.Destroy(copy);
         copy = null;
+        originalMaterials = null;
     }
 
     private void EnsureBuffers()
@@ -353,7 +443,30 @@ public sealed class DeformableMesh
             }
             if (sum.sqrMagnitude > 1e-12f) normals[v] = sum.normalized;
         }
+        if (paintSubmesh >= 0) ChipFolds(trianglesOfWeld, weldOf, triangles);
     }
+
+    // La peinture est dure : elle saute là où la tôle se plie net (arête d'un pli), même loin du contact
+    private void ChipFolds(int[][] trianglesOfWeld, int[] weldOf, int[] triangles)
+    {
+        Vector3[] originalNormals = topology.originalNormals, originalFaceNormals = topology.originalFaceNormals;
+        foreach (int g in touchedWelds)
+        {
+            int v = topology.firstVertexOfWeld[g];
+            float fold = 0f;
+            foreach (int t in trianglesOfWeld[g])
+            {
+                float before = Vector3.Dot(originalFaceNormals[t], originalNormals[v]);
+                if (before <= CreaseCos) continue;
+                fold = Mathf.Max(fold, before - Vector3.Dot(FaceNormal(t, triangles).normalized, normals[v]));
+            }
+            float chip = Mathf.Clamp01((fold - FoldStart) * FoldGain) * 0.5f;
+            if (chip * 255f <= (wear != null ? wear[v].r : 0)) continue;
+            AddWear(g, chip - (wear != null ? wear[v].r / 255f : 0f), chip * 0.2f, 0f);
+        }
+    }
+
+    private const float FoldStart = 0.03f, FoldGain = 5f;
 
     // Normale de la face dans sa forme actuelle, non normalisée (les grands triangles comptent plus)
     private Vector3 FaceNormal(int t, int[] triangles)

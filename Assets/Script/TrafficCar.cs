@@ -129,12 +129,23 @@ public class TrafficCar : MonoBehaviour
         noiseSeed = Random.Range(0f, 1000f);
         senseTimer = Random.Range(0f, 0.1f); // les voitures ne réfléchissent pas toutes à la même image
         damage = GetComponent<VehicleDamage>();
-        if (damage != null) damage.Broken += OnBroken;
+        if (damage == null) return;
+        damage.Broken += OnBroken;
+        damage.Repaired += OnRepaired;
     }
 
     private void OnDestroy()
     {
-        if (damage != null) damage.Broken -= OnBroken;
+        if (damage == null) return;
+        damage.Broken -= OnBroken;
+        damage.Repaired -= OnRepaired;
+    }
+
+    private void OnRepaired()
+    {
+        if (!IsBroken) return;
+        IsBroken = false;
+        if (!Hijacked) enabled = true;
     }
 
     // Plus de vie : l'IA lâche tout, il reste une épave
