@@ -65,6 +65,7 @@ public class FicheVehicule : ScriptableObject
     [Tooltip("La colonne peut sortir de cette distance vers le conducteur, en mètres.")] public float reglageDuVolant = 0.04f;
     [Tooltip("Angle du volant pour 1° aux roues.")] public float rapportDeDirection = 15f;
     [Tooltip("Vitesse maximale du volant affiché, en degrés par seconde.")] public float vitesseDuVolant = 700f;
+    [Tooltip("Au clavier, les roues démarrent d'un coup ; de vrais bras mettent un instant à lancer le volant. En degrés par seconde carrée.")] public float elanDuVolant = 5500f;
 
     [Header("Boîte de vitesses (affichage seulement)")]
     [Tooltip("Vitesse au régime maximal, pour chaque rapport, en part de la vitesse maximale de la voiture.")]

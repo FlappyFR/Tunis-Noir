@@ -22,6 +22,7 @@ public static partial class EssaisPhotosVoiture
         (new Vector3(-0.05f, 0.42f, 0.40f), new Vector3(-0.40f, 0.28f, 0.68f), 70f),   // 10 : pieds, de près
         (new Vector3(-0.62f, 0.50f, 0.35f), new Vector3(-0.38f, 0.27f, 0.70f), 75f),   // 11 : pieds, de l'autre côté
         (new Vector3(0.45f, 0.80f, -0.25f), new Vector3(-0.37f, 0.72f, -0.25f), 62f),  // 12 : dos contre le siège
+        (new Vector3(-0.30f, 1.24f, -0.02f), new Vector3(-0.37f, 0.78f, 0.27f), 82f),  // 13 : le volant de dessus
     };
 
     /// <summary>Lumière d'appoint dans l'habitacle, pour les photos seulement.</summary>
@@ -52,6 +53,33 @@ public static partial class EssaisPhotosVoiture
         return h;
     }
 
+    /// <summary>Suite de photos de l'habitacle pendant que le jeu continue.</summary>
+    internal static async Awaitable Film(Banc b, Habitacle h, string nom, int images, float pas, int vue, int parLigne = 6, int l = 330, int haut = 270)
+    {
+        b.OuvrirPlanche(l, haut, parLigne, (images + parLigne - 1) / parLigne);
+        for (int i = 0; i < images; i++)
+        {
+            await b.FinImage();
+            Cabine(b, h, vue);
+            if (i < images - 1) await b.Attendre(pas);
+        }
+        b.FermerPlanche(nom);
+    }
+
+    [Essai(G, 501)]
+    public static async Awaitable Volant(Banc b)
+    {
+        var h = await AuVolant(b);
+        b.Appuyer(Key.D);
+        await Film(b, h, "volant_droite", 18, 0.05f, 13);
+        await b.Attendre(0.3f);
+        b.Relacher(Key.D); b.Appuyer(Key.A);
+        await Film(b, h, "volant_gauche", 24, 0.066f, 13);
+        b.ToutRelacher();
+        await Film(b, h, "volant_retour", 12, 0.07f, 13);
+        EssaisVoiture.Ranger(b, h);
+    }
+
     [Essai(G, 500)]
     public static async Awaitable Assis(Banc b)
     {
@@ -66,6 +94,6 @@ public static partial class EssaisPhotosVoiture
         b.OuvrirPlanche(560, 420, 3, 4);
         Cabine(b, h, 0, 1, 2, 3, 12, 5, 6, 7, 8, 9, 10, 11);
         b.FermerPlanche("assis");
-        Object.Destroy(h.gameObject);
+        EssaisVoiture.Ranger(b, h);
     }
 }

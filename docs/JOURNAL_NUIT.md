@@ -18,6 +18,7 @@ Point de départ : étiquette Git `avant-nuit`. Pour tout annuler : `git reset -
 | DEPLACEMENT | 8. Sauter, tomber, saut agressif | faite | 59 réussies |
 | VOITURE | 1. Préparer la voiture | faite | 25 réussies : 35 pièces mobiles, 41 points de contact, conduite identique au centimètre |
 | VOITURE | 2. S'asseoir au volant | faite | 22 réussies : mains à moins de 1 cm du volant, deux personnages différents |
+| VOITURE | 3. Le volant et les reprises de mains | faite | 11 réussies : butée à butée à 700°/s, toujours une main dessus, bras jamais croisés |
 
 Anciens tests (armes, vie, chute) relancés après la dernière étape : 169 réussis, 0 échec. Le jeu compile aussi en dehors de l'éditeur.
 
@@ -67,6 +68,8 @@ Menu **Tunis Noir > Essais > Lancer tous les essais**. Le jeu démarre dans la s
 - **Assis au volant** : tout est calculé d'après la vraie voiture et le squelette, sans animation. Le siège, le dossier et la profondeur du volant se règlent tout seuls selon la taille du personnage. Un second modèle marche sans rien changer.
 - **Voitures sans fiche** (la Lada) : le personnage disparaît en montant, comme avant.
 - **Panneau de test de la voiture : F3.** La vue depuis le siège passager s'y allume, seulement dans l'éditeur.
+- **Volant tenu par les mains** : à fond, la main qui tient seule peut ralentir un instant le volant affiché, le temps que l'autre reprenne. Les roues, elles, n'attendent jamais.
+- **Bras trop courts en haut du volant** : l'épaule avance et le dos décolle du siège, juste ce qu'il faut. Le même mécanisme sert pour tout objet éloigné (radio, portière).
 
 ## Problèmes notés
 

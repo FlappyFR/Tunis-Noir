@@ -19,6 +19,14 @@ public static partial class EssaisVoiture
         return o.GetComponent<Habitacle>();
     }
 
+    /// <summary>Le joueur descend, puis la voiture d'essai disparaît (l'inverse emporterait le joueur avec elle).</summary>
+    internal static void Ranger(Banc b, Habitacle h)
+    {
+        b.ToutRelacher();
+        b.Joueur.GetComponent<PlayerVehicleInteraction>().DescendreToutDeSuite(new Vector3(-20f, 0f, 0f));
+        if (h != null) UnityEngine.Object.Destroy(h.gameObject);
+    }
+
     private static int Triangles(Transform t, string nom) => (int)(t.GetComponentsInChildren<MeshFilter>(true).First(f => f.name == nom).sharedMesh.triangles.Length / 3);
 
     [Essai("Voiture", 100)]
@@ -55,7 +63,7 @@ public static partial class EssaisVoiture
         b.Vrai("le frein à main se lève", Bouge(PieceVehicule.FreinAMain, ContactVehicule.FreinAMain, 24f).y > 0.05f);
         b.Vrai("la poignée se tire vers l'extérieur", Bouge(PieceVehicule.PoigneeGauche, ContactVehicule.PoigneeGauche, 28f).x < -0.005f);
         b.Vrai("le pare-soleil descend", Bouge(PieceVehicule.PareSoleilGauche, ContactVehicule.PareSoleilGauche, 95f).y < -0.08f);
-        UnityEngine.Object.Destroy(h.gameObject);
+        Ranger(b, h);
     }
 
     /// <summary>Le joueur est au volant d'une voiture neuve.</summary>
@@ -100,7 +108,7 @@ public static partial class EssaisVoiture
         for (int i = 0; i < 90; i++)
         {
             await b.FinImage();
-            for (int c = 0; c < 2; c++) pireMain = Mathf.Max(pireMain, h.AngleVolant is > -35f and < 35f ? MainAuVolant(h, corps, c) : 0f);
+            for (int c = 0; c < 2; c++) pireMain = Mathf.Max(pireMain, b.Joueur.GetComponent<MainsVolant>().Etat(c) == MainsVolant.EtatMain.Tient ? MainAuVolant(h, corps, c) : 0f);
             pirePied = Mathf.Max(pirePied, corps.Pieds[1].Manque);
             pireTete = Mathf.Max(pireTete, (corps.Local(corps.Corps.Bassin.position) - bassin).magnitude);
         }
@@ -120,7 +128,7 @@ public static partial class EssaisVoiture
         await b.Attendre(0.5f);
         await b.FinImage();
         b.Vrai("à pied : ses animations reviennent", !corps.Assis && corps.Corps.Animator.enabled && corps.Corps.Tete.position.y - b.Pos.y > 1.4f && b.Etats.Nom == "Immobile", $"tête à {corps.Corps.Tete.position.y - b.Pos.y:0.00} m, {b.Etats.Nom}");
-        UnityEngine.Object.Destroy(h.gameObject);
+        Ranger(b, h);
     }
 
 
@@ -161,7 +169,7 @@ public static partial class EssaisVoiture
         EssaisPhotosVoiture.Eclairer(h);
         EssaisPhotosVoiture.Cabine(b, h, 0, 5, 12);
         b.FermerPlanche("assis_rocketbox");
-        UnityEngine.Object.Destroy(h.gameObject);
+        Ranger(b, h);
     }
 
     [Essai("Voiture", 101)]
@@ -218,6 +226,6 @@ public static partial class EssaisVoiture
         for (int i = 0; i < 60; i++) { await b.Image(); plus = Mathf.Max(plus, Mathf.Abs(h.VitesseVolant)); }
         b.Vrai("volant affiché : jamais plus de 700° par seconde", plus <= 701f && h.AngleVolant < -300f, $"{plus:0}°/s, butée à {h.AngleVolant:0}°");
         b.ToutRelacher();
-        UnityEngine.Object.Destroy(h.gameObject);
+        Ranger(b, h);
     }
 }

@@ -30,6 +30,8 @@ public class Habitacle : MonoBehaviour
     public float AngleVolant { get; private set; }
     /// <summary>Vitesse de rotation du volant, en degrés par seconde.</summary>
     public float VitesseVolant { get; private set; }
+    /// <summary>Vitesse que les mains peuvent suivre, pour cette image seulement.</summary>
+    public float VitessePossible { get; set; } = float.PositiveInfinity;
     /// <summary>Enfoncement des pédales, de 0 à 1. L'embrayage est commandé par la boîte de vitesses.</summary>
     public float PedaleAccelerateur { get; private set; }
     public float PedaleFrein { get; private set; }
@@ -168,9 +170,13 @@ public class Habitacle : MonoBehaviour
         if (dt <= 0f) return;
         var c = Conduite;
 
-        float avant = AngleVolant;
-        AngleVolant = Mathf.MoveTowards(AngleVolant, c.AngleRoues * fiche.rapportDeDirection, fiche.vitesseDuVolant * dt);
-        VitesseVolant = (AngleVolant - avant) / dt;
+        // Le volant prend de l'élan, puis ralentit juste assez tôt pour s'arrêter à la bonne place
+        float reste = c.AngleRoues * fiche.rapportDeDirection - AngleVolant;
+        float voulue = Mathf.Sign(reste) * Mathf.Min(Mathf.Min(fiche.vitesseDuVolant, VitessePossible), Mathf.Sqrt(2f * fiche.elanDuVolant * Mathf.Abs(reste)), Mathf.Abs(reste) / dt);
+        VitesseVolant = Mathf.MoveTowards(VitesseVolant, voulue, fiche.elanDuVolant * dt);
+        if (Mathf.Abs(VitesseVolant * dt) > Mathf.Abs(reste) && VitesseVolant * reste >= 0f) VitesseVolant = reste / dt;
+        AngleVolant += VitesseVolant * dt;
+        VitessePossible = float.PositiveInfinity;
         Tourner(PieceVehicule.Volant, AngleVolant);
 
         // Le pied enfonce la pédale : très vite, mais pas d'un coup
