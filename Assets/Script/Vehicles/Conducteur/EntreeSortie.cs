@@ -585,8 +585,8 @@ public class EntreeSortie : MonoBehaviour
             new Cle(0f, a, 0f, da, 0f, 0f, 1f),
             new Cle(0.32f, new Vector3(a.x + s * 0.10f, y + 0.055f, a.z + 0.02f), s * 10f, 3f, s * 18f, 14f, 1f),
             new Cle(0.80f, new Vector3(s * 0.02f, y + 0.10f, a.z - 0.01f), s * 7f, 2f, s * 29f, 22f, 0.95f),
-            new Cle(1.18f, new Vector3(b.x - s * 0.10f, y + 0.05f, b.z), -s * 5f, 6f, s * 15f, 20f, 1f),
-            new Cle(1.42f, new Vector3(b.x - s * 0.02f, b.y + 0.004f, b.z), -s * 3f, db * 0.6f, s * 9f, 19f, 1f),
+            new Cle(1.12f, new Vector3(b.x - s * 0.11f, y + 0.045f, b.z), -s * 5f, 9f, s * 18f, 16f, 1f),
+            new Cle(1.36f, new Vector3(b.x - s * 0.01f, b.y, b.z), -s * 2f, db * 0.98f, s * 4f, 2f, 1f),
             new Cle(1.60f, b, 0f, db, 0f, 0f, 1f),
         };
         Array.Clear(pasFait, 0, pasFait.Length);
@@ -844,6 +844,7 @@ public class EntreeSortie : MonoBehaviour
             {
                 bassin = new Vector3(Courbe(c => c.bassin.x), Courbe(c => c.bassin.y), Courbe(c => c.bassin.z)),
                 lacet = Courbe(c => c.lacet), dos = Courbe(c => c.dos), cote = Courbe(c => c.cote), courbe = Courbe(c => c.courbe), assise = Mathf.Clamp01(Courbe(c => c.assise)),
+                sousLeToit = EnCours == Phase.Glisser,
             };
         }
         var l = corps.Libre ?? default;

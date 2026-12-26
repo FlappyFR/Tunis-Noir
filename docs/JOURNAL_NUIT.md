@@ -21,6 +21,7 @@ Point de départ : étiquette Git `avant-nuit`. Pour tout annuler : `git reset -
 | VOITURE | 3. Le volant et les reprises de mains | faite | 11 réussies : butée à butée à 700°/s, toujours une main dessus, bras jamais croisés |
 | VOITURE | 4. Le poids du corps et le regard | faite | 18 réussies : 1,2° par m/s² vers l'extérieur, ceinture qui retient, rétroviseur toutes les 6 à 12 s, marche arrière retourné |
 | VOITURE | 5. Entrer et sortir | faite | 60 réussies, dont 100 entrées et sorties au hasard : jamais bloqué, jamais dans le décor |
+| VOITURE | 6. Réponse de la caisse | faite | 28 réussies : 1 cm d'enfoncement, immobile en 0,8 s, jamais plus de 3 cm ni 1,5° |
 
 Anciens tests (armes, vie, chute) relancés après la dernière étape : 169 réussis, 0 échec. Le jeu compile aussi en dehors de l'éditeur.
 
@@ -80,6 +81,11 @@ Menu **Tunis Noir > Essais > Lancer tous les essais**. Le jeu démarre dans la s
 - **Carthago à deux portes** : pas d'entrée par l'arrière. Le document la prévoit pour les voitures à quatre portes.
 - **E en roulant (2 à 30 km/h)** : il freine, puis descend. Sauter en marche arrive à l'étape 10.
 - **Sortie pressée** : le moteur reste allumé et la portière ouverte, comme demandé.
+
+- **Caisse qui bouge** : seuls les morceaux dessinés de la voiture et le personnage assis sont décalés, juste avant l'affichage. Les collisions, les roues et la conduite ne le sentent pas.
+- **Pendentif** : j'ai ajouté une petite khamsa avec une perle bleue sous le rétroviseur, et les deux sangles de ceinture qui manquaient au modèle. Formes simples, à refaire par un graphiste.
+- **Sauter sur le capot** : la suspension travaille et la tôle garde une marque, avec le système de dégâts qui existait déjà.
+- **S'appuyer contre la voiture** : pas encore branché, il faut d'abord la posture « adossé ». `ReponseCaisse.Peser` est prêt pour ça.
 
 ## Problèmes notés
 

@@ -95,8 +95,14 @@ MonoBehaviour:
     piece: 13
     objet: PorteClefs_LOD0
     axe: {x: 1, y: 0, z: 0}
-    axe2: {x: 0, y: 0, z: 0}
+    axe2: {x: 0, y: 0, z: 1}
     course: 30
+  - nom: Pendentif (Pendentif_LOD0)
+    piece: 35
+    objet: Pendentif_LOD0
+    axe: {x: 1, y: 0, z: 0}
+    axe2: {x: 0, y: 0, z: 1}
+    course: 65
   - nom: AiguilleRegime (Aiguille_Regime_LOD0)
     piece: 20
     objet: Aiguille_Regime_LOD0
@@ -485,8 +491,10 @@ MonoBehaviour:
   rayonDuVolant: 0.1862371
   rayonDuBoudin: 0.015612274
   hauteurDuCercle: 0.00012976931
+  reglageDuVolant: 0.04
   rapportDeDirection: 15
   vitesseDuVolant: 700
+  elanDuVolant: 5500
   vitesseParRapport:
   - 0.21
   - 0.38
@@ -508,6 +516,7 @@ MonoBehaviour:
   degresParKmh: 1.0875
   dossier: 23.5
   reglageDossier: {x: 12, y: 32}
+  baisseDuSiege: 0.03
   courseDuSiege: {x: 0.1, y: 0.12}
   hauteurSousPlafond: 0.8399999
   plancher: 0.219

@@ -162,6 +162,22 @@ public static class EssaisEntree
         EssaisVoiture.Ranger(b, h);
     }
 
+    // Des points du pare-brise tous les 4 cm environ, dans le repère de la voiture
+    private static List<Vector3> PointsDuPareBrise(Habitacle h)
+    {
+        var liste = new List<Vector3>();
+        var f = h.transform.Find("Glass_Windshield/Glass_Windshield_LOD0").GetComponent<MeshFilter>();
+        var v = f.sharedMesh.vertices; var t = f.sharedMesh.triangles;
+        for (int i = 0; i < t.Length; i += 3)
+        {
+            Vector3 a = L(v[t[i]]), b = L(v[t[i + 1]]), c = L(v[t[i + 2]]);
+            int n = Mathf.CeilToInt(Mathf.Max((a - b).magnitude, Mathf.Max((b - c).magnitude, (c - a).magnitude)) / 0.04f);
+            for (int x = 0; x <= n; x++) for (int y = 0; y <= n - x; y++) liste.Add(a + (b - a) * (x / (float)n) + (c - a) * (y / (float)n));
+        }
+        return liste;
+        Vector3 L(Vector3 p) => h.transform.InverseTransformPoint(f.transform.TransformPoint(p));
+    }
+
     [Essai("Entrer", 143)]
     public static async Awaitable CotePassager(Banc b)
     {
@@ -171,17 +187,21 @@ public static class EssaisEntree
         await b.Jusqua(() => g.EnCours == EntreeSortie.Phase.Entrer, 5f);
         b.Egal("mur a gauche : il prend la portiere droite", g.Cote, 1);
         await b.Jusqua(() => g.EnCours == EntreeSortie.Phase.Glisser, 4f);
-        float debut = Time.time, haut = 0f, avant = -9f;
+        float debut = Time.time, haut = 0f, avant = -9f, loin = 9f;
+        var vitre = PointsDuPareBrise(h);
         b.Vrai("portiere droite refermee avant de glisser", Portiere.De(h, 1).Fermee);
         while (g.EnCours == EntreeSortie.Phase.Glisser && Time.time - debut < 3f)
         {
             await b.FinImage();
             Vector3 l = h.transform.InverseTransformPoint(c.Corps.Tete.position);
             haut = Mathf.Max(haut, l.y); avant = Mathf.Max(avant, l.z);
+            // Milieu du crâne : un peu au-dessus et en avant de l'articulation du cou
+            Vector3 crane = c.Corps.Tete.position + h.transform.TransformDirection(0f, 0.09f, 0.02f);
+            foreach (var p in vitre) loin = Mathf.Min(loin, Vector3.Distance(p, h.transform.InverseTransformPoint(crane)));
         }
         b.Vrai("glisse en 1,6 s", Time.time - debut > 1.4f && Time.time - debut < 1.8f, Time.time - debut);
         b.Vrai("la tete reste sous le toit", haut < 1.15f, haut);
-        b.Vrai("la tete reste loin du pare-brise", avant < 0f, avant);
+        b.Vrai("la tete ne touche pas le pare-brise", loin > 0.115f && vitre.Count > 20, $"{loin * 100f:0} cm du milieu du crane, {vitre.Count} points");
         b.Vrai("au volant", h.Conduite.Voiture.HasDriver && c.Conduit && !c.Libre.HasValue);
         // Et le geste inverse : le mur est toujours là
         await b.Attendre(0.5f);

@@ -21,6 +21,7 @@ public class Habitacle : MonoBehaviour
         public Quaternion rotation;
         public Matrix4x4 versLaPiece;            // du repère de la voiture au repos à celui de la pièce
         public float valeur, valeur2;
+        public bool dessinee;                    // elle-même décalée par ReponseCaisse, pas seulement ses enfants
         public bool EnPlace => t != null && t.parent == parent;
     }
 
@@ -44,7 +45,19 @@ public class Habitacle : MonoBehaviour
     private float regimeAffiche, vitesseAffichee, temperature;
     private bool prete;
 
-    private void Awake() => Preparer();
+    /// <summary>
+    /// Décalage de la caisse visible à la fin de l'image, dans le repère de la voiture (voir ReponseCaisse). Rien pendant que les scripts calculent :
+    /// les mains visent les vraies places, puis tout est décalé d'un bloc.
+    /// </summary>
+    public Matrix4x4? Affichage { get; set; }
+    /// <summary>Du repère de la voiture au monde, pour ce qui est posé sur la caisse visible.</summary>
+    public Matrix4x4 VersLeMonde => Affichage.HasValue ? transform.localToWorldMatrix * Affichage.Value : transform.localToWorldMatrix;
+
+    private void Awake()
+    {
+        Preparer();
+        if (fiche != null && !TryGetComponent<ObjetsSuspendus>(out _)) { gameObject.AddComponent<ObjetsSuspendus>(); gameObject.AddComponent<Ceintures>(); }
+    }
 
     private void Preparer()
     {
@@ -64,7 +77,7 @@ public class Habitacle : MonoBehaviour
                 donnees = p, t = t, parent = t.parent, position = t.localPosition, rotation = t.localRotation,
                 axe = Quaternion.Inverse(versVoiture) * p.axe.normalized,
                 axe2 = p.axe2 == Vector3.zero ? Vector3.zero : Quaternion.Inverse(versVoiture) * p.axe2.normalized,
-                versLaPiece = t.worldToLocalMatrix * transform.localToWorldMatrix,
+                versLaPiece = t.worldToLocalMatrix * transform.localToWorldMatrix, dessinee = t.TryGetComponent<MeshRenderer>(out _),
             };
         }
     }
@@ -143,11 +156,12 @@ public class Habitacle : MonoBehaviour
         Preparer();
         point = transform.position; normale = transform.up; doigts = transform.forward;
         if (!contacts.TryGetValue(c, out var k)) return false;
-        Matrix4x4 m = transform.localToWorldMatrix;
+        Matrix4x4 m = VersLeMonde;
         if (k.suit != PieceVehicule.Aucune)
         {
             if (!pieces.TryGetValue(k.suit, out var p) || !p.EnPlace) return false;
             m = p.t.localToWorldMatrix * p.versLaPiece;
+            if (Affichage.HasValue && !p.dessinee) m = VersLeMonde * transform.worldToLocalMatrix * m;
         }
         point = m.MultiplyPoint3x4(k.point);
         normale = m.MultiplyVector(k.normale).normalized;
@@ -177,6 +191,9 @@ public class Habitacle : MonoBehaviour
         dehors = Quaternion.AngleAxis(cadran, vers) * midi;
         tangente = Vector3.Cross(vers, dehors);
         point = base_.TransformPoint(m.position) + vers * fiche.hauteurDuCercle + dehors * fiche.rayonDuVolant;
+        if (!Affichage.HasValue) return;
+        Matrix4x4 a = VersLeMonde * transform.worldToLocalMatrix;
+        (point, dehors, tangente, vers) = (a.MultiplyPoint3x4(point), a.MultiplyVector(dehors), a.MultiplyVector(tangente), a.MultiplyVector(vers));
     }
 
     // ------------------------------------------------------------------

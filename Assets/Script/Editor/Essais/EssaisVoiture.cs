@@ -37,7 +37,7 @@ public static partial class EssaisVoiture
         await b.Placer(new Vector3(-20f, 0f, 0f));
         var h = await Auto(b);
         var manque = h.Fiche.pieces.Where(p => !h.A(p.piece)).Select(p => p.objet).ToArray();
-        b.Vrai("toutes les pièces de la fiche existent", manque.Length == 0 && h.Fiche.pieces.Count >= 35, $"{h.Fiche.pieces.Count} pièces ; manque : {string.Join(", ", manque)}");
+        b.Vrai("toutes les pièces de la fiche existent", manque.Length == 0 && h.Fiche.pieces.Count >= 36, $"{h.Fiche.pieces.Count} pièces ; manque : {string.Join(", ", manque)}");
         var contacts = Enum.GetValues(typeof(ContactVehicule)).Cast<ContactVehicule>().Where(c => !h.AContact(c)).ToArray();
         b.Vrai("tous les points de contact existent, sauf la poignée du toit", contacts.Length == 1 && contacts[0] == ContactVehicule.PoigneeDuToit, string.Join(", ", contacts));
 
@@ -45,7 +45,7 @@ public static partial class EssaisVoiture
         var fbx = AssetDatabase.LoadAssetAtPath<GameObject>(Modele).transform;
         int avant = Triangles(fbx, "Interior_LOD0"), apres = Triangles(h.transform, "Interior_LOD0");
         foreach (var f in h.transform.GetComponentsInChildren<MeshFilter>(true))
-            if (f.transform.parent.name == "Interior" && f.name != "Interior_LOD0" && f.name.EndsWith("_LOD0") && f.name != "Clef_LOD0" && !f.name.StartsWith("Rails"))
+            if (f.transform.parent.name == "Interior" && f.name != "Interior_LOD0" && f.name.EndsWith("_LOD0") && f.name != "Clef_LOD0" && f.name != "Pendentif_LOD0" && !f.name.StartsWith("Rails"))
                 apres += f.sharedMesh.triangles.Length / 3 / (f.name.StartsWith("PareSoleil") ? 2 : 1);
         b.Vrai("l'habitacle garde tous ses triangles (plus ceux qui bouchent le plafond)", apres >= avant && apres <= avant + 8, $"{apres} pour {avant}");
         b.Vrai("le volant a de vraies mesures", Mathf.Abs(h.Fiche.rayonDuVolant - 0.188f) < 0.006f && h.Fiche.rayonDuBoudin is > 0.008f and < 0.02f, $"rayon {h.Fiche.rayonDuVolant * 100f:0.0} cm, boudin {h.Fiche.rayonDuBoudin * 100f:0.0} cm");

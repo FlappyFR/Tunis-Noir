@@ -86,6 +86,9 @@ public static class PreparerCarthago
         morceaux.Add(new Morceau { nom = "Clef_LOD0", parent = I, pivot = serrure, maillage = FormeClef(), matieres = new[] { chrome, noir } });
         morceaux.Add(new Morceau { nom = "PorteClefs_LOD0", parent = "Clef_LOD0", pivot = serrure + V(0.038f, -0.010f, 0f), maillage = FormePorteClefs(), matieres = new[] { chrome, noir } });
 
+        // --- Le pendentif du rétroviseur : une khamsa et sa perle bleue ---
+        morceaux.Add(new Morceau { nom = "Pendentif_LOD0", parent = I, pivot = V(-0.045f, 1.196f, 0.205f), maillage = FormePendentif(), matieres = new[] { noir, chrome, PerleBleue() } });
+
         Enregistrer(morceaux, restes);
         var fiche = RemplirLaFiche(surface, serrure);
         MesurerLeVolant(modele, fiche);
@@ -152,6 +155,31 @@ public static class PreparerCarthago
         f.Boite(0, V(0f, -0.034f, 0f), V(0.0018f, 0.032f, 0.010f));         // une autre clé
         f.Boite(1, V(0.0022f, -0.040f, 0.002f), V(0.0028f, 0.046f, 0.018f)); // plaquette
         return f.Maillage("PorteClefs_LOD0");
+    }
+
+    private static Mesh FormePendentif()
+    {
+        var f = new Formes();
+        f.Cylindre(0, V(0f, 0f, 0f), V(0f, -0.086f, 0f), 0.0008f, 6);          // cordon
+        f.Cylindre(2, V(0f, -0.078f, 0f), V(0f, -0.088f, 0f), 0.0058f, 14);    // perle
+        f.Cylindre(1, V(0f, -0.088f, 0f), V(0f, -0.093f, 0f), 0.0014f, 8);
+        f.Boite(1, V(0f, -0.103f, 0f), V(0.023f, 0.020f, 0.0022f));            // paume, doigts vers le bas
+        foreach (var (x, h) in new[] { (-0.0070f, 0.017f), (0f, 0.021f), (0.0070f, 0.017f) }) f.Boite(1, V(x, -0.113f - h * 0.5f, 0f), V(0.0056f, h, 0.0022f));
+        foreach (float s in new[] { -1f, 1f }) { f.Boite(1, V(s * 0.0140f, -0.108f, 0f), V(0.0052f, 0.014f, 0.0022f)); f.Boite(1, V(s * 0.0168f, -0.114f, 0f), V(0.0040f, 0.008f, 0.0022f)); }
+        f.Cylindre(2, V(0f, -0.104f, -0.0019f), V(0f, -0.104f, 0.0019f), 0.0052f, 16); // l'œil, des deux côtés
+        return f.Maillage("Pendentif_LOD0");
+    }
+
+    private static Material PerleBleue()
+    {
+        const string chemin = "Assets/Vehicles/Carthago406/C406_PerleBleue.mat";
+        var m = AssetDatabase.LoadAssetAtPath<Material>(chemin);
+        if (m != null) return m;
+        m = new Material(Shader.Find("Universal Render Pipeline/Lit"));
+        m.SetColor("_BaseColor", new Color(0.02f, 0.13f, 0.55f));
+        m.SetFloat("_Smoothness", 0.92f);
+        AssetDatabase.CreateAsset(m, chemin);
+        return m;
     }
 
     // ------------------------------------------------------------------
@@ -253,7 +281,8 @@ public static class PreparerCarthago
         Piece(P.BoutonStation, "Bouton_Station_LOD0", facade, 30f);
         Piece(P.Detresse, "Bouton_Detresse_LOD0", -y, 0.004f);
         Piece(P.Clef, "Clef_LOD0", -x, 70f);
-        Piece(P.PorteClefs, "PorteClefs_LOD0", x, 30f);
+        Piece(P.PorteClefs, "PorteClefs_LOD0", x, 30f, z);
+        Piece(P.Pendentif, "Pendentif_LOD0", x, 65f, z);
         Piece(P.AiguilleRegime, "Aiguille_Regime_LOD0", cadran, 260f);
         Piece(P.AiguilleVitesse, "Aiguille_Vitesse_LOD0", cadran, 260f);
         Piece(P.AiguilleEssence, "Aiguille_Essence_LOD0", cadran, 100f);

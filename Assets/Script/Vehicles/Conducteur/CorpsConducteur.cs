@@ -53,6 +53,8 @@ public class CorpsConducteur : MonoBehaviour
         public float lacet, dos, cote, courbe;
         /// <summary>0 = debout, 1 = assis.</summary>
         public float assise;
+        /// <summary>Il se déplace à l'intérieur : il baisse la tête juste assez pour ne pas toucher le toit.</summary>
+        public bool sousLeToit;
     }
 
     /// <summary>Donnée à chaque image par EntreeSortie. null = assis normalement sur son siège.</summary>
@@ -202,7 +204,7 @@ public class CorpsConducteur : MonoBehaviour
     /// <summary>Tête : inclinaison en plus, en degrés.</summary>
     public float TetePenchee { get; set; }
 
-    private float respiration;
+    private float respiration, sommetDuCrane = 0.2f, plie, elanPlie;
     private readonly Vector3[] coudeActuel = new Vector3[2];
     private Vector3 allonge, elanAllonge;
 
@@ -219,7 +221,7 @@ public class CorpsConducteur : MonoBehaviour
         coudeActuel[0] = coudeActuel[1] = Vector3.zero;
         allonge = elanAllonge = Vector3.zero;
         Libre = null;
-        raccord = 0f;
+        raccord = plie = elanPlie = 0f;
         for (int c = 0; c < 2; c++) { Mains[c].Oublier(); Pieds[c].Oublier(); }
         Regard = Epaules = Vector2.zero;
         Bassin = TetePenchee = Hochement = 0f;
@@ -339,8 +341,8 @@ public class CorpsConducteur : MonoBehaviour
     }
 
     /// <summary>Du repère de la voiture à celui du monde.</summary>
-    public Vector3 Monde(Vector3 p) => Voiture.transform.TransformPoint(p);
-    public Vector3 Local(Vector3 p) => Voiture.transform.InverseTransformPoint(p);
+    public Vector3 Monde(Vector3 p) => Voiture.VersLeMonde.MultiplyPoint3x4(p);
+    public Vector3 Local(Vector3 p) => Voiture.Affichage.HasValue ? Voiture.VersLeMonde.inverse.MultiplyPoint3x4(p) : Voiture.transform.InverseTransformPoint(p);
 
     // ------------------------------------------------------------------
     // Siège
@@ -363,6 +365,7 @@ public class CorpsConducteur : MonoBehaviour
         Regler(0f, f.dossier);
         float plafond = Local(Voiture.Point(Conduit ? ContactVehicule.AssiseConducteur : ContactVehicule.AssisePassager)).y + f.hauteurSousPlafond - gardeAuPlafond;
         float tete = Local(Corps.Tete.position).y, crane = Crane() - tete;
+        sommetDuCrane = crane;
         if (tete + crane > plafond) { baisse = Mathf.Min(f.baisseDuSiege, tete + crane - plafond); Regler(0f, f.dossier); tete = Local(Corps.Tete.position).y; }
         if (!Conduit)
         {
@@ -457,6 +460,26 @@ public class CorpsConducteur : MonoBehaviour
         }
         for (int c = 0; c < 2; c++) Mains[c].Avancer(dt);
         PoserLeDos();
+        // Il entre, sort ou change de siège : il se penche de côté et arrondit le dos, juste assez pour que la tête passe sous le toit
+        Vector3 assisePrevue = hanche;
+        float plieVoulu = 0f, courbe = l.courbe, penche = l.cote, versLe = Mathf.Clamp(l.cote / 6f, -1f, 1f);
+        void Plier(float part) { (l.courbe, l.cote) = (courbe + 24f * part, penche + versLe * 20f * part); hanche = assisePrevue - v.forward * (0.05f * part); }
+        if (l.sousLeToit && Depasse() > 0f)
+        {
+            float a = 0f, b = 1.2f;
+            for (int i = 0; i < 7; i++)
+            {
+                float milieu = (a + b) * 0.5f;
+                Plier(milieu);
+                PoserLeDos();
+                if (Depasse() > 0f) a = milieu; else b = milieu;
+            }
+            plieVoulu = b;
+        }
+        plie = dt > 0f ? Mathf.SmoothDamp(plie, plieVoulu, ref elanPlie, plieVoulu > plie ? 0.05f : 0.1f, 20f, dt) : plieVoulu;
+        if (!l.sousLeToit) plie = elanPlie = 0f; // Raccorder fait la transition
+        Plier(plie);
+        if (plieVoulu > 0f || plie > 0.0005f) PoserLeDos();
         if (Allonger(dt, hanche)) PoserLeDos();
 
         // --- Tête : elle garde les yeux droits ---
@@ -503,6 +526,18 @@ public class CorpsConducteur : MonoBehaviour
         Raccord(dt);
     }
     private Quaternion base_;
+
+    // De combien le crâne dépasse le plafond, en mètres. Le toit descend vers les portières et vers le pare-brise ; dehors, il n'y a pas de limite.
+    private float Depasse()
+    {
+        Vector3 t = Local(Corps.Tete.position);
+        float dehors = Mathf.Abs(t.x);
+        if (dehors > 0.74f || t.z > 0.45f || t.z < -1.1f) return -1f;
+        float plafond = Voiture.PointAuRepos(ContactVehicule.AssiseConducteur).y + Voiture.Fiche.hauteurSousPlafond - 0.012f
+                        - Mathf.Max(0f, dehors - 0.44f) * 0.30f - Mathf.Max(0f, t.z + 0.06f) * 0.45f
+                        + Mathf.InverseLerp(0.60f, 0.74f, dehors) * 0.30f; // au bord de l'ouverture, la limite s'efface doucement
+        return t.y + sommetDuCrane - plafond;
+    }
 
     // L'épaule accompagne : vers l'avant avec la portée, vers le haut quand la main monte
     private void PoserLEpaule(int c, Quaternion haut, float souffle)

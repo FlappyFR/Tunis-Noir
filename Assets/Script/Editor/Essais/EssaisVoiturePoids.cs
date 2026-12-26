@@ -29,7 +29,7 @@ public static partial class EssaisVoiture
         return o;
     }
 
-    private static async Awaitable Lancer(Banc b, Habitacle h, float kmh)
+    internal static async Awaitable Lancer(Banc b, Habitacle h, float kmh)
     {
         b.Appuyer(Key.W);
         await b.Jusqua(() => h.Conduite.VitesseKmh > kmh, 14f);
