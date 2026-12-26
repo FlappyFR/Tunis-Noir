@@ -1,0 +1,96 @@
+using System;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+/// <summary>
+/// Menu « Tunis Noir → Essais » : lance les tests en jeu dans la scène Essai, sans toucher à la scène ouverte dans l'éditeur.
+/// Le résultat est écrit dans la console et dans Logs/Essais.txt ; les photos sont dans Logs/Photos.
+/// </summary>
+public static class LanceurEssais
+{
+    public const string Scene = "Assets/Scenes/Essai.unity";
+    private const string CleFiltre = "TunisNoir.Essais.Filtre", CleQuitter = "TunisNoir.Essais.Quitter";
+
+    [MenuItem("Tunis Noir/Essais/Lancer tous les essais", priority = 40)]
+    private static void Tout() => LancerDepuisLeMenu("");
+    [MenuItem("Tunis Noir/Essais/Lancer les essais de déplacement", priority = 41)]
+    private static void Deplacement() => LancerDepuisLeMenu("Deplacement");
+
+    private static void LancerDepuisLeMenu(string filtre)
+    {
+        SessionState.SetString(CleFiltre, "=" + filtre);
+        SessionState.SetBool(CleQuitter, true);
+        if (EditorApplication.isPlaying) Demarrer(filtre, false); else EditorApplication.EnterPlaymode();
+    }
+
+    [InitializeOnLoadMethod]
+    private static void Ecouter()
+    {
+        EditorApplication.playModeStateChanged += etat =>
+        {
+            if (etat != PlayModeStateChange.EnteredPlayMode) return;
+            string filtre = SessionState.GetString(CleFiltre, "");
+            SessionState.EraseString(CleFiltre);
+            if (filtre.StartsWith("=")) Demarrer(filtre.Substring(1), SessionState.GetBool(CleQuitter, false));
+        };
+    }
+
+    /// <summary>
+    /// Lance les essais, une fois en jeu. filtre : groupes ou noms de tests séparés par des virgules (vide = tous).
+    /// </summary>
+    public static async void Demarrer(string filtre, bool quitterApres)
+    {
+        Application.runInBackground = true;
+        var banc = new Banc();
+        try
+        {
+            EditorSceneManager.LoadSceneInPlayMode(Scene, new LoadSceneParameters(LoadSceneMode.Single));
+            for (int i = 0; i < 6; i++) await Awaitable.NextFrameAsync();
+            Trouver(banc);
+            banc.Brancher();
+            await banc.Image(2);
+
+            var mots = filtre.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries).Select(m => m.Trim()).ToArray();
+            var tests = TypeCache.GetMethodsWithAttribute<EssaiAttribute>()
+                .Select(m => (methode: m, essai: m.GetCustomAttribute<EssaiAttribute>()))
+                .Where(t => mots.Length == 0 || mots.Any(m => t.essai.Groupe == m || t.methode.Name == m))
+                .OrderBy(t => t.essai.Ordre).ThenBy(t => t.methode.Name);
+
+            foreach (var (methode, essai) in tests)
+            {
+                banc.TestEnCours = methode.Name;
+                try { await (Awaitable)methode.Invoke(null, new object[] { banc }); }
+                catch (Exception e) { banc.Vrai("sans erreur", false, (e.InnerException ?? e).ToString()); }
+                banc.ToutRelacher();
+                if (!EditorApplication.isPlaying) return;
+            }
+        }
+        catch (Exception e) { Debug.LogError("[T] ECHEC lanceur : " + e); }
+        finally
+        {
+            banc.Debrancher();
+            Time.captureDeltaTime = 0f;
+            Time.timeScale = 1f;
+        }
+        string bilan = $"BILAN {banc.Reussis} OK, {banc.Rates} echecs";
+        File.WriteAllText("Logs/Essais.txt", bilan + "\n" + banc.Rapport);
+        Debug.Log("[T] " + bilan);
+        Debug.Log("[T] DONE");
+        if (quitterApres) EditorApplication.ExitPlaymode();
+    }
+
+    private static void Trouver(Banc b)
+    {
+        b.Joueur = UnityEngine.Object.FindAnyObjectByType<ThirdPersonController>();
+        b.Moteur = b.Joueur.Moteur;
+        b.Souffle = b.Moteur.Souffle;
+        b.Sante = b.Joueur.GetComponent<Sante>();
+        b.Vue = UnityEngine.Object.FindAnyObjectByType<ThirdPersonCamera>();
+        b.Oeil = b.Vue.GetComponent<Camera>();
+    }
+}

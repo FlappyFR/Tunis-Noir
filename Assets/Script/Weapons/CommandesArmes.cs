@@ -145,6 +145,7 @@ public class CommandesArmes : MonoBehaviour
         bool levee = posture.Fiche != null && posture.Actuelle != Posture.AuRepos;
         personnage.MultiplicateurVitesse = posture.MultiplicateurVitesse;
         personnage.FaceALaCamera = levee || (arme.Occupee && viser.IsPressed());
+        personnage.AuPas = arme.AUneArme && viser.IsPressed() && !viseeAttendRelachement && !roue.Ouverte && !GameCursor.SourisLibre;
         personnage.TirRecent = Time.timeAsDouble - arme.DernierTir.moment < 0.5 || arme.TirEnAttente;
         personnage.AccroupiBloque = roue.Ouverte || roue.ImageDeFermeture == Time.frameCount;
 
@@ -175,6 +176,7 @@ public class CommandesArmes : MonoBehaviour
         if (personnage != null)
         {
             personnage.FaceALaCamera = false;
+            personnage.AuPas = false;
             personnage.AccroupiBloque = false;
         }
         if (vue != null) vue.IsAiming = vue.RegardBloque = false;

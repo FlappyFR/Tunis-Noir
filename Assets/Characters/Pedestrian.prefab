@@ -103,7 +103,7 @@ MonoBehaviour:
   panicSpreadRadius: 8
   calmDistance: 35
   calmDelay: 5
-  knockdownPlayerSpeed: 3
+  knockdownPlayerSpeed: 5
   knockdownCarSpeedKmh: 10
   minGroundTime: 1.5
   maxGroundTime: 8

@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d1b9ec91a709a546bb1aec866f8bb2c, type: 3}
+  m_Name: ReglagesDeplacement
+  m_EditorClassIdentifier: Assembly-CSharp::ReglagesDeplacement
+  marche:
+    vitesse: 1.4
+    rotation: 540
+    bruit: 5
+  trot:
+    vitesse: 4
+    rotation: 400
+    bruit: 12
+  sprint:
+    vitesse: 6.5
+    rotation: 220
+    bruit: 20
+  accroupi:
+    vitesse: 1.2
+    rotation: 400
+    bruit: 2
+  accroupiRapide:
+    vitesse: 2.4
+    rotation: 300
+    bruit: 6
+  acceleration: 10
+  freinage: 14
+  retourAuTrotEssouffle: 0.5
+  angleDemiTour: 135
+  inclinaisonMaximum: 12
+  hauteurDebout: 1.8
+  hauteurAccroupi: 1.1
+  hauteurAccroupiRapide: 1.2
+  vitesseAccroupissement: 3.5
+  penteMaximum: 45
+  marcheMaximum: 0.35
+  vitesseEscalier: 3
+  souffleSprint: -8
+  souffleAccroupiRapide: -4
+  souffleTrot: 3
+  souffleRepos: 12
+  souffleNageLente: 2
+  souffleNageRapide: -5
+  souffleSuspendu: -4
+  souffleSaut: -6
+  souffleSeHisser: -12
+  souffleSautAgressif: -18
+  souffleRattrapage: -8
+  souffleReprise: 30
+  souffleBas: 40
+  souffleTresBas: 15
+  gravite: 14
+  hauteurSaut: 0.6
+  flexionAvantSaut: 0.08
+  toleranceSaut: 0.12
+  controleEnLair: 3
+  vitesseChuteMaximum: 50
+  chuteSansDegat: 3
+  degatsParMetreCarre: 12
+  chuteEffondrement: 5

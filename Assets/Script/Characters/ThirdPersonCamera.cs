@@ -178,6 +178,14 @@ public class ThirdPersonCamera : MonoBehaviour
 
     private void Update() => GameCursor.HandleInput();
 
+    /// <summary>Tourne la caméra d'un coup dans cette direction, en degrés (pitch positif = vers le bas).</summary>
+    public void Orienter(float nouveauYaw, float nouveauPitch)
+    {
+        if (!initialized && target != null) Initialize();
+        yaw = nouveauYaw;
+        pitch = Mathf.Clamp(nouveauPitch, minPitch, maxPitch);
+    }
+
     private void LateUpdate()
     {
         if (target == null) return;

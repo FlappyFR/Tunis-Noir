@@ -1,0 +1,137 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+/// <summary>
+/// Lit le clavier, la souris et la manette, et donne des ordres au corps du joueur (MoteurDeplacement et les gestes).
+/// Aucune règle de déplacement ici.
+///
+/// Clavier (positions physiques, donc ZQSD sur AZERTY) :
+///   Z Q S D se déplacer  |  Alt marcher (bascule)  |  Maj sprinter (maintenir)  |  Ctrl ou C s'accroupir (bascule)
+/// Manette : stick gauche (à moitié = marche), appui sur le stick gauche sprinter, appui sur le stick droit s'accroupir.
+/// </summary>
+[DefaultExecutionOrder(-8)] // après CommandesArmes (qui dit si le joueur vise), avant MoteurDeplacement
+[RequireComponent(typeof(ThirdPersonController), typeof(MoteurDeplacement))]
+[DisallowMultipleComponent]
+public class CommandesJoueur : MonoBehaviour
+{
+    [Tooltip("Stick poussé moins loin que ça : marche. Au-delà : trot.")]
+    [Range(0.3f, 0.95f)] [SerializeField] private float seuilDuTrot = 0.65f;
+
+    /// <summary>Marche choisie avec la touche Alt.</summary>
+    public bool MarcheChoisie { get; private set; }
+    /// <summary>Direction brute demandée par le joueur (x = droite, y = avant).</summary>
+    public Vector2 Stick { get; private set; }
+    public bool SprintMaintenu { get; private set; }
+
+    private ThirdPersonController personnage;
+    private MoteurDeplacement moteur;
+    private InputAction bouger, marcher, sprinter, sprinterStick, accroupir;
+    private bool sprintDuStick;   // clic du stick gauche : le sprint reste jusqu'à ce que le stick revienne au centre
+    private bool stickAuTrot;
+    private bool sprintGagne, visait;
+
+    private void Awake()
+    {
+        personnage = GetComponent<ThirdPersonController>();
+        moteur = GetComponent<MoteurDeplacement>();
+
+        bouger = new InputAction("Bouger", InputActionType.Value);
+        bouger.AddCompositeBinding("2DVector")
+            .With("Up", "<Keyboard>/w")        // « w » = touche Z sur un clavier AZERTY
+            .With("Down", "<Keyboard>/s")
+            .With("Left", "<Keyboard>/a")      // « a » = touche Q sur un clavier AZERTY
+            .With("Right", "<Keyboard>/d");
+        bouger.AddCompositeBinding("2DVector")
+            .With("Up", "<Keyboard>/upArrow")
+            .With("Down", "<Keyboard>/downArrow")
+            .With("Left", "<Keyboard>/leftArrow")
+            .With("Right", "<Keyboard>/rightArrow");
+        bouger.AddBinding("<Gamepad>/leftStick");
+        marcher = Bouton("Marcher", "<Keyboard>/leftAlt");
+        sprinter = Bouton("Sprinter", "<Keyboard>/leftShift");
+        sprinterStick = Bouton("SprinterStick", "<Gamepad>/leftStickPress");
+        accroupir = Bouton("Accroupir", "<Keyboard>/leftCtrl", "<Keyboard>/c", "<Gamepad>/rightStickPress");
+    }
+
+    private static InputAction Bouton(string nom, params string[] touches)
+    {
+        var action = new InputAction(nom, InputActionType.Button);
+        foreach (var touche in touches) action.AddBinding(touche);
+        return action;
+    }
+
+    private System.Collections.Generic.IEnumerable<InputAction> Toutes()
+    {
+        yield return bouger; yield return marcher; yield return sprinter; yield return sprinterStick; yield return accroupir;
+    }
+
+    private void OnEnable()
+    {
+        sprintDuStick = false;
+        foreach (var a in Toutes()) a.Enable();
+    }
+
+    private void OnDisable()
+    {
+        foreach (var a in Toutes()) a.Disable();
+        Stick = Vector2.zero;
+        SprintMaintenu = false;
+    }
+
+    private void OnDestroy() { foreach (var a in Toutes()) a.Dispose(); }
+
+    private void Update()
+    {
+        Stick = Vector2.ClampMagnitude(bouger.ReadValue<Vector2>(), 1f);
+        float force = Stick.magnitude;
+        bool bouge = force > 0.1f;
+
+        if (marcher.WasPressedThisFrame()) MarcheChoisie = !MarcheChoisie;
+        if (accroupir.WasPressedThisFrame() && !personnage.AccroupiBloque) moteur.AccroupiVoulu = !moteur.AccroupiVoulu;
+
+        if (sprinterStick.WasPressedThisFrame()) sprintDuStick = true;
+        if (!bouge) sprintDuStick = false;
+        SprintMaintenu = sprinter.IsPressed() || sprintDuStick;
+
+        // Stick à moitié : marche. Deux seuils, pour ne pas hésiter entre marche et trot
+        stickAuTrot = force > (stickAuTrot ? seuilDuTrot - 0.08f : seuilDuTrot + 0.04f);
+        // Viser et sprinter en même temps : la dernière commande donnée gagne
+        if (personnage.AuPas && !visait) sprintGagne = false;
+        if (sprinter.WasPressedThisFrame() || sprinterStick.WasPressedThisFrame()) sprintGagne = true;
+        visait = personnage.AuPas;
+        bool sprinte = SprintMaintenu && moteur.Souffle.PeutSprinter && (!personnage.AuPas || sprintGagne);
+        Allure allure = sprinte ? Allure.Sprint : MarcheChoisie || personnage.AuPas || !stickAuTrot ? Allure.Marche : Allure.Trot;
+
+        // Une fois l'allure choisie, le stick ne règle plus que la petite marche du tout début de sa course
+        float intensite = !bouge ? 0f : allure == Allure.Marche && !MarcheChoisie && !personnage.AuPas ? Mathf.Clamp(force / 0.5f, 0.35f, 1f) : 1f;
+        moteur.Ordonner(DansLeMonde(Stick) * intensite, allure);
+        moteur.FaceVers = DirectionDuCorps(allure);
+    }
+
+    /// <summary>Direction du stick, relative à la caméra, de longueur 1 (ou 0).</summary>
+    public Vector3 DansLeMonde(Vector2 stick)
+    {
+        if (stick.sqrMagnitude < 0.01f) return Vector3.zero;
+        Vector3 avant = AvantDeLaVue(), droite = Vector3.Cross(Vector3.up, avant);
+        return (avant * stick.y + droite * stick.x).normalized;
+    }
+
+    public Vector3 AvantDeLaVue()
+    {
+        var vue = personnage.Vue;
+        if (vue == null) return Vector3.forward;
+        Vector3 avant = Vector3.ProjectOnPlane(vue.forward, Vector3.up);
+        if (avant.sqrMagnitude < 0.0001f) avant = Vector3.ProjectOnPlane(vue.up, Vector3.up); // caméra à la verticale
+        return avant.normalized;
+    }
+
+    // Arme levée : le corps suit la caméra. Sauf si on s'enfuit en courant vers l'arrière sans tirer :
+    // personne ne court à reculons, on se retourne.
+    private Vector3 DirectionDuCorps(Allure allure)
+    {
+        if (!personnage.FaceALaCamera || allure == Allure.Sprint) return Vector3.zero;
+        Vector3 avant = AvantDeLaVue();
+        bool court = allure != Allure.Marche && !personnage.TirRecent && moteur.DirectionVoulue.sqrMagnitude > 0.01f;
+        return court && Vector3.Angle(avant, moteur.DirectionVoulue) >= 100f ? Vector3.zero : avant;
+    }
+}

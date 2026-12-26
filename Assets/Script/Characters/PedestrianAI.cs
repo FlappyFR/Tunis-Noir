@@ -71,7 +71,7 @@ public class PedestrianAI : MonoBehaviour, ICibleVivante
 
     [Header("Chute (ragdoll)")]
     [Tooltip("Vitesse du joueur (m/s) à partir de laquelle il fait tomber le passant en le percutant. 3 = en courant.")]
-    [SerializeField] private float knockdownPlayerSpeed = 3f;
+    [SerializeField] private float knockdownPlayerSpeed = 5f;
     [Tooltip("Vitesse d'une voiture (km/h) à partir de laquelle elle renverse le passant.")]
     [SerializeField] private float knockdownCarSpeedKmh = 10f;
     [Tooltip("Temps minimal au sol, en secondes.")]
