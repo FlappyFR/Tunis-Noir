@@ -31,6 +31,11 @@ public static class EssaisRadioVoiture
         // Il descend en laissant tourner : la musique continue, etouffee une fois la portiere fermee
         var geste = b.Joueur.GetComponent<EntreeSortie>();
         h.Conduite.PrendreLeContact(true);
+        string journalDroite = "";
+        var droite = Portiere.De(h, 1);
+        droite.Ouverte += _ => journalDroite += $"ouverte à {Time.time:0.00} ({geste.EnCours}) ; ";
+        droite.Claquee += (_, v) => journalDroite += $"claquée à {Time.time:0.00} ({v:0}°/s) ; ";
+        journalDroite += $"E à {Time.time:0.00}, angle {droite.Angle:0.0}, autour : " + string.Join(",", Physics.OverlapSphere(h.transform.position, 4f, ~0, QueryTriggerInteraction.Ignore).Where(x => !x.transform.IsChildOf(h.transform) && !x.transform.IsChildOf(b.Joueur.transform)).Select(x => x.name).Distinct().Take(8)) + " ; ";
         await b.Taper(Key.E); await b.Taper(Key.E);
         await b.Jusqua(() => !c.Assis && !geste.Occupe, 8f);
         await b.Attendre(0.6f);
@@ -46,6 +51,8 @@ public static class EssaisRadioVoiture
         bool jamais = Enumerable.Range(1, suite.Count - 1).All(i => suite[i] <= suite[i - 1] + 1f);
         await b.Attendre(0.3f);
         b.Vrai("la portiere qui se ferme etouffe le son progressivement", jamais && baisses > 15, $"{baisses} images, de {suite[0]:0} a {r.FrequenceMax:0} Hz");
+        b.Note($"il est en {h.transform.InverseTransformPoint(b.Pos):0.0}, la droite a bougé : {journalDroite}");
+        b.Note($"portières {porte.Angle:0.000}° et {Portiere.De(h, 1).Angle:0.000}°, tordue {porte.Tordue}, vitres {h.GetComponent<EquipementVoiture>().VitreOuverte(-1):0.000} et {h.GetComponent<EquipementVoiture>().VitreOuverte(1):0.000}, ouverture {s.Ouverture:0.000}");
         b.Egal("fermee (Hz)", r.FrequenceMax, 700f, 20f);
         h.Glisser(PieceVehicule.VitreGauche, h.Course(PieceVehicule.VitreGauche));
         await b.Attendre(0.2f);

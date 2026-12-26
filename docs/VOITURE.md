@@ -485,7 +485,7 @@ Un panneau de test affiche la cible de chaque main, le geste en cours, les pench
 - [x] Choc de 10 m/s : 30 points sans ceinture, 12 avec
 - [x] Choc frontal de 13 m/s : éjecté sans ceinture, il reste assis avec
 - [x] Deux chocs en 0,2 s ne comptent qu'une fois
-- [ ] Saut à 50 km/h : 30 points de dégâts et corps effondré
+- [x] Saut à 50 km/h : 30 points de dégâts et corps effondré
 - [ ] Caisse de nouveau immobile moins d'une seconde après s'être assis
 
 ## À ne pas faire maintenant

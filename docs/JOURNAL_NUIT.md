@@ -31,6 +31,7 @@ Point de départ : étiquette Git `avant-nuit`. Pour tout annuler : `git reset -
 | VOITURE | 7. Les gestes | faite | 78 réussies : clé, ceinture, klaxon, clignotants, phares, essuie-glaces, vitre, radio, frein à main ; le doigt touche chaque commande à moins de 0,5 cm près |
 | VOITURE | 8. Le levier de vitesse | faite | 27 réussies : levier toujours sur le rapport réel, toujours par le point mort, main posée sur la boule dans les cinq rapports, départ sans retard. Série complète : 1185 OK, 1 échec (mesure des pieds à l'arrêt commencée trop tôt ; corrigée, 76 OK, 0 échec). Anciennes suites : 170 OK, 0 échec |
 | VOITURE | 9. Les chocs | faite | 103 réussies : force mesurée à 4 % près contre un mur, 30 points sans ceinture et 12 avec à 10 m/s, éjecté par le pare-brise sans ceinture, assis avec, portière tordue rattrapée à 9°, mains du passant sur le capot au centimètre. Série complète : 1287 OK, 2 échecs. Le premier était une mesure du dos faussée par le geste vers le levier. Le second venait de la radio, qui surestimait les chocs. Les deux sont corrigés et relancés trois fois. Anciennes suites : 170 OK, 0 échec |
+| VOITURE | 10. Sauter en marche, voiture retournée | faite | 60 réussies : il garde l'élan de la voiture, roule au sol jusqu'à 30 km/h, s'effondre au-delà (28,9 points à 49 km/h, 30 à 50), sort d'une voiture retournée en 3 s, sa tête ne traverse jamais la portière. Série complète : 1346 OK, 2 échecs (relevé ci-dessous, et portière tordue par erreur : corrigée). Portières, gestes, chocs et radio relancés ensuite : 506 OK, 0 échec. Anciennes suites : 170 OK |
 | RADIO | en entier | faite | 154 réussies : 3 stations, 113 morceaux, deux postes sur la même station au même endroit à 0,01 s près, portières et vitres qui étouffent, 20 voitures sans problème |
 
 Anciens tests (armes, vie, chute) relancés après la dernière étape : 169 réussis, 0 échec. Le jeu compile aussi en dehors de l'éditeur.
@@ -164,6 +165,12 @@ Menu **Tunis Noir > Essais > Lancer tous les essais**. Le jeu démarre dans la s
 - **Chocs** : un passant touché à moins de 10 km/h se tourne vers la voiture, s'appuie sur le capot, puis proteste.
 - **Chocs** : la radio réagit maintenant à la même force que le conducteur.
 
+- **Sauter en marche** : pied sur le frein, E attend l'arrêt. Sinon il saute, sauf si un mur est tout contre la portière.
+- **Sauter en marche** : la voiture abandonnée roule en roue libre et perd 1,1 m/s par seconde. La conduite normale n'est pas touchée.
+- **Sauter en marche** : pendant une fraction de seconde, il traverse la portière qu'il vient d'ouvrir. Sinon il butait dedans et perdait tout son élan.
+- **Voiture couchée sur le flanc** : il se retrouve debout à côté, sans animation.
+- **Portières** : une portière qui se referme sur quelqu'un l'écarte de 20 à 50 cm. Avant, elle projetait la voiture à un mètre et tordait l'autre portière.
+
 ## Problèmes notés
 
 - Se relever après une chute : environ une fois sur huit, un os fait un à-coup de 5 à 6 cm au début (le document demande moins de 5). La case n'est donc pas cochée.
@@ -183,4 +190,6 @@ Menu **Tunis Noir > Essais > Lancer tous les essais**. Le jeu démarre dans la s
 - Se relever : une fois dans la série complète, une main a sauté de 7 cm au premier instant. Pas revu en trois essais.
 - Mémoire du PC : deux Unity ouverts pendant des heures ont presque rempli les 14 Go. Mon éditeur a été redémarré, et il l'est maintenant avant qu'il grossisse trop.
 - Photos de test : quand une tête tourne très vite, les lunettes et la barbe paraissent décalées. Vérifié sur l'écran du jeu : le défaut n'existe que dans mes photos.
-- Portière refermée tout doucement : une fois sur quatre séries, elle est restée entrebâillée et un essai du son l'a signalé (753 Hz au lieu de 700). C'est le comportement voulu d'une portière mal claquée.
+- Son étouffé à 753 Hz au lieu de 700 : ma première explication était fausse. La portière de droite était tordue par erreur ; corrigé à l'étape 10.
+- Conduite existante, non modifiée : à fond au démarrage, les roues avant patinent énormément (plus de 400 km/h au bord du pneu à 20 km/h réels). Quand on lâche l'accélérateur juste après, elles se bloquent parfois et la voiture freine fort. À toi de décider s'il faut le corriger.
+- Se relever après une chute : très rarement (moins d'une fois sur cinquante), une main fait un petit à-coup de 7 cm au tout début. Une correction essayée était pire, je l'ai annulée.

@@ -130,6 +130,13 @@ public class VehicleGlassDamage : MonoBehaviour, IShotReceiver
         return true;
     }
 
+    /// <summary>Quelqu'un la casse de l'intérieur (coude, pied).</summary>
+    public void BriserLaVitre(string glassName, Vector3 point, Vector3 push)
+    {
+        foreach (var pane in panes)
+            if (pane.settings.glassName == glassName && !pane.breaking && IsOnCar(pane)) { Break(pane, ClosestOnPane(pane, point), push, 9f); return; }
+    }
+
     /// <summary>Quelqu'un passe à travers : le pare-brise éclate, quel que soit le choc.</summary>
     public void BriserLePareBrise(Vector3 point, Vector3 push)
     {

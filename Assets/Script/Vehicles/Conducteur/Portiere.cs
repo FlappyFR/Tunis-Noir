@@ -91,7 +91,12 @@ public class Portiere : MonoBehaviour
     }
 
     /// <summary>La pousse et la lâche : elle continue sur son élan, en degrés par seconde (négatif = se ferme).</summary>
-    public void Lancer(float vitesse) { if (Existe) VitesseAngulaire = vitesse; }
+    public void Lancer(float vitesse)
+    {
+        if (!Existe) return;
+        if (Fermee && vitesse > 0f && CoupsDEpaule == 0) Poser(1.5f); // le loquet est tiré : elle se décroche
+        VitesseAngulaire = vitesse;
+    }
 
     /// <summary>Soulève la poignée extérieure, de 0 à 1 (à redonner à chaque image).</summary>
     public void TirerPoignee(float part) => poigneeVoulue = part;
@@ -178,6 +183,7 @@ public class Portiere : MonoBehaviour
         float dt = Time.deltaTime;
         if (dt <= 0f || habitacle == null) return;
         Battre(dt);
+        Ecarter(dt);
 
         poigneeActuelle = Mathf.MoveTowards(poigneeActuelle, poigneeVoulue, dt / 0.06f);
         loquetActuel = Mathf.MoveTowards(loquetActuel, loquetVoulu, dt / 0.06f);
@@ -204,6 +210,45 @@ public class Portiere : MonoBehaviour
         if (suivant <= 0f && Mathf.Abs(VitesseAngulaire) < (Tordue ? 160f : 18f)) { suivant = Tordue ? 1.5f : 2.5f; VitesseAngulaire = Tordue ? -VitesseAngulaire * 0.12f : 0f; }
         Poser(Mathf.Max(0f, suivant));
     }
+
+    // Quelqu'un dans le passage : elle l'écarte. Pour Unity, un personnage est aussi solide qu'un mur :
+    // sans cela, une portière qui bouge contre lui projette la voiture à un mètre.
+    private void Ecarter(float dt)
+    {
+        bool bouge = Existe && (Tenue || Mathf.Abs(VitesseAngulaire) > 1f) && habitacle.Conduite.Corps.linearVelocity.sqrMagnitude < 4f;
+        if (!bouge && gens.Count == 0) return;
+        if (tole == null) tole = Array.FindAll(GetComponentsInChildren<Collider>(true), c => !c.isTrigger && c is not WheelCollider && c.attachedRigidbody == habitacle.Conduite.Corps);
+        Vector3 dehors = Vector3.ProjectOnPlane(transform.right * Cote, Vector3.up).normalized;
+        if (bouge)
+        {
+            habitacle.PoseDe(piece, Angle, out Vector3 position, out Quaternion rotation);
+            Vector3 echelle = habitacle.Objet(piece).lossyScale;
+            int n = Physics.OverlapBoxNonAlloc(position + rotation * Vector3.Scale(boite.center, echelle), Vector3.Scale(boite.extents, echelle) + new Vector3(0.12f, 0.02f, 0.12f), touches, rotation, ~0, QueryTriggerInteraction.Ignore);
+            for (int i = 0; i < n; i++)
+                if (touches[i] is CharacterController qui && !gens.Contains(qui)) { gens.Add(qui); Traverser(qui, true); }
+        }
+        for (int i = gens.Count - 1; i >= 0; i--)
+        {
+            var qui = gens[i];
+            if (qui == null) { gens.RemoveAt(i); continue; }
+            bool dedans = false;
+            foreach (var c in tole)
+            {
+                if (c == null || !c.enabled || !c.gameObject.activeInHierarchy || !qui.enabled || !c.transform.IsChildOf(transform) || c is MeshCollider { convex: false }) continue;
+                if (!Physics.ComputePenetration(qui, qui.transform.position, qui.transform.rotation, c, c.transform.position, c.transform.rotation, out _, out float fond) || fond < 0.002f) continue;
+                dedans = true;
+                break;
+            }
+            // Toujours vers l'extérieur : poussé vers l'habitacle, il serait coincé contre la caisse
+            if (dedans) qui.Move(dehors * (1.6f * dt));
+            else if (!bouge) { Traverser(qui, false); gens.RemoveAt(i); }
+        }
+    }
+    private readonly System.Collections.Generic.List<CharacterController> gens = new System.Collections.Generic.List<CharacterController>();
+    private Collider[] tole;
+
+    private void Traverser(CharacterController qui, bool oui) { foreach (var c in tole) if (c != null && qui != null) Physics.IgnoreCollision(qui, c, oui); }
+    private void OnDisable() { if (tole != null) foreach (var qui in gens) Traverser(qui, false); gens.Clear(); }
 
     // Plafonnier : s'allume d'un coup, baisse doucement une fois tout fermé
     private void Eclairer(float dt)

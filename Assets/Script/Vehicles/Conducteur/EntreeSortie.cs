@@ -27,7 +27,7 @@ public class EntreeSortie : MonoBehaviour
     [Header("Interruptions")]
     [Tooltip("La voiture bouge de plus que ça pendant l'entrée : il est repoussé.")] [SerializeField] private float ecartMaximum = 0.5f;
 
-    public enum Phase { Aucune, Approche, Refus, Entrer, Glisser, Fermer, Ouvrir, Sortir }
+    public enum Phase { Aucune, Approche, Refus, Entrer, Glisser, Fermer, Ouvrir, Sortir, Confiee }
 
     /// <summary>Une pose clé. Côté gauche : x négatif = dehors ; tout est retourné pour la portière droite.</summary>
     private struct Cle
@@ -108,7 +108,7 @@ public class EntreeSortie : MonoBehaviour
     public bool APortee(EnterableVehicle v, out float distance)
     {
         distance = float.PositiveInfinity;
-        if (!v.TryGetComponent(out Habitacle cabine) || cabine.Fiche == null || v.Car.SpeedKmh > vitesseMaximum) return false;
+        if (!v.TryGetComponent(out Habitacle cabine) || cabine.Fiche == null || v.Car.SpeedKmh > vitesseMaximum || SortieRetournee.Renversee(v)) return false;
         if (Mathf.Abs(v.transform.InverseTransformPoint(transform.position).y) > 1.5f) return false;
         foreach (var c in new[] { ContactVehicule.PoigneeGauche, ContactVehicule.PoigneeDroite })
             distance = Mathf.Min(distance, Flat(v.transform.TransformPoint(cabine.PointAuRepos(c)) - transform.position).magnitude);
@@ -123,7 +123,7 @@ public class EntreeSortie : MonoBehaviour
     {
         meilleur = -1;
         float note = float.PositiveInfinity;
-        if (v == null || !v.CanBeEntered || v.Car.SpeedKmh > vitesseMaximum || !v.TryGetComponent(out Habitacle cabine) || cabine.Fiche == null) return note;
+        if (v == null || !v.CanBeEntered || SortieRetournee.Renversee(v) || v.Car.SpeedKmh > vitesseMaximum || !v.TryGetComponent(out Habitacle cabine) || cabine.Fiche == null) return note;
         if (Mathf.Abs(v.transform.InverseTransformPoint(transform.position).y) > 1.5f) return note;
         for (int c = -1; c <= 1; c += 2)
         {
@@ -222,10 +222,24 @@ public class EntreeSortie : MonoBehaviour
         return false;
     }
 
+    private object confie;
+
+    /// <summary>Un autre script conduit la sortie (saut en marche, voiture retournée). Faux si un geste est déjà en cours.</summary>
+    internal bool Confier(object qui)
+    {
+        if (Occupe) return false;
+        confie = qui;
+        EnCours = Phase.Confiee;
+        return true;
+    }
+    internal bool EstConfieA(object qui) => EnCours == Phase.Confiee && confie == qui;
+    internal void Reprendre(object qui) { if (confie == qui) { confie = null; if (EnCours == Phase.Confiee) EnCours = Phase.Aucune; } }
+
     /// <summary>Arrête tout de suite et remet le corps à pied à cet endroit (tests, téléportation, mise hors de combat).</summary>
     public void Oublier()
     {
         EnCours = Phase.Aucune;
+        confie = null;
         suite = null;
         corps.Libre = null;
         if (mains != null) { mains.Rendre(0, this); mains.Rendre(1, this); }
@@ -248,7 +262,7 @@ public class EntreeSortie : MonoBehaviour
 
     private void LateUpdate()
     {
-        if (EnCours is Phase.Aucune or Phase.Approche || suite != null) return;
+        if (EnCours is Phase.Aucune or Phase.Approche or Phase.Confiee || suite != null) return;
         if (h == null || !corps.Assis) { Oublier(); return; }
         float dt = Time.deltaTime;
         rythme = 1f;

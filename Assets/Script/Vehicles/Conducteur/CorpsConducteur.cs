@@ -65,6 +65,10 @@ public class CorpsConducteur : MonoBehaviour
         public float assise;
         /// <summary>Il se déplace à l'intérieur : il baisse la tête juste assez pour ne pas toucher le toit.</summary>
         public bool sousLeToit;
+        /// <summary>Le corps n'est plus d'aplomb avec la voiture (elle est retournée) : rotation en plus, dans son repère. null = d'aplomb.</summary>
+        public Quaternion? repere;
+        /// <summary>0 = normal, 1 = couché sur le ventre, il rampe : genoux et pieds vers le sol.</summary>
+        public float rampe;
     }
 
     /// <summary>Donnée à chaque image par EntreeSortie. null = assis normalement sur son siège.</summary>
@@ -453,6 +457,9 @@ public class CorpsConducteur : MonoBehaviour
         var l = Libre ?? new Posture { assise = 1f, dos = Dossier };
         if (Libre.HasValue) hanche = Monde(l.bassin);
         else Voiture.Trouver(Conduit ? ContactVehicule.AssiseConducteur : ContactVehicule.AssisePassager, out hanche, out _, out _);
+        // Voiture retournée : tout le corps se redresse d'un bloc, sans suivre la caisse
+        Quaternion tourne = l.repere ?? Quaternion.identity;
+        q *= tourne;
         base_ = q * Quaternion.Euler(0f, l.lacet, 0f);
         // rond : part du dos rond (le bas du dos ne plie presque pas)
         Quaternion Part(float arriere, float part, float rond, float cote) =>
@@ -511,12 +518,15 @@ public class CorpsConducteur : MonoBehaviour
             var p = Pieds[c];
             p.Avancer(dt);
             var j = Corps.Jambes[c];
-            Vector3 avant = q * p.Direction, dessus = Vector3.ProjectOnPlane(v.up - v.forward * 0.2f, avant).normalized;
+            Vector3 avant = v.rotation * p.Direction, dessus = Vector3.ProjectOnPlane(v.up - v.forward * 0.2f, avant).normalized;
+            // Couché, le dessus du pied regarde le sol
+            if (l.repere.HasValue) dessus = Vector3.ProjectOnPlane(Vector3.Slerp(q * Vector3.up - base_ * Vector3.forward * 0.2f, -(q * Vector3.up) - base_ * Vector3.forward * 0.1f, l.rampe), avant).normalized;
             Quaternion pied = Quaternion.LookRotation(avant, dessus) * j.reposBas;
             Vector3 cheville = Monde(p.Talon) - pied * Vector3.Scale(j.talon, j.bas.lossyScale);
             float cote = c == 0 ? -1f : 1f;
             // Assis, le genou monte ; debout, il part vers l'avant
             Vector3 genou = base_ * new Vector3(cote * Mathf.Lerp(0.06f, 0.22f, l.assise), l.assise, 1f - l.assise);
+            if (l.rampe > 0f) genou = Vector3.Slerp(genou, base_ * new Vector3(cote * 0.9f, -0.55f, 0.35f), l.rampe);
             p.Manque = Squelette.DeuxOsDirect(j, cheville, genou, Corps.Reglages.extensionMaximum);
             j.bas.rotation = pied;
             if (j.pointe != null) j.pointe.rotation = Quaternion.LookRotation(avant, dessus) * Corps.Repos(j.pointe);
@@ -529,10 +539,11 @@ public class CorpsConducteur : MonoBehaviour
             var b = Corps.Bras[c];
             float cote = c == 0 ? -1f : 1f;
             Vector3 poignet = Monde(m.Actuelle.poignet);
-            Quaternion main = q * m.Actuelle.rotation * Quaternion.Inverse(Corps.Doigts[c].Repere);
+            Quaternion main = v.rotation * m.Actuelle.rotation * Quaternion.Inverse(Corps.Doigts[c].Repere);
             Vector3 naturel = Quaternion.Euler(0f, l.lacet, 0f) * Vector3.Lerp(new Vector3(cote * 0.45f, -0.55f, -1f), new Vector3(cote * 0.42f, -1f, -0.12f), l.assise).normalized;
+            if (l.repere.HasValue) naturel = tourne * Vector3.Slerp(naturel, Quaternion.Euler(0f, l.lacet, 0f) * new Vector3(cote * 0.95f, 0.1f, -0.25f), l.rampe);
             coudeActuel[c] = coudeActuel[c] == Vector3.zero ? naturel : Vector3.Slerp(coudeActuel[c], Coudes[c] == Vector3.zero ? naturel : Coudes[c].normalized, 1f - Mathf.Exp(-9f * dt));
-            m.Manque = Squelette.DeuxOsDirect(b, poignet, q * coudeActuel[c], 0.985f);
+            m.Manque = Squelette.DeuxOsDirect(b, poignet, v.rotation * coudeActuel[c], 0.985f);
             TournerLAvantBras(b, c, main);
             b.bas.rotation = main;
             Corps.Doigts[c].Plier(m.Actuelle.doigts);

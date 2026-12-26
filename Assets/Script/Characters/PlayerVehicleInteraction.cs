@@ -59,6 +59,9 @@ public class PlayerVehicleInteraction : MonoBehaviour
     private InputAction bouger, rouler;
     private float dernierAppui = float.NegativeInfinity;
     private bool sortieRapide;
+    private SautEnMarche saut;
+    private SortieRetournee retournee;
+    private LectureConduite Conduite => seated.Assis ? seated.Voiture.Conduite : null;
 
     private void Awake()
     {
@@ -72,6 +75,8 @@ public class PlayerVehicleInteraction : MonoBehaviour
         if (!TryGetComponent<CommandesHabitacle>(out _)) gameObject.AddComponent<CommandesHabitacle>();
         if (!TryGetComponent<RythmeConducteur>(out _)) gameObject.AddComponent<RythmeConducteur>();
         if (!TryGetComponent(out geste)) geste = gameObject.AddComponent<EntreeSortie>();
+        if (!TryGetComponent(out saut)) saut = gameObject.AddComponent<SautEnMarche>();
+        if (!TryGetComponent(out retournee)) retournee = gameObject.AddComponent<SortieRetournee>();
         if (!TryGetComponent<ReactionChocs>(out _)) gameObject.AddComponent<ReactionChocs>();
         if (!TryGetComponent<PanneauVoiture>(out _)) gameObject.AddComponent<PanneauVoiture>();
         auVolant = new Etat("Au volant", Priorites.AuVolant) { PiloteLeCorps = true, PrendLeHaut = true, IK = new Poids() };
@@ -124,7 +129,8 @@ public class PlayerVehicleInteraction : MonoBehaviour
         {
             bool deuxiemeAppui = Time.time - dernierAppui < doubleAppui;
             dernierAppui = Time.time;
-            if (deuxiemeAppui && (geste.Occupe || exitRequested)) { sortieRapide = true; geste.Presser(); }
+            if (IsInVehicle && !geste.Occupe && seated.Assis && !seated.Libre.HasValue && SortirAutrement(deuxiemeAppui)) { }
+            else if (deuxiemeAppui && (geste.Occupe || exitRequested)) { sortieRapide = true; geste.Presser(); }
             else if (IsInVehicle)
             {
                 if (!exitRequested && (!geste.Occupe || geste.EnCours == EntreeSortie.Phase.Fermer)) { sortieRapide = EstPresse; RequestExit(); }
@@ -141,7 +147,7 @@ public class PlayerVehicleInteraction : MonoBehaviour
         if (!IsInVehicle || !exitRequested) return;
         if (seated.Assis)
         {
-            if (CurrentVehicle.Car.SpeedKmh > 2f) return;
+            if (CurrentVehicle.Car.SpeedKmh > 2f || EstSonne) return;
             exitRequested = false;
             if (geste.Descendre(sortieRapide)) return;
             Debug.Log("Impossible de sortir : les deux portières sont bloquées.", this);
@@ -163,6 +169,39 @@ public class PlayerVehicleInteraction : MonoBehaviour
         }
     }
     private bool inconscient;
+
+    // La voiture roule : il se jette dehors, sauf s'il freine déjà (il attend alors l'arrêt ; un deuxième appui le décide à sauter).
+    // Elle est renversée : il rampe dehors.
+    private bool SortirAutrement(bool insiste)
+    {
+        if (SortieRetournee.Renversee(CurrentVehicle))
+        {
+            if (CurrentVehicle.Car.SpeedKmh > 6f || !retournee.Ramper()) return !SortieRetournee.SurLeToit(CurrentVehicle) && SortirDuFlanc();
+            exitRequested = false;
+            return true;
+        }
+        if (EstSonne) return false; // il reprend d'abord ses esprits
+        if (CurrentVehicle.Car.SpeedKmh <= 2f || (Conduite.Frein > 0.1f && !insiste) || !saut.Sauter()) return false;
+        exitRequested = false;
+        return true;
+    }
+
+    private bool EstSonne { get { if (chocs == null) TryGetComponent(out chocs); return chocs != null && chocs.Sonne; } }
+    private ReactionChocs chocs;
+
+    // Couchée sur le flanc, elle n'a pas de vraie sortie animée : il se retrouve debout à côté, là où il y a la place
+    private bool SortirDuFlanc()
+    {
+        if (CurrentVehicle.Car.SpeedKmh > 6f) return false;
+        for (int i = 0; i < 8; i++)
+        {
+            Vector3 p = CurrentVehicle.transform.position + Quaternion.Euler(0f, i * 45f, 0f) * Vector3.forward * 2.6f;
+            if (!FindGround(p, CurrentVehicle, out float y) || !IsSpaceFree(new Vector3(p.x, y, p.z), player.Radius, player.StandingHeight, CurrentVehicle)) continue;
+            DescendreToutDeSuite(new Vector3(p.x, y, p.z));
+            return true;
+        }
+        return false;
+    }
 
     /// <summary>Une voiture est à portée : la touche E sert à y monter.</summary>
     public bool VoitureProche => !IsInVehicle && nearbyVehicle != null;
@@ -220,7 +259,13 @@ public class PlayerVehicleInteraction : MonoBehaviour
     public void MonterToutDeSuite(EnterableVehicle vehicle) { if (geste.Occupe) geste.Oublier(); if (!IsInVehicle) Enter(vehicle); }
 
     /// <summary>Descend tout de suite à cet endroit, sans geste (tests, téléportation).</summary>
-    public void DescendreToutDeSuite(Vector3 position) { if (geste.Occupe) geste.Oublier(); if (IsInVehicle) Exit(position); }
+    public void DescendreToutDeSuite(Vector3 position)
+    {
+        if (saut != null) saut.Arreter();
+        if (retournee != null) retournee.Arreter();
+        if (geste.Occupe) geste.Oublier();
+        if (IsInVehicle) Exit(position);
+    }
 
     // ------------------------------------------------------------------
     // Utilisé par EntreeSortie

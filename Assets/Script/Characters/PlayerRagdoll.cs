@@ -188,7 +188,7 @@ public class PlayerRagdoll : MonoBehaviour
         Vector3 center = transform.position + Vector3.up * 0.9f;
         foreach (var vehicle in EnterableVehicle.All)
         {
-            if (vehicle == null || vehicle.Car == null) continue;
+            if (vehicle == null || vehicle.Car == null || (vehicle == evitee && Time.time < finEvitee)) continue;
             var body = vehicle.Car.Body;
             var carCollider = vehicle.BodyCollider;
             if (body == null || carCollider == null) continue;
@@ -305,6 +305,7 @@ public class PlayerRagdoll : MonoBehaviour
         if (vehicles != null) vehicles.enabled = false;
 
         fallTime = Time.time;
+        vite = false;
         settledSince = premierContact = -1f;
         solSousLeCorps = transform.position.y;
         player.CameraFollowOverride = PointSuivi;
@@ -331,6 +332,15 @@ public class PlayerRagdoll : MonoBehaviour
         corps.FinirLeGeste(0.05f);
         Releve?.Invoke();
     }
+
+    /// <summary>Il vient de sauter de cette voiture : elle passe à côté de lui sans le percuter.</summary>
+    public void EviterLaVoiture(EnterableVehicle voiture, float secondes) => (evitee, finEvitee) = (voiture, Time.time + secondes);
+    private EnterableVehicle evitee;
+    private float finEvitee;
+
+    /// <summary>Il n'est pas tombé, il est seulement couché : il se relève sans attendre.</summary>
+    public void SeReleverVite() => vite = Effondre;
+    private bool vite;
 
     /// <summary>Il quitte cette voiture en vol : son corps la traverse tant qu'il n'en est pas sorti, puis il peut la heurter. À appeler juste après KnockDown.</summary>
     public void SortirDe(GameObject voiture)
@@ -397,6 +407,7 @@ public class PlayerRagdoll : MonoBehaviour
         }
         else settledSince = -1f;
 
+        if (vite && Time.time - fallTime > 0.12f) { vite = false; StartGetUp(); return; }
         bool pose = premierContact >= 0f && Time.time - premierContact > auSolMinimum;
         bool immobile = settledSince >= 0f && Time.time - settledSince > tempsImmobile;
         bool insiste = ragdoll.HipsSpeed < 1f && commandes.VeutBouger();

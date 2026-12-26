@@ -385,12 +385,16 @@ public class MoteurDeplacement : MonoBehaviour
         return AuSol;
     }
 
+    /// <summary>La voiture dont il vient de sauter : elle avance avec lui, ce n'est pas un obstacle. Vide le reste du temps.</summary>
+    public Transform Quittee { get; set; }
+
     private bool PlusProche(int n, out RaycastHit touche)
     {
         touche = default;
         float plusPres = float.PositiveInfinity;
         for (int i = 0; i < n; i++)
         {
+            if (Quittee != null && touches[i].collider.transform.IsChildOf(Quittee)) continue;
             if (touches[i].distance <= 0f || touches[i].distance >= plusPres || EstAMoi(touches[i].collider)) continue;
             plusPres = touches[i].distance;
             touche = touches[i];

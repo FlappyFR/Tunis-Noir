@@ -202,6 +202,26 @@ public class SautAgressif : MonoBehaviour
         return true;
     }
 
+    /// <summary>Il se reçoit en roulade en sortant d'une voiture qui roule : plus elle va vite, plus il roule loin.</summary>
+    public bool RoulerDehors(Vector3 vitesse)
+    {
+        direction = Vector3.ProjectOnPlane(vitesse, Vector3.up).normalized;
+        float v = Vector3.ProjectOnPlane(vitesse, Vector3.up).magnitude;
+        if (v < 0.5f || PlaceLibre(transform.position, out _) < Mathf.Min(distance, 1.2f + v * 0.35f)) return false;
+        vitesseEntree = v;
+        dureeVoulue = roulade.Duree = dureeChute;
+        sortie = Mathf.Clamp(v * 0.55f, 1.2f, vitesseSortieChute);
+        distanceVoulue = Mathf.Max(1.8f, (v * 0.45f + sortie * 0.55f) * dureeVoulue);
+        if (!etats.Demander(roulade)) return false;
+        DistanceRoulee = 0f;
+        yawSortie = 0f;
+        corps.Jouer(Geste.Roulade, 0.14f, 1f, 0.08f);
+        moteur.ChangerHauteur(hauteurDuCorps);
+        mains.FixerAuSol(0, 0f, 0.14f, 0.05f);
+        mains.FixerAuSol(1, 0.02f, 0.14f, 0.05f);
+        return true;
+    }
+
     private float Parcouru(float u)
     {
         float moyenne = distanceVoulue / dureeVoulue, n1 = (vitesseEntree - sortie) / (moyenne - sortie);
