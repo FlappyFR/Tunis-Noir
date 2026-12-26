@@ -1115,8 +1115,8 @@ Exemple : pour se rattraper à un bord, deux toits suffisent, avec un écart ré
 - [ ] Sprint de 12,5 s avec un souffle de 100, puis bloqué jusqu'à 30
 - [ ] Saut de 0,6 m de haut, et de 3,81 m de long en sprint (tolérance de 5 %)
 - [ ] Chute de 4 m : 12 points sans élan, 6 avec une roulade
-- [ ] Murs de 0,3, 0,5, 0,9, 1,4 et 2,2 m : le bon geste à chaque fois. Mur de 2,8 m : aucun
-- [ ] Aucun geste s'il n'y a pas la place derrière l'obstacle
+- [x] Murs de 0,3, 0,5, 0,9, 1,4 et 2,2 m : le bon geste à chaque fois. Mur de 2,8 m : aucun
+- [x] Aucun geste s'il n'y a pas la place derrière l'obstacle
 - [ ] Caméra à 40° : 6° pour les yeux, 24° pour la tête, 10° pour le torse
 - [ ] Accroupi rapide à 2,4 m/s pendant 25 s, puis retour à 1,2 m/s
 - [ ] Impossible de se redresser sous un plafond de 1,5 m
@@ -1129,14 +1129,14 @@ Exemple : pour se rattraper à un bord, deux toits suffisent, avec un écart ré
 - [ ] Sur l'escalier, au moins 90 % des pas se posent à plus de 8 cm du bord des marches
 - [ ] Double appui en sprint : environ 4 m en l'air, 3,2 m de roulade, reprise à 5,5 m/s ou plus
 - [ ] Double appui en 0,35 s : saut normal
-- [ ] En marchant vers un vide de 3 m : descente sans dégât. Au trot : chute
-- [ ] En marchant vers un vide de 7 m : il reste suspendu
-- [ ] Longer un bord pendant 20 m ne déclenche aucune descente
+- [x] En marchant vers un vide de 3 m : descente sans dégât. Au trot : chute
+- [x] En marchant vers un vide de 7 m : il reste suspendu
+- [x] Longer un bord pendant 20 m ne déclenche aucune descente
 - [ ] Après une chute de 5,5 m, il se relève depuis le dos et depuis le ventre, sans saut visible (moins de 5 cm entre deux images)
-- [ ] Toits séparés de 3 m : saut simple. De 5 m : il arrive sur le bord et se hisse. De 6 m : il reste suspendu. De 8 m : il tombe
-- [ ] Attraper un bord : les deux mains à moins de 2 cm du vrai bord
-- [ ] Tomber à plus de 9 m/s devant un bord : les doigts glissent, la vitesse est divisée par 2
-- [ ] Descendre de balcon en balcon, sur trois étages, sans dégât
+- [x] Toits séparés de 3 m : saut simple. De 5 m : il arrive sur le bord et se hisse. De 6 m : il reste suspendu. De 8 m : il tombe
+- [x] Attraper un bord : les deux mains à moins de 2 cm du vrai bord
+- [x] Tomber à plus de 9 m/s devant un bord : les doigts glissent, la vitesse est divisée par 2
+- [x] Descendre de balcon en balcon, sur trois étages, sans dégât
 - [ ] La caméra ne traverse aucun mur pendant 10 minutes de déplacement au hasard dans les ruelles
 - [ ] Devant plusieurs poteaux à la suite, la distance de la caméra ne fait pas d'allers-retours
 - [ ] Tourner la souris de la même distance donne le même angle à 30, 60 et 120 images par seconde

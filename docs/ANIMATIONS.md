@@ -33,7 +33,7 @@ Les captures viennent surtout de [LAFAN1](https://github.com/ubisoft/ubisoft-laf
 
 <!-- LISTE AUTOMATIQUE : ne pas modifier entre ces deux lignes -->
 
-50 gestes ont une animation.
+63 gestes ont une animation.
 
 | Geste | Animation | Origine | Durée | Vitesse d'origine | Statut | Autre possibilité |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -82,6 +82,19 @@ Les captures viennent surtout de [LAFAN1](https://github.com/ubisoft/ubisoft-laf
 | RouladeReprise | RouladeReprise | [LAFAN1 pushAndStumble1_subject3 5664-5716](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 0.80 s |  | provisoire |  |
 | SautCourseG | SautCourseG | [LAFAN1 obstacles2_subject2 5085-5109 en miroir](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 0.80 s |  | provisoire |  |
 | SautCourseD | SautCourseD | [LAFAN1 obstacles2_subject2 5085-5109](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 0.80 s |  | provisoire |  |
+| Enjamber | Enjamber | Poses clés faites pour le projet, départ LAFAN1 obstacles2_subject2 en miroir | 0.62 s |  | provisoire |  |
+| Monter | Monter | [LAFAN1 obstacles6_subject1 5611-5646](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 0.75 s |  | provisoire |  |
+| SeHisser | SeHisser | [LAFAN1 obstacles6_subject1 5610-5688](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 1.15 s |  | provisoire |  |
+| AttraperBord | AttraperBord | Poses clés faites pour le projet, départ LAFAN1 sprint1_subject4 | 0.50 s |  | provisoire |  |
+| EchelleMonter | EchelleMonter | Poses clés faites pour le projet, départ LAFAN1 sprint1_subject4 | 1.20 s |  | provisoire |  |
+| MonterPas | MonterPas | [LAFAN1 obstacles1_subject5 2364-2391](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 0.70 s |  | provisoire |  |
+| DescendreMain | DescendreMain | [LAFAN1 obstacles1_subject2 5187-5214](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 0.70 s |  | provisoire |  |
+| DescendreAssis | DescendreAssis | Poses clés faites pour le projet, départ LAFAN1 sprint1_subject4 | 1.05 s |  | provisoire |  |
+| DescendreSuspendre | DescendreSuspendre | Poses clés faites pour le projet, départ LAFAN1 sprint1_subject4 | 1.52 s |  | provisoire |  |
+| SuspenduAttente | SuspenduAttente | Poses clés faites pour le projet, départ LAFAN1 sprint1_subject4 | 3.20 s |  | provisoire |  |
+| SuspenduRemonter | SuspenduRemonter | Poses clés faites pour le projet, départ LAFAN1 sprint1_subject4 | 1.40 s |  | provisoire |  |
+| RattraperBord | RattraperBord | Poses clés faites pour le projet, départ LAFAN1 sprint1_subject4 | 0.60 s |  | provisoire |  |
+| DoigtsGlissent | DoigtsGlissent | Poses clés faites pour le projet, départ LAFAN1 sprint1_subject4 | 1.00 s | 0.20 m/s | provisoire |  |
 | ReleverDos | ReleverDos | [LAFAN1 multipleActions1_subject1 272-322](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 1.67 s |  | provisoire |  |
 | ReleverVentre | ReleverVentre | [LAFAN1 ground2_subject3 5478-5524](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 1.53 s |  | provisoire |  |
 | Trebucher | Trebucher | [LAFAN1 pushAndFall1_subject4 262-312](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 1.67 s |  | provisoire |  |

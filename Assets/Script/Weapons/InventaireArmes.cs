@@ -68,6 +68,7 @@ public class InventaireArmes : MonoBehaviour
 
     private ThirdPersonController personnage;
     private PlayerVehicleInteraction vehicules;
+    private GestionnaireEtats etats;
     private ArmeAFeu armeAFeu;
     private PostureTir posture;
     private TenueArme tenue;
@@ -129,6 +130,8 @@ public class InventaireArmes : MonoBehaviour
         return true;
     }
 
+    private bool BrasLibres => etats == null && !TryGetComponent(out etats) || etats.HautLibre;
+
     /// <summary>Alterne entre la dernière arme utilisée et les mains nues.</summary>
     public bool Alterner()
     {
@@ -186,6 +189,8 @@ public class InventaireArmes : MonoBehaviour
     private void AvancerLeChangement(float dt)
     {
         if (Etape == EtapeChangement.Aucune) return;
+        // Les bras sont pris (il grimpe, il nage) : l'arme sort quand ils sont de nouveau libres
+        if (Etape == EtapeChangement.Sortie && tempsEtape == 0f && !BrasLibres) return;
         tempsEtape += dt;
         float duree = Etape == EtapeChangement.Rangement ? Reglages.dureeRanger : Reglages.dureeSortir;
         ProgressionEtape = duree <= 0f ? 1f : Mathf.Clamp01(tempsEtape / duree);

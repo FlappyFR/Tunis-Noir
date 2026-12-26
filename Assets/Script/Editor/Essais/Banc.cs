@@ -206,6 +206,8 @@ public sealed class Banc
         if (Joueur.TryGetComponent<PlayerVehicleInteraction>(out var voitures)) voitures.DescendreToutDeSuite(pieds);
         if (Joueur.TryGetComponent<PlayerRagdoll>(out var mou)) mou.RemettreDebout();
         Joueur.enabled = true;
+        // L'allure par défaut est le trot : un essai précédent a pu choisir la marche
+        if (Joueur.TryGetComponent<CommandesJoueur>(out var ordres) && ordres.MarcheChoisie) await Taper(Key.LeftAlt);
         Etats.ToutArreter();
         Moteur.AccroupiVoulu = false;
         Moteur.Corps.enabled = false;

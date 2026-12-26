@@ -59,6 +59,10 @@ public class ThirdPersonCamera : MonoBehaviour
 
     private Camera cam;
     private MoteurDeplacement moteur;
+    private Suspension suspension;
+    private bool murDevant, contourne;
+    private Vector3 normaleDuMur;
+    private float vitesseMur;
     private static readonly RaycastHit[] touches = new RaycastHit[32]; // réutilisé : pas d'allocation à chaque image
     private float yaw, pitch;
     private bool initialized;
@@ -255,6 +259,7 @@ public class ThirdPersonCamera : MonoBehaviour
         yaw += regard.x;
         pitch = Mathf.Clamp(pitch - regard.y, -r.limiteHaut, r.limiteBas);
         SeRecentrer(dt);
+        QuitterLeMur(dt);
         transform.rotation = Quaternion.Euler(Mathf.Clamp(pitch - recul.x, -r.limiteHaut, r.limiteBas), yaw + recul.y, 0f);
     }
 
@@ -284,6 +289,24 @@ public class ThirdPersonCamera : MonoBehaviour
         if (retourLibre <= 0f) (yaw, pitch) = (yawAvantLibre, pitchAvantLibre);
     }
 
+    /// <summary>Le personnage est collé à un mur qui regarde vers « normale » : la caméra reste du côté libre. À redemander à chaque image.</summary>
+    public void ResterDevant(Vector3 normale) => (murDevant, normaleDuMur) = (true, normale);
+
+    // Suspendu ou à l'échelle : la caméra passe du côté du vide, sinon elle finirait dans le bâtiment. Dans ce demi-cercle, le joueur la tourne librement.
+    private void QuitterLeMur(float dt)
+    {
+        if (!murDevant) { vitesseMur = 0f; contourne = false; return; }
+        murDevant = false;
+        float ecart = Mathf.DeltaAngle(yaw, Quaternion.LookRotation(-normaleDuMur).eulerAngles.y);
+        if (Mathf.Abs(ecart) > 75f) contourne = true;
+        // Une fois partie, elle va jusque derrière lui, sauf si le joueur la reprend en main
+        if (Mathf.Abs(ecart) < 15f || (Mathf.Abs(ecart) < 75f && Time.time - DernierMouvement < 0.2f)) contourne = false;
+        if (!contourne) { vitesseMur = 0f; return; }
+        float trop = Mathf.Abs(ecart) - 12f;
+        vitesseMur = Mathf.MoveTowards(vitesseMur, Mathf.Min(260f, trop * 6f + 20f), 900f * dt);
+        yaw += Mathf.Sign(ecart) * Mathf.Min(trop, vitesseMur * dt);
+    }
+
     // À la manette seulement : en courant sans toucher au stick droit, la caméra revient doucement derrière le personnage
     private void SeRecentrer(float dt)
     {
@@ -300,6 +323,8 @@ public class ThirdPersonCamera : MonoBehaviour
     private SituationCamera ChoisirSituation()
     {
         if (SituationImposee.HasValue) return SituationImposee.Value;
+        if (suspension == null) suspension = target.GetComponent<Suspension>();
+        if (suspension != null && suspension.EnCours) return SituationCamera.Suspendu;
         if (ArmeLevee) return moteur.EstAccroupi ? SituationCamera.Accroupi : SituationCamera.AuJuge;
         if (moteur.EstAccroupi) return SituationCamera.Accroupi;
         if (!moteur.AuSol) return Situation == SituationCamera.Suspendu ? SituationCamera.Trot : Situation;

@@ -17,6 +17,7 @@ Point de départ : étiquette Git `avant-nuit`. Pour tout annuler : `git reset -
 | DEPLACEMENT | 7. Regard et pivots | faite | 31 réussies |
 | DEPLACEMENT | 8. Sauter, tomber, saut agressif | faite | 59 réussies |
 | DEPLACEMENT | 9. S'effondrer et se relever | faite | 72 réussies : du dos et du ventre, à-coups sous 6,5 cm (le document demande 5), articulations dans leurs limites, bras qui protègent la tête |
+| DEPLACEMENT | 10. Grimper, descendre, se rattraper | faite | 87 réussies : murs de 0,3 à 2,2 m, toits à 3, 5, 6 et 8 m, trois balcons, échelle ; les mains à moins de 2 cm du vrai bord |
 | VOITURE | 1. Préparer la voiture | faite | 25 réussies : 35 pièces mobiles, 41 points de contact, conduite identique au centimètre |
 | VOITURE | 2. S'asseoir au volant | faite | 22 réussies : mains à moins de 1 cm du volant, deux personnages différents |
 | VOITURE | 3. Le volant et les reprises de mains | faite | 11 réussies : butée à butée à 700°/s, toujours une main dessus, bras jamais croisés |
@@ -109,6 +110,13 @@ Menu **Tunis Noir > Essais > Lancer tous les essais**. Le jeu démarre dans la s
 - **Articulations** : un bras coincé sous le corps arrivait à se tordre malgré les limites d'Unity. Le jeu le ramène maintenant dans ses limites à chaque pas de calcul.
 - **Hors de combat** : à 0 point de vie, il reste au sol puis revient debout avec toute sa vie après 5 s, comme avant. Aucun écran de fin n'est prévu dans les documents.
 
+- **Bras trop courts pour un bord** : personne n'a les bras de l'acteur filmé. Le corps entier s'approche du bord, de 35 cm au maximum, pour que les deux mains le tiennent vraiment.
+- **Caméra suspendu, à l'échelle ou en descendant** : elle passe du côté du vide. Sinon elle finissait dans le bâtiment.
+- **Suspendu et à l'échelle, le stick commande directement** : haut pour monter, droite pour aller à sa droite, sans dépendre de la caméra.
+- **De balcon en balcon** : lâcher un bord le fait se suspendre au balcon d'en dessous. Il ne remonte pas dessus tout seul.
+- **Saut agressif vers un petit muret** : il s'y appuie. Attraper un bord en plongeant ne vaut que pour ce qui est plus haut que 1,1 m, ou au-dessus d'un vide.
+- **Tests plus sévères** : une erreur du jeu pendant un test compte maintenant comme un échec.
+
 ## Problèmes notés
 
 - Se relever après une chute : environ une fois sur huit, un os fait un à-coup de 5 à 6 cm au début (le document demande moins de 5). La case n'est donc pas cochée.
@@ -120,3 +128,5 @@ Menu **Tunis Noir > Essais > Lancer tous les essais**. Le jeu démarre dans la s
 - Rétroviseur intérieur : son miroir paraît tout blanc, il ne reflète rien.
 - Espace Git LFS restant sur GitHub : je ne peux pas le vérifier sans ton compte.
 - **Ton éditeur Unity ouvert est figé, à cause d'un de mes tests** (une boucle sans fin, corrigée depuis). Je n'ai pas voulu le fermer à ta place. Tu peux le fermer de force : il n'avait rien de non enregistré, seule la scène `Essai` y était ouverte. J'ai continué dans un second éditeur, sur une copie de travail (`%LOCALAPPDATA%\Temp\tn2`) qui pointe vers le même projet.
+- Suspendu, en allant de côté : les jambes bougent peu. À refaire avec une vraie capture.
+- Marche en visée de côté : un pied a glissé d'un coup pendant un lancement complet, mais pas dans le suivant. À surveiller.

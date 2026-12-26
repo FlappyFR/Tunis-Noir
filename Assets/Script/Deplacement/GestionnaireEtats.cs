@@ -160,6 +160,12 @@ public class GestionnaireEtats : MonoBehaviour
         Retirer(etat, false);
     }
 
+    /// <summary>L'état est coupé avant la fin (il lâche prise, il perd l'équilibre).</summary>
+    public void Interrompre(Etat etat)
+    {
+        if (etat != null && etat.EnCours) Retirer(etat, true);
+    }
+
     /// <summary>Arrête tout de suite ce que fait le corps, quelle que soit la priorité (téléportation, respawn).</summary>
     public void ToutArreter()
     {

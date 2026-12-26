@@ -51,6 +51,14 @@ public class Saut : MonoBehaviour
         reception = new Etat("Réception", Priorites.Geste) { VerrouillerLesPieds = true, PiloteLeCorps = true, IK = new Poids(1f, 0.6f, 0f, 0f), Fin = _ => { mains.ToutLacher(); corps.FinirLeGeste(0.25f); } };
     }
 
+    /// <summary>Un autre geste prend le corps (il attrape un bord) : ce n'est plus un saut.</summary>
+    public void Oublier()
+    {
+        aSaute = receptionSouple = false;
+        demandeA = float.NegativeInfinity;
+        etats.Terminer(etat);
+    }
+
     /// <summary>Le saut agressif se présente (il est ajouté après celui-ci).</summary>
     public void Lier(SautAgressif s) => agressif = s;
 

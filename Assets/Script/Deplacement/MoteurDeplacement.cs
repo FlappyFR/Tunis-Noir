@@ -140,6 +140,27 @@ public class MoteurDeplacement : MonoBehaviour
         if (verticale > 0f && AuSol) Decoller();
     }
 
+    /// <summary>Fin d'un geste qui a déplacé le corps lui-même : il a les pieds au sol ici, sans chute ni dégâts.</summary>
+    public void SePoser()
+    {
+        Physics.SyncTransforms();
+        ToucherLeSol();
+        VitesseVerticale = 0f;
+        HauteurDeDepart = yAppui = transform.position.y;
+    }
+
+    /// <summary>Il n'a plus rien sous les pieds : la chute commence ici, sans élan.</summary>
+    public void QuitterLeSol()
+    {
+        Physics.SyncTransforms();
+        vitesse = Vector3.zero;
+        VitesseVerticale = 0f;
+        Decoller();
+    }
+
+    /// <summary>Quelque chose a freiné la chute : la hauteur déjà parcourue ne compte plus que pour cette part.</summary>
+    public void AllegerLaChute(float part) => HauteurDeDepart = transform.position.y + Mathf.Max(0f, HauteurDeDepart - transform.position.y) * part;
+
     /// <summary>Déplace le corps sans passer par la marche (gestes, poussées). Les murs l'arrêtent.</summary>
     public CollisionFlags Pousser(Vector3 deplacement) => Corps.enabled ? Corps.Move(deplacement) : CollisionFlags.None;
 

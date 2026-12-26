@@ -23,6 +23,8 @@ public class MainsIK : MonoBehaviour
         public float Manque { get; internal set; }
         /// <summary>Point de la surface où la paume doit être.</summary>
         public Vector3 Point { get; internal set; }
+        /// <summary>Base des doigts à l'image affichée.</summary>
+        public Vector3 Bout { get; internal set; }
         internal Vector3 normale = Vector3.up, doigts = Vector3.forward;
         internal float voulu, duree = 0.12f;
         internal bool demandee, auSol, fixee, appui, appuyee;
@@ -31,6 +33,7 @@ public class MainsIK : MonoBehaviour
         internal Transform os;
         internal Vector3 milieuAvant, pointOs, normaleOs, doigtsOs, dePoint, deNormale, deDoigts;
         internal float passage = 1f;
+        internal float[] pliure; // pose des doigts, ou null pour garder celle de l'animation
     }
 
     private MoteurDeplacement moteur;
@@ -42,10 +45,11 @@ public class MainsIK : MonoBehaviour
         corps = GetComponent<Squelette>();
     }
 
-    /// <summary>À redemander à chaque image. duree : temps pour aller de 0 à 1, à l'aller comme au retour.</summary>
-    public void Poser(int cote, Vector3 point, Vector3 normale, Vector3 doigts, float poids = 1f, float duree = 0.12f)
+    /// <summary>À redemander à chaque image. duree : temps pour aller de 0 à 1, à l'aller comme au retour. pliure : pose des doigts (voir Doigts).</summary>
+    public void Poser(int cote, Vector3 point, Vector3 normale, Vector3 doigts, float poids = 1f, float duree = 0.12f, float[] pliure = null)
     {
         var m = Mains[cote];
+        m.pliure = pliure;
         (m.Point, m.normale, m.doigts, m.voulu, m.duree, m.demandee, m.auSol, m.os) = (point, normale, doigts, poids, duree, true, false, null);
     }
 
@@ -95,7 +99,7 @@ public class MainsIK : MonoBehaviour
         m.passage = Mathf.MoveTowards(m.passage, 1f, dt / Mathf.Max(0.01f, m.duree));
         m.Poids = Mathf.MoveTowards(m.Poids, m.demandee ? m.voulu : 0f, dt / Mathf.Max(0.01f, m.duree));
         m.demandee = false;
-        if (m.Poids <= 0.0001f) { m.Manque = 0f; m.os = null; return; }
+        if (m.Poids <= 0.0001f) { m.Manque = 0f; m.os = null; m.pliure = null; return; }
         if (m.os != null)
         {
             Quaternion r = m.os.rotation * Quaternion.Inverse(corps.Repos(m.os));
@@ -113,6 +117,19 @@ public class MainsIK : MonoBehaviour
         Quaternion rotation = Quaternion.Slerp(bras.bas.rotation, voulue, w);
         m.Manque = Squelette.DeuxOs(bras, Vector3.Lerp(bras.bas.position, poignet, w), -transform.forward + transform.right * (c == 0 ? -0.6f : 0.6f));
         bras.bas.rotation = rotation;
+        m.Bout = bras.pointe.position;
+        if (m.pliure != null) corps.Doigts[c].Plier(m.pliure, w);
+    }
+
+    /// <summary>Oublie ce qui vient d'être demandé à cette main : elle repart dans l'animation.</summary>
+    public void Relacher(int cote) => Mains[cote].demandee = false;
+
+    /// <summary>Où ira le poignet pour poser la paume à la place demandée.</summary>
+    public Vector3 PoignetVoulu(int cote)
+    {
+        var m = Mains[cote];
+        Vector3 doigts = Vector3.ProjectOnPlane(m.doigts, m.normale).normalized;
+        return m.Point - doigts * paume + m.normale * epaisseur;
     }
 
     private void Appuyer(Main m, Squelette.Membre bras)

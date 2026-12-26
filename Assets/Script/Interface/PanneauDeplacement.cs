@@ -19,6 +19,9 @@ public class PanneauDeplacement : PanneauBase
         Ajouter("État", () => $"{etats.Nom}, priorité {etats.Priorite}" + (etats.Corps != null && etats.Corps.Duree > 0f ? $", {etats.Corps.Progression * 100f:0} %" : "") + (etats.HautLibre ? "" : ", bras pris"));
         Ajouter("Allure", () => $"{moteur.Allure}, {moteur.VitesseSol:0.00} m/s, visée {moteur.VitesseCible:0.00}, rotation {moteur.Rotation:0}°/s, incliné {moteur.Inclinaison:0.0}°");
         Ajouter("Sol", () => moteur.AuSol ? $"pente {moteur.Pente:0}°{(moteur.SurEscalier ? ", escalier" : "")}{(moteur.Glisse ? ", glisse" : "")}" : $"en l'air, {moteur.VitesseVerticale:0.0} m/s");
+        var detecteur = GetComponent<DetecteurObstacle>();
+        if (detecteur != null) Ajouter("Obstacle", () => (detecteur.Dernier.trouve ? $"haut de {detecteur.Dernier.hauteur:0.00} m, épais de {detecteur.Dernier.epaisseur:0.00} m, place {(detecteur.Dernier.debout ? "debout" : detecteur.Dernier.accroupi ? "accroupi" : "aucune")}" : "aucun")
+            + (detecteur.DernierVide.trouve ? $" ; vide de {detecteur.DernierVide.vide:0.0} m devant" : ""));
         Ajouter("Souffle", () => $"{moteur.Souffle.Valeur:0}{(moteur.Souffle.Epuise ? " (épuisé)" : "")}");
         Ajouter("Alertes", () => etats.Alertes.ToString());
         var corps = GetComponent<AnimationCorps>();

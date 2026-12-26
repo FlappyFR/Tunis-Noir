@@ -14,7 +14,7 @@ public static class FabriqueAnimations
     public const string Dossier = "Assets/Animations/Base";
     public const string CheminCatalogue = "Assets/Resources/Reglages/CatalogueAnimations.asset";
 
-    [Serializable] private class Fiche { public string geste, nom, source; public bool boucle, autre; public int n; public float fps; }
+    [Serializable] private class Fiche { public string geste, nom, source; public bool boucle, autre; public int n; public float fps; public float[] bord, mainGauche, mainDroite; }
     [Serializable] private class Entete { public string[] os; public int[] parents; public Fiche[] clips; }
 
     private static readonly (string os, string humain)[] Correspondance =
@@ -72,13 +72,13 @@ public static class FabriqueAnimations
                 var pose = new HumanPose();
                 var valeurs = new float[7 + HumanTrait.MuscleCount][];
                 for (int i = 0; i < valeurs.Length; i++) valeurs[i] = new float[fiche.n];
-                var chemin = new float[3][]; for (int i = 0; i < 3; i++) chemin[i] = new float[fiche.n];
+                var chemin = new float[4][]; for (int i = 0; i < 4; i++) chemin[i] = new float[fiche.n];
                 Quaternion avant = Quaternion.identity;
                 for (int k = 0; k < fiche.n; k++)
                 {
                     os[0].localPosition = V();
                     for (int i = 0; i < nb; i++) os[i].localRotation = Q();
-                    chemin[0][k] = f.ReadSingle(); f.ReadSingle(); chemin[1][k] = f.ReadSingle(); chemin[2][k] = f.ReadSingle();
+                    chemin[0][k] = f.ReadSingle(); chemin[3][k] = f.ReadSingle(); chemin[1][k] = f.ReadSingle(); chemin[2][k] = f.ReadSingle();
                     lecteur.GetHumanPose(ref pose);
                     var r = pose.bodyRotation;
                     if (k > 0 && Quaternion.Dot(avant, r) < 0f) r = new Quaternion(-r.x, -r.y, -r.z, -r.w);
@@ -133,7 +133,12 @@ public static class FabriqueAnimations
             Courbe("TrajetX", chemin[0], 0.001f);
             Courbe("TrajetZ", chemin[1], 0.001f);
             Courbe("TrajetCap", chemin[2], 0.1f);
+            if (chemin[3].Any(v => Mathf.Abs(v) > 0.01f)) Courbe("TrajetY", chemin[3], 0.001f);
         }
+        void Deux(string a, string b, float[] v) { if (v != null && v.Length == 2) { Courbe(a, new[] { v[0], v[0] }, 1f); Courbe(b, new[] { v[1], v[1] }, 1f); } }
+        Deux("BordZ", "BordY", fiche.bord);
+        Deux("MainGDebut", "MainGFin", fiche.mainGauche);
+        Deux("MainDDebut", "MainDFin", fiche.mainDroite);
         var r = AnimationUtility.GetAnimationClipSettings(clip);
         r.loopTime = fiche.boucle;
         r.keepOriginalOrientation = r.keepOriginalPositionY = r.keepOriginalPositionXZ = true;

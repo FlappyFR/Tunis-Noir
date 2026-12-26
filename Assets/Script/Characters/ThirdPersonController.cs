@@ -96,6 +96,13 @@ public class ThirdPersonController : MonoBehaviour
         Composant<PivotSurPlace>();
         Composant<MainsIK>();
         Composant<SautAgressif>(); // ajoute Saut
+        Composant<DetecteurObstacle>();
+        Composant<PrisesAuBord>();
+        Composant<Suspension>();
+        Composant<Grimper>();
+        Composant<Descendre>();
+        Composant<RattrapageBord>();
+        Composant<MonterEchelle>();
         Composant<PanneauDeplacement>();
 
         if (animator == null) animator = GetComponentInChildren<Animator>();

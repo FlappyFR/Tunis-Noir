@@ -7,7 +7,8 @@ using UnityEngine.InputSystem;
 ///
 /// Clavier (positions physiques, donc ZQSD sur AZERTY) :
 ///   Z Q S D se déplacer  |  Alt marcher (bascule)  |  Maj sprinter (maintenir)  |  Ctrl ou C s'accroupir (bascule)
-/// Manette : stick gauche (à moitié = marche), appui sur le stick gauche sprinter, appui sur le stick droit s'accroupir.
+///   Espace sauter, enjamber ou grimper (le jeu choisit) ; suspendu : remonter  |  suspendu, Ctrl ou C : lâcher
+/// Manette : stick gauche (à moitié = marche), appui sur le stick gauche sprinter, appui sur le stick droit s'accroupir, A sauter ou grimper, B lâcher.
 /// </summary>
 [DefaultExecutionOrder(-8)] // après CommandesArmes (qui dit si le joueur vise), avant MoteurDeplacement
 [RequireComponent(typeof(ThirdPersonController), typeof(MoteurDeplacement))]
@@ -36,8 +37,12 @@ public class CommandesJoueur : MonoBehaviour
     private ThirdPersonController personnage;
     private ThirdPersonCamera vue;
     private MoteurDeplacement moteur;
-    private InputAction bouger, marcher, sprinter, sprinterStick, accroupir, sauter;
+    private InputAction bouger, marcher, sprinter, sprinterStick, accroupir, sauter, lacher;
     private Saut saut;
+    private Grimper grimper;
+    private Suspension suspension;
+    private RattrapageBord rattrapage;
+    private MonterEchelle echelle;
     private bool sprintDuStick;   // clic du stick gauche : le sprint reste jusqu'à ce que le stick revienne au centre
     private bool stickAuTrot;
     private bool sprintGagne, visait;
@@ -64,6 +69,16 @@ public class CommandesJoueur : MonoBehaviour
         sprinterStick = Bouton("SprinterStick", "<Gamepad>/leftStickPress");
         accroupir = Bouton("Accroupir", "<Keyboard>/leftCtrl", "<Keyboard>/c", "<Gamepad>/rightStickPress");
         sauter = Bouton("Sauter", "<Keyboard>/space", "<Gamepad>/buttonSouth");
+        lacher = Bouton("Lacher", "<Gamepad>/buttonEast");
+    }
+
+    private void Start()
+    {
+        saut = GetComponent<Saut>();
+        grimper = GetComponent<Grimper>();
+        suspension = GetComponent<Suspension>();
+        rattrapage = GetComponent<RattrapageBord>();
+        echelle = GetComponent<MonterEchelle>();
     }
 
     private static InputAction Bouton(string nom, params string[] touches)
@@ -75,7 +90,7 @@ public class CommandesJoueur : MonoBehaviour
 
     private System.Collections.Generic.IEnumerable<InputAction> Toutes()
     {
-        yield return bouger; yield return marcher; yield return sprinter; yield return sprinterStick; yield return accroupir; yield return sauter;
+        yield return bouger; yield return marcher; yield return sprinter; yield return sprinterStick; yield return accroupir; yield return sauter; yield return lacher;
     }
 
     private void OnEnable()
@@ -102,7 +117,9 @@ public class CommandesJoueur : MonoBehaviour
         else if (Mouse.current != null && Mouse.current.delta.ReadValue().sqrMagnitude > 4f) ALaManette = false;
 
         if (marcher.WasPressedThisFrame()) MarcheChoisie = !MarcheChoisie;
-        if (accroupir.WasPressedThisFrame() && !personnage.AccroupiBloque) moteur.AccroupiVoulu = !moteur.AccroupiVoulu;
+        bool sAccroupit = accroupir.WasPressedThisFrame() && !personnage.AccroupiBloque;
+        if ((sAccroupit || lacher.WasPressedThisFrame()) && LacherPrise()) sAccroupit = false;
+        if (sAccroupit) moteur.AccroupiVoulu = !moteur.AccroupiVoulu;
 
         if (sprinterStick.WasPressedThisFrame()) sprintDuStick = true;
         if (!bouge) sprintDuStick = false;
@@ -122,11 +139,27 @@ public class CommandesJoueur : MonoBehaviour
         moteur.Ordonner(DansLeMonde(Stick) * intensite, allure);
         moteur.FaceVers = DirectionDuCorps(allure);
 
-        if (sauter.WasPressedThisFrame())
-        {
-            if (saut == null) saut = GetComponent<Saut>();
-            if (saut != null) saut.Demander();
-        }
+        if (sauter.WasPressedThisFrame()) SauterOuGrimper();
+    }
+
+    private void SauterOuGrimper()
+    {
+        if (suspension != null && suspension.EnCours) { suspension.Remonter(); return; }
+        if (echelle != null && (echelle.EnCours || (moteur.AuSol && echelle.Demander(moteur.DirectionVoulue.sqrMagnitude > 0.01f ? moteur.DirectionVoulue.normalized : transform.forward)))) return;
+        if (grimper != null && grimper.Demander()) return;
+        if (rattrapage != null && !moteur.AuSol) rattrapage.DemanderUnElan();
+        if (saut != null) saut.Demander();
+    }
+
+    // Suspendu ou à l'échelle : la touche fait lâcher. En l'air, il renonce seulement à s'accrocher.
+    private bool LacherPrise()
+    {
+        if (suspension != null && suspension.EnCours) { suspension.Lacher(); return true; }
+        if (echelle != null && echelle.EnCours) { echelle.Lacher(); return true; }
+        if (rattrapage == null || moteur.AuSol && !rattrapage.EnCours) return false;
+        bool tenait = rattrapage.EnCours;
+        rattrapage.Refuser();
+        return tenait;
     }
 
     /// <summary>Direction du stick, relative à la caméra, de longueur 1 (ou 0).</summary>

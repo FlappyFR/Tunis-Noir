@@ -24,6 +24,7 @@ public class SautAgressif : MonoBehaviour
     [Tooltip("Un obstacle plus haut que cela est percuté de l'épaule. Plus bas, il s'appuie dessus.")] [SerializeField] private float obstacleBas = 1.1f;
 
     public float DelaiDoubleAppui => delaiDoubleAppui;
+    public float ObstacleBas => obstacleBas;
     public bool EnVol => vol.EnCours;
     public bool EnRoulade => roulade.EnCours;
     /// <summary>Il plonge vraiment. Faux = pas assez de place pour rouler : il se reçoit sur ses pieds.</summary>
@@ -66,6 +67,15 @@ public class SautAgressif : MonoBehaviour
         if (moteur.VitesseSol < vitesseMinimum || saut.SouffleAuDepart < souffleMinimum || Time.time - finDuDernier < repos) return;
         if (saut.Flechit) { voulu = true; return; } // il n'a pas encore décollé
         Plonger();
+    }
+
+    /// <summary>Il attrape un bord en plein vol : pas de roulade.</summary>
+    public void Annuler()
+    {
+        voulu = false;
+        if (!vol.EnCours) return;
+        etats.Terminer(vol);
+        finDuDernier = Time.time;
     }
 
     /// <summary>Le saut vient de quitter le sol.</summary>

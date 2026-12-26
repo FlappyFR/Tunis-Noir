@@ -19,6 +19,7 @@ public enum Geste
     VolAllonge = 56, RouladeReprise = 57, SautCourseG = 58, SautCourseD = 59, // en course : appel du pied gauche ou droit
     Enjamber = 60, Monter = 61, SeHisser = 62, AttraperBord = 63,
     EchelleMonter = 64, EchelleDescendre = 65, EchelleEntrer = 66, EchelleSortir = 67,
+    MonterPas = 68, // un seul grand pas, pour un obstacle de moins de 60 cm
     DescendreMain = 70, DescendreAssis = 71, DescendreSuspendre = 72,
     SuspenduAttente = 73, SuspenduGauche = 74, SuspenduDroite = 75, SuspenduRemonter = 76,
     RattraperBord = 77, DoigtsGlissent = 78, RemonterElan = 79,
@@ -51,7 +52,14 @@ public class MesuresClip
     [Tooltip("Place de la jambe au moment où le pied se pose, par rapport au personnage.")] public PoseDuPied poseGauche, poseDroite;
     [Tooltip("Chemin du corps pendant le geste (mètres et degrés). Vide pour une boucle.")] public AnimationCurve x = new AnimationCurve(), z = new AnimationCurve(), cap = new AnimationCurve();
 
-    public Vector3 Chemin(float t) => z.length == 0 ? Vector3.zero : new Vector3(x.Evaluate(t), 0f, z.Evaluate(t));
+    [Tooltip("Hauteur des pieds pendant le geste, en mètres (grimper, descendre). Vide = à plat.")] public AnimationCurve y = new AnimationCurve();
+    [Tooltip("Place du bord dans l'animation : distance devant le personnage au départ, puis hauteur. Zéro = ce geste n'utilise pas de bord.")] public Vector2 bord;
+    [Tooltip("Moments (début, fin) où chaque main est posée sur le bord, en secondes.")] public Vector2 mainGauche, mainDroite;
+
+    /// <summary>Ce geste passe par un bord : son chemin est corrigé pour tomber sur le vrai.</summary>
+    public bool AUnBord => bord != Vector2.zero;
+
+    public Vector3 Chemin(float t) => z.length == 0 ? Vector3.zero : new Vector3(x.Evaluate(t), y.length == 0 ? 0f : y.Evaluate(t), z.Evaluate(t));
     public float Cap(float t) => cap.length == 0 ? 0f : cap.Evaluate(t);
 }
 

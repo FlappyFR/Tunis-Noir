@@ -58,7 +58,14 @@ public static class MesureAnimations
     {
         if (m == null || m.clip == null) { if (m != null) m.mesureSur = ""; return; }
         var animator = Mannequin();
-        try { m.mesures = Mesurer(m.clip, animator); m.mesureSur = Identite(m.clip); }
+        var avant = m.mesures;
+        try
+        {
+            m.mesures = Mesurer(m.clip, animator);
+            m.mesureSur = Identite(m.clip);
+            // Une animation venue d'ailleurs ne dit pas où est le bord : on garde les valeurs réglées à la main
+            if (avant != null && !m.mesures.AUnBord) (m.mesures.bord, m.mesures.mainGauche, m.mesures.mainDroite) = (avant.bord, avant.mainGauche, avant.mainDroite);
+        }
         finally { Object.DestroyImmediate(animator.gameObject); }
     }
 
@@ -68,7 +75,9 @@ public static class MesureAnimations
     {
         var r = new MesuresClip { duree = clip.length, boucle = clip.isLooping };
         AnimationCurve Lire(string nom) => AnimationUtility.GetEditorCurve(clip, EditorCurveBinding.FloatCurve("", typeof(Animator), nom));
-        if (!r.boucle && Lire("TrajetZ") != null) { r.x = Lire("TrajetX"); r.z = Lire("TrajetZ"); r.cap = Lire("TrajetCap"); }
+        if (!r.boucle && Lire("TrajetZ") != null) { r.x = Lire("TrajetX"); r.z = Lire("TrajetZ"); r.cap = Lire("TrajetCap"); r.y = Lire("TrajetY") ?? new AnimationCurve(); }
+        Vector2 Deux(string a1, string b1) { var u = Lire(a1); var v = Lire(b1); return u == null || v == null ? Vector2.zero : new Vector2(u.Evaluate(0f), v.Evaluate(0f)); }
+        (r.bord, r.mainGauche, r.mainDroite) = (Deux("BordZ", "BordY"), Deux("MainGDebut", "MainGFin"), Deux("MainDDebut", "MainDFin"));
 
         int n = Mathf.Max(3, Mathf.RoundToInt(clip.length * Cadence) + 1);
         float pas = clip.length / (n - 1);

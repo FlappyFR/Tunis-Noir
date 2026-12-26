@@ -47,6 +47,15 @@ public static class LanceurEssais
     {
         Application.runInBackground = true;
         var banc = new Banc();
+        // Une erreur du jeu pendant un essai est un échec, même si l'essai se termine bien
+        string derniere = null;
+        void Surveiller(string message, string pile, LogType type)
+        {
+            if (type != LogType.Exception || message == derniere) return;
+            derniere = message;
+            banc.Vrai("aucune erreur dans le jeu", false, message + " " + pile.Split('\n').FirstOrDefault(l => l.Contains("Assets/Script")));
+        }
+        Application.logMessageReceived += Surveiller;
         try
         {
             EditorSceneManager.LoadSceneInPlayMode(Scene, new LoadSceneParameters(LoadSceneMode.Single));
@@ -74,6 +83,7 @@ public static class LanceurEssais
         finally
         {
             banc.Debrancher();
+            Application.logMessageReceived -= Surveiller;
             Time.captureDeltaTime = 0f;
             Time.timeScale = 1f;
         }
