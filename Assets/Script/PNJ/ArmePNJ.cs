@@ -180,9 +180,12 @@ public class ArmePNJ : MonoBehaviour, IPorteurArme
             // L'arme rangée suit la main qui la sortira
             foreach (var a in new[] { Portee, Deuxieme }) if (a != null && a.Modele != null && a.Modele.EstTenue) a.Modele.transform.SetParent(corps.Squelette.Bras[main ? 0 : 1].bas, true);
         }
-        UneSeuleMain = droite || gauche;
         AppliquerLaGene();
     }
+
+    /// <summary>Son autre main sert à autre chose : elle presse une plaie.</summary>
+    public bool MainPrise { get => mainPrise; set { if (mainPrise == value) return; mainPrise = value; AppliquerLaGene(); } }
+    private bool mainPrise;
 
     /// <summary>Les deux bras sont blessés : il ne peut plus se servir d'une arme.</summary>
     public bool PlusDeBras => droiteBlessee && gaucheBlessee;
@@ -196,6 +199,7 @@ public class ArmePNJ : MonoBehaviour, IPorteurArme
         if (Tir == null) return;
         var t = ReglagesZones.ParDefaut.bras;
         float bloom = 1f, recharge = 1f;
+        UneSeuleMain = droiteBlessee || gaucheBlessee || mainPrise;
         if (MainGauche) (bloom, recharge) = (t.bloomMauvaiseMain, t.rechargeMauvaiseMain);
         // L'autre bras ne gêne que pour une arme à deux mains
         else if (UneSeuleMain && Portee != null && Portee.Fiche.ADeuxMains) (bloom, recharge) = (t.bloomAutreBras, t.rechargeAutreBras);
@@ -207,16 +211,33 @@ public class ArmePNJ : MonoBehaviour, IPorteurArme
     // Tirer
     // ------------------------------------------------------------------
 
+    public bool DroiteBlessee => droiteBlessee;
+    public bool GaucheBlessee => gaucheBlessee;
+
+    private float baisseeJusqua = -1f;
+    /// <summary>Une balle trop faible dans le bras : l'arme se baisse pendant ce temps, sans tomber.</summary>
+    public void Baisser(float secondes) { baisseeJusqua = Time.time + secondes; if (Tir != null) Tir.Viser(false); }
+    public bool EstBaissee => Time.time < baisseeJusqua;
+
     /// <summary>Lève l'arme et vise ce point, ou la baisse (null).</summary>
     public void Viser(Vector3? point)
     {
+        if (EstBaissee) point = null;
         Cible = point;
         if (Tir != null) Tir.Viser(point.HasValue);
         corps.FaceVers = point.HasValue && corps.Debout ? point.Value - transform.position : Vector3.zero;
     }
 
     /// <summary>Presse la détente. Vrai si un coup est parti.</summary>
-    public bool Tirer() => EnMain != null && Tir.Tirer();
+    public bool Tirer() => EnMain != null && !EstBaissee && Tir.Tirer();
+
+    private void LateUpdate()
+    {
+        // La balle peut toucher l'arme qu'il tient
+        if (zones == null && !TryGetComponent(out zones)) return;
+        zones.ArmeTenue = EnMain?.Modele;
+    }
+    private ZonesDuCorps zones;
 
     private void Update()
     {

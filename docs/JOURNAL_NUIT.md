@@ -72,6 +72,11 @@ Point de départ : étiquette Git `avant-nuit`. Pour tout annuler : `git reset -
 - **Sang** : tache sur le vêtement et gouttes, volontairement sobres. L'option « Montrer le sang » est dans le panneau F4 et reste enregistrée.
 - **Voix des blessés** : cris libres de droits (CC0), avec une hauteur propre à chaque personne. À juger à l'oreille.
 
+- **Combattant** : version simple (`CombattantPNJ`). Il vise, tire, garde ses distances et réagit quand il est désarmé. Aucun n'est placé dans la ville : c'est à toi de choisir où il y en a.
+- **Désarmé, peu courageux** : calme, il lève les mains ; nerveux, il s'enfuit. Le document laisse les deux possibles.
+- **Balle dans l'arme** : la personne n'a rien, seule l'arme perd 20 points de fiabilité.
+- **Coup de poing** : 7 points, provisoire. Le document sur les bagarres dira la vraie valeur.
+
 ## Avancement
 
 | Partie | Étape | État | Tests |
@@ -106,6 +111,7 @@ Point de départ : étiquette Git `avant-nuit`. Pour tout annuler : `git reset -
 | ZONES | 2. Les zones sur une vraie personne | faite | corps 7 réussies, vrais tirs du joueur 11 réussies. Photos de face, de biais, de profil, de dos et au trot : les formes collent au modèle |
 | ZONES | 3. Les organes | faite | 21 réussies : cœur et foie de face, de dos et de biais, chances de toucher du document retrouvées à 5, 10 et 20 m, bras devant le cœur |
 | ZONES | 4. Crâne et cœur, armes faibles | faite | 43 réussies sur une vraie personne : mort nette et silencieuse, sonné 3 s, cible surprise, deux balles dans la même image, 200 balles en caoutchouc, enfant intouchable, sursaut de 0,3 s, tache qui grandit. Photos de la chute et de la main sur la plaie corrigées trois fois |
+| ZONES | 5. Les bras | faite | 55 réussies : arme lâchée avec ses balles entre 0,5 et 2 m, arme baissée 1,5 s, arme touchée, gêne à une main, fusil à pompe, et les cinq réactions d'un combattant désarmé. Photos : en joue, une main sur la plaie, ramasser, mains en l'air, coup de poing |
 
 Anciens tests (armes, vie, chute) relancés après la dernière étape : 169 réussis, 0 échec. Le jeu compile aussi en dehors de l'éditeur.
 

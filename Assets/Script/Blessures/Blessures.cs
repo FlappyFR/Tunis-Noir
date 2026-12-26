@@ -97,6 +97,17 @@ public class Blessures : MonoBehaviour
             i.touche = t;
             i.point = t.point;
         }
+        // L'arme qu'il tient a pris la balle : lui n'a rien
+        if (t.arme)
+        {
+            DernierImpact = i;
+            Dernier = default;
+            DerniereVictime = this;
+            DessinBlessures.Noter(i);
+            VaEtreTouche?.Invoke(i, default);
+            Touche?.Invoke(i, default);
+            return default;
+        }
         Surpris = guetteur != null && i.tireur != null && !guetteur.ARepere(i.tireur);
         bool tete = CalculImpact.EstLaTete(t.zone), coeur = t.zone == ZoneDuCorps.Coeur;
         var d = new DonneesImpact

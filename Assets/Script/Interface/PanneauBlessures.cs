@@ -21,6 +21,7 @@ public class PanneauBlessures : PanneauBase
         Ajouter("Plaies", Plaies);
         Ajouter("Issue", () => Qui == null ? "-" : Qui.Sante.Issue.ToString());
         Ajouter("État", Etat);
+        Ajouter("Il fait", () => Qui != null && Qui.TryGetComponent<CombattantPNJ>(out var c) ? c.Choix.ToString() + (Qui.TryGetComponent<ArmePNJ>(out var a) ? a.EstSortie ? $", arme en main ({a.EnMain.Etat.balles})" : a.Perdue != null ? ", arme au sol" : "" : "") : "-");
         AjouterInterrupteur("Montrer le sang", () => Sang.Visible, v => Sang.Visible = v);
         AjouterInterrupteur("Dessiner zones, organes et balles", () => DessinBlessures.Actif, v => DessinBlessures.Actif = v);
         AjouterBouton("Remettre à neuf", () => { if (Qui == null) return; if (Qui.TryGetComponent<EtatBlesse>(out var e)) e.RemettreANeuf(); else Qui.RemettreANeuf(); });

@@ -271,7 +271,8 @@ public class ZonesDuCorps : MonoBehaviour
             if (CorpsTouchable.Traverse(depart, direction, bouche, crosse + (bouche - crosse) * 0.1f, 0.022f, out float d, out Vector3 n) && d < premier)
             {
                 t.corps = this;
-                (t.distance, t.point, t.normale, t.arme, t.os) = (d, depart + direction * d, n, true, corps.Bras[1].bas);
+                Transform tient = ArmeTenue.transform.parent;
+                (t.distance, t.point, t.normale, t.arme, t.os) = (d, depart + direction * d, n, true, tient != null ? tient : corps.Bras[1].bas);
                 return true;
             }
         }

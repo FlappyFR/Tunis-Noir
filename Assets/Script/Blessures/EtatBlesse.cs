@@ -84,6 +84,7 @@ public class EtatBlesse : MonoBehaviour
         if (!qui.TryGetComponent<Blessures>(out _)) qui.AddComponent<Blessures>();
         if (!qui.TryGetComponent<EtatBlesse>(out var e)) e = qui.AddComponent<EtatBlesse>();
         if (!qui.TryGetComponent<ReactionImpact>(out _)) qui.AddComponent<ReactionImpact>();
+        if (qui.TryGetComponent<ArmePNJ>(out _) && !qui.TryGetComponent<LacherArme>(out _)) qui.AddComponent<LacherArme>();
         return e;
     }
 

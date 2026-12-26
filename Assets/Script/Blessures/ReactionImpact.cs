@@ -46,7 +46,8 @@ public class ReactionImpact : MonoBehaviour
     {
         var s = SonsDuCorps.ParDefaut;
         if (i.type is TypeDeDegats.Feu or TypeDeDegats.Explosion) return;
-        SonsDuJeu.Jouer(s.impactCorps, i.point, 2f, 35f);
+        SonsDuJeu.Jouer(i.touche.arme ? s.impactArme : s.impactCorps, i.point, 2f, 35f);
+        if (i.touche.arme) EffetsDeTir.Impact(i.point, i.touche.normale, i.direction, MatiereTouchee.Metal);
         if (corps.Debout && i.touche.os != null)
         {
             os = i.touche.os;
@@ -58,13 +59,13 @@ public class ReactionImpact : MonoBehaviour
             depuis = 0f;
             Ecart = 0f;
         }
-        if (!r.arreteeParLeCasque && i.type is TypeDeDegats.Balle or TypeDeDegats.Lame && blessures.DernierePlaie != null) Sang.SurLeCorps(blessures.DernierePlaie, r.saignement);
+        if (!r.arreteeParLeCasque && !i.touche.arme && i.type is TypeDeDegats.Balle or TypeDeDegats.Lame && blessures.DernierePlaie != null) Sang.SurLeCorps(blessures.DernierePlaie, r.saignement);
     }
 
     private void Suite(ImpactBalle i, ResultatImpact r)
     {
         // Le cerveau et le cœur touchés : aucun cri. Le silence dit tout
-        if (VoixAilleurs || blessures.Sante.Issue == Issue.Mort) return;
+        if (VoixAilleurs || i.touche.arme || blessures.Sante.Issue == Issue.Mort) return;
         var s = SonsDuCorps.ParDefaut;
         Crier(CalculImpact.EstUneJambe(r.zone) ? s.criFort : CalculImpact.EstUnBras(r.zone) ? s.criAh : s.criBref);
     }

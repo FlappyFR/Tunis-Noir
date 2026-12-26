@@ -54,6 +54,7 @@ public class MainPlaie : MonoBehaviour
         if (Time.time < prochainChoix) return;
         prochainChoix = Time.time + 0.2f;
         if (arme == null) TryGetComponent(out arme);
+        if (arme != null) arme.MainPrise = Plaie != null && !RegardeSaMain;
         if (fiche == null) fiche = FichePNJ.De(gameObject);
         // Il se traîne par terre : ses mains servent à avancer
         if (personne.Allonge && personne.PoseAuSol is Geste.Ramper or Geste.RamperAssis) { Lacher(); return; }
@@ -119,7 +120,7 @@ public class MainPlaie : MonoBehaviour
         HorsDePortee = DansLeDos(plaie) && CalculImpact.Rang(plaie.zone) <= 7;
     }
 
-    public void Lacher() { Plaie = null; Main = -1; DeuxMains = false; HorsDePortee = false; }
+    public void Lacher() { Plaie = null; Main = -1; DeuxMains = false; HorsDePortee = false; if (arme != null) arme.MainPrise = false; }
 
     private void LateUpdate()
     {

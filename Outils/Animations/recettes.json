@@ -88,5 +88,7 @@
 {"geste": "ChuteCote", "prise": "fallAndGetUp2_subject3", "debut": 3936, "fin": 3994, "vitesse": 1.4},
 {"geste": "ChuteTourne", "prise": "pushAndFall1_subject4", "debut": 3262, "fin": 3306, "vitesse": 1.6},
 {"geste": "ChuteEmporte", "prise": "pushAndFall1_subject4", "debut": 806, "fin": 850, "vitesse": 1.2},
-{"geste": "GenouATerreD", "miroir": true, "base": ["sprint1_subject4", 1712], "vie": 0.4, "cles": [{"t": 0}, {"t": 0.34, "pose": ["fallAndGetUp2_subject3", 3368], "libre": true}, {"t": 1.05, "pose": ["fallAndGetUp2_subject3", 3368], "libre": true, "rot": {"Spine": [-6, 0, 0], "Neck": [-8, 0, 0]}}, {"t": 1.22, "pose": ["fallAndGetUp2_subject3", 3375], "libre": true}, {"t": 1.42, "pose": ["fallAndGetUp2_subject3", 3383], "libre": true}, {"t": 1.75}]}
+{"geste": "GenouATerreD", "miroir": true, "base": ["sprint1_subject4", 1712], "vie": 0.4, "cles": [{"t": 0}, {"t": 0.34, "pose": ["fallAndGetUp2_subject3", 3368], "libre": true}, {"t": 1.05, "pose": ["fallAndGetUp2_subject3", 3368], "libre": true, "rot": {"Spine": [-6, 0, 0], "Neck": [-8, 0, 0]}}, {"t": 1.22, "pose": ["fallAndGetUp2_subject3", 3375], "libre": true}, {"t": 1.42, "pose": ["fallAndGetUp2_subject3", 3383], "libre": true}, {"t": 1.75}]},
+{"geste": "CoupDePoingD", "prise": "fightAndSports1_subject4", "debut": 1252, "fin": 1284, "vitesse": 1.0},
+{"geste": "CoupDePoingG", "miroir": true, "prise": "fightAndSports1_subject4", "debut": 1252, "fin": 1284, "vitesse": 1.0}
 ]

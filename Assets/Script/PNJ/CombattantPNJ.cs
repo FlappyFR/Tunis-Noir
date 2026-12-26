@@ -1,0 +1,334 @@
+using System;
+using UnityEngine;
+
+/// <summary>Ce qu'un combattant est en train de faire.</summary>
+public enum Decision { Calme, Combat, SeRend, Fuit, VersSonArme, DeuxiemeArme, MainsNues, HorsCombat }
+
+/// <summary>
+/// Quelqu'un qui se bat, version simple : il sort son arme, vise et tire sur sa cible, et choisit quoi faire quand il est désarmé, selon son courage
+/// (docs/ZONES_DU_CORPS.md, partie 3). Donne seulement des ordres à CorpsPNJ et ArmePNJ : un vrai cerveau pourra le remplacer.
+/// </summary>
+[DefaultExecutionOrder(-26)]
+[RequireComponent(typeof(CorpsPNJ), typeof(ArmePNJ))]
+[DisallowMultipleComponent]
+public class CombattantPNJ : MonoBehaviour, IGuetteur
+{
+    [Header("Tir")]
+    [Tooltip("Distance où il s'arrête pour tirer (min, max), en mètres.")] [SerializeField] private Vector2 distance = new Vector2(6f, 16f);
+    [Tooltip("Temps entre deux balles d'une même série (s).")] [SerializeField] private Vector2 entreDeuxTirs = new Vector2(0.32f, 0.6f);
+    [Tooltip("Temps entre deux séries (s).")] [SerializeField] private Vector2 entreDeuxSeries = new Vector2(0.9f, 1.9f);
+    [SerializeField] private Vector2Int ballesParSerie = new Vector2Int(1, 3);
+    [Tooltip("Où il vise : part pour le torse, les jambes, les bras et la tête.")] [SerializeField] private Vector4 vise = new Vector4(75f, 15f, 7f, 3f);
+    [Tooltip("Décoché : il vise sans tirer.")] [SerializeField] private bool tire = true;
+    [Header("À mains nues")]
+    [SerializeField] private float degatsDuPoing = 7f;
+    [SerializeField] private float vitesseDeCourse = 4.6f;
+
+    public Decision Choix { get; private set; }
+    /// <summary>Celui qu'il combat.</summary>
+    public Transform Cible { get; private set; }
+    public event Action<Decision> ChoixChange;
+    public bool Tire { get => tire; set => tire = value; }
+    /// <summary>Nombre de balles tirées et de coups de poing donnés (essais).</summary>
+    public int Tirs { get; private set; }
+    public int Coups { get; private set; }
+    /// <summary>Un autre script le dirige (SuiteBlesse) : celui-ci ne donne plus d'ordres de marche ni de visée.</summary>
+    public bool EnPause { get; set; }
+
+    private CorpsPNJ corps;
+    private ArmePNJ arme;
+    private EtatBlesse etat;
+    private FichePNJ fiche;
+    private MainsIK mains;
+    private float prochainTir, desarmeDepuis, cote, ramasseDepuis = -1f, finDuPoing = -1f, impactDuPoing = -1f;
+    private int reste;
+    private Vector3 decalageVise;
+    private Etat poing, ramasser;
+    private ModeleArme aRamasser;
+    private bool surprise;
+
+    private void Awake()
+    {
+        corps = GetComponent<CorpsPNJ>();
+        arme = GetComponent<ArmePNJ>();
+        fiche = FichePNJ.De(gameObject);
+        TryGetComponent(out etat);
+        TryGetComponent(out mains);
+        poing = new Etat("Coup de poing", Priorites.Geste) { PiloteLeCorps = true, PrendLeHaut = true, FinAutomatique = true, IK = new Poids(1f, 0f, 0f, 0f), Fin = _ => FinDuGeste() };
+        ramasser = new Etat("Ramasser", Priorites.Geste) { PiloteLeCorps = true, PrendLeHaut = true, FinAutomatique = true, VerrouillerLesPieds = true, IK = new Poids(1f, 0f, 1f, 0f), Fin = _ => FinDuGeste() };
+    }
+
+    private void Start()
+    {
+        if (etat == null) TryGetComponent(out etat);
+        if (mains == null) mains = corps.Mains;
+        if (TryGetComponent<Blessures>(out var b)) b.Touche += Blesse;
+        arme.ArmeLachee += Desarme;
+    }
+
+    private void OnDestroy()
+    {
+        if (TryGetComponent<Blessures>(out var b)) b.Touche -= Blesse;
+        if (arme != null) arme.ArmeLachee -= Desarme;
+    }
+
+    // ------------------------------------------------------------------
+    // Savoir qui est dangereux
+    // ------------------------------------------------------------------
+
+    public bool ARepere(GameObject q) => Cible != null && q != null && (Cible == q.transform || Cible.IsChildOf(q.transform));
+
+    /// <summary>Il entre dans le combat contre cette personne.</summary>
+    public void Attaquer(Transform cible)
+    {
+        Cible = cible;
+        if (cible == null) { Decider(Decision.Calme); return; }
+        if (arme.EstArme || arme.EstSortie) Decider(Decision.Combat);
+        else ReagirSansArme();
+    }
+
+    /// <summary>Il pose tout et se calme.</summary>
+    public void Calmer() { Cible = null; arme.Viser(null); Decider(Decision.Calme); }
+
+    // Une balle : il sait maintenant d'où vient le danger
+    private void Blesse(ImpactBalle i, ResultatImpact r)
+    {
+        if (Cible == null && i.tireur != null && i.tireur != gameObject) Attaquer(i.tireur.transform);
+    }
+
+    private void Decider(Decision d)
+    {
+        if (d == Choix) return;
+        Choix = d;
+        surprise = false;
+        if (d is Decision.SeRend or Decision.Fuit or Decision.MainsNues or Decision.VersSonArme or Decision.Calme or Decision.HorsCombat) arme.Viser(null);
+        ChoixChange?.Invoke(d);
+    }
+
+    // ------------------------------------------------------------------
+    // Désarmé
+    // ------------------------------------------------------------------
+
+    private void Desarme(ModeleArme modele)
+    {
+        aRamasser = modele;
+        if (Cible == null || etat != null && etat.HorsDeCombat) return;
+        desarmeDepuis = Time.time;
+        surprise = true; // une demi-seconde pour comprendre que sa main est vide
+    }
+
+    /// <summary>Ce que fait cette personne sans arme en main, selon son courage.</summary>
+    public Decision SelonLeCourage()
+    {
+        float c = fiche.Courage;
+        if (c < 0.4f) return fiche.Temperament < 0.5f ? Decision.SeRend : Decision.Fuit;
+        if (c <= 0.7f)
+        {
+            if (arme.PlusDeBras) return Decision.Fuit;
+            if (arme.Deuxieme != null) return Decision.DeuxiemeArme;
+            return aRamasser != null && !aRamasser.EstTenue && Vector3.Distance(aRamasser.transform.position, transform.position) < 12f ? Decision.VersSonArme : Decision.Fuit;
+        }
+        return arme.PlusDeBras ? Decision.SeRend : Decision.MainsNues;
+    }
+
+    private void ReagirSansArme() => Decider(SelonLeCourage());
+
+    /// <summary>Il lève les mains : il ne se bat plus.</summary>
+    public void SeRendre() => Decider(Decision.SeRend);
+    public void Fuir() => Decider(Decision.Fuit);
+
+    // ------------------------------------------------------------------
+    // Agir
+    // ------------------------------------------------------------------
+
+    private void Update()
+    {
+        if (etat != null && etat.HorsDeCombat) { if (Choix != Decision.HorsCombat) { arme.Viser(null); Decider(Decision.HorsCombat); } return; }
+        if (Choix == Decision.HorsCombat) Decider(Decision.Calme);
+        if (Choix == Decision.Calme || Cible == null || EnPause) return;
+        if (surprise && Time.time - desarmeDepuis > 0.55f && (etat == null || etat.PeutAgir)) { surprise = false; ReagirSansArme(); }
+        if (etat != null && !etat.PeutAgir || !corps.Debout) { if (poing.EnCours || ramasser.EnCours) return; arme.Viser(null); return; }
+        if (surprise) { corps.Avancer(Vector3.zero, 0f, Vers(Cible.position)); return; }
+        switch (Choix)
+        {
+            case Decision.Combat: Combattre(); break;
+            case Decision.DeuxiemeArme: if (arme.EstSortie) Decider(Decision.Combat); else if (arme.Etape == InventaireArmes.EtapeChangement.Aucune && !arme.SortirLaDeuxieme()) Decider(Decision.Fuit); corps.Avancer(Vector3.zero, 0f, Vers(Cible.position)); break;
+            case Decision.VersSonArme: AllerALArme(); break;
+            case Decision.MainsNues: MainsNues(); break;
+            case Decision.Fuit: Courir(-Vers(Cible.position), Mathf.Lerp(6.2f, 5f, fiche.Courage)); break;
+            case Decision.SeRend: corps.FaceVers = Vector3.zero; corps.Avancer(Vector3.zero, 0f, Vers(Cible.position)); break;
+        }
+    }
+
+    private void LateUpdate() { if (Choix == Decision.SeRend && corps.Debout && (etat == null || !etat.EnDouleur)) LeverLesMains(); BrasContreLui(); }
+
+    private Vector3 Vers(Vector3 p) { Vector3 v = p - transform.position; v.y = 0f; return v; }
+
+    private void Courir(Vector3 direction, float vitesse)
+    {
+        corps.FaceVers = Vector3.zero;
+        Vector3 d = Evitement.Chercher(transform, direction, ref cote);
+        corps.Avancer(d, d == Vector3.zero ? 0f : vitesse);
+    }
+
+    private void Combattre()
+    {
+        if (!arme.EstSortie)
+        {
+            if (arme.Etape == InventaireArmes.EtapeChangement.Aucune && !arme.Sortir() && !arme.EstArme) { ReagirSansArme(); return; }
+            corps.Avancer(Vector3.zero, 0f, Vers(Cible.position));
+            prochainTir = Time.time + 0.7f;
+            return;
+        }
+        Vector3 vers = Vers(Cible.position);
+        float d = vers.magnitude;
+        arme.Viser(PointVise());
+        // Il garde ses distances, sans courir : une arme levée se porte en marchant
+        Vector3 pas = d > distance.y ? vers : d < distance.x ? -vers : Vector3.zero;
+        Vector3 libre = pas == Vector3.zero ? Vector3.zero : Evitement.Chercher(transform, pas, ref cote);
+        corps.Avancer(libre, libre == Vector3.zero ? 0f : d > distance.y ? 1.7f : 1.2f, vers);
+
+        var etatArme = arme.EnMain.Etat;
+        if (etatArme.balles <= 0 || etatArme.enrayee) { if (!arme.Tir.Occupee) arme.Tir.Recharger(); return; }
+        if (!tire || arme.Tir.Occupee || arme.EstBaissee || !arme.Posture.EstLevee || Time.time < prochainTir || !LigneLibre()) return;
+        if (!arme.Tirer()) return;
+        Tirs++;
+        if (--reste <= 0) { reste = UnityEngine.Random.Range(ballesParSerie.x, ballesParSerie.y + 1); prochainTir = Time.time + UnityEngine.Random.Range(entreDeuxSeries.x, entreDeuxSeries.y); }
+        else prochainTir = Time.time + UnityEngine.Random.Range(entreDeuxTirs.x, entreDeuxTirs.y);
+        ChoisirOuViser();
+    }
+
+    // 75 % torse, 15 % jambes, 7 % bras, 3 % tête
+    private void ChoisirOuViser()
+    {
+        float x = UnityEngine.Random.value * (vise.x + vise.y + vise.z + vise.w), c = UnityEngine.Random.value < 0.5f ? -1f : 1f;
+        decalageVise = x < vise.x ? new Vector3(UnityEngine.Random.Range(-0.08f, 0.08f), UnityEngine.Random.Range(1.05f, 1.35f), 0f)
+            : x < vise.x + vise.y ? new Vector3(0.1f * c, UnityEngine.Random.Range(0.35f, 0.75f), 0f)
+            : x < vise.x + vise.y + vise.z ? new Vector3(0.24f * c, 1.15f, 0f) : new Vector3(0f, 1.62f, 0f);
+    }
+
+    /// <summary>L'endroit du corps de sa cible qu'il vise.</summary>
+    public Vector3 PointVise()
+    {
+        if (decalageVise == Vector3.zero) ChoisirOuViser();
+        Vector3 p = Cible.position;
+        float haut = Cible.TryGetComponent<CharacterController>(out var cc) && cc.enabled ? cc.height / 1.8f : 1f;
+        if (Cible.TryGetComponent<HumanoidRagdoll>(out var r) && r.IsRagdoll) return r.Hips.position + Vector3.up * 0.1f;
+        return p + Cible.right * decalageVise.x + Vector3.up * (decalageVise.y * haut);
+    }
+
+    private static readonly RaycastHit[] vus = new RaycastHit[16];
+    private bool LigneLibre()
+    {
+        Vector3 de = corps.Squelette.Tete.position + Vector3.up * 0.08f, vers = PointVise() - de;
+        int n = Physics.RaycastNonAlloc(de, vers.normalized, vus, Mathf.Max(0.1f, vers.magnitude - 0.4f), ~0, QueryTriggerInteraction.Ignore);
+        for (int i = 0; i < n; i++)
+        {
+            var t = vus[i].collider.transform;
+            if (t.IsChildOf(transform) || t.IsChildOf(Cible) || vus[i].collider.GetComponentInParent<ModeleArme>() != null) continue;
+            return false;
+        }
+        return true;
+    }
+
+    // ------------------------------------------------------------------
+    // Reprendre son arme
+    // ------------------------------------------------------------------
+
+    private void AllerALArme()
+    {
+        if (ramasser.EnCours) { Ramasser(); return; }
+        if (arme.EstSortie) { Decider(Decision.Combat); return; }
+        if (aRamasser == null || aRamasser.EstTenue) { Decider(arme.Deuxieme != null ? Decision.DeuxiemeArme : Decision.Fuit); return; } // quelqu'un l'a prise avant lui
+        Vector3 vers = Vers(aRamasser.transform.position);
+        // Il s'arrête un peu avant : sa main va la chercher devant lui
+        if (vers.magnitude > 0.62f) { Courir(vers, vers.magnitude > 2f ? vitesseDeCourse : 2f); return; }
+        corps.Avancer(Vector3.zero, 0f, vers);
+        corps.FaceVers = vers;
+        if (corps.Moteur.VitesseSol > 0.4f || Vector3.Angle(transform.forward, vers) > 25f && vers.magnitude > 0.25f) return;
+        ramasser.Duree = 1.15f;
+        if (!corps.Etats.Demander(ramasser)) return;
+        ramasseDepuis = Time.time;
+        corps.FaceVers = Vector3.zero;
+        corps.Moteur.Arreter();
+        corps.Animation.Jouer(arme.MainGauche ? Geste.GenouATerreD : Geste.GenouATerreG, 0.15f, 1.5f);
+    }
+
+    private void Ramasser()
+    {
+        float t = Time.time - ramasseDepuis;
+        int main = arme.MainGauche ? 0 : 1;
+        if (aRamasser != null && !aRamasser.EstTenue && t < 0.62f)
+        {
+            if (t > 0.12f) mains.Poser(main, aRamasser.transform.position + Vector3.up * 0.02f, Vector3.up, transform.forward + Vector3.down * 0.2f, 1f, 0.28f);
+            if (t > 0.5f && !arme.Reprendre(aRamasser)) aRamasser = null;
+        }
+    }
+
+    // ------------------------------------------------------------------
+    // À mains nues
+    // ------------------------------------------------------------------
+
+    private void MainsNues()
+    {
+        Vector3 vers = Vers(Cible.position);
+        if (poing.EnCours)
+        {
+            if (impactDuPoing > 0f && Time.time > impactDuPoing) { impactDuPoing = -1f; if (vers.magnitude < 1.35f && Vector3.Angle(transform.forward, vers) < 60f) Frapper(vers.normalized); }
+            return;
+        }
+        if (vers.magnitude > 1.05f) { Courir(vers, vers.magnitude > 2.5f ? vitesseDeCourse : 2.4f); return; }
+        corps.Avancer(Vector3.zero, 0f, vers);
+        corps.FaceVers = vers;
+        if (Time.time < finDuPoing + 0.45f || Vector3.Angle(transform.forward, vers) > 30f) return;
+        int main = arme.DroiteBlessee ? 0 : arme.GaucheBlessee ? 1 : UnityEngine.Random.value < 0.65f ? 1 : 0;
+        poing.Duree = 1f;
+        if (!corps.Etats.Demander(poing)) return;
+        corps.FaceVers = Vector3.zero;
+        corps.Moteur.Arreter();
+        corps.Animation.Jouer(main == 1 ? Geste.CoupDePoingD : Geste.CoupDePoingG, 0.12f, 1.05f);
+        impactDuPoing = Time.time + 0.47f;
+        finDuPoing = Time.time + 1f;
+    }
+
+    private void Frapper(Vector3 d)
+    {
+        Coups++;
+        Vector3 p = Cible.position + Vector3.up * 1.45f - d * 0.1f;
+        SonsDuJeu.Jouer(SonsDuCorps.ParDefaut.impactCorps, p, 2f, 25f, 0.7f);
+        if (Cible.TryGetComponent<Blessures>(out var b) && b.UtiliseLesZones && b.Zones.Analyser(corps.Squelette.Tete.position, (p - corps.Squelette.Tete.position).normalized, 2f, out var t))
+            b.Recevoir(new ImpactBalle { degatsImpact = degatsDuPoing, type = TypeDeDegats.Choc, penetration = Penetration.Main, point = t.point, direction = d, poussee = 1.5f, tireur = gameObject, touche = t });
+        else if (Cible.GetComponentInParent<Sante>() is { } s) s.RecevoirDegats(degatsDuPoing, gameObject);
+    }
+
+    private void FinDuGeste()
+    {
+        if (!corps.Debout) return;
+        corps.Animation.FinirLeGeste(0.3f);
+        corps.Regard.YawVoulu = transform.eulerAngles.y;
+    }
+
+    // Le bras blessé reste contre le ventre
+    private void BrasContreLui()
+    {
+        if (Choix is not (Decision.MainsNues or Decision.Fuit or Decision.VersSonArme) || !corps.Debout || mains == null || !(arme.DroiteBlessee ^ arme.GaucheBlessee)) return;
+        int c = arme.DroiteBlessee ? 1 : 0;
+        float s = c == 0 ? -1f : 1f;
+        if (ramasser.EnCours || mains.EstReservee(c)) return;
+        mains.PoserSurLeCorps(c, corps.Squelette.Colonne[0], new Vector3(-0.03f * s, 0.06f, 0.15f), new Vector3(0.1f * s, 0.05f, 1f), new Vector3(-0.95f * s, 0.1f, 0.15f), 0.97f, 0.35f);
+    }
+
+    /// <summary>Les mains en l'air, paumes ouvertes, à hauteur du visage. À appeler à chaque image.</summary>
+    public void LeverLesMains()
+    {
+        if (mains == null) return;
+        Vector3 tete = corps.Squelette.Tete.position, devant = transform.forward;
+        for (int c = 0; c < 2; c++)
+        {
+            // Un bras blessé monte moins haut
+            float s = c == 0 ? -1f : 1f, haut = (c == 0 ? arme.GaucheBlessee : arme.DroiteBlessee) ? -0.28f : 0.06f, tremble = Mathf.PerlinNoise(Time.time * 5f, c * 7f) * 0.012f;
+            Vector3 p = tete + transform.right * (s * 0.3f) + devant * 0.14f + Vector3.up * (haut + tremble);
+            mains.Poser(c, p + devant * 0.035f, -devant, Vector3.up + transform.right * (s * 0.12f), 1f, 0.4f, Doigts.Detendus);
+        }
+    }
+}

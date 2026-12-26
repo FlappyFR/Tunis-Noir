@@ -6,6 +6,10 @@ using UnityEngine;
 public static class GensDEssai
 {
     private static readonly List<GameObject> gens = new List<GameObject>();
+    private static readonly HashSet<ModeleArme> armesDEssai = new HashSet<ModeleArme>();
+
+    /// <summary>Cette arme part avec les gens d'essai.</summary>
+    public static void Suivre(ArmePNJ a) => a.ArmeLachee += m => armesDEssai.Add(m);
 
     public static readonly Vector3 Place = new Vector3(-20f, 0f, 10f);
     public static readonly Vector3 PlaceDuTireur = new Vector3(-20f, 0f, 0f);
@@ -18,6 +22,9 @@ public static class GensDEssai
     {
         foreach (var g in gens) if (g != null) Object.DestroyImmediate(g);
         gens.Clear();
+        // Les armes tombées aussi, sauf celles de la scène
+        foreach (var m in new List<ModeleArme>(ModeleArme.AuSol)) if (m != null && armesDEssai.Contains(m)) Object.DestroyImmediate(m.gameObject);
+        armesDEssai.Clear();
         Sang.ToutEffacer();
         DessinBlessures.Actif = false;
     }

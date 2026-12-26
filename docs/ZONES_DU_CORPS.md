@@ -357,8 +357,8 @@ Pour tester, continue dans la scène `Essai` et ajoute les éléments au fur et 
 - [ ] Un soin pendant l'agonie sauve la personne
 - [ ] Une balle au genou met KO, à toutes les vitesses, sans jamais tuer une personne en pleine santé
 - [ ] Une balle au mollet : 2,2 m/s au maximum et aucun sprint
-- [ ] Une balle dans la main armée fait toujours tomber l'arme, avec le bon nombre de balles
-- [ ] Une balle dans l'autre main ne la fait pas tomber
+- [x] Une balle dans la main armée fait toujours tomber l'arme, avec le bon nombre de balles
+- [x] Une balle dans l'autre main ne la fait pas tomber
 - [ ] Casque pare-balles : deux balles de Glock arrêtées, la troisième tue. Une balle d'AK-47 arrêtée, la deuxième tue
 - [ ] Casque sans visière : une balle de Glock en plein visage tue
 - [ ] Gilet léger, Glock au cœur : 27,74 points à la première balle
@@ -369,7 +369,7 @@ Pour tester, continue dans la scène `Essai` et ajoute les éléments au fur et 
 - [ ] Une personne KO ou en agonie soignée par un allié survit, mais ne reprend jamais le combat
 - [ ] 20 PNJ à terre : 8 corps physiques au maximum, et le jeu reste fluide
 - [x] Deux balles dans la même image n'envoient qu'un seul `HorsDeCombat`
-- [ ] Fusil à pompe : les plombs d'un même tir s'additionnent par zone
+- [x] Fusil à pompe : les plombs d'un même tir s'additionnent par zone
 - [x] Balles en caoutchouc : aucune mort en 200 tirs
 - [x] Un enfant n'est jamais touché, même placé devant le canon
 - [ ] 6 adversaires sur 12 touchés au genou : signature active, un lieutenant sur trois réagit le lendemain
