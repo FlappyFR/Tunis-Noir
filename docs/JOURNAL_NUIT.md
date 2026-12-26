@@ -20,6 +20,7 @@ Point de départ : étiquette Git `avant-nuit`. Pour tout annuler : `git reset -
 | VOITURE | 2. S'asseoir au volant | faite | 22 réussies : mains à moins de 1 cm du volant, deux personnages différents |
 | VOITURE | 3. Le volant et les reprises de mains | faite | 11 réussies : butée à butée à 700°/s, toujours une main dessus, bras jamais croisés |
 | VOITURE | 4. Le poids du corps et le regard | faite | 18 réussies : 1,2° par m/s² vers l'extérieur, ceinture qui retient, rétroviseur toutes les 6 à 12 s, marche arrière retourné |
+| VOITURE | 5. Entrer et sortir | faite | 60 réussies, dont 100 entrées et sorties au hasard : jamais bloqué, jamais dans le décor |
 
 Anciens tests (armes, vie, chute) relancés après la dernière étape : 169 réussis, 0 échec. Le jeu compile aussi en dehors de l'éditeur.
 
@@ -74,9 +75,16 @@ Menu **Tunis Noir > Essais > Lancer tous les essais**. Le jeu démarre dans la s
 - **Croisements** : le jeu ne sait pas encore où sont les carrefours. Il regarde à gauche puis à droite quand il redémarre après un arrêt.
 - **Accélération** : le dossier arrête le dos, il ne recule que de 1 à 2°. Avec la formule du document (10°), il traversait le siège.
 
+- **Portière à l'entrée** : il l'ouvre à 47° (le document demande au moins 40°). Grande ouverte, sa main ne peut plus l'atteindre une fois assis. Il la ramène donc avec lui en s'asseyant, puis la claque.
+- **Portière à la sortie** : il la pousse jusqu'où son bras va, puis elle finit seule sur son élan.
+- **Carthago à deux portes** : pas d'entrée par l'arrière. Le document la prévoit pour les voitures à quatre portes.
+- **E en roulant (2 à 30 km/h)** : il freine, puis descend. Sauter en marche arrive à l'étape 10.
+- **Sortie pressée** : le moteur reste allumé et la portière ouverte, comme demandé.
+
 ## Problèmes notés
 
 - Roulade dans une pente : le dos passe quelques centimètres au-dessus du sol au milieu du geste.
 - Choc contre un mur haut : il le prend de face, pas vraiment de l'épaule. Il faudrait une capture faite pour ça.
 - Sons du Glock : ils viennent de ton mp3, dont je ne connais pas la licence.
 - Espace Git LFS restant sur GitHub : je ne peux pas le vérifier sans ton compte.
+- **Ton éditeur Unity ouvert est figé, à cause d'un de mes tests** (une boucle sans fin, corrigée depuis). Je n'ai pas voulu le fermer à ta place. Tu peux le fermer de force : il n'avait rien de non enregistré, seule la scène `Essai` y était ouverte. J'ai continué dans un second éditeur, sur une copie de travail (`%LOCALAPPDATA%\Temp\tn2`) qui pointe vers le même projet.

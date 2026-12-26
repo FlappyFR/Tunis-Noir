@@ -43,6 +43,10 @@ public sealed class Banc
     public void Egal(string nom, float obtenu, float attendu, float tolerance) =>
         Vrai(nom, Mathf.Abs(obtenu - attendu) <= tolerance, $"{obtenu:0.###}, attendu {attendu:0.###} à {tolerance:0.###} près");
 
+    public void Vrai(string nom, bool condition, float mesure) => Vrai(nom, condition, mesure.ToString("0.##"));
+
+    public void Egal(string nom, object obtenu, object attendu) => Vrai(nom, Equals(obtenu, attendu), Equals(obtenu, attendu) ? "" : $"{obtenu ?? "rien"}, attendu {attendu ?? "rien"}");
+
     public void Note(string texte) => Ecrire("      " + TestEnCours + " : " + texte);
 
     private void Ecrire(string ligne)
@@ -95,8 +99,9 @@ public sealed class Banc
 
     public async Awaitable Attendre(float secondes)
     {
+        // Toujours au moins une image : une boucle qui attend « 0 seconde » figerait l'éditeur
         float fin = Time.time + secondes - 0.0001f;
-        while (Time.time < fin) await Awaitable.NextFrameAsync();
+        do await Awaitable.NextFrameAsync(); while (Time.time < fin);
     }
 
     /// <summary>Attend qu'une chose arrive. Renvoie le temps passé, ou -1 si elle n'arrive pas.</summary>

@@ -80,6 +80,23 @@ public class Habitacle : MonoBehaviour
     /// <summary>Position actuelle : degrés, ou mètres pour une pièce qui glisse.</summary>
     public float Valeur(PieceVehicule p) { Preparer(); return pieces.TryGetValue(p, out var m) ? m.valeur : 0f; }
 
+    /// <summary>Où serait cette pièce si elle était tournée de cet angle (monde).</summary>
+    public void PoseDe(PieceVehicule p, float angle, out Vector3 position, out Quaternion rotation)
+    {
+        Preparer();
+        position = transform.position; rotation = transform.rotation;
+        if (!pieces.TryGetValue(p, out var m) || m.parent == null) return;
+        position = m.parent.TransformPoint(m.position);
+        rotation = m.parent.rotation * m.rotation * Quaternion.AngleAxis(angle, m.axe);
+    }
+
+    /// <summary>D'un point donné pièce au repos, dans le repère de la voiture, au monde, là où la pièce est maintenant.</summary>
+    public Matrix4x4 Matrice(PieceVehicule p)
+    {
+        Preparer();
+        return pieces.TryGetValue(p, out var m) && m.t != null ? m.t.localToWorldMatrix * m.versLaPiece : transform.localToWorldMatrix;
+    }
+
     /// <summary>Tourne la pièce autour de son axe, en degrés depuis sa place d'origine.</summary>
     public void Tourner(PieceVehicule p, float angle, float angle2 = 0f)
     {
@@ -139,6 +156,9 @@ public class Habitacle : MonoBehaviour
     }
 
     public Vector3 Point(ContactVehicule c) { Trouver(c, out var p, out _, out _); return p; }
+
+    /// <summary>Le même point quand toutes les pièces sont à leur place (portières fermées), dans le repère de la voiture.</summary>
+    public Vector3 PointAuRepos(ContactVehicule c) { Preparer(); return contacts.TryGetValue(c, out var k) ? k.point : Vector3.zero; }
     public bool AContact(ContactVehicule c) => Trouver(c, out _, out _, out _);
 
     /// <summary>

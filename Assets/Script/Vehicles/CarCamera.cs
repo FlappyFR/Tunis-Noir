@@ -99,6 +99,10 @@ public class CarCamera : MonoBehaviour
     /// <summary>Dernière fois que le joueur a tourné la caméra (Time.time).</summary>
     public float DernierRegard => lastLookTime;
 
+    /// <summary>Recul et angle ajoutés par la vue éloignée (voir CamerasVehicule). 0 = vue normale.</summary>
+    public float DistanceEnPlus { get; set; }
+    public float AngleEnPlus { get; set; }
+
     /// <summary>Voiture actuellement suivie.</summary>
     public CarController Car => car;
 
@@ -211,7 +215,7 @@ public class CarCamera : MonoBehaviour
 
         // Vue arrière : la caméra passe instantanément devant la voiture, tournée vers l'arrière
         float yaw = IsLookingBack ? 180f : lookYaw;
-        float pitch = IsLookingBack ? viewAngle : Mathf.Clamp(viewAngle + lookPitch, minPitch, maxPitch);
+        float pitch = IsLookingBack ? viewAngle : Mathf.Clamp(viewAngle + AngleEnPlus + lookPitch, minPitch, maxPitch);
         // La caméra tourne autour du toit, au milieu de la voiture (l'origine du modèle n'est pas toujours centrée)
         Vector3 center = carBox != null ? carBox.center : new Vector3(0f, 0.7f, 0f);
         Vector3 size = carBox != null ? carBox.size : new Vector3(1.8f, 1.4f, 4.4f);
@@ -224,7 +228,7 @@ public class CarCamera : MonoBehaviour
         pivot.y += smoothHeight - carHeight;
 
         Quaternion around = heading * Quaternion.Euler(Mathf.Max(pitch, LowestOrbit), yaw, 0f);
-        float wanted = size.z * 0.5f + gapBehindCar;
+        float wanted = size.z * 0.5f + gapBehindCar + DistanceEnPlus;
         Vector3 position = pivot - around * Vector3.forward * KeepOutOfWalls(pivot, around * Vector3.back, wanted, dt);
         transform.position = position;
 

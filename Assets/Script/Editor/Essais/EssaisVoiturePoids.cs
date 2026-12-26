@@ -204,6 +204,7 @@ public static partial class EssaisVoiture
         // Marche arrière
         b.Appuyer(Key.S);
         await b.Attendre(1.3f); await b.FinImage();
+        b.Note($"recul : {h.Conduite.Vitesse:0.0} m/s, rapport {h.Conduite.Rapport}, vise {regard.Vise}, échelle {Time.timeScale}, pas {Time.deltaTime:0.000}, joueurs {Object.FindObjectsByType<RegardConducteur>().Length}, voitures {Object.FindObjectsByType<Habitacle>().Length}, commandes {h.Conduite.Voiture.HasDriver}");
         b.OuvrirPlanche(560, 420, 3, 1);
         EssaisPhotosVoiture.Eclairer(h);
         EssaisPhotosVoiture.Cabine(b, h, 0, 13, 1);

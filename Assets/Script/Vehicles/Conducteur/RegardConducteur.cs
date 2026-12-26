@@ -81,6 +81,9 @@ public class RegardConducteur : MonoBehaviour
         Lancer(Cible.Cote, 0.95f);
     }
 
+    /// <summary>Il vient de s'asseoir : son regard part de là où il est.</summary>
+    public void Partir(Vector2 actuel) => regard = actuel;
+
     private void Lancer(Cible quoi, float duree)
     {
         coupDOeil = quoi;
@@ -102,7 +105,7 @@ public class RegardConducteur : MonoBehaviour
 
     private void LateUpdate()
     {
-        if (!corps.Assis) { if (regard != Vector2.zero || SeRetourne) Oublier(); return; }
+        if (!corps.Assis || corps.Libre.HasValue) { if (regard != Vector2.zero || SeRetourne) Oublier(); return; }
         float dt = Time.deltaTime;
         if (dt <= 0f) return;
         var l = corps.Voiture.Conduite;

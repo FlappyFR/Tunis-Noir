@@ -42,7 +42,21 @@ public class CorpsConducteur : MonoBehaviour
     [Header("Réglage du siège")]
     [Tooltip("Longueur utile idéale, en part du membre tendu : 0,87 = coude à 120°.")] [SerializeField] private float brasIdeal = 0.87f;
     [SerializeField] private float jambeIdeale = 0.85f;
-    [Tooltip("Quand une main vise trop loin, le dos décolle du siège et le buste tourne : au plus de tant de degrés.")] [SerializeField] private Vector2 allongeMaximum = new Vector2(38f, 32f);
+    [Tooltip("Quand une main vise trop loin, le dos décolle du siège et le buste tourne : au plus de tant de degrés.")] [SerializeField] private Vector3 allongeMaximum = new Vector3(38f, 32f, 34f);
+
+    /// <summary>Corps hors du siège (en train d'entrer, de sortir, de changer de place), dans le repère de la voiture.</summary>
+    public struct Posture
+    {
+        /// <summary>Milieu des hanches.</summary>
+        public Vector3 bassin;
+        /// <summary>Degrés : corps tourné vers la droite, dos penché en arrière, penché à droite, dos rond.</summary>
+        public float lacet, dos, cote, courbe;
+        /// <summary>0 = debout, 1 = assis.</summary>
+        public float assise;
+    }
+
+    /// <summary>Donnée à chaque image par EntreeSortie. null = assis normalement sur son siège.</summary>
+    public Posture? Libre { get; set; }
 
     /// <summary>Une main : où elle est, où elle va. Elle ne saute jamais d'une cible à l'autre.</summary>
     public class Main
@@ -90,7 +104,11 @@ public class CorpsConducteur : MonoBehaviour
         public void Placer(object cible, in Prise prise)
         {
             Cible = cible; voulue = prise; Avancement = 1f; image = Time.frameCount;
+            (Actuelle.poignet, Actuelle.rotation) = (prise.poignet, prise.rotation);
+            System.Array.Copy(prise.doigts, doigts, 16);
         }
+
+        internal void Oublier() { Cible = null; Avancement = 1f; }
 
         internal void Avancer(float dt)
         {
@@ -120,13 +138,16 @@ public class CorpsConducteur : MonoBehaviour
         /// <summary>Distance entre la semelle et la pédale, en mètres.</summary>
         public float Manque { get; internal set; }
         private Vector3 talonDepart, directionDepart, talonVoulu, directionVoulue;
-        private float duree = 0.12f;
+        private float duree = 0.12f, levee;
 
-        public void Viser(object cible, Vector3 talon, Vector3 direction, float dureeDuTrajet)
+        /// <summary>levee : hauteur du pas au milieu du trajet, en mètres (0 = le pied glisse d'une pédale à l'autre).</summary>
+        public void Viser(object cible, Vector3 talon, Vector3 direction, float dureeDuTrajet, float levee = 0f)
         {
-            if (!Equals(cible, Cible)) { Cible = cible; (talonDepart, directionDepart) = (Talon, Direction); Avancement = 0f; duree = Mathf.Max(0.02f, dureeDuTrajet); }
+            if (!Equals(cible, Cible)) { Cible = cible; (talonDepart, directionDepart) = (Talon, Direction); Avancement = 0f; duree = Mathf.Max(0.02f, dureeDuTrajet); this.levee = levee; }
             (talonVoulu, directionVoulue) = (talon, direction.normalized);
         }
+
+        internal void Oublier() { Cible = null; Avancement = 1f; }
 
         public void Placer(object cible, Vector3 talon, Vector3 direction)
         {
@@ -140,8 +161,10 @@ public class CorpsConducteur : MonoBehaviour
             float s = Mathf.SmoothStep(0f, 1f, Avancement);
             Talon = Vector3.Lerp(talonDepart, talonVoulu, s);
             Direction = Vector3.Slerp(directionDepart, directionVoulue, s);
-            // La pointe se lève un peu en passant d'une pédale à l'autre
-            Direction = (Direction + Vector3.up * (0.25f * Mathf.Sin(Avancement * Mathf.PI))).normalized;
+            float milieu = Mathf.Sin(Avancement * Mathf.PI);
+            Talon += Vector3.up * (levee * milieu);
+            // La pointe se lève un peu en passant d'une pédale à l'autre ; dans un pas, elle quitte le sol en dernier
+            Direction = (Direction + Vector3.up * (levee > 0f ? -0.45f * Mathf.Sin(Mathf.Min(1f, Avancement * 1.5f) * Mathf.PI) + 0.12f * milieu : 0.25f * milieu)).normalized;
         }
     }
 
@@ -160,7 +183,7 @@ public class CorpsConducteur : MonoBehaviour
 
     // --- Mouvements ajoutés par les autres scripts, dans le repère de la voiture ---
     /// <summary>Rotation du buste en plus de la posture, en degrés : x vers l'avant, y vers la droite, z penché à droite.</summary>
-    public Vector3 Buste => BusteVolant + BustePoids + BusteRegard + BusteGeste + new Vector3(allonge.x, allonge.y, 0f);
+    public Vector3 Buste => (Libre.HasValue ? Vector3.zero : BusteVolant + BustePoids + BusteRegard) + BusteGeste + allonge;
     /// <summary>Part due au volant tourné, aux accélérations, au geste en cours.</summary>
     public Vector3 BusteVolant { get; set; }
     public Vector3 BustePoids { get; set; }
@@ -181,7 +204,7 @@ public class CorpsConducteur : MonoBehaviour
 
     private float respiration;
     private readonly Vector3[] coudeActuel = new Vector3[2];
-    private Vector2 allonge, elanAllonge;
+    private Vector3 allonge, elanAllonge;
 
     private void Awake() => Corps = GetComponent<Squelette>();
 
@@ -194,17 +217,123 @@ public class CorpsConducteur : MonoBehaviour
         Corps.Animator.enabled = false;
         BusteVolant = BustePoids = BusteRegard = BusteGeste = Coudes[0] = Coudes[1] = Vector3.zero;
         coudeActuel[0] = coudeActuel[1] = Vector3.zero;
-        allonge = elanAllonge = Vector2.zero;
+        allonge = elanAllonge = Vector3.zero;
+        Libre = null;
+        raccord = 0f;
+        for (int c = 0; c < 2; c++) { Mains[c].Oublier(); Pieds[c].Oublier(); }
         Regard = Epaules = Vector2.zero;
         Bassin = TetePenchee = Hochement = 0f;
         ReglerLeSiege();
         return true;
     }
 
+    // ------------------------------------------------------------------
+    // Entrer et sortir
+    // ------------------------------------------------------------------
+
+    private Transform[] os;
+    private Quaternion[] posesAvant;
+    private Vector3 bassinAvant;
+    private float raccord, tempsRaccord;
+
+    /// <summary>Du milieu des hanches au sol, debout, en mètres.</summary>
+    public float HauteurDebout => (Corps.Jambes[0].longueur + Corps.Jambes[1].longueur) * 0.5f * 0.985f + Mathf.Abs(Vector3.Scale(Corps.Jambes[0].talon, Corps.Jambes[0].bas.lossyScale).magnitude) * 0.75f;
+
+    /// <summary>
+    /// Prend le corps debout, là où il est, sans changer sa pose : EntreeSortie le conduit ensuite jusqu'au siège.
+    /// duree : temps pour passer de la pose de l'animation à celle calculée ici.
+    /// </summary>
+    public bool Embarquer(Habitacle voiture, float duree)
+    {
+        if (voiture == null || voiture.Fiche == null || !Corps.Valide) return false;
+        Transform v = voiture.transform;
+        Quaternion inverse = Quaternion.Inverse(v.rotation);
+        Photographier(v);
+        // Ce que fait le corps en ce moment, dans le repère de la voiture
+        Vector3 hanches = v.InverseTransformPoint((Corps.Jambes[0].haut.position + Corps.Jambes[1].haut.position) * 0.5f);
+        float lacet = Mathf.DeltaAngle(v.eulerAngles.y, transform.eulerAngles.y);
+        Vector3 regarde = inverse * (Corps.Tete.rotation * Quaternion.Inverse(Corps.Repos(Corps.Tete)) * Vector3.forward);
+        var prises = new Prise[2]; var talons = new Vector3[2]; var directions = new Vector3[2];
+        for (int c = 0; c < 2; c++)
+        {
+            var b = Corps.Bras[c].bas; var j = Corps.Jambes[c];
+            prises[c] = new Prise { poignet = v.InverseTransformPoint(b.position), rotation = inverse * b.rotation * Corps.Doigts[c].Repere, doigts = Doigts.Detendus };
+            talons[c] = v.InverseTransformPoint(j.bas.TransformPoint(j.talon));
+            directions[c] = inverse * (j.bas.rotation * Quaternion.Inverse(j.reposBas) * Vector3.forward);
+        }
+        if (!Asseoir(voiture, true)) return false; // règle le siège conducteur pour ce corps
+        for (int c = 0; c < 2; c++) { Mains[c].Placer("animation", prises[c]); Pieds[c].Placer("animation", talons[c], directions[c]); }
+        Libre = new Posture { bassin = hanches, lacet = lacet };
+        Regard = new Vector2(lacet + Mathf.DeltaAngle(lacet, Mathf.Atan2(regarde.x, regarde.z) * Mathf.Rad2Deg), Mathf.Asin(Mathf.Clamp(regarde.y, -1f, 1f)) * Mathf.Rad2Deg);
+        (raccord, tempsRaccord) = (duree, 0f);
+        return true;
+    }
+
+    /// <summary>Recalcule la pose tout de suite (le personnage vient d'être déplacé).</summary>
+    public void Reposer() { if (Assis) Poser(0f); }
+
+    /// <summary>Passe en douceur de la pose actuelle à la suivante.</summary>
+    public void Raccorder(float duree) { Photographier(Voiture.transform); (raccord, tempsRaccord) = (duree, 0f); }
+
+    /// <summary>La posture assise actuelle, comme point de départ d'un mouvement.</summary>
+    public Posture PostureAssise()
+    {
+        Voiture.Trouver(Conduit ? ContactVehicule.AssiseConducteur : ContactVehicule.AssisePassager, out Vector3 p, out _, out _);
+        return new Posture { bassin = Local(p), dos = Dossier, assise = 1f };
+    }
+
+    private void Photographier(Transform v)
+    {
+        if (os == null)
+        {
+            var l = new System.Collections.Generic.List<Transform>();
+            for (var b = HumanBodyBones.Hips; b < HumanBodyBones.LastBone; b++) { var t = Corps.Animator.GetBoneTransform(b); if (t != null) l.Add(t); }
+            os = l.ToArray();
+            posesAvant = new Quaternion[os.Length];
+        }
+        // Le bassin dans le repère de la voiture, les autres par rapport à leur parent
+        for (int i = 0; i < os.Length; i++) posesAvant[i] = os[i] == Corps.Bassin ? Quaternion.Inverse(v.rotation) * os[i].rotation : os[i].localRotation;
+        bassinAvant = v.InverseTransformPoint(Corps.Bassin.position);
+    }
+
+    private void Raccord(float dt)
+    {
+        if (raccord <= 0f) return;
+        tempsRaccord += dt;
+        float t = Mathf.SmoothStep(0f, 1f, tempsRaccord / raccord);
+        if (t >= 1f) { raccord = 0f; return; }
+        Transform v = Voiture.transform;
+        for (int i = 0; i < os.Length; i++)
+            if (os[i] == Corps.Bassin) { os[i].rotation = Quaternion.Slerp(v.rotation * posesAvant[i], os[i].rotation, t); os[i].position = Vector3.Lerp(v.TransformPoint(bassinAvant), os[i].position, t); }
+            else os[i].localRotation = Quaternion.Slerp(posesAvant[i], os[i].localRotation, t);
+    }
+
+    /// <summary>Main posée sur le dessus de la cuisse, à mi-chemin entre la hanche et le genou.</summary>
+    public Prise SurLaCuisse(int c)
+    {
+        var j = Corps.Jambes[c];
+        Vector3 a = Local(j.haut.position), g = Local(j.milieu.position), axe = (g - a).normalized;
+        Vector3 dessus = Vector3.ProjectOnPlane(Vector3.up, axe).normalized;
+        Vector3 point = Vector3.Lerp(a, g, 0.70f) + dessus * 0.072f + Vector3.right * (c == 0 ? -0.02f : 0.02f);
+        return Prise.Sur(c, point, -dessus, axe + Vector3.right * (c == 0 ? 0.35f : -0.35f), 0.03f, 0.075f, Doigts.Detendus);
+    }
+
+    /// <summary>Bras qui pend, main près de la cuisse.</summary>
+    public Prise LeLongDuCorps(int c)
+    {
+        var l = Libre ?? PostureAssise();
+        float cote = c == 0 ? -1f : 1f;
+        Quaternion r = Quaternion.Euler(0f, l.lacet, 0f);
+        Vector3 epaule = Local(Corps.Bras[c].haut.position), point = epaule + r * new Vector3(cote * 0.07f, 0f, 0.07f) + Vector3.down * (Corps.Bras[c].longueur * 0.90f);
+        return new Prise { poignet = point, rotation = r * Quaternion.LookRotation(new Vector3(-cote * 0.06f, -1f, 0.22f), Vector3.forward), doigts = Doigts.Detendus };
+    }
+
     /// <summary>Rend le corps à ses animations.</summary>
     public void Lever()
     {
         if (!Assis) return;
+        Libre = null;
+        raccord = 0f;
         Voiture = null;
         Corps.Animator.enabled = true;
     }
@@ -303,19 +432,25 @@ public class CorpsConducteur : MonoBehaviour
         float souffle = Mathf.Sin(respiration * Mathf.PI * 2f);
 
         // --- Bassin et dos ---
-        Voiture.Trouver(Conduit ? ContactVehicule.AssiseConducteur : ContactVehicule.AssisePassager, out Vector3 hanche, out _, out _);
-        Quaternion Part(float arriere, float part) => q * Quaternion.Euler(Buste.x * part, Buste.y * part, -Buste.z * part) * Quaternion.Euler(-arriere - Dossier, 0f, 0f);
+        Vector3 hanche;
+        var l = Libre ?? new Posture { assise = 1f, dos = Dossier };
+        if (Libre.HasValue) hanche = Monde(l.bassin);
+        else Voiture.Trouver(Conduit ? ContactVehicule.AssiseConducteur : ContactVehicule.AssisePassager, out hanche, out _, out _);
+        base_ = q * Quaternion.Euler(0f, l.lacet, 0f);
+        // rond : part du dos rond (le bas du dos ne plie presque pas)
+        Quaternion Part(float arriere, float part, float rond, float cote) =>
+            base_ * Quaternion.Euler(0f, 0f, -l.cote * cote) * Quaternion.Euler(Buste.x * part, Buste.y * part, -Buste.z * part) * Quaternion.Euler(l.courbe * rond - arriere * l.assise - l.dos, 0f, 0f);
         Quaternion haut = q;
         void PoserLeDos()
         {
-            Corps.Bassin.rotation = Part(bassinIncline, 0.12f) * Corps.Repos(Corps.Bassin);
+            Corps.Bassin.rotation = Part(bassinIncline, 0.12f, 0f, 0.45f) * Corps.Repos(Corps.Bassin);
             Vector3 milieu = (Corps.Jambes[0].haut.position + Corps.Jambes[1].haut.position) * 0.5f;
             Corps.Bassin.position += hanche + v.up * Bassin - milieu;
             int n = Corps.Colonne.Length;
             for (int i = 0; i < n; i++)
             {
                 float t = n > 1 ? i / (n - 1f) : 1f;
-                haut = Part(Mathf.Lerp(basDuDos, hautDuDos, t) + (i == n - 1 ? souffle * 0.5f : 0f), Mathf.Lerp(0.45f, 1f, t));
+                haut = Part(Mathf.Lerp(basDuDos, hautDuDos, t) + (i == n - 1 ? souffle * 0.5f : 0f), Mathf.Lerp(0.45f, 1f, t), Mathf.Lerp(0.2f, 1f, t), Mathf.Lerp(0.7f, 1f, t));
                 Corps.Colonne[i].rotation = haut * Corps.Repos(Corps.Colonne[i]);
             }
             for (int c = 0; c < 2; c++) PoserLEpaule(c, haut, souffle);
@@ -328,7 +463,7 @@ public class CorpsConducteur : MonoBehaviour
         Quaternion regard = q * Quaternion.Euler(Hochement - Regard.y, Regard.x, -TetePenchee);
         if (Corps.Cou != null)
         {
-            Quaternion coup = Quaternion.Slerp(Part(cou, 1f), regard, 0.45f);
+            Quaternion coup = Quaternion.Slerp(Part(cou, 1f, 1.4f, 1f), regard, 0.45f);
             Corps.Cou.rotation = coup * Corps.Repos(Corps.Cou);
         }
         Corps.Tete.rotation = regard * Corps.Repos(Corps.Tete);
@@ -343,7 +478,9 @@ public class CorpsConducteur : MonoBehaviour
             Quaternion pied = Quaternion.LookRotation(avant, dessus) * j.reposBas;
             Vector3 cheville = Monde(p.Talon) - pied * Vector3.Scale(j.talon, j.bas.lossyScale);
             float cote = c == 0 ? -1f : 1f;
-            p.Manque = Squelette.DeuxOsDirect(j, cheville, v.up + v.right * (cote * 0.22f), Corps.Reglages.extensionMaximum);
+            // Assis, le genou monte ; debout, il part vers l'avant
+            Vector3 genou = base_ * new Vector3(cote * Mathf.Lerp(0.06f, 0.22f, l.assise), l.assise, 1f - l.assise);
+            p.Manque = Squelette.DeuxOsDirect(j, cheville, genou, Corps.Reglages.extensionMaximum);
             j.bas.rotation = pied;
             if (j.pointe != null) j.pointe.rotation = Quaternion.LookRotation(avant, dessus) * Corps.Repos(j.pointe);
         }
@@ -356,14 +493,16 @@ public class CorpsConducteur : MonoBehaviour
             float cote = c == 0 ? -1f : 1f;
             Vector3 poignet = Monde(m.Actuelle.poignet);
             Quaternion main = q * m.Actuelle.rotation * Quaternion.Inverse(Corps.Doigts[c].Repere);
-            Vector3 naturel = new Vector3(cote * 0.42f, -1f, -0.12f).normalized;
+            Vector3 naturel = Quaternion.Euler(0f, l.lacet, 0f) * Vector3.Lerp(new Vector3(cote * 0.45f, -0.55f, -1f), new Vector3(cote * 0.42f, -1f, -0.12f), l.assise).normalized;
             coudeActuel[c] = coudeActuel[c] == Vector3.zero ? naturel : Vector3.Slerp(coudeActuel[c], Coudes[c] == Vector3.zero ? naturel : Coudes[c].normalized, 1f - Mathf.Exp(-9f * dt));
             m.Manque = Squelette.DeuxOsDirect(b, poignet, q * coudeActuel[c], 0.985f);
             TournerLAvantBras(b, c, main);
             b.bas.rotation = main;
             Corps.Doigts[c].Plier(m.Actuelle.doigts);
         }
+        Raccord(dt);
     }
+    private Quaternion base_;
 
     // L'épaule accompagne : vers l'avant avec la portée, vers le haut quand la main monte
     private void PoserLEpaule(int c, Quaternion haut, float souffle)
@@ -373,7 +512,7 @@ public class CorpsConducteur : MonoBehaviour
         float cote = c == 0 ? -1f : 1f;
         Corps.Epaules[c].rotation = haut * Corps.Repos(Corps.Epaules[c]); // mesure depuis l'épaule au repos : sinon elle dépend de l'image d'avant et tremble
         Vector3 vers = Quaternion.Inverse(haut) * (Monde(Mains[c].Actuelle.poignet) - b.haut.position);
-        float loin = Mathf.InverseLerp(0.78f, 1.08f, vers.magnitude / b.longueur);
+        float loin = Mathf.InverseLerp(0.78f, 1.08f, vers.magnitude / b.longueur) * Mathf.Clamp01(0.5f + vers.normalized.y * 1.5f + vers.normalized.z * 1.5f); // pas quand le bras pend
         float avance = 4f + loin * 17f + (c == 0 ? Epaules.x : Epaules.y);
         float monte = Mathf.Clamp(vers.y * 30f, -4f, 14f) + souffle * 0.6f;
         Corps.Epaules[c].rotation = haut * Quaternion.Euler(0f, -cote * avance, cote * monte) * Corps.Repos(Corps.Epaules[c]);
@@ -383,24 +522,24 @@ public class CorpsConducteur : MonoBehaviour
     // Il part vite et revient doucement contre le dossier.
     private bool Allonger(float dt, Vector3 hanche)
     {
-        Vector2 correction = Vector2.zero;
-        Transform v = Voiture.transform;
+        Vector3 correction = Vector3.zero;
+        Vector3 droite = base_ * Vector3.right, haut = base_ * Vector3.up, avant = base_ * Vector3.forward;
         for (int c = 0; c < 2; c++)
         {
             var b = Corps.Bras[c];
             Vector3 vers = Monde(Mains[c].Actuelle.poignet) - b.haut.position;
             float manque = vers.magnitude - b.longueur * 0.965f;
-            if (manque <= 0f) { if (allonge.sqrMagnitude < 0.0001f) continue; manque = Mathf.Max(manque, -0.02f) * 0.5f; }
+            if (manque <= 0f) continue;
             Vector3 u = vers.normalized, r = b.haut.position - hanche;
-            // Ce que gagne l'épaule, en mètres par degré, quand le dos se penche ou se tourne (le bas du dos suit moins)
-            Vector2 gain = new Vector2(Vector3.Dot(Vector3.Cross(v.right, r), u), Vector3.Dot(Vector3.Cross(v.up, r), u)) * (Mathf.Deg2Rad * 0.72f);
-            if (manque > 0f) correction += gain * (manque / (gain.sqrMagnitude + 0.000004f));
+            // Ce que gagne l'épaule, en mètres par degré, quand le dos se penche en avant, se tourne ou se penche de côté (le bas du dos suit moins)
+            Vector3 gain = new Vector3(Vector3.Dot(Vector3.Cross(droite, r), u), Vector3.Dot(Vector3.Cross(haut, r), u), Vector3.Dot(Vector3.Cross(-avant, r), u) * 0.8f) * (Mathf.Deg2Rad * 0.72f);
+            correction += gain * (manque / (gain.sqrMagnitude + 0.000004f));
         }
-        Vector2 voulu = correction.sqrMagnitude > 0f ? allonge + correction : allonge * 0f;
-        voulu = new Vector2(Mathf.Clamp(voulu.x, 0f, allongeMaximum.x), Mathf.Clamp(voulu.y, -allongeMaximum.y, allongeMaximum.y));
-        Vector2 avant = allonge;
-        allonge = Vector2.SmoothDamp(allonge, voulu, ref elanAllonge, correction.sqrMagnitude > 0f ? 0.05f : 0.32f, 200f, Mathf.Max(dt, 0.0001f));
-        return (allonge - avant).sqrMagnitude > 0.000001f;
+        Vector3 voulu = correction.sqrMagnitude > 0f ? allonge + correction : Vector3.zero;
+        voulu = new Vector3(Mathf.Clamp(voulu.x, 0f, allongeMaximum.x), Mathf.Clamp(voulu.y, -allongeMaximum.y, allongeMaximum.y), Mathf.Clamp(voulu.z, -allongeMaximum.z, allongeMaximum.z));
+        Vector3 avantCa = allonge;
+        allonge = Vector3.SmoothDamp(allonge, voulu, ref elanAllonge, correction.sqrMagnitude > 0f ? 0.05f : 0.32f, 200f, Mathf.Max(dt, 0.0001f));
+        return (allonge - avantCa).sqrMagnitude > 0.000001f;
     }
 
     // L'avant-bras tourne avec la main, comme les deux os du vrai : le poignet ne se vrille pas

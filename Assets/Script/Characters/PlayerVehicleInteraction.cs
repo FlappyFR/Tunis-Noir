@@ -2,11 +2,10 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 /// <summary>
-/// Monter dans une voiture et en sortir avec E (bouton Y / Triangle à la manette).
+/// Monter dans une voiture et en sortir avec E (bouton Y / Triangle à la manette). En sprint, ou deux appuis : le geste rapide.
 ///
-/// À placer sur le Player, à côté de ThirdPersonController.
-/// - À pied, près de la portière conducteur d'une voiture (n'importe laquelle qui a un CarController) :
-///   E fait monter. Le personnage est caché, la voiture obéit aux touches et la caméra passe en mode voiture.
+/// À placer sur le Player, à côté de ThirdPersonController. Ce script garde la touche, les caméras et le lien avec la voiture ;
+/// EntreeSortie fait les gestes. Une voiture sans FicheVehicule marche comme avant : le personnage disparaît en montant.
 /// - En voiture : E fait sortir. Si la voiture roule trop vite, elle freine d'abord et le personnage sort une fois arrêté.
 ///   Il sort côté conducteur, ou de l'autre côté si quelque chose bloque.
 ///
@@ -32,6 +31,12 @@ public class PlayerVehicleInteraction : MonoBehaviour
     [Tooltip("Affiche « E : monter » près d'une portière (texte provisoire, en attendant une vraie interface).")]
     [SerializeField] private bool showPrompt = true;
 
+    [Header("Geste rapide")]
+    [Tooltip("Deux appuis en moins de ce temps : il se dépêche.")]
+    [SerializeField] private float doubleAppui = 0.4f;
+    [Tooltip("Blessé depuis moins de ce temps : il se dépêche tout seul.")]
+    [SerializeField] private float sousLeFeu = 3f;
+
     /// <summary>Voiture dans laquelle se trouve le personnage, ou null s'il est à pied.</summary>
     public EnterableVehicle CurrentVehicle { get; private set; }
     public bool IsInVehicle => CurrentVehicle != null;
@@ -47,7 +52,13 @@ public class PlayerVehicleInteraction : MonoBehaviour
     private bool exitRequested;
     private GUIStyle promptStyle;
     private CorpsConducteur seated;
+    private EntreeSortie geste;
+    private CommandesJoueur commandes;
+    private Sante sante;
     private Etat auVolant;
+    private InputAction bouger, rouler;
+    private float dernierAppui = float.NegativeInfinity;
+    private bool sortieRapide;
 
     private void Awake()
     {
@@ -56,6 +67,7 @@ public class PlayerVehicleInteraction : MonoBehaviour
         if (!TryGetComponent<PiedsPedales>(out _)) gameObject.AddComponent<PiedsPedales>();
         if (!TryGetComponent<RegardConducteur>(out _)) gameObject.AddComponent<RegardConducteur>();
         if (!TryGetComponent<PoidsConducteur>(out _)) gameObject.AddComponent<PoidsConducteur>();
+        if (!TryGetComponent(out geste)) geste = gameObject.AddComponent<EntreeSortie>();
         if (!TryGetComponent<PanneauVoiture>(out _)) gameObject.AddComponent<PanneauVoiture>();
         auVolant = new Etat("Au volant", Priorites.AuVolant) { PiloteLeCorps = true, PrendLeHaut = true, IK = new Poids() };
         player = GetComponent<ThirdPersonController>();
@@ -68,11 +80,20 @@ public class PlayerVehicleInteraction : MonoBehaviour
         interactAction = new InputAction("Interact", InputActionType.Button);
         interactAction.AddBinding("<Keyboard>/e");
         interactAction.AddBinding("<Gamepad>/buttonNorth");
+        // Lues pendant les gestes, quand ni la marche ni la conduite n'écoutent : il ne fait jamais attendre le joueur
+        bouger = new InputAction("BougerPendantLeGeste", InputActionType.Value);
+        bouger.AddCompositeBinding("2DVector").With("Up", "<Keyboard>/w").With("Down", "<Keyboard>/s").With("Left", "<Keyboard>/a").With("Right", "<Keyboard>/d");
+        bouger.AddCompositeBinding("2DVector").With("Up", "<Keyboard>/upArrow").With("Down", "<Keyboard>/downArrow").With("Left", "<Keyboard>/leftArrow").With("Right", "<Keyboard>/rightArrow");
+        bouger.AddBinding("<Gamepad>/leftStick");
+        rouler = new InputAction("RoulerPendantLeGeste", InputActionType.Value);
+        rouler.AddCompositeBinding("1DAxis").With("Negative", "<Keyboard>/s").With("Positive", "<Keyboard>/w");
+        rouler.AddCompositeBinding("1DAxis").With("Negative", "<Keyboard>/downArrow").With("Positive", "<Keyboard>/upArrow");
+        rouler.AddCompositeBinding("1DAxis").With("Negative", "<Gamepad>/leftTrigger").With("Positive", "<Gamepad>/rightTrigger");
     }
 
-    private void OnEnable() => interactAction.Enable();
-    private void OnDisable() => interactAction.Disable();
-    private void OnDestroy() => interactAction.Dispose();
+    private void OnEnable() { interactAction.Enable(); bouger.Enable(); rouler.Enable(); }
+    private void OnDisable() { interactAction.Disable(); bouger.Disable(); rouler.Disable(); }
+    private void OnDestroy() { interactAction.Dispose(); bouger.Dispose(); rouler.Dispose(); }
 
     private void Start()
     {
@@ -91,24 +112,47 @@ public class PlayerVehicleInteraction : MonoBehaviour
 
     private void Update()
     {
-        if (!IsInVehicle)
-            nearbyVehicle = FindNearbyVehicle();
+        if (!IsInVehicle && !geste.Occupe) nearbyVehicle = FindNearbyVehicle();
 
         if (interactAction.WasPressedThisFrame())
         {
-            if (IsInVehicle)
+            bool deuxiemeAppui = Time.time - dernierAppui < doubleAppui;
+            dernierAppui = Time.time;
+            if (deuxiemeAppui && (geste.Occupe || exitRequested)) { sortieRapide = true; geste.Presser(); }
+            else if (IsInVehicle)
             {
-                if (!exitRequested) RequestExit();
+                if (!exitRequested && (!geste.Occupe || geste.EnCours == EntreeSortie.Phase.Fermer)) { sortieRapide = EstPresse; RequestExit(); }
             }
+            else if (geste.EnCours == EntreeSortie.Phase.Approche) { } // il y va déjà
             else if (nearbyVehicle != null && !WeaponUsesInteract)
             {
-                Enter(nearbyVehicle);
+                if (nearbyVehicle.TryGetComponent<Habitacle>(out var cabine) && cabine.Fiche != null) geste.Monter(nearbyVehicle, EstPresse);
+                else Enter(nearbyVehicle);
             }
         }
 
         // Sortie demandée à grande vitesse : on attend que la voiture ait assez ralenti
-        if (IsInVehicle && exitRequested && CurrentVehicle.Car.SpeedKmh <= maxExitSpeedKmh)
-            TryExit();
+        if (!IsInVehicle || !exitRequested) return;
+        if (seated.Assis)
+        {
+            if (CurrentVehicle.Car.SpeedKmh > 2f) return;
+            exitRequested = false;
+            if (geste.Descendre(sortieRapide)) return;
+            Debug.Log("Impossible de sortir : les deux portières sont bloquées.", this);
+            CurrentVehicle.Car.HasDriver = true;
+        }
+        else if (CurrentVehicle.Car.SpeedKmh <= maxExitSpeedKmh) TryExit();
+    }
+
+    // En sprint, ou blessé il y a un instant
+    private bool EstPresse
+    {
+        get
+        {
+            if (commandes == null) commandes = GetComponent<CommandesJoueur>();
+            if (sante == null) sante = GetComponent<Sante>();
+            return (commandes != null && commandes.SprintMaintenu) || (sante != null && Time.time - sante.DernierDegat < sousLeFeu);
+        }
     }
 
     // Une arme à ramasser à portée est prioritaire sur la voiture pour la touche E
@@ -121,8 +165,10 @@ public class PlayerVehicleInteraction : MonoBehaviour
         foreach (var vehicle in EnterableVehicle.All)
         {
             if (!vehicle.CanBeEntered) continue;
-            float d = vehicle.DistanceToDoor(transform.position);
-            if (d <= vehicle.InteractionRadius && d < bestDistance)
+            // Avec une fiche, il marche tout seul jusqu'à la portière ; sinon, il faut être devant
+            bool fiche = geste.APortee(vehicle, out float d);
+            if (!fiche) d = vehicle.DistanceToDoor(transform.position);
+            if ((fiche || (d <= vehicle.InteractionRadius && !vehicle.TryGetComponent<Habitacle>(out _))) && d < bestDistance)
             {
                 best = vehicle;
                 bestDistance = d;
@@ -137,14 +183,7 @@ public class PlayerVehicleInteraction : MonoBehaviour
 
     private void Enter(EnterableVehicle vehicle)
     {
-        CurrentVehicle = vehicle;
-        nearbyVehicle = null;
-        exitRequested = false;
-
-        // Le personnage suit la voiture (enfant de la voiture, au centre)
-        player.enabled = false;
-        characterController.enabled = false;
-        transform.SetParent(vehicle.transform, true);
+        Embarquer(vehicle);
         transform.SetPositionAndRotation(vehicle.transform.position, vehicle.transform.rotation);
         // Il s'assoit au volant. Voiture sans fiche d'habitacle : il disparaît, comme avant.
         if (vehicle.TryGetComponent<Habitacle>(out var cabin) && seated.Asseoir(cabin, true)) player.Etats.Demander(auVolant);
@@ -155,10 +194,73 @@ public class PlayerVehicleInteraction : MonoBehaviour
     }
 
     /// <summary>Monte tout de suite au volant, sans geste (tests, début de mission).</summary>
-    public void MonterToutDeSuite(EnterableVehicle vehicle) { if (!IsInVehicle) Enter(vehicle); }
+    public void MonterToutDeSuite(EnterableVehicle vehicle) { if (geste.Occupe) geste.Oublier(); if (!IsInVehicle) Enter(vehicle); }
 
     /// <summary>Descend tout de suite à cet endroit, sans geste (tests, téléportation).</summary>
-    public void DescendreToutDeSuite(Vector3 position) { if (IsInVehicle) Exit(position); }
+    public void DescendreToutDeSuite(Vector3 position) { if (geste.Occupe) geste.Oublier(); if (IsInVehicle) Exit(position); }
+
+    // ------------------------------------------------------------------
+    // Utilisé par EntreeSortie
+    // ------------------------------------------------------------------
+
+    /// <summary>Le personnage devient un enfant de la voiture ; ses collisions sont coupées jusqu'à ce qu'il soit ressorti.</summary>
+    internal void Embarquer(EnterableVehicle vehicle)
+    {
+        CurrentVehicle = vehicle;
+        nearbyVehicle = null;
+        exitRequested = false;
+        player.enabled = false;
+        characterController.enabled = false;
+        transform.SetParent(vehicle.transform, true);
+    }
+
+    /// <summary>Assis : les commandes de conduite répondent tout de suite, même s'il n'a pas fini son geste.</summary>
+    internal void Demarrer()
+    {
+        CurrentVehicle.Car.HasDriver = true;
+        SetCameraMode(CurrentVehicle.Car);
+    }
+
+    /// <summary>Le corps passe de l'entrée à la conduite.</summary>
+    internal void PrendreLeVolant()
+    {
+        transform.SetPositionAndRotation(CurrentVehicle.transform.position, CurrentVehicle.transform.rotation);
+        player.Etats.Demander(auVolant);
+        Demarrer();
+    }
+
+    /// <summary>Il quitte le siège : la caméra revient derrière lui.</summary>
+    internal void LacherLeVolant()
+    {
+        player.Etats.Terminer(auVolant);
+        CurrentVehicle.Car.HasDriver = false;
+        SetCameraMode(null);
+    }
+
+    /// <summary>Il est dehors, debout à cet endroit : ses animations reprennent à partir de sa pose actuelle.</summary>
+    internal void Debarquer(Vector3 pieds, Quaternion rotation)
+    {
+        var vehicle = CurrentVehicle;
+        transform.SetParent(originalParent, true);
+        transform.SetPositionAndRotation(pieds, rotation);
+        Physics.SyncTransforms();
+        seated.Reposer();
+        if (TryGetComponent(out AnimationCorps anim)) anim.MelangerDepuisLaPose(0.35f);
+        seated.Lever();
+        player.Etats.Terminer(auVolant);
+        characterController.enabled = true;
+        player.enabled = true;
+        if (vehicle != null) vehicle.Car.HasDriver = false;
+        CurrentVehicle = null;
+        exitRequested = false;
+        SetCameraMode(null);
+    }
+
+    /// <summary>Le joueur appuie sur l'accélérateur ou le frein.</summary>
+    internal bool VeutRouler => Mathf.Abs(rouler.ReadValue<float>()) > 0.2f;
+    internal bool VeutMarcher => bouger.ReadValue<Vector2>().sqrMagnitude > 0.2f;
+    internal bool SolSous(Vector3 point, EnterableVehicle vehicle, out float y) => FindGround(point, vehicle, out y);
+    internal bool PlaceLibre(Vector3 pieds, float rayon, float hauteur, EnterableVehicle vehicle) => IsSpaceFree(pieds, rayon, hauteur, vehicle);
 
     // ------------------------------------------------------------------
     // Sortir
@@ -269,6 +371,7 @@ public class PlayerVehicleInteraction : MonoBehaviour
     private void SetCameraMode(CarController car)
     {
         bool inCar = car != null;
+        if (inCar && carCamera != null && carCamera.isActiveAndEnabled && carCamera.Car == car) return;
         if (inCar && carCamera != null) carCamera.SetCar(car);
 
         bool sameObject = thirdPersonCamera != null && carCamera != null && thirdPersonCamera.gameObject == carCamera.gameObject;
@@ -290,7 +393,7 @@ public class PlayerVehicleInteraction : MonoBehaviour
         if (!showPrompt || Event.current.type != EventType.Repaint) return;
 
         string text = null;
-        if (!IsInVehicle && nearbyVehicle != null && !WeaponUsesInteract) text = "E : monter dans la voiture";
+        if (!IsInVehicle && !geste.Occupe && nearbyVehicle != null && !WeaponUsesInteract) text = "E : monter dans la voiture";
         else if (IsInVehicle && exitRequested) text = "La voiture s'arrête...";
         if (text == null) return;
 

@@ -43,7 +43,8 @@ public class MainsVolant : MonoBehaviour
 
     private readonly Main[] mains = { new Main(), new Main() };
     private static readonly float[] Pouce = { 14f, 16f, 22f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 24f };
-    private static readonly object Cercle = "volant";
+    /// <summary>Cible d'une main posée sur le volant.</summary>
+    public static readonly object Cercle = "volant";
 
     private CorpsConducteur corps;
     private Habitacle connu;
@@ -92,7 +93,13 @@ public class MainsVolant : MonoBehaviour
 
     private void LateUpdate()
     {
-        if (!corps.Assis || !corps.Conduit) { connu = null; return; }
+        if (!corps.Assis || !corps.Conduit || corps.Libre.HasValue)
+        {
+            // Pas « connu != null » : une voiture détruite sous lui compte aussi, sinon une main resterait prêtée pour toujours
+            if (connu is not null) mains[0].prete = mains[1].prete = null;
+            connu = null;
+            return;
+        }
         var h = corps.Voiture;
         float dt = Time.deltaTime, angle = h.AngleVolant, vitesse = h.VitesseVolant;
         if (h != connu)
@@ -105,14 +112,14 @@ public class MainsVolant : MonoBehaviour
             for (int c = 0; c < 2; c++)
             {
                 var m = mains[c];
-                m.prete = null;
+                // Une main peut être prêtée avant même qu'il soit au volant : il s'assoit en tenant la portière
                 m.loin = m.relache = 0f;
-                m.etat = EtatMain.Tient;
+                m.etat = m.prete != null ? EtatMain.Ailleurs : EtatMain.Tient;
                 m.cadran = c == 0 ? -repos : repos;
                 m.place = m.cadran - angle;
-                corps.Mains[c].Placer(Cercle, SurLeVolant(c, m.cadran, m.serres));
+                // Assis d'un coup : mains déjà posées. Sinon, elles y vont par un vrai trajet
+                if (corps.Mains[c].Cible == null && m.prete == null) corps.Mains[c].Placer(Cercle, SurLeVolant(c, m.cadran, m.serres));
             }
-            return;
         }
 
         bool seul = Mathf.Abs(h.Conduite.Voiture.SteerInput) < 0.05f && angle * vitesse < -1f; // le volant revient tout seul
@@ -311,15 +318,15 @@ public class MainsVolant : MonoBehaviour
         }
     }
 
-    private void SurLaCuisse(int c)
+    private void SurLaCuisse(int c) => corps.Mains[c].Viser(Cuisse, corps.SurLaCuisse(c), 0.55f, new Vector3(c == 0 ? -0.2f : 0.2f, 0.3f, -0.9f), 0.05f);
+
+    /// <summary>Doigts fermés sur le volant de cette voiture.</summary>
+    public float[] Serres(int cote, Habitacle h)
     {
-        // Le dos de la cuisse, à mi-chemin entre la hanche et le genou
-        var j = corps.Corps.Jambes[c];
-        Vector3 a = corps.Local(j.haut.position), g = corps.Local(j.milieu.position), axe = (g - a).normalized;
-        Vector3 dessus = Vector3.ProjectOnPlane(Vector3.up, axe).normalized;
-        Vector3 point = Vector3.Lerp(a, g, 0.70f) + dessus * 0.072f + Vector3.right * (c == 0 ? -0.02f : 0.02f);
-        corps.Mains[c].Viser(Cuisse, Prise.Sur(c, point, -dessus, axe + Vector3.right * (c == 0 ? 0.35f : -0.35f), 0.03f, 0.075f, Doigts.Detendus), 0.55f, new Vector3(c == 0 ? -0.2f : 0.2f, 0.3f, -0.9f), 0.05f);
+        if (mesure != h || mains[cote].serres == null) Serrer(h);
+        return mains[cote].serres;
     }
+    private Habitacle mesure;
 
     // Virage serré : l'épaule extérieure avance et le dos décolle du siège
     private void Epaules(float angle, float dt)
@@ -335,6 +342,7 @@ public class MainsVolant : MonoBehaviour
     // Les doigts se ferment sur la vraie épaisseur du volant, en biais dans la main
     private void Serrer(Habitacle h)
     {
+        mesure = h;
         for (int c = 0; c < 2; c++)
         {
             var d = corps.Corps.Doigts[c];

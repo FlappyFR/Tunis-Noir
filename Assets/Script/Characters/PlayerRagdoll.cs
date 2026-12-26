@@ -238,6 +238,8 @@ public class PlayerRagdoll : MonoBehaviour
     public bool KnockDown(Vector3 velocity, float lowRatio, float highRatio)
     {
         if (ragdoll == null || !ragdoll.IsValid || state == State.Ragdoll || state == State.KnockedOut) return false;
+        // À moitié entré ou sorti d'une voiture : il en tombe
+        if (!player.enabled && TryGetComponent(out EntreeSortie portiere)) portiere.Lacher();
         if (!player.enabled) return false; // en voiture
 
         Vector3 walkVelocity = Flat(transform.forward) * player.CurrentSpeed;

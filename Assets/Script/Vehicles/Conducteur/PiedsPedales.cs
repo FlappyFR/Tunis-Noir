@@ -30,8 +30,21 @@ public class PiedsPedales : MonoBehaviour
 
     private void LateUpdate()
     {
-        if (!corps.Assis) { connu = null; return; }
-        Suivre(corps.Voiture != connu);
+        if (!corps.Assis || corps.Libre.HasValue) { connu = null; return; }
+        bool nouveau = corps.Voiture != connu;
+        if (nouveau) Mesurer(corps.Voiture);
+        connu = corps.Voiture;
+        Suivre(nouveau && corps.Pieds[1].Cible == null); // assis d'un coup : pieds déjà en place
+    }
+
+    /// <summary>Calcule la place des talons pour ce corps et cette voiture.</summary>
+    public void Preparer(Habitacle h) => Mesurer(h);
+
+    /// <summary>Où poser ce pied en s'asseyant au volant, dans le repère de la voiture (après Preparer).</summary>
+    public void Repos(int pied, out Vector3 talon, out Vector3 direction)
+    {
+        talon = pied == 0 ? talonGauche : talonDroit;
+        direction = Pedale(pied == 0 ? ContactVehicule.ReposePied : ContactVehicule.Accelerateur) - talon;
     }
 
     private void Suivre(bool tout)
@@ -98,7 +111,6 @@ public class PiedsPedales : MonoBehaviour
             Vector3 d = Quaternion.Inverse(j.bas.rotation * Quaternion.Inverse(j.reposBas)) * (j.pointe.position - j.bas.TransformPoint(j.talon));
             longueur = Mathf.Clamp(new Vector2(d.x, d.z).magnitude, 0.12f, 0.24f);
         }
-        if (!corps.Conduit) return;
         sol = h.Fiche.plancher;
         // Le talon droit reste entre les deux pédales, à la distance d'un pied
         Vector3 a = Pedale(ContactVehicule.Accelerateur), f = Pedale(ContactVehicule.Frein);

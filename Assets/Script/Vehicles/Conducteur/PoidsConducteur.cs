@@ -64,7 +64,7 @@ public class PoidsConducteur : MonoBehaviour
     private void LateUpdate()
     {
         float dt = Time.deltaTime;
-        if (!corps.Assis || dt <= 0f) { if (!corps.Assis) Oublier(); return; }
+        if (!corps.Assis || corps.Libre.HasValue || dt <= 0f) { if (dt > 0f) { Oublier(); corps.Bassin = corps.Hochement = corps.TetePenchee = 0f; } return; }
         Transform v = corps.Voiture.transform;
         // Ce que ressent le corps : l'accélération de la voiture, et la pesanteur quand elle penche (roue sur un trottoir, dévers)
         Vector3 pente = -v.InverseTransformDirection(Physics.gravity), a = corps.Voiture.Conduite.Acceleration;
