@@ -130,6 +130,13 @@ public class VehicleGlassDamage : MonoBehaviour, IShotReceiver
         return true;
     }
 
+    /// <summary>Quelqu'un passe à travers : le pare-brise éclate, quel que soit le choc.</summary>
+    public void BriserLePareBrise(Vector3 point, Vector3 push)
+    {
+        foreach (var pane in panes)
+            if (pane.settings.kind == GlassKind.Laminated && !pane.breaking && IsOnCar(pane)) { Break(pane, ClosestOnPane(pane, point), push, 20f); return; }
+    }
+
     /// <summary>Une pièce décrochée (portière) heurte quelque chose : la vitre qu'elle porte casse.</summary>
     public void ApplyHit(Transform part, float speed)
     {

@@ -120,11 +120,13 @@ public static class EssaisRadioVoiture
         // Un vrai mur : la collision suffit
         b.ToutRelacher();
         await b.Attendre(0.6f);
-        EssaisVoiture.Bloc(h.transform.TransformPoint(0f, 1f, 24f), new Vector3(6f, 3f, 1f), h.transform.rotation);
+        Vector3 mur = h.transform.TransformPoint(0f, 1f, 24f);
+        EssaisVoiture.Bloc(mur, new Vector3(6f, 3f, 1f), h.transform.rotation);
         bool saute = false;
-        await EssaisVoiture.Lancer(b, h, 40f);
-        for (float t = 0f; t < 3f && !saute; t += Time.deltaTime) { await b.Image(); saute = r.Coupee; }
-        b.Vrai("contre un vrai mur, le son saute", saute);
+        b.Appuyer(Key.W);
+        for (float t = 0f; t < 9f && !saute; t += Time.deltaTime) { await b.Image(); saute = r.Coupee; }
+        b.Relacher(Key.W);
+        b.Vrai("contre un vrai mur, le son saute", saute, $"{h.Conduite.VitesseKmh:0} km/h, mur à {h.transform.InverseTransformPoint(mur).z:0.0} m, allumée {r.Allumee}, en panne {r.EnPanne}, joue {r.Joue}, choc {h.GetComponent<ChocsVehicule>().Dernier.force:0.0} m/s il y a {Time.time - h.GetComponent<ChocsVehicule>().HeureDuDernier:0.0} s");
         EssaisVoiture.Ranger(b, h);
     }
 

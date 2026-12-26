@@ -107,6 +107,9 @@ public class ChangementVitesse : MonoBehaviour
     // Il braque : ses deux mains sont sur le volant dès le début du geste, pas une fois le volant tourné
     private bool Tourne => Mathf.Abs(h.AngleVolant) > volantMaximum || Mathf.Abs(h.AngleVolant + h.VitesseVolant * 0.25f) > volantMaximum + 10f;
 
+    /// <summary>Un choc : la main quitte le levier tout de suite.</summary>
+    public void Interrompre() { if (!aLaMain) return; if (levier != null) levier.RetenuJusqua = 0f; Lacher(); }
+
     private void Lacher()
     {
         aLaMain = veut = gestes.ChangeDeVitesse = false;

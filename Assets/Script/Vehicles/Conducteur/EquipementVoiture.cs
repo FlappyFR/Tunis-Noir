@@ -134,6 +134,9 @@ public class EquipementVoiture : MonoBehaviour
     /// <summary>À appeler à chaque image tant que la main appuie.</summary>
     public void Klaxonner() => imageKlaxon = Time.frameCount;
     private int imageKlaxon = -10;
+    private float finDuBlocage = -1f;
+    /// <summary>Après un gros choc, le klaxon reste coincé tant de secondes.</summary>
+    public void BloquerLeKlaxon(float duree) => finDuBlocage = Time.time + duree;
 
     /// <summary>-1 = gauche, 1 = droite. Une deuxième fois du même côté : arrêt.</summary>
     public void MettreUnClignotant(int cote)
@@ -186,6 +189,7 @@ public class EquipementVoiture : MonoBehaviour
         if (c.MoteurAllume) { contactMain = false; if (clefVoulue < 45f) clefVoulue = 45f; }
         else if (contactAvant && !contactMain) clefVoulue = 0f; // moteur coupé
         contactAvant = c.MoteurAllume;
+        if (Time.time < finDuBlocage) Klaxonner();
 
         Pieces(dt);
         Clignoter(dt);

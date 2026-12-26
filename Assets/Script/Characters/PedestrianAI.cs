@@ -566,8 +566,11 @@ public class PedestrianAI : MonoBehaviour, ICibleVivante
             float kmh = speed * 3.6f;
             if (kmh < knockdownCarSpeedKmh)
             {
-                // Touché au pas : il est bousculé et s'écarte, sans tomber
-                pushVelocity = Flat(velocity).normalized * Mathf.Max(1.5f, speed);
+                // Touché au pas : il pose les mains sur le capot, recule et proteste, sans tomber
+                pushVelocity = Flat(velocity).normalized * Mathf.Max(1.0f, speed);
+                if (!TryGetComponent(out MainsSurLeCapot mains)) mains = gameObject.AddComponent<MainsSurLeCapot>();
+                if (mains.Commencer(vehicle)) Percute?.Invoke(this, vehicle, kmh);
+                if (state == State.Walking || state == State.Idle) { state = State.Idle; pauseEnd = Mathf.Max(pauseEnd, Time.time + 2.7f); nextLookTime = Time.time + 3f; lookDirection = Flat(vehicle.transform.position - transform.position).normalized; }
                 return;
             }
 
@@ -594,7 +597,14 @@ public class PedestrianAI : MonoBehaviour, ICibleVivante
         lastThreatTime = Time.time;
 
         health.RecevoirDegats(carDamageBySpeed.Evaluate(kmh) * Random.Range(0.85f, 1.15f));
+        Percute?.Invoke(this, vehicle, kmh);
     }
+
+    /// <summary>Une voiture vient de toucher un passant : lui, la voiture, sa vitesse en km/h.</summary>
+    public static event System.Action<PedestrianAI, EnterableVehicle, float> Percute;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void OublierLesAbonnes() => Percute = null;
 
     // Chocs du corps pendant la chute (atterrissage, mur, poteau...)
     private void OnRagdollImpact(RagdollPart part, Collision collision)

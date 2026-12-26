@@ -655,6 +655,7 @@ public class EntreeSortie : MonoBehaviour
             if (loquet) Contact(Avant, "loquet", porte.Loquet, 0.016f, 0.95f, Doigts.Pince, D(0.24f), new Vector3(0.3f * Sens, 0.2f, 0f), 0.03f);
             else Tirage(D(0.13f), "pousse");
             bool tient = corps.Mains[Avant].Posee && Equals(corps.Mains[Avant].Cible, "loquet");
+            if (porte.CoupsDEpaule > 0 && t >= 0.34f && tient) { t = 0.34f; DonnerDeLEpaule(); return; }
             if (!pasFait[0] && t >= 0.35f) { if (!tient && attente < 0.8f) { attente += Time.deltaTime; t = 0.35f; return; } pasFait[0] = true; Repere?.Invoke("MainPoignee"); }
             if (pasFait[0])
             {
@@ -669,6 +670,27 @@ public class EntreeSortie : MonoBehaviour
         if (porte.Existe && porte.Angle < ouverture - 3f) porte.Lancer(ouverture > ouvertureNormale - 1f ? 125f : 45f);
         CommencerASortir();
     }
+
+    // La portière est coincée : il se recule, puis la heurte de l'épaule
+    private void DonnerDeLEpaule()
+    {
+        float avant = coup;
+        coup += Time.deltaTime / 0.46f;
+        float a = coup < 0.45f ? -0.45f * Mathf.SmoothStep(0f, 1f, coup / 0.45f) : coup < 0.62f ? Mathf.Lerp(-0.45f, 1f, (coup - 0.45f) / 0.17f) : 1f - Mathf.SmoothStep(0f, 1f, (coup - 0.62f) / 0.38f);
+        Vector3 buste = new Vector3(2f * a, -5f * cote * a, 17f * cote * a);
+        if (gestes != null && !corps.Libre.HasValue) gestes.Elan = buste; else corps.BusteGeste = buste;
+        porte.TirerLoquet(1f);
+        if (avant < 0.62f && coup >= 0.62f)
+        {
+            porte.Forcer();
+            var caisse = ReponseCaisse.De(h);
+            if (caisse != null) caisse.Cogner(new Vector3(0f, 0f, -4f * cote), 0.35f);
+            Repere?.Invoke("CoupDEpaule");
+        }
+        if (coup >= 1f) coup = 0f;
+        else if (porte.CoupsDEpaule == 0) coup = 0f;
+    }
+    private float coup;
 
     private void QuitterLeVolant() { if (gestes != null) gestes.Quitter(); }
 

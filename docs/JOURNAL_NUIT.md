@@ -30,6 +30,7 @@ Point de départ : étiquette Git `avant-nuit`. Pour tout annuler : `git reset -
 | VOITURE | 6. Réponse de la caisse | faite | 28 réussies : 1 cm d'enfoncement, immobile en 0,8 s, jamais plus de 3 cm ni 1,5° |
 | VOITURE | 7. Les gestes | faite | 78 réussies : clé, ceinture, klaxon, clignotants, phares, essuie-glaces, vitre, radio, frein à main ; le doigt touche chaque commande à moins de 0,5 cm près |
 | VOITURE | 8. Le levier de vitesse | faite | 27 réussies : levier toujours sur le rapport réel, toujours par le point mort, main posée sur la boule dans les cinq rapports, départ sans retard. Série complète : 1185 OK, 1 échec (mesure des pieds à l'arrêt commencée trop tôt ; corrigée, 76 OK, 0 échec). Anciennes suites : 170 OK, 0 échec |
+| VOITURE | 9. Les chocs | faite | 103 réussies : force mesurée à 4 % près contre un mur, 30 points sans ceinture et 12 avec à 10 m/s, éjecté par le pare-brise sans ceinture, assis avec, portière tordue rattrapée à 9°, mains du passant sur le capot au centimètre. Série complète : 1287 OK, 2 échecs. Le premier était une mesure du dos faussée par le geste vers le levier. Le second venait de la radio, qui surestimait les chocs. Les deux sont corrigés et relancés trois fois. Anciennes suites : 170 OK, 0 échec |
 | RADIO | en entier | faite | 154 réussies : 3 stations, 113 morceaux, deux postes sur la même station au même endroit à 0,01 s près, portières et vitres qui étouffent, 20 voitures sans problème |
 
 Anciens tests (armes, vie, chute) relancés après la dernière étape : 169 réussis, 0 échec. Le jeu compile aussi en dehors de l'éditeur.
@@ -156,6 +157,13 @@ Menu **Tunis Noir > Essais > Lancer tous les essais**. Le jeu démarre dans la s
 - **Levier** : au démarrage, il vérifie le point mort avant la clé ; moteur en route 1,07 s après s'être assis.
 - **Levier** : en conduite tranquille, la main droite passe le rapport puis retourne sur la cuisse.
 
+- **Chocs** : la force est le vrai changement de vitesse de la voiture. L'impulsion donnée par Unity comptait trop : 14 au lieu de 8 m/s.
+- **Chocs** : l'éjection part au-dessus de 12 m/s de face, sans ceinture. Avec elle, il reste assis, inconscient 3,5 s.
+- **Chocs** : à 0 point de vie au volant, il s'affaisse sur son siège puis se réveille avec toute sa vie, comme à pied.
+- **Chocs** : une portière tordue bâille ; il ne l'attrape que lorsqu'elle s'ouvre vraiment, pour garder ses deux mains au volant le reste du temps.
+- **Chocs** : un passant touché à moins de 10 km/h se tourne vers la voiture, s'appuie sur le capot, puis proteste.
+- **Chocs** : la radio réagit maintenant à la même force que le conducteur.
+
 ## Problèmes notés
 
 - Se relever après une chute : environ une fois sur huit, un os fait un à-coup de 5 à 6 cm au début (le document demande moins de 5). La case n'est donc pas cochée.
@@ -174,3 +182,5 @@ Menu **Tunis Noir > Essais > Lancer tous les essais**. Le jeu démarre dans la s
 - Un corps effondré dans l'eau coule comme sur terre : la poussée de l'eau sur le ragdoll reste à faire. Il se remet à nager dès qu'il reprend ses esprits.
 - Se relever : une fois dans la série complète, une main a sauté de 7 cm au premier instant. Pas revu en trois essais.
 - Mémoire du PC : deux Unity ouverts pendant des heures ont presque rempli les 14 Go. Mon éditeur a été redémarré, et il l'est maintenant avant qu'il grossisse trop.
+- Photos de test : quand une tête tourne très vite, les lunettes et la barbe paraissent décalées. Vérifié sur l'écran du jeu : le défaut n'existe que dans mes photos.
+- Portière refermée tout doucement : une fois sur quatre séries, elle est restée entrebâillée et un essai du son l'a signalé (753 Hz au lieu de 700). C'est le comportement voulu d'une portière mal claquée.

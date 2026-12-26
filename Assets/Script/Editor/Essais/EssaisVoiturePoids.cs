@@ -60,7 +60,7 @@ public static partial class EssaisVoiture
         b.Vrai("en virage, le corps part vers l'extérieur, 1,2° par m/s²", a > 2f && penche < 0f && Mathf.Abs(Mathf.Min(9f, a * 1.2f) + penche) < 1.6f, $"{a * 1.2f:0.0}° attendus");
         b.Relacher(Key.D);
         await b.Attendre(1.3f); await b.FinImage();
-        b.Vrai("puis il se redresse", Mathf.Abs(Dos(h, corps).x - repos.x) < 1.5f, $"{Dos(h, corps).x - repos.x:0.0}°");
+        b.Vrai("puis il se redresse", Mathf.Abs(Dos(h, corps).x - repos.x - corps.Allonge.z) < 1.5f, $"{Dos(h, corps).x - repos.x:0.0}°, dont {corps.Allonge.z:0.0}° pour atteindre le levier");
 
         // Freinage, sans puis avec ceinture
         float[] pire = new float[2];

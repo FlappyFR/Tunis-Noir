@@ -98,8 +98,25 @@ public class Portiere : MonoBehaviour
     /// <summary>Tire le loquet intérieur, de 0 à 1 (à redonner à chaque image).</summary>
     public void TirerLoquet(float part) => loquetVoulu = part;
 
+    /// <summary>Tordue par un choc : elle ne s'enclenche plus et s'ouvre dans les virages.</summary>
+    public bool Tordue { get; private set; }
+    /// <summary>Coincée dans son cadre : il faut encore tant de coups d'épaule pour l'ouvrir.</summary>
+    public int CoupsDEpaule { get; private set; }
+
+    /// <summary>Un choc de cette force (m/s) l'a enfoncée.</summary>
+    public void Tordre(float force)
+    {
+        if (!Existe) return;
+        Tordue = true;
+        if (force > 6f && Angle < 4f) CoupsDEpaule = 2;
+        else if (Fermee) Poser(1.5f);
+    }
+
+    /// <summary>Un coup d'épaule : elle bouge un peu, puis cède.</summary>
+    public void Forcer() { if (CoupsDEpaule > 0 && --CoupsDEpaule == 0 && Fermee) Poser(1.5f); }
+
     /// <summary>Fermée tout de suite, sans bruit (tests, voiture remise en place).</summary>
-    public void Remettre() { VitesseAngulaire = 0f; if (Existe) { Angle = 0f; habitacle.Tourner(piece, 0f); } }
+    public void Remettre() { Tordue = false; CoupsDEpaule = 0; VitesseAngulaire = 0f; if (Existe) { Angle = 0f; habitacle.Tourner(piece, 0f); } }
 
     private void Poser(float angle)
     {
@@ -172,18 +189,19 @@ public class Portiere : MonoBehaviour
 
     private void Battre(float dt)
     {
-        if (!Existe || Tenue || Fermee) { if (Fermee && !Tenue) VitesseAngulaire = 0f; return; }
+        if (!Existe || Tenue || CoupsDEpaule > 0 || (Fermee && !Tordue)) { if (Fermee && !Tenue) VitesseAngulaire = 0f; return; }
         // Le poids de la portière la tire à l'opposé de l'accélération de la voiture ; une pente aussi
         Vector3 a = habitacle.Conduite.Acceleration - transform.InverseTransformDirection(Physics.gravity);
         float r = Angle * Mathf.Deg2Rad, poussee = -Cote * a.x * Mathf.Cos(r) - a.z * Mathf.Sin(r);
         if (Mathf.Abs(poussee) < Reste && Mathf.Abs(VitesseAngulaire) < 6f) { VitesseAngulaire = 0f; return; }
         VitesseAngulaire += poussee * 1.4f * Mathf.Rad2Deg * dt;
-        VitesseAngulaire *= Mathf.Exp(-0.9f * dt);
-        VitesseAngulaire = Mathf.MoveTowards(VitesseAngulaire, 0f, 25f * dt);
+        // Charnières faussées par un choc : elle frotte
+        VitesseAngulaire *= Mathf.Exp(-(Tordue ? 6f : 0.9f) * dt);
+        VitesseAngulaire = Mathf.MoveTowards(VitesseAngulaire, 0f, (Tordue ? 230f : 25f) * dt);
         float haut = Mathf.Min(Maximum, Butee()), suivant = Angle + VitesseAngulaire * dt;
         if (suivant >= haut && VitesseAngulaire > 0f) { suivant = Mathf.Max(haut, 0f); VitesseAngulaire *= -0.18f; }
         // Trop doucement, elle ne s'enclenche pas : elle reste entrebâillée
-        if (suivant <= 0f && Mathf.Abs(VitesseAngulaire) < 18f) { suivant = 2.5f; VitesseAngulaire = 0f; }
+        if (suivant <= 0f && Mathf.Abs(VitesseAngulaire) < (Tordue ? 160f : 18f)) { suivant = Tordue ? 1.5f : 2.5f; VitesseAngulaire = Tordue ? -VitesseAngulaire * 0.12f : 0f; }
         Poser(Mathf.Max(0f, suivant));
     }
 

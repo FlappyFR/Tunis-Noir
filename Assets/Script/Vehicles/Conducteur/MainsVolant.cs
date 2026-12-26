@@ -89,6 +89,13 @@ public class MainsVolant : MonoBehaviour
         return false;
     }
 
+    /// <summary>Un choc : les deux mains lâchent tout de suite, quoi qu'elles tiennent.</summary>
+    public void Arracher(object qui)
+    {
+        UneSeuleMain = false;
+        foreach (var m in mains) { m.prete = qui; m.etat = EtatMain.Ailleurs; }
+    }
+
     private bool ToutDroit => corps.Voiture != null && Mathf.Abs(corps.Voiture.AngleVolant) < 12f && Mathf.Abs(corps.Voiture.Conduite.Voiture.SteerInput) < 0.05f;
     // Voiture arrêtée, volant immobile : il peut lâcher des deux mains
     private bool ALArret => corps.Voiture != null && corps.Voiture.Conduite.VitesseKmh < 3f && Mathf.Abs(corps.Voiture.Conduite.Voiture.SteerInput) < 0.05f && Mathf.Abs(corps.Voiture.VitesseVolant) < 20f;

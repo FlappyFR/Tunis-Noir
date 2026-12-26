@@ -72,6 +72,7 @@ public class PlayerVehicleInteraction : MonoBehaviour
         if (!TryGetComponent<CommandesHabitacle>(out _)) gameObject.AddComponent<CommandesHabitacle>();
         if (!TryGetComponent<RythmeConducteur>(out _)) gameObject.AddComponent<RythmeConducteur>();
         if (!TryGetComponent(out geste)) geste = gameObject.AddComponent<EntreeSortie>();
+        if (!TryGetComponent<ReactionChocs>(out _)) gameObject.AddComponent<ReactionChocs>();
         if (!TryGetComponent<PanneauVoiture>(out _)) gameObject.AddComponent<PanneauVoiture>();
         auVolant = new Etat("Au volant", Priorites.AuVolant) { PiloteLeCorps = true, PrendLeHaut = true, IK = new Poids() };
         player = GetComponent<ThirdPersonController>();
@@ -116,6 +117,7 @@ public class PlayerVehicleInteraction : MonoBehaviour
 
     private void Update()
     {
+        if (Inconscient) { if (IsInVehicle) CurrentVehicle.Car.HasDriver = false; return; }
         if (!IsInVehicle && !geste.Occupe) nearbyVehicle = FindNearbyVehicle();
 
         if (interactAction.WasPressedThisFrame())
@@ -147,6 +149,20 @@ public class PlayerVehicleInteraction : MonoBehaviour
         }
         else if (CurrentVehicle.Car.SpeedKmh <= maxExitSpeedKmh) TryExit();
     }
+
+    /// <summary>Il a perdu connaissance au volant : plus personne ne conduit, la voiture s'arrête toute seule.</summary>
+    internal bool Inconscient
+    {
+        get => inconscient;
+        set
+        {
+            if (inconscient == value) return;
+            inconscient = value;
+            exitRequested = false;
+            if (IsInVehicle) CurrentVehicle.Car.HasDriver = !value;
+        }
+    }
+    private bool inconscient;
 
     /// <summary>Une voiture est à portée : la touche E sert à y monter.</summary>
     public bool VoitureProche => !IsInVehicle && nearbyVehicle != null;

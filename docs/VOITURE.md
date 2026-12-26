@@ -482,9 +482,9 @@ Un panneau de test affiche la cible de chaque main, le geste en cours, les pench
 - [ ] Après chaque sortie, il est debout, hors de la voiture, sur un sol réel, avec toutes ses collisions
 - [ ] 100 entrées et sorties de suite, avec des interruptions au hasard : aucun blocage
 - [ ] Virage à 5 m/s² : corps penché de 6° vers l'extérieur
-- [ ] Choc de 10 m/s : 30 points sans ceinture, 12 avec
-- [ ] Choc frontal de 13 m/s : éjecté sans ceinture, il reste assis avec
-- [ ] Deux chocs en 0,2 s ne comptent qu'une fois
+- [x] Choc de 10 m/s : 30 points sans ceinture, 12 avec
+- [x] Choc frontal de 13 m/s : éjecté sans ceinture, il reste assis avec
+- [x] Deux chocs en 0,2 s ne comptent qu'une fois
 - [ ] Saut à 50 km/h : 30 points de dégâts et corps effondré
 - [ ] Caisse de nouveau immobile moins d'une seconde après s'être assis
 

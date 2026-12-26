@@ -7,6 +7,32 @@ public class PanneauVoiture : PanneauBase
 {
     protected override string Touche => "f3";
 
+    // Un bouton par geste, et un choc dans les quatre directions. À pied, ils ne font rien
+    private void Boutons(CorpsConducteur corps)
+    {
+        void Geste(string nom, System.Action<GestesHabitacle> faire) => AjouterBouton(nom, () => { if (TryGetComponent(out GestesHabitacle g) && g.Possible) faire(g); });
+        Geste("Ceinture", g => g.Ceinture());
+        Geste("Radio", g => g.Radio());
+        Geste("Station suivante", g => g.Station(1));
+        Geste("Volume +", g => g.Volume(1));
+        Geste("Clignotant gauche", g => g.Clignotant(-1));
+        Geste("Clignotant droit", g => g.Clignotant(1));
+        Geste("Détresse", g => g.Detresse());
+        Geste("Phares", g => g.Phares());
+        Geste("Essuie-glaces", g => g.EssuieGlaces());
+        Geste("Toucher son front", g => g.ToucherLeFront());
+        Geste("S'énerver", g => g.SEnerver());
+        Geste("Protéger ses yeux", g => g.ProtegerLesYeux());
+        void Choc(string nom, Vector3 elan) => AjouterBouton(nom, () => { if (corps.Assis && corps.Voiture.TryGetComponent(out ChocsVehicule c)) c.Simuler(elan * forceDuChoc, new Vector3(-elan.x * 0.85f, 0.6f, -elan.z * 2f)); });
+        AjouterBouton("Force du choc : +2 m/s", () => forceDuChoc = forceDuChoc >= 14f ? 2f : forceDuChoc + 2f);
+        Ajouter("Boutons de choc", () => $"{forceDuChoc:0} m/s");
+        Choc("Choc de face", Vector3.back);
+        Choc("Choc par l'arrière", Vector3.forward);
+        Choc("Choc à gauche", Vector3.right);
+        Choc("Choc à droite", Vector3.left);
+    }
+    private float forceDuChoc = 6f;
+
     protected override void Awake()
     {
         base.Awake();
@@ -24,6 +50,9 @@ public class PanneauVoiture : PanneauBase
             var l = corps.Voiture.Conduite;
             return $"{l.VitesseKmh:0} km/h, rapport {(l.Rapport < 0 ? "R" : l.Rapport == 0 ? "0" : l.Rapport.ToString())}, {l.Regime:0} tr/min, avant {l.AccelerationAvant:0.0}, côté {l.AccelerationLaterale:0.0} m/s², volant {corps.Voiture.AngleVolant:0}°{(l.FreinAMain ? ", frein à main" : "")}";
         });
+        Ajouter("Geste", () => !corps.Assis || !TryGetComponent(out GestesHabitacle g) ? "–" : $"gauche : {g.EnCours(0) ?? "aucun"} ({g.EnAttente(0)} en attente) ; droite : {g.EnCours(1) ?? (TryGetComponent(out ChangementVitesse b) && b.AuLevier ? "levier" : "aucun")} ({g.EnAttente(1)} en attente)");
+        Ajouter("Dernier choc", () => !corps.Assis || !TryGetComponent(out ReactionChocs r) ? "–" : $"{r.DerniereForce:0.0} m/s, {r.DerniersDegats:0.0} points{(r.Inconscient ? ", inconscient" : r.Sonne ? ", sonné" : r.Suite != "" ? ", il " + r.Suite : "")}{(r.Crispe > 0.1f ? ", crispé" : "")}");
+        if (Application.isEditor || Debug.isDebugBuild) Boutons(corps);
         if (Application.isEditor || Debug.isDebugBuild) AjouterInterrupteur("Vue de test (siège passager)", () => CamerasVehicule.VueDeTest, v => CamerasVehicule.VueDeTest = v);
     }
 }

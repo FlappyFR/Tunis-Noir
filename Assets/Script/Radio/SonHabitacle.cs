@@ -22,7 +22,7 @@ public class SonHabitacle : MonoBehaviour
     private VehicleGlassDamage vitres;
     private CorpsConducteur corps;
     private bool verreCasse, aLui;
-    private float dernierChoc = -10f, plusFort;
+    private float plusFort;
 
     /// <summary>0 = tout fermé, 0,5 = vitre ouverte, 1 = portière ouverte. La plus grande ouverture de la voiture.</summary>
     public float Ouverture { get; private set; }
@@ -68,16 +68,24 @@ public class SonHabitacle : MonoBehaviour
     private void SurDemarreur() => radio.Couper(0.3f);
     private void SurVitre(string nom, VehicleGlassState etat) { if (etat == VehicleGlassState.Broken && !nom.Contains("Light")) verreCasse = true; }
 
-    // Plusieurs contacts en moins de 0,3 s sont un seul choc : le plus fort
-    private void OnCollisionEnter(Collision c)
+    // La même force que pour le conducteur ; un choc qui s'aggrave n'est pas un second choc
+    private void SurChoc(ChocsVehicule.Choc c)
     {
-        float force = c.impulse.magnitude / Mathf.Max(1f, h.Conduite.Corps.mass);
-        if (Time.time - dernierChoc > 0.3f) { dernierChoc = Time.time; plusFort = 0f; }
-        if (force <= plusFort) return;
+        if (c.nouveau) plusFort = 0f;
+        if (c.simule || c.force <= plusFort) return;
         // Pas deux tirages au sort pour le même choc
-        if (plusFort <= 12f) radio.Choc(force);
-        plusFort = force;
+        if (plusFort <= 12f) radio.Choc(c.force);
+        plusFort = c.force;
     }
+
+    // ChocsVehicule est ajouté par Habitacle, parfois après nous
+    private void Ecouter()
+    {
+        if (chocs != null || !TryGetComponent(out chocs)) return;
+        chocs.Touchee += SurChoc;
+    }
+    private ChocsVehicule chocs;
+    private void OnDestroy() { if (chocs != null) chocs.Touchee -= SurChoc; }
 
     private float Ouvert(int cote)
     {
@@ -92,6 +100,7 @@ public class SonHabitacle : MonoBehaviour
     {
         float dt = Time.deltaTime;
         if (dt <= 0f) return;
+        Ecouter();
         if (joueur == null && Time.time >= chercheJoueur) { chercheJoueur = Time.time + 1f; joueur = FindAnyObjectByType<PlayerVehicleInteraction>(); corps = null; }
         if (joueur != null && (corps == null || corps.gameObject != joueur.gameObject)) joueur.TryGetComponent(out corps);
         JoueurDedans = corps != null && corps.isActiveAndEnabled && corps.Voiture == h;

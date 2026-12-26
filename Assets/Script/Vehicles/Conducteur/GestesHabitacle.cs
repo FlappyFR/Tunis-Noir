@@ -79,7 +79,9 @@ public class GestesHabitacle : MonoBehaviour
     public bool Touche(int main) => mains[main].geste != null && mains[main].touche;
     public int EnAttente(int main) => mains[main].file.Count;
     /// <summary>Il conduit et peut faire des gestes.</summary>
-    public bool Possible => corps.Assis && corps.Conduit && !corps.Libre.HasValue && e != null;
+    public bool Possible => corps.Assis && corps.Conduit && !corps.Libre.HasValue && e != null && !Bloque;
+    /// <summary>Sonné ou inconscient : aucun geste demandé par le joueur ne part (donné par ReactionChocs).</summary>
+    public bool Bloque { get; set; }
     public bool Attache => poids != null && poids.Ceinture;
 
     private void Awake()
@@ -461,6 +463,123 @@ public class GestesHabitacle : MonoBehaviour
     }
 
     // ------------------------------------------------------------------
+    // Pendant et après un choc
+    // ------------------------------------------------------------------
+
+    /// <summary>Projeté vers l'avant : la main droite se rattrape au tableau de bord.</summary>
+    public bool SeRattraper()
+    {
+        if (!Possible || Faire("se rattraper")) return false;
+        Demander(new Geste
+        {
+            nom = "se rattraper", main = 1, enVirage = true, presse = true, deuxMains = true,
+            etapes = new[] { new Etape { cible = "tableau de bord", aller = 0.13f, ecart = 0.03f, detour = new Vector3(0.2f, 0.6f, -0.2f), prise = TableauDeBord, reste = t => t < 0.45f } },
+        });
+        return true;
+    }
+
+    // Le dessus du tableau de bord, au milieu
+    private Prise TableauDeBord()
+    {
+        h.Trouver(ContactVehicule.TableauPassager, out var p, out _, out _);
+        Vector3 l = corps.Local(p);
+        return Prise.Sur(1, new Vector3(0.06f, l.y, l.z), new Vector3(0f, -0.35f, 1f), new Vector3(-0.1f, 1f, 0.3f), 0.022f, corps.Corps.Doigts[1].LongueurPaume * 0.6f, Doigts.Plats);
+    }
+
+    /// <summary>Il se touche le front, une fois ses esprits revenus.</summary>
+    public bool ToucherLeFront()
+    {
+        if (!Possible || Faire("front")) return false;
+        Demander(new Geste
+        {
+            nom = "front", main = 0, enVirage = false, deuxMains = true,
+            etapes = new[] { new Etape
+            {
+                cible = "front", aller = 0.42f, ecart = 0.05f, detour = new Vector3(-0.3f, 0f, 0.9f), coude = new Vector3(-0.75f, -0.75f, 0.25f), buste = new Vector3(4f, 0f, 0f),
+                prise = () => SurLeVisage(0, new Vector3(0.012f, 0.115f, 0.105f), new Vector3(0.85f, 0.45f, 0.1f), 0.018f, Doigts.Detendus), reste = t => t < 0.75f,
+            } },
+        });
+        return true;
+    }
+
+    /// <summary>Le pare-brise éclate : l'avant-bras devant les yeux.</summary>
+    public bool ProtegerLesYeux()
+    {
+        if (!Possible || Faire("yeux")) return false;
+        Demander(new Geste
+        {
+            nom = "yeux", main = 0, enVirage = true, presse = true, deuxMains = true,
+            etapes = new[] { new Etape
+            {
+                cible = "yeux", aller = 0.13f, ecart = 0.02f, detour = new Vector3(-0.2f, 0.2f, 0.9f), coude = new Vector3(-0.9f, -0.25f, 0.5f), buste = new Vector3(-3f, 6f, 0f),
+                prise = () => SurLeVisage(0, new Vector3(0.02f, 0.07f, 0.17f), new Vector3(0.9f, 0.35f, 0f), 0.03f, Doigts.Plats), reste = t => t < 0.7f,
+            } },
+        });
+        return true;
+    }
+
+    // Paume vers le visage. place : depuis la base du crâne, x vers la droite, y vers le haut, z vers l'avant
+    private Prise SurLeVisage(int main, Vector3 place, Vector3 doigts, float profondeur, float[] pose)
+    {
+        Transform t = corps.Corps.Tete;
+        Quaternion q = Quaternion.Inverse(corps.Voiture.VersLeMonde.rotation) * t.rotation * Quaternion.Inverse(corps.Corps.Repos(t));
+        return Prise.Sur(main, corps.Local(t.position) + q * place, q * new Vector3(0f, -0.12f, -1f), q * doigts, profondeur, corps.Corps.Doigts[main].LongueurPaume * 1.25f, pose);
+    }
+
+    /// <summary>Énervé, il tape deux fois sur le volant du plat de la main.</summary>
+    public bool SEnerver()
+    {
+        if (!Possible || Faire("énervé")) return false;
+        Etape Lever(float aller) => new Etape
+        {
+            cible = "main levée", aller = aller, detour = Vector3.up, ecart = 0.01f, buste = new Vector3(-2f, 0f, 0f),
+            prise = () => { var p = Paume(1); p.poignet += new Vector3(0.05f, 0.15f, -0.07f); p.rotation = Quaternion.AngleAxis(-28f, Vector3.right) * p.rotation; return p; },
+        };
+        Etape Taper() => new Etape
+        {
+            cible = "tape", aller = 0.09f, detour = Vector3.up, ecart = 0f, buste = new Vector3(4f, 0f, 0f), prise = () => Paume(1),
+            contact = () => { Coups++; if (reaction != null) reaction.Cogner(new Vector3(0f, 1.2f, 0f), 0.2f); }, reste = t => t < 0.07f,
+        };
+        Demander(new Geste { nom = "énervé", main = 1, enVirage = false, deuxMains = true, etapes = new[] { Lever(0.22f), Taper(), Lever(0.13f), Taper() } });
+        return true;
+    }
+    /// <summary>Coups donnés sur le volant (essais).</summary>
+    public int Coups { get; private set; }
+    private ReponseCaisse reaction;
+
+    /// <summary>La portière tordue s'ouvre en roulant : il l'attrape et la tire contre lui, tant que ça dure.</summary>
+    public bool RetenirLaPortiere(Portiere p)
+    {
+        if (!Possible || Faire("retenir la portière")) return false;
+        float calme = 0f;
+        Demander(new Geste
+        {
+            nom = "retenir la portière", main = 0, enVirage = true, presse = true, utile = () => p != null && p.Existe && p.Tordue,
+            etapes = new[] { new Etape
+            {
+                cible = "tirage", aller = 0.18f, ecart = 0.03f, detour = new Vector3(0.3f, 0.3f, -0.2f), yeux = () => h.Point(p.Tirage),
+                prise = () => PoigneeDeTirage(p),
+                reste = t =>
+                {
+                    p.Tenir(Mathf.MoveTowards(p.Angle, 1f, 55f * Time.deltaTime));
+                    var c = h.Conduite;
+                    calme = Mathf.Abs(c.AccelerationLaterale) < 1.5f || c.VitesseKmh < 5f ? calme + Time.deltaTime : 0f;
+                    return calme < 1.1f && t < 9f;
+                },
+            } },
+        });
+        return true;
+    }
+
+    private Prise PoigneeDeTirage(Portiere p)
+    {
+        h.Trouver(p.Tirage, out var ou, out var n, out _);
+        Transform v = corps.Voiture.transform;
+        Vector3 bras = Vector3.ProjectOnPlane(ou - corps.Corps.Bras[0].haut.position, n).normalized + v.TransformDirection(0f, -0.35f, 0.25f);
+        return Prise.Sur(0, corps.Local(ou), -v.InverseTransformDirection(n), v.InverseTransformDirection(bras), 0.020f, corps.Corps.Doigts[0].LongueurPaume * 0.86f, Doigts.Volant);
+    }
+
+    // ------------------------------------------------------------------
     // Où poser la main, dans le repère de la voiture
     // ------------------------------------------------------------------
 
@@ -524,6 +643,7 @@ public class GestesHabitacle : MonoBehaviour
         h.TryGetComponent(out e);
         h.TryGetComponent(out radio);
         h.TryGetComponent(out ceintures);
+        reaction = ReponseCaisse.De(h);
         if (poids == null) TryGetComponent(out poids);
         angleVolume = volumeVoulu = radio != null ? radio.Cran * h.Course(PieceVehicule.BoutonVolume) / EmetteurRadio.CranMaximum : 0f;
         angleStation = stationVoulue = 0f;
@@ -555,9 +675,12 @@ public class GestesHabitacle : MonoBehaviour
         Vector3 penche = Vector3.zero;
         for (int i = 0; i < 2; i++) { Avancer(i, dt); if (mains[i].geste != null) penche += mains[i].geste.etapes[mains[i].etape].buste; }
         buste = Vector3.SmoothDamp(buste, penche, ref elanBuste, 0.11f, 300f, dt);
-        corps.BusteGeste = buste.sqrMagnitude > 1e-4f ? buste : Vector3.zero;
+        corps.BusteGeste = (buste.sqrMagnitude > 1e-4f ? buste : Vector3.zero) + Elan;
+        Elan = Vector3.zero;
     }
     private Vector3 buste, elanBuste;
+    /// <summary>Coup de buste en plus, en degrés, à redonner à chaque image (coup d'épaule dans la portière).</summary>
+    public Vector3 Elan { get; set; }
 
     // Les boutons de la radio suivent les doigts
     private void Tourner(float dt)

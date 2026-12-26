@@ -81,6 +81,9 @@ public class RegardConducteur : MonoBehaviour
         Lancer(Cible.Cote, 0.95f);
     }
 
+    /// <summary>Un coup d'œil dans le rétroviseur, tout de suite.</summary>
+    public void RegarderLeRetroviseur(float duree) => Lancer(Cible.Retroviseur, duree);
+
     /// <summary>Il vient de s'asseoir : son regard part de là où il est.</summary>
     public void Partir(Vector2 actuel) => regard = actuel;
 

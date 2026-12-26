@@ -16,6 +16,8 @@ public class PiedsPedales : MonoBehaviour
     /// <summary>Pédale sous le pied droit.</summary>
     public PieceVehicule PiedDroit { get; private set; } = PieceVehicule.Accelerateur;
     public PieceVehicule PiedGauche { get; private set; }
+    /// <summary>Le choc arrive : le pied droit va sur le frein, sans appuyer à la place du joueur (donné par ReactionChocs).</summary>
+    public bool Freiner { get; set; }
 
     private CorpsConducteur corps;
     private Habitacle connu;
@@ -56,7 +58,7 @@ public class PiedsPedales : MonoBehaviour
         if (!corps.Conduit) { Passager(tout); return; }
 
         // Pied droit : le frein dès qu'on freine, sinon l'accélérateur
-        bool frein = h.Conduite.Frein > 0.02f || (PiedDroit == PieceVehicule.Frein && h.PedaleFrein > 0.05f);
+        bool frein = Freiner || h.Conduite.Frein > 0.02f || (PiedDroit == PieceVehicule.Frein && h.PedaleFrein > 0.05f);
         PiedDroit = frein ? PieceVehicule.Frein : PieceVehicule.Accelerateur;
         var contact = frein ? ContactVehicule.Frein : ContactVehicule.Accelerateur;
         bool urgence = h.Conduite.Frein > 0.9f && freinAvant < 0.1f && Mathf.Abs(h.Conduite.Vitesse) > 8f;

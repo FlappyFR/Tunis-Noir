@@ -152,6 +152,7 @@ public class PlayerRagdoll : MonoBehaviour
 
     private void FixedUpdate()
     {
+        VerifierLaSortie();
         // Debout et à pied (pas en voiture) : une voiture peut le percuter
         if ((state == State.Standing || state == State.GettingUp) && player.enabled && controller.enabled)
             CheckCarImpact();
@@ -331,6 +332,44 @@ public class PlayerRagdoll : MonoBehaviour
         Releve?.Invoke();
     }
 
+    /// <summary>Il quitte cette voiture en vol : son corps la traverse tant qu'il n'en est pas sorti, puis il peut la heurter. À appeler juste après KnockDown.</summary>
+    public void SortirDe(GameObject voiture)
+    {
+        FinirDeSortir();
+        var siens = new System.Collections.Generic.List<Collider>();
+        foreach (var part in GetComponentsInChildren<RagdollPart>(true)) if (part.TryGetComponent(out Collider c)) siens.Add(c);
+        foreach (var autre in voiture.GetComponentsInChildren<Collider>())
+        {
+            if (autre.isTrigger || !autre.enabled || autre is WheelCollider || autre.transform.IsChildOf(transform)) continue;
+            foreach (var c in siens) { Physics.IgnoreCollision(c, autre, true); aTraverser.Add((c, autre)); }
+        }
+        debutDeSortie = Time.time;
+    }
+    private readonly System.Collections.Generic.List<(Collider corps, Collider voiture)> aTraverser = new System.Collections.Generic.List<(Collider, Collider)>();
+    private float debutDeSortie;
+
+    // Chaque os retrouve la tôle dès qu'il n'est plus dedans
+    private void VerifierLaSortie()
+    {
+        if (aTraverser.Count == 0 || Time.time - debutDeSortie < 0.1f) return;
+        bool tout = Time.time - debutDeSortie > 3f || !Effondre;
+        for (int i = aTraverser.Count - 1; i >= 0; i--)
+        {
+            var (c, v) = aTraverser[i];
+            if (c != null && v != null)
+            {
+                if (!tout && c.bounds.Intersects(v.bounds) && Physics.ComputePenetration(c, c.transform.position, c.transform.rotation, v, v.transform.position, v.transform.rotation, out _, out float dedans) && dedans > 0.005f) continue;
+                Physics.IgnoreCollision(c, v, false);
+            }
+            aTraverser.RemoveAt(i);
+        }
+    }
+    private void FinirDeSortir()
+    {
+        foreach (var (c, v) in aTraverser) if (c != null && v != null) Physics.IgnoreCollision(c, v, false);
+        aTraverser.Clear();
+    }
+
     /// <summary>Les chocs du corps ne blessent pas pendant ce temps (les dégâts de la chute sont déjà comptés).</summary>
     public void IgnorerLesChocs(float secondes) => nextImpactDamageTime = Mathf.Max(nextImpactDamageTime, Time.time + secondes);
 
@@ -366,6 +405,8 @@ public class PlayerRagdoll : MonoBehaviour
 
     private void OnKnockedOut(Sante personnage, GameObject auteur)
     {
+        // Mort au volant : il s'affaisse sur son siège, puis se réveille
+        if (state == State.Standing && vehicles != null && vehicles.IsInVehicle && TryGetComponent(out ReactionChocs assis) && assis.Assommer(respawnDelay, true)) return;
         // Mort debout (rare) ou en se relevant : il s'effondre
         if (state == State.Standing || state == State.GettingUp) KnockDown(Flat(transform.forward) * 0.5f, 1f, 1f);
         if (state == State.Ragdoll)
