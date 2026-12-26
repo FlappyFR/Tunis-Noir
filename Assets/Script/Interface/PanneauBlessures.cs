@@ -19,6 +19,7 @@ public class PanneauBlessures : PanneauBase
         Ajouter("Dégâts", () => Qui == null ? "-" : $"{Qui.DernierImpact.degatsImpact:0.00} à l'impact, {Qui.Dernier.degats:0.00} retirés, à {Qui.DernierImpact.distance:0.0} m");
         Ajouter("Résultat", () => Qui == null ? "-" : Resultat(Qui.Dernier));
         Ajouter("Plaies", Plaies);
+        Ajouter("Casque et gilet", () => Qui == null || !Qui.TryGetComponent<Protection>(out var p) ? "aucun" : $"{p.Casque}{(p.Casque == TypeDeCasque.Aucun ? "" : $" ({p.UsureDuCasque * 100f:0} % usé)")}, {p.Gilet}{(p.Gilet == TypeDeGilet.Aucun ? "" : $" ({p.Solidite:0} points)")}");
         Ajouter("Saignement", () => Qui == null ? "-" : $"{Qui.Saignement:0.0} point(s) par seconde");
         Ajouter("Issue", () => Qui == null ? "-" : Qui.Sante.Issue + (Qui.TryGetComponent<EtatBlesse>(out var e) ? e.Secouru ? ", soigné" : e.DejaReleve ? ", déjà relevé" : "" : ""));
         Ajouter("État", Etat);
@@ -63,7 +64,7 @@ public class PanneauBlessures : PanneauBase
 
     private static string Zone(in ZonesDuCorps.Touche z) => z.arme ? "l'arme qu'il tient" : z.zone + (z.cote == 0 ? " gauche" : z.cote == 1 ? " droite" : "") + (z.peau != z.zone ? $" (entrée : {z.peau})" : "") + (z.derriere != ZoneDuCorps.Aucune ? $", derrière : {z.derriere}" : "");
 
-    private static string Resultat(in ResultatImpact r) => r.mort ? "mort immédiate" : r.ko ? "KO" : r.arreteeParLeCasque ? "arrêtée par le casque" : r.assomme > 0f ? $"assommé {r.assomme:0} s"
+    private static string Resultat(in ResultatImpact r) => r.mort ? "mort immédiate" : r.ko ? "KO" : r.arreteeParLeCasque ? "arrêtée par le casque" : r.retenueParLeGilet ? $"retenue par le gilet, {r.degats:0.0} points" : r.assomme > 0f ? $"assommé {r.assomme:0} s"
         : r.sonne > 0f ? $"sonné {r.sonne:0.0} s" : r.saignement > 0f ? $"saigne de {r.saignement:0.0} par seconde" + (r.dureeSaignement > 0f ? $" pendant {r.dureeSaignement:0} s" : "") : "blessé";
 
     private string Plaies()

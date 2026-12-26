@@ -112,6 +112,8 @@ public struct ResultatImpact
     public float assomme;
     /// <summary>La balle est restée dans le casque.</summary>
     public bool arreteeParLeCasque;
+    /// <summary>La balle est restée dans le gilet : un choc, mais pas de plaie.</summary>
+    public bool retenueParLeGilet;
     /// <summary>Points de vie perdus par seconde, et pendant combien de temps (0 = jusqu'aux soins).</summary>
     public float saignement, dureeSaignement;
     /// <summary>Zone retenue pour la suite : un genou touché trop faiblement compte comme une cuisse.</summary>
@@ -172,6 +174,7 @@ public static class CalculImpact
                     bool retenue = d.protection > 0f; // un gilet encore solide empêche la mort immédiate
                     if (!retenue && (d.degatsImpact >= t.seuilMortel || d.dejaTouchee > 0 || (d.surprise && EstLaTete(d.zone)))) { r.mort = true; return r; }
                     r.degats = d.degatsImpact * ligne.degats * reste;
+                    r.retenueParLeGilet = retenue;
                     if (!retenue) r.sonne = t.dureeSonne;
                     return r;
                 }
@@ -182,7 +185,8 @@ public static class CalculImpact
                     else { r.zone = ZoneDuCorps.Cuisse; ligne = t.Ligne(ZoneDuCorps.Cuisse); }
                 }
                 r.degats = d.degatsImpact * ligne.degats * reste;
-                (r.saignement, r.dureeSaignement) = (ligne.saignement, ligne.duree);
+                r.retenueParLeGilet = d.protection > 0f;
+                if (!r.retenueParLeGilet) (r.saignement, r.dureeSaignement) = (ligne.saignement, ligne.duree);
                 return r;
 
             case TypeDeDegats.Lame:

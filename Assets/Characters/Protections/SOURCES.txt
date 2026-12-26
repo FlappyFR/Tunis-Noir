@@ -1,0 +1,2 @@
+Casques et gilets : modèles fabriqués par le projet (menu Tunis Noir > Personnage > Fabriquer les casques et les gilets).
+Textures 2K : ambientCG.com, Fabric049 et Plastic013A, licence CC0 1.0 (https://docs.ambientcg.com/license/).

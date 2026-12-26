@@ -171,6 +171,23 @@ MonoBehaviour:
     volume: 0.8
     hauteur: 1
     variation: 0.07
+  impactCasque:
+    fichiers:
+    - {fileID: 8300000, guid: ba2b7c7d19a29be42a7eee99df65ca44, type: 3}
+    - {fileID: 8300000, guid: 66b5ac01eba835a409dfee360f7ed3d1, type: 3}
+    - {fileID: 8300000, guid: 33f3e6cc7404b46419a931811871159e, type: 3}
+    - {fileID: 8300000, guid: 0243bec8b186562438c3db64afb62136, type: 3}
+    volume: 0.8
+    hauteur: 1
+    variation: 0.07
+  impactGilet:
+    fichiers:
+    - {fileID: 8300000, guid: c1abe79e40e51fd498a2b5627bbb1ebc, type: 3}
+    - {fileID: 8300000, guid: aaade6d0d47db5e4ca4da7490f80f45a, type: 3}
+    - {fileID: 8300000, guid: 8f4fe8775cce76542b101be3be18bf89, type: 3}
+    volume: 0.8
+    hauteur: 1
+    variation: 0.07
   corpsTombe:
     fichiers:
     - {fileID: 8300000, guid: 8a87c07c9ffd2ed4a9dffc72d9bd84bd, type: 3}
@@ -230,5 +247,15 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 05fd7281ca13d924e8ce348825370858, type: 3}
     - {fileID: 8300000, guid: 28f5eae4b45908e48ab655499a34e287, type: 3}
     volume: 0.4
+    hauteur: 1
+    variation: 0.04
+  juron:
+    fichiers: []
+    volume: 1
+    hauteur: 1
+    variation: 0.04
+  souffleSerre:
+    fichiers: []
+    volume: 1
     hauteur: 1
     variation: 0.04

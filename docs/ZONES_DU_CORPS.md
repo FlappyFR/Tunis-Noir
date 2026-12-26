@@ -359,9 +359,9 @@ Pour tester, continue dans la scène `Essai` et ajoute les éléments au fur et 
 - [x] Une balle au mollet : 2,2 m/s au maximum et aucun sprint
 - [x] Une balle dans la main armée fait toujours tomber l'arme, avec le bon nombre de balles
 - [x] Une balle dans l'autre main ne la fait pas tomber
-- [ ] Casque pare-balles : deux balles de Glock arrêtées, la troisième tue. Une balle d'AK-47 arrêtée, la deuxième tue
-- [ ] Casque sans visière : une balle de Glock en plein visage tue
-- [ ] Gilet léger, Glock au cœur : 27,74 points à la première balle
+- [x] Casque pare-balles : deux balles de Glock arrêtées, la troisième tue. Une balle d'AK-47 arrêtée, la deuxième tue
+- [x] Casque sans visière : une balle de Glock en plein visage tue
+- [x] Gilet léger, Glock au cœur : 27,74 points à la première balle
 - [x] Tir de dos aligné avec le cœur : mort. Tir de côté qui passe derrière lui : poumons
 - [x] Le joueur touché à la tête, au genou ou au bras : dégâts simples, aucun autre effet
 - [x] Un seul plomb au genou : il tombe, sans KO. Une balle de Glock à 20 m : KO

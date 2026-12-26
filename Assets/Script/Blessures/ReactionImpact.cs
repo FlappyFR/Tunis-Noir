@@ -46,8 +46,10 @@ public class ReactionImpact : MonoBehaviour
     {
         var s = SonsDuCorps.ParDefaut;
         if (i.type is TypeDeDegats.Feu or TypeDeDegats.Explosion) return;
-        SonsDuJeu.Jouer(i.touche.arme ? s.impactArme : s.impactCorps, i.point, 2f, 35f);
-        if (i.touche.arme) EffetsDeTir.Impact(i.point, i.touche.normale, i.direction, MatiereTouchee.Metal);
+        // Corps, gilet, casque, arme : on les reconnaît les yeux fermés
+        SonsDuJeu.Jouer(i.touche.arme ? s.impactArme : r.arreteeParLeCasque ? s.impactCasque : r.retenueParLeGilet ? s.impactGilet : s.impactCorps, i.point, 2f, r.arreteeParLeCasque ? 50f : 35f);
+        if (i.touche.arme || r.arreteeParLeCasque) EffetsDeTir.Impact(i.point, i.touche.normale, i.direction, MatiereTouchee.Metal);
+        else if (r.retenueParLeGilet) EffetsDeTir.Impact(i.point, i.touche.normale, i.direction, MatiereTouchee.Terre);
         if (corps.Debout && i.touche.os != null)
         {
             os = i.touche.os;
@@ -59,7 +61,7 @@ public class ReactionImpact : MonoBehaviour
             depuis = 0f;
             Ecart = 0f;
         }
-        if (!r.arreteeParLeCasque && !i.touche.arme && i.type is TypeDeDegats.Balle or TypeDeDegats.Lame && blessures.DernierePlaie != null) Sang.SurLeCorps(blessures.DernierePlaie, r.saignement);
+        if (!r.arreteeParLeCasque && !r.retenueParLeGilet && !i.touche.arme && i.type is TypeDeDegats.Balle or TypeDeDegats.Lame && blessures.DernierePlaie != null) Sang.SurLeCorps(blessures.DernierePlaie, r.saignement);
     }
 
     private void Suite(ImpactBalle i, ResultatImpact r)

@@ -111,9 +111,14 @@ Point de départ : étiquette Git `avant-nuit`. Pour tout annuler : `git reset -
 - **Corps sans vie** : les semelles glissent et les genoux tombent sur le côté, au lieu de rester pliés en l'air.
 - **Première balle** : le sang et les cris sont chargés à l'avance. L'image ne saute plus au premier tir.
 
-**Le joueur soigne avec E et un bandage**, 5 s sur place. Bouger, viser ou être touché arrête sans perdre le bandage. Durée et portée : composant `SoignerBlesse`.
-**Seuls les membres d'une même bande** (`FichePNJ.Bande`) se portent secours, à partir de 0,35 de courage. Un passant ordinaire n'aide pas encore.
-**Celui qui se rend lâche sa plaie** pour montrer ses deux mains. Il saigne donc plus vite.
+- **Le joueur soigne avec E et un bandage**, 5 s sur place. Bouger, viser ou être touché arrête sans perdre le bandage. Durée et portée : composant `SoignerBlesse`.
+- **Seuls les membres d'une même bande** (`FichePNJ.Bande`) se portent secours, à partir de 0,35 de courage. Un passant ordinaire n'aide pas encore.
+- **Celui qui se rend lâche sa plaie** pour montrer ses deux mains. Il saigne donc plus vite.
+
+- **Casques et gilets fabriqués sur mesure** sur le modèle des passants, avec des textures 2K libres. Pour équiper quelqu'un : composant `Protection`, ou `Protection.De(objet).Mettre(casque, gilet)`. Personne n'en porte encore dans la ville : c'est à toi de choisir qui.
+- **Une balle retenue par le gilet ne fait ni plaie ni sang**, seulement un choc. Le document ne le dit pas.
+- **Solidité des gilets** : 90 points pour le léger, 180 pour le lourd (5 et 10 balles de Glock). Le document donne le principe sans les chiffres. Tout se règle dans `ReglagesProtections`.
+- **Lames et coups** : le gilet lourd en retient 30 %, le léger rien.
 
 ## Avancement
 
@@ -157,7 +162,8 @@ Point de départ : étiquette Git `avant-nuit`. Pour tout annuler : `git reset -
 | RÉACTIONS | 7. S'appuyer sur le décor, et la chute « retenu » | faites | 25 réussies (mur, table, voiture, poteau, rambarde, chaise, voisin), 64 anciennes relancées (délai, pas, main, choix de la chute), photos `reaction_appui` regardées |
 | RÉACTIONS | 8. La suite : six comportements, rester au sol, se relever à sa façon | faites | 23 réussies (groupe « Suite »), 83 essais « Zones » relancés après le changement de maillage, photos `reaction_suites` et `reaction_releves` regardées |
 | RÉACTIONS | 9. La voix, les niveaux de détail et le panneau F4 | faites | 22 réussies (groupe « Voix »), 1 ancienne relancée (« coupé net »), photos `reaction_panneau` et `reaction_blesse_ou_mort` regardées |
-| ZONES | 7. Saignement, agonie et soins | `Blessures` retire la vie de toutes les plaies à la fois, sans dépasser 6 points par seconde, moitié moins pour la plaie qu'il presse. La vie ne remonte jamais pendant qu'il saigne. `TracesDeSang` laisse une trace tous les 2 à 4 m, qu'un autre script peut suivre, et une flaque sous quelqu'un en agonie. `Secouriste` : un ami de la même bande, à moins de 10 m, tire le blessé à couvert, pose un genou à terre et le soigne en 5 s ; une balle l'arrête. `SoignerBlesse` : le joueur fait la même chose avec E et un bandage. À terre, il se relève une seule fois ; KO ou en agonie, il est sauvé mais ne se bat plus. Sous 40 points, un courage moyen fuit ou se rend, arme au sol. `DisparitionDesCorps` : 3 minutes, plus de 40 m, hors de vue. Nouveau geste provisoire « Soigner ». | Groupe Saigner : 46 vérifications, 0 échec. Photo `zones_soins` regardée et corrigée (jambes fléchies pour tirer, genou à terre pour soigner) |
+| ZONES | 7. Saignement, agonie et soins | faites | 50 réussies (groupe « Saigner »), photo `zones_soins` regardée et corrigée : jambes fléchies pour tirer, genou à terre pour soigner |
+| ZONES | 8. Casque et gilet | faite | 32 réussies (groupe « Protection »), calcul des zones relancé (45 réussies), photo `zones_protections` regardée |
 
 Anciens tests (armes, vie, chute) relancés après la dernière étape : 169 réussis, 0 échec. Le jeu compile aussi en dehors de l'éditeur.
 
@@ -338,5 +344,7 @@ Menu **Tunis Noir > Essais > Lancer tous les essais**. Le jeu démarre dans la s
 - `TrafficSpawner` et les barres de vie cherchent encore une caméra étiquetée « MainCamera ». Dans `SampleScene`, il n'y en a pas : des voitures peuvent apparaître devant le joueur. Non modifié, car cela touche à la circulation. Remède : donner l'étiquette « MainCamera » à la caméra du joueur.
 - Il manque de vraies paroles (jurons, phrases interrompues) : un grognement les remplace.
 - « Distinguer un blessé d'un mort » demande quelqu'un qui ne connaît pas les règles : la photo `reaction_blesse_ou_mort` est prête, à toi de la montrer.
-Tirer un blessé n'a pas d'animation à lui : c'est la marche accroupie en arrière, avec les mains placées par le calcul.
-Celui qui se rend lève les mains debout ; la version à genoux n'existe pas encore.
+- Tirer un blessé n'a pas d'animation à lui : c'est la marche accroupie en arrière, avec les mains placées par le calcul.
+- Celui qui se rend lève les mains debout ; la version à genoux n'existe pas encore.
+- Un gilet cassé ne se voit pas encore : seuls le son et le sang changent.
+- Les gilets sont taillés pour le modèle actuel. Avec un autre modèle, ils protègent mais ne se voient pas : relancer le menu de fabrication.

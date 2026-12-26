@@ -25,6 +25,8 @@ public class SonsDuCorps : ScriptableObject
     [Header("Blessés")]
     [Tooltip("La balle entre dans le corps.")] public SonVarie impactCorps = new SonVarie();
     [Tooltip("La balle touche l'arme qu'il tient.")] public SonVarie impactArme = new SonVarie();
+    [Tooltip("Claquement métallique, un peu creux : le casque l'a arrêtée.")] public SonVarie impactCasque = new SonVarie();
+    [Tooltip("Bruit sourd : le gilet l'a retenue.")] public SonVarie impactGilet = new SonVarie();
     [Tooltip("Le corps touche le sol.")] public SonVarie corpsTombe = new SonVarie();
     [Tooltip("Souffle coupé, très court.")] public SonVarie criBref = new SonVarie();
     [Tooltip("Surprise plus que douleur.")] public SonVarie criAh = new SonVarie();
@@ -38,7 +40,7 @@ public class SonsDuCorps : ScriptableObject
     {
         if (charges) return;
         charges = true;
-        foreach (var s in new[] { impactCorps, impactArme, corpsTombe, criBref, criAh, criFort, gemissement, juron, souffleSerre, inspiration })
+        foreach (var s in new[] { impactCorps, impactArme, impactCasque, impactGilet, corpsTombe, criBref, criAh, criFort, gemissement, juron, souffleSerre, inspiration })
             foreach (var f in s.fichiers) if (f != null && f.loadState == AudioDataLoadState.Unloaded) f.LoadAudioData();
     }
 

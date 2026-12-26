@@ -411,6 +411,7 @@ public class EtatBlesse : MonoBehaviour
     {
         Secouru = DejaReleve = false;
         Aide = null;
+        if (TryGetComponent<Protection>(out var p)) p.RemettreANeuf();
         main.Lacher();
         Sang.Effacer(transform);
         blessures.RemettreANeuf();

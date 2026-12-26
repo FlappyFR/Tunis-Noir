@@ -76,6 +76,7 @@ public class Blessures : MonoBehaviour
     // ------------------------------------------------------------------
 
     private MainPlaie main;
+    private Protection protection;
     private float prochaineSaignee;
 
     /// <summary>Points de vie perdus par seconde en ce moment : toutes les plaies, moitié moins pour celle qu'il presse, sans dépasser le maximum.</summary>
@@ -159,6 +160,8 @@ public class Blessures : MonoBehaviour
         {
             degatsImpact = i.degatsImpact, zone = t.zone, type = i.type, surprise = Surpris, dejaTouchee = tete ? cranes : coeur ? coeurs : 0,
         };
+        if (protection == null) TryGetComponent(out protection);
+        if (protection != null) protection.Completer(ref d, i);
         var r = CalculImpact.Calculer(d, Table);
         if (i.type == TypeDeDegats.Balle && !r.arreteeParLeCasque && d.protection <= 0f) { if (tete) cranes++; if (coeur) coeurs++; }
 
@@ -167,7 +170,8 @@ public class Blessures : MonoBehaviour
         DerniereVictime = this;
         DessinBlessures.Noter(i);
         RejouerBalle.Noter(this, i);
-        if (!r.arreteeParLeCasque && t.os != null && i.type is not (TypeDeDegats.Feu or TypeDeDegats.Explosion or TypeDeDegats.Choc or TypeDeDegats.BalleCaoutchouc)) Ouvrir(i, r);
+        if (protection != null) protection.Encaisser(d, r, i);
+        if (!r.arreteeParLeCasque && !r.retenueParLeGilet && t.os != null && i.type is not (TypeDeDegats.Feu or TypeDeDegats.Explosion or TypeDeDegats.Choc or TypeDeDegats.BalleCaoutchouc)) Ouvrir(i, r);
         VaEtreTouche?.Invoke(i, r);
         if (r.mort) Sante.Tuer(i.tireur);
         else
