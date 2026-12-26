@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1356c91cb984ab645a2df0d44996bea7, type: 3}
+  m_Name: OsamaSon - Baghdad (Instrumental)
+  m_EditorClassIdentifier: Assembly-CSharp::MorceauRadio
+  fichier: {fileID: 8300000, guid: db0b2d2a3efac13478da2a2d2d466503, type: 3}
+  genre: 0
+  artiste: OsamaSon
+  titre: Baghdad
+  album: Flex Musix
+  provisoire: 1
+  volumeMesure: -5.594586
+  volumeALaMain: 0
+  tempo: 0
+  premierTemps: 0
+  tempoALaMain: 0
+  mesure: 3459173-5935DFDC1CC8

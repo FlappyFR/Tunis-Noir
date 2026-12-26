@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 014d6c8c291363549b6bc3dd23b87166, type: 3}
+  m_Name: "Radio M\xE9dina"
+  m_EditorClassIdentifier: Assembly-CSharp::StationRadio
+  nom: "Radio M\xE9dina"
+  decalage: 1708
+  pauseTousLes: 3
+  musiques:
+  - {fileID: 11400000, guid: 863552ada3c3cc043ad541b164917fef, type: 2}
+  - {fileID: 11400000, guid: e4649c98536f2c740ab8aa2e95d367fa, type: 2}
+  - {fileID: 11400000, guid: b945b6edb32b67e409a215b90fff3492, type: 2}
+  - {fileID: 11400000, guid: 27f4f53a348470845a780a5bd93170aa, type: 2}
+  - {fileID: 11400000, guid: 40f6cce6212563749a74250819c69bcf, type: 2}
+  - {fileID: 11400000, guid: aeae8e199a6372d41b37034e09c6a134, type: 2}
+  - {fileID: 11400000, guid: 04e82f829c35a204d88b4eca64ad553d, type: 2}
+  - {fileID: 11400000, guid: 91e78954178cc87408a1a9177b97e848, type: 2}
+  - {fileID: 11400000, guid: 89ce0c35e3d4f3f48a20e38a1db100ab, type: 2}
+  - {fileID: 11400000, guid: 9e4308c756afa774bb79a27b79f843f6, type: 2}
+  - {fileID: 11400000, guid: 00518ed5f5bcb58449f5c674088450ce, type: 2}
+  - {fileID: 11400000, guid: 30c8465319cb4a947a6cf0bf7e1ab34a, type: 2}
+  - {fileID: 11400000, guid: 2501c34cd6f126d4eb58039626c0a130, type: 2}
+  - {fileID: 11400000, guid: abc17439f67caf347bd3b1208c09f8dc, type: 2}
+  - {fileID: 11400000, guid: 505faaa3f5cd6a446b27995c862620e4, type: 2}
+  - {fileID: 11400000, guid: c1a7ba272657e1541ac49dfa12f44298, type: 2}
+  - {fileID: 11400000, guid: 8d1aa3508bc45b14fa17187789d312ee, type: 2}
+  - {fileID: 11400000, guid: 8c1da31d828adc94b9800fbfec28e118, type: 2}
+  - {fileID: 11400000, guid: 2f18503040605d84b80a9611898af4c5, type: 2}
+  - {fileID: 11400000, guid: 357b0b0a9a915e9468e764f1d623824a, type: 2}
+  - {fileID: 11400000, guid: 013624874a872bf47b35b0b522015f24, type: 2}
+  - {fileID: 11400000, guid: 666a712cd64410c4fa78c355d833c663, type: 2}
+  - {fileID: 11400000, guid: 839acd88e4714ff4c8d9e54f43de978d, type: 2}
+  - {fileID: 11400000, guid: b77cfc014d38779478dfc2535c1081f4, type: 2}
+  - {fileID: 11400000, guid: bddf8e4c27efe0a49ac01e2d265ec4c6, type: 2}
+  - {fileID: 11400000, guid: ee7df55b35dc85c468fa84d44f8bf583, type: 2}
+  - {fileID: 11400000, guid: 8d54685ff83389c4791076bc807b8e21, type: 2}
+  - {fileID: 11400000, guid: 90efdb4854cc8e048923b72ae64d3be8, type: 2}
+  - {fileID: 11400000, guid: 0fb0d2ad5b3ace04c9926c61f751b825, type: 2}
+  - {fileID: 11400000, guid: 1edee4ae2d27d4747ae2cd3e7d8cc857, type: 2}
+  - {fileID: 11400000, guid: d0f955608b291554d9dd1604183bd4fd, type: 2}
+  - {fileID: 11400000, guid: fe09def5339e26649916ee84f306dc41, type: 2}
+  voix: []
+  publicites: []
+  jingles: []

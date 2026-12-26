@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1356c91cb984ab645a2df0d44996bea7, type: 3}
+  m_Name: Nine Vicious - Want U (Instrumental)
+  m_EditorClassIdentifier: Assembly-CSharp::MorceauRadio
+  fichier: {fileID: 8300000, guid: 4383f5897cdcdab419aae73b697e7995, type: 3}
+  genre: 0
+  artiste: Nine Vicious
+  titre: Want U
+  album: EMOTIONS
+  provisoire: 1
+  volumeMesure: -10.058968
+  volumeALaMain: 0
+  tempo: 141
+  premierTemps: 0.06648936
+  tempoALaMain: 0
+  mesure: 3866549-E2A3F69282E9

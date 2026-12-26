@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1356c91cb984ab645a2df0d44996bea7, type: 3}
+  m_Name: OsamaSon - Kills (Instrumental)
+  m_EditorClassIdentifier: Assembly-CSharp::MorceauRadio
+  fichier: {fileID: 8300000, guid: 54094630c8d24984484d23f624f86b3a, type: 3}
+  genre: 0
+  artiste: OsamaSon
+  titre: Kills
+  album: Flex Musix
+  provisoire: 1
+  volumeMesure: -7.854533
+  volumeALaMain: 0
+  tempo: 0
+  premierTemps: 0
+  tempoALaMain: 0
+  mesure: 7302765-7C60FD023DBC

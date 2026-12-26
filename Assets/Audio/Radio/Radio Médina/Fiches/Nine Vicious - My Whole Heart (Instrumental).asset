@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1356c91cb984ab645a2df0d44996bea7, type: 3}
+  m_Name: Nine Vicious - My Whole Heart (Instrumental)
+  m_EditorClassIdentifier: Assembly-CSharp::MorceauRadio
+  fichier: {fileID: 8300000, guid: 7eb26c4209ccacb47ba19ac449c845f8, type: 3}
+  genre: 0
+  artiste: Nine Vicious
+  titre: My Whole Heart
+  album: EMOTIONS
+  provisoire: 1
+  volumeMesure: -10.269575
+  volumeALaMain: 0
+  tempo: 137
+  premierTemps: 0.14142336
+  tempoALaMain: 0
+  mesure: 5846318-4CF081F29CE6

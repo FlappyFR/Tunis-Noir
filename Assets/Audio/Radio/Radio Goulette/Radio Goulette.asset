@@ -1,0 +1,76 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 014d6c8c291363549b6bc3dd23b87166, type: 3}
+  m_Name: Radio Goulette
+  m_EditorClassIdentifier: Assembly-CSharp::StationRadio
+  nom: Radio Goulette
+  decalage: 431
+  pauseTousLes: 3
+  musiques:
+  - {fileID: 11400000, guid: d5c75f94badc7da43b07cb840899e3bd, type: 2}
+  - {fileID: 11400000, guid: f3eabb68f3ce899498df845dd6a5d537, type: 2}
+  - {fileID: 11400000, guid: f834e07765c1cb442ac09b3bef8b9c32, type: 2}
+  - {fileID: 11400000, guid: 2624c28adae2cec488b92d81606a35d3, type: 2}
+  - {fileID: 11400000, guid: e439df94b68c6314482cb1b142eaa171, type: 2}
+  - {fileID: 11400000, guid: c821994a33c2ddf4595507d906ee5d8e, type: 2}
+  - {fileID: 11400000, guid: e89390c6b3958434581b7284024e8483, type: 2}
+  - {fileID: 11400000, guid: 65e70573d0df3d84487f9a949528ff6d, type: 2}
+  - {fileID: 11400000, guid: 48f68fc3e7c0c314abcc462fb589edba, type: 2}
+  - {fileID: 11400000, guid: d99b9288737e4c94aa365348e8dccfb1, type: 2}
+  - {fileID: 11400000, guid: d44e4da2f80c61d4e8ce92f129d2e912, type: 2}
+  - {fileID: 11400000, guid: e4977501d43035042b07156d9b9585f6, type: 2}
+  - {fileID: 11400000, guid: cd61d89d47a274248be681f77ff81ce9, type: 2}
+  - {fileID: 11400000, guid: 8bce72e25439ce645b9b4e144db329dd, type: 2}
+  - {fileID: 11400000, guid: c58244f9278064c46a30f3216b933e4b, type: 2}
+  - {fileID: 11400000, guid: a1fe0c53cbb3dff45b5db1015cd54163, type: 2}
+  - {fileID: 11400000, guid: bcb4dd0d24a1f7e4aba02adcb2d5f77b, type: 2}
+  - {fileID: 11400000, guid: 0322cbcb0dc0dd143b0ddd1499d87492, type: 2}
+  - {fileID: 11400000, guid: 4547e441f1f80f2429ff733023051fa5, type: 2}
+  - {fileID: 11400000, guid: 656702af96949c24d9782f85ff3d316d, type: 2}
+  - {fileID: 11400000, guid: 313b867fff71aed4d8a131e75c937bf1, type: 2}
+  - {fileID: 11400000, guid: d9d4ee1e74775d848a9257386b05bc48, type: 2}
+  - {fileID: 11400000, guid: 8754678b069452442a2f76852707913d, type: 2}
+  - {fileID: 11400000, guid: 1448838286222004fac8c08871fe3bf5, type: 2}
+  - {fileID: 11400000, guid: 19aa68e0877f6324cb7c185ef80d7182, type: 2}
+  - {fileID: 11400000, guid: 042f7e4c4bb609445bea969518fc7709, type: 2}
+  - {fileID: 11400000, guid: 4c34347484ed72d4cbfc43f021e0f3f5, type: 2}
+  - {fileID: 11400000, guid: 0cb82552c8eb42d4c96de70324336486, type: 2}
+  - {fileID: 11400000, guid: 3dcc5007c08105f4a97d1cfc355f7824, type: 2}
+  - {fileID: 11400000, guid: 4805bf08322636e4aaf18ad62d9e55a9, type: 2}
+  - {fileID: 11400000, guid: 2bd6141d79c9a7845a8fdf60b9a6d6e2, type: 2}
+  - {fileID: 11400000, guid: f76b27b1ead74814b9e1b88cfe6221c4, type: 2}
+  - {fileID: 11400000, guid: aeb44a40db69ade4aad7f319f3800535, type: 2}
+  - {fileID: 11400000, guid: 718ad329d00795344b8167ca4cea3530, type: 2}
+  - {fileID: 11400000, guid: c40251302e6d0724995f577eade64200, type: 2}
+  - {fileID: 11400000, guid: 44f4b1d5b8e5dfe46b1c7eacda7840dc, type: 2}
+  - {fileID: 11400000, guid: ce01ceb0f9f11dd429af3f440ee45128, type: 2}
+  - {fileID: 11400000, guid: d09e668f052c40d4d8db7e30f0a71fba, type: 2}
+  - {fileID: 11400000, guid: cd923c83d8f322f42a3331ff8e120aee, type: 2}
+  - {fileID: 11400000, guid: d27e714c94ce9e945a312a87dd251a83, type: 2}
+  - {fileID: 11400000, guid: fa0b3c6a41940104886f327e750319ce, type: 2}
+  - {fileID: 11400000, guid: 5acbd191380b95c4981955e7fc5cb1d8, type: 2}
+  - {fileID: 11400000, guid: 9a6be8da949df2043a99d14af91c7550, type: 2}
+  - {fileID: 11400000, guid: 6d200131d48e70a4b981778c109aba5e, type: 2}
+  - {fileID: 11400000, guid: 52c9c166248ff5946a36b7991a3f2079, type: 2}
+  - {fileID: 11400000, guid: 4b62deb4f6861c94c927739d2729381d, type: 2}
+  - {fileID: 11400000, guid: 0b51e664c330ec140a9b7bdf394663ff, type: 2}
+  - {fileID: 11400000, guid: d849a76b178330542bd4b03e40557fd5, type: 2}
+  - {fileID: 11400000, guid: 9219f4810ba9d17498f537df29729865, type: 2}
+  - {fileID: 11400000, guid: f25fa8da15dc3534da4ab8bc7a89bcbe, type: 2}
+  - {fileID: 11400000, guid: a54d8e881971e0743879a28a27ea9b58, type: 2}
+  - {fileID: 11400000, guid: 434b180b74fc04c4e9449bb21773ee30, type: 2}
+  - {fileID: 11400000, guid: dfa8b8166d423e14d92104d7fa56766d, type: 2}
+  - {fileID: 11400000, guid: f9cabfdc455dede489349dd764daff76, type: 2}
+  - {fileID: 11400000, guid: 52d967b96a4c8e04aaad0c1686998be5, type: 2}
+  voix: []
+  publicites: []
+  jingles: []

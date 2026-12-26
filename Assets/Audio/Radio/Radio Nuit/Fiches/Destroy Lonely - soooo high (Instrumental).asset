@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1356c91cb984ab645a2df0d44996bea7, type: 3}
+  m_Name: Destroy Lonely - soooo high (Instrumental)
+  m_EditorClassIdentifier: Assembly-CSharp::MorceauRadio
+  fichier: {fileID: 8300000, guid: b20da97d46bed0f4c9be8e0a7100fe31, type: 3}
+  genre: 0
+  artiste: Destroy Lonely
+  titre: soooo high
+  album: broken hearts 3
+  provisoire: 1
+  volumeMesure: -10.922262
+  volumeALaMain: 0
+  tempo: 0
+  premierTemps: 0
+  tempoALaMain: 0
+  mesure: 7284820-F596C0834E7D

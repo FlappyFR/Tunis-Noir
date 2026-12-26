@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1356c91cb984ab645a2df0d44996bea7, type: 3}
+  m_Name: Nine Vicious - Sunset Hill (feat. Kacy Hill) (Instrumental)
+  m_EditorClassIdentifier: Assembly-CSharp::MorceauRadio
+  fichier: {fileID: 8300000, guid: 21e3f465f6c8185428fd97f1e457ecec, type: 3}
+  genre: 0
+  artiste: Nine Vicious
+  titre: Sunset Hill (feat. Kacy Hill)
+  album: EMOTIONS
+  provisoire: 1
+  volumeMesure: -20.070332
+  volumeALaMain: 0
+  tempo: 140
+  premierTemps: 0.102678575
+  tempoALaMain: 0
+  mesure: 4805840-6211F50C7C65

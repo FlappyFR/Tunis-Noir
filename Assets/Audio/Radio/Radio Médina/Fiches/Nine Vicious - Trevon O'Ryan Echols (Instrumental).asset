@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1356c91cb984ab645a2df0d44996bea7, type: 3}
+  m_Name: Nine Vicious - Trevon O'Ryan Echols (Instrumental)
+  m_EditorClassIdentifier: Assembly-CSharp::MorceauRadio
+  fichier: {fileID: 8300000, guid: 7bb9c493ba486e343b78c77976289ed4, type: 3}
+  genre: 0
+  artiste: Nine Vicious
+  titre: Trevon O'Ryan Echols
+  album: EMOTIONS
+  provisoire: 1
+  volumeMesure: -7.9754863
+  volumeALaMain: 0
+  tempo: 142
+  premierTemps: 0.06602113
+  tempoALaMain: 0
+  mesure: 5959993-B9FD82E4708C
