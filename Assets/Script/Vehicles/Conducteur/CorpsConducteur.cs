@@ -160,11 +160,14 @@ public class CorpsConducteur : MonoBehaviour
 
     // --- Mouvements ajoutés par les autres scripts, dans le repère de la voiture ---
     /// <summary>Rotation du buste en plus de la posture, en degrés : x vers l'avant, y vers la droite, z penché à droite.</summary>
-    public Vector3 Buste => BusteVolant + BustePoids + BusteGeste + new Vector3(allonge.x, allonge.y, 0f);
+    public Vector3 Buste => BusteVolant + BustePoids + BusteRegard + BusteGeste + new Vector3(allonge.x, allonge.y, 0f);
     /// <summary>Part due au volant tourné, aux accélérations, au geste en cours.</summary>
     public Vector3 BusteVolant { get; set; }
     public Vector3 BustePoids { get; set; }
+    public Vector3 BusteRegard { get; set; }
     public Vector3 BusteGeste { get; set; }
+    /// <summary>La nuque plie : degrés vers l'avant, en plus du regard.</summary>
+    public float Hochement { get; set; }
     /// <summary>Direction de chaque coude, dans le repère de la voiture. Zéro = naturelle (vers le bas et l'extérieur).</summary>
     public readonly Vector3[] Coudes = new Vector3[2];
     /// <summary>Le bassin quitte un peu l'assise (bosse), en mètres.</summary>
@@ -189,11 +192,11 @@ public class CorpsConducteur : MonoBehaviour
         Voiture = voiture;
         Conduit = conducteur;
         Corps.Animator.enabled = false;
-        BusteVolant = BustePoids = BusteGeste = Coudes[0] = Coudes[1] = Vector3.zero;
+        BusteVolant = BustePoids = BusteRegard = BusteGeste = Coudes[0] = Coudes[1] = Vector3.zero;
         coudeActuel[0] = coudeActuel[1] = Vector3.zero;
         allonge = elanAllonge = Vector2.zero;
         Regard = Epaules = Vector2.zero;
-        Bassin = TetePenchee = 0f;
+        Bassin = TetePenchee = Hochement = 0f;
         ReglerLeSiege();
         return true;
     }
@@ -322,7 +325,7 @@ public class CorpsConducteur : MonoBehaviour
         if (Allonger(dt, hanche)) PoserLeDos();
 
         // --- Tête : elle garde les yeux droits ---
-        Quaternion regard = q * Quaternion.Euler(-Regard.y, Regard.x, TetePenchee);
+        Quaternion regard = q * Quaternion.Euler(Hochement - Regard.y, Regard.x, -TetePenchee);
         if (Corps.Cou != null)
         {
             Quaternion coup = Quaternion.Slerp(Part(cou, 1f), regard, 0.45f);

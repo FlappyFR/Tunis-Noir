@@ -94,6 +94,11 @@ public class CarCamera : MonoBehaviour
     private float fovVelocity;
     private float smoothHeight;               // hauteur de la voiture, lissée
 
+    /// <summary>Écart choisi par le joueur avec la vue de derrière, en degrés : x à droite, y vers le bas.</summary>
+    public Vector2 EcartRegard => new Vector2(lookYaw, lookPitch);
+    /// <summary>Dernière fois que le joueur a tourné la caméra (Time.time).</summary>
+    public float DernierRegard => lastLookTime;
+
     /// <summary>Voiture actuellement suivie.</summary>
     public CarController Car => car;
 

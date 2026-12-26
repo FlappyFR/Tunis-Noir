@@ -66,6 +66,22 @@ public static partial class EssaisPhotosVoiture
         b.FermerPlanche(nom);
     }
 
+    [Essai(G, 503)]
+    public static async Awaitable Penche(Banc b)
+    {
+        var h = await AuVolant(b);
+        b.OuvrirPlanche(420, 380, 4, 2);
+        Eclairer(h);
+        async Awaitable Deux() { await b.FinImage(); Cabine(b, h, 1, 0); }
+        b.Appuyer(Key.W); await b.Attendre(1.2f); await Deux();
+        await b.Jusqua(() => h.Conduite.VitesseKmh > 50f, 10f); b.Relacher(Key.W);
+        b.Appuyer(Key.D); await b.Attendre(0.9f); await Deux();
+        b.Relacher(Key.D); b.Appuyer(Key.A); await b.Attendre(1.3f); await Deux();
+        b.Relacher(Key.A); await b.Attendre(0.4f); b.Appuyer(Key.S); await b.Attendre(0.35f); await Deux();
+        b.FermerPlanche("penche");
+        EssaisVoiture.Ranger(b, h);
+    }
+
     [Essai(G, 501)]
     public static async Awaitable Volant(Banc b)
     {

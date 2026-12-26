@@ -25,6 +25,8 @@ public static partial class EssaisVoiture
         b.ToutRelacher();
         b.Joueur.GetComponent<PlayerVehicleInteraction>().DescendreToutDeSuite(new Vector3(-20f, 0f, 0f));
         if (h != null) UnityEngine.Object.Destroy(h.gameObject);
+        foreach (var o in blocs) if (o != null) UnityEngine.Object.Destroy(o);
+        blocs.Clear();
     }
 
     private static int Triangles(Transform t, string nom) => (int)(t.GetComponentsInChildren<MeshFilter>(true).First(f => f.name == nom).sharedMesh.triangles.Length / 3);

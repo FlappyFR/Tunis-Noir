@@ -54,6 +54,8 @@ public class PlayerVehicleInteraction : MonoBehaviour
         if (!TryGetComponent(out seated)) seated = gameObject.AddComponent<CorpsConducteur>();
         if (!TryGetComponent<MainsVolant>(out _)) gameObject.AddComponent<MainsVolant>();
         if (!TryGetComponent<PiedsPedales>(out _)) gameObject.AddComponent<PiedsPedales>();
+        if (!TryGetComponent<RegardConducteur>(out _)) gameObject.AddComponent<RegardConducteur>();
+        if (!TryGetComponent<PoidsConducteur>(out _)) gameObject.AddComponent<PoidsConducteur>();
         if (!TryGetComponent<PanneauVoiture>(out _)) gameObject.AddComponent<PanneauVoiture>();
         auVolant = new Etat("Au volant", Priorites.AuVolant) { PiloteLeCorps = true, PrendLeHaut = true, IK = new Poids() };
         player = GetComponent<ThirdPersonController>();

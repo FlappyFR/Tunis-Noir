@@ -19,6 +19,7 @@ Point de départ : étiquette Git `avant-nuit`. Pour tout annuler : `git reset -
 | VOITURE | 1. Préparer la voiture | faite | 25 réussies : 35 pièces mobiles, 41 points de contact, conduite identique au centimètre |
 | VOITURE | 2. S'asseoir au volant | faite | 22 réussies : mains à moins de 1 cm du volant, deux personnages différents |
 | VOITURE | 3. Le volant et les reprises de mains | faite | 11 réussies : butée à butée à 700°/s, toujours une main dessus, bras jamais croisés |
+| VOITURE | 4. Le poids du corps et le regard | faite | 18 réussies : 1,2° par m/s² vers l'extérieur, ceinture qui retient, rétroviseur toutes les 6 à 12 s, marche arrière retourné |
 
 Anciens tests (armes, vie, chute) relancés après la dernière étape : 169 réussis, 0 échec. Le jeu compile aussi en dehors de l'éditeur.
 
@@ -70,6 +71,8 @@ Menu **Tunis Noir > Essais > Lancer tous les essais**. Le jeu démarre dans la s
 - **Panneau de test de la voiture : F3.** La vue depuis le siège passager s'y allume, seulement dans l'éditeur.
 - **Volant tenu par les mains** : à fond, la main qui tient seule peut ralentir un instant le volant affiché, le temps que l'autre reprenne. Les roues, elles, n'attendent jamais.
 - **Bras trop courts en haut du volant** : l'épaule avance et le dos décolle du siège, juste ce qu'il faut. Le même mécanisme sert pour tout objet éloigné (radio, portière).
+- **Croisements** : le jeu ne sait pas encore où sont les carrefours. Il regarde à gauche puis à droite quand il redémarre après un arrêt.
+- **Accélération** : le dossier arrête le dos, il ne recule que de 1 à 2°. Avec la formule du document (10°), il traversait le siège.
 
 ## Problèmes notés
 
