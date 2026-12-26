@@ -35,6 +35,8 @@ public class Rattrapage : MonoBehaviour
     public string Cause { get; private set; } = "";
     /// <summary>Un appui sous la main freine le corps : 1 = aucun, 0 = il ne bouge plus.</summary>
     public float Freinage { get; set; } = 1f;
+    /// <summary>Il se rapproche de l'appui qu'il attrape, en m/s.</summary>
+    public Vector3 Attirance { get; set; }
     /// <summary>Fini : vrai s'il est resté debout.</summary>
     public event Action<bool> Fini;
 
@@ -65,7 +67,7 @@ public class Rattrapage : MonoBehaviour
         vitesse = Vector3.ClampMagnitude(corps.Moteur.Vitesse, 2.2f) + sens * (secousse / 20f);
         vitesse.y = 0f;
         if (vitesse.sqrMagnitude > 0.01f) sens = vitesse.normalized;
-        (jambeMalade, force, Cause, Freinage) = (malade, Mathf.InverseLerp(10f, 28f, secousse), "", 1f);
+        (jambeMalade, force, Cause, Freinage, Attirance) = (malade, Mathf.InverseLerp(10f, 28f, secousse), "", 1f, Vector3.zero);
         (Pas, PremierPas, EcartAuSol, remise) = (0, 0f, 0f, false);
         if (!deja)
         {
@@ -152,7 +154,7 @@ public class Rattrapage : MonoBehaviour
             milieu.y = 0f;
             vitesse = Vector3.Lerp(vitesse, milieu * 5f, 1f - Mathf.Exp(-9f * dt));
         }
-        if (!corps.Moteur.AvancerAuSol(vitesse * (Freinage * dt))) { Tomber("vide"); return; }
+        if (!corps.Moteur.AvancerAuSol((vitesse * Freinage + Attirance) * dt)) { Tomber("vide"); return; }
         float t = Mathf.Clamp01(temps / duree), s = Mathf.SmoothStep(0f, 1f, t);
         int c = leveCote;
         if (c >= 0)

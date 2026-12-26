@@ -6,7 +6,7 @@ using UnityEngine;
 /// La gravité est déjà décidée par Blessures et EtatBlesse : rien ici ne change une mort, un KO ou des points de vie.
 /// </summary>
 [DefaultExecutionOrder(48)] // après l'animation et le sursaut, avant les pieds, le regard et les mains
-[RequireComponent(typeof(EtatBlesse), typeof(Adrenaline), typeof(Rattrapage))]
+[RequireComponent(typeof(EtatBlesse), typeof(Adrenaline), typeof(AppuiDecor))]
 [DisallowMultipleComponent]
 public class ReactionBalle : MonoBehaviour
 {
@@ -38,6 +38,7 @@ public class ReactionBalle : MonoBehaviour
     private CorpsPNJ corps;
     private Adrenaline adrenaline;
     private Rattrapage rattrapage;
+    private AppuiDecor appui;
     private FichePNJ fiche;
     private ReactionImpact effets;
     private ArmePNJ arme;
@@ -60,6 +61,7 @@ public class ReactionBalle : MonoBehaviour
         corps = GetComponent<CorpsPNJ>();
         adrenaline = GetComponent<Adrenaline>();
         rattrapage = GetComponent<Rattrapage>();
+        appui = GetComponent<AppuiDecor>();
         fiche = FichePNJ.De(gameObject);
         TryGetComponent(out effets);
         TryGetComponent(out foulee);
@@ -145,7 +147,7 @@ public class ReactionBalle : MonoBehaviour
         if (enAttente.reaction == Reaction.Tombe || enAttente.delai < 0.15f) Executer();
         else reagitA = Time.time + 0.5f * (fin - Time.time);
     }
-    private float reagitA;
+    private float reagitA, tombeA = -1f;
 
     private void RendreLArme() { if (arme != null) arme.GeneDuBloom = 1f; if (foulee != null) foulee.Mal[0] = foulee.Mal[1] = 1f; }
 
@@ -164,8 +166,18 @@ public class ReactionBalle : MonoBehaviour
         // ZONES_DU_CORPS a le dernier mot : une cuisse, un bassin ou un genou font tomber
         if (etat.HorsDeCombat || etat.Rampe || zone is ZoneDuCorps.Cuisse or ZoneDuCorps.Bassin or ZoneDuCorps.Genou) r = Reaction.Tombe;
         if (court && r == Reaction.Vacille) r = Reaction.Tombe; // en pleine course, aucun pas ne rattrape ça
+        // Un mur, une table, quelqu'un : sa main libre y va, et c'est un pied de plus
+        SEstRetenu = false;
+        if (r >= Reaction.Vacille && !court && etat.Conscient && !etat.HorsDeCombat && zone is not (ZoneDuCorps.Mollet or ZoneDuCorps.Pied) && appui.Chercher(d)
+            && r == Reaction.Tombe && !etat.Rampe && !JambeCoupee(zone) && appui.Retient(enAttente.secousse)) { r = Reaction.Vacille; SEstRetenu = true; }
         Reagit?.Invoke(r);
-        if (r == Reaction.Tombe) { Tomber(); return; }
+        if (r == Reaction.Tombe)
+        {
+            // Il attrape d'abord ce qui est léger : ça cède, et il part avec
+            if (appui.Quoi == AppuiDecor.Genre.Leger) { tombeA = Time.time + 0.28f; corps.Animation.Amortir(0.07f, 0.4f); }
+            else Tomber();
+            return;
+        }
         int cote = impact.touche.cote;
         switch (zone)
         {
@@ -178,6 +190,10 @@ public class ReactionBalle : MonoBehaviour
         if (corps.Proche) rattrapage.Commencer(d, enAttente.secousse, malade, r == Reaction.Vacille || !Vise());
         else if (r == Reaction.Vacille) etat.Geste(Geste.Vaciller, 1.2f, d * 0.5f);
     }
+
+    private static bool JambeCoupee(ZoneDuCorps z) => z is ZoneDuCorps.Cuisse or ZoneDuCorps.Bassin or ZoneDuCorps.Genou;
+    /// <summary>Sans son appui, il serait tombé.</summary>
+    public bool SEstRetenu { get; private set; }
 
     private bool plieApres;
     private void Plier() => etat.Geste(Geste.PlieDouleur, 2f, Vector3.zero);
@@ -192,7 +208,9 @@ public class ReactionBalle : MonoBehaviour
 
     private void FinDesPas(bool debout)
     {
-        if (!debout) { Tomber(); return; }
+        if (!debout && (etat.HorsDeCombat || rattrapage.Cause == "jambe blessée" || !appui.Retient(enAttente.secousse))) { Tomber(); return; }
+        if (!debout) SEstRetenu = true;
+        if (appui.Solide) { plieApres = false; appui.SeTenir(Mathf.Lerp(2.6f, 1.1f, fiche.Courage), rattrapage.Vitesse); return; }
         if (plieApres) { plieApres = false; Plier(); }
     }
 
@@ -238,6 +256,7 @@ public class ReactionBalle : MonoBehaviour
             vitesse = corps.Moteur.VitesseSol, elan = elan.magnitude, deFace = -Vector3.Dot(d, transform.forward), deCote = Mathf.Abs(Vector3.Dot(d, transform.right)),
             souffle = corps.Moteur.Souffle != null ? corps.Moteur.Souffle.Valeur / 100f : 1f, place = transform.position, nombre = fiche.Hasard(33),
         };
+        s.appui = appui.Solide && etat.Conscient;
         s.mur = ChercherLeMur(0.6f);
         s.versLeMur = s.mur && Vector3.Dot(elan, -murNormale) > 0.3f;
         return s;
@@ -274,6 +293,7 @@ public class ReactionBalle : MonoBehaviour
         Chute.Cote => new Fiche(Geste.ChuteCote, Geste.ChuteCoteM, 0.14f, 0.6f, 0.36f, 0f, 1.2f),
         Chute.Tourne => new Fiche(Geste.ChuteTourne, Geste.ChuteTourneM, 0.05f, 0.75f, 0.3f, 90f, 1.1f),
         Chute.Emporte => new Fiche(Geste.ChuteEmporte, Geste.ChuteEmporteM, 0f, 0.5f, 0.52f, 0f, 1.4f),
+        Chute.Retenu => new Fiche(Geste.ChuteGenoux, Geste.ChuteGenouxM, 0.05f, 0.15f, 0.4f, 0f, 0f), // les genoux cèdent doucement, la main tient encore
         _ => new Fiche(Geste.ChuteMur, Geste.ChuteMur, 0f, 0f, 0f, 180f, 0f),
     };
 
@@ -309,8 +329,9 @@ public class ReactionBalle : MonoBehaviour
         {
             geste = EnMiroir(c) ? f.miroir : f.geste, debut = f.debut, chemin = f.chemin, contact = f.contact, vitesse = Mathf.Lerp(0.9f, 1.1f, fiche.Hasard(35)),
             elan = c == Chute.Emporte ? elan * 0.8f : elan * 0.6f, frein = c == Chute.Emporte ? 0.9f : 2.6f, conscient = etat.Conscient, muscles = etat.Conscient ? 0.55f : 0f,
-            sansForce = jambe ? corps.Squelette.Jambes[impact.touche.cote].haut : null,
+            sansForce = jambe ? corps.Squelette.Jambes[impact.touche.cote].haut : null, mainTenue = appui.Main + 1,
         };
+        if (c == Chute.Retenu) (d.vitesse, d.elan, d.frein) = (0.68f * d.vitesse, elan * 0.15f + appui.Manque * 7f, 6f); // il va jusqu'à son appui
         if (c == Chute.Mur)
         {
             // Dos au mur, à la distance où le dos le touche
@@ -326,6 +347,7 @@ public class ReactionBalle : MonoBehaviour
     private void EstTombe()
     {
         plieApres = false;
+        tombeA = -1f;
         courbeVoulue = 0f;
         RendreLArme();
         bool ignorait = Actuelle == Etape.Flottement;
@@ -417,6 +439,7 @@ public class ReactionBalle : MonoBehaviour
             if (!aReagi && t >= reagitA) Executer();
             if (t >= fin && Actuelle == Etape.Decouverte) Actuelle = Etape.Rien;
         }
+        if (tombeA >= 0f && (appui.Tient || t >= tombeA)) { tombeA = -1f; if (corps.Debout) Tomber(); }
         if (attendLeCri && t >= criA && etat.Conscient)
         {
             attendLeCri = false;
@@ -482,6 +505,11 @@ public class ReactionBalle : MonoBehaviour
         // Courbé fort au début, puis un reste tant qu'il a mal ; moins s'il vise
         float voulu = !corps.Debout ? 0f : courbeVoulue * (Time.time < finCourbe ? 1f : etat.Blessures.Plaies.Count > 0 ? 0.4f : 0f) * (Vise() ? 0.45f : 1f) * (corps.Moteur.VitesseSol > 2.6f ? 0.5f : 1f);
         courbe = Mathf.MoveTowards(courbe, voulu, (voulu > courbe ? 90f : 30f) * dt);
+        // Accroché, son poids va vers l'appui
+        penche = Mathf.MoveTowards(penche, appui.Tient && appui.Solide && corps.Debout ? 1f : 0f, dt / 0.35f);
+        if (appui.Main >= 0) versLAppui = Vector3.ProjectOnPlane(appui.Point - transform.position, Vector3.up).normalized;
+        if (penche > 0f && versLAppui != Vector3.zero)
+            foreach (var os in s.Colonne) os.rotation = Quaternion.AngleAxis(8f * penche / s.Colonne.Length, Vector3.Cross(Vector3.up, versLAppui)) * os.rotation;
         if (courbe < 0.05f) return;
         Vector3 axe = transform.TransformDirection(axeCourbe.normalized);
         // Le bassin descend un peu du côté blessé ; les pieds ne bougent pas
@@ -497,13 +525,14 @@ public class ReactionBalle : MonoBehaviour
         foreach (var os in s.Colonne) os.rotation = Quaternion.AngleAxis(courbe / s.Colonne.Length, axe) * os.rotation;
         s.Tete.rotation = Quaternion.AngleAxis(-courbe * 0.35f, axe) * s.Tete.rotation;
     }
-    private float brasBas, cotePenche;
+    private float brasBas, cotePenche, penche;
+    private Vector3 versLAppui;
 
     private void Nettoyer()
     {
         Actuelle = Etape.Rien;
         attendLeCri = plieApres = false;
-        criA = -1f;
+        criA = tombeA = -1f;
         regards.Clear();
         Regarde = -1;
         RendreLArme();
@@ -516,6 +545,7 @@ public class ReactionBalle : MonoBehaviour
         coeurJusqua = -1f;
         corps.Etats.Terminer(coeur);
         rattrapage.Arreter();
+        appui.Lacher();
         courbe = courbeVoulue = bloqueJusqua = 0f;
         adrenaline.RemettreANeuf();
     }

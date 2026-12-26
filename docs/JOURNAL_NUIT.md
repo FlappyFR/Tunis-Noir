@@ -94,6 +94,11 @@ Point de départ : étiquette Git `avant-nuit`. Pour tout annuler : `git reset -
 - **Mesure des 3 cm** : elle porte sur la peau, les chaussures et la tête, pas sur les plis des vêtements. Un pli de pantalon peut descendre un peu plus bas.
 - **Volumes du corps physique** : tête, ventre, cuisses, avant-bras et semelles agrandis à la taille mesurée sur le personnage. Le joueur utilise le même corps physique.
 
+- **Appui** : il annule une chute si la secousse est sous 35, sauf pour une cuisse, un bassin ou un genou. Là, il tombe retenu.
+- **Objet léger** : un objet physique de moins de 40 kg cède. Un meuble sans corps physique est toujours solide.
+- **Quelqu'un comme appui** : à partir de 0,5 de courage, il le retient par le bras. En dessous, il fait un pas de côté. Celui qui a tiré ne sert jamais d'appui.
+- **Trace de main sur le mur** : seulement si cette main a touché la plaie.
+
 ## Avancement
 
 | Partie | Étape | État | Tests |
@@ -133,6 +138,7 @@ Point de départ : étiquette Git `avant-nuit`. Pour tout annuler : `git reset -
 | RÉACTIONS | 1 et 2. Le calcul, l'adrénaline et la douleur | faites | 35 réussies : les cinq personnes du tableau à 1 % près, le chef et ses trois balles, 3 000 personnes au hasard sans dépasser 3 s ni 5 s |
 | RÉACTIONS | 3, 4 et 5. Le flottement, les pas de rattrapage, la main et le regard | faites | 53 réussies (15 flottement, 25 pas, 13 main et regard), photos `reaction_pas` regardées |
 | RÉACTIONS | 6. Les chutes et la protection | faites | 52 réussies (36 pour les six chutes, 3 face à un mur, 2 coupé net, 11 pour le choix), photos `reaction_chutes` regardées |
+| RÉACTIONS | 7. S'appuyer sur le décor, et la chute « retenu » | faites | 25 réussies (mur, table, voiture, poteau, rambarde, chaise, voisin), 64 anciennes relancées (délai, pas, main, choix de la chute), photos `reaction_appui` regardées |
 
 Anciens tests (armes, vie, chute) relancés après la dernière étape : 169 réussis, 0 échec. Le jeu compile aussi en dehors de l'éditeur.
 
@@ -307,3 +313,5 @@ Menu **Tunis Noir > Essais > Lancer tous les essais**. Le jeu démarre dans la s
 - La chute « retenu » (main sur un appui jusqu'à ce qu'elle lâche) vient avec l'étape 7.
 - Le corps physique du joueur a changé de volume avec celui des PNJ : ses anciens essais de chute sont à revoir à la série globale.
 - Les orteils du joueur passent sans doute un peu sous le sol quand il se relève : la correction n'existe que pour les PNJ.
+- Face à un mur tout proche, la main ne glisse que de 25 cm : les genoux touchent le mur et la physique prend le relais avant les 60 cm.
+- Le joueur ne sert pas encore d'appui à un PNJ blessé.

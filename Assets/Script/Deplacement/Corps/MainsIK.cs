@@ -48,12 +48,12 @@ public class MainsIK : MonoBehaviour
         corps = GetComponent<Squelette>();
     }
 
-    /// <summary>À redemander à chaque image. duree : temps pour aller de 0 à 1, à l'aller comme au retour. pliure : pose des doigts (voir Doigts).</summary>
-    public void Poser(int cote, Vector3 point, Vector3 normale, Vector3 doigts, float poids = 1f, float duree = 0.12f, float[] pliure = null)
+    /// <summary>À redemander à chaque image. duree : temps pour aller de 0 à 1, à l'aller comme au retour. pliure : pose des doigts (voir Doigts). coude : où il va, dans le repère du personnage ; zéro = derrière.</summary>
+    public void Poser(int cote, Vector3 point, Vector3 normale, Vector3 doigts, float poids = 1f, float duree = 0.12f, float[] pliure = null, Vector3 coude = default)
     {
         var m = Mains[cote];
         m.pliure = pliure;
-        (m.Point, m.normale, m.doigts, m.voulu, m.duree, m.demandee, m.auSol, m.os, m.coude) = (point, normale, doigts, poids, duree, true, false, null, default);
+        (m.Point, m.normale, m.doigts, m.voulu, m.duree, m.demandee, m.auSol, m.os, m.coude) = (point, normale, doigts, poids, duree, true, false, null, coude);
     }
 
     /// <summary>

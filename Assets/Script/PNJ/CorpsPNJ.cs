@@ -167,6 +167,8 @@ public class CorpsPNJ : MonoBehaviour
         public float muscles;
         /// <summary>Ce membre n'a plus aucune force.</summary>
         public Transform sansForce;
+        /// <summary>Main qui tient un appui : elle a le droit de toucher le décor. 0 = aucune, 1 = gauche, 2 = droite.</summary>
+        public int mainTenue;
         /// <summary>Direction vers laquelle il finit tourné (dos au mur). Zéro = celle du geste.</summary>
         public Vector3 face;
     }
@@ -259,7 +261,7 @@ public class CorpsPNJ : MonoBehaviour
             Transform o = i switch { 0 => s.Tete, 1 => s.Colonne[^1], 2 => s.Bassin, 3 => s.Bras[0].bas, 4 => s.Bras[1].bas, 5 => s.Jambes[0].milieu, 6 => s.Jambes[1].milieu, _ => s.Bras[0].milieu };
             float r = i == 0 ? 0.14f : i < 3 ? 0.2f : i < 5 ? 0.13f : 0.07f; // les mains : les doigts dépassent du poignet
             Vector3 p = o.position;
-            if (mursVus && !touche)
+            if (mursVus && !touche && !(chute.mainTenue > 0 && (i is 3 or 4 or 7))) // accroché, ses bras ont le droit de toucher
             {
                 Vector3 d = p - avantLeMur[i];
                 float l = d.magnitude;

@@ -22,6 +22,7 @@ public class ProtectionChute : MonoBehaviour
     private CorpsPNJ corps;
     private Blessures blessures;
     private ArmePNJ arme;
+    private AppuiDecor appui;
     private Vector3 point, avant;
     private float vitesseY, soulevement, rentre;
     private bool chute, vue;
@@ -107,6 +108,8 @@ public class ProtectionChute : MonoBehaviour
 
     private bool EstBonne(int c)
     {
+        if (appui == null) TryGetComponent(out appui);
+        if (appui != null && appui.Main == c) return false;
         if (arme != null && arme.EnMain != null && c == (arme.MainGauche ? 0 : 1)) return false;
         if (blessures != null) foreach (var q in blessures.Plaies) if (q.cote == c && CalculImpact.EstUnBras(q.zone) && !q.soignee) return false;
         return true;

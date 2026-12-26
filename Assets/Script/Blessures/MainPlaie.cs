@@ -45,6 +45,7 @@ public class MainPlaie : MonoBehaviour
     }
 
     private float prochainChoix;
+    private AppuiDecor appui;
     private ArmePNJ arme;
     private FichePNJ fiche;
 
@@ -115,6 +116,8 @@ public class MainPlaie : MonoBehaviour
     // Une arme en main, ou une arme à deux mains : celle-ci n'est pas libre. Les peureux lâchent le soutien
     private bool EstLibre(int c)
     {
+        if (appui == null) TryGetComponent(out appui);
+        if (appui != null && appui.Main == c) return false; // elle tient un mur
         if (arme == null || arme.EnMain == null && arme.EnMouvement == null) return true;
         int tient = arme.MainGauche ? 0 : 1;
         if (c == tient) return false;

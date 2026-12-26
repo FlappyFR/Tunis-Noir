@@ -87,6 +87,7 @@ public class EtatBlesse : MonoBehaviour
         if (!qui.TryGetComponent<ReactionImpact>(out _)) qui.AddComponent<ReactionImpact>();
         if (!qui.TryGetComponent<ExtremitesAuSol>(out _)) qui.AddComponent<ExtremitesAuSol>();
         if (!qui.TryGetComponent<ProtectionChute>(out _)) qui.AddComponent<ProtectionChute>();
+        if (!qui.TryGetComponent<AppuiDecor>(out _)) qui.AddComponent<AppuiDecor>();
         if (!qui.TryGetComponent<ReactionBalle>(out _)) qui.AddComponent<ReactionBalle>();
         if (qui.TryGetComponent<ArmePNJ>(out _) && !qui.TryGetComponent<LacherArme>(out _)) qui.AddComponent<LacherArme>();
         return e;
