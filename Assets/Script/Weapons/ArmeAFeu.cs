@@ -63,6 +63,13 @@ public class ArmeAFeu : MonoBehaviour
     /// <summary>Tirage au sort de l'enrayage, entre 0 et 1. Remplaçable par les tests.</summary>
     [NonSerialized] public Func<float> tirageEnrayage;
 
+    /// <summary>À couvert : le coup attend que ce soit vrai (corps penché, arme sortie). Vide = toujours prêt.</summary>
+    [NonSerialized] public Func<bool> Pret;
+    /// <summary>À couvert : le bras part d'ici (épaule penchée, poignet sorti), pour savoir si un mur gêne le canon. Vide = l'épaule normale.</summary>
+    [NonSerialized] public Transform OrigineDuBras;
+    private CorpsTouchable corpsTouche;
+    private CorpsTouchable.Touche detailDuCorps;
+
     private PostureTir posture;
     private BloomEtRecul bloom;
     private bool etaitLevee;
@@ -121,13 +128,20 @@ public class ArmeAFeu : MonoBehaviour
     {
         if (Fiche == null || TirBloque || Occupee || posture.Mouvement == Mouvement.Sprint) return false;
         if (Repliee && posture.EstLevee) return false;
-        if (!posture.EstLevee)
+        if (!posture.EstLevee || (Pret != null && !Pret()))
         {
             TirEnAttente = true;
             posture.LeverPourTirer();
             return false;
         }
         return PresserLaDetente();
+    }
+
+    /// <summary>Le clic en attente est oublié.</summary>
+    public void OublierLeClic()
+    {
+        TirEnAttente = false;
+        posture.OublierLeTir();
     }
 
     /// <summary>Recharge, ou débloque l'arme si elle est enrayée. Renvoie faux si c'est inutile ou impossible.</summary>
@@ -214,7 +228,7 @@ public class ArmeAFeu : MonoBehaviour
             TirEnAttente = false; // sprint ou roue : le clic est oublié
             posture.OublierLeTir();
         }
-        else if (posture.EstLevee)
+        else if (posture.EstLevee && (Pret == null || Pret()))
         {
             TirEnAttente = false;
             posture.OublierLeTir();
@@ -270,7 +284,9 @@ public class ArmeAFeu : MonoBehaviour
 
         Etat.balles--;
         if (Etat.balles <= 0 && Reglages.rechargeAutomatique) rechargeAuto = Time.time + Reglages.delaiRechargeAutomatique;
+        BalleEnVol = true;
         LancerLaBalle(maintenant);
+        BalleEnVol = false;
         bloom.SignalerTir();
         posture.SignalerTir();
         if (Modele != null) Modele.JouerTir();
@@ -279,6 +295,9 @@ public class ArmeAFeu : MonoBehaviour
         MunitionsChangees?.Invoke();
         return true;
     }
+
+    /// <summary>Vrai pendant que sa propre balle est calculée : un impact à ce moment-là vient de lui.</summary>
+    public bool BalleEnVol { get; private set; }
 
     private void LancerLaBalle(double maintenant)
     {
@@ -299,7 +318,7 @@ public class ArmeAFeu : MonoBehaviour
         };
 
         // Le canon ne tire pas à travers un mur qu'il touche déjà : on regarde d'abord entre le corps et le canon
-        Vector3 epaule = transform.position + Vector3.up * 1.35f;
+        Vector3 epaule = OrigineDuBras != null ? OrigineDuBras.position : transform.position + Vector3.up * 1.35f;
         Vector3 versLeCanon = bouche - epaule;
         float longueurBras = versLeCanon.magnitude;
         RaycastHit impact = default;
@@ -316,8 +335,16 @@ public class ArmeAFeu : MonoBehaviour
             tir.zone = zone;
             float multiplicateur = zone == ZoneTouchee.Tete ? Reglages.multiplicateurTete : Reglages.multiplicateurCorps;
             tir.degats = ConversionStats.DegatsFinaux(ConversionStats.DegatsParBalle(Fiche.Degats), multiplicateur, tir.distance, portee);
-            tir.sante = impact.collider.GetComponentInParent<Sante>();
-            Toucher(impact, tir);
+            if (corpsTouche != null)
+            {
+                tir.sante = corpsTouche.Sante;
+                corpsTouche.Recevoir(detailDuCorps, tir.degats, gameObject);
+            }
+            else
+            {
+                tir.sante = impact.collider.GetComponentInParent<Sante>();
+                Toucher(impact, tir);
+            }
         }
         DernierTir = tir;
     }
@@ -380,14 +407,24 @@ public class ArmeAFeu : MonoBehaviour
     /// <summary>Première chose touchée, en ignorant le tireur et les corps que la balle ne fait que frôler.</summary>
     private bool PremierObstacle(Vector3 depart, Vector3 direction, float distance, out RaycastHit meilleur, out ZoneTouchee zone)
     {
+        bool touche = Tracer(depart, direction, distance, Reglages.couchesTouchables, transform, out meilleur, out zone, out detailDuCorps);
+        corpsTouche = detailDuCorps.corps;
+        return touche;
+    }
+
+    /// <summary>Trajet d'une balle : la première chose touchée. « tireur » est ignoré, et un joueur n'est touché que sur ses vrais membres.</summary>
+    public static bool Tracer(Vector3 depart, Vector3 direction, float distance, LayerMask couches, Transform tireur, out RaycastHit meilleur, out ZoneTouchee zone, out CorpsTouchable.Touche corps)
+    {
         meilleur = default;
         zone = ZoneTouchee.Corps;
-        int nombre = Physics.RaycastNonAlloc(depart, direction, touches, distance, Reglages.couchesTouchables, QueryTriggerInteraction.Ignore);
+        corps = default;
+        int nombre = Physics.RaycastNonAlloc(depart, direction, touches, distance, couches, QueryTriggerInteraction.Ignore);
         float plusProche = float.PositiveInfinity;
         for (int i = 0; i < nombre; i++)
         {
             ref RaycastHit t = ref touches[i];
-            if (t.distance >= plusProche || t.collider.transform.IsChildOf(transform)) continue;
+            if (t.distance >= plusProche || (tireur != null && t.collider.transform.IsChildOf(tireur))) continue;
+            if (CorpsTouchable.Tous.Count > 0 && t.collider.GetComponentInParent<CorpsTouchable>() != null) continue; // ses os comptent, pas sa capsule
             var z = ZoneTouchee.Corps;
             var cible = t.collider.GetComponentInParent<ICibleVivante>();
             if (cible != null)
@@ -398,6 +435,15 @@ public class ArmeAFeu : MonoBehaviour
             plusProche = t.distance;
             meilleur = t;
             zone = z;
+        }
+        if (CorpsTouchable.Chercher(depart, direction, Mathf.Min(distance, plusProche), tireur, out corps))
+        {
+            meilleur = default;
+            meilleur.point = corps.point;
+            meilleur.normal = corps.normale;
+            meilleur.distance = corps.distance;
+            zone = corps.zone;
+            return true;
         }
         return plusProche < float.PositiveInfinity;
     }

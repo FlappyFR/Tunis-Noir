@@ -42,6 +42,10 @@ public class PostureTir : MonoBehaviour
     public bool EstLevee => Fiche != null && voulue != Posture.AuRepos && Niveau >= 1f;
     /// <summary>Le joueur garde la visée et rien ne l'en empêche.</summary>
     public bool ViseeActive => Fiche != null && voulue == Posture.EnVisee;
+    /// <summary>Le joueur garde la touche de visée et ses mains sont libres, même si l'arme n'est pas encore sortie du couvert.</summary>
+    public bool VeutViser => Fiche != null && viseeDemandee && !viseeBloquee && Mouvement != Mouvement.Course && Mouvement != Mouvement.Sprint;
+    /// <summary>À couvert, caché : l'arme ne passe pas en visée tant que le corps ne sort pas.</summary>
+    public bool ViseeInterdite { get; set; }
     /// <summary>Temps passé au jugé sans tirer, et temps de marche sans tirer, en secondes.</summary>
     public float TempsSansTirer { get; private set; }
     public float TempsDeMarche { get; private set; }
@@ -113,7 +117,7 @@ public class PostureTir : MonoBehaviour
         Vouloir(Posture.AuRepos);
     }
 
-    private bool VisePossible => viseeDemandee && !viseeBloquee && !maintenue
+    private bool VisePossible => viseeDemandee && !viseeBloquee && !maintenue && !ViseeInterdite
                                  && Mouvement != Mouvement.Course && Mouvement != Mouvement.Sprint;
 
     private void RemettreLesCompteurs() => TempsSansTirer = TempsDeMarche = 0f;

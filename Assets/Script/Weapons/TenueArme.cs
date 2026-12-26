@@ -129,6 +129,11 @@ public class TenueArme : MonoBehaviour
         arme.Repliee = Repli > 0.25f;
     }
 
+    private Pose imposee;
+    private float poidsImpose;
+    /// <summary>Un autre script place l'arme pour cette image (à couvert) : position de la poignée, direction du canon, poids de 0 à 1.</summary>
+    public void Imposer(Vector3 poignee, Quaternion canon, float poids) => (imposee, poidsImpose) = (new Pose(poignee, canon), Mathf.Clamp01(poids));
+
     /// <summary>Os de la main droite (ou le personnage lui-même si le modèle n'est pas Humanoid).</summary>
     public Transform MainDroite { get { Preparer(); return mainDroite; } }
 
@@ -284,7 +289,9 @@ public class TenueArme : MonoBehaviour
         Vector3 pointVise = arme.AUneArme ? arme.PointVise : transform.position + transform.forward * 20f + Vector3.up * 1.4f;
         float w = 1f - (1f - niveau) * (1f - niveau); // l'arme monte vite puis se cale
         float v = Mathf.SmoothStep(0f, 1f, visee);
-        float haut = Mathf.Max(w, recharge);
+        float place = visible ? poidsImpose : 0f;
+        poidsImpose = 0f;
+        float haut = Mathf.Max(w, recharge, place);
 
         // Buste penché vers la cible (surtout en visée)
         Vector3 regard = arme.Regard != null ? arme.Regard.forward : transform.forward;
@@ -328,6 +335,7 @@ public class TenueArme : MonoBehaviour
                 cible = Pose.Melange(auRepos, tenue, w);
                 Vivre(ref cible, w, v);
             }
+            if (place > 0f) cible = Pose.Melange(cible, imposee, place);
             if (recharge > 0f)
             {
                 // Arme ramenée devant la poitrine, chargeur tourné vers la main gauche

@@ -26,6 +26,7 @@ public class CommandesArmes : MonoBehaviour
     private ArmeAFeu arme;
     private PostureTir posture;
     private BloomEtRecul bloom;
+    private ACouvert couvert;
     private RoueDesArmes roue;
     private AimThreat menace;
     private ThirdPersonController personnage;
@@ -93,6 +94,7 @@ public class CommandesArmes : MonoBehaviour
         roue = GetComponent<RoueDesArmes>();
         menace = GetComponent<AimThreat>();
         etats = personnage.Etats;
+        couvert = GetComponent<ACouvert>();
         if (etats != null) etats.HautPris += LibererLesBras;
         vue = FindAnyObjectByType<ThirdPersonCamera>();
         if (vue == null) return;
@@ -172,6 +174,8 @@ public class CommandesArmes : MonoBehaviour
 
     private Mouvement LireLeMouvement()
     {
+        // À couvert, se tasser contre le mur ou faire un demi-pas vers le coin n'est pas marcher
+        if (couvert != null && couvert.Actuelle == ACouvert.Phase.Colle && (couvert.Vers != ACouvert.Sortie.Aucune || Mathf.Abs(couvert.VitesseLeLong) < 0.3f)) return Mouvement.Immobile;
         if (personnage.CurrentSpeed < 0.15f) return personnage.IsSprinting ? Mouvement.Sprint : Mouvement.Immobile;
         if (personnage.IsSprinting) return Mouvement.Sprint;
         return personnage.IsRunning ? Mouvement.Course : Mouvement.Marche;

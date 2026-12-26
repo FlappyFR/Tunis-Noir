@@ -106,11 +106,14 @@ public class ThirdPersonController : MonoBehaviour
         Composant<BrasDetendus>();
         Composant<PasserPorte>();
         Composant<ContactsMains>();
+        Composant<ACouvert>();
+        Composant<PoseCouvert>();
         Composant<PanneauDeplacement>();
 
         if (animator == null) animator = GetComponentInChildren<Animator>();
         // Le joueur peut être renversé par les voitures (ragdoll) : ajouté automatiquement
         Composant<PlayerRagdoll>();
+        Composant<CorpsTouchable>();
         // Le script déplace le personnage lui-même : les animations ne doivent jamais le faire bouger
         if (animator != null)
         {

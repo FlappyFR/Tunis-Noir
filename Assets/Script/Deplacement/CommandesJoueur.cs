@@ -37,7 +37,8 @@ public class CommandesJoueur : MonoBehaviour
     private ThirdPersonController personnage;
     private ThirdPersonCamera vue;
     private MoteurDeplacement moteur;
-    private InputAction bouger, marcher, sprinter, sprinterStick, accroupir, sauter, lacher;
+    private InputAction bouger, marcher, sprinter, sprinterStick, accroupir, sauter, lacher, couvrir;
+    private ACouvert couvert;
     private Saut saut;
     private Grimper grimper;
     private Suspension suspension;
@@ -70,6 +71,7 @@ public class CommandesJoueur : MonoBehaviour
         accroupir = Bouton("Accroupir", "<Keyboard>/leftCtrl", "<Keyboard>/c", "<Gamepad>/rightStickPress");
         sauter = Bouton("Sauter", "<Keyboard>/space", "<Gamepad>/buttonSouth");
         lacher = Bouton("Lacher", "<Gamepad>/buttonEast");
+        couvrir = Bouton("ACouvert", "<Keyboard>/q", "<Gamepad>/rightShoulder"); // « q » = touche A sur un clavier AZERTY
     }
 
     private void Start()
@@ -79,6 +81,7 @@ public class CommandesJoueur : MonoBehaviour
         suspension = GetComponent<Suspension>();
         rattrapage = GetComponent<RattrapageBord>();
         echelle = GetComponent<MonterEchelle>();
+        couvert = GetComponent<ACouvert>();
     }
 
     private static InputAction Bouton(string nom, params string[] touches)
@@ -90,7 +93,7 @@ public class CommandesJoueur : MonoBehaviour
 
     private System.Collections.Generic.IEnumerable<InputAction> Toutes()
     {
-        yield return bouger; yield return marcher; yield return sprinter; yield return sprinterStick; yield return accroupir; yield return sauter; yield return lacher;
+        yield return bouger; yield return marcher; yield return sprinter; yield return sprinterStick; yield return accroupir; yield return sauter; yield return lacher; yield return couvrir;
     }
 
     private void OnEnable()
@@ -119,6 +122,7 @@ public class CommandesJoueur : MonoBehaviour
         if (marcher.WasPressedThisFrame()) MarcheChoisie = !MarcheChoisie;
         bool sAccroupit = accroupir.WasPressedThisFrame() && !personnage.AccroupiBloque;
         if ((sAccroupit || lacher.WasPressedThisFrame()) && LacherPrise()) sAccroupit = false;
+        if (sAccroupit && couvert != null && couvert.EnCours) { couvert.BasculerAccroupi(); sAccroupit = false; }
         if (sAccroupit) moteur.AccroupiVoulu = !moteur.AccroupiVoulu;
 
         if (sprinterStick.WasPressedThisFrame()) sprintDuStick = true;
@@ -139,11 +143,19 @@ public class CommandesJoueur : MonoBehaviour
         moteur.Ordonner(DansLeMonde(Stick) * intensite, allure);
         moteur.FaceVers = DirectionDuCorps(allure);
 
+        if (couvert != null)
+        {
+            if (couvrir.WasPressedThisFrame()) couvert.Demander(moteur.VitesseSol > 0.5f ? moteur.Vitesse : transform.forward, AvantDeLaVue());
+            if (couvert.EnCours) couvert.Diriger(DansLeMonde(Stick), sprinter.WasPressedThisFrame() || sprinterStick.WasPressedThisFrame() || (SprintMaintenu && couvert.SprintRelache));
+            if (couvert.EnCours && !SprintMaintenu) couvert.SprintRelache = true;
+        }
+
         if (sauter.WasPressedThisFrame()) SauterOuGrimper();
     }
 
     private void SauterOuGrimper()
     {
+        if (couvert != null && couvert.EnCours) { couvert.Sauter(); return; }
         if (suspension != null && suspension.EnCours) { suspension.Remonter(); return; }
         if (echelle != null && (echelle.EnCours || (moteur.AuSol && echelle.Demander(moteur.DirectionVoulue.sqrMagnitude > 0.01f ? moteur.DirectionVoulue.normalized : transform.forward)))) return;
         if (grimper != null && grimper.Demander()) return;

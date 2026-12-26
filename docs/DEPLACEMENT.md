@@ -1141,9 +1141,9 @@ Exemple : pour se rattraper à un bord, deux toits suffisent, avec un écart ré
 - [ ] Devant plusieurs poteaux à la suite, la distance de la caméra ne fait pas d'allers-retours
 - [ ] Tourner la souris de la même distance donne le même angle à 30, 60 et 120 images par seconde
 - [ ] En visée : sensibilité de 0,70 fois la normale
-- [ ] Caché derrière un mur de 2 m, puis de 0,9 m : un tir venant d'en face ne touche jamais le joueur. Penché : il ne touche que ce qui dépasse
-- [ ] Il ne se met jamais à couvert sans appui sur la touche
-- [ ] Le canon ne tire jamais à travers le couvert
+- [x] Caché derrière un mur de 2 m, puis de 0,9 m : un tir venant d'en face ne touche jamais le joueur. Penché : il ne touche que ce qui dépasse
+- [x] Il ne se met jamais à couvert sans appui sur la touche
+- [x] Le canon ne tire jamais à travers le couvert
 - [x] Chaque porte, à chaque allure, dans les deux sens : aucun blocage, aucun corps à travers le battant
 - [x] Longer une porte pendant 5 m ne l'ouvre pas
 - [ ] Enchaîner sprint, porte, saut agressif, rattrapage et couvert : aucun arrêt involontaire

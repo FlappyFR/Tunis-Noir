@@ -19,6 +19,7 @@ Point de départ : étiquette Git `avant-nuit`. Pour tout annuler : `git reset -
 | DEPLACEMENT | 9. S'effondrer et se relever | faite | 72 réussies : du dos et du ventre, à-coups sous 6,5 cm (le document demande 5), articulations dans leurs limites, bras qui protègent la tête |
 | DEPLACEMENT | 10. Grimper, descendre, se rattraper | faite | 87 réussies : murs de 0,3 à 2,2 m, toits à 3, 5, 6 et 8 m, trois balcons, échelle ; les mains à moins de 2 cm du vrai bord |
 | DEPLACEMENT | 11. Les mains, puis les portes | faite | portes simple, double, verrouillée, verrou fragile, bloquée ; pousser, tirer, coup d'épaule ; murs effleurés, rampe suivie, arme redressée près d'un mur. Suite complète : 837 nouveaux tests OK ; 2 échecs dus à la vraie souris du PC, OK une fois les tests isolés |
+| DEPLACEMENT | 12. Le couvert | faite | murs de 0,9 à 2 m, coins gauche et droit, au-dessus, à l'aveugle, changement de mur. 123 vérifications propres au couvert, toutes réussies. Suite complète : 950 nouveaux tests OK et 12 échecs sur 3 gestes, qui passent tous quand on les relance (139 puis 183 OK, 0 échec). Anciens tests : 170 OK, 0 échec |
 | VOITURE | 1. Préparer la voiture | faite | 25 réussies : 35 pièces mobiles, 41 points de contact, conduite identique au centimètre |
 | VOITURE | 2. S'asseoir au volant | faite | 22 réussies : mains à moins de 1 cm du volant, deux personnages différents |
 | VOITURE | 3. Le volant et les reprises de mains | faite | 11 réussies : butée à butée à 700°/s, toujours une main dessus, bras jamais croisés |
@@ -124,6 +125,12 @@ Menu **Tunis Noir > Essais > Lancer tous les essais**. Le jeu démarre dans la s
 - **Pas de côté sans arme** : les animations de déplacement de côté ont les bras levés pour viser. Sans arme, les bras sont donc détendus par le code (`BrasDetendus`).
 - **Tests** : la vraie souris et le vrai clavier sont coupés pendant les essais, pour que quelqu'un puisse se servir du PC en même temps.
 
+- **Couvert** : gauche et droite sont vues par le personnage, dos au mur (à l'écran, c'est donc l'inverse).
+- **Couvert** : il se penche juste assez pour que la tête et l'arme passent le coin. L'angle est recalculé avec la vraie largeur du mur, et les jambes restent cachées.
+- **Couvert** : si la balle devait toucher son propre mur, une croix rouge s'affiche et le tir est retenu.
+- **Couvert** : à l'aveugle, la dispersion est de 5,93° ; les balles passent toujours au-dessus ou à côté du mur, jamais dedans.
+- **Tests** : le banc d'essai note maintenant les changements de fenêtre et les souris rebranchées pendant une série, pour expliquer un échec isolé.
+
 ## Problèmes notés
 
 - Se relever après une chute : environ une fois sur huit, un os fait un à-coup de 5 à 6 cm au début (le document demande moins de 5). La case n'est donc pas cochée.
@@ -138,3 +145,4 @@ Menu **Tunis Noir > Essais > Lancer tous les essais**. Le jeu démarre dans la s
 - Suspendu, en allant de côté : les jambes bougent peu. À refaire avec une vraie capture.
 - Marche en visée de côté : un pied a glissé d'un coup pendant un lancement complet, mais pas dans le suivant. À surveiller.
 - Sons des portes (poignée, grincement, claquement) : des sons libres sont trouvés, ils seront branchés avec ceux de l'eau.
+- Une longue série de tests peut encore donner un échec isolé qui disparaît quand on relance (radio à la touche R, mur de 1,3 m). Cause pas encore prouvée.

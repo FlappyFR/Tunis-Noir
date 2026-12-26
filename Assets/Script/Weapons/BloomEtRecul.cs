@@ -65,7 +65,10 @@ public class BloomEtRecul : MonoBehaviour
     }
 
     /// <summary>Ouverture TOTALE du cône de tir en ce moment, en degrés : une balle s'écarte au maximum de la moitié.</summary>
-    public float BloomActuel => BloomDeBase * EffetDuMouvement * EffetDesTirs;
+    public float BloomActuel => BloomDeBase * EffetDuMouvement * EffetDesTirs * (TirAveugle ? 2f : 1f);
+
+    /// <summary>À couvert, seule l'arme dépasse : le bloom au jugé est doublé (5,93° pour le Glock 17).</summary>
+    public bool TirAveugle { get; set; }
 
     /// <summary>Recul d'un tir en ce moment, en degrés.</summary>
     public float ReculParTir

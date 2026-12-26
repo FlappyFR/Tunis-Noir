@@ -70,6 +70,9 @@ public class Grimper : MonoBehaviour
         return Choisir(b);
     }
 
+    /// <summary>Même chose dans une direction donnée, même accroupi : sauter par-dessus son couvert.</summary>
+    public bool DemanderVers(Vector3 vers) => isActiveAndEnabled && moteur.enabled && moteur.AuSol && etats.Accepte(etat) && detecteur.Mesurer(vers, out Bord b) && Choisir(b);
+
     private bool Choisir(in Bord b)
     {
         float h = b.hauteur;

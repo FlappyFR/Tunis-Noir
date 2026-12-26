@@ -144,11 +144,27 @@ public sealed class Banc
         Boucle(true);
         clavier = InputSystem.AddDevice<Keyboard>("EssaiClavier");
         souris = InputSystem.AddDevice<Mouse>("EssaiSouris");
+        InputSystem.onDeviceChange += SurPeripherique;
+        Application.focusChanged += SurFenetre;
     }
+
+    // Une souris rebranchée ou réveillée pendant un essai fausserait le résultat : on la coupe aussi, et on l'écrit
+    private void SurPeripherique(InputDevice d, InputDeviceChange quoi)
+    {
+        if (d.name.StartsWith("Essai") || quoi is not (InputDeviceChange.Added or InputDeviceChange.Enabled or InputDeviceChange.Reconnected)) return;
+        Note($"périphérique : {d.name} ({quoi})");
+        if (!d.enabled) return;
+        InputSystem.DisableDevice(d);
+        if (!vrais.Contains(d)) vrais = vrais.Append(d).ToArray();
+    }
+
+    private void SurFenetre(bool devant) => Note(devant ? "la fenêtre de Unity passe devant" : "la fenêtre de Unity passe derrière");
 
     public void Debrancher()
     {
         Boucle(false);
+        InputSystem.onDeviceChange -= SurPeripherique;
+        Application.focusChanged -= SurFenetre;
         foreach (var d in InputSystem.devices.Where(d => d.name.StartsWith("Essai")).ToArray()) InputSystem.RemoveDevice(d);
         foreach (var d in vrais) if (d.added) InputSystem.EnableDevice(d);
         vrais = Array.Empty<InputDevice>();
@@ -302,14 +318,15 @@ public sealed class Banc
     }
 
     /// <summary>Suite de photos pendant que le jeu continue : « images » photos toutes les « pas » secondes, vues de côté (90), de face (0)...</summary>
-    public async Awaitable Film(string nom, int images, float pas, float azimut = 90f, float distance = 4f, int parLigne = 8, int cote = 220, float hauteurVisee = 0.95f, float champ = 32f)
+    public async Awaitable Film(string nom, int images, float pas, float azimut = 90f, float distance = 4f, int parLigne = 8, int cote = 220, float hauteurVisee = 0.95f, float champ = 32f, bool fixe = false)
     {
+        // fixe : l'azimut est celui du monde (0 = +z), la caméra ne tourne pas avec le personnage
         OuvrirPlanche(cote, cote, parLigne, (images + parLigne - 1) / parLigne);
         for (int i = 0; i < images; i++)
         {
             await FinImage();
             Vector3 cible = Pos + Vector3.up * hauteurVisee;
-            PhotoMonde(cible + Quaternion.Euler(8f, Yaw + azimut + 180f, 0f) * Vector3.back * distance, cible, champ);
+            PhotoMonde(cible + Quaternion.Euler(8f, (fixe ? 0f : Yaw) + azimut + 180f, 0f) * Vector3.back * distance, cible, champ);
             if (i < images - 1) await Attendre(pas);
         }
         FermerPlanche(nom);

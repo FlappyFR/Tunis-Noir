@@ -20,7 +20,11 @@ public static class EffetsDeTir
         douilles.Clear();
         objets.Clear();
         prochaineDouille = prochainObjet = 0;
+        ImpactSurDecor = null;
     }
+
+    /// <summary>Une balle vient de frapper le décor ici.</summary>
+    public static event System.Action<Vector3> ImpactSurDecor;
 
     /// <summary>Flamme très brève à la bouche du canon, puis un filet de fumée.</summary>
     public static void Flamme(Vector3 position, Vector3 direction, Vector3 vitesse)
@@ -53,6 +57,7 @@ public static class EffetsDeTir
     /// <summary>Une balle frappe un décor : étincelles, poussière et éclats selon la matière, bruit sec et parfois un ricochet.</summary>
     public static void Impact(Vector3 point, Vector3 normale, Vector3 direction, MatiereTouchee matiere)
     {
+        ImpactSurDecor?.Invoke(point);
         BruitDImpact(point, normale, direction, matiere);
         if (matiere == MatiereTouchee.Verre) return; // le verre a ses propres éclats
         if (matiere == MatiereTouchee.Metal)

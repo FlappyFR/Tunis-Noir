@@ -108,6 +108,27 @@ public class AffichageArmes : MonoBehaviour
         message.text = "";
     }
 
+    // À couvert : une petite croix là où le mur bloque le canon
+    private void MontrerLeBlocage()
+    {
+        if (couvert == null) TryGetComponent(out couvert);
+        Vector3? ou = couvert != null ? couvert.CanonBloque : null;
+        Vector3 ecran = ou.HasValue && vue != null ? vue.WorldToViewportPoint(ou.Value) : Vector3.back;
+        bool montrer = ecran.z > 0f;
+        if (croixDuMur == null)
+        {
+            if (!montrer) return;
+            croixDuMur = InterfaceJeu.Cadre("Canon bloqué", racine, new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero);
+            for (int i = 0; i < 2; i++)
+                InterfaceJeu.Rectangle("Trait " + i, croixDuMur, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(12f, 2f), new Color(0.784f, 0.251f, 0.184f, 0.95f)).rectTransform.localRotation = Quaternion.Euler(0f, 0f, i == 0 ? 45f : -45f);
+        }
+        if (croixDuMur.gameObject.activeSelf != montrer) croixDuMur.gameObject.SetActive(montrer);
+        if (montrer) croixDuMur.anchorMin = croixDuMur.anchorMax = ecran;
+    }
+
+    private ACouvert couvert;
+    private RectTransform croixDuMur;
+
     // Seulement quand les munitions ou l'arme changent
     private void EcrireMunitions()
     {
@@ -163,6 +184,7 @@ public class AffichageArmes : MonoBehaviour
         traits[2].anchoredPosition = new Vector2(0f, place);
         traits[3].anchoredPosition = new Vector2(0f, -place);
 
+        MontrerLeBlocage();
         groupeTouche.alpha = Mathf.Clamp01((finTouche - Time.time) / 0.08f);
     }
 }
