@@ -29,6 +29,7 @@ Point de départ : étiquette Git `avant-nuit`. Pour tout annuler : `git reset -
 | VOITURE | 5. Entrer et sortir | faite | 60 réussies, dont 100 entrées et sorties au hasard : jamais bloqué, jamais dans le décor |
 | VOITURE | 6. Réponse de la caisse | faite | 28 réussies : 1 cm d'enfoncement, immobile en 0,8 s, jamais plus de 3 cm ni 1,5° |
 | VOITURE | 7. Les gestes | faite | 78 réussies : clé, ceinture, klaxon, clignotants, phares, essuie-glaces, vitre, radio, frein à main ; le doigt touche chaque commande à moins de 0,5 cm près |
+| VOITURE | 8. Le levier de vitesse | faite | 27 réussies : levier toujours sur le rapport réel, toujours par le point mort, main posée sur la boule dans les cinq rapports, départ sans retard. Série complète : 1185 OK, 1 échec (mesure des pieds à l'arrêt commencée trop tôt ; corrigée, 76 OK, 0 échec). Anciennes suites : 170 OK, 0 échec |
 | RADIO | en entier | faite | 154 réussies : 3 stations, 113 morceaux, deux postes sur la même station au même endroit à 0,01 s près, portières et vitres qui étouffent, 20 voitures sans problème |
 
 Anciens tests (armes, vie, chute) relancés après la dernière étape : 169 réussis, 0 échec. Le jeu compile aussi en dehors de l'éditeur.
@@ -149,6 +150,11 @@ Menu **Tunis Noir > Essais > Lancer tous les essais**. Le jeu démarre dans la s
 - **Corps vivant** : il trébuche au hasard sur un obstacle bas (12 %) ou dans un virage serré en sprint (8 %). Réglable dans `Desequilibre`, coupé pendant les tests.
 - **Cas précis** : après une roulade, le tir est permis au bout de 0,15 s ; la balle part à 0,33 s environ, le temps de lever l'arme.
 - **Cas précis** : si la voiture qui le cache est heurtée, il trébuche quand le coup est léger et s'effondre quand il est fort.
+
+- **Levier** : la conduite n'a pas de vrais rapports. Ils sont calculés d'après la vitesse et servent au levier, au régime et au son ; la conduite ne change pas.
+- **Levier** : quand on braque ou qu'on tire le frein à main, la main lâche le levier aussitôt. Le levier finit alors seul, pour ne rien retarder.
+- **Levier** : au démarrage, il vérifie le point mort avant la clé ; moteur en route 1,07 s après s'être assis.
+- **Levier** : en conduite tranquille, la main droite passe le rapport puis retourne sur la cuisse.
 
 ## Problèmes notés
 

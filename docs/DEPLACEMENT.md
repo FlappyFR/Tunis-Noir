@@ -1108,27 +1108,27 @@ Exemple : pour se rattraper à un bord, deux toits suffisent, avec un écart ré
 
 ## Tests
 
-- [ ] Marche à 1,4 m/s, trot à 4 m/s, sprint à 6,5 m/s sur sol plat
-- [ ] Arrêt en 1,51 m après un sprint et en 0,57 m après un trot (tolérance de 5 cm)
-- [ ] Vitesse de 3,11 m/s au trot sur une montée de 20°
-- [ ] Impossible de monter la pente de 50°
-- [ ] Sprint de 12,5 s avec un souffle de 100, puis bloqué jusqu'à 30
-- [ ] Saut de 0,6 m de haut, et de 3,81 m de long en sprint (tolérance de 5 %)
-- [ ] Chute de 4 m : 12 points sans élan, 6 avec une roulade
+- [x] Marche à 1,4 m/s, trot à 4 m/s, sprint à 6,5 m/s sur sol plat
+- [x] Arrêt en 1,51 m après un sprint et en 0,57 m après un trot (tolérance de 5 cm)
+- [x] Vitesse de 3,11 m/s au trot sur une montée de 20°
+- [x] Impossible de monter la pente de 50°
+- [x] Sprint de 12,5 s avec un souffle de 100, puis bloqué jusqu'à 30
+- [x] Saut de 0,6 m de haut, et de 3,81 m de long en sprint (tolérance de 5 %)
+- [x] Chute de 4 m : 12 points sans élan, 6 avec une roulade
 - [x] Murs de 0,3, 0,5, 0,9, 1,4 et 2,2 m : le bon geste à chaque fois. Mur de 2,8 m : aucun
 - [x] Aucun geste s'il n'y a pas la place derrière l'obstacle
-- [ ] Caméra à 40° : 6° pour les yeux, 24° pour la tête, 10° pour le torse
-- [ ] Accroupi rapide à 2,4 m/s pendant 25 s, puis retour à 1,2 m/s
-- [ ] Impossible de se redresser sous un plafond de 1,5 m
-- [ ] À l'arrêt, caméra à 70° : les pieds ne bougent pas
-- [ ] À l'arrêt, caméra à 110° puis à 170° : le corps finit face à la caméra (tolérance de 2°)
-- [ ] Un coup de caméra de moins de 0,2 s ne déclenche aucun pivot
-- [ ] En marchant, caméra derrière : coup d'œil de 1 s, sans changer de direction
-- [ ] Un pied posé ne glisse pas de plus de 2 cm, à toutes les vitesses entre 0,8 et 6,5 m/s
-- [ ] Marche en visée à 0,88 m/s : rythme de 0,85 et foulée de 0,74
-- [ ] Sur l'escalier, au moins 90 % des pas se posent à plus de 8 cm du bord des marches
-- [ ] Double appui en sprint : environ 4 m en l'air, 3,2 m de roulade, reprise à 5,5 m/s ou plus
-- [ ] Double appui en 0,35 s : saut normal
+- [x] Caméra à 40° : 6° pour les yeux, 24° pour la tête, 10° pour le torse
+- [x] Accroupi rapide à 2,4 m/s pendant 25 s, puis retour à 1,2 m/s
+- [x] Impossible de se redresser sous un plafond de 1,5 m
+- [x] À l'arrêt, caméra à 70° : les pieds ne bougent pas
+- [x] À l'arrêt, caméra à 110° puis à 170° : le corps finit face à la caméra (tolérance de 2°)
+- [x] Un coup de caméra de moins de 0,2 s ne déclenche aucun pivot
+- [x] En marchant, caméra derrière : coup d'œil de 1 s, sans changer de direction
+- [x] Un pied posé ne glisse pas de plus de 2 cm, à toutes les vitesses entre 0,8 et 6,5 m/s
+- [x] Marche en visée à 0,88 m/s : rythme de 0,85 et foulée de 0,74
+- [x] Sur l'escalier, au moins 90 % des pas se posent à plus de 8 cm du bord des marches
+- [x] Double appui en sprint : environ 4 m en l'air, 3,2 m de roulade, reprise à 5,5 m/s ou plus
+- [x] Double appui en 0,35 s : saut normal
 - [x] En marchant vers un vide de 3 m : descente sans dégât. Au trot : chute
 - [x] En marchant vers un vide de 7 m : il reste suspendu
 - [x] Longer un bord pendant 20 m ne déclenche aucune descente
@@ -1137,10 +1137,10 @@ Exemple : pour se rattraper à un bord, deux toits suffisent, avec un écart ré
 - [x] Attraper un bord : les deux mains à moins de 2 cm du vrai bord
 - [x] Tomber à plus de 9 m/s devant un bord : les doigts glissent, la vitesse est divisée par 2
 - [x] Descendre de balcon en balcon, sur trois étages, sans dégât
-- [ ] La caméra ne traverse aucun mur pendant 10 minutes de déplacement au hasard dans les ruelles
-- [ ] Devant plusieurs poteaux à la suite, la distance de la caméra ne fait pas d'allers-retours
-- [ ] Tourner la souris de la même distance donne le même angle à 30, 60 et 120 images par seconde
-- [ ] En visée : sensibilité de 0,70 fois la normale
+- [x] La caméra ne traverse aucun mur pendant 10 minutes de déplacement au hasard dans les ruelles
+- [x] Devant plusieurs poteaux à la suite, la distance de la caméra ne fait pas d'allers-retours
+- [x] Tourner la souris de la même distance donne le même angle à 30, 60 et 120 images par seconde
+- [x] En visée : sensibilité de 0,70 fois la normale
 - [x] Caché derrière un mur de 2 m, puis de 0,9 m : un tir venant d'en face ne touche jamais le joueur. Penché : il ne touche que ce qui dépasse
 - [x] Il ne se met jamais à couvert sans appui sur la touche
 - [x] Le canon ne tire jamais à travers le couvert
@@ -1153,11 +1153,11 @@ Exemple : pour se rattraper à un bord, deux toits suffisent, avec un écart ré
 - [x] Chute de 12 m dans le grand bain : 16 points
 - [x] Chaque ligne du tableau « Cas précis » de la partie 12
 - [x] 1 000 commandes au hasard pendant 10 minutes : aucun blocage, aucune sortie du décor
-- [ ] Les deux pieds touchent le sol à l'arrêt, sur l'escalier et sur la pente de 20°
-- [ ] Remplacer une animation dans le catalogue ne demande aucune modification du code
-- [ ] Chaque animation utilisée figure dans `ANIMATIONS.md` avec son statut
-- [ ] Une version publique du jeu ne peut pas être créée s'il reste une animation ou un modèle provisoire
-- [ ] Changer l'objet Apparence ne demande aucune modification du code, et l'IK fonctionne avec les deux modèles
+- [x] Les deux pieds touchent le sol à l'arrêt, sur l'escalier et sur la pente de 20°
+- [x] Remplacer une animation dans le catalogue ne demande aucune modification du code
+- [x] Chaque animation utilisée figure dans `ANIMATIONS.md` avec son statut
+- [x] Une version publique du jeu ne peut pas être créée s'il reste une animation ou un modèle provisoire
+- [x] Changer l'objet Apparence ne demande aucune modification du code, et l'IK fonctionne avec les deux modèles
 
 ## À régler en jouant
 

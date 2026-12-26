@@ -62,6 +62,7 @@ public class Habitacle : MonoBehaviour
             gameObject.AddComponent<Ceintures>();
             if (!TryGetComponent<EmetteurRadio>(out _)) gameObject.AddComponent<EmetteurRadio>();
             gameObject.AddComponent<EquipementVoiture>();
+            gameObject.AddComponent<LevierVitesse>();
             gameObject.AddComponent<SonHabitacle>();
             gameObject.AddComponent<AffichageRadio>();
         }

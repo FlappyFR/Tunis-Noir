@@ -23,6 +23,9 @@ public static partial class EssaisPhotosVoiture
         (new Vector3(-0.62f, 0.50f, 0.35f), new Vector3(-0.38f, 0.27f, 0.70f), 75f),   // 11 : pieds, de l'autre côté
         (new Vector3(0.45f, 0.80f, -0.25f), new Vector3(-0.37f, 0.72f, -0.25f), 62f),  // 12 : dos contre le siège
         (new Vector3(-0.30f, 1.24f, -0.02f), new Vector3(-0.37f, 0.78f, 0.27f), 82f),  // 13 : le volant de dessus
+        (new Vector3(0.36f, 0.98f, 0.02f), new Vector3(-0.03f, 0.68f, 0.18f), 55f),    // 14 : levier, du siège passager
+        (new Vector3(-0.02f, 1.18f, -0.22f), new Vector3(-0.04f, 0.62f, 0.14f), 62f),  // 15 : levier et frein à main, de dessus
+        (new Vector3(0.30f, 0.78f, 0.24f), new Vector3(0f, 0.69f, 0.20f), 50f),        // 16 : pommeau, de tout près
     };
 
     /// <summary>Lumière d'appoint dans l'habitacle, pour les photos seulement.</summary>

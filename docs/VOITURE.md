@@ -476,7 +476,7 @@ Un panneau de test affiche la cible de chaque main, le geste en cours, les pench
 - [ ] La station ne change jamais avant le contact du doigt
 - [ ] Accélérer, freiner, tourner, klaxonner : aucun retard ajouté
 - [ ] Chaque commande marche au clavier et à la manette, et une action longue ne déclenche jamais l'action courte
-- [ ] Le levier affiche toujours le rapport réel et passe par le point mort
+- [x] Le levier affiche toujours le rapport réel et passe par le point mort
 - [ ] Voiture collée à un mur à gauche : il entre à droite et glisse jusqu'au volant
 - [ ] Voiture bloquée des deux côtés : aucune entrée à travers la tôle
 - [ ] Après chaque sortie, il est debout, hors de la voiture, sur un sol réel, avec toutes ses collisions

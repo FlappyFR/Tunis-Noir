@@ -61,6 +61,25 @@ public class LectureConduite : MonoBehaviour
     /// <summary>Quelqu'un tourne la clé. null = de nouveau automatique.</summary>
     public void PrendreLeContact(bool? allume) => contactManuel = allume;
 
+    /// <summary>À l'arrêt, il met lui-même le point mort. N'a aucun effet sur la conduite, qui n'a pas de rapports.</summary>
+    public void PasserAuPointMort()
+    {
+        if (Rapport == 0 || Mathf.Abs(Vitesse) > 0.5f) return;
+        int ancien = Rapport;
+        Rapport = 0;
+        dernierChangement = Time.time;
+        RapportChange?.Invoke(ancien, 0);
+    }
+
+    /// <summary>Au rythme actuel, il changera encore de rapport dans moins de tant de secondes.</summary>
+    public bool ChangeraDans(float secondes)
+    {
+        if (fiche == null || Rapport < 1 || !MoteurAllume) return false;
+        float vmax = Voiture.MaxSpeedKmh / 3.6f, v = Mathf.Max(0f, Vitesse + AccelerationAvant * secondes), regime = RegimeA(Rapport, v, vmax);
+        if (AccelerationAvant > 0.5f && Accelerateur > 0.05f) return Rapport < fiche.vitesseParRapport.Length && regime > Mathf.Lerp(2500f, fiche.regimeMaximum * 0.92f, Accelerateur);
+        return AccelerationAvant < -0.5f && Rapport > 1 && regime < Mathf.Lerp(1250f, 2900f, Accelerateur);
+    }
+
     /// <summary>Oublie la vitesse précédente (voiture déplacée d'un coup).</summary>
     public void Remettre() => aUneVitesse = false;
 

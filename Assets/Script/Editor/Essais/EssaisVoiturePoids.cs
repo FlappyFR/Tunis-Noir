@@ -75,7 +75,7 @@ public static partial class EssaisVoiture
             {
                 await b.FinImage();
                 decel = Mathf.Min(decel, h.Conduite.AccelerationAvant);
-                pire[c] = Mathf.Max(pire[c], Dos(h, corps).y - repos.y);
+                pire[c] = Mathf.Max(pire[c], Dos(h, corps).y - repos.y - corps.Allonge.x); // sans l'allonge vers le levier : il rétrograde
                 for (int m = 0; m < 2; m++) if (b.Joueur.GetComponent<MainsVolant>().Etat(m) == MainsVolant.EtatMain.Tient && corps.Mains[m].Posee) mains = Mathf.Max(mains, MainAuVolant(h, corps, m));
             }
             b.Note($"freinage à {-decel:0.0} m/s² {(c == 1 ? "avec" : "sans")} ceinture : {pire[c]:0.0}° vers l'avant, mains à {mains * 100f:0.0} cm");

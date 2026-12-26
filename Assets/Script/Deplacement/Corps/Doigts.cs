@@ -10,6 +10,8 @@ public sealed class Doigts
     public static readonly float[] Volant = { 12f, 22f, 20f,  50f, 74f, 40f,  54f, 76f, 42f,  55f, 76f, 42f,  52f, 74f, 40f,  30f };
     public static readonly float[] Index = { 16f, 30f, 22f,  10f, 12f, 8f,  62f, 78f, 40f,  66f, 80f, 40f,  66f, 80f, 40f,  36f };
     public static readonly float[] Pommeau = { 10f, 22f, 16f,  30f, 44f, 26f,  34f, 48f, 28f,  36f, 48f, 28f,  38f, 46f, 28f,  34f };
+    /// <summary>Main posée sur la boule d'un levier de vitesse.</summary>
+    public static readonly float[] Levier = { 6f, 24f, 18f,  40f, 48f, 24f,  43f, 52f, 26f,  46f, 52f, 26f,  46f, 48f, 26f,  26f };
     public static readonly float[] Plats = { 0f, 4f, 4f,  2f, 4f, 3f,  2f, 4f, 3f,  2f, 4f, 3f,  3f, 5f, 3f,  4f };
     public static readonly float[] Pince = { 20f, 28f, 16f,  44f, 46f, 22f,  50f, 58f, 30f,  58f, 66f, 34f,  62f, 70f, 36f,  44f };
 

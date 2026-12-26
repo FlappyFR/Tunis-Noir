@@ -211,6 +211,8 @@ public class CorpsConducteur : MonoBehaviour
     public Vector2 Regard { get; set; }
     /// <summary>Avancée de chaque épaule, en degrés.</summary>
     public Vector2 Epaules { get; set; }
+    /// <summary>Ce que le buste ajoute pour qu'une main atteigne un point trop loin, en degrés.</summary>
+    public Vector3 Allonge => allonge;
     /// <summary>Tête : inclinaison en plus, en degrés.</summary>
     public float TetePenchee { get; set; }
 

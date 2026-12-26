@@ -70,7 +70,9 @@ public static class EssaisVivant
         var faites = new List<Geste>();
         var temps = new List<float>();
         var s = Le<Squelette>(b);
+        await b.Attendre(1.5f); await b.FinImage(); // ses pieds ont fini de se placer après l'essai d'avant
         Vector3 g0 = s.Jambes[0].bas.position, d0 = s.Jambes[1].bas.position;
+        string ouGlisse = "";
         float glisse = 0f, saut = 0f, fin = Time.time;
         Quaternion bassin = s.Bassin.rotation;
         Geste en = Geste.Attente, precedent = Geste.Attente;
@@ -91,7 +93,8 @@ public static class EssaisVivant
             float a1 = Quaternion.Angle(bassin, s.Bassin.rotation);
             if (a1 > saut) { saut = a1; ouSaut = $"{c.AttenteEnCours} après {Time.time - quand:0.00} s, avant : {precedent}"; }
             bassin = s.Bassin.rotation;
-            glisse = Mathf.Max(glisse, Mathf.Max(Vector3.ProjectOnPlane(s.Jambes[0].bas.position - g0, Vector3.up).magnitude, Vector3.ProjectOnPlane(s.Jambes[1].bas.position - d0, Vector3.up).magnitude));
+            float loin = Mathf.Max(Vector3.ProjectOnPlane(s.Jambes[0].bas.position - g0, Vector3.up).magnitude, Vector3.ProjectOnPlane(s.Jambes[1].bas.position - d0, Vector3.up).magnitude);
+            if (loin > glisse) { glisse = loin; ouGlisse = $"{c.AttenteEnCours} après {Time.time - quand:0.0} s"; }
         }
         bool deuxFois = false, bonDelai = temps.Count > 0;
         for (int i = 1; i < faites.Count; i++) deuxFois |= faites[i] == faites[i - 1];
@@ -100,7 +103,7 @@ public static class EssaisVivant
         b.Vrai("jamais deux fois de suite le même", !deuxFois);
         b.Vrai("toutes les 6 à 15 s", bonDelai, string.Join(" ", temps.ConvertAll(t => t.ToString("0.0"))));
         b.Vrai("les passages sont doux", saut < 3f, $"bassin : {saut:0.0}° en une image au plus, {ouSaut}");
-        b.Vrai("ses pieds ne glissent pas loin", glisse < 0.12f, $"{glisse * 100f:0} cm");
+        b.Vrai("ses pieds ne glissent pas loin", glisse < 0.12f, $"{glisse * 100f:0} cm, {ouGlisse}");
         // Il bouge : le geste s'arrête tout de suite
         a.intervalle = new Vector2(0.2f, 0.3f);
         await b.Placer(Plat);

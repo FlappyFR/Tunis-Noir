@@ -266,7 +266,7 @@ public class MainsVolant : MonoBehaviour
         // Au clavier, on dose par petits coups : c'est la moyenne qui compte
         allure = Vector2.Lerp(allure, new Vector2(l.AccelerationLaterale, l.AccelerationAvant), 1f - Mathf.Exp(-dt / 0.4f));
         bool calme = Mathf.Abs(angle) < 14f && Mathf.Abs(vitesse) < 60f && allure.y is > -2.8f and < 3.6f && Mathf.Abs(allure.x) < 1.5f
-                     && l.VitesseKmh is > 15f and < 95f && !l.FreinAMain && l.Frein < 0.05f && mains[0].prete == null && (mains[1].prete == null || mains[1].prete == Cuisse);
+                     && l.VitesseKmh is > 15f and < 95f && !l.FreinAMain && l.Frein < 0.05f && mains[0].prete == null && (mains[1].prete == null || mains[1].prete == Cuisse || mains[1].prete is ChangementVitesse); // changer de vitesse reste une conduite tranquille
         EstCalme = calme;
         tranquille = calme ? tranquille + dt : 0f;
         if (!UneSeuleMain && tranquille > tranquilleDepuis && mains[0].etat == EtatMain.Tient && mains[1].etat == EtatMain.Tient)

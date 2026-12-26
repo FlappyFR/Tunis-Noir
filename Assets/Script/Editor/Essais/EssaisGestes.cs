@@ -44,6 +44,7 @@ public static class EssaisGestes
         b.Vrai("assis, moteur encore coupe", !h.Conduite.MoteurAllume && h.Conduite.Regime < 400f, h.Conduite.Regime);
         b.Vrai("la conduite repond deja", h.Conduite.Voiture.HasDriver);
         b.Vrai("tableau de bord eteint avant la cle", !e.Contact);
+        await b.Jusqua(() => Equals(c.Mains[1].Cible, "clé"), 1.5f); // il vérifie d'abord le point mort
         await Contact(b, g, 1, "contact");
         b.Vrai("les doigts tiennent la cle (cm)", Doigt(c, 1, 1, h, ContactVehicule.Clef) < 3.5f, Doigt(c, 1, 1, h, ContactVehicule.Clef));
         b.Vrai("voyants d'abord, moteur ensuite", e.Contact && !h.Conduite.MoteurAllume && e.VoyantAllume("Batterie") && e.VoyantAllume("Ceinture"));

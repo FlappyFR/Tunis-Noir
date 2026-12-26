@@ -204,7 +204,8 @@ public class EquipementVoiture : MonoBehaviour
         commodoDroit = Mathf.MoveTowards(commodoDroit, EssuieGlaces * 0.5f * h.Course(PieceVehicule.CommodoDroit), 110f * dt);
         h.Tourner(PieceVehicule.CommodoDroit, commodoDroit);
         // Le levier claque de cran en cran ; la main le rattrape
-        bool serre = c.FreinAMain;
+        if (Mathf.Abs(c.Vitesse) > 0.8f || (c.MoteurAllume && c.Accelerateur > 0.05f)) FreinDeParking = false;
+        bool serre = c.FreinAMain || FreinDeParking;
         if (serre != freinAvant)
         {
             freinAvant = serre;
@@ -215,6 +216,9 @@ public class EquipementVoiture : MonoBehaviour
         h.Tourner(PieceVehicule.FreinAMain, levier);
         h.Glisser(PieceVehicule.Detresse, Detresse ? h.Course(PieceVehicule.Detresse) * 0.6f : 0f);
     }
+
+    /// <summary>Frein à main serré par le conducteur en se garant. Seulement le levier : la conduite garde la voiture immobile toute seule.</summary>
+    public bool FreinDeParking { get; set; }
 
     private void Clignoter(float dt)
     {

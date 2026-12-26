@@ -107,21 +107,51 @@ public class GestesHabitacle : MonoBehaviour
         Demander(new Geste
         {
             nom = "contact", main = 1, enVirage = true, utile = () => contactAFaire,
-            interrompu = () => { if (contactAFaire) DemarrerToutDeSuite(); },
+            interrompu = () => { FinirDeVerifier(); if (contactAFaire) DemarrerToutDeSuite(); },
+            // Pied sur l'embrayage, il fait jouer le levier pour vérifier le point mort, puis tourne la clé
             etapes = new[] { new Etape
             {
-                cible = "clé", aller = 0.30f, prise = Clef, yeux = () => h.PointAuRepos(ContactVehicule.Clef), detour = new Vector3(0.5f, 0.2f, -0.8f), ecart = 0.06f,
+                cible = "pommeau", aller = 0.17f, prise = () => boite.SurLePommeau(), detour = new Vector3(0.1f, 0.5f, -0.6f), ecart = 0.035f,
+                trajet = _ => boite.Verifie = true,
+                reste = t =>
+                {
+                    if (boite.Levier != null) boite.Levier.Jeu = new Vector2(5f * Mathf.Sin(Mathf.Clamp01(t / 0.14f) * Mathf.PI * 2f), 0f);
+                    if (t < 0.14f) return true;
+                    if (boite.Levier != null) boite.Levier.Jeu = Vector2.zero;
+                    return false;
+                },
+            }, new Etape
+            {
+                cible = "clé", aller = 0.19f, prise = Clef, yeux = () => h.PointAuRepos(ContactVehicule.Clef), detour = new Vector3(0.5f, 0.2f, -0.8f), ecart = 0.04f,
                 contact = () => e.TournerLaClef(1),
                 reste = t =>
                 {
                     if (dur && t > tourne && !tousse) { tousse = true; e.TournerLaClef(2); e.Demarrer(false); }
                     float prend = tourne + (dur ? 1.35f : 0f);
                     if (t > prend && !demarre) { demarre = true; e.TournerLaClef(2); e.Demarrer(true); }
-                    if (t > prend + 0.42f && contactAFaire) { contactAFaire = false; h.Conduite.PrendreLeContact(true); e.TournerLaClef(1); }
+                    if (t > prend + 0.36f && contactAFaire) { contactAFaire = false; h.Conduite.PrendreLeContact(true); e.TournerLaClef(1); }
+                    if (!contactAFaire) FinirDeVerifier();
                     return contactAFaire;
                 },
             } },
         });
+        // Moteur en route, il desserre le frein à main
+        if (e.FreinDeParking)
+            Demander(new Geste
+            {
+                nom = "desserrer", main = 1, enVirage = true, utile = () => e.FreinDeParking && (contactAFaire || h.Conduite.MoteurAllume),
+                etapes = new[] { new Etape { cible = "frein à main", aller = 0.22f, ecart = 0.04f, detour = new Vector3(0.3f, 0.6f, -0.3f), prise = Frein, contact = () => e.FreinDeParking = false, reste = t => t < 0.20f } },
+            });
+    }
+
+    private ChangementVitesse laBoite;
+    private ChangementVitesse boite => laBoite != null ? laBoite : laBoite = GetComponent<ChangementVitesse>();
+
+    private void FinirDeVerifier()
+    {
+        if (boite == null) return;
+        boite.Verifie = false;
+        if (boite.Levier != null) boite.Levier.Jeu = Vector2.zero;
     }
 
     // Il accélère avant d'avoir fini : la conduite n'attend jamais, le moteur prend tout de suite
@@ -129,6 +159,7 @@ public class GestesHabitacle : MonoBehaviour
     {
         if (!contactAFaire) return;
         contactAFaire = false;
+        FinirDeVerifier();
         h.Conduite.PrendreLeContact(true);
         e.Demarrer(true);
     }
@@ -146,9 +177,20 @@ public class GestesHabitacle : MonoBehaviour
             Demander(new Geste
             {
                 nom = "couper", main = 1, enVirage = true, presse = true,
-                etapes = new[] { new Etape { cible = "clé", aller = 0.22f, prise = Clef, contact = () => { e.TournerLaClef(0); h.Conduite.PrendreLeContact(false); }, reste = t => t < 0.10f, ecart = 0.03f } },
+                etapes = SeGarer(),
             });
         if (Attache) SeDetacher(rapide ? 0.18f : 0.24f);
+    }
+
+    // Point mort, frein à main, contact coupé
+    private Etape[] SeGarer()
+    {
+        var liste = new List<Etape>();
+        if (h.Conduite.Rapport != 0)
+            liste.Add(new Etape { cible = "pommeau", aller = 0.15f, prise = () => boite.SurLePommeau(), detour = new Vector3(0.1f, 0.5f, -0.6f), ecart = 0.03f, contact = () => h.Conduite.PasserAuPointMort(), reste = t => t < 0.12f });
+        liste.Add(new Etape { cible = "frein à main", aller = 0.15f, prise = Frein, detour = new Vector3(0.3f, 0.6f, -0.3f), ecart = 0.03f, contact = () => e.FreinDeParking = true, reste = t => t < 0.10f });
+        liste.Add(new Etape { cible = "clé", aller = 0.19f, prise = Clef, ecart = 0.03f, contact = () => { e.TournerLaClef(0); h.Conduite.PrendreLeContact(false); }, reste = t => t < 0.06f });
+        return liste.ToArray();
     }
 
     /// <summary>Rien ne le retient plus au siège.</summary>
@@ -162,6 +204,7 @@ public class GestesHabitacle : MonoBehaviour
         if (poids != null) poids.Ceinture = false;
         if (ceintures != null) ceintures.Lacher(0);
         klaxon = vitre = contactAFaire = false;
+        FinirDeVerifier();
     }
 
     public void Ceinture()
@@ -492,7 +535,7 @@ public class GestesHabitacle : MonoBehaviour
 
     private void LateUpdate()
     {
-        if (!corps.Assis || !corps.Conduit) { if (h is not null) { foreach (var m in mains) { m.file.Clear(); m.geste = null; } h = null; e = null; klaxon = vitre = contactAFaire = false; if (poids != null) poids.Ceinture = false; } return; }
+        if (!corps.Assis || !corps.Conduit) { if (h is not null) { foreach (var m in mains) { m.file.Clear(); m.geste = null; } h = null; e = null; klaxon = vitre = contactAFaire = false; FinirDeVerifier(); if (poids != null) poids.Ceinture = false; } return; }
         Connaitre();
         if (corps.Libre.HasValue || e == null) return;
         float dt = Time.deltaTime;
