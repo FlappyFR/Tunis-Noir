@@ -45,6 +45,7 @@ public class MainPlaie : MonoBehaviour
     }
 
     private float prochainChoix;
+    private ReactionBalle reaction;
     private AppuiDecor appui;
     private ArmePNJ arme;
     private FichePNJ fiche;
@@ -60,6 +61,9 @@ public class MainPlaie : MonoBehaviour
         if (arme == null) TryGetComponent(out arme);
         if (arme != null) arme.MainPrise = Plaie != null && !RegardeSaMain;
         if (fiche == null) fiche = FichePNJ.De(gameObject);
+        // Trop loin de la caméra : personne ne voit sa main
+        if (reaction == null) TryGetComponent(out reaction);
+        if (reaction != null && reaction.Distance != Detail.Complet) { Lacher(); return; }
         // Il se traîne par terre : ses mains servent à avancer
         if (personne.Allonge && personne.PoseAuSol is Geste.Ramper or Geste.RamperAssis) { Lacher(); return; }
         Blessures.Plaie choix = null;

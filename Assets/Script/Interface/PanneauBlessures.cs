@@ -22,9 +22,28 @@ public class PanneauBlessures : PanneauBase
         Ajouter("Issue", () => Qui == null ? "-" : Qui.Sante.Issue.ToString());
         Ajouter("État", Etat);
         Ajouter("Il fait", () => Qui != null && Qui.TryGetComponent<CombattantPNJ>(out var c) ? c.Choix.ToString() + (Qui.TryGetComponent<ArmePNJ>(out var a) ? a.EstSortie ? $", arme en main ({a.EnMain.Etat.balles})" : a.Perdue != null ? ", arme au sol" : "" : "") : "-");
+        Ajouter("Secousse et délai", () => R == null ? "-" : $"{R.Derniere.secousse:0.0} ({R.Derniere.reaction}), {R.Derniere.delai:0.00} s" + (R.Actuelle != ReactionBalle.Etape.Rien ? $", {R.Actuelle} encore {R.Reste:0.0} s" : ""));
+        Ajouter("Adrénaline et douleur", () => Qui != null && Qui.TryGetComponent<Adrenaline>(out var a) ? $"{a.Valeur:0} et {a.Douleur:0}" : "-");
+        Ajouter("Chute", Chute);
+        Ajouter("Appui", () => Qui != null && Qui.TryGetComponent<AppuiDecor>(out var a) && a.Main >= 0 ? $"{a.Quoi}, main {(a.Main == 0 ? "gauche" : "droite")}" + (a.Tient ? ", tient" : "") : "aucun");
+        Ajouter("Suite", () => Qui != null && Qui.TryGetComponent<SuiteBlesse>(out var s) ? s.Actuelle.ToString() + (Qui.TryGetComponent<VoixBlesse>(out var v) && v.Nombre > 0 ? $", voix : {v.Dernier}" : "") : "-");
+        Ajouter("Détail", () => R == null ? "-" : $"{R.Niveau}, {DetailReaction.Nombre} réaction(s) complète(s) sur {DetailReaction.Maximum}");
         AjouterInterrupteur("Montrer le sang", () => Sang.Visible, v => Sang.Visible = v);
-        AjouterInterrupteur("Dessiner zones, organes et balles", () => DessinBlessures.Actif, v => DessinBlessures.Actif = v);
+        AjouterInterrupteur("Dessiner zones, balles, pas et appuis", () => DessinBlessures.Actif, v => DessinBlessures.Actif = v);
+        AjouterBouton("Rejouer la même balle", () => RejouerBalle.MemePersonne());
+        AjouterBouton("Personne suivante", () => RejouerBalle.PersonneSuivante());
         AjouterBouton("Remettre à neuf", () => { if (Qui == null) return; if (Qui.TryGetComponent<EtatBlesse>(out var e)) e.RemettreANeuf(); else Qui.RemettreANeuf(); });
+    }
+
+    private static ReactionBalle R => Qui != null && Qui.TryGetComponent<ReactionBalle>(out var r) ? r : null;
+
+    private string Chute()
+    {
+        if (R == null || R.Derniere.reaction != Reaction.Tombe && R.Notes.Count == 0) return "aucune";
+        t.Clear();
+        t.Append(R.DerniereChute);
+        for (int i = 0; i < R.Notes.Count; i++) t.Append(i == 0 ? " (" : ", ").Append(R.Notes[i].chute).Append(' ').Append(R.Notes[i].note.ToString("0.0"));
+        return t.Append(R.Notes.Count > 0 ? ")" : "").ToString();
     }
 
     private static string Etat()

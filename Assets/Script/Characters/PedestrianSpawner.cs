@@ -192,7 +192,7 @@ public class PedestrianSpawner : MonoBehaviour
     /// <summary>Le joueur voit-il ce point ? (dans le champ de la caméra et sans obstacle entre les deux)</summary>
     private bool IsVisible(Vector3 point, Transform ignore)
     {
-        var cam = Camera.main;
+        var cam = OeilDuJoueur.Camera; // la caméra du joueur n'a pas toujours l'étiquette MainCamera
         if (cam == null) return false;
 
         Vector3 viewport = cam.WorldToViewportPoint(point);

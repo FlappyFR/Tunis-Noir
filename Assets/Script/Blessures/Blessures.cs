@@ -127,6 +127,7 @@ public class Blessures : MonoBehaviour
         Dernier = r;
         DerniereVictime = this;
         DessinBlessures.Noter(i);
+        RejouerBalle.Noter(this, i);
         if (!r.arreteeParLeCasque && t.os != null && i.type is not (TypeDeDegats.Feu or TypeDeDegats.Explosion or TypeDeDegats.Choc or TypeDeDegats.BalleCaoutchouc)) Ouvrir(i, r);
         VaEtreTouche?.Invoke(i, r);
         if (r.mort) Sante.Tuer(i.tireur);

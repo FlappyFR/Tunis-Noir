@@ -37,6 +37,8 @@ public class ProtectionChute : MonoBehaviour
         if (arme == null) TryGetComponent(out arme);
     }
 
+    private ReactionBalle reaction;
+
     private void LateUpdate()
     {
         float dt = Time.deltaTime;
@@ -50,6 +52,8 @@ public class ProtectionChute : MonoBehaviour
         avant = p;
         vue = true;
         if (!corps.ChuteConsciente || !corps.Proche) return;
+        if (reaction == null) TryGetComponent(out reaction);
+        if (reaction != null && reaction.Niveau != Detail.Complet) { Main = -1; return; }
         // Il va toucher le sol dans tant de secondes
         corps.Sol(p, out float sol, out Vector3 normale);
         float h = Mathf.Max(0f, p.y - sol - 0.16f), g = 9.81f, bas = Mathf.Max(0f, -vitesseY);

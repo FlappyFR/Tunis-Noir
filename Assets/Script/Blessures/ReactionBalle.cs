@@ -24,6 +24,17 @@ public class ReactionBalle : MonoBehaviour
     public ImpactBalle DernierImpact => impact;
     /// <summary>Temps restant dans l'étape, en secondes.</summary>
     public float Reste => Actuelle == Etape.Rien ? 0f : Mathf.Max(0f, fin - Time.time);
+    /// <summary>Ce qui est calculé pour lui : selon la distance de la caméra et le nombre de blessés autour.</summary>
+    public Detail Niveau => allege ? Detail.Simple : Distance;
+    /// <summary>Selon la distance seulement.</summary>
+    public Detail Distance { get; private set; }
+    /// <summary>De l'impact jusqu'à ce qu'il tienne debout ou soit posé au sol.</summary>
+    public bool EnCours => isActiveAndEnabled && (Actuelle != Etape.Rien || tombeA >= 0f || corps.EnChute || rattrapage.EnCours || appui.SeTient);
+    /// <summary>Une cinquième personne est touchée : il finit sans nouvel appui, sans nouveau pas et sans jeu de regard. Rien ne s'arrête d'un coup.</summary>
+    public void PasserEnSimple() { allege = true; regards.Clear(); }
+    private bool allege;
+    private float prochaineDistance;
+
     /// <summary>Il vient de comprendre qu'il est touché.</summary>
     public event Action Decouvre;
     /// <summary>Sa réaction commence.</summary>
@@ -46,6 +57,7 @@ public class ReactionBalle : MonoBehaviour
     private Foulee foulee;
     private Respiration souffle;
     private MainPlaie main;
+    private VoixBlesse voix;
     private ImpactBalle impact;
     private ResultatImpact resultat;
     private float fin, criA = -1f, courbe, courbeVoulue, bloqueJusqua, coeurJusqua = -1f, finCourbe;
@@ -90,7 +102,12 @@ public class ReactionBalle : MonoBehaviour
         adrenaline.DelaiPris += calcul.delaiDuCri;
         Derniere = calcul;
         bool muet = etat.Actuel == EtatDuCorps.Mort;
-        if (!muet && effets != null) effets.Crier(SonsDuCorps.ParDefaut.criBref, 0.7f); // le souffle coupé
+        if (voix == null) TryGetComponent(out voix);
+        if (voix != null) { if (muet) voix.Couper(); else voix.Impact(); }
+        Distance = DetailReaction.SelonLaDistance(transform.position, Distance);
+        prochaineDistance = Time.time + 0.4f;
+        allege = false;
+        if (!muet && Distance == Detail.Complet) DetailReaction.Prendre(this);
 
         if (muet)
         {
@@ -168,7 +185,7 @@ public class ReactionBalle : MonoBehaviour
         if (court && r == Reaction.Vacille) r = Reaction.Tombe; // en pleine course, aucun pas ne rattrape ça
         // Un mur, une table, quelqu'un : sa main libre y va, et c'est un pied de plus
         SEstRetenu = false;
-        if (r >= Reaction.Vacille && !court && etat.Conscient && !etat.HorsDeCombat && zone is not (ZoneDuCorps.Mollet or ZoneDuCorps.Pied) && appui.Chercher(d)
+        if (r >= Reaction.Vacille && Niveau == Detail.Complet && !court && etat.Conscient && !etat.HorsDeCombat && zone is not (ZoneDuCorps.Mollet or ZoneDuCorps.Pied) && appui.Chercher(d)
             && r == Reaction.Tombe && !etat.Rampe && !JambeCoupee(zone) && appui.Retient(enAttente.secousse)) { r = Reaction.Vacille; SEstRetenu = true; }
         Reagit?.Invoke(r);
         if (r == Reaction.Tombe)
@@ -188,8 +205,8 @@ public class ReactionBalle : MonoBehaviour
         plieApres = zone == ZoneDuCorps.Foie;
         int malade = JambeQuiNePortePas();
         rattrapage.Lourdeur = Mathf.Clamp01((etat.Blessures.Plaies.Count - 1) * 0.5f);
-        if (corps.Proche) rattrapage.Commencer(d, enAttente.secousse, malade, r == Reaction.Vacille || !Vise());
-        else if (r == Reaction.Vacille) etat.Geste(Geste.Vaciller, 1.2f, d * 0.5f);
+        if (corps.Proche && Niveau != Detail.Simple) rattrapage.Commencer(d, enAttente.secousse, malade, r == Reaction.Vacille || !Vise());
+        else if (r == Reaction.Vacille || Niveau == Detail.Simple) etat.Geste(Geste.Vaciller, r == Reaction.Vacille ? 1.2f : 0.8f, d * 0.5f);
     }
 
     private static bool JambeCoupee(ZoneDuCorps z) => z is ZoneDuCorps.Cuisse or ZoneDuCorps.Bassin or ZoneDuCorps.Genou;
@@ -224,8 +241,9 @@ public class ReactionBalle : MonoBehaviour
         if (resultat.zone is ZoneDuCorps.Cuisse) etat.ResterAuSol(3f);
         if (vide) { corps.Effondrer(elan.normalized * Mathf.Max(1.7f, elan.magnitude), 0.8f, 1f, 0.4f, etat.Conscient); return; }
         if (elan.sqrMagnitude < 0.01f) elan = corps.Moteur.Vitesse + Plat(impact.direction) * (enAttente.secousse / 20f);
-        var s = Situation(elan);
-        var c = ChuteImposee ?? ChoixChute.Choisir(s, ALaPlace, Notes);
+        Chute? c;
+        if (Niveau == Detail.Simple && ChuteImposee == null && etat.Conscient) { Notes.Clear(); c = Vector3.Dot(Plat(impact.direction), transform.forward) > 0f ? Chute.Genoux : Chute.Cote; }
+        else c = ChuteImposee ?? ChoixChute.Choisir(Situation(elan), ALaPlace, Notes);
         DerniereChute = c ?? Chute.CoupeNet;
         if (c is null or Chute.CoupeNet || !Chuter(c.Value, elan))
         {
@@ -328,7 +346,7 @@ public class ReactionBalle : MonoBehaviour
         bool jambe = CalculImpact.EstUneJambe(resultat.zone) && impact.touche.cote >= 0;
         var d = new CorpsPNJ.DemandeDeChute
         {
-            geste = EnMiroir(c) ? f.miroir : f.geste, debut = f.debut, chemin = f.chemin, contact = f.contact, vitesse = Mathf.Lerp(0.9f, 1.1f, fiche.Hasard(35)),
+            geste = EnMiroir(c) ? f.miroir : f.geste, debut = f.debut + 0.05f * fiche.Hasard(41), // deux voisins ne partent jamais à la même image chemin = f.chemin, contact = f.contact, vitesse = Mathf.Lerp(0.9f, 1.1f, fiche.Hasard(35)),
             elan = c == Chute.Emporte ? elan * 0.8f : elan * 0.6f, frein = c == Chute.Emporte ? 0.9f : 2.6f, conscient = etat.Conscient, muscles = etat.Conscient ? 0.55f : 0f,
             sansForce = jambe ? corps.Squelette.Jambes[impact.touche.cote].haut : null, mainTenue = appui.Main + 1,
         };
@@ -380,6 +398,7 @@ public class ReactionBalle : MonoBehaviour
     {
         regards.Clear();
         prochainRegard = 0f;
+        if (Niveau != Detail.Complet) return;
         if (lacher == null) TryGetComponent(out lacher);
         if (lacher != null && Time.time - lacher.DerniereFois < 4f) regards.Enqueue(new Coup { quoi = 3, duree = 0.55f });
         float c = fiche.Courage;
@@ -444,8 +463,9 @@ public class ReactionBalle : MonoBehaviour
         if (attendLeCri && t >= criA && etat.Conscient)
         {
             attendLeCri = false;
-            if (effets != null) effets.Crier(SonsDuCorps.ParDefaut.criAh);
+            if (voix != null) voix.Comprendre();
         }
+        if (t >= prochaineDistance) { prochaineDistance = t + 0.4f; Distance = DetailReaction.SelonLaDistance(transform.position, Distance); if (allege && !EnCours) allege = false; }
         SuivreLeRegard();
         if (souffle != null) Respirer(t);
     }

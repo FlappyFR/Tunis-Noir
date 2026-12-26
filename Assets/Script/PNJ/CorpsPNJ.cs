@@ -145,6 +145,7 @@ public class CorpsPNJ : MonoBehaviour
         capsule.enabled = false;
         Ragdoll.EnableRagdoll(vitesse, bas, haut, marche);
         Ragdoll.Muscles(muscles, conscient);
+        if (!conscient) Ragdoll.Inerte();
         physiques.Remove(this);
         physiques.Add(this);
         if (!deja) Tombe?.Invoke();
@@ -650,7 +651,7 @@ public class CorpsPNJ : MonoBehaviour
     private void Mesurer()
     {
         prochaineMesure = Time.time + 0.5f;
-        var oeil = Camera.main;
+        var oeil = OeilDuJoueur.Camera;
         bool pres = oeil == null || (oeil.transform.position - transform.position).sqrMagnitude < distanceIK * distanceIK * (proche ? 1.2f : 1f);
         if (pres == proche) return;
         proche = pres;

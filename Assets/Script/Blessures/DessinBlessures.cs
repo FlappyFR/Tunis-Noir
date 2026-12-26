@@ -83,6 +83,24 @@ public class DessinBlessures : MonoBehaviour
             Ellipse(foie, q * Vector3.right * demi.x, q * Vector3.up * demi.y);
             Ellipse(foie, q * Vector3.forward * demi.z, q * Vector3.up * demi.y);
         }
+        // Son pied va là, sa main ici : le point de rattrapage, la plaie pressée, l'appui trouvé
+        foreach (var c in ZonesDuCorps.Tous)
+        {
+            if (c == null || (c.transform.position - oeil).sqrMagnitude > 900f) continue;
+            if (c.TryGetComponent<Rattrapage>(out var pas) && pas.EnCours)
+            {
+                GL.Color(Color.cyan);
+                Ellipse(pas.Point + Vector3.up * 0.02f, Vector3.right * 0.12f, Vector3.forward * 0.12f);
+                GL.Vertex(c.transform.position + Vector3.up * 0.02f); GL.Vertex(pas.Point + Vector3.up * 0.02f);
+            }
+            if (c.TryGetComponent<MainPlaie>(out var main) && main.Plaie != null) { GL.Color(Color.magenta); Ellipse(main.Plaie.Point, cam.transform.right * 0.04f, cam.transform.up * 0.04f); }
+            if (c.TryGetComponent<AppuiDecor>(out var appui) && appui.Main >= 0)
+            {
+                GL.Color(appui.Tient ? Color.green : Color.white);
+                Ellipse(appui.Point, cam.transform.right * 0.06f, cam.transform.up * 0.06f);
+                GL.Vertex(appui.Point); GL.Vertex(appui.Point + appui.Normale * 0.25f);
+            }
+        }
         foreach (var (depart, point, fin) in balles)
         {
             GL.Color(new Color(1f, 1f, 0.4f)); GL.Vertex(depart); GL.Vertex(point);

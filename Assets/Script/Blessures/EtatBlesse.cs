@@ -72,6 +72,11 @@ public class EtatBlesse : MonoBehaviour
         Sante = GetComponent<Sante>();
         if (!TryGetComponent(out main)) main = gameObject.AddComponent<MainPlaie>();
         Sante.EntreEnAgonie = true;
+        // Tout ce qui sert à la première balle est chargé avant elle
+        Sang.Preparer();
+        SonsDuCorps.ParDefaut.Charger();
+        _ = ReglagesZones.ParDefaut.table;
+        _ = ReglagesReactions.ParDefaut.table;
         gesteDeDouleur = new Etat("Touché", Priorites.Choc) { PiloteLeCorps = true, PrendLeHaut = true, FinAutomatique = true, IK = new Poids(1f, 0.4f, 1f, 0f), VerrouillerLesPieds = true, Fin = _ => FinDuGeste() };
         etatSonne = new Etat("Sonné", Priorites.Choc) { PiloteLeCorps = true, PrendLeHaut = true, IK = new Poids(1f, 0.2f, 1f, 0f), Fin = _ => FinDuGeste() };
     }
@@ -90,6 +95,7 @@ public class EtatBlesse : MonoBehaviour
         if (!qui.TryGetComponent<AppuiDecor>(out _)) qui.AddComponent<AppuiDecor>();
         if (!qui.TryGetComponent<ReactionBalle>(out _)) qui.AddComponent<ReactionBalle>();
         if (!qui.TryGetComponent<SuiteBlesse>(out _)) qui.AddComponent<SuiteBlesse>();
+        if (!qui.TryGetComponent<VoixBlesse>(out _)) qui.AddComponent<VoixBlesse>();
         if (qui.TryGetComponent<ArmePNJ>(out _) && !qui.TryGetComponent<LacherArme>(out _)) qui.AddComponent<LacherArme>();
         return e;
     }
@@ -365,6 +371,7 @@ public class EtatBlesse : MonoBehaviour
         SaitQuIlEstTouche = true;
         if (TryGetComponent<SuiteBlesse>(out var suite)) suite.RemettreANeuf();
         if (TryGetComponent<ReactionBalle>(out var reaction)) reaction.RemettreANeuf();
+        if (TryGetComponent<VoixBlesse>(out var voix)) voix.RemettreANeuf();
         corps.RemettreDebout();
         Actuel = EtatDuCorps.Debout;
         Limites();

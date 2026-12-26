@@ -29,6 +29,18 @@ public class SonsDuCorps : ScriptableObject
     [Tooltip("Souffle coupé, très court.")] public SonVarie criBref = new SonVarie();
     [Tooltip("Surprise plus que douleur.")] public SonVarie criAh = new SonVarie();
     public SonVarie criFort = new SonVarie(), gemissement = new SonVarie();
+    [Tooltip("Vraies paroles, en tunisien. Vide : un grognement bref à la place.")] public SonVarie juron = new SonVarie();
+    [Tooltip("Respiration entre les dents. Vide : une inspiration très basse à la place.")] public SonVarie souffleSerre = new SonVarie();
+
+    [System.NonSerialized] private bool charges;
+    /// <summary>Met en mémoire les sons des blessés : aucun arrêt de l'image au premier cri.</summary>
+    public void Charger()
+    {
+        if (charges) return;
+        charges = true;
+        foreach (var s in new[] { impactCorps, impactArme, corpsTombe, criBref, criAh, criFort, gemissement, juron, souffleSerre, inspiration })
+            foreach (var f in s.fichiers) if (f != null && f.loadState == AudioDataLoadState.Unloaded) f.LoadAudioData();
+    }
 
     private static SonsDuCorps parDefaut;
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] private static void Vider() => parDefaut = null;

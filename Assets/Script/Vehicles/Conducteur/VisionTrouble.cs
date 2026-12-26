@@ -62,7 +62,7 @@ public class VisionTrouble : MonoBehaviour
         volume.enabled = neutre.enabled = visible;
         if (visible)
         {
-            var c = Camera.main;
+            var c = OeilDuJoueur.Camera;
             image = c != null ? c.GetUniversalAdditionalCameraData() : null;
             if (image == null) return;
             avant = image.renderPostProcessing;

@@ -105,6 +105,12 @@ Point de départ : étiquette Git `avant-nuit`. Pour tout annuler : `git reset -
 - **Relevés** : main au mur s'il y en a un à 80 cm, repousse l'aide si un ami est à côté et s'il a du courage, sinon d'un coup ou en deux fois selon la personne.
 - **Pieds nus des passants** : ils ont maintenant le même corps sans pieds que le joueur. Le modèle d'origine n'est pas modifié.
 
+- **Voix** : un cri fort seulement après deux cris plus doux, toutes personnes confondues. Celui qui se fige ne dit plus rien.
+- **Cinquième blessé de près** : le plus ancien finit sans nouvel appui ni nouveau pas. Sa main reste sur sa plaie : la retirer se verrait.
+- **La vraie caméra** : celle du joueur n'a pas l'étiquette « MainCamera ». Mes scripts et l'apparition des piétons passent maintenant par `OeilDuJoueur`.
+- **Corps sans vie** : les semelles glissent et les genoux tombent sur le côté, au lieu de rester pliés en l'air.
+- **Première balle** : le sang et les cris sont chargés à l'avance. L'image ne saute plus au premier tir.
+
 ## Avancement
 
 | Partie | Étape | État | Tests |
@@ -146,6 +152,7 @@ Point de départ : étiquette Git `avant-nuit`. Pour tout annuler : `git reset -
 | RÉACTIONS | 6. Les chutes et la protection | faites | 52 réussies (36 pour les six chutes, 3 face à un mur, 2 coupé net, 11 pour le choix), photos `reaction_chutes` regardées |
 | RÉACTIONS | 7. S'appuyer sur le décor, et la chute « retenu » | faites | 25 réussies (mur, table, voiture, poteau, rambarde, chaise, voisin), 64 anciennes relancées (délai, pas, main, choix de la chute), photos `reaction_appui` regardées |
 | RÉACTIONS | 8. La suite : six comportements, rester au sol, se relever à sa façon | faites | 23 réussies (groupe « Suite »), 83 essais « Zones » relancés après le changement de maillage, photos `reaction_suites` et `reaction_releves` regardées |
+| RÉACTIONS | 9. La voix, les niveaux de détail et le panneau F4 | faites | 22 réussies (groupe « Voix »), 1 ancienne relancée (« coupé net »), photos `reaction_panneau` et `reaction_blesse_ou_mort` regardées |
 
 Anciens tests (armes, vie, chute) relancés après la dernière étape : 169 réussis, 0 échec. Le jeu compile aussi en dehors de l'éditeur.
 
@@ -323,3 +330,6 @@ Menu **Tunis Noir > Essais > Lancer tous les essais**. Le jeu démarre dans la s
 - Face à un mur tout proche, la main ne glisse que de 25 cm : les genoux touchent le mur et la physique prend le relais avant les 60 cm.
 - Le joueur ne sert pas encore d'appui à un PNJ blessé.
 - Après sa rage, il s'arrête net même en pleine fusillade : c'est ce que demande le document, à juger en jouant.
+- `TrafficSpawner` et les barres de vie cherchent encore une caméra étiquetée « MainCamera ». Dans `SampleScene`, il n'y en a pas : des voitures peuvent apparaître devant le joueur. Non modifié, car cela touche à la circulation. Remède : donner l'étiquette « MainCamera » à la caméra du joueur.
+- Il manque de vraies paroles (jurons, phrases interrompues) : un grognement les remplace.
+- « Distinguer un blessé d'un mort » demande quelqu'un qui ne connaît pas les règles : la photo `reaction_blesse_ou_mort` est prête, à toi de la montrer.

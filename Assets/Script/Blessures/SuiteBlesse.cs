@@ -333,7 +333,7 @@ public class SuiteBlesse : MonoBehaviour
 
     private void AccompagnerLeReleve()
     {
-        if (!corps.Proche || corps.Animation.DureeDuGeste <= 0f) return;
+        if (!corps.Proche || reaction.Niveau != Detail.Complet || corps.Animation.DureeDuGeste <= 0f) return;
         float part = corps.Animation.TempsDuGeste / corps.Animation.DureeDuGeste;
         if (Releve == FaconDeSeRelever.MainAuMur)
         {

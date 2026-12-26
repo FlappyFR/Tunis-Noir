@@ -60,6 +60,13 @@ public class Sang : MonoBehaviour
         return instance.materiau != null;
     }
 
+    /// <summary>Charge le sang avant la première balle : sinon l'image saute au premier tir.</summary>
+    public static void Preparer()
+    {
+        if (instance != null || !Application.isPlaying || !Pret()) return;
+        for (int i = 0; i < 4; i++) instance.Creer(instance.corps);
+    }
+
     /// <summary>La tache d'une plaie, sur le vêtement. Elle grandit selon ce qu'elle saigne.</summary>
     public static void SurLeCorps(Blessures.Plaie plaie, float saignement)
     {
@@ -146,6 +153,11 @@ public class Sang : MonoBehaviour
     {
         if (l.Count >= maximum) { prochain %= l.Count; return l[prochain++]; }
         foreach (var t in l) if (!t.projecteur.gameObject.activeSelf) return t;
+        return Creer(l);
+    }
+
+    private Tache Creer(List<Tache> l)
+    {
         var objet = new GameObject("Tache " + (l.Count + 1));
         objet.SetActive(false);
         objet.transform.SetParent(transform, false);

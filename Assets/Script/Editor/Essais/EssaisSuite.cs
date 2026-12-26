@@ -193,6 +193,240 @@ public static class EssaisSuite
         Ranger();
     }
 
+    [Essai("Voix", 380)]
+    public static async Awaitable LaVoix(Banc b)
+    {
+        await b.Placer(B + new Vector3(0f, 0f, -10f));
+        Ranger();
+        VoixBlesse.Oublier();
+        var gens = new List<(Suite suite, EtatBlesse e, VoixBlesse v)>();
+        foreach (var (suite, courage, temperament, x) in six)
+        {
+            var e = GensDEssai.Blessable(B + new Vector3(x * 0.6f, 0f, 0f), 180f, suite.ToString(), courage, temperament);
+            e.GetComponent<SuiteBlesse>().SansCerveau = true;
+            e.GetComponent<Adrenaline>().Valeur = 70f; // il s'y attend : la douleur vient plus tard
+            gens.Add((suite, e, e.GetComponent<VoixBlesse>()));
+        }
+        await b.Attendre(0.3f);
+        var danger = Danger(B + new Vector3(0f, 0f, -14f));
+        var sons = new Dictionary<Suite, List<(VoixBlesse.Son son, float t)>>();
+        var comprend = new Dictionary<Suite, float>();
+        var debut = new Dictionary<Suite, float>();
+        var vus = new Dictionary<Suite, int>();
+        float t0 = Time.time;
+        foreach (var g in gens)
+        {
+            (sons[g.suite], vus[g.suite]) = (new List<(VoixBlesse.Son, float)>(), 0);
+            g.e.GetComponent<ReactionBalle>().Decouvre += () => comprend.TryAdd(g.suite, Time.time - t0);
+            g.e.GetComponent<SuiteBlesse>().Commence += _ => debut.TryAdd(g.suite, Time.time - t0);
+            Toucher(g.e, danger, 9f);
+        }
+        while (Time.time - t0 < 11f)
+        {
+            foreach (var g in gens) if (g.v.Nombre != vus[g.suite]) { vus[g.suite] = g.v.Nombre; sons[g.suite].Add((g.v.Dernier, g.v.DernierA - t0)); }
+            await b.FinImage();
+        }
+        string Dit(Suite s) => string.Join(" ", sons[s].ConvertAll(x => $"{x.son}@{x.t:0.0}")) + (comprend.TryGetValue(s, out float c) ? $", comprend à {c:0.0}" : ", ne comprend pas") + (debut.TryGetValue(s, out float d) ? $", suite à {d:0.0}" : "");
+        bool Apres(Suite s, System.Func<VoixBlesse.Son, bool> bon, int minimum, int maximum)
+        {
+            if (!debut.TryGetValue(s, out float d)) return false;
+            int n = 0;
+            foreach (var x in sons[s]) if (x.t > d) { if (!bon(x.son)) return false; n++; }
+            return n >= minimum && n <= maximum;
+        }
+        bool souffle = true, silence = true, ah = true;
+        foreach (var g in gens)
+        {
+            var l = sons[g.suite];
+            souffle &= l.Count > 0 && l[0].son == VoixBlesse.Son.Souffle && l[0].t < 0.1f;
+            float c = comprend.TryGetValue(g.suite, out float x) ? x : 99f;
+            silence &= l.Count < 2 || l[1].t >= c - 0.02f;
+            ah &= l.Exists(y => y.son == VoixBlesse.Son.Ah);
+        }
+        b.Vrai("À l'impact, le souffle coupé", souffle);
+        b.Vrai("Rien pendant le flottement", silence);
+        b.Vrai("Un « ah » quand il a mal", ah);
+        b.Vrai("Se fige : silence", Apres(Suite.SeFige, s => s == VoixBlesse.Son.Ah, 0, 1), Dit(Suite.SeFige));
+        b.Vrai("Panique : il crie", Apres(Suite.Panique, s => s is VoixBlesse.Son.Ah or VoixBlesse.Son.Fort, 2, 6), Dit(Suite.Panique));
+        b.Vrai("Se protège : respiration serrée, un gémissement", Apres(Suite.SeProtege, s => s is VoixBlesse.Son.Serre or VoixBlesse.Son.Gemit or VoixBlesse.Son.Ah, 1, 6), Dit(Suite.SeProtege));
+        b.Vrai("S'accroche : il jure", Apres(Suite.SAccroche, s => s is VoixBlesse.Son.Juron or VoixBlesse.Son.Ah, 1, 5), Dit(Suite.SAccroche));
+        b.Vrai("Serre les dents : aucun cri", Apres(Suite.SerreLesDents, s => s is VoixBlesse.Son.Serre or VoixBlesse.Son.Ah, 1, 4) && sons[Suite.SerreLesDents].FindAll(x => x.son == VoixBlesse.Son.Ah).Count <= 1, Dit(Suite.SerreLesDents));
+        b.Vrai("Rage : il jure", Apres(Suite.Rage, s => s is VoixBlesse.Son.Juron or VoixBlesse.Son.Fort or VoixBlesse.Son.Ah, 1, 5), Dit(Suite.Rage));
+        b.Vrai("Un cri sur trois au maximum est fort", VoixBlesse.CrisForts * 3 <= VoixBlesse.Cris && VoixBlesse.CrisForts > 0, $"{VoixBlesse.CrisForts} forts sur {VoixBlesse.Cris}");
+        // Un KO coupe la voix
+        GensDEssai.Balle(gens[3].e.Corps, ZoneDuCorps.Crane, degats: 60f);
+        int avant = gens[3].v.Nombre;
+        await b.Attendre(2.5f);
+        b.Vrai("Hors de combat, plus un mot", gens[3].v.Nombre == avant && !gens[3].e.EstVivant);
+        Ranger();
+    }
+
+    [Essai("Voix", 381)]
+    public static async Awaitable SixALaFois(Banc b)
+    {
+        await b.Placer(B + new Vector3(0f, 0f, -11f));
+        Ranger();
+        var gens = new List<ReactionBalle>();
+        for (int i = 0; i < 6; i++)
+        {
+            var e = GensDEssai.Blessable(B + new Vector3(-7.5f + i * 3f, 0f, (i % 2) * 2.5f), 180f, "Six " + i, 0.3f + 0.1f * i, 0.4f);
+            gens.Add(e.GetComponent<ReactionBalle>());
+        }
+        await b.Attendre(1f);
+        var danger = Danger(B + new Vector3(0f, 0f, -14f));
+        // Une première balle ailleurs : dans l'éditeur, elle paie la mise en route du code
+        Toucher(GensDEssai.Blessable(B + new Vector3(0f, 0f, 14f), 180f, "Mise en route"), danger, 20f);
+        await b.Attendre(3f);
+        using var boucle = Unity.Profiling.ProfilerRecorder.StartNew(Unity.Profiling.ProfilerCategory.Internal, "PlayerLoop", 1);
+        using var update = Unity.Profiling.ProfilerRecorder.StartNew(Unity.Profiling.ProfilerCategory.Scripts, "BehaviourUpdate", 1);
+        using var late = Unity.Profiling.ProfilerRecorder.StartNew(Unity.Profiling.ProfilerCategory.Scripts, "LateBehaviourUpdate", 1);
+        using var memoire = Unity.Profiling.ProfilerRecorder.StartNew(Unity.Profiling.ProfilerCategory.Memory, "GC Allocated In Frame", 1);
+        float ms = 1e-6f;
+        async Awaitable Detailler(string nom, float duree)
+        {
+            var s = new double[5];
+            int n = 0;
+            float t = Time.time;
+            while (Time.time - t < duree)
+            {
+                await b.Image();
+                n++;
+                s[0] += boucle.LastValue * ms; s[1] += update.LastValue * ms; s[2] += late.LastValue * ms; s[3] += memoire.LastValue / 1024.0; s[4] = System.Math.Max(s[4], boucle.LastValue * ms);
+            }
+            b.Note($"{nom} : boucle {s[0] / n:0.00} ms (pire {s[4]:0.0}), Update {s[1] / n:0.00}, LateUpdate {s[2] / n:0.00}, mémoire {s[3] / n:0.0} Ko par image, {n} images");
+        }
+        await Detailler("Calme", 1.5f);
+        async Awaitable<(float moyenne, float pire)> Mesurer(float duree)
+        {
+            var l = new List<float>();
+            float t = Time.time;
+            while (Time.time - t < duree) { await b.Image(); if (boucle.Valid && boucle.LastValue > 0) l.Add(boucle.LastValue * 1e-6f); }
+            if (l.Count == 0) return (-1f, -1f);
+            l.Sort();
+            float somme = 0f;
+            foreach (float x in l) somme += x;
+            return (somme / l.Count, l[Mathf.Min(l.Count - 1, (int)(l.Count * 0.98f))]);
+        }
+        var calme = await Mesurer(2f);
+        int complets = 0, simples = 0, maximum = 0;
+        int reagi = 0;
+        foreach (var r in gens) r.Reagit += _ => reagi++;
+        var chrono = new System.Text.StringBuilder();
+        foreach (var r in gens)
+        {
+            var w = System.Diagnostics.Stopwatch.StartNew();
+            Toucher(r.GetComponent<EtatBlesse>(), danger, 20f);
+            chrono.Append(w.Elapsed.TotalMilliseconds.ToString("0.0")).Append(' ');
+        }
+        b.Note("Une balle, en ms, l'une après l'autre : " + chrono);
+        foreach (var r in gens) if (r.Niveau == Detail.Complet) complets++; else if (r.Niveau == Detail.Simple) simples++;
+        b.Vrai("Six touchés de près : quatre réactions complètes, les deux plus anciennes finissent en simple", complets == 4 && simples == 2 && gens[0].Niveau == Detail.Simple && gens[1].Niveau == Detail.Simple, $"{complets} complètes, {simples} simples");
+        _ = Detailler("Impact", 0.4f);
+        _ = Detailler("Cinq secondes", 4.8f);
+        var mesure = Mesurer(5f);
+        float t0 = Time.time;
+        while (Time.time - t0 < 4.9f) { await b.Image(); maximum = Mathf.Max(maximum, DetailReaction.Nombre); }
+        var choc = await mesure;
+        b.Vrai("Jamais plus de quatre réactions complètes", maximum is > 0 and <= 4, $"{maximum}");
+        b.Vrai("Les six ont réagi", reagi == 6, $"{reagi}");
+        b.Vrai("Six personnes touchées en même temps : le jeu reste fluide", choc.moyenne > 0f && choc.moyenne < calme.moyenne + 3f && choc.pire < Mathf.Max(16.6f, calme.pire * 1.5f), $"calme {calme.moyenne:0.0} ms (pire {calme.pire:0.0}), pendant {choc.moyenne:0.0} ms (pire {choc.pire:0.0})");
+        Ranger();
+    }
+
+    [Essai("Voix", 382)]
+    public static async Awaitable DeLoin(Banc b)
+    {
+        await b.Placer(B + new Vector3(0f, 0f, -20f));
+        Ranger();
+        // La caméra est vers z = -24 : l'un à 15 m, l'autre à 40, le dernier à 80
+        var gens = new List<EtatBlesse>();
+        foreach (float z in new[] { -8f, 18f, 58f }) gens.Add(GensDEssai.Blessable(B + new Vector3(0f, 0f, z), 180f, "À " + z, 0.6f, 0.4f));
+        for (int i = 0; i < 3; i++) gens[i].transform.position += Vector3.right * (i * 1.5f);
+        await b.Attendre(0.6f);
+        var danger = Danger(B + new Vector3(0f, 0f, -30f));
+        var presse = new bool[3];
+        var delai = new float[3];
+        float t0 = Time.time;
+        for (int i = 0; i < 3; i++) { int k = i; gens[i].GetComponent<ReactionBalle>().Decouvre += () => delai[k] = Time.time - t0; gens[i].GetComponent<Adrenaline>().Valeur = 70f; }
+        foreach (var e in gens) Toucher(e, danger, 12f);
+        var niveaux = gens.ConvertAll(e => e.GetComponent<ReactionBalle>().Niveau);
+        b.Vrai("Le détail baisse avec la distance", niveaux[0] == Detail.Complet && niveaux[1] == Detail.SansLesMains && niveaux[2] == Detail.Simple, string.Join(", ", niveaux));
+        while (Time.time - t0 < 4.5f) { await b.FinImage(); for (int i = 0; i < 3; i++) presse[i] |= gens[i].GetComponent<MainPlaie>().Main >= 0; }
+        b.Vrai("Main sur la plaie de près seulement", presse[0] && !presse[1] && !presse[2], string.Join(", ", presse));
+        b.Vrai("La secousse et le délai restent les mêmes partout", delai[0] > 0.1f && Mathf.Abs(delai[0] - delai[1]) < 0.1f && Mathf.Abs(delai[0] - delai[2]) < 0.1f, $"{delai[0]:0.00} / {delai[1]:0.00} / {delai[2]:0.00} s");
+        // Il s'approche : la main revient
+        await b.Placer(B + new Vector3(0f, 0f, 8f));
+        await b.Attendre(1.2f);
+        b.Vrai("En s'approchant, la main revient sur la plaie", gens[1].GetComponent<MainPlaie>().Main >= 0);
+        Ranger();
+    }
+
+    [Essai("Voix", 383)]
+    public static async Awaitable RejouerLaBalle(Banc b)
+    {
+        await b.Placer(B + new Vector3(0f, 0f, -8f));
+        Ranger();
+        var gens = new List<EtatBlesse>();
+        for (int i = 0; i < 3; i++) gens.Add(GensDEssai.Blessable(B + new Vector3(-3f + i * 3f, 0f, 0f), 180f - 40f * i, "Suivant " + i, 0.2f + 0.35f * i, 0.4f));
+        await b.Attendre(0.3f);
+        ReactionBalle.VariationImposee = 1f;
+        GensDEssai.Balle(gens[0].Corps, ZoneDuCorps.Cuisse, cote: 1);
+        float secousse = gens[0].GetComponent<ReactionBalle>().Derniere.secousse;
+        await b.Attendre(2.5f);
+        bool auSol = !gens[0].Corps.Debout;
+        RejouerBalle.MemePersonne();
+        await b.Image(4);
+        var p = gens[0].Blessures.Plaies;
+        b.Vrai("Rejouer : la même personne, la même balle, une seule plaie", auSol && p.Count == 1 && p[0].zone == ZoneDuCorps.Cuisse && p[0].cote == 1 && Mathf.Abs(gens[0].GetComponent<ReactionBalle>().Derniere.secousse - secousse) < 0.01f, $"{p.Count} plaie(s), {secousse:0.0}");
+        float haut = p.Count > 0 ? p[0].Point.y : 0f;
+        b.Vrai("Il était debout quand la balle est repartie", haut is > 0.5f and < 0.95f, $"plaie à {haut:0.00} m");
+        RejouerBalle.PersonneSuivante();
+        await b.Image(4);
+        RejouerBalle.PersonneSuivante();
+        await b.Image(4);
+        b.Vrai("Personne suivante : la même balle, du même côté, sur chacun", gens[1].Blessures.Plaies.Count == 1 && gens[2].Blessures.Plaies.Count == 1 && gens[2].Blessures.Plaies[0].cote == 1 && gens[2].Blessures.Plaies[0].zone == ZoneDuCorps.Cuisse);
+        ReactionBalle.VariationImposee = -1f;
+        Ranger();
+    }
+
+    [Essai("PhotosReactions", 384)]
+    public static async Awaitable PhotosPanneau(Banc b)
+    {
+        await b.Placer(B + new Vector3(0f, 0f, -5f));
+        Ranger();
+        Bloc(B + new Vector3(0f, 1.2f, 1.1f), new Vector3(3f, 2.4f, 0.2f));
+        var e = GensDEssai.Blessable(B + new Vector3(0f, 0f, 0.35f), 180f, "Montré", 0.6f, 0.4f);
+        await b.Attendre(0.4f);
+        DessinBlessures.Actif = true;
+        await b.Taper(UnityEngine.InputSystem.Key.F4);
+        Toucher(e, Danger(B + new Vector3(0f, 0f, -12f)), 24f);
+        await b.Jusqua(() => e.GetComponent<AppuiDecor>().Main >= 0 || e.Corps.EnChute, 4f);
+        await b.Attendre(0.25f);
+        b.Ecran("reaction_panneau");
+        await b.Image(4);
+        await b.Taper(UnityEngine.InputSystem.Key.F4);
+        await b.Taper(UnityEngine.InputSystem.Key.F4);
+        DessinBlessures.Actif = false;
+        // Blessés et morts mêlés : on doit les distinguer sans rien connaître des règles
+        Ranger();
+        var gens = new List<EtatBlesse>();
+        for (int i = 0; i < 6; i++) gens.Add(GensDEssai.Blessable(B + new Vector3(-7.5f + i * 3f, 0f, 0f), 180f, "D" + i, i == 0 ? 0.2f : 0.5f, 0.2f));
+        await b.Attendre(0.4f);
+        GensDEssai.Balle(gens[0].Corps, ZoneDuCorps.Ventre); // peureux : assis
+        gens[0].GetComponent<SuiteBlesse>().SansCerveau = true;
+        GensDEssai.Balle(gens[1].Corps, ZoneDuCorps.Crane, degats: 60f);
+        GensDEssai.Balle(gens[2].Corps, ZoneDuCorps.Cuisse, cote: 0);
+        GensDEssai.Balle(gens[3].Corps, ZoneDuCorps.Coeur, degats: 60f);
+        GensDEssai.Balle(gens[4].Corps, ZoneDuCorps.Genou, cote: 1);
+        GensDEssai.Balle(gens[5].Corps, ZoneDuCorps.Crane, direction: Vector3.right, degats: 60f);
+        await b.Attendre(5.5f);
+        foreach (int k in new[] { 1, 3, 5 }) { var s = gens[k].Corps.Squelette; b.Note($"Mort {k} : genoux à {s.Jambes[0].milieu.position.y:0.00} et {s.Jambes[1].milieu.position.y:0.00} m du sol"); }
+        b.OuvrirPlanche(520, 380, 3, 2);
+        foreach (var x in gens) { Vector3 c = x.Corps.Squelette.Bassin.position; b.PhotoMonde(new Vector3(c.x - 1.4f, 1.7f, c.z - 2.4f), new Vector3(c.x, 0.3f, c.z), 42f); }
+        b.FermerPlanche("reaction_blesse_ou_mort");
+        Ranger();
+    }
+
     [Essai("PhotosReactions", 373)]
     public static async Awaitable PhotosSuites(Banc b)
     {

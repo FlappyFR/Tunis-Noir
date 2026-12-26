@@ -125,6 +125,7 @@ public class HumanoidRagdoll : MonoBehaviour
             if (p.joint != null) p.pose = p.Relative;
         }
         finDesMuscles = -1f;
+        if (inerteDepuis >= 0f) { inerteDepuis = -1f; foreach (var p in parts) if (EstUnPied(p)) p.collider.sharedMaterial = BodyMaterial; }
         foreach (var p in parts) p.mou = false;
         RelacherLesMuscles();
         IsRagdoll = true;
@@ -182,6 +183,44 @@ public class HumanoidRagdoll : MonoBehaviour
         Lever(brasDroit, avantBrasDroit, devant * 0.8f + haut * 0.2f + droite * 0.4f);
     }
 
+    /// <summary>
+    /// Mort ou évanoui : plus rien ne tient les jambes. Les semelles glissent et les genoux tombent sur le côté,
+    /// au lieu de rester pliés en l'air. À appeler après EnableRagdoll.
+    /// </summary>
+    public void Inerte()
+    {
+        if (!IsRagdoll) return;
+        inerteDepuis = Time.time;
+        coteDesJambes = Random.value < 0.35f ? (Random.value < 0.5f ? -1 : 1) : 0;
+        foreach (var p in parts) if (EstUnPied(p)) p.collider.sharedMaterial = Semelles;
+    }
+
+    private float inerteDepuis = -1f;
+    private int coteDesJambes; // 0 : chacune du sien, sinon les deux du même côté
+    private static PhysicsMaterial semelles;
+    private static PhysicsMaterial Semelles => semelles != null ? semelles : semelles = new PhysicsMaterial("Semelle inerte")
+        { dynamicFriction = 0.12f, staticFriction = 0.12f, bounciness = 0f, frictionCombine = PhysicsMaterialCombine.Minimum, bounceCombine = PhysicsMaterialCombine.Minimum };
+
+    private bool EstUnPied(Part p) => p.bone == Animator.GetBoneTransform(HumanBodyBones.LeftFoot) || p.bone == Animator.GetBoneTransform(HumanBodyBones.RightFoot);
+
+    private void LaisserTomberLesGenoux()
+    {
+        if (Time.time - inerteDepuis > 4f) return;
+        Transform g = Animator.GetBoneTransform(HumanBodyBones.LeftUpperLeg), d = Animator.GetBoneTransform(HumanBodyBones.RightUpperLeg);
+        Vector3 droite = Vector3.ProjectOnPlane(d.position - g.position, Vector3.up);
+        if (droite.sqrMagnitude < 0.0016f) return; // sur le flanc : ses jambes sont déjà couchées
+        droite.Normalize();
+        foreach (var p in parts)
+        {
+            if (p.bone != g && p.bone != d) continue;
+            Vector3 genou = Animator.GetBoneTransform(p.bone == g ? HumanBodyBones.LeftLowerLeg : HumanBodyBones.RightLowerLeg).position;
+            float haut = genou.y - Hips.position.y;
+            if (haut < 0.08f || p.body.angularVelocity.sqrMagnitude > 9f) continue;
+            float cote = coteDesJambes != 0 ? coteDesJambes : p.bone == g ? -1f : 1f;
+            p.body.AddTorque(Vector3.Cross(Vector3.up, droite * cote) * 14f, ForceMode.Acceleration);
+        }
+    }
+
     /// <summary>Ce membre n'a plus aucune force : sa jambe cède, son bras pend. À appeler après Muscles. Null = tous en ont de nouveau.</summary>
     public void SansForce(Transform os)
     {
@@ -208,6 +247,7 @@ public class HumanoidRagdoll : MonoBehaviour
     {
         if (!IsRagdoll || Fige) return;
         TenirLesLimites(false);
+        if (inerteDepuis >= 0f) LaisserTomberLesGenoux();
         if (finDesMuscles < 0f) return;
         float reste = Mathf.Clamp01((finDesMuscles - Time.time) / dureeDesMuscles);
         if (reste <= 0f) { finDesMuscles = -1f; RelacherLesMuscles(); return; }
