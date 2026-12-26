@@ -92,5 +92,9 @@ public static class LanceurEssais
         b.Sante = b.Joueur.GetComponent<Sante>();
         b.Vue = UnityEngine.Object.FindAnyObjectByType<ThirdPersonCamera>();
         b.Oeil = b.Vue.GetComponent<Camera>();
+        b.Etats = b.Joueur.Etats;
+        b.Inventaire = b.Joueur.GetComponent<InventaireArmes>();
+        b.Arme = b.Joueur.GetComponent<ArmeAFeu>();
+        b.Posture = b.Joueur.GetComponent<PostureTir>();
     }
 }

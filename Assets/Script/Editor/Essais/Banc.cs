@@ -19,6 +19,10 @@ public sealed class Banc
     public Sante Sante;
     public ThirdPersonCamera Vue;
     public Camera Oeil;
+    public GestionnaireEtats Etats;
+    public InventaireArmes Inventaire;
+    public ArmeAFeu Arme;
+    public PostureTir Posture;
 
     public int Reussis, Rates;
     public readonly StringBuilder Rapport = new StringBuilder();
@@ -155,6 +159,7 @@ public sealed class Banc
         Time.captureDeltaTime = 1f / 60f;
         Time.timeScale = 1f;
         Joueur.enabled = true;
+        Etats.ToutArreter();
         Moteur.AccroupiVoulu = false;
         Moteur.Corps.enabled = false;
         Joueur.transform.SetPositionAndRotation(pieds, Quaternion.Euler(0f, yaw, 0f));
@@ -167,6 +172,17 @@ public sealed class Banc
         Vue.Orienter(yaw, 10f);
         await Image(12); // le temps de se redresser et de toucher le sol
         Moteur.Souffle.Remettre(100f);
+    }
+
+    /// <summary>Met un Glock plein dans les mains du joueur, sans enrayage possible.</summary>
+    public async Awaitable Armer()
+    {
+        await Placer(Vector3.zero);
+        Arme.tirageEnrayage = () => 1f;
+        if (Inventaire.NombreDeCases < 2)
+            Inventaire.Ajouter(UnityEditor.AssetDatabase.LoadAssetAtPath<FicheArme>("Assets/Weapons/Glock17/FicheGlock17.asset"), null, null);
+        if (Inventaire.CaseEnMain == 0) { Inventaire.Choisir(1); await Attendre(1.5f); }
+        Arme.RemplirLesMunitions();
     }
 
     public Vector3 Pos => Joueur.transform.position;

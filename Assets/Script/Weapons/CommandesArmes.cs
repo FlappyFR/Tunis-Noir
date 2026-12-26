@@ -37,6 +37,11 @@ public class CommandesArmes : MonoBehaviour
     private float debutAppui = -1f;           // moment où la touche de la roue a été enfoncée (temps réel)
     private bool viseeAttendRelachement;      // le clic droit vient d'annuler la roue : il ne doit pas viser aussitôt
     private Vector2 pointeurSouris;
+    private GestionnaireEtats etats;
+    private float clicEnAttente = float.NegativeInfinity;
+    private int choixEnAttente = -1;
+
+    private bool brasLibres => etats == null || etats.HautLibre;
 
     private void Awake()
     {
@@ -87,6 +92,8 @@ public class CommandesArmes : MonoBehaviour
     {
         roue = GetComponent<RoueDesArmes>();
         menace = GetComponent<AimThreat>();
+        etats = personnage.Etats;
+        if (etats != null) etats.HautPris += LibererLesBras;
         vue = FindAnyObjectByType<ThirdPersonCamera>();
         if (vue == null) return;
         vue.Recul = bloom;
@@ -106,6 +113,15 @@ public class CommandesArmes : MonoBehaviour
 
         // Une fenêtre avec des boutons est ouverte (panneau de test) : la souris ne tire pas
         bool sourisOccupee = GameCursor.SourisLibre;
+        if (!brasLibres)
+        {
+            GarderEnMemoire(sourisOccupee);
+            arme.Viser(false);
+            posture.BloquerLaVisee(true);
+            AppliquerLaPosture();
+            return;
+        }
+        if (choixEnAttente >= 0) { inventaire.Choisir(choixEnAttente); choixEnAttente = -1; }
         if (!roue.Ouverte)
         {
             if (viseeAttendRelachement && !viser.IsPressed()) viseeAttendRelachement = false;
@@ -122,10 +138,32 @@ public class CommandesArmes : MonoBehaviour
         if (arme.AUneArme && !sourisOccupee && !ClicDeCapture)
         {
             bool automatique = arme.Fiche.Mode == ModeDeTir.Automatique;
-            if (tirer.WasPressedThisFrame() || (automatique && tirer.IsPressed() && posture.EstLevee)) arme.Tirer();
+            // Un clic donné juste avant que les bras soient libres (fin d'une roulade) compte encore
+            bool clicGarde = clicEnAttente > 0f;
+            if (tirer.WasPressedThisFrame() || clicGarde || (automatique && tirer.IsPressed() && posture.EstLevee)) arme.Tirer();
+            clicEnAttente = float.NegativeInfinity;
         }
 
         AppliquerLaPosture();
+    }
+
+    // Les bras sont pris par un geste (grimper, rouler...) : le tir attend 0,15 s, le changement d'arme attend la fin du geste
+    private void GarderEnMemoire(bool sourisOccupee)
+    {
+        // Le clic vieillit pendant le geste, pas pendant le court délai qui le suit : sinon il serait toujours oublié
+        if (etats.Corps != null && Time.time - clicEnAttente > GestionnaireEtats.Memoire + 0.001f) clicEnAttente = float.NegativeInfinity;
+        if (tirer.WasPressedThisFrame() && !sourisOccupee && !ClicDeCapture) clicEnAttente = Time.time;
+        if (roue.Ouverte) roue.Annuler();
+        debutAppui = -1f;
+        for (int i = 0; i < chiffres.Length; i++) if (chiffres[i].WasPressedThisFrame() && inventaire.CaseDisponible(i)) choixEnAttente = i;
+        if (roueTouche.WasPressedThisFrame()) choixEnAttente = inventaire.CaseVoulue != 0 ? 0 : 1;
+    }
+
+    // Un geste a besoin des bras : la recharge est annulée et l'arme passe au repos
+    private void LibererLesBras()
+    {
+        arme.Interrompre();
+        posture.MettreAuRepos();
     }
 
     // Le clic qui recapture la souris (après Échap) ne doit pas tirer
@@ -145,7 +183,7 @@ public class CommandesArmes : MonoBehaviour
         bool levee = posture.Fiche != null && posture.Actuelle != Posture.AuRepos;
         personnage.MultiplicateurVitesse = posture.MultiplicateurVitesse;
         personnage.FaceALaCamera = levee || (arme.Occupee && viser.IsPressed());
-        personnage.AuPas = arme.AUneArme && viser.IsPressed() && !viseeAttendRelachement && !roue.Ouverte && !GameCursor.SourisLibre;
+        personnage.AuPas = brasLibres && arme.AUneArme && viser.IsPressed() && !viseeAttendRelachement && !roue.Ouverte && !GameCursor.SourisLibre;
         personnage.TirRecent = Time.timeAsDouble - arme.DernierTir.moment < 0.5 || arme.TirEnAttente;
         personnage.AccroupiBloque = roue.Ouverte || roue.ImageDeFermeture == Time.frameCount;
 

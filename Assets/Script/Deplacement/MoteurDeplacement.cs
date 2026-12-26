@@ -31,6 +31,18 @@ public class MoteurDeplacement : MonoBehaviour
     /// <summary>Autre ralentissement : eau, bousculade... 1 = aucun.</summary>
     public float FacteurMilieu { get; set; } = 1f;
     public bool SprintInterdit { get; set; }
+    /// <summary>Un geste déplace le corps lui-même : les ordres de marche sont ignorés (géré par GestionnaireEtats).</summary>
+    public bool Pilote
+    {
+        get => pilote;
+        set
+        {
+            if (pilote == value) return;
+            pilote = value;
+            if (pilote) { EnDemiTour = Glisse = false; Rotation = rotationLissee = 0f; Souffle.ParSeconde = 0f; }
+            else if (AuSol) HauteurDeDepart = transform.position.y;
+        }
+    }
 
     // --- État ---
     public Allure Allure { get; private set; } = Allure.Immobile;
@@ -64,6 +76,7 @@ public class MoteurDeplacement : MonoBehaviour
     public event Action QuitteLeSol;
 
     private CharacterController corps;
+    private bool pilote;
     private Vector3 vitesse;
     private float rotationLissee;
     private bool contreUnMur;
@@ -127,6 +140,7 @@ public class MoteurDeplacement : MonoBehaviour
         float dt = Time.deltaTime;
         if (dt <= 0f) return;
 
+        if (Pilote) return;
         ChoisirAllure();
         ChangerDeHauteur(dt);
         SonderLeSol();

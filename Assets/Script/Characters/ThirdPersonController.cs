@@ -26,6 +26,8 @@ public class ThirdPersonController : MonoBehaviour
 
     // --- État lisible par les autres scripts (caméra, animations, sons...) ---
     public MoteurDeplacement Moteur { get; private set; }
+    /// <summary>Ce que fait le corps, et ce qui a le droit de l'interrompre.</summary>
+    public GestionnaireEtats Etats { get; private set; }
     public float CurrentSpeed => Moteur != null ? Moteur.VitesseSol : 0f;
     /// <summary>« Course » de GLOCK_17.md : trot, accroupi rapide, et aussi sprint.</summary>
     public bool IsRunning => Moteur != null && (Moteur.Allure == Allure.Trot || Moteur.Allure == Allure.Sprint || Moteur.Allure == Allure.AccroupiRapide);
@@ -75,7 +77,9 @@ public class ThirdPersonController : MonoBehaviour
     {
         controller = GetComponent<CharacterController>();
         Moteur = Composant<MoteurDeplacement>();
+        Etats = Composant<GestionnaireEtats>();
         commandes = Composant<CommandesJoueur>();
+        Composant<PanneauDeplacement>();
 
         if (animator == null) animator = GetComponentInChildren<Animator>();
         // Le joueur peut être renversé par les voitures (ragdoll) : ajouté automatiquement
