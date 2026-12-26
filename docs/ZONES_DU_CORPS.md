@@ -353,8 +353,8 @@ Pour tester, continue dans la scène `Essai` et ajoute les éléments au fur et 
 - [x] MP5 à 5 m, crâne : 38,03 points et sonné, puis mort à la deuxième balle
 - [x] MP5, cible qui n'a rien vu : mort en une balle dans la tête
 - [x] Glock à 10 m : 36,98 au cou, 23,11 au foie, 18,49 aux poumons, 9,25 au genou (arrondi), 4,62 à la main
-- [ ] Sans soin, une balle de Glock au foie amène à 0 en 38 s, puis l'agonie dure 60 s
-- [ ] Un soin pendant l'agonie sauve la personne
+- [x] Sans soin, une balle de Glock au foie amène à 0 en 38 s, puis l'agonie dure 60 s
+- [x] Un soin pendant l'agonie sauve la personne
 - [x] Une balle au genou met KO, à toutes les vitesses, sans jamais tuer une personne en pleine santé
 - [x] Une balle au mollet : 2,2 m/s au maximum et aucun sprint
 - [x] Une balle dans la main armée fait toujours tomber l'arme, avec le bon nombre de balles
@@ -363,10 +363,10 @@ Pour tester, continue dans la scène `Essai` et ajoute les éléments au fur et 
 - [ ] Casque sans visière : une balle de Glock en plein visage tue
 - [ ] Gilet léger, Glock au cœur : 27,74 points à la première balle
 - [x] Tir de dos aligné avec le cœur : mort. Tir de côté qui passe derrière lui : poumons
-- [ ] Le joueur touché à la tête, au genou ou au bras : dégâts simples, aucun autre effet
+- [x] Le joueur touché à la tête, au genou ou au bras : dégâts simples, aucun autre effet
 - [x] Un seul plomb au genou : il tombe, sans KO. Une balle de Glock à 20 m : KO
-- [ ] Un blessé relevé par un allié ne peut pas l'être une deuxième fois
-- [ ] Une personne KO ou en agonie soignée par un allié survit, mais ne reprend jamais le combat
+- [x] Un blessé relevé par un allié ne peut pas l'être une deuxième fois
+- [x] Une personne KO ou en agonie soignée par un allié survit, mais ne reprend jamais le combat
 - [x] 20 PNJ à terre : 8 corps physiques au maximum, et le jeu reste fluide
 - [x] Deux balles dans la même image n'envoient qu'un seul `HorsDeCombat`
 - [x] Fusil à pompe : les plombs d'un même tir s'additionnent par zone

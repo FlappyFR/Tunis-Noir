@@ -269,7 +269,8 @@ public class PlayerRagdoll : MonoBehaviour
     // Beaucoup de dégâts d'un seul coup, d'où qu'ils viennent : il tombe
     private void OnSanteChangee(float avant, float apres, float plafond)
     {
-        if (avant - apres > degatsQuiFontTomber && apres > 0f && !Effondre) KnockDown(Vector3.zero, 1f, 1f);
+        // Une balle ne le fait pas tomber tant qu'il lui reste de la vie (docs/ZONES_DU_CORPS.md, partie 4)
+        if (avant - apres > degatsQuiFontTomber && apres > 0f && !Effondre && !health.ParBalle) KnockDown(Vector3.zero, 1f, 1f);
     }
 
     // ------------------------------------------------------------------

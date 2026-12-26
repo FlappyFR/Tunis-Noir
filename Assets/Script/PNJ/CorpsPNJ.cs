@@ -311,7 +311,7 @@ public class CorpsPNJ : MonoBehaviour
     /// <summary>Temps passé au sol, en secondes.</summary>
     public float TempsAuSol => Actuelle == Phase.Effondre ? Time.time - auSolDepuis : 0f;
     /// <summary>Son corps physique ne bouge presque plus.</summary>
-    public bool AuRepos => Actuelle == Phase.Effondre && !EnChute && (Allonge || Time.time < degageJusqua || reposDepuis >= 0f && Time.time - reposDepuis > 0.3f || TempsAuSol > 6f);
+    public bool AuRepos => Actuelle == Phase.Effondre && !EnChute && !EstTire && (Allonge || Time.time < degageJusqua || reposDepuis >= 0f && Time.time - reposDepuis > 0.3f || TempsAuSol > 6f);
 
     // ------------------------------------------------------------------
     // Pas plus de 8 corps physiques
@@ -387,7 +387,26 @@ public class CorpsPNJ : MonoBehaviour
 
     private Vector3 degageVers;
     private float degageDepuis = -1f, degageJusqua = -1f;
-    private void FixedUpdate() { if (Time.time < degageJusqua && Actuelle == Phase.Effondre && !Allonge) Ragdoll.Trainer(degageVers); }
+    private void FixedUpdate()
+    {
+        if (Actuelle != Phase.Effondre || Allonge) return;
+        if (EstTire) Ragdoll.Tirer(prise, vitesseDeLaPrise); else if (Time.time < degageJusqua) Ragdoll.Trainer(degageVers);
+    }
+
+    private Vector3 prise;
+    private float vitesseDeLaPrise, tireJusqua = -1f;
+    /// <summary>Quelqu'un le tire en ce moment.</summary>
+    public bool EstTire => Time.time < tireJusqua;
+
+    /// <summary>Quelqu'un le tient sous les bras : son buste suit cette prise, le reste traîne. À redonner à chaque image.</summary>
+    public void TirePar(Vector3 point, float vitesse)
+    {
+        if (Actuelle != Phase.Effondre || EnChute) return;
+        if (Allonge) Effondrer(Vector3.zero, 0f, 0f, 0.3f, false);
+        (prise, vitesseDeLaPrise, tireJusqua, reposDepuis) = (point, vitesse, Time.time + 0.12f, -1f);
+        if (Ragdoll.Fige) { Ragdoll.Figer(false); if (!physiques.Contains(this)) physiques.Add(this); }
+    }
+    public void Lacher() { tireJusqua = -1f; reposDepuis = -1f; auSolDepuis = Time.time; }
 
     // Tombé contre un mur, il n'a pas la place de s'étendre : son corps glisse un peu, au lieu de traverser le mur
     private bool PlacePourSAllonger(float haut, float bas, out Vector3 decalage)

@@ -71,6 +71,45 @@ public class Blessures : MonoBehaviour
         Preparer();
     }
 
+    // ------------------------------------------------------------------
+    // Saigner
+    // ------------------------------------------------------------------
+
+    private MainPlaie main;
+    private float prochaineSaignee;
+
+    /// <summary>Points de vie perdus par seconde en ce moment : toutes les plaies, moitié moins pour celle qu'il presse, sans dépasser le maximum.</summary>
+    public float Saignement
+    {
+        get
+        {
+            float somme = 0f;
+            foreach (var p in plaies) if (p.Saigne) somme += p.saignement * (main != null && main.Plaie == p && main.Presse ? 0.5f : 1f);
+            return CalculImpact.Saignement(somme, Table);
+        }
+    }
+
+    private void Update()
+    {
+        if (plaies.Count == 0) return;
+        if (main == null) TryGetComponent(out main);
+        Saigner(Time.deltaTime);
+    }
+
+    /// <summary>Fait saigner pendant ce temps. Appelé à chaque image, et par les essais.</summary>
+    public void Saigner(float dt)
+    {
+        // En agonie il est déjà à 0 : c'est le temps qui compte
+        if (Sante.Issue is Issue.Agonie or Issue.Mort) { aPerdre = 0f; return; }
+        aPerdre += Saignement * dt;
+        prochaineSaignee -= dt;
+        if (prochaineSaignee > 0f || aPerdre <= 0f) return;
+        prochaineSaignee = 0.25f; // quatre fois par seconde suffisent
+        float montant = aPerdre;
+        aPerdre = 0f;
+        Sante.RecevoirDegats(montant, DernierImpact.tireur);
+    }
+
     private void Start()
     {
         if (guetteur != null) return;

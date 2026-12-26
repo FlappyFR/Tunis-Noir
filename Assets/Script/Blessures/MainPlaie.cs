@@ -45,6 +45,8 @@ public class MainPlaie : MonoBehaviour
     }
 
     private float prochainChoix;
+    private GesteDeSoin geste;
+    private CombattantPNJ combattant;
     private ReactionBalle reaction;
     private AppuiDecor appui;
     private ArmePNJ arme;
@@ -58,6 +60,10 @@ public class MainPlaie : MonoBehaviour
     {
         if (Time.time < prochainChoix) return;
         prochainChoix = Time.time + 0.2f;
+        if (geste == null) TryGetComponent(out geste);
+        if (geste != null && geste.Quoi != GesteDAide.Aucun) { Lacher(); return; } // ses mains soignent quelqu'un d'autre
+        if (combattant == null) TryGetComponent(out combattant);
+        if (combattant != null && combattant.Choix == Decision.SeRend && combattant.Debout) { Lacher(); return; } // il se rend : ses deux mains restent visibles
         if (arme == null) TryGetComponent(out arme);
         if (arme != null) arme.MainPrise = Plaie != null && !RegardeSaMain;
         if (fiche == null) fiche = FichePNJ.De(gameObject);

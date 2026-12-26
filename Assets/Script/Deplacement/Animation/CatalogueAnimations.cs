@@ -32,6 +32,7 @@ public enum Geste
     // Blessés (docs/ZONES_DU_CORPS.md et docs/REACTIONS_AUX_BALLES.md)
     SolDos = 130, SolVentre = 131, SolCote = 132, SolAssis = 133, SolInerte = 134, Ramper = 135, RamperAssis = 136,
     GenouATerreG = 137, GenouATerreD = 138, PlieDouleur = 139, ReleverBlesse = 140,
+    Soigner = 141, // un genou au sol, penché sur quelqu'un : les mains sont placées par l'IK
     ChuteGenoux = 150, ChuteAssis = 151, ChuteCote = 152, ChuteTourne = 153, ChuteEmporte = 154, ChuteMur = 155, ChuteRetenu = 156,
     CoupDePoingD = 165, CoupDePoingG = 166,
     ChuteGenouxM = 170, ChuteAssisM = 171, ChuteCoteM = 172, ChuteTourneM = 173, ChuteEmporteM = 174, // les mêmes, en miroir

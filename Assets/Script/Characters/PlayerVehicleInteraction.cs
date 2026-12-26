@@ -209,7 +209,7 @@ public class PlayerVehicleInteraction : MonoBehaviour, IOccupant
     private float distanceVoiture;
 
     // Une porte à fermer ou un objet à ramasser juste à côté passe avant une voiture éloignée
-    private bool AutreChoseAFaire => (TryGetComponent(out PasserPorte portes) && portes.AFermer) || (TryGetComponent(out Ramasser ramasser) && ramasser.APortee);
+    private bool AutreChoseAFaire => (TryGetComponent(out PasserPorte portes) && portes.AFermer) || (TryGetComponent(out Ramasser ramasser) && ramasser.APortee) || (TryGetComponent(out SoignerBlesse soin) && soin.APortee != null);
 
     // En sprint, ou blessé il y a un instant
     private bool EstPresse

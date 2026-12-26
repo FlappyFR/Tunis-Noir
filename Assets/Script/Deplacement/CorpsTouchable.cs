@@ -124,7 +124,7 @@ public class CorpsTouchable : MonoBehaviour
     /// <summary>Reçoit une balle. Les dégâts sont déjà calculés par l'arme.</summary>
     public void Recevoir(in Touche t, float degats, GameObject tireur)
     {
-        if (Sante != null) Sante.RecevoirDegats(degats, tireur);
+        if (Sante != null) Sante.RecevoirDegats(degats, tireur, true);
         Touchee?.Invoke(t);
     }
 }

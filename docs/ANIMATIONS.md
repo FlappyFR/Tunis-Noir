@@ -33,7 +33,7 @@ Les captures viennent surtout de [LAFAN1](https://github.com/ubisoft/ubisoft-laf
 
 <!-- LISTE AUTOMATIQUE : ne pas modifier entre ces deux lignes -->
 
-98 gestes ont une animation.
+99 gestes ont une animation.
 
 | Geste | Animation | Origine | Durée | Vitesse d'origine | Statut | Autre possibilité |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -122,6 +122,7 @@ Les captures viennent surtout de [LAFAN1](https://github.com/ubisoft/ubisoft-laf
 | GenouATerreD | GenouATerreD | Poses clés faites pour le projet, départ LAFAN1 sprint1_subject4 en miroir | 1.75 s |  | provisoire |  |
 | PlieDouleur | PlieDouleur | Poses clés faites pour le projet, départ LAFAN1 sprint1_subject4 | 2.00 s |  | provisoire |  |
 | ReleverBlesse | ReleverBlesse | [LAFAN1 fallAndGetUp2_subject3 3284-3394](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 2.93 s |  | provisoire |  |
+| Soigner | Soigner | Poses clés faites pour le projet, départ LAFAN1 fallAndGetUp2_subject3 | 3.60 s |  | provisoire |  |
 | ChuteGenoux | ChuteGenoux | [LAFAN1 pushAndFall1_subject4 1364-1408](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 1.47 s |  | provisoire |  |
 | ChuteAssis | ChuteAssis | [LAFAN1 fallAndGetUp1_subject1 984-1019](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 1.07 s |  | provisoire |  |
 | ChuteCote | ChuteCote | [LAFAN1 fallAndGetUp2_subject3 3936-3994](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 1.38 s |  | provisoire |  |

@@ -69,8 +69,21 @@ public class VoixBlesse : MonoBehaviour
         if (prochain >= 0f) prochain += Time.time + 0.25f * fiche.Hasard(42);
     }
 
+    // KO ou en agonie, il gémit, de moins en moins fort, puis plus rien. Soigné, il se calme
+    private float prochainRale = -1f, horsDepuis;
+    private void Raler()
+    {
+        if (!etat.HorsDeCombat || !etat.Conscient || etat.Secouru) { prochainRale = -1f; return; }
+        if (prochainRale < 0f) { horsDepuis = Time.time; prochainRale = Time.time + Mathf.Lerp(1.6f, 3f, fiche.Hasard(43)); return; }
+        if (Time.time < prochainRale) return;
+        float t = Time.time - horsDepuis;
+        prochainRale = Time.time + Mathf.Lerp(3.2f, 8f, t / 40f) * Random.Range(0.8f, 1.3f);
+        if (t < 60f) Dire(Son.Gemit, Mathf.Lerp(1f, 0.35f, t / 40f));
+    }
+
     private void Update()
     {
+        Raler();
         if (prochain < 0f || Time.time < prochain) return;
         if (!etat.Conscient || etat.HorsDeCombat || suite == null || suite.Actuelle != laquelle) { prochain = -1f; return; }
         float h = fiche.Hasard(42), pause;

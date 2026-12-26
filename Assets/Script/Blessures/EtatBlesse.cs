@@ -96,6 +96,9 @@ public class EtatBlesse : MonoBehaviour
         if (!qui.TryGetComponent<ReactionBalle>(out _)) qui.AddComponent<ReactionBalle>();
         if (!qui.TryGetComponent<SuiteBlesse>(out _)) qui.AddComponent<SuiteBlesse>();
         if (!qui.TryGetComponent<VoixBlesse>(out _)) qui.AddComponent<VoixBlesse>();
+        if (!qui.TryGetComponent<TracesDeSang>(out _)) qui.AddComponent<TracesDeSang>();
+        if (!qui.TryGetComponent<Secouriste>(out _)) qui.AddComponent<Secouriste>();
+        if (!qui.TryGetComponent<DisparitionDesCorps>(out _)) qui.AddComponent<DisparitionDesCorps>();
         if (qui.TryGetComponent<ArmePNJ>(out _) && !qui.TryGetComponent<LacherArme>(out _)) qui.AddComponent<LacherArme>();
         return e;
     }
@@ -263,7 +266,7 @@ public class EtatBlesse : MonoBehaviour
             };
             float force = p.zone switch { ZoneDuCorps.Cuisse or ZoneDuCorps.Bassin or ZoneDuCorps.Genou => 1f, ZoneDuCorps.Mollet => 0.8f, ZoneDuCorps.Pied => 0.5f, _ => 0f };
             int cote = p.zone == ZoneDuCorps.Bassin ? (corps.Squelette.Bassin.InverseTransformPoint(p.Point).x < 0f ? 0 : 1) : p.cote;
-            if (CalculImpact.EstUneJambe(p.zone)) { gauche |= cote == 0; droite |= cote == 1; }
+            if (CalculImpact.EstUneJambe(p.zone) && !p.soignee) { gauche |= cote == 0; droite |= cote == 1; } // bandée, elle le porte de nouveau
             if (force > boite) (boite, pire) = (force, cote);
             v = Mathf.Min(v, limite);
             if (p.zone == ZoneDuCorps.Poumons) { sprint = false; souffle = 0.5f; }
@@ -358,9 +361,56 @@ public class EtatBlesse : MonoBehaviour
         main.Choisir(blessures);
     }
 
+    // ------------------------------------------------------------------
+    // Les soins
+    // ------------------------------------------------------------------
+
+    /// <summary>KO ou en agonie, quelqu'un l'a soigné : il vivra, mais ne se battra plus.</summary>
+    public bool Secouru { get; private set; }
+    /// <summary>Quelqu'un l'a déjà remis debout : cela n'arrive qu'une fois.</summary>
+    public bool DejaReleve { get; private set; }
+    /// <summary>L'allié qui s'occupe de lui en ce moment.</summary>
+    public Secouriste Aide { get; set; }
+    /// <summary>Quelqu'un vient de le soigner : lui, et qui.</summary>
+    public event Action<EtatBlesse, GameObject> Soigne;
+
+    private const float VieRendue = 25f;
+
+    /// <summary>
+    /// Quelqu'un l'a soigné : il ne saigne plus. KO ou en agonie, il est seulement sauvé. À terre, il se relève, boiteux, avec 25 points de vie, une seule fois.
+    /// </summary>
+    public bool RecevoirDesSoins(GameObject par)
+    {
+        if (!EstVivant || Secouru) return false;
+        blessures.Panser();
+        main.Lacher();
+        if (HorsDeCombat)
+        {
+            Secouru = true;
+            Sante.Sauver(VieRendue - Sante.PointsDeVie);
+        }
+        else
+        {
+            if (Sante.PointsDeVie < VieRendue) Sante.Soigner(VieRendue - Sante.PointsDeVie);
+            if (Actuel == EtatDuCorps.ATerre && !DejaReleve)
+            {
+                DejaReleve = true;
+                ResteAuSol = peutRamper = false;
+                PoseVoulue = null;
+                auSolJusqua = Time.time + 0.4f;
+                if (TryGetComponent<SuiteBlesse>(out var suite)) suite.RemettreANeuf(); // on s'est occupé de lui : il n'a plus aussi peur
+            }
+        }
+        Limites();
+        Soigne?.Invoke(this, par);
+        return true;
+    }
+
     /// <summary>Tout oublier (essais, réapparition).</summary>
     public void RemettreANeuf()
     {
+        Secouru = DejaReleve = false;
+        Aide = null;
         main.Lacher();
         Sang.Effacer(transform);
         blessures.RemettreANeuf();

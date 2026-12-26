@@ -57280,6 +57280,222 @@ MonoBehaviour:
         mainGauche: {x: 0, y: 0}
         mainDroite: {x: 0, y: 0}
       mesureSur: 
+  - nom: 
+    geste: 141
+    actuel:
+      clip: {fileID: 7400000, guid: 9f9ecc3930f7f97449afad5a5632526b, type: 2}
+      provisoire: 1
+      source: "Poses cl\xE9s faites pour le projet, d\xE9part LAFAN1 fallAndGetUp2_subject3"
+      lien: 
+      mesures:
+        duree: 3.6
+        boucle: 1
+        vitesse: 0
+        phase: 0
+        bassin: 0.5254376
+        poidsPiedGauche:
+          serializedVersion: 2
+          m_Curve:
+          - serializedVersion: 3
+            time: 0
+            value: 1
+            inSlope: 0
+            outSlope: 0
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          - serializedVersion: 3
+            time: 3.5999997
+            value: 1
+            inSlope: 0
+            outSlope: 0
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+        poidsPiedDroit:
+          serializedVersion: 2
+          m_Curve:
+          - serializedVersion: 3
+            time: 0
+            value: 1
+            inSlope: 0
+            outSlope: 0
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          - serializedVersion: 3
+            time: 3.5999997
+            value: 1
+            inSlope: 0
+            outSlope: 0
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+        tempsAvantPoseGauche:
+          serializedVersion: 2
+          m_Curve:
+          - serializedVersion: 3
+            time: 0
+            value: 0
+            inSlope: 0
+            outSlope: 0
+            tangentMode: 69
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          - serializedVersion: 3
+            time: 3.6
+            value: 0
+            inSlope: -0
+            outSlope: 0
+            tangentMode: 69
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+        tempsAvantPoseDroit:
+          serializedVersion: 2
+          m_Curve:
+          - serializedVersion: 3
+            time: 0
+            value: 0
+            inSlope: 0
+            outSlope: 0
+            tangentMode: 69
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          - serializedVersion: 3
+            time: 3.6
+            value: 0
+            inSlope: -0
+            outSlope: 0
+            tangentMode: 69
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+        poseGauche:
+          cheville: {x: 0, y: 0, z: 0}
+          milieu: {x: 0, y: 0, z: 0}
+          hanche: {x: 0, y: 0, z: 0}
+        poseDroite:
+          cheville: {x: 0, y: 0, z: 0}
+          milieu: {x: 0, y: 0, z: 0}
+          hanche: {x: 0, y: 0, z: 0}
+        x:
+          serializedVersion: 2
+          m_Curve: []
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+        z:
+          serializedVersion: 2
+          m_Curve: []
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+        cap:
+          serializedVersion: 2
+          m_Curve: []
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+        y:
+          serializedVersion: 2
+          m_Curve: []
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+        bord: {x: 0, y: 0}
+        mainGauche: {x: 0, y: 0}
+        mainDroite: {x: 0, y: 0}
+      mesureSur: 9f9ecc3930f7f97449afad5a5632526b/Soigner/3.6000
+    autre:
+      clip: {fileID: 0}
+      provisoire: 1
+      source: 
+      lien: 
+      mesures:
+        duree: 0
+        boucle: 0
+        vitesse: 0
+        phase: 0
+        bassin: 0
+        poidsPiedGauche:
+          serializedVersion: 2
+          m_Curve: []
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+        poidsPiedDroit:
+          serializedVersion: 2
+          m_Curve: []
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+        tempsAvantPoseGauche:
+          serializedVersion: 2
+          m_Curve: []
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+        tempsAvantPoseDroit:
+          serializedVersion: 2
+          m_Curve: []
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+        poseGauche:
+          cheville: {x: 0, y: 0, z: 0}
+          milieu: {x: 0, y: 0, z: 0}
+          hanche: {x: 0, y: 0, z: 0}
+        poseDroite:
+          cheville: {x: 0, y: 0, z: 0}
+          milieu: {x: 0, y: 0, z: 0}
+          hanche: {x: 0, y: 0, z: 0}
+        x:
+          serializedVersion: 2
+          m_Curve: []
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+        z:
+          serializedVersion: 2
+          m_Curve: []
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+        cap:
+          serializedVersion: 2
+          m_Curve: []
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+        y:
+          serializedVersion: 2
+          m_Curve: []
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+        bord: {x: 0, y: 0}
+        mainGauche: {x: 0, y: 0}
+        mainDroite: {x: 0, y: 0}
+      mesureSur: 
   - nom: ChuteGenoux (provisoire)
     geste: 150
     actuel:
@@ -62581,7 +62797,7 @@ MonoBehaviour:
         mainGauche: {x: 0, y: 0}
         mainDroite: {x: 0, y: 0}
       mesureSur: 
-  - nom: 
+  - nom: ChuteMur (provisoire)
     geste: 155
     actuel:
       clip: {fileID: 7400000, guid: 70383e28a6d997a49a4812b94beca500, type: 2}
@@ -65344,7 +65560,7 @@ MonoBehaviour:
         mainGauche: {x: 0, y: 0}
         mainDroite: {x: 0, y: 0}
       mesureSur: 
-  - nom: 
+  - nom: ChuteGenouxM (provisoire)
     geste: 170
     actuel:
       clip: {fileID: 7400000, guid: 51c776ac80937d840a5cc4d3eecc1a3f, type: 2}
@@ -66514,7 +66730,7 @@ MonoBehaviour:
         mainGauche: {x: 0, y: 0}
         mainDroite: {x: 0, y: 0}
       mesureSur: 
-  - nom: 
+  - nom: ChuteAssisM (provisoire)
     geste: 171
     actuel:
       clip: {fileID: 7400000, guid: 670a6941ea0e3ce42bdcc60ba8ac3d65, type: 2}
@@ -67468,7 +67684,7 @@ MonoBehaviour:
         mainGauche: {x: 0, y: 0}
         mainDroite: {x: 0, y: 0}
       mesureSur: 
-  - nom: 
+  - nom: ChuteCoteM (provisoire)
     geste: 172
     actuel:
       clip: {fileID: 7400000, guid: 6261b42b31ce57f49bec4b8d3de687e8, type: 2}
@@ -68449,7 +68665,7 @@ MonoBehaviour:
         mainGauche: {x: 0, y: 0}
         mainDroite: {x: 0, y: 0}
       mesureSur: 
-  - nom: 
+  - nom: ChuteTourneM (provisoire)
     geste: 173
     actuel:
       clip: {fileID: 7400000, guid: a20ee7c9a0858934696008b46320d862, type: 2}
@@ -69502,7 +69718,7 @@ MonoBehaviour:
         mainGauche: {x: 0, y: 0}
         mainDroite: {x: 0, y: 0}
       mesureSur: 
-  - nom: 
+  - nom: ChuteEmporteM (provisoire)
     geste: 174
     actuel:
       clip: {fileID: 7400000, guid: ece85de374f63664d81d8087d8fe842d, type: 2}

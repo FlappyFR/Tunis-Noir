@@ -19,7 +19,8 @@ public class PanneauBlessures : PanneauBase
         Ajouter("Dégâts", () => Qui == null ? "-" : $"{Qui.DernierImpact.degatsImpact:0.00} à l'impact, {Qui.Dernier.degats:0.00} retirés, à {Qui.DernierImpact.distance:0.0} m");
         Ajouter("Résultat", () => Qui == null ? "-" : Resultat(Qui.Dernier));
         Ajouter("Plaies", Plaies);
-        Ajouter("Issue", () => Qui == null ? "-" : Qui.Sante.Issue.ToString());
+        Ajouter("Saignement", () => Qui == null ? "-" : $"{Qui.Saignement:0.0} point(s) par seconde");
+        Ajouter("Issue", () => Qui == null ? "-" : Qui.Sante.Issue + (Qui.TryGetComponent<EtatBlesse>(out var e) ? e.Secouru ? ", soigné" : e.DejaReleve ? ", déjà relevé" : "" : ""));
         Ajouter("État", Etat);
         Ajouter("Il fait", () => Qui != null && Qui.TryGetComponent<CombattantPNJ>(out var c) ? c.Choix.ToString() + (Qui.TryGetComponent<ArmePNJ>(out var a) ? a.EstSortie ? $", arme en main ({a.EnMain.Etat.balles})" : a.Perdue != null ? ", arme au sol" : "" : "") : "-");
         Ajouter("Secousse et délai", () => R == null ? "-" : $"{R.Derniere.secousse:0.0} ({R.Derniere.reaction}), {R.Derniere.delai:0.00} s" + (R.Actuelle != ReactionBalle.Etape.Rien ? $", {R.Actuelle} encore {R.Reste:0.0} s" : ""));

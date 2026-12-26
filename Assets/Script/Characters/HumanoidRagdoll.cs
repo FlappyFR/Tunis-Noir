@@ -295,6 +295,17 @@ public class HumanoidRagdoll : MonoBehaviour
         }
     }
 
+    /// <summary>Quelqu'un le tient par le haut du buste : il va vers cette prise sans dépasser cette vitesse, le reste traîne. À redonner à chaque pas de physique.</summary>
+    public void Tirer(Vector3 prise, float vitesse)
+    {
+        if (!IsRagdoll || Fige) return;
+        torse.body.linearVelocity = Vector3.ClampMagnitude((prise - torse.bone.position) * 7f, vitesse);
+        torse.body.angularVelocity *= 0.8f;
+        // Le bassin glisse mieux qu'il ne frotte : c'est un homme qui tire de tout son poids
+        Vector3 v = HipsBody.linearVelocity, vers = Vector3.ProjectOnPlane(torse.bone.position - Hips.position, Vector3.up);
+        if (vers.magnitude > 0.12f) HipsBody.linearVelocity = Vector3.Lerp(v, vers.normalized * Mathf.Min(vitesse, torse.body.linearVelocity.magnitude) + Vector3.up * Mathf.Min(v.y, 0f), 0.5f);
+    }
+
     /// <summary>Appelé par RagdollPart quand un morceau du corps percute quelque chose.</summary>
     public void ReportImpact(RagdollPart part, Collision collision)
     {

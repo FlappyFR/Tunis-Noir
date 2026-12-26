@@ -117,7 +117,7 @@ public class CombattantPNJ : MonoBehaviour, IGuetteur
     private void Desarme(ModeleArme modele)
     {
         aRamasser = modele;
-        if (Cible == null || etat != null && etat.HorsDeCombat) return;
+        if (Cible == null || Choix == Decision.SeRend || etat != null && etat.HorsDeCombat) return;
         desarmeDepuis = Time.time;
         surprise = true; // une demi-seconde pour comprendre que sa main est vide
     }
@@ -138,9 +138,20 @@ public class CombattantPNJ : MonoBehaviour, IGuetteur
 
     private void ReagirSansArme() => Decider(SelonLeCourage());
 
-    /// <summary>Il lève les mains : il ne se bat plus.</summary>
-    public void SeRendre() => Decider(Decision.SeRend);
+    [Tooltip("Sous ces points de vie, quelqu'un de courage moyen cherche à fuir ou à se rendre.")] [SerializeField] private float vieCritique = 40f;
+    private bool aSauveSaPeau;
+    // Un blessé qu'un ami a relevé revient au combat : il a déjà choisi
+    private bool TropBlesse() => etat != null && !etat.DejaReleve && etat.PeutAgir && etat.Blessures.Plaies.Count > 0 && fiche.Courage <= 0.7f && etat.Sante.PointsDeVie < vieCritique;
+
+    /// <summary>Il lève les mains : il ne se bat plus. Son arme tombe à ses pieds.</summary>
+    public void SeRendre()
+    {
+        Decider(Decision.SeRend);
+        if (arme.EnMain == null && arme.EnMouvement == null) return;
+        if (TryGetComponent<LacherArme>(out var l)) l.Lacher(transform.forward, 0.25f); else arme.Lacher(transform.forward * 0.5f);
+    }
     public void Fuir() => Decider(Decision.Fuit);
+    public bool Debout => corps.Debout;
 
     // ------------------------------------------------------------------
     // Agir
@@ -159,6 +170,7 @@ public class CombattantPNJ : MonoBehaviour, IGuetteur
         }
         if (Choix is Decision.HorsCombat or Decision.DernierSursaut) Decider(Decision.Calme);
         if (Choix == Decision.Calme || Cible == null || EnPause) return;
+        if (Choix == Decision.Combat && !aSauveSaPeau && TropBlesse()) { aSauveSaPeau = true; if (fiche.Temperament < 0.5f) SeRendre(); else Decider(Decision.Fuit); return; }
         if (Choix == Decision.Combat && arme.EstSortie && corps.Allonge && etat != null && etat.Conscient) { TirerDuSol(); return; }
         if (corps.Debout) arme.PeutTirerAuSol = false;
         if (surprise && Time.time - desarmeDepuis > 0.55f && (etat == null || etat.PeutAgir)) { surprise = false; ReagirSansArme(); }

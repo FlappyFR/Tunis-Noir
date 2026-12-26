@@ -67,6 +67,8 @@ public class Sante : MonoBehaviour
     public bool EstCritique => critique;
     /// <summary>Moment du dernier dégât reçu (Time.time).</summary>
     public float DernierDegat { get; private set; } = float.NegativeInfinity;
+    /// <summary>Le dernier dégât vient d'une balle. Déjà à jour quand SanteChangee est envoyé.</summary>
+    public bool ParBalle { get; private set; }
     public bool SeRemplitSeul { get => seRemplitSeul; set => seRemplitSeul = value; }
     public int NombreDeSegments => Mathf.Max(1, Reglages.nombreDeSegments);
     public float PointsParSegment => Maximum / NombreDeSegments;
@@ -148,10 +150,11 @@ public class Sante : MonoBehaviour
     // ------------------------------------------------------------------
 
     /// <summary>Retire un montant déjà calculé (distance et zone comprises). auteur : qui a blessé, si on le sait.</summary>
-    public void RecevoirDegats(float montant, GameObject auteur = null)
+    public void RecevoirDegats(float montant, GameObject auteur = null, bool balle = false)
     {
         Initialiser();
         if (!(montant > 0f)) return; // « !( > ) » écarte aussi une valeur invalide (NaN)
+        ParBalle = balle;
         if (EstHorsDeCombat) { BlesserAuSol(montant, auteur); return; }
 
         DernierDegat = Time.time;

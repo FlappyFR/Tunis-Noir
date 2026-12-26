@@ -129,7 +129,7 @@ public class PedestrianAI : MonoBehaviour, ICibleVivante, IGuetteur
     /// <summary>Position du corps (le bassin, même quand il est au sol en ragdoll).</summary>
     public Vector3 BodyPosition => ragdoll != null && ragdoll.IsValid ? ragdoll.Hips.position : transform.position + Vector3.up;
     /// <summary>Temps avant que le corps disparaisse tout seul après la mort (0 = jamais ; PedestrianSpawner s'en occupe alors).</summary>
-    public float CorpseLifetime { get => corpseLifetime; set => corpseLifetime = value; }
+    public float CorpseLifetime { get => corpseLifetime; set { corpseLifetime = value; if (value <= 0f && TryGetComponent<DisparitionDesCorps>(out var d)) d.Apres = 0f; } }
 
     /// <summary>
     /// Zone où le passant a le droit de marcher (vue de dessus, la hauteur est ignorée).
@@ -345,8 +345,7 @@ public class PedestrianAI : MonoBehaviour, ICibleVivante, IGuetteur
         if (blesse.Actuel == EtatDuCorps.Mort)
         {
             if (state == State.Dead) return false;
-            state = State.Dead;
-            if (corpseLifetime > 0f) Destroy(gameObject, corpseLifetime);
+            state = State.Dead; // DisparitionDesCorps le retire, loin des yeux du joueur
             return false;
         }
         switch (corps.Actuelle)
@@ -364,6 +363,8 @@ public class PedestrianAI : MonoBehaviour, ICibleVivante, IGuetteur
         if (state == State.Ragdoll || state == State.GettingUp) RepartirDebout();
         if (suite == null) TryGetComponent(out suite);
         if (suite != null && suite.Dirige) return false; // la douleur décide pour lui
+        if (secours == null) TryGetComponent(out secours);
+        if (secours != null && secours.EnCours) return false; // il aide un ami
         if (blesse.PeutAgir) return true;
         corps.Avancer(Vector3.zero, 0f);
         return false;
@@ -388,6 +389,7 @@ public class PedestrianAI : MonoBehaviour, ICibleVivante, IGuetteur
 
     private ReactionBalle reaction;
     private SuiteBlesse suite;
+    private Secouriste secours;
     private GameObject tireur;
 
     // Il n'a peur de la balle qu'au moment où il la sent
