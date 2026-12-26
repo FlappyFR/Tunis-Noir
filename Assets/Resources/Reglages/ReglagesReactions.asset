@@ -1,0 +1,74 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0e08668f227d6e4ea5c3446c4dabaf6, type: 3}
+  m_Name: ReglagesReactions
+  m_EditorClassIdentifier: Assembly-CSharp::ReglagesReactions
+  table:
+    tete:
+      secousse: 3
+      delai: 0
+    coeur:
+      secousse: 3
+      delai: 0
+    cou:
+      secousse: 2
+      delai: 0
+    foie:
+      secousse: 1.8
+      delai: 0.3
+    poumons:
+      secousse: 1
+      delai: 0.8
+    ventre:
+      secousse: 1.1
+      delai: 1
+    bassin:
+      secousse: 1.4
+      delai: 0.3
+    cuisse:
+      secousse: 1.3
+      delai: 0.5
+    genou:
+      secousse: 1.5
+      delai: 0
+    mollet:
+      secousse: 1.1
+      delai: 0.8
+    pied:
+      secousse: 1.1
+      delai: 1
+    epaule:
+      secousse: 0.8
+      delai: 0.9
+    bras:
+      secousse: 0.6
+      delai: 1
+    main:
+      secousse: 0.7
+      delai: 1
+    seuils: {x: 10, y: 18, z: 28}
+    variation: 0.15
+    delaiMaximum: 3
+    delaiParCombat: 5
+    douleurSansDelai: 60
+    delaiDeChute: 0.5
+    delaiDuCriAuGenou: 0.5
+  adrenaline:
+    coupDeFeu: 20
+    entreDeuxCoups: 2
+    combat: 30
+    touche: 25
+    ami: 15
+    distanceAmi: 10
+    calme: 10
+    baisse: 5
+    baisseDeLaDouleur: 1

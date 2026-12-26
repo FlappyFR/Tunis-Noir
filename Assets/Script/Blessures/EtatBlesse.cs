@@ -83,6 +83,7 @@ public class EtatBlesse : MonoBehaviour
         FichePNJ.De(qui);
         if (!qui.TryGetComponent<Blessures>(out _)) qui.AddComponent<Blessures>();
         if (!qui.TryGetComponent<EtatBlesse>(out var e)) e = qui.AddComponent<EtatBlesse>();
+        if (!qui.TryGetComponent<Adrenaline>(out _)) qui.AddComponent<Adrenaline>();
         if (!qui.TryGetComponent<ReactionImpact>(out _)) qui.AddComponent<ReactionImpact>();
         if (qui.TryGetComponent<ArmePNJ>(out _) && !qui.TryGetComponent<LacherArme>(out _)) qui.AddComponent<LacherArme>();
         return e;
@@ -121,6 +122,7 @@ public class EtatBlesse : MonoBehaviour
             case EtatDuCorps.ATerre: corps.MarquerAuSol("À terre", Priorites.CorpsEffondre); break;
         }
         Change?.Invoke(avant, e);
+        if (e >= EtatDuCorps.KO && avant < EtatDuCorps.KO) Adrenaline.SignalerLaChute(this);
     }
 
     // ------------------------------------------------------------------

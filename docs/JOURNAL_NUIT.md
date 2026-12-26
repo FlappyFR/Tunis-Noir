@@ -82,6 +82,9 @@ Point de départ : étiquette Git `avant-nuit`. Pour tout annuler : `git reset -
 - **Renversé par une voiture** : à 0 point de vie il agonise 60 s, comme pour une balle. Un choc bien plus fort que sa vie restante tue tout de suite.
 - **Chute au sol avec l'arme en main** : il s'assoit et continue de tirer. Le document le permet (« tirer du sol »).
 
+- **Coups de feu et adrénaline** : une rafale compte une seule fois toutes les 2 s, sinon trois balles suffiraient à atteindre le maximum.
+- **« Un ami tombe »** : deux personnes sont amies si elles ont le même numéro de bande dans `FichePNJ`. 0 = aucune bande.
+
 ## Avancement
 
 | Partie | Étape | État | Tests |
@@ -118,6 +121,7 @@ Point de départ : étiquette Git `avant-nuit`. Pour tout annuler : `git reset -
 | ZONES | 4. Crâne et cœur, armes faibles | faite | 43 réussies sur une vraie personne : mort nette et silencieuse, sonné 3 s, cible surprise, deux balles dans la même image, 200 balles en caoutchouc, enfant intouchable, sursaut de 0,3 s, tache qui grandit. Photos de la chute et de la main sur la plaie corrigées trois fois |
 | ZONES | 5. Les bras | faite | 55 réussies : arme lâchée avec ses balles entre 0,5 et 2 m, arme baissée 1,5 s, arme touchée, gêne à une main, fusil à pompe, et les cinq réactions d'un combattant désarmé. Photos : en joue, une main sur la plaie, ramasser, mains en l'air, coup de poing |
 | ZONES | 6. Les jambes | faite | 70 réussies : cuisse, mollet, pied, deux jambes, KO au genou à toutes les vitesses, dernier sursaut d'un chef, tir depuis le sol, 8 corps physiques sur 20, passants de la ville, passants et voitures. Photos : chute, relevé, boiterie, genou tenu à deux mains, ramper, tir assis |
+| RÉACTIONS | 1 et 2. Le calcul, l'adrénaline et la douleur | faites | 35 réussies : les cinq personnes du tableau à 1 % près, le chef et ses trois balles, 3 000 personnes au hasard sans dépasser 3 s ni 5 s |
 
 Anciens tests (armes, vie, chute) relancés après la dernière étape : 169 réussis, 0 échec. Le jeu compile aussi en dehors de l'éditeur.
 

@@ -83,6 +83,7 @@ public class CombattantPNJ : MonoBehaviour, IGuetteur
     {
         Cible = cible;
         if (cible == null) { Decider(Decision.Calme); return; }
+        if (Choix is Decision.Calme && TryGetComponent<Adrenaline>(out var a)) a.EntrerDansLeCombat();
         if (arme.EstArme || arme.EstSortie) Decider(Decision.Combat);
         else ReagirSansArme();
     }

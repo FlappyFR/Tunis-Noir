@@ -17,6 +17,7 @@ public class FichePNJ : MonoBehaviour
     [Tooltip("En kilos. 0 = selon le genre de personne.")] [Range(0f, 150f)] [SerializeField] private float poids = 0f;
     [SerializeField] private TypeDePersonne genre = TypeDePersonne.Adulte;
     [Tooltip("Chef de bande : il ne se rend pas facilement.")] [SerializeField] private bool chef = false;
+    [Tooltip("Même numéro = même bande : ils se soucient les uns des autres. 0 = aucune.")] [SerializeField] private int bande = 0;
     [Tooltip("Un enfant n'est jamais une cible : les balles ne le touchent pas.")] [SerializeField] private bool enfant = false;
     [Tooltip("Fixé une fois pour toutes. 0 = d'après le nom de l'objet.")] [SerializeField] private int nombrePersonnel = 0;
 
@@ -33,6 +34,7 @@ public class FichePNJ : MonoBehaviour
     };
     public bool Chef => chef;
     public bool Enfant => enfant;
+    public int Bande { get => bande; set => bande = value; }
     public int NombrePersonnel { get { if (nombrePersonnel == 0) nombrePersonnel = Empreinte(name); return nombrePersonnel; } set => nombrePersonnel = value; }
 
     /// <summary>Fixe la personne d'un coup (essais, apparition).</summary>
