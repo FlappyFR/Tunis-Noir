@@ -187,6 +187,7 @@ public class ReactionBalle : MonoBehaviour
         if (r == Reaction.Encaisse || court) { if (zone == ZoneDuCorps.Foie) Plier(); else if (court && r == Reaction.Recule) Trebucher(); return; }
         plieApres = zone == ZoneDuCorps.Foie;
         int malade = JambeQuiNePortePas();
+        rattrapage.Lourdeur = Mathf.Clamp01((etat.Blessures.Plaies.Count - 1) * 0.5f);
         if (corps.Proche) rattrapage.Commencer(d, enAttente.secousse, malade, r == Reaction.Vacille || !Vise());
         else if (r == Reaction.Vacille) etat.Geste(Geste.Vaciller, 1.2f, d * 0.5f);
     }

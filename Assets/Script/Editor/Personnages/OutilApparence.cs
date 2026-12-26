@@ -84,7 +84,7 @@ public static class OutilApparence
                 avant += t.Length / 3; apres += garde.Count / 3;
                 copie.SetTriangles(garde, s);
             }
-            copie.UploadMeshData(true);
+            copie.UploadMeshData(false); // lisible : les zones du corps mesurent la silhouette
             AssetDatabase.DeleteAsset(sortie);
             AssetDatabase.CreateAsset(copie, sortie);
             rendu.sharedMesh = copie;
@@ -96,6 +96,28 @@ public static class OutilApparence
             PrefabUtility.UnloadPrefabContents(joueur);
             AssetDatabase.DeleteAsset(temporaire);
         }
+    }
+
+    /// <summary>Donne aux passants le même corps sans pieds que le joueur.</summary>
+    [MenuItem("Tunis Noir/Personnage/Enlever les pieds nus des passants")]
+    public static string EnleverPiedsDesPassants()
+    {
+        const string passant = "Assets/Characters/Pedestrian.prefab", corps = "Assets/Characters/Zezette/Corps_sans_pieds.asset";
+        var sansPieds = AssetDatabase.LoadAssetAtPath<Mesh>(corps);
+        if (sansPieds == null) return "fabrique d'abord le corps sans pieds du joueur";
+        var racine = PrefabUtility.LoadPrefabContents(passant);
+        try
+        {
+            var rendu = racine.GetComponentsInChildren<SkinnedMeshRenderer>(true).FirstOrDefault(r => r.name == "Body");
+            if (rendu == null || rendu.sharedMesh == null) return "pas de maillage « Body »";
+            if (rendu.sharedMesh == sansPieds) return "déjà fait";
+            // Même modèle d'origine : mêmes sommets, mêmes os
+            if (rendu.sharedMesh.vertexCount != sansPieds.vertexCount || rendu.sharedMesh.bindposeCount != sansPieds.bindposeCount) return "ce n'est pas le même corps";
+            rendu.sharedMesh = sansPieds;
+            PrefabUtility.SaveAsPrefabAsset(racine, passant);
+            return "fait";
+        }
+        finally { PrefabUtility.UnloadPrefabContents(racine); }
     }
 
     /// <summary>Second modèle : un adulte de Microsoft Rocketbox (licence MIT), pour vérifier que rien ne dépend du premier.</summary>

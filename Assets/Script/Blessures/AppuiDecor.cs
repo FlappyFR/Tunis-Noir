@@ -80,10 +80,22 @@ public class AppuiDecor : MonoBehaviour
     private struct Choix { public Genre quoi; public int main; public Vector3 point, normale, doigts; public Transform suivi; public Rigidbody leger; public CorpsPNJ aide; public float[] pliure; public float note; }
     private Choix mieux;
 
-    /// <summary>Cherche un appui autour de lui, plutôt dans cette direction, et y envoie sa main libre. Faux : rien à sa portée.</summary>
-    public bool Chercher(Vector3 vers)
+    /// <summary>Il se relève : une main au mur, s'il y en a un.</summary>
+    public bool ChercherEnSeRelevant()
     {
-        if (!corps.Debout || !corps.Proche || !corps.Squelette.Valide) return false;
+        if (Time.time < prochaineRecherche) return false;
+        prochaineRecherche = Time.time + 0.15f;
+        return enSeRelevant = Chercher(transform.forward, true);
+    }
+    private bool enSeRelevant;
+    private float prochaineRecherche;
+
+    /// <summary>Cherche un appui autour de lui, plutôt dans cette direction, et y envoie sa main libre. Faux : rien à sa portée.</summary>
+    public bool Chercher(Vector3 vers) => Chercher(vers, false);
+
+    private bool Chercher(Vector3 vers, bool releve)
+    {
+        if (!corps.Debout && !releve || !corps.Proche || !corps.Squelette.Valide) return false;
         Lacher();
         if (arme == null) TryGetComponent(out arme);
         vers.y = 0f;
@@ -232,7 +244,7 @@ public class AppuiDecor : MonoBehaviour
         if (etat != null && etat.EnCours) corps.Etats.Terminer(etat);
         if (Main >= 0 && corps.Mains != null) corps.Mains.Relacher(Main);
         if (rattrapage != null) (rattrapage.Freinage, rattrapage.Attirance) = (1f, Vector3.zero);
-        (Main, Quoi, Tient, suivi, leger, Aide) = (-1, Genre.Rien, false, null, null, null);
+        (Main, Quoi, Tient, suivi, leger, Aide, enSeRelevant) = (-1, Genre.Rien, false, null, null, null, false);
     }
 
     private void Update()
@@ -270,7 +282,8 @@ public class AppuiDecor : MonoBehaviour
         if (Main < 0) return;
         var s = corps.Squelette;
         bool chute = corps.EnChute;
-        if (suivi == null || !s.Animator.enabled || !corps.Debout && !(chute && corps.ChuteConsciente) || Aide != null && !Aide.Debout) { Lacher(); return; }
+        if (corps.Debout) enSeRelevant = false;
+        if (suivi == null || !s.Animator.enabled || !corps.Debout && !(chute && corps.ChuteConsciente) && !(enSeRelevant && corps.Actuelle == CorpsPNJ.Phase.SeReleve) || Aide != null && !Aide.Debout) { Lacher(); return; }
         Point = suivi.TransformPoint(pointLocal);
         Normale = suivi.TransformDirection(normaleLocale);
         var bras = s.Bras[Main];

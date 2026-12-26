@@ -39,8 +39,11 @@ public class CorpsPNJ : MonoBehaviour
     /// <summary>Il se relève (ou s'est relevé) depuis le dos.</summary>
     public bool DepuisLeDos { get; private set; }
 
-    /// <summary>Il vient de tomber. / Il est de nouveau debout.</summary>
-    public event Action Tombe, Releve;
+    /// <summary>Il vient de tomber. / Il est de nouveau debout. / Il va se relever : le moment de choisir comment.</summary>
+    public event Action Tombe, Releve, VaSeRelever;
+    /// <summary>Façon du prochain relevé : il retombe à mi-chemin et recommence ; vitesse du geste (1 = normale).</summary>
+    public bool EnDeuxFois { get; set; }
+    public float AllureDuReleve { get; set; } = 1f;
 
     private CharacterController capsule;
     private Transform modele;
@@ -167,6 +170,8 @@ public class CorpsPNJ : MonoBehaviour
         public float muscles;
         /// <summary>Ce membre n'a plus aucune force.</summary>
         public Transform sansForce;
+        /// <summary>Il s'assoit tout seul : à la fin il reste assis, sans passer par la physique.</summary>
+        public bool assis;
         /// <summary>Main qui tient un appui : elle a le droit de toucher le décor. 0 = aucune, 1 = gauche, 2 = droite.</summary>
         public int mainTenue;
         /// <summary>Direction vers laquelle il finit tourné (dos au mur). Zéro = celle du geste.</summary>
@@ -209,6 +214,13 @@ public class CorpsPNJ : MonoBehaviour
         return true;
     }
 
+    /// <summary>Il s'assoit par terre, sans tomber. Faux : pas la place derrière lui.</summary>
+    public bool SAsseoir()
+    {
+        if (Moteur.Rayon(transform.position + Vector3.up * 0.4f, -transform.forward, 0.75f, out _)) return false;
+        return Chuter(new DemandeDeChute { geste = Geste.ChuteAssis, debut = 0.08f, chemin = 0.45f, vitesse = 0.7f, frein = 4f, conscient = true, assis = true });
+    }
+
     private void AvancerLaChute()
     {
         var m = Animation.MesuresDuGeste;
@@ -223,6 +235,7 @@ public class CorpsPNJ : MonoBehaviour
         if (chute.face != Vector3.zero) transform.rotation = Quaternion.RotateTowards(transform.rotation, Quaternion.LookRotation(chute.face), 260f * dt);
         else transform.rotation = capDepart * Quaternion.Euler(0f, m.Cap(t) - capDeChute, 0f);
         if (!Moteur.AvancerAuSol(pas) || ToucheUnMur()) { FinirEnPhysique(); return; }
+        if (chute.assis && (t >= m.duree - 0.06f || Sol(Squelette.Bassin.position, out float s, out _) && Squelette.Bassin.position.y - s < 0.2f)) { ResterAssis(); return; }
         if (chute.contact <= 0f) return;
         float poitrine = Squelette.Colonne[^1].position.y, bassin = Squelette.Bassin.position.y;
         if (Sol(Squelette.Colonne[^1].position, out float y, out _) && poitrine - y < chute.contact || Sol(Squelette.Bassin.position, out y, out _) && bassin - y < 0.19f) FinirEnPhysique();
@@ -511,6 +524,8 @@ public class CorpsPNJ : MonoBehaviour
     public bool SeRelever(bool blesse = false)
     {
         if (Actuelle != Phase.Effondre || EnChute || SousUneVoiture()) return false;
+        (EnDeuxFois, AllureDuReleve, etapeDuReleve) = (false, 1f, 0);
+        VaSeRelever?.Invoke();
         bool mur = Allonge && PoseAuSol == Geste.ChuteMur;
         if (mur) { ReleverLeLongDuMur(); return true; }
         Vector3 decalage = Vector3.zero;
@@ -525,7 +540,9 @@ public class CorpsPNJ : MonoBehaviour
         var geste = lent ? Geste.ReleverBlesse : DepuisLeDos ? Geste.ReleverDos : Geste.ReleverVentre;
         var m = Animation.Catalogue.De(geste)?.mesures;
         float duree = lent ? m.duree * Mathf.Clamp(Lenteur * 0.75f, 0.8f, 1.4f) : (DepuisLeDos ? dureeDuReleve.y : dureeDuReleve.x) * Lenteur;
-        seRelever.Duree = duree;
+        duree /= AllureDuReleve;
+        seRelever.Duree = EnDeuxFois ? duree * 1.9f : duree;
+        vitesseDuReleve = m != null ? m.duree / duree : 1f;
         seRelever.IK = new Poids(0f, 0.5f, 1f, 0f);
         if (m == null || !Etats.Demander(seRelever)) { Actuelle = Phase.Debout; Releve?.Invoke(); return true; }
         Moteur.AvancerAuSol(Vector3.zero);
@@ -533,6 +550,16 @@ public class CorpsPNJ : MonoBehaviour
         Animation.InclinerAvecLeSol(1f);
         Animation.Jouer(geste, raccord, m.duree / duree);
         return true;
+    }
+
+    // En deux fois : il retombe à mi-chemin, souffle, et recommence
+    private int etapeDuReleve;
+    private float vitesseDuReleve, pauseDuReleve;
+    private void SeReprendre(float part)
+    {
+        if (etapeDuReleve == 0 && part > 0.54f) { etapeDuReleve = 1; Animation.VitesseDuGeste = -0.75f * vitesseDuReleve; }
+        else if (etapeDuReleve == 1 && part < 0.3f) { etapeDuReleve = 2; Animation.VitesseDuGeste = 0f; pauseDuReleve = Time.time + 0.5f; }
+        else if (etapeDuReleve == 2 && Time.time > pauseDuReleve) { etapeDuReleve = 3; Animation.VitesseDuGeste = vitesseDuReleve; }
     }
 
     // Assis contre un mur : il remonte le long du mur, le même geste à l'envers
@@ -566,6 +593,7 @@ public class CorpsPNJ : MonoBehaviour
         var m = Animation.MesuresDuGeste;
         float t = Animation.TempsDuGeste, part = m != null ? Mathf.Clamp01(t / m.duree) : 1f;
         if (aLEnvers) part = 1f - part;
+        else if (EnDeuxFois) SeReprendre(part);
         if (m != null)
         {
             Vector3 chemin = m.Chemin(t);

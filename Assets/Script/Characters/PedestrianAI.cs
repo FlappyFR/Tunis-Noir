@@ -355,13 +355,15 @@ public class PedestrianAI : MonoBehaviour, ICibleVivante, IGuetteur
                 NoterLaChute();
                 state = State.Ragdoll;
                 // Les deux jambes touchées : il se traîne loin du danger
-                if (corps.Allonge && blesse.Rampe && !blesse.HorsDeCombat && Time.time - lastThreatTime < 20f) corps.Avancer(Flat(transform.position - threatPosition), 0.4f);
+                if (corps.Allonge && blesse.Rampe && !blesse.HorsDeCombat && Time.time - lastThreatTime < 20f && (suite == null || !suite.Dirige)) corps.Avancer(Flat(transform.position - threatPosition), 0.4f);
                 return false;
             case CorpsPNJ.Phase.SeReleve:
                 state = State.GettingUp;
                 return false;
         }
         if (state == State.Ragdoll || state == State.GettingUp) RepartirDebout();
+        if (suite == null) TryGetComponent(out suite);
+        if (suite != null && suite.Dirige) return false; // la douleur décide pour lui
         if (blesse.PeutAgir) return true;
         corps.Avancer(Vector3.zero, 0f);
         return false;
@@ -385,6 +387,7 @@ public class PedestrianAI : MonoBehaviour, ICibleVivante, IGuetteur
     }
 
     private ReactionBalle reaction;
+    private SuiteBlesse suite;
     private GameObject tireur;
 
     // Il n'a peur de la balle qu'au moment où il la sent

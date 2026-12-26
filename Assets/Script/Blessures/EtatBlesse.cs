@@ -89,6 +89,7 @@ public class EtatBlesse : MonoBehaviour
         if (!qui.TryGetComponent<ProtectionChute>(out _)) qui.AddComponent<ProtectionChute>();
         if (!qui.TryGetComponent<AppuiDecor>(out _)) qui.AddComponent<AppuiDecor>();
         if (!qui.TryGetComponent<ReactionBalle>(out _)) qui.AddComponent<ReactionBalle>();
+        if (!qui.TryGetComponent<SuiteBlesse>(out _)) qui.AddComponent<SuiteBlesse>();
         if (qui.TryGetComponent<ArmePNJ>(out _) && !qui.TryGetComponent<LacherArme>(out _)) qui.AddComponent<LacherArme>();
         return e;
     }
@@ -261,6 +262,9 @@ public class EtatBlesse : MonoBehaviour
             v = Mathf.Min(v, limite);
             if (p.zone == ZoneDuCorps.Poumons) { sprint = false; souffle = 0.5f; }
         }
+        // Chaque balle de plus l'alourdit
+        int n = blessures.Plaies.Count;
+        if (n > 1) v = Mathf.Min(v, 6f) * Mathf.Max(0.6f, 1f - 0.12f * (n - 1));
         JambeMalade = pire;
         Rampe = gauche && droite;
         FacteurSouffle = souffle;
@@ -359,6 +363,7 @@ public class EtatBlesse : MonoBehaviour
         ResteAuSol = peutRamper = KOAuGenou = false;
         PoseVoulue = null;
         SaitQuIlEstTouche = true;
+        if (TryGetComponent<SuiteBlesse>(out var suite)) suite.RemettreANeuf();
         if (TryGetComponent<ReactionBalle>(out var reaction)) reaction.RemettreANeuf();
         corps.RemettreDebout();
         Actuel = EtatDuCorps.Debout;

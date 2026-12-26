@@ -99,6 +99,12 @@ Point de départ : étiquette Git `avant-nuit`. Pour tout annuler : `git reset -
 - **Quelqu'un comme appui** : à partir de 0,5 de courage, il le retient par le bras. En dessous, il fait un pas de côté. Celui qui a tiré ne sert jamais d'appui.
 - **Trace de main sur le mur** : seulement si cette main a touché la plaie.
 
+- **La suite commence quand la douleur arrive**, pas à l'impact : entre les deux, il continue ce qu'il faisait, tirer compris.
+- **Abri** : cherché à 9 m au plus, avec quelques rayons, au moment où il en a besoin. Sans abri, il recule face au danger.
+- **Courage sous 0,3** : il reste par terre tant qu'il y a eu un tir ou un danger dans les 12 dernières secondes.
+- **Relevés** : main au mur s'il y en a un à 80 cm, repousse l'aide si un ami est à côté et s'il a du courage, sinon d'un coup ou en deux fois selon la personne.
+- **Pieds nus des passants** : ils ont maintenant le même corps sans pieds que le joueur. Le modèle d'origine n'est pas modifié.
+
 ## Avancement
 
 | Partie | Étape | État | Tests |
@@ -139,6 +145,7 @@ Point de départ : étiquette Git `avant-nuit`. Pour tout annuler : `git reset -
 | RÉACTIONS | 3, 4 et 5. Le flottement, les pas de rattrapage, la main et le regard | faites | 53 réussies (15 flottement, 25 pas, 13 main et regard), photos `reaction_pas` regardées |
 | RÉACTIONS | 6. Les chutes et la protection | faites | 52 réussies (36 pour les six chutes, 3 face à un mur, 2 coupé net, 11 pour le choix), photos `reaction_chutes` regardées |
 | RÉACTIONS | 7. S'appuyer sur le décor, et la chute « retenu » | faites | 25 réussies (mur, table, voiture, poteau, rambarde, chaise, voisin), 64 anciennes relancées (délai, pas, main, choix de la chute), photos `reaction_appui` regardées |
+| RÉACTIONS | 8. La suite : six comportements, rester au sol, se relever à sa façon | faites | 23 réussies (groupe « Suite »), 83 essais « Zones » relancés après le changement de maillage, photos `reaction_suites` et `reaction_releves` regardées |
 
 Anciens tests (armes, vie, chute) relancés après la dernière étape : 169 réussis, 0 échec. Le jeu compile aussi en dehors de l'éditeur.
 
@@ -315,3 +322,4 @@ Menu **Tunis Noir > Essais > Lancer tous les essais**. Le jeu démarre dans la s
 - Les orteils du joueur passent sans doute un peu sous le sol quand il se relève : la correction n'existe que pour les PNJ.
 - Face à un mur tout proche, la main ne glisse que de 25 cm : les genoux touchent le mur et la physique prend le relais avant les 60 cm.
 - Le joueur ne sert pas encore d'appui à un PNJ blessé.
+- Après sa rage, il s'arrête net même en pleine fusillade : c'est ce que demande le document, à juger en jouant.

@@ -4,6 +4,9 @@ using UnityEngine;
 /// <summary>Ce qu'un combattant est en train de faire.</summary>
 public enum Decision { Calme, Combat, SeRend, Fuit, VersSonArme, DeuxiemeArme, MainsNues, HorsCombat, DernierSursaut }
 
+/// <summary>Comment il se bat en ce moment : à sa distance, en reculant, ou en avançant sur sa cible.</summary>
+public enum ConsigneDeCombat { Normale, Recule, Avance }
+
 /// <summary>
 /// Quelqu'un qui se bat, version simple : il sort son arme, vise et tire sur sa cible, et choisit quoi faire quand il est désarmé, selon son courage
 /// (docs/ZONES_DU_CORPS.md, partie 3). Donne seulement des ordres à CorpsPNJ et ArmePNJ : un vrai cerveau pourra le remplacer.
@@ -34,6 +37,7 @@ public class CombattantPNJ : MonoBehaviour, IGuetteur
     public int Coups { get; private set; }
     /// <summary>Un autre script le dirige (SuiteBlesse) : celui-ci ne donne plus d'ordres de marche ni de visée.</summary>
     public bool EnPause { get; set; }
+    public ConsigneDeCombat Consigne { get; set; }
 
     private CorpsPNJ corps;
     private ArmePNJ arme;
@@ -195,16 +199,21 @@ public class CombattantPNJ : MonoBehaviour, IGuetteur
         float d = vers.magnitude;
         arme.Viser(PointVise());
         // Il garde ses distances, sans courir : une arme levée se porte en marchant
-        Vector3 pas = d > distance.y ? vers : d < distance.x ? -vers : Vector3.zero;
+        Vector3 pas = Consigne switch
+        {
+            ConsigneDeCombat.Recule => d < distance.y + 8f ? -vers : Vector3.zero,
+            ConsigneDeCombat.Avance => d > 2.2f ? vers : Vector3.zero,
+            _ => d > distance.y ? vers : d < distance.x ? -vers : Vector3.zero,
+        };
         Vector3 libre = pas == Vector3.zero ? Vector3.zero : Evitement.Chercher(transform, pas, ref cote);
-        corps.Avancer(libre, libre == Vector3.zero ? 0f : d > distance.y ? 1.7f : 1.2f, vers);
+        corps.Avancer(libre, libre == Vector3.zero ? 0f : Consigne == ConsigneDeCombat.Avance ? 2.1f : d > distance.y ? 1.7f : 1.2f, vers);
 
         var etatArme = arme.EnMain.Etat;
         if (etatArme.balles <= 0 || etatArme.enrayee) { if (!arme.Tir.Occupee) arme.Tir.Recharger(); return; }
         if (!tire || arme.Tir.Occupee || arme.EstBaissee || !arme.Posture.EstLevee || Time.time < prochainTir || !LigneLibre()) return;
         if (!arme.Tirer()) return;
         Tirs++;
-        if (--reste <= 0) { reste = UnityEngine.Random.Range(ballesParSerie.x, ballesParSerie.y + 1); prochainTir = Time.time + UnityEngine.Random.Range(entreDeuxSeries.x, entreDeuxSeries.y); }
+        if (--reste <= 0) { reste = UnityEngine.Random.Range(ballesParSerie.x, ballesParSerie.y + 1); prochainTir = Time.time + UnityEngine.Random.Range(entreDeuxSeries.x, entreDeuxSeries.y) * (Consigne == ConsigneDeCombat.Avance ? 0.45f : 1f); }
         else prochainTir = Time.time + UnityEngine.Random.Range(entreDeuxTirs.x, entreDeuxTirs.y);
         ChoisirOuViser();
     }
