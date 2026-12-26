@@ -60,6 +60,9 @@ Remplacer les gestes provisoires par de vraies captures (liste dans `A_TELECHARG
 
 Point de départ : étiquette Git `avant-nuit`. Pour tout annuler : `git reset --hard avant-nuit` sur ta copie locale.
 
+- **Zones du corps** : au visage, une balle compte exactement comme au crâne. Le document ne sépare les deux que pour le casque sans visière.
+- **Zones du corps** : coup de crosse et balle en caoutchouc ne peuvent jamais tuer ; il reste toujours au moins un point de vie.
+
 ## Avancement
 
 | Partie | Étape | État | Tests |
@@ -90,8 +93,9 @@ Point de départ : étiquette Git `avant-nuit`. Pour tout annuler : `git reset -
 | VOITURE | 10. Sauter en marche, voiture retournée | faite | 60 réussies : il garde l'élan de la voiture, roule au sol jusqu'à 30 km/h, s'effondre au-delà (28,9 points à 49 km/h, 30 à 50), sort d'une voiture retournée en 3 s, sa tête ne traverse jamais la portière. Série complète : 1346 OK, 2 échecs (relevé ci-dessous, et portière tordue par erreur : corrigée). Portières, gestes, chocs et radio relancés ensuite : 506 OK, 0 échec. Anciennes suites : 170 OK |
 | VOITURE | 11. Le passager et les gestes d'ambiance | faite | passager 28 réussies, ambiance 24, marche jusqu'à la portière 30 ; entrée habituelle 70, portes 34 et volant 11 relancés, 0 échec. Essais ciblés seulement, à ta demande : la série complète passe une fois, à la fin |
 | RADIO | en entier | faite | 154 réussies : 3 stations, 113 morceaux, deux postes sur la même station au même endroit à 0,01 s près, portières et vitres qui étouffent, 20 voitures sans problème |
+| ZONES | 1. Le calcul d'un impact | faite | 44 réussies : toutes les valeurs du document au centième près. Essais ciblés seulement : la série complète passera une fois, à la toute fin |
 
-Anciens tests (armes, vie, chute) relancés après la dernière étape : 169 réussis, 0 échec. Le jeu compile aussi en dehors de l'éditeur. Après les corrections, le groupe du couvert et la conduite ont été relancés : 125 réussies, 0 échec.
+Anciens tests (armes, vie, chute) relancés après la dernière étape : 169 réussis, 0 échec. Le jeu compile aussi en dehors de l'éditeur.
 
 
 ## Comment lancer les tests

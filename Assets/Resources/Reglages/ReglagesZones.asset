@@ -1,0 +1,118 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 739d2cfa7c6d4c0428d182886aac4d02, type: 3}
+  m_Name: ReglagesZones
+  m_EditorClassIdentifier: Assembly-CSharp::ReglagesZones
+  table:
+    zones:
+    - zone: 1
+      degats: 2.5
+      saignement: 0
+      duree: 0
+    - zone: 2
+      degats: 2.5
+      saignement: 0
+      duree: 0
+    - zone: 3
+      degats: 2.5
+      saignement: 0
+      duree: 0
+    - zone: 4
+      degats: 2
+      saignement: 5
+      duree: 0
+    - zone: 5
+      degats: 1.25
+      saignement: 2
+      duree: 0
+    - zone: 6
+      degats: 1
+      saignement: 1
+      duree: 0
+    - zone: 7
+      degats: 0.9
+      saignement: 0.5
+      duree: 0
+    - zone: 8
+      degats: 0.9
+      saignement: 0.5
+      duree: 0
+    - zone: 9
+      degats: 0.6
+      saignement: 0.5
+      duree: 20
+    - zone: 10
+      degats: 0.6
+      saignement: 0.2
+      duree: 20
+    - zone: 11
+      degats: 0.5
+      saignement: 0.2
+      duree: 20
+    - zone: 12
+      degats: 0.4
+      saignement: 0.2
+      duree: 20
+    - zone: 13
+      degats: 0.4
+      saignement: 0.2
+      duree: 20
+    - zone: 14
+      degats: 0.4
+      saignement: 0.2
+      duree: 20
+    - zone: 15
+      degats: 0.25
+      saignement: 0
+      duree: 0
+    - zone: 16
+      degats: 0.25
+      saignement: 0
+      duree: 0
+    seuilMortel: 17
+    seuilGenou: 12
+    seuilTraverse: 40
+    seuilLacher: 17
+    dureeSonne: 3
+    dureeCasque: 1.5
+    dureeAssomme: 20
+    degatsCasque: 5
+    multiplicateurMain: 2
+    saignementMaximum: 6
+  bras:
+    bloomAutreBras: 1.5
+    rechargeAutreBras: 1.5
+    bloomMauvaiseMain: 1.6
+    rechargeMauvaiseMain: 1.8
+    armeBaissee: 1.5
+    usureParBalle: 20
+    distance: {x: 0.5, y: 2}
+  formes:
+    crane: {x: 0.098, y: 0.105, z: 0.005}
+    visage: {x: 0.066, y: 0.062, z: 0.052}
+    cou: 0.058
+    poitrine: 0.115
+    ventre: 0.112
+    bassin: 0.12
+    epaule: 0.066
+    bras: 0.052
+    main: 0.042
+    cuisse: 0.082
+    mollet: 0.056
+    pied: 0.045
+    avantBras: 0.045
+    genou: 0.07
+    rayonCoeur: 0.05
+    tailleFoie: {x: 0.16, y: 0.09, z: 0.12}
+    coeur: {x: -0.025, y: 0.72, z: 0.035}
+    foie: {x: 0.06, y: 0.5, z: 0.035}
+    profondeur: 0.3
