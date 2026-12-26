@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 
 /// <summary>Ce qu'un combattant est en train de faire.</summary>
-public enum Decision { Calme, Combat, SeRend, Fuit, VersSonArme, DeuxiemeArme, MainsNues, HorsCombat }
+public enum Decision { Calme, Combat, SeRend, Fuit, VersSonArme, DeuxiemeArme, MainsNues, HorsCombat, DernierSursaut }
 
 /// <summary>
 /// Quelqu'un qui se bat, version simple : il sort son arme, vise et tire sur sa cible, et choisit quoi faire quand il est désarmé, selon son courage
@@ -143,9 +143,19 @@ public class CombattantPNJ : MonoBehaviour, IGuetteur
 
     private void Update()
     {
-        if (etat != null && etat.HorsDeCombat) { if (Choix != Decision.HorsCombat) { arme.Viser(null); Decider(Decision.HorsCombat); } return; }
-        if (Choix == Decision.HorsCombat) Decider(Decision.Calme);
+        if (etat != null && etat.HorsDeCombat)
+        {
+            if (Choix == Decision.DernierSursaut ? etat.Actuel == EtatDuCorps.KO : PeutEncoreSeBattre()) { DernierSursaut(); return; }
+            if (Choix == Decision.HorsCombat) return;
+            arme.PeutTirerAuSol = false;
+            arme.Viser(null);
+            Decider(Decision.HorsCombat);
+            return;
+        }
+        if (Choix is Decision.HorsCombat or Decision.DernierSursaut) Decider(Decision.Calme);
         if (Choix == Decision.Calme || Cible == null || EnPause) return;
+        if (Choix == Decision.Combat && arme.EstSortie && corps.Allonge && etat != null && etat.Conscient) { TirerDuSol(); return; }
+        if (corps.Debout) arme.PeutTirerAuSol = false;
         if (surprise && Time.time - desarmeDepuis > 0.55f && (etat == null || etat.PeutAgir)) { surprise = false; ReagirSansArme(); }
         if (etat != null && !etat.PeutAgir || !corps.Debout) { if (poing.EnCours || ramasser.EnCours) return; arme.Viser(null); return; }
         if (surprise) { corps.Avancer(Vector3.zero, 0f, Vers(Cible.position)); return; }
@@ -229,6 +239,49 @@ public class CombattantPNJ : MonoBehaviour, IGuetteur
             return false;
         }
         return true;
+    }
+
+    // ------------------------------------------------------------------
+    // Par terre
+    // ------------------------------------------------------------------
+
+    // Tombé, l'arme encore en main : il s'assoit, se tourne vers sa cible et tire
+    private void TirerDuSol()
+    {
+        if (corps.PoseAuSol != Geste.SolAssis) { etat.PoseVoulue = Geste.SolAssis; return; }
+        arme.PeutTirerAuSol = true;
+        Vector3 vers = Vers(Cible.position);
+        corps.TournerAuSol(vers);
+        bool enFace = Vector3.Angle(transform.forward, vers) < 55f;
+        arme.Viser(enFace ? PointVise() : null);
+        var e = arme.EnMain.Etat;
+        if (e.balles <= 0 || e.enrayee) { if (!arme.Tir.Occupee) arme.Tir.Recharger(); return; }
+        if (!tire || !enFace || arme.Tir.Occupee || arme.EstBaissee || !arme.Posture.EstLevee || Time.time < prochainTir || !LigneLibre() || !arme.Tirer()) return;
+        Tirs++;
+        prochainTir = Time.time + UnityEngine.Random.Range(entreDeuxTirs.y, entreDeuxSeries.x);
+        ChoisirOuViser();
+    }
+
+    // Le genou en miettes, un chef ou quelqu'un de très courageux n'abandonne pas si son arme est tout près
+    private bool PeutEncoreSeBattre() => etat.Actuel == EtatDuCorps.KO && etat.KOAuGenou && Cible != null && (fiche.Chef || fiche.Courage >= 0.8f) && !arme.PlusDeBras && !sursautFini
+        && aRamasser != null && !aRamasser.EstTenue && corps.Allonge && Vers(aRamasser.transform.position).magnitude < 3f;
+    private bool sursautFini;
+
+    private void DernierSursaut()
+    {
+        if (Choix != Decision.DernierSursaut) { Decider(Decision.DernierSursaut); etat.PeutRamper = true; ramasseDepuis = -1f; }
+        if (!corps.Allonge) return;
+        if (arme.EstSortie) { TirerDuSol(); return; }
+        if (aRamasser == null || aRamasser.EstTenue) { sursautFini = true; etat.PeutRamper = false; Decider(Decision.HorsCombat); return; }
+        // Il recule assis, en poussant sur sa bonne jambe
+        if (corps.PoseAuSol is not (Geste.SolAssis or Geste.RamperAssis)) { etat.PoseVoulue = Geste.SolAssis; return; }
+        Vector3 vers = Vers(aRamasser.transform.position);
+        if (ramasseDepuis < 0f && vers.magnitude > 0.55f) { corps.Avancer(vers, 0.4f); return; }
+        if (ramasseDepuis < 0f) ramasseDepuis = Time.time;
+        float t = Time.time - ramasseDepuis;
+        mains.Poser(arme.MainGauche ? 0 : 1, aRamasser.transform.position + Vector3.up * 0.02f, Vector3.up, transform.forward + Vector3.down * 0.2f, 1f, 0.3f);
+        if (t > 0.6f && !arme.Reprendre(aRamasser)) aRamasser = null;
+        prochainTir = Time.time + 0.8f;
     }
 
     // ------------------------------------------------------------------

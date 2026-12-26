@@ -88,7 +88,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PedestrianAI
   animator: {fileID: 0}
   wanderRadius: 25
-  walkSpeed: 1.8
+  walkSpeed: 1.4
   speedVariation: 0.12
   pauseChance: 0.5
   pauseDuration: {x: 2, y: 8}

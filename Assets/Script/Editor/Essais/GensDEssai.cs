@@ -32,9 +32,18 @@ public static class GensDEssai
     /// <summary>Une personne debout, immobile. yaw 180 : elle regarde le tireur.</summary>
     public static CorpsPNJ Creer(Vector3 place, float yaw = 180f, string nom = "Personne")
     {
-        var g = Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Characters/Pedestrian.prefab"), place, Quaternion.Euler(0f, yaw, 0f));
+        // Fabriqué sous un objet éteint : le passant n'a pas le temps de s'équiper tout seul
+        var coulisse = new GameObject("Coulisse");
+        coulisse.SetActive(false);
+        var g = Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Characters/Pedestrian.prefab"), place, Quaternion.Euler(0f, yaw, 0f), coulisse.transform);
         g.name = nom;
-        g.GetComponent<PedestrianAI>().enabled = false;
+        var passant = g.GetComponent<PedestrianAI>();
+        var so = new SerializedObject(passant);
+        so.FindProperty("corpsRealiste").boolValue = false;
+        so.ApplyModifiedPropertiesWithoutUndo();
+        passant.enabled = false;
+        g.transform.SetParent(null, true);
+        Object.DestroyImmediate(coulisse);
         gens.Add(g);
         var corps = g.AddComponent<CorpsPNJ>();
         g.AddComponent<Blessures>();
@@ -47,6 +56,16 @@ public static class GensDEssai
         var corps = Creer(place, yaw, nom);
         FichePNJ.De(corps.gameObject).Definir(courage, temperament, solidite, poids, 1234);
         return EtatBlesse.Equiper(corps.gameObject);
+    }
+
+    /// <summary>Un vrai passant de la ville, avec sa tête : il marche, a peur, tombe et repart.</summary>
+    public static PedestrianAI Passant(Vector3 place, float yaw = 180f, float rayon = 30f)
+    {
+        var g = Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Characters/Pedestrian.prefab"), place, Quaternion.Euler(0f, yaw, 0f));
+        gens.Add(g);
+        var p = g.GetComponent<PedestrianAI>();
+        p.SetWalkArea(new Bounds(place, new Vector3(rayon * 2f, 10f, rayon * 2f)));
+        return p;
     }
 
     /// <summary>Oriente la caméra pour que la balle du joueur passe exactement par ce point (sans bloom). L'arme doit être levée.</summary>

@@ -35,10 +35,13 @@ public class MainPlaie : MonoBehaviour
     private float tempsPose, prochainRegard, finDuRegard, retard;
     private Vector3 suivi;
 
+    private CorpsPNJ personne;
+
     private void Awake()
     {
         mains = GetComponent<MainsIK>();
         corps = GetComponent<Squelette>();
+        personne = GetComponent<CorpsPNJ>();
     }
 
     private float prochainChoix;
@@ -49,7 +52,7 @@ public class MainPlaie : MonoBehaviour
     /// Choisit la plaie la plus grave qu'une main libre peut atteindre, et la main : la libre, sinon la plus proche.
     /// Une main ne presse pas son propre bras ; le cou prend les deux.
     /// </summary>
-    public void Choisir(Blessures blessures, CorpsPNJ personne, EtatBlesse etat)
+    public void Choisir(Blessures blessures)
     {
         if (Time.time < prochainChoix) return;
         prochainChoix = Time.time + 0.2f;
@@ -69,7 +72,8 @@ public class MainPlaie : MonoBehaviour
             {
                 if (!EstLibre(c) || CalculImpact.EstUnBras(p.zone) && p.cote == c) continue;
                 float loin = Vector3.Distance(corps.Bras[c].haut.position, p.Point) - LongueurDuBras(c);
-                if (loin > 0.02f && !(DansLeDos(p) && CalculImpact.Rang(p.zone) <= 7)) continue;
+                // Assis par terre, il se penche pour attraper sa jambe
+                if (loin > (AssisSurSaJambe(p) ? 0.45f : 0.02f) && !(DansLeDos(p) && CalculImpact.Rang(p.zone) <= 7)) continue;
                 float note = CalculImpact.Rang(p.zone) + (Time.time - p.depuis) * 0.02f + Mathf.Max(0f, loin + 0.3f) * 6f;
                 if (c != preferee) note += 0.35f;
                 foreach (var q in blessures.Plaies) if (q.cote == c && CalculImpact.EstUnBras(q.zone)) { note += 3f; break; }
@@ -79,8 +83,27 @@ public class MainPlaie : MonoBehaviour
         }
         if (choix == null) { Lacher(); return; }
         bool deux = (choix.zone == ZoneDuCorps.Cou || choix.zone == ZoneDuCorps.Genou && personne.Allonge) && EstLibre(1 - main)
-            && Vector3.Distance(corps.Bras[1 - main].haut.position, choix.Point) < LongueurDuBras(1 - main) - 0.02f;
+            && Vector3.Distance(corps.Bras[1 - main].haut.position, choix.Point) < LongueurDuBras(1 - main) + (AssisSurSaJambe(choix) ? 0.45f : -0.02f);
         Presser(choix, main, deux, 1f - Mathf.Clamp01(choix.degatsImpact / 40f));
+    }
+
+    private bool AssisSurSaJambe(Blessures.Plaie p) => personne != null && personne.Allonge && personne.PoseAuSol == Geste.SolAssis && CalculImpact.EstUneJambe(p.zone);
+
+    // Assis, le dos se penche juste assez pour que sa main arrive à la jambe
+    private float penche;
+    private void SePencher()
+    {
+        bool veut = Plaie != null && Main >= 0 && AssisSurSaJambe(Plaie) && corps.Valide && corps.Animator.enabled;
+        if (!veut && penche <= 0f) return;
+        if (penche > 0f)
+        {
+            Vector3 droite = transform.right;
+            for (int i = 0; i < corps.Colonne.Length; i++) corps.Colonne[i].rotation = Quaternion.AngleAxis(penche / corps.Colonne.Length, droite) * corps.Colonne[i].rotation;
+            corps.Tete.rotation = Quaternion.AngleAxis(-penche * 0.3f, droite) * corps.Tete.rotation;
+        }
+        float manque = -1f;
+        if (veut) for (int c = 0; c < 2; c++) if (c == Main || DeuxMains) manque = Mathf.Max(manque, Vector3.Distance(corps.Bras[c].haut.position, Plaie.Point) - LongueurDuBras(c) * 0.88f);
+        penche = !veut ? Mathf.MoveTowards(penche, 0f, 60f * Time.deltaTime) : Mathf.Clamp(penche + Mathf.Clamp(manque * 400f, -30f, 70f) * Time.deltaTime, 0f, 62f);
     }
 
     private float LongueurDuBras(int c)
@@ -124,6 +147,7 @@ public class MainPlaie : MonoBehaviour
 
     private void LateUpdate()
     {
+        SePencher();
         if (Plaie == null || Main < 0 || !corps.Valide || !corps.Animator.enabled) { Ecart = 0f; return; }
         if (Time.time > prochainRegard && !DeuxMains && !HorsDePortee)
         {

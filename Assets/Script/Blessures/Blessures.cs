@@ -71,7 +71,13 @@ public class Blessures : MonoBehaviour
         Preparer();
     }
 
-    private void Start() => guetteur ??= GetComponent<IGuetteur>();
+    private void Start()
+    {
+        if (guetteur != null) return;
+        // Le script qui le dirige vraiment : un passant éteint ne surveille rien
+        foreach (var g in GetComponents<IGuetteur>())
+            if (g is not Behaviour b || b.enabled) { guetteur = g; return; }
+    }
 
     /// <summary>Celui qui sait s'il a vu venir le danger (son cerveau). Trouvé tout seul sur l'objet.</summary>
     public IGuetteur Guetteur { get => guetteur; set => guetteur = value; }

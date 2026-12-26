@@ -16,9 +16,13 @@ using UnityEngine;
 /// </summary>
 [RequireComponent(typeof(CharacterController))]
 [RequireComponent(typeof(HumanoidRagdoll))]
-public class PedestrianAI : MonoBehaviour, ICibleVivante
+public class PedestrianAI : MonoBehaviour, ICibleVivante, IGuetteur
 {
     public enum State { Walking, Idle, Fleeing, Ragdoll, GettingUp, Dead }
+
+    [Header("Corps")]
+    [Tooltip("Coché : même corps que le joueur (pieds et mains posés, regard, chutes) et blessures selon la zone touchée. Décoché : ancien corps, plus simple.")]
+    [SerializeField] private bool corpsRealiste = true;
 
     [Header("Références")]
     [Tooltip("Animator du modèle. Vide = cherché dans les enfants.")]
@@ -27,8 +31,8 @@ public class PedestrianAI : MonoBehaviour, ICibleVivante
     [Header("Balade")]
     [Tooltip("Rayon autour du point de départ dans lequel le passant se promène, en mètres.")]
     [SerializeField] private float wanderRadius = 25f;
-    [Tooltip("Vitesse de marche, en m/s. Mets la même que le seuil de Walking dans le Blend Tree.")]
-    [SerializeField] private float walkSpeed = 1.8f;
+    [Tooltip("Vitesse de marche, en m/s. 1,4 = un piéton normal.")]
+    [SerializeField] private float walkSpeed = 1.4f;
     [Tooltip("Variation de la vitesse d'un passant à l'autre (0.12 = ±12 %), pour qu'ils ne marchent pas tous pareil.")]
     [Range(0f, 0.5f)]
     [SerializeField] private float speedVariation = 0.12f;
@@ -115,6 +119,13 @@ public class PedestrianAI : MonoBehaviour, ICibleVivante
 
     public State CurrentState => state;
     public bool IsDead => state == State.Dead;
+    /// <summary>Vivant, au sol, il ne se relèvera pas (genou, agonie).</summary>
+    public bool EstKO => blesse != null && blesse.HorsDeCombat && !IsDead;
+    /// <summary>Son corps et ses blessures. Null avec l'ancien corps.</summary>
+    public CorpsPNJ Corps => corps;
+    public EtatBlesse Blesse => blesse;
+    private CorpsPNJ corps;
+    private EtatBlesse blesse;
     /// <summary>Position du corps (le bassin, même quand il est au sol en ragdoll).</summary>
     public Vector3 BodyPosition => ragdoll != null && ragdoll.IsValid ? ragdoll.Hips.position : transform.position + Vector3.up;
     /// <summary>Temps avant que le corps disparaisse tout seul après la mort (0 = jamais ; PedestrianSpawner s'en occupe alors).</summary>
@@ -225,7 +236,14 @@ public class PedestrianAI : MonoBehaviour, ICibleVivante
         ragdoll.Impact += OnRagdollImpact;
 
         if (animator == null) animator = GetComponentInChildren<Animator>();
-        if (animator != null)
+        if (corpsRealiste && animator != null && animator.isHuman)
+        {
+            blesse = EtatBlesse.Equiper(gameObject);
+            corps = blesse.Corps;
+            if (!corps.Valide) { corpsRealiste = false; (corps, blesse) = (null, null); }
+            else blesse.Blessures.Touche += SurBalle;
+        }
+        if (animator != null && corps == null)
         {
             animator.applyRootMotion = false;
             // Hors écran, l'Animator ne recalcule plus les os (le passant continue de se déplacer normalement)
@@ -271,6 +289,7 @@ public class PedestrianAI : MonoBehaviour, ICibleVivante
     private void Update()
     {
         float dt = Time.deltaTime;
+        if (corps != null && !SuivreLeCorps()) return;
 
         switch (state)
         {
@@ -312,9 +331,88 @@ public class PedestrianAI : MonoBehaviour, ICibleVivante
             modelTransform.SetLocalPositionAndRotation(modelLocalPosition, modelLocalRotation);
     }
 
+    // ------------------------------------------------------------------
+    // Nouveau corps : c'est lui qui dit s'il est debout, au sol ou mort
+    // ------------------------------------------------------------------
+
+    // Faux : il n'est pas maître de lui, il n'y a rien à décider
+    private bool SuivreLeCorps()
+    {
+        if (blesse.Actuel == EtatDuCorps.Mort)
+        {
+            if (state == State.Dead) return false;
+            state = State.Dead;
+            if (corpseLifetime > 0f) Destroy(gameObject, corpseLifetime);
+            return false;
+        }
+        switch (corps.Actuelle)
+        {
+            case CorpsPNJ.Phase.Effondre:
+                NoterLaChute();
+                state = State.Ragdoll;
+                // Les deux jambes touchées : il se traîne loin du danger
+                if (corps.Allonge && blesse.Rampe && !blesse.HorsDeCombat && Time.time - lastThreatTime < 20f) corps.Avancer(Flat(transform.position - threatPosition), 0.4f);
+                return false;
+            case CorpsPNJ.Phase.SeReleve:
+                state = State.GettingUp;
+                return false;
+        }
+        if (state == State.Ragdoll || state == State.GettingUp) RepartirDebout();
+        if (blesse.PeutAgir) return true;
+        corps.Avancer(Vector3.zero, 0f);
+        return false;
+    }
+
+    private void NoterLaChute()
+    {
+        if (state == State.Ragdoll || state == State.GettingUp) return;
+        stateBeforeFall = state == State.Fleeing ? State.Fleeing : State.Walking;
+        fallTime = Time.time;
+        pushVelocity = Vector3.zero;
+        currentSpeed = 0f;
+    }
+
+    // Une balle : il sait d'où vient le danger
+    private void SurBalle(ImpactBalle i, ResultatImpact r)
+    {
+        if (i.tireur == null || i.tireur == gameObject) return;
+        Panic(i.tireur.transform.position, true);
+        if (!corps.Debout) panicAfterGetUp = true; // la peur ne passe pas pendant qu'il se relève
+        menace = i.tireur;
+    }
+
+    private GameObject menace;
+    /// <summary>Il a vu le tireur : il s'y attend.</summary>
+    public bool ARepere(GameObject qui) => qui != null && menace != null && (state == State.Fleeing || panicAfterGetUp) && Time.time - lastThreatTime < 20f
+        && (menace == qui || menace.transform.IsChildOf(qui.transform) || qui.transform.IsChildOf(menace.transform));
+
+    // Couché, une voiture arrive sur lui : son corps redevient physique, les roues passent vraiment dessus
+    private void CheckCarAuSol()
+    {
+        if (corps == null || !corps.Allonge) return;
+        Vector3 bassin = ragdoll.Hips.position;
+        foreach (var vehicle in EnterableVehicle.All)
+        {
+            var body = vehicle.Car.Body;
+            if (body == null || vehicle.BodyCollider == null || body.linearVelocity.sqrMagnitude < 0.3f) continue;
+            Vector3 ecart = Flat(bassin - vehicle.ClosestBodyPoint(bassin));
+            if (ecart.magnitude > 1.1f + body.linearVelocity.magnitude * 0.1f || Vector3.Dot(body.linearVelocity, ecart) < 0f && ecart.magnitude > 0.3f) continue;
+            corps.Effondrer(Vector3.zero, 1f, 1f, 0f, false);
+            return;
+        }
+    }
+
+    // Un très gros choc tue, au lieu de laisser une minute d'agonie
+    private void Blesser(float degats)
+    {
+        if (corps != null && degats >= health.PointsDeVie + 25f) health.Tuer();
+        else health.RecevoirDegats(degats);
+    }
+
     // Les voitures vont vite : on vérifie au rythme de la physique
     private void FixedUpdate()
     {
+        if (state == State.Ragdoll) CheckCarAuSol();
         if (state == State.Ragdoll || state == State.Dead) CheckRunOver();
         else CheckCarImpact();
     }
@@ -427,6 +525,7 @@ public class PedestrianAI : MonoBehaviour, ICibleVivante
                 {
                     threatPosition = threatPos;
                     lastThreatTime = Time.time;
+                    menace = threat.gameObject;
                 }
                 continue;
             }
@@ -438,6 +537,7 @@ public class PedestrianAI : MonoBehaviour, ICibleVivante
                     && HasLineOfSight(threat.transform))
                 {
                     Panic(threatPos, false);
+                    menace = threat.gameObject;
                     return;
                 }
                 continue;
@@ -459,6 +559,7 @@ public class PedestrianAI : MonoBehaviour, ICibleVivante
             if (close || (inView && HasLineOfSight(threat.transform)))
             {
                 Panic(threatPos, true);
+                menace = threat.gameObject;
                 return;
             }
         }
@@ -530,7 +631,7 @@ public class PedestrianAI : MonoBehaviour, ICibleVivante
         {
             // Bousculé au niveau du torse : les pieds restent, le haut part, il bascule en arrière
             KnockDown(by.transform.forward * (by.CurrentSpeed * 0.8f) + Vector3.up * 0.5f, 0.25f, 1f);
-            health.RecevoirDegats(shoveDamage);
+            Blesser(shoveDamage);
         }
         else if (push.sqrMagnitude > 0.0001f)
         {
@@ -540,7 +641,7 @@ public class PedestrianAI : MonoBehaviour, ICibleVivante
     }
 
     /// <summary>Vitesse de marche ou de course réduite par les blessures.</summary>
-    private float InjuryFactor => Mathf.Lerp(injuredSpeedFactor, 1f, health.Proportion);
+    private float InjuryFactor => corps != null ? 1f : Mathf.Lerp(injuredSpeedFactor, 1f, health.Proportion); // avec le nouveau corps, c'est la zone touchée qui ralentit
 
     private void CheckCarImpact()
     {
@@ -596,7 +697,9 @@ public class PedestrianAI : MonoBehaviour, ICibleVivante
         threatPosition = vehicle.transform.position;
         lastThreatTime = Time.time;
 
-        health.RecevoirDegats(carDamageBySpeed.Evaluate(kmh) * Random.Range(0.85f, 1.15f));
+        float degats = carDamageBySpeed.Evaluate(kmh) * Random.Range(0.85f, 1.15f);
+        if (blesse != null) blesse.ResterAuSol(1f + degats * 0.05f);
+        Blesser(degats);
         Percute?.Invoke(this, vehicle, kmh);
     }
 
@@ -618,7 +721,7 @@ public class PedestrianAI : MonoBehaviour, ICibleVivante
 
         float damage = (impactSpeed - impactDamageThreshold) * impactDamagePerMs * (part.IsHead ? 2f : 1f);
         nextImpactDamageTime = Time.time + 0.2f;
-        health.RecevoirDegats(damage);
+        Blesser(damage);
     }
 
     // Une roue qui roule sur le corps au sol
@@ -631,7 +734,7 @@ public class PedestrianAI : MonoBehaviour, ICibleVivante
 
             nextRunOverTime = Time.time + 0.35f; // une roue = un passage
             float speedFactor = Mathf.Clamp(vehicle.Car.SpeedKmh / 20f, 0.6f, 1.5f);
-            health.RecevoirDegats(runOverDamage * speedFactor);
+            Blesser(runOverDamage * speedFactor);
             if (state != State.Dead) AlertNearby(vehicle.transform.position);
             return;
         }
@@ -649,6 +752,7 @@ public class PedestrianAI : MonoBehaviour, ICibleVivante
 
     private void Die()
     {
+        if (corps != null) return; // EtatBlesse le fait tomber : KO, agonie ou mort
         // Mort : il s'effondre (s'il était debout) et ne se relève plus.
         // Tué par balle : les jambes lâchent, le haut du corps part un peu dans le sens du tir.
         if (state != State.Ragdoll)
@@ -731,6 +835,13 @@ public class PedestrianAI : MonoBehaviour, ICibleVivante
         if (!ragdoll.IsValid)
         {
             pushVelocity = Flat(velocity);
+            return;
+        }
+        if (corps != null)
+        {
+            if (!corps.Effondrer(velocity, lowRatio, highRatio, 0.25f)) return;
+            NoterLaChute();
+            state = State.Ragdoll;
             return;
         }
 
@@ -833,8 +944,11 @@ public class PedestrianAI : MonoBehaviour, ICibleVivante
             done = !ragdoll.IsBlending;
         }
 
-        if (!done) return;
+        if (done) RepartirDebout();
+    }
 
+    private void RepartirDebout()
+    {
         bool stillScared = panicAfterGetUp || (stateBeforeFall == State.Fleeing && Time.time - lastThreatTime < calmDelay);
         panicAfterGetUp = false;
         if (stillScared)
@@ -858,6 +972,7 @@ public class PedestrianAI : MonoBehaviour, ICibleVivante
     /// <summary>Avance dans "direction" (zéro = s'arrêter), en se tournant d'abord vers elle.</summary>
     private void Locomote(Vector3 direction, float targetSpeed, float turnTime, float dt, Vector3 faceDirection = default)
     {
+        if (corps != null) { Marcher(direction, targetSpeed, dt, faceDirection); return; }
         Vector3 face = direction.sqrMagnitude > 0.0001f ? direction : faceDirection;
         float turnFactor = 1f;
         if (face.sqrMagnitude > 0.0001f)
@@ -881,6 +996,27 @@ public class PedestrianAI : MonoBehaviour, ICibleVivante
         Vector3 velocity = transform.forward * currentSpeed + pushVelocity + Vector3.up * verticalSpeed;
         controller.Move(velocity * dt);
     }
+
+    // Nouveau corps : on dit où aller, il s'occupe des pas, des virages et de l'élan
+    private void Marcher(Vector3 direction, float vitesse, float dt, Vector3 face)
+    {
+        currentSpeed = corps.Moteur.VitesseSol;
+        if (pushVelocity.sqrMagnitude > 0.04f)
+        {
+            // Bousculé : il recule d'un vrai pas, sans se retourner
+            corps.FaceVers = transform.forward;
+            corps.Avancer(pushVelocity, pushVelocity.magnitude);
+            corps.FaceVers = transform.forward;
+            Vector3 manque = pushVelocity - Vector3.Project(corps.Moteur.Vitesse, pushVelocity);
+            if (Vector3.Dot(manque, pushVelocity) > 0f) corps.Moteur.Pousser(manque * dt);
+            pushVelocity = Vector3.MoveTowards(pushVelocity, Vector3.zero, 4f * dt);
+            pousse = true;
+            return;
+        }
+        if (pousse) { pousse = false; pushVelocity = Vector3.zero; corps.FaceVers = Vector3.zero; }
+        corps.Avancer(direction, vitesse, face);
+    }
+    private bool pousse;
 
     /// <summary>
     /// Comme Steer, mais le résultat est réutilisé pendant SteerInterval secondes (un passant ne change pas d'avis
@@ -1028,7 +1164,7 @@ public class PedestrianAI : MonoBehaviour, ICibleVivante
 
     private void UpdateAnimator(float dt)
     {
-        if (animator == null || !animator.enabled || animator.runtimeAnimatorController == null) return;
+        if (corps != null || animator == null || !animator.enabled || animator.runtimeAnimatorController == null) return;
 
         if (knownController != animator.runtimeAnimatorController)
         {

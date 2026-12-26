@@ -257,6 +257,8 @@ public static class EssaisChocs
         EssaisVoiture.Ranger(b, h);
     }
 
+    private static float debutDuChoc;
+
     [Essai("Chocs", 176)]
     public static async Awaitable Passants(Banc b)
     {
@@ -270,6 +272,10 @@ public static class EssaisChocs
             int recu = 0;
             void Vu(PedestrianAI q, EnterableVehicle e, float k) { if (q == p) recu++; }
             PedestrianAI.Percute += Vu;
+            string perdu = "";
+            p.GetComponent<Sante>().SanteChangee += (avant, apres, _) => { if (apres < avant - 0.5f) perdu += $" -{avant - apres:0} à {Time.time - debutDuChoc:0.0} s ({(h.Conduite.Corps.linearVelocity.magnitude * 3.6f):0} km/h)"; };
+            debutDuChoc = Time.time;
+            float plusVite = 0f, plusHaut = 0f, hauteur = h.transform.position.y;
             float t0 = Time.time, manque = 1f, crispe = 0f, freine = kmh / 3.6f; bool mains = false, tombe = false; int appuye = 0; string trace = "";
             while (Time.time - t0 < 5f)
             {
@@ -277,15 +283,19 @@ public static class EssaisChocs
                 else if (kmh < 10f) h.Conduite.Corps.linearVelocity = h.transform.forward * (freine = Mathf.MoveTowards(freine, 0f, 5f * Time.deltaTime));
                 await b.FinImage();
                 crispe = Mathf.Max(crispe, r.Crispe);
+                plusVite = Mathf.Max(plusVite, h.Conduite.Corps.linearVelocity.magnitude * 3.6f);
+                plusHaut = Mathf.Max(plusHaut, h.transform.position.y - hauteur);
                 if (p.TryGetComponent(out MainsSurLeCapot m) && m.EnCours) { mains = true; if (m.Appuye) { appuye++; manque = Mathf.Min(manque, m.Manque); trace += $"{m.Manque * 100f:0} "; } }
                 tombe |= p.CurrentState is PedestrianAI.State.Ragdoll or PedestrianAI.State.GettingUp or PedestrianAI.State.Dead;
-                if (recu > 0 && Time.time - t0 > 3.5f) break;
+                if (recu > 0 && kmh < 10f && Time.time - t0 > 3.5f) break;
             }
             PedestrianAI.Percute -= Vu;
             b.Vrai($"{kmh:0} km/h : touché", recu > 0);
             if (kmh < 10f) b.Vrai("au pas : mains sur le capot, il ne tombe pas (cm)", mains && appuye > 5 && manque < 0.05f && !tombe, $"{appuye} images : {trace}");
             else b.Vrai($"{kmh:0} km/h : il tombe", tombe, $"{p.CurrentState}");
             b.Vrai("le conducteur sursaute", crispe > 0.5f, crispe);
+            b.Note($"{kmh:0} km/h : points perdus{perdu}");
+            b.Vrai("la voiture ne saute pas en roulant sur lui", plusVite < kmh + 12f && plusHaut < 0.6f, $"{plusVite:0} km/h, {plusHaut:0.00} m");
             Object.Destroy(o);
             EssaisVoiture.Ranger(b, h);
             await b.Image(3);

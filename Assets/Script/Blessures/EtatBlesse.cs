@@ -147,6 +147,7 @@ public class EtatBlesse : MonoBehaviour
     private void Apres(ImpactBalle i, ResultatImpact r)
     {
         impactEnCours = false;
+        if (r.zone == ZoneDuCorps.Genou && Sante.Issue == Issue.KO && Actuel != EtatDuCorps.KO) KOAuGenou = true;
         SuivreLIssue();
         Limites();
         if (r.sonne > 0f) sonneJusqua = Mathf.Max(sonneJusqua, Time.time + r.sonne);
@@ -264,6 +265,9 @@ public class EtatBlesse : MonoBehaviour
         if (Actuel <= EtatDuCorps.Boiteux && corps.Debout) Passer(pire >= 0 ? EtatDuCorps.Boiteux : EtatDuCorps.Debout);
     }
 
+    /// <summary>C'est une balle au genou qui l'a mis KO : il est conscient et ses bras vont bien.</summary>
+    public bool KOAuGenou { get; private set; }
+
     /// <summary>KO, il se traîne quand même (un chef vers son arme).</summary>
     public bool PeutRamper { get => peutRamper; set { peutRamper = value; Limites(); } }
     private bool peutRamper;
@@ -330,7 +334,7 @@ public class EtatBlesse : MonoBehaviour
     private void GererLaMain()
     {
         if (!Conscient || !SaitQuIlEstTouche || corps.Actuelle == CorpsPNJ.Phase.SeReleve || corps.Actuelle == CorpsPNJ.Phase.Effondre && !corps.Allonge) { main.Lacher(); return; }
-        main.Choisir(blessures, corps, this);
+        main.Choisir(blessures);
     }
 
     /// <summary>Tout oublier (essais, réapparition).</summary>
@@ -341,7 +345,7 @@ public class EtatBlesse : MonoBehaviour
         blessures.RemettreANeuf();
         sonneJusqua = assommeJusqua = -1f;
         auSolJusqua = 0f;
-        ResteAuSol = peutRamper = false;
+        ResteAuSol = peutRamper = KOAuGenou = false;
         PoseVoulue = null;
         SaitQuIlEstTouche = true;
         corps.RemettreDebout();

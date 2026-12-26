@@ -87,6 +87,15 @@ public class HumanoidRagdoll : MonoBehaviour
     /// <summary>Choc reçu par un morceau du corps pendant le ragdoll (morceau, collision).</summary>
     public event System.Action<RagdollPart, Collision> Impact;
 
+    /// <summary>Couché et immobile, il garde sa position sans coûter de physique. Une balle ou un choc le réveille.</summary>
+    public bool Fige { get; private set; }
+    public void Figer(bool vrai)
+    {
+        if (!IsRagdoll || Fige == vrai) return;
+        Fige = vrai;
+        foreach (var p in parts) p.body.isKinematic = vrai;
+    }
+
     /// <summary>Le personnage tombe : l'animation s'arrête et la physique prend le relais.</summary>
     public void EnableRagdoll(Vector3 velocity) => EnableRagdoll(velocity, 1f, 1f, Vector3.zero);
 
@@ -103,6 +112,7 @@ public class HumanoidRagdoll : MonoBehaviour
         blending = false;
         animator.enabled = false;
 
+        Fige = false;
         SetPhysicsActive(true);
         float feetY = animator.transform.position.y;
         bool mesure = SuivreLesOs && imagesMesurees > 2;
@@ -189,7 +199,7 @@ public class HumanoidRagdoll : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if (!IsRagdoll) return;
+        if (!IsRagdoll || Fige) return;
         TenirLesLimites(false);
         if (finDesMuscles < 0f) return;
         float reste = Mathf.Clamp01((finDesMuscles - Time.time) / dureeDesMuscles);
@@ -215,6 +225,7 @@ public class HumanoidRagdoll : MonoBehaviour
     public void AddImpulseAtPoint(Vector3 point, Vector3 impulse)
     {
         if (!IsRagdoll) return;
+        Figer(false);
         Part closest = null;
         float best = float.PositiveInfinity;
         foreach (var p in parts)
@@ -245,6 +256,7 @@ public class HumanoidRagdoll : MonoBehaviour
     public void DisableRagdoll()
     {
         if (!IsValid) return;
+        Fige = false;
         SetPhysicsActive(false);
         IsRagdoll = false;
     }

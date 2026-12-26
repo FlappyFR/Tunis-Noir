@@ -77,6 +77,11 @@ Point de départ : étiquette Git `avant-nuit`. Pour tout annuler : `git reset -
 - **Balle dans l'arme** : la personne n'a rien, seule l'arme perd 20 points de fiabilité.
 - **Coup de poing** : 7 points, provisoire. Le document sur les bagarres dira la vraie valeur.
 
+- **Passants de la ville** : ils ont maintenant le même corps que le joueur et les vraies blessures. Une case « Corps Realiste » sur le passant remet l'ancien corps.
+- **Vitesse de marche des passants** : 1,4 m/s au lieu de 1,8, l'allure d'un vrai piéton.
+- **Renversé par une voiture** : à 0 point de vie il agonise 60 s, comme pour une balle. Un choc bien plus fort que sa vie restante tue tout de suite.
+- **Chute au sol avec l'arme en main** : il s'assoit et continue de tirer. Le document le permet (« tirer du sol »).
+
 ## Avancement
 
 | Partie | Étape | État | Tests |
@@ -112,6 +117,7 @@ Point de départ : étiquette Git `avant-nuit`. Pour tout annuler : `git reset -
 | ZONES | 3. Les organes | faite | 21 réussies : cœur et foie de face, de dos et de biais, chances de toucher du document retrouvées à 5, 10 et 20 m, bras devant le cœur |
 | ZONES | 4. Crâne et cœur, armes faibles | faite | 43 réussies sur une vraie personne : mort nette et silencieuse, sonné 3 s, cible surprise, deux balles dans la même image, 200 balles en caoutchouc, enfant intouchable, sursaut de 0,3 s, tache qui grandit. Photos de la chute et de la main sur la plaie corrigées trois fois |
 | ZONES | 5. Les bras | faite | 55 réussies : arme lâchée avec ses balles entre 0,5 et 2 m, arme baissée 1,5 s, arme touchée, gêne à une main, fusil à pompe, et les cinq réactions d'un combattant désarmé. Photos : en joue, une main sur la plaie, ramasser, mains en l'air, coup de poing |
+| ZONES | 6. Les jambes | faite | 70 réussies : cuisse, mollet, pied, deux jambes, KO au genou à toutes les vitesses, dernier sursaut d'un chef, tir depuis le sol, 8 corps physiques sur 20, passants de la ville, passants et voitures. Photos : chute, relevé, boiterie, genou tenu à deux mains, ramper, tir assis |
 
 Anciens tests (armes, vie, chute) relancés après la dernière étape : 169 réussis, 0 échec. Le jeu compile aussi en dehors de l'éditeur.
 
@@ -280,3 +286,5 @@ Menu **Tunis Noir > Essais > Lancer tous les essais**. Le jeu démarre dans la s
 - Conduite existante, non modifiée : à fond au démarrage, les roues avant patinent énormément (plus de 400 km/h au bord du pneu à 20 km/h réels). Quand on lâche l'accélérateur juste après, elles se bloquent parfois et la voiture freine fort. À toi de décider s'il faut le corriger.
 - Se relever après une chute : très rarement (moins d'une fois sur cinquante), une main fait un petit à-coup de 7 cm au tout début. Une correction essayée était pire, je l'ai annulée.
 - **Corrigé : il marchait droit dans la voiture** quand il fallait en faire le tour pour atteindre la portière. Le défaut datait de l'étape 5 ; il la contourne maintenant.
+- **Trouvé et réparé** : un passant qui se relevait sous une voiture la projetait à 130 km/h. Il attend maintenant que la voiture soit passée.
+- **Trottoir descendu avec la bonne jambe d'abord** : pas fait. La boiterie marche, mais le choix du pied au bord d'un trottoir reste au hasard.

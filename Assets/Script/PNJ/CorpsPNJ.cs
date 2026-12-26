@@ -141,6 +141,8 @@ public class CorpsPNJ : MonoBehaviour
         capsule.enabled = false;
         Ragdoll.EnableRagdoll(vitesse, bas, haut, marche);
         Ragdoll.Muscles(muscles, conscient);
+        physiques.Remove(this);
+        physiques.Add(this);
         if (!deja) Tombe?.Invoke();
         return true;
     }
@@ -167,6 +169,32 @@ public class CorpsPNJ : MonoBehaviour
     public bool AuRepos => Actuelle == Phase.Effondre && (Allonge || reposDepuis >= 0f && Time.time - reposDepuis > 0.3f || TempsAuSol > 6f);
 
     // ------------------------------------------------------------------
+    // Pas plus de 8 corps physiques
+    // ------------------------------------------------------------------
+
+    /// <summary>Nombre de corps qui peuvent utiliser la physique en même temps. Au-delà, les plus anciens se figent dès qu'ils ne bougent plus.</summary>
+    public const int CorpsPhysiquesMaximum = 8;
+    private static readonly System.Collections.Generic.List<CorpsPNJ> physiques = new System.Collections.Generic.List<CorpsPNJ>();
+    public static int NombreDeCorpsPhysiques => physiques.Count;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void OublierLesCorps() => physiques.Clear();
+
+    private void OnDestroy() => physiques.Remove(this);
+
+    private static void LimiterLesCorps()
+    {
+        for (int i = 0; i < physiques.Count && physiques.Count > CorpsPhysiquesMaximum; i++)
+        {
+            var c = physiques[i];
+            if (c == null) { physiques.RemoveAt(i--); continue; }
+            if (!c.AuRepos) continue;
+            c.Ragdoll.Figer(true);
+            physiques.RemoveAt(i--);
+        }
+    }
+
+    // ------------------------------------------------------------------
     // Au sol, vivant
     // ------------------------------------------------------------------
 
@@ -181,7 +209,7 @@ public class CorpsPNJ : MonoBehaviour
     /// <summary>La physique a fini son travail : il respire, bouge un peu et peut presser sa plaie. Faux s'il n'est pas à terre.</summary>
     public bool Allonger(Geste pose, float melange = 0.7f)
     {
-        if (Actuelle != Phase.Effondre || Animation.Catalogue.De(pose) == null) return false;
+        if (Actuelle != Phase.Effondre || Animation.Catalogue.De(pose) == null || !Allonge && SousUneVoiture()) return false;
         if (Allonge && pose == PoseAuSol) return true;
         bool ventre = pose is Geste.SolVentre or Geste.SolCote or Geste.Ramper;
         Vector3 normale;
@@ -196,6 +224,20 @@ public class CorpsPNJ : MonoBehaviour
         Animation.InclinerAvecLeSol(1f);
         Animation.Jouer(pose, melange, 1f, UnityEngine.Random.value * Animation.Catalogue.De(pose).mesures.duree * 0.8f);
         return true;
+    }
+
+    private static readonly Collider[] autour = new Collider[24];
+    /// <summary>Une voiture est au-dessus de lui ou le touche : reprendre sa capsule la ferait sauter en l'air.</summary>
+    public bool SousUneVoiture()
+    {
+        Vector3 p = Ragdoll.Hips.position;
+        int n = Physics.OverlapCapsuleNonAlloc(p + Vector3.up * 0.2f, p + Vector3.up * 0.8f, 0.55f, autour, ~0, QueryTriggerInteraction.Ignore);
+        for (int i = 0; i < n; i++)
+        {
+            var corps = autour[i].attachedRigidbody;
+            if (corps != null && corps.mass > 300f) return true;
+        }
+        return false;
     }
 
     private static bool SurLeDos(Geste g) => g is not (Geste.SolVentre or Geste.SolCote or Geste.Ramper);
@@ -215,6 +257,8 @@ public class CorpsPNJ : MonoBehaviour
         {
             bool calme = Ragdoll.HipsSpeed < 0.25f;
             if (!calme) reposDepuis = -1f; else if (reposDepuis < 0f) reposDepuis = Time.time;
+            if (!Ragdoll.Fige && !physiques.Contains(this)) physiques.Add(this); // une balle l'a réveillé
+            if (physiques.Count > CorpsPhysiquesMaximum) LimiterLesCorps();
             return;
         }
         Animation.InclinerAvecLeSol(1f);
@@ -235,9 +279,15 @@ public class CorpsPNJ : MonoBehaviour
             }
         }
         else if (PoseAuSol is Geste.Ramper or Geste.RamperAssis) Allonger(PoseAuSol == Geste.RamperAssis ? Geste.SolAssis : poseDeRepos is Geste.SolCote ? Geste.SolCote : Geste.SolVentre, 0.6f);
-        rampeVers = Vector3.zero;
+        else if (faceAuSol != Vector3.zero)
+            transform.rotation = Quaternion.RotateTowards(transform.rotation, Quaternion.LookRotation(faceAuSol), 70f * Time.deltaTime);
+        rampeVers = faceAuSol = Vector3.zero;
         Moteur.AvancerAuSol(pas);
     }
+
+    /// <summary>Assis ou couché, il se tourne vers cette direction en s'aidant des mains. À redonner à chaque image.</summary>
+    public void TournerAuSol(Vector3 vers) => faceAuSol = Plat(vers).sqrMagnitude > 0.01f ? Plat(vers).normalized : Vector3.zero;
+    private Vector3 faceAuSol;
 
     /// <summary>L'objet rejoint le corps couché, sans que rien ne bouge à l'écran. Le corps n'est plus physique. ventre : il va finir sur le ventre (sinon : comme il est tombé).</summary>
     public Vector3 RejoindreLeCorps(bool? ventre = null)
@@ -251,6 +301,7 @@ public class CorpsPNJ : MonoBehaviour
         Vector3 place = bassin.position;
         float y = Sol(place, out float sol, out Vector3 normale) ? sol : place.y - 0.1f;
         Ragdoll.DisableRagdoll();
+        physiques.Remove(this);
         Quaternion rotation = bassin.rotation;
         capDepart = Quaternion.LookRotation(devant.normalized, Vector3.up);
         transform.SetPositionAndRotation(new Vector3(place.x, y, place.z), capDepart);
@@ -268,7 +319,7 @@ public class CorpsPNJ : MonoBehaviour
     /// <summary>Il se relève. blesse : en s'aidant d'un genou, une jambe raide. Faux s'il n'est pas à terre.</summary>
     public bool SeRelever(bool blesse = false)
     {
-        if (Actuelle != Phase.Effondre) return false;
+        if (Actuelle != Phase.Effondre || SousUneVoiture()) return false;
         Vector3 normale = RejoindreLeCorps();
         Etats.Terminer(auSol);
         Allonge = false;
@@ -331,6 +382,7 @@ public class CorpsPNJ : MonoBehaviour
     public void RemettreDebout()
     {
         if (Ragdoll != null && Ragdoll.IsValid) Ragdoll.DisableRagdoll();
+        physiques.Remove(this);
         Allonge = false;
         Animation.VitesseDuGeste = 1f;
         (NomAuSol, PrioriteAuSol) = ("À terre", Priorites.CorpsEffondre);

@@ -31,6 +31,10 @@ public class PedestrianSpawner : MonoBehaviour
     [Header("Remplacement des morts")]
     [Tooltip("Temps minimal pendant lequel un corps reste au sol, en secondes.")]
     [SerializeField] private float corpseTime = 10f;
+    [Tooltip("Un blessé KO est emmené après ce temps, si le joueur est loin et ne le voit pas, en secondes.")]
+    [SerializeField] private float koTime = 180f;
+    [Tooltip("Distance minimale du joueur pour qu'un blessé KO soit emmené, en mètres.")]
+    [SerializeField] private float koDistance = 40f;
     [Tooltip("Distance minimale au joueur pour faire apparaître un nouveau passant, en mètres.")]
     [SerializeField] private float minSpawnDistance = 12f;
 
@@ -111,10 +115,12 @@ public class PedestrianSpawner : MonoBehaviour
                 continue;
             }
 
-            if (!pedestrian.IsDead) continue;
+            if (!pedestrian.IsDead && !pedestrian.EstKO) continue;
 
             if (entry.deathTime < 0f) entry.deathTime = Time.time;
-            if (Time.time - entry.deathTime < corpseTime) continue;
+            if (Time.time - entry.deathTime < (pedestrian.IsDead ? corpseTime : koTime)) continue;
+            // Un blessé KO est emmené par ses proches, loin des yeux du joueur
+            if (!pedestrian.IsDead && player != null && Vector3.Distance(player.position, pedestrian.BodyPosition) < koDistance) continue;
             if (IsVisible(pedestrian.BodyPosition, pedestrian.transform) ||
                 IsVisible(pedestrian.BodyPosition + Vector3.up * 0.3f, pedestrian.transform)) continue;
 
