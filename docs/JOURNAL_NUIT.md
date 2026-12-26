@@ -67,6 +67,11 @@ Point de départ : étiquette Git `avant-nuit`. Pour tout annuler : `git reset -
 - **Zones du corps** : poitrine, ventre ou bassin, c'est la hauteur d'entrée de la balle qui décide.
 - **Panneau de test des blessures** : touche F4. Un deuxième appui libère la souris et permet de dessiner les zones, les organes et les 5 dernières balles.
 
+- **Blessés** : la main sur la plaie a une force de 0,97 au lieu de 0,8. À 0,8, la paume restait à 4 cm de la plaie, alors que le test du document demande moins de 3 cm.
+- **Blessés** : quand la main traverse le torse, le coude passe devant. Avant, l'avant-bras passait à travers la poitrine.
+- **Sang** : tache sur le vêtement et gouttes, volontairement sobres. L'option « Montrer le sang » est dans le panneau F4 et reste enregistrée.
+- **Voix des blessés** : cris libres de droits (CC0), avec une hauteur propre à chaque personne. À juger à l'oreille.
+
 ## Avancement
 
 | Partie | Étape | État | Tests |
@@ -100,6 +105,7 @@ Point de départ : étiquette Git `avant-nuit`. Pour tout annuler : `git reset -
 | ZONES | 1. Le calcul d'un impact | faite | 44 réussies : toutes les valeurs du document au centième près. Essais ciblés seulement : la série complète passera une fois, à la toute fin |
 | ZONES | 2. Les zones sur une vraie personne | faite | corps 7 réussies, vrais tirs du joueur 11 réussies. Photos de face, de biais, de profil, de dos et au trot : les formes collent au modèle |
 | ZONES | 3. Les organes | faite | 21 réussies : cœur et foie de face, de dos et de biais, chances de toucher du document retrouvées à 5, 10 et 20 m, bras devant le cœur |
+| ZONES | 4. Crâne et cœur, armes faibles | faite | 43 réussies sur une vraie personne : mort nette et silencieuse, sonné 3 s, cible surprise, deux balles dans la même image, 200 balles en caoutchouc, enfant intouchable, sursaut de 0,3 s, tache qui grandit. Photos de la chute et de la main sur la plaie corrigées trois fois |
 
 Anciens tests (armes, vie, chute) relancés après la dernière étape : 169 réussis, 0 échec. Le jeu compile aussi en dehors de l'éditeur.
 

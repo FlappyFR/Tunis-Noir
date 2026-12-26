@@ -30,6 +30,7 @@ public class CorpsPNJ : MonoBehaviour
     public Regard Regard { get; private set; }
     public HumanoidRagdoll Ragdoll { get; private set; }
     public AdoucirMembres Doux { get; private set; }
+    public Boiterie Boiterie { get; private set; }
 
     /// <summary>Vitesse que ses blessures lui permettent, en m/s.</summary>
     public float VitesseMaximum { get; set; } = float.PositiveInfinity;
@@ -68,6 +69,7 @@ public class CorpsPNJ : MonoBehaviour
         Animation = Composant<AnimationCorps>();
         var foulee = Composant<Foulee>();
         var prevision = Composant<PrevisionPieds>();
+        Boiterie = Composant<Boiterie>();
         Pieds = Composant<PiedsIK>();
         Regard = Composant<Regard>();
         var pivot = Composant<PivotSurPlace>();
@@ -79,10 +81,10 @@ public class CorpsPNJ : MonoBehaviour
         Ragdoll = Composant<HumanoidRagdoll>();
         Ragdoll.SuivreLesOs = true;
         Valide = Squelette.Valide && Animation.enabled;
-        details = new Behaviour[] { foulee, prevision, Pieds, Regard, pivot, Mains, souffle, yeux };
+        details = new Behaviour[] { foulee, prevision, Pieds, Regard, pivot, Mains, souffle, yeux, Boiterie };
 
         var rien = new Poids(0f, 0f, 0f, 0f);
-        auSol = new Etat("À terre", Priorites.CorpsEffondre) { PiloteLeCorps = true, PrendLeHaut = true, IK = rien };
+        auSol = Terre(NomAuSol, PrioriteAuSol);
         seRelever = new Etat("Se relever", Priorites.SeRelever) { PiloteLeCorps = true, PrendLeHaut = true, DelaiDuHaut = 0.1f, IK = rien, Fin = FinDuReleve };
         prochaineMesure = Time.time + UnityEngine.Random.Range(0f, 0.5f);
     }
@@ -99,8 +101,9 @@ public class CorpsPNJ : MonoBehaviour
     /// </summary>
     public void Avancer(Vector3 direction, float vitesse, Vector3 face = default)
     {
-        vitesse = Mathf.Min(vitesse, VitesseMaximum);
         direction.y = 0f;
+        if (Allonge) { rampeVers = direction.sqrMagnitude > 0.0001f && vitesse > 0.02f ? direction.normalized : Vector3.zero; return; }
+        vitesse = Mathf.Min(vitesse, VitesseMaximum);
         bool bouge = direction.sqrMagnitude > 0.0001f && vitesse > 0.02f;
         var r = Moteur.Reglages;
         var allure = vitesse < 2.1f ? Allure.Marche : vitesse < r.trot.vitesse + 0.6f || Moteur.SprintInterdit || VitesseMaximum < r.sprint.vitesse ? Allure.Trot : Allure.Sprint;
@@ -125,24 +128,122 @@ public class CorpsPNJ : MonoBehaviour
     /// </summary>
     public bool Effondrer(Vector3 vitesse, float bas = 1f, float haut = 1f, float muscles = 0.3f, bool conscient = true)
     {
-        if (!Ragdoll.IsValid || Actuelle == Phase.Effondre) return false;
-        Vector3 marche = Moteur.Vitesse;
+        if (!Ragdoll.IsValid || Actuelle == Phase.Effondre && !Allonge) return false;
+        bool deja = Actuelle == Phase.Effondre;
+        Vector3 marche = Allonge ? Vector3.zero : Moteur.Vitesse;
+        Allonge = false;
         Actuelle = Phase.Effondre; // avant de demander : un relevé en cours est interrompu et sait qu'il est retombé
-        Etats.Demander(auSol);
+        auSolDepuis = Time.time;
+        reposDepuis = -1f;
+        if (!deja) { auSol = Terre(NomAuSol, PrioriteAuSol); Etats.Demander(auSol); }
         Mains.ToutLacher();
         Moteur.Arreter();
         capsule.enabled = false;
         Ragdoll.EnableRagdoll(vitesse, bas, haut, marche);
         Ragdoll.Muscles(muscles, conscient);
-        Tombe?.Invoke();
+        if (!deja) Tombe?.Invoke();
         return true;
     }
 
-    /// <summary>L'objet rejoint le corps couché, sans que rien ne bouge à l'écran. Le corps n'est plus physique.</summary>
-    public Vector3 RejoindreLeCorps()
+    private static Etat Terre(string nom, int priorite) => new Etat(nom, priorite) { PiloteLeCorps = true, PrendLeHaut = true, IK = new Poids(0f, 0f, 0f, 0f) };
+
+    /// <summary>Nom et priorité de l'état au sol : à terre 90, KO 95, agonie ou mort 100. Compte tout de suite s'il est déjà tombé.</summary>
+    public void MarquerAuSol(string nom, int priorite)
+    {
+        (NomAuSol, PrioriteAuSol) = (nom, priorite);
+        if (Actuelle != Phase.Effondre || auSol == null || !auSol.EnCours || auSol.Priorite == priorite && auSol.Nom == nom) return;
+        var suivant = Terre(nom, priorite);
+        if (!Etats.Accepte(suivant)) Etats.Interrompre(auSol);
+        auSol = suivant;
+        Etats.Demander(auSol);
+    }
+    public string NomAuSol { get; private set; } = "À terre";
+    public int PrioriteAuSol { get; private set; } = Priorites.CorpsEffondre;
+
+    private float auSolDepuis, reposDepuis = -1f;
+    /// <summary>Temps passé au sol, en secondes.</summary>
+    public float TempsAuSol => Actuelle == Phase.Effondre ? Time.time - auSolDepuis : 0f;
+    /// <summary>Son corps physique ne bouge presque plus.</summary>
+    public bool AuRepos => Actuelle == Phase.Effondre && (Allonge || reposDepuis >= 0f && Time.time - reposDepuis > 0.3f || TempsAuSol > 6f);
+
+    // ------------------------------------------------------------------
+    // Au sol, vivant
+    // ------------------------------------------------------------------
+
+    /// <summary>Couché ou assis par terre, vivant : c'est de nouveau une animation qui le fait bouger.</summary>
+    public bool Allonge { get; private set; }
+    public Geste PoseAuSol { get; private set; }
+    /// <summary>Peut-il se traîner par terre, et à quelle vitesse (m/s). 0 = non.</summary>
+    public float VitesseAuSol { get; set; }
+    private Vector3 rampeVers;
+    private Geste poseDeRepos;
+
+    /// <summary>La physique a fini son travail : il respire, bouge un peu et peut presser sa plaie. Faux s'il n'est pas à terre.</summary>
+    public bool Allonger(Geste pose, float melange = 0.7f)
+    {
+        if (Actuelle != Phase.Effondre || Animation.Catalogue.De(pose) == null) return false;
+        if (Allonge && pose == PoseAuSol) return true;
+        bool ventre = pose is Geste.SolVentre or Geste.SolCote or Geste.Ramper;
+        Vector3 normale;
+        if (!Allonge) normale = RejoindreLeCorps(ventre);
+        else { normale = Moteur.NormaleDuSol; if (ventre == SurLeDos(PoseAuSol)) Retourner(); }
+        Allonge = true;
+        PoseAuSol = pose;
+        if (pose is not (Geste.Ramper or Geste.RamperAssis)) poseDeRepos = pose;
+        Moteur.AvancerAuSol(Vector3.zero);
+        Animation.VitesseDuGeste = 1f;
+        Animation.MelangerDepuisLaPose(melange, false, normale);
+        Animation.InclinerAvecLeSol(1f);
+        Animation.Jouer(pose, melange, 1f, UnityEngine.Random.value * Animation.Catalogue.De(pose).mesures.duree * 0.8f);
+        return true;
+    }
+
+    private static bool SurLeDos(Geste g) => g is not (Geste.SolVentre or Geste.SolCote or Geste.Ramper);
+
+    // Du dos au ventre ou l'inverse : l'objet se tourne vers l'autre bout du corps, qui lui ne bouge pas
+    private void Retourner()
+    {
+        Transform bassin = Squelette.Bassin;
+        var (p, q) = (bassin.position, bassin.rotation);
+        transform.rotation *= Quaternion.Euler(0f, 180f, 0f);
+        bassin.SetPositionAndRotation(p, q);
+    }
+
+    private void VivreAuSol()
+    {
+        if (!Allonge)
+        {
+            bool calme = Ragdoll.HipsSpeed < 0.25f;
+            if (!calme) reposDepuis = -1f; else if (reposDepuis < 0f) reposDepuis = Time.time;
+            return;
+        }
+        Animation.InclinerAvecLeSol(1f);
+        Vector3 pas = Vector3.zero;
+        if (rampeVers != Vector3.zero && VitesseAuSol > 0f)
+        {
+            bool assis = PoseAuSol is Geste.SolAssis or Geste.RamperAssis;
+            if (PoseAuSol is not (Geste.Ramper or Geste.RamperAssis)) Allonger(assis ? Geste.RamperAssis : Geste.Ramper, 0.9f);
+            else
+            {
+                // Assis, il recule en poussant ; sur le ventre, il se tire en avant
+                Vector3 devant = assis ? -rampeVers : rampeVers;
+                transform.rotation = Quaternion.RotateTowards(transform.rotation, Quaternion.LookRotation(devant), 55f * Time.deltaTime);
+                float droit = Mathf.Clamp01(Vector3.Dot(transform.forward, devant)), v = VitesseAuSol * droit;
+                pas = transform.forward * ((assis ? -v : v) * Time.deltaTime);
+                float origine = Animation.MesuresDuGeste != null ? Animation.MesuresDuGeste.vitesse : 0.4f;
+                Animation.VitesseDuGeste = Mathf.Clamp(Mathf.Max(v, 0.12f) / Mathf.Max(0.1f, origine), 0.3f, 2f);
+            }
+        }
+        else if (PoseAuSol is Geste.Ramper or Geste.RamperAssis) Allonger(PoseAuSol == Geste.RamperAssis ? Geste.SolAssis : poseDeRepos is Geste.SolCote ? Geste.SolCote : Geste.SolVentre, 0.6f);
+        rampeVers = Vector3.zero;
+        Moteur.AvancerAuSol(pas);
+    }
+
+    /// <summary>L'objet rejoint le corps couché, sans que rien ne bouge à l'écran. Le corps n'est plus physique. ventre : il va finir sur le ventre (sinon : comme il est tombé).</summary>
+    public Vector3 RejoindreLeCorps(bool? ventre = null)
     {
         Transform bassin = Ragdoll.Hips;
-        DepuisLeDos = Ragdoll.IsFaceUp;
+        DepuisLeDos = ventre.HasValue ? !ventre.Value : Ragdoll.IsFaceUp;
         // Sur le dos, il se relève face à ses pieds ; sur le ventre, face à sa tête
         Vector3 versLesPieds = Plat(bassin.position - Ragdoll.Head.position), devant = DepuisLeDos ? versLesPieds : -versLesPieds;
         if (devant.sqrMagnitude < 0.0001f) devant = Plat(transform.forward);
@@ -164,16 +265,19 @@ public class CorpsPNJ : MonoBehaviour
         return normale;
     }
 
-    /// <summary>Il se relève. Faux s'il n'est pas à terre.</summary>
-    public bool SeRelever()
+    /// <summary>Il se relève. blesse : en s'aidant d'un genou, une jambe raide. Faux s'il n'est pas à terre.</summary>
+    public bool SeRelever(bool blesse = false)
     {
         if (Actuelle != Phase.Effondre) return false;
         Vector3 normale = RejoindreLeCorps();
         Etats.Terminer(auSol);
+        Allonge = false;
+        Animation.VitesseDuGeste = 1f;
         Actuelle = Phase.SeReleve;
-        var geste = DepuisLeDos ? Geste.ReleverDos : Geste.ReleverVentre;
+        bool lent = blesse && !DepuisLeDos && Animation.Catalogue.De(Geste.ReleverBlesse) != null;
+        var geste = lent ? Geste.ReleverBlesse : DepuisLeDos ? Geste.ReleverDos : Geste.ReleverVentre;
         var m = Animation.Catalogue.De(geste)?.mesures;
-        float duree = (DepuisLeDos ? dureeDuReleve.y : dureeDuReleve.x) * Lenteur;
+        float duree = lent ? m.duree * Mathf.Clamp(Lenteur * 0.75f, 0.8f, 1.4f) : (DepuisLeDos ? dureeDuReleve.y : dureeDuReleve.x) * Lenteur;
         seRelever.Duree = duree;
         seRelever.IK = new Poids(0f, 0.5f, 1f, 0f);
         if (m == null || !Etats.Demander(seRelever)) { Actuelle = Phase.Debout; Releve?.Invoke(); return true; }
@@ -187,6 +291,7 @@ public class CorpsPNJ : MonoBehaviour
     private void Update()
     {
         if (seRelever != null && seRelever.EnCours) AvancerLeReleve();
+        if (Actuelle == Phase.Effondre) VivreAuSol();
         if (Time.time >= prochaineMesure) Mesurer();
     }
 
@@ -226,6 +331,9 @@ public class CorpsPNJ : MonoBehaviour
     public void RemettreDebout()
     {
         if (Ragdoll != null && Ragdoll.IsValid) Ragdoll.DisableRagdoll();
+        Allonge = false;
+        Animation.VitesseDuGeste = 1f;
+        (NomAuSol, PrioriteAuSol) = ("À terre", Priorites.CorpsEffondre);
         if (modele != null) modele.SetLocalPositionAndRotation(placeDuModele, rotationDuModele);
         Actuelle = Phase.Debout;
         Etats.ToutArreter();
@@ -259,7 +367,7 @@ public class CorpsPNJ : MonoBehaviour
     // Le modèle reste collé à la capsule
     private void LateUpdate()
     {
-        if (modele != null && Actuelle != Phase.Effondre) modele.SetLocalPositionAndRotation(placeDuModele, rotationDuModele);
+        if (modele != null && (Actuelle != Phase.Effondre || Allonge)) modele.SetLocalPositionAndRotation(placeDuModele, rotationDuModele);
     }
 
     // ------------------------------------------------------------------

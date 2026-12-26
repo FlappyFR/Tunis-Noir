@@ -39,6 +39,7 @@ public class HumanoidRagdoll : MonoBehaviour
         public Quaternion repos, repere, pose; // rotations par rapport à cet os
         public Quaternion Relative => Quaternion.Inverse(parent.bone.rotation) * bone.rotation;
         public float raideur, coupleMaximum;
+        public bool mou; // blessé : ce morceau n'a plus de force
     }
 
     private readonly List<Part> parts = new List<Part>();
@@ -114,6 +115,7 @@ public class HumanoidRagdoll : MonoBehaviour
             if (p.joint != null) p.pose = p.Relative;
         }
         finDesMuscles = -1f;
+        foreach (var p in parts) p.mou = false;
         RelacherLesMuscles();
         IsRagdoll = true;
     }
@@ -170,6 +172,12 @@ public class HumanoidRagdoll : MonoBehaviour
         Lever(brasDroit, avantBrasDroit, devant * 0.8f + haut * 0.2f + droite * 0.4f);
     }
 
+    /// <summary>Ce membre n'a plus aucune force : sa jambe cède, son bras pend. À appeler après Muscles. Null = tous en ont de nouveau.</summary>
+    public void SansForce(Transform os)
+    {
+        foreach (var p in parts) p.mou = os != null && (p.bone == os || p.bone.IsChildOf(os));
+    }
+
     private static void Lever(Part bras, Part avantBras, Vector3 direction)
     {
         Vector3 actuelle = avantBras.bone.position - bras.bone.position;
@@ -189,6 +197,7 @@ public class HumanoidRagdoll : MonoBehaviour
         foreach (var p in parts)
         {
             if (p.joint == null) continue;
+            if (p.mou) { p.joint.slerpDrive = new JointDrive { positionSpring = 0f, positionDamper = Frein, maximumForce = 5f }; continue; }
             p.joint.targetRotation = Quaternion.Inverse(p.repere) * (Quaternion.Inverse(p.pose) * p.repos) * p.repere;
             p.joint.slerpDrive = new JointDrive { positionSpring = p.raideur * reste, positionDamper = p.raideur * 0.12f * reste + Frein, maximumForce = p.coupleMaximum * reste + 5f };
         }

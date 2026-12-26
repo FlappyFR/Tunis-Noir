@@ -60,6 +60,23 @@ public class AnimationCorps : MonoBehaviour
     /// <summary>Départ ou arrêt en cours (ils se superposent aux allures).</summary>
     public Geste? Transition => transition?.geste;
 
+    /// <summary>Jambe malade : 0 gauche, 1 droite, -1 aucune. Ce pied reste moins longtemps au sol (voir Boite).</summary>
+    public int JambeMalade { get; set; } = -1;
+    /// <summary>Force de la boiterie, de 0 à 1. À 1, le pied malade porte 35 % du cycle au lieu de 50.</summary>
+    public float Boite { get; set; }
+    /// <summary>Le pas du moment est plus rapide (jambe malade) ou plus lent (bonne jambe) que la moyenne. 1 = pas de boiterie.</summary>
+    public float FacteurDuPas { get; private set; } = 1f;
+    private const float PartMalade = 0.35f;
+
+    private float BoiterEnMarchant(float enMarche)
+    {
+        if (JambeMalade < 0 || Boite <= 0f || enMarche <= 0f) return 1f;
+        // Phase 0 : le pied gauche se pose. Chaque pied porte seul la moitié du cycle qui suit sa pose
+        float x = Mathf.Repeat(Phase - (JambeMalade == 0 ? 0f : 0.5f), 1f);
+        float malade = Mathf.Clamp01(Mathf.InverseLerp(-0.04f, 0.04f, x)) * Mathf.InverseLerp(0.54f, 0.46f, x) + Mathf.InverseLerp(0.96f, 1.04f, x);
+        return Mathf.Lerp(1f, Mathf.Lerp(0.5f / (1f - PartMalade), 0.5f / PartMalade, Mathf.SmoothStep(0f, 1f, malade)), Boite * enMarche);
+    }
+
     /// <summary>Le geste est arrivé à la fin de son animation.</summary>
     public event Action<Geste> GesteFini;
     /// <summary>Un pied vient de se poser : 0 = gauche, 1 = droit.</summary>
@@ -219,7 +236,7 @@ public class AnimationCorps : MonoBehaviour
             if (geste.mouvement.mesures.boucle) geste.temps = Mathf.Repeat(geste.temps, fin);
             foreach (var p in liste) p.poids = p == geste ? 1f : 0f;
             PartEnMarche = 0f;
-            Rythme = Foulee = 1f;
+            Rythme = Foulee = FacteurDuPas = 1f;
             var g = geste;
             Appliquer();
             if (avant && !geste.mouvement.mesures.boucle && geste.temps >= fin) GesteFini?.Invoke(g.geste);
@@ -369,7 +386,8 @@ public class AnimationCorps : MonoBehaviour
         Foulee = lisse;
         VitesseDesClips = vRef;
         DureeFoulee = dRef;
-        if (enMarche > 0f) Phase = Mathf.Repeat(Phase + sens * rythme / dRef * dt, 1f);
+        FacteurDuPas = BoiterEnMarchant(enMarche);
+        if (enMarche > 0f) Phase = Mathf.Repeat(Phase + sens * rythme * FacteurDuPas / dRef * dt, 1f);
         foreach (var p in liste)
         {
             var m = p.mouvement.mesures;
@@ -435,7 +453,7 @@ public class AnimationCorps : MonoBehaviour
             if (transition.temps >= m.duree - 0.05f) { Melanger(0.45f); transition = null; return false; }
         }
         PartEnMarche = 0f;
-        Rythme = Foulee = 1f;
+        Rythme = Foulee = FacteurDuPas = 1f;
         transition.voulu = 1f;
         foreach (var p in liste) p.poids = p == transition ? 1f : 0f;
         return true;

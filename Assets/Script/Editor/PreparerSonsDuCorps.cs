@@ -50,6 +50,13 @@ public static class PreparerSonsDuCorps
         Son(s.porteGrince, "Porte_grince", 0.25f, 0.08f);
         Son(s.pasMarche, "Pas_marche", 0.35f, 0.06f);
         Son(s.pasCourse, "Pas_course", 0.6f, 0.06f);
+        Son(s.impactCorps, "Impact_corps", 0.75f, 0.07f);
+        Son(s.impactArme, "Impact_arme", 0.8f, 0.07f);
+        Son(s.corpsTombe, "Corps_tombe", 0.8f, 0.05f);
+        Son(s.criBref, "Cri_bref", 0.55f, 0.03f);
+        Son(s.criAh, "Cri_ah", 0.6f, 0.03f);
+        Son(s.criFort, "Cri_fort", 0.85f, 0.03f);
+        Son(s.gemissement, "Gemit", 0.4f, 0.04f);
         if (s.sousLEau == null) s.sousLEau = Trouver("Sous_l_eau").FirstOrDefault();
         if (s.essouffle == null) s.essouffle = Trouver("Essouffle").FirstOrDefault();
         EditorUtility.SetDirty(s);

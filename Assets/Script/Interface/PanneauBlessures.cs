@@ -20,8 +20,22 @@ public class PanneauBlessures : PanneauBase
         Ajouter("Résultat", () => Qui == null ? "-" : Resultat(Qui.Dernier));
         Ajouter("Plaies", Plaies);
         Ajouter("Issue", () => Qui == null ? "-" : Qui.Sante.Issue.ToString());
+        Ajouter("État", Etat);
+        AjouterInterrupteur("Montrer le sang", () => Sang.Visible, v => Sang.Visible = v);
         AjouterInterrupteur("Dessiner zones, organes et balles", () => DessinBlessures.Actif, v => DessinBlessures.Actif = v);
-        AjouterBouton("Remettre à neuf", () => { if (Qui != null) Qui.RemettreANeuf(); });
+        AjouterBouton("Remettre à neuf", () => { if (Qui == null) return; if (Qui.TryGetComponent<EtatBlesse>(out var e)) e.RemettreANeuf(); else Qui.RemettreANeuf(); });
+    }
+
+    private static string Etat()
+    {
+        if (Qui == null || !Qui.TryGetComponent<EtatBlesse>(out var e)) return "-";
+        string s = e.Actuel.ToString();
+        if (e.Sonne) s += ", sonné";
+        if (e.Assomme) s += ", assommé";
+        if (e.Actuel == EtatDuCorps.Agonie) s += $", {e.ResteDAgonie:0} s avant la mort";
+        if (e.Rampe) s += ", rampe";
+        else if (!float.IsInfinity(e.Corps.VitesseMaximum)) s += $", {e.Corps.VitesseMaximum:0.0} m/s au maximum";
+        return s;
     }
 
     private static Blessures Qui => Blessures.DerniereVictime;

@@ -38,7 +38,8 @@ public class ZonesDuCorps : MonoBehaviour
     }
 
     /// <summary>Faux : les balles le traversent sans le toucher (un enfant).</summary>
-    public bool Touchable { get; set; } = true;
+    public bool Touchable { get => touchable && !(TryGetComponent<FichePNJ>(out var f) && f.Enfant); set => touchable = value; }
+    private bool touchable = true;
 
     /// <summary>L'arme qu'il tient, du bout du canon à la crosse. Null = aucune.</summary>
     public ModeleArme ArmeTenue { get; set; }
@@ -57,6 +58,7 @@ public class ZonesDuCorps : MonoBehaviour
         GetComponentsInChildren(true, zones);
         if (zones.Count == 0 && corps.Valide) Construire();
     }
+
 
     private void OnEnable() => Tous.Add(this);
     private void OnDisable() => Tous.Remove(this);

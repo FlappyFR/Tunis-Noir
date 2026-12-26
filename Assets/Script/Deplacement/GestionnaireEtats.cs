@@ -7,7 +7,7 @@ public enum Canal { Corps, Haut, Regard }
 /// <summary>Priorités de docs/DEPLACEMENT.md, partie 12.</summary>
 public static class Priorites
 {
-    public const int HorsDeCombat = 100, CorpsEffondre = 90, Choc = 80, SeRelever = 70, Geste = 60,
+    public const int HorsDeCombat = 100, KO = 95, CorpsEffondre = 90, Choc = 80, SeRelever = 70, Geste = 60,
                      EnLAir = 50, Nager = 50, Suspendu = 50, AuVolant = 50, ACouvert = 40, Deplacement = 30, Pivot = 20, Attente = 10;
 }
 

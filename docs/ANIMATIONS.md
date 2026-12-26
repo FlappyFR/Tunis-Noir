@@ -33,7 +33,7 @@ Les captures viennent surtout de [LAFAN1](https://github.com/ubisoft/ubisoft-laf
 
 <!-- LISTE AUTOMATIQUE : ne pas modifier entre ces deux lignes -->
 
-74 gestes ont une animation.
+90 gestes ont une animation.
 
 | Geste | Animation | Origine | Durée | Vitesse d'origine | Statut | Autre possibilité |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -111,5 +111,21 @@ Les captures viennent surtout de [LAFAN1](https://github.com/ubisoft/ubisoft-laf
 | PlongeonTete | PlongeonTete | Poses clés faites pour le projet, départ LAFAN1 sprint1_subject4 | 0.70 s |  | provisoire |  |
 | SautPieds | SautPieds | Poses clés faites pour le projet, départ LAFAN1 sprint1_subject4 | 0.70 s |  | provisoire |  |
 | SortieBord | SortieBord | Poses clés faites pour le projet, départ LAFAN1 sprint1_subject4 | 1.40 s |  | provisoire |  |
+| SolDos | SolDos | [LAFAN1 fallAndGetUp2_subject3 2794-2829](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 2.60 s |  | provisoire |  |
+| SolVentre | SolVentre | [LAFAN1 fallAndGetUp2_subject3 3668-3709](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 2.73 s |  | provisoire |  |
+| SolCote | SolCote | [LAFAN1 fallAndGetUp2_subject3 3998-4038](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 2.67 s |  | provisoire |  |
+| SolAssis | SolAssis | [LAFAN1 fallAndGetUp2_subject3 223-283](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 2.85 s |  | provisoire |  |
+| SolInerte | SolInerte | [LAFAN1 fallAndGetUp1_subject1 4170-4205](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 3.33 s |  | provisoire |  |
+| Ramper | Ramper | [LAFAN1 ground2_subject3 5270-5381](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 1.95 s | 0.27 m/s | provisoire |  |
+| RamperAssis | RamperAssis | [LAFAN1 ground2_subject3 1932-1959](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 0.90 s | 0.56 m/s | provisoire |  |
+| GenouATerreG | GenouATerreG | Poses clés faites pour le projet, départ LAFAN1 sprint1_subject4 | 1.75 s |  | provisoire |  |
+| GenouATerreD | GenouATerreD | Poses clés faites pour le projet, départ LAFAN1 sprint1_subject4 en miroir | 1.75 s |  | provisoire |  |
+| PlieDouleur | PlieDouleur | Poses clés faites pour le projet, départ LAFAN1 sprint1_subject4 | 2.00 s |  | provisoire |  |
+| ReleverBlesse | ReleverBlesse | [LAFAN1 fallAndGetUp2_subject3 3284-3394](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 2.93 s |  | provisoire |  |
+| ChuteGenoux | ChuteGenoux | [LAFAN1 pushAndFall1_subject4 1364-1408](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 1.47 s |  | provisoire |  |
+| ChuteAssis | ChuteAssis | [LAFAN1 fallAndGetUp1_subject1 984-1019](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 1.07 s |  | provisoire |  |
+| ChuteCote | ChuteCote | [LAFAN1 fallAndGetUp2_subject3 3936-3994](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 1.38 s |  | provisoire |  |
+| ChuteTourne | ChuteTourne | [LAFAN1 pushAndFall1_subject4 3262-3306](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 0.92 s |  | provisoire |  |
+| ChuteEmporte | ChuteEmporte | [LAFAN1 pushAndFall1_subject4 806-850](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 1.22 s |  | provisoire |  |
 
 <!-- FIN DE LA LISTE AUTOMATIQUE -->

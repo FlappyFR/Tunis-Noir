@@ -150,3 +150,85 @@ MonoBehaviour:
     volume: 0.6
     hauteur: 1
     variation: 0.06
+  impactCorps:
+    fichiers:
+    - {fileID: 8300000, guid: 84cac6887e922b642b484f030a2ea419, type: 3}
+    - {fileID: 8300000, guid: 85977d46494251049afb010ded1ae1ff, type: 3}
+    - {fileID: 8300000, guid: 1a90447ba972e884780042c09a2cd80e, type: 3}
+    - {fileID: 8300000, guid: 0bcdcc11c24971648aa3a742ca3916ea, type: 3}
+    - {fileID: 8300000, guid: 79cd775fada345842a93e839d7d65c9a, type: 3}
+    - {fileID: 8300000, guid: eea86a96ad112db42bb208d6a8bfffb5, type: 3}
+    - {fileID: 8300000, guid: 0c53d61960570b0498615485b9fb744d, type: 3}
+    - {fileID: 8300000, guid: d5d74c3db680d2d4a8d9975f0579e71e, type: 3}
+    volume: 0.75
+    hauteur: 1
+    variation: 0.07
+  impactArme:
+    fichiers:
+    - {fileID: 8300000, guid: 8e4488687087aa749885ac73b48c4fd6, type: 3}
+    - {fileID: 8300000, guid: 3f480ca9d5a95084fa30070051e5cbe5, type: 3}
+    - {fileID: 8300000, guid: 701f5be9c02c68948b69162117e672ad, type: 3}
+    volume: 0.8
+    hauteur: 1
+    variation: 0.07
+  corpsTombe:
+    fichiers:
+    - {fileID: 8300000, guid: 8a87c07c9ffd2ed4a9dffc72d9bd84bd, type: 3}
+    - {fileID: 8300000, guid: 592c3aacaae97d549a02e7a225b12495, type: 3}
+    - {fileID: 8300000, guid: 08216cfea9efe484a91e262b89d41330, type: 3}
+    - {fileID: 8300000, guid: 272bf66d99201b146a51dfa4443e1c3c, type: 3}
+    - {fileID: 8300000, guid: db5a5ec6cf3d3b8428861786ade98300, type: 3}
+    volume: 0.8
+    hauteur: 1
+    variation: 0.05
+  criBref:
+    fichiers:
+    - {fileID: 8300000, guid: 6a12a0b7fdd9d8446b34b88dc8ee4a09, type: 3}
+    - {fileID: 8300000, guid: a49f7dbad516bf942a47452357fb044b, type: 3}
+    - {fileID: 8300000, guid: 9109d64613a7c0c4c90406869b230190, type: 3}
+    - {fileID: 8300000, guid: 8f0e9962b2634df4e9a8c7c7e6fad3a8, type: 3}
+    - {fileID: 8300000, guid: c16a6bb78ef789543b8bc3782bc60f36, type: 3}
+    - {fileID: 8300000, guid: 7dd1dfb8f2880b546b0fa8219b57e2c1, type: 3}
+    - {fileID: 8300000, guid: 8f73aba575a514f478e7348246948400, type: 3}
+    - {fileID: 8300000, guid: aa1517c242b71c046a9518a05d330c9b, type: 3}
+    - {fileID: 8300000, guid: a3ff8500f0228a24f981410858944e89, type: 3}
+    - {fileID: 8300000, guid: 67ee1f79bb01171408cf39e4b7f016c0, type: 3}
+    - {fileID: 8300000, guid: 4066ed8d2e278064ebf8662a32e60e62, type: 3}
+    - {fileID: 8300000, guid: 93d68e1345432e8448df24db103f4ca8, type: 3}
+    - {fileID: 8300000, guid: 3a7fefa3fa4c787459dedc17e0b34258, type: 3}
+    - {fileID: 8300000, guid: 8b844ce165fe27248ace572571a65cb9, type: 3}
+    - {fileID: 8300000, guid: a4add61eb3fa91a45859b3e603de3b57, type: 3}
+    - {fileID: 8300000, guid: 4874bca4096f1704db918c9cdba0ff14, type: 3}
+    volume: 0.55
+    hauteur: 1
+    variation: 0.03
+  criAh:
+    fichiers:
+    - {fileID: 8300000, guid: 795f4f7113ace4c4bb08dd6f9af91e42, type: 3}
+    - {fileID: 8300000, guid: 620394e30d18d694c90a64fe929390aa, type: 3}
+    - {fileID: 8300000, guid: 851b6976e6d273a419fcc5ea60596440, type: 3}
+    volume: 0.6
+    hauteur: 1
+    variation: 0.03
+  criFort:
+    fichiers:
+    - {fileID: 8300000, guid: e7e55e5df19ee29498883982637569ed, type: 3}
+    - {fileID: 8300000, guid: 92f2e31a817973f4fa3aae054a6a87cd, type: 3}
+    - {fileID: 8300000, guid: 2f725c43a0eac3d4e9cf70097af6059d, type: 3}
+    - {fileID: 8300000, guid: 222d4681f7d3efd45aca72df6cd935fe, type: 3}
+    - {fileID: 8300000, guid: 72c29ba64c7efec4b88671f992ff878e, type: 3}
+    volume: 0.85
+    hauteur: 1
+    variation: 0.03
+  gemissement:
+    fichiers:
+    - {fileID: 8300000, guid: f1ec32667951199439437a2904b53794, type: 3}
+    - {fileID: 8300000, guid: 124a1c42ac078a348875c1eec6f1e5c9, type: 3}
+    - {fileID: 8300000, guid: b99b0a8396bcbfc4a8c2adc6ad04c2a8, type: 3}
+    - {fileID: 8300000, guid: d2bcb798e7bdcb24a85485c0c1461721, type: 3}
+    - {fileID: 8300000, guid: 940ee25571b5cd94daed1984164a5062, type: 3}
+    - {fileID: 8300000, guid: 05fd7281ca13d924e8ce348825370858, type: 3}
+    - {fileID: 8300000, guid: 28f5eae4b45908e48ab655499a34e287, type: 3}
+    volume: 0.4
+    hauteur: 1
+    variation: 0.04

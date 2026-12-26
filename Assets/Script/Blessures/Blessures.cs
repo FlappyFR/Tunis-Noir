@@ -71,7 +71,10 @@ public class Blessures : MonoBehaviour
         Preparer();
     }
 
-    private void Start() => guetteur = GetComponent<IGuetteur>();
+    private void Start() => guetteur ??= GetComponent<IGuetteur>();
+
+    /// <summary>Celui qui sait s'il a vu venir le danger (son cerveau). Trouvé tout seul sur l'objet.</summary>
+    public IGuetteur Guetteur { get => guetteur; set => guetteur = value; }
 
     private void Preparer()
     {
@@ -127,7 +130,7 @@ public class Blessures : MonoBehaviour
         var os = i.touche.os;
         plaies.Add(new Plaie
         {
-            zone = i.touche.zone, cote = i.touche.cote, os = os, pointLocal = os.InverseTransformPoint(i.point), directionLocale = os.InverseTransformDirection(i.direction).normalized,
+            zone = r.zone, cote = i.touche.cote, os = os, pointLocal = os.InverseTransformPoint(i.point), directionLocale = os.InverseTransformDirection(i.direction).normalized,
             degatsImpact = i.degatsImpact, degats = r.degats, saignement = r.saignement, depuis = Time.time,
             fin = r.dureeSaignement > 0f ? Time.time + r.dureeSaignement : float.PositiveInfinity,
         });

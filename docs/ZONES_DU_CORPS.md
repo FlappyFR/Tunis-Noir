@@ -349,10 +349,10 @@ Pour tester, continue dans la scène `Essai` et ajoute les éléments au fur et 
 
 ## Tests
 
-- [ ] Glock à 10 m, crâne ou cœur : mort en une balle. À 60 m : deux balles
-- [ ] MP5 à 5 m, crâne : 38,03 points et sonné, puis mort à la deuxième balle
-- [ ] MP5, cible qui n'a rien vu : mort en une balle dans la tête
-- [ ] Glock à 10 m : 36,98 au cou, 23,11 au foie, 18,49 aux poumons, 9,25 au genou (arrondi), 4,62 à la main
+- [x] Glock à 10 m, crâne ou cœur : mort en une balle. À 60 m : deux balles
+- [x] MP5 à 5 m, crâne : 38,03 points et sonné, puis mort à la deuxième balle
+- [x] MP5, cible qui n'a rien vu : mort en une balle dans la tête
+- [x] Glock à 10 m : 36,98 au cou, 23,11 au foie, 18,49 aux poumons, 9,25 au genou (arrondi), 4,62 à la main
 - [ ] Sans soin, une balle de Glock au foie amène à 0 en 38 s, puis l'agonie dure 60 s
 - [ ] Un soin pendant l'agonie sauve la personne
 - [ ] Une balle au genou met KO, à toutes les vitesses, sans jamais tuer une personne en pleine santé
@@ -368,10 +368,10 @@ Pour tester, continue dans la scène `Essai` et ajoute les éléments au fur et 
 - [ ] Un blessé relevé par un allié ne peut pas l'être une deuxième fois
 - [ ] Une personne KO ou en agonie soignée par un allié survit, mais ne reprend jamais le combat
 - [ ] 20 PNJ à terre : 8 corps physiques au maximum, et le jeu reste fluide
-- [ ] Deux balles dans la même image n'envoient qu'un seul `HorsDeCombat`
+- [x] Deux balles dans la même image n'envoient qu'un seul `HorsDeCombat`
 - [ ] Fusil à pompe : les plombs d'un même tir s'additionnent par zone
-- [ ] Balles en caoutchouc : aucune mort en 200 tirs
-- [ ] Un enfant n'est jamais touché, même placé devant le canon
+- [x] Balles en caoutchouc : aucune mort en 200 tirs
+- [x] Un enfant n'est jamais touché, même placé devant le canon
 - [ ] 6 adversaires sur 12 touchés au genou : signature active, un lieutenant sur trois réagit le lendemain
 
 ## À ne pas faire maintenant

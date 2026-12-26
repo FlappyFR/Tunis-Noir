@@ -22,6 +22,14 @@ public class SonsDuCorps : ScriptableObject
     public SonVarie pasMarche = new SonVarie();
     public SonVarie pasCourse = new SonVarie();
 
+    [Header("Blessés")]
+    [Tooltip("La balle entre dans le corps.")] public SonVarie impactCorps = new SonVarie();
+    [Tooltip("La balle touche l'arme qu'il tient.")] public SonVarie impactArme = new SonVarie();
+    [Tooltip("Le corps touche le sol.")] public SonVarie corpsTombe = new SonVarie();
+    [Tooltip("Souffle coupé, très court.")] public SonVarie criBref = new SonVarie();
+    [Tooltip("Surprise plus que douleur.")] public SonVarie criAh = new SonVarie();
+    public SonVarie criFort = new SonVarie(), gemissement = new SonVarie();
+
     private static SonsDuCorps parDefaut;
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] private static void Vider() => parDefaut = null;
 

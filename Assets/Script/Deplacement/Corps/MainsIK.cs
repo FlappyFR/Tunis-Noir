@@ -34,6 +34,9 @@ public class MainsIK : MonoBehaviour
         internal Vector3 milieuAvant, pointOs, normaleOs, doigtsOs, dePoint, deNormale, deDoigts;
         internal float passage = 1f;
         internal float[] pliure; // pose des doigts, ou null pour garder celle de l'animation
+        internal Vector3 coude;  // où va le coude, dans le repère du personnage. Zéro = derrière et un peu dehors
+        /// <summary>Place du coude à l'image affichée.</summary>
+        public Vector3 Coude { get; internal set; }
     }
 
     private MoteurDeplacement moteur;
@@ -50,16 +53,18 @@ public class MainsIK : MonoBehaviour
     {
         var m = Mains[cote];
         m.pliure = pliure;
-        (m.Point, m.normale, m.doigts, m.voulu, m.duree, m.demandee, m.auSol, m.os) = (point, normale, doigts, poids, duree, true, false, null);
+        (m.Point, m.normale, m.doigts, m.voulu, m.duree, m.demandee, m.auSol, m.os, m.coude) = (point, normale, doigts, poids, duree, true, false, null, default);
     }
 
     /// <summary>
     /// La main se pose sur le corps lui-même (blessure, gorge, front) et suit l'os. À redemander à chaque image.
     /// decalage, normale et doigts : dans le repère du personnage debout (x droite, y haut, z devant).
+    /// coude : où il va, pour passer devant le torse au lieu de le traverser. Zéro = derrière, comme un bras le long du corps.
     /// </summary>
-    public void PoserSurLeCorps(int cote, Transform os, Vector3 decalage, Vector3 normale, Vector3 doigts, float poids = 1f, float duree = 0.3f)
+    public void PoserSurLeCorps(int cote, Transform os, Vector3 decalage, Vector3 normale, Vector3 doigts, float poids = 1f, float duree = 0.3f, Vector3 coude = default)
     {
         var m = Mains[cote];
+        m.coude = coude;
         if (m.os != os) (m.passage, m.dePoint, m.deNormale, m.deDoigts) = (m.Poids > 0.01f ? 0f : 1f, m.Point, m.normale, m.doigts);
         (m.os, m.pointOs, m.normaleOs, m.doigtsOs, m.voulu, m.duree, m.demandee, m.auSol) = (os, decalage, normale, doigts, poids, duree, true, false);
     }
@@ -104,7 +109,7 @@ public class MainsIK : MonoBehaviour
         m.passage = Mathf.MoveTowards(m.passage, 1f, dt / Mathf.Max(0.01f, m.duree));
         m.Poids = Mathf.MoveTowards(m.Poids, m.demandee ? m.voulu : 0f, dt / Mathf.Max(0.01f, m.duree));
         m.demandee = false;
-        if (m.Poids <= 0.0001f) { m.Manque = 0f; m.os = null; m.pliure = null; return; }
+        if (m.Poids <= 0.0001f) { m.Manque = 0f; m.os = null; m.pliure = null; m.Coude = bras.milieu.position; return; }
         if (m.os != null)
         {
             Quaternion r = m.os.rotation * Quaternion.Inverse(corps.Repos(m.os));
@@ -121,6 +126,14 @@ public class MainsIK : MonoBehaviour
         float w = Mathf.SmoothStep(0f, 1f, m.Poids);
         Quaternion rotation = Quaternion.Slerp(bras.bas.rotation, voulue, w);
         m.Manque = Squelette.DeuxOs(bras, Vector3.Lerp(bras.bas.position, poignet, w), -transform.forward + transform.right * (c == 0 ? -0.6f : 0.6f));
+        if (m.coude != Vector3.zero)
+        {
+            // Le bras tourne autour de la ligne épaule-poignet : la main ne bouge pas
+            Vector3 ligne = (bras.bas.position - bras.haut.position).normalized;
+            Vector3 la = Vector3.ProjectOnPlane(bras.milieu.position - bras.haut.position, ligne), voulu = Vector3.ProjectOnPlane(transform.TransformDirection(m.coude), ligne);
+            if (la.sqrMagnitude > 0.0004f && voulu.sqrMagnitude > 0.01f) bras.haut.rotation = Quaternion.AngleAxis(Vector3.SignedAngle(la, voulu, ligne) * w, ligne) * bras.haut.rotation;
+        }
+        m.Coude = bras.milieu.position;
         bras.bas.rotation = rotation;
         m.Bout = bras.pointe.position;
         if (m.pliure != null) corps.Doigts[c].Plier(m.pliure, w);

@@ -35,8 +35,9 @@ public class SonsDuJeu : MonoBehaviour
     /// <summary>
     /// Joue un son à cet endroit. pres : distance (m) en dessous de laquelle il est à plein volume ;
     /// portee : distance où on ne l'entend plus. suivi : objet que le son accompagne (l'arme en main), ou null.
+    /// hauteur : multiplie la hauteur du son (la voix d'une personne).
     /// </summary>
-    public static void Jouer(SonVarie son, Vector3 position, float pres, float portee, float volume = 1f, Transform suivi = null)
+    public static void Jouer(SonVarie son, Vector3 position, float pres, float portee, float volume = 1f, Transform suivi = null, float hauteur = 1f)
     {
         if (!Application.isPlaying || son == null || volume <= 0f || !son.Choisir(out var fichier, out float force, out float ton)) return;
         if (instance == null) instance = new GameObject("Sons du jeu").AddComponent<SonsDuJeu>();
@@ -47,7 +48,7 @@ public class SonsDuJeu : MonoBehaviour
         s.transform.position = position;
         s.clip = fichier;
         s.volume = Mathf.Clamp01(force * volume);
-        s.pitch = ton;
+        s.pitch = ton * hauteur;
         s.minDistance = pres;
         s.maxDistance = Mathf.Max(pres + 0.1f, portee);
         s.priority = portee > 100f ? 64 : 160; // un tir passe avant une douille

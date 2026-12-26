@@ -29,6 +29,10 @@ public enum Geste
     CouvertEntrer = 110, CouvertAttente = 111, CouvertDeplacement = 112, CouvertPencher = 113, CouvertAveugle = 114,
     CouvertBasEntrer = 115, CouvertBasAttente = 116, CouvertBasDeplacement = 117, CouvertBasViser = 118, CouvertBasAveugle = 119,
     PorteMarche = 120, PorteTrot = 121, PorteEpaule = 122, PorteTirer = 123, PorteBloquee = 124, PorteRebond = 125,
+    // Blessés (docs/ZONES_DU_CORPS.md et docs/REACTIONS_AUX_BALLES.md)
+    SolDos = 130, SolVentre = 131, SolCote = 132, SolAssis = 133, SolInerte = 134, Ramper = 135, RamperAssis = 136,
+    GenouATerreG = 137, GenouATerreD = 138, PlieDouleur = 139, ReleverBlesse = 140,
+    ChuteGenoux = 150, ChuteAssis = 151, ChuteCote = 152, ChuteTourne = 153, ChuteEmporte = 154, ChuteMur = 155, ChuteRetenu = 156,
 }
 
 /// <summary>

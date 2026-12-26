@@ -18,6 +18,7 @@ public static class GensDEssai
     {
         foreach (var g in gens) if (g != null) Object.DestroyImmediate(g);
         gens.Clear();
+        Sang.ToutEffacer();
         DessinBlessures.Actif = false;
     }
 
@@ -31,6 +32,14 @@ public static class GensDEssai
         var corps = g.AddComponent<CorpsPNJ>();
         g.AddComponent<Blessures>();
         return corps;
+    }
+
+    /// <summary>La même personne, qui réagit à ses blessures : elle tombe, boite, se tient la plaie, meurt.</summary>
+    public static EtatBlesse Blessable(Vector3 place, float yaw = 180f, string nom = "Personne", float courage = 0.5f, float temperament = 0.3f, float solidite = 0.5f, float poids = 75f)
+    {
+        var corps = Creer(place, yaw, nom);
+        FichePNJ.De(corps.gameObject).Definir(courage, temperament, solidite, poids, 1234);
+        return EtatBlesse.Equiper(corps.gameObject);
     }
 
     /// <summary>Oriente la caméra pour que la balle du joueur passe exactement par ce point (sans bloom). L'arme doit être levée.</summary>
