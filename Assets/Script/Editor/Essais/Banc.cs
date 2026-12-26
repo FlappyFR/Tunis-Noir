@@ -283,6 +283,7 @@ public sealed class Banc
         Moteur.Souffle.Multiplicateur = 1f;
         Sante.RemettreANeuf();
         Moteur.FacteurMilieu = 1f;
+        AmbianceConducteur.Active = PassagerVoiture.Automatique = false; // rien au hasard pendant les essais
         if (Joueur.TryGetComponent<Desequilibre>(out var hasard)) hasard.chances = Vector2.zero; // aucun trébuchement au hasard dans les essais
         Vue.Orienter(yaw, 10f);
         await Image(12); // le temps de se redresser et de toucher le sol

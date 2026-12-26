@@ -50,6 +50,9 @@ public class Ramasser : MonoBehaviour
     private void OnDisable() { touche.Disable(); Finir(); }
     private void OnDestroy() => touche.Dispose();
 
+    /// <summary>Un objet est à portée de main : la touche E le prend.</summary>
+    public bool APortee => corps.Valide && !EnCours && ObjetARamasser.Proche((corps.Bras[0].haut.position + corps.Bras[1].haut.position) * 0.5f, portee) != null;
+
     /// <summary>Prend l'objet le plus proche, s'il y en a un à portée de main.</summary>
     public bool Demander()
     {

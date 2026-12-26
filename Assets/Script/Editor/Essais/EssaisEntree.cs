@@ -379,4 +379,99 @@ public static class EssaisEntree
         await b.Attendre(0.6f);
         EssaisVoiture.Ranger(b, h);
     }
+
+    // De loin, il marche tout seul jusqu'à la portière, l'ouvre et s'assoit
+    [Essai("EntrerDeLoin", 148)]
+    public static async Awaitable DeLoin(Banc b)
+    {
+        // À 4 m : il marche. À 10 m : il trottine, passe à côté d'un poteau et fait le tour de la voiture s'il le faut
+        foreach (var (pieds, regard, poteau, nom, trot) in new[] {
+            (new Vector3(-95.2f, 0f, -121.5f), 70f, false, "à 4 m", false),
+            (new Vector3(-99f, 0f, -126f), 56f, false, "à 10 m", true),
+            (new Vector3(-100f, 0f, -120.5f), 88f, true, "à 10 m, un poteau sur le chemin", true),
+            (new Vector3(-82f, 0f, -114f), 234f, false, "à 10 m, de l'autre côté", true) })
+        {
+            var (h, g, c, lien) = await Installer(b, pieds, regard);
+            if (poteau) EssaisVoiture.Bloc(new Vector3(-95.5f, 1f, -120.55f), new Vector3(0.3f, 2f, 0.3f), Quaternion.identity);
+            var moteur = b.Joueur.GetComponent<MoteurDeplacement>();
+            float d = Vector3.Distance(b.Joueur.transform.position, h.transform.position), debut = Time.time, vite = 0f;
+            await b.Taper(Key.E);
+            b.Vrai(nom + " : il y va tout seul", g.EnCours == EntreeSortie.Phase.Approche, g.EnCours.ToString());
+            await b.Jusqua(() => { vite = Mathf.Max(vite, moteur.VitesseSol); return g.EnCours != EntreeSortie.Phase.Approche; }, 15f);
+            b.Vrai(nom + " : il ouvre la portière", g.EnCours == EntreeSortie.Phase.Entrer, $"{g.EnCours} après {Time.time - debut:0.0} s, parti à {d:0.0} m, {vite:0.0} m/s");
+            b.Vrai(nom + (trot ? " : en trottinant" : " : en marchant"), trot ? vite > 2.5f && vite < 4.6f : vite < 1.9f, vite);
+            await b.Jusqua(() => !g.Occupe, 9f);
+            b.Vrai(nom + " : assis au volant", c.Assis && lien.IsInVehicle, $"{c.Assis}, {lien.IsInVehicle}");
+            EssaisVoiture.Ranger(b, h);
+        }
+    }
+
+    // Le moindre déplacement du joueur annule, et il lui obéit aussitôt
+    [Essai("EntrerDeLoin", 149)]
+    public static async Awaitable DeLoinAnnule(Banc b)
+    {
+        foreach (var touche in new[] { Key.W, Key.S, Key.A, Key.D })
+        {
+            var (h, g, c, lien) = await Installer(b, new Vector3(-99f, 0f, -126f), 56f);
+            var j = b.Joueur.transform;
+            var commandes = b.Joueur.GetComponent<CommandesJoueur>();
+            await b.Taper(Key.E);
+            await b.Attendre(0.7f);
+            bool partait = g.EnCours == EntreeSortie.Phase.Approche && b.Joueur.GetComponent<MoteurDeplacement>().VitesseSol > 1f;
+            b.Appuyer(touche);
+            await b.Image(); await b.Image(); await b.Image();
+            bool annule = g.EnCours == EntreeSortie.Phase.Aucune;
+            await b.Attendre(0.45f);
+            Vector3 avant = j.position;
+            await b.Attendre(0.5f);
+            Vector3 fait = j.position - avant; fait.y = 0f;
+            float ecart = Vector3.Angle(fait, commandes.DansLeMonde(commandes.Stick));
+            b.ToutRelacher();
+            b.Vrai($"{touche} : annule aussitôt, puis il va où on lui dit", partait && annule && fait.magnitude > 0.8f && ecart < 15f, $"partait {partait}, annulé {annule}, {fait.magnitude:0.0} m, à {ecart:0}° de la touche");
+            await b.Attendre(1f);
+            b.Vrai($"{touche} relâchée : il ne repart pas vers la voiture", g.EnCours == EntreeSortie.Phase.Aucune && b.Joueur.GetComponent<MoteurDeplacement>().VitesseSol < 0.2f, g.EnCours.ToString());
+            EssaisVoiture.Ranger(b, h);
+        }
+    }
+
+    // La touche d'avancer déjà enfoncée quand il appuie sur E ; un mur entre lui et la voiture ; une voiture derrière lui
+    [Essai("EntrerDeLoin", 150)]
+    public static async Awaitable DeLoinCas(Banc b)
+    {
+        var (h, g, c, lien) = await Installer(b, new Vector3(-99f, 0f, -126f), 56f);
+        b.Appuyer(Key.W);
+        await b.Attendre(0.4f);
+        await b.Taper(Key.E);
+        await b.Attendre(0.5f);
+        b.Vrai("il courait déjà vers la voiture : il continue tout seul", g.EnCours == EntreeSortie.Phase.Approche, g.EnCours.ToString());
+        b.Relacher(Key.W);
+        await b.Attendre(0.2f);
+        b.Vrai("touche relâchée : il y va toujours", g.EnCours == EntreeSortie.Phase.Approche, g.EnCours.ToString());
+        b.Appuyer(Key.W);
+        await b.Image(); await b.Image(); await b.Image();
+        b.Vrai("touche appuyée de nouveau : annulé", g.EnCours == EntreeSortie.Phase.Aucune, g.EnCours.ToString());
+        b.ToutRelacher();
+        EssaisVoiture.Ranger(b, h);
+
+        (h, g, c, lien) = await Installer(b, new Vector3(-99f, 0f, -120f), 90f);
+        EssaisVoiture.Bloc(new Vector3(-94.5f, 1.5f, -120f), new Vector3(0.3f, 3f, 12f), Quaternion.identity);
+        await b.Attendre(0.2f);
+        await b.Taper(Key.E);
+        await b.Image();
+        b.Vrai("voiture derrière un mur : il ne part pas", g.EnCours == EntreeSortie.Phase.Aucune, g.EnCours.ToString());
+        EssaisVoiture.Ranger(b, h);
+
+        (h, g, c, lien) = await Installer(b, new Vector3(-99f, 0f, -120f), 270f);
+        await b.Attendre(0.4f);
+        await b.Taper(Key.E);
+        await b.Image();
+        b.Vrai("voiture loin dans son dos : il ne part pas", g.EnCours == EntreeSortie.Phase.Aucune, g.EnCours.ToString());
+        EssaisVoiture.Ranger(b, h);
+
+        (h, g, c, lien) = await Installer(b, new Vector3(-106f, 0f, -120f), 90f);
+        await b.Taper(Key.E);
+        await b.Image();
+        b.Vrai("voiture à 16 m : trop loin, il ne part pas", g.EnCours == EntreeSortie.Phase.Aucune, g.EnCours.ToString());
+        EssaisVoiture.Ranger(b, h);
+    }
 }

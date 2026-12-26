@@ -289,6 +289,15 @@ public class MainsVolant : MonoBehaviour
         }
     }
 
+    /// <summary>Il se met à l'aise tout de suite : une seule main sur le volant. Faux si la conduite ne s'y prête pas.</summary>
+    public bool SeMettreALAise()
+    {
+        if (UneSeuleMain || !EstCalme || mains[0].etat != EtatMain.Tient || mains[1].etat != EtatMain.Tient) return false;
+        UneSeuleMain = true;
+        malPlace = 0.3f;
+        return true;
+    }
+
     /// <summary>La conduite devient sérieuse : les deux mains reviennent.</summary>
     public void DeuxMains()
     {

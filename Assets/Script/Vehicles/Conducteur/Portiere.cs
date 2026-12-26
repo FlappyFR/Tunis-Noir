@@ -161,7 +161,7 @@ public class Portiere : MonoBehaviour
         {
             var c = touches[i];
             if (c.transform.IsChildOf(transform) || c is CharacterController) continue;
-            if (c.GetComponentInParent<ThirdPersonController>() != null || c.GetComponentInParent<PedestrianAI>() != null || c.GetComponentInParent<DetachedPart>() != null) continue;
+            if (c.GetComponentInParent<ThirdPersonController>() != null || c.GetComponentInParent<PedestrianAI>() != null || c.GetComponentInParent<PassagerVoiture>() != null || c.GetComponentInParent<DetachedPart>() != null) continue;
             return true;
         }
         return false;
@@ -225,7 +225,12 @@ public class Portiere : MonoBehaviour
             Vector3 echelle = habitacle.Objet(piece).lossyScale;
             int n = Physics.OverlapBoxNonAlloc(position + rotation * Vector3.Scale(boite.center, echelle), Vector3.Scale(boite.extents, echelle) + new Vector3(0.12f, 0.02f, 0.12f), touches, rotation, ~0, QueryTriggerInteraction.Ignore);
             for (int i = 0; i < n; i++)
-                if (touches[i] is CharacterController qui && !gens.Contains(qui)) { gens.Add(qui); Traverser(qui, true); }
+            {
+                var qui = touches[i];
+                if (gens.Contains(qui) || !(qui is CharacterController || qui.GetComponentInParent<PassagerVoiture>() != null)) continue;
+                gens.Add(qui);
+                Traverser(qui, true);
+            }
         }
         for (int i = gens.Count - 1; i >= 0; i--)
         {
@@ -240,14 +245,15 @@ public class Portiere : MonoBehaviour
                 break;
             }
             // Toujours vers l'extérieur : poussé vers l'habitacle, il serait coincé contre la caisse
-            if (dedans) qui.Move(dehors * (1.6f * dt));
+            if (dedans && qui is CharacterController marcheur) marcheur.Move(dehors * (1.6f * dt));
+            else if (dedans) qui.GetComponentInParent<PassagerVoiture>().transform.position += dehors * (1.6f * dt);
             else if (!bouge) { Traverser(qui, false); gens.RemoveAt(i); }
         }
     }
-    private readonly System.Collections.Generic.List<CharacterController> gens = new System.Collections.Generic.List<CharacterController>();
+    private readonly System.Collections.Generic.List<Collider> gens = new System.Collections.Generic.List<Collider>();
     private Collider[] tole;
 
-    private void Traverser(CharacterController qui, bool oui) { foreach (var c in tole) if (c != null && qui != null) Physics.IgnoreCollision(qui, c, oui); }
+    private void Traverser(Collider qui, bool oui) { foreach (var c in tole) if (c != null && qui != null) Physics.IgnoreCollision(qui, c, oui); }
     private void OnDisable() { if (tole != null) foreach (var qui in gens) Traverser(qui, false); gens.Clear(); }
 
     // Plafonnier : s'allume d'un coup, baisse doucement une fois tout fermé

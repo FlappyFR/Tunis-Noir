@@ -499,6 +499,15 @@ public class PasserPorte : MonoBehaviour
         if (enRappel != null && !Touche(enRappel) && !(enRappel.jumelle != null && Touche(enRappel.jumelle))) { Ignorer(enRappel, false); enRappel = null; }
         if (fermer == null || !fermer.WasPressedThisFrame() || commandes == null || !commandes.isActiveAndEnabled) return;
         if (vehicules != null && (vehicules.IsInVehicle || vehicules.VoitureProche)) return;
+        var proche = OuverteACote();
+        if (proche != null) proche.Refermer();
+    }
+
+    /// <summary>Une porte ouverte est à côté de lui : la touche E la ferme.</summary>
+    public bool AFermer => OuverteACote() != null;
+
+    private Porte OuverteACote()
+    {
         Porte proche = null;
         float pres = 1.9f;
         foreach (var p in Porte.Toutes)
@@ -507,7 +516,7 @@ public class PasserPorte : MonoBehaviour
             float d = Vector3.Distance(transform.position, p.Monde(p.largeur * 0.5f, 0f));
             if (d < pres) (pres, proche) = (d, p);
         }
-        if (proche != null) proche.Refermer();
+        return proche;
     }
 
     private bool Touche(Porte p)

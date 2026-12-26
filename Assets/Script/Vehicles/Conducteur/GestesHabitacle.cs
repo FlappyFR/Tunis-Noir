@@ -10,7 +10,7 @@ using UnityEngine;
 [DefaultExecutionOrder(64)] // avant RegardConducteur et MainsVolant
 [RequireComponent(typeof(CorpsConducteur), typeof(MainsVolant), typeof(RegardConducteur))]
 [DisallowMultipleComponent]
-public class GestesHabitacle : MonoBehaviour
+public partial class GestesHabitacle : MonoBehaviour
 {
     [Tooltip("Volant tourné de plus que ça : la main droite attend la fin du virage, en degrés.")] [SerializeField] private float volantMaximum = 45f;
     [Tooltip("La main reste près de la radio ce temps-là, au cas où on change encore, en secondes.")] [SerializeField] private float resteALaRadio = 0.55f;
@@ -290,6 +290,7 @@ public class GestesHabitacle : MonoBehaviour
     public void Radio()
     {
         if (!Possible || radio == null || Faire("radio") || Faire("coup sur la radio")) return;
+        EcarterLePassager();
         // Un choc l'a coupée : les boutons ne font plus rien, il tape sur le tableau de bord
         if (radio.EnPanne)
         {
@@ -323,6 +324,7 @@ public class GestesHabitacle : MonoBehaviour
     public void Station(int sens)
     {
         if (!Possible || radio == null) return;
+        EcarterLePassager();
         stations += sens;
         dernierReglage = Time.time;
         if (Faire("station")) return;
@@ -339,6 +341,7 @@ public class GestesHabitacle : MonoBehaviour
     public void Volume(int plus)
     {
         if (!Possible || radio == null) return;
+        EcarterLePassager();
         crans = Mathf.Clamp(crans + plus, -EmetteurRadio.CranMaximum, EmetteurRadio.CranMaximum);
         dernierReglage = Time.time;
         if (Faire("volume")) return;
@@ -373,6 +376,7 @@ public class GestesHabitacle : MonoBehaviour
     /// <summary>À appeler à chaque image avec l'état de la touche. Le son part tout de suite, la paume arrive juste après.</summary>
     public void Klaxon(bool appuie)
     {
+        appuie |= Time.time < finCoup; // coup de klaxon donné dans un embouteillage
         if (appuie && !klaxon && Possible)
         {
             debutKlaxon = Time.time;

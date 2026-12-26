@@ -263,7 +263,7 @@ public class CorpsConducteur : MonoBehaviour
     /// Prend le corps debout, là où il est, sans changer sa pose : EntreeSortie le conduit ensuite jusqu'au siège.
     /// duree : temps pour passer de la pose de l'animation à celle calculée ici.
     /// </summary>
-    public bool Embarquer(Habitacle voiture, float duree)
+    public bool Embarquer(Habitacle voiture, float duree, bool conducteur = true)
     {
         if (voiture == null || voiture.Fiche == null || !Corps.Valide) return false;
         Transform v = voiture.transform;
@@ -281,7 +281,7 @@ public class CorpsConducteur : MonoBehaviour
             talons[c] = v.InverseTransformPoint(j.bas.TransformPoint(j.talon));
             directions[c] = inverse * (j.bas.rotation * Quaternion.Inverse(j.reposBas) * Vector3.forward);
         }
-        if (!Asseoir(voiture, true)) return false; // règle le siège conducteur pour ce corps
+        if (!Asseoir(voiture, conducteur)) return false; // règle le siège pour ce corps
         for (int c = 0; c < 2; c++) { Mains[c].Placer("animation", prises[c]); Pieds[c].Placer("animation", talons[c], directions[c]); }
         Libre = new Posture { bassin = hanches, lacet = lacet };
         Regard = new Vector2(lacet + Mathf.DeltaAngle(lacet, Mathf.Atan2(regarde.x, regarde.z) * Mathf.Rad2Deg), Mathf.Asin(Mathf.Clamp(regarde.y, -1f, 1f)) * Mathf.Rad2Deg);
@@ -334,7 +334,9 @@ public class CorpsConducteur : MonoBehaviour
         var j = Corps.Jambes[c];
         Vector3 a = Local(j.haut.position), g = Local(j.milieu.position), axe = (g - a).normalized;
         Vector3 dessus = Vector3.ProjectOnPlane(Vector3.up, axe).normalized;
-        Vector3 point = Vector3.Lerp(a, g, 0.70f) + dessus * 0.072f + Vector3.right * (c == 0 ? -0.02f : 0.02f);
+        // Dossier couché : la main se pose plus près de la hanche, sinon il se redresserait pour atteindre son genou
+        float loin = Mathf.Lerp(0.70f, 0.34f, Mathf.InverseLerp(24f, 38f, Dossier));
+        Vector3 point = Vector3.Lerp(a, g, loin) + dessus * 0.072f + Vector3.right * (c == 0 ? -0.02f : 0.02f);
         return Prise.Sur(c, point, -dessus, axe + Vector3.right * (c == 0 ? 0.35f : -0.35f), 0.03f, 0.075f, Doigts.Detendus);
     }
 
@@ -387,7 +389,8 @@ public class CorpsConducteur : MonoBehaviour
         if (tete + crane > plafond) { baisse = Mathf.Min(f.baisseDuSiege, tete + crane - plafond); Regler(0f, f.dossier); tete = Local(Corps.Tete.position).y; }
         if (!Conduit)
         {
-            for (float d = f.dossier; d <= f.reglageDossier.y && tete + crane > plafond; d += 1f) { Regler(0f, d); tete = Local(Corps.Tete.position).y; }
+            // Sans volant à atteindre, une personne trop grande couche son dossier un peu plus que le conducteur
+            for (float d = f.dossier; d <= f.reglageDossier.y + 10f && tete + crane > plafond + gardeAuPlafond * 0.1f; d += 1f) { Regler(0f, d); tete = Local(Corps.Tete.position).y; }
             return;
         }
         // Essaie tous les réglages du siège et garde celui où les genoux et les coudes sont le mieux pliés

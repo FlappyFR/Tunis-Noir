@@ -32,6 +32,7 @@ Point de départ : étiquette Git `avant-nuit`. Pour tout annuler : `git reset -
 | VOITURE | 8. Le levier de vitesse | faite | 27 réussies : levier toujours sur le rapport réel, toujours par le point mort, main posée sur la boule dans les cinq rapports, départ sans retard. Série complète : 1185 OK, 1 échec (mesure des pieds à l'arrêt commencée trop tôt ; corrigée, 76 OK, 0 échec). Anciennes suites : 170 OK, 0 échec |
 | VOITURE | 9. Les chocs | faite | 103 réussies : force mesurée à 4 % près contre un mur, 30 points sans ceinture et 12 avec à 10 m/s, éjecté par le pare-brise sans ceinture, assis avec, portière tordue rattrapée à 9°, mains du passant sur le capot au centimètre. Série complète : 1287 OK, 2 échecs. Le premier était une mesure du dos faussée par le geste vers le levier. Le second venait de la radio, qui surestimait les chocs. Les deux sont corrigés et relancés trois fois. Anciennes suites : 170 OK, 0 échec |
 | VOITURE | 10. Sauter en marche, voiture retournée | faite | 60 réussies : il garde l'élan de la voiture, roule au sol jusqu'à 30 km/h, s'effondre au-delà (28,9 points à 49 km/h, 30 à 50), sort d'une voiture retournée en 3 s, sa tête ne traverse jamais la portière. Série complète : 1346 OK, 2 échecs (relevé ci-dessous, et portière tordue par erreur : corrigée). Portières, gestes, chocs et radio relancés ensuite : 506 OK, 0 échec. Anciennes suites : 170 OK |
+| VOITURE | 11. Le passager et les gestes d'ambiance | faite | passager 28 réussies, ambiance 24, marche jusqu'à la portière 30 ; entrée habituelle 70, portes 34 et volant 11 relancés, 0 échec. Essais ciblés seulement, à ta demande : la série complète passe une fois, à la fin |
 | RADIO | en entier | faite | 154 réussies : 3 stations, 113 morceaux, deux postes sur la même station au même endroit à 0,01 s près, portières et vitres qui étouffent, 20 voitures sans problème |
 
 Anciens tests (armes, vie, chute) relancés après la dernière étape : 169 réussis, 0 échec. Le jeu compile aussi en dehors de l'éditeur.
@@ -171,6 +172,13 @@ Menu **Tunis Noir > Essais > Lancer tous les essais**. Le jeu démarre dans la s
 - **Voiture couchée sur le flanc** : il se retrouve debout à côté, sans animation.
 - **Portières** : une portière qui se referme sur quelqu'un l'écarte de 20 à 50 cm. Avant, elle projetait la voiture à un mètre et tordait l'autre portière.
 
+- **Entrer de loin (ta demande)** : touche E jusqu'à 12 m d'une voiture. Il va tout seul à la portière et l'ouvre. À quelques pas il marche, plus loin il trottine, avec Maj il court.
+- **Entrer de loin** : bouger annule aussitôt. Si tu cours déjà vers la voiture en appuyant sur E, il continue tout seul ; relâcher puis rappuyer annule, partir ailleurs aussi.
+- **Entrer de loin** : la voiture doit être devant lui ou devant la caméra, et visible. Une porte à fermer, un objet ou une arme à ramasser à côté passent avant une voiture éloignée.
+- **Passager** : il te suit tout seul s'il est à moins de 12 m. Si la voiture se retourne, il réapparaît à côté.
+- **Passager trop grand** : il couche son dossier jusqu'à 38° et pose les mains plus près des hanches.
+- **Conducteurs PNJ** : il n'y en a pas dans le jeu ; les gestes d'ambiance sont donc pour toi.
+
 ## Problèmes notés
 
 - Se relever après une chute : environ une fois sur huit, un os fait un à-coup de 5 à 6 cm au début (le document demande moins de 5). La case n'est donc pas cochée.
@@ -193,3 +201,4 @@ Menu **Tunis Noir > Essais > Lancer tous les essais**. Le jeu démarre dans la s
 - Son étouffé à 753 Hz au lieu de 700 : ma première explication était fausse. La portière de droite était tordue par erreur ; corrigé à l'étape 10.
 - Conduite existante, non modifiée : à fond au démarrage, les roues avant patinent énormément (plus de 400 km/h au bord du pneu à 20 km/h réels). Quand on lâche l'accélérateur juste après, elles se bloquent parfois et la voiture freine fort. À toi de décider s'il faut le corriger.
 - Se relever après une chute : très rarement (moins d'une fois sur cinquante), une main fait un petit à-coup de 7 cm au tout début. Une correction essayée était pire, je l'ai annulée.
+- **Corrigé : il marchait droit dans la voiture** quand il fallait en faire le tour pour atteindre la portière. Le défaut datait de l'étape 5 ; il la contourne maintenant.

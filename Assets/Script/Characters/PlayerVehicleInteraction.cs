@@ -13,7 +13,7 @@ using UnityEngine.InputSystem;
 /// Si CarCamera manque, il est ajouté automatiquement sur la caméra de ThirdPersonCamera.
 /// </summary>
 [RequireComponent(typeof(ThirdPersonController))]
-public class PlayerVehicleInteraction : MonoBehaviour
+public class PlayerVehicleInteraction : MonoBehaviour, IOccupant
 {
     [Header("Caméras (vide = trouvées automatiquement)")]
     [SerializeField] private ThirdPersonCamera thirdPersonCamera;
@@ -77,6 +77,7 @@ public class PlayerVehicleInteraction : MonoBehaviour
         if (!TryGetComponent(out geste)) geste = gameObject.AddComponent<EntreeSortie>();
         if (!TryGetComponent(out saut)) saut = gameObject.AddComponent<SautEnMarche>();
         if (!TryGetComponent(out retournee)) retournee = gameObject.AddComponent<SortieRetournee>();
+        if (!TryGetComponent<AmbianceConducteur>(out _)) gameObject.AddComponent<AmbianceConducteur>();
         if (!TryGetComponent<ReactionChocs>(out _)) gameObject.AddComponent<ReactionChocs>();
         if (!TryGetComponent<PanneauVoiture>(out _)) gameObject.AddComponent<PanneauVoiture>();
         auVolant = new Etat("Au volant", Priorites.AuVolant) { PiloteLeCorps = true, PrendLeHaut = true, IK = new Poids() };
@@ -136,7 +137,7 @@ public class PlayerVehicleInteraction : MonoBehaviour
                 if (!exitRequested && (!geste.Occupe || geste.EnCours == EntreeSortie.Phase.Fermer)) { sortieRapide = EstPresse; RequestExit(); }
             }
             else if (geste.EnCours == EntreeSortie.Phase.Approche) { } // il y va déjà
-            else if (nearbyVehicle != null && !WeaponUsesInteract)
+            else if (nearbyVehicle != null && !WeaponUsesInteract && (VoitureProche || !AutreChoseAFaire))
             {
                 if (nearbyVehicle.TryGetComponent<Habitacle>(out var cabine) && cabine.Fiche != null) geste.Monter(nearbyVehicle, EstPresse);
                 else Enter(nearbyVehicle);
@@ -203,8 +204,12 @@ public class PlayerVehicleInteraction : MonoBehaviour
         return false;
     }
 
-    /// <summary>Une voiture est à portée : la touche E sert à y monter.</summary>
-    public bool VoitureProche => !IsInVehicle && nearbyVehicle != null;
+    /// <summary>Une voiture est tout près : la touche E sert d'abord à y monter.</summary>
+    public bool VoitureProche => !IsInVehicle && nearbyVehicle != null && distanceVoiture < geste.PorteeProche;
+    private float distanceVoiture;
+
+    // Une porte à fermer ou un objet à ramasser juste à côté passe avant une voiture éloignée
+    private bool AutreChoseAFaire => (TryGetComponent(out PasserPorte portes) && portes.AFermer) || (TryGetComponent(out Ramasser ramasser) && ramasser.APortee);
 
     // En sprint, ou blessé il y a un instant
     private bool EstPresse
@@ -236,6 +241,7 @@ public class PlayerVehicleInteraction : MonoBehaviour
                 bestDistance = d;
             }
         }
+        distanceVoiture = bestDistance;
         return best;
     }
 
@@ -270,6 +276,19 @@ public class PlayerVehicleInteraction : MonoBehaviour
     // ------------------------------------------------------------------
     // Utilisé par EntreeSortie
     // ------------------------------------------------------------------
+
+    bool IOccupant.ResteADroite => false;
+    float IOccupant.Rayon => player.Radius;
+    float IOccupant.Taille => player.StandingHeight;
+    bool IOccupant.VeutRouler => VeutRouler;
+    bool IOccupant.VeutMarcher => VeutMarcher;
+    void IOccupant.Embarquer(EnterableVehicle v) => Embarquer(v);
+    void IOccupant.Demarrer() => Demarrer();
+    void IOccupant.PrendreLeVolant() => PrendreLeVolant();
+    void IOccupant.LacherLeVolant() => LacherLeVolant();
+    void IOccupant.Debarquer(Vector3 pieds, Quaternion rotation) => Debarquer(pieds, rotation);
+    bool IOccupant.SolSous(Vector3 point, EnterableVehicle v, out float y) => SolSous(point, v, out y);
+    bool IOccupant.PlaceLibre(Vector3 pieds, float rayon, float hauteur, EnterableVehicle v) => PlaceLibre(pieds, rayon, hauteur, v);
 
     /// <summary>Le personnage devient un enfant de la voiture ; ses collisions sont coupées jusqu'à ce qu'il soit ressorti.</summary>
     internal void Embarquer(EnterableVehicle vehicle)

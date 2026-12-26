@@ -8,12 +8,14 @@ using UnityEngine;
 /// PlayerVehicleInteraction garde la touche, les caméras et la fin (au volant ou à pied).
 /// </summary>
 [DefaultExecutionOrder(-5)] // Update : après les commandes, avant le moteur. LateUpdate : avant CorpsConducteur, qui exécute
-[RequireComponent(typeof(CorpsConducteur), typeof(PlayerVehicleInteraction))]
+[RequireComponent(typeof(CorpsConducteur))]
 [DisallowMultipleComponent]
 public class EntreeSortie : MonoBehaviour
 {
     [Header("Choisir la portière")]
-    [SerializeField] private float portee = 4f;
+    [Tooltip("À moins de cette distance d'une poignée, la touche E sert à cette voiture avant tout le reste.")] [SerializeField] private float portee = 4f;
+    [Tooltip("Plus loin, jusqu'à cette distance, il marche tout seul jusqu'à la portière si la voiture est devant lui et visible.")] [SerializeField] private float porteeEnMarchant = 12f;
+    [Tooltip("Plus près que ça, il y va en marchant ; plus loin, en trottinant.")] [SerializeField] private float distanceDeMarche = 4.5f;
     [Tooltip("La voiture doit rouler à moins de cette vitesse, en km/h.")] [SerializeField] private float vitesseMaximum = 5f;
     [Tooltip("Ajouté à la distance pour le côté passager.")] [SerializeField] private float malusPassager = 2f;
     [Tooltip("En dessous, la portière est bloquée.")] [SerializeField] private float ouvertureMinimum = 40f;
@@ -43,7 +45,7 @@ public class EntreeSortie : MonoBehaviour
     private static readonly Vector2[] EntreeRapide = { new Vector2(0f, 0f), new Vector2(0.12f, 0.2f), new Vector2(0.2f, 0.4f), new Vector2(0.52f, 0.9f), new Vector2(0.9f, 1.32f), new Vector2(1.16f, 1.65f) };
     private static readonly Vector2[] SortieRapide = { new Vector2(0f, 0.1f), new Vector2(0.12f, 0.35f), new Vector2(0.2f, 0.45f), new Vector2(0.4f, 0.8f), new Vector2(1.1f, 1.66f) };
 
-    private PlayerVehicleInteraction lien;
+    private IOccupant lien;
     private CorpsConducteur corps;
     private MainsVolant mains;
     private PiedsPedales pieds;
@@ -82,7 +84,7 @@ public class EntreeSortie : MonoBehaviour
 
     private void Awake()
     {
-        lien = GetComponent<PlayerVehicleInteraction>();
+        lien = GetComponent<IOccupant>();
         corps = GetComponent<CorpsConducteur>();
         mains = GetComponent<MainsVolant>();
         pieds = GetComponent<PiedsPedales>();
@@ -112,7 +114,26 @@ public class EntreeSortie : MonoBehaviour
         if (Mathf.Abs(v.transform.InverseTransformPoint(transform.position).y) > 1.5f) return false;
         foreach (var c in new[] { ContactVehicule.PoigneeGauche, ContactVehicule.PoigneeDroite })
             distance = Mathf.Min(distance, Flat(v.transform.TransformPoint(cabine.PointAuRepos(c)) - transform.position).magnitude);
-        return distance < portee;
+        if (distance < portee) return true;
+        if (distance > porteeEnMarchant) return false;
+        // De loin : celle qu'il regarde, et qu'il voit
+        Vector3 vers = Flat(v.transform.position - transform.position);
+        float angle = Vector3.Angle(transform.forward, vers);
+        if (personnage != null && personnage.Vue != null) angle = Mathf.Min(angle, Vector3.Angle(Flat(personnage.Vue.forward), vers));
+        if (angle > 55f || !Visible(v)) return false;
+        distance += angle * 0.08f;
+        return true;
+    }
+
+    /// <summary>Distance en dessous de laquelle la voiture passe avant tout le reste pour la touche E.</summary>
+    public float PorteeProche => portee;
+
+    // Rien entre ses yeux et la voiture : il ne part pas vers une voiture garée derrière un mur
+    private bool Visible(EnterableVehicle v)
+    {
+        Vector3 yeux = transform.position + Vector3.up * 1.5f, vers = v.transform.TransformPoint(0f, 1f, 0f) - yeux;
+        float d = vers.magnitude;
+        return !moteur.Rayon(yeux, vers / d, d, out var touche) || touche.collider.transform.IsChildOf(v.transform);
     }
 
     /// <summary>
@@ -129,7 +150,7 @@ public class EntreeSortie : MonoBehaviour
         {
             Vector3 p = PointDEntree(cabine, c);
             float d = Flat(p - transform.position).magnitude;
-            if (d > portee && Flat(v.transform.TransformPoint(cabine.PointAuRepos(c < 0 ? ContactVehicule.PoigneeGauche : ContactVehicule.PoigneeDroite)) - transform.position).magnitude > portee) continue;
+            if (d > porteeEnMarchant + 3f && Flat(v.transform.TransformPoint(cabine.PointAuRepos(c < 0 ? ContactVehicule.PoigneeGauche : ContactVehicule.PoigneeDroite)) - transform.position).magnitude > porteeEnMarchant) continue;
             float n = d + (c > 0 ? malusPassager : 0f) + (Bloquee(cabine, v, c) ? 100f : 0f);
             if (n < note) { note = n; meilleur = c; }
         }
@@ -139,10 +160,42 @@ public class EntreeSortie : MonoBehaviour
     /// <summary>Moins de 40° d'ouverture, ou pas la place de s'y tenir.</summary>
     public bool Bloquee(Habitacle cabine, EnterableVehicle v, int c)
     {
+        if (c > 0 && !lien.ResteADroite && PassagerVoiture.De(cabine) != null) return true; // la place est prise
         var p = Portiere.De(cabine, c);
         if (p.AngleLibre() < ouvertureMinimum) return true;
         Vector3 point = PointDEntree(cabine, c);
-        return !lien.SolSous(point, v, out float y) || Mathf.Abs(y - v.transform.position.y) > 0.6f || !lien.PlaceLibre(new Vector3(point.x, y, point.z), personnage.Radius * 0.8f, personnage.StandingHeight, v);
+        return !lien.SolSous(point, v, out float y) || Mathf.Abs(y - v.transform.position.y) > 0.6f || !lien.PlaceLibre(new Vector3(point.x, y, point.z), lien.Rayon * 0.8f, lien.Taille, v);
+    }
+
+    /// <summary>Où se placer pour ouvrir cette portière, et de quel côté se tourner.</summary>
+    internal void PointPour(Habitacle cabine, int c, out Vector3 point, out Quaternion face)
+    {
+        point = PointDEntree(cabine, c);
+        face = cabine.transform.rotation * Quaternion.Euler(0f, -c * 62f, 0f);
+    }
+
+    /// <summary>Le passager est devant la portière droite : il l'ouvre et s'assoit. Il ne passera pas au volant.</summary>
+    public bool MonterADroite(EnterableVehicle v)
+    {
+        if (Occupe || v == null || !v.TryGetComponent(out Habitacle cabine) || cabine.Fiche == null || Bloquee(cabine, v, 1)) return false;
+        (voiture, h, cote, vite, pressee) = (v, cabine, 1, false, false);
+        porte = Portiere.De(h, 1);
+        Commencer();
+        return EnCours == Phase.Entrer;
+    }
+
+    // Seul le joueur a une machine d'états
+    private bool Demander(Etat e) => personnage == null || personnage.Etats.Demander(e);
+    private void Terminer(Etat e) { if (personnage != null) personnage.Etats.Terminer(e); }
+
+    // Assis à droite, portière fermée ou non : le joueur passe au volant, le passager reste là
+    private void ApresLaPlaceDroite()
+    {
+        if (!lien.ResteADroite) { Glisser(-1); return; }
+        corps.Libre = null;
+        corps.BusteGeste = Vector3.zero;
+        if (regardAssis != null) regardAssis.Partir(regard);
+        EnCours = Phase.Aucune;
     }
 
     private Vector3 PointDEntree(Habitacle cabine, int c)
@@ -171,6 +224,9 @@ public class EntreeSortie : MonoBehaviour
         commence = Time.time;
         debutImmobile = -1f;
         stickLibre = commandes.Stick.magnitude < 0.3f;
+        ailleurs = 0f;
+        evite = 0;
+        distanceAuDepart = Flat(PointDEntree(h, cote) - transform.position).magnitude;
         departVoiture = v.transform.position;
         return true;
     }
@@ -190,9 +246,9 @@ public class EntreeSortie : MonoBehaviour
         h = corps.Voiture;
         if (EnCours == Phase.Fermer) FinDeFermeture();
         // Son côté d'abord ; l'autre s'il n'y a pas la place
-        if (!TrouverLaSortie(-1) && !TrouverLaSortie(1)) return false;
+        if (lien.ResteADroite ? !TrouverLaSortie(1) : !TrouverLaSortie(-1) && (PassagerVoiture.De(voiture) != null || !TrouverLaSortie(1))) return false;
         vite = rapide;
-        conducteur = true;
+        conducteur = !lien.ResteADroite;
         departVoiture = voiture.transform.position;
         t = 0f;
         attente = 0f;
@@ -214,7 +270,7 @@ public class EntreeSortie : MonoBehaviour
                 Vector3 point = voiture.transform.TransformPoint(new Vector3(c * x, 0f, z));
                 if (!lien.SolSous(point, voiture, out float y) || Mathf.Abs(y - voiture.transform.position.y) > 0.6f) continue;
                 point.y = y;
-                if (!lien.PlaceLibre(point, personnage.Radius * 0.85f, personnage.StandingHeight, voiture)) continue;
+                if (!lien.PlaceLibre(point, lien.Rayon * 0.85f, lien.Taille, voiture)) continue;
                 (cote, porte, sortie) = (c, p, voiture.transform.InverseTransformPoint(point));
                 ouverture = Mathf.Min(angle, ouvertureNormale);
                 return true;
@@ -244,8 +300,8 @@ public class EntreeSortie : MonoBehaviour
         corps.Libre = null;
         if (mains != null) { mains.Rendre(0, this); mains.Rendre(1, this); }
         corps.BusteGeste = Vector3.zero;
-        personnage.Etats.Terminer(entrer);
-        personnage.Etats.Terminer(sortir);
+        Terminer(entrer);
+        Terminer(sortir);
     }
 
     // ------------------------------------------------------------------
@@ -294,11 +350,17 @@ public class EntreeSortie : MonoBehaviour
     private void Approcher()
     {
         if (voiture == null || !voiture.CanBeEntered || !personnage.enabled || personnage.Etats.Corps != null
-            || voiture.Car.SpeedKmh > vitesseMaximum || Time.time - commence > 7f) { EnCours = Phase.Aucune; return; }
-        // Le joueur reprend la main : tout nouveau mouvement annule
+            || voiture.Car.SpeedKmh > vitesseMaximum || Time.time - commence > 5f + distanceAuDepart * 1.3f) { EnCours = Phase.Aucune; return; }
+        // Le joueur reprend la main : tout nouveau mouvement annule. Une touche déjà enfoncée en appuyant sur E
+        // (il courait vers la voiture) n'annule que si elle l'emmène ailleurs.
         float stick = commandes.Stick.magnitude;
-        if (stick < 0.3f) stickLibre = true;
-        else if (stickLibre && stick > 0.5f) { EnCours = Phase.Aucune; return; }
+        if (stick < 0.3f) { stickLibre = true; ailleurs = 0f; }
+        else if (stickLibre) { EnCours = Phase.Aucune; return; }
+        else
+        {
+            ailleurs = Vector3.Angle(commandes.DansLeMonde(commandes.Stick), Flat(voiture.transform.position - transform.position)) > 60f ? ailleurs + Time.deltaTime : 0f;
+            if (ailleurs > 0.2f) { EnCours = Phase.Aucune; return; }
+        }
 
         Vector3 but = PointDEntree(h, cote), reste = Flat(but - transform.position);
         float d = reste.magnitude;
@@ -309,10 +371,35 @@ public class EntreeSortie : MonoBehaviour
 
         Vector3 cible = Contourner(transform.position, but), vers = Flat(cible - transform.position);
         bool dernier = (cible - but).sqrMagnitude < 0.001f;
-        Allure allure = dernier && d < 1.1f ? Allure.Marche : vite && d > 2f ? Allure.Sprint : Allure.Trot;
+        bool calme = !vite && (commandes.MarcheChoisie || distanceAuDepart < distanceDeMarche);
+        Allure allure = calme || dernier && d < 1.3f ? Allure.Marche : vite && d > 2f ? Allure.Sprint : Allure.Trot;
         moteur.AccroupiVoulu = false;
-        moteur.Ordonner(vers.normalized * (dernier ? Mathf.Clamp(d / 0.35f, 0.3f, 1f) : 1f), allure);
+        Vector3 cap = vers.normalized;
+        if (!dernier || d > 0.9f) cap = Eviter(cap, Mathf.Min(1.2f, vers.magnitude));
+        moteur.Ordonner(cap * (dernier ? Mathf.Clamp(d / 0.35f, 0.3f, 1f) : 1f), allure);
         moteur.FaceVers = dernier && d < 0.7f ? voiture.transform.TransformDirection(Quaternion.Euler(0f, -cote * 62f, 0f) * Vector3.forward) : Vector3.zero;
+    }
+
+    private float ailleurs, distanceAuDepart;
+    private int evite; // côté par lequel il contourne en ce moment : il n'hésite pas entre les deux
+
+    // Un poteau, une poubelle, quelqu'un : il passe à côté
+    private Vector3 Eviter(Vector3 cap, float loin)
+    {
+        Vector3 buste = transform.position + Vector3.up * 0.75f;
+        bool Libre(Vector3 dir) => !moteur.Sphere(buste, personnage.Radius * 0.95f, dir, loin, out var t) || t.collider.transform.IsChildOf(voiture.transform);
+        if (Libre(cap)) { evite = 0; return cap; }
+        int premier = evite != 0 ? evite : 1;
+        for (float a = 20f; a <= 100f; a += 20f)
+            for (int k = 0; k < 2; k++)
+            {
+                int cote = k == 0 ? premier : -premier;
+                Vector3 essai = Quaternion.Euler(0f, a * cote, 0f) * cap;
+                if (!Libre(essai)) continue;
+                evite = cote;
+                return essai;
+            }
+        return cap;
     }
 
     // La voiture est sur le chemin : il en fait le tour par le côté le plus court
@@ -323,6 +410,15 @@ public class EntreeSortie : MonoBehaviour
         if (boite == null) return but;
         Vector2 P(Vector3 m) { Vector3 l = v.InverseTransformPoint(m) - boite.center; return new Vector2(l.x, l.z); }
         Vector2 a = P(ici), b = P(but), demi = new Vector2(boite.size.x, boite.size.z) * 0.5f, dur = demi + Vector2.one * 0.26f, large = demi + Vector2.one * 0.55f;
+        // La boîte de la voiture compte les rétroviseurs : le point devant la portière ne doit pas s'y retrouver,
+        // sinon aucun chemin n'y mène et il marcherait droit dans la voiture
+        dur.x = Mathf.Min(dur.x, Mathf.Abs(b.x) - 0.03f);
+        // Collé à la voiture : le chemin part du bord
+        if (Mathf.Abs(a.x) < dur.x && Mathf.Abs(a.y) < dur.y)
+        {
+            if (dur.x - Mathf.Abs(a.x) < dur.y - Mathf.Abs(a.y)) a.x = (a.x < 0f ? -1f : 1f) * (dur.x + 0.01f);
+            else a.y = (a.y < 0f ? -1f : 1f) * (dur.y + 0.01f);
+        }
         if (!Coupe(a, b, dur)) return but;
         float mieux = float.PositiveInfinity;
         Vector2 premier = b;
@@ -396,11 +492,11 @@ public class EntreeSortie : MonoBehaviour
         bool refus = pressee;
         var etat = entrer;
         lien.Embarquer(voiture);
-        if (!personnage.Etats.Demander(etat)) { lien.Debarquer(transform.position, transform.rotation); EnCours = Phase.Aucune; return; }
+        if (!Demander(etat)) { lien.Debarquer(transform.position, transform.rotation); EnCours = Phase.Aucune; return; }
         conducteur = cote < 0;
         // Le sol sous ses pieds, dans le repère de la voiture
         sol = voiture.transform.InverseTransformPoint(transform.position).y;
-        corps.Embarquer(h, 0.22f);
+        corps.Embarquer(h, 0.22f, !lien.ResteADroite);
         hanches = corps.Libre.Value.bassin.y - sol;
         ouverture = Mathf.Min(porte.AngleLibre(), ouvertureEntree);
         departVoiture = voiture.transform.position;
@@ -464,7 +560,7 @@ public class EntreeSortie : MonoBehaviour
         if (conducteur) { Assoir(); return; }
         // Côté passager : il ferme, puis passe à la place du conducteur
         pressee = vite;
-        if (vite || !porte.Existe || porte.Fermee) Glisser(-1);
+        if (vite || !porte.Existe || porte.Fermee) ApresLaPlaceDroite();
         else { EnCours = Phase.Fermer; t = 0f; attente = 0f; Array.Clear(pasFait, 0, pasFait.Length); }
     }
 
@@ -530,7 +626,7 @@ public class EntreeSortie : MonoBehaviour
     {
         corps.Libre = null;
         if (regardAssis != null) regardAssis.Partir(regard);
-        personnage.Etats.Terminer(entrer);
+        Terminer(entrer);
         lien.PrendreLeVolant();
         if (gestes != null) gestes.Installe();
         if (porte.Existe && !porte.Fermee && !vite && cote < 0) { mains.Preter(Avant, this); EnCours = Phase.Fermer; t = 0f; attente = 0f; claquee = false; Array.Clear(pasFait, 0, pasFait.Length); }
@@ -580,7 +676,7 @@ public class EntreeSortie : MonoBehaviour
     private void FinDeFermeture()
     {
         mains.Rendre(Avant, this);
-        if (corps.Libre.HasValue) { Glisser(-1); return; }
+        if (corps.Libre.HasValue) { ApresLaPlaceDroite(); return; }
         EnCours = Phase.Aucune;
     }
 
@@ -592,7 +688,7 @@ public class EntreeSortie : MonoBehaviour
     private void Glisser(int vers)
     {
         versVolant = vers < 0;
-        if (!corps.Libre.HasValue) { corps.Libre = corps.PostureAssise(); corps.Raccorder(0.12f); personnage.Etats.Demander(sortir); }
+        if (!corps.Libre.HasValue) { corps.Libre = corps.PostureAssise(); corps.Raccorder(0.12f); Demander(sortir); }
         Vector3 a = Assise(!versVolant), b = Assise(versVolant);
         float s = versVolant ? -1f : 1f, da = Dossier(!versVolant), db = Dossier(versVolant);
         float y = Mathf.Max(a.y, b.y);
@@ -650,7 +746,7 @@ public class EntreeSortie : MonoBehaviour
     {
         bool auVolant = !corps.Libre.HasValue;
         // Par l'autre portière : il se détache d'abord, puis il change de siège
-        if (auVolant && cote > 0)
+        if (auVolant && cote > 0 && !lien.ResteADroite)
         {
             if ((gestes == null || gestes.PretASortir || t > 1.2f) && t > (gestes != null && gestes.EnCours(1) != null ? 0.45f : 0f)) { QuitterLeVolant(); Glisser(1); }
             return;
@@ -711,10 +807,10 @@ public class EntreeSortie : MonoBehaviour
     private void CommencerASortir()
     {
         QuitterLeVolant();
-        if (!corps.Libre.HasValue) { mains.Rendre(Avant, this); regard = corps.Regard; corps.Libre = corps.PostureAssise(); corps.Raccorder(0.15f); personnage.Etats.Demander(sortir); }
+        if (!corps.Libre.HasValue) { mains.Rendre(Avant, this); regard = corps.Regard; corps.Libre = corps.PostureAssise(); corps.Raccorder(0.15f); Demander(sortir); }
         else regard = corps.Regard;
         lien.LacherLeVolant();
-        h.Conduite.PrendreLeContact(vite ? true : (bool?)null); // pressé, il laisse tourner le moteur
+        if (!lien.ResteADroite) h.Conduite.PrendreLeContact(vite ? true : (bool?)null); // pressé, il laisse tourner le moteur
         lachee = claquee = false;
         conducteur = cote < 0;
         Array.Clear(pasFait, 0, pasFait.Length);
@@ -785,7 +881,7 @@ public class EntreeSortie : MonoBehaviour
         suite = () =>
         {
             EnCours = Phase.Aucune;
-            personnage.Etats.Terminer(sortir);
+            Terminer(sortir);
             lien.Debarquer(p, face2);
             Repere?.Invoke("Debout");
         };
@@ -825,7 +921,7 @@ public class EntreeSortie : MonoBehaviour
         Quaternion face = Quaternion.LookRotation(Flat(voiture.transform.rotation * Quaternion.Euler(0f, l.lacet, 0f) * Vector3.forward));
         EnCours = Phase.Aucune;
         corps.BusteGeste = Vector3.zero;
-        personnage.Etats.Terminer(entrer);
+        Terminer(entrer);
         lien.Debarquer(p, face);
     }
 
@@ -839,6 +935,7 @@ public class EntreeSortie : MonoBehaviour
         suite = () =>
         {
             RendreAPied();
+            if (moteur == null || anim == null) return;
             moteur.ImposerVitesse(Vector3.ClampMagnitude(Flat(v) * 0.5f + voiture.transform.right * cote * 1.2f, 3f));
             anim.Jouer(Geste.TrebucherArriere, 0.1f, 1.4f, 0.1f);
         };
@@ -849,8 +946,8 @@ public class EntreeSortie : MonoBehaviour
     {
         if (EnCours is not (Phase.Entrer or Phase.Sortir or Phase.Refus) || !corps.Libre.HasValue || Mathf.Abs(corps.Libre.Value.bassin.x) < 0.95f) return false;
         suite = null;
-        personnage.Etats.Terminer(entrer);
-        personnage.Etats.Terminer(sortir);
+        Terminer(entrer);
+        Terminer(sortir);
         Interrompu(true);
         return true;
     }
