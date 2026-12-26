@@ -29,7 +29,8 @@ public class CommandesJoueur : MonoBehaviour
     private ThirdPersonController personnage;
     private ThirdPersonCamera vue;
     private MoteurDeplacement moteur;
-    private InputAction bouger, marcher, sprinter, sprinterStick, accroupir;
+    private InputAction bouger, marcher, sprinter, sprinterStick, accroupir, sauter;
+    private Saut saut;
     private bool sprintDuStick;   // clic du stick gauche : le sprint reste jusqu'à ce que le stick revienne au centre
     private bool stickAuTrot;
     private bool sprintGagne, visait;
@@ -55,6 +56,7 @@ public class CommandesJoueur : MonoBehaviour
         sprinter = Bouton("Sprinter", "<Keyboard>/leftShift");
         sprinterStick = Bouton("SprinterStick", "<Gamepad>/leftStickPress");
         accroupir = Bouton("Accroupir", "<Keyboard>/leftCtrl", "<Keyboard>/c", "<Gamepad>/rightStickPress");
+        sauter = Bouton("Sauter", "<Keyboard>/space", "<Gamepad>/buttonSouth");
     }
 
     private static InputAction Bouton(string nom, params string[] touches)
@@ -66,7 +68,7 @@ public class CommandesJoueur : MonoBehaviour
 
     private System.Collections.Generic.IEnumerable<InputAction> Toutes()
     {
-        yield return bouger; yield return marcher; yield return sprinter; yield return sprinterStick; yield return accroupir;
+        yield return bouger; yield return marcher; yield return sprinter; yield return sprinterStick; yield return accroupir; yield return sauter;
     }
 
     private void OnEnable()
@@ -112,6 +114,12 @@ public class CommandesJoueur : MonoBehaviour
         float intensite = !bouge ? 0f : allure == Allure.Marche && !MarcheChoisie && !personnage.AuPas ? Mathf.Clamp(force / 0.5f, 0.35f, 1f) : 1f;
         moteur.Ordonner(DansLeMonde(Stick) * intensite, allure);
         moteur.FaceVers = DirectionDuCorps(allure);
+
+        if (sauter.WasPressedThisFrame())
+        {
+            if (saut == null) saut = GetComponent<Saut>();
+            if (saut != null) saut.Demander();
+        }
     }
 
     /// <summary>Direction du stick, relative à la caméra, de longueur 1 (ou 0).</summary>

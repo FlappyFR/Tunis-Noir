@@ -58,7 +58,7 @@ public static class LanceurEssais
             var mots = filtre.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries).Select(m => m.Trim()).ToArray();
             var tests = TypeCache.GetMethodsWithAttribute<EssaiAttribute>()
                 .Select(m => (methode: m, essai: m.GetCustomAttribute<EssaiAttribute>()))
-                .Where(t => mots.Length == 0 && t.essai.Groupe != "Photos" || mots.Any(m => t.essai.Groupe == m || t.methode.Name == m))
+                .Where(t => mots.Length == 0 && !t.essai.Groupe.StartsWith("Photos") || mots.Any(m => t.essai.Groupe == m || t.methode.Name == m))
                 .OrderBy(t => t.essai.Ordre).ThenBy(t => t.methode.Name);
 
             foreach (var (methode, essai) in tests)

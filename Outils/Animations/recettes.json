@@ -42,6 +42,23 @@
 {"geste":"PivotAccroupi90G","miroir":true,"base":["aiming1_subject1",3180,"miroir"],"bras":["sprint1_subject4",1712],"rot_base":{"*Arm":[-38,0,0],"*ForeArm":[-24,0,0]},"vie":0.6,"cles":[
  {"t":0},{"t":0.2,"bassin":[0.03,0.02,0],"traj":[0,0,18],"pieds":{"D":[0,0.07,0,40],"G":[0,0,0,-18]}},{"t":0.4,"bassin":[0.03,0.01,0],"traj":[0,0,45],"pieds":{"D":[0,0,0,35],"G":[0,0.0,0,-45]}},
  {"t":0.6,"bassin":[-0.02,0.02,0],"traj":[0,0,70],"pieds":{"D":[0,0,0,20],"G":[0,0.07,0,-20]}},{"t":0.85,"traj":[0,0,90]},{"t":1.0,"traj":[0,0,90]}]},
+{"geste":"SautDepart","prise":"jumps1_subject5","debut":6138,"fin":6156,"droit":1,"vol":[6145.3,6156],"racine":"pieds","au_sol":[6138,6145]},
+{"geste":"SautCourseD","prise":"obstacles2_subject2","debut":5085,"fin":5109,"droit":1,"vol":[5092.7,5109]},
+{"geste":"SautCourseG","prise":"obstacles2_subject2","debut":5085,"fin":5109,"droit":1,"vol":[5092.7,5109],"miroir":true},
+{"geste":"SautEnLair","base":["obstacles2_subject1",6300],"boucle":true,"vie":0,"cles":[
+ {"t":0,"bassin":[0,-0.55,0],"rot":{"LeftUpLeg":[14,0,0],"LeftLeg":[-22,0,0],"RightUpLeg":[-6,0,0],"RightLeg":[6,0,0],"LeftArm":[0,0,0],"RightArm":[0,0,0]},"libre":true,"nom":"a"},
+ {"t":0.3,"bassin":[0,-0.55,0],"rot":{"LeftUpLeg":[0,0,0],"LeftLeg":[-6,0,0],"RightUpLeg":[10,0,0],"RightLeg":[-16,0,0],"LeftArm":[-26,0,-16],"RightArm":[22,0,-10],"Spine":[4,3,0],"Neck":[-4,0,0]},"libre":true},
+ {"t":0.6,"bassin":[0,-0.55,0],"rot":{"LeftUpLeg":[-6,0,0],"LeftLeg":[4,0,0],"RightUpLeg":[14,0,0],"RightLeg":[-22,0,0],"LeftArm":[8,0,10],"RightArm":[-24,0,16],"Spine":[2,-3,0],"Neck":[-2,0,0]},"libre":true},{"t":0.9,"comme":"a"}]},
+{"geste":"ReceptionSouple","prise":"jumps1_subject5","debut":6152,"fin":6167,"droit":1,"vol":[6145.3,6156],"racine":"pieds","au_sol":[6156,6170]},
+{"geste":"ReceptionFlechie","prise":"obstacles2_subject1","debut":6303,"fin":6344,"droit":1,"vol":[6285.5,6308],"racine":"pieds","au_sol":[6308,6350]},
+{"geste":"ReceptionLourde","prise":"obstacles4_subject4","debut":5217,"fin":5272,"droit":1,"vol":[5205.5,5222],"racine":"pieds","au_sol":[5222,5290],"rythme":[[5217,0],[5222,0.17],[5236,0.6],[5248,0.9],[5272,1.55]],"corrections":[
+ {"img":5221},{"img":5230,"bassin":[0,-0.05,0],"rot":{"Spine":[14,0,0],"Spine1":[12,0,-4],"RightArm":[22,0,0],"Neck":[-10,0,0]}},{"img":5246,"bassin":[0,-0.05,0],"rot":{"Spine":[14,0,0],"Spine1":[12,0,-4],"RightArm":[22,0,0],"Neck":[-10,0,0]}},{"img":5258}]},
+{"geste":"VolAllonge","prise":"pushAndStumble1_subject3","debut":5648,"fin":5664,"cap_entre":[5660,5712],"droit":1,"vol":[5644.7,5660],"corrections":[
+ {"img":5648},{"img":5654,"rot":{"Hips":[14,0,0],"RightUpLeg":[62,0,0],"RightLeg":[-14,0,0],"LeftUpLeg":[-6,0,0],"LeftLeg":[-34,0,0]}},{"img":5664,"bassin":[0,-0.06,0],"rot":{"Hips":[16,0,0],"RightUpLeg":[84,0,0],"RightLeg":[-14,0,0],"LeftUpLeg":[6,0,0],"LeftLeg":[-20,0,0]}}]},
+{"geste":"RouladeReprise","prise":"pushAndStumble1_subject3","debut":5664,"fin":5716,"cap_entre":[5660,5712],"droit":1,"rythme":[[5664,0],[5672,0.10],[5681,0.24],[5690,0.35],[5700,0.46],[5707,0.56],[5716,0.80]]},
+{"geste":"Roulade","prise":"pushAndStumble1_subject3","debut":5459,"fin":5522,"cap_entre":[5463,5514],"droit":1,"rythme":[[5459,0],[5461,0.05],[5470,0.20],[5482,0.37],[5494,0.55],[5506,0.72],[5513,0.84],[5522,1.08]]},
+{"geste":"Trebucher","prise":"pushAndFall1_subject4","debut":262,"fin":312,"droit":1},
+{"geste":"TrebucherArriere","prise":"pushAndStumble1_subject5","debut":688,"fin":724},
 {"geste":"ViseeAvant","prise":"walk1_subject5","debut":418,"fin":450,"boucle":true},
 {"geste":"ViseeAvantGauche","prise":"aiming2_subject2","debut":2287,"fin":2321,"boucle":true,"cote":45},
 {"geste":"ViseeAvantDroite","prise":"aiming2_subject2","debut":2287,"fin":2321,"boucle":true,"cote":45,"miroir":true},

@@ -15,8 +15,9 @@ Point de départ : étiquette Git `avant-nuit`. Pour tout annuler : `git reset -
 | DEPLACEMENT | 5. Modèle et animations | faite | 10 réussies ; 35 gestes en place, second modèle essayé |
 | DEPLACEMENT | 6. Foulée et pieds | faite | 25 réussies : aucun pied ne glisse de plus de 2 cm de 0,8 à 6,5 m/s, 20 pas sur 20 bien posés dans l'escalier |
 | DEPLACEMENT | 7. Regard et pivots | faite | 31 réussies |
+| DEPLACEMENT | 8. Sauter, tomber, saut agressif | faite | 59 réussies |
 
-Anciens tests (armes, vie, chute) relancés après l'étape 7 : 169 réussis, 0 échec. Le jeu compile aussi en dehors de l'éditeur.
+Anciens tests (armes, vie, chute) relancés après l'étape 8 : 169 réussis, 0 échec. Le jeu compile aussi en dehors de l'éditeur.
 
 ## Comment lancer les tests
 
@@ -53,7 +54,13 @@ Menu **Tunis Noir > Essais > Lancer tous les essais**. Le jeu démarre dans la s
 - **Pieds nus sous les chaussures** : les orteils de `zezette` traversaient ses chaussures. Le joueur utilise maintenant une copie du corps sans les pieds ; le modèle d'origine n'est pas modifié.
 - **Visée à l'arrêt** : le torse suit la visée et les pieds restent en place jusqu'à 60°. Avant, tout le corps tournait comme une toupie.
 
+- **Saut agressif, durée du geste** : la roulade de chute (3 à 5 m) fait 4,1 m en 0,84 s, plus longue que celle du saut agressif (3,2 m en 0,55 s). Le document ne donne pas de valeur pour elle.
+- **Réception en courant** : il retombe directement dans sa foulée. Avec une vraie réception puis la course, il avait l'air de s'accroupir en glissant.
+- **Muret trouvé au bout du saut agressif** : il s'arrête debout, les deux mains dessus. Mur haut : il recule en titubant, bras écartés.
+
 ## Problèmes notés
 
+- Roulade dans une pente : le dos passe quelques centimètres au-dessus du sol au milieu du geste.
+- Choc contre un mur haut : il le prend de face, pas vraiment de l'épaule. Il faudrait une capture faite pour ça.
 - Sons du Glock : ils viennent de ton mp3, dont je ne connais pas la licence.
 - Espace Git LFS restant sur GitHub : je ne peux pas le vérifier sans ton compte.

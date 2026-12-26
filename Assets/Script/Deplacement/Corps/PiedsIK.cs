@@ -87,7 +87,7 @@ public class PiedsIK : MonoBehaviour
             Vector3 talon = j.bas.TransformPoint(j.talon) + deplacement, pointe = j.pointe.position + deplacement;
             float contact = animationCorps.PoidsPied(c), reste = animationCorps.TempsAvantPose(c);
 
-            if (!actif) { p.pose = false; p.ecart = Vector3.MoveTowards(p.ecart, Vector3.zero, dt); p.sol = Mathf.MoveTowards(p.sol, racine.y, 3f * dt); }
+            if (!actif) { p.pose = false; p.ecart = Vector3.MoveTowards(p.ecart, Vector3.zero, dt); p.sol = Mathf.MoveTowards(p.sol + racine.y - yRacine, racine.y, 3f * dt); } // les pieds tombent avec le corps
             else if (contact > 0.5f)
             {
                 if (!p.pose)
@@ -157,6 +157,7 @@ public class PiedsIK : MonoBehaviour
         // Le bassin suit le pied le plus bas, sans secousse dans les escaliers
         // En montée régulière, un lissage simple resterait en arrière : on ajoute l'avance correspondante
         float montee = dt > 0f ? Mathf.Clamp((racine.y - yRacine) / dt, -4f, 4f) : 0f;
+        if (!moteur.AuSol) yBassin += racine.y - yRacine; // en l'air, le bassin monte et descend avec le corps
         yRacine = racine.y;
         vitesseMontee = Mathf.Lerp(vitesseMontee, moteur.AuSol ? montee : 0f, 1f - Mathf.Exp(-6f * dt));
         float voulu = racine.y + plusBas * w + vitesseMontee * corps.Reglages.lissageBassin;
@@ -172,6 +173,8 @@ public class PiedsIK : MonoBehaviour
             var j = corps.Jambes[c];
             p.cible += p.ecart + Vector3.up * Mathf.Lerp(Bassin, p.sol - racine.y, w);
             if (!actif) continue;
+            // Jamais sous le sol : si l'animation y enfonce la semelle, on la remonte
+            p.cible.y += Mathf.Clamp(racine.y - Mathf.Min(p.talon.y, p.pointe.y - 0.012f), 0f, 0.2f) * w;
             Vector3 hanche = j.haut.position + Vector3.up * Bassin;
             float plat = new Vector2(p.cible.x - hanche.x, p.cible.z - hanche.z).magnitude, maximum = j.longueur * extension;
             float hauteur = Mathf.Sqrt(Mathf.Max(0.01f, maximum * maximum - plat * plat));
@@ -179,6 +182,7 @@ public class PiedsIK : MonoBehaviour
             enPlus = Mathf.Max(enPlus, (hanche.y - p.cible.y - hauteur) * contact * (verrou ? 1f : w));
         }
         Bassin -= Mathf.Min(enPlus, 0.2f);
+        if (actif) Bassin -= animationCorps.Amorti;
         corps.Bassin.position += Vector3.up * Bassin;
 
         for (int c = 0; c < 2; c++)

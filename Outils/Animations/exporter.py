@@ -4,7 +4,7 @@ import sys, os, json, struct
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from bvh import qm, qr, qi, lisser
-from cles import Corps, composer, appliquer
+from cles import Corps, composer, appliquer, pchip
 
 def norm(q): return q/np.linalg.norm(q, axis=-1, keepdims=True)
 def continu(q):
@@ -60,9 +60,14 @@ def fabriquer(r,P,fps=60):
         if r.get('miroir'): q,h,traj=symetrie(q,h,traj,P('walk1_subject5')['noms'])
         return continu(norm(q)),h,traj
     p=P(r['prise']); noms=p['noms']; a,b=float(r['debut']),float(r['fin']); src=30.
-    m0,m1=max(0,int(a)-20),min(len(p['L'])-1,int(np.ceil(b))+20)
+    m0,m1=max(0,int(a)-20),min(len(p['L'])-1,int(np.ceil(max([b]+r.get('cap_entre',[]))))+20)
     L=continu(p['L'][m0:m1+1]); X=p['X'][m0:m1+1]; H=X[:,0].copy(); cap=cap_de(X,noms)
+    if 'cap_entre' in r:                # roulade : entre ces deux images, hanches et epaules tournent dans tous les sens ; le cap passe doucement de l'un a l'autre
+        i0,i1=[int(v)-m0 for v in r['cap_entre']]; c0_=cap[max(0,i0-2):i0+1].mean(); c1_=cap[i1:i1+3].mean(); c1_=c0_+(c1_-c0_+np.pi)%(2*np.pi)-np.pi
+        u=np.clip((np.arange(len(X))-i0)/(i1-i0),0,1); u=u*u*(3-2*u); e=cap.copy(); e[:i0]=cap[:i0]; e[i1:]=cap[i1:]-cap[i1:i1+3].mean()+c1_; e[i0:i1]=(c0_+(c1_-c0_)*u)[i0:i1]; cap=e
     vitesse=float(r.get('vitesse',1)); n=max(2,int(round((b-a)/src*fps/vitesse))+1); t=np.linspace(a-m0,b-m0,n); w=np.linspace(0,1,n)
+    if 'rythme' in r:                   # [[image, seconde], ...] : le geste est joue plus vite ou plus lentement par endroits
+        im,se=np.array(r['rythme'],float).T; a,b=im[0],im[-1]; n=int(round((se[-1]-se[0])*fps))+1; w=np.linspace(0,1,n); t=pchip(se,(im-m0)[:,None],np.linspace(se[0],se[-1],n))[:,0]
     capl=lisser(cap[:,None],int(r.get('lissage',9)))[:,0]; Hl=lisser(H,int(r.get('lissage',9)))
     q=norm(cubique(L,t)); h=cubique(H,t); c=cubique(capl[:,None],t)[:,0]; hl=cubique(Hl,t)
     traj=np.zeros((n,4))                # x, y, z, cap (radians)
@@ -87,6 +92,15 @@ def fabriquer(r,P,fps=60):
                 traj[:,0]=0; h[:,0]-=tl[:,0]; traj[:,2]=tl[:,2]; k=traj[:,3]-al; traj[:,3]=0; q[:,0]=qm(yq(-k*float(r['droit'])),q[:,0])
             ro=yq(-traj[:,3]); h=qr(ro,h-np.stack([traj[:,0],0*w,traj[:,2]],1)); q[:,0]=qm(ro,q[:,0])
         q=continu(norm(q))
+    if 'vol' in r:                      # [decollage, reception] : pendant le vol, c'est le personnage qui monte et descend, pas son bassin
+        va,vb=[float(v)-m0 for v in r['vol']]; T=(vb-va)/src; u=np.clip((t-va)/src,0,T); h[:,1]-=4.905*u*(T-u)
+    if 'corrections' in r:              # [{"img":..,"rot":{..}}, ...] : rotations ajoutees, melangees d'une image a l'autre
+        c2=Corps(noms,PAR,OFF); im=np.array([float(k['img'])-m0 for k in r['corrections']]); os_=sorted({o for k in r['corrections'] for o in k.get('rot',{})})
+        val=np.array([[k.get('rot',{}).get(o,[0,0,0]) for o in os_] for k in r['corrections']],float); bas=np.array([k.get('bassin',[0,0,0]) for k in r['corrections']],float)
+        for i in range(n):
+            k=int(np.clip(np.searchsorted(im,t[i],side='right')-1,0,len(im)-2)); f=np.clip((t[i]-im[k])/(im[k+1]-im[k]),0,1); f=f*f*(3-2*f)
+            q[i],h[i]=appliquer(c2,q[i],h[i],dict(libre=True,bassin=list(bas[k]*(1-f)+bas[k+1]*f),rot={o:list(val[k,j]*(1-f)+val[k+1,j]*f) for j,o in enumerate(os_)}))
+        q=continu(norm(q))
     if 'bras' in r:                     # bras et epaules pris a un autre moment (prise, image)
         a2=P(r['bras'][0])['L'][int(r['bras'][1])]
         for j,nj in enumerate(noms):
@@ -99,6 +113,13 @@ def fabriquer(r,P,fps=60):
         c2=Corps(noms,PAR,OFF)
         for i in range(n): q[i],h[i]=appliquer(c2,q[i],h[i],dict(r,libre=True))
         q=continu(norm(q))
+    if r.get('racine')=='pieds':        # saut sur place : l'acteur avancait, on garde les pieds sous le personnage et le corps se penche un peu a la place
+        c2=Corps(noms,PAR,OFF); G,D=noms.index('LeftFoot'),noms.index('RightFoot'); garde=float(r.get('recul',.45)); zf=np.zeros(n); av=traj[:,2]+h[:,2]
+        for i in range(n):
+            _,Xc=c2.fk(q[i],np.zeros(3)); f=(Xc[G]+Xc[D])/2; fy,fz=f[1],f[2]; vz=garde*fz+float(r.get('avance',0)); vy=-np.sqrt(max(1e-6,fy*fy+fz*fz-vz*vz)); a=np.arctan2(vz,-vy)-np.arctan2(fz,-fy)
+            q[i,0]=qm(np.array([np.sin(-a/2),0,0,np.cos(-a/2)]),q[i,0]); h[i,1]+=fy-vy; zf[i]=av[i]+fz; h[i,2]=-vz
+        dec,con=[(float(v)-m0) for v in r.get('au_sol',[0,1e9])]; sol=(t>=dec)&(t<=con); z=lisser(zf[:,None],7)[:,0]; k=np.where(sol)[0]
+        traj[:,2]=np.interp(np.arange(n),k,z[k])-z[k[0]]; traj[:,0]=0
     h[:,1]-=float(r.get('sol',0))
     if r.get('miroir'): q,h,traj=symetrie(q,h,traj,noms)
     return q,h,traj

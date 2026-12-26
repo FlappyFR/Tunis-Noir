@@ -255,6 +255,9 @@ public class PlayerRagdoll : MonoBehaviour
         return true;
     }
 
+    /// <summary>Les chocs du corps ne blessent pas pendant ce temps (les dégâts de la chute sont déjà comptés).</summary>
+    public void IgnorerLesChocs(float secondes) => nextImpactDamageTime = Mathf.Max(nextImpactDamageTime, Time.time + secondes);
+
     private void UpdateRagdoll()
     {
         if (ragdoll.HipsSpeed < 0.3f)

@@ -129,7 +129,9 @@ public static class MesureAnimations
                 bool Fixe(Vector3[] q, float bas)
                 {
                     Vector3 v = (Monde(r, q[j + 1], (j + 1) * pas, derive) - Monde(r, q[j], j * pas, derive)) / pas;
-                    return q[i].y < bas && new Vector3(v.x, v.y * 0.5f, v.z).magnitude < 0.4f + 0.13f * r.vitesse;
+                    // En pleine course, un pied posé dérive un peu : les jambes du modèle n'ont pas la longueur de celles de l'acteur
+                    float allure = r.boucle ? r.vitesse : (r.Chemin((j + 1) * pas) - r.Chemin(j * pas)).magnitude / pas;
+                    return q[i].y < bas && new Vector3(v.x, v.y * 0.5f, v.z).magnitude < 0.4f + 0.13f * allure;
                 }
                 pose[i] = Fixe(points[c, 0], hauteur[c]) || Fixe(points[c, 1], cheville[c]);
             }

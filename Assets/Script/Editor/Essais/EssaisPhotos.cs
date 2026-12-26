@@ -63,4 +63,71 @@ public static class EssaisPhotos
         await b.Film("arme_trot", 8, 0.09f);
         b.ToutRelacher();
     }
+
+    // ------------------------------------------------------------------
+    // Sauts et chutes
+    // ------------------------------------------------------------------
+
+    private static async Awaitable Sauts(Banc b, string nom, Vector3 depart, float elan, bool sprint, float doublet, int images, float pas, Key touche = Key.Space, float distance = 4.6f)
+    {
+        await b.Placer(depart);
+        if (b.Inventaire.CaseEnMain != 0) { b.Inventaire.Choisir(0); await b.Attendre(1f); }
+        if (elan > 0f) { b.Appuyer(Key.W); if (sprint) b.Appuyer(Key.LeftShift); await b.Attendre(elan); }
+        if (touche == Key.Space) b.Appuyer(Key.Space); else await b.Jusqua(() => !b.Moteur.AuSol, 3f);
+        var film = b.Film(nom, images, pas, 90f, distance, 8, 230, 0.9f, 34f);
+        if (doublet > 0f) { await b.Image(2); b.Relacher(Key.Space); await b.Attendre(doublet - 0.034f); b.Appuyer(Key.Space); await b.Image(2); b.Relacher(Key.Space); }
+        await film;
+        b.ToutRelacher();
+    }
+
+    [Essai("PhotosSaut", 400)] public static async Awaitable SautSurPlace(Banc b) => await Sauts(b, "saut_place", Vector3.zero, 0f, false, 0f, 16, 0.07f);
+    [Essai("PhotosSaut", 401)] public static async Awaitable SautEnSprint(Banc b) => await Sauts(b, "saut_sprint", Vector3.zero, 1f, true, 0f, 16, 0.06f);
+    [Essai("PhotosSaut", 402)] public static async Awaitable SautAgressifPhotos(Banc b) => await Sauts(b, "saut_agressif", Vector3.zero, 1f, true, 0.12f, 24, 0.06f);
+    [Essai("PhotosSaut", 403)] public static async Awaitable Chute2m(Banc b) => await Sauts(b, "chute_2m", new Vector3(108f, 2.02f, 6.2f), 0.3f, false, 0f, 16, 0.08f, Key.None);
+    [Essai("PhotosSaut", 404)] public static async Awaitable Chute2mTrot(Banc b) => await Sauts(b, "chute_2m_trot", new Vector3(108f, 2.02f, 2f), 0.5f, false, 0f, 16, 0.07f, Key.None);
+    [Essai("PhotosSaut", 405)] public static async Awaitable Chute4mRoulade(Banc b) => await Sauts(b, "chute_4m_roulade", new Vector3(116f, 4.02f, -4f), 0.8f, true, 0f, 24, 0.08f, Key.None);
+    [Essai("PhotosSaut", 407)]
+    public static async Awaitable Chute4mPres(Banc b)
+    {
+        await b.Placer(new Vector3(116f, 4.02f, 6.4f));
+        if (b.Inventaire.CaseEnMain != 0) { b.Inventaire.Choisir(0); await b.Attendre(1f); }
+        b.Appuyer(Key.W); await b.Jusqua(() => !b.Moteur.AuSol, 3f); b.Relacher(Key.W);
+        await b.Attendre(0.52f);
+        await b.Film("chute_4m_pres", 12, 0.05f, 60f, 3.4f, 6, 300, 0.7f, 34f);
+    }
+
+    [Essai("PhotosSaut", 408)]
+    public static async Awaitable Muret(Banc b)
+    {
+        await b.Placer(new Vector3(90f, 0f, 7.2f));
+        if (b.Inventaire.CaseEnMain != 0) { b.Inventaire.Choisir(0); await b.Attendre(1f); }
+        b.Appuyer(Key.W); b.Appuyer(Key.LeftShift);
+        await b.Jusqua(() => b.Pos.z > 15f, 3f);
+        b.Appuyer(Key.Space); await b.Image(2); b.Relacher(Key.Space); await b.Attendre(0.07f); b.Appuyer(Key.Space); await b.Image(2); b.Relacher(Key.Space);
+        await b.Jusqua(() => b.Etats.Nom == "Appui sur l'obstacle", 1.5f);
+        await b.Film("muret_pres", 12, 0.08f, 115f, 3.2f, 6, 300, 0.9f, 34f);
+        b.ToutRelacher();
+    }
+
+    [Essai("PhotosSaut", 409)]
+    public static async Awaitable MurHaut(Banc b)
+    {
+        await b.Placer(new Vector3(82f, 0f, 7.2f));
+        if (b.Inventaire.CaseEnMain != 0) { b.Inventaire.Choisir(0); await b.Attendre(1f); }
+        b.Appuyer(Key.W); b.Appuyer(Key.LeftShift);
+        await b.Jusqua(() => b.Pos.z > 15.5f, 3f);
+        b.Appuyer(Key.Space); await b.Image(2); b.Relacher(Key.Space); await b.Attendre(0.07f); b.Appuyer(Key.Space); await b.Image(2); b.Relacher(Key.Space);
+        await b.Jusqua(() => b.Etats.Nom == "Trébuchement", 1.5f);
+        await b.Film("mur_pres", 12, 0.08f, 150f, 4f, 6, 300, 0.9f, 34f);
+        b.ToutRelacher();
+    }
+
+    [Essai("PhotosSaut", 406)]
+    public static async Awaitable Chute4m(Banc b)
+    {
+        await b.Placer(new Vector3(116f, 4.02f, 6.4f));
+        b.Appuyer(Key.W); await b.Jusqua(() => !b.Moteur.AuSol, 3f); b.Relacher(Key.W);
+        await b.Attendre(0.3f);
+        await b.Film("chute_4m", 16, 0.12f, 60f, 4.4f, 8, 230, 0.9f, 34f);
+    }
 }

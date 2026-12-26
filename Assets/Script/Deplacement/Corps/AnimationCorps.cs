@@ -179,6 +179,25 @@ public class AnimationCorps : MonoBehaviour
     /// <summary>La foulée reprend à ce moment (à la sortie d'une roulade, par exemple).</summary>
     public void CalerLaPhase(float phase) => Phase = Mathf.Repeat(phase, 1f);
 
+    /// <summary>Réception en mouvement : les jambes plient puis se redressent, le buste part en avant.</summary>
+    public void Amortir(float profondeur, float duree) => (amortiProfondeur, amortiDuree, amortiTemps) = (profondeur, Mathf.Max(0.1f, duree), 0f);
+    private float amortiProfondeur, amortiDuree = 1f, amortiTemps = 99f;
+    /// <summary>Descente du bassin en ce moment, en mètres (ajoutée par PiedsIK, les pieds restent au sol).</summary>
+    public float Amorti
+    {
+        get
+        {
+            float t = amortiTemps / amortiDuree;
+            if (t >= 1f) return 0f;
+            return amortiProfondeur * (t < 0.32f ? Mathf.Sin(t / 0.32f * Mathf.PI * 0.5f) : Mathf.SmoothStep(1f, 0f, (t - 0.32f) / 0.68f));
+        }
+    }
+
+    /// <summary>Le corps entier prend l'inclinaison du sol (roulade, corps couché). À redemander à chaque image.</summary>
+    public void InclinerAvecLeSol(float poids) => inclinaisonVoulue = poids;
+    private float inclinaisonVoulue;
+    private Quaternion inclinaisonDuSol = Quaternion.identity;
+
     // ------------------------------------------------------------------
     // Chaque image
     // ------------------------------------------------------------------
@@ -186,6 +205,7 @@ public class AnimationCorps : MonoBehaviour
     private void Update()
     {
         float dt = Time.deltaTime;
+        amortiTemps += dt;
         if (!corps.Animator.enabled || dt <= 0f) return;
         foreach (var p in liste) p.voulu = 0f;
         AngleDesJambes = 0f;
@@ -633,6 +653,14 @@ public class AnimationCorps : MonoBehaviour
             Quaternion r = Quaternion.AngleAxis(-penche, transform.forward);
             corps.Bassin.SetPositionAndRotation(transform.position + r * (corps.Bassin.position - transform.position), r * corps.Bassin.rotation);
         }
+        Quaternion pente = inclinaisonVoulue > 0f && moteur.AuSol ? Quaternion.Slerp(Quaternion.identity, Quaternion.FromToRotation(Vector3.up, moteur.NormaleDuSol), inclinaisonVoulue) : Quaternion.identity;
+        inclinaisonDuSol = Quaternion.Slerp(inclinaisonDuSol, pente, 1f - Mathf.Exp(-18f * Time.deltaTime));
+        inclinaisonVoulue = 0f;
+        if (Quaternion.Angle(inclinaisonDuSol, Quaternion.identity) > 0.2f)
+            corps.Bassin.SetPositionAndRotation(transform.position + inclinaisonDuSol * (corps.Bassin.position - transform.position), inclinaisonDuSol * corps.Bassin.rotation);
+        float amorti = Amorti;
+        if (amorti > 0.001f)
+            foreach (var o in corps.Colonne) o.rotation = Quaternion.AngleAxis(amorti * 85f / corps.Colonne.Length, transform.right) * o.rotation;
         if (Mathf.Abs(AngleDesJambes) > 0.1f)
         {
             corps.Bassin.rotation = Quaternion.AngleAxis(AngleDesJambes, Vector3.up) * corps.Bassin.rotation;

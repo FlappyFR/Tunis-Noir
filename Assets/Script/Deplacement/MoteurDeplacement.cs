@@ -75,13 +75,22 @@ public class MoteurDeplacement : MonoBehaviour
     public event Action<float> Reception;
     public event Action QuitteLeSol;
 
+    /// <summary>Contrôle de la trajectoire en l'air : 1 = normal, 0 = aucun.</summary>
+    public float FacteurControleEnLair { get; set; } = 1f;
+    /// <summary>Normale du mur touché pendant cette image, ou zéro.</summary>
+    public Vector3 MurTouche => contreUnMur ? normaleDuMur : Vector3.zero;
+    /// <summary>Point de contact avec ce mur.</summary>
+    public Vector3 PointDuMur { get; private set; }
+    /// <summary>Résultat du dernier PrevoirReception : temps avant de toucher le sol.</summary>
+    public float TempsPrevu { get; private set; }
+
     private CharacterController corps;
     private bool pilote;
     private Vector3 vitesse;
     private float rotationLissee;
     private bool contreUnMur;
     private Vector3 normaleDuMur;
-    private float tempsSansSol;
+    private float tempsSansSol, yAppui = float.NegativeInfinity;
     private static readonly RaycastHit[] touches = new RaycastHit[24];
     private static readonly Collider[] voisins = new Collider[24];
 
@@ -119,7 +128,7 @@ public class MoteurDeplacement : MonoBehaviour
         DirectionVoulue = Vector3.zero;
         EnDemiTour = Glisse = false;
         AuSol = true;
-        HauteurDeDepart = transform.position.y;
+        HauteurDeDepart = yAppui = transform.position.y;
         ChangerAllure(Allure.Immobile);
     }
 
@@ -244,7 +253,8 @@ public class MoteurDeplacement : MonoBehaviour
         if (!AuSol) { Pente = 0f; return; }
 
         Vector3 pieds = transform.position;
-        if (Rayon(pieds + Vector3.up * 0.4f, Vector3.down, 0.9f, out var sol)) NormaleDuSol = sol.normal;
+        yAppui = Mathf.Max(yAppui, pieds.y);
+        if (Rayon(pieds + Vector3.up * 0.4f, Vector3.down, 0.9f, out var sol)) { NormaleDuSol = sol.normal; yAppui = pieds.y; }
         Vector3 sens = vitesse.sqrMagnitude > 0.01f ? vitesse.normalized : DirectionVoulue.sqrMagnitude > 0.01f ? DirectionVoulue.normalized : transform.forward;
         Pente = Mathf.Atan2(-Vector3.Dot(NormaleDuSol, sens), NormaleDuSol.y) * Mathf.Rad2Deg;
 
@@ -292,9 +302,68 @@ public class MoteurDeplacement : MonoBehaviour
         return plusPres < float.PositiveInfinity;
     }
 
-    private bool Sphere(Vector3 origine, float rayon, Vector3 direction, float distance, out RaycastHit touche)
+    /// <summary>Premier obstacle du décor sur le trajet de cette sphère (le personnage lui-même est ignoré).</summary>
+    public bool Sphere(Vector3 origine, float rayon, Vector3 direction, float distance, out RaycastHit touche) =>
+        PlusProche(Physics.SphereCastNonAlloc(origine, rayon, direction, touches, distance, decor, QueryTriggerInteraction.Ignore), out touche);
+
+    /// <summary>Premier obstacle du décor sur le trajet de cette capsule (le personnage lui-même est ignoré).</summary>
+    public bool Capsule(Vector3 a, Vector3 b, float rayon, Vector3 direction, float distance, out RaycastHit touche) =>
+        PlusProche(Physics.CapsuleCastNonAlloc(a, b, rayon, direction, touches, distance, decor, QueryTriggerInteraction.Ignore), out touche);
+
+    /// <summary>
+    /// En l'air : où va-t-il toucher le sol, à cette vitesse et sans autre commande ? Le temps est dans TempsPrevu.
+    /// Faux si aucun sol n'est trouvé en 4 secondes de chute.
+    /// </summary>
+    public bool PrevoirReception(out Vector3 pieds)
     {
-        int n = Physics.SphereCastNonAlloc(origine, rayon, direction, touches, distance, decor, QueryTriggerInteraction.Ignore);
+        const float pas = 0.05f;
+        float r = Corps.radius * 0.85f, vy = VitesseVerticale;
+        Vector3 p = transform.position + Vector3.up * (r + Corps.skinWidth), v = vitesse;
+        for (float t = 0f; t < 4f; t += pas)
+        {
+            float suivante = Mathf.Max(vy - Reglages.gravite * pas, -Reglages.vitesseChuteMaximum);
+            Vector3 d = v * pas + Vector3.up * ((vy + suivante) * 0.5f * pas);
+            float longueur = d.magnitude;
+            vy = suivante;
+            if (longueur < 0.0001f) continue;
+            if (Sphere(p, r, d / longueur, longueur, out var h))
+            {
+                if (h.normal.y > 0.5f && d.y < 0f)
+                {
+                    pieds = p + d * (h.distance / longueur) - Vector3.up * r;
+                    TempsPrevu = t + pas * h.distance / longueur;
+                    return true;
+                }
+                v = Vector3.zero; // un mur ou un plafond : il retombe tout droit
+                if (h.normal.y < -0.5f) vy = Mathf.Min(vy, 0f);
+                p += d * (Mathf.Max(0f, h.distance - 0.02f) / longueur);
+                continue;
+            }
+            p += d;
+        }
+        pieds = p;
+        TempsPrevu = 4f;
+        return false;
+    }
+
+    /// <summary>Pendant un geste (Pilote) : avance en suivant le sol, les marches et les pentes. Faux : il n'y a plus de sol, c'est une chute.</summary>
+    public bool AvancerAuSol(Vector3 pas)
+    {
+        if (!Corps.enabled) return AuSol;
+        pas.y = 0f;
+        float dt = Mathf.Max(Time.deltaTime, 0.0001f), y = transform.position.y;
+        vitesse = pas / dt;
+        if (!AuSol) { Voler(dt, false); return AuSol; } // le geste a commencé en l'air : il retombe
+        SonderLeSol();
+        if (pas.sqrMagnitude > 0f && !SurEscalier) pas = Vector3.ProjectOnPlane(pas, NormaleDuSol).normalized * pas.magnitude;
+        contreUnMur = false;
+        LongerLeMur(Corps.Move(pas + Vector3.down * 0.02f));
+        RecollerAuSol(y);
+        return AuSol;
+    }
+
+    private bool PlusProche(int n, out RaycastHit touche)
+    {
         touche = default;
         float plusPres = float.PositiveInfinity;
         for (int i = 0; i < n; i++)
@@ -422,7 +491,8 @@ public class MoteurDeplacement : MonoBehaviour
             return;
         }
         AuSol = false;
-        HauteurDeDepart = yAvant;
+        // La capsule est ronde : elle glisse un peu sur l'arête avant de tomber. La chute se compte depuis le bord.
+        HauteurDeDepart = Mathf.Max(yAvant, yAppui);
         VitesseVerticale = 0f;
         QuitteLeSol?.Invoke();
     }
@@ -449,7 +519,7 @@ public class MoteurDeplacement : MonoBehaviour
         // Une marche assez basse pour monter dessus n'est pas un mur
         if (AuSol && touche.point.y - transform.position.y < Reglages.marcheMaximum * 0.9f
             && !Physics.Raycast(transform.position + Vector3.up * (Reglages.marcheMaximum + 0.03f), -normale, Corps.radius + 0.25f, decor, QueryTriggerInteraction.Ignore)) return;
-        if (!contreUnMur || Vector3.Dot(vitesse, normale) < Vector3.Dot(vitesse, normaleDuMur)) normaleDuMur = normale;
+        if (!contreUnMur || Vector3.Dot(vitesse, normale) < Vector3.Dot(vitesse, normaleDuMur)) { normaleDuMur = normale; PointDuMur = touche.point; }
         contreUnMur = true;
     }
 
@@ -477,16 +547,16 @@ public class MoteurDeplacement : MonoBehaviour
         QuitteLeSol?.Invoke();
     }
 
-    private void Voler(float dt)
+    private void Voler(float dt, bool controle = true)
     {
         EnDemiTour = false;
         tempsSansSol += dt;
         Rotation = 0f;
         // Un peu de contrôle en l'air, sans jamais aller plus vite ni faire demi-tour
-        if (DirectionVoulue.sqrMagnitude > 0.01f)
+        if (controle && DirectionVoulue.sqrMagnitude > 0.01f)
         {
             float limite = Mathf.Max(VitesseSol, Reglages.marche.vitesse);
-            vitesse = Vector3.ClampMagnitude(vitesse + DirectionVoulue * (Reglages.controleEnLair * dt), limite);
+            vitesse = Vector3.ClampMagnitude(vitesse + DirectionVoulue * (Reglages.controleEnLair * FacteurControleEnLair * dt), limite);
         }
         float vy = VitesseVerticale;
         VitesseVerticale = Mathf.Max(vy - Reglages.gravite * dt, -Reglages.vitesseChuteMaximum);
@@ -497,6 +567,7 @@ public class MoteurDeplacement : MonoBehaviour
         LongerLeMur(contacts);
         if (!Corps.isGrounded || VitesseVerticale > 0f) return;
         float chute = HauteurDeDepart - transform.position.y;
+        yAppui = transform.position.y;
         ToucherLeSol();
         VitesseVerticale = 0f;
         Reception?.Invoke(Mathf.Max(0f, chute));
