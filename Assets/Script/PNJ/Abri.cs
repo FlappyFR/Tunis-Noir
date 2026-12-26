@@ -6,8 +6,8 @@ public static class Abri
     private static readonly RaycastHit[] touches = new RaycastHit[12];
     private static readonly Collider[] autour = new Collider[8];
 
-    /// <summary>La place abritée la plus proche. bas : l'abri ne cache que quelqu'un d'accroupi. Faux : rien à cette distance.</summary>
-    public static bool Chercher(Transform qui, Vector3 danger, float loin, out Vector3 place, out bool bas)
+    /// <summary>La place abritée la plus proche. bas : l'abri ne cache que quelqu'un d'accroupi. Faux : rien à cette distance. murBas : seulement un abri par-dessus lequel on peut tirer.</summary>
+    public static bool Chercher(Transform qui, Vector3 danger, float loin, out Vector3 place, out bool bas, bool murBas = false)
     {
         (place, bas) = (qui.position, false);
         Vector3 fuite = qui.position - danger;
@@ -25,6 +25,7 @@ public static class Abri
                 bool cacheBas = Cache(danger, p + Vector3.up * 0.75f, qui);
                 if (!cacheBas) continue;
                 bool cacheHaut = Cache(danger, p + Vector3.up * 1.55f, qui);
+                if (murBas && cacheHaut) continue;
                 if (!cacheHaut) note += 0.8f;
                 if (note >= mieux || !Vide(p, qui) || !Chemin(qui, p)) continue;
                 (mieux, place, bas) = (note, p, !cacheHaut);

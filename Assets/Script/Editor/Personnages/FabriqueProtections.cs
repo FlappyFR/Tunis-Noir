@@ -49,6 +49,8 @@ public static class FabriqueProtections
             r.matieresVisiere = new[] { clair };
             r.matieresLeger = new[] { tissuBleu };
             r.matieresLourd = new[] { tissuNoir };
+            r.matiereBandage = Matiere("Bandage", new Color(0.8f, 0.77f, 0.69f), 0.04f, "Fabric049", 0.6f, sansImage: true);
+            foreach (var n in new[] { "_BaseMap", "_BumpMap" }) r.matiereBandage.SetTextureScale(n, Vector2.one * 7f); // une gaze : une trame fine
             EditorUtility.SetDirty(r);
             AssetDatabase.SaveAssets();
             return $"casque {r.casquePareBalles.vertexCount}, moto {r.casqueMoto.vertexCount}, chantier {r.casqueChantier.vertexCount}, léger {r.giletLeger.vertexCount}, lourd {r.giletLourd.vertexCount} sommets";

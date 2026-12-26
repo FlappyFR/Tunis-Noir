@@ -3,6 +3,9 @@ using UnityEngine;
 /// <summary>Genre de personne : donne une solidité et un poids de départ quand la fiche ne dit rien.</summary>
 public enum TypeDePersonne { Adulte, PersonneAgee, Adolescent, Employe, EnForme, Travailleur }
 
+/// <summary>Sa place dans une bande.</summary>
+public enum RangDeBande { HommeDeMain, Garde, Lieutenant, Chef }
+
 /// <summary>
 /// Qui est cette personne : courage, tempérament, solidité, poids, et un nombre personnel qui choisit ses petites habitudes.
 /// Version minimale (docs/REACTIONS_AUX_BALLES.md, partie 1) : une vraie fiche pourra la remplacer sans toucher au reste.
@@ -18,6 +21,7 @@ public class FichePNJ : MonoBehaviour
     [SerializeField] private TypeDePersonne genre = TypeDePersonne.Adulte;
     [Tooltip("Chef de bande : il ne se rend pas facilement.")] [SerializeField] private bool chef = false;
     [Tooltip("Même numéro = même bande : ils se soucient les uns des autres. 0 = aucune.")] [SerializeField] private int bande = 0;
+    [Tooltip("Les gardes et les lieutenants se préparent à la manière du joueur, pas les hommes de main.")] [SerializeField] private RangDeBande rang = RangDeBande.HommeDeMain;
     [Tooltip("Un enfant n'est jamais une cible : les balles ne le touchent pas.")] [SerializeField] private bool enfant = false;
     [Tooltip("Fixé une fois pour toutes. 0 = d'après le nom de l'objet.")] [SerializeField] private int nombrePersonnel = 0;
 
@@ -32,7 +36,8 @@ public class FichePNJ : MonoBehaviour
     {
         TypeDePersonne.Adolescent => Mathf.Lerp(50f, 65f, Hasard(5)), TypeDePersonne.PersonneAgee => Mathf.Lerp(58f, 80f, Hasard(5)), TypeDePersonne.Travailleur => Mathf.Lerp(80f, 100f, Hasard(5)), _ => Mathf.Lerp(62f, 92f, Hasard(5)),
     };
-    public bool Chef => chef;
+    public bool Chef => chef || rang == RangDeBande.Chef;
+    public RangDeBande Rang { get => chef ? RangDeBande.Chef : rang; set => rang = value; }
     public bool Enfant => enfant;
     public int Bande { get => bande; set => bande = value; }
     public int NombrePersonnel { get { if (nombrePersonnel == 0) nombrePersonnel = Empreinte(name); return nombrePersonnel; } set => nombrePersonnel = value; }

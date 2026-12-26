@@ -120,6 +120,14 @@ Point de départ : étiquette Git `avant-nuit`. Pour tout annuler : `git reset -
 - **Solidité des gilets** : 90 points pour le léger, 180 pour le lourd (5 et 10 balles de Glock). Le document donne le principe sans les chiffres. Tout se règle dans `ReglagesProtections`.
 - **Lames et coups** : le gilet lourd en retient 30 %, le léger rien.
 
+- **La rue, version simple** : il n'y a encore ni journal du monde, ni réputation, ni Nemesis dans le jeu. `LaRue` envoie donc l'événement `PersonneTouchee` et tient un petit carnet. Un vrai système pourra le lire puis le remplacer.
+- **Visibilité** : zéro témoin = 0, un témoin = la moitié des points, deux = les trois quarts, etc. Le guide PNJ donne sans doute sa propre formule : elle se change à un seul endroit (`LaRue.Decrire`).
+- **Blesser un adversaire armé sans le désarmer ni le mettre KO** n'est pas dans ton tableau : j'ai mis respect 0, peur +5.
+- **Quartiers** : poser un objet avec le composant `Quartier` (un nom, une taille). Sans lui, tout se passe dans « la ville ».
+- **Rang** (homme de main, garde, lieutenant, chef) : se choisit dans `FichePNJ`.
+- **Bandages visibles** : un bras ou une jambe soignés portent maintenant un vrai bandage, et un rival touché à la main revient avec.
+- **Horloge du jeu** (`HeureJeu`, 1 minute = 24 minutes) créée ici, car « le lendemain » et « 10 jours » en ont besoin. Le téléphone s'en servira.
+
 ## Avancement
 
 | Partie | Étape | État | Tests |
@@ -164,6 +172,7 @@ Point de départ : étiquette Git `avant-nuit`. Pour tout annuler : `git reset -
 | RÉACTIONS | 9. La voix, les niveaux de détail et le panneau F4 | faites | 22 réussies (groupe « Voix »), 1 ancienne relancée (« coupé net »), photos `reaction_panneau` et `reaction_blesse_ou_mort` regardées |
 | ZONES | 7. Saignement, agonie et soins | faites | 50 réussies (groupe « Saigner »), photo `zones_soins` regardée et corrigée : jambes fléchies pour tirer, genou à terre pour soigner |
 | ZONES | 8. Casque et gilet | faite | 32 réussies (groupe « Protection »), calcul des zones relancé (45 réussies), photo `zones_protections` regardée |
+| ZONES | 9. La rue | faite | 47 réussies (groupe « Rue »), photos `rue_mur_bas`, `rue_vers_le_mur`, `rue_bandages` regardées |
 
 Anciens tests (armes, vie, chute) relancés après la dernière étape : 169 réussis, 0 échec. Le jeu compile aussi en dehors de l'éditeur.
 
@@ -348,3 +357,6 @@ Menu **Tunis Noir > Essais > Lancer tous les essais**. Le jeu démarre dans la s
 - Celui qui se rend lève les mains debout ; la version à genoux n'existe pas encore.
 - Un gilet cassé ne se voit pas encore : seuls le son et le sang changent.
 - Les gilets sont taillés pour le modèle actuel. Avec un autre modèle, ils protègent mais ne se voient pas : relancer le menu de fabrication.
+- **Rien à dire** : les phrases de la rue (« il lui a tiré dans le genou », « Le chirurgien ») existent, mais personne ne les prononce. Il manque des dialogues.
+- Pas encore fait pour les rivaux : la cicatrice sur la peau, l'arme plus légère quand le bras est faible (il n'y a que des pistolets), et « il vient en voiture ou entouré » (les PNJ ne conduisent pas).
+- Les blessés ne « parlent pas plus facilement » : il n'y a pas d'interrogatoire dans le jeu.

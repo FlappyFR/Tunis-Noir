@@ -1,7 +1,7 @@
 using UnityEngine;
 
 /// <summary>Ce que fait celui qui aide un blessé.</summary>
-public enum GesteDAide { Aucun, Soigner, Tirer }
+public enum GesteDAide { Aucun, Soigner, Tirer, SeCacher }
 
 /// <summary>
 /// Le corps de celui qui aide : il se penche juste assez, ses mains vont à la plaie, ou sous les bras du blessé pour le tirer
@@ -17,7 +17,7 @@ public class GesteDeSoin : MonoBehaviour
     public GesteDAide Quoi { get; private set; }
     public EtatBlesse Blesse { get; private set; }
     /// <summary>Ses mains touchent le blessé : distance entre la paume la plus proche et sa place, en mètres, une fois l'image finie (essais).</summary>
-    public float Ecart => Quoi == GesteDAide.Aucun ? 1f : Mathf.Min(Vector3.Distance(mains.PaumeReelle(0), mains.Mains[0].Point), Vector3.Distance(mains.PaumeReelle(1), mains.Mains[1].Point));
+    public float Ecart => Quoi is GesteDAide.Aucun or GesteDAide.SeCacher ? 1f : Mathf.Min(Vector3.Distance(mains.PaumeReelle(0), mains.Mains[0].Point), Vector3.Distance(mains.PaumeReelle(1), mains.Mains[1].Point));
 
     /// <summary>Il a un genou à terre et soigne. Devient faux tout seul si autre chose l'interrompt (une balle, un choc).</summary>
     public bool AGenou => aGenou != null && aGenou.EnCours;
@@ -49,6 +49,16 @@ public class GesteDeSoin : MonoBehaviour
         moteur.Arreter();
         animations.Jouer(Geste.Soigner, 0.45f);
         Commencer(GesteDAide.Soigner, qui);
+        return true;
+    }
+
+    /// <summary>Un genou à terre, ramassé derrière un mur bas, jusqu'à Arreter. Faux : son corps est déjà pris.</summary>
+    public bool SeCacher()
+    {
+        if (AGenou || !etats.Demander(aGenou)) return false;
+        moteur.Arreter();
+        animations.Jouer(Geste.Soigner, 0.35f);
+        (Quoi, Blesse, depuis) = (GesteDAide.SeCacher, null, Time.time);
         return true;
     }
 
@@ -104,7 +114,7 @@ public class GesteDeSoin : MonoBehaviour
         float manque = -1f;
         if (Quoi != GesteDAide.Aucun && Blesse != null && Blesse.Corps.Squelette.Valide)
             manque = Quoi == GesteDAide.Tirer ? Attraper() : Soigner();
-        penche = Quoi == GesteDAide.Aucun ? Mathf.MoveTowards(penche, 0f, 90f * Time.deltaTime) : Mathf.Clamp(penche + Mathf.Clamp(manque * 500f, -40f, 110f) * Time.deltaTime, 0f, pencheMaximum);
+        penche = Quoi == GesteDAide.Aucun ? Mathf.MoveTowards(penche, 0f, 90f * Time.deltaTime) : Quoi == GesteDAide.SeCacher ? Mathf.MoveTowards(penche, 34f, 100f * Time.deltaTime) : Mathf.Clamp(penche + Mathf.Clamp(manque * 500f, -40f, 110f) * Time.deltaTime, 0f, pencheMaximum);
     }
 
     // Une main presse la plaie, l'autre travaille autour : elle essuie, puis enroule le bandage

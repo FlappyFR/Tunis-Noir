@@ -16,6 +16,7 @@ public class EtatBlesse : MonoBehaviour
     [Header("Vitesses maximum, en m/s")]
     [Tooltip("Cuisse ou bassin : il marche en traînant la jambe.")] [SerializeField] private float vitesseCuisse = 1.2f;
     [SerializeField] private float vitesseMollet = 2.2f;
+    [Tooltip("Un genou brisé il y a longtemps : il boite, mais il peut encore trottiner.")] [SerializeField] private float vitesseVieilleJambe = 3.2f;
     [SerializeField] private float vitessePied = 2.8f;
     [Tooltip("Ventre : trot au maximum.")] [SerializeField] private float vitesseVentre = 3.4f;
     [Tooltip("Les deux jambes : il rampe.")] [SerializeField] private float vitesseRampe = 0.4f;
@@ -130,6 +131,7 @@ public class EtatBlesse : MonoBehaviour
         if (e == Actuel) return;
         var avant = Actuel;
         Actuel = e;
+        if (e == EtatDuCorps.Mort) UnePerte?.Invoke(this);
         switch (e)
         {
             case EtatDuCorps.KO: corps.MarquerAuSol("KO", Priorites.KO); break;
@@ -271,6 +273,7 @@ public class EtatBlesse : MonoBehaviour
             v = Mathf.Min(v, limite);
             if (p.zone == ZoneDuCorps.Poumons) { sprint = false; souffle = 0.5f; }
         }
+        if (ancienneJambe >= 0 && boite < 0.6f) { (boite, pire) = (0.6f, ancienneJambe); v = Mathf.Min(v, vitesseVieilleJambe); }
         // Chaque balle de plus l'alourdit
         int n = blessures.Plaies.Count;
         if (n > 1) v = Mathf.Min(v, 6f) * Mathf.Max(0.6f, 1f - 0.12f * (n - 1));
@@ -373,6 +376,15 @@ public class EtatBlesse : MonoBehaviour
     public Secouriste Aide { get; set; }
     /// <summary>Quelqu'un vient de le soigner : lui, et qui.</summary>
     public event Action<EtatBlesse, GameObject> Soigne;
+    /// <summary>Pour n'importe qui : quelqu'un vient d'être soigné (par qui) ; quelqu'un vient de mourir.</summary>
+    public static event Action<EtatBlesse, GameObject> UnSoin;
+    public static event Action<EtatBlesse> UnePerte;
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void Vider() { UnSoin = null; UnePerte = null; }
+
+    /// <summary>Une jambe brisée autrefois : il boite pour toujours, et ce genou cède plus vite.</summary>
+    public void VieilleBlessure(int jambe) { ancienneJambe = blessures.VieuxGenou = jambe; Limites(); }
+    private int ancienneJambe = -1;
 
     private const float VieRendue = 25f;
 
@@ -402,7 +414,9 @@ public class EtatBlesse : MonoBehaviour
             }
         }
         Limites();
+        foreach (var p in blessures.Plaies) Bandage.Poser(this, p.zone, p.cote);
         Soigne?.Invoke(this, par);
+        UnSoin?.Invoke(this, par);
         return true;
     }
 
@@ -411,6 +425,8 @@ public class EtatBlesse : MonoBehaviour
     {
         Secouru = DejaReleve = false;
         Aide = null;
+        ancienneJambe = blessures.VieuxGenou = -1;
+        Bandage.Retirer(this);
         if (TryGetComponent<Protection>(out var p)) p.RemettreANeuf();
         main.Lacher();
         Sang.Effacer(transform);

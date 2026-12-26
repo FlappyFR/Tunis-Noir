@@ -66,6 +66,7 @@ public class CombattantPNJ : MonoBehaviour, IGuetteur
     {
         if (etat == null) TryGetComponent(out etat);
         if (mains == null) mains = corps.Mains;
+        if (!TryGetComponent<ReponseDeRue>(out _)) gameObject.AddComponent<ReponseDeRue>();
         if (TryGetComponent<Blessures>(out var b)) b.Touche += Blesse;
         arme.ArmeLachee += Desarme;
     }
@@ -87,6 +88,7 @@ public class CombattantPNJ : MonoBehaviour, IGuetteur
     {
         Cible = cible;
         if (cible == null) { Decider(Decision.Calme); return; }
+        if (!rencontre && LaRue.EstLeJoueur(cible.gameObject)) { rencontre = true; Impression = LaRue.PremiereImpression(Quartier.De(transform.position)); }
         if (Choix is Decision.Calme && TryGetComponent<Adrenaline>(out var a)) a.EntrerDansLeCombat();
         if (arme.EstArme || arme.EstSortie) Decider(Decision.Combat);
         else ReagirSansArme();
@@ -106,6 +108,9 @@ public class CombattantPNJ : MonoBehaviour, IGuetteur
         if (d == Choix) return;
         Choix = d;
         surprise = false;
+        SeMontrer();
+        abri = null;
+        renduDepuis = tranquilleDepuis = -1f;
         if (d is Decision.SeRend or Decision.Fuit or Decision.MainsNues or Decision.VersSonArme or Decision.Calme or Decision.HorsCombat) arme.Viser(null);
         ChoixChange?.Invoke(d);
     }
@@ -125,7 +130,7 @@ public class CombattantPNJ : MonoBehaviour, IGuetteur
     /// <summary>Ce que fait cette personne sans arme en main, selon son courage.</summary>
     public Decision SelonLeCourage()
     {
-        float c = fiche.Courage;
+        float c = Mathf.Clamp01(fiche.Courage + (TenteSaChance ? 0.25f : 0f) - Mathf.Clamp(Impression.y, 0f, 100f) * 0.002f);
         if (c < 0.4f) return fiche.Temperament < 0.5f ? Decision.SeRend : Decision.Fuit;
         if (c <= 0.7f)
         {
@@ -141,7 +146,83 @@ public class CombattantPNJ : MonoBehaviour, IGuetteur
     [Tooltip("Sous ces points de vie, quelqu'un de courage moyen cherche à fuir ou à se rendre.")] [SerializeField] private float vieCritique = 40f;
     private bool aSauveSaPeau;
     // Un blessé qu'un ami a relevé revient au combat : il a déjà choisi
-    private bool TropBlesse() => etat != null && !etat.DejaReleve && etat.PeutAgir && etat.Blessures.Plaies.Count > 0 && fiche.Courage <= 0.7f && etat.Sante.PointsDeVie < vieCritique;
+    private bool TropBlesse() => etat != null && !etat.DejaReleve && etat.PeutAgir && etat.Blessures.Plaies.Count > 0 && fiche.Courage <= 0.7f && etat.Sante.PointsDeVie < (CedePlusTot() ? ReglagesRue.ParDefaut.vieQuiFaitCeder : vieCritique);
+    // « Celui qui casse les genoux » : les moins courageux n'attendent pas la deuxième balle
+    private bool CedePlusTot() => fiche.Courage < 0.5f && Cible != null && LaRue.EstLeJoueur(Cible.gameObject) && SignatureTireur.Active(Quartier.De(transform.position)) == Signature.Genoux;
+
+    // ------------------------------------------------------------------
+    // Ce que la rue lui a raconté du joueur (Rue/ReponseDeRue)
+    // ------------------------------------------------------------------
+
+    /// <summary>Il se bat derrière un mur bas quand il en trouve un.</summary>
+    public bool Prudent { get; set; }
+    /// <summary>Il ne reste jamais planté : il se décale en visant.</summary>
+    public bool Mobile { get; set; }
+    /// <summary>Le joueur laisse toujours une chance : il la tente plus souvent.</summary>
+    public bool TenteSaChance { get; set; }
+    /// <summary>Respect (x) et peur (y) que lui inspire le joueur, fixés à leur première rencontre.</summary>
+    public Vector2 Impression { get; private set; }
+    /// <summary>Caché derrière son mur bas (essais).</summary>
+    public bool EstCache => cache;
+    private bool rencontre, cache;
+    private Vector3? abri;
+    private Vector3 cibleDeLAbri;
+    private float prochainAbri, changeDeCote, cachePuisDebout, sensDuPas, renduDepuis = -1f, tranquilleDepuis = -1f;
+
+    // Où il va et comment il se tient quand on lui a parlé des genoux. Faux : pas de mur bas près de lui
+    private bool DerriereUnMurBas(Vector3 vers)
+    {
+        if (!Prudent) return false;
+        // Il ne change de place que si sa cible a bougé : son mur ne le protège peut-être plus
+        if (abri == null || !cache && Time.time > prochainAbri && (Cible.position - cibleDeLAbri).sqrMagnitude > 9f)
+        {
+            if (Time.time < prochainAbri) return false;
+            prochainAbri = Time.time + 4f;
+            cibleDeLAbri = Cible.position;
+            abri = Abri.Chercher(transform, Cible.position, 12f, out var place, out _, true) ? place : null;
+            if (abri == null) return false;
+        }
+        Vector3 pas = Vers(abri.Value);
+        if (pas.magnitude > 0.35f)
+        {
+            SeMontrer();
+            Vector3 libre = Evitement.Chercher(transform, pas, ref cote);
+            corps.Avancer(libre, libre == Vector3.zero ? 0f : Mathf.Lerp(1.2f, 2.4f, pas.magnitude), vers);
+            cachePuisDebout = Time.time + 1.2f;
+            return true;
+        }
+        // Un genou à terre, puis il se lève le temps d'une ou deux balles
+        corps.Avancer(Vector3.zero, 0f, vers);
+        if (cache && !abrite.AGenou) cache = false; // une balle ou un choc l'a relevé
+        if (Time.time > cachePuisDebout)
+        {
+            if (cache) SeMontrer();
+            else if (!arme.Tir.Occupee) { if (abrite == null) abrite = GesteDeSoin.De(gameObject); cache = abrite.SeCacher(); }
+            cachePuisDebout = Time.time + (cache ? UnityEngine.Random.Range(1.8f, 3f) : UnityEngine.Random.Range(1.6f, 2.4f));
+        }
+        return true;
+    }
+
+    private GesteDeSoin abrite;
+    private void SeMontrer()
+    {
+        if (!cache) return;
+        cache = false;
+        if (abrite.Quoi == GesteDAide.SeCacher) abrite.Arreter();
+    }
+
+    // Les mains en l'air : si le joueur s'éloigne ou range son arme, il finit par partir
+    private void AttendreQuOnLeLaisse()
+    {
+        if (Cible == null || !LaRue.EstLeJoueur(Cible.gameObject)) return;
+        if (renduDepuis < 0f) renduDepuis = Time.time;
+        bool tranquille = Vers(Cible.position).magnitude > 9f || Cible.TryGetComponent<IPorteurArme>(out var p) && p.EnMain == null;
+        if (!tranquille) { tranquilleDepuis = -1f; return; }
+        if (tranquilleDepuis < 0f) tranquilleDepuis = Time.time;
+        if (Time.time - renduDepuis < 5f || Time.time - tranquilleDepuis < 3f) return;
+        if (etat != null) LaRue.EstReparti(etat, Cible.gameObject);
+        Fuir();
+    }
 
     /// <summary>Il lève les mains : il ne se bat plus. Son arme tombe à ses pieds.</summary>
     public void SeRendre()
@@ -183,7 +264,7 @@ public class CombattantPNJ : MonoBehaviour, IGuetteur
             case Decision.VersSonArme: AllerALArme(); break;
             case Decision.MainsNues: MainsNues(); break;
             case Decision.Fuit: Courir(-Vers(Cible.position), Mathf.Lerp(6.2f, 5f, fiche.Courage)); break;
-            case Decision.SeRend: corps.FaceVers = Vector3.zero; corps.Avancer(Vector3.zero, 0f, Vers(Cible.position)); break;
+            case Decision.SeRend: corps.FaceVers = Vector3.zero; corps.Avancer(Vector3.zero, 0f, Vers(Cible.position)); AttendreQuOnLeLaisse(); break;
         }
     }
 
@@ -209,7 +290,7 @@ public class CombattantPNJ : MonoBehaviour, IGuetteur
         }
         Vector3 vers = Vers(Cible.position);
         float d = vers.magnitude;
-        arme.Viser(PointVise());
+        arme.Viser(cache ? null : PointVise()); // caché, l'arme est basse : elle ne dépasse pas du mur
         // Il garde ses distances, sans courir : une arme levée se porte en marchant
         Vector3 pas = Consigne switch
         {
@@ -217,12 +298,21 @@ public class CombattantPNJ : MonoBehaviour, IGuetteur
             ConsigneDeCombat.Avance => d > 2.2f ? vers : Vector3.zero,
             _ => d > distance.y ? vers : d < distance.x ? -vers : Vector3.zero,
         };
-        Vector3 libre = pas == Vector3.zero ? Vector3.zero : Evitement.Chercher(transform, pas, ref cote);
-        corps.Avancer(libre, libre == Vector3.zero ? 0f : Consigne == ConsigneDeCombat.Avance ? 2.1f : d > distance.y ? 1.7f : 1.2f, vers);
+        if (Consigne != ConsigneDeCombat.Normale || !DerriereUnMurBas(vers))
+        {
+            if (Mobile && pas == Vector3.zero)
+            {
+                // Quelques pas de côté, un arrêt, puis l'autre côté : une tête qui bouge se vise mal
+                if (Time.time > changeDeCote) { changeDeCote = Time.time + UnityEngine.Random.Range(0.7f, 1.5f); sensDuPas = sensDuPas != 0f && UnityEngine.Random.value < 0.35f ? 0f : sensDuPas > 0f ? -1f : 1f; }
+                pas = Vector3.Cross(Vector3.up, vers) * sensDuPas;
+            }
+            Vector3 libre = pas == Vector3.zero ? Vector3.zero : Evitement.Chercher(transform, pas, ref cote);
+            corps.Avancer(libre, libre == Vector3.zero ? 0f : Consigne == ConsigneDeCombat.Avance ? 2.1f : d > distance.y || Mobile ? 1.7f : 1.2f, vers);
+        }
 
         var etatArme = arme.EnMain.Etat;
         if (etatArme.balles <= 0 || etatArme.enrayee) { if (!arme.Tir.Occupee) arme.Tir.Recharger(); return; }
-        if (!tire || arme.Tir.Occupee || arme.EstBaissee || !arme.Posture.EstLevee || Time.time < prochainTir || !LigneLibre()) return;
+        if (!tire || cache || arme.Tir.Occupee || arme.EstBaissee || !arme.Posture.EstLevee || Time.time < prochainTir || !LigneLibre()) return;
         if (!arme.Tirer()) return;
         Tirs++;
         if (--reste <= 0) { reste = UnityEngine.Random.Range(ballesParSerie.x, ballesParSerie.y + 1); prochainTir = Time.time + UnityEngine.Random.Range(entreDeuxSeries.x, entreDeuxSeries.y) * (Consigne == ConsigneDeCombat.Avance ? 0.45f : 1f); }

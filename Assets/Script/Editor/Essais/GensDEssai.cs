@@ -17,9 +17,10 @@ public static class GensDEssai
     public static FicheArme Glock => AssetDatabase.LoadAssetAtPath<FicheArme>("Assets/Weapons/Glock17/FicheGlock17.asset");
     public static FicheArme Colt => AssetDatabase.LoadAssetAtPath<FicheArme>("Assets/Weapons/Pistol1911/Fiche1911.asset");
 
-    /// <summary>Fait partir tout le monde.</summary>
-    public static void Vider()
+    /// <summary>Fait partir tout le monde. oublier : la rue oublie aussi ce qui s'est passé.</summary>
+    public static void Vider(bool oublier = true)
     {
+        if (oublier) LaRue.Oublier();
         foreach (var g in gens) if (g != null) Object.DestroyImmediate(g);
         gens.Clear();
         // Les armes tombées aussi, sauf celles de la scène

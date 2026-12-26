@@ -20,6 +20,7 @@ public class PanneauBlessures : PanneauBase
         Ajouter("Résultat", () => Qui == null ? "-" : Resultat(Qui.Dernier));
         Ajouter("Plaies", Plaies);
         Ajouter("Casque et gilet", () => Qui == null || !Qui.TryGetComponent<Protection>(out var p) ? "aucun" : $"{p.Casque}{(p.Casque == TypeDeCasque.Aucun ? "" : $" ({p.UsureDuCasque * 100f:0} % usé)")}, {p.Gilet}{(p.Gilet == TypeDeGilet.Aucun ? "" : $" ({p.Solidite:0} points)")}");
+        Ajouter("La rue", () => { string q = Quartier.De(Qui != null ? Qui.transform.position : Vector3.zero); var v = LaRue.Reputation(q); return $"{q} : respect {v.x:0}, peur {v.y:0}, signature {SignatureTireur.Active(q)}{(LaRue.Journal.Count == 0 ? "" : ", « " + LaRue.Journal[^1].recit + " »")}"; });
         Ajouter("Saignement", () => Qui == null ? "-" : $"{Qui.Saignement:0.0} point(s) par seconde");
         Ajouter("Issue", () => Qui == null ? "-" : Qui.Sante.Issue + (Qui.TryGetComponent<EtatBlesse>(out var e) ? e.Secouru ? ", soigné" : e.DejaReleve ? ", déjà relevé" : "" : ""));
         Ajouter("État", Etat);

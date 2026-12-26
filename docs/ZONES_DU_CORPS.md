@@ -372,7 +372,7 @@ Pour tester, continue dans la scène `Essai` et ajoute les éléments au fur et 
 - [x] Fusil à pompe : les plombs d'un même tir s'additionnent par zone
 - [x] Balles en caoutchouc : aucune mort en 200 tirs
 - [x] Un enfant n'est jamais touché, même placé devant le canon
-- [ ] 6 adversaires sur 12 touchés au genou : signature active, un lieutenant sur trois réagit le lendemain
+- [x] 6 adversaires sur 12 touchés au genou : signature active, un lieutenant sur trois réagit le lendemain
 
 ## À ne pas faire maintenant
 

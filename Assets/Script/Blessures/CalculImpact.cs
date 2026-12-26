@@ -93,6 +93,8 @@ public struct DonneesImpact
     public bool casqueArrete;
     /// <summary>Le casque divise un coup ou une lame par cette valeur. 0 ou 1 = rien.</summary>
     public float diviseurCasque;
+    /// <summary>Un genou déjà brisé autrefois : il cède à la moitié du choc.</summary>
+    public bool fragile;
 }
 
 /// <summary>Ce qui arrive à la personne touchée.</summary>
@@ -181,7 +183,7 @@ public static class CalculImpact
                 if (d.zone == ZoneDuCorps.Genou)
                 {
                     // Le genou ne tue jamais quelqu'un en bonne santé ; trop faible, il compte comme une cuisse
-                    if (d.degatsImpact >= t.seuilGenou) r.ko = true;
+                    if (d.degatsImpact >= t.seuilGenou * (d.fragile ? 0.5f : 1f)) r.ko = true;
                     else { r.zone = ZoneDuCorps.Cuisse; ligne = t.Ligne(ZoneDuCorps.Cuisse); }
                 }
                 r.degats = d.degatsImpact * ligne.degats * reste;

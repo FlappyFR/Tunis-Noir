@@ -84,6 +84,14 @@ public class ArmePNJ : MonoBehaviour, IPorteurArme
     public void Donner(FicheArme fiche, EtatArme etat = null) => Portee = Fabriquer(fiche, etat, null);
     public void DonnerLaDeuxieme(FicheArme fiche, EtatArme etat = null) => Deuxieme = Fabriquer(fiche, etat, null);
 
+    /// <summary>Il laisse sa deuxième arme chez lui.</summary>
+    public void RetirerLaDeuxieme()
+    {
+        if (Deuxieme == null || EnMain == Deuxieme || EnMouvement == Deuxieme) return;
+        if (Deuxieme.Modele != null) Destroy(Deuxieme.Modele.gameObject);
+        Deuxieme = null;
+    }
+
     private InventaireArmes.ArmePortee Fabriquer(FicheArme fiche, EtatArme etat, ModeleArme modele)
     {
         Preparer();

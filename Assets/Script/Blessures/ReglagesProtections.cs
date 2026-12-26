@@ -42,6 +42,8 @@ public class ReglagesProtections : ScriptableObject
 
     private static ReglagesProtections parDefaut;
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] private static void Vider() => parDefaut = null;
+    [Header("Bandage")] public Material matiereBandage;
+
     public static ReglagesProtections ParDefaut
     {
         get

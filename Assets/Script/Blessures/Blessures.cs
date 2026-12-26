@@ -56,7 +56,14 @@ public class Blessures : MonoBehaviour
     public static Blessures DerniereVictime { get; private set; }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    private static void Vider() => DerniereVictime = null;
+    private static void Vider() { DerniereVictime = null; AvantLaBalle = null; ApresLaBalle = null; }
+
+    /// <summary>Pour n'importe qui : une balle ou un coup arrive, rien n'a encore changé. Puis, après : tout est décidé, l'arme est lâchée.</summary>
+    public static event Action<Blessures, ImpactBalle> AvantLaBalle;
+    public static event Action<Blessures, ImpactBalle, ResultatImpact> ApresLaBalle;
+
+    /// <summary>Un genou déjà brisé un jour (0 gauche, 1 droite, -1 aucun) : il cède à la moitié du choc.</summary>
+    public int VieuxGenou { get; set; } = -1;
 
     private readonly List<Plaie> plaies = new List<Plaie>();
     private int cranes, coeurs;
@@ -134,6 +141,14 @@ public class Blessures : MonoBehaviour
     /// <summary>Reçoit une balle (ou la somme des plombs d'un même tir dans une zone).</summary>
     public ResultatImpact Recevoir(ImpactBalle i)
     {
+        AvantLaBalle?.Invoke(this, i);
+        var r = Prendre(i);
+        ApresLaBalle?.Invoke(this, i, r);
+        return r;
+    }
+
+    private ResultatImpact Prendre(ImpactBalle i)
+    {
         var t = i.touche;
         // Un bras devant le torse prend la balle à sa place, sauf si elle est assez forte pour le traverser
         if (CalculImpact.ProtegeLeTorse(t.zone) && t.derriere != ZoneDuCorps.Aucune && i.degatsImpact >= Table.seuilTraverse && CalculImpact.Rang(t.derriere) < CalculImpact.Rang(t.zone))
@@ -159,6 +174,7 @@ public class Blessures : MonoBehaviour
         var d = new DonneesImpact
         {
             degatsImpact = i.degatsImpact, zone = t.zone, type = i.type, surprise = Surpris, dejaTouchee = tete ? cranes : coeur ? coeurs : 0,
+            fragile = t.zone == ZoneDuCorps.Genou && VieuxGenou >= 0 && t.cote == VieuxGenou,
         };
         if (protection == null) TryGetComponent(out protection);
         if (protection != null) protection.Completer(ref d, i);

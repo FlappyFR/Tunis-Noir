@@ -339,6 +339,8 @@ public sealed class Banc
             appareil.enabled = false;
             appareil.nearClipPlane = 0.02f;
         }
+        // Une caméra éteinte ne « voit » personne : sans cela, les corps auraient une image de retard sur ce qu'ils tiennent
+        foreach (var s in UnityEngine.Object.FindObjectsByType<SkinnedMeshRenderer>()) s.forceMatrixRecalculationPerRender = true;
         appareil.fieldOfView = champ;
         appareil.transform.position = depuis;
         appareil.transform.LookAt(cible);
