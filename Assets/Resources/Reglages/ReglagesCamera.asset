@@ -1,0 +1,96 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc2acdcfbf7b4a346a44584100e1a943, type: 3}
+  m_Name: ReglagesCamera
+  m_EditorClassIdentifier: Assembly-CSharp::ReglagesCamera
+  marche:
+    distance: 2.6
+    hauteur: 1.55
+    decalage: 0.45
+    champ: 55
+  trot:
+    distance: 3
+    hauteur: 1.55
+    decalage: 0.4
+    champ: 58
+  sprint:
+    distance: 3.6
+    hauteur: 1.5
+    decalage: 0.3
+    champ: 64
+  accroupi:
+    distance: 2.3
+    hauteur: 1.1
+    decalage: 0.45
+    champ: 55
+  auJuge:
+    distance: 2.2
+    hauteur: 1.55
+    decalage: 0.5
+    champ: 55
+  enVisee:
+    distance: 1.4
+    hauteur: 1.6
+    decalage: 0.5
+    champ: 40
+  aCouvert:
+    distance: 2.2
+    hauteur: 1.45
+    decalage: 0.6
+    champ: 52
+  suspendu:
+    distance: 3.2
+    hauteur: 1.4
+    decalage: 0
+    champ: 58
+  nage:
+    distance: 3.4
+    hauteur: 0.6
+    decalage: 0
+    champ: 58
+  sousLEau:
+    distance: 2.8
+    hauteur: 0.6
+    decalage: 0
+    champ: 58
+  retardHorizontal: 0.08
+  retardVertical: 0.2
+  retardCorpsAuSol: 0.25
+  dureeEloigner: 0.4
+  dureeRapprocher: 0.2
+  limiteHaut: 70
+  limiteBas: 60
+  rayon: 0.2
+  vitesseRecul: 2
+  attenteAvantRecul: 0.3
+  debutTransparence: 0.8
+  finTransparence: 0.4
+  largeurRuelle: 1.8
+  distanceRuelle: 1.9
+  decalageRuelle: 0.15
+  avanceRuelle: 2
+  dureeEpaule: 0.25
+  attenteEpaule: 1
+  mouvements: 1
+  balancement: 0.015
+  receptionParMetre: 0.04
+  receptionMaximum: 0.12
+  dureeReception: 0.25
+  champChute: 68
+  elevationBord: 0.2
+  sensibiliteSouris: 0.12
+  vitesseStick: {x: 240, y: 150}
+  zoneMorte: 0.12
+  exposantStick: 1.8
+  inverserVertical: 0
+  attenteRecentrage: 1.5
+  vitesseRecentrage: 60

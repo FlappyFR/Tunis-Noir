@@ -154,6 +154,8 @@ public class CommandesArmes : MonoBehaviour
             // Pendant une recharge en gardant la visée, la caméra ne recule pas pour revenir aussitôt
             bool course = posture.Mouvement == Mouvement.Course || posture.Mouvement == Mouvement.Sprint;
             vue.IsAiming = posture.ViseeActive || (arme.Occupee && viser.IsPressed() && !roue.Ouverte && !course);
+            vue.ArmeLevee = levee && !vue.IsAiming;
+            if (posture.Fiche != null) vue.DureeVisee = ConversionStats.LeverEnVisee(posture.Fiche.Mobilite);
             vue.RegardBloque = roue.Ouverte;
         }
         if (menace != null)
@@ -179,7 +181,7 @@ public class CommandesArmes : MonoBehaviour
             personnage.AuPas = false;
             personnage.AccroupiBloque = false;
         }
-        if (vue != null) vue.IsAiming = vue.RegardBloque = false;
+        if (vue != null) vue.IsAiming = vue.ArmeLevee = vue.RegardBloque = false;
         if (menace != null)
         {
             menace.IsAiming = false;

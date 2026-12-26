@@ -23,7 +23,11 @@ public class CommandesJoueur : MonoBehaviour
     public Vector2 Stick { get; private set; }
     public bool SprintMaintenu { get; private set; }
 
+    /// <summary>La dernière commande donnée vient de la manette (et non du clavier ou de la souris).</summary>
+    public static bool ALaManette { get; private set; }
+
     private ThirdPersonController personnage;
+    private ThirdPersonCamera vue;
     private MoteurDeplacement moteur;
     private InputAction bouger, marcher, sprinter, sprinterStick, accroupir;
     private bool sprintDuStick;   // clic du stick gauche : le sprint reste jusqu'à ce que le stick revienne au centre
@@ -85,6 +89,8 @@ public class CommandesJoueur : MonoBehaviour
         Stick = Vector2.ClampMagnitude(bouger.ReadValue<Vector2>(), 1f);
         float force = Stick.magnitude;
         bool bouge = force > 0.1f;
+        if (bouge && bouger.activeControl != null) ALaManette = bouger.activeControl.device is Gamepad;
+        else if (Mouse.current != null && Mouse.current.delta.ReadValue().sqrMagnitude > 4f) ALaManette = false;
 
         if (marcher.WasPressedThisFrame()) MarcheChoisie = !MarcheChoisie;
         if (accroupir.WasPressedThisFrame() && !personnage.AccroupiBloque) moteur.AccroupiVoulu = !moteur.AccroupiVoulu;
@@ -118,10 +124,13 @@ public class CommandesJoueur : MonoBehaviour
 
     public Vector3 AvantDeLaVue()
     {
-        var vue = personnage.Vue;
-        if (vue == null) return Vector3.forward;
-        Vector3 avant = Vector3.ProjectOnPlane(vue.forward, Vector3.up);
-        if (avant.sqrMagnitude < 0.0001f) avant = Vector3.ProjectOnPlane(vue.up, Vector3.up); // caméra à la verticale
+        var oeil = personnage.Vue;
+        if (oeil == null) return Vector3.forward;
+        if (vue == null) vue = oeil.GetComponent<ThirdPersonCamera>();
+        // Pendant qu'on regarde autour de soi, on continue d'aller dans la direction d'avant
+        if (vue != null && vue.isActiveAndEnabled && vue.YawDuCorps != vue.Yaw) return Quaternion.Euler(0f, vue.YawDuCorps, 0f) * Vector3.forward;
+        Vector3 avant = Vector3.ProjectOnPlane(oeil.forward, Vector3.up);
+        if (avant.sqrMagnitude < 0.0001f) avant = Vector3.ProjectOnPlane(oeil.up, Vector3.up); // caméra à la verticale
         return avant.normalized;
     }
 
