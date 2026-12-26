@@ -39,6 +39,7 @@ public class CommandesJoueur : MonoBehaviour
     private MoteurDeplacement moteur;
     private InputAction bouger, marcher, sprinter, sprinterStick, accroupir, sauter, lacher, couvrir;
     private ACouvert couvert;
+    private Nage nage;
     private Saut saut;
     private Grimper grimper;
     private Suspension suspension;
@@ -82,6 +83,7 @@ public class CommandesJoueur : MonoBehaviour
         rattrapage = GetComponent<RattrapageBord>();
         echelle = GetComponent<MonterEchelle>();
         couvert = GetComponent<ACouvert>();
+        nage = GetComponent<Nage>();
     }
 
     private static InputAction Bouton(string nom, params string[] touches)
@@ -123,11 +125,13 @@ public class CommandesJoueur : MonoBehaviour
         bool sAccroupit = accroupir.WasPressedThisFrame() && !personnage.AccroupiBloque;
         if ((sAccroupit || lacher.WasPressedThisFrame()) && LacherPrise()) sAccroupit = false;
         if (sAccroupit && couvert != null && couvert.EnCours) { couvert.BasculerAccroupi(); sAccroupit = false; }
-        if (sAccroupit) moteur.AccroupiVoulu = !moteur.AccroupiVoulu;
+        bool dansLEau = nage != null && nage.EnCours;
+        if (sAccroupit && !dansLEau) moteur.AccroupiVoulu = !moteur.AccroupiVoulu;
 
         if (sprinterStick.WasPressedThisFrame()) sprintDuStick = true;
         if (!bouge) sprintDuStick = false;
         SprintMaintenu = sprinter.IsPressed() || sprintDuStick;
+        if (dansLEau) { Nager(); return; }
 
         // Stick à moitié : marche. Deux seuils, pour ne pas hésiter entre marche et trot
         stickAuTrot = force > (stickAuTrot ? seuilDuTrot - 0.08f : seuilDuTrot + 0.04f);
@@ -153,11 +157,35 @@ public class CommandesJoueur : MonoBehaviour
         if (sauter.WasPressedThisFrame()) SauterOuGrimper();
     }
 
+    // Dans l'eau : le saut fait monter ou sortir, s'accroupir fait descendre ou plonger
+    private void Nager()
+    {
+        moteur.Ordonner(DansLeMonde(Stick), Allure.Marche);
+        moteur.FaceVers = Vector3.zero;
+        bool descend = accroupir.IsPressed() || lacher.IsPressed(), monte = sauter.IsPressed();
+        nage.Diriger(DirectionDeNage(), SprintMaintenu, (monte ? 1f : 0f) - (descend ? 1f : 0f));
+        if (nage.Phase != PhaseNage.Surface) return;
+        if (accroupir.WasPressedThisFrame() || lacher.WasPressedThisFrame()) nage.Plonger();
+        else if (sauter.WasPressedThisFrame()) nage.Sortir();
+    }
+
+    // Sous l'eau, il va où regarde la caméra, vers le haut comme vers le bas. Elle est toujours un peu au-dessus de lui : 10° vers le bas veut dire « tout droit ».
+    private Vector3 DirectionDeNage()
+    {
+        Vector3 plat = DansLeMonde(Stick);
+        if (nage.Phase == PhaseNage.Surface || personnage.Vue == null || Stick.sqrMagnitude < 0.01f) return plat;
+        float penche = Mathf.DeltaAngle(0f, personnage.Vue.eulerAngles.x) - 10f;
+        penche = Mathf.Sign(penche) * Mathf.Max(0f, Mathf.Abs(penche) - 6f) * 1.15f;
+        Vector3 avant = AvantDeLaVue(), droite = Vector3.Cross(Vector3.up, avant);
+        return (Quaternion.AngleAxis(Mathf.Clamp(penche, -85f, 85f), droite) * avant * Stick.y + droite * Stick.x).normalized;
+    }
+
     private void SauterOuGrimper()
     {
         if (couvert != null && couvert.EnCours) { couvert.Sauter(); return; }
         if (suspension != null && suspension.EnCours) { suspension.Remonter(); return; }
         if (echelle != null && (echelle.EnCours || (moteur.AuSol && echelle.Demander(moteur.DirectionVoulue.sqrMagnitude > 0.01f ? moteur.DirectionVoulue.normalized : transform.forward)))) return;
+        if (nage != null && nage.DemanderPlongeon()) return;
         if (grimper != null && grimper.Demander()) return;
         if (rattrapage != null && !moteur.AuSol) rattrapage.DemanderUnElan();
         if (saut != null) saut.Demander();

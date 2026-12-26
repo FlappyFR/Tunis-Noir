@@ -105,16 +105,18 @@ public class Porte : MonoBehaviour
     public void Annoncer(Bruit bruit, GameObject auteur)
     {
         PorteOuverte?.Invoke(this, bruit, auteur);
-        if (bruit != Bruit.Silencieux) Jouer(poignee, bruit == Bruit.Fort ? 1f : 0.45f);
+        if (bruit == Bruit.Silencieux) return;
+        Jouer(poignee, SonsDuCorps.ParDefaut.poignee, bruit == Bruit.Fort ? 1f : 0.45f);
+        if (bruit != Bruit.Fort) Jouer(null, SonsDuCorps.ParDefaut.porteGrince, 0.5f);
     }
 
-    public void Resister() => Jouer(bloquee, 0.6f);
+    public void Resister() => Jouer(bloquee, SonsDuCorps.ParDefaut.porteVerrouillee, 0.6f);
 
     /// <summary>Coup d'épaule sur une porte verrouillée. Vrai : le verrou a cédé.</summary>
     public bool Heurter()
     {
         Coups++;
-        Jouer(claque, 0.9f);
+        Jouer(claque, SonsDuCorps.ParDefaut.porteChoc, 0.9f);
         if (verrou != Verrou.Fragile || Coups < coupsAvantDeCeder) return false;
         verrou = Verrou.Aucun;
         return true;
@@ -165,14 +167,14 @@ public class Porte : MonoBehaviour
         {
             // Elle tape le mur et revient de 10 à 20 degrés si elle arrive fort
             float retour = Mathf.Lerp(0f, 18f, Mathf.InverseLerp(40f, 260f, Vitesse));
-            if (Vitesse > 80f) Jouer(claque, Mathf.InverseLerp(40f, 400f, Vitesse));
+            if (Vitesse > 80f) Jouer(claque, SonsDuCorps.ParDefaut.porteChoc, Mathf.InverseLerp(40f, 400f, Vitesse));
             nouveau = ouvertureMaximum;
             sommetApresChoc = nouveau;
             Vitesse = retour > 0.5f ? -VitessePourRevenir(retour) : 0f;
         }
         if (nouveau <= 0f)
         {
-            if (Angle > 0f) Jouer(ferme, 0.35f);
+            if (Angle > 0f) Jouer(ferme, SonsDuCorps.ParDefaut.porteFerme, 0.35f);
             (nouveau, Vitesse, fermeture) = (0f, 0f, false);
         }
         if (Mathf.Abs(nouveau - Angle) > 0.001f && !Libre(nouveau, nouveau > Angle))
@@ -240,9 +242,11 @@ public class Porte : MonoBehaviour
         else moteur.Pousser(vers * (1.2f * Time.deltaTime));
     }
 
-    private void Jouer(AudioClip clip, float volume)
+    // Le son réglé sur cette porte ; sinon celui de toutes les portes (SonsDuCorps)
+    private void Jouer(AudioClip clip, SonVarie commun, float volume)
     {
-        if (clip == null || volume <= 0.01f) return;
+        if (volume <= 0.01f) return;
+        if (clip == null) { SonsDuJeu.Jouer(commun, Centre(Angle), 1.5f, 30f, volume); return; }
         if (source == null)
         {
             source = gameObject.AddComponent<AudioSource>();

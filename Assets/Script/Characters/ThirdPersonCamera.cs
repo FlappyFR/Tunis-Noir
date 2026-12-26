@@ -431,6 +431,7 @@ public class ThirdPersonCamera : MonoBehaviour
         Vector3 cible = target.CameraFollowPoint;
         if ((cible - suivi).sqrMagnitude > 9f) { suivi = cible; vitesseSuivi = Vector3.zero; } // téléportation
         float lisse = auSol ? r.retardCorpsAuSol : r.retardHorizontal, lisseV = auSol ? r.retardCorpsAuSol : r.retardVertical;
+        if (Situation == SituationCamera.SousLEau) { lisse *= 1.7f; lisseV *= 1.7f; } // un peu plus lente sous l'eau
         suivi.x = Mathf.SmoothDamp(suivi.x, cible.x, ref vitesseSuivi.x, lisse, float.PositiveInfinity, dt);
         suivi.z = Mathf.SmoothDamp(suivi.z, cible.z, ref vitesseSuivi.z, lisse, float.PositiveInfinity, dt);
         suivi.y = Mathf.SmoothDamp(suivi.y, cible.y, ref vitesseSuivi.y, lisseV, float.PositiveInfinity, dt);
@@ -474,10 +475,33 @@ public class ThirdPersonCamera : MonoBehaviour
         Vector3 extras = Vector3.up * ((elevation + reception) * vie)
                          + (Vector3.up * (Mathf.Sin(pasSprint * 2f) * r.balancement) + rotation * Vector3.right * (Mathf.Sin(pasSprint) * r.balancement * 0.6f)) * (balancement * vie);
         Vector3 position = pivot + arriere * distance;
-        transform.position = Avancer(position, position + extras, 0.1f);
+        transform.position = HorsDeLaSurface(Avancer(position, position + extras, 0.1f), dt);
 
         cam.fieldOfView = v.champ;
         Effacer(Vector3.Distance(transform.position, corps));
+    }
+
+    private Nage nage;
+    private float decalageEau;
+
+    // La surface de l'eau ne coupe jamais l'image en deux : la caméra est nettement au-dessus, ou nettement en dessous
+    private Vector3 HorsDeLaSurface(Vector3 p, float dt)
+    {
+        const float marge = 0.16f;
+        if (nage == null && !target.TryGetComponent(out nage)) return p;
+        var eau = ZoneEau.Au(p, 5f); // cherchée d'assez haut : il peut être sous l'eau et elle encore loin au-dessus
+        float voulu = 0f;
+        if (eau != null)
+        {
+            bool dessous = nage.TeteSousLEau && target.CameraFollowOverride == null;
+            voulu = dessous ? Mathf.Min(0f, eau.Surface - marge - p.y) : Mathf.Max(0f, eau.Surface + marge - p.y);
+        }
+        // Sortir la tête de l'eau fait passer la caméra de l'autre côté en deux ou trois images
+        decalageEau = Mathf.MoveTowards(decalageEau, voulu, Mathf.Clamp(Mathf.Abs(voulu - decalageEau) * 14f, 1.5f, 12f) * dt);
+        if (Mathf.Abs(decalageEau) < 0.0005f) return p;
+        Vector3 q = Avancer(p, p + Vector3.up * decalageEau, 0.1f);
+        if (eau != null && Mathf.Abs(q.y - eau.Surface) < 0.07f) q.y = eau.Surface + (voulu >= 0f ? 0.07f : -0.07f);
+        return q;
     }
 
     // Place qu'il y aura pendant la seconde qui vient, si le personnage continue tout droit : un autre poteau arrive peut-être

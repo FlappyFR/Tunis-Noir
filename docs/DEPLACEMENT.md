@@ -1147,10 +1147,10 @@ Exemple : pour se rattraper à un bord, deux toits suffisent, avec un écart ré
 - [x] Chaque porte, à chaque allure, dans les deux sens : aucun blocage, aucun corps à travers le battant
 - [x] Longer une porte pendant 5 m ne l'ouvre pas
 - [ ] Enchaîner sprint, porte, saut agressif, rattrapage et couvert : aucun arrêt involontaire
-- [ ] Nage à 0,8 et 1,5 m/s en surface, 0,9 et 1,4 m/s sous l'eau
-- [ ] Apnée de 50 s en nage lente avec un souffle de 100, et de 35 s avec un souffle de 50
-- [ ] Traverser le tunnel, ramasser l'objet, sortir par le bord et par l'échelle
-- [ ] Chute de 12 m dans le grand bain : 16 points
+- [x] Nage à 0,8 et 1,5 m/s en surface, 0,9 et 1,4 m/s sous l'eau
+- [x] Apnée de 50 s en nage lente avec un souffle de 100, et de 35 s avec un souffle de 50
+- [x] Traverser le tunnel, ramasser l'objet, sortir par le bord et par l'échelle
+- [x] Chute de 12 m dans le grand bain : 16 points
 - [ ] Chaque ligne du tableau « Cas précis » de la partie 12
 - [ ] 1 000 commandes au hasard pendant 10 minutes : aucun blocage, aucune sortie du décor
 - [ ] Les deux pieds touchent le sol à l'arrêt, sur l'escalier et sur la pente de 20°

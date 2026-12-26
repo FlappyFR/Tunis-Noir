@@ -100,6 +100,7 @@ public class Descendre : MonoBehaviour
         // Place en bas, ou le long du mur
         Vector3 enBas = e != null ? e.A(0f) + e.Normale * 0.42f : b.point + b.normale * 0.42f;
         arrivee = suspendu ? Mathf.Max(suspension.Place(b).y, b.point.y - b.vide) : b.point.y - b.vide;
+        if (eau && e == null) arrivee = Mathf.Max(arrivee, b.surface - 1.2f); // il se laisse glisser dans l'eau
         if (!moteur.PlaceLibre(new Vector3(enBas.x, arrivee, enBas.z), suspendu ? moteur.Reglages.hauteurDebout : moteur.Reglages.hauteurAccroupi)) return false;
         etat.Duree = g == Geste.DescendreMain ? dureeMain : g == Geste.DescendreAssis ? dureeAssis : dureeSuspendre;
         etat.PartEngagee = suspendu ? 2f : 0.9f; // 2 : jusqu'au bout, même s'il pousse encore le stick

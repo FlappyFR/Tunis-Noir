@@ -550,8 +550,11 @@ public class AnimationCorps : MonoBehaviour
     private bool etire;
 
     private float dureeEtirement, tempsEtirement;
-    private float melangeDemande = -1f, tempsElan = 99f, dtAvant = 1f / 60f;
+    private float melangeDemande = -1f, tempsElan = 99f, dureeRaccord = 0.02f, dtAvant = 1f / 60f;
     private bool aUneHistoire;
+
+    /// <summary>Part qui reste du raccord en cours : 1 = encore l'ancienne pose, 0 = la nouvelle.</summary>
+    public float ResteDuRaccord { get; private set; }
 
     /// <summary>Le prochain changement de pose sera raccordé en « duree » secondes.</summary>
     public void Melanger(float duree) => melangeDemande = Mathf.Max(melangeDemande, duree);
@@ -617,6 +620,7 @@ public class AnimationCorps : MonoBehaviour
             Vector3 axe = x0 > 1e-5f ? ecart / x0 : Vector3.up;
             elanBassin = Calculer(axe, x0, Vector3.Dot(bassinDernier - bassinAvantDernier, axe) / dtAvant, melangeDemande);
             tempsElan = 0f;
+            dureeRaccord = Mathf.Max(0.02f, melangeDemande);
             if (etire)
             {
                 for (int i = 0; i < os.Length; i++) { place[i] = os[i].localPosition; etirement[i] -= place[i]; }
@@ -634,9 +638,11 @@ public class AnimationCorps : MonoBehaviour
         }
         melangeDemande = -1f;
         if (dureeDuGuide > 0f) for (int m = 0; m < 4; m++) (boutVoulu[m], pliVoulu[m]) = (Bout(m), Squelette.Direction(Membre(m)));
+        ResteDuRaccord = 0f;
         if (tempsElan < 1.5f)
         {
             tempsElan += dt;
+            ResteDuRaccord = Reste(new Elan { x0 = 1f, duree = dureeRaccord }, tempsElan);
             for (int i = 0; i < os.Length; i++)
             {
                 float x = Reste(elans[i], tempsElan);

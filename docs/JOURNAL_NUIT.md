@@ -20,6 +20,7 @@ Point de départ : étiquette Git `avant-nuit`. Pour tout annuler : `git reset -
 | DEPLACEMENT | 10. Grimper, descendre, se rattraper | faite | 87 réussies : murs de 0,3 à 2,2 m, toits à 3, 5, 6 et 8 m, trois balcons, échelle ; les mains à moins de 2 cm du vrai bord |
 | DEPLACEMENT | 11. Les mains, puis les portes | faite | portes simple, double, verrouillée, verrou fragile, bloquée ; pousser, tirer, coup d'épaule ; murs effleurés, rampe suivie, arme redressée près d'un mur. Suite complète : 837 nouveaux tests OK ; 2 échecs dus à la vraie souris du PC, OK une fois les tests isolés |
 | DEPLACEMENT | 12. Le couvert | faite | murs de 0,9 à 2 m, coins gauche et droit, au-dessus, à l'aveugle, changement de mur. 123 vérifications propres au couvert, toutes réussies. Suite complète : 950 nouveaux tests OK et 12 échecs sur 3 gestes, qui passent tous quand on les relance (139 puis 183 OK, 0 échec). Anciens tests : 170 OK, 0 échec |
+| DEPLACEMENT | 13. Nager, plonger | faite | Série complète : 1061 OK, 7 échecs (6 dans un même essai de couvert : le clic droit du banc avait été relâché ; 1 genou plié à 158° au lieu de 155° dans une chute). Les deux essais relancés seuls : 44 OK, 0 échec. Le banc remet maintenant aussi les clics. Anciennes suites : 170 OK, 0 échec |
 | VOITURE | 1. Préparer la voiture | faite | 25 réussies : 35 pièces mobiles, 41 points de contact, conduite identique au centimètre |
 | VOITURE | 2. S'asseoir au volant | faite | 22 réussies : mains à moins de 1 cm du volant, deux personnages différents |
 | VOITURE | 3. Le volant et les reprises de mains | faite | 11 réussies : butée à butée à 700°/s, toujours une main dessus, bras jamais croisés |
@@ -131,6 +132,14 @@ Menu **Tunis Noir > Essais > Lancer tous les essais**. Le jeu démarre dans la s
 - **Couvert** : à l'aveugle, la dispersion est de 5,93° ; les balles passent toujours au-dessus ou à côté du mur, jamais dedans.
 - **Tests** : le banc d'essai note maintenant les changements de fenêtre et les souris rebranchées pendant une série, pour expliquer un échec isolé.
 
+- **Eau** : le bassin d'essai est en `(-40, 0, -130)` : pente, grand bain de 4 m, tunnel, échelle, plongeoirs de 1, 3 et 5 m, plateforme de 12 m, objet au fond.
+- **Eau** : après un plongeon, il file sur son élan puis remonte tout seul. Après un plongeon canard (C), il reste sous l'eau, comme demandé.
+- **Eau** : en marchant vers le vide au-dessus de l'eau, il se suspend au bord ; au trot il tombe ; au trot avec la touche de saut il plonge.
+- **Eau** : dans un passage étroit, ses gestes deviennent plus petits pour que les mains et les pieds ne traversent pas les parois.
+- **Eau** : la main touche le fond quand elle peut vraiment l'atteindre (corps à moins de 50 cm environ).
+- **Eau** : dans `GraphicsSettings`, les variantes de brouillard sont gardées dans le jeu construit, sinon l'eau serait claire dans la version finale.
+- **Tests** : quand la fenêtre de Unity passait devant ou derrière, Unity relâchait les touches simulées. C'était la cause des échecs isolés de l'étape 12. Le banc d'essai garde maintenant ses touches.
+
 ## Problèmes notés
 
 - Se relever après une chute : environ une fois sur huit, un os fait un à-coup de 5 à 6 cm au début (le document demande moins de 5). La case n'est donc pas cochée.
@@ -144,5 +153,6 @@ Menu **Tunis Noir > Essais > Lancer tous les essais**. Le jeu démarre dans la s
 - **Ton éditeur Unity ouvert est figé, à cause d'un de mes tests** (une boucle sans fin, corrigée depuis). Je n'ai pas voulu le fermer à ta place. Tu peux le fermer de force : il n'avait rien de non enregistré, seule la scène `Essai` y était ouverte. J'ai continué dans un second éditeur, sur une copie de travail (`%LOCALAPPDATA%\Temp\tn2`) qui pointe vers le même projet.
 - Suspendu, en allant de côté : les jambes bougent peu. À refaire avec une vraie capture.
 - Marche en visée de côté : un pied a glissé d'un coup pendant un lancement complet, mais pas dans le suivant. À surveiller.
-- Sons des portes (poignée, grincement, claquement) : des sons libres sont trouvés, ils seront branchés avec ceux de l'eau.
-- Une longue série de tests peut encore donner un échec isolé qui disparaît quand on relance (radio à la touche R, mur de 1,3 m). Cause pas encore prouvée.
+- ~~Sons des portes~~ : branchés à l'étape 13.
+- ~~Échecs isolés dans une longue série de tests (radio à la touche R, mur de 1,3 m)~~ : réglé à l'étape 13, c'était le changement de fenêtre de Unity.
+- Un corps effondré dans l'eau coule comme sur terre : la poussée de l'eau sur le ragdoll reste à faire. Il se remet à nager dès qu'il reprend ses esprits.

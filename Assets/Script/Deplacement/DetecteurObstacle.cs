@@ -21,6 +21,8 @@ public struct Bord
     public bool placeDerriere;
     /// <summary>De l'eau à moins de 1 m sous l'arête.</summary>
     public bool eau;
+    /// <summary>Hauteur de cette eau dans le monde.</summary>
+    public float surface;
     public Collider objet;
     /// <summary>Le long de l'arête, vers la droite d'un personnage qui regarde le mur.</summary>
     public Vector3 Droite => Vector3.Cross(Vector3.up, -normale);
@@ -188,6 +190,11 @@ public class DetecteurObstacle : MonoBehaviour
         float videLoin = moteur.Rayon(plusLoin, Vector3.down, videMaximum, out var fondLoin) ? bord.point.y - fondLoin.point.y : videMaximum;
         if (videLoin <= marche + 0.02f) return false;
         bord.vide = Mathf.Max(bord.vide, videLoin);
+        // L'eau : sous l'eau, un vide ne fait pas tomber ; juste en dessous du bord, il peut s'y laisser glisser
+        var eau = ZoneEau.Au(bord.point + bord.normale * 0.5f, 1f);
+        if (eau != null && eau.Surface - bord.point.y > 0.5f) return false;
+        bord.eau = eau != null && eau.Surface < bord.point.y && eau.Profondeur(bord.point + bord.normale * 0.5f, moteur) > 1.4f;
+        if (bord.eau) bord.surface = eau.Surface;
         bord.hauteur = bord.point.y - pieds.y;
         bord.objet = face.collider;
         bord.trouve = true;

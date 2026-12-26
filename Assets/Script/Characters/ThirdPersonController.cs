@@ -58,7 +58,9 @@ public class ThirdPersonController : MonoBehaviour
     /// <summary>Si renseigné, la caméra suit ce point au lieu du personnage (le corps au sol pendant un ragdoll).</summary>
     public System.Func<Vector3> CameraFollowOverride { get; set; }
     /// <summary>Point suivi par la caméra.</summary>
-    public Vector3 CameraFollowPoint => CameraFollowOverride != null ? CameraFollowOverride() : transform.position;
+    public Vector3 CameraFollowPoint => CameraFollowOverride != null ? CameraFollowOverride() : transform.position + DecalageCamera;
+    /// <summary>Décalage du point suivi. Dans l'eau, la caméra suit le bassin : les pieds passent derrière.</summary>
+    public Vector3 DecalageCamera { get; set; }
     public Animator Animator => animator;
     public float Radius => controller != null ? controller.radius : GetComponent<CharacterController>().radius;
 
@@ -108,6 +110,12 @@ public class ThirdPersonController : MonoBehaviour
         Composant<ContactsMains>();
         Composant<ACouvert>();
         Composant<PoseCouvert>();
+        Composant<Nage>();
+        Composant<PoseNage>();
+        Composant<Apnee>();
+        Composant<Mouille>();
+        Composant<EffetsEau>();
+        Composant<Ramasser>();
         Composant<PanneauDeplacement>();
 
         if (animator == null) animator = GetComponentInChildren<Animator>();

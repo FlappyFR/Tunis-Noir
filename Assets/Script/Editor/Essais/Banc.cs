@@ -146,7 +146,45 @@ public sealed class Banc
         souris = InputSystem.AddDevice<Mouse>("EssaiSouris");
         InputSystem.onDeviceChange += SurPeripherique;
         Application.focusChanged += SurFenetre;
+        InputSystem.onBeforeUpdate += GarderLesTouches;
+        InputSystem.onAfterUpdate += RemettreLesTouches;
     }
+
+    private static readonly System.Reflection.FieldInfo editeurActif = typeof(InputSystem).Assembly.GetType("UnityEngine.InputSystem.InputManager")?.GetField("m_EditorIsActive", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+    private static readonly System.Reflection.PropertyInfo gestionnaire = typeof(InputSystem).GetProperty("manager", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.Public);
+
+    // Quand la fenêtre de Unity revient devant, le système d'entrées remet tous les périphériques à zéro : les touches du banc se relâcheraient au milieu d'un essai.
+    // On lui fait croire que la fenêtre n'a pas changé.
+    private static void GarderLesTouches()
+    {
+        if (editeurActif == null || gestionnaire == null) return;
+        editeurActif.SetValue(gestionnaire.GetValue(null), UnityEditorInternal.InternalEditorUtility.isApplicationActive);
+    }
+
+    // Filet de sécurité : si elles ont quand même été relâchées, elles sont remises dans la même image
+    private void RemettreLesTouches()
+    {
+        if (clavier == null || !clavier.added || InputState.currentUpdateType != InputUpdateType.Dynamic) return;
+        if (souris != null && souris.added && ((droite && !souris.rightButton.isPressed && droiteVue) || (gauche && !souris.leftButton.isPressed && gaucheVue)))
+        {
+            Note("Unity a relâché la souris : remise");
+            var s = new MouseState();
+            if (gauche) s = s.WithButton(MouseButton.Left);
+            if (droite) s = s.WithButton(MouseButton.Right);
+            if (milieu) s = s.WithButton(MouseButton.Middle);
+            InputState.Change(souris, s);
+        }
+        if (souris != null && souris.added) (droiteVue, gaucheVue) = (droite && souris.rightButton.isPressed, gauche && souris.leftButton.isPressed);
+        foreach (var k in touches)
+        {
+            if (clavier[k].isPressed) continue;
+            Note("Unity a relâché les touches : remises");
+            InputState.Change(clavier, new KeyboardState(touches.ToArray()));
+            return;
+        }
+    }
+
+    private bool droiteVue, gaucheVue; // le bouton a bien été vu enfoncé : s'il ne l'est plus, ce n'est pas nous
 
     // Une souris rebranchée ou réveillée pendant un essai fausserait le résultat : on la coupe aussi, et on l'écrit
     private void SurPeripherique(InputDevice d, InputDeviceChange quoi)
@@ -165,6 +203,8 @@ public sealed class Banc
         Boucle(false);
         InputSystem.onDeviceChange -= SurPeripherique;
         Application.focusChanged -= SurFenetre;
+        InputSystem.onBeforeUpdate -= GarderLesTouches;
+        InputSystem.onAfterUpdate -= RemettreLesTouches;
         foreach (var d in InputSystem.devices.Where(d => d.name.StartsWith("Essai")).ToArray()) InputSystem.RemoveDevice(d);
         foreach (var d in vrais) if (d.added) InputSystem.EnableDevice(d);
         vrais = Array.Empty<InputDevice>();

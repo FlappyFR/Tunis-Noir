@@ -1,0 +1,152 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e3f92970afecbd44990dc7ba988ce83e, type: 3}
+  m_Name: SonsDuCorps
+  m_EditorClassIdentifier: Assembly-CSharp::SonsDuCorps
+  grosseEclaboussure:
+    fichiers:
+    - {fileID: 8300000, guid: b21b23155eda3044c8604b158972927b, type: 3}
+    - {fileID: 8300000, guid: 135e85c6d2af11f4099c604889af103b, type: 3}
+    - {fileID: 8300000, guid: 7737e0a32d6e8e14183e7b95c015eacc, type: 3}
+    volume: 1
+    hauteur: 1
+    variation: 0.05
+  petiteEclaboussure:
+    fichiers:
+    - {fileID: 8300000, guid: ff00da4cf61c48d4e8590aa5e3e6d368, type: 3}
+    - {fileID: 8300000, guid: 259d6e3d25594854aba1b17380a12f08, type: 3}
+    - {fileID: 8300000, guid: 278aaaa89dc5b9246a750605f8469168, type: 3}
+    volume: 0.7
+    hauteur: 1
+    variation: 0.1
+  brassee:
+    fichiers:
+    - {fileID: 8300000, guid: 3e92e907408b75642b317fee24255564, type: 3}
+    - {fileID: 8300000, guid: 528d55587d9b2f3488cff769fbb45425, type: 3}
+    - {fileID: 8300000, guid: 15a7a5a44ef5b45418eac9d04f499535, type: 3}
+    - {fileID: 8300000, guid: aef31ba3e52a70e4d949e56ac6838a2d, type: 3}
+    volume: 0.45
+    hauteur: 1
+    variation: 0.08
+  pasDansLEau:
+    fichiers:
+    - {fileID: 8300000, guid: 671b46442f1a1644a923413e7680ed68, type: 3}
+    - {fileID: 8300000, guid: 1f7c57d5eeaab6b41bc8099526e87c46, type: 3}
+    - {fileID: 8300000, guid: c38b6cba60b7d33458a405b10c267f59, type: 3}
+    volume: 0.5
+    hauteur: 1
+    variation: 0.1
+  bulles:
+    fichiers:
+    - {fileID: 8300000, guid: 06fdcd2d9b1458d42bb3681880b1cb6a, type: 3}
+    - {fileID: 8300000, guid: 1fb49f72263ba37478be0e23c2746080, type: 3}
+    - {fileID: 8300000, guid: b3b04801ca14ec94c9689209e1af4cba, type: 3}
+    - {fileID: 8300000, guid: 96bd71a9692ed4b48a1e88ccfaa870a9, type: 3}
+    - {fileID: 8300000, guid: 2eea97795f74bdd4ea9b4846b4156fdf, type: 3}
+    volume: 0.5
+    hauteur: 1
+    variation: 0.12
+  goutte:
+    fichiers:
+    - {fileID: 8300000, guid: 0a6973b50ad311e4288f7d33ac801d2f, type: 3}
+    - {fileID: 8300000, guid: f71d150787b52dc469a28e9f0a48b8e3, type: 3}
+    - {fileID: 8300000, guid: d63b48e8c3c640e4491503bd6ae38da8, type: 3}
+    - {fileID: 8300000, guid: a686688a628af8348b0c5dd0cb2c66b2, type: 3}
+    - {fileID: 8300000, guid: 4d1d2c53ec7ba6447a09ee2e2804d784, type: 3}
+    volume: 0.25
+    hauteur: 1
+    variation: 0.12
+  sousLEau: {fileID: 8300000, guid: eb8eb6d7d5ca4c640baf016f2eaa8cc5, type: 3}
+  coeur:
+    fichiers:
+    - {fileID: 8300000, guid: 9cfdcc105f4fada459fb8f1e78425ccc, type: 3}
+    volume: 0.9
+    hauteur: 1
+    variation: 0.01
+  toux:
+    fichiers:
+    - {fileID: 8300000, guid: adb24bff1fae344419093ea98cd417af, type: 3}
+    - {fileID: 8300000, guid: 0e58cfc663feda443b0fe573ab8a5124, type: 3}
+    - {fileID: 8300000, guid: 07828f92e2aef2540a3c49ee85d4778f, type: 3}
+    - {fileID: 8300000, guid: 37cfc2673e1b5f44aa918b927aa87ab0, type: 3}
+    volume: 0.8
+    hauteur: 1
+    variation: 0.03
+  inspiration:
+    fichiers:
+    - {fileID: 8300000, guid: 190e0b7198150f64cac07930ea8228a4, type: 3}
+    - {fileID: 8300000, guid: cf7464f545a6dcb4b9acab6d5f7e91a8, type: 3}
+    volume: 0.8
+    hauteur: 1
+    variation: 0.03
+  essouffle: {fileID: 8300000, guid: ba8c90a3031af0248a142f590b084d5a, type: 3}
+  poignee:
+    fichiers:
+    - {fileID: 8300000, guid: bf5b086cc33f6ae42a5d208f18da6018, type: 3}
+    - {fileID: 8300000, guid: c85a6570b04475c478e7d9fb35b2d29d, type: 3}
+    volume: 0.5
+    hauteur: 1
+    variation: 0.05
+  porteFerme:
+    fichiers:
+    - {fileID: 8300000, guid: 085b4f33bc113cc49a7ac2281cfc9dcd, type: 3}
+    - {fileID: 8300000, guid: b8a258d8aa8e53c47994fb22d2451149, type: 3}
+    - {fileID: 8300000, guid: 482ff12edf76cdd47b2d936444f156e8, type: 3}
+    volume: 0.75
+    hauteur: 1
+    variation: 0.05
+  porteVerrouillee:
+    fichiers:
+    - {fileID: 8300000, guid: 43c4d1ea4b0c0c442a708b44007a83ae, type: 3}
+    - {fileID: 8300000, guid: 06be03775c78e1044b9b839f9ce7f837, type: 3}
+    volume: 0.6
+    hauteur: 1
+    variation: 0.05
+  porteChoc:
+    fichiers:
+    - {fileID: 8300000, guid: 17d893694dbb7314092086e1f4f8d2bf, type: 3}
+    - {fileID: 8300000, guid: 08c02484f02363e4a9d468fdb0ab438b, type: 3}
+    volume: 1
+    hauteur: 1
+    variation: 0.05
+  porteGrince:
+    fichiers:
+    - {fileID: 8300000, guid: 714477b429be0b24c808885976f4fd0f, type: 3}
+    volume: 0.25
+    hauteur: 1
+    variation: 0.08
+  pasMarche:
+    fichiers:
+    - {fileID: 8300000, guid: e42533f6497dc5a4790cae3a3b6da117, type: 3}
+    - {fileID: 8300000, guid: e5e2c20fde03be9409c679641bf86e5c, type: 3}
+    - {fileID: 8300000, guid: 6163d60f502f0d343a0ae133126b54c6, type: 3}
+    - {fileID: 8300000, guid: 2f77b75e284ea734191c43f59d766931, type: 3}
+    - {fileID: 8300000, guid: 8c311fb508950004ab768fedb40d2bb4, type: 3}
+    - {fileID: 8300000, guid: 295ee2a810042544698387319a91044a, type: 3}
+    - {fileID: 8300000, guid: 91ca2ef1ddebd0140bd8a8804bd9f058, type: 3}
+    - {fileID: 8300000, guid: 19eb68efb5919114bbd0c6bed88a8337, type: 3}
+    volume: 0.35
+    hauteur: 1
+    variation: 0.06
+  pasCourse:
+    fichiers:
+    - {fileID: 8300000, guid: a50718ff70d5a26419f34eb998cc4a5e, type: 3}
+    - {fileID: 8300000, guid: b5f659eec728ee74f922cea81897c51f, type: 3}
+    - {fileID: 8300000, guid: 743c273b9ae4b9d42974fba95bfc6a8a, type: 3}
+    - {fileID: 8300000, guid: 7e7ffced2f390764db08b5cd5b18e2a7, type: 3}
+    - {fileID: 8300000, guid: 470c1d0ddbfe12942a7bc028c4ce8796, type: 3}
+    - {fileID: 8300000, guid: 8353119d13b15b847b8df4d0725e4d69, type: 3}
+    - {fileID: 8300000, guid: c13f062fb3e7e674088923c6c19e15e1, type: 3}
+    - {fileID: 8300000, guid: 7159ec5b7e81aae4485ac3fa3e077eab, type: 3}
+    volume: 0.6
+    hauteur: 1
+    variation: 0.06

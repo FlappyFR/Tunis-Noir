@@ -1,0 +1,38 @@
+using UnityEngine;
+
+/// <summary>
+/// Tous les sons du personnage à pied : eau, souffle, cœur, portes, pas. Un seul fichier de réglages, dans Assets/Resources/Reglages.
+/// Les fichiers viennent de BigSoundBank (CC0), voir docs/SONS.md. Un emplacement vide est muet.
+/// </summary>
+[CreateAssetMenu(menuName = "Tunis Noir/Sons du corps")]
+public class SonsDuCorps : ScriptableObject
+{
+    [Header("Eau")]
+    public SonVarie grosseEclaboussure = new SonVarie();
+    public SonVarie petiteEclaboussure = new SonVarie(), brassee = new SonVarie(), pasDansLEau = new SonVarie(), bulles = new SonVarie(), goutte = new SonVarie();
+    [Tooltip("Tourne en boucle tant que la tête est sous l'eau.")] public AudioClip sousLEau;
+    [Header("Corps")]
+    public SonVarie coeur = new SonVarie();
+    public SonVarie toux = new SonVarie(), inspiration = new SonVarie();
+    [Tooltip("Respiration forte, en boucle, quand le souffle est bas.")] public AudioClip essouffle;
+    [Header("Portes")]
+    public SonVarie poignee = new SonVarie();
+    public SonVarie porteFerme = new SonVarie(), porteVerrouillee = new SonVarie(), porteChoc = new SonVarie(), porteGrince = new SonVarie();
+    [Header("Pas")]
+    public SonVarie pasMarche = new SonVarie();
+    public SonVarie pasCourse = new SonVarie();
+
+    private static SonsDuCorps parDefaut;
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] private static void Vider() => parDefaut = null;
+
+    /// <summary>Le fichier de réglages, ou une fiche vide (muette) s'il n'existe pas.</summary>
+    public static SonsDuCorps ParDefaut
+    {
+        get
+        {
+            if (parDefaut == null) parDefaut = Resources.Load<SonsDuCorps>("Reglages/SonsDuCorps");
+            if (parDefaut == null) { parDefaut = CreateInstance<SonsDuCorps>(); parDefaut.hideFlags = HideFlags.HideAndDontSave; }
+            return parDefaut;
+        }
+    }
+}

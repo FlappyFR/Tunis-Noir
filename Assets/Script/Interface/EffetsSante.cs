@@ -39,6 +39,8 @@ public class EffetsSante : MonoBehaviour
     [Range(0f, 1f)] [SerializeField] private float volume = 0.8f;
 
     public bool BordsActifs { get => bordsActifs; set => bordsActifs = value; }
+    /// <summary>Manque d'air (nage) : assombrit les bords, de 0 à 1.</summary>
+    public float Manque { get; set; }
     /// <summary>Force du battement en cours, de 0 à 1 (les bords pulsent à ce rythme).</summary>
     public float Pulsation { get; private set; }
     public float BattementsParSeconde => Mathf.Clamp(battementsParSeconde, 0.25f, 2f);
@@ -116,7 +118,7 @@ public class EffetsSante : MonoBehaviour
     private void Update()
     {
         bool critique = sante.EstCritique;
-        if (!critique && presence <= 0f && depuisDegat >= dureeDegat.x + dureeDegat.y)
+        if (!critique && presence <= 0f && Manque <= 0f && depuisDegat >= dureeDegat.x + dureeDegat.y)
         {
             Pulsation = degat = 0f;
             if (bords.enabled) bords.enabled = false;
@@ -145,11 +147,12 @@ public class EffetsSante : MonoBehaviour
             : 1f - Mathf.SmoothStep(0f, 1f, (depuisDegat - dureeDegat.x) / Mathf.Max(0.001f, dureeDegat.y)));
 
         float critiqueVisible = presence * Mathf.Lerp(opaciteDesBords.x, opaciteDesBords.y, Pulsation);
-        float opacite = 1f - (1f - critiqueVisible) * (1f - degat); // les deux se superposent
+        float sang = 1f - (1f - critiqueVisible) * (1f - degat); // les deux se superposent
+        float opacite = 1f - (1f - sang) * (1f - Manque);
         bool visible = bordsActifs && opacite > 0.001f;
         if (bords.enabled != visible) bords.enabled = visible;
         if (!visible) return;
-        Color couleur = Color.Lerp(couleurDesBords, couleurDegat, degat / opacite);
+        Color couleur = Color.Lerp(Color.black, Color.Lerp(couleurDesBords, couleurDegat, degat / Mathf.Max(0.001f, sang)), sang / opacite);
         couleur.a = opacite;
         bords.color = couleur;
     }
@@ -157,6 +160,7 @@ public class EffetsSante : MonoBehaviour
     private void Jouer(AudioClip clip)
     {
         if (clip != null) source.PlayOneShot(clip, volume);
+        else if (SonsDuCorps.ParDefaut.coeur.Choisir(out var commun, out float force, out _)) source.PlayOneShot(commun, volume * force);
     }
 
     // Dégradé transparent au centre, opaque aux bords (étiré à la taille de l'écran)

@@ -112,7 +112,7 @@ public class Grimper : MonoBehaviour
     {
         Vector3 v = moteur.Vitesse;
         if (!Preparer(b, g, duree, depuis, g == Geste.MonterPas ? 0.8f : 0.85f)) return false;
-        if (g == Geste.SeHisser || g == Geste.SuspenduRemonter) moteur.Souffle.Changer(souffleHisser);
+        if (g == Geste.SeHisser || g == Geste.SuspenduRemonter || g == Geste.SortieBord) moteur.Souffle.Changer(souffleHisser);
         // Un dessus étroit : il passe de l'autre côté dans l'élan
         avanceEnsuite = b.epaisseur < 0.35f && b.placeDerriere;
         yArrivee = b.point.y;
@@ -134,19 +134,19 @@ public class Grimper : MonoBehaviour
         return true;
     }
 
-    /// <summary>Suspendu, il remonte sur le bord. elan : d'un seul mouvement, 0,5 s plus vite.</summary>
-    public bool Remonter(in Bord b, bool elan)
+    /// <summary>Suspendu, il remonte sur le bord. elan : d'un seul mouvement, 0,5 s plus vite. g : le même geste depuis l'eau.</summary>
+    public bool Remonter(in Bord b, bool elan, Geste g = Geste.SuspenduRemonter)
     {
         if (!b.accroupi) return false;
-        float depuis = MomentDe(b);
+        float depuis = MomentDe(b, g);
         if (elan) depuis = Mathf.Max(depuis, 0.12f);
-        return Monter(b, Geste.SuspenduRemonter, dureeRemonter * (elan ? 0.62f : 1f), depuis, 0.12f);
+        return Monter(b, g, dureeRemonter * (elan ? 0.62f : 1f), depuis, g == Geste.SortieBord ? 0.25f : 0.12f);
     }
 
     // Moment du geste « remonter » où les pieds sont à cette distance sous le bord
-    private float MomentDe(in Bord b)
+    private float MomentDe(in Bord b, Geste g = Geste.SuspenduRemonter)
     {
-        var m = corps.Catalogue.De(Geste.SuspenduRemonter)?.mesures;
+        var m = corps.Catalogue.De(g)?.mesures;
         if (m == null) return 0f;
         float sous = b.point.y - transform.position.y, t = 0f;
         while (t < m.duree * 0.45f && m.bord.y - m.Chemin(t).y > sous) t += 1f / 60f;

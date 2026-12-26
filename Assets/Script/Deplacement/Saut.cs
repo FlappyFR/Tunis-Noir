@@ -27,6 +27,10 @@ public class Saut : MonoBehaviour
     /// <summary>Temps restant avant de toucher le sol, en secondes.</summary>
     public float TempsAvantLeSol { get; private set; }
     public float SouffleAuDepart { get; private set; }
+    /// <summary>Part des dégâts de chute gardée : un peu d'eau amortit. 1 = tout.</summary>
+    public float PartDesDegats { get; set; } = 1f;
+    /// <summary>Part de la hauteur de saut normale : dans l'eau, il saute moins haut. 1 = tout.</summary>
+    public float FacteurHauteur { get; set; } = 1f;
     public float PremierAppui { get; private set; } = float.NegativeInfinity;
 
     private MoteurDeplacement moteur;
@@ -35,6 +39,7 @@ public class Saut : MonoBehaviour
     private Sante sante;
     private SautAgressif agressif;
     private MainsIK mains;
+    private Nage nage;
     private Etat etat, reception;
     private float demandeA = float.NegativeInfinity, quitteA, debutFlexion;
     private bool aSaute, decolle, receptionSouple, coureur;
@@ -50,6 +55,8 @@ public class Saut : MonoBehaviour
         etat = new Etat("Saut", Priorites.EnLAir) { PrendLeHaut = true, Melange = 0.1f, VerrouillerLesPieds = true, Debut = Flechir };
         reception = new Etat("Réception", Priorites.Geste) { VerrouillerLesPieds = true, PiloteLeCorps = true, IK = new Poids(1f, 0.6f, 0f, 0f), Fin = _ => { mains.ToutLacher(); corps.FinirLeGeste(0.25f); } };
     }
+
+    private void Start() => nage = GetComponent<Nage>(); // ajouté après celui-ci
 
     /// <summary>Un autre geste prend le corps (il attrape un bord) : ce n'est plus un saut.</summary>
     public void Oublier()
@@ -131,7 +138,7 @@ public class Saut : MonoBehaviour
         decolle = aSaute = true;
         var r = moteur.Reglages;
         moteur.Souffle.Changer(r.souffleSaut);
-        moteur.ImposerVitesse(moteur.Vitesse, Mathf.Sqrt(2f * r.gravite * r.hauteurSaut));
+        moteur.ImposerVitesse(moteur.Vitesse, Mathf.Sqrt(2f * r.gravite * r.hauteurSaut * FacteurHauteur));
         quitteA = Time.time;
         Decolle?.Invoke();
         if (agressif != null) agressif.SurDecollage();
@@ -198,6 +205,13 @@ public class Saut : MonoBehaviour
         }
         // Une marche ou un trottoir : la pose de course suffit
         if (!aSaute && total < 0.35f && corps.GesteEnCours == null) return;
+        // Il va tomber dans l'eau : le corps se tend, les pieds en avant
+        if (nage != null && nage.TombeDansLEau && !(aSaute && ecoule < 0.3f))
+        {
+            if (corps.GesteEnCours != Geste.SautPieds) corps.Jouer(Geste.SautPieds, 0.25f);
+            else if (corps.TempsDuGeste > 0.34f) corps.VitesseDuGeste = 0f;
+            return;
+        }
 
         const float preparation = 0.26f, foulee = 0.16f;
         bool lourde = moteur.HauteurDeDepart - sol.y >= moteur.Reglages.chuteSansDegat, roule = lourde && moteur.VitesseSol > vitesseRoulade;
@@ -343,7 +357,7 @@ public class Saut : MonoBehaviour
     /// <summary>Applique les dégâts d'une chute de cette hauteur, multipliés par « part ».</summary>
     public float Blesser(float hauteur, float part)
     {
-        float degats = moteur.Reglages.DegatsDeChute(hauteur) * part;
+        float degats = moteur.Reglages.DegatsDeChute(hauteur) * part * PartDesDegats;
         if (degats <= 0f) return 0f;
         if (sante == null) sante = GetComponent<Sante>();
         if (sante != null) sante.RecevoirDegats(degats);

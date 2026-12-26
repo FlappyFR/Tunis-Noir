@@ -33,7 +33,7 @@ Les captures viennent surtout de [LAFAN1](https://github.com/ubisoft/ubisoft-laf
 
 <!-- LISTE AUTOMATIQUE : ne pas modifier entre ces deux lignes -->
 
-63 gestes ont une animation.
+74 gestes ont une animation.
 
 | Geste | Animation | Origine | Durée | Vitesse d'origine | Statut | Autre possibilité |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -100,5 +100,16 @@ Les captures viennent surtout de [LAFAN1](https://github.com/ubisoft/ubisoft-laf
 | Trebucher | Trebucher | [LAFAN1 pushAndFall1_subject4 262-312](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 1.67 s |  | provisoire |  |
 | TrebucherArriere | TrebucherArriere | [LAFAN1 pushAndStumble1_subject5 688-724](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 1.20 s |  | provisoire |  |
 | Vaciller | Vaciller | Poses clés faites pour le projet, départ LAFAN1 sprint1_subject4 | 1.30 s |  | provisoire |  |
+| Surplace | Surplace | Poses clés faites pour le projet, départ LAFAN1 sprint1_subject4 | 1.50 s | 0.77 m/s | provisoire |  |
+| Brasse | Brasse | CMU 126_05 177-230 | 1.77 s | 0.42 m/s | provisoire |  |
+| Crawl | Crawl | CMU 126_11 319-386 | 2.23 s |  | provisoire |  |
+| SurplaceDessous | SurplaceDessous | Poses clés faites pour le projet, départ LAFAN1 sprint1_subject4 | 2.40 s | 0.44 m/s | provisoire |  |
+| NageLente | NageLente | CMU 126_04 217-267 | 1.67 s | 0.67 m/s | provisoire |  |
+| NageRapide | NageRapide | CMU 126_11 319-386 | 2.23 s |  | provisoire |  |
+| ManqueAir | ManqueAir | Poses clés faites pour le projet, départ LAFAN1 sprint1_subject4 | 0.80 s | 1.49 m/s | provisoire |  |
+| PlongeonCanard | PlongeonCanard | Poses clés faites pour le projet, départ LAFAN1 cmu_126_04 | 1.00 s |  | provisoire |  |
+| PlongeonTete | PlongeonTete | Poses clés faites pour le projet, départ LAFAN1 sprint1_subject4 | 0.70 s |  | provisoire |  |
+| SautPieds | SautPieds | Poses clés faites pour le projet, départ LAFAN1 sprint1_subject4 | 0.70 s |  | provisoire |  |
+| SortieBord | SortieBord | Poses clés faites pour le projet, départ LAFAN1 sprint1_subject4 | 1.40 s |  | provisoire |  |
 
 <!-- FIN DE LA LISTE AUTOMATIQUE -->
