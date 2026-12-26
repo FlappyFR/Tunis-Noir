@@ -209,6 +209,7 @@ public class AnimationCorps : MonoBehaviour
         if (!corps.Animator.enabled || dt <= 0f) return;
         foreach (var p in liste) p.voulu = 0f;
         AngleDesJambes = 0f;
+        SuivreLAttente(); // avant d'appliquer les poids : le raccord compare la vraie nouvelle pose
 
         if (geste != null)
         {
@@ -555,6 +556,44 @@ public class AnimationCorps : MonoBehaviour
 
     /// <summary>Part qui reste du raccord en cours : 1 = encore l'ancienne pose, 0 = la nouvelle.</summary>
     public float ResteDuRaccord { get; private set; }
+
+    /// <summary>Ce qu'il fait à l'arrêt : l'attente normale, ou une variante en cours.</summary>
+    public Geste AttenteEnCours => attente;
+
+    /// <summary>Une variante d'attente (changer d'appui, regarder autour...), jouée une fois. Elle s'arrête dès qu'il bouge. Faux s'il n'est pas immobile.</summary>
+    public bool JouerAttente(Geste g, float melange = 0.5f)
+    {
+        if (geste != null || transition != null || PartEnMarche > 0f || moteur.EstAccroupi) return false;
+        var p = Prendre(g);
+        if (p == null) return false;
+        Melanger(melange);
+        p.temps = 0f;
+        foreach (var q in liste) q.poids = q == p ? 1f : 0f; // le raccord se charge du passage d'une pose à l'autre
+        attente = g;
+        return true;
+    }
+
+    /// <summary>Revient à l'attente normale.</summary>
+    public void FinirLAttente(float melange = 0.35f)
+    {
+        if (attente == Geste.Attente) return;
+        var p = Prendre(Geste.Attente);
+        if (geste == null && transition == null && PartEnMarche <= 0f)
+        {
+            Melanger(melange);
+            foreach (var q in liste) q.poids = q == p ? 1f : 0f;
+        }
+        attente = Geste.Attente;
+    }
+
+    private void SuivreLAttente()
+    {
+        if (attente == Geste.Attente) return;
+        if (PartEnMarche > 0.6f || geste != null || transition != null || moteur.EstAccroupi) { attente = Geste.Attente; return; }
+        var p = Prendre(attente);
+        if (p == null) { attente = Geste.Attente; return; }
+        if (!p.mouvement.mesures.boucle && p.temps > p.mouvement.mesures.duree - 0.45f) FinirLAttente(0.6f);
+    }
 
     /// <summary>Le prochain changement de pose sera raccordé en « duree » secondes.</summary>
     public void Melanger(float duree) => melangeDemande = Mathf.Max(melangeDemande, duree);

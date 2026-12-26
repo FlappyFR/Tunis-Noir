@@ -116,6 +116,7 @@ public class ThirdPersonController : MonoBehaviour
         Composant<Mouille>();
         Composant<EffetsEau>();
         Composant<Ramasser>();
+        Composant<CorpsVivant>();
         Composant<PanneauDeplacement>();
 
         if (animator == null) animator = GetComponentInChildren<Animator>();
@@ -197,7 +198,10 @@ public class ThirdPersonController : MonoBehaviour
     private void OnControllerColliderHit(ControllerColliderHit hit)
     {
         var pedestrian = hit.collider.GetComponentInParent<PedestrianAI>();
-        if (pedestrian != null) pedestrian.OnHitByPlayer(this);
+        if (pedestrian == null) return;
+        bool debout = pedestrian.CurrentState is not (PedestrianAI.State.Ragdoll or PedestrianAI.State.GettingUp or PedestrianAI.State.Dead);
+        pedestrian.OnHitByPlayer(this);
+        if (debout && TryGetComponent<Desequilibre>(out var equilibre)) equilibre.Percuter(pedestrian.GetComponentInChildren<Animator>()); // en pleine course, il manque de tomber lui aussi
     }
 
     private void UpdateAnimator(float dt)

@@ -403,6 +403,7 @@ public class ACouvert : MonoBehaviour
             return;
         }
         if (dt <= 0f) return;
+        if (Bouscule(dt)) return;
         if (tenue != null) tenue.SansRepli = true;
         switch (Actuelle)
         {
@@ -412,6 +413,29 @@ public class ACouvert : MonoBehaviour
             case Phase.Colle: Coller(dt); break;
         }
         if (EnCours) { Sortir(dt); Camera(true); }
+    }
+
+    private Vector3 vitesseDuMur;
+    private Rigidbody murMobile;
+
+    // Le mur est une voiture : heurtée, elle le repousse et il trébuche, ou s'effondre si le coup est fort ; si elle s'en va, il la quitte
+    private bool Bouscule(float dt)
+    {
+        var corps = Actuelle != Phase.Courir && mur.objet != null ? mur.objet.attachedRigidbody : null;
+        if (corps == null || corps.isKinematic) { murMobile = null; return false; }
+        Vector3 v = Vector3.ProjectOnPlane(corps.GetPointVelocity(transform.position + Vector3.up * 0.6f), Vector3.up);
+        if (corps != murMobile) { murMobile = corps; vitesseDuMur = v; }
+        Vector3 coup = v - vitesseDuMur;
+        vitesseDuMur = Vector3.Lerp(vitesseDuMur, v, 1f - Mathf.Exp(-dt / 0.3f));
+        if (coup.magnitude < 0.8f && v.magnitude < 1.2f) return false;
+        Vector3 normale = mur.normale;
+        float versLui = Vector3.Dot(v, normale);
+        Quitter();
+        if (coup.magnitude < 0.8f) return true; // elle est seulement partie
+        if (versLui > 3f && TryGetComponent(out PlayerRagdoll mou) && mou.KnockDown(v, 1f, 0.6f)) return true;
+        moteur.ImposerVitesse(normale * Mathf.Clamp(versLui + 0.8f, 1f, 3f), moteur.VitesseVerticale);
+        if (TryGetComponent(out Desequilibre d)) d.Trebucher(normale, 0.8f);
+        return true;
     }
 
     private void Mener(Vector3 v, Allure allure)

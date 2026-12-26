@@ -49,6 +49,22 @@ public static partial class SceneEssai
         for (int i = 0; i <= 4; i++) Tube("Poteau", r.arrivee * (i / 4f), r.arrivee * (i / 4f) + Vector3.down * 0.95f, 0.015f);
     }
 
+    /// <summary>Monté le temps d'un essai : une terrasse à 3 m avec une porte, une rue de 6 m, une autre terrasse avec un mur où se cacher.</summary>
+    public static GameObject Parcours(Vector3 origine)
+    {
+        var beton = Matiere("Beton", new Color(0.55f, 0.54f, 0.52f), 2f);
+        var g = Groupe("Parcours", origine);
+        Poser("Terrasse", g, new Vector3(0f, 0f, 15f), new Vector3(5f, 3f, 30f), beton);
+        Poser("Terrasse d'en face", g, new Vector3(0f, 0f, 46f), new Vector3(5f, 3f, 20f), beton);
+        Poser("Mur", g, new Vector3(0f, 3f, 51f), new Vector3(4f, 2.2f, 0.3f), beton);
+        var haut = Groupe("Porte du parcours", origine + new Vector3(0f, 3f, 12f));
+        haut.SetParent(g, true);
+        Encadrer(haut, 0f, 0.9f, beton);
+        PoserPorte("Porte", haut, -0.45f, true, Porte.Verrou.Aucun);
+        Physics.SyncTransforms();
+        return g.gameObject;
+    }
+
     // Un mur de 5 m avec une ouverture de cette largeur
     private static void Encadrer(Transform g, float x, float ouverture, Material m)
     {

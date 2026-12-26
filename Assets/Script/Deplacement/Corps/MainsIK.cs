@@ -77,6 +77,11 @@ public class MainsIK : MonoBehaviour
         (m.auSol, m.fixee, m.debut, m.fin, m.duree) = (true, false, Time.time + delai, Time.time + delai + maintien, duree);
     }
 
+    private readonly float[] reservee = new float[2];
+    /// <summary>Cette main sert à quelque chose qui dure (blessure, poche, téléphone) : les petits contacts avec le décor la laissent. À redemander à chaque image.</summary>
+    public void Reserver(int cote) => reservee[cote] = Time.time + 0.1f;
+    public bool EstReservee(int cote) => Time.time < reservee[cote];
+
     public void ToutLacher()
     {
         foreach (var m in Mains) m.auSol = m.demandee = m.appui = m.appuyee = false;

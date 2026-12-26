@@ -53,7 +53,7 @@ public class ContactsMains : MonoBehaviour
 
     private bool Libre(int c)
     {
-        if (etats.Corps != null || !etats.HautLibre || (arme != null && arme.Occupee) || (porte != null && porte.EnCours)) return false;
+        if (ik.EstReservee(c) || etats.Corps != null || !etats.HautLibre || (arme != null && arme.Occupee) || (porte != null && porte.EnCours)) return false;
         if (inventaire != null && (inventaire.CaseVoulue != 0 || inventaire.CaseEnMain != 0))
             // L'arme reste dans la main droite ; levée, elle occupe les deux
             if (c == 1 || (posture != null && posture.Actuelle != Posture.AuRepos)) return false;
@@ -124,6 +124,26 @@ public class ContactsMains : MonoBehaviour
         Mains[c] = Contact.Rien;
     }
 
+    /// <summary>Il tourne l'épaule pour passer entre des gens, ou au ras de quelqu'un.</summary>
+    public bool EntreDesGens { get; private set; }
+
+    // Quelqu'un tout près, devant ou à côté : il recule l'épaule de ce côté. cote : 1 = droite.
+    private bool Foule(out float cote)
+    {
+        cote = 1f;
+        float gauche = 9f, droite = 9f;
+        foreach (var p in PedestrianAI.All)
+        {
+            if (p == null || p.CurrentState is PedestrianAI.State.Ragdoll or PedestrianAI.State.Dead) continue;
+            Vector3 v = transform.InverseTransformPoint(p.transform.position);
+            float x = Mathf.Abs(v.x);
+            if (Mathf.Abs(v.y) > 1.2f || v.z < -0.3f || v.z > 1.5f || x > 1f) continue;
+            if (v.x < 0f) gauche = Mathf.Min(gauche, x); else droite = Mathf.Min(droite, x);
+        }
+        cote = droite < gauche ? 1f : -1f;
+        return Mathf.Min(gauche, droite) < 0.75f;
+    }
+
     // Moins d'1 m entre les deux murs : le buste tourne un peu, la tête reste vers l'avant
     private void DeProfil(bool possible, float dt)
     {
@@ -138,6 +158,9 @@ public class ContactsMains : MonoBehaviour
             }
         }
         if (porte != null && porte.DeProfil) etroit = true;
+        float cotePersonne = 0f;
+        EntreDesGens = possible && !etroit && Foule(out cotePersonne);
+        if (EntreDesGens) { etroit = true; if (Profil <= 0f) coteProfil = cotePersonne; }
         Profil = Mathf.MoveTowards(Profil, etroit ? 1f : 0f, dt / 0.35f);
         if (Profil <= 0f || !squelette.Valide) return;
         float angle = Mathf.SmoothStep(0f, 1f, Profil) * angleProfil * coteProfil;

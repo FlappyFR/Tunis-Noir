@@ -28,6 +28,8 @@ public class MoteurDeplacement : MonoBehaviour
     public Vector3 FaceVers { get; set; }
     /// <summary>Part de la vitesse normale (arme en main). 1 = tout.</summary>
     public float MultiplicateurVitesse { get; set; } = 1f;
+    /// <summary>Vitesse à garder en marchant avec quelqu'un, en m/s. 0 = la sienne.</summary>
+    public float VitesseDeMarche { get; set; }
     /// <summary>Autre ralentissement : eau, bousculade... 1 = aucun.</summary>
     public float FacteurMilieu { get; set; } = 1f;
     public bool SprintInterdit { get; set; }
@@ -405,7 +407,8 @@ public class MoteurDeplacement : MonoBehaviour
     {
         get
         {
-            float v = Reglages.Ligne(Allure).vitesse * MultiplicateurVitesse * FacteurMilieu * ReglagesDeplacement.FacteurMontee(Pente);
+            float normale = VitesseDeMarche > 0f && Allure is Allure.Marche or Allure.Trot ? VitesseDeMarche : Reglages.Ligne(Allure).vitesse;
+            float v = normale * MultiplicateurVitesse * FacteurMilieu * ReglagesDeplacement.FacteurMontee(Pente);
             if (SurEscalier) v = Mathf.Min(v, Reglages.VitesseEscalier(Allure));
             return Allure == Allure.Immobile ? 0f : v * DirectionVoulue.magnitude;
         }

@@ -272,6 +272,7 @@ public sealed class Banc
         // L'allure par défaut est le trot : un essai précédent a pu choisir la marche
         if (Joueur.TryGetComponent<CommandesJoueur>(out var ordres) && ordres.MarcheChoisie) await Taper(Key.LeftAlt);
         Etats.ToutArreter();
+        if (Joueur.TryGetComponent<AnimationCorps>(out var gestes) && gestes.GesteEnCours != null) gestes.FinirLeGeste(0.05f);
         Moteur.AccroupiVoulu = false;
         Moteur.Corps.enabled = false;
         Joueur.transform.SetPositionAndRotation(pieds, Quaternion.Euler(0f, yaw, 0f));
@@ -282,6 +283,7 @@ public sealed class Banc
         Moteur.Souffle.Multiplicateur = 1f;
         Sante.RemettreANeuf();
         Moteur.FacteurMilieu = 1f;
+        if (Joueur.TryGetComponent<Desequilibre>(out var hasard)) hasard.chances = Vector2.zero; // aucun trébuchement au hasard dans les essais
         Vue.Orienter(yaw, 10f);
         await Image(12); // le temps de se redresser et de toucher le sol
         Moteur.Souffle.Remettre(100f);

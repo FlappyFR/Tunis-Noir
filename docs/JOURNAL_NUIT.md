@@ -21,6 +21,7 @@ Point de départ : étiquette Git `avant-nuit`. Pour tout annuler : `git reset -
 | DEPLACEMENT | 11. Les mains, puis les portes | faite | portes simple, double, verrouillée, verrou fragile, bloquée ; pousser, tirer, coup d'épaule ; murs effleurés, rampe suivie, arme redressée près d'un mur. Suite complète : 837 nouveaux tests OK ; 2 échecs dus à la vraie souris du PC, OK une fois les tests isolés |
 | DEPLACEMENT | 12. Le couvert | faite | murs de 0,9 à 2 m, coins gauche et droit, au-dessus, à l'aveugle, changement de mur. 123 vérifications propres au couvert, toutes réussies. Suite complète : 950 nouveaux tests OK et 12 échecs sur 3 gestes, qui passent tous quand on les relance (139 puis 183 OK, 0 échec). Anciens tests : 170 OK, 0 échec |
 | DEPLACEMENT | 13. Nager, plonger | faite | Série complète : 1061 OK, 7 échecs (6 dans un même essai de couvert : le clic droit du banc avait été relâché ; 1 genou plié à 158° au lieu de 155° dans une chute). Les deux essais relancés seuls : 44 OK, 0 échec. Le banc remet maintenant aussi les clics. Anciennes suites : 170 OK, 0 échec |
+| DEPLACEMENT | 14. Le corps vivant, les cas précis | faite | Série lancée en deux fois, car le PC manquait de mémoire et l'a coupée. Première partie : 995 OK, 1 échec (une main saute de 7 cm en se relevant ; relancé trois fois : 78 OK, 0 échec). Seconde partie : couvert 123, nage 106, corps vivant 75 OK et 1 échec (un geste d'attente au hasard pendant la mesure du souffle ; mesure corrigée, trois fois OK), cas précis 12, enchaînement 2, 1 000 commandes en 10 minutes de jeu sans blocage. Anciennes suites : 170 OK, 0 échec |
 | VOITURE | 1. Préparer la voiture | faite | 25 réussies : 35 pièces mobiles, 41 points de contact, conduite identique au centimètre |
 | VOITURE | 2. S'asseoir au volant | faite | 22 réussies : mains à moins de 1 cm du volant, deux personnages différents |
 | VOITURE | 3. Le volant et les reprises de mains | faite | 11 réussies : butée à butée à 700°/s, toujours une main dessus, bras jamais croisés |
@@ -140,6 +141,15 @@ Menu **Tunis Noir > Essais > Lancer tous les essais**. Le jeu démarre dans la s
 - **Eau** : dans `GraphicsSettings`, les variantes de brouillard sont gardées dans le jeu construit, sinon l'eau serait claire dans la version finale.
 - **Tests** : quand la fenêtre de Unity passait devant ou derrière, Unity relâchait les touches simulées. C'était la cause des échecs isolés de l'étape 12. Le banc d'essai garde maintenant ses touches.
 
+- **Corps vivant** : respiration, petits gestes d'attente, pas, sueur, boiterie, main sur la blessure, équilibre, bousculade, téléphone, café, pluie, soleil : tout est ajouté tout seul par `CorpsVivant`.
+- **Corps vivant** : boiter ne ralentit pas le personnage, pour ne pas changer les vitesses demandées à l'étape 2.
+- **Corps vivant** : il cligne des yeux, mais Zezette porte des lunettes noires : on ne le voit que sur un autre modèle.
+- **Corps vivant** : la météo et les conversations n'existent pas encore dans le jeu. Le corps est prêt : `Meteo.Actuel` et `MarcherAvec.Suivre` suffiront à les brancher.
+- **Corps vivant** : le téléphone et le gobelet sont des objets simples, provisoires.
+- **Corps vivant** : il trébuche au hasard sur un obstacle bas (12 %) ou dans un virage serré en sprint (8 %). Réglable dans `Desequilibre`, coupé pendant les tests.
+- **Cas précis** : après une roulade, le tir est permis au bout de 0,15 s ; la balle part à 0,33 s environ, le temps de lever l'arme.
+- **Cas précis** : si la voiture qui le cache est heurtée, il trébuche quand le coup est léger et s'effondre quand il est fort.
+
 ## Problèmes notés
 
 - Se relever après une chute : environ une fois sur huit, un os fait un à-coup de 5 à 6 cm au début (le document demande moins de 5). La case n'est donc pas cochée.
@@ -156,3 +166,5 @@ Menu **Tunis Noir > Essais > Lancer tous les essais**. Le jeu démarre dans la s
 - ~~Sons des portes~~ : branchés à l'étape 13.
 - ~~Échecs isolés dans une longue série de tests (radio à la touche R, mur de 1,3 m)~~ : réglé à l'étape 13, c'était le changement de fenêtre de Unity.
 - Un corps effondré dans l'eau coule comme sur terre : la poussée de l'eau sur le ragdoll reste à faire. Il se remet à nager dès qu'il reprend ses esprits.
+- Se relever : une fois dans la série complète, une main a sauté de 7 cm au premier instant. Pas revu en trois essais.
+- Mémoire du PC : deux Unity ouverts pendant des heures ont presque rempli les 14 Go. Mon éditeur a été redémarré, et il l'est maintenant avant qu'il grossisse trop.
