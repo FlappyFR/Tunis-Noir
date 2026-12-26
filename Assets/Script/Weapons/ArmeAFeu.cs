@@ -23,6 +23,8 @@ public class ArmeAFeu : MonoBehaviour
 
     /// <summary>Vrai : aucun tir possible (roue des armes ouverte, par exemple).</summary>
     public bool TirBloque { get; set; }
+    /// <summary>L'arme est redressée contre le corps parce qu'un mur est trop près : elle ne peut pas tirer (réglé par TenueArme).</summary>
+    public bool Repliee { get; set; }
     public bool EnRecharge { get; private set; }
     public bool EnDeblocage { get; private set; }
     public bool Occupee => EnRecharge || EnDeblocage;
@@ -118,6 +120,7 @@ public class ArmeAFeu : MonoBehaviour
     public bool Tirer()
     {
         if (Fiche == null || TirBloque || Occupee || posture.Mouvement == Mouvement.Sprint) return false;
+        if (Repliee && posture.EstLevee) return false;
         if (!posture.EstLevee)
         {
             TirEnAttente = true;
@@ -206,7 +209,7 @@ public class ArmeAFeu : MonoBehaviour
         }
 
         if (!TirEnAttente) return;
-        if (TirBloque || posture.Mouvement == Mouvement.Sprint)
+        if (TirBloque || posture.Mouvement == Mouvement.Sprint || (Repliee && posture.EstLevee))
         {
             TirEnAttente = false; // sprint ou roue : le clic est oublié
             posture.OublierLeTir();

@@ -143,16 +143,22 @@ def pose_t(P):
     p=P('walk1_subject5'); L=norm(continu(p['L'][:4]).mean(0)); X=p['X'][:4].mean(0); c=cap_de(X[None],p['noms'])[0]; L[0]=qm(yq(-c),L[0]); return L
 def vers_unity(q): return q*np.array([1,-1,-1,1.])      # repere droitier -> gaucher (x inverse)
 
-if __name__=='__main__':
-    P=Prises(sys.argv[1]); R=json.load(open(sys.argv[2],encoding='utf-8')); choix=set(sys.argv[4:])
-    p=P('walk1_subject5'); noms=p['noms']; PAR=[int(x) for x in p['par']]; LT=pose_t(P); TW=np.zeros_like(LT)
+def preparer(d):
+    # squelette de reference et sa pose en T, communs a toutes les prises
+    global PRISES,PAR,LT,TW,OFF
+    PRISES=Prises(d); p=PRISES('walk1_subject5'); PAR=[int(x) for x in p['par']]; LT=pose_t(PRISES); TW=np.zeros_like(LT)
     for j,k in enumerate(PAR): TW[j]=LT[j] if k<0 else qm(TW[k],LT[j])
-    off=p['off'].copy()/100; off[0]=[0,p['X'][0,0,1],0]; OFF=off
+    OFF=p['off'].copy()/100; OFF[0]=[0,p['X'][0,0,1],0]
+    return p
+
+if __name__=='__main__':
+    R=json.load(open(sys.argv[2],encoding='utf-8')); choix=set(sys.argv[4:])
+    p=preparer(sys.argv[1]); P=PRISES; noms=p['noms']; off=OFF
     entetes=[]; blocs=[(off*np.array([-1,1,1])).astype('<f4').tobytes(), vers_unity(LT).astype('<f4').tobytes()]
     for r in R:
         if choix and r['geste'] not in choix: continue
         q,h,tr=fabriquer(r,P)
-        entetes.append(dict(geste=r['geste'],nom=r.get('nom',r['geste']),boucle=bool(r.get('boucle')),n=len(q),fps=60,source=("Poses clés faites pour le projet, départ LAFAN1 "+r['base'][0] if 'cles' in r else f"LAFAN1 {r['prise']} {r['debut']}-{r['fin']}")+(' en miroir' if r.get('miroir') else ''),autre=bool(r.get('autre')),
+        entetes.append(dict(geste=r['geste'],nom=r.get('nom',r['geste']),boucle=bool(r.get('boucle')),n=len(q),fps=60,source=("Poses clés faites pour le projet, départ LAFAN1 "+r['base'][0] if 'cles' in r else (f"CMU {r['prise'][4:]}" if r['prise'].startswith('cmu_') else f"LAFAN1 {r['prise']}")+f" {r['debut']}-{r['fin']}")+(' en miroir' if r.get('miroir') else ''),autre=bool(r.get('autre')),
             # grimper et descendre : place du bord (z, y) dans le trajet, et moments ou chaque main est posee dessus
             bord=r.get('bord',[]),mainGauche=r.get('appuis',{}).get('G',[]),mainDroite=r.get('appuis',{}).get('D',[])))
         tr=tr.copy(); tr[:,0]*=-1; tr[:,3]=-np.degrees(tr[:,3])

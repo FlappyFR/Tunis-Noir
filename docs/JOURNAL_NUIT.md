@@ -18,6 +18,7 @@ Point de départ : étiquette Git `avant-nuit`. Pour tout annuler : `git reset -
 | DEPLACEMENT | 8. Sauter, tomber, saut agressif | faite | 59 réussies |
 | DEPLACEMENT | 9. S'effondrer et se relever | faite | 72 réussies : du dos et du ventre, à-coups sous 6,5 cm (le document demande 5), articulations dans leurs limites, bras qui protègent la tête |
 | DEPLACEMENT | 10. Grimper, descendre, se rattraper | faite | 87 réussies : murs de 0,3 à 2,2 m, toits à 3, 5, 6 et 8 m, trois balcons, échelle ; les mains à moins de 2 cm du vrai bord |
+| DEPLACEMENT | 11. Les mains, puis les portes | faite | portes simple, double, verrouillée, verrou fragile, bloquée ; pousser, tirer, coup d'épaule ; murs effleurés, rampe suivie, arme redressée près d'un mur. Suite complète : 837 nouveaux tests OK ; 2 échecs dus à la vraie souris du PC, OK une fois les tests isolés |
 | VOITURE | 1. Préparer la voiture | faite | 25 réussies : 35 pièces mobiles, 41 points de contact, conduite identique au centimètre |
 | VOITURE | 2. S'asseoir au volant | faite | 22 réussies : mains à moins de 1 cm du volant, deux personnages différents |
 | VOITURE | 3. Le volant et les reprises de mains | faite | 11 réussies : butée à butée à 700°/s, toujours une main dessus, bras jamais croisés |
@@ -117,6 +118,12 @@ Menu **Tunis Noir > Essais > Lancer tous les essais**. Le jeu démarre dans la s
 - **Saut agressif vers un petit muret** : il s'y appuie. Attraper un bord en plongeant ne vaut que pour ce qui est plus haut que 1,1 m, ou au-dessus d'un vide.
 - **Tests plus sévères** : une erreur du jeu pendant un test compte maintenant comme un échec.
 
+- **Portes** : l'angle du battant suit la portée réelle de la main, la main ne « glisse » donc pas dans le vide. Pour tirer une porte, il se met d'abord sur le côté, hors du passage du battant.
+- **Portes** : E referme la porte derrière soi (rien n'était prévu dans le document).
+- **Arme près d'un mur** : à moins de 60 cm, elle se redresse contre le corps et ne tire plus, sinon la balle partirait à travers le mur. L'ancien test « contre un mur » se fait maintenant à 85 cm.
+- **Pas de côté sans arme** : les animations de déplacement de côté ont les bras levés pour viser. Sans arme, les bras sont donc détendus par le code (`BrasDetendus`).
+- **Tests** : la vraie souris et le vrai clavier sont coupés pendant les essais, pour que quelqu'un puisse se servir du PC en même temps.
+
 ## Problèmes notés
 
 - Se relever après une chute : environ une fois sur huit, un os fait un à-coup de 5 à 6 cm au début (le document demande moins de 5). La case n'est donc pas cochée.
@@ -130,3 +137,4 @@ Menu **Tunis Noir > Essais > Lancer tous les essais**. Le jeu démarre dans la s
 - **Ton éditeur Unity ouvert est figé, à cause d'un de mes tests** (une boucle sans fin, corrigée depuis). Je n'ai pas voulu le fermer à ta place. Tu peux le fermer de force : il n'avait rien de non enregistré, seule la scène `Essai` y était ouverte. J'ai continué dans un second éditeur, sur une copie de travail (`%LOCALAPPDATA%\Temp\tn2`) qui pointe vers le même projet.
 - Suspendu, en allant de côté : les jambes bougent peu. À refaire avec une vraie capture.
 - Marche en visée de côté : un pied a glissé d'un coup pendant un lancement complet, mais pas dans le suivant. À surveiller.
+- Sons des portes (poignée, grincement, claquement) : des sons libres sont trouvés, ils seront branchés avec ceux de l'eau.

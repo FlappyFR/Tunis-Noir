@@ -28,11 +28,15 @@ public static class LanceurEssais
         if (EditorApplication.isPlaying) Demarrer(filtre, false); else EditorApplication.EnterPlaymode();
     }
 
+    private const string CleFond = "Essais.fond";
+
     [InitializeOnLoadMethod]
     private static void Ecouter()
     {
         EditorApplication.playModeStateChanged += etat =>
         {
+            // Les essais tournent même quand la fenêtre n'est pas devant, mais le réglage du jeu ne change pas
+            if (etat == PlayModeStateChange.EnteredEditMode && SessionState.GetBool(CleFond, false)) { PlayerSettings.runInBackground = false; SessionState.EraseBool(CleFond); }
             if (etat != PlayModeStateChange.EnteredPlayMode) return;
             string filtre = SessionState.GetString(CleFiltre, "");
             SessionState.EraseString(CleFiltre);
@@ -45,6 +49,7 @@ public static class LanceurEssais
     /// </summary>
     public static async void Demarrer(string filtre, bool quitterApres)
     {
+        if (!Application.runInBackground) SessionState.SetBool(CleFond, true);
         Application.runInBackground = true;
         var banc = new Banc();
         // Une erreur du jeu pendant un essai est un échec, même si l'essai se termine bien

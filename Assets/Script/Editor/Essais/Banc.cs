@@ -129,9 +129,14 @@ public sealed class Banc
     private InputSettings.BackgroundBehavior fond;
     private InputSettings.EditorInputBehaviorInPlayMode editeur;
 
+    private InputDevice[] vrais = Array.Empty<InputDevice>();
+
     public void Brancher()
     {
         foreach (var d in InputSystem.devices.Where(d => d.name.StartsWith("Essai")).ToArray()) InputSystem.RemoveDevice(d);
+        // Quelqu'un peut se servir du PC pendant les essais : la vraie souris et le vrai clavier ne doivent pas jouer à la place du banc
+        vrais = InputSystem.devices.Where(d => d.enabled).ToArray();
+        foreach (var d in vrais) InputSystem.DisableDevice(d);
         fond = InputSystem.settings.backgroundBehavior;
         editeur = InputSystem.settings.editorInputBehaviorInPlayMode;
         InputSystem.settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
@@ -145,6 +150,8 @@ public sealed class Banc
     {
         Boucle(false);
         foreach (var d in InputSystem.devices.Where(d => d.name.StartsWith("Essai")).ToArray()) InputSystem.RemoveDevice(d);
+        foreach (var d in vrais) if (d.added) InputSystem.EnableDevice(d);
+        vrais = Array.Empty<InputDevice>();
         InputSystem.settings.backgroundBehavior = fond;
         InputSystem.settings.editorInputBehaviorInPlayMode = editeur;
     }

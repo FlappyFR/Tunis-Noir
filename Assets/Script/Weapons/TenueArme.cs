@@ -27,6 +27,14 @@ public class TenueArme : MonoBehaviour
     [Tooltip("Chargeurs de réserve, sur la hanche gauche, depuis le bassin.")]
     [SerializeField] private Vector3 placeChargeurs = new Vector3(-0.18f, 0.03f, 0.06f);
 
+    [Header("Mur trop près")]
+    [Tooltip("Arme redressée contre le corps, depuis le milieu des épaules.")]
+    [SerializeField] private Vector3 placeRepliee = new Vector3(0.12f, -0.12f, 0.2f);
+    [Tooltip("Rotation du canon quand l'arme est redressée (x négatif = vers le haut).")]
+    [SerializeField] private Vector3 rotationRepliee = new Vector3(-72f, -8f, 0f);
+    [Tooltip("Un mur à moins de cette distance devant les épaules fait redresser l'arme, en mètres.")]
+    [SerializeField] private float distanceDuMur = 0.6f;
+
     [Header("Main droite")]
     [Tooltip("Centre de la paume, depuis le poignet (côté paume, vers le pouce, vers les doigts), en mètres.")]
     [SerializeField] private Vector3 paume = new Vector3(0.0195f, -0.009f, 0.077f);
@@ -98,6 +106,28 @@ public class TenueArme : MonoBehaviour
     private bool lissageInitialise;
     private ModeleArme modele, modeleEnRecharge;
     private readonly float[] flexionsGauche = new float[16];
+
+    /// <summary>0 = l'arme vise, 1 = redressée contre le corps parce qu'un mur est trop près.</summary>
+    public float Repli { get; private set; }
+    /// <summary>Vrai : un autre script place l'arme (à couvert), pas de repli automatique.</summary>
+    public bool SansRepli { get; set; }
+    private MoteurDeplacement moteur;
+
+    // L'arme ne traverse pas un mur : à moins de 60 cm, elle se redresse contre la poitrine
+    private void Replier(Vector3 epaules, Vector3 vers, float dt)
+    {
+        bool trop = false;
+        if (!SansRepli && posture.Niveau > 0f && (moteur != null || TryGetComponent(out moteur)))
+        {
+            // Déjà repliée : il faut un peu plus de place pour la ressortir, sinon elle hésiterait
+            float portee = distanceDuMur + (Repli > 0f ? 0.07f : 0f);
+            // Droit devant le corps aussi : tout près d'un mur, la caméra vise un point très de côté
+            Vector3 devant = buste * Vector3.forward;
+            trop = moteur.Rayon(epaules, vers, portee, out _) || moteur.Rayon(epaules + Vector3.down * 0.12f, vers, portee, out _) || moteur.Rayon(epaules, devant, portee, out _);
+        }
+        Repli = Mathf.MoveTowards(Repli, trop ? 1f : 0f, dt / 0.18f);
+        arme.Repliee = Repli > 0.25f;
+    }
 
     /// <summary>Os de la main droite (ou le personnage lui-même si le modèle n'est pas Humanoid).</summary>
     public Transform MainDroite { get { Preparer(); return mainDroite; } }
@@ -244,6 +274,7 @@ public class TenueArme : MonoBehaviour
         }
 
         AvancerLesPoids(dt);
+        if (niveau <= 0f) { Repli = 0f; arme.Repliee = false; }
         if (personnage.Corps == null || !personnage.Corps.isActiveAndEnabled) Jambes(dt); // sinon AnimationCorps a déjà tourné les jambes
 
         // Repère du corps : celui du personnage (stable), pas celui de l'animation
@@ -291,7 +322,10 @@ public class TenueArme : MonoBehaviour
                 var juge = PoseVers(ancreBassin + corps * placeAuJuge, pointVise, 75f);
                 Quaternion axe = Quaternion.LookRotation(DirectionBornee(pointVise - ancreEpaules, 80f), Vector3.up);
                 var enVisee = PoseVers(ancreEpaules + axe * placeEnVisee, pointVise, 80f);
-                cible = Pose.Melange(auRepos, Pose.Melange(juge, enVisee, v), w);
+                var tenue = Pose.Melange(juge, enVisee, v);
+                Replier(ancreEpaules, axe * Vector3.forward, dt);
+                if (Repli > 0f) tenue = Pose.Melange(tenue, new Pose(ancreEpaules + corps * placeRepliee, corps * Quaternion.Euler(rotationRepliee)), Mathf.SmoothStep(0f, 1f, Repli));
+                cible = Pose.Melange(auRepos, tenue, w);
                 Vivre(ref cible, w, v);
             }
             if (recharge > 0f)

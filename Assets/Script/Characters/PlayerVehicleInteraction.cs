@@ -147,6 +147,9 @@ public class PlayerVehicleInteraction : MonoBehaviour
         else if (CurrentVehicle.Car.SpeedKmh <= maxExitSpeedKmh) TryExit();
     }
 
+    /// <summary>Une voiture est à portée : la touche E sert à y monter.</summary>
+    public bool VoitureProche => !IsInVehicle && nearbyVehicle != null;
+
     // En sprint, ou blessé il y a un instant
     private bool EstPresse
     {

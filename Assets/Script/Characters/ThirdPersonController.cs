@@ -103,6 +103,9 @@ public class ThirdPersonController : MonoBehaviour
         Composant<Descendre>();
         Composant<RattrapageBord>();
         Composant<MonterEchelle>();
+        Composant<BrasDetendus>();
+        Composant<PasserPorte>();
+        Composant<ContactsMains>();
         Composant<PanneauDeplacement>();
 
         if (animator == null) animator = GetComponentInChildren<Animator>();
