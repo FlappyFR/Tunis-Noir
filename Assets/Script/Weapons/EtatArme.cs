@@ -11,6 +11,8 @@ public class EtatArme
     [Min(0)] public int reserve;
     [Tooltip("Arme enrayée : elle ne tire plus tant qu'elle n'est pas débloquée.")]
     public bool enrayee;
+    [Tooltip("Points de fiabilité perdus : une balle a touché l'arme.")]
+    [Min(0f)] public float usure;
 
     public EtatArme() { }
 

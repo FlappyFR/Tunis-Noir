@@ -87,7 +87,7 @@ public class CorpsTouchable : MonoBehaviour
     }
 
     // Rayon contre capsule
-    private static bool Traverse(Vector3 o, Vector3 d, Vector3 a, Vector3 b, float r, out float t, out Vector3 normale)
+    public static bool Traverse(Vector3 o, Vector3 d, Vector3 a, Vector3 b, float r, out float t, out Vector3 normale)
     {
         t = 0f;
         normale = -d;

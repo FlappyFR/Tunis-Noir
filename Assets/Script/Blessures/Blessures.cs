@@ -1,0 +1,174 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+/// <summary>Celui qui peut voir venir le danger. Une cible qui n'a pas repéré le tireur meurt d'une seule balle dans la tête.</summary>
+public interface IGuetteur
+{
+    /// <summary>Il sait que cette personne est un danger, et où elle est.</summary>
+    bool ARepere(GameObject quelquUn);
+}
+
+/// <summary>
+/// Reçoit les balles d'une personne, décide de leur gravité avec CalculImpact, et garde ses plaies (docs/ZONES_DU_CORPS.md).
+/// Il ne la fait pas bouger : EtatBlesse décide si elle tient debout, ReactionImpact montre le choc.
+/// </summary>
+[RequireComponent(typeof(Sante))]
+[DisallowMultipleComponent]
+public class Blessures : MonoBehaviour
+{
+    [Tooltip("Décoché (le joueur, pour l'instant) : dégâts simples, tête × 2,5 et corps × 1, aucun autre effet.")]
+    [SerializeField] private bool utiliseLesZones = true;
+
+    /// <summary>Une balle dans le corps.</summary>
+    public class Plaie
+    {
+        public ZoneDuCorps zone;
+        public int cote;
+        public Transform os;
+        /// <summary>Point d'entrée et direction de la balle, dans le repère de l'os.</summary>
+        public Vector3 pointLocal, directionLocale;
+        public float degatsImpact, degats;
+        public float saignement, fin; // fin : Time.time où elle s'arrête seule (infini = jusqu'aux soins)
+        public float depuis;
+        public bool soignee;
+        public bool Saigne => !soignee && saignement > 0f && Time.time < fin;
+        public Vector3 Point => os != null ? os.TransformPoint(pointLocal) : Vector3.zero;
+        public Vector3 Direction => os != null ? os.TransformDirection(directionLocale) : Vector3.forward;
+    }
+
+    public bool UtiliseLesZones { get => utiliseLesZones; set { utiliseLesZones = value; Preparer(); } }
+    public IReadOnlyList<Plaie> Plaies => plaies;
+    public ImpactBalle DernierImpact { get; private set; }
+    public ResultatImpact Dernier { get; private set; }
+    /// <summary>La cible était surprise à la dernière balle.</summary>
+    public bool Surpris { get; private set; }
+    public Sante Sante { get; private set; }
+
+    /// <summary>Un impact vient d'être calculé, avant que la vie change : la balle, ce qui va arriver.</summary>
+    public event Action<ImpactBalle, ResultatImpact> VaEtreTouche;
+    /// <summary>La même chose, une fois la vie retirée.</summary>
+    public event Action<ImpactBalle, ResultatImpact> Touche;
+    /// <summary>La personne vient d'être soignée.</summary>
+    public event Action Soignee;
+
+    /// <summary>La dernière personne touchée par une balle (panneau de test).</summary>
+    public static Blessures DerniereVictime { get; private set; }
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void Vider() => DerniereVictime = null;
+
+    private readonly List<Plaie> plaies = new List<Plaie>();
+    private int cranes, coeurs;
+    private float aPerdre;
+    private ZonesDuCorps zones;
+    private IGuetteur guetteur;
+    private TableDesZones Table => ReglagesZones.ParDefaut.table;
+
+    private void Awake()
+    {
+        Sante = GetComponent<Sante>();
+        Preparer();
+    }
+
+    private void Start() => guetteur = GetComponent<IGuetteur>();
+
+    private void Preparer()
+    {
+        if (!utiliseLesZones) { if (zones != null) zones.enabled = false; return; }
+        if (zones == null && !TryGetComponent(out zones)) zones = gameObject.AddComponent<ZonesDuCorps>();
+        zones.enabled = true;
+    }
+
+    public ZonesDuCorps Zones => zones;
+
+    /// <summary>Reçoit une balle (ou la somme des plombs d'un même tir dans une zone).</summary>
+    public ResultatImpact Recevoir(ImpactBalle i)
+    {
+        var t = i.touche;
+        // Un bras devant le torse prend la balle à sa place, sauf si elle est assez forte pour le traverser
+        if (CalculImpact.ProtegeLeTorse(t.zone) && t.derriere != ZoneDuCorps.Aucune && i.degatsImpact >= Table.seuilTraverse && CalculImpact.Rang(t.derriere) < CalculImpact.Rang(t.zone))
+        {
+            (t.zone, t.peau, t.cote, t.os, t.point) = (t.derriere, t.peauDerriere, t.coteDerriere, t.osDerriere, t.pointDerriere);
+            i.degatsImpact *= 0.5f;
+            i.touche = t;
+            i.point = t.point;
+        }
+        Surpris = guetteur != null && i.tireur != null && !guetteur.ARepere(i.tireur);
+        bool tete = CalculImpact.EstLaTete(t.zone), coeur = t.zone == ZoneDuCorps.Coeur;
+        var d = new DonneesImpact
+        {
+            degatsImpact = i.degatsImpact, zone = t.zone, type = i.type, surprise = Surpris, dejaTouchee = tete ? cranes : coeur ? coeurs : 0,
+        };
+        var r = CalculImpact.Calculer(d, Table);
+        if (i.type == TypeDeDegats.Balle && !r.arreteeParLeCasque && d.protection <= 0f) { if (tete) cranes++; if (coeur) coeurs++; }
+
+        DernierImpact = i;
+        Dernier = r;
+        DerniereVictime = this;
+        DessinBlessures.Noter(i);
+        if (!r.arreteeParLeCasque && t.os != null && i.type is not (TypeDeDegats.Feu or TypeDeDegats.Explosion or TypeDeDegats.Choc or TypeDeDegats.BalleCaoutchouc)) Ouvrir(i, r);
+        VaEtreTouche?.Invoke(i, r);
+        if (r.mort) Sante.Tuer(i.tireur);
+        else
+        {
+            float montant = r.degats;
+            if (r.jamaisMortel && !Sante.EstHorsDeCombat) montant = Mathf.Min(montant, Sante.PointsDeVie - 1f);
+            if (r.jamaisMortel && Sante.EstHorsDeCombat) montant = 0f; // ces coups n'achèvent personne
+            Sante.RecevoirDegats(montant, i.tireur);
+            if (r.ko && !Sante.EstHorsDeCombat) Sante.MettreKO(i.tireur);
+        }
+        Touche?.Invoke(i, r);
+        return r;
+    }
+
+    private void Ouvrir(in ImpactBalle i, in ResultatImpact r)
+    {
+        var os = i.touche.os;
+        plaies.Add(new Plaie
+        {
+            zone = i.touche.zone, cote = i.touche.cote, os = os, pointLocal = os.InverseTransformPoint(i.point), directionLocale = os.InverseTransformDirection(i.direction).normalized,
+            degatsImpact = i.degatsImpact, degats = r.degats, saignement = r.saignement, depuis = Time.time,
+            fin = r.dureeSaignement > 0f ? Time.time + r.dureeSaignement : float.PositiveInfinity,
+        });
+    }
+
+    /// <summary>Cette partie du corps est-elle blessée ? cote : 0 gauche, 1 droite, -1 peu importe.</summary>
+    public bool EstTouche(ZoneDuCorps zone, int cote = -1)
+    {
+        foreach (var p in plaies) if (p.zone == zone && (cote < 0 || p.cote == cote)) return true;
+        return false;
+    }
+
+    public bool JambeTouchee(int cote)
+    {
+        foreach (var p in plaies) if (p.cote == cote && CalculImpact.EstUneJambe(p.zone)) return true;
+        return false;
+    }
+
+    public bool BrasTouche(int cote)
+    {
+        foreach (var p in plaies) if (p.cote == cote && CalculImpact.EstUnBras(p.zone)) return true;
+        return false;
+    }
+
+    /// <summary>La plaie la plus récente, ou null.</summary>
+    public Plaie DernierePlaie => plaies.Count > 0 ? plaies[plaies.Count - 1] : null;
+
+    /// <summary>Tout oublier : plaies, saignement (essais, réapparition).</summary>
+    public void RemettreANeuf()
+    {
+        plaies.Clear();
+        cranes = coeurs = 0;
+        aPerdre = 0f;
+        Dernier = default;
+        Sante.RemettreANeuf();
+    }
+
+    /// <summary>Soin : les plaies ne saignent plus. Les membres blessés, eux, restent blessés.</summary>
+    public void Panser()
+    {
+        foreach (var p in plaies) p.soignee = true;
+        Soignee?.Invoke();
+    }
+}

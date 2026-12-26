@@ -14,8 +14,14 @@ using UnityEngine;
 [DefaultExecutionOrder(-18)]
 [RequireComponent(typeof(ThirdPersonController))]
 [DisallowMultipleComponent]
-public class InventaireArmes : MonoBehaviour
+public class InventaireArmes : MonoBehaviour, IPorteurArme
 {
+    bool IPorteurArme.MaitreDeSesGestes => personnage.isActiveAndEnabled;
+    float IPorteurArme.Vitesse => personnage.CurrentSpeed;
+    Vector3 IPorteurArme.Direction => personnage.DirectionDeplacement;
+    bool IPorteurArme.MainGauche => false;
+    bool IPorteurArme.UneSeuleMain => false;
+
     [Tooltip("Armes portées au début du jeu, dans l'ordre des cases de la roue (la première va dans la case 1).")]
     [SerializeField] private List<FicheArme> armesDeDepart = new List<FicheArme>();
     [Tooltip("Nombre maximal d'armes portées (les mains nues ne comptent pas).")]

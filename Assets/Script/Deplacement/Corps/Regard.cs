@@ -71,7 +71,11 @@ public class Regard : MonoBehaviour
         poids = GetComponent<PoidsIK>();
         personnage = GetComponent<ThirdPersonController>();
         prochainPassant = Time.time + Random.Range(intervallePassant.x, intervallePassant.y);
+        YawVoulu = transform.eulerAngles.y;
     }
+
+    /// <summary>Un PNJ n'a pas de caméra : il regarde dans cette direction (degrés, dans le monde). Il tourne la tête, puis le corps (PivotSurPlace).</summary>
+    public float YawVoulu { get; set; }
 
     /// <summary>Attire le regard. priorite : 1 danger, 2 personne qui parle, 3 objet ou bord, 4 détail. Refusé s'il regarde déjà plus important.</summary>
     public bool Attirer(int priorite, Vector3 point, float duree) => Attirer(priorite, null, point, duree);
@@ -88,7 +92,7 @@ public class Regard : MonoBehaviour
 
     private void Update()
     {
-        if (vue == null && personnage.Vue != null) vue = personnage.Vue.GetComponent<ThirdPersonCamera>();
+        if (vue == null && personnage != null && personnage.Vue != null) vue = personnage.Vue.GetComponent<ThirdPersonCamera>();
         if (posture == null) posture = GetComponent<PostureTir>();
         // Un coup d'œil aux marches juste avant un escalier
         if (moteur.SurEscalier && !surEscalier && moteur.VitesseSol > 0.5f)
@@ -108,6 +112,7 @@ public class Regard : MonoBehaviour
     // Direction de la caméra : gauche-droite et haut-bas (positif = vers le haut). Pendant qu'on regarde autour, il ne bouge pas la tête.
     private Vector2 Camera()
     {
+        if (personnage == null) return new Vector2(YawVoulu, 0f);
         if (vue != null && vue.isActiveAndEnabled) return new Vector2(vue.YawDuCorps, vue.RegardLibre ? 0f : -vue.Pitch);
         var oeil = personnage.Vue;
         if (oeil == null) return new Vector2(transform.eulerAngles.y, 0f);
@@ -124,7 +129,7 @@ public class Regard : MonoBehaviour
         for (int i = 0; i < n; i++)
         {
             var p = autour[i].GetComponentInParent<PedestrianAI>();
-            if (p == null) continue;
+            if (p == null || p.transform == transform) continue;
             float a = Vector3.Angle(transform.forward, Vector3.ProjectOnPlane(p.transform.position - transform.position, Vector3.up));
             if (a >= mieux) continue;
             mieux = a;
@@ -166,7 +171,7 @@ public class Regard : MonoBehaviour
         }
 
         // Arme levée : le torse suit complètement le point visé
-        visee = Mathf.MoveTowards(visee, posture != null && posture.Actuelle != Posture.AuRepos && personnage.isActiveAndEnabled ? 1f : 0f, dt / 0.15f);
+        visee = Mathf.MoveTowards(visee, posture != null && posture.Actuelle != Posture.AuRepos && (personnage == null || personnage.isActiveAndEnabled) ? 1f : 0f, dt / 0.15f);
         float w = poids.Actuel.regard;
         yYeux.Vers(Borne(angle, yeux) * w, yeux.reaction, dt);
         yTete.Vers(Borne(angle, tete) * w, tete.reaction, dt);

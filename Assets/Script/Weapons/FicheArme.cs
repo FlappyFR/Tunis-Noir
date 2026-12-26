@@ -56,6 +56,20 @@ public class FicheArme : ScriptableObject
     [Tooltip("Distance à laquelle on entend un tir, en mètres.")]
     [Min(0f)] [SerializeField] private float bruitDuTir = 150f;
 
+    [Header("Effet sur un corps (docs/ZONES_DU_CORPS.md)")]
+    [Tooltip("Ce que tire l'arme.")]
+    [SerializeField] private TypeDeDegats typeDeDegats = TypeDeDegats.Balle;
+    [Tooltip("Force face à un casque ou à un gilet.")]
+    [SerializeField] private Penetration penetration = Penetration.Faible;
+    [Tooltip("Munitions perforantes : un casque arrête une balle de moins.")]
+    [SerializeField] private bool perforante = false;
+    [Tooltip("Plombs par tir (fusil à pompe). Les dégâts de l'arme sont partagés entre eux.")]
+    [Min(1)] [SerializeField] private int plombs = 1;
+    [Tooltip("Ouverture de la gerbe de plombs, en degrés. S'ajoute au bloom.")]
+    [Min(0f)] [SerializeField] private float gerbe = 0f;
+    [Tooltip("Tenue à deux mains : un bras gauche blessé la gêne.")]
+    [SerializeField] private bool deuxMains = false;
+
     public string Nom => nom;
     public string Type => type;
     public ModeleArme Modele => modele;
@@ -73,4 +87,10 @@ public class FicheArme : ScriptableObject
     public int ReserveDeDepart => reserveDeDepart;
     public ModeDeTir Mode => modeDeTir;
     public float BruitDuTir => bruitDuTir;
+    public TypeDeDegats TypeDeDegats => typeDeDegats;
+    public Penetration Penetration => penetration;
+    public bool Perforante => perforante;
+    public int Plombs => Mathf.Max(1, plombs);
+    public float Gerbe => gerbe;
+    public bool ADeuxMains => deuxMains;
 }

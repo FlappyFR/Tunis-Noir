@@ -94,7 +94,8 @@ public class TenueArme : MonoBehaviour
 
     private ThirdPersonController personnage;
     private PlayerVehicleInteraction vehicules;
-    private InventaireArmes inventaire;
+    private IPorteurArme inventaire;
+    private AnimationCorps allures;
     private ArmeAFeu arme;
     private PostureTir posture;
 
@@ -134,14 +135,29 @@ public class TenueArme : MonoBehaviour
     /// <summary>Un autre script place l'arme pour cette image (à couvert) : position de la poignée, direction du canon, poids de 0 à 1.</summary>
     public void Imposer(Vector3 poignee, Quaternion canon, float poids) => (imposee, poidsImpose) = (new Pose(poignee, canon), Mathf.Clamp01(poids));
 
-    /// <summary>Os de la main droite (ou le personnage lui-même si le modèle n'est pas Humanoid).</summary>
+    // Le bras droit est blessé : l'arme passe dans la main gauche. « droit » est toujours le bras qui tient l'arme.
+    private bool gaucher;
+    private void ChangerDeMain()
+    {
+        gaucher = !gaucher;
+        AbandonnerLaRecharge();
+        (droit, gauche) = (gauche, droit);
+        if (droit != null) mainDroite = droit.main;
+        lissageInitialise = false;
+    }
+
+    private Vector3 Miroir(Vector3 v) => gaucher ? new Vector3(-v.x, v.y, v.z) : v;
+    private Quaternion Miroir(Quaternion q) => gaucher ? new Quaternion(q.x, -q.y, -q.z, q.w) : q;
+
+    /// <summary>Os de la main qui tient l'arme (ou le personnage lui-même si le modèle n'est pas Humanoid).</summary>
     public Transform MainDroite { get { Preparer(); return mainDroite; } }
 
     private void Awake() => Preparer();
 
     private void Start()
     {
-        inventaire = GetComponent<InventaireArmes>();
+        inventaire = GetComponent<IPorteurArme>();
+        allures = GetComponent<AnimationCorps>();
         arme = GetComponent<ArmeAFeu>();
         posture = GetComponent<PostureTir>();
         bloom = GetComponent<BloomEtRecul>();
@@ -252,6 +268,7 @@ public class TenueArme : MonoBehaviour
     private void Poser(float dt)
     {
         if (inventaire == null) return;
+        if (inventaire.MainGauche != gaucher) ChangerDeMain();
         var portee = inventaire.EnMain ?? inventaire.EnMouvement;
         ModeleArme actuel = portee?.Modele;
         if (actuel != modele)
@@ -269,7 +286,7 @@ public class TenueArme : MonoBehaviour
         }
 
         prise = Mathf.MoveTowards(prise, visible ? 1f : 0f, dt / 0.12f);
-        if (!animator.isActiveAndEnabled || !personnage.isActiveAndEnabled)
+        if (!animator.isActiveAndEnabled || !inventaire.MaitreDeSesGestes)
         {
             // Renversé (ragdoll) : la main garde l'arme, le reste du corps est à la physique
             ToutRelacher();
@@ -280,7 +297,8 @@ public class TenueArme : MonoBehaviour
 
         AvancerLesPoids(dt);
         if (niveau <= 0f) { Repli = 0f; arme.Repliee = false; }
-        if (personnage.Corps == null || !personnage.Corps.isActiveAndEnabled) Jambes(dt); // sinon AnimationCorps a déjà tourné les jambes
+        if (allures == null) allures = GetComponent<AnimationCorps>();
+        if (allures == null || !allures.isActiveAndEnabled) Jambes(dt); // sinon AnimationCorps a déjà tourné les jambes
 
         // Repère du corps : celui du personnage (stable), pas celui de l'animation
         // À l'arrêt, le torse peut être tourné vers la cible sans que les pieds bougent (Regard)
@@ -315,8 +333,8 @@ public class TenueArme : MonoBehaviour
         if (regardArme > 0.001f) Regarder(pointVise, regardArme * Mathf.Lerp(0.55f, 0.85f, v));
 
         // --- Main droite ---
-        Quaternion correction = Quaternion.Euler(rotationArme) * (modele != null ? modele.RotationDansLaMain : Quaternion.identity);
-        Vector3 decalPaume = new Vector3(-paume.x, paume.y, paume.z); // la paume droite regarde vers la gauche de l'arme
+        Quaternion correction = Miroir(Quaternion.Euler(rotationArme) * (modele != null ? modele.RotationDansLaMain : Quaternion.identity));
+        Vector3 decalPaume = Miroir(new Vector3(-paume.x, paume.y, paume.z)); // la paume droite regarde vers la gauche de l'arme
         Quaternion repereMain = droit.main.rotation * droit.repere;
         // Pose de l'arme : position de la POIGNÉE, rotation du canon
         var auRepos = new Pose(droit.main.position + repereMain * decalPaume, repereMain * correction);
@@ -326,12 +344,12 @@ public class TenueArme : MonoBehaviour
             Pose cible = auRepos;
             if (w > 0f)
             {
-                var juge = PoseVers(ancreBassin + corps * placeAuJuge, pointVise, 75f);
+                var juge = PoseVers(ancreBassin + corps * Miroir(placeAuJuge), pointVise, 75f);
                 Quaternion axe = Quaternion.LookRotation(DirectionBornee(pointVise - ancreEpaules, 80f), Vector3.up);
-                var enVisee = PoseVers(ancreEpaules + axe * placeEnVisee, pointVise, 80f);
+                var enVisee = PoseVers(ancreEpaules + axe * Miroir(placeEnVisee), pointVise, 80f);
                 var tenue = Pose.Melange(juge, enVisee, v);
                 Replier(ancreEpaules, axe * Vector3.forward, dt);
-                if (Repli > 0f) tenue = Pose.Melange(tenue, new Pose(ancreEpaules + corps * placeRepliee, corps * Quaternion.Euler(rotationRepliee)), Mathf.SmoothStep(0f, 1f, Repli));
+                if (Repli > 0f) tenue = Pose.Melange(tenue, new Pose(ancreEpaules + corps * Miroir(placeRepliee), corps * Miroir(Quaternion.Euler(rotationRepliee))), Mathf.SmoothStep(0f, 1f, Repli));
                 cible = Pose.Melange(auRepos, tenue, w);
                 Vivre(ref cible, w, v);
             }
@@ -340,18 +358,18 @@ public class TenueArme : MonoBehaviour
             {
                 // Arme ramenée devant la poitrine, chargeur tourné vers la main gauche
                 float r = Mathf.SmoothStep(0f, 1f, recharge);
-                cible = Pose.Melange(cible, new Pose(ancreEpaules + corps * placeRecharge, corps * Quaternion.Euler(-16f, -14f, -20f)), r);
+                cible = Pose.Melange(cible, new Pose(ancreEpaules + corps * Miroir(placeRecharge), corps * Miroir(Quaternion.Euler(-16f, -14f, -20f))), r);
             }
             if (etui > 0f)
             {
                 float e = Mathf.SmoothStep(0f, 1f, etui);
-                cible = Pose.Melange(cible, new Pose(ancreBassin + corps * placeEtui, corps * Quaternion.LookRotation(new Vector3(0f, -1f, -0.12f), Vector3.forward)), e);
+                cible = Pose.Melange(cible, new Pose(ancreBassin + corps * Miroir(placeEtui), corps * Quaternion.LookRotation(new Vector3(0f, -1f, -0.12f), Vector3.forward)), e);
             }
 
             Quaternion main = cible.rotation * Quaternion.Inverse(correction);
             Vector3 poignet = cible.position - main * decalPaume;
             float force = Mathf.Max(haut, etui);
-            Vector3 coudeVoulu = droit.epaule.position + corps * Vector3.Lerp(new Vector3(0.22f, -0.35f, -0.45f), new Vector3(0.32f, -0.55f, 0.05f), Mathf.Max(v * w, recharge));
+            Vector3 coudeVoulu = droit.epaule.position + corps * Miroir(Vector3.Lerp(new Vector3(0.22f, -0.35f, -0.45f), new Vector3(0.32f, -0.55f, 0.05f), Mathf.Max(v * w, recharge)));
             Resoudre(droit, poignet, main * Quaternion.Inverse(droit.repere), Vector3.Lerp(droit.coude.position, coudeVoulu, force));
         }
         float index = w * (1f - recharge);
@@ -373,7 +391,7 @@ public class TenueArme : MonoBehaviour
         visee = niveau < 0.02f ? posture.ProgressionVisee : Mathf.MoveTowards(visee, posture.ProgressionVisee, dt / 0.08f);
         recharge = Mathf.MoveTowards(recharge, arme.Occupee ? 1f : 0f, dt / 0.2f);
         regardArme = Mathf.MoveTowards(regardArme, posture.Actuelle != Posture.AuRepos ? 1f : 0f, dt / 0.2f);
-        soutien = Mathf.MoveTowards(soutien, posture.Niveau > 0f && visee > 0.3f && !arme.Occupee ? 1f : 0f, dt / 0.13f);
+        soutien = Mathf.MoveTowards(soutien, posture.Niveau > 0f && visee > 0.3f && !arme.Occupee && !inventaire.UneSeuleMain && !gaucher ? 1f : 0f, dt / 0.13f);
 
         bool versLEtui = inventaire.Etape == InventaireArmes.EtapeChangement.Rangement ? inventaire.ProgressionEtape < 0.7f
                        : inventaire.Etape == InventaireArmes.EtapeChangement.Sortie && inventaire.ProgressionEtape < 0.42f;
@@ -400,8 +418,8 @@ public class TenueArme : MonoBehaviour
     private void Jambes(float dt)
     {
         float voulu = 0f;
-        Vector3 deplacement = personnage.DirectionDeplacement;
-        if (posture.Actuelle != Posture.AuRepos && personnage.CurrentSpeed > 0.3f && deplacement.sqrMagnitude > 0.01f)
+        Vector3 deplacement = inventaire.Direction;
+        if (posture.Actuelle != Posture.AuRepos && inventaire.Vitesse > 0.3f && deplacement.sqrMagnitude > 0.01f)
         {
             voulu = Vector3.SignedAngle(transform.forward, deplacement, Vector3.up);
             if (Mathf.Abs(voulu) > 100f) voulu -= Mathf.Sign(voulu) * 180f; // à reculons : la marche est jouée à l'envers
@@ -442,7 +460,7 @@ public class TenueArme : MonoBehaviour
     // Recul et légers mouvements d'une arme tenue par quelqu'un de vivant
     private void Vivre(ref Pose pose, float w, float v)
     {
-        float t = Time.time, marche = Mathf.Clamp01(personnage.CurrentSpeed / 2f);
+        float t = Time.time, marche = Mathf.Clamp01(inventaire.Vitesse / 2f);
         float force = tremblement * w * Mathf.Lerp(2.2f, 1f, v) * (1f + marche);
         float x = (Mathf.PerlinNoise(t * 0.9f, 3.1f) - 0.5f) * 2f, y = (Mathf.PerlinNoise(7.7f, t * 0.8f) - 0.5f) * 2f;
         float recul = coup * forceDuRecul * w;
@@ -459,8 +477,8 @@ public class TenueArme : MonoBehaviour
     private void ArmeDansLaMain()
     {
         Quaternion repere = droit.main.rotation * droit.repere;
-        Quaternion rotation = repere * Quaternion.Euler(rotationArme) * modele.RotationDansLaMain;
-        Vector3 poignee = droit.main.position + repere * new Vector3(-paume.x, paume.y, paume.z);
+        Quaternion rotation = repere * Miroir(Quaternion.Euler(rotationArme) * modele.RotationDansLaMain);
+        Vector3 poignee = droit.main.position + repere * Miroir(new Vector3(-paume.x, paume.y, paume.z));
         Transform t = modele.transform;
         Vector3 local = Quaternion.Inverse(t.rotation) * (modele.Poignee.position - t.position);
         t.SetPositionAndRotation(poignee - rotation * (local - modele.DecalageDansLaMain), rotation);
@@ -492,7 +510,11 @@ public class TenueArme : MonoBehaviour
             Ajouter(PriseSoutien, force);
             flexion = force;
 
-            if (arme.Occupee && arme.Modele == modele) AnimerLaManipulation(ref cible, ref force, ref flexion, animee, tenue, ancreBassin, corps);
+            if (arme.Occupee && arme.Modele == modele)
+            {
+                AnimerLaManipulation(ref cible, ref force, ref flexion, animee, tenue, ancreBassin, corps);
+                if (gaucher) force = flexion = 0f; // l'autre bras ne sert plus : tout se fait d'une main, contre lui
+            }
             else AbandonnerLaRecharge();
         }
         else AbandonnerLaRecharge();

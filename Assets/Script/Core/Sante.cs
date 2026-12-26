@@ -1,6 +1,17 @@
 using System;
 using UnityEngine;
 
+/// <summary>Comment une personne est hors de combat.</summary>
+public enum Issue
+{
+    Aucune,
+    /// <summary>Vivant, il ne se bat plus.</summary>
+    KO,
+    /// <summary>À 0 point de vie : un soin peut encore le sauver.</summary>
+    Agonie,
+    Mort,
+}
+
 /// <summary>
 /// Santé d'un personnage (joueur, passant, mannequin) ou d'un véhicule.
 ///
@@ -46,6 +57,13 @@ public class Sante : MonoBehaviour
     /// <summary>Vie entre 0 et 1.</summary>
     public float Proportion => Maximum > 0f ? pointsDeVie / maximum : 0f;
     public bool EstHorsDeCombat { get; private set; }
+
+    /// <summary>Comment il est hors de combat. Déjà à jour quand HorsDeCombat est envoyé.</summary>
+    public Issue Issue { get; private set; }
+    /// <summary>Vrai : à 0 point de vie, il entre en agonie au lieu de mourir (EtatBlesse s'en occupe).</summary>
+    public bool EntreEnAgonie { get; set; }
+    /// <summary>Il passe du KO à l'agonie, est sauvé, ou meurt après avoir été mis hors de combat. HorsDeCombat, lui, ne part qu'une fois.</summary>
+    public event Action<Sante, GameObject> IssueChangee;
     public bool EstCritique => critique;
     /// <summary>Moment du dernier dégât reçu (Time.time).</summary>
     public float DernierDegat { get; private set; } = float.NegativeInfinity;
@@ -91,6 +109,7 @@ public class Sante : MonoBehaviour
         maximum = -1f;
         seRemplitSeul = remplissageAutomatique;
         EstHorsDeCombat = false;
+        Issue = Issue.Aucune;
         critique = false;
         Initialiser();
     }
@@ -132,7 +151,8 @@ public class Sante : MonoBehaviour
     public void RecevoirDegats(float montant, GameObject auteur = null)
     {
         Initialiser();
-        if (EstHorsDeCombat || !(montant > 0f)) return; // « !( > ) » écarte aussi une valeur invalide (NaN)
+        if (!(montant > 0f)) return; // « !( > ) » écarte aussi une valeur invalide (NaN)
+        if (EstHorsDeCombat) { BlesserAuSol(montant, auteur); return; }
 
         DernierDegat = Time.time;
         attente = Reglages.attenteAvantRemplissage;
@@ -142,9 +162,58 @@ public class Sante : MonoBehaviour
         if (nouvelle < Tolerance) nouvelle = 0f;
         // Posé avant les événements : un dégât donné par un abonné ne peut pas envoyer HorsDeCombat une deuxième fois
         bool fini = nouvelle <= 0f;
-        if (fini) EstHorsDeCombat = true;
+        if (fini) { EstHorsDeCombat = true; Issue = EntreEnAgonie ? Issue.Agonie : Issue.Mort; }
         Changer(nouvelle);
         if (fini) HorsDeCombat?.Invoke(this, auteur);
+    }
+
+    // Déjà hors de combat : une personne KO peut encore perdre de la vie, un nouveau coup pendant l'agonie tue
+    private void BlesserAuSol(float montant, GameObject auteur)
+    {
+        if (Issue == Issue.Agonie) { Tuer(auteur); return; }
+        if (Issue != Issue.KO) return;
+        DernierDegat = Time.time;
+        float nouvelle = Mathf.Max(0f, pointsDeVie - montant);
+        if (nouvelle < Tolerance) nouvelle = 0f;
+        if (nouvelle <= 0f) Issue = EntreEnAgonie ? Issue.Agonie : Issue.Mort;
+        Changer(nouvelle);
+        if (nouvelle <= 0f) IssueChangee?.Invoke(this, auteur);
+    }
+
+    /// <summary>Mort immédiate, quels que soient les points de vie (crâne, cœur). Achève aussi une personne KO ou en agonie.</summary>
+    public void Tuer(GameObject auteur = null)
+    {
+        Initialiser();
+        if (Issue == Issue.Mort) return;
+        bool deja = EstHorsDeCombat;
+        InterrompreBandage();
+        DernierDegat = Time.time;
+        EstHorsDeCombat = true;
+        Issue = Issue.Mort;
+        Changer(0f);
+        if (deja) IssueChangee?.Invoke(this, auteur); else HorsDeCombat?.Invoke(this, auteur);
+    }
+
+    /// <summary>Vivant, mais il ne se bat plus. Ses points de vie restent ce qu'ils sont.</summary>
+    public void MettreKO(GameObject auteur = null)
+    {
+        Initialiser();
+        if (EstHorsDeCombat) return;
+        InterrompreBandage();
+        EstHorsDeCombat = true;
+        Issue = Issue.KO;
+        HorsDeCombat?.Invoke(this, auteur);
+    }
+
+    /// <summary>Un soin arrive à temps : il ne mourra pas, mais il reste hors de combat.</summary>
+    public bool Sauver(float points)
+    {
+        if (Issue is not (Issue.Agonie or Issue.KO)) return false;
+        bool agonisait = Issue == Issue.Agonie;
+        Issue = Issue.KO;
+        Changer(Mathf.Min(maximum, pointsDeVie + Mathf.Max(1f, points)));
+        if (agonisait) IssueChangee?.Invoke(this, null);
+        return true;
     }
 
     // ------------------------------------------------------------------
@@ -200,6 +269,7 @@ public class Sante : MonoBehaviour
         Initialiser();
         InterrompreBandage();
         EstHorsDeCombat = false;
+        Issue = Issue.Aucune;
         attente = 0f;
         DernierDegat = float.NegativeInfinity;
         Changer(maximum);

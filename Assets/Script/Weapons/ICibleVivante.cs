@@ -21,6 +21,16 @@ public struct ImpactBalle
     /// <summary>Poussée de la balle, en N·s.</summary>
     public float poussee;
     public GameObject tireur;
+
+    // --- Pour les personnes découpées en zones (Blessures) ---
+
+    /// <summary>Dégâts de l'arme à cette distance, avant la zone.</summary>
+    public float degatsImpact;
+    public FicheArme arme;
+    public TypeDeDegats type;
+    public Penetration penetration;
+    /// <summary>Ce qui est touché, membre et organe compris.</summary>
+    public ZonesDuCorps.Touche touche;
 }
 
 /// <summary>Quelqu'un qu'une balle peut toucher (passant, mannequin...). Appelé par ArmeAFeu.</summary>

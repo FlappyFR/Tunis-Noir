@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
@@ -50,6 +51,10 @@ public class ArmeAFeu : MonoBehaviour
         public ZoneTouchee zone;
         public float distance, degats;
         public Sante sante;          // null : rien de vivant (ni véhicule)
+        /// <summary>Zone précise et résultat, pour une personne découpée en zones (Blessures).</summary>
+        public ZoneDuCorps zoneDuCorps;
+        public ResultatImpact resultat;
+        public float degatsImpact;
     }
 
     /// <summary>Un coup vient de partir.</summary>
@@ -60,6 +65,8 @@ public class ArmeAFeu : MonoBehaviour
     /// <summary>Balles, réserve, enrayage ou recharge ont changé (pour l'affichage).</summary>
     public event Action MunitionsChangees;
 
+    /// <summary>Un bras blessé : la recharge dure plus longtemps. 1 = rien.</summary>
+    public float LenteurRecharge { get; set; } = 1f;
     /// <summary>Tirage au sort de l'enrayage, entre 0 et 1. Remplaçable par les tests.</summary>
     [NonSerialized] public Func<float> tirageEnrayage;
 
@@ -156,7 +163,7 @@ public class ArmeAFeu : MonoBehaviour
         else
         {
             if (Etat.balles >= Fiche.Chargeur || Etat.reserve <= 0) return false;
-            Commencer(ConversionStats.DureeRecharge(Fiche.Recharge));
+            Commencer(ConversionStats.DureeRecharge(Fiche.Recharge) * LenteurRecharge);
             EnRecharge = true;
             RechargeAVide = Etat.balles <= 0;
         }
@@ -273,7 +280,7 @@ public class ArmeAFeu : MonoBehaviour
         }
 
         float tirage = tirageEnrayage != null ? tirageEnrayage() : UnityEngine.Random.value;
-        if (tirage < ConversionStats.ProbabiliteEnrayage(Fiche.Fiabilite))
+        if (tirage < ConversionStats.ProbabiliteEnrayage(Mathf.Max(0f, Fiche.Fiabilite - Etat.usure)))
         {
             Etat.enrayee = true; // la balle ne part pas
             if (Modele != null) Modele.JouerEnrayage();
@@ -310,7 +317,48 @@ public class ArmeAFeu : MonoBehaviour
         if (versLePoint.sqrMagnitude < 0.04f || Vector3.Angle(versLePoint, avant) > 80f) versLePoint = avant;
 
         float ouverture = bloom.BloomActuel;
-        Vector3 direction = BloomEtRecul.Disperser(versLePoint, ouverture);
+        var premier = default(TirEffectue);
+        plombs.Clear();
+        for (int i = 0; i < Fiche.Plombs; i++)
+        {
+            Vector3 direction = BloomEtRecul.Disperser(versLePoint, ouverture);
+            if (Fiche.Gerbe > 0f) direction = BloomEtRecul.Disperser(direction, Fiche.Gerbe);
+            var tir = LancerUnPlomb(maintenant, bouche, direction, ouverture, portee, maximum);
+            // Le tir retenu pour l'affichage : le premier qui touche quelqu'un, sinon le premier tout court
+            if (i == 0 || (premier.sante == null && tir.sante != null)) premier = tir;
+        }
+        RendreLesPlombs(ref premier);
+        DernierTir = premier;
+    }
+
+    // Un fusil à pompe : ses plombs s'additionnent par personne et par zone, puis chaque zone est calculée une seule fois
+    private static readonly List<(Blessures qui, ImpactBalle impact)> plombs = new List<(Blessures, ImpactBalle)>();
+
+    private void RendreLesPlombs(ref TirEffectue tir)
+    {
+        while (plombs.Count > 0)
+        {
+            // La personne et la zone la plus grave d'abord
+            int k = 0;
+            for (int i = 1; i < plombs.Count; i++)
+                if (plombs[i].qui == plombs[k].qui && CalculImpact.Rang(plombs[i].impact.touche.zone) < CalculImpact.Rang(plombs[k].impact.touche.zone)) k = i;
+            var (qui, impact) = plombs[k];
+            for (int i = plombs.Count - 1; i >= 0; i--)
+            {
+                if (plombs[i].qui != qui || plombs[i].impact.touche.zone != impact.touche.zone || plombs[i].impact.touche.cote != impact.touche.cote) continue;
+                if (i != k) impact.degatsImpact += plombs[i].impact.degatsImpact;
+                plombs.RemoveAt(i);
+                if (i < k) k--;
+            }
+            if (qui == null) continue;
+            var r = qui.Recevoir(impact);
+            if (tir.sante != qui.Sante || (tir.resultat.zone != ZoneDuCorps.Aucune && CalculImpact.Rang(tir.resultat.zone) <= CalculImpact.Rang(r.zone))) continue;
+            (tir.resultat, tir.degats, tir.degatsImpact, tir.zoneDuCorps) = (r, r.degats, impact.degatsImpact, qui.DernierImpact.touche.zone);
+        }
+    }
+
+    private TirEffectue LancerUnPlomb(double maintenant, Vector3 bouche, Vector3 direction, float ouverture, float portee, float maximum)
+    {
         var tir = new TirEffectue
         {
             moment = maintenant, bloom = ouverture, depart = bouche, direction = direction,
@@ -334,8 +382,22 @@ public class ArmeAFeu : MonoBehaviour
             tir.touche = impact.collider;
             tir.zone = zone;
             float multiplicateur = zone == ZoneTouchee.Tete ? Reglages.multiplicateurTete : Reglages.multiplicateurCorps;
-            tir.degats = ConversionStats.DegatsFinaux(ConversionStats.DegatsParBalle(Fiche.Degats), multiplicateur, tir.distance, portee);
-            if (corpsTouche != null)
+            float parPlomb = ConversionStats.DegatsParBalle(Fiche.Degats) / Fiche.Plombs;
+            tir.degats = ConversionStats.DegatsFinaux(parPlomb, multiplicateur, tir.distance, portee);
+            tir.degatsImpact = ConversionStats.DegatsFinaux(parPlomb, 1f, tir.distance, portee);
+            if (detailDesZones.corps != null)
+            {
+                if (detailDesZones.corps.TryGetComponent<Blessures>(out var blesse))
+                {
+                    tir.sante = blesse.Sante;
+                    plombs.Add((blesse, new ImpactBalle
+                    {
+                        degats = tir.degats, zone = zone, distance = tir.distance, point = impact.point, direction = tir.direction, poussee = Reglages.pousseeImpact / Mathf.Sqrt(Fiche.Plombs),
+                        tireur = gameObject, degatsImpact = tir.degatsImpact, arme = Fiche, type = Fiche.TypeDeDegats, penetration = Fiche.Penetration, touche = detailDesZones,
+                    }));
+                }
+            }
+            else if (corpsTouche != null)
             {
                 tir.sante = corpsTouche.Sante;
                 corpsTouche.Recevoir(detailDuCorps, tir.degats, gameObject);
@@ -346,7 +408,7 @@ public class ArmeAFeu : MonoBehaviour
                 Toucher(impact, tir);
             }
         }
-        DernierTir = tir;
+        return tir;
     }
 
     private void Toucher(RaycastHit impact, in TirEffectue tir)
@@ -407,17 +469,24 @@ public class ArmeAFeu : MonoBehaviour
     /// <summary>Première chose touchée, en ignorant le tireur et les corps que la balle ne fait que frôler.</summary>
     private bool PremierObstacle(Vector3 depart, Vector3 direction, float distance, out RaycastHit meilleur, out ZoneTouchee zone)
     {
-        bool touche = Tracer(depart, direction, distance, Reglages.couchesTouchables, transform, out meilleur, out zone, out detailDuCorps);
+        bool touche = Tracer(depart, direction, distance, Reglages.couchesTouchables, transform, out meilleur, out zone, out detailDuCorps, out detailDesZones);
         corpsTouche = detailDuCorps.corps;
         return touche;
     }
 
+    private ZonesDuCorps.Touche detailDesZones;
+
     /// <summary>Trajet d'une balle : la première chose touchée. « tireur » est ignoré, et un joueur n'est touché que sur ses vrais membres.</summary>
-    public static bool Tracer(Vector3 depart, Vector3 direction, float distance, LayerMask couches, Transform tireur, out RaycastHit meilleur, out ZoneTouchee zone, out CorpsTouchable.Touche corps)
+    public static bool Tracer(Vector3 depart, Vector3 direction, float distance, LayerMask couches, Transform tireur, out RaycastHit meilleur, out ZoneTouchee zone, out CorpsTouchable.Touche corps) =>
+        Tracer(depart, direction, distance, couches, tireur, out meilleur, out zone, out corps, out _);
+
+    /// <summary>La même chose, avec le détail des zones quand une personne est touchée.</summary>
+    public static bool Tracer(Vector3 depart, Vector3 direction, float distance, LayerMask couches, Transform tireur, out RaycastHit meilleur, out ZoneTouchee zone, out CorpsTouchable.Touche corps, out ZonesDuCorps.Touche zones)
     {
         meilleur = default;
         zone = ZoneTouchee.Corps;
         corps = default;
+        zones = default;
         int nombre = Physics.RaycastNonAlloc(depart, direction, touches, distance, couches, QueryTriggerInteraction.Ignore);
         float plusProche = float.PositiveInfinity;
         for (int i = 0; i < nombre; i++)
@@ -425,6 +494,7 @@ public class ArmeAFeu : MonoBehaviour
             ref RaycastHit t = ref touches[i];
             if (t.distance >= plusProche || (tireur != null && t.collider.transform.IsChildOf(tireur))) continue;
             if (CorpsTouchable.Tous.Count > 0 && t.collider.GetComponentInParent<CorpsTouchable>() != null) continue; // ses os comptent, pas sa capsule
+            if (ZonesDuCorps.Tous.Count > 0 && t.collider.GetComponentInParent<ZonesDuCorps>() is { isActiveAndEnabled: true }) continue;
             var z = ZoneTouchee.Corps;
             var cible = t.collider.GetComponentInParent<ICibleVivante>();
             if (cible != null)
@@ -436,8 +506,16 @@ public class ArmeAFeu : MonoBehaviour
             meilleur = t;
             zone = z;
         }
+        if (ZonesDuCorps.Tous.Count > 0 && ZonesDuCorps.Chercher(depart, direction, Mathf.Min(distance, plusProche), tireur, out zones))
+        {
+            plusProche = zones.distance;
+            meilleur = default;
+            (meilleur.point, meilleur.normal, meilleur.distance) = (zones.point, zones.normale, zones.distance);
+            zone = CalculImpact.EstLaTete(zones.zone) ? ZoneTouchee.Tete : ZoneTouchee.Corps;
+        }
         if (CorpsTouchable.Chercher(depart, direction, Mathf.Min(distance, plusProche), tireur, out corps))
         {
+            zones = default;
             meilleur = default;
             meilleur.point = corps.point;
             meilleur.normal = corps.normale;

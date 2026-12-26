@@ -118,6 +118,7 @@ public class ThirdPersonController : MonoBehaviour
         Composant<Ramasser>();
         Composant<CorpsVivant>();
         Composant<PanneauDeplacement>();
+        Composant<PanneauBlessures>();
 
         if (animator == null) animator = GetComponentInChildren<Animator>();
         // Le joueur peut être renversé par les voitures (ragdoll) : ajouté automatiquement

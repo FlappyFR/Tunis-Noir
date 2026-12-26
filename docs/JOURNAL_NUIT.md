@@ -63,6 +63,10 @@ Point de départ : étiquette Git `avant-nuit`. Pour tout annuler : `git reset -
 - **Zones du corps** : au visage, une balle compte exactement comme au crâne. Le document ne sépare les deux que pour le casque sans visière.
 - **Zones du corps** : coup de crosse et balle en caoutchouc ne peuvent jamais tuer ; il reste toujours au moins un point de vie.
 
+- **Zones du corps** : 24 formes sans aucune place dans la physique, calculées seulement quand une balle passe près de quelqu'un. L'épaisseur du torse et la place de la tête sont mesurées sur le modèle : un homme rond a un vrai ventre.
+- **Zones du corps** : poitrine, ventre ou bassin, c'est la hauteur d'entrée de la balle qui décide.
+- **Panneau de test des blessures** : touche F4. Un deuxième appui libère la souris et permet de dessiner les zones, les organes et les 5 dernières balles.
+
 ## Avancement
 
 | Partie | Étape | État | Tests |
@@ -94,6 +98,8 @@ Point de départ : étiquette Git `avant-nuit`. Pour tout annuler : `git reset -
 | VOITURE | 11. Le passager et les gestes d'ambiance | faite | passager 28 réussies, ambiance 24, marche jusqu'à la portière 30 ; entrée habituelle 70, portes 34 et volant 11 relancés, 0 échec. Essais ciblés seulement, à ta demande : la série complète passe une fois, à la fin |
 | RADIO | en entier | faite | 154 réussies : 3 stations, 113 morceaux, deux postes sur la même station au même endroit à 0,01 s près, portières et vitres qui étouffent, 20 voitures sans problème |
 | ZONES | 1. Le calcul d'un impact | faite | 44 réussies : toutes les valeurs du document au centième près. Essais ciblés seulement : la série complète passera une fois, à la toute fin |
+| ZONES | 2. Les zones sur une vraie personne | faite | corps 7 réussies, vrais tirs du joueur 11 réussies. Photos de face, de biais, de profil, de dos et au trot : les formes collent au modèle |
+| ZONES | 3. Les organes | faite | 21 réussies : cœur et foie de face, de dos et de biais, chances de toucher du document retrouvées à 5, 10 et 20 m, bras devant le cœur |
 
 Anciens tests (armes, vie, chute) relancés après la dernière étape : 169 réussis, 0 échec. Le jeu compile aussi en dehors de l'éditeur.
 

@@ -39,14 +39,14 @@ public class PivotSurPlace : MonoBehaviour
         etat = new Etat("Pivot", Priorites.Pivot) { Melange = 0.12f, Fin = _ => corps.FinirLeGeste(moteur.DirectionVoulue == Vector3.zero ? 0.2f : 0.1f) };
     }
 
-    private bool Regarde => personnage.CameraPied != null && personnage.CameraPied.RegardLibre;
+    private bool Regarde => personnage != null && personnage.CameraPied != null && personnage.CameraPied.RegardLibre;
     private bool Arrete => moteur.enabled && moteur.AuSol && !moteur.Glisse && moteur.DirectionVoulue.sqrMagnitude < 0.0001f && moteur.VitesseSol < 0.1f;
 
     private void Update()
     {
         if (etat.EnCours) { Tourner(); return; }
         if (!Arrete || etats.Corps != null || Regarde || corps.GesteEnCours != null || regard.Priorite < 5) { attente = 0f; return; }
-        float limite = personnage.FaceALaCamera ? seuilArme : seuil;
+        float limite = personnage != null && personnage.FaceALaCamera ? seuilArme : seuil;
         attente = Mathf.Abs(regard.Angle) > limite ? attente + Time.deltaTime : 0f;
         if (attente >= patience) Commencer();
     }
