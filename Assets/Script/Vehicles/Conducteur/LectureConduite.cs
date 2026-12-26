@@ -34,6 +34,9 @@ public class LectureConduite : MonoBehaviour
     /// <summary>Contact mis. Suit la présence d'un conducteur tant que personne ne tourne la clé (voir PrendreLeContact).</summary>
     public bool MoteurAllume => !Voiture.EngineBroken && (contactManuel ?? Conduite);
 
+    /// <summary>Quelqu'un est parti en laissant tourner le moteur.</summary>
+    public bool ContactLaisse => contactManuel == true && !Voiture.EngineBroken;
+
     /// <summary>Le rapport change : ancien, nouveau.</summary>
     public event Action<int, int> RapportChange;
 

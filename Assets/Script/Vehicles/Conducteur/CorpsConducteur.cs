@@ -21,6 +21,16 @@ public struct Prise
         Vector3 pouce = cote == 0 ? Vector3.Cross(doigts, paume) : Vector3.Cross(paume, doigts);
         return new Prise { poignet = point - paume * profondeur - doigts * avance - pouce * versLePouce, rotation = Quaternion.LookRotation(doigts, pouce), doigts = pose };
     }
+
+    /// <summary>
+    /// Pose un endroit précis de la main (bout d'un doigt, pince) sur ce point. doigts : direction des doigts ; pouce : côté du pouce ;
+    /// endroit : dans le repère de la main (voir Doigts.PlaceDuBout). Le reste de la main suit.
+    /// </summary>
+    public static Prise ParLeBout(Vector3 point, Vector3 doigts, Vector3 pouce, Vector3 endroit, float[] pose)
+    {
+        Quaternion r = Quaternion.LookRotation(doigts, pouce);
+        return new Prise { poignet = point - r * endroit, rotation = r, doigts = pose };
+    }
 }
 
 /// <summary>

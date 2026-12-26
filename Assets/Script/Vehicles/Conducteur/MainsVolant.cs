@@ -67,16 +67,31 @@ public class MainsVolant : MonoBehaviour
     // Prêter une main (radio, levier, klaxon...)
     // ------------------------------------------------------------------
 
-    /// <summary>Un geste prend cette main. Faux si l'autre ne tient pas le volant ou si elle est déjà prise.</summary>
-    public bool Preter(int cote, object qui)
+    /// <summary>Un geste prend cette main. Faux si l'autre ne tient pas le volant (sauf voiture arrêtée) ou si elle est déjà prise.</summary>
+    public bool Preter(int cote, object qui, bool deuxMains = false)
     {
         var m = mains[cote];
         if (m.prete != null && m.prete != qui) return false;
-        if (mains[1 - cote].etat is EtatMain.Reprend or EtatMain.Ailleurs && m.prete == null) return false;
+        if (mains[1 - cote].etat is EtatMain.Reprend or EtatMain.Ailleurs && m.prete == null && !ALArret && !(deuxMains && ToutDroit)) return false;
         m.prete = qui;
         m.etat = EtatMain.Ailleurs;
         return true;
     }
+
+    /// <summary>Comme Preter, mais prend aussi une main qui se repose sur la cuisse.</summary>
+    public bool Emprunter(int cote, object qui, bool deuxMains = false)
+    {
+        var m = mains[cote];
+        if (m.prete != Cuisse) return Preter(cote, qui, deuxMains);
+        m.prete = null;
+        if (Preter(cote, qui, deuxMains)) return true;
+        m.prete = Cuisse;
+        return false;
+    }
+
+    private bool ToutDroit => corps.Voiture != null && Mathf.Abs(corps.Voiture.AngleVolant) < 12f && Mathf.Abs(corps.Voiture.Conduite.Voiture.SteerInput) < 0.05f;
+    // Voiture arrêtée, volant immobile : il peut lâcher des deux mains
+    private bool ALArret => corps.Voiture != null && corps.Voiture.Conduite.VitesseKmh < 3f && Mathf.Abs(corps.Voiture.Conduite.Voiture.SteerInput) < 0.05f && Mathf.Abs(corps.Voiture.VitesseVolant) < 20f;
 
     /// <summary>Le geste est fini : la main revient au volant.</summary>
     public void Rendre(int cote, object qui)
@@ -314,7 +329,8 @@ public class MainsVolant : MonoBehaviour
             // Elle revient d'ailleurs : un vrai trajet, par-dessus le bord du volant. Sinon elle est collée au cercle.
             if (Equals(main.Cible, Cercle) && main.Posee) main.Placer(Cercle, prise);
             else main.Viser(Cercle, prise, 0.24f, new Vector3(c == 0 ? -0.3f : 0.3f, 0.4f, -0.85f), 0.05f);
-            corps.Coudes[c] = Vector3.zero;
+            // Vitre baissée, une seule main : le coude sort par la fenêtre
+            corps.Coudes[c] = c == 0 && UneSeuleMain && h.Valeur(PieceVehicule.VitreGauche) > 0.25f ? new Vector3(-1f, 0.05f, 0.05f) : Vector3.zero;
         }
     }
 

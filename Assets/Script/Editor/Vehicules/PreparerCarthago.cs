@@ -348,7 +348,7 @@ public static class PreparerCarthago
         f.plancher = 0.219f;
         f.hauteurSousPlafond = 1.31f - 0.47f;
         foreach (var p in f.pieces) p.nom = $"{p.piece} ({p.objet})";
-        EditorUtility.SetDirty(f);
+        PreparerEquipement.Equiper(f);
         return f;
     }
 }

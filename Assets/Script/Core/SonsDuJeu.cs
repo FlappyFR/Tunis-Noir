@@ -59,6 +59,26 @@ public class SonsDuJeu : MonoBehaviour
 
     // Comme dans la réalité (deux fois plus loin = deux fois moins fort), mais vraiment silencieux au bout de la portée
     private static readonly Dictionary<int, AnimationCurve> courbes = new Dictionary<int, AnimationCurve>();
+    /// <summary>Prépare un haut-parleur qui tourne en boucle (moteur, klaxon...) avec la même atténuation que les autres sons.</summary>
+    public static AudioSource Boucle(Transform parent, Vector3 place, AudioClip fichier, float pres, float portee, string nom)
+    {
+        var objet = new GameObject(nom);
+        objet.transform.SetParent(parent, false);
+        objet.transform.localPosition = place;
+        var s = objet.AddComponent<AudioSource>();
+        s.playOnAwake = false;
+        s.clip = fichier;
+        s.loop = true;
+        s.spatialBlend = 1f;
+        s.dopplerLevel = 0f;
+        s.spread = 40f;
+        s.minDistance = pres;
+        s.maxDistance = portee;
+        s.rolloffMode = AudioRolloffMode.Custom;
+        s.SetCustomCurve(AudioSourceCurveType.CustomRolloff, Attenuation(pres / portee));
+        return s;
+    }
+
     private static AnimationCurve Attenuation(float debut)
     {
         int cle = Mathf.RoundToInt(debut * 1000f);

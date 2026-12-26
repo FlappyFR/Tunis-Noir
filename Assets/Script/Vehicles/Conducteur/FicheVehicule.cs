@@ -58,6 +58,12 @@ public class FicheVehicule : ScriptableObject
     public List<Piece> pieces = new List<Piece>();
     public List<Contact> contacts = new List<Contact>();
 
+    [Header("Équipement")]
+    public SonsVehicule sons;
+    [Tooltip("Voyants du tableau de bord : une rangée de dessins blancs sur fond transparent.")] public Material voyants;
+    [Tooltip("Milieu des voyants, entre les deux grands cadrans.")] public Vector3 placeDesVoyants = new Vector3(-0.37f, 0.93f, 0.55f);
+    [Tooltip("Temps pour descendre une vitre entièrement, en secondes.")] public float dureeDeLaVitre = 3f;
+
     [Header("Volant")]
     [Tooltip("Rayon du cercle, au milieu du boudin.")] public float rayonDuVolant = 0.187f;
     [Tooltip("Rayon du boudin.")] public float rayonDuBoudin = 0.0145f;

@@ -242,252 +242,256 @@ MonoBehaviour:
     axe2: {x: 0, y: 0, z: 0}
     course: 40
   contacts:
-  - nom: 
+  - nom: PoigneeGauche (suit PoigneeGauche)
     contact: 1
     suit: 42
     point: {x: -0.8624013, y: 0.812, z: -0.318}
     normale: {x: -1, y: 0, z: 0}
     doigts: {x: 0, y: 0.9438583, z: 0.3303504}
-  - nom: 
+  - nom: LoquetGauche (suit LoquetGauche)
     contact: 3
     suit: 44
     point: {x: -0.8106626, y: 0.714, z: 0.445}
     normale: {x: 1, y: 0, z: 0}
     doigts: {x: 0, y: 0.09950372, z: 0.99503714}
-  - nom: 
+  - nom: TirageGauche (suit PortiereGauche)
     contact: 5
     suit: 40
     point: {x: -0.7762275, y: 0.7056318, z: 0.23}
     normale: {x: 0.95782626, y: 0.28734788, z: 0}
     doigts: {x: -0.10280471, y: 0.34268236, z: 0.9338094}
-  - nom: 
+  - nom: VitreGauche (suit PortiereGauche)
     contact: 44
     suit: 40
     point: {x: -0.756, y: 0.6490947, z: 0.322}
     normale: {x: 0, y: 1, z: 0}
     doigts: {x: -0.4472136, y: 0, z: 0.8944272}
-  - nom: 
+  - nom: ToitGauche
     contact: 7
     suit: 0
     point: {x: -0.5564655, y: 1.2999014, z: -0.02}
     normale: {x: -0.3303504, y: 0.9438583, z: 0}
     doigts: {x: 0.9438583, y: 0.3303504, z: 0}
-  - nom: 
+  - nom: PareSoleilGauche (suit PareSoleilGauche)
     contact: 51
     suit: 31
     point: {x: -0.3, y: 1.2832713, z: 0.010654266}
     normale: {x: 0, y: -0.9805807, z: -0.19611615}
     doigts: {x: 0, y: -0.19611616, z: 0.9805807}
-  - nom: 
+  - nom: CeintureHauteGauche
     contact: 53
     suit: 0
     point: {x: -0.775, y: 0.86, z: -0.595}
     normale: {x: 1, y: 0, z: 0}
     doigts: {x: 0, y: 0, z: -1}
-  - nom: 
+  - nom: BoucleGauche
     contact: 55
     suit: 0
     point: {x: -0.119, y: 0.455, z: -0.3}
     normale: {x: 0, y: 1, z: 0}
     doigts: {x: 0, y: 0, z: 1}
-  - nom: 
+  - nom: EntreeGauche
     contact: 60
     suit: 0
     point: {x: -1.4, y: 0, z: -0.45}
     normale: {x: 0, y: 1, z: 0}
     doigts: {x: 0.9438583, y: 0, z: 0.3303504}
-  - nom: 
+  - nom: AssiseConducteur (suit SiegeConducteur)
     contact: 10
     suit: 50
     point: {x: -0.37, y: 0.47, z: -0.165}
     normale: {x: 0, y: 1, z: 0}
     doigts: {x: 0, y: 0, z: 1}
-  - nom: 
+  - nom: DossierConducteur (suit DossierConducteur)
     contact: 12
     suit: 52
     point: {x: -0.37, y: 0.93827605, z: -0.5}
     normale: {x: 0, y: 1, z: 0}
     doigts: {x: 0, y: 0, z: -1}
-  - nom: 
+  - nom: PoigneeDroite (suit PoigneeDroite)
     contact: 2
     suit: 43
     point: {x: 0.86243826, y: 0.812, z: -0.318}
     normale: {x: 1, y: 0, z: 0}
     doigts: {x: 0, y: 0.9438583, z: 0.3303504}
-  - nom: 
+  - nom: LoquetDroit (suit LoquetDroit)
     contact: 4
     suit: 45
     point: {x: 0.80997825, y: 0.714, z: 0.445}
     normale: {x: -1, y: 0, z: 0}
     doigts: {x: 0, y: 0.09950372, z: 0.99503714}
-  - nom: 
+  - nom: TirageDroit (suit PortiereDroite)
     contact: 6
     suit: 41
     point: {x: 0.77746546, y: 0.7052604, z: 0.23}
     normale: {x: -0.95782626, y: 0.28734788, z: 0}
     doigts: {x: 0.10280471, y: 0.34268236, z: 0.9338094}
-  - nom: 
+  - nom: VitreDroite (suit PortiereDroite)
     contact: 45
     suit: 41
     point: {x: 0.756, y: 0.64914477, z: 0.322}
     normale: {x: 0, y: 1, z: 0}
     doigts: {x: 0.4472136, y: 0, z: 0.8944272}
-  - nom: 
+  - nom: ToitDroit
     contact: 8
     suit: 0
     point: {x: 0.55654407, y: 1.3001258, z: -0.02}
     normale: {x: 0.3303504, y: 0.9438583, z: 0}
     doigts: {x: -0.9438583, y: 0.3303504, z: 0}
-  - nom: 
+  - nom: PareSoleilDroit (suit PareSoleilDroit)
     contact: 52
     suit: 32
     point: {x: 0.3, y: 1.2832289, z: 0.010645771}
     normale: {x: 0, y: -0.9805807, z: -0.19611615}
     doigts: {x: 0, y: -0.19611616, z: 0.9805807}
-  - nom: 
+  - nom: CeintureHauteDroite
     contact: 54
     suit: 0
     point: {x: 0.775, y: 0.86, z: -0.595}
     normale: {x: -1, y: 0, z: 0}
     doigts: {x: 0, y: 0, z: -1}
-  - nom: 
+  - nom: BoucleDroite
     contact: 56
     suit: 0
     point: {x: 0.119, y: 0.455, z: -0.3}
     normale: {x: 0, y: 1, z: 0}
     doigts: {x: 0, y: 0, z: 1}
-  - nom: 
+  - nom: EntreeDroite
     contact: 61
     suit: 0
     point: {x: 1.4, y: 0, z: -0.45}
     normale: {x: 0, y: 1, z: 0}
     doigts: {x: -0.9438583, y: 0, z: 0.3303504}
-  - nom: 
+  - nom: AssisePassager (suit SiegePassager)
     contact: 11
     suit: 51
     point: {x: 0.37, y: 0.47, z: -0.165}
     normale: {x: 0, y: 1, z: 0}
     doigts: {x: 0, y: 0, z: 1}
-  - nom: 
+  - nom: DossierPassager (suit DossierPassager)
     contact: 13
     suit: 53
     point: {x: 0.37, y: 0.938276, z: -0.5}
     normale: {x: 0, y: 1, z: 0}
     doigts: {x: 0, y: 0, z: -1}
-  - nom: 
+  - nom: Accelerateur (suit Accelerateur)
     contact: 20
     suit: 5
     point: {x: -0.24, y: 0.32125905, z: 0.7284819}
     normale: {x: 0.01479098, y: -0.42423674, z: -0.90543056}
     doigts: {x: 0.006929343, y: 0.9055513, z: -0.4241801}
-  - nom: 
+  - nom: Frein (suit Frein)
     contact: 21
     suit: 6
     point: {x: -0.39, y: 0.3531803, z: 0.73263943}
     normale: {x: -0.002279272, y: -0.4247373, z: -0.90531373}
     doigts: {x: -0.0010693407, y: 0.90531665, z: -0.424736}
-  - nom: 
+  - nom: Embrayage (suit Embrayage)
     contact: 22
     suit: 7
     point: {x: -0.5, y: 0.36318058, z: 0.73263884}
     normale: {x: -0.0032494897, y: -0.42471495, z: -0.90532136}
     doigts: {x: -0.0015244287, y: 0.90532714, z: -0.42471218}
-  - nom: 
+  - nom: ReposePied
     contact: 23
     suit: 0
     point: {x: -0.62, y: 0.30600587, z: 0.718537}
     normale: {x: 0.0109298155, y: -0.5696267, z: -0.8218308}
     doigts: {x: 0.007574995, y: 0.8219035, z: -0.5695764}
-  - nom: 
+  - nom: PiedPassagerGauche
     contact: 24
     suit: 0
     point: {x: 0.28, y: 0.219, z: 0.55}
     normale: {x: 0, y: 1, z: 0}
     doigts: {x: 0, y: 0, z: 1}
-  - nom: 
+  - nom: PiedPassagerDroit
     contact: 25
     suit: 0
     point: {x: 0.47, y: 0.219, z: 0.55}
     normale: {x: 0, y: 1, z: 0}
     doigts: {x: 0, y: 0, z: 1}
-  - nom: 
+  - nom: Pommeau (suit Levier)
     contact: 30
     suit: 2
     point: {x: 0, y: 0.69325835, z: 0.204}
     normale: {x: 0, y: 1, z: 0}
     doigts: {x: -0.24253564, y: 0, z: 0.97014254}
-  - nom: 
+  - nom: FreinAMain (suit FreinAMain)
     contact: 31
     suit: 4
     point: {x: 0, y: 0.5016731, z: -0.06}
     normale: {x: 0, y: 1, z: 0}
     doigts: {x: -0.9438583, y: 0, z: 0.3303504}
-  - nom: 
+  - nom: Clef
     contact: 32
     suit: 0
     point: {x: -0.28383958, y: 0.738, z: 0.395}
     normale: {x: 1, y: 0, z: 0}
     doigts: {x: 0, y: 0, z: 1}
-  - nom: 
+  - nom: Klaxon (suit Volant)
     contact: 33
     suit: 1
     point: {x: -0.37, y: 0.7929776, z: 0.25298536}
     normale: {x: 0, y: 0.39073128, z: -0.9205048}
     doigts: {x: 0, y: 0.9205048, z: 0.39073128}
-  - nom: 
+  - nom: CommodoGauche (suit CommodoGauche)
     contact: 34
     suit: 8
     point: {x: -0.552, y: 0.80428064, z: 0.32006463}
     normale: {x: 0, y: 0.28734788, z: -0.95782626}
     doigts: {x: 0, y: 0.9578263, z: 0.2873479}
-  - nom: 
+  - nom: CommodoDroit (suit CommodoDroit)
     contact: 35
     suit: 9
     point: {x: -0.188, y: 0.804184, z: 0.3203868}
     normale: {x: 0, y: 0.28734788, z: -0.95782626}
     doigts: {x: 0, y: 0.9578263, z: 0.2873479}
-  - nom: 
+  - nom: RadioMarche
     contact: 40
     suit: 0
     point: {x: -0.076, y: 0.59486824, z: 0.48764038}
     normale: {x: 0, y: 0.11997306, z: -0.9927771}
     doigts: {x: -0.43177107, y: 0.89546835, z: 0.10821369}
-  - nom: 
+  - nom: RadioVolume
     contact: 41
     suit: 0
     point: {x: -0.08, y: 0.62124455, z: 0.46797636}
     normale: {x: 0, y: 0.11997306, z: -0.9927771}
     doigts: {x: 0, y: 0.99277717, z: 0.11997306}
-  - nom: 
+  - nom: RadioStation
     contact: 42
     suit: 0
     point: {x: 0.08, y: 0.62124455, z: 0.46797636}
     normale: {x: 0, y: 0.11997306, z: -0.9927771}
     doigts: {x: 0, y: 0.99277717, z: 0.11997306}
-  - nom: 
+  - nom: RadioEcran
     contact: 43
     suit: 0
     point: {x: 0, y: 0.750107, z: 0.46911478}
     normale: {x: 0, y: 0.11997306, z: -0.9927771}
     doigts: {x: 0, y: 0.99277717, z: 0.11997306}
-  - nom: 
+  - nom: Detresse (suit Detresse)
     contact: 46
     suit: 14
     point: {x: 0, y: 0.91264987, z: 0.501}
     normale: {x: 0, y: 1, z: 0}
     doigts: {x: 0, y: 0, z: 1}
-  - nom: 
+  - nom: Retroviseur (suit Retroviseur)
     contact: 50
     suit: 30
     point: {x: -0.045, y: 1.1670815, z: 0.18432596}
     normale: {x: 0, y: -0.24253564, z: -0.97014254}
     doigts: {x: 0, y: 0.97014254, z: -0.24253562}
-  - nom: 
+  - nom: TableauPassager
     contact: 58
     suit: 0
     point: {x: 0.42, y: 0.832536, z: 0.49059805}
     normale: {x: 0.0012841551, y: -0.05908098, z: -0.99825233}
     doigts: {x: 0.0019414051, y: 0.9982515, z: -0.05907845}
+  sons: {fileID: 11400000, guid: 282ec52feb8d39a4f9643aae15c4bfee, type: 2}
+  voyants: {fileID: 2100000, guid: 590ea10ba82d4274caa030c6d66940c4, type: 2}
+  placeDesVoyants: {x: -0.37, y: 0.897, z: 0.4585}
+  dureeDeLaVitre: 3
   rayonDuVolant: 0.1862371
   rayonDuBoudin: 0.015612274
   hauteurDuCercle: 0.00012976931

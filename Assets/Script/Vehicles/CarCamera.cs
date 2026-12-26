@@ -112,6 +112,7 @@ public class CarCamera : MonoBehaviour
         lookBackAction = new InputAction("LookBack", InputActionType.Button);
         lookBackAction.AddBinding("<Keyboard>/leftCtrl");
         lookBackAction.AddBinding("<Keyboard>/rightCtrl");
+        lookBackAction.AddBinding("<Keyboard>/c");
         lookBackAction.AddBinding("<Gamepad>/rightStickPress");
         lookMouseAction = new InputAction("LookMouse", InputActionType.Value);
         lookMouseAction.AddBinding("<Mouse>/delta");

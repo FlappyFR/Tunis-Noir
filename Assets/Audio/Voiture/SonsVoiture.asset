@@ -1,0 +1,138 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9fa35479539c8954b90fb766282982bd, type: 3}
+  m_Name: SonsVoiture
+  m_EditorClassIdentifier: Assembly-CSharp::SonsVehicule
+  portiereOuvre:
+    fichiers:
+    - {fileID: 8300000, guid: b4253991cbc648047ba0dec9105947c3, type: 3}
+    - {fileID: 8300000, guid: 389f40e331bc3a941a5c9156e5794adb, type: 3}
+    volume: 0.6
+    hauteur: 1
+    variation: 0.03
+  portiereClaque:
+    fichiers:
+    - {fileID: 8300000, guid: f03de98b26fc71f43805c6f19addb621, type: 3}
+    - {fileID: 8300000, guid: 910d598a08e76204f861fd1981fdda5f, type: 3}
+    - {fileID: 8300000, guid: f9b9279401be12d479dfca121e69cc28, type: 3}
+    - {fileID: 8300000, guid: 770118136c7d5304d98c6f8609a28579, type: 3}
+    - {fileID: 8300000, guid: 10f8016fd45fb984fa16c100fc5b0b41, type: 3}
+    volume: 0.9
+    hauteur: 1
+    variation: 0.03
+  portiereClaqueDedans:
+    fichiers:
+    - {fileID: 8300000, guid: bb80948de4669cd42b2510486fdf80f3, type: 3}
+    - {fileID: 8300000, guid: 45c651f861b02d34cb99a6d36feb90ed, type: 3}
+    - {fileID: 8300000, guid: ce0f05cf9b01865488ee3758bb2ee69e, type: 3}
+    - {fileID: 8300000, guid: edce7bc4274d6644fa4e24311ea62ae3, type: 3}
+    volume: 0.9
+    hauteur: 1
+    variation: 0.03
+  clef:
+    fichiers:
+    - {fileID: 8300000, guid: 1905ca6e92981de46a1ff62fd7b26b4e, type: 3}
+    volume: 0.35
+    hauteur: 1
+    variation: 0.03
+  demarrage:
+    fichiers:
+    - {fileID: 8300000, guid: 190a60e648f47574aa8dc4071dacac4e, type: 3}
+    volume: 0.8
+    hauteur: 1
+    variation: 0.015
+  tousse:
+    fichiers:
+    - {fileID: 8300000, guid: d7d944e8a4096fe45ad67e5eda24508e, type: 3}
+    volume: 0.7
+    hauteur: 1
+    variation: 0.015
+  ralenti: {fileID: 8300000, guid: f6f5139522b2f3f4689e18703cf27af8, type: 3}
+  volumeDuMoteur: 0.4
+  route: {fileID: 8300000, guid: 9489b5e74ca127349823d0dc6151b9c6, type: 3}
+  volumeDeLaRoute: 0.45
+  klaxon: {fileID: 8300000, guid: 4c99ecf6b6bae4946b093d27211adf84, type: 3}
+  volumeDuKlaxon: 0.9
+  ceintureClic:
+    fichiers:
+    - {fileID: 8300000, guid: 0cbb28444ac21554185ae843ad82d31a, type: 3}
+    volume: 0.5
+    hauteur: 1
+    variation: 0.03
+  ceintureEnroule:
+    fichiers:
+    - {fileID: 8300000, guid: c1ab82b14dbdf4a4bb8d3bb327bc37b6, type: 3}
+    volume: 0.35
+    hauteur: 1
+    variation: 0.03
+  clignotantTic:
+    fichiers:
+    - {fileID: 8300000, guid: eb5bc90a52c63dd4d8e4df73b7ec1b0b, type: 3}
+    volume: 0.3
+    hauteur: 1
+    variation: 0
+  clignotantTac:
+    fichiers:
+    - {fileID: 8300000, guid: d3e0ec3569e2ab74b9d35638b07cd7eb, type: 3}
+    volume: 0.3
+    hauteur: 1
+    variation: 0
+  manette:
+    fichiers:
+    - {fileID: 8300000, guid: c40d1bb33e26e1048ac78465874b57a6, type: 3}
+    - {fileID: 8300000, guid: e5937f519f1206f4395c95ec448477b4, type: 3}
+    - {fileID: 8300000, guid: 6d28f9ff2823822438a6782cf2442aba, type: 3}
+    volume: 0.4
+    hauteur: 1
+    variation: 0.03
+  bouton:
+    fichiers:
+    - {fileID: 8300000, guid: 2d5f6e6cfd072644f95df5dacbf872a1, type: 3}
+    - {fileID: 8300000, guid: b6aaa6c44b990de44ae8e4151246a6a2, type: 3}
+    volume: 0.4
+    hauteur: 1
+    variation: 0.03
+  freinSerre:
+    fichiers:
+    - {fileID: 8300000, guid: 844e911d5daf4c04db4354ce290da01c, type: 3}
+    - {fileID: 8300000, guid: 29dda027978399b448f25fa39dadb7db, type: 3}
+    volume: 0.6
+    hauteur: 1
+    variation: 0.03
+  freinRelache:
+    fichiers:
+    - {fileID: 8300000, guid: a7b669c0b04d4db40ab7ee59389066c5, type: 3}
+    volume: 0.4
+    hauteur: 1
+    variation: 0.03
+  essuieGlace:
+    fichiers:
+    - {fileID: 8300000, guid: 2dd8c6cc522f47b43b6c11c7575f49b6, type: 3}
+    - {fileID: 8300000, guid: 463b6670ec5c5ae49a9ceb09bd73909d, type: 3}
+    - {fileID: 8300000, guid: 963918e534708354a86590ca4d0058fe, type: 3}
+    volume: 0.3
+    hauteur: 1
+    variation: 0.05
+  vitreDebut:
+    fichiers:
+    - {fileID: 8300000, guid: f4d799e2a41b5704aac84bab87559a4e, type: 3}
+    volume: 0.35
+    hauteur: 1
+    variation: 0.03
+  vitre: {fileID: 8300000, guid: 15b4d77938d811844aae4a19bfe75467, type: 3}
+  volumeDeLaVitre: 0.35
+  vitreFin:
+    fichiers:
+    - {fileID: 8300000, guid: 664b9878977faf84692d87aff3aae796, type: 3}
+    volume: 0.4
+    hauteur: 1
+    variation: 0.03

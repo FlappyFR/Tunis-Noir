@@ -9,10 +9,12 @@ Fait par script (menu **Tunis Noir > Voitures > Préparer l'habitacle de la Cart
 | Volant, portières, vitres avant, capot, coffre, sièges, balais d'essuie-glace | déjà séparés dans le modèle | – |
 | Pédales, levier et soufflet, frein à main, commodos, boutons VOL et TUNE, feux de détresse, aiguilles, rétroviseur, pare-soleil, poignées et loquets des portières | détachés par le script | – |
 | Clé et porte-clés | absents : formes simples (barillet, lame, tête, plaquette) | une vraie clé et son porte-clés |
-| Ceintures | seulement les fentes et les boucles : pas de sangle | deux sangles (posée, attachée) |
+| Ceintures | seulement les fentes et les boucles. Les sangles sont dessinées par le jeu, posées sur le corps | facultatif : languettes et enrouleurs plus détaillés |
+| Voyants du tableau de bord | absents : huit dessins ajoutés par le script, entre les cadrans | les intégrer aux cadrans |
+| Rétroviseur intérieur | miroir blanc, sans reflet | un vrai miroir |
 | Poignée au-dessus de la portière passager | absente : les passagers s'agrippent au tableau de bord | une poignée de plafond |
 | Pare-soleil | dos absent (il était collé au plafond) : la face avant est doublée. Deux trous du plafond, cachés derrière, sont bouchés | un vrai dos, avec miroir côté passager |
-| Pendentif du rétroviseur | absent | facultatif |
+| Pendentif du rétroviseur | absent : une petite khamsa ajoutée par le script | facultatif |
 | Portières arrière | aucune : la voiture a deux portes, les passagers arrière basculent le siège avant | – |
 | Écran de l'autoradio | texte dessiné dans la texture (« 12:45 », « 21.0 AUTO ») : ne peut pas changer | un écran séparé |
 

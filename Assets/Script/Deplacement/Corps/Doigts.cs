@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>Les doigts d'une main, préparés en pose en T (paumes vers le bas, pouces devant). Marche avec tout squelette Humanoid.</summary>
@@ -16,6 +17,8 @@ public sealed class Doigts
     private readonly Quaternion[,] repos = new Quaternion[5, 3];
     private readonly Vector3[,] axe = new Vector3[5, 3];
     private readonly Vector3 axeOpposition;
+    private readonly Transform mainOs;
+    private readonly Dictionary<(int, float[]), Vector3> bouts = new Dictionary<(int, float[]), Vector3>();
 
     /// <summary>Du repère de l'os de la main à : avant = doigts, haut = pouce.</summary>
     public readonly Quaternion Repere;
@@ -27,6 +30,7 @@ public sealed class Doigts
         Transform Os(HumanBodyBones g, HumanBodyBones d) => animator.GetBoneTransform(droite ? d : g);
         Transform main = Os(HumanBodyBones.LeftHand, HumanBodyBones.RightHand), coude = Os(HumanBodyBones.LeftLowerArm, HumanBodyBones.RightLowerArm);
         Transform majeur = Os(HumanBodyBones.LeftMiddleProximal, HumanBodyBones.RightMiddleProximal);
+        mainOs = main;
         Vector3 vers = (majeur != null ? majeur.position - main.position : main.position - coude.position).normalized;
         Vector3 pouce = Vector3.ProjectOnPlane(animator.transform.forward, vers).normalized, paume = -animator.transform.up;
         LongueurPaume = majeur != null ? Vector3.Distance(majeur.position, main.position) : 0.09f;
@@ -95,6 +99,34 @@ public sealed class Doigts
     private Vector3 axe_(int i, int j) => axe[i, j];
 
     public Transform Bout(int doigt) => os[doigt, 2] != null ? os[doigt, 2] : os[doigt, 1];
+
+    /// <summary>
+    /// Où se trouve le bout de ce doigt quand la main a cette pose, dans le repère de la main (y = pouce, z = doigts), en mètres depuis le poignet.
+    /// Sert à poser le doigt exactement sur un bouton. Retenu pour chaque pose.
+    /// </summary>
+    public Vector3 PlaceDuBout(int doigt, float[] pose)
+    {
+        if (bouts.TryGetValue((doigt, pose), out var place)) return place;
+        if (os[doigt, 0] == null || os[doigt, 1] == null || os[doigt, 2] == null) return new Vector3(0f, 0f, LongueurPaume * 1.9f);
+        var garde = new Quaternion[3];
+        for (int j = 0; j < 3; j++) garde[j] = os[doigt, j].localRotation;
+        for (int j = 0; j < 2; j++)
+        {
+            Quaternion r = repos[doigt, j];
+            if (doigt == 0 && j == 0) r *= Quaternion.AngleAxis(pose[15], axeOpposition);
+            os[doigt, j].localRotation = r * Quaternion.AngleAxis(pose[doigt * 3 + j], axe[doigt, j]);
+        }
+        // Le bout de la dernière phalange est un peu plus court que celle d'avant (le squelette s'arrête à l'articulation)
+        os[doigt, 2].localRotation = repos[doigt, 2];
+        Vector3 bout = os[doigt, 2].InverseTransformVector(os[doigt, 2].position - os[doigt, 1].position) * 0.85f;
+        os[doigt, 2].localRotation = repos[doigt, 2] * Quaternion.AngleAxis(pose[doigt * 3 + 2], axe[doigt, 2]);
+        place = Quaternion.Inverse(mainOs.rotation * Repere) * (os[doigt, 2].TransformPoint(bout) - mainOs.position);
+        for (int j = 0; j < 3; j++) os[doigt, j].localRotation = garde[j];
+        return bouts[(doigt, pose)] = place;
+    }
+
+    /// <summary>Entre le pouce et l'index, dans le repère de la main : là où l'on pince.</summary>
+    public Vector3 PlaceDeLaPince(float[] pose) => (PlaceDuBout(0, pose) + PlaceDuBout(1, pose)) * 0.5f;
 
     public void Plier(float[] flexions, float poids = 1f)
     {

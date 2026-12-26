@@ -47,6 +47,7 @@ public class BarreDeVie : MonoBehaviour
     private CanvasGroup groupe;
     private Segment[] segments;
     private InputAction montrer;
+    private CorpsConducteur corps;
 
     private Text soin;                                      // « Bandage... » à côté de la barre
     private float dernierChangement = float.NegativeInfinity;
@@ -72,6 +73,7 @@ public class BarreDeVie : MonoBehaviour
     private void Start()
     {
         inventaire = GetComponent<InventaireArmes>();
+
         if (inventaire != null) inventaire.ArmeChangee += Bouger;
         Dessiner();
     }
@@ -166,7 +168,8 @@ public class BarreDeVie : MonoBehaviour
 
     private void Update()
     {
-        if (montrer.WasPressedThisFrame()) Bouger();
+        // Au volant, la même touche sert au klaxon
+        if (montrer.WasPressedThisFrame() && !((corps != null || TryGetComponent(out corps)) && corps.Assis)) Bouger();
 
         float cible = DoitEtreVisible ? 1f : 0f;
         if (groupe.alpha != cible)

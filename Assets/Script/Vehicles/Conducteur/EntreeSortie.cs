@@ -48,6 +48,7 @@ public class EntreeSortie : MonoBehaviour
     private MainsVolant mains;
     private PiedsPedales pieds;
     private RegardConducteur regardAssis;
+    private GestesHabitacle gestes;
     private ThirdPersonController personnage;
     private MoteurDeplacement moteur;
     private CommandesJoueur commandes;
@@ -86,6 +87,7 @@ public class EntreeSortie : MonoBehaviour
         mains = GetComponent<MainsVolant>();
         pieds = GetComponent<PiedsPedales>();
         regardAssis = GetComponent<RegardConducteur>();
+        gestes = GetComponent<GestesHabitacle>();
         personnage = GetComponent<ThirdPersonController>();
         entrer = new Etat("Entrer en voiture", Priorites.Geste) { PiloteLeCorps = true, PrendLeHaut = true, Duree = 5f, PartEngagee = 2f, IK = new Poids(), Fin = Interrompu };
         sortir = new Etat("Sortir de voiture", Priorites.Geste) { PiloteLeCorps = true, PrendLeHaut = true, Duree = 4f, PartEngagee = 2f, IK = new Poids(), Fin = Interrompu };
@@ -195,7 +197,7 @@ public class EntreeSortie : MonoBehaviour
         t = 0f;
         attente = 0f;
         claquee = false;
-        if (cote > 0) { Glisser(1); return true; }
+        if (gestes != null) gestes.Partir(rapide);
         EnCours = Phase.Ouvrir;
         return true;
     }
@@ -516,6 +518,7 @@ public class EntreeSortie : MonoBehaviour
         if (regardAssis != null) regardAssis.Partir(regard);
         personnage.Etats.Terminer(entrer);
         lien.PrendreLeVolant();
+        if (gestes != null) gestes.Installe();
         if (porte.Existe && !porte.Fermee && !vite && cote < 0) { mains.Preter(Avant, this); EnCours = Phase.Fermer; t = 0f; attente = 0f; claquee = false; Array.Clear(pasFait, 0, pasFait.Length); }
         else EnCours = Phase.Aucune;
     }
@@ -632,6 +635,12 @@ public class EntreeSortie : MonoBehaviour
     private void Ouvrir()
     {
         bool auVolant = !corps.Libre.HasValue;
+        // Par l'autre portière : il se détache d'abord, puis il change de siège
+        if (auVolant && cote > 0)
+        {
+            if ((gestes == null || gestes.PretASortir || t > 1.2f) && t > (gestes != null && gestes.EnCours(1) != null ? 0.45f : 0f)) { QuitterLeVolant(); Glisser(1); }
+            return;
+        }
         if (!porte.Existe || porte.Angle > ouverture - 3f) { if (t < 0.7f) t = 0.7f; }
         else
         {
@@ -656,12 +665,16 @@ public class EntreeSortie : MonoBehaviour
             }
         }
         if (t < 0.70f) return;
+        if (auVolant && gestes != null && !gestes.PretASortir && t < 1.7f) return; // encore attaché
         if (porte.Existe && porte.Angle < ouverture - 3f) porte.Lancer(ouverture > ouvertureNormale - 1f ? 125f : 45f);
         CommencerASortir();
     }
 
+    private void QuitterLeVolant() { if (gestes != null) gestes.Quitter(); }
+
     private void CommencerASortir()
     {
+        QuitterLeVolant();
         if (!corps.Libre.HasValue) { mains.Rendre(Avant, this); regard = corps.Regard; corps.Libre = corps.PostureAssise(); corps.Raccorder(0.15f); personnage.Etats.Demander(sortir); }
         else regard = corps.Regard;
         lien.LacherLeVolant();

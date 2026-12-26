@@ -22,6 +22,7 @@ Point de départ : étiquette Git `avant-nuit`. Pour tout annuler : `git reset -
 | VOITURE | 4. Le poids du corps et le regard | faite | 18 réussies : 1,2° par m/s² vers l'extérieur, ceinture qui retient, rétroviseur toutes les 6 à 12 s, marche arrière retourné |
 | VOITURE | 5. Entrer et sortir | faite | 60 réussies, dont 100 entrées et sorties au hasard : jamais bloqué, jamais dans le décor |
 | VOITURE | 6. Réponse de la caisse | faite | 28 réussies : 1 cm d'enfoncement, immobile en 0,8 s, jamais plus de 3 cm ni 1,5° |
+| VOITURE | 7. Les gestes | faite | 78 réussies : clé, ceinture, klaxon, clignotants, phares, essuie-glaces, vitre, radio, frein à main ; le doigt touche chaque commande à moins de 0,5 cm près |
 
 Anciens tests (armes, vie, chute) relancés après la dernière étape : 169 réussis, 0 échec. Le jeu compile aussi en dehors de l'éditeur.
 
@@ -87,10 +88,19 @@ Menu **Tunis Noir > Essais > Lancer tous les essais**. Le jeu démarre dans la s
 - **Sauter sur le capot** : la suspension travaille et la tôle garde une marque, avec le système de dégâts qui existait déjà.
 - **S'appuyer contre la voiture** : pas encore branché, il faut d'abord la posture « adossé ». `ReponseCaisse.Peser` est prêt pour ça.
 
+- **Ceinture** : la main gauche va chercher la languette derrière l'épaule, puis la droite la prend et l'attache. Le document dit « droite, puis gauche », mais le bras droit traversait la poitrine. La sangle est tendue par le calcul sur le vrai corps.
+- **Touches que le document ne donnait pas** : **O** pour les essuie-glaces ; les deux clignotants ensemble (ou LB + bas) pour les feux de détresse ; LB + haut pour les essuie-glaces à la manette. Les clignotants suivent le caractère écrit sur la touche (« , » et « ; »), donc ils marchent en AZERTY.
+- **Démarrer** : la voiture obéit dès qu'on accélère, même s'il n'a pas fini de tourner la clé.
+- **Régler le rétroviseur et le pare-soleil** : aucune touche dans le document, ce sera un geste d'ambiance (étape 11).
+- **Sons de la voiture** : BigSoundBank (Joseph Sardin, licence CC0, libre de droits). Le moteur est un seul enregistrement de ralenti, plus ou moins aigu selon le régime : provisoire, à juger à l'oreille.
+- **`zezette.fbx`** : j'ai coché « Read/Write » dans son import, pour que la ceinture se pose sur le corps. Rien d'autre n'y change.
+
 ## Problèmes notés
 
 - Roulade dans une pente : le dos passe quelques centimètres au-dessus du sol au milieu du geste.
 - Choc contre un mur haut : il le prend de face, pas vraiment de l'épaule. Il faudrait une capture faite pour ça.
 - Sons du Glock : ils viennent de ton mp3, dont je ne connais pas la licence.
+- Ancien test de la roue des armes : 4 échecs une fois sur trois lancements, 52 réussites sur 52 les deux autres fois. Il mesure des dixièmes de seconde en temps réel, et le PC était chargé.
+- Rétroviseur intérieur : son miroir paraît tout blanc, il ne reflète rien.
 - Espace Git LFS restant sur GitHub : je ne peux pas le vérifier sans ton compte.
 - **Ton éditeur Unity ouvert est figé, à cause d'un de mes tests** (une boucle sans fin, corrigée depuis). Je n'ai pas voulu le fermer à ta place. Tu peux le fermer de force : il n'avait rien de non enregistré, seule la scène `Essai` y était ouverte. J'ai continué dans un second éditeur, sur une copie de travail (`%LOCALAPPDATA%\Temp\tn2`) qui pointe vers le même projet.
