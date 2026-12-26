@@ -366,12 +366,12 @@ Pour tester, continue dans la scène `Essai` et ajoute les éléments au fur et 
 - [x] Une cible surprise a toujours un délai de 0
 - [x] Le chef, trois balles de Glock au ventre : 2,6 s, 2,3 s, puis 0,2 s (tolérance de 0,1 s, sans la variation)
 - [x] Aucun délai de plus de 3 s, et jamais plus de 5 s en tout par combat
-- [ ] Le délai ne change jamais les points de vie perdus ni une mort
-- [ ] Une balle au genou fait plier la jambe tout de suite, même à 100 d'adrénaline
-- [ ] Secousse de 18 : premier pas à 23 cm (tolérance de 3 cm)
-- [ ] Un pied de rattrapage se pose à moins de 2 cm du sol réel, y compris sur un escalier
-- [ ] Poussé vers un vide sans appui possible : il tombe dans le vide
-- [ ] La main arrive à moins de 3 cm de la plaie réelle
+- [x] Le délai ne change jamais les points de vie perdus ni une mort
+- [x] Une balle au genou fait plier la jambe tout de suite, même à 100 d'adrénaline
+- [x] Secousse de 18 : premier pas à 23 cm (tolérance de 3 cm)
+- [x] Un pied de rattrapage se pose à moins de 2 cm du sol réel, y compris sur un escalier
+- [x] Poussé vers un vide sans appui possible : il tombe dans le vide
+- [x] La main arrive à moins de 3 cm de la plaie réelle
 - [ ] Conscient : une main touche le sol avant le torse. Mort : jamais
 - [ ] 30 chutes à la suite dans un groupe : jamais deux fois la même à la suite, hors « coupé net »
 - [ ] La même personne, dans la même situation, choisit la même chute après une sauvegarde

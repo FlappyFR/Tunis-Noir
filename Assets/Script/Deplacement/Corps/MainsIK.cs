@@ -142,6 +142,15 @@ public class MainsIK : MonoBehaviour
     /// <summary>Oublie ce qui vient d'être demandé à cette main : elle repart dans l'animation.</summary>
     public void Relacher(int cote) => Mains[cote].demandee = false;
 
+    /// <summary>Où est vraiment le milieu de la paume, d'après les os affichés à cet instant (mesures et essais).</summary>
+    public Vector3 PaumeReelle(int cote)
+    {
+        var bras = corps.Bras[cote];
+        Quaternion q = bras.bas.rotation * Repere(cote, bras);
+        Vector3 doigts = q * Vector3.forward, n = Vector3.Cross(q * Vector3.up, doigts) * (cote == 0 ? -1f : 1f);
+        return bras.bas.position + doigts * paume - n * epaisseur;
+    }
+
     /// <summary>Où ira le poignet pour poser la paume à la place demandée.</summary>
     public Vector3 PoignetVoulu(int cote)
     {

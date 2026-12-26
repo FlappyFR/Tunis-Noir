@@ -38,7 +38,7 @@ public class EtatBlesse : MonoBehaviour
     /// <summary>En agonie depuis un moment, il ne bouge plus mais respire encore.</summary>
     public bool Evanoui => Actuel == EtatDuCorps.Agonie && Time.time - agonieDepuis > dureeAgonie * 0.4f;
     /// <summary>Debout, maître de lui : il peut marcher, viser, parler.</summary>
-    public bool PeutAgir => corps.Debout && Actuel <= EtatDuCorps.Boiteux && !Sonne && !gesteDeDouleur.EnCours;
+    public bool PeutAgir => corps.Debout && Actuel <= EtatDuCorps.Boiteux && !Sonne && !gesteDeDouleur.EnCours && (corps.Etats.Corps == null || corps.Etats.Corps.Priorite < Priorites.Choc);
     /// <summary>Jambe malade : 0 gauche, 1 droite, -1 aucune.</summary>
     public int JambeMalade { get; private set; } = -1;
     /// <summary>Les deux jambes sont touchées : il ne se relève plus, il rampe.</summary>
@@ -85,6 +85,7 @@ public class EtatBlesse : MonoBehaviour
         if (!qui.TryGetComponent<EtatBlesse>(out var e)) e = qui.AddComponent<EtatBlesse>();
         if (!qui.TryGetComponent<Adrenaline>(out _)) qui.AddComponent<Adrenaline>();
         if (!qui.TryGetComponent<ReactionImpact>(out _)) qui.AddComponent<ReactionImpact>();
+        if (!qui.TryGetComponent<ReactionBalle>(out _)) qui.AddComponent<ReactionBalle>();
         if (qui.TryGetComponent<ArmePNJ>(out _) && !qui.TryGetComponent<LacherArme>(out _)) qui.AddComponent<LacherArme>();
         return e;
     }
@@ -350,6 +351,7 @@ public class EtatBlesse : MonoBehaviour
         ResteAuSol = peutRamper = KOAuGenou = false;
         PoseVoulue = null;
         SaitQuIlEstTouche = true;
+        if (TryGetComponent<ReactionBalle>(out var reaction)) reaction.RemettreANeuf();
         corps.RemettreDebout();
         Actuel = EtatDuCorps.Debout;
         Limites();

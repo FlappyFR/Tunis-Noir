@@ -25,8 +25,8 @@ public class MainPlaie : MonoBehaviour
     public float TempsDuRegard => RegardeSaMain ? 0.9f - (finDuRegard - Time.time) : 0f;
     /// <summary>La main est posée sur la plaie : elle saigne deux fois moins.</summary>
     public bool Presse => Plaie != null && Main >= 0 && !HorsDePortee && mains.Mains[Main].Poids > 0.6f * poids;
-    /// <summary>Distance entre la paume et la vraie plaie à l'image affichée, en mètres.</summary>
-    public float Ecart { get; private set; }
+    /// <summary>Distance entre la paume et la vraie plaie, mesurée sur les os affichés, en mètres. À lire en fin d'image.</summary>
+    public float Ecart => Presse ? Vector3.Distance(mains.PaumeReelle(Main), Plaie.Point) : 1f;
 
     private MainsIK mains;
     private Squelette corps;
@@ -148,7 +148,7 @@ public class MainPlaie : MonoBehaviour
     private void LateUpdate()
     {
         SePencher();
-        if (Plaie == null || Main < 0 || !corps.Valide || !corps.Animator.enabled) { Ecart = 0f; return; }
+        if (Plaie == null || Main < 0 || !corps.Valide || !corps.Animator.enabled) return;
         if (Time.time > prochainRegard && !DeuxMains && !HorsDePortee)
         {
             finDuRegard = Time.time + 0.9f;
@@ -156,7 +156,6 @@ public class MainPlaie : MonoBehaviour
         }
         Poser(Main);
         if (DeuxMains) Poser(1 - Main);
-        Ecart = Presse ? Vector3.Distance(mains.Mains[Main].Point, Plaie.Point) + mains.Mains[Main].Manque : 1f;
     }
 
     private void Poser(int cote)

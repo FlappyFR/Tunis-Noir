@@ -85,6 +85,10 @@ Point de départ : étiquette Git `avant-nuit`. Pour tout annuler : `git reset -
 - **Coups de feu et adrénaline** : une rafale compte une seule fois toutes les 2 s, sinon trois balles suffiraient à atteindre le maximum.
 - **« Un ami tombe »** : deux personnes sont amies si elles ont le même numéro de bande dans `FichePNJ`. 0 = aucune bande.
 
+- **Pas de rattrapage dans un escalier** : le pied ne se pose jamais à cheval sur deux marches, il glisse jusqu'à la place la plus proche où il tient à plat.
+- **Il court et il est touché** : aucun pas ne rattrape une balle en pleine course. S'il devait vaciller, il tombe.
+- **Main sur la plaie** : l'écart est maintenant mesuré sur les os affichés. L'ancienne mesure comparait la cible à elle-même et était toujours bonne.
+
 ## Avancement
 
 | Partie | Étape | État | Tests |
@@ -122,6 +126,7 @@ Point de départ : étiquette Git `avant-nuit`. Pour tout annuler : `git reset -
 | ZONES | 5. Les bras | faite | 55 réussies : arme lâchée avec ses balles entre 0,5 et 2 m, arme baissée 1,5 s, arme touchée, gêne à une main, fusil à pompe, et les cinq réactions d'un combattant désarmé. Photos : en joue, une main sur la plaie, ramasser, mains en l'air, coup de poing |
 | ZONES | 6. Les jambes | faite | 70 réussies : cuisse, mollet, pied, deux jambes, KO au genou à toutes les vitesses, dernier sursaut d'un chef, tir depuis le sol, 8 corps physiques sur 20, passants de la ville, passants et voitures. Photos : chute, relevé, boiterie, genou tenu à deux mains, ramper, tir assis |
 | RÉACTIONS | 1 et 2. Le calcul, l'adrénaline et la douleur | faites | 35 réussies : les cinq personnes du tableau à 1 % près, le chef et ses trois balles, 3 000 personnes au hasard sans dépasser 3 s ni 5 s |
+| RÉACTIONS | 3, 4 et 5. Le flottement, les pas de rattrapage, la main et le regard | faites | 53 réussies (15 flottement, 25 pas, 13 main et regard), photos `reaction_pas` regardées |
 
 Anciens tests (armes, vie, chute) relancés après la dernière étape : 169 réussis, 0 échec. Le jeu compile aussi en dehors de l'éditeur.
 
@@ -292,3 +297,4 @@ Menu **Tunis Noir > Essais > Lancer tous les essais**. Le jeu démarre dans la s
 - **Corrigé : il marchait droit dans la voiture** quand il fallait en faire le tour pour atteindre la portière. Le défaut datait de l'étape 5 ; il la contourne maintenant.
 - **Trouvé et réparé** : un passant qui se relevait sous une voiture la projetait à 130 km/h. Il attend maintenant que la voiture soit passée.
 - **Trottoir descendu avec la bonne jambe d'abord** : pas fait. La boiterie marche, mais le choix du pied au bord d'un trottoir reste au hasard.
+- Les anciens essais de `ZONES_DU_CORPS.md` (états, bras, jambes, passants) n'ont pas été relancés depuis que `ReactionBalle` décide du moment et de la façon de tomber. À voir à la série globale.

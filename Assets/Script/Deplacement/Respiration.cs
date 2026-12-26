@@ -23,6 +23,11 @@ public class Respiration : MonoBehaviour
     /// <summary>Volume de la respiration entendue, de 0 à 1.</summary>
     public float Audible { get; private set; }
 
+    /// <summary>Le souffle est coupé : il ne respire plus pour l'instant (une balle au foie).</summary>
+    public bool Bloquee { get; set; }
+    /// <summary>Il respire au moins à cet effort (0 à 1), même reposé : poumon touché, douleur.</summary>
+    public float EffortMinimum { get; set; }
+
     private Squelette corps;
     private Souffle souffle;
     private MoteurDeplacement moteur;
@@ -49,10 +54,10 @@ public class Respiration : MonoBehaviour
         if (dt <= 0f) return;
         bool vivant = corps.Valide && corps.Animator.enabled, sousLEau = nage != null && nage.TeteSousLEau;
         // L'effort monte vite et redescend lentement : on halète encore un moment après la course
-        float voulu = Mathf.InverseLerp(85f, 5f, souffle.Valeur);
+        float voulu = Mathf.Max(EffortMinimum, Mathf.InverseLerp(85f, 5f, souffle.Valeur));
         Effort = Mathf.MoveTowards(Effort, voulu, dt / (voulu > Effort ? 1.5f : 5f));
         ParMinute = Mathf.Lerp(rythme.x, rythme.y, Effort) * 60f;
-        if (!sousLEau) phase = Mathf.Repeat(phase + ParMinute / 60f * dt, 1f);
+        if (!sousLEau && !Bloquee) phase = Mathf.Repeat(phase + ParMinute / 60f * dt, 1f);
         // Il inspire plus vite qu'il n'expire
         Poumons = phase < 0.42f ? Mathf.Lerp(-1f, 1f, Mathf.SmoothStep(0f, 1f, phase / 0.42f)) : Mathf.Lerp(1f, -1f, Mathf.SmoothStep(0f, 1f, (phase - 0.42f) / 0.58f));
         // Il retient presque son souffle pour viser ; à terre ou dans l'eau, un autre geste s'en charge

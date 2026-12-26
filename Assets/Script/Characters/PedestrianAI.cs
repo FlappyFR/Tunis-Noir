@@ -241,7 +241,11 @@ public class PedestrianAI : MonoBehaviour, ICibleVivante, IGuetteur
             blesse = EtatBlesse.Equiper(gameObject);
             corps = blesse.Corps;
             if (!corps.Valide) { corpsRealiste = false; (corps, blesse) = (null, null); }
-            else blesse.Blessures.Touche += SurBalle;
+            else
+            {
+                blesse.Blessures.Touche += SurBalle;
+                if (TryGetComponent(out reaction)) reaction.Decouvre += Comprendre;
+            }
         }
         if (animator != null && corps == null)
         {
@@ -376,9 +380,21 @@ public class PedestrianAI : MonoBehaviour, ICibleVivante, IGuetteur
     private void SurBalle(ImpactBalle i, ResultatImpact r)
     {
         if (i.tireur == null || i.tireur == gameObject) return;
-        Panic(i.tireur.transform.position, true);
+        tireur = i.tireur;
+        if (reaction == null || reaction.Actuelle != ReactionBalle.Etape.Flottement) Comprendre();
+    }
+
+    private ReactionBalle reaction;
+    private GameObject tireur;
+
+    // Il n'a peur de la balle qu'au moment où il la sent
+    private void Comprendre()
+    {
+        if (tireur == null) return;
+        Panic(tireur.transform.position, true);
         if (!corps.Debout) panicAfterGetUp = true; // la peur ne passe pas pendant qu'il se relève
-        menace = i.tireur;
+        menace = tireur;
+        tireur = null;
     }
 
     private GameObject menace;

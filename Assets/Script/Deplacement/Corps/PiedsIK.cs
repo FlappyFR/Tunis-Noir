@@ -26,6 +26,24 @@ public class PiedsIK : MonoBehaviour
         internal Vector3 talon, pointe;
         internal bool parTalon, libere;
         internal float inclinaison, depuis;
+        /// <summary>Où l'animation mettrait le milieu de ce pied, sans aucune correction.</summary>
+        public Vector3 naturel;
+        /// <summary>Un autre script pose ce pied à cette image (Rattrapage).</summary>
+        public bool Impose => image == Time.frameCount;
+        internal int image = -1;
+        internal bool imposePose;
+        internal Vector3 imposePoint, imposeNormale;
+        internal float imposeLeve;
+    }
+
+    /// <summary>
+    /// Place ce pied pour cette image : milieu de la semelle sur le sol, hauteur au-dessus de ce point. pose : il porte le corps.
+    /// À redonner à chaque image. L'animation des jambes ne compte plus, seulement la longueur de la jambe.
+    /// </summary>
+    public void Imposer(int cote, Vector3 point, Vector3 normale, float leve, bool pose)
+    {
+        var p = Pieds[cote];
+        (p.image, p.imposePoint, p.imposeNormale, p.imposeLeve, p.imposePose) = (Time.frameCount, point, normale, leve, pose);
     }
 
     /// <summary>0 = gauche, 1 = droite.</summary>
@@ -86,8 +104,19 @@ public class PiedsIK : MonoBehaviour
             cheville += deplacement;
             Vector3 talon = j.bas.TransformPoint(j.talon) + deplacement, pointe = j.pointe.position + deplacement;
             float contact = animationCorps.PoidsPied(c), reste = animationCorps.TempsAvantPose(c);
+            p.naturel = Milieu(cheville, pointe);
 
-            if (!actif) { p.pose = false; p.ecart = Vector3.MoveTowards(p.ecart, Vector3.zero, dt); p.sol = Mathf.MoveTowards(p.sol + racine.y - yRacine, racine.y, 3f * dt); } // les pieds tombent avec le corps
+            if (p.Impose)
+            {
+                p.pose = p.imposePose;
+                p.libere = false;
+                p.depuis = 0.1f;
+                p.ecart = new Vector3(p.imposePoint.x - p.naturel.x, 0f, p.imposePoint.z - p.naturel.z);
+                p.sol = p.imposePoint.y;
+                p.normale = p.imposeNormale;
+                p.inclinaison = 1f;
+            }
+            else if (!actif) { p.pose = false; p.ecart = Vector3.MoveTowards(p.ecart, Vector3.zero, dt); p.sol = Mathf.MoveTowards(p.sol + racine.y - yRacine, racine.y, 3f * dt); } // les pieds tombent avec le corps
             else if (contact > 0.5f)
             {
                 if (!p.pose)
@@ -172,9 +201,17 @@ public class PiedsIK : MonoBehaviour
             var p = Pieds[c];
             var j = corps.Jambes[c];
             p.cible += p.ecart + Vector3.up * Mathf.Lerp(Bassin, p.sol - racine.y, w);
+            if (p.Impose)
+            {
+                // Semelle à plat sur ce point, quelle que soit l'animation
+                Quaternion pente = Quaternion.FromToRotation(Vector3.up, p.imposeNormale) * transform.rotation * corps.Repos(j.bas);
+                Vector3 semelle = Vector3.Lerp(Vector3.zero, Quaternion.Inverse(j.bas.rotation) * (j.pointe.position - j.bas.position), 0.4f);
+                float cheville = -(pente * semelle).y - (pente * (Quaternion.Inverse(j.bas.rotation) * (j.pointe.position - j.bas.position))).y * 0.6f;
+                p.cible = p.imposePoint - Vector3.ProjectOnPlane(pente * semelle, Vector3.up) + Vector3.up * (cheville + 0.012f + p.imposeLeve);
+            }
             if (!actif) continue;
             // Jamais sous le sol : si l'animation y enfonce la semelle, on la remonte
-            p.cible.y += Mathf.Clamp(racine.y - Mathf.Min(p.talon.y, p.pointe.y - 0.012f), 0f, 0.2f) * w;
+            if (!p.Impose) p.cible.y += Mathf.Clamp(racine.y - Mathf.Min(p.talon.y, p.pointe.y - 0.012f), 0f, 0.2f) * w;
             Vector3 hanche = j.haut.position + Vector3.up * Bassin;
             float plat = new Vector2(p.cible.x - hanche.x, p.cible.z - hanche.z).magnitude, maximum = j.longueur * extension;
             float hauteur = Mathf.Sqrt(Mathf.Max(0.01f, maximum * maximum - plat * plat));
@@ -191,6 +228,7 @@ public class PiedsIK : MonoBehaviour
             var j = corps.Jambes[c];
             Quaternion rotation = j.bas.rotation;
             p.manque = Squelette.DeuxOs(j, p.cible, transform.forward + transform.up * 0.2f);
+            if (p.Impose) rotation = transform.rotation * corps.Repos(j.bas);
             // Semelle parallèle au sol
             Quaternion pente = Quaternion.FromToRotation(Vector3.up, p.normale);
             pente.ToAngleAxis(out float angle, out Vector3 axe);

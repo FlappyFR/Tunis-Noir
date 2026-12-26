@@ -22,12 +22,15 @@ public class Foulee : MonoBehaviour
 
     private void Start() { } // montre la case à cocher dans l'inspecteur
 
+    /// <summary>Un pas mal posé : longueur du pas de chaque jambe, 1 = normale (ReactionBalle).</summary>
+    public readonly float[] Mal = { 1f, 1f };
+
     /// <summary>Longueur des pas d'une jambe, avec la petite différence entre gauche et droite.</summary>
     public float Longueur(int cote)
     {
         if (!isActiveAndEnabled) return 1f;
         float asymetrie = corps.Reglages.asymetrie * 0.5f * (cote == 0 ? 1f : -1f);
-        return Mathf.Lerp(1f, animationCorps.Foulee * (1f + asymetrie), animationCorps.PartEnMarche);
+        return Mathf.Lerp(1f, animationCorps.Foulee * (1f + asymetrie) * Mal[cote], animationCorps.PartEnMarche);
     }
 
     /// <summary>Déplacement à ajouter au pied que donne l'animation.</summary>
