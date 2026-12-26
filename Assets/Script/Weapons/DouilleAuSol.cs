@@ -6,12 +6,12 @@ public class DouilleAuSol : MonoBehaviour
 {
     private const float DureeAuSol = 20f;
 
-    private AudioClip son;
+    private SonVarie son;
     private float fin;
     private bool aSonne;
 
     /// <summary>La même douille peut resservir : elle repart de zéro.</summary>
-    public void Relancer(AudioClip sonAuSol)
+    public void Relancer(SonVarie sonAuSol)
     {
         son = sonAuSol;
         fin = Time.time + DureeAuSol;
@@ -27,6 +27,7 @@ public class DouilleAuSol : MonoBehaviour
     {
         if (aSonne) return;
         aSonne = true;
-        if (son != null) AudioSource.PlayClipAtPoint(son, transform.position, 0.6f);
+        // Sur la terre ou l'herbe, on ne l'entend presque pas
+        SonsDuJeu.Jouer(son, transform.position, 1.5f, 15f, ImpactsDeBalles.MatiereDe(collision.collider) == MatiereTouchee.Terre ? 0.15f : 1f);
     }
 }

@@ -91,6 +91,7 @@ public class TenueArme : MonoBehaviour
     private PostureTir posture;
 
     private float niveau, visee, recharge, etui, prise, soutien, regardArme;
+    private BloomEtRecul bloom;
     private float coup, coupVoulu, vitesseCoup, coupLateral, angleJambes, vitesseJambes;
     private float etape;                              // avancement de la recharge à l'image précédente
     private Vector3 epaulesLissees, bassinLisse;
@@ -108,6 +109,7 @@ public class TenueArme : MonoBehaviour
         inventaire = GetComponent<InventaireArmes>();
         arme = GetComponent<ArmeAFeu>();
         posture = GetComponent<PostureTir>();
+        bloom = GetComponent<BloomEtRecul>();
         personnage = GetComponent<ThirdPersonController>();
         vehicules = GetComponent<PlayerVehicleInteraction>();
         if (arme != null) arme.Tir += SurTir;
@@ -118,7 +120,9 @@ public class TenueArme : MonoBehaviour
     private void SurTir(ArmeAFeu.TirEffectue tir)
     {
         coupVoulu = Mathf.Min(2.4f, coupVoulu + 1.9f);
-        coupLateral = Mathf.Lerp(coupLateral, Random.Range(-1f, 1f), 0.6f);
+        // Les bras partent du même côté que la visée
+        float cote = bloom != null && bloom.DernierCoup.x > 0f ? Mathf.Clamp(bloom.DernierCoup.y / bloom.DernierCoup.x * 1.8f, -1.2f, 1.2f) : 0f;
+        coupLateral = Mathf.Lerp(coupLateral, cote, 0.7f);
     }
 
     // ------------------------------------------------------------------
@@ -493,7 +497,8 @@ public class TenueArme : MonoBehaviour
             // Culasse tirée en arrière, relâchée, puis une deuxième fois pour s'assurer qu'elle est libre
             float tiree = Mathf.Max(Etape(p, 0.30f, 0.42f) - Etape(p, 0.44f, 0.47f), Etape(p, 0.58f, 0.68f) - Etape(p, 0.70f, 0.73f));
             modele.CulasseTiree = tiree;
-            if (avant < 0.44f && p >= 0.44f) modele.JouerDeblocage();
+            // Le son contient l'aller et le retour de la culasse : il part un peu avant qu'elle soit relâchée
+            if ((avant < 0.30f && p >= 0.30f) || (avant < 0.56f && p >= 0.56f)) modele.JouerDeblocage();
             Pose surCulasse = Culasse(Mathf.Max(Etape(p, 0.30f, 0.42f) * (1f - Etape(p, 0.47f, 0.56f)), Etape(p, 0.58f, 0.68f)));
             cible = Pose.Melange(Pose.Melange(depart, surCulasse, Etape(p, 0.03f, 0.26f)), tenue, Etape(p, 0.76f, 0.97f));
             Ajouter(PriseCulasse, 1f);

@@ -9,14 +9,14 @@ public static class EffetsDeTir
 {
     private const int DouillesMax = 30, ChargeursMax = 4;
 
-    private static ParticleSystem flammes, fumee, poussiere;
+    private static ParticleSystem flammes, fumee, poussiere, eclats;
     private static readonly List<Rigidbody> douilles = new List<Rigidbody>(), objets = new List<Rigidbody>();
     private static int prochaineDouille, prochainObjet;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetStatics()
     {
-        flammes = fumee = poussiere = null;
+        flammes = fumee = poussiere = eclats = null;
         douilles.Clear();
         objets.Clear();
         prochaineDouille = prochainObjet = 0;
@@ -50,31 +50,70 @@ public static class EffetsDeTir
         }
     }
 
-    /// <summary>Une balle frappe un décor : étincelles sur le métal, éclat de poussière ailleurs.</summary>
-    public static void Impact(Vector3 point, Vector3 normale, bool metal)
+    /// <summary>Une balle frappe un décor : étincelles, poussière et éclats selon la matière, bruit sec et parfois un ricochet.</summary>
+    public static void Impact(Vector3 point, Vector3 normale, Vector3 direction, MatiereTouchee matiere)
     {
-        if (metal)
+        BruitDImpact(point, normale, direction, matiere);
+        if (matiere == MatiereTouchee.Verre) return; // le verre a ses propres éclats
+        if (matiere == MatiereTouchee.Metal)
         {
             VehicleFx.Sparks(point + normale * 0.01f, normale, Vector3.zero, 9f, Random.Range(5, 10));
             return;
         }
         if (poussiere == null) poussiere = Creer("Impacts de balles", "Dust", 150, 3f);
+        if (eclats == null)
+        {
+            eclats = Creer("Éclats de balles", "Dust", 200, 1f);
+            var main = eclats.main;
+            main.gravityModifier = 1f;
+        }
+        Color teinte = matiere == MatiereTouchee.Terre ? new Color(0.36f, 0.27f, 0.18f)
+            : matiere == MatiereTouchee.Bois ? new Color(0.62f, 0.50f, 0.35f) : new Color(0.6f, 0.57f, 0.52f);
+        // Le bois fait surtout des éclats, le béton et la terre beaucoup de poussière
+        int bouffees = matiere == MatiereTouchee.Bois ? 2 : 6, morceaux = matiere == MatiereTouchee.Bois ? 5 : 9;
         var p = new ParticleSystem.EmitParams();
-        for (int i = 0; i < 6; i++)
+        for (int i = 0; i < bouffees; i++)
         {
             p.position = point + normale * 0.02f;
             p.velocity = normale * Random.Range(0.5f, 2.4f) + Random.insideUnitSphere * 0.5f;
             p.startLifetime = Random.Range(0.3f, 0.8f);
             p.startSize = Random.Range(0.06f, 0.16f);
             p.rotation = Random.Range(0f, 360f);
-            float teinte = Random.Range(0.85f, 1.05f);
-            p.startColor = new Color(0.6f * teinte, 0.56f * teinte, 0.5f * teinte, Random.Range(0.35f, 0.6f));
+            p.startColor = Nuance(teinte, Random.Range(0.35f, 0.6f));
             poussiere.Emit(p, 1);
+        }
+        for (int i = 0; i < morceaux; i++)
+        {
+            p.position = point + normale * 0.01f;
+            p.velocity = normale * Random.Range(1f, 4f) + Random.insideUnitSphere * 1.6f;
+            p.startLifetime = Random.Range(0.25f, 0.6f);
+            p.startSize = Random.Range(0.008f, 0.022f);
+            p.rotation = Random.Range(0f, 360f);
+            p.startColor = Nuance(teinte * 0.8f, 1f);
+            eclats.Emit(p, 1);
         }
     }
 
+    private static Color Nuance(Color c, float opacite)
+    {
+        float n = Random.Range(0.85f, 1.05f);
+        return new Color(c.r * n, c.g * n, c.b * n, opacite);
+    }
+
+    private static void BruitDImpact(Vector3 point, Vector3 normale, Vector3 direction, MatiereTouchee matiere)
+    {
+        var reglages = ReglagesTir.ParDefaut;
+        bool dur = matiere == MatiereTouchee.Pierre || matiere == MatiereTouchee.Metal;
+        SonsDuJeu.Jouer(reglages.sonImpact, point, 3f, 50f, dur ? 1f : 0.55f);
+        if (!dur) return;
+        // Plus la balle arrive en biais, plus elle a de chances de rebondir en sifflant
+        float biais = Mathf.InverseLerp(35f, 75f, Vector3.Angle(-direction, normale));
+        if (Random.value < Mathf.Lerp(reglages.chanceDeRicochet.x, reglages.chanceDeRicochet.y, biais))
+            SonsDuJeu.Jouer(reglages.sonRicochet, point, 5f, 80f);
+    }
+
     /// <summary>Une douille est éjectée ; elle rebondit au sol et y reste un moment.</summary>
-    public static void Douille(GameObject modele, Vector3 position, Quaternion rotation, Vector3 vitesse, AudioClip son)
+    public static void Douille(GameObject modele, Vector3 position, Quaternion rotation, Vector3 vitesse, SonVarie son)
     {
         var corps = Prendre(douilles, ref prochaineDouille, DouillesMax, modele, "Douille");
         Lancer(corps, position, rotation, vitesse, 25f, 0.008f);

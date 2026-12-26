@@ -3,7 +3,7 @@ using UnityEngine;
 /// <summary>
 /// Deux systèmes séparés :
 ///  - le bloom disperse les balles dans un cône (posture × mouvement × tirs répétés) ;
-///  - le recul déplace la visée elle-même : elle monte à chaque tir, puis redescend quand on arrête de tirer.
+///  - le recul déplace la visée elle-même : elle monte et part sur les côtés à chaque tir, puis revient quand on arrête de tirer.
 /// </summary>
 [DefaultExecutionOrder(-12)]
 [RequireComponent(typeof(PostureTir))]
@@ -14,6 +14,7 @@ public class BloomEtRecul : MonoBehaviour
     private float tirsAuDernierCoup;     // tirs répétés comptés au moment du dernier tir
     private float dernierTir = float.NegativeInfinity;
     private float intervalle = 0.2f;
+    private float cote;                  // côté vers lequel l'arme part en ce moment, de -1 à 1
     private Vector2 vitesseDuRecul;
     private Vector2 reculVoulu, reculAffiche; // x = vers le haut, y = vers la droite, en degrés
 
@@ -81,6 +82,9 @@ public class BloomEtRecul : MonoBehaviour
     /// <summary>Déplacement de la visée dû au recul (x = vers le haut, y = vers la droite), en degrés. Lu par la caméra.</summary>
     public Vector2 Recul => reculAffiche;
 
+    /// <summary>Déplacement demandé par le dernier tir, en degrés.</summary>
+    public Vector2 DernierCoup { get; private set; }
+
     /// <summary>Dévie une direction au hasard à l'intérieur du cône. ouverture : angle total, en degrés.</summary>
     public static Vector3 Disperser(Vector3 direction, float ouverture)
     {
@@ -99,8 +103,25 @@ public class BloomEtRecul : MonoBehaviour
         dernierTir = Time.time;
         intervalle = ConversionStats.TempsEntreTirs(fiche.Cadence);
 
-        float recul = ReculParTir;
-        reculVoulu += new Vector2(recul, Random.Range(-1f, 1f) * Reglages.ecartHorizontal * recul);
+        float rafale = maximum > 0f ? Mathf.Clamp01((tirsAuDernierCoup - 1f) / Mathf.Max(1f, maximum - 1f)) : 0f;
+        DernierCoup = CoupDeRecul(ReculParTir, rafale, ref cote, Reglages);
+        reculVoulu += DernierCoup;
+    }
+
+    /// <summary>
+    /// Déplacement de la visée pour un tir (x = vers le haut, y = vers la droite), jamais deux fois le même.
+    /// Un tir isolé monte presque droit. En rafale, l'arme part aussi d'un côté, y reste quelques tirs, puis change de sens.
+    /// rafale : 0 = tir isolé, 1 = rafale longue. cote : côté du moment, de -1 (gauche) à 1 (droite).
+    /// </summary>
+    public static Vector2 CoupDeRecul(float recul, float rafale, ref float cote, ReglagesTir reglages)
+    {
+        if (rafale <= 0f) cote = Random.Range(-1f, 1f);
+        else if (Random.value < 0.22f) cote = -Mathf.Sign(cote) * Random.Range(0.3f, 1f);
+        else cote = Mathf.Clamp(cote + Random.Range(-0.35f, 0.35f), -1f, 1f);
+
+        float vertical = 1f + Random.Range(-1f, 1f) * reglages.variationVerticale;
+        float lateral = Random.Range(-1f, 1f) * reglages.ecartHorizontal + cote * reglages.deriveLaterale * rafale;
+        return new Vector2(vertical, lateral) * recul;
     }
 
     /// <summary>Autre arme, chute... : tout revient à zéro (la visée revient en douceur).</summary>

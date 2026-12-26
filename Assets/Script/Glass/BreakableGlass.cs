@@ -66,12 +66,13 @@ public class BreakableGlass : MonoBehaviour, IShotReceiver
             collision.rigidbody.linearVelocity = relative * Mathf.Clamp(1f - 3f / Mathf.Max(collision.rigidbody.mass, 1f), 0.3f, 0.99f);
     }
 
-    public void OnShot(Vector3 point, Vector3 direction)
+    public bool OnShot(Vector3 point, Vector3 direction)
     {
         // Verre feuilleté : la balle laisse une étoile, le film retient tout
         if (kind == GlassKind.Laminated) pane?.Crack(point, direction, 0.3f);
         // Verre trempé : une seule balle le fait éclater en entier
         else Hit(point, direction, kind == GlassKind.Tempered ? Mathf.Max(breakSpeed, BulletForce) : BulletForce);
+        return true;
     }
 
     /// <summary>Choc sur la vitre. direction : sens du coup ; force en m/s. Renvoie vrai si elle a cassé.</summary>

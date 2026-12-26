@@ -19,6 +19,16 @@ public class ReglagesTir : ScriptableObject
     [Tooltip("Couches que les balles peuvent toucher.")]
     public LayerMask couchesTouchables = Physics.DefaultRaycastLayers;
 
+    [Header("Impacts")]
+    [Tooltip("Nombre de trous de balles gardés dans le monde. Au-delà, le plus ancien disparaît. 0 = aucun.")]
+    [Range(0, 300)] public int trousMaximum = 120;
+    [Tooltip("Bruit sec d'une balle qui frappe un décor ou une voiture.")]
+    public SonVarie sonImpact = new SonVarie { volume = 0.5f, variation = 0.1f };
+    [Tooltip("Sifflement d'une balle qui rebondit, sur la pierre et le métal.")]
+    public SonVarie sonRicochet = new SonVarie { volume = 0.55f, variation = 0.07f };
+    [Tooltip("Chance de ricochet quand la balle arrive bien en face, puis quand elle arrive très en biais.")]
+    public Vector2 chanceDeRicochet = new Vector2(0.08f, 0.8f);
+
     [Header("Effet du mouvement sur le bloom")]
     [Min(1f)] public float marcheAuJuge = 1.15f;
     [Min(1f)] public float marcheEnVisee = 1.4f;
@@ -41,8 +51,13 @@ public class ReglagesTir : ScriptableObject
     [Min(0.01f)] public float dureeBaisser = 0.3f;
 
     [Header("Recul")]
-    [Tooltip("Écart horizontal au hasard, en part du recul vertical (0,2 = 20 %).")]
-    [Range(0f, 1f)] public float ecartHorizontal = 0.2f;
+    [Tooltip("Écart horizontal au hasard à chaque tir, en part du recul vertical (0,3 = 30 %).")]
+    [Range(0f, 1f)] public float ecartHorizontal = 0.3f;
+    [Tooltip("En tirant vite, l'arme part en plus d'un côté pendant quelques tirs, puis peut changer de sens. " +
+             "Part du recul vertical, atteinte après plusieurs tirs rapprochés. 0 = jamais.")]
+    [Range(0f, 1.5f)] public float deriveLaterale = 0.45f;
+    [Tooltip("Force de chaque tir au hasard : 0,18 = de 18 % plus faible à 18 % plus fort. La moyenne ne change pas.")]
+    [Range(0f, 0.6f)] public float variationVerticale = 0.18f;
     [Tooltip("Vitesse à laquelle la visée redescend quand on arrête de tirer, en degrés par seconde.")]
     [Min(0f)] public float retourDuRecul = 6f;
     [Tooltip("On considère que le joueur a arrêté de tirer après ce temps sans tir, en secondes.")]

@@ -139,7 +139,11 @@ public class VehicleDamage : MonoBehaviour, IShotReceiver
     }
 
     /// <summary>Balle : seule une balle dans le compartiment moteur abîme le moteur.</summary>
-    public void OnShot(Vector3 point, Vector3 direction) => Engine.AddShot(point);
+    public bool OnShot(Vector3 point, Vector3 direction)
+    {
+        Engine.AddShot(point);
+        return false;
+    }
 
     // ------------------------------------------------------------------
     // Destruction et réparation
@@ -157,6 +161,7 @@ public class VehicleDamage : MonoBehaviour, IShotReceiver
     {
         if (!Application.isPlaying) return;
         Sante.RemettreANeuf();
+        ImpactsDeBalles.Effacer(transform);
         car.EngineBroken = false;
         Engine.Repair();
         Wheels.Repair();

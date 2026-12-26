@@ -120,6 +120,12 @@ public class ThirdPersonCamera : MonoBehaviour
 
     private void Start()
     {
+        // On entend le jeu depuis cette caméra : Unity n'accepte qu'une seule « oreille » à la fois.
+        // La caméra de voiture séparée garde la sienne : elle n'est jamais allumée en même temps.
+        if (TryGetComponent<AudioListener>(out var oreille))
+            foreach (var autre in FindObjectsByType<AudioListener>(FindObjectsInactive.Exclude))
+                if (autre != oreille && !autre.TryGetComponent<CarCamera>(out _)) autre.enabled = false;
+
         // Cible glissée depuis le dossier Project (un prefab) au lieu de la scène : elle ne bouge jamais
         if (target != null && !target.gameObject.scene.IsValid())
         {

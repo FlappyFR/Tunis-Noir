@@ -334,11 +334,13 @@ public class ArmeAFeu : MonoBehaviour
         }
 
         // Vitre, moteur... : ce qui réagit à l'endroit exact touché (avant les points de vie : la dernière balle peut mettre le feu)
-        foreach (var receveur in impact.collider.GetComponentsInParent<IShotReceiver>()) receveur.OnShot(impact.point, tir.direction);
+        var matiere = ImpactsDeBalles.MatiereDe(impact.collider);
+        foreach (var receveur in impact.collider.GetComponentsInParent<IShotReceiver>())
+            if (receveur.OnShot(impact.point, tir.direction)) matiere = MatiereTouchee.Verre;
         if (tir.sante != null) tir.sante.RecevoirDegats(tir.degats, gameObject);
 
-        bool metal = impact.collider.GetComponentInParent<CarController>() != null || impact.collider.GetComponentInParent<DetachedPart>() != null;
-        EffetsDeTir.Impact(impact.point, impact.normal, metal);
+        EffetsDeTir.Impact(impact.point, impact.normal, tir.direction, matiere);
+        ImpactsDeBalles.Laisser(impact.collider, impact.point, impact.normal, matiere);
         var corps = impact.rigidbody;
         if (corps != null && !corps.isKinematic) corps.AddForceAtPosition(tir.direction * poussee, impact.point, ForceMode.Impulse);
     }

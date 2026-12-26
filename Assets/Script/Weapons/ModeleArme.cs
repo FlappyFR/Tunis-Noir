@@ -60,21 +60,23 @@ public class ModeleArme : MonoBehaviour
     [Tooltip("Douille éjectée : un petit objet avec un maillage (la physique est ajoutée toute seule).")]
     [SerializeField] private GameObject douille;
 
-    [Header("Sons (emplacements vides : l'arme est muette tant qu'ils ne sont pas remplis)")]
-    [SerializeField] private AudioClip sonTir;
+    [Header("Sons (vide = muet). Chaque son varie un peu tout seul à chaque fois)")]
+    [SerializeField] private SonVarie sonTir = new SonVarie { variation = 0.03f };
     [Tooltip("Chargeur vide : bruit sec.")]
-    [SerializeField] private AudioClip sonVide;
-    [Tooltip("La balle ne part pas : l'arme vient de s'enrayer.")]
-    [SerializeField] private AudioClip sonEnrayage;
-    [SerializeField] private AudioClip sonDeblocage;
-    [SerializeField] private AudioClip sonChargeurRetire;
-    [SerializeField] private AudioClip sonChargeurInsere;
-    [SerializeField] private AudioClip sonCulasse;
-    [SerializeField] private AudioClip sonLever;
-    [SerializeField] private AudioClip sonBaisser;
-    [SerializeField] private AudioClip sonSortir;
-    [SerializeField] private AudioClip sonRanger;
-    [SerializeField] private AudioClip sonDouille;
+    [SerializeField] private SonVarie sonVide = new SonVarie { volume = 0.5f };
+    [Tooltip("La balle ne part pas : l'arme vient de s'enrayer. Vide = le même que chargeur vide.")]
+    [SerializeField] private SonVarie sonEnrayage = new SonVarie { volume = 0.5f };
+    [Tooltip("Culasse tirée puis relâchée, pour débloquer l'arme.")]
+    [SerializeField] private SonVarie sonDeblocage = new SonVarie { volume = 0.6f };
+    [SerializeField] private SonVarie sonChargeurRetire = new SonVarie { volume = 0.5f };
+    [SerializeField] private SonVarie sonChargeurInsere = new SonVarie { volume = 0.6f };
+    [Tooltip("Culasse qui claque en avant, à la fin d'une recharge à vide.")]
+    [SerializeField] private SonVarie sonCulasse = new SonVarie { volume = 0.6f };
+    [SerializeField] private SonVarie sonLever = new SonVarie { volume = 0.25f, variation = 0.1f };
+    [SerializeField] private SonVarie sonBaisser = new SonVarie { volume = 0.18f, variation = 0.1f };
+    [SerializeField] private SonVarie sonSortir = new SonVarie { volume = 0.45f, variation = 0.08f };
+    [SerializeField] private SonVarie sonRanger = new SonVarie { volume = 0.4f, variation = 0.08f };
+    [SerializeField] private SonVarie sonDouille = new SonVarie { volume = 0.35f, variation = 0.1f };
 
     private static readonly List<ModeleArme> auSol = new List<ModeleArme>();
     /// <summary>Armes posées dans le monde (ramassables).</summary>
@@ -106,7 +108,6 @@ public class ModeleArme : MonoBehaviour
     private bool prete;
     private Rigidbody corps;
     private Collider[] collisions;
-    private AudioSource source;
     private Light eclair;
     private float finEclair, tempsCulasse = 10f;
     private Vector3 culasseAuRepos, chargeurAuRepos;
@@ -151,13 +152,6 @@ public class ModeleArme : MonoBehaviour
             chargeurRotation = chargeur.localRotation;
         }
         if (fiche == null) Debug.LogWarning($"ModeleArme ({name}) : il manque la fiche de l'arme.", this);
-
-        source = gameObject.AddComponent<AudioSource>();
-        source.playOnAwake = false;
-        source.spatialBlend = 1f;
-        source.rolloffMode = AudioRolloffMode.Logarithmic;
-        source.minDistance = 4f;
-        source.maxDistance = fiche != null ? Mathf.Max(5f, fiche.BruitDuTir) : 150f;
     }
 
     private void OnEnable() { if (!EstTenue && !auSol.Contains(this)) auSol.Add(this); }
@@ -294,7 +288,7 @@ public class ModeleArme : MonoBehaviour
         finEclair = Time.time + 0.035f;
         EffetsDeTir.Flamme(bouche.position, bouche.forward, vitesse);
         EjecterUneDouille();
-        Jouer(sonTir);
+        SonsDuJeu.Jouer(sonTir, bouche.position, 7f, fiche != null ? Mathf.Max(10f, fiche.BruitDuTir) : 150f);
     }
 
     public void EjecterUneDouille()
@@ -306,7 +300,7 @@ public class ModeleArme : MonoBehaviour
     }
 
     public void JouerVide() => Jouer(sonVide);
-    public void JouerEnrayage() => Jouer(sonEnrayage != null ? sonEnrayage : sonVide);
+    public void JouerEnrayage() => Jouer(sonEnrayage.fichiers.Length > 0 ? sonEnrayage : sonVide);
     public void JouerDeblocage() => Jouer(sonDeblocage);
     public void JouerCulasse() => Jouer(sonCulasse);
     public void JouerLever() => Jouer(sonLever);
@@ -314,10 +308,8 @@ public class ModeleArme : MonoBehaviour
     public void JouerSortir() => Jouer(sonSortir);
     public void JouerRanger() => Jouer(sonRanger);
 
-    private void Jouer(AudioClip clip)
-    {
-        if (clip != null && source != null && source.isActiveAndEnabled) source.PlayOneShot(clip);
-    }
+    // Les manipulations ne s'entendent que de près et suivent l'arme
+    private void Jouer(SonVarie son) => SonsDuJeu.Jouer(son, transform.position, 2f, 20f, 1f, transform);
 
     // ------------------------------------------------------------------
     // Ramassée / lâchée

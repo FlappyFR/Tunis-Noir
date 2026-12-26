@@ -25,6 +25,7 @@ public static class TestsArmesEtSante
         Formules();
         Degats();
         Bloom();
+        Recul();
         Roue();
         LaSante();
         string titre = rates == 0 ? $"Armes et santé : les {reussis} tests sont réussis." : $"Armes et santé : {rates} test(s) en échec sur {reussis + rates}.";
@@ -93,6 +94,34 @@ public static class TestsArmesEtSante
         var direction = new Vector3(0.3f, -0.2f, 1f).normalized;
         for (int i = 0; i < 20000; i++) plusGrand = Mathf.Max(plusGrand, Vector3.Angle(direction, BloomEtRecul.Disperser(direction, 2.965f)));
         Vrai("Une balle s'écarte au plus de la moitié du bloom", plusGrand <= 2.965f / 2f + 0.03f && plusGrand > 1.4f, $"{plusGrand:0.###}° pour {2.965f / 2f:0.###}°");
+    }
+
+    private static void Recul()
+    {
+        var r = ReglagesTir.ParDefaut;
+        const float recul = 1.06f;
+        const int n = 20000;
+        float somme = 0f, cote = 0f, maxSeul = 0f, maxRafale = 0f, sommeCote = 0f, minimum = float.PositiveInfinity;
+        int gauche = 0, changements = 0;
+        for (int i = 0; i < n; i++) maxSeul = Mathf.Max(maxSeul, Mathf.Abs(BloomEtRecul.CoupDeRecul(recul, 0f, ref cote, r).y));
+        float avant = cote;
+        for (int i = 0; i < n; i++)
+        {
+            Vector2 coup = BloomEtRecul.CoupDeRecul(recul, 1f, ref cote, r);
+            somme += coup.x;
+            sommeCote += coup.y;
+            minimum = Mathf.Min(minimum, coup.x);
+            maxRafale = Mathf.Max(maxRafale, Mathf.Abs(coup.y));
+            if (coup.y < 0f) gauche++;
+            if (cote * avant < 0f) changements++;
+            avant = cote;
+        }
+        Egal("Recul vertical moyen inchangé", somme / n, recul, 0.02f);
+        Vrai("La visée monte à chaque tir", minimum > 0f, $"au moins {minimum:0.##}°");
+        Vrai("Tir isolé : écart limité", maxSeul <= recul * r.ecartHorizontal + 0.001f, $"{maxSeul:0.##}°");
+        Vrai("Rafale : écart plus grand, mais limité", maxRafale > maxSeul && maxRafale <= recul * (r.ecartHorizontal + r.deriveLaterale) + 0.001f, $"{maxRafale:0.##}°");
+        Vrai("Autant à gauche qu'à droite", gauche > n * 0.45f && gauche < n * 0.55f && Mathf.Abs(sommeCote / n) < 0.04f, $"{100f * gauche / n:0} % à gauche");
+        Vrai("Reste quelques tirs du même côté", changements > n / 8 && changements < n / 2, $"change tous les {(float)n / changements:0.#} tirs");
     }
 
     private static void Roue()

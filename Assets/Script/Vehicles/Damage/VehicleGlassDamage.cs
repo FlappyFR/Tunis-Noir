@@ -113,13 +113,13 @@ public class VehicleGlassDamage : MonoBehaviour, IShotReceiver
     private bool IsOnCar(Pane pane) => pane.glass.State != VehicleGlassState.Broken && pane.glass.transform != null && pane.glass.transform.IsChildOf(transform);
 
     /// <summary>Balle : traverse le pare-brise en laissant une petite étoile, fait éclater une vitre trempée.</summary>
-    public void OnShot(Vector3 point, Vector3 direction)
+    public bool OnShot(Vector3 point, Vector3 direction)
     {
         Pane target = null;
         float closest = 0.7f; // la forme de collision passe un peu devant la vitre
         foreach (var pane in panes)
             if (!pane.breaking && IsOnCar(pane) && pane.glass.Raycast(point - direction * 0.1f, direction, closest, out float d)) { closest = d; target = pane; }
-        if (target == null) return;
+        if (target == null) return false;
         point += direction * (closest - 0.1f);
         if (target.settings.kind == GlassKind.Laminated)
         {
@@ -127,6 +127,7 @@ public class VehicleGlassDamage : MonoBehaviour, IShotReceiver
             GlassChanged?.Invoke(target.settings.glassName, target.glass.State);
         }
         else Break(target, point, direction * 1.5f, 8f);
+        return true;
     }
 
     /// <summary>Une pièce décrochée (portière) heurte quelque chose : la vitre qu'elle porte casse.</summary>

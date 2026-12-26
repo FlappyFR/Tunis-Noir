@@ -19,6 +19,22 @@ MonoBehaviour:
   couchesTouchables:
     serializedVersion: 2
     m_Bits: 4294967291
+  trousMaximum: 120
+  sonImpact:
+    fichiers:
+    - {fileID: 8300000, guid: ae5bbe7168a1e1941aa901ae751999f5, type: 3}
+    volume: 0.5
+    hauteur: 1
+    variation: 0.1
+  sonRicochet:
+    fichiers:
+    - {fileID: 8300000, guid: d71a6436fcbdb204d9e8edfe9113d4a8, type: 3}
+    - {fileID: 8300000, guid: e17c0ad7bfed93949bf5790887c05c25, type: 3}
+    - {fileID: 8300000, guid: dfcb9bdc4f613b347bd8ebe594f574f4, type: 3}
+    volume: 0.55
+    hauteur: 1
+    variation: 0.07
+  chanceDeRicochet: {x: 0.08, y: 0.8}
   marcheAuJuge: 1.15
   marcheEnVisee: 1.4
   courseAuJuge: 1.4
@@ -28,9 +44,15 @@ MonoBehaviour:
   reposSansTirer: 2
   reposEnMarchant: 1
   dureeBaisser: 0.3
-  ecartHorizontal: 0.2
+  ecartHorizontal: 0.3
+  deriveLaterale: 0.45
+  variationVerticale: 0.18
   retourDuRecul: 6
   delaiRetourDuRecul: 0.25
+  douceurMontee: 0.05
+  douceurDescente: 0.14
+  rechargeAutomatique: 1
+  delaiRechargeAutomatique: 0.35
   dureeDeblocage: 1.5
   dureeRanger: 0.3
   dureeSortir: 0.5

@@ -36,7 +36,8 @@ public class Mannequin : MonoBehaviour, ICibleVivante
 
     public void ToucheParBalle(in ImpactBalle impact)
     {
-        EffetsDeTir.Impact(impact.point, -impact.direction, false);
+        EffetsDeTir.Impact(impact.point, -impact.direction, impact.direction, MatiereTouchee.Bois);
+        ImpactsDeBalles.Laisser(impact.collider, impact.point, -impact.direction, MatiereTouchee.Bois);
         // Poussé en arrière si la balle vient de devant, en avant sinon
         vitesse += impact.poussee * 9f * -Mathf.Sign(Vector3.Dot(impact.direction, transform.forward));
         Sante.RecevoirDegats(impact.degats, impact.tireur);
@@ -45,7 +46,10 @@ public class Mannequin : MonoBehaviour, ICibleVivante
     private void Update()
     {
         if (Sante.EstHorsDeCombat && tempsAvantDeSeRelever > 0f && Time.time - tombeLe >= tempsAvantDeSeRelever)
+        {
             Sante.RemettreANeuf();
+            ImpactsDeBalles.Effacer(transform);
+        }
         if (bascule == null) return;
 
         float cible = Sante.EstHorsDeCombat ? 84f : 0f;

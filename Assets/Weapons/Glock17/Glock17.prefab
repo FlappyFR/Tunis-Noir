@@ -310,6 +310,7 @@ MonoBehaviour:
   ajusterLeModele: 0
   longueurReelle: 0.205
   axeDuCanon: 1
+  rotationDuFichier: {x: 0, y: 0, z: 0}
   bouche: {fileID: 8329445489142216761}
   poignee: {fileID: 2815550880688087216}
   decalageDansLaMain: {x: 0, y: 0, z: 0}
@@ -323,18 +324,78 @@ MonoBehaviour:
   balleDuChargeur: {fileID: 338070169204892201}
   fenetreEjection: {fileID: 9059731711270316250}
   douille: {fileID: 7462823034915219808, guid: 47d3670035770764abc4a9cdfd4b8411, type: 3}
-  sonTir: {fileID: 0}
-  sonVide: {fileID: 0}
-  sonEnrayage: {fileID: 0}
-  sonDeblocage: {fileID: 0}
-  sonChargeurRetire: {fileID: 0}
-  sonChargeurInsere: {fileID: 0}
-  sonCulasse: {fileID: 0}
-  sonLever: {fileID: 0}
-  sonBaisser: {fileID: 0}
-  sonSortir: {fileID: 0}
-  sonRanger: {fileID: 0}
-  sonDouille: {fileID: 0}
+  sonTir:
+    fichiers:
+    - {fileID: 8300000, guid: 2752e86583711c143839a5e8488f4836, type: 3}
+    - {fileID: 8300000, guid: 905c64f66eb64f24282c85b3b0e9173e, type: 3}
+    volume: 1
+    hauteur: 1
+    variation: 0.03
+  sonVide:
+    fichiers:
+    - {fileID: 8300000, guid: 9c492352bd8eebf49af60aef4fdb0425, type: 3}
+    volume: 0.5
+    hauteur: 1
+    variation: 0.04
+  sonEnrayage:
+    fichiers: []
+    volume: 0.5
+    hauteur: 1
+    variation: 0.04
+  sonDeblocage:
+    fichiers:
+    - {fileID: 8300000, guid: 9459be46f60da9d498186d4e88e2b264, type: 3}
+    volume: 0.6
+    hauteur: 1
+    variation: 0.04
+  sonChargeurRetire:
+    fichiers:
+    - {fileID: 8300000, guid: f4bcb5e5587683845b2bad365d52ea35, type: 3}
+    volume: 0.5
+    hauteur: 1
+    variation: 0.04
+  sonChargeurInsere:
+    fichiers:
+    - {fileID: 8300000, guid: b79d51c18cc17fa4da2866f6e21abd34, type: 3}
+    volume: 0.6
+    hauteur: 1
+    variation: 0.04
+  sonCulasse:
+    fichiers:
+    - {fileID: 8300000, guid: 489b9693aa5baa6448cc1a233465db5f, type: 3}
+    volume: 0.6
+    hauteur: 1
+    variation: 0.04
+  sonLever:
+    fichiers:
+    - {fileID: 8300000, guid: 79e4cc16b1a51d44eb95185ab2b8f649, type: 3}
+    volume: 0.25
+    hauteur: 1
+    variation: 0.1
+  sonBaisser:
+    fichiers:
+    - {fileID: 8300000, guid: 79e4cc16b1a51d44eb95185ab2b8f649, type: 3}
+    volume: 0.18
+    hauteur: 0.92
+    variation: 0.1
+  sonSortir:
+    fichiers:
+    - {fileID: 8300000, guid: 02941556e021f2c40a6ee0022f2de5fe, type: 3}
+    volume: 0.45
+    hauteur: 1
+    variation: 0.08
+  sonRanger:
+    fichiers:
+    - {fileID: 8300000, guid: 434688c516154034cb263a82b21ae867, type: 3}
+    volume: 0.4
+    hauteur: 1
+    variation: 0.08
+  sonDouille:
+    fichiers:
+    - {fileID: 8300000, guid: c8a2d33a7feeb5a46964f8f20c4d29b6, type: 3}
+    volume: 0.35
+    hauteur: 1
+    variation: 0.1
 --- !u!1 &2089447271885091055
 GameObject:
   m_ObjectHideFlags: 0
