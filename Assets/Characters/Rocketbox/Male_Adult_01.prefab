@@ -1,0 +1,95 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &86004727091279113
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 7deadc2bdd5fc6945bc334886066dac6, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7deadc2bdd5fc6945bc334886066dac6, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7deadc2bdd5fc6945bc334886066dac6, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7deadc2bdd5fc6945bc334886066dac6, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7deadc2bdd5fc6945bc334886066dac6, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7deadc2bdd5fc6945bc334886066dac6, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7deadc2bdd5fc6945bc334886066dac6, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7deadc2bdd5fc6945bc334886066dac6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7deadc2bdd5fc6945bc334886066dac6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7deadc2bdd5fc6945bc334886066dac6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -73690430385757562, guid: 7deadc2bdd5fc6945bc334886066dac6, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: f6559870faf786b40bb0f6f8d10465a9, type: 2}
+    - target: {fileID: -73690430385757562, guid: 7deadc2bdd5fc6945bc334886066dac6, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: b4111c3caa9a5bd45875474916ccd96f, type: 2}
+    - target: {fileID: -73690430385757562, guid: 7deadc2bdd5fc6945bc334886066dac6, type: 3}
+      propertyPath: 'm_Materials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 51ff4506ae160f34b932f5d8f4697676, type: 2}
+    - target: {fileID: 919132149155446097, guid: 7deadc2bdd5fc6945bc334886066dac6, type: 3}
+      propertyPath: m_Name
+      value: Male_Adult_01
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7deadc2bdd5fc6945bc334886066dac6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7646064039529339579}
+  m_SourcePrefab: {fileID: 100100000, guid: 7deadc2bdd5fc6945bc334886066dac6, type: 3}
+--- !u!1 &1004554531159836760 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 7deadc2bdd5fc6945bc334886066dac6, type: 3}
+  m_PrefabInstance: {fileID: 86004727091279113}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &7646064039529339579
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1004554531159836760}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89e0dc7456ac61e438c0e1e406e63490, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ApparencePersonnage
+  reglages: {fileID: 0}
+  provisoire: 1
+  source: Microsoft Rocketbox, Male_Adult_01 (licence MIT)
+  lien: https://github.com/microsoft/Microsoft-Rocketbox

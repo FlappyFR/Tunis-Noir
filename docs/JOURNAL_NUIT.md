@@ -11,10 +11,11 @@ Point de départ : étiquette Git `avant-nuit`. Pour tout annuler : `git reset -
 | DEPLACEMENT | 1. Scène d'essai | faite | – |
 | DEPLACEMENT | 2. Allures | faite | 54 vérifications réussies |
 | DEPLACEMENT | 3. Caméra | faite | 33 réussies, dont 10 minutes au hasard dans les ruelles |
-
 | DEPLACEMENT | 4. Gestionnaire d'états | faite | 31 réussies ; les lignes de « Cas précis » qui parlent d'un geste pas encore codé (grimper, nager, portes…) seront testées avec ce geste |
+| DEPLACEMENT | 5. Modèle et animations | faite | 10 réussies ; 35 gestes en place, second modèle essayé |
+| DEPLACEMENT | 6. Foulée et pieds | faite | 25 réussies : aucun pied ne glisse de plus de 2 cm de 0,8 à 6,5 m/s, 20 pas sur 20 bien posés dans l'escalier |
 
-Anciens tests (armes, vie) relancés après l'étape 4 : 163 réussis, 0 échec.
+Anciens tests (armes, vie, chute) relancés après l'étape 6 : 169 réussis, 0 échec. Le jeu compile aussi en dehors de l'éditeur.
 
 ## Comment lancer les tests
 
@@ -39,6 +40,15 @@ Menu **Tunis Noir > Essais > Lancer tous les essais**. Le jeu démarre dans la s
 - **Panneau de test du déplacement : F2** (F1 reste celui de l'arme et de la vie).
 - **Anciens tests d'armes** : mis à jour pour les nouvelles allures (marche avec Alt, sprint et visée).
 
+- **Animations : LAFAN1** (vraies captures de studio, trouvées sans compte). Sa licence interdit la vente : prototype seulement. Tout est marqué « provisoire » et une version publique du jeu est refusée tant qu'il en reste. Liste dans `docs/ANIMATIONS.md`.
+- **Tes anciennes animations Mixamo** sont gardées : touche F2, cases « Autre animation », pour comparer en jouant.
+- **IK faite dans nos scripts, sans le paquet « Animation Rigging »** que demandait le document. Ce paquet calcule l'IK avant que le corps ait sa place définitive, donc avec une image de retard, et l'arme utilisait déjà notre méthode. Le résultat attendu est le même : poids, ordre et interrupteurs séparés. Pour revenir en arrière, chaque correction est un composant qu'on peut retirer.
+- **`zezette` est gardé** : squelette complet, il ne manque que les yeux. Un second modèle (Rocketbox) est prêt dans `Assets/Characters/Rocketbox`. Je le trouve plus réaliste : à toi de voir, le menu **Tunis Noir > Personnage** l'installe en un clic.
+- **Vitesse dans les escaliers** : 0,8 m/s au pas, 2 m/s au trot, 2,7 m/s en sprint. Le document dit « 3 m/s au maximum », mais à 3 m/s avec une ou deux marches par pas, il faudrait 5 pas par seconde. Réglable dans `ReglagesDeplacement`.
+- **Marche ou course, jamais un mélange** : vers 2 m/s, il passe de l'une à l'autre. Un mélange des deux faisait glisser les pieds de 15 cm.
+- **Gestes introuvables en capture** (se gratter, hausser les épaules, s'accroupir, pivoter accroupi) : fabriqués avec quelques poses clés, à remplacer en priorité.
+
 ## Problèmes notés
 
-Aucun pour l'instant.
+- Sons du Glock : ils viennent de ton mp3, dont je ne connais pas la licence.
+- Espace Git LFS restant sur GitHub : je ne peux pas le vérifier sans ton compte.

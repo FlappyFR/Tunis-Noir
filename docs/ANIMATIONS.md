@@ -1,0 +1,76 @@
+# Animations et modèles utilisés
+
+Tout ce qui est « provisoire » doit être remplacé avant la sortie du jeu. Une version publique est refusée tant qu'il en reste (une « Development Build » reste possible).
+
+## Remplacer une animation
+
+1. Mets le nouveau fichier dans `Assets/Animations/Base`, en Humanoid.
+2. Ouvre `Assets/Resources/Reglages/CatalogueAnimations` et glisse-le dans la case « clip » du geste.
+3. Les vitesses, les appuis des pieds et la foulée sont mesurés tout seuls. Aucun code à toucher.
+4. Décoche « provisoire » si elle est définitive, puis menu **Tunis Noir > Animations > Mettre à jour docs ANIMATIONS.md**.
+
+Pour comparer deux animations en jouant : touche **F2**, puis les cases « Autre animation ».
+
+## Modèles
+
+| Modèle | Rôle | Origine | Statut |
+| --- | --- | --- | --- |
+| zezette | Joueur | Modèle du projet | provisoire |
+| Male_Adult_01 | Second modèle, pour vérifier que rien ne dépend du premier | [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox), licence MIT | provisoire |
+
+`zezette` a été gardé : son squelette Humanoid est complet (mains, doigts, deux os de colonne, haut du torse) et ses proportions sont celles des acteurs des captures. Il lui manque seulement les os des yeux : leur part du regard est donnée à la tête.
+
+Deux autres modèles possibles :
+
+- [Rocketbox Male_Adult_08 ou Male_Adult_14](https://github.com/microsoft/Microsoft-Rocketbox/tree/master/Assets/Avatars/Adults) : même squelette que Male_Adult_01, tenues de ville.
+- [Personnages Mixamo](https://www.mixamo.com/#/?type=Character) : compte Adobe gratuit nécessaire.
+
+Changer de personnage : choisis le modèle dans la fenêtre Project, puis menu **Tunis Noir > Personnage > Changer l'apparence du joueur**. L'ancien reste dans `Player.prefab`, désactivé.
+
+## Animations à pied et dans l'eau
+
+Les captures viennent surtout de [LAFAN1](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) (Ubisoft), dont la licence interdit l'usage commercial : **prototype seulement**. Les découpes exactes sont dans `Outils/Animations/recettes.json`. Les fichiers bruts ne sont pas dans le dépôt.
+
+<!-- LISTE AUTOMATIQUE : ne pas modifier entre ces deux lignes -->
+
+35 gestes ont une animation.
+
+| Geste | Animation | Origine | Durée | Vitesse d'origine | Statut | Autre possibilité |
+| --- | --- | --- | --- | --- | --- | --- |
+| Attente | Attente | [LAFAN1 sprint1_subject4 1712-1940](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 7.60 s |  | provisoire | [Mixamo « Standing Idle » (animation d'origine du projet)](https://www.mixamo.com) |
+| AttenteAppui | AttenteAppui | Poses clés faites pour le projet, départ LAFAN1 sprint1_subject4 | 6.20 s |  | provisoire |  |
+| AttenteBras | AttenteBras | Poses clés faites pour le projet, départ LAFAN1 sprint1_subject4 | 2.50 s |  | provisoire |  |
+| AttenteRegard | AttenteRegard | Poses clés faites pour le projet, départ LAFAN1 sprint1_subject4 | 4.60 s |  | provisoire |  |
+| AttenteEpaules | AttenteEpaules | Poses clés faites pour le projet, départ LAFAN1 sprint1_subject4 | 3.40 s |  | provisoire |  |
+| AttenteEssouffle | AttenteEssouffle | [LAFAN1 sprint1_subject4 4080-4400](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 10.67 s |  | provisoire |  |
+| Pivot90G | Pivot90G | [LAFAN1 run1_subject2 5022-5062](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 1.33 s |  | provisoire |  |
+| Pivot90D | Pivot90D | [LAFAN1 walk2_subject1 6708-6746](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 1.27 s |  | provisoire |  |
+| Pivot180G | Pivot180G | [LAFAN1 walk2_subject1 6656-6700](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 1.47 s |  | provisoire |  |
+| Pivot180D | Pivot180D | [LAFAN1 multipleActions1_subject4 3373-3419](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 1.53 s |  | provisoire |  |
+| PivotAccroupi90G | PivotAccroupi90G | Poses clés faites pour le projet, départ LAFAN1 aiming1_subject1 en miroir | 1.00 s |  | provisoire |  |
+| PivotAccroupi90D | PivotAccroupi90D | Poses clés faites pour le projet, départ LAFAN1 aiming1_subject1 | 1.00 s |  | provisoire |  |
+| Marche | Marche | [LAFAN1 walk1_subject5 418-450](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 1.07 s | 1.37 m/s | provisoire | [Mixamo « Walking » (animation d'origine du projet)](https://www.mixamo.com) |
+| DepartMarche | DepartMarche | [LAFAN1 walk1_subject2 6070-6104](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 1.13 s |  | provisoire |  |
+| ArretMarche | ArretMarche | [LAFAN1 walk1_subject2 6306-6346](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 1.33 s |  | provisoire |  |
+| Trot | Trot | [LAFAN1 run2_subject4 1640-1663](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 0.77 s | 3.56 m/s | provisoire | [Mixamo « Running » (animation d'origine du projet)](https://www.mixamo.com) |
+| DepartTrot | DepartTrot | [LAFAN1 sprint1_subject2 4700-4746](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 1.53 s |  | provisoire |  |
+| ArretTrot | ArretTrot | [LAFAN1 run1_subject2 3985-4040](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 1.83 s |  | provisoire |  |
+| Sprint | Sprint | [LAFAN1 sprint1_subject2 3587-3604](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 0.57 s | 5.10 m/s | provisoire | [Mixamo « Running » (animation d'origine du projet)](https://www.mixamo.com) |
+| ArretSprint | ArretSprint | [LAFAN1 sprint1_subject4 2476-2535](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 1.97 s |  | provisoire |  |
+| DemiTourG | DemiTourG | [LAFAN1 run2_subject4 5975-6050 en miroir](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 2.50 s |  | provisoire |  |
+| DemiTourD | DemiTourD | [LAFAN1 run2_subject4 5975-6050](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 2.50 s |  | provisoire |  |
+| Accroupi | Accroupi | [LAFAN1 aiming1_subject1 3164-3196](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 2.13 s |  | provisoire |  |
+| AccroupiMarche | AccroupiMarche | [LAFAN1 walk3_subject5 7023-7068](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 1.50 s | 0.97 m/s | provisoire |  |
+| AccroupiRapide | AccroupiRapide | [LAFAN1 walk3_subject5 1000-1029](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 0.97 s | 1.82 m/s | provisoire |  |
+| EntrerAccroupi | EntrerAccroupi | Poses clés faites pour le projet, départ LAFAN1 sprint1_subject4 | 0.35 s |  | provisoire |  |
+| SortirAccroupi | SortirAccroupi | Poses clés faites pour le projet, départ LAFAN1 sprint1_subject4 | 0.40 s |  | provisoire |  |
+| ViseeAvant | ViseeAvant | [LAFAN1 walk1_subject5 418-450](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 1.07 s | 1.37 m/s | provisoire |  |
+| ViseeAvantDroite | ViseeAvantDroite | [LAFAN1 aiming2_subject2 2287-2321 en miroir](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 1.13 s | 1.06 m/s | provisoire |  |
+| ViseeDroite | ViseeDroite | [LAFAN1 walk1_subject1 6694-6742 en miroir](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 1.60 s | 0.74 m/s | provisoire |  |
+| ViseeArriereDroite | ViseeArriereDroite | [LAFAN1 aiming1_subject4 311-358](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 1.57 s | 0.66 m/s | provisoire |  |
+| ViseeArriere | ViseeArriere | [LAFAN1 aiming1_subject4 6480-6512](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 1.07 s | 0.90 m/s | provisoire |  |
+| ViseeArriereGauche | ViseeArriereGauche | [LAFAN1 aiming1_subject4 311-358 en miroir](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 1.57 s | 0.66 m/s | provisoire |  |
+| ViseeGauche | ViseeGauche | [LAFAN1 walk1_subject1 6694-6742](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 1.60 s | 0.75 m/s | provisoire |  |
+| ViseeAvantGauche | ViseeAvantGauche | [LAFAN1 aiming2_subject2 2287-2321](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 1.13 s | 1.06 m/s | provisoire |  |
+
+<!-- FIN DE LA LISTE AUTOMATIQUE -->

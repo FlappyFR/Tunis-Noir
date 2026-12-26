@@ -6,6 +6,8 @@ using System.Text;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.LowLevel;
+using UnityEngine.LowLevel;
+using UnityEngine.PlayerLoop;
 
 /// <summary>
 /// Le banc d'essai donné à chaque test : le joueur, une fausse manette, un faux clavier, le temps et les vérifications.
@@ -55,6 +57,42 @@ public sealed class Banc
 
     public async Awaitable Image(int nombre = 1) { for (int i = 0; i < nombre; i++) await Awaitable.NextFrameAsync(); }
 
+    /// <summary>
+    /// Attend la fin de l'image, quand le corps a sa pose définitive (animation et IK faites).
+    /// À utiliser pour mesurer les os ou prendre une photo : avec Image(), la racine a déjà avancé d'une image.
+    /// </summary>
+    public Awaitable FinImage()
+    {
+        var a = new AwaitableCompletionSource();
+        finDImage.Add(a);
+        return a.Awaitable;
+    }
+
+    private readonly List<AwaitableCompletionSource> finDImage = new List<AwaitableCompletionSource>();
+    private struct FinDImageDesEssais { }
+
+    private void SignalerLaFin()
+    {
+        if (finDImage.Count == 0) return;
+        var l = finDImage.ToArray();
+        finDImage.Clear();
+        foreach (var a in l) a.SetResult();
+    }
+
+    // Ajoute (ou retire) un appel après tous les LateUpdate
+    private void Boucle(bool ajouter)
+    {
+        var boucle = PlayerLoop.GetCurrentPlayerLoop();
+        for (int i = 0; i < boucle.subSystemList.Length; i++)
+        {
+            if (boucle.subSystemList[i].type != typeof(PreLateUpdate)) continue;
+            var l = boucle.subSystemList[i].subSystemList.Where(s => s.type != typeof(FinDImageDesEssais)).ToList();
+            if (ajouter) l.Add(new PlayerLoopSystem { type = typeof(FinDImageDesEssais), updateDelegate = SignalerLaFin });
+            boucle.subSystemList[i].subSystemList = l.ToArray();
+        }
+        PlayerLoop.SetPlayerLoop(boucle);
+    }
+
     public async Awaitable Attendre(float secondes)
     {
         float fin = Time.time + secondes - 0.0001f;
@@ -93,12 +131,14 @@ public sealed class Banc
         editeur = InputSystem.settings.editorInputBehaviorInPlayMode;
         InputSystem.settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
         InputSystem.settings.editorInputBehaviorInPlayMode = InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
+        Boucle(true);
         clavier = InputSystem.AddDevice<Keyboard>("EssaiClavier");
         souris = InputSystem.AddDevice<Mouse>("EssaiSouris");
     }
 
     public void Debrancher()
     {
+        Boucle(false);
         foreach (var d in InputSystem.devices.Where(d => d.name.StartsWith("Essai")).ToArray()) InputSystem.RemoveDevice(d);
         InputSystem.settings.backgroundBehavior = fond;
         InputSystem.settings.editorInputBehaviorInPlayMode = editeur;
@@ -169,9 +209,19 @@ public sealed class Banc
         Moteur.Souffle.Remettre(100f);
         Moteur.Souffle.Multiplicateur = 1f;
         Sante.RemettreANeuf();
+        Moteur.FacteurMilieu = 1f;
         Vue.Orienter(yaw, 10f);
         await Image(12); // le temps de se redresser et de toucher le sol
         Moteur.Souffle.Remettre(100f);
+    }
+
+    /// <summary>Le banc et la caméra suivent ce joueur à la place de l'ancien.</summary>
+    public void ChangerDeJoueur(ThirdPersonController nouveau)
+    {
+        ToutRelacher();
+        Joueur = nouveau;
+        LanceurEssais.Relier(this);
+        Vue.Cible = nouveau;
     }
 
     /// <summary>Met un Glock plein dans les mains du joueur, sans enrayage possible.</summary>
@@ -219,6 +269,33 @@ public sealed class Banc
         appareil.transform.LookAt(cible);
         Prendre(appareil);
     }
+
+    /// <summary>Une seule photo dans son fichier, depuis un point du monde.</summary>
+    public void Cliche(string nom, Vector3 depuis, Vector3 cible, float champ = 30f, int l = 640, int h = 640)
+    {
+        OuvrirPlanche(l, h, 1, 1);
+        PhotoMonde(depuis, cible, champ);
+        FermerPlanche(nom);
+    }
+
+    /// <summary>Suite de photos pendant que le jeu continue : « images » photos toutes les « pas » secondes, vues de côté (90), de face (0)...</summary>
+    public async Awaitable Film(string nom, int images, float pas, float azimut = 90f, float distance = 4f, int parLigne = 8, int cote = 220, float hauteurVisee = 0.95f, float champ = 32f)
+    {
+        OuvrirPlanche(cote, cote, parLigne, (images + parLigne - 1) / parLigne);
+        for (int i = 0; i < images; i++)
+        {
+            await FinImage();
+            Vector3 cible = Pos + Vector3.up * hauteurVisee;
+            PhotoMonde(cible + Quaternion.Euler(8f, Yaw + azimut + 180f, 0f) * Vector3.back * distance, cible, champ);
+            if (i < images - 1) await Attendre(pas);
+        }
+        FermerPlanche(nom);
+    }
+
+    // Quelques endroits de la scène d'essai
+    public Vector3 SurPente20(float loin = 6f) => new Vector3(40f, loin * Mathf.Tan(20f * Mathf.Deg2Rad) + 0.05f, loin);
+    public Vector3 SurEscalier(int marche = 6) => new Vector3(56f, marche * 0.18f + 0.03f, (marche - 0.5f) * 0.3f);
+    public Vector3 PiedDeLEscalier(float recul = 2f) => new Vector3(56f, 0f, -recul);
 
     /// <summary>Photo de ce que voit le joueur.</summary>
     public void PhotoVue() => Prendre(Oeil);

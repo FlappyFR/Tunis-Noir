@@ -1,0 +1,53 @@
+[
+{"geste":"Attente","prise":"sprint1_subject4","debut":1712,"fin":1940,"boucle":true,"surplace":true},
+{"geste":"AttenteEssouffle","prise":"sprint1_subject4","debut":4080,"fin":4400,"boucle":true,"surplace":true},
+{"geste":"Marche","prise":"walk1_subject5","debut":418,"fin":450,"boucle":true},
+{"geste":"DepartMarche","prise":"walk1_subject2","debut":6070,"fin":6104,"droit":1},
+{"geste":"ArretMarche","prise":"walk1_subject2","debut":6306,"fin":6346,"droit":1},
+{"geste":"Trot","prise":"run2_subject4","debut":1640,"fin":1663,"boucle":true},
+{"geste":"DepartTrot","prise":"sprint1_subject2","debut":4700,"fin":4746,"droit":1},
+{"geste":"ArretTrot","prise":"run1_subject2","debut":3985,"fin":4040,"droit":1},
+{"geste":"Sprint","prise":"sprint1_subject2","debut":3587,"fin":3604,"boucle":true},
+{"geste":"ArretSprint","prise":"sprint1_subject4","debut":2476,"fin":2535,"droit":1},
+{"geste":"DemiTourD","prise":"run2_subject4","debut":5975,"fin":6050},
+{"geste":"DemiTourG","prise":"run2_subject4","debut":5975,"fin":6050,"miroir":true},
+{"geste":"Pivot90G","prise":"run1_subject2","debut":5022,"fin":5062},
+{"geste":"Pivot90D","prise":"walk2_subject1","debut":6708,"fin":6746},
+{"geste":"Pivot180G","prise":"walk2_subject1","debut":6656,"fin":6700},
+{"geste":"Pivot180D","prise":"multipleActions1_subject4","debut":3373,"fin":3419},
+{"geste":"AccroupiMarche","prise":"walk3_subject5","debut":7023,"fin":7068,"boucle":true, "bras_boucle":["walk1_subject5",418,450,0.0],"rot":{"*Arm":[-34,0,0],"*ForeArm":[-22,0,0]}},
+{"geste":"AccroupiRapide","prise":"walk3_subject5","debut":1000,"fin":1029,"boucle":true, "bras_boucle":["walk1_subject5",418,450,0.0],"rot":{"*Arm":[-34,0,0],"*ForeArm":[-22,0,0]}},
+{"geste":"Accroupi","prise":"aiming1_subject1","debut":3164,"fin":3196,"boucle":true,"surplace":true,"vitesse":0.5,"bras":["sprint1_subject4",1712],"rot":{"*Arm":[-38,0,0],"*ForeArm":[-24,0,0]}},
+{"geste":"AttenteAppui","base":["sprint1_subject4",1712],"cles":[
+ {"t":0},{"t":0.7,"bassin":[0.055,-0.012,0],"rot":{"Hips":[0,3,4],"Spine":[0,-2,-4],"Neck":[0,0,-2]}},
+ {"t":2.6,"bassin":[0.06,-0.014,0],"rot":{"Hips":[0,4,4.5],"Spine":[1,-2,-4.5],"Neck":[0,3,-2]}},
+ {"t":3.5,"bassin":[-0.05,-0.01,0],"rot":{"Hips":[0,-3,-3.5],"Spine":[0,2,3.5],"Neck":[0,-2,2]}},
+ {"t":5.2,"bassin":[-0.052,-0.012,0],"rot":{"Hips":[0,-3,-4],"Spine":[0,2,4],"Neck":[2,-4,2]}},{"t":6.2}]},
+{"geste":"AttenteBras","base":["sprint1_subject4",1712],"cles":[
+ {"t":0},{"t":0.55,"rot":{"Spine1":[3,-4,0],"Neck":[8,-8,0],"LeftArm":[-22,0,0],"LeftForeArm":[-45,0,-14]},"mains":{"D":[0.02,-0.03,0.10]},"par_rapport":"LeftForeArm","coudes":{"D":[1,-1,-0.4]}},
+ {"t":0.8,"rot":{"Spine1":[4,-5,0],"Neck":[11,-10,0],"LeftArm":[-26,0,0],"LeftForeArm":[-55,0,-16]},"mains":{"D":[0.03,-0.01,0.06]},"par_rapport":"LeftForeArm","coudes":{"D":[1,-1,-0.4]},"nom":"a"},
+ {"t":0.98,"rot":{"Spine1":[4,-5,0],"Neck":[11,-10,0],"LeftArm":[-26,0,0],"LeftForeArm":[-55,0,-16]},"mains":{"D":[0.03,-0.02,0.13]},"par_rapport":"LeftForeArm","coudes":{"D":[1,-1,-0.4]},"nom":"b"},
+ {"t":1.16,"comme":"a"},{"t":1.34,"comme":"b"},{"t":1.52,"comme":"a"},{"t":1.72,"comme":"b"},{"t":2.5}]},
+{"geste":"AttenteRegard","base":["sprint1_subject4",1712],"cles":[
+ {"t":0},{"t":0.55,"rot":{"Spine1":[0,-6,0],"Neck":[0,-22,0],"Head":[-2,-20,0]}},{"t":1.7,"rot":{"Spine1":[0,-8,0],"Neck":[1,-24,1],"Head":[0,-22,0]}},
+ {"t":2.6,"rot":{"Spine1":[0,8,0],"Neck":[0,20,0],"Head":[-3,22,0]}},{"t":3.8,"rot":{"Spine1":[0,9,0],"Neck":[0,22,-1],"Head":[-1,20,0]}},{"t":4.6}]},
+{"geste":"AttenteEpaules","base":["sprint1_subject4",1712],"cles":[
+ {"t":0},{"t":0.45,"rot":{"*Shoulder":[0,0,14],"Neck":[-3,0,0]}},{"t":0.95,"rot":{"*Shoulder":[0,-12,10],"Spine2":[-5,0,0],"Neck":[4,0,0]}},{"t":1.4,"rot":{"*Shoulder":[0,-6,-4],"Spine2":[-3,0,0]}},
+ {"t":2.0,"rot":{"Neck":[2,0,12],"Head":[0,0,10]}},{"t":2.7,"rot":{"Neck":[2,0,-12],"Head":[0,0,-10]}},{"t":3.4}]},
+{"geste":"EntrerAccroupi","base":["sprint1_subject4",1712],"vie":0,"cles":[{"t":0},{"t":0.35,"pose":["aiming1_subject1",3180],"bras":["sprint1_subject4",1712],"rot":{"*Arm":[-38,0,0],"*ForeArm":[-24,0,0]},"libre":true}]},
+{"geste":"SortirAccroupi","base":["sprint1_subject4",1712],"vie":0,"cles":[{"t":0,"pose":["aiming1_subject1",3180],"bras":["sprint1_subject4",1712],"rot":{"*Arm":[-38,0,0],"*ForeArm":[-24,0,0]},"libre":true},{"t":0.4}]},
+{"geste":"PivotAccroupi90D","base":["aiming1_subject1",3180],"bras":["sprint1_subject4",1712],"rot_base":{"*Arm":[-38,0,0],"*ForeArm":[-24,0,0]},"vie":0.6,"cles":[
+ {"t":0},{"t":0.2,"bassin":[0.03,0.02,0],"traj":[0,0,18],"pieds":{"D":[0,0.07,0,40],"G":[0,0,0,-18]}},{"t":0.4,"bassin":[0.03,0.01,0],"traj":[0,0,45],"pieds":{"D":[0,0,0,35],"G":[0,0.0,0,-45]}},
+ {"t":0.6,"bassin":[-0.02,0.02,0],"traj":[0,0,70],"pieds":{"D":[0,0,0,20],"G":[0,0.07,0,-20]}},{"t":0.85,"traj":[0,0,90]},{"t":1.0,"traj":[0,0,90]}]},
+{"geste":"PivotAccroupi90G","miroir":true,"base":["aiming1_subject1",3180,"miroir"],"bras":["sprint1_subject4",1712],"rot_base":{"*Arm":[-38,0,0],"*ForeArm":[-24,0,0]},"vie":0.6,"cles":[
+ {"t":0},{"t":0.2,"bassin":[0.03,0.02,0],"traj":[0,0,18],"pieds":{"D":[0,0.07,0,40],"G":[0,0,0,-18]}},{"t":0.4,"bassin":[0.03,0.01,0],"traj":[0,0,45],"pieds":{"D":[0,0,0,35],"G":[0,0.0,0,-45]}},
+ {"t":0.6,"bassin":[-0.02,0.02,0],"traj":[0,0,70],"pieds":{"D":[0,0,0,20],"G":[0,0.07,0,-20]}},{"t":0.85,"traj":[0,0,90]},{"t":1.0,"traj":[0,0,90]}]},
+{"geste":"ViseeAvant","prise":"walk1_subject5","debut":418,"fin":450,"boucle":true},
+{"geste":"ViseeAvantGauche","prise":"aiming2_subject2","debut":2287,"fin":2321,"boucle":true,"cote":45},
+{"geste":"ViseeAvantDroite","prise":"aiming2_subject2","debut":2287,"fin":2321,"boucle":true,"cote":45,"miroir":true},
+{"geste":"ViseeGauche","prise":"walk1_subject1","debut":6694,"fin":6742,"boucle":true,"cote":90},
+{"geste":"ViseeDroite","prise":"walk1_subject1","debut":6694,"fin":6742,"boucle":true,"cote":90,"miroir":true},
+{"geste":"ViseeArriereGauche","prise":"aiming1_subject4","debut":311,"fin":358,"boucle":true,"cote":-135,"miroir":true},
+{"geste":"ViseeArriereDroite","prise":"aiming1_subject4","debut":311,"fin":358,"boucle":true,"cote":-135},
+{"geste":"ViseeArriere","prise":"aiming1_subject4","debut":6480,"fin":6512,"boucle":true,"cote":180}
+]

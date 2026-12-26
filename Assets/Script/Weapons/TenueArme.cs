@@ -244,7 +244,7 @@ public class TenueArme : MonoBehaviour
         }
 
         AvancerLesPoids(dt);
-        Jambes(dt);
+        if (personnage.Corps == null || !personnage.Corps.isActiveAndEnabled) Jambes(dt); // sinon AnimationCorps a déjà tourné les jambes
 
         // Repère du corps : celui du personnage (stable), pas celui de l'animation
         Quaternion corps = transform.rotation;

@@ -130,7 +130,9 @@ public static class EssaisAllures
         await b.Attendre(1.2f);
         float vmax = 0f; bool sol = true;
         for (int i = 0; i < 40; i++) { await b.Image(); vmax = Mathf.Max(vmax, b.Moteur.VitesseSol); sol &= b.Moteur.AuSol; }
-        b.Vrai("3 m/s au maximum en montant", vmax <= 3.3f && vmax > 2.6f && sol, $"{vmax:0.00} m/s");
+        float permis = b.Moteur.Reglages.VitesseEscalier(Allure.Trot);
+        b.Vrai("jamais plus de 3 m/s dans un escalier", permis <= 3f && b.Moteur.Reglages.VitesseEscalier(Allure.Sprint) <= 3f);
+        b.Vrai("vitesse d'escalier en montant, au trot", vmax <= permis + 0.05f && vmax > permis - 0.2f && sol, $"{vmax:0.00} m/s pour {permis:0.0}");
         await b.Jusqua(() => b.Pos.z > 6f, 4f);
         b.ToutRelacher(); await b.Attendre(0.5f);
         b.Egal("arrivé en haut", b.Pos.y, 16 * 0.18f, 0.05f);
@@ -140,7 +142,7 @@ public static class EssaisAllures
         sol = true; vmax = 0f;
         for (int i = 0; i < 60; i++) { await b.Image(); sol &= b.Moteur.AuSol; if (i > 15) vmax = Mathf.Max(vmax, b.Moteur.VitesseSol); }
         b.Vrai("descend sans décoller des marches", sol);
-        b.Vrai("3 m/s au maximum en descendant", vmax <= 3.05f && vmax > 2.5f, $"{vmax:0.00} m/s");
+        b.Vrai("vitesse d'escalier en descendant, au trot", vmax <= permis + 0.05f && vmax > permis - 0.2f, $"{vmax:0.00} m/s pour {permis:0.0}");
         await b.Placer(new Vector3(62f, 0f, -1.5f));
         b.Appuyer(Key.W); await b.Attendre(0.9f);
         b.Egal("marche de 34 cm : simple pas", b.Pos.y, 0.34f, 0.03f);

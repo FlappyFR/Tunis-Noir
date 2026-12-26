@@ -16,6 +16,8 @@ using UnityEngine.InputSystem;
 public class ThirdPersonCamera : MonoBehaviour
 {
     [SerializeField] private ThirdPersonController target;
+    /// <summary>Le personnage suivi.</summary>
+    public ThirdPersonController Cible { get => target; set => target = value; }
     [Tooltip("Réglages utilisés. Vide = Assets/Resources/Reglages/ReglagesCamera.")]
     [SerializeField] private ReglagesCamera reglages;
     [Tooltip("Couches qui bloquent la caméra.")]

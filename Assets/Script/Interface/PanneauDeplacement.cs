@@ -35,6 +35,27 @@ public class PanneauDeplacement : MonoBehaviour
         Ajouter("Sol", () => moteur.AuSol ? $"pente {moteur.Pente:0}°{(moteur.SurEscalier ? ", escalier" : "")}{(moteur.Glisse ? ", glisse" : "")}" : $"en l'air, {moteur.VitesseVerticale:0.0} m/s");
         Ajouter("Souffle", () => $"{moteur.Souffle.Valeur:0}{(moteur.Souffle.Epuise ? " (épuisé)" : "")}");
         Ajouter("Alertes", () => etats.Alertes.ToString());
+        var corps = GetComponent<AnimationCorps>();
+        if (corps == null) return;
+        var pieds = GetComponent<PiedsIK>();
+        var poids = GetComponent<PoidsIK>();
+        var foulee = GetComponent<Foulee>();
+        var prevision = GetComponent<PrevisionPieds>();
+        Ajouter("Pas", () => corps.GesteEnCours != null ? $"geste {corps.GesteEnCours}, {corps.TempsDuGeste:0.00} / {corps.DureeDuGeste:0.00} s"
+            : corps.Transition != null ? corps.Transition.ToString() : $"rythme {corps.Rythme:0.00}, foulée {corps.Foulee:0.00}, phase {corps.Phase:0.00}");
+        Ajouter("Pieds", () => $"gauche {(pieds.Pieds[0].pose ? "posé" : "levé")} ({pieds.Pieds[0].ecart.magnitude * 100f:0.0} cm), droit {(pieds.Pieds[1].pose ? "posé" : "levé")} ({pieds.Pieds[1].ecart.magnitude * 100f:0.0} cm), bassin {pieds.Bassin * 100f:0} cm");
+        Ajouter("Poids d'IK", () => $"pieds {poids.Actuel.pieds:0.00}, regard {poids.Actuel.regard:0.00}, mains {poids.Actuel.mainsDecor:0.00}, arme {poids.Actuel.mainArme:0.00}");
+        foreach (var e in corps.Catalogue.entrees)
+        {
+            if (e.actuel.clip == null || e.autre.clip == null) continue;
+            var geste = e.geste;
+            var nouvelle = e.actuel.clip;
+            AjouterInterrupteur($"Autre animation : {geste}", () => corps.Catalogue.De(geste)?.clip != nouvelle, v => corps.Catalogue.Echanger(geste));
+        }
+        AjouterInterrupteur("IK des pieds", () => pieds.enabled, v => pieds.enabled = v);
+        AjouterInterrupteur("Pieds verrouillés au sol", () => pieds.verrouiller, v => pieds.verrouiller = v);
+        AjouterInterrupteur("Foulée adaptée à la vitesse", () => foulee.enabled, v => foulee.enabled = v);
+        AjouterInterrupteur("Prévision des pas", () => prevision.enabled, v => prevision.enabled = v);
     }
 
     private void OnEnable() => ouvrir.Enable();

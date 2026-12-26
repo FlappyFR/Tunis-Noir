@@ -64,6 +64,9 @@ public class ThirdPersonController : MonoBehaviour
     private static readonly int CrouchHash = Animator.StringToHash("Crouch");
     private static readonly int GroundedHash = Animator.StringToHash("Grounded");
 
+    /// <summary>Les animations du corps, choisies dans le catalogue.</summary>
+    public AnimationCorps Corps { get; private set; }
+
     private CharacterController controller;
     private CommandesJoueur commandes;
     private Transform modelTransform;
@@ -79,6 +82,13 @@ public class ThirdPersonController : MonoBehaviour
         Moteur = Composant<MoteurDeplacement>();
         Etats = Composant<GestionnaireEtats>();
         commandes = Composant<CommandesJoueur>();
+        Composant<Squelette>();
+        // L'ordre compte : chaque composant cherche les précédents en démarrant
+        Composant<PoidsIK>();
+        Corps = Composant<AnimationCorps>();
+        Composant<Foulee>();
+        Composant<PrevisionPieds>();
+        Composant<PiedsIK>();
         Composant<PanneauDeplacement>();
 
         if (animator == null) animator = GetComponentInChildren<Animator>();
@@ -164,6 +174,7 @@ public class ThirdPersonController : MonoBehaviour
 
     private void UpdateAnimator(float dt)
     {
+        // Seulement si le corps n'est pas animé par AnimationCorps (modèle sans squelette Humanoid)
         if (animator == null || animator.runtimeAnimatorController == null) return;
 
         if (knownAnimatorController != animator.runtimeAnimatorController)

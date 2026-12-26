@@ -265,7 +265,9 @@ public class MoteurDeplacement : MonoBehaviour
     {
         float precedente = float.NaN;
         int ressauts = 0;
-        for (int i = -3; i <= 6; i++)
+        // Plus il va vite, plus il regarde loin : il ralentit et règle son pas avant la première marche
+        int loin = 6 + Mathf.CeilToInt(VitesseSol * 0.15f / 0.12f);
+        for (int i = -3; i <= loin; i++)
         {
             if (!Rayon(pieds + sens * (i * 0.12f) + Vector3.up * 0.9f, Vector3.down, 1.8f, out var h) || h.normal.y < 0.98f) { precedente = float.NaN; continue; }
             float ecart = Mathf.Abs(h.point.y - precedente);
@@ -314,9 +316,20 @@ public class MoteurDeplacement : MonoBehaviour
         get
         {
             float v = Reglages.Ligne(Allure).vitesse * MultiplicateurVitesse * FacteurMilieu * ReglagesDeplacement.FacteurMontee(Pente);
-            if (SurEscalier) v = Mathf.Min(v, Reglages.vitesseEscalier);
+            if (SurEscalier) v = Mathf.Min(v, Reglages.VitesseEscalier(Allure));
             return Allure == Allure.Immobile ? 0f : v * DirectionVoulue.magnitude;
         }
+    }
+
+    /// <summary>Déplacement horizontal prévu dans ce délai, en tenant compte de l'accélération ou du freinage en cours.</summary>
+    public Vector3 DeplacementDans(float duree)
+    {
+        float v = VitesseSol, cible = VitesseCible;
+        if (v < 0.01f) return Vector3.zero;
+        float a = Mathf.Max(0.1f, Rythme(v, cible)), change = Mathf.Min(duree, Mathf.Abs(cible - v) / a);
+        float fin = Mathf.MoveTowards(v, cible, a * change);
+        float distance = (v + fin) * 0.5f * change + fin * (duree - change);
+        return vitesse / v * (distance * (SurEscalier ? 1f : Mathf.Cos(Pente * Mathf.Deg2Rad)));
     }
 
     private void Marcher(float dt)

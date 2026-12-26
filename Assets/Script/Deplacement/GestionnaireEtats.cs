@@ -33,6 +33,10 @@ public sealed class Etat
     public float Melange = 0.15f;
     /// <summary>Le joueur peut reprendre la main après cette part de la durée.</summary>
     public float PartEngagee = 0.7f;
+    /// <summary>Poids de l'IK pendant cet état. null = ceux de l'allure.</summary>
+    public Poids? IK;
+    /// <summary>Les pieds posés restent fixés au sol pendant cet état.</summary>
+    public bool VerrouillerLesPieds;
     /// <summary>Refusé si cette condition est fausse, quelle que soit la priorité.</summary>
     public Func<bool> Condition;
     public Action Debut;

@@ -45,7 +45,13 @@ public class ReglagesDeplacement : ScriptableObject
     [Header("Pentes et escaliers")]
     [Tooltip("Au-delà, le personnage glisse et ne peut pas monter.")] public float penteMaximum = 45f;
     [Tooltip("Hauteur maximale d'une marche, en mètres.")] public float marcheMaximum = 0.35f;
-    [Tooltip("Vitesse maximale dans un escalier, en m/s.")] public float vitesseEscalier = 3f;
+    [Tooltip("Vitesse maximale dans un escalier, en m/s, quelle que soit l'allure.")] public float vitesseEscalier = 3f;
+    [Tooltip("Dans un escalier, au pas : une marche par pas, à une cadence humaine.")] public float escalierAuPas = 0.8f;
+    [Tooltip("Dans un escalier, au trot : deux marches par pas.")] public float escalierAuTrot = 2f;
+    [Tooltip("Dans un escalier, en sprint : deux marches par pas, très vite.")] public float escalierEnSprint = 2.7f;
+
+    /// <summary>Vitesse maximale dans un escalier pour cette allure.</summary>
+    public float VitesseEscalier(Allure a) => Mathf.Min(vitesseEscalier, a == Allure.Sprint ? escalierEnSprint : a == Allure.Trot ? escalierAuTrot : escalierAuPas);
 
     [Header("Souffle (de 0 à 100), par seconde")]
     public float souffleSprint = -8f;

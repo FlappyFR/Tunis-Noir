@@ -107,6 +107,8 @@ public class PlayerRagdoll : MonoBehaviour
         locomotionHash = FindState(locomotionState);
     }
 
+    private void OnEnable() => Instance = this;
+
     private void OnDestroy()
     {
         if (Instance == this) Instance = null;
@@ -405,7 +407,7 @@ public class PlayerRagdoll : MonoBehaviour
 
     private int FindState(string stateName)
     {
-        if (animator == null || string.IsNullOrEmpty(stateName)) return 0;
+        if (animator == null || animator.runtimeAnimatorController == null || string.IsNullOrEmpty(stateName)) return 0;
         int shortHash = Animator.StringToHash(stateName);
         if (animator.HasState(0, shortHash)) return shortHash;
         int fullHash = Animator.StringToHash("Base Layer." + stateName);
