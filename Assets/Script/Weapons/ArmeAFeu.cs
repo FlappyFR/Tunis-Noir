@@ -1,0 +1,388 @@
+using System;
+using UnityEngine;
+
+/// <summary>
+/// Tir, recharge et enrayage de l'arme en main, quelle qu'elle soit.
+///
+/// Ne lit pas le clavier : reçoit des ordres (Tirer, Recharger, Viser). Le joueur les donne avec CommandesArmes ;
+/// un PNJ armé pourra utiliser exactement le même script.
+/// </summary>
+[DefaultExecutionOrder(-10)]
+[RequireComponent(typeof(PostureTir), typeof(BloomEtRecul))]
+[DisallowMultipleComponent]
+public class ArmeAFeu : MonoBehaviour
+{
+    [Tooltip("Les yeux du tireur : c'est de là que part le regard qui donne le point visé. " +
+             "Pour le joueur, la caméra (trouvée automatiquement).")]
+    [SerializeField] private Transform regard;
+
+    public FicheArme Fiche { get; private set; }
+    public EtatArme Etat { get; private set; }
+    public ModeleArme Modele { get; private set; }
+    public bool AUneArme => Fiche != null;
+
+    /// <summary>Vrai : aucun tir possible (roue des armes ouverte, par exemple).</summary>
+    public bool TirBloque { get; set; }
+    public bool EnRecharge { get; private set; }
+    public bool EnDeblocage { get; private set; }
+    public bool Occupee => EnRecharge || EnDeblocage;
+    /// <summary>Avancement de la recharge ou du déblocage, de 0 à 1.</summary>
+    public float Progression => Occupee && duree > 0f ? Mathf.Clamp01(ecoule / duree) : 0f;
+    /// <summary>La recharge en cours a commencé avec un chargeur vide (il faut réarmer la culasse).</summary>
+    public bool RechargeAVide { get; private set; }
+    /// <summary>Un clic est gardé en mémoire : le coup part dès que l'arme est levée.</summary>
+    public bool TirEnAttente { get; private set; }
+    /// <summary>Point visé, au centre de l'écran. Mis à jour à chaque image.</summary>
+    public Vector3 PointVise { get; private set; }
+    public Transform Regard { get => regard; set => regard = value; }
+
+    /// <summary>Résultat du dernier tir (panneau de test et tests).</summary>
+    public TirEffectue DernierTir { get; private set; }
+
+    public struct TirEffectue
+    {
+        public double moment;
+        public float bloom;          // ouverture du cône au moment du tir, en degrés
+        public Vector3 depart, direction, point;
+        public Collider touche;      // null : la balle s'est perdue
+        public ZoneTouchee zone;
+        public float distance, degats;
+        public Sante sante;          // null : rien de vivant (ni véhicule)
+    }
+
+    /// <summary>Un coup vient de partir.</summary>
+    public event Action<TirEffectue> Tir;
+    /// <summary>Clic sans tir : chargeur vide ou arme enrayée.</summary>
+    public event Action ClicAVide;
+    public event Action Enrayage;
+    /// <summary>Balles, réserve, enrayage ou recharge ont changé (pour l'affichage).</summary>
+    public event Action MunitionsChangees;
+
+    /// <summary>Tirage au sort de l'enrayage, entre 0 et 1. Remplaçable par les tests.</summary>
+    [NonSerialized] public Func<float> tirageEnrayage;
+
+    private PostureTir posture;
+    private BloomEtRecul bloom;
+    private bool etaitLevee;
+    private double prochainTir;
+    private float ecoule, duree;
+    private static readonly RaycastHit[] touches = new RaycastHit[64];
+
+    private ReglagesTir Reglages => posture.Reglages;
+
+    private void Awake()
+    {
+        posture = GetComponent<PostureTir>();
+        bloom = GetComponent<BloomEtRecul>();
+        posture.PostureChangee += SurPostureChangee;
+    }
+
+    private void OnDestroy() => posture.PostureChangee -= SurPostureChangee;
+    private void OnDisable() => Interrompre();
+
+    // Bruit de l'arme qu'on lève ou qu'on baisse
+    private void SurPostureChangee(Posture nouvelle)
+    {
+        bool levee = nouvelle != Posture.AuRepos;
+        if (levee == etaitLevee) return;
+        etaitLevee = levee;
+        if (Modele == null) return;
+        if (levee) Modele.JouerLever(); else Modele.JouerBaisser();
+    }
+
+    /// <summary>Prend une arme en main (au repos), ou null pour les mains nues. L'état appartient à l'inventaire.</summary>
+    public void Equiper(FicheArme fiche, EtatArme etat, ModeleArme modele)
+    {
+        Interrompre();
+        Fiche = fiche;
+        Etat = fiche != null ? etat : null;
+        Modele = fiche != null ? modele : null;
+        prochainTir = 0;
+        bloom.OublierLesTirs();
+        posture.Equiper(fiche);
+        MunitionsChangees?.Invoke();
+    }
+
+    // ------------------------------------------------------------------
+    // Ordres
+    // ------------------------------------------------------------------
+
+    /// <summary>Garder (vrai) ou relâcher (faux) la visée.</summary>
+    public void Viser(bool demande) => posture.Viser(demande);
+
+    /// <summary>
+    /// Presse la détente. Arme baissée : elle se lève et le coup part tout seul ensuite. Clic trop rapide : ignoré.
+    /// Renvoie vrai si un coup est parti tout de suite.
+    /// </summary>
+    public bool Tirer()
+    {
+        if (Fiche == null || TirBloque || Occupee || posture.Mouvement == Mouvement.Sprint) return false;
+        if (!posture.EstLevee)
+        {
+            TirEnAttente = true;
+            posture.LeverPourTirer();
+            return false;
+        }
+        return PresserLaDetente();
+    }
+
+    /// <summary>Recharge, ou débloque l'arme si elle est enrayée. Renvoie faux si c'est inutile ou impossible.</summary>
+    public bool Recharger()
+    {
+        if (Fiche == null || Occupee) return false;
+        if (Etat.enrayee)
+        {
+            Commencer(Reglages.dureeDeblocage);
+            EnDeblocage = true;
+        }
+        else
+        {
+            if (Etat.balles >= Fiche.Chargeur || Etat.reserve <= 0) return false;
+            Commencer(ConversionStats.DureeRecharge(Fiche.Recharge));
+            EnRecharge = true;
+            RechargeAVide = Etat.balles <= 0;
+        }
+        posture.Maintenir(true);
+        MunitionsChangees?.Invoke();
+        return true;
+    }
+
+    /// <summary>Annule la recharge ou le déblocage en cours et oublie le clic en mémoire. Aucune balle n'est perdue.</summary>
+    public void Interrompre()
+    {
+        TirEnAttente = false;
+        if (posture != null) posture.OublierLeTir();
+        if (!Occupee) return;
+        EnRecharge = EnDeblocage = false;
+        if (posture != null) posture.Maintenir(false);
+        MunitionsChangees?.Invoke();
+    }
+
+    /// <summary>Chargeur et réserve de départ, arme débloquée (panneau de test).</summary>
+    public void RemplirLesMunitions()
+    {
+        if (Fiche == null) return;
+        Interrompre();
+        Etat.balles = Fiche.Chargeur;
+        Etat.reserve = Fiche.ReserveDeDepart;
+        Etat.enrayee = false;
+        MunitionsChangees?.Invoke();
+    }
+
+    private void Commencer(float secondes)
+    {
+        TirEnAttente = false;
+        posture.OublierLeTir();
+        ecoule = 0f;
+        duree = secondes;
+        imageDuDebut = Time.frameCount;
+    }
+
+    private int imageDuDebut = -1;
+
+    // ------------------------------------------------------------------
+    // Boucle
+    // ------------------------------------------------------------------
+
+    private void Update()
+    {
+        if (Fiche == null) return;
+        PointVise = ChercherLePointVise();
+
+        if (Occupee)
+        {
+            if (imageDuDebut != Time.frameCount) ecoule += Time.deltaTime; // le temps compte à partir de l'ordre
+            if (ecoule >= duree) Terminer();
+            return;
+        }
+
+        if (!TirEnAttente) return;
+        if (TirBloque || posture.Mouvement == Mouvement.Sprint)
+        {
+            TirEnAttente = false; // sprint ou roue : le clic est oublié
+            posture.OublierLeTir();
+        }
+        else if (posture.EstLevee)
+        {
+            TirEnAttente = false;
+            posture.OublierLeTir();
+            PresserLaDetente();
+        }
+    }
+
+    private void Terminer()
+    {
+        if (EnRecharge)
+        {
+            // Les balles restantes retournent dans la réserve, puis le chargeur est rempli avec ce qu'il y a
+            int total = Etat.balles + Etat.reserve;
+            Etat.balles = Mathf.Min(Fiche.Chargeur, total);
+            Etat.reserve = total - Etat.balles;
+        }
+        else
+        {
+            Etat.enrayee = false;
+        }
+        EnRecharge = EnDeblocage = false;
+        posture.Maintenir(false); // au jugé, compteurs à zéro
+        MunitionsChangees?.Invoke();
+    }
+
+    // ------------------------------------------------------------------
+    // Tir
+    // ------------------------------------------------------------------
+
+    private bool PresserLaDetente()
+    {
+        double maintenant = Time.timeAsDouble;
+        if (maintenant < prochainTir) return false; // clic trop rapide : ignoré
+        prochainTir = maintenant + ConversionStats.TempsEntreTirs(Fiche.Cadence);
+
+        if (Etat.enrayee || Etat.balles <= 0)
+        {
+            if (Modele != null) Modele.JouerVide();
+            ClicAVide?.Invoke();
+            return false;
+        }
+
+        float tirage = tirageEnrayage != null ? tirageEnrayage() : UnityEngine.Random.value;
+        if (tirage < ConversionStats.ProbabiliteEnrayage(Fiche.Fiabilite))
+        {
+            Etat.enrayee = true; // la balle ne part pas
+            if (Modele != null) Modele.JouerEnrayage();
+            Enrayage?.Invoke();
+            MunitionsChangees?.Invoke();
+            return false;
+        }
+
+        Etat.balles--;
+        LancerLaBalle(maintenant);
+        bloom.SignalerTir();
+        posture.SignalerTir();
+        if (Modele != null) Modele.JouerTir();
+        PrevenirLesTemoins();
+        Tir?.Invoke(DernierTir);
+        MunitionsChangees?.Invoke();
+        return true;
+    }
+
+    private void LancerLaBalle(double maintenant)
+    {
+        float portee = ConversionStats.Portee(Fiche.Portee), maximum = Reglages.distanceMaximale;
+        PointVise = ChercherLePointVise();
+        Vector3 bouche = Bouche;
+        Vector3 avant = regard != null ? regard.forward : transform.forward;
+        Vector3 versLePoint = PointVise - bouche;
+        // Point visé collé au canon ou derrière lui (mur tout contre le personnage) : on tire droit devant
+        if (versLePoint.sqrMagnitude < 0.04f || Vector3.Angle(versLePoint, avant) > 80f) versLePoint = avant;
+
+        float ouverture = bloom.BloomActuel;
+        Vector3 direction = BloomEtRecul.Disperser(versLePoint, ouverture);
+        var tir = new TirEffectue
+        {
+            moment = maintenant, bloom = ouverture, depart = bouche, direction = direction,
+            point = bouche + direction * maximum, distance = maximum,
+        };
+
+        // Le canon ne tire pas à travers un mur qu'il touche déjà : on regarde d'abord entre le corps et le canon
+        Vector3 epaule = transform.position + Vector3.up * 1.35f;
+        Vector3 versLeCanon = bouche - epaule;
+        float longueurBras = versLeCanon.magnitude;
+        RaycastHit impact = default;
+        ZoneTouchee zone = default;
+        bool touche = false;
+        if (longueurBras > 0.01f) touche = PremierObstacle(epaule, versLeCanon / longueurBras, longueurBras, out impact, out zone);
+        if (!touche) touche = PremierObstacle(bouche, direction, maximum, out impact, out zone);
+
+        if (touche)
+        {
+            tir.point = impact.point;
+            tir.distance = Vector3.Distance(bouche, impact.point);
+            tir.touche = impact.collider;
+            tir.zone = zone;
+            float multiplicateur = zone == ZoneTouchee.Tete ? Reglages.multiplicateurTete : Reglages.multiplicateurCorps;
+            tir.degats = ConversionStats.DegatsFinaux(ConversionStats.DegatsParBalle(Fiche.Degats), multiplicateur, tir.distance, portee);
+            tir.sante = impact.collider.GetComponentInParent<Sante>();
+            Toucher(impact, tir);
+        }
+        DernierTir = tir;
+    }
+
+    private void Toucher(RaycastHit impact, in TirEffectue tir)
+    {
+        float poussee = Reglages.pousseeImpact;
+        var cible = impact.collider.GetComponentInParent<ICibleVivante>();
+        if (cible != null)
+        {
+            cible.ToucheParBalle(new ImpactBalle
+            {
+                degats = tir.degats, zone = tir.zone, distance = tir.distance, collider = impact.collider,
+                point = impact.point, direction = tir.direction, poussee = poussee, tireur = gameObject,
+            });
+            return;
+        }
+
+        // Vitre, moteur... : ce qui réagit à l'endroit exact touché (avant les points de vie : la dernière balle peut mettre le feu)
+        foreach (var receveur in impact.collider.GetComponentsInParent<IShotReceiver>()) receveur.OnShot(impact.point, tir.direction);
+        if (tir.sante != null) tir.sante.RecevoirDegats(tir.degats, gameObject);
+
+        bool metal = impact.collider.GetComponentInParent<CarController>() != null || impact.collider.GetComponentInParent<DetachedPart>() != null;
+        EffetsDeTir.Impact(impact.point, impact.normal, metal);
+        var corps = impact.rigidbody;
+        if (corps != null && !corps.isKinematic) corps.AddForceAtPosition(tir.direction * poussee, impact.point, ForceMode.Impulse);
+    }
+
+    // Les passants qui entendent le tir paniquent
+    private void PrevenirLesTemoins()
+    {
+        foreach (var passant in PedestrianAI.All)
+        {
+            if (passant != null && Vector3.Distance(passant.transform.position, transform.position) <= Fiche.BruitDuTir)
+                passant.Panic(transform.position, false);
+        }
+    }
+
+    // ------------------------------------------------------------------
+    // Rayons
+    // ------------------------------------------------------------------
+
+    /// <summary>Bout du canon (ou devant l'épaule, sans modèle 3D).</summary>
+    public Vector3 Bouche => Modele != null && Modele.isActiveAndEnabled ? Modele.Bouche.position
+        : transform.position + Vector3.up * 1.35f + transform.forward * 0.5f;
+
+    private Vector3 ChercherLePointVise()
+    {
+        Vector3 depart = regard != null ? regard.position : transform.position + Vector3.up * 1.5f;
+        Vector3 direction = regard != null ? regard.forward : transform.forward;
+        // Ce qui se trouve entre la caméra et le personnage ne compte pas
+        float debut = Mathf.Max(0f, Vector3.Dot(transform.position - depart, direction));
+        float distance = Reglages.distanceMaximale;
+        return PremierObstacle(depart + direction * debut, direction, distance, out RaycastHit impact, out _)
+            ? impact.point : depart + direction * (debut + distance);
+    }
+
+    /// <summary>Première chose touchée, en ignorant le tireur et les corps que la balle ne fait que frôler.</summary>
+    private bool PremierObstacle(Vector3 depart, Vector3 direction, float distance, out RaycastHit meilleur, out ZoneTouchee zone)
+    {
+        meilleur = default;
+        zone = ZoneTouchee.Corps;
+        int nombre = Physics.RaycastNonAlloc(depart, direction, touches, distance, Reglages.couchesTouchables, QueryTriggerInteraction.Ignore);
+        float plusProche = float.PositiveInfinity;
+        for (int i = 0; i < nombre; i++)
+        {
+            ref RaycastHit t = ref touches[i];
+            if (t.distance >= plusProche || t.collider.transform.IsChildOf(transform)) continue;
+            var z = ZoneTouchee.Corps;
+            var cible = t.collider.GetComponentInParent<ICibleVivante>();
+            if (cible != null)
+            {
+                z = cible.ZoneDe(t.collider, t.point, direction);
+                if (z == ZoneTouchee.ACote) continue;
+            }
+            plusProche = t.distance;
+            meilleur = t;
+            zone = z;
+        }
+        return plusProche < float.PositiveInfinity;
+    }
+}

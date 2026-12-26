@@ -1,0 +1,73 @@
+using UnityEngine;
+
+/// <summary>
+/// Réglages du tir communs à toutes les armes. Le fichier utilisé par défaut est
+/// Assets/Resources/Reglages/ReglagesTir.asset : le modifier change toutes les armes.
+/// </summary>
+[CreateAssetMenu(menuName = "Tunis Noir/Réglages du tir", fileName = "ReglagesTir", order = 20)]
+public class ReglagesTir : ScriptableObject
+{
+    [Header("Balle")]
+    [Tooltip("Distance maximale d'une balle, en mètres.")]
+    [Min(1f)] public float distanceMaximale = 150f;
+    [Tooltip("Dégâts à la tête, multipliés par cette valeur.")]
+    [Min(0f)] public float multiplicateurTete = 2.5f;
+    [Tooltip("Dégâts au corps, multipliés par cette valeur.")]
+    [Min(0f)] public float multiplicateurCorps = 1f;
+    [Tooltip("Poussée donnée à ce qui est touché (objets, corps au sol), en N·s. Réel : 3 pour une balle de 9 mm.")]
+    [Min(0f)] public float pousseeImpact = 5f;
+    [Tooltip("Couches que les balles peuvent toucher.")]
+    public LayerMask couchesTouchables = Physics.DefaultRaycastLayers;
+
+    [Header("Effet du mouvement sur le bloom")]
+    [Min(1f)] public float marcheAuJuge = 1.15f;
+    [Min(1f)] public float marcheEnVisee = 1.4f;
+    [Min(1f)] public float courseAuJuge = 1.4f;
+
+    [Header("Effet des tirs répétés sur le bloom")]
+    [Tooltip("Part du bloom ajoutée par tir (0,15 = 15 %).")]
+    [Min(0f)] public float ajoutParTir = 0.15f;
+    [Tooltip("Le bloom ne dépasse jamais cette multiplication.")]
+    [Min(1f)] public float tirsRepetesMaximum = 2f;
+    [Tooltip("Temps sans tirer pour que le bloom revienne à la normale, en secondes.")]
+    [Min(0.01f)] public float retourDuBloom = 0.4f;
+
+    [Header("Retour au repos après un tir au jugé")]
+    [Tooltip("Aucun tir depuis ce temps, joueur immobile ou non, en secondes.")]
+    [Min(0f)] public float reposSansTirer = 2f;
+    [Tooltip("Marche ou course sans tirer pendant ce temps, en secondes.")]
+    [Min(0f)] public float reposEnMarchant = 1f;
+    [Tooltip("Temps pour baisser l'arme, en secondes.")]
+    [Min(0.01f)] public float dureeBaisser = 0.3f;
+
+    [Header("Recul")]
+    [Tooltip("Écart horizontal au hasard, en part du recul vertical (0,2 = 20 %).")]
+    [Range(0f, 1f)] public float ecartHorizontal = 0.2f;
+    [Tooltip("Vitesse à laquelle la visée redescend quand on arrête de tirer, en degrés par seconde.")]
+    [Min(0f)] public float retourDuRecul = 6f;
+    [Tooltip("On considère que le joueur a arrêté de tirer après ce temps sans tir, en secondes.")]
+    [Min(0f)] public float delaiRetourDuRecul = 0.25f;
+
+    [Header("Enrayage")]
+    [Tooltip("Temps pour débloquer une arme enrayée avec la touche de recharge, en secondes.")]
+    [Min(0f)] public float dureeDeblocage = 1.5f;
+
+    [Header("Changer d'arme")]
+    [Tooltip("Temps pour ranger l'arme en main, en secondes.")]
+    [Min(0f)] public float dureeRanger = 0.3f;
+    [Tooltip("Temps pour sortir la nouvelle arme, en secondes.")]
+    [Min(0f)] public float dureeSortir = 0.5f;
+
+    private static ReglagesTir parDefaut;
+
+    /// <summary>Réglages communs (dossier Resources). Des valeurs par défaut sont utilisées si le fichier a disparu.</summary>
+    public static ReglagesTir ParDefaut
+    {
+        get
+        {
+            if (parDefaut == null) parDefaut = Resources.Load<ReglagesTir>("Reglages/ReglagesTir");
+            if (parDefaut == null) parDefaut = CreateInstance<ReglagesTir>();
+            return parDefaut;
+        }
+    }
+}

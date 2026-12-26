@@ -1,0 +1,6 @@
+Modèle 3D du Glock 17
+- Forme de départ : « High Poly Glock-18 (no textures) », OpenGameArt, licence CC0 (domaine public)
+  https://opengameart.org/content/high-poly-glock-18-no-textures
+- Textures de départ : ambientCG, licence CC0 (Metal046B, Plastic012A, Metal027)  https://ambientcg.com
+Le tout a été retravaillé pour Tunis Noir (proportions du Glock 17, pièces mobiles séparées, textures cuites en 2K).
+CC0 : utilisation libre, même commerciale, sans obligation de citer les auteurs.

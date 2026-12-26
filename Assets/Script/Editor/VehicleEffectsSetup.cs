@@ -27,6 +27,12 @@ public static class VehicleEffectsSetup
         Transparent(fire, BlendMode.One);
         fire.SetTexture("_BaseMap", Load("T_Flames"));
         fire.SetColor("_BaseColor", new Color(2.2f, 2f, 1.8f, 1f));
+        // La base des flammes se fond dans la tôle au lieu d'être coupée net
+        fire.SetFloat("_SoftParticlesEnabled", 1f);
+        fire.SetFloat("_SoftParticlesNearFadeDistance", 0f);
+        fire.SetFloat("_SoftParticlesFarFadeDistance", 0.25f);
+        fire.SetVector("_SoftParticleFadeParams", new Vector4(0f, 4f, 0f, 0f));
+        fire.EnableKeyword("_SOFTPARTICLES_ON");
 
         // Étincelles : simple trait de lumière, très lumineux pour le bloom
         var spark = Get("Spark", "Universal Render Pipeline/Particles/Unlit");
@@ -49,6 +55,8 @@ public static class VehicleEffectsSetup
         plastic.SetColor("_UnderColor", new Color(0.045f, 0.045f, 0.048f, 1f));
         plastic.SetFloat("_UnderMetallic", 0f);
         plastic.SetFloat("_UnderSmoothness", 0.3f);
+
+        Get("Soot", "Tunis Noir/Soot");
 
         AssetDatabase.SaveAssets();
         Debug.Log("Effets des véhicules : matériaux créés dans " + Materials);

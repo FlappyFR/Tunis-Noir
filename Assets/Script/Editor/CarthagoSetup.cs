@@ -10,7 +10,7 @@ using UnityEngine;
 [InitializeOnLoad]
 public static class CarthagoSetup
 {
-    private const string PrefabPath = "Assets/Carthago/Carthago406.prefab";
+    private const string PrefabPath = "Assets/Vehicles/Carthago406/Carthago406.prefab";
     private static readonly string[] Corners = { "FL", "FR", "RL", "RR" };
 
     static CarthagoSetup()
@@ -113,8 +113,8 @@ public static class CarthagoSetup
         }
     }
 
-    private const string ModelPath = "Assets/Carthago/Carthago406.fbx";
-    private const string CollidersPath = "Assets/Carthago/Carthago406_Colliders.fbx";
+    private const string ModelPath = "Assets/Vehicles/Carthago406/Carthago406.fbx";
+    private const string CollidersPath = "Assets/Vehicles/Carthago406/Carthago406_Colliders.fbx";
     private const string ColliderPrefix = "COL_";
 
     // Formes de collision utilisées : tout l'extérieur. Les roues ont leurs WheelColliders ; l'intérieur n'en a pas besoin.
@@ -191,8 +191,8 @@ public static class CarthagoSetup
         }
     }
 
-    private const string DebrisPath = "Assets/Carthago/Carthago406_Debris.fbx";
-    private const string DamageDataPath = "Assets/Carthago/Carthago406_Damage.asset";
+    private const string DebrisPath = "Assets/Vehicles/Carthago406/Carthago406_Debris.fbx";
+    private const string DamageDataPath = "Assets/Vehicles/Carthago406/Carthago406_Damage.asset";
 
     /// <summary>Étapes 2 et 3 des dégâts : pièces détachables et vitres. Remet les réglages du fichier à leurs valeurs de départ.</summary>
     [MenuItem("Tools/Tunis Noir/Configurer les pièces et vitres de la Carthago406")]
