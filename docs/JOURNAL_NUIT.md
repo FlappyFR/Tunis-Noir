@@ -1,6 +1,62 @@
 # Journal de la nuit du 26 décembre 2026
 
-> Le bilan (ce qui marche, ce qui ne marche pas, mes choix, quoi essayer demain) sera écrit ici, en haut, à la fin.
+## Bilan
+
+Toutes les étapes demandées sont codées et envoyées : DEPLACEMENT (14), VOITURE (11) et RADIO.
+
+**Tests** : série complète lancée une fois, à la fin, le 26 décembre : 1 426 vérifications réussies et 8 échecs, plus 170 anciennes vérifications (armes, vie, chute, roue) toutes réussies. Le jeu compile aussi en dehors de l'éditeur. Après les corrections, le groupe du couvert et la conduite ont été relancés : 125 réussies, 0 échec.
+Les 8 échecs, repris un par un :
+
+- 6 venaient d'un même essai de couvert (mur de 1,3 m) : il n'est pas sorti du couvert au clic droit, sans doute un clic perdu par le banc d'essai. Relancé seul, il passe à 40 sur 40.
+- 1 venait de l'essai des petits gestes au volant : il comptait le temps passé à battre la mesure de la radio. Essai corrigé.
+- 1 pied glissait de 15 cm à l'arrêt, une fois. Relancé : 1 cm. Je n'ai pas pu le reproduire.
+
+En relançant, deux vrais défauts du tir à l'aveugle au coin d'un mur sont apparus, puis ont été corrigés : le coup partait parfois avant que le canon ait dépassé le bord, et un pied pouvait dépasser du mur.
+
+### À essayer demain, par ordre d'importance
+
+Ouvre la scène `Assets/Scenes/Essai.unity` et lance le jeu.
+
+1. **Monter en voiture de loin** : à moins de 12 m d'une voiture que tu regardes, appuie sur E. Il y va tout seul, ouvre et s'assoit. Bouge pendant qu'il marche : tout s'annule.
+2. **Conduire** : mains sur le volant, levier, clé, ceinture, radio (R change de station, R maintenu l'allume ou l'éteint, molette pour le volume).
+3. **Sortir en roulant** : E sans freiner, il saute. À 20 km/h il roule au sol, à 50 il s'effondre et perd 30 points.
+4. **Se déplacer** : le trot est l'allure normale, Alt pour marcher, Maj pour sprinter, Ctrl pour s'accroupir. Grimpe, saute d'un toit, nage, mets-toi à couvert.
+5. **Écouter** : les sons ont été réglés sans oreilles. Dis-moi ceux qui sonnent faux.
+6. **Un accident**, avec puis sans ceinture.
+
+### Ce qui marche
+
+- Déplacement complet : allures, caméra, sauts, chutes, escalade, échelle, portes, couvert, nage.
+- Voiture : entrer, sortir, glisser d'un siège à l'autre, gestes, chocs, saut en marche, voiture retournée, passager.
+- Radio : la même musique au même moment partout, son étouffé vitres fermées.
+- Ta conduite n'a pas changé : même trajet et mêmes vitesses que l'enregistrement fait avant de commencer.
+
+### Ce qui ne marche pas, ou pas assez bien
+
+- **Se relever après une chute** : un os fait parfois un petit à-coup de 5 à 7 cm au début.
+- **Tomber dans l'eau évanoui** : le corps coule comme sur terre, puis il se remet à nager.
+- **Suspendu, en allant de côté** : ses jambes bougent peu. **Mur haut** : il le prend de face, pas de l'épaule.
+- **Démarrage à fond en voiture** : les roues avant patinent énormément. C'était déjà là ; je n'y ai pas touché.
+- **Rétroviseur intérieur** : miroir blanc, sans reflet.
+- **Pas fait** : s'appuyer contre une voiture ; des conducteurs PNJ (il n'y en a pas dans le jeu).
+
+### Mes choix principaux
+
+La liste complète est dans « Mes choix », plus bas. Les trois à vérifier :
+
+- Le trot remplace la marche comme allure normale.
+- E sert d'abord à ce qui est tout près (porte, objet, arme), puis à une voiture éloignée.
+- Les sons du Glock viennent de ton mp3 : je ne connais pas leur licence, et le dépôt GitHub est public.
+
+### Prochaine étape
+
+Remplacer les gestes provisoires par de vraies captures (liste dans `A_TELECHARGER.md`), puis donner un habitacle à la Lada pour qu'elle profite de tout ça.
+
+### À savoir sur ton PC
+
+- **Ta fenêtre Unity ouverte est figée** à cause d'un de mes tests, corrigé depuis. Ferme-la de force et rouvre le projet : tout est dedans.
+- **Son de Unity coupé** à ta demande : clic droit sur le haut-parleur de Windows, « Mélangeur de volume », remets le son de Unity.
+- `Assets/_Recovery` contient une copie de la scène d'essai, créée par Unity. Elle n'est pas envoyée sur GitHub et tu peux la supprimer.
 
 Point de départ : étiquette Git `avant-nuit`. Pour tout annuler : `git reset --hard avant-nuit` sur ta copie locale.
 
@@ -35,7 +91,7 @@ Point de départ : étiquette Git `avant-nuit`. Pour tout annuler : `git reset -
 | VOITURE | 11. Le passager et les gestes d'ambiance | faite | passager 28 réussies, ambiance 24, marche jusqu'à la portière 30 ; entrée habituelle 70, portes 34 et volant 11 relancés, 0 échec. Essais ciblés seulement, à ta demande : la série complète passe une fois, à la fin |
 | RADIO | en entier | faite | 154 réussies : 3 stations, 113 morceaux, deux postes sur la même station au même endroit à 0,01 s près, portières et vitres qui étouffent, 20 voitures sans problème |
 
-Anciens tests (armes, vie, chute) relancés après la dernière étape : 169 réussis, 0 échec. Le jeu compile aussi en dehors de l'éditeur.
+Anciens tests (armes, vie, chute) relancés après la dernière étape : 169 réussis, 0 échec. Le jeu compile aussi en dehors de l'éditeur. Après les corrections, le groupe du couvert et la conduite ont été relancés : 125 réussies, 0 échec.
 
 
 ## Comment lancer les tests

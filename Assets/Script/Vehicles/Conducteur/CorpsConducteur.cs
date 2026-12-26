@@ -521,7 +521,8 @@ public class CorpsConducteur : MonoBehaviour
             var p = Pieds[c];
             p.Avancer(dt);
             var j = Corps.Jambes[c];
-            Vector3 avant = v.rotation * p.Direction, dessus = Vector3.ProjectOnPlane(v.up - v.forward * 0.2f, avant).normalized;
+            // Avant le premier appui, le pied n'a pas encore de direction
+            Vector3 avant = v.rotation * (p.Direction.sqrMagnitude > 0.0001f ? p.Direction : Vector3.forward), dessus = Vector3.ProjectOnPlane(v.up - v.forward * 0.2f, avant).normalized;
             // Couché, le dessus du pied regarde le sol
             if (l.repere.HasValue) dessus = Vector3.ProjectOnPlane(Vector3.Slerp(q * Vector3.up - base_ * Vector3.forward * 0.2f, -(q * Vector3.up) - base_ * Vector3.forward * 0.1f, l.rampe), avant).normalized;
             Quaternion pied = Quaternion.LookRotation(avant, dessus) * j.reposBas;

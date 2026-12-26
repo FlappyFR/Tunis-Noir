@@ -469,24 +469,24 @@ Un panneau de test affiche la cible de chaque main, le geste en cours, les pench
 
 ## Tests
 
-- [ ] La conduite est identique avant et après ce travail : même trajet enregistré, même temps, même distance de freinage (tolérance de 1 %)
-- [ ] Les mains restent à moins de 1,5 cm du volant quand elles le tiennent
-- [ ] En tournant le volant d'une butée à l'autre, il y a toujours au moins une main dessus et aucun bras ne se croise
-- [ ] La portière ne commence jamais à bouger avant le contact de la main
-- [ ] La station ne change jamais avant le contact du doigt
-- [ ] Accélérer, freiner, tourner, klaxonner : aucun retard ajouté
-- [ ] Chaque commande marche au clavier et à la manette, et une action longue ne déclenche jamais l'action courte
+- [x] La conduite est identique avant et après ce travail : même trajet enregistré, même temps, même distance de freinage (tolérance de 1 %)
+- [x] Les mains restent à moins de 1,5 cm du volant quand elles le tiennent
+- [x] En tournant le volant d'une butée à l'autre, il y a toujours au moins une main dessus et aucun bras ne se croise
+- [x] La portière ne commence jamais à bouger avant le contact de la main
+- [x] La station ne change jamais avant le contact du doigt
+- [x] Accélérer, freiner, tourner, klaxonner : aucun retard ajouté
+- [x] Chaque commande marche au clavier et à la manette, et une action longue ne déclenche jamais l'action courte
 - [x] Le levier affiche toujours le rapport réel et passe par le point mort
-- [ ] Voiture collée à un mur à gauche : il entre à droite et glisse jusqu'au volant
-- [ ] Voiture bloquée des deux côtés : aucune entrée à travers la tôle
-- [ ] Après chaque sortie, il est debout, hors de la voiture, sur un sol réel, avec toutes ses collisions
-- [ ] 100 entrées et sorties de suite, avec des interruptions au hasard : aucun blocage
-- [ ] Virage à 5 m/s² : corps penché de 6° vers l'extérieur
+- [x] Voiture collée à un mur à gauche : il entre à droite et glisse jusqu'au volant
+- [x] Voiture bloquée des deux côtés : aucune entrée à travers la tôle
+- [x] Après chaque sortie, il est debout, hors de la voiture, sur un sol réel, avec toutes ses collisions
+- [x] 100 entrées et sorties de suite, avec des interruptions au hasard : aucun blocage
+- [x] Virage à 5 m/s² : corps penché de 6° vers l'extérieur
 - [x] Choc de 10 m/s : 30 points sans ceinture, 12 avec
 - [x] Choc frontal de 13 m/s : éjecté sans ceinture, il reste assis avec
 - [x] Deux chocs en 0,2 s ne comptent qu'une fois
 - [x] Saut à 50 km/h : 30 points de dégâts et corps effondré
-- [ ] Caisse de nouveau immobile moins d'une seconde après s'être assis
+- [x] Caisse de nouveau immobile moins d'une seconde après s'être assis
 
 ## À ne pas faire maintenant
 

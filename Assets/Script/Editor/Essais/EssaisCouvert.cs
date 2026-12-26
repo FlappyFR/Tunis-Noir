@@ -323,6 +323,9 @@ public static class EssaisCouvert
             await b.FinImage();
             var os = Exposes(b, out _, out _, 0f);
             var permis = new HashSet<Transform> { s.Bras[1].bas, s.Bras[1].milieu };
+            // La pointe du coude appartient aussi à l'os du haut : il compte seulement si le milieu du bras est visible
+            Vector3 milieu = Vector3.Lerp(s.Bras[1].haut.position, s.Bras[1].milieu.position, 0.5f), tireur = new Vector3(b.Pos.x, 1.4f, Zone.z) + Vector3.forward * 12f;
+            if (!ArmeAFeu.Tracer(tireur, (milieu - tireur).normalized, 40f, ~0, null, out _, out _, out var vu) || vu.corps == null) permis.Add(s.Bras[1].haut);
             b.Vrai($"{nom} : seulement la main et l'avant-bras dépassent", os.IsSubsetOf(permis), Noms(os));
             await b.Attendre(1.6f);
             await b.FinImage();

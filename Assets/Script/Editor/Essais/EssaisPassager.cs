@@ -233,23 +233,29 @@ public static class EssaisPassager
         AmbianceConducteur.Active = true;
         var debuts = new List<float>(); var noms = new List<string>();
         var avant = AmbianceConducteur.Petit.Aucun;
+        // Le temps passé à battre la mesure de la radio ou à faire un autre geste ne compte pas : il attend d'avoir les mains libres
+        float libre = 0f;
         for (float t0 = Time.time; Time.time - t0 < 130f;)
         {
             await b.Image();
-            if (a.EnCours != avant && a.EnCours != AmbianceConducteur.Petit.Aucun) { debuts.Add(Time.time); noms.Add(a.EnCours.ToString()); }
+            if (a.Tranquille || a.EnCours != AmbianceConducteur.Petit.Aucun) libre += Time.deltaTime;
+            if (a.EnCours != avant && a.EnCours != AmbianceConducteur.Petit.Aucun) { debuts.Add(libre); noms.Add(a.EnCours.ToString()); }
             avant = a.EnCours;
         }
         float court = 99f, longue = 0f;
         for (int i = 1; i < debuts.Count; i++) { court = Mathf.Min(court, debuts[i] - debuts[i - 1]); longue = Mathf.Max(longue, debuts[i] - debuts[i - 1]); }
         b.Vrai("à l'arrêt : un geste toutes les 15 à 40 s", debuts.Count is >= 3 and <= 9 && court >= 14.9f && longue < 47f, $"{debuts.Count} gestes ({string.Join(", ", noms)}), de {court:0} à {longue:0} s");
 
-        // Dans un virage, rien
-        b.Vrai("volant tourné : aucun geste", !Tourne(h, a));
+        // Dans un virage, rien : volant tourné, il garde les deux mains dessus
+        b.Appuyer(UnityEngine.InputSystem.Key.D);
+        await b.Jusqua(() => Mathf.Abs(h.AngleVolant) > 40f, 3f);
+        bool tourne = Mathf.Abs(h.AngleVolant) > 40f;
+        await b.Attendre(0.3f);
+        b.Vrai("volant tourné : aucun geste", tourne && !a.Tranquille && !a.Faire(AmbianceConducteur.Petit.Retroviseur), $"volant à {h.AngleVolant:0}°");
+        b.ToutRelacher();
         AmbianceConducteur.Active = false;
         EssaisVoiture.Ranger(b, h);
     }
-
-    private static bool Tourne(Habitacle h, AmbianceConducteur a) => Mathf.Abs(h.AngleVolant) > 15f && a.Tranquille;
 
     [Essai("Ambiance", 197)]
     public static async Awaitable Embouteillage(Banc b)

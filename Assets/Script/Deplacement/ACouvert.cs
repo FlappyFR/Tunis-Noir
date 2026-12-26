@@ -715,10 +715,14 @@ public class ACouvert : MonoBehaviour
                      || moteur.Rayon(bouche, vers.normalized, Mathf.Min(1.5f, vers.magnitude - 0.05f), out t);
             if (bloque && EnPlus >= decalageMaximum - 0.001f) CanonBloque = t.point;
         }
+        // À l'aveugle, le coup attend que le canon ait vraiment dépassé le bord (ou que le décalage ne suffise pas)
+        canonDegage = sorti && Time.time - sortiDepuis > 0.18f && (!bloque || CanonBloque.HasValue);
         EnPlus = Mathf.MoveTowards(EnPlus, !sorti && Avancee <= 0f && Aveugle <= 0f ? 0f : bloque ? decalageMaximum : EnPlus, dt * 0.4f);
     }
 
-    private bool PretATirer() => !EnCours || Actuelle == Phase.Colle && (DosAuMur || (Avancee > 0.9f && !voulueAveugle) || Aveugle > 0.9f);
+    private bool canonDegage;
+
+    private bool PretATirer() => !EnCours || Actuelle == Phase.Colle && (DosAuMur || (Avancee > 0.9f && !voulueAveugle) || (Aveugle > 0.9f && canonDegage));
 
     // Une balle tape le décor tout près : il se crispe et rentre la tête
     private void SurImpact(Vector3 point)

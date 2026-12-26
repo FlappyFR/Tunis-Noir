@@ -12,7 +12,7 @@ Fait par script (menu **Tunis Noir > Voitures > Préparer l'habitacle de la Cart
 | Ceintures | seulement les fentes et les boucles. Les sangles sont dessinées par le jeu, posées sur le corps | facultatif : languettes et enrouleurs plus détaillés |
 | Voyants du tableau de bord | absents : huit dessins ajoutés par le script, entre les cadrans | les intégrer aux cadrans |
 | Rétroviseur intérieur | miroir blanc, sans reflet | un vrai miroir |
-| Poignée au-dessus de la portière passager | absente : les passagers s'agrippent au tableau de bord | une poignée de plafond |
+| Poignée au-dessus de la portière passager | faite : une poignée simple ajoutée par le jeu, le passager s'y tient en virage | une vraie poignée de plafond |
 | Pare-soleil | dos absent (il était collé au plafond) : la face avant est doublée. Deux trous du plafond, cachés derrière, sont bouchés | un vrai dos, avec miroir côté passager |
 | Pendentif du rétroviseur | absent : une petite khamsa ajoutée par le script | facultatif |
 | Portières arrière | aucune : la voiture a deux portes, les passagers arrière basculent le siège avant | – |

@@ -78,6 +78,7 @@ public class PoseCouvert : MonoBehaviour
         bool dessus = sortie == ACouvert.Sortie.Dessus;
 
         for (int c = 0; c < 2; c++) (pied[c], rotationPied[c]) = (corps.Jambes[c].bas.position, corps.Jambes[c].bas.rotation);
+        if (couvert.Actuelle == ACouvert.Phase.Colle) RentrerLesPieds(m, cote, penche);
 
         // --- Le buste ---
         Vector3 glisse = Vector3.zero;
@@ -165,6 +166,25 @@ public class PoseCouvert : MonoBehaviour
         flexion = Mathf.SmoothDamp(flexion, voulueFlexion, ref vFlexion, 0.035f, float.PositiveInfinity, dt);
         if (Mathf.Abs(baisse) > 0.0005f) corps.Bassin.position += Vector3.down * baisse;
         if (flexion > 0.05f) Tourner(Quaternion.AngleAxis(flexion, transform.right), 0.35f);
+    }
+
+    // Arrêté près d'un coin, un pas croisé peut laisser un pied dépasser du bord : il le garde derrière le mur
+    private void RentrerLesPieds(in MurDeCouvert m, Vector3 cote, float penche)
+    {
+        for (int coin = 0; coin < 2; coin++)
+        {
+            float bord = couvert.Coins[coin];
+            if (float.IsInfinity(bord) || penche >= 1f) continue;
+            Vector3 vers = cote * (coin == 1 ? 1f : -1f);
+            for (int c = 0; c < 2; c++)
+            {
+                var j = corps.Jambes[c];
+                float loin = Mathf.Max(Vector3.Dot(j.bas.position, vers), Vector3.Dot(j.bas.TransformPoint(j.talon), vers));
+                if (j.pointe != null) loin = Mathf.Max(loin, Vector3.Dot(j.pointe.position + (j.pointe.position - j.bas.position) * 0.35f, vers));
+                float trop = loin + 0.05f - (Vector3.Dot(m.point, vers) + bord);
+                if (trop > 0f) pied[c] -= vers * (Mathf.Min(trop, 0.2f) * (1f - penche));
+            }
+        }
     }
 
     // Le corps s'approche ou s'écarte jusqu'à ce que son point le plus proche soit à 3 cm du mur
