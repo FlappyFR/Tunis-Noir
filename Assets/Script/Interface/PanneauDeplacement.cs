@@ -52,6 +52,11 @@ public class PanneauDeplacement : MonoBehaviour
             var nouvelle = e.actuel.clip;
             AjouterInterrupteur($"Autre animation : {geste}", () => corps.Catalogue.De(geste)?.clip != nouvelle, v => corps.Catalogue.Echanger(geste));
         }
+        var regard = GetComponent<Regard>();
+        var pivot = GetComponent<PivotSurPlace>();
+        Ajouter("Regard", () => $"caméra à {regard.Angle:0}° : yeux {regard.Yeux:0}°, tête {regard.Tete:0}°, torse {regard.Torse:0}°, cible {regard.Priorite}{(regard.CoupDOeil ? ", coup d'œil" : "")}{(pivot.EnCours ? $", pivot de {pivot.AngleVise:0}°" : "")}");
+        AjouterInterrupteur("Regard qui suit la caméra", () => regard.enabled, v => regard.enabled = v);
+        AjouterInterrupteur("Pivot sur place", () => pivot.enabled, v => pivot.enabled = v);
         AjouterInterrupteur("IK des pieds", () => pieds.enabled, v => pieds.enabled = v);
         AjouterInterrupteur("Pieds verrouillés au sol", () => pieds.verrouiller, v => pieds.verrouiller = v);
         AjouterInterrupteur("Foulée adaptée à la vitesse", () => foulee.enabled, v => foulee.enabled = v);

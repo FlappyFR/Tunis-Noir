@@ -48,6 +48,56 @@ public static class OutilApparence
         return null;
     }
 
+    /// <summary>
+    /// Le corps de zezette a des pieds nus sous ses chaussures : les orteils les traversent dès que le pied plie.
+    /// Fabrique une copie du corps sans les pieds et la donne au joueur. Le modèle d'origine n'est pas modifié.
+    /// </summary>
+    [MenuItem("Tunis Noir/Personnage/Enlever les pieds nus sous les chaussures")]
+    public static string EnleverPieds()
+    {
+        const string temporaire = "Assets/Characters/Zezette/_copie_lisible.fbx", sortie = "Assets/Characters/Zezette/Corps_sans_pieds.asset";
+        var joueur = PrefabUtility.LoadPrefabContents(CheminJoueur);
+        try
+        {
+            var a = joueur.GetComponentInChildren<Animator>();
+            var rendu = a.GetComponentsInChildren<SkinnedMeshRenderer>(true).FirstOrDefault(r => r.name == "Body");
+            if (rendu == null) return "pas de maillage « Body »";
+            AssetDatabase.CopyAsset("Assets/Characters/Zezette/zezette.fbx", temporaire);
+            var i = (ModelImporter)AssetImporter.GetAtPath(temporaire);
+            i.isReadable = true;
+            i.SaveAndReimport();
+            var source = AssetDatabase.LoadAllAssetsAtPath(temporaire).OfType<Mesh>().First(m => m.name == "Body");
+            var copie = Object.Instantiate(source);
+            copie.name = "Corps sans pieds";
+            var pieds = new[] { HumanBodyBones.LeftFoot, HumanBodyBones.RightFoot, HumanBodyBones.LeftToes, HumanBodyBones.RightToes }.Select(a.GetBoneTransform).ToList();
+            var poids = copie.boneWeights;
+            float DansLePied(BoneWeight w) => (pieds.Contains(rendu.bones[w.boneIndex0]) ? w.weight0 : 0f) + (pieds.Contains(rendu.bones[w.boneIndex1]) ? w.weight1 : 0f)
+                                            + (pieds.Contains(rendu.bones[w.boneIndex2]) ? w.weight2 : 0f) + (pieds.Contains(rendu.bones[w.boneIndex3]) ? w.weight3 : 0f);
+            var enlever = poids.Select(w => DansLePied(w) > 0.5f).ToArray();
+            int avant = 0, apres = 0;
+            for (int s = 0; s < copie.subMeshCount; s++)
+            {
+                var t = copie.GetTriangles(s);
+                var garde = new System.Collections.Generic.List<int>();
+                for (int k = 0; k < t.Length; k += 3)
+                    if (!(enlever[t[k]] && enlever[t[k + 1]] && enlever[t[k + 2]])) { garde.Add(t[k]); garde.Add(t[k + 1]); garde.Add(t[k + 2]); }
+                avant += t.Length / 3; apres += garde.Count / 3;
+                copie.SetTriangles(garde, s);
+            }
+            copie.UploadMeshData(true);
+            AssetDatabase.DeleteAsset(sortie);
+            AssetDatabase.CreateAsset(copie, sortie);
+            rendu.sharedMesh = copie;
+            PrefabUtility.SaveAsPrefabAsset(joueur, CheminJoueur);
+            return $"{avant - apres} triangles enlevés sur {avant}";
+        }
+        finally
+        {
+            PrefabUtility.UnloadPrefabContents(joueur);
+            AssetDatabase.DeleteAsset(temporaire);
+        }
+    }
+
     /// <summary>Second modèle : un adulte de Microsoft Rocketbox (licence MIT), pour vérifier que rien ne dépend du premier.</summary>
     [MenuItem("Tunis Noir/Personnage/Préparer le modèle Rocketbox")]
     public static string PreparerRocketbox()

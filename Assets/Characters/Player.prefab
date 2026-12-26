@@ -90,24 +90,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThirdPersonController
   cameraTransform: {fileID: 0}
   animator: {fileID: 0}
-  walkSpeed: 1.8
-  runSpeed: 5.5
-  sprintSpeed: 6.8
-  sprintDoubleTapTime: 0.35
-  crouchSpeed: 1.1
-  startAcceleration: 10
-  stopDeceleration: 24
-  turnSmoothTime: 0.1
-  sharpTurnAngle: 150
-  crouchToggle: 1
-  standingHeight: 1.8
-  crouchHeight: 1.15
-  crouchTransitionSpeed: 4
-  ceilingLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  gravity: -20
-  maxFallSpeed: 50
   animatorSpeedDamping: 0.1
 --- !u!114 &3003943679451467381
 MonoBehaviour:
@@ -606,30 +588,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThirdPersonCamera
   target: {fileID: 0}
-  distance: 3.2
-  pivotHeightRatio: 0.9
-  shoulderOffset: 0.35
-  followSmoothing: 15
-  maxFollowLag: 0.5
-  mouseSensitivity: 0.12
-  gamepadSensitivity: 180
-  invertY: 0
-  minPitch: -35
-  maxPitch: 70
+  reglages: {fileID: 0}
   collisionLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  collisionRadius: 0.2
-  minDistance: 0.4
-  distanceRecovery: 5
-  baseFov: 60
-  runExtraFov: 6
-  fovSmoothing: 4
-  aimDistance: 1.45
-  aimShoulderOffset: 0.55
-  aimFov: 52
-  aimSensitivity: 0.6
-  aimTransitionSpeed: 8
 --- !u!1001 &2427016136263846532
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -682,6 +644,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4106999155179272643, guid: 6705cedfd6f3d5042aefbef37b565c1f, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 4300000, guid: ce0b121863ebf83429a5bb7217caf7bb, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

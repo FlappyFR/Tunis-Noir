@@ -14,8 +14,9 @@ Point de départ : étiquette Git `avant-nuit`. Pour tout annuler : `git reset -
 | DEPLACEMENT | 4. Gestionnaire d'états | faite | 31 réussies ; les lignes de « Cas précis » qui parlent d'un geste pas encore codé (grimper, nager, portes…) seront testées avec ce geste |
 | DEPLACEMENT | 5. Modèle et animations | faite | 10 réussies ; 35 gestes en place, second modèle essayé |
 | DEPLACEMENT | 6. Foulée et pieds | faite | 25 réussies : aucun pied ne glisse de plus de 2 cm de 0,8 à 6,5 m/s, 20 pas sur 20 bien posés dans l'escalier |
+| DEPLACEMENT | 7. Regard et pivots | faite | 31 réussies |
 
-Anciens tests (armes, vie, chute) relancés après l'étape 6 : 169 réussis, 0 échec. Le jeu compile aussi en dehors de l'éditeur.
+Anciens tests (armes, vie, chute) relancés après l'étape 7 : 169 réussis, 0 échec. Le jeu compile aussi en dehors de l'éditeur.
 
 ## Comment lancer les tests
 
@@ -47,6 +48,10 @@ Menu **Tunis Noir > Essais > Lancer tous les essais**. Le jeu démarre dans la s
 - **Vitesse dans les escaliers** : 0,8 m/s au pas, 2 m/s au trot, 2,7 m/s en sprint. Le document dit « 3 m/s au maximum », mais à 3 m/s avec une ou deux marches par pas, il faudrait 5 pas par seconde. Réglable dans `ReglagesDeplacement`.
 - **Marche ou course, jamais un mélange** : vers 2 m/s, il passe de l'une à l'autre. Un mélange des deux faisait glisser les pieds de 15 cm.
 - **Gestes introuvables en capture** (se gratter, hausser les épaules, s'accroupir, pivoter accroupi) : fabriqués avec quelques poses clés, à remplacer en priorité.
+
+- **Yeux** : `zezette` porte des lunettes de soleil et n'a pas d'os d'yeux. Leur part du regard est donnée à la tête, comme prévu dans le document.
+- **Pieds nus sous les chaussures** : les orteils de `zezette` traversaient ses chaussures. Le joueur utilise maintenant une copie du corps sans les pieds ; le modèle d'origine n'est pas modifié.
+- **Visée à l'arrêt** : le torse suit la visée et les pieds restent en place jusqu'à 60°. Avant, tout le corps tournait comme une toupie.
 
 ## Problèmes notés
 

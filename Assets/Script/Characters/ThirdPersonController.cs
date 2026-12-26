@@ -51,6 +51,9 @@ public class ThirdPersonController : MonoBehaviour
     /// <summary>Direction du déplacement voulu (longueur 0 à l'arrêt).</summary>
     public Vector3 DirectionDeplacement => Moteur != null ? Moteur.DirectionVoulue : Vector3.zero;
     public Transform Vue => cameraTransform;
+    /// <summary>La caméra à pied (null si le personnage est suivi autrement).</summary>
+    public ThirdPersonCamera CameraPied => cameraPied != null ? cameraPied : cameraPied = cameraTransform != null ? cameraTransform.GetComponent<ThirdPersonCamera>() : null;
+    private ThirdPersonCamera cameraPied;
 
     /// <summary>Si renseigné, la caméra suit ce point au lieu du personnage (le corps au sol pendant un ragdoll).</summary>
     public System.Func<Vector3> CameraFollowOverride { get; set; }
@@ -89,6 +92,8 @@ public class ThirdPersonController : MonoBehaviour
         Composant<Foulee>();
         Composant<PrevisionPieds>();
         Composant<PiedsIK>();
+        Composant<Regard>();
+        Composant<PivotSurPlace>();
         Composant<PanneauDeplacement>();
 
         if (animator == null) animator = GetComponentInChildren<Animator>();

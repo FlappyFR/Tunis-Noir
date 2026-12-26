@@ -139,6 +139,8 @@ public class CommandesJoueur : MonoBehaviour
     private Vector3 DirectionDuCorps(Allure allure)
     {
         if (!personnage.FaceALaCamera || allure == Allure.Sprint) return Vector3.zero;
+        // À l'arrêt, les pieds restent en place : le torse suit la visée, et PivotSurPlace tourne le corps si besoin
+        if (moteur.DirectionVoulue.sqrMagnitude < 0.0001f && moteur.VitesseSol < 0.3f) return transform.forward;
         Vector3 avant = AvantDeLaVue();
         bool court = allure != Allure.Marche && !personnage.TirRecent && moteur.DirectionVoulue.sqrMagnitude > 0.01f;
         return court && Vector3.Angle(avant, moteur.DirectionVoulue) >= 100f ? Vector3.zero : avant;

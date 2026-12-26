@@ -343,7 +343,7 @@ public class MoteurDeplacement : MonoBehaviour
         {
             // Le corps garde sa direction (visée) : on se déplace de côté ou en arrière
             EnDemiTour = false;
-            Tourner(Quaternion.LookRotation(new Vector3(FaceVers.x, 0f, FaceVers.z)).eulerAngles.y, 1080f, dt);
+            Tourner(Quaternion.LookRotation(new Vector3(FaceVers.x, 0f, FaceVers.z)).eulerAngles.y, 600f, dt);
             Vector3 voulue = bouge ? DirectionVoulue.normalized * cible : Vector3.zero;
             Vector3 ancienne = vitesse;
             vitesse = Vector3.MoveTowards(vitesse, voulue, Rythme(avant, cible) * dt);

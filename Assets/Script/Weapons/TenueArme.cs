@@ -247,7 +247,9 @@ public class TenueArme : MonoBehaviour
         if (personnage.Corps == null || !personnage.Corps.isActiveAndEnabled) Jambes(dt); // sinon AnimationCorps a déjà tourné les jambes
 
         // Repère du corps : celui du personnage (stable), pas celui de l'animation
-        Quaternion corps = transform.rotation;
+        // À l'arrêt, le torse peut être tourné vers la cible sans que les pieds bougent (Regard)
+        if (regardCorps == null) TryGetComponent(out regardCorps);
+        Quaternion corps = buste = regardCorps != null && regardCorps.isActiveAndEnabled ? regardCorps.Buste : transform.rotation;
         Vector3 pointVise = arme.AUneArme ? arme.PointVise : transform.position + transform.forward * 20f + Vector3.up * 1.4f;
         float w = 1f - (1f - niveau) * (1f - niveau); // l'arme monte vite puis se cale
         float v = Mathf.SmoothStep(0f, 1f, visee);
@@ -258,16 +260,18 @@ public class TenueArme : MonoBehaviour
         float inclinaison = Mathf.Clamp(-Mathf.Asin(Mathf.Clamp(regard.y, -1f, 1f)) * Mathf.Rad2Deg, -50f, 50f);
         float part = inclinaison * w * (1f - recharge) * Mathf.Lerp(0.2f, 0.6f, v) / colonne.Length;
         if (Mathf.Abs(part) > 0.01f)
-            foreach (var os in colonne) os.rotation = Quaternion.AngleAxis(part, transform.right) * os.rotation;
+            foreach (var os in colonne) os.rotation = Quaternion.AngleAxis(part, corps * Vector3.right) * os.rotation;
 
         // Points d'attache lissés : gardent un peu du balancement de la marche, sans ses secousses
-        Vector3 epaules = transform.InverseTransformPoint((droit.epaule.position + gauche.epaule.position) * 0.5f);
-        Vector3 hanche = transform.InverseTransformPoint(bassin.position);
+        Vector3 origine = transform.position;
+        Quaternion inverse = Quaternion.Inverse(corps);
+        Vector3 epaules = inverse * ((droit.epaule.position + gauche.epaule.position) * 0.5f - origine);
+        Vector3 hanche = inverse * (bassin.position - origine);
         float k = lissageInitialise ? 1f - Mathf.Exp(-16f * dt) : 1f;
         lissageInitialise = true;
         epaulesLissees = Vector3.Lerp(epaulesLissees, epaules, k);
         bassinLisse = Vector3.Lerp(bassinLisse, hanche, k);
-        Vector3 ancreEpaules = transform.TransformPoint(epaulesLissees), ancreBassin = transform.TransformPoint(bassinLisse);
+        Vector3 ancreEpaules = origine + corps * epaulesLissees, ancreBassin = origine + corps * bassinLisse;
 
         // Tête tournée vers le point visé
         if (regardArme > 0.001f) Regarder(pointVise, regardArme * Mathf.Lerp(0.55f, 0.85f, v));
@@ -367,6 +371,9 @@ public class TenueArme : MonoBehaviour
         colonne[0].rotation = Quaternion.AngleAxis(-angleJambes, Vector3.up) * colonne[0].rotation;
     }
 
+    private Regard regardCorps;
+    private Quaternion buste = Quaternion.identity;
+
     private void Regarder(Vector3 point, float force)
     {
         Quaternion actuelle = tete.rotation * teteVersAvant;
@@ -379,12 +386,12 @@ public class TenueArme : MonoBehaviour
     private Vector3 DirectionBornee(Vector3 direction, float maximum)
     {
         // Point collé au personnage : on garde la direction du regard
-        if (direction.sqrMagnitude < 0.36f) direction = arme != null && arme.Regard != null ? arme.Regard.forward : transform.forward;
+        if (direction.sqrMagnitude < 0.36f) direction = arme != null && arme.Regard != null ? arme.Regard.forward : buste * Vector3.forward;
         direction.Normalize();
-        Vector3 local = transform.InverseTransformDirection(direction);
+        Vector3 local = Quaternion.Inverse(buste) * direction;
         float cote = Mathf.Clamp(Mathf.Atan2(local.x, local.z) * Mathf.Rad2Deg, -maximum, maximum);
         float hauteur = Mathf.Clamp(Mathf.Asin(Mathf.Clamp(local.y, -1f, 1f)) * Mathf.Rad2Deg, -70f, 70f);
-        return transform.TransformDirection(Quaternion.Euler(-hauteur, cote, 0f) * Vector3.forward);
+        return buste * (Quaternion.Euler(-hauteur, cote, 0f) * Vector3.forward);
     }
 
     private Pose PoseVers(Vector3 position, Vector3 point, float maximum) =>
