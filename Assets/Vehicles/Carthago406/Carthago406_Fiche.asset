@@ -492,6 +492,12 @@ MonoBehaviour:
   voyants: {fileID: 2100000, guid: 590ea10ba82d4274caa030c6d66940c4, type: 2}
   placeDesVoyants: {x: -0.37, y: 0.897, z: 0.4585}
   dureeDeLaVitre: 3
+  stationDeDepart: {fileID: 0}
+  cranDeDepart: 6
+  radioAllumee: 0.65
+  placeDeLEcran: {x: 0, y: 0.7666, z: 0.4658}
+  tailleDeLEcran: {x: 0.1202, y: 0.034}
+  inclinaisonDeLEcran: -7
   rayonDuVolant: 0.1862371
   rayonDuBoudin: 0.015612274
   hauteurDuCercle: 0.00012976931

@@ -244,7 +244,23 @@ public class GestesHabitacle : MonoBehaviour
 
     public void Radio()
     {
-        if (!Possible || radio == null || Faire("radio")) return;
+        if (!Possible || radio == null || Faire("radio") || Faire("coup sur la radio")) return;
+        // Un choc l'a coupée : les boutons ne font plus rien, il tape sur le tableau de bord
+        if (radio.EnPanne)
+        {
+            Demander(new Geste
+            {
+                nom = "coup sur la radio", main = 1,
+                etapes = new[] { new Etape
+                {
+                    cible = "dessus du tableau de bord", aller = 0.24f, ecart = 0.09f, detour = new Vector3(0.1f, 1f, -0.4f), buste = new Vector3(9f, -5f, 4f), yeux = () => h.PointAuRepos(ContactVehicule.RadioEcran),
+                    prise = () => Prise.Sur(1, h.PointAuRepos(ContactVehicule.Detresse) + new Vector3(0f, 0.012f, -0.075f), new Vector3(0f, -1f, 0.25f), new Vector3(0.05f, 0.1f, 1f), 0.022f, 0.09f, Doigts.Plats),
+                    contact = () => { radio.Reparer(); e.CoupSurLeTableau(h.Point(ContactVehicule.Detresse)); },
+                    reste = t => t < 0.07f,
+                } },
+            });
+            return;
+        }
         Demander(new Geste
         {
             nom = "radio", main = 1,

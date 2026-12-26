@@ -56,11 +56,14 @@ public class Habitacle : MonoBehaviour
     private void Awake()
     {
         Preparer();
-        if (fiche != null && !TryGetComponent<ObjetsSuspendus>(out _))         {
+        if (fiche != null && !TryGetComponent<ObjetsSuspendus>(out _))
+        {
             gameObject.AddComponent<ObjetsSuspendus>();
             gameObject.AddComponent<Ceintures>();
             if (!TryGetComponent<EmetteurRadio>(out _)) gameObject.AddComponent<EmetteurRadio>();
             gameObject.AddComponent<EquipementVoiture>();
+            gameObject.AddComponent<SonHabitacle>();
+            gameObject.AddComponent<AffichageRadio>();
         }
     }
 

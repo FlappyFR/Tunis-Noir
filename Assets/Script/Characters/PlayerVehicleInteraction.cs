@@ -69,6 +69,7 @@ public class PlayerVehicleInteraction : MonoBehaviour
         if (!TryGetComponent<PoidsConducteur>(out _)) gameObject.AddComponent<PoidsConducteur>();
         if (!TryGetComponent<GestesHabitacle>(out _)) gameObject.AddComponent<GestesHabitacle>();
         if (!TryGetComponent<CommandesHabitacle>(out _)) gameObject.AddComponent<CommandesHabitacle>();
+        if (!TryGetComponent<RythmeConducteur>(out _)) gameObject.AddComponent<RythmeConducteur>();
         if (!TryGetComponent(out geste)) geste = gameObject.AddComponent<EntreeSortie>();
         if (!TryGetComponent<PanneauVoiture>(out _)) gameObject.AddComponent<PanneauVoiture>();
         auVolant = new Etat("Au volant", Priorites.AuVolant) { PiloteLeCorps = true, PrendLeHaut = true, IK = new Poids() };

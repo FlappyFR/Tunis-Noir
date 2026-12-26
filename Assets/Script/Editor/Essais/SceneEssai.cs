@@ -16,20 +16,31 @@ public static partial class SceneEssai
     public static void Reconstruire()
     {
         if (!Directory.Exists(Dossier)) { Directory.CreateDirectory(Dossier); AssetDatabase.Refresh(); }
+        // Unity refuse d'écrire par-dessus une scène ouverte : si c'est elle, on la remplace
+        bool ouverte = SceneManager.GetSceneByPath(LanceurEssais.Scene).isLoaded;
+        if (ouverte)
+        {
+            for (int i = 0; i < SceneManager.sceneCount; i++)
+                if (SceneManager.GetSceneAt(i).isDirty) { Debug.LogWarning("La scène d'essai est ouverte et il reste des changements non enregistrés : enregistre-les ou ferme-la d'abord."); return; }
+            EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+        }
         var active = SceneManager.GetActiveScene();
-        var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Additive);
+        var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, ouverte ? NewSceneMode.Single : NewSceneMode.Additive);
         SceneManager.SetActiveScene(scene);
         try
         {
             Base();
             foreach (var m in typeof(SceneEssai).GetMethods(System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static))
                 if (m.Name.StartsWith("Element") && m.GetParameters().Length == 0) m.Invoke(null, null);
-            EditorSceneManager.SaveScene(scene, LanceurEssais.Scene);
+            if (!EditorSceneManager.SaveScene(scene, LanceurEssais.Scene)) Debug.LogError("Scène d'essai non enregistrée.");
         }
         finally
         {
-            SceneManager.SetActiveScene(active);
-            EditorSceneManager.CloseScene(scene, true);
+            if (!ouverte)
+            {
+                SceneManager.SetActiveScene(active);
+                EditorSceneManager.CloseScene(scene, true);
+            }
         }
     }
 

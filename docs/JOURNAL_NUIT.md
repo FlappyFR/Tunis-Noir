@@ -23,6 +23,7 @@ Point de départ : étiquette Git `avant-nuit`. Pour tout annuler : `git reset -
 | VOITURE | 5. Entrer et sortir | faite | 60 réussies, dont 100 entrées et sorties au hasard : jamais bloqué, jamais dans le décor |
 | VOITURE | 6. Réponse de la caisse | faite | 28 réussies : 1 cm d'enfoncement, immobile en 0,8 s, jamais plus de 3 cm ni 1,5° |
 | VOITURE | 7. Les gestes | faite | 78 réussies : clé, ceinture, klaxon, clignotants, phares, essuie-glaces, vitre, radio, frein à main ; le doigt touche chaque commande à moins de 0,5 cm près |
+| RADIO | en entier | faite | 154 réussies : 3 stations, 113 morceaux, deux postes sur la même station au même endroit à 0,01 s près, portières et vitres qui étouffent, 20 voitures sans problème |
 
 Anciens tests (armes, vie, chute) relancés après la dernière étape : 169 réussis, 0 échec. Le jeu compile aussi en dehors de l'éditeur.
 
@@ -94,6 +95,14 @@ Menu **Tunis Noir > Essais > Lancer tous les essais**. Le jeu démarre dans la s
 - **Régler le rétroviseur et le pare-soleil** : aucune touche dans le document, ce sera un geste d'ambiance (étape 11).
 - **Sons de la voiture** : BigSoundBank (Joseph Sardin, licence CC0, libre de droits). Le moteur est un seul enregistrement de ralenti, plus ou moins aigu selon le régime : provisoire, à juger à l'oreille.
 - **`zezette.fbx`** : j'ai coché « Read/Write » dans son import, pour que la ceinture se pose sur le corps. Rien d'autre n'y change.
+
+- **Radio, un dossier par album** dans `Musiques` : il en faut pour que Radio Médina alterne ses albums comme demandé. `Outils/copier_radio.ps1` recopie ce qui manque sans jamais toucher à ton dossier d'origine (vérifié : 1 046 fichiers inchangés, 113 copies identiques).
+- **Git LFS seulement pour `Assets/Audio/Radio`** : l'étendre à tous les sons aurait réécrit ceux qui sont déjà dans l'historique.
+- **Morceaux trop forts** : tes fichiers vont de -20 à -4 dB. Le jeu les ramène tous au même niveau, sans modifier les fichiers.
+- **Écran de l'autoradio** : c'est celui du haut, il cache l'heure peinte dans la texture.
+- **Radio en panne** : maintenir R donne un coup sur le tableau de bord et la rallume.
+- **Il bat la mesure** seulement sur les 55 morceaux dont le tempo est sûr. Les autres peuvent être réglés à la main dans leur fiche.
+- **Poste du café** : une petite radio sur une table dans la scène d'essai, pour entendre une station à pied.
 
 ## Problèmes notés
 

@@ -16,7 +16,8 @@ Fait par script (menu **Tunis Noir > Voitures > Préparer l'habitacle de la Cart
 | Pare-soleil | dos absent (il était collé au plafond) : la face avant est doublée. Deux trous du plafond, cachés derrière, sont bouchés | un vrai dos, avec miroir côté passager |
 | Pendentif du rétroviseur | absent : une petite khamsa ajoutée par le script | facultatif |
 | Portières arrière | aucune : la voiture a deux portes, les passagers arrière basculent le siège avant | – |
-| Écran de l'autoradio | texte dessiné dans la texture (« 12:45 », « 21.0 AUTO ») : ne peut pas changer | un écran séparé |
+| Écran du haut (« 12:45 ») | fait : un vrai écran est posé par-dessus, il montre la station et le titre. L'heure peinte dessous ne se voit plus | – |
+| Écran du milieu (« 21.0 AUTO ») | texte dessiné dans la texture : ne peut pas changer | un écran séparé |
 
 ## Lada
 

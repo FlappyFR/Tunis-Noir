@@ -195,21 +195,21 @@ Pose un seul poste de radio dans la scène `Essai`, au moment d'arriver à cette
 
 ## Tests
 
-- [ ] Programme de 1 800 s, heure 4 000 s, décalage 300 s : position 700 s
-- [ ] Quitter une station pendant 60 s puis revenir : elle a avancé de 60 s, à 0,1 s près
-- [ ] Deux voitures sur la même station sont au même endroit, à 0,1 s près
-- [ ] Sauvegarder puis recharger : même morceau, même position
-- [ ] Sur un programme complet, chaque morceau passe une fois et une seule
-- [ ] En pause, la radio et son horloge s'arrêtent
-- [ ] Une station avec un seul morceau, un dossier vide ou un fichier effacé ne provoque aucune erreur
-- [ ] Un morceau à -14 dB a un gain de 0,63
-- [ ] La portière qui se ferme étouffe le son progressivement
-- [ ] Vingt voitures avec la radio : pas plus de quatre lectures à la fois
-- [ ] Une version finale avec un morceau provisoire refuse de se construire
-- [ ] Les 113 morceaux sont dans le projet et suivis par Git LFS : 26, 55 et 32 par station
-- [ ] Le dossier d'origine n'a pas changé : mêmes fichiers, mêmes tailles
+- [x] Programme de 1 800 s, heure 4 000 s, décalage 300 s : position 700 s
+- [x] Quitter une station pendant 60 s puis revenir : elle a avancé de 60 s, à 0,1 s près
+- [x] Deux voitures sur la même station sont au même endroit, à 0,1 s près
+- [x] Sauvegarder puis recharger : même morceau, même position
+- [x] Sur un programme complet, chaque morceau passe une fois et une seule
+- [x] En pause, la radio et son horloge s'arrêtent
+- [x] Une station avec un seul morceau, un dossier vide ou un fichier effacé ne provoque aucune erreur
+- [x] Un morceau à -14 dB a un gain de 0,63
+- [x] La portière qui se ferme étouffe le son progressivement
+- [x] Vingt voitures avec la radio : pas plus de quatre lectures à la fois
+- [x] Une version finale avec un morceau provisoire refuse de se construire
+- [x] Les 113 morceaux sont dans le projet et suivis par Git LFS : 26, 55 et 32 par station
+- [x] Le dossier d'origine n'a pas changé : mêmes fichiers, mêmes tailles
 - [ ] Sur un autre ordinateur, récupérer le projet suffit pour entendre la radio
-- [ ] Aucun titre affiché ne contient « Instrumental »
+- [x] Aucun titre affiché ne contient « Instrumental »
 
 ## À ne pas faire maintenant
 

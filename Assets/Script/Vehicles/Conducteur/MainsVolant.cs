@@ -324,6 +324,8 @@ public class MainsVolant : MonoBehaviour
                 ouvre = Mathf.Max(ouvre, Mathf.Clamp01(Mathf.Min(m.t / 0.22f, (1f - m.t) / 0.28f)));
             }
             for (int i = 0; i < 16; i++) m.melange[i] = Mathf.Lerp(m.serres[i], Doigts.Ouverts[i] * 1.4f, ouvre);
+            // Il bat la mesure : l'index, le majeur et l'annulaire se lèvent, le reste tient le volant
+            if (leves[c] > 0f && m.etat == EtatMain.Tient) for (int i = 3; i < 12; i++) m.melange[i] = Mathf.Lerp(m.melange[i], Doigts.Ouverts[i], leves[c] * (i < 6 ? 0.55f : i < 9 ? 0.5f : 0.38f));
             var prise = SurLeVolant(c, m.cadran, m.melange, m.loin * ecartement);
             var main = corps.Mains[c];
             // Elle revient d'ailleurs : un vrai trajet, par-dessus le bord du volant. Sinon elle est collée au cercle.
@@ -333,6 +335,10 @@ public class MainsVolant : MonoBehaviour
             corps.Coudes[c] = c == 0 && UneSeuleMain && h.Valeur(PieceVehicule.VitreGauche) > 0.25f ? new Vector3(-1f, 0.05f, 0.05f) : Vector3.zero;
         }
     }
+
+    /// <summary>Lève les doigts de chaque main sans lâcher le volant, de 0 à 1 (voir RythmeConducteur).</summary>
+    public void LeverLesDoigts(float gauche, float droite) => (leves[0], leves[1]) = (gauche, droite);
+    private readonly float[] leves = new float[2];
 
     private void SurLaCuisse(int c) => corps.Mains[c].Viser(Cuisse, corps.SurLaCuisse(c), 0.55f, new Vector3(c == 0 ? -0.2f : 0.2f, 0.3f, -0.9f), 0.05f);
 

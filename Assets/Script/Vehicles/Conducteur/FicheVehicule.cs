@@ -64,6 +64,14 @@ public class FicheVehicule : ScriptableObject
     [Tooltip("Milieu des voyants, entre les deux grands cadrans.")] public Vector3 placeDesVoyants = new Vector3(-0.37f, 0.93f, 0.55f);
     [Tooltip("Temps pour descendre une vitre entièrement, en secondes.")] public float dureeDeLaVitre = 3f;
 
+    [Header("Radio")]
+    [Tooltip("Station des voitures de ce modèle. Vide : chacune la sienne, au hasard.")] public StationRadio stationDeDepart;
+    [Tooltip("Position du bouton de volume au départ.")] [Range(0, 10)] public int cranDeDepart = 6;
+    [Tooltip("Part des voitures dont la radio est allumée.")] [Range(0f, 1f)] public float radioAllumee = 0.65f;
+    [Tooltip("Milieu de l'écran de l'autoradio.")] public Vector3 placeDeLEcran;
+    [Tooltip("Largeur et hauteur. Zéro : pas d'écran.")] public Vector2 tailleDeLEcran;
+    [Tooltip("Penché en arrière de tant de degrés.")] public float inclinaisonDeLEcran;
+
     [Header("Volant")]
     [Tooltip("Rayon du cercle, au milieu du boudin.")] public float rayonDuVolant = 0.187f;
     [Tooltip("Rayon du boudin.")] public float rayonDuBoudin = 0.0145f;

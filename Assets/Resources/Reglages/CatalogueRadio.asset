@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: de5a2215e1cb5ba4d807a086075fa03e, type: 3}
+  m_Name: CatalogueRadio
+  m_EditorClassIdentifier: Assembly-CSharp::CatalogueRadio
+  stations:
+  - {fileID: 11400000, guid: 1caefb03309b41d478405057a60419d8, type: 2}
+  - {fileID: 11400000, guid: bd84084a34f67ac448e538c44a54cf05, type: 2}
+  - {fileID: 11400000, guid: c3c9ac2fde7a4e54cbf8b4f51b86cab8, type: 2}
+  ecran: {fileID: 2100000, guid: 5def86d2cfc4b0040af5dafaf29f90ee, type: 2}

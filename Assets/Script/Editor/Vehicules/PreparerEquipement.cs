@@ -21,6 +21,8 @@ public static class PreparerEquipement
         f.sons = LesSons();
         f.voyants = LesVoyants(dossier);
         f.placeDesVoyants = new Vector3(-0.37f, 0.897f, 0.4585f);
+        // L'écran du haut, au-dessus de l'autoradio : le texte dessiné dans la texture est recouvert quand la radio marche
+        if (f.tailleDeLEcran == Vector2.zero) (f.placeDeLEcran, f.tailleDeLEcran, f.inclinaisonDeLEcran) = (new Vector3(0f, 0.7666f, 0.4658f), new Vector2(0.1202f, 0.0340f), -7f);
         AllumerLesMatieres(dossier);
         EditorUtility.SetDirty(f);
     }

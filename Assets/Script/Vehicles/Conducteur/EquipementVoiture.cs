@@ -120,9 +120,13 @@ public class EquipementVoiture : MonoBehaviour
         Son(sons.clef, ContactVehicule.Clef);
     }
 
+    /// <summary>Le démarreur tourne : il prend presque tout le courant, l'écran de la radio faiblit.</summary>
+    public event System.Action Demarre;
+
     /// <summary>Bruit du démarreur : le moteur prend, ou bien il tousse.</summary>
     public void Demarrer(bool prend)
     {
+        Demarre?.Invoke();
         demarreur = !prend;
         Son(prend ? sons.demarrage : sons.tousse, transform.TransformPoint(0f, 0.6f, 1.4f), 2.5f, 45f);
     }
@@ -168,6 +172,8 @@ public class EquipementVoiture : MonoBehaviour
     /// <summary>Clic de la boucle, ou bruit de la sangle qui s'enroule.</summary>
     public void SonDeCeinture(bool clic, Vector3 ou) => Son(clic ? sons.ceintureClic : sons.ceintureEnroule, ou, 1f, 12f);
     public void SonDeBouton(Vector3 ou) => Son(sons.bouton, ou, 1f, 12f);
+    /// <summary>Un coup du plat de la main sur le tableau de bord : le même plastique creux qu'une portière, en plus petit.</summary>
+    public void CoupSurLeTableau(Vector3 ou) => Son(sons.portiereClaqueDedans, ou, 1f, 12f, 0.35f);
 
     // ------------------------------------------------------------------
     // Chaque image

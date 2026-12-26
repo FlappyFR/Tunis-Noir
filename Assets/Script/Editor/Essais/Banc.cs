@@ -276,6 +276,13 @@ public sealed class Banc
         Prendre(appareil);
     }
 
+    /// <summary>L'écran du jeu tel que le joueur le voit, interface comprise.</summary>
+    public void Ecran(string nom)
+    {
+        System.IO.Directory.CreateDirectory("Logs/Photos");
+        ScreenCapture.CaptureScreenshot("Logs/Photos/" + nom + ".png");
+    }
+
     /// <summary>Une seule photo dans son fichier, depuis un point du monde.</summary>
     public void Cliche(string nom, Vector3 depuis, Vector3 cible, float champ = 30f, int l = 640, int h = 640)
     {
