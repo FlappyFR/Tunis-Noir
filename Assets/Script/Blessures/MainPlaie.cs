@@ -87,7 +87,7 @@ public class MainPlaie : MonoBehaviour
         Presser(choix, main, deux, 1f - Mathf.Clamp01(choix.degatsImpact / 40f));
     }
 
-    private bool AssisSurSaJambe(Blessures.Plaie p) => personne != null && personne.Allonge && personne.PoseAuSol == Geste.SolAssis && CalculImpact.EstUneJambe(p.zone);
+    private bool AssisSurSaJambe(Blessures.Plaie p) => personne != null && personne.Allonge && personne.PoseAuSol is Geste.SolAssis or Geste.ChuteMur && CalculImpact.EstUneJambe(p.zone);
 
     // Assis, le dos se penche juste assez pour que sa main arrive à la jambe
     private float penche;

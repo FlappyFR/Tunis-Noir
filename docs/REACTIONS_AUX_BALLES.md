@@ -372,10 +372,10 @@ Pour tester, continue dans la scène `Essai` et ajoute les éléments au fur et 
 - [x] Un pied de rattrapage se pose à moins de 2 cm du sol réel, y compris sur un escalier
 - [x] Poussé vers un vide sans appui possible : il tombe dans le vide
 - [x] La main arrive à moins de 3 cm de la plaie réelle
-- [ ] Conscient : une main touche le sol avant le torse. Mort : jamais
-- [ ] 30 chutes à la suite dans un groupe : jamais deux fois la même à la suite, hors « coupé net »
-- [ ] La même personne, dans la même situation, choisit la même chute après une sauvegarde
-- [ ] Aucun membre ne traverse un mur ou le sol de plus de 3 cm pendant une chute
+- [x] Conscient : une main touche le sol avant le torse. Mort : jamais
+- [x] 30 chutes à la suite dans un groupe : jamais deux fois la même à la suite, hors « coupé net »
+- [x] La même personne, dans la même situation, choisit la même chute après une sauvegarde
+- [x] Aucun membre ne traverse un mur ou le sol de plus de 3 cm pendant une chute
 - [ ] Six personnes touchées en même temps à moins de 25 m : le jeu reste fluide
 - [ ] Sur captures d'écran, une personne qui ne connaît pas les règles distingue un blessé d'un mort
 

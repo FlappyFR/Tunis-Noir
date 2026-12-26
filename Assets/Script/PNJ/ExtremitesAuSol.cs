@@ -1,0 +1,92 @@
+using UnityEngine;
+
+/// <summary>
+/// À terre, les pieds et les mains plient au lieu de passer sous le sol : la cheville ou le poignet tourne juste assez.
+/// Sert pendant la chute animée, au sol et au relevé. Quand le corps est physique, seules les mains en ont besoin (elles n'ont pas de collider).
+/// </summary>
+[DefaultExecutionOrder(63)] // après l'IK et AdoucirMembres
+[RequireComponent(typeof(CorpsPNJ))]
+[DisallowMultipleComponent]
+public class ExtremitesAuSol : MonoBehaviour
+{
+    [Tooltip("Angle maximum de la cheville et du poignet, en degrés.")] [SerializeField] private float angleMaximum = 75f;
+    [Tooltip("Hauteur du bout du pied et du bout des doigts au-dessus du sol, en mètres.")] [SerializeField] private Vector2 hauteur = new Vector2(0.022f, 0.028f);
+
+    private CorpsPNJ corps;
+    private readonly Quaternion[] depart = new Quaternion[2];
+    private bool retenu;
+
+    private void Awake() => corps = GetComponent<CorpsPNJ>();
+
+    private void LateUpdate()
+    {
+        if (corps.Debout || !corps.Proche || !corps.Squelette.Valide) { retenu = false; return; }
+        var s = corps.Squelette;
+        bool physique = corps.Ragdoll.IsRagdoll;
+        if (!physique) ReleverLaTete(s);
+        for (int c = 0; c < 2; c++)
+        {
+            var bras = s.Bras[c];
+            // La physique ne remet pas cet os en place : on repart toujours de la pose du début
+            if (physique) { if (!retenu) depart[c] = bras.bas.localRotation; else bras.bas.localRotation = depart[c]; }
+            var jambe = s.Jambes[c];
+            if (!physique)
+            {
+                // Une animation raccordée à une pose au sol peut passer dessous : coude, poignet, genou et cheville restent au-dessus
+                Relever(bras.haut, bras.milieu, 0.062f);
+                Relever(bras.milieu, bras.bas, 0.04f);
+                Relever(jambe.haut, jambe.milieu, 0.07f);
+                Relever(jambe.milieu, jambe.bas, 0.085f);
+                if (jambe.pointe != null) Corriger(jambe, true);
+            }
+            if (bras.pointe != null) Corriger(bras, false);
+        }
+        retenu = physique;
+    }
+
+    // Le crâne : le sommet et l'arrière de la tête restent au-dessus du sol
+    private void ReleverLaTete(Squelette s)
+    {
+        Transform pivot = s.Cou != null ? s.Cou : s.Tete;
+        const float rayon = 0.125f;
+        Vector3 centre = s.Tete.position + s.Tete.rotation * Quaternion.Inverse(s.ReposTete) * new Vector3(0f, 0.108f, 0.04f), d = centre - pivot.position;
+        float l = d.magnitude;
+        if (l < 0.03f || !corps.Sol(centre, out float y, out _) || centre.y >= y + rayon || y - centre.y > 0.3f) return;
+        d /= l;
+        float voulu = Mathf.Asin(Mathf.Clamp((y + rayon - pivot.position.y) / l, -1f, 1f)), actuel = Mathf.Asin(Mathf.Clamp(d.y, -1f, 1f));
+        Vector3 plat = Vector3.ProjectOnPlane(d, Vector3.up);
+        if (plat.sqrMagnitude < 0.0005f) return;
+        pivot.rotation = Quaternion.AngleAxis(Mathf.Min(40f, (voulu - actuel) * Mathf.Rad2Deg), Vector3.Cross(plat, Vector3.up).normalized) * pivot.rotation;
+    }
+
+    // Tourne cet os juste assez pour que le suivant soit à cette hauteur du sol
+    private void Relever(Transform os, Transform suivant, float marge)
+    {
+        Vector3 a = os.position, d = suivant.position - a;
+        float l = d.magnitude;
+        if (l < 0.05f || !corps.Sol(new Vector3(suivant.position.x, Mathf.Max(suivant.position.y, a.y), suivant.position.z), out float y, out _) || y - a.y > 0.4f) return;
+        if (suivant.position.y >= y + marge) return;
+        d /= l;
+        float voulu = Mathf.Asin(Mathf.Clamp((y + marge - a.y) / l, -1f, 1f)), actuel = Mathf.Asin(Mathf.Clamp(d.y, -1f, 1f));
+        Vector3 plat = Vector3.ProjectOnPlane(d, Vector3.up);
+        if (plat.sqrMagnitude < 0.0005f) return;
+        os.rotation = Quaternion.AngleAxis((voulu - actuel) * Mathf.Rad2Deg, Vector3.Cross(plat, Vector3.up).normalized) * os.rotation;
+    }
+
+    private void Corriger(Squelette.Membre m, bool pied)
+    {
+        Vector3 a = m.bas.position, d = m.pointe.position - a;
+        float long_ = d.magnitude + (pied ? 0.06f : 0.02f), marge = pied ? hauteur.x : hauteur.y;
+        if (long_ < 0.03f || a.y - transform.position.y > 1f) return;
+        d.Normalize();
+        Vector3 bout = a + d * long_;
+        if (!corps.Sol(new Vector3(bout.x, Mathf.Max(bout.y, a.y), bout.z), out float y, out _) || y - a.y > 0.4f) return;
+        float manque = y + marge - bout.y;
+        if (manque <= 0f) return;
+        // Le bout remonte à la hauteur du sol en tournant autour de l'articulation
+        float voulu = Mathf.Asin(Mathf.Clamp((y + marge - a.y) / long_, -1f, 1f)), actuel = Mathf.Asin(Mathf.Clamp(d.y, -1f, 1f));
+        Vector3 plat = Vector3.ProjectOnPlane(d, Vector3.up), axe = Vector3.Cross(plat.sqrMagnitude > 0.002f ? plat : Vector3.ProjectOnPlane(a - m.milieu.position, Vector3.up), Vector3.up).normalized;
+        if (axe == Vector3.zero) return;
+        m.bas.rotation = Quaternion.AngleAxis(Mathf.Min(angleMaximum, (voulu - actuel) * Mathf.Rad2Deg), axe) * m.bas.rotation;
+    }
+}

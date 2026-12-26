@@ -85,6 +85,8 @@ public class EtatBlesse : MonoBehaviour
         if (!qui.TryGetComponent<EtatBlesse>(out var e)) e = qui.AddComponent<EtatBlesse>();
         if (!qui.TryGetComponent<Adrenaline>(out _)) qui.AddComponent<Adrenaline>();
         if (!qui.TryGetComponent<ReactionImpact>(out _)) qui.AddComponent<ReactionImpact>();
+        if (!qui.TryGetComponent<ExtremitesAuSol>(out _)) qui.AddComponent<ExtremitesAuSol>();
+        if (!qui.TryGetComponent<ProtectionChute>(out _)) qui.AddComponent<ProtectionChute>();
         if (!qui.TryGetComponent<ReactionBalle>(out _)) qui.AddComponent<ReactionBalle>();
         if (qui.TryGetComponent<ArmePNJ>(out _) && !qui.TryGetComponent<LacherArme>(out _)) qui.AddComponent<LacherArme>();
         return e;
@@ -98,6 +100,7 @@ public class EtatBlesse : MonoBehaviour
         Sante.IssueChangee += Perdre;
         corps.Tombe += EstTombe;
         corps.Releve += EstReleve;
+        corps.AuContact += EstArrive;
     }
 
     private void OnDisable()
@@ -108,6 +111,7 @@ public class EtatBlesse : MonoBehaviour
         Sante.IssueChangee -= Perdre;
         corps.Tombe -= EstTombe;
         corps.Releve -= EstReleve;
+        corps.AuContact -= EstArrive;
     }
 
     private void Passer(EtatDuCorps e)
@@ -138,7 +142,7 @@ public class EtatBlesse : MonoBehaviour
         if (impactEnCours) return;
         SuivreLIssue();
         if (corps.Debout || corps.Actuelle == CorpsPNJ.Phase.SeReleve) corps.Effondrer(transform.forward * 0.4f, 0.2f, 1f, Actuel == EtatDuCorps.Mort ? 0f : 0.35f, Actuel != EtatDuCorps.Mort);
-        else if (Actuel == EtatDuCorps.Mort && corps.Allonge) corps.Effondrer(Vector3.zero, 1f, 1f, 0f, false);
+        else if (Actuel == EtatDuCorps.Mort && (corps.Allonge || corps.EnChute)) corps.Effondrer(Vector3.zero, 1f, 1f, 0f, false);
     }
 
     private void SuivreLIssue()
@@ -285,6 +289,9 @@ public class EtatBlesse : MonoBehaviour
         if (Actuel < EtatDuCorps.ATerre) Passer(EtatDuCorps.ATerre);
     }
 
+    // Une balle l'a mis par terre : il lui faut un moment avant de vouloir se relever, plus ou moins selon son courage
+    private void EstArrive() => auSolJusqua = Mathf.Max(auSolJusqua, Time.time + Mathf.Lerp(2.6f, 1.1f, FichePNJ.De(gameObject).Courage));
+
     private void EstReleve()
     {
         if (HorsDeCombat) return;
@@ -336,7 +343,7 @@ public class EtatBlesse : MonoBehaviour
 
     private void GererLaMain()
     {
-        if (!Conscient || !SaitQuIlEstTouche || corps.Actuelle == CorpsPNJ.Phase.SeReleve || corps.Actuelle == CorpsPNJ.Phase.Effondre && !corps.Allonge) { main.Lacher(); return; }
+        if (!Conscient || !SaitQuIlEstTouche || corps.Actuelle == CorpsPNJ.Phase.SeReleve || corps.Actuelle == CorpsPNJ.Phase.Effondre && !corps.Allonge && !corps.EnChute) { main.Lacher(); return; }
         main.Choisir(blessures);
     }
 

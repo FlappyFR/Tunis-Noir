@@ -32,7 +32,7 @@ public class ReactionBalle : MonoBehaviour
     public static float VariationImposee { get; set; } = -1f;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    private static void Oublier() => VariationImposee = -1f;
+    private static void Oublier() { VariationImposee = -1f; ChuteImposee = null; }
 
     private EtatBlesse etat;
     private CorpsPNJ corps;
@@ -96,10 +96,13 @@ public class ReactionBalle : MonoBehaviour
             impact = i;
             resultat = r;
             if (r.zone == ZoneDuCorps.Coeur && corps.Debout && corps.Proche) { MourirDebout(); return true; }
+            if (corps.Debout) ChoixChute.Retenir(transform.position, DerniereChute = Chute.CoupeNet);
+            if (corps.EnChute) corps.Effondrer(Vector3.zero, 1f, 1f, 0f, false);
             return false; // « coupé net » : entièrement physique
         }
         Programmer(calcul.delaiDuCri);
-        if (!corps.Debout) return false; // déjà au sol : le corps bouge sous l'impact
+        if (corps.EnChute && etat.Conscient) return true; // il tombe déjà
+        if (!corps.Debout) { if (corps.EnChute) corps.Effondrer(Vector3.zero, 1f, 1f, 0f, false); return false; } // déjà au sol : le corps bouge sous l'impact
         if (etat.Sonne || etat.Assomme) { Nettoyer(); return false; }
 
         // Une deuxième balle pendant l'attente : la pire des deux réactions, au plus tôt
@@ -201,8 +204,124 @@ public class ReactionBalle : MonoBehaviour
         rattrapage.Arreter();
         if (resultat.zone is ZoneDuCorps.Cuisse) etat.ResterAuSol(3f);
         if (vide) { corps.Effondrer(elan.normalized * Mathf.Max(1.7f, elan.magnitude), 0.8f, 1f, 0.4f, etat.Conscient); return; }
-        etat.Tomber(impact, 0.45f, etat.Conscient ? 0.5f : 0f, etat.Conscient);
+        if (elan.sqrMagnitude < 0.01f) elan = corps.Moteur.Vitesse + Plat(impact.direction) * (enAttente.secousse / 20f);
+        var s = Situation(elan);
+        var c = ChuteImposee ?? ChoixChute.Choisir(s, ALaPlace, Notes);
+        DerniereChute = c ?? Chute.CoupeNet;
+        if (c is null or Chute.CoupeNet || !Chuter(c.Value, elan))
+        {
+            etat.Tomber(impact, 0.45f, etat.Conscient ? 0.5f : 0f, etat.Conscient);
+            if (c is null or Chute.CoupeNet) { ChoixChute.Retenir(transform.position, Chute.CoupeNet); return; }
+        }
+        ChoixChute.Retenir(transform.position, DerniereChute);
     }
+
+    // ------------------------------------------------------------------
+    // La chute
+    // ------------------------------------------------------------------
+
+    /// <summary>Sa dernière chute, et les notes de toutes celles qui étaient possibles (panneau de test).</summary>
+    public Chute DerniereChute { get; private set; }
+    public readonly System.Collections.Generic.List<(Chute chute, float note)> Notes = new System.Collections.Generic.List<(Chute, float)>();
+    /// <summary>Impose la façon de tomber (essais). Null = choisie.</summary>
+    public static Chute? ChuteImposee { get; set; }
+
+    private Vector3 murNormale, murPoint;
+    private float distanceDuMur;
+
+    private SituationDeChute Situation(Vector3 elan)
+    {
+        Vector3 d = Plat(impact.direction);
+        var s = new SituationDeChute
+        {
+            zone = resultat.zone, coupeNet = !etat.Conscient || etat.HorsDeCombat && resultat.zone is ZoneDuCorps.Crane or ZoneDuCorps.Coeur or ZoneDuCorps.Cou,
+            vitesse = corps.Moteur.VitesseSol, elan = elan.magnitude, deFace = -Vector3.Dot(d, transform.forward), deCote = Mathf.Abs(Vector3.Dot(d, transform.right)),
+            souffle = corps.Moteur.Souffle != null ? corps.Moteur.Souffle.Valeur / 100f : 1f, place = transform.position, nombre = fiche.Hasard(33),
+        };
+        s.mur = ChercherLeMur(0.6f);
+        s.versLeMur = s.mur && Vector3.Dot(elan, -murNormale) > 0.3f;
+        return s;
+    }
+
+    // Un mur derrière ou à côté : assez haut pour le dos
+    private bool ChercherLeMur(float loin)
+    {
+        distanceDuMur = 99f;
+        const float rayon = 0.2f; // du milieu du corps à son dos
+        foreach (float a in new[] { 180f, 135f, -135f, 90f, -90f })
+        {
+            Vector3 d = Quaternion.Euler(0f, a, 0f) * transform.forward;
+            if (!corps.Moteur.Rayon(transform.position + Vector3.up * 1.25f, d, loin + rayon, out var haut) || Mathf.Abs(haut.normal.y) > 0.2f) continue;
+            if (!corps.Moteur.Rayon(transform.position + Vector3.up * 0.5f, d, loin + rayon + 0.1f, out var bas) || Mathf.Abs(bas.distance - haut.distance) > 0.12f) continue;
+            if (haut.collider.attachedRigidbody != null && !haut.collider.attachedRigidbody.isKinematic && haut.collider.attachedRigidbody.mass < 200f) continue;
+            float reel = Vector3.Dot(transform.position + Vector3.up * 1.25f - haut.point, haut.normal);
+            if (reel < distanceDuMur) (distanceDuMur, murNormale, murPoint) = (reel, Plat(haut.normal).normalized, haut.point);
+        }
+        return distanceDuMur < loin + rayon;
+    }
+
+    // Une chute : geste, geste en miroir, début, part du chemin gardée, hauteur de la poitrine au contact, direction et longueur de la place nécessaire
+    private readonly struct Fiche
+    {
+        public readonly Geste geste, miroir;
+        public readonly float debut, chemin, contact, angle, longueur;
+        public Fiche(Geste g, Geste m, float debut, float chemin, float contact, float angle, float longueur) { (geste, miroir, this.debut, this.chemin, this.contact, this.angle, this.longueur) = (g, m, debut, chemin, contact, angle, longueur); }
+    }
+    private static Fiche De(Chute c) => c switch
+    {
+        Chute.Genoux => new Fiche(Geste.ChuteGenoux, Geste.ChuteGenouxM, 0.12f, 0.6f, 0.4f, 0f, 1.25f),
+        Chute.Assis => new Fiche(Geste.ChuteAssis, Geste.ChuteAssisM, 0.08f, 0.8f, 0.3f, 180f, 1.1f),
+        Chute.Cote => new Fiche(Geste.ChuteCote, Geste.ChuteCoteM, 0.14f, 0.6f, 0.36f, 0f, 1.2f),
+        Chute.Tourne => new Fiche(Geste.ChuteTourne, Geste.ChuteTourneM, 0.05f, 0.75f, 0.3f, 90f, 1.1f),
+        Chute.Emporte => new Fiche(Geste.ChuteEmporte, Geste.ChuteEmporteM, 0f, 0.5f, 0.52f, 0f, 1.4f),
+        _ => new Fiche(Geste.ChuteMur, Geste.ChuteMur, 0f, 0f, 0f, 180f, 0f),
+    };
+
+    private bool EnMiroir(Chute c)
+    {
+        if (c == Chute.Tourne)
+        {
+            // L'épaule touchée part en arrière et l'entraîne
+            float couple = Vector3.Cross(PointDeLaPlaie() - corps.Squelette.Bassin.position, impact.direction).y;
+            return couple > 0f;
+        }
+        if (impact.touche.cote >= 0 && CalculImpact.EstUneJambe(resultat.zone)) return impact.touche.cote == 1;
+        return fiche.Hasard(34) < 0.5f;
+    }
+
+    // Rien dans la direction où il va s'étaler
+    private bool ALaPlace(Chute c)
+    {
+        if (c is Chute.Mur or Chute.Retenu) return true;
+        var f = De(c);
+        float a = c == Chute.Tourne ? (EnMiroir(c) ? 90f : -90f) : f.angle;
+        Vector3 d = Quaternion.Euler(0f, a, 0f) * transform.forward;
+        return !corps.Moteur.Rayon(transform.position + Vector3.up * 0.45f, d, f.longueur, out _) && !corps.Moteur.Rayon(transform.position + Vector3.up * 1.1f, d, f.longueur * 0.8f, out _);
+    }
+
+    private const float DosAuMur = 0.27f; // du milieu du corps au mur, une fois le dos contre lui
+
+    private bool Chuter(Chute c, Vector3 elan)
+    {
+        var f = De(c);
+        bool jambe = CalculImpact.EstUneJambe(resultat.zone) && impact.touche.cote >= 0;
+        var d = new CorpsPNJ.DemandeDeChute
+        {
+            geste = EnMiroir(c) ? f.miroir : f.geste, debut = f.debut, chemin = f.chemin, contact = f.contact, vitesse = Mathf.Lerp(0.9f, 1.1f, fiche.Hasard(35)),
+            elan = c == Chute.Emporte ? elan * 0.8f : elan * 0.6f, frein = c == Chute.Emporte ? 0.9f : 2.6f, conscient = etat.Conscient, muscles = etat.Conscient ? 0.55f : 0f,
+            sansForce = jambe ? corps.Squelette.Jambes[impact.touche.cote].haut : null,
+        };
+        if (c == Chute.Mur)
+        {
+            // Dos au mur, à la distance où le dos le touche
+            d.face = murNormale;
+            d.elan = -murNormale * ((distanceDuMur - DosAuMur) * 3.2f);
+            d.frein = 3.2f;
+        }
+        return corps.Chuter(d);
+    }
+
+    private static Vector3 Plat(Vector3 v) => new Vector3(v.x, 0f, v.z);
 
     private void EstTombe()
     {

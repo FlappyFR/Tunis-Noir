@@ -188,6 +188,13 @@ public class HumanoidRagdoll : MonoBehaviour
         foreach (var p in parts) p.mou = os != null && (p.bone == os || p.bone.IsChildOf(os));
     }
 
+    /// <summary>Les jambes n'ont plus de force, le haut du corps résiste encore : elles retombent au lieu de rester en l'air. À appeler après Muscles.</summary>
+    public void JambesMolles()
+    {
+        foreach (var p in parts) p.mou |= p.bone == Animator.GetBoneTransform(HumanBodyBones.LeftUpperLeg) || p.bone == Animator.GetBoneTransform(HumanBodyBones.RightUpperLeg)
+            || p.bone == Animator.GetBoneTransform(HumanBodyBones.LeftLowerLeg) || p.bone == Animator.GetBoneTransform(HumanBodyBones.RightLowerLeg);
+    }
+
     private static void Lever(Part bras, Part avantBras, Vector3 direction)
     {
         Vector3 actuelle = avantBras.bone.position - bras.bone.position;
@@ -234,6 +241,18 @@ public class HumanoidRagdoll : MonoBehaviour
             if (d < best) { best = d; closest = p; }
         }
         if (closest != null) closest.body.AddForceAtPosition(impulse, point, ForceMode.Impulse);
+    }
+
+    /// <summary>Le tronc se traîne dans cette direction, à cette vitesse (m/s) ; le reste suit. À redonner à chaque pas de physique.</summary>
+    public void Trainer(Vector3 vitesse)
+    {
+        if (!IsRagdoll || Fige) return;
+        foreach (var p in parts)
+        {
+            if (p.body != HipsBody && p != torse) continue;
+            Vector3 v = p.body.linearVelocity;
+            p.body.linearVelocity = new Vector3(vitesse.x, Mathf.Min(v.y, 0.3f), vitesse.z);
+        }
     }
 
     /// <summary>Appelé par RagdollPart quand un morceau du corps percute quelque chose.</summary>
@@ -385,14 +404,15 @@ public class HumanoidRagdoll : MonoBehaviour
         float hipsHeight = Mathf.Max(0.1f, Vector3.Distance(Hips.position, chest.position));
         Vector3 hipsCenter = (Hips.position + chest.position) * 0.5f - up * hipsHeight * 0.15f;
         var hipsPart = AddPart(Hips, 0.22f);
-        AddBox(hipsPart, hipsCenter, right, hipsWidth, up, hipsHeight * 1.2f, forward, hipsWidth * 0.6f);
+        // Mesuré sur la peau : le ventre va 17 cm devant, les reins 11 cm derrière
+        AddBox(hipsPart, hipsCenter + forward * (hipsWidth * 0.12f), right, hipsWidth, up, hipsHeight * 1.2f, forward, hipsWidth * 0.85f);
         HipsBody = hipsPart.body;
 
         // Torse (boîte, du torse jusqu'au cou)
         float shoulderWidth = Vector3.Distance(lArm.position, rArm.position);
         float chestHeight = Mathf.Max(0.1f, Vector3.Distance(chest.position, neck.position));
         var chestPart = AddPart(chest, 0.28f);
-        AddBox(chestPart, (chest.position + neck.position) * 0.5f, right, shoulderWidth, up, chestHeight * 1.1f, forward, shoulderWidth * 0.5f);
+        AddBox(chestPart, (chest.position + neck.position) * 0.5f - forward * 0.012f, right, shoulderWidth, up, chestHeight * 1.1f, forward, shoulderWidth * 0.74f); // l'épaisseur du vrai corps habillé
         torse = chestPart;
         // Se pencher en avant 40°, en arrière 20°, de côté 20°, tourner 25°
         Rotule(chestPart, hipsPart, right, up, -40f, 20f, 25f, 20f, 260f, 160f);
@@ -400,8 +420,9 @@ public class HumanoidRagdoll : MonoBehaviour
         // Tête (sphère)
         float headRadius = Mathf.Max(0.05f, Vector3.Distance(neck.position, Head.position) * 1.1f);
         headRadius = Mathf.Clamp(headRadius, shoulderWidth * 0.2f, shoulderWidth * 0.35f);
+        headRadius = Mathf.Max(headRadius, 0.13f * animator.humanScale); // la vraie tête, nez et arrière du crâne compris : elle ne passe pas sous le sol
         var headPart = AddPart(Head, 0.08f);
-        AddSphere(headPart, Head.position + up * headRadius * 0.8f, headRadius);
+        AddSphere(headPart, Head.position + up * headRadius * 0.83f + forward * headRadius * 0.3f, headRadius);
         // Menton vers la poitrine 45°, tête en arrière 45°, tourner 60°, pencher 35°
         Rotule(headPart, chestPart, right, up, -45f, 45f, 60f, 35f, 45f, 30f);
 
@@ -428,7 +449,7 @@ public class HumanoidRagdoll : MonoBehaviour
             Vector3 cote = g ? -right : right;
             Transform doigts = Bone(g ? HumanBodyBones.LeftMiddleProximal : HumanBodyBones.RightMiddleProximal);
             var pBras = AddLimb(bras, avantBras.position, 0.03f, 0.18f);
-            var pAvantBras = AddLimb(avantBras, doigts != null ? doigts.position : main.position, 0.023f, 0.13f);
+            var pAvantBras = AddLimb(avantBras, doigts != null ? doigts.position : main.position, 0.023f, 0.17f);
             // Coude : une charnière qui plie vers l'avant du bras
             Vector3 sensDuBras = (avantBras.position - bras.position).normalized;
             Charniere(pAvantBras, pBras, bras.position, main.position, Vector3.Cross(sensDuBras, forward).normalized, 140f, 30f, 80f, 70f);
@@ -510,7 +531,7 @@ public class HumanoidRagdoll : MonoBehaviour
         o.SetPositionAndRotation(pied.position - root.up * (hauteur * 0.55f) + devant * ((longueur + 0.01f) * 0.5f), Quaternion.LookRotation(devant, root.up));
         var boite = o.gameObject.AddComponent<BoxCollider>();
         Vector3 e = o.lossyScale;
-        boite.size = new Vector3(0.085f / Mathf.Abs(e.x), hauteur * 0.85f / Mathf.Abs(e.y), (longueur + 0.11f) / Mathf.Abs(e.z));
+        boite.size = new Vector3(0.105f / Mathf.Abs(e.x), hauteur * 0.85f / Mathf.Abs(e.y), (longueur + 0.125f) / Mathf.Abs(e.z));
         o.gameObject.AddComponent<RagdollPart>().Owner = this; // une balle dans le pied touche bien le corps
         return boite;
     }

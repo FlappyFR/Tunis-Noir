@@ -33,7 +33,7 @@ Les captures viennent surtout de [LAFAN1](https://github.com/ubisoft/ubisoft-laf
 
 <!-- LISTE AUTOMATIQUE : ne pas modifier entre ces deux lignes -->
 
-90 gestes ont une animation.
+98 gestes ont une animation.
 
 | Geste | Animation | Origine | Durée | Vitesse d'origine | Statut | Autre possibilité |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -127,5 +127,13 @@ Les captures viennent surtout de [LAFAN1](https://github.com/ubisoft/ubisoft-laf
 | ChuteCote | ChuteCote | [LAFAN1 fallAndGetUp2_subject3 3936-3994](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 1.38 s |  | provisoire |  |
 | ChuteTourne | ChuteTourne | [LAFAN1 pushAndFall1_subject4 3262-3306](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 0.92 s |  | provisoire |  |
 | ChuteEmporte | ChuteEmporte | [LAFAN1 pushAndFall1_subject4 806-850](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 1.22 s |  | provisoire |  |
+| ChuteMur | ChuteMur | Poses clés faites pour le projet, départ LAFAN1 sprint1_subject4 | 1.80 s |  | provisoire |  |
+| CoupDePoingD | CoupDePoingD | [LAFAN1 fightAndSports1_subject4 1252-1284](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 1.07 s |  | provisoire |  |
+| CoupDePoingG | CoupDePoingG | [LAFAN1 fightAndSports1_subject4 1252-1284 en miroir](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 1.07 s |  | provisoire |  |
+| ChuteGenouxM | ChuteGenouxM | [LAFAN1 pushAndFall1_subject4 1364-1408 en miroir](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 1.47 s |  | provisoire |  |
+| ChuteAssisM | ChuteAssisM | [LAFAN1 fallAndGetUp1_subject1 984-1019 en miroir](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 1.07 s |  | provisoire |  |
+| ChuteCoteM | ChuteCoteM | [LAFAN1 fallAndGetUp2_subject3 3936-3994 en miroir](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 1.38 s |  | provisoire |  |
+| ChuteTourneM | ChuteTourneM | [LAFAN1 pushAndFall1_subject4 3262-3306 en miroir](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 0.92 s |  | provisoire |  |
+| ChuteEmporteM | ChuteEmporteM | [LAFAN1 pushAndFall1_subject4 806-850 en miroir](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 1.22 s |  | provisoire |  |
 
 <!-- FIN DE LA LISTE AUTOMATIQUE -->

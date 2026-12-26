@@ -405,7 +405,7 @@ public class PedestrianAI : MonoBehaviour, ICibleVivante, IGuetteur
     // Couché, une voiture arrive sur lui : son corps redevient physique, les roues passent vraiment dessus
     private void CheckCarAuSol()
     {
-        if (corps == null || !corps.Allonge) return;
+        if (corps == null || !corps.Allonge && !corps.EnChute) return;
         Vector3 bassin = ragdoll.Hips.position;
         foreach (var vehicle in EnterableVehicle.All)
         {

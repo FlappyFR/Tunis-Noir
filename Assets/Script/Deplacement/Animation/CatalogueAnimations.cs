@@ -34,6 +34,7 @@ public enum Geste
     GenouATerreG = 137, GenouATerreD = 138, PlieDouleur = 139, ReleverBlesse = 140,
     ChuteGenoux = 150, ChuteAssis = 151, ChuteCote = 152, ChuteTourne = 153, ChuteEmporte = 154, ChuteMur = 155, ChuteRetenu = 156,
     CoupDePoingD = 165, CoupDePoingG = 166,
+    ChuteGenouxM = 170, ChuteAssisM = 171, ChuteCoteM = 172, ChuteTourneM = 173, ChuteEmporteM = 174, // les mêmes, en miroir
 }
 
 /// <summary>

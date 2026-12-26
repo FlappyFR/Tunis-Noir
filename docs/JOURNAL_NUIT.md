@@ -89,6 +89,11 @@ Point de départ : étiquette Git `avant-nuit`. Pour tout annuler : `git reset -
 - **Il court et il est touché** : aucun pas ne rattrape une balle en pleine course. S'il devait vaciller, il tombe.
 - **Main sur la plaie** : l'écart est maintenant mesuré sur les os affichés. L'ancienne mesure comparait la cible à elle-même et était toujours bonne.
 
+- **Chutes** : l'animation commence, la physique finit au contact du sol ou dès qu'un membre va toucher un mur.
+- **Tombé contre un mur** : il se dégage doucement avant de s'étendre ou de se relever. S'il n'a pas la place, il reste comme il est tombé.
+- **Mesure des 3 cm** : elle porte sur la peau, les chaussures et la tête, pas sur les plis des vêtements. Un pli de pantalon peut descendre un peu plus bas.
+- **Volumes du corps physique** : tête, ventre, cuisses, avant-bras et semelles agrandis à la taille mesurée sur le personnage. Le joueur utilise le même corps physique.
+
 ## Avancement
 
 | Partie | Étape | État | Tests |
@@ -127,6 +132,7 @@ Point de départ : étiquette Git `avant-nuit`. Pour tout annuler : `git reset -
 | ZONES | 6. Les jambes | faite | 70 réussies : cuisse, mollet, pied, deux jambes, KO au genou à toutes les vitesses, dernier sursaut d'un chef, tir depuis le sol, 8 corps physiques sur 20, passants de la ville, passants et voitures. Photos : chute, relevé, boiterie, genou tenu à deux mains, ramper, tir assis |
 | RÉACTIONS | 1 et 2. Le calcul, l'adrénaline et la douleur | faites | 35 réussies : les cinq personnes du tableau à 1 % près, le chef et ses trois balles, 3 000 personnes au hasard sans dépasser 3 s ni 5 s |
 | RÉACTIONS | 3, 4 et 5. Le flottement, les pas de rattrapage, la main et le regard | faites | 53 réussies (15 flottement, 25 pas, 13 main et regard), photos `reaction_pas` regardées |
+| RÉACTIONS | 6. Les chutes et la protection | faites | 52 réussies (36 pour les six chutes, 3 face à un mur, 2 coupé net, 11 pour le choix), photos `reaction_chutes` regardées |
 
 Anciens tests (armes, vie, chute) relancés après la dernière étape : 169 réussis, 0 échec. Le jeu compile aussi en dehors de l'éditeur.
 
@@ -298,3 +304,6 @@ Menu **Tunis Noir > Essais > Lancer tous les essais**. Le jeu démarre dans la s
 - **Trouvé et réparé** : un passant qui se relevait sous une voiture la projetait à 130 km/h. Il attend maintenant que la voiture soit passée.
 - **Trottoir descendu avec la bonne jambe d'abord** : pas fait. La boiterie marche, mais le choix du pied au bord d'un trottoir reste au hasard.
 - Les anciens essais de `ZONES_DU_CORPS.md` (états, bras, jambes, passants) n'ont pas été relancés depuis que `ReactionBalle` décide du moment et de la façon de tomber. À voir à la série globale.
+- La chute « retenu » (main sur un appui jusqu'à ce qu'elle lâche) vient avec l'étape 7.
+- Le corps physique du joueur a changé de volume avec celui des PNJ : ses anciens essais de chute sont à revoir à la série globale.
+- Les orteils du joueur passent sans doute un peu sous le sol quand il se relève : la correction n'existe que pour les PNJ.
