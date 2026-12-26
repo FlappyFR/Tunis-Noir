@@ -1,0 +1,499 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 785dbc0433683c24ca8681b80118c4be, type: 3}
+  m_Name: Carthago406_Fiche
+  m_EditorClassIdentifier: Assembly-CSharp::FicheVehicule
+  pieces:
+  - nom: Volant (SteeringWheel)
+    piece: 1
+    objet: SteeringWheel
+    axe: {x: 0, y: 0.39073128, z: -0.9205048}
+    axe2: {x: 0, y: 0, z: 0}
+    course: 450
+  - nom: Levier (Levier_LOD0)
+    piece: 2
+    objet: Levier_LOD0
+    axe: {x: -0, y: -0, z: -1}
+    axe2: {x: 1, y: 0, z: 0}
+    course: 9
+  - nom: SouffletDuLevier (Soufflet_LOD0)
+    piece: 3
+    objet: Soufflet_LOD0
+    axe: {x: -0, y: -0, z: -1}
+    axe2: {x: 1, y: 0, z: 0}
+    course: 9
+  - nom: FreinAMain (FreinAMain_LOD0)
+    piece: 4
+    objet: FreinAMain_LOD0
+    axe: {x: -1, y: -0, z: -0}
+    axe2: {x: 0, y: 0, z: 0}
+    course: 24
+  - nom: Accelerateur (Pedale_Accelerateur_LOD0)
+    piece: 5
+    objet: Pedale_Accelerateur_LOD0
+    axe: {x: -1, y: -0, z: -0}
+    axe2: {x: 0, y: 0, z: 0}
+    course: 13
+  - nom: Frein (Pedale_Frein_LOD0)
+    piece: 6
+    objet: Pedale_Frein_LOD0
+    axe: {x: -1, y: -0, z: -0}
+    axe2: {x: 0, y: 0, z: 0}
+    course: 12
+  - nom: Embrayage (Pedale_Embrayage_LOD0)
+    piece: 7
+    objet: Pedale_Embrayage_LOD0
+    axe: {x: -1, y: -0, z: -0}
+    axe2: {x: 0, y: 0, z: 0}
+    course: 24
+  - nom: CommodoGauche (Commodo_L_LOD0)
+    piece: 8
+    objet: Commodo_L_LOD0
+    axe: {x: 0, y: 0, z: 1}
+    axe2: {x: 0, y: 0, z: 0}
+    course: 9
+  - nom: CommodoDroit (Commodo_R_LOD0)
+    piece: 9
+    objet: Commodo_R_LOD0
+    axe: {x: 0, y: 0, z: 1}
+    axe2: {x: 0, y: 0, z: 0}
+    course: 9
+  - nom: BoutonVolume (Bouton_Volume_LOD0)
+    piece: 10
+    objet: Bouton_Volume_LOD0
+    axe: {x: 0, y: 0.11997306, z: -0.9927771}
+    axe2: {x: 0, y: 0, z: 0}
+    course: 270
+  - nom: BoutonStation (Bouton_Station_LOD0)
+    piece: 11
+    objet: Bouton_Station_LOD0
+    axe: {x: 0, y: 0.11997306, z: -0.9927771}
+    axe2: {x: 0, y: 0, z: 0}
+    course: 30
+  - nom: Detresse (Bouton_Detresse_LOD0)
+    piece: 14
+    objet: Bouton_Detresse_LOD0
+    axe: {x: -0, y: -1, z: -0}
+    axe2: {x: 0, y: 0, z: 0}
+    course: 0.004
+  - nom: Clef (Clef_LOD0)
+    piece: 12
+    objet: Clef_LOD0
+    axe: {x: -1, y: -0, z: -0}
+    axe2: {x: 0, y: 0, z: 0}
+    course: 70
+  - nom: PorteClefs (PorteClefs_LOD0)
+    piece: 13
+    objet: PorteClefs_LOD0
+    axe: {x: 1, y: 0, z: 0}
+    axe2: {x: 0, y: 0, z: 0}
+    course: 30
+  - nom: AiguilleRegime (Aiguille_Regime_LOD0)
+    piece: 20
+    objet: Aiguille_Regime_LOD0
+    axe: {x: 0, y: 0.24300618, z: -0.9700247}
+    axe2: {x: 0, y: 0, z: 0}
+    course: 260
+  - nom: AiguilleVitesse (Aiguille_Vitesse_LOD0)
+    piece: 21
+    objet: Aiguille_Vitesse_LOD0
+    axe: {x: 0, y: 0.24300618, z: -0.9700247}
+    axe2: {x: 0, y: 0, z: 0}
+    course: 260
+  - nom: AiguilleEssence (Aiguille_Essence_LOD0)
+    piece: 22
+    objet: Aiguille_Essence_LOD0
+    axe: {x: 0, y: 0.24300618, z: -0.9700247}
+    axe2: {x: 0, y: 0, z: 0}
+    course: 100
+  - nom: AiguilleTemperature (Aiguille_Temperature_LOD0)
+    piece: 23
+    objet: Aiguille_Temperature_LOD0
+    axe: {x: 0, y: 0.24300618, z: -0.9700247}
+    axe2: {x: 0, y: 0, z: 0}
+    course: 100
+  - nom: Retroviseur (Retroviseur_LOD0)
+    piece: 30
+    objet: Retroviseur_LOD0
+    axe: {x: 0, y: 1, z: 0}
+    axe2: {x: 0, y: 0, z: 0}
+    course: 10
+  - nom: PareSoleilGauche (PareSoleil_L_LOD0)
+    piece: 31
+    objet: PareSoleil_L_LOD0
+    axe: {x: -1, y: -0, z: -0}
+    axe2: {x: 0, y: 0, z: 0}
+    course: 100
+  - nom: PareSoleilDroit (PareSoleil_R_LOD0)
+    piece: 32
+    objet: PareSoleil_R_LOD0
+    axe: {x: -1, y: -0, z: -0}
+    axe2: {x: 0, y: 0, z: 0}
+    course: 100
+  - nom: BalaiGauche (Wiper_L)
+    piece: 33
+    objet: Wiper_L
+    axe: {x: -0, y: -0.9102294, z: -0.41410437}
+    axe2: {x: 0, y: 0, z: 0}
+    course: 88
+  - nom: BalaiDroit (Wiper_R)
+    piece: 34
+    objet: Wiper_R
+    axe: {x: -0, y: -0.9102294, z: -0.41410437}
+    axe2: {x: 0, y: 0, z: 0}
+    course: 88
+  - nom: PortiereGauche (Door_L)
+    piece: 40
+    objet: Door_L
+    axe: {x: 0, y: 1, z: 0}
+    axe2: {x: 0, y: 0, z: 0}
+    course: 65
+  - nom: PortiereDroite (Door_R)
+    piece: 41
+    objet: Door_R
+    axe: {x: -0, y: -1, z: -0}
+    axe2: {x: 0, y: 0, z: 0}
+    course: 65
+  - nom: PoigneeGauche (Poignee_L_LOD0)
+    piece: 42
+    objet: Poignee_L_LOD0
+    axe: {x: -0, y: -0, z: -1}
+    axe2: {x: 0, y: 0, z: 0}
+    course: 28
+  - nom: PoigneeDroite (Poignee_R_LOD0)
+    piece: 43
+    objet: Poignee_R_LOD0
+    axe: {x: 0, y: 0, z: 1}
+    axe2: {x: 0, y: 0, z: 0}
+    course: 28
+  - nom: LoquetGauche (Loquet_L_LOD0)
+    piece: 44
+    objet: Loquet_L_LOD0
+    axe: {x: -0, y: -1, z: -0}
+    axe2: {x: 0, y: 0, z: 0}
+    course: 28
+  - nom: LoquetDroit (Loquet_R_LOD0)
+    piece: 45
+    objet: Loquet_R_LOD0
+    axe: {x: 0, y: 1, z: 0}
+    axe2: {x: 0, y: 0, z: 0}
+    course: 28
+  - nom: VitreGauche (Glass_Door_L)
+    piece: 46
+    objet: Glass_Door_L
+    axe: {x: -0.36966747, y: -0.9291642, z: 0}
+    axe2: {x: 0, y: 0, z: 0}
+    course: 0.36
+  - nom: VitreDroite (Glass_Door_R)
+    piece: 47
+    objet: Glass_Door_R
+    axe: {x: 0.36966747, y: -0.9291642, z: 0}
+    axe2: {x: 0, y: 0, z: 0}
+    course: 0.36
+  - nom: Capot (Hood)
+    piece: 48
+    objet: Hood
+    axe: {x: -1, y: -0, z: -0}
+    axe2: {x: 0, y: 0, z: 0}
+    course: 55
+  - nom: Coffre (Trunk)
+    piece: 49
+    objet: Trunk
+    axe: {x: 1, y: 0, z: 0}
+    axe2: {x: 0, y: 0, z: 0}
+    course: 75
+  - nom: SiegeConducteur (Seat_Driver)
+    piece: 50
+    objet: Seat_Driver
+    axe: {x: 0, y: 0, z: 1}
+    axe2: {x: 0, y: 0, z: 0}
+    course: 0.1
+  - nom: SiegePassager (Seat_Passenger)
+    piece: 51
+    objet: Seat_Passenger
+    axe: {x: 0, y: 0, z: 1}
+    axe2: {x: 0, y: 0, z: 0}
+    course: 0.1
+  contacts:
+  - nom: 
+    contact: 1
+    suit: 42
+    point: {x: -0.8624013, y: 0.812, z: -0.318}
+    normale: {x: -1, y: 0, z: 0}
+    doigts: {x: 0, y: 0.9438583, z: 0.3303504}
+  - nom: 
+    contact: 3
+    suit: 44
+    point: {x: -0.8106626, y: 0.714, z: 0.445}
+    normale: {x: 1, y: 0, z: 0}
+    doigts: {x: 0, y: 0.09950372, z: 0.99503714}
+  - nom: 
+    contact: 5
+    suit: 40
+    point: {x: -0.7762275, y: 0.7056318, z: 0.23}
+    normale: {x: 0.95782626, y: 0.28734788, z: 0}
+    doigts: {x: -0.10280471, y: 0.34268236, z: 0.9338094}
+  - nom: 
+    contact: 44
+    suit: 40
+    point: {x: -0.756, y: 0.6490947, z: 0.322}
+    normale: {x: 0, y: 1, z: 0}
+    doigts: {x: -0.4472136, y: 0, z: 0.8944272}
+  - nom: 
+    contact: 7
+    suit: 0
+    point: {x: -0.5564655, y: 1.2999014, z: -0.02}
+    normale: {x: -0.3303504, y: 0.9438583, z: 0}
+    doigts: {x: 0.9438583, y: 0.3303504, z: 0}
+  - nom: 
+    contact: 51
+    suit: 31
+    point: {x: -0.3, y: 1.2832713, z: 0.010654266}
+    normale: {x: 0, y: -0.9805807, z: -0.19611615}
+    doigts: {x: 0, y: -0.19611616, z: 0.9805807}
+  - nom: 
+    contact: 53
+    suit: 0
+    point: {x: -0.775, y: 0.86, z: -0.595}
+    normale: {x: 1, y: 0, z: 0}
+    doigts: {x: 0, y: 0, z: -1}
+  - nom: 
+    contact: 55
+    suit: 0
+    point: {x: -0.119, y: 0.455, z: -0.3}
+    normale: {x: 0, y: 1, z: 0}
+    doigts: {x: 0, y: 0, z: 1}
+  - nom: 
+    contact: 60
+    suit: 0
+    point: {x: -1.4, y: 0, z: -0.45}
+    normale: {x: 0, y: 1, z: 0}
+    doigts: {x: 0.9438583, y: 0, z: 0.3303504}
+  - nom: 
+    contact: 10
+    suit: 50
+    point: {x: -0.37, y: 0.515, z: -0.275}
+    normale: {x: 0, y: 1, z: 0}
+    doigts: {x: 0, y: 0, z: 1}
+  - nom: 
+    contact: 12
+    suit: 50
+    point: {x: -0.37, y: 0.93827605, z: -0.5}
+    normale: {x: 0, y: 1, z: 0}
+    doigts: {x: 0, y: 0, z: -1}
+  - nom: 
+    contact: 2
+    suit: 43
+    point: {x: 0.86243826, y: 0.812, z: -0.318}
+    normale: {x: 1, y: 0, z: 0}
+    doigts: {x: 0, y: 0.9438583, z: 0.3303504}
+  - nom: 
+    contact: 4
+    suit: 45
+    point: {x: 0.80997825, y: 0.714, z: 0.445}
+    normale: {x: -1, y: 0, z: 0}
+    doigts: {x: 0, y: 0.09950372, z: 0.99503714}
+  - nom: 
+    contact: 6
+    suit: 41
+    point: {x: 0.77746546, y: 0.7052604, z: 0.23}
+    normale: {x: -0.95782626, y: 0.28734788, z: 0}
+    doigts: {x: 0.10280471, y: 0.34268236, z: 0.9338094}
+  - nom: 
+    contact: 45
+    suit: 41
+    point: {x: 0.756, y: 0.64914477, z: 0.322}
+    normale: {x: 0, y: 1, z: 0}
+    doigts: {x: 0.4472136, y: 0, z: 0.8944272}
+  - nom: 
+    contact: 8
+    suit: 0
+    point: {x: 0.55654407, y: 1.3001258, z: -0.02}
+    normale: {x: 0.3303504, y: 0.9438583, z: 0}
+    doigts: {x: -0.9438583, y: 0.3303504, z: 0}
+  - nom: 
+    contact: 52
+    suit: 32
+    point: {x: 0.3, y: 1.2832289, z: 0.010645771}
+    normale: {x: 0, y: -0.9805807, z: -0.19611615}
+    doigts: {x: 0, y: -0.19611616, z: 0.9805807}
+  - nom: 
+    contact: 54
+    suit: 0
+    point: {x: 0.775, y: 0.86, z: -0.595}
+    normale: {x: -1, y: 0, z: 0}
+    doigts: {x: 0, y: 0, z: -1}
+  - nom: 
+    contact: 56
+    suit: 0
+    point: {x: 0.119, y: 0.455, z: -0.3}
+    normale: {x: 0, y: 1, z: 0}
+    doigts: {x: 0, y: 0, z: 1}
+  - nom: 
+    contact: 61
+    suit: 0
+    point: {x: 1.4, y: 0, z: -0.45}
+    normale: {x: 0, y: 1, z: 0}
+    doigts: {x: -0.9438583, y: 0, z: 0.3303504}
+  - nom: 
+    contact: 11
+    suit: 51
+    point: {x: 0.37, y: 0.515, z: -0.275}
+    normale: {x: 0, y: 1, z: 0}
+    doigts: {x: 0, y: 0, z: 1}
+  - nom: 
+    contact: 13
+    suit: 51
+    point: {x: 0.37, y: 0.938276, z: -0.5}
+    normale: {x: 0, y: 1, z: 0}
+    doigts: {x: 0, y: 0, z: -1}
+  - nom: 
+    contact: 20
+    suit: 5
+    point: {x: -0.24, y: 0.32125905, z: 0.7284819}
+    normale: {x: 0.01479098, y: -0.42423674, z: -0.90543056}
+    doigts: {x: 0.006929343, y: 0.9055513, z: -0.4241801}
+  - nom: 
+    contact: 21
+    suit: 6
+    point: {x: -0.39, y: 0.3531803, z: 0.73263943}
+    normale: {x: -0.002279272, y: -0.4247373, z: -0.90531373}
+    doigts: {x: -0.0010693407, y: 0.90531665, z: -0.424736}
+  - nom: 
+    contact: 22
+    suit: 7
+    point: {x: -0.5, y: 0.36318058, z: 0.73263884}
+    normale: {x: -0.0032494897, y: -0.42471495, z: -0.90532136}
+    doigts: {x: -0.0015244287, y: 0.90532714, z: -0.42471218}
+  - nom: 
+    contact: 23
+    suit: 0
+    point: {x: -0.62, y: 0.30600587, z: 0.718537}
+    normale: {x: 0.0109298155, y: -0.5696267, z: -0.8218308}
+    doigts: {x: 0.007574995, y: 0.8219035, z: -0.5695764}
+  - nom: 
+    contact: 24
+    suit: 0
+    point: {x: 0.28, y: 0.219, z: 0.55}
+    normale: {x: 0, y: 1, z: 0}
+    doigts: {x: 0, y: 0, z: 1}
+  - nom: 
+    contact: 25
+    suit: 0
+    point: {x: 0.47, y: 0.219, z: 0.55}
+    normale: {x: 0, y: 1, z: 0}
+    doigts: {x: 0, y: 0, z: 1}
+  - nom: 
+    contact: 30
+    suit: 2
+    point: {x: 0, y: 0.69325835, z: 0.204}
+    normale: {x: 0, y: 1, z: 0}
+    doigts: {x: -0.24253564, y: 0, z: 0.97014254}
+  - nom: 
+    contact: 31
+    suit: 4
+    point: {x: 0, y: 0.5016731, z: -0.06}
+    normale: {x: 0, y: 1, z: 0}
+    doigts: {x: -0.9438583, y: 0, z: 0.3303504}
+  - nom: 
+    contact: 32
+    suit: 0
+    point: {x: -0.28383958, y: 0.738, z: 0.395}
+    normale: {x: 1, y: 0, z: 0}
+    doigts: {x: 0, y: 0, z: 1}
+  - nom: 
+    contact: 33
+    suit: 1
+    point: {x: -0.37, y: 0.7929776, z: 0.25298536}
+    normale: {x: 0, y: 0.39073128, z: -0.9205048}
+    doigts: {x: 0, y: 0.9205048, z: 0.39073128}
+  - nom: 
+    contact: 34
+    suit: 8
+    point: {x: -0.552, y: 0.80428064, z: 0.32006463}
+    normale: {x: 0, y: 0.28734788, z: -0.95782626}
+    doigts: {x: 0, y: 0.9578263, z: 0.2873479}
+  - nom: 
+    contact: 35
+    suit: 9
+    point: {x: -0.188, y: 0.804184, z: 0.3203868}
+    normale: {x: 0, y: 0.28734788, z: -0.95782626}
+    doigts: {x: 0, y: 0.9578263, z: 0.2873479}
+  - nom: 
+    contact: 40
+    suit: 0
+    point: {x: -0.076, y: 0.59486824, z: 0.48764038}
+    normale: {x: 0, y: 0.11997306, z: -0.9927771}
+    doigts: {x: -0.43177107, y: 0.89546835, z: 0.10821369}
+  - nom: 
+    contact: 41
+    suit: 0
+    point: {x: -0.08, y: 0.62124455, z: 0.46797636}
+    normale: {x: 0, y: 0.11997306, z: -0.9927771}
+    doigts: {x: 0, y: 0.99277717, z: 0.11997306}
+  - nom: 
+    contact: 42
+    suit: 0
+    point: {x: 0.08, y: 0.62124455, z: 0.46797636}
+    normale: {x: 0, y: 0.11997306, z: -0.9927771}
+    doigts: {x: 0, y: 0.99277717, z: 0.11997306}
+  - nom: 
+    contact: 43
+    suit: 0
+    point: {x: 0, y: 0.750107, z: 0.46911478}
+    normale: {x: 0, y: 0.11997306, z: -0.9927771}
+    doigts: {x: 0, y: 0.99277717, z: 0.11997306}
+  - nom: 
+    contact: 46
+    suit: 14
+    point: {x: 0, y: 0.91264987, z: 0.501}
+    normale: {x: 0, y: 1, z: 0}
+    doigts: {x: 0, y: 0, z: 1}
+  - nom: 
+    contact: 50
+    suit: 30
+    point: {x: -0.045, y: 1.1670815, z: 0.18432596}
+    normale: {x: 0, y: -0.24253564, z: -0.97014254}
+    doigts: {x: 0, y: 0.97014254, z: -0.24253562}
+  - nom: 
+    contact: 58
+    suit: 0
+    point: {x: 0.42, y: 0.832536, z: 0.49059805}
+    normale: {x: 0.0012841551, y: -0.05908098, z: -0.99825233}
+    doigts: {x: 0.0019414051, y: 0.9982515, z: -0.05907845}
+  rayonDuVolant: 0.1862371
+  rayonDuBoudin: 0.015612274
+  hauteurDuCercle: 0.00012976931
+  rapportDeDirection: 15
+  vitesseDuVolant: 700
+  vitesseParRapport:
+  - 0.21
+  - 0.38
+  - 0.58
+  - 0.79
+  - 1.05
+  vitesseMarcheArriere: 0.2
+  ralenti: 850
+  regimeMaximum: 6200
+  grille:
+  - {x: -8, y: 9}
+  - {x: -8, y: -9}
+  - {x: 0, y: 9}
+  - {x: 0, y: -9}
+  - {x: 8, y: 9}
+  grilleArriere: {x: 8, y: -9}
+  regimeParMille: 37.3
+  regimeAuRepos: 830
+  degresParKmh: 1.0875
+  dossier: 22
+  coursesDuSiege: 0.1
+  hauteurSousPlafond: 0.86

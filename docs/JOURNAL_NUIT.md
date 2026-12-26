@@ -16,8 +16,9 @@ Point de départ : étiquette Git `avant-nuit`. Pour tout annuler : `git reset -
 | DEPLACEMENT | 6. Foulée et pieds | faite | 25 réussies : aucun pied ne glisse de plus de 2 cm de 0,8 à 6,5 m/s, 20 pas sur 20 bien posés dans l'escalier |
 | DEPLACEMENT | 7. Regard et pivots | faite | 31 réussies |
 | DEPLACEMENT | 8. Sauter, tomber, saut agressif | faite | 59 réussies |
+| VOITURE | 1. Préparer la voiture | faite | 25 réussies : 35 pièces mobiles, 41 points de contact, conduite identique au centimètre |
 
-Anciens tests (armes, vie, chute) relancés après l'étape 8 : 169 réussis, 0 échec. Le jeu compile aussi en dehors de l'éditeur.
+Anciens tests (armes, vie, chute) relancés après la dernière étape : 169 réussis, 0 échec. Le jeu compile aussi en dehors de l'éditeur.
 
 ## Comment lancer les tests
 
@@ -57,6 +58,9 @@ Menu **Tunis Noir > Essais > Lancer tous les essais**. Le jeu démarre dans la s
 - **Saut agressif, durée du geste** : la roulade de chute (3 à 5 m) fait 4,1 m en 0,84 s, plus longue que celle du saut agressif (3,2 m en 0,55 s). Le document ne donne pas de valeur pour elle.
 - **Réception en courant** : il retombe directement dans sa foulée. Avec une vraie réception puis la course, il avait l'air de s'accroupir en glissant.
 - **Muret trouvé au bout du saut agressif** : il s'arrête debout, les deux mains dessus. Mur haut : il recule en titubant, bras écartés.
+
+- **Habitacle de la Carthago** : tout était d'un seul bloc. Un script a détaché les pédales, le levier, le frein à main, les aiguilles, les boutons, les poignées… sur une copie. Le modèle d'origine n'est pas modifié. Ce qui manque au modèle est dans `docs/VOITURE_A_FAIRE.md`.
+- **Rapports et régime** : la conduite n'en a pas. Ils sont calculés à côté, seulement pour le levier, les aiguilles et le son. Aucun effet sur la conduite.
 
 ## Problèmes notés
 

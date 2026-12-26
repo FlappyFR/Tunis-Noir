@@ -1,0 +1,21 @@
+# Voiture : ce qui manque dans les modèles
+
+Fait par script (menu **Tunis Noir > Voitures > Préparer l'habitacle de la Carthago**) sur une copie des maillages : `Assets/Vehicles/Carthago406/Carthago406_Habitacle.asset`. Le fichier `Carthago406.fbx` n'est pas modifié. Relançable sans risque.
+
+## Carthago 406
+
+| Pièce | État | À faire par un graphiste |
+| --- | --- | --- |
+| Volant, portières, vitres avant, capot, coffre, sièges, balais d'essuie-glace | déjà séparés dans le modèle | – |
+| Pédales, levier et soufflet, frein à main, commodos, boutons VOL et TUNE, feux de détresse, aiguilles, rétroviseur, pare-soleil, poignées et loquets des portières | détachés par le script | – |
+| Clé et porte-clés | absents : formes simples (barillet, lame, tête, plaquette) | une vraie clé et son porte-clés |
+| Ceintures | seulement les fentes et les boucles : pas de sangle | deux sangles (posée, attachée) |
+| Poignée au-dessus de la portière passager | absente : les passagers s'agrippent au tableau de bord | une poignée de plafond |
+| Pare-soleil | dos absent (il était collé au plafond) : la face avant est doublée. Deux trous du plafond, cachés derrière, sont bouchés | un vrai dos, avec miroir côté passager |
+| Pendentif du rétroviseur | absent | facultatif |
+| Portières arrière | aucune : la voiture a deux portes, les passagers arrière basculent le siège avant | – |
+| Écran de l'autoradio | texte dessiné dans la texture (« 12:45 », « 21.0 AUTO ») : ne peut pas changer | un écran séparé |
+
+## Lada
+
+Le modèle n'a qu'un volant séparé, sans habitacle détaillé. Il lui faut une fiche (`Create > Tunis Noir > Fiche de véhicule`) et un habitacle.
