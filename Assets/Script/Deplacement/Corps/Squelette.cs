@@ -29,10 +29,21 @@ public class Squelette : MonoBehaviour
         public Quaternion reposBas;
         /// <summary>Talon, dans le repère du pied (jambe seulement).</summary>
         public Vector3 talon;
+        /// <summary>En pose en T, dans le repère du modèle : directions des deux os et axe du coude ou du genou.</summary>
+        public Vector3 directionHaut, directionBas, charniere;
+        public Quaternion reposHaut, reposMilieu;
     }
 
     /// <summary>0 = gauche, 1 = droite.</summary>
     public readonly Membre[] Jambes = new Membre[2], Bras = new Membre[2];
+    /// <summary>Clavicules, 0 = gauche, 1 = droite (null si le modèle n'en a pas).</summary>
+    public readonly Transform[] Epaules = new Transform[2];
+    /// <summary>Doigts, 0 = gauche, 1 = droite.</summary>
+    public readonly Doigts[] Doigts = new Doigts[2];
+    private readonly System.Collections.Generic.Dictionary<Transform, Quaternion> repos = new System.Collections.Generic.Dictionary<Transform, Quaternion>();
+    /// <summary>Rotation d'un os en pose en T, dans le repère du modèle.</summary>
+    public Quaternion Repos(Transform os) => repos.TryGetValue(os, out var r) ? r : Quaternion.identity;
+
     /// <summary>Rotation de la tête et du bassin en pose en T, dans le repère du modèle.</summary>
     public Quaternion ReposTete { get; private set; }
     public Quaternion ReposBassin { get; private set; }
@@ -71,11 +82,17 @@ public class Squelette : MonoBehaviour
                               Os(g ? HumanBodyBones.LeftFoot : HumanBodyBones.RightFoot), Os(g ? HumanBodyBones.LeftToes : HumanBodyBones.RightToes), modele);
             Bras[c] = Creer(Os(g ? HumanBodyBones.LeftUpperArm : HumanBodyBones.RightUpperArm), Os(g ? HumanBodyBones.LeftLowerArm : HumanBodyBones.RightLowerArm),
                             Os(g ? HumanBodyBones.LeftHand : HumanBodyBones.RightHand), Os(g ? HumanBodyBones.LeftMiddleProximal : HumanBodyBones.RightMiddleProximal), modele);
+            Preciser(Jambes[c], modele, Vector3.right);
+            Preciser(Bras[c], modele, g ? Vector3.up : Vector3.down);
+            Epaules[c] = Os(g ? HumanBodyBones.LeftShoulder : HumanBodyBones.RightShoulder);
+            Doigts[c] = new Doigts(Animator, !g);
             // Talon : sous la cheville, 5 cm en arrière
             Vector3 cheville = Jambes[c].bas.position;
             float hauteur = Animator.transform.InverseTransformPoint(cheville).y;
             Jambes[c].talon = Jambes[c].bas.InverseTransformPoint(cheville - Animator.transform.forward * 0.05f - Animator.transform.up * hauteur);
         }
+        repos.Clear();
+        for (var b = HumanBodyBones.Hips; b < HumanBodyBones.LastBone; b++) if (Os(b) != null) repos[Os(b)] = modele * Os(b).rotation;
         var mesures = Animator.TryGetComponent<ApparencePersonnage>(out var ap) && ap.reglages != null ? ap.reglages : reglages;
         Reglages = mesures != null ? Instantiate(mesures) : ScriptableObject.CreateInstance<ReglagesCorps>();
         Reglages.Completer(Animator);
@@ -89,6 +106,37 @@ public class Squelette : MonoBehaviour
         longueur = Vector3.Distance(haut.position, milieu.position) + Vector3.Distance(milieu.position, bas.position),
         reposBas = modele * bas.rotation,
     };
+
+    private static void Preciser(Membre m, Quaternion modele, Vector3 charniere)
+    {
+        m.directionHaut = modele * (m.milieu.position - m.haut.position).normalized;
+        m.directionBas = modele * (m.bas.position - m.milieu.position).normalized;
+        m.charniere = charniere;
+        m.reposHaut = modele * m.haut.rotation;
+        m.reposMilieu = modele * m.milieu.rotation;
+    }
+
+    /// <summary>
+    /// Comme DeuxOs, mais sans dépendre de la pose de l'animation : le coude ou le genou part exactement vers « pli » et les os ne se
+    /// vrillent jamais. Renvoie la distance qui manque (0 = atteint).
+    /// </summary>
+    public static float DeuxOsDirect(Membre m, Vector3 cible, Vector3 pli, float extension = 0.99f)
+    {
+        Vector3 a = m.haut.position;
+        float ab = Vector3.Distance(a, m.milieu.position), bc = Vector3.Distance(m.milieu.position, m.bas.position);
+        Vector3 vers = cible - a;
+        float voulu = vers.magnitude, d = Mathf.Clamp(voulu, Mathf.Abs(ab - bc) + 0.01f, (ab + bc) * extension);
+        if (voulu < 0.0001f) return 0f;
+        vers /= voulu;
+        Vector3 cote = Vector3.ProjectOnPlane(pli, vers).normalized;
+        if (cote == Vector3.zero) cote = Vector3.ProjectOnPlane(Vector3.up, vers).normalized;
+        float cos = Mathf.Clamp((ab * ab + d * d - bc * bc) / (2f * ab * d), -1f, 1f);
+        Vector3 b = a + vers * (ab * cos) + cote * (ab * Mathf.Sqrt(Mathf.Max(0f, 1f - cos * cos))), c = a + vers * d;
+        Vector3 haut = (b - a).normalized, bas = (c - b).normalized, axe = Vector3.Cross(vers, -cote).normalized;
+        m.haut.rotation = Quaternion.LookRotation(haut, axe) * Quaternion.Inverse(Quaternion.LookRotation(m.directionHaut, m.charniere)) * m.reposHaut;
+        m.milieu.rotation = Quaternion.LookRotation(bas, axe) * Quaternion.Inverse(Quaternion.LookRotation(m.directionBas, m.charniere)) * m.reposMilieu;
+        return Mathf.Max(0f, voulu - d);
+    }
 
     /// <summary>
     /// Plie un membre pour que son extrémité atteigne la cible. Le coude ou le genou garde le plan de l'animation ;

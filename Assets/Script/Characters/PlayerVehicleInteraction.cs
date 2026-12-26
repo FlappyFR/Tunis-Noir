@@ -46,9 +46,16 @@ public class PlayerVehicleInteraction : MonoBehaviour
     private EnterableVehicle nearbyVehicle;
     private bool exitRequested;
     private GUIStyle promptStyle;
+    private CorpsConducteur seated;
+    private Etat auVolant;
 
     private void Awake()
     {
+        if (!TryGetComponent(out seated)) seated = gameObject.AddComponent<CorpsConducteur>();
+        if (!TryGetComponent<MainsVolant>(out _)) gameObject.AddComponent<MainsVolant>();
+        if (!TryGetComponent<PiedsPedales>(out _)) gameObject.AddComponent<PiedsPedales>();
+        if (!TryGetComponent<PanneauVoiture>(out _)) gameObject.AddComponent<PanneauVoiture>();
+        auVolant = new Etat("Au volant", Priorites.AuVolant) { PiloteLeCorps = true, PrendLeHaut = true, IK = new Poids() };
         player = GetComponent<ThirdPersonController>();
         weapons = GetComponent<InventaireArmes>();
         characterController = GetComponent<CharacterController>();
@@ -72,6 +79,7 @@ public class PlayerVehicleInteraction : MonoBehaviour
         if (carCamera == null) carCamera = FindAnyObjectByType<CarCamera>();
         if (carCamera == null && thirdPersonCamera != null) carCamera = thirdPersonCamera.gameObject.AddComponent<CarCamera>();
 
+        if (carCamera != null && !carCamera.TryGetComponent<CamerasVehicule>(out _)) carCamera.gameObject.AddComponent<CamerasVehicule>();
         if (thirdPersonCamera == null)
             Debug.LogWarning("PlayerVehicleInteraction : aucune ThirdPersonCamera dans la scène.", this);
 
@@ -131,16 +139,24 @@ public class PlayerVehicleInteraction : MonoBehaviour
         nearbyVehicle = null;
         exitRequested = false;
 
-        // Le personnage disparaît et suit la voiture (enfant de la voiture, au centre)
+        // Le personnage suit la voiture (enfant de la voiture, au centre)
         player.enabled = false;
         characterController.enabled = false;
-        SetVisible(false);
         transform.SetParent(vehicle.transform, true);
         transform.SetPositionAndRotation(vehicle.transform.position, vehicle.transform.rotation);
+        // Il s'assoit au volant. Voiture sans fiche d'habitacle : il disparaît, comme avant.
+        if (vehicle.TryGetComponent<Habitacle>(out var cabin) && seated.Asseoir(cabin, true)) player.Etats.Demander(auVolant);
+        else SetVisible(false);
 
         vehicle.Car.HasDriver = true;
         SetCameraMode(vehicle.Car);
     }
+
+    /// <summary>Monte tout de suite au volant, sans geste (tests, début de mission).</summary>
+    public void MonterToutDeSuite(EnterableVehicle vehicle) { if (!IsInVehicle) Enter(vehicle); }
+
+    /// <summary>Descend tout de suite à cet endroit, sans geste (tests, téléportation).</summary>
+    public void DescendreToutDeSuite(Vector3 position) { if (IsInVehicle) Exit(position); }
 
     // ------------------------------------------------------------------
     // Sortir
@@ -187,6 +203,8 @@ public class PlayerVehicleInteraction : MonoBehaviour
         transform.SetPositionAndRotation(position, rotation);
         Physics.SyncTransforms();
 
+        seated.Lever();
+        player.Etats.Terminer(auVolant);
         characterController.enabled = true;
         player.enabled = true;
         SetVisible(true);

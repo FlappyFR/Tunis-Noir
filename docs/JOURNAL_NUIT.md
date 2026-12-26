@@ -17,8 +17,10 @@ Point de départ : étiquette Git `avant-nuit`. Pour tout annuler : `git reset -
 | DEPLACEMENT | 7. Regard et pivots | faite | 31 réussies |
 | DEPLACEMENT | 8. Sauter, tomber, saut agressif | faite | 59 réussies |
 | VOITURE | 1. Préparer la voiture | faite | 25 réussies : 35 pièces mobiles, 41 points de contact, conduite identique au centimètre |
+| VOITURE | 2. S'asseoir au volant | faite | 22 réussies : mains à moins de 1 cm du volant, deux personnages différents |
 
 Anciens tests (armes, vie, chute) relancés après la dernière étape : 169 réussis, 0 échec. Le jeu compile aussi en dehors de l'éditeur.
+
 
 ## Comment lancer les tests
 
@@ -61,6 +63,10 @@ Menu **Tunis Noir > Essais > Lancer tous les essais**. Le jeu démarre dans la s
 
 - **Habitacle de la Carthago** : tout était d'un seul bloc. Un script a détaché les pédales, le levier, le frein à main, les aiguilles, les boutons, les poignées… sur une copie. Le modèle d'origine n'est pas modifié. Ce qui manque au modèle est dans `docs/VOITURE_A_FAIRE.md`.
 - **Rapports et régime** : la conduite n'en a pas. Ils sont calculés à côté, seulement pour le levier, les aiguilles et le son. Aucun effet sur la conduite.
+
+- **Assis au volant** : tout est calculé d'après la vraie voiture et le squelette, sans animation. Le siège, le dossier et la profondeur du volant se règlent tout seuls selon la taille du personnage. Un second modèle marche sans rien changer.
+- **Voitures sans fiche** (la Lada) : le personnage disparaît en montant, comme avant.
+- **Panneau de test de la voiture : F3.** La vue depuis le siège passager s'y allume, seulement dans l'éditeur.
 
 ## Problèmes notés
 

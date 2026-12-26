@@ -67,6 +67,16 @@ public static class PreparerCarthago
             restes[$"Door_{cote}_LOD0"] = d.Reste($"Door_{cote}_LOD0 (sans poignée ni loquet)");
         }
 
+        // --- Sièges : le dossier s'incline, les rails restent au plancher ---
+        foreach (var (nom, s) in new[] { ("Driver", -1f), ("Passenger", 1f) })
+        {
+            d = new Decoupe(modele, Trouver(modele, $"Seat_{nom}_LOD0"));
+            Prendre($"Dossier_{nom}_LOD0", $"Seat_{nom}", V(s * 0.370f, 0.400f, -0.310f), ("Leather", V(s * 0.370f, 0.667f, -0.398f)), ("Leather", V(s * 0.370f, 1.058f, -0.590f)),
+                    ("Chrome", V(s * 0.300f, 0.955f, -0.532f)), ("Chrome", V(s * 0.440f, 0.955f, -0.532f)));
+            Prendre($"Rails_{nom}_LOD0", I, V(s * 0.370f, 0.221f, -0.100f), ("Steel", V(s * 0.560f, 0.221f, -0.100f)), ("Steel", V(s * 0.180f, 0.222f, -0.100f)));
+            restes[$"Seat_{nom}_LOD0"] = d.Reste($"Seat_{nom}_LOD0 (sans dossier ni rails)");
+        }
+
         var noir = Matiere(modele, "C406_BlackPlastic"); var chrome = Matiere(modele, "C406_Chrome");
         var surface = Decoupe.Surface(modele, r => !r.name.StartsWith("Glass"));
 
@@ -265,6 +275,8 @@ public static class PreparerCarthago
         Piece(P.Coffre, "Trunk", x, 75f);
         Piece(P.SiegeConducteur, "Seat_Driver", z, 0.1f);
         Piece(P.SiegePassager, "Seat_Passenger", z, 0.1f);
+        Piece(P.DossierConducteur, "Dossier_Driver_LOD0", -x, 40f);
+        Piece(P.DossierPassager, "Dossier_Passenger_LOD0", -x, 40f);
 
         foreach (float s in new[] { -1f, 1f })
         {
@@ -280,8 +292,8 @@ public static class PreparerCarthago
             Contact(g ? C.BoucleGauche : C.BoucleDroite, P.Aucune, V(s * 0.119f, 0.455f, -0.300f), y, V(0f, 0f, 1f), false);
             Contact(g ? C.EntreeGauche : C.EntreeDroite, P.Aucune, V(s * 1.40f, 0f, -0.45f), y, V(-s, 0f, 0.35f), false);
             // L'articulation de la hanche une fois assis, et le haut du dossier
-            Contact(g ? C.AssiseConducteur : C.AssisePassager, g ? P.SiegeConducteur : P.SiegePassager, V(s * 0.37f, 0.515f, -0.275f), y, z, false);
-            Contact(g ? C.DossierConducteur : C.DossierPassager, g ? P.SiegeConducteur : P.SiegePassager, V(s * 0.37f, 0.93f, -0.50f), y, -z);
+            Contact(g ? C.AssiseConducteur : C.AssisePassager, g ? P.SiegeConducteur : P.SiegePassager, V(s * 0.37f, 0.47f, -0.165f), y, z, false);
+            Contact(g ? C.DossierConducteur : C.DossierPassager, g ? P.DossierConducteur : P.DossierPassager, V(s * 0.37f, 0.93f, -0.50f), y, -z);
         }
         Contact(C.Accelerateur, P.Accelerateur, V(-0.240f, 0.318f, 0.735f), V(0f, 0.45f, -0.9f), y, true, true);
         Contact(C.Frein, P.Frein, V(-0.390f, 0.352f, 0.735f), V(0f, 0.45f, -0.9f), y, true, true);
@@ -303,6 +315,9 @@ public static class PreparerCarthago
         Contact(C.Retroviseur, P.Retroviseur, V(-0.045f, 1.165f, 0.176f), V(0f, -0.25f, -1f), y);
         Contact(C.TableauPassager, P.Aucune, V(0.42f, 0.86f, 0.47f), V(0f, 0.8f, -0.6f), V(0f, 0.6f, 0.8f), true, true);
 
+        f.dossier = 23.5f;
+        f.plancher = 0.219f;
+        f.hauteurSousPlafond = 1.31f - 0.47f;
         foreach (var p in f.pieces) p.nom = $"{p.piece} ({p.objet})";
         EditorUtility.SetDirty(f);
         return f;

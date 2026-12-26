@@ -89,14 +89,30 @@ public class Habitacle : MonoBehaviour
         m.t.localRotation = m.rotation * r;
     }
 
-    /// <summary>Fait glisser la pièce le long de son axe, en mètres.</summary>
-    public void Glisser(PieceVehicule p, float distance)
+    /// <summary>Fait glisser la pièce le long de son axe, en mètres. monte : en plus, vers le haut (siège réglable en hauteur).</summary>
+    public void Glisser(PieceVehicule p, float distance, float monte = 0f)
     {
         Preparer();
-        if (!pieces.TryGetValue(p, out var m) || !m.EnPlace || m.valeur == distance) return;
-        m.valeur = distance;
-        m.t.localPosition = m.position + m.rotation * (m.axe * distance);
+        if (!pieces.TryGetValue(p, out var m) || !m.EnPlace || (m.valeur == distance && m.valeur2 == monte)) return;
+        (m.valeur, m.valeur2) = (distance, monte);
+        m.t.localPosition = m.position + m.rotation * (m.axe * distance) + Vector3.up * monte;
     }
+
+    /// <summary>Colonne de direction réglable : le volant sort de cette distance vers le conducteur, en mètres.</summary>
+    public float ProfondeurVolant
+    {
+        get => profondeur;
+        set
+        {
+            Preparer();
+            value = fiche != null ? Mathf.Clamp(value, 0f, fiche.reglageDuVolant) : 0f;
+            if (value == profondeur || !pieces.TryGetValue(PieceVehicule.Volant, out var m) || !m.EnPlace) return;
+            m.position += m.rotation * (m.axe * (value - profondeur));
+            m.t.localPosition = m.position;
+            profondeur = value;
+        }
+    }
+    private float profondeur;
 
     // ------------------------------------------------------------------
     // Points de contact

@@ -35,7 +35,7 @@ public static partial class EssaisVoiture
         var fbx = AssetDatabase.LoadAssetAtPath<GameObject>(Modele).transform;
         int avant = Triangles(fbx, "Interior_LOD0"), apres = Triangles(h.transform, "Interior_LOD0");
         foreach (var f in h.transform.GetComponentsInChildren<MeshFilter>(true))
-            if (f.transform.parent.name == "Interior" && f.name != "Interior_LOD0" && f.name.EndsWith("_LOD0") && f.name != "Clef_LOD0")
+            if (f.transform.parent.name == "Interior" && f.name != "Interior_LOD0" && f.name.EndsWith("_LOD0") && f.name != "Clef_LOD0" && !f.name.StartsWith("Rails"))
                 apres += f.sharedMesh.triangles.Length / 3 / (f.name.StartsWith("PareSoleil") ? 2 : 1);
         b.Vrai("l'habitacle garde tous ses triangles (plus ceux qui bouchent le plafond)", apres >= avant && apres <= avant + 8, $"{apres} pour {avant}");
         b.Vrai("le volant a de vraies mesures", Mathf.Abs(h.Fiche.rayonDuVolant - 0.188f) < 0.006f && h.Fiche.rayonDuBoudin is > 0.008f and < 0.02f, $"rayon {h.Fiche.rayonDuVolant * 100f:0.0} cm, boudin {h.Fiche.rayonDuBoudin * 100f:0.0} cm");
@@ -55,6 +55,112 @@ public static partial class EssaisVoiture
         b.Vrai("le frein à main se lève", Bouge(PieceVehicule.FreinAMain, ContactVehicule.FreinAMain, 24f).y > 0.05f);
         b.Vrai("la poignée se tire vers l'extérieur", Bouge(PieceVehicule.PoigneeGauche, ContactVehicule.PoigneeGauche, 28f).x < -0.005f);
         b.Vrai("le pare-soleil descend", Bouge(PieceVehicule.PareSoleilGauche, ContactVehicule.PareSoleilGauche, 95f).y < -0.08f);
+        UnityEngine.Object.Destroy(h.gameObject);
+    }
+
+    /// <summary>Le joueur est au volant d'une voiture neuve.</summary>
+    internal static async Awaitable<(Habitacle h, CorpsConducteur corps)> AuVolant(Banc b, Vector3? position = null)
+    {
+        await b.Placer(new Vector3(-20f, 0f, 0f));
+        var h = await Auto(b, position);
+        b.Joueur.GetComponent<PlayerVehicleInteraction>().MonterToutDeSuite(h.GetComponent<EnterableVehicle>());
+        await b.Image(5);
+        return (h, b.Joueur.GetComponent<CorpsConducteur>());
+    }
+
+    // Distance entre le cercle du volant et le creux de la main (paume et doigts), en mètres
+    internal static float MainAuVolant(Habitacle h, CorpsConducteur corps, int c)
+    {
+        h.PointDuVolant(0f, out var haut, out var dehors, out _, out var vers);
+        Vector3 centre = haut - dehors * h.Fiche.rayonDuVolant;
+        var a = b_(corps, c, HumanBodyBones.LeftMiddleProximal, HumanBodyBones.RightMiddleProximal);
+        var f = b_(corps, c, HumanBodyBones.LeftMiddleDistal, HumanBodyBones.RightMiddleDistal);
+        // Le cercle passe entre la base du majeur et sa dernière phalange : distance de chacun au boudin, moins l'épaisseur du doigt
+        float D(Vector3 p)
+        {
+            Vector3 d = p - centre; float hauteur = Vector3.Dot(d, vers); float r = (d - vers * hauteur).magnitude;
+            return Mathf.Max(0f, new Vector2(r - h.Fiche.rayonDuVolant, hauteur).magnitude - h.Fiche.rayonDuBoudin - 0.009f);
+        }
+        return Mathf.Max(D(a), D(f));
+    }
+
+    private static Vector3 b_(CorpsConducteur corps, int c, HumanBodyBones g, HumanBodyBones d) => corps.Corps.Animator.GetBoneTransform(c == 0 ? g : d).position;
+
+    [Essai("Voiture", 110)]
+    public static async Awaitable Assis(Banc b)
+    {
+        var (h, corps) = await AuVolant(b);
+        await b.FinImage();
+        VerifierAssis(b, h, corps, "zezette");
+
+        // Le corps reste à sa place quand la voiture roule, tourne et penche
+        b.Appuyer(Key.W); await b.Attendre(2.5f); b.Appuyer(Key.D);
+        float pireMain = 0f, pirePied = 0f, pireTete = 0f;
+        Vector3 bassin = corps.Local(corps.Corps.Bassin.position);
+        for (int i = 0; i < 90; i++)
+        {
+            await b.FinImage();
+            for (int c = 0; c < 2; c++) pireMain = Mathf.Max(pireMain, h.AngleVolant is > -35f and < 35f ? MainAuVolant(h, corps, c) : 0f);
+            pirePied = Mathf.Max(pirePied, corps.Pieds[1].Manque);
+            pireTete = Mathf.Max(pireTete, (corps.Local(corps.Corps.Bassin.position) - bassin).magnitude);
+        }
+        b.Vrai("en roulant : mains sur le volant à 1,5 cm près", pireMain < 0.015f, $"{pireMain * 100f:0.0} cm");
+        b.Vrai("en roulant : pied sur la pédale, bassin fixe", pirePied < 0.01f && pireTete < 0.03f, $"{pirePied * 100f:0.0} cm, {pireTete * 100f:0.0} cm");
+
+        // Du frein à l'accélérateur
+        b.ToutRelacher(); await b.Attendre(0.3f);
+        await b.FinImage();
+        b.Vrai("pied droit sur l'accélérateur", Equals(corps.Pieds[1].Cible, PieceVehicule.Accelerateur));
+        b.Appuyer(Key.S);
+        float t = await b.Jusqua(() => Equals(corps.Pieds[1].Cible, PieceVehicule.Frein) && corps.Pieds[1].Pose, 1f);
+        b.Vrai("il passe au frein en moins de 0,15 s", t < 0.15f, $"{t:0.00} s");
+        b.ToutRelacher();
+
+        b.Joueur.GetComponent<PlayerVehicleInteraction>().DescendreToutDeSuite(new Vector3(-20f, 0f, 0f));
+        await b.Attendre(0.5f);
+        await b.FinImage();
+        b.Vrai("à pied : ses animations reviennent", !corps.Assis && corps.Corps.Animator.enabled && corps.Corps.Tete.position.y - b.Pos.y > 1.4f && b.Etats.Nom == "Immobile", $"tête à {corps.Corps.Tete.position.y - b.Pos.y:0.00} m, {b.Etats.Nom}");
+        UnityEngine.Object.Destroy(h.gameObject);
+    }
+
+
+    private static void VerifierAssis(Banc b, Habitacle h, CorpsConducteur corps, string qui)
+    {
+        for (int c = 0; c < 2; c++)
+        {
+            string cote = c == 0 ? "gauche" : "droite";
+            var br = corps.Corps.Bras[c]; var j = corps.Corps.Jambes[c];
+            float coude = Vector3.Angle(br.haut.position - br.milieu.position, br.bas.position - br.milieu.position), genou = Vector3.Angle(j.haut.position - j.milieu.position, j.bas.position - j.milieu.position);
+            b.Vrai($"{qui} : main {cote} autour du volant à 1,5 cm près", MainAuVolant(h, corps, c) < 0.015f && corps.Mains[c].Manque < 0.005f, $"{MainAuVolant(h, corps, c) * 100f:0.0} cm");
+            b.Vrai($"{qui} : coude et genou {cote} pliés naturellement", coude is > 95f and < 150f && genou is > 80f and < 150f, $"coude {coude:0}°, genou {genou:0}°");
+            Vector3 k = corps.Local(br.milieu.position);
+            b.Vrai($"{qui} : coude {cote} dans la voiture", Mathf.Abs(k.x) < 0.73f && k.y > 0.45f, k.ToString("F2"));
+        }
+        float crane = corps.Crane();
+        b.Vrai($"{qui} : la tête ne touche pas le plafond", crane is > 1.1f and < 1.30f, $"{crane:0.00} m sous 1,31 m");
+        b.Vrai($"{qui} : pied droit sur l'accélérateur", corps.Pieds[1].Manque < 0.01f && Equals(corps.Pieds[1].Cible, PieceVehicule.Accelerateur));
+        b.Note($"{qui} : siège {corps.Siege * 100f:0} cm, dossier {corps.Dossier:0}°, volant {h.ProfondeurVolant * 100f:0} cm");
+    }
+
+    [Essai("Voiture", 111)]
+    public static async Awaitable AutrePersonnage(Banc b)
+    {
+        // Un autre modèle, plus grand ou plus petit : même code, aucun réglage
+        await b.Placer(new Vector3(-20f, 0f, 0f));
+        var h = await Auto(b);
+        var copie = UnityEngine.Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Characters/Rocketbox/Male_Adult_01.prefab"), h.transform);
+        copie.transform.localPosition = Vector3.zero;
+        var corps = copie.AddComponent<CorpsConducteur>();
+        copie.AddComponent<MainsVolant>();
+        copie.AddComponent<PiedsPedales>();
+        b.Vrai("Rocketbox s'assoit", corps.Asseoir(h, true));
+        await b.Image(3);
+        await b.FinImage();
+        VerifierAssis(b, h, corps, "Rocketbox");
+        b.OuvrirPlanche(560, 420, 3, 1);
+        EssaisPhotosVoiture.Eclairer(h);
+        EssaisPhotosVoiture.Cabine(b, h, 0, 5, 12);
+        b.FermerPlanche("assis_rocketbox");
         UnityEngine.Object.Destroy(h.gameObject);
     }
 

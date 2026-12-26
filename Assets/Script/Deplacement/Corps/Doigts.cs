@@ -1,0 +1,112 @@
+using UnityEngine;
+
+/// <summary>Les doigts d'une main, préparés en pose en T (paumes vers le bas, pouces devant). Marche avec tout squelette Humanoid.</summary>
+public sealed class Doigts
+{
+    // Flexion des phalanges : pouce, index, majeur, annulaire, auriculaire (trois valeurs chacun) ; puis opposition du pouce
+    public static readonly float[] Detendus = { 6f, 12f, 10f,  14f, 20f, 12f,  18f, 24f, 14f,  20f, 26f, 15f,  22f, 27f, 16f,  12f };
+    public static readonly float[] Ouverts = { 0f, 2f, 2f,  6f, 10f, 6f,  7f, 11f, 6f,  8f, 12f, 7f,  10f, 14f, 8f,  8f };
+    public static readonly float[] Volant = { 12f, 22f, 20f,  50f, 74f, 40f,  54f, 76f, 42f,  55f, 76f, 42f,  52f, 74f, 40f,  30f };
+    public static readonly float[] Index = { 16f, 30f, 22f,  10f, 12f, 8f,  62f, 78f, 40f,  66f, 80f, 40f,  66f, 80f, 40f,  36f };
+    public static readonly float[] Pommeau = { 10f, 22f, 16f,  30f, 44f, 26f,  34f, 48f, 28f,  36f, 48f, 28f,  38f, 46f, 28f,  34f };
+    public static readonly float[] Plats = { 0f, 4f, 4f,  2f, 4f, 3f,  2f, 4f, 3f,  2f, 4f, 3f,  3f, 5f, 3f,  4f };
+    public static readonly float[] Pince = { 20f, 28f, 16f,  44f, 46f, 22f,  50f, 58f, 30f,  58f, 66f, 34f,  62f, 70f, 36f,  44f };
+
+    private readonly Transform[,] os = new Transform[5, 3];
+    private readonly Quaternion[,] repos = new Quaternion[5, 3];
+    private readonly Vector3[,] axe = new Vector3[5, 3];
+    private readonly Vector3 axeOpposition;
+
+    /// <summary>Du repère de l'os de la main à : avant = doigts, haut = pouce.</summary>
+    public readonly Quaternion Repere;
+    /// <summary>Du poignet à la base du majeur, en mètres.</summary>
+    public readonly float LongueurPaume;
+
+    public Doigts(Animator animator, bool droite)
+    {
+        Transform Os(HumanBodyBones g, HumanBodyBones d) => animator.GetBoneTransform(droite ? d : g);
+        Transform main = Os(HumanBodyBones.LeftHand, HumanBodyBones.RightHand), coude = Os(HumanBodyBones.LeftLowerArm, HumanBodyBones.RightLowerArm);
+        Transform majeur = Os(HumanBodyBones.LeftMiddleProximal, HumanBodyBones.RightMiddleProximal);
+        Vector3 vers = (majeur != null ? majeur.position - main.position : main.position - coude.position).normalized;
+        Vector3 pouce = Vector3.ProjectOnPlane(animator.transform.forward, vers).normalized, paume = -animator.transform.up;
+        LongueurPaume = majeur != null ? Vector3.Distance(majeur.position, main.position) : 0.09f;
+        Repere = Quaternion.Inverse(main.rotation) * Quaternion.LookRotation(vers, pouce);
+        Vector3 flexion = Vector3.Cross(vers, paume).normalized;
+        for (int i = 0; i < 5; i++)
+        {
+            int premier = (int)(droite ? HumanBodyBones.RightThumbProximal : HumanBodyBones.LeftThumbProximal) + i * 3;
+            for (int j = 0; j < 3; j++)
+            {
+                var o = os[i, j] = animator.GetBoneTransform((HumanBodyBones)(premier + j));
+                if (o == null) continue;
+                repos[i, j] = o.localRotation;
+                Vector3 a = flexion;
+                if (i == 0)
+                {
+                    // Le pouce plie vers la paume autour de son propre axe
+                    var suite = j < 2 ? animator.GetBoneTransform((HumanBodyBones)(premier + j + 1)) : null;
+                    Vector3 direction = suite != null ? (suite.position - o.position).normalized : j > 0 && os[i, j - 1] != null ? (o.position - os[i, j - 1].position).normalized : pouce;
+                    a = Vector3.Cross(direction, vers * 0.4f - pouce).normalized;
+                    if (a.sqrMagnitude < 0.5f) a = flexion;
+                }
+                axe[i, j] = Quaternion.Inverse(o.rotation) * a;
+                if (i == 0 && j == 0) axeOpposition = Quaternion.Inverse(o.rotation) * (droite ? vers : -vers);
+            }
+        }
+    }
+
+    /// <summary>
+    /// Flexion des doigts pour entourer un cylindre (volant, levier, poignée...). centre et axe : dans le repère de la main
+    /// (x vers la droite du repère, y = pouce, z = doigts), en mètres. Chaque phalange se pose à la surface. À calculer une fois, pas à chaque image.
+    /// </summary>
+    public float[] Entourer(Transform main, Vector3 centre, Vector3 axe, float rayon, float[] pouce, float chair = 0.0085f)
+    {
+        var f = (float[])Volant.Clone();
+        for (int k = 0; k < 3; k++) f[k] = pouce[k];
+        f[15] = pouce[15];
+        var garde = new Quaternion[5, 3];
+        for (int i = 0; i < 5; i++) for (int j = 0; j < 3; j++) if (os[i, j] != null) garde[i, j] = os[i, j].localRotation;
+        Quaternion repere = main.rotation * Repere;
+        Vector3 c = main.position + repere * centre, a = (repere * axe).normalized;
+        float Distance(Vector3 p) => Vector3.ProjectOnPlane(p - c, a).magnitude;
+        for (int i = 1; i < 5; i++)
+        {
+            for (int j = 0; j < 3; j++) if (os[i, j] != null) os[i, j].localRotation = repos[i, j];
+            for (int j = 0; j < 3; j++)
+            {
+                if (os[i, j] == null) continue;
+                // Bout de cette phalange : l'os suivant, ou la même longueur que la précédente pour la dernière
+                Vector3 bout = j < 2 && os[i, j + 1] != null ? os[i, j + 1].localPosition : os[i, j].InverseTransformVector(os[i, j].position - os[i, j - 1].position) * 0.85f;
+                float voulu = 95f;
+                for (float x = 0f; x <= 95f; x += 1f)
+                {
+                    os[i, j].localRotation = repos[i, j] * Quaternion.AngleAxis(x, axe_(i, j));
+                    if (Distance(os[i, j].TransformPoint(bout)) > rayon + chair) continue;
+                    voulu = x;
+                    break;
+                }
+                f[i * 3 + j] = voulu;
+                os[i, j].localRotation = repos[i, j] * Quaternion.AngleAxis(voulu, axe_(i, j));
+            }
+        }
+        for (int i = 0; i < 5; i++) for (int j = 0; j < 3; j++) if (os[i, j] != null) os[i, j].localRotation = garde[i, j];
+        return f;
+    }
+    private Vector3 axe_(int i, int j) => axe[i, j];
+
+    public Transform Bout(int doigt) => os[doigt, 2] != null ? os[doigt, 2] : os[doigt, 1];
+
+    public void Plier(float[] flexions, float poids = 1f)
+    {
+        if (poids <= 0f) return;
+        for (int i = 0; i < 5; i++)
+            for (int j = 0; j < 3; j++)
+            {
+                if (os[i, j] == null) continue;
+                Quaternion pliee = repos[i, j];
+                if (i == 0 && j == 0) pliee *= Quaternion.AngleAxis(flexions[15], axeOpposition);
+                pliee *= Quaternion.AngleAxis(flexions[i * 3 + j], axe[i, j]);
+                os[i, j].localRotation = Quaternion.Slerp(os[i, j].localRotation, pliee, poids);
+            }
+    }
+}

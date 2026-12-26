@@ -10,7 +10,7 @@ public enum PieceVehicule
     AiguilleRegime = 20, AiguilleVitesse = 21, AiguilleEssence = 22, AiguilleTemperature = 23,
     Retroviseur = 30, PareSoleilGauche = 31, PareSoleilDroit = 32, BalaiGauche = 33, BalaiDroit = 34, Pendentif = 35,
     PortiereGauche = 40, PortiereDroite = 41, PoigneeGauche = 42, PoigneeDroite = 43, LoquetGauche = 44, LoquetDroit = 45,
-    VitreGauche = 46, VitreDroite = 47, Capot = 48, Coffre = 49, SiegeConducteur = 50, SiegePassager = 51,
+    VitreGauche = 46, VitreDroite = 47, Capot = 48, Coffre = 49, SiegeConducteur = 50, SiegePassager = 51, DossierConducteur = 52, DossierPassager = 53,
 }
 
 /// <summary>Endroits que le corps touche.</summary>
@@ -62,6 +62,7 @@ public class FicheVehicule : ScriptableObject
     [Tooltip("Rayon du cercle, au milieu du boudin.")] public float rayonDuVolant = 0.187f;
     [Tooltip("Rayon du boudin.")] public float rayonDuBoudin = 0.0145f;
     [Tooltip("Distance entre le pivot et le plan du cercle, vers le conducteur.")] public float hauteurDuCercle;
+    [Tooltip("La colonne peut sortir de cette distance vers le conducteur, en mètres.")] public float reglageDuVolant = 0.04f;
     [Tooltip("Angle du volant pour 1° aux roues.")] public float rapportDeDirection = 15f;
     [Tooltip("Vitesse maximale du volant affiché, en degrés par seconde.")] public float vitesseDuVolant = 700f;
 
@@ -80,9 +81,12 @@ public class FicheVehicule : ScriptableObject
     public float degresParKmh = 1.0875f;
 
     [Header("Sièges")]
-    [Tooltip("Inclinaison du dossier depuis la verticale, en degrés.")] public float dossier = 22f;
-    [Tooltip("Le siège peut avancer ou reculer de cette distance.")] public float coursesDuSiege = 0.1f;
-    [Tooltip("Hauteur du plafond au-dessus de l'assise, à la tête.")] public float hauteurSousPlafond = 0.86f;
+    [Tooltip("Inclinaison du dossier depuis la verticale dans le modèle, en degrés.")] public float dossier = 22f;
+    [Tooltip("Réglage possible du dossier, en degrés depuis la verticale.")] public Vector2 reglageDossier = new Vector2(12f, 36f);
+    [Tooltip("Le siège peut descendre de cette distance pour une personne très grande.")] public float baisseDuSiege = 0.03f;
+    [Tooltip("Le siège peut reculer (x) ou avancer (y) de cette distance.")] public Vector2 courseDuSiege = new Vector2(0.10f, 0.12f);
+    [Tooltip("Hauteur du plafond au-dessus de l'articulation de la hanche, à la tête.")] public float hauteurSousPlafond = 0.86f;
+    [Tooltip("Hauteur du plancher sous les pédales.")] public float plancher = 0.2f;
 
     private void OnValidate()
     {
