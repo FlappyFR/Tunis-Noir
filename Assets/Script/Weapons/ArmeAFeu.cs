@@ -64,6 +64,7 @@ public class ArmeAFeu : MonoBehaviour
     private PostureTir posture;
     private BloomEtRecul bloom;
     private bool etaitLevee;
+    private float rechargeAuto = -1f; // moment où la recharge automatique commence, -1 = aucune
     private double prochainTir;
     private float ecoule, duree;
     private static readonly RaycastHit[] touches = new RaycastHit[64];
@@ -151,6 +152,7 @@ public class ArmeAFeu : MonoBehaviour
     public void Interrompre()
     {
         TirEnAttente = false;
+        rechargeAuto = -1f;
         if (posture != null) posture.OublierLeTir();
         if (!Occupee) return;
         EnRecharge = EnDeblocage = false;
@@ -172,6 +174,7 @@ public class ArmeAFeu : MonoBehaviour
     private void Commencer(float secondes)
     {
         TirEnAttente = false;
+        rechargeAuto = -1f;
         posture.OublierLeTir();
         ecoule = 0f;
         duree = secondes;
@@ -194,6 +197,12 @@ public class ArmeAFeu : MonoBehaviour
             if (imageDuDebut != Time.frameCount) ecoule += Time.deltaTime; // le temps compte à partir de l'ordre
             if (ecoule >= duree) Terminer();
             return;
+        }
+
+        if (rechargeAuto >= 0f && Time.time >= rechargeAuto)
+        {
+            rechargeAuto = -1f;
+            if (Etat.balles <= 0 && Recharger()) return;
         }
 
         if (!TirEnAttente) return;
@@ -242,6 +251,7 @@ public class ArmeAFeu : MonoBehaviour
         {
             if (Modele != null) Modele.JouerVide();
             ClicAVide?.Invoke();
+            if (!Etat.enrayee && Reglages.rechargeAutomatique) Recharger(); // sans effet si la réserve est vide
             return false;
         }
 
@@ -256,6 +266,7 @@ public class ArmeAFeu : MonoBehaviour
         }
 
         Etat.balles--;
+        if (Etat.balles <= 0 && Reglages.rechargeAutomatique) rechargeAuto = Time.time + Reglages.delaiRechargeAutomatique;
         LancerLaBalle(maintenant);
         bloom.SignalerTir();
         posture.SignalerTir();

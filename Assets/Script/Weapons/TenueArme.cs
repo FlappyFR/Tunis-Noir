@@ -91,7 +91,7 @@ public class TenueArme : MonoBehaviour
     private PostureTir posture;
 
     private float niveau, visee, recharge, etui, prise, soutien, regardArme;
-    private float coup, coupLateral, angleJambes, vitesseJambes;
+    private float coup, coupVoulu, vitesseCoup, coupLateral, angleJambes, vitesseJambes;
     private float etape;                              // avancement de la recharge à l'image précédente
     private Vector3 epaulesLissees, bassinLisse;
     private bool lissageInitialise;
@@ -117,8 +117,8 @@ public class TenueArme : MonoBehaviour
 
     private void SurTir(ArmeAFeu.TirEffectue tir)
     {
-        coup = Mathf.Min(1.5f, coup + 1f);
-        coupLateral = Random.Range(-1f, 1f);
+        coupVoulu = Mathf.Min(2.4f, coupVoulu + 1.9f);
+        coupLateral = Mathf.Lerp(coupLateral, Random.Range(-1f, 1f), 0.6f);
     }
 
     // ------------------------------------------------------------------
@@ -329,14 +329,16 @@ public class TenueArme : MonoBehaviour
                        : inventaire.Etape == InventaireArmes.EtapeChangement.Sortie && inventaire.ProgressionEtape < 0.42f;
         etui = Mathf.MoveTowards(etui, versLEtui ? 1f : 0f, dt / 0.2f);
 
-        // Recul dans les bras : sec au départ, puis ramené par les muscles
-        coup = coup < 0.01f ? 0f : coup * Mathf.Exp(-13f * dt);
+        // Recul dans les bras : départ progressif mais rapide, puis ramené en douceur par les muscles
+        coupVoulu = coupVoulu < 0.005f ? 0f : coupVoulu * Mathf.Exp(-13f * dt);
+        if (dt > 0f) coup = Mathf.SmoothDamp(coup, coupVoulu, ref vitesseCoup, 0.045f, float.PositiveInfinity, dt);
+        if (coupVoulu == 0f && coup < 0.002f) coup = vitesseCoup = 0f;
     }
 
     private void ToutRelacher()
     {
         AbandonnerLaRecharge();
-        niveau = visee = recharge = etui = soutien = regardArme = coup = angleJambes = vitesseJambes = 0f;
+        niveau = visee = recharge = etui = soutien = regardArme = coup = coupVoulu = vitesseCoup = angleJambes = vitesseJambes = 0f;
         lissageInitialise = false;
     }
 

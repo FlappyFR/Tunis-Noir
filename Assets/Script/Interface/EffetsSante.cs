@@ -10,17 +10,22 @@ using UnityEngine.UI;
 public class EffetsSante : MonoBehaviour
 {
     [Header("Confort")]
-    [Tooltip("Décoché : ni secousse de la barre, ni effet sur les bords de l'écran.")]
-    [SerializeField] private bool secousseEtBords = true;
+    [Tooltip("Décoché : aucun effet sur les bords de l'écran.")]
+    [SerializeField] private bool bordsActifs = true;
+
+    [Header("Dégât reçu")]
+    [SerializeField] private Color couleurDegat = new Color(0.50f, 0.015f, 0.01f, 1f);
+    [Tooltip("Opacité des bords pour une petite blessure, puis pour une grosse (40 points ou plus).")]
+    [SerializeField] private Vector2 opaciteDegat = new Vector2(0.60f, 0.95f);
+    [Tooltip("Temps pour apparaître, puis pour s'effacer en douceur, en secondes.")]
+    [SerializeField] private Vector2 dureeDegat = new Vector2(0.07f, 1.1f);
 
     [Header("État critique")]
     [Tooltip("Battements par seconde. Jamais plus de 2, pour ne pas clignoter.")]
-    [Range(0.25f, 2f)] [SerializeField] private float battementsParSeconde = 1f;
+    [Range(0.25f, 2f)] [SerializeField] private float battementsParSeconde = 0.6f;
     [SerializeField] private Color couleurDesBords = new Color(0.10f, 0.01f, 0.01f, 1f);
     [Tooltip("Opacité des bords entre deux battements, puis au plus fort du battement.")]
-    [SerializeField] private Vector2 opaciteDesBords = new Vector2(0.42f, 0.68f);
-    [Tooltip("Assombrissement bref des bords à chaque dégât.")]
-    [Range(0f, 1f)] [SerializeField] private float opaciteDegat = 0.35f;
+    [SerializeField] private Vector2 opaciteDesBords = new Vector2(0.50f, 0.80f);
 
     [Header("Sons (emplacements vides)")]
     [Tooltip("Un seul battement : il est rejoué à chaque pulsation.")]
@@ -33,8 +38,8 @@ public class EffetsSante : MonoBehaviour
     [SerializeField] private AudioClip sonHorsDeCombat;
     [Range(0f, 1f)] [SerializeField] private float volume = 0.8f;
 
-    public bool SecoussesActives { get => secousseEtBords; set => secousseEtBords = value; }
-    /// <summary>Force du battement en cours, de 0 à 1 (la barre pulse au même rythme).</summary>
+    public bool BordsActifs { get => bordsActifs; set => bordsActifs = value; }
+    /// <summary>Force du battement en cours, de 0 à 1 (les bords pulsent à ce rythme).</summary>
     public float Pulsation { get; private set; }
     public float BattementsParSeconde => Mathf.Clamp(battementsParSeconde, 0.25f, 2f);
     /// <summary>Nombre de battements depuis le début (tests).</summary>
@@ -43,7 +48,10 @@ public class EffetsSante : MonoBehaviour
     private Sante sante;
     private AudioSource source;
     private Image bords;
-    private float phase, presence, degat;
+    /// <summary>Opacité actuelle des bords, de 0 à 1 (tests).</summary>
+    public float Opacite => bords != null && bords.enabled ? bords.color.a : 0f;
+
+    private float phase, presence, degat, forceDegat, depuisDegat = 100f;
 
     private static Sprite degrade;
 
@@ -85,6 +93,7 @@ public class EffetsSante : MonoBehaviour
         sante.BandageCommence -= SurBandage;
         if (bords != null) bords.enabled = false;
         Pulsation = presence = degat = 0f;
+        depuisDegat = 100f;
     }
 
     private void OnDestroy() { if (bords != null) Destroy(bords.gameObject); }
@@ -92,7 +101,9 @@ public class EffetsSante : MonoBehaviour
     private void SurSanteChangee(float ancienne, float nouvelle, float plafond)
     {
         if (nouvelle >= ancienne) return;
-        degat = Mathf.Max(degat, Mathf.Lerp(0.4f, 1f, (ancienne - nouvelle) / 40f));
+        // Une nouvelle blessure repart de ce qui est déjà visible : pas de clignotement sous des tirs répétés
+        forceDegat = Mathf.Max(degat, Mathf.Lerp(opaciteDegat.x, opaciteDegat.y, (ancienne - nouvelle) / 40f));
+        depuisDegat = degat / forceDegat * dureeDegat.x;
         Jouer(sonDegat);
     }
 
@@ -105,9 +116,9 @@ public class EffetsSante : MonoBehaviour
     private void Update()
     {
         bool critique = sante.EstCritique;
-        if (!critique && presence <= 0f && degat <= 0f)
+        if (!critique && presence <= 0f && depuisDegat >= dureeDegat.x + dureeDegat.y)
         {
-            Pulsation = 0f;
+            Pulsation = degat = 0f;
             if (bords.enabled) bords.enabled = false;
             return; // tout va bien : rien à calculer
         }
@@ -123,17 +134,24 @@ public class EffetsSante : MonoBehaviour
                 Jouer(battementDeCoeur);
             }
             // Un battement : monte vite, retombe lentement
-            Pulsation = phase < 0.12f ? Mathf.SmoothStep(0f, 1f, phase / 0.12f) : Mathf.Pow(1f - (phase - 0.12f) / 0.88f, 2.2f);
+            Pulsation = phase < 0.18f ? Mathf.SmoothStep(0f, 1f, phase / 0.18f) : 1f - Mathf.SmoothStep(0f, 1f, (phase - 0.18f) / 0.82f);
         }
         else Pulsation = 0f;
 
         presence = Mathf.MoveTowards(presence, critique ? 1f : 0f, dt / 0.6f);
-        degat = Mathf.MoveTowards(degat, 0f, dt / 0.45f);
+        depuisDegat += dt;
+        degat = forceDegat * (depuisDegat < dureeDegat.x
+            ? Mathf.SmoothStep(0f, 1f, depuisDegat / Mathf.Max(0.001f, dureeDegat.x))
+            : 1f - Mathf.SmoothStep(0f, 1f, (depuisDegat - dureeDegat.x) / Mathf.Max(0.001f, dureeDegat.y)));
 
-        float opacite = Mathf.Max(presence * Mathf.Lerp(opaciteDesBords.x, opaciteDesBords.y, Pulsation), degat * opaciteDegat);
-        bool visible = secousseEtBords && opacite > 0.001f;
+        float critiqueVisible = presence * Mathf.Lerp(opaciteDesBords.x, opaciteDesBords.y, Pulsation);
+        float opacite = 1f - (1f - critiqueVisible) * (1f - degat); // les deux se superposent
+        bool visible = bordsActifs && opacite > 0.001f;
         if (bords.enabled != visible) bords.enabled = visible;
-        if (visible) bords.color = new Color(couleurDesBords.r, couleurDesBords.g, couleurDesBords.b, couleurDesBords.a * opacite);
+        if (!visible) return;
+        Color couleur = Color.Lerp(couleurDesBords, couleurDegat, degat / opacite);
+        couleur.a = opacite;
+        bords.color = couleur;
     }
 
     private void Jouer(AudioClip clip)
@@ -155,7 +173,7 @@ public class EffetsSante : MonoBehaviour
                 {
                     float u = (x + 0.5f) / n * 2f - 1f, v = (y + 0.5f) / n * 2f - 1f;
                     float d = Mathf.Sqrt(u * u + v * v) / 1.41421f;
-                    pixels[y * n + x] = new Color32(255, 255, 255, (byte)(255f * Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.42f, 1f, d))));
+                    pixels[y * n + x] = new Color32(255, 255, 255, (byte)(255f * Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.36f, 0.92f, d))));
                 }
             texture.SetPixels32(pixels);
             texture.Apply();

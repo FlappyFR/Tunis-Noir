@@ -126,7 +126,7 @@ public class PanneauDeTest : MonoBehaviour
         texte = InterfaceJeu.Texte("Valeurs", racine, haut, new Vector2(20f, -16f), new Vector2(430f, 340f), 19, TextAnchor.UpperLeft, new Color(0.95f, 0.93f, 0.89f));
 
         string[] noms = { "Perdre 10", "Perdre 18,49", "Perdre 100", "Poser un bandage", "Pharmacie (+50)", "Infirmier (tout)",
-                          "Tout remettre à neuf", "Munitions pleines", "Secousse et bords", "Barre toujours visible" };
+                          "Tout remettre à neuf", "Munitions pleines", "Bords de l'écran", "Barre toujours visible" };
         UnityEngine.Events.UnityAction[] actions =
         {
             () => sante.RecevoirDegats(10f),
@@ -137,7 +137,7 @@ public class PanneauDeTest : MonoBehaviour
             () => sante.SoignerInfirmier(),
             () => { sante.RemettreANeuf(); if (soins != null) soins.Bandages = 3; },
             () => { if (arme != null) arme.RemplirLesMunitions(); },
-            () => { if (effets != null) effets.SecoussesActives = !effets.SecoussesActives; },
+            () => { if (effets != null) effets.BordsActifs = !effets.BordsActifs; },
             () => { if (barre != null) barre.ToujoursVisible = !barre.ToujoursVisible; },
         };
         for (int i = 0; i < noms.Length; i++)

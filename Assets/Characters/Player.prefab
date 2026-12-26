@@ -398,16 +398,11 @@ MonoBehaviour:
   segmentRempli: {r: 0.9490196, g: 0.92941177, b: 0.8901961, a: 1}
   segmentVide: {r: 0.10980392, g: 0.10980392, b: 0.10980392, a: 0.4509804}
   contourVide: {r: 0.9490196, g: 0.92941177, b: 0.8901961, a: 0.43137255}
-  degatsRecents: {r: 0.8784314, g: 0.627451, b: 0.1882353, a: 1}
-  soinEnCours: {r: 0.30980393, g: 0.6392157, b: 0.64705884, a: 1}
   etatCritique: {r: 0.78431374, g: 0.2509804, b: 0.18431373, a: 1}
   toujoursVisible: 0
   dureeApparition: 0.15
   dureeDisparition: 0.5
   stableAvantDisparition: 4
-  dureeTrace: 0.4
-  dureeVidage: 0.25
-  amplitudeSecousse: 3
 --- !u!114 &4859681621888366048
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -420,11 +415,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1252c1a749fc6684c85fa42a53a245bd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EffetsSante
-  secousseEtBords: 1
-  battementsParSeconde: 1
+  bordsActifs: 1
+  couleurDegat: {r: 0.5, g: 0.015, b: 0.01, a: 1}
+  opaciteDegat: {x: 0.6, y: 0.95}
+  dureeDegat: {x: 0.07, y: 1.1}
+  battementsParSeconde: 0.6
   couleurDesBords: {r: 0.1, g: 0.01, b: 0.01, a: 1}
-  opaciteDesBords: {x: 0.42, y: 0.68}
-  opaciteDegat: 0.35
+  opaciteDesBords: {x: 0.5, y: 0.8}
   battementDeCoeur: {fileID: 0}
   sonDegat: {fileID: 0}
   sonSegmentPerdu: {fileID: 0}

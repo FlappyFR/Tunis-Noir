@@ -47,6 +47,16 @@ public class ReglagesTir : ScriptableObject
     [Min(0f)] public float retourDuRecul = 6f;
     [Tooltip("On considère que le joueur a arrêté de tirer après ce temps sans tir, en secondes.")]
     [Min(0f)] public float delaiRetourDuRecul = 0.25f;
+    [Tooltip("Douceur de la montée de la visée à chaque tir, en secondes : départ et arrivée progressifs. Plus petit = plus sec.")]
+    [Range(0.01f, 0.2f)] public float douceurMontee = 0.05f;
+    [Tooltip("Douceur de la redescente, en secondes : départ et arrivée progressifs.")]
+    [Range(0.01f, 0.4f)] public float douceurDescente = 0.14f;
+
+    [Header("Recharge")]
+    [Tooltip("Coché : l'arme se recharge toute seule quand on tire et que le chargeur est vide (s'il reste des balles en réserve).")]
+    public bool rechargeAutomatique = true;
+    [Tooltip("Temps entre la dernière balle et le début de la recharge automatique, en secondes.")]
+    [Min(0f)] public float delaiRechargeAutomatique = 0.35f;
 
     [Header("Enrayage")]
     [Tooltip("Temps pour débloquer une arme enrayée avec la touche de recharge, en secondes.")]

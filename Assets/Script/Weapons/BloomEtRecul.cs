@@ -14,6 +14,7 @@ public class BloomEtRecul : MonoBehaviour
     private float tirsAuDernierCoup;     // tirs répétés comptés au moment du dernier tir
     private float dernierTir = float.NegativeInfinity;
     private float intervalle = 0.2f;
+    private Vector2 vitesseDuRecul;
     private Vector2 reculVoulu, reculAffiche; // x = vers le haut, y = vers la droite, en degrés
 
     private ReglagesTir Reglages => posture.Reglages;
@@ -135,10 +136,13 @@ public class BloomEtRecul : MonoBehaviour
     private void Update()
     {
         float dt = Time.deltaTime;
-        if (reculVoulu != Vector2.zero && Time.time - dernierTir > Mathf.Max(Reglages.delaiRetourDuRecul, intervalle * 1.2f))
+        bool redescend = Time.time - dernierTir > Mathf.Max(Reglages.delaiRetourDuRecul, intervalle * 1.2f);
+        if (redescend && reculVoulu != Vector2.zero)
             reculVoulu = Vector2.MoveTowards(reculVoulu, Vector2.zero, Reglages.retourDuRecul * dt);
-        // Le coup part sec, étalé sur quelques centièmes de seconde : vif, sans saut d'image
-        reculAffiche = Vector2.Lerp(reculAffiche, reculVoulu, 1f - Mathf.Exp(-45f * dt));
-        if (reculVoulu == Vector2.zero && reculAffiche.sqrMagnitude < 0.0001f) reculAffiche = Vector2.zero;
+        if (dt <= 0f) return;
+        // Ressort sans rebond : la visée démarre et s'arrête toujours en douceur, à la montée comme à la descente
+        reculAffiche = Vector2.SmoothDamp(reculAffiche, reculVoulu, ref vitesseDuRecul,
+                                          redescend ? Reglages.douceurDescente : Reglages.douceurMontee, float.PositiveInfinity, dt);
+        if (reculVoulu == Vector2.zero && reculAffiche.sqrMagnitude < 0.00001f) reculAffiche = vitesseDuRecul = Vector2.zero;
     }
 }
