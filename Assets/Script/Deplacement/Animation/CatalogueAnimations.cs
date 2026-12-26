@@ -22,7 +22,7 @@ public enum Geste
     DescendreMain = 70, DescendreAssis = 71, DescendreSuspendre = 72,
     SuspenduAttente = 73, SuspenduGauche = 74, SuspenduDroite = 75, SuspenduRemonter = 76,
     RattraperBord = 77, DoigtsGlissent = 78, RemonterElan = 79,
-    ReleverDos = 80, ReleverVentre = 81, Trebucher = 82, TrebucherArriere = 83,
+    ReleverDos = 80, ReleverVentre = 81, Trebucher = 82, TrebucherArriere = 83, Vaciller = 84,
     MarcheEau = 90, Surplace = 91, Brasse = 92, Crawl = 93, SurplaceDessous = 94, NageLente = 95, NageRapide = 96, ManqueAir = 97,
     PlongeonCanard = 98, PlongeonTete = 99, SautPieds = 100, GrandeInspiration = 101, Toux = 102, SortieBord = 103,
     CouvertEntrer = 110, CouvertAttente = 111, CouvertDeplacement = 112, CouvertPencher = 113, CouvertAveugle = 114,

@@ -66,5 +66,8 @@
 {"geste":"ViseeDroite","prise":"walk1_subject1","debut":6694,"fin":6742,"boucle":true,"cote":90,"miroir":true},
 {"geste":"ViseeArriereGauche","prise":"aiming1_subject4","debut":311,"fin":358,"boucle":true,"cote":-135,"miroir":true},
 {"geste":"ViseeArriereDroite","prise":"aiming1_subject4","debut":311,"fin":358,"boucle":true,"cote":-135},
-{"geste":"ViseeArriere","prise":"aiming1_subject4","debut":6480,"fin":6512,"boucle":true,"cote":180}
+{"geste":"ViseeArriere","prise":"aiming1_subject4","debut":6480,"fin":6512,"boucle":true,"cote":180},
+{"geste": "ReleverDos", "prise": "multipleActions1_subject1", "debut": 272, "fin": 322},
+{"geste": "ReleverVentre", "prise": "ground2_subject3", "debut": 5478, "fin": 5524, "corrections": [{"img": 5478}, {"img": 5486, "bassin": [0, -0.05, 0]}, {"img": 5502, "bassin": [0, -0.06, 0]}, {"img": 5512}, {"img": 5524}]},
+{"geste": "Vaciller", "base": ["sprint1_subject4", 1712], "vie": 0.5, "cles": [{"t": 0, "rot": {"Spine": [9, 0, 0], "Neck": [8, 0, 0]}}, {"t": 0.22, "bassin": [0.07, -0.03, 0.02], "rot": {"Spine": [12, 0, -8], "Spine1": [4, 0, -5], "Neck": [8, 0, -8], "LeftArm": [0, 0, -18], "RightArm": [0, 0, 8]}, "pieds": {"D": [0.1, 0.05, 0.03]}}, {"t": 0.42, "bassin": [0.09, -0.045, 0.02], "rot": {"Spine": [13, 0, -6], "Spine1": [4, 0, -4], "Neck": [10, 0, -6], "LeftArm": [0, 0, -26], "RightArm": [0, 0, 12]}, "pieds": {"D": [0.17, 0, 0.04]}, "nom": "a"}, {"t": 0.72, "bassin": [0.0, -0.03, 0.0], "rot": {"Spine": [9, 0, 7], "Spine1": [3, 0, 4], "Neck": [8, 0, 7], "LeftArm": [0, 0, -14], "RightArm": [0, 0, 16]}, "pieds": {"D": [0.17, 0, 0.04]}}, {"t": 0.95, "bassin": [-0.03, -0.015, 0.0], "rot": {"Spine": [7, 0, 5], "Spine1": [2, 0, 2], "Neck": [6, 0, 3], "LeftArm": [0, 0, -8]}, "pieds": {"D": [0.09, 0.05, 0.02]}}, {"t": 1.12, "rot": {"Spine": [5, 0, 0], "Neck": [4, 0, 0]}}, {"t": 1.3}]}
 ]

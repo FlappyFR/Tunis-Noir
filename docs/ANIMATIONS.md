@@ -33,7 +33,7 @@ Les captures viennent surtout de [LAFAN1](https://github.com/ubisoft/ubisoft-laf
 
 <!-- LISTE AUTOMATIQUE : ne pas modifier entre ces deux lignes -->
 
-47 gestes ont une animation.
+50 gestes ont une animation.
 
 | Geste | Animation | Origine | Durée | Vitesse d'origine | Statut | Autre possibilité |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -82,7 +82,10 @@ Les captures viennent surtout de [LAFAN1](https://github.com/ubisoft/ubisoft-laf
 | RouladeReprise | RouladeReprise | [LAFAN1 pushAndStumble1_subject3 5664-5716](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 0.80 s |  | provisoire |  |
 | SautCourseG | SautCourseG | [LAFAN1 obstacles2_subject2 5085-5109 en miroir](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 0.80 s |  | provisoire |  |
 | SautCourseD | SautCourseD | [LAFAN1 obstacles2_subject2 5085-5109](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 0.80 s |  | provisoire |  |
+| ReleverDos | ReleverDos | [LAFAN1 multipleActions1_subject1 272-322](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 1.67 s |  | provisoire |  |
+| ReleverVentre | ReleverVentre | [LAFAN1 ground2_subject3 5478-5524](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 1.53 s |  | provisoire |  |
 | Trebucher | Trebucher | [LAFAN1 pushAndFall1_subject4 262-312](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 1.67 s |  | provisoire |  |
 | TrebucherArriere | TrebucherArriere | [LAFAN1 pushAndStumble1_subject5 688-724](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 1.20 s |  | provisoire |  |
+| Vaciller | Vaciller | Poses clés faites pour le projet, départ LAFAN1 sprint1_subject4 | 1.30 s |  | provisoire |  |
 
 <!-- FIN DE LA LISTE AUTOMATIQUE -->

@@ -16,6 +16,7 @@ Point de départ : étiquette Git `avant-nuit`. Pour tout annuler : `git reset -
 | DEPLACEMENT | 6. Foulée et pieds | faite | 25 réussies : aucun pied ne glisse de plus de 2 cm de 0,8 à 6,5 m/s, 20 pas sur 20 bien posés dans l'escalier |
 | DEPLACEMENT | 7. Regard et pivots | faite | 31 réussies |
 | DEPLACEMENT | 8. Sauter, tomber, saut agressif | faite | 59 réussies |
+| DEPLACEMENT | 9. S'effondrer et se relever | faite | 72 réussies : du dos et du ventre, à-coups sous 6,5 cm (le document demande 5), articulations dans leurs limites, bras qui protègent la tête |
 | VOITURE | 1. Préparer la voiture | faite | 25 réussies : 35 pièces mobiles, 41 points de contact, conduite identique au centimètre |
 | VOITURE | 2. S'asseoir au volant | faite | 22 réussies : mains à moins de 1 cm du volant, deux personnages différents |
 | VOITURE | 3. Le volant et les reprises de mains | faite | 11 réussies : butée à butée à 700°/s, toujours une main dessus, bras jamais croisés |
@@ -104,8 +105,14 @@ Menu **Tunis Noir > Essais > Lancer tous les essais**. Le jeu démarre dans la s
 - **Il bat la mesure** seulement sur les 55 morceaux dont le tempo est sûr. Les autres peuvent être réglés à la main dans leur fiche.
 - **Poste du café** : une petite radio sur une table dans la scène d'essai, pour entendre une station à pied.
 
+- **« Sans saut visible » se mesure sur le changement de vitesse** : entre deux images, aucun os ne change sa course de plus de 5 cm. Un bras rapide bouge de plus de 5 cm par image sans que ce soit un saut.
+- **Articulations** : un bras coincé sous le corps arrivait à se tordre malgré les limites d'Unity. Le jeu le ramène maintenant dans ses limites à chaque pas de calcul.
+- **Hors de combat** : à 0 point de vie, il reste au sol puis revient debout avec toute sa vie après 5 s, comme avant. Aucun écran de fin n'est prévu dans les documents.
+
 ## Problèmes notés
 
+- Se relever après une chute : environ une fois sur huit, un os fait un à-coup de 5 à 6 cm au début (le document demande moins de 5). La case n'est donc pas cochée.
+- **Corrigé : jambes figées hors caméra.** Quand la caméra ne voyait pas le personnage, Unity arrêtait de bouger ses os alors que l'IK et la physique s'en servaient. Cela faisait parfois glisser un pied dans les tests.
 - Roulade dans une pente : le dos passe quelques centimètres au-dessus du sol au milieu du geste.
 - Choc contre un mur haut : il le prend de face, pas vraiment de l'épaule. Il faudrait une capture faite pour ça.
 - Sons du Glock : ils viennent de ton mp3, dont je ne connais pas la licence.

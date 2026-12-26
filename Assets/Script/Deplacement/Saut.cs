@@ -346,8 +346,8 @@ public class Saut : MonoBehaviour
     public void SEffondrer(float hauteur)
     {
         var corpsMou = GetComponent<PlayerRagdoll>();
-        Vector3 v = moteur.Vitesse;
-        if (corpsMou != null && corpsMou.KnockDown(v + Vector3.down * 2f, 1f, 1f)) corpsMou.IgnorerLesChocs(1f);
+        // Chaque os garde sa vitesse de chute : aucune poussée en plus
+        if (corpsMou != null && corpsMou.KnockDown(Vector3.zero, 1f, 1f)) corpsMou.IgnorerLesChocs(1f);
         else corps.FinirLeGeste(0.2f);
         float degats = Blesser(hauteur, 1f);
         Atterri?.Invoke(hauteur, degats);

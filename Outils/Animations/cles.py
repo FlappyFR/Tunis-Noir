@@ -1,6 +1,6 @@
 # Gestes fabriques a la main : quelques poses cles, completees par l'IK, avec un peu de vie prise a une vraie capture.
 # Une cle : {"t": secondes, "pose": [prise, image] (defaut : la cle precedente ou "base"), "bassin": [x,y,z], "rot": {os: [x,y,z]},
-#            "mains": {"G": [x,y,z], "D": ...}, "coudes": {"G": [x,y,z]}, "paumes": {"G": [x,y,z,w en degres]}, "pieds": {"G": [x,y,z,cap]}, "genoux": {...}, "traj": [x,z,cap]}
+#            "mains": {"G": [x,y,z], "D": ...}, "coudes": {"G": [x,y,z]}, "paumes": {"G": [x,y,z,w en degres]}, "pieds": {"G": [x,y,z,cap]}, "genoux": {...}, "traj": [x,z,cap] ou [x,z,cap,y]}
 # Tout est dans le repere Unity du personnage : x droite, y haut, z devant ; angles en degres comme dans l'inspecteur.
 # "rot" s'ajoute a la pose de depart. Les pieds restent ou ils sont si on ne les deplace pas.
 import numpy as np
@@ -91,7 +91,7 @@ def composer(r,c,pose,fps=60):
             if 'bras' in k: src=(bras_de(c,src[0],pose,k['bras']),src[1])
             q,h=appliquer(c,src[0],src[1],k)
         if 'nom' in k: poses[k['nom']]=(q,h)
-        av=(q,h); tr=k.get('traj',tr); Q.append(q);Hs.append(h);T.append(k['t']);J.append([-tr[0],0,tr[1],-np.radians(tr[2])])
+        av=(q,h); tr=k.get('traj',tr); Q.append(q);Hs.append(h);T.append(k['t']);J.append([-tr[0],tr[3] if len(tr)>3 else 0,tr[1],-np.radians(tr[2])])
     Q=np.array(Q)
     for i in range(1,len(Q)): Q[i]*=np.where((Q[i]*Q[i-1]).sum(-1,keepdims=True)<0,-1,1)
     n=int(round(T[-1]*fps))+1; t=np.linspace(0,T[-1],n)

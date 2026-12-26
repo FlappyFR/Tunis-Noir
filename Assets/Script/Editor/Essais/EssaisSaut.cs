@@ -6,7 +6,7 @@ public static class EssaisSaut
 {
     private const string G = "Saut", A = "SautAgressif";
 
-    private static Vector3 Bord(int plateforme, float recul) => new Vector3(100f + plateforme * 8f, new[] { 0.8f, 2f, 4f, 4.9f, 5.5f }[plateforme] + 0.02f, 7f - recul);
+    internal static Vector3 Bord(int plateforme, float recul) => new Vector3(100f + plateforme * 8f, new[] { 0.8f, 2f, 4f, 4.9f, 5.5f }[plateforme] + 0.02f, 7f - recul);
 
     // Un saut complet : renvoie la distance en l'air, la hauteur et la durée
     private static async Awaitable<(float distance, float hauteur, float duree)> Sauter(Banc b, bool filme = false, string nom = "")

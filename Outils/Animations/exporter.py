@@ -92,6 +92,8 @@ def fabriquer(r,P,fps=60):
                 traj[:,0]=0; h[:,0]-=tl[:,0]; traj[:,2]=tl[:,2]; k=traj[:,3]-al; traj[:,3]=0; q[:,0]=qm(yq(-k*float(r['droit'])),q[:,0])
             ro=yq(-traj[:,3]); h=qr(ro,h-np.stack([traj[:,0],0*w,traj[:,2]],1)); q[:,0]=qm(ro,q[:,0])
         q=continu(norm(q))
+    if 'monte' in r:                    # [[image, hauteur], ...] : c'est le personnage qui monte ou descend, pas son bassin (grimper, descendre)
+        im,yy=np.array(r['monte'],float).T; traj[:,1]=pchip(im-m0,yy[:,None],np.clip(t,im[0]-m0,im[-1]-m0))[:,0]; h[:,1]-=traj[:,1]
     if 'vol' in r:                      # [decollage, reception] : pendant le vol, c'est le personnage qui monte et descend, pas son bassin
         va,vb=[float(v)-m0 for v in r['vol']]; T=(vb-va)/src; u=np.clip((t-va)/src,0,T); h[:,1]-=4.905*u*(T-u)
     if 'corrections' in r:              # [{"img":..,"rot":{..}}, ...] : rotations ajoutees, melangees d'une image a l'autre
@@ -150,7 +152,9 @@ if __name__=='__main__':
     for r in R:
         if choix and r['geste'] not in choix: continue
         q,h,tr=fabriquer(r,P)
-        entetes.append(dict(geste=r['geste'],nom=r.get('nom',r['geste']),boucle=bool(r.get('boucle')),n=len(q),fps=60,source=("Poses clés faites pour le projet, départ LAFAN1 "+r['base'][0] if 'cles' in r else f"LAFAN1 {r['prise']} {r['debut']}-{r['fin']}")+(' en miroir' if r.get('miroir') else ''),autre=bool(r.get('autre'))))
+        entetes.append(dict(geste=r['geste'],nom=r.get('nom',r['geste']),boucle=bool(r.get('boucle')),n=len(q),fps=60,source=("Poses clés faites pour le projet, départ LAFAN1 "+r['base'][0] if 'cles' in r else f"LAFAN1 {r['prise']} {r['debut']}-{r['fin']}")+(' en miroir' if r.get('miroir') else ''),autre=bool(r.get('autre')),
+            # grimper et descendre : place du bord (z, y) dans le trajet, et moments ou chaque main est posee dessus
+            bord=r.get('bord',[]),mainGauche=r.get('appuis',{}).get('G',[]),mainDroite=r.get('appuis',{}).get('D',[])))
         tr=tr.copy(); tr[:,0]*=-1; tr[:,3]=-np.degrees(tr[:,3])
         blocs.append(np.concatenate([h*np.array([-1,1,1]),vers_unity(q).reshape(len(q),-1),tr],1).astype('<f4').tobytes())
     e=json.dumps(dict(os=noms,parents=PAR,clips=entetes)).encode()

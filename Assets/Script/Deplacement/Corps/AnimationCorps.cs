@@ -540,16 +540,38 @@ public class AnimationCorps : MonoBehaviour
     private struct Elan { public Vector3 axe; public float x0, v0, duree; }
     private Elan[] elans;
     private Elan elanBassin;
+    private bool guide;
+    private readonly Vector3[] boutDepart = new Vector3[4], boutVoulu = new Vector3[4]; // bras gauche, bras droit, jambe gauche, jambe droite
+    private readonly (Vector3 ligne, Vector3 cote)[] pliDepart = new (Vector3, Vector3)[4], pliVoulu = new (Vector3, Vector3)[4];
+    private float dureeDuGuide;
+    private Squelette.Membre Membre(int m) => m < 2 ? corps.Bras[m] : corps.Jambes[m - 2];
+    private Vector3 Bout(int m) => Membre(m).bas.position - Membre(m).haut.position;
+    private Vector3[] etirement, place; // la physique écarte un peu les articulations : cet écart s'efface aussi en douceur
+    private bool etire;
+
+    private float dureeEtirement, tempsEtirement;
     private float melangeDemande = -1f, tempsElan = 99f, dtAvant = 1f / 60f;
     private bool aUneHistoire;
 
     /// <summary>Le prochain changement de pose sera raccordé en « duree » secondes.</summary>
     public void Melanger(float duree) => melangeDemande = Mathf.Max(melangeDemande, duree);
 
-    /// <summary>Raccorde avec la pose actuelle des os, quelle que soit son origine (corps au sol après une chute).</summary>
-    public void MelangerDepuisLaPose(float duree)
+    /// <summary>
+    /// Raccorde avec la pose actuelle des os, quelle que soit son origine (corps au sol après une chute).
+    /// guider : les mains et les pieds vont droit vers leur nouvelle place, au lieu de décrire un grand cercle. Plus elle est loin, plus c'est long.
+    /// normaleDuSol : le corps est couché sur ce sol (voir InclinerAvecLeSol).
+    /// </summary>
+    public void MelangerDepuisLaPose(float duree, bool guider = false, Vector3 normaleDuSol = default)
     {
-        for (int i = 0; i < os.Length; i++) derniere[i] = avantDerniere[i] = os[i].localRotation;
+
+        inclinaisonDuSol = normaleDuSol == Vector3.zero ? Quaternion.identity : Quaternion.FromToRotation(Vector3.up, normaleDuSol);
+        Quaternion aPlat = Quaternion.Inverse(inclinaisonDuSol);
+        corps.Bassin.SetPositionAndRotation(transform.position + aPlat * (corps.Bassin.position - transform.position), aPlat * corps.Bassin.rotation);
+        guide = guider;
+        for (int m = 0; m < 4; m++) (boutDepart[m], pliDepart[m]) = (Bout(m), Squelette.Direction(Membre(m)));
+
+        for (int i = 0; i < os.Length; i++) { derniere[i] = avantDerniere[i] = os[i].localRotation; etirement[i] = os[i].localPosition; }
+        etire = true;
         bassinDernier = bassinAvantDernier = transform.InverseTransformPoint(corps.Bassin.position);
         aUneHistoire = true;
         melangeDemande = duree;
@@ -564,9 +586,13 @@ public class AnimationCorps : MonoBehaviour
             if (t != null) l.Add(t);
         }
         os = l.ToArray();
+        dureeDuGuide = 0f;
         derniere = new Quaternion[os.Length];
         avantDerniere = new Quaternion[os.Length];
         elans = new Elan[os.Length];
+        etirement = new Vector3[os.Length];
+        place = new Vector3[os.Length];
+        dureeEtirement = 0f;
         aUneHistoire = false;
         tempsElan = 99f;
     }
@@ -577,14 +603,37 @@ public class AnimationCorps : MonoBehaviour
         float dt = Time.deltaTime;
         if (melangeDemande > 0f && aUneHistoire && dt > 0f)
         {
+            dureeDuGuide = 0f;
+            if (guide)
+            {
+                float loin = 0f;
+                for (int m = 0; m < 4; m++) loin = Mathf.Max(loin, Vector3.Distance(boutDepart[m], Bout(m)));
+                melangeDemande = dureeDuGuide = Mathf.Clamp(loin / 2.1f, melangeDemande, 0.55f);
+            }
+            guide = false;
             for (int i = 0; i < os.Length; i++) elans[i] = Preparer(derniere[i], avantDerniere[i], os[i].localRotation, melangeDemande);
             Vector3 b = transform.InverseTransformPoint(corps.Bassin.position), ecart = bassinDernier - b;
             float x0 = ecart.magnitude;
             Vector3 axe = x0 > 1e-5f ? ecart / x0 : Vector3.up;
             elanBassin = Calculer(axe, x0, Vector3.Dot(bassinDernier - bassinAvantDernier, axe) / dtAvant, melangeDemande);
             tempsElan = 0f;
+            if (etire)
+            {
+                for (int i = 0; i < os.Length; i++) { place[i] = os[i].localPosition; etirement[i] -= place[i]; }
+                dureeEtirement = melangeDemande;
+                tempsEtirement = 0f;
+            }
+            etire = false;
+        }
+        if (dureeEtirement > 0f)
+        {
+            float reste = Mathf.SmoothStep(1f, 0f, tempsEtirement / dureeEtirement);
+            for (int i = 0; i < os.Length; i++) if (os[i] != corps.Bassin) os[i].localPosition = place[i] + etirement[i] * reste;
+            if (tempsEtirement >= dureeEtirement) dureeEtirement = 0f;
+            tempsEtirement += dt;
         }
         melangeDemande = -1f;
+        if (dureeDuGuide > 0f) for (int m = 0; m < 4; m++) (boutVoulu[m], pliVoulu[m]) = (Bout(m), Squelette.Direction(Membre(m)));
         if (tempsElan < 1.5f)
         {
             tempsElan += dt;
@@ -595,6 +644,18 @@ public class AnimationCorps : MonoBehaviour
             }
             float y = Reste(elanBassin, tempsElan);
             if (y != 0f) corps.Bassin.position += transform.TransformVector(elanBassin.axe * y);
+        }
+        if (dureeDuGuide > 0f)
+        {
+            float t = tempsElan / dureeDuGuide, g = Mathf.SmoothStep(0f, 1f, t);
+            for (int m = 0; m < 4; m++)
+            {
+                Quaternion fin = Membre(m).bas.rotation;
+                // Autour de l'épaule ou de la hanche : une main qui part de derrière la tête ne traverse pas l'épaule
+                Squelette.Amener(Membre(m), Membre(m).haut.position + Vector3.Slerp(boutDepart[m], boutVoulu[m], g), pliDepart[m], pliVoulu[m], g);
+                Membre(m).bas.rotation = fin;
+            }
+            if (t >= 1f) dureeDuGuide = 0f;
         }
         for (int i = 0; i < os.Length; i++) { avantDerniere[i] = derniere[i]; derniere[i] = os[i].localRotation; }
         bassinAvantDernier = bassinDernier;
@@ -615,6 +676,7 @@ public class AnimationCorps : MonoBehaviour
         if (Mathf.Abs(angle) < 0.01f || float.IsInfinity(axe.x)) return default;
         Quaternion mouvement = avant * Quaternion.Inverse(avantAvant);
         if (mouvement.w < 0f) mouvement = new Quaternion(-mouvement.x, -mouvement.y, -mouvement.z, -mouvement.w);
+
         float vitesse = 2f * Mathf.Rad2Deg * Vector3.Dot(new Vector3(mouvement.x, mouvement.y, mouvement.z), axe) / dtAvant;
         return Calculer(angle < 0f ? -axe : axe, Mathf.Abs(angle), angle < 0f ? -vitesse : vitesse, duree);
     }

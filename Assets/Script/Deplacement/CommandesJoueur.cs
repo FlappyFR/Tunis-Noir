@@ -23,6 +23,13 @@ public class CommandesJoueur : MonoBehaviour
     public Vector2 Stick { get; private set; }
     public bool SprintMaintenu { get; private set; }
 
+    /// <summary>Le joueur pousse le stick ou une touche de direction. Marche aussi quand ce composant est désactivé (corps au sol).</summary>
+    public bool VeutBouger()
+    {
+        if (!bouger.enabled) bouger.Enable();
+        return bouger.ReadValue<Vector2>().sqrMagnitude > 0.09f;
+    }
+
     /// <summary>La dernière commande donnée vient de la manette (et non du clavier ou de la souris).</summary>
     public static bool ALaManette { get; private set; }
 

@@ -204,6 +204,7 @@ public sealed class Banc
         Time.captureDeltaTime = 1f / 60f;
         Time.timeScale = 1f;
         if (Joueur.TryGetComponent<PlayerVehicleInteraction>(out var voitures)) voitures.DescendreToutDeSuite(pieds);
+        if (Joueur.TryGetComponent<PlayerRagdoll>(out var mou)) mou.RemettreDebout();
         Joueur.enabled = true;
         Etats.ToutArreter();
         Moteur.AccroupiVoulu = false;

@@ -25,8 +25,12 @@ public class MainsIK : MonoBehaviour
         public Vector3 Point { get; internal set; }
         internal Vector3 normale = Vector3.up, doigts = Vector3.forward;
         internal float voulu, duree = 0.12f;
-        internal bool demandee, auSol, fixee;
+        internal bool demandee, auSol, fixee, appui, appuyee;
         internal float debut, fin;
+        // Main posée sur le corps lui-même : l'os suivi, et la place dans le repère du personnage debout
+        internal Transform os;
+        internal Vector3 milieuAvant, pointOs, normaleOs, doigtsOs, dePoint, deNormale, deDoigts;
+        internal float passage = 1f;
     }
 
     private MoteurDeplacement moteur;
@@ -42,7 +46,24 @@ public class MainsIK : MonoBehaviour
     public void Poser(int cote, Vector3 point, Vector3 normale, Vector3 doigts, float poids = 1f, float duree = 0.12f)
     {
         var m = Mains[cote];
-        (m.Point, m.normale, m.doigts, m.voulu, m.duree, m.demandee, m.auSol) = (point, normale, doigts, poids, duree, true, false);
+        (m.Point, m.normale, m.doigts, m.voulu, m.duree, m.demandee, m.auSol, m.os) = (point, normale, doigts, poids, duree, true, false, null);
+    }
+
+    /// <summary>
+    /// La main se pose sur le corps lui-même (blessure, gorge, front) et suit l'os. À redemander à chaque image.
+    /// decalage, normale et doigts : dans le repère du personnage debout (x droite, y haut, z devant).
+    /// </summary>
+    public void PoserSurLeCorps(int cote, Transform os, Vector3 decalage, Vector3 normale, Vector3 doigts, float poids = 1f, float duree = 0.3f)
+    {
+        var m = Mains[cote];
+        if (m.os != os) (m.passage, m.dePoint, m.deNormale, m.deDoigts) = (m.Poids > 0.01f ? 0f : 1f, m.Point, m.normale, m.doigts);
+        (m.os, m.pointOs, m.normaleOs, m.doigtsOs, m.voulu, m.duree, m.demandee, m.auSol) = (os, decalage, normale, doigts, poids, duree, true, false);
+    }
+
+    /// <summary>Dès que l'animation amène une main au ras du sol, elle y reste posée jusqu'à ce que l'animation la relève. À redemander à chaque image.</summary>
+    public void AppuyerAuSol()
+    {
+        foreach (var m in Mains) m.appui = true;
     }
 
     /// <summary>Dans « delai » secondes, la main reste fixée au vrai sol à l'endroit où l'animation l'amène, pendant « maintien » secondes.</summary>
@@ -54,32 +75,63 @@ public class MainsIK : MonoBehaviour
 
     public void ToutLacher()
     {
-        foreach (var m in Mains) m.auSol = m.demandee = false;
+        foreach (var m in Mains) m.auSol = m.demandee = m.appui = m.appuyee = false;
     }
 
     private void LateUpdate()
     {
         float dt = Time.deltaTime;
         if (!corps.Valide || !corps.Animator.enabled) { foreach (var m in Mains) { m.Poids = 0f; m.auSol = m.demandee = false; } return; }
-        for (int c = 0; c < 2; c++)
-        {
-            var m = Mains[c];
-            var bras = corps.Bras[c];
-            if (m.auSol) SuivreLeSol(m, bras);
-            m.Poids = Mathf.MoveTowards(m.Poids, m.demandee ? m.voulu : 0f, dt / Mathf.Max(0.01f, m.duree));
-            m.demandee = false;
-            if (m.Poids <= 0.0001f) { m.Manque = 0f; continue; }
+        for (int c = 0; c < 2; c++) Corriger(c, dt);
+    }
 
-            Vector3 n = m.normale, doigts = Vector3.ProjectOnPlane(m.doigts, n).normalized;
-            if (doigts == Vector3.zero) doigts = Vector3.ProjectOnPlane(transform.forward, n).normalized;
-            // Repère de la main : z = doigts, y = pouce. La paume regarde la surface.
-            Quaternion voulue = Quaternion.LookRotation(doigts, Vector3.Cross(doigts, c == 0 ? -n : n)) * Quaternion.Inverse(Repere(c, bras));
-            Vector3 poignet = m.Point - doigts * paume + n * epaisseur;
-            float w = Mathf.SmoothStep(0f, 1f, m.Poids);
-            Quaternion rotation = Quaternion.Slerp(bras.bas.rotation, voulue, w);
-            m.Manque = Squelette.DeuxOs(bras, Vector3.Lerp(bras.bas.position, poignet, w), -transform.forward + transform.right * (c == 0 ? -0.6f : 0.6f));
-            bras.bas.rotation = rotation;
+    private void Corriger(int c, float dt)
+    {
+        var m = Mains[c];
+        var bras = corps.Bras[c];
+        if (m.auSol) SuivreLeSol(m, bras);
+        if (m.appui && !m.demandee) Appuyer(m, bras); else m.appuyee = false;
+        m.appui = false;
+        m.passage = Mathf.MoveTowards(m.passage, 1f, dt / Mathf.Max(0.01f, m.duree));
+        m.Poids = Mathf.MoveTowards(m.Poids, m.demandee ? m.voulu : 0f, dt / Mathf.Max(0.01f, m.duree));
+        m.demandee = false;
+        if (m.Poids <= 0.0001f) { m.Manque = 0f; m.os = null; return; }
+        if (m.os != null)
+        {
+            Quaternion r = m.os.rotation * Quaternion.Inverse(corps.Repos(m.os));
+            // Déjà posée ailleurs (au sol) : elle y va en douceur
+            float g = Mathf.SmoothStep(0f, 1f, m.passage);
+            (m.Point, m.normale, m.doigts) = (Vector3.Lerp(m.dePoint, m.os.position + r * m.pointOs, g), Vector3.Slerp(m.deNormale, r * m.normaleOs, g), Vector3.Slerp(m.deDoigts, r * m.doigtsOs, g));
         }
+
+        Vector3 n = m.normale, doigts = Vector3.ProjectOnPlane(m.doigts, n).normalized;
+        if (doigts == Vector3.zero) doigts = Vector3.ProjectOnPlane(transform.forward, n).normalized;
+        // Repère de la main : z = doigts, y = pouce. La paume regarde la surface.
+        Quaternion voulue = Quaternion.LookRotation(doigts, Vector3.Cross(doigts, c == 0 ? -n : n)) * Quaternion.Inverse(Repere(c, bras));
+        Vector3 poignet = m.Point - doigts * paume + n * epaisseur;
+        float w = Mathf.SmoothStep(0f, 1f, m.Poids);
+        Quaternion rotation = Quaternion.Slerp(bras.bas.rotation, voulue, w);
+        m.Manque = Squelette.DeuxOs(bras, Vector3.Lerp(bras.bas.position, poignet, w), -transform.forward + transform.right * (c == 0 ? -0.6f : 0.6f));
+        bras.bas.rotation = rotation;
+    }
+
+    private void Appuyer(Main m, Squelette.Membre bras)
+    {
+        Vector3 milieu = Vector3.Lerp(bras.bas.position, bras.pointe.position, 0.8f);
+        if (!moteur.Rayon(new Vector3(milieu.x, Mathf.Max(milieu.y, transform.position.y) + 0.5f, milieu.z), Vector3.down, 1.6f, out var sol) || sol.normal.y < 0.5f) { m.appuyee = false; return; }
+        float h = milieu.y - sol.point.y, dt = Mathf.Max(Time.deltaTime, 0.0001f);
+        // Elle ne se pose qu'une fois arrivée : pas quand elle frôle le sol en passant
+        bool arrivee = Vector3.ProjectOnPlane(milieu - m.milieuAvant, Vector3.up).magnitude / dt < 1.2f;
+        m.milieuAvant = milieu;
+        // 16 cm : l'acteur n'a pas la même longueur de bras. Pas de nouvelle place tant que l'ancienne n'est pas quittée.
+        if (!m.appuyee && h < 0.16f && arrivee && m.Poids < 0.02f)
+        {
+            m.appuyee = true;
+            (m.Point, m.normale, m.doigts, m.os) = (sol.point, sol.normal, bras.pointe.position - bras.bas.position, null);
+        }
+        else if (m.appuyee && (h > 0.24f || m.Manque > 0.04f || Vector3.ProjectOnPlane(milieu - m.Point, Vector3.up).magnitude > 0.22f)) m.appuyee = false;
+        // Elle quitte le sol plus doucement qu'elle n'y arrive : le bras repart sans à-coup
+        if (m.appuyee) (m.voulu, m.duree, m.demandee) = (1f, 0.15f, true); else m.duree = 0.3f;
     }
 
     private void SuivreLeSol(Main m, Squelette.Membre bras)

@@ -56,6 +56,8 @@ public class Squelette : MonoBehaviour
         Valide = false;
         Animator = GetComponentInChildren<Animator>();
         if (Animator == null || !Animator.isHuman || Animator.avatar == null || !Animator.avatar.isValid) return;
+        // L'IK, la physique et les mains se servent des os même quand la caméra ne voit pas le personnage
+        Animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
         Transform Os(HumanBodyBones b) => Animator.GetBoneTransform(b);
 
         // La pose en T de l'avatar, sans dépendre de la pose du moment
@@ -114,6 +116,33 @@ public class Squelette : MonoBehaviour
         m.charniere = charniere;
         m.reposHaut = modele * m.haut.rotation;
         m.reposMilieu = modele * m.milieu.rotation;
+    }
+
+
+    /// <summary>Direction d'un membre (épaule-main, hanche-pied) et côté où il plie.</summary>
+    public static (Vector3 ligne, Vector3 cote) Direction(Membre m)
+    {
+        Vector3 a = m.haut.position, ligne = (m.bas.position - a).normalized, cote = Vector3.ProjectOnPlane(m.milieu.position - a, ligne);
+        return (ligne, cote.sqrMagnitude > 1e-6f ? cote.normalized : Vector3.ProjectOnPlane(Vector3.up, ligne).normalized);
+    }
+
+    /// <summary>
+    /// Amène le bout du membre à « cible » en tordant le moins possible la pose actuelle. Le coude ou le genou passe en douceur
+    /// de son côté de départ à son côté d'arrivée (part : de 0 à 1).
+    /// </summary>
+    public static void Amener(Membre m, Vector3 cible, (Vector3 ligne, Vector3 cote) depart, (Vector3 ligne, Vector3 cote) arrivee, float part)
+    {
+        Vector3 a = m.haut.position, b = m.milieu.position, c = m.bas.position;
+        float ab = Vector3.Distance(a, b), bc = Vector3.Distance(b, c), d = Mathf.Clamp(Vector3.Distance(a, cible), Mathf.Abs(ab - bc) + 0.02f, (ab + bc) * 0.995f);
+        Vector3 vers = (cible - a).normalized;
+        Vector3 pli = Vector3.Slerp(Quaternion.FromToRotation(depart.ligne, vers) * depart.cote, Quaternion.FromToRotation(arrivee.ligne, vers) * arrivee.cote, part);
+        Vector3 cote = Vector3.ProjectOnPlane(pli, vers).normalized;
+        if (vers == Vector3.zero) return;
+        if (cote == Vector3.zero) cote = Vector3.ProjectOnPlane(b - a, vers).normalized;
+        float cos = Mathf.Clamp((ab * ab + d * d - bc * bc) / (2f * ab * d), -1f, 1f);
+        Vector3 coude = a + vers * (ab * cos) + cote * (ab * Mathf.Sqrt(1f - cos * cos)), bout = a + vers * d;
+        m.haut.rotation = Quaternion.FromToRotation(b - a, coude - a) * m.haut.rotation;
+        m.milieu.rotation = Quaternion.FromToRotation(m.bas.position - m.milieu.position, bout - m.milieu.position) * m.milieu.rotation;
     }
 
     /// <summary>
