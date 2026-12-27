@@ -69,6 +69,7 @@ public class EnterableVehicle : MonoBehaviour
         if (!TryGetComponent<SonPassage>(out _) && TryGetComponent<CarController>(out _)) gameObject.AddComponent<SonPassage>();
         if (!TryGetComponent<SillageVehicule>(out _) && TryGetComponent<CarController>(out _)) gameObject.AddComponent<SillageVehicule>();
         if (!TryGetComponent<PareBriseSale>(out _) && TryGetComponent<CarController>(out _)) gameObject.AddComponent<PareBriseSale>();
+        if (!TryGetComponent<DefautVehicule>(out _) && TryGetComponent<CarController>(out _)) gameObject.AddComponent<DefautVehicule>();
     }
 
     private void OnEnable() => all.Add(this);

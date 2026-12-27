@@ -84,6 +84,11 @@ public class ReglagesVieVoiture : ScriptableObject
     [Tooltip("Sur la route, de x à y mètres.")] public Vector2 airSurLaRoute = new Vector2(40f, 150f);
     [Tooltip("Capot chaud après tant de secondes de conduite.")] public float capotChaudApres = 300f;
 
+    [Header("Petits défauts")]
+    [Tooltip("1 = les limites du document, jamais plus. Baisser au moindre doute ; 0 = aucun défaut.")] [Range(0f, 1f)] public float forceDefauts = 1f;
+    public SonVarie defautPortiere = new SonVarie(), defautSiege = new SonVarie(), defautGants = new SonVarie();
+    [Tooltip("Boucle.")] public AudioClip defautPlastique;
+
     private static ReglagesVieVoiture parDefaut;
     public static ReglagesVieVoiture ParDefaut
     {

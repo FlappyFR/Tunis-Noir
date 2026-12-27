@@ -210,6 +210,7 @@ public class Habitacle : MonoBehaviour
     // Chaque image
     // ------------------------------------------------------------------
 
+    private DefautVehicule defaut;
     private void Update()
     {
         if (fiche == null) return;
@@ -241,7 +242,7 @@ public class Habitacle : MonoBehaviour
         float tremble = contact && c.Regime < 1300f ? (Mathf.PerlinNoise(Time.time * 17f, 3f) - 0.5f) * 1.6f : 0f;
         Tourner(PieceVehicule.AiguilleRegime, (regimeAffiche - fiche.regimeAuRepos) * 0.001f * fiche.regimeParMille + tremble);
         Tourner(PieceVehicule.AiguilleVitesse, vitesseAffichee * fiche.degresParKmh);
-        Tourner(PieceVehicule.AiguilleEssence, (contact ? Essence - 0.72f : -0.72f) * 100f);
+        Tourner(PieceVehicule.AiguilleEssence, (contact ? Essence - 0.72f : -0.72f) * 100f + (defaut != null || TryGetComponent(out defaut) ? defaut.TrembleDeLAiguille : 0f));
         Tourner(PieceVehicule.AiguilleTemperature, (temperature - 1f) * 45f);
     }
 

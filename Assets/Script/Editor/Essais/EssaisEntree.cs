@@ -6,7 +6,7 @@ using UnityEngine.InputSystem;
 /// <summary>Entrer dans la voiture et en sortir : docs/VOITURE.md, étape 5.</summary>
 public static class EssaisEntree
 {
-    private static async Awaitable<(Habitacle h, EntreeSortie g, CorpsConducteur c, PlayerVehicleInteraction lien)> Installer(Banc b, Vector3 pieds, float regard)
+    internal static async Awaitable<(Habitacle h, EntreeSortie g, CorpsConducteur c, PlayerVehicleInteraction lien)> Installer(Banc b, Vector3 pieds, float regard)
     {
         await b.Placer(pieds, regard);
         var h = await EssaisVoiture.Auto(b);

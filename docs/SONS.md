@@ -32,3 +32,5 @@ Objets légers de la rue (`Assets/Environment/Sillage`) : feuilles LeafSet024, p
 Métal du distributeur (`Assets/Environment/Distributeur`) : Metal009 et Metal032 d'[ambientCG](https://ambientcg.com) (CC0). Modèle et sons de la machine faits pour le jeu.
 
 Poussière du pare-brise (`Assets/Resources/Vitesse/PoussiereDeVitre.jpg`) : SurfaceImperfections014 d'[ambientCG](https://ambientcg.com/view?id=SurfaceImperfections014), en 2K (CC0).
+
+Petits défauts (`Assets/Audio/Defauts`, sons provisoires), tirés de [BigSoundBank](https://bigsoundbank.com) (CC0) : charnière [creaking-metallic-door](https://bigsoundbank.com/creaking-metallic-door-s0616.html), siège [large-spring](https://bigsoundbank.com/large-spring-s0206.html), boîte à gants [glove-compartment](https://bigsoundbank.com/glove-compartment-s0757.html), tableau de bord [wood-vibrations](https://bigsoundbank.com/wood-vibrations-s2436.html).

@@ -59,6 +59,7 @@ public class FeuxVehicule : MonoBehaviour
     private ChocsVehicule chocs;
     private TrafficCar circulation;
     private bool pret, allumee, panneAvant, detresseAuto, nuitVue;
+    private DefautVehicule defaut;
     private float phase, demarre = -9f, retardNuit, roule, hesiteDepuis = -9f, prochaineHesitation, pique;
     private int eclats;
 
@@ -186,7 +187,7 @@ public class FeuxVehicule : MonoBehaviour
         if (Clignotant != vire && !Detresse) (Clignotant, phase) = (vire, 0f);
         bool marche = Detresse || Clignotant != 0 && c.MoteurAllume;
         phase = marche ? phase + dt : 0f;
-        float tic = 30f / r.battements * (Clignotant != 0 && !Detresse && ClignotantGrille(Clignotant) ? 0.5f : 1f);
+        float tic = 30f / r.battements * (Clignotant != 0 && !Detresse && ClignotantGrille(Clignotant) ? 0.5f : 1f) / (defaut != null || TryGetComponent(out defaut) ? defaut.RythmeDesClignotants : 1f);
         allumee = marche && Mathf.Repeat(phase, tic * 2f) < tic;
     }
 
@@ -244,6 +245,8 @@ public class FeuxVehicule : MonoBehaviour
                 if (Mort(a)) voulu = 0f;
                 else if (a.decor == Decor.Aucun && Grillee is { } g && g.feu == a.feu && g.cote == a.cote && g.avant == a.bout > 0 && a.bout != 0) voulu = 0f;
                 else if (a.feu == Feu.Croisement && a.decor == Decor.Aucun && a.cote == Hesite) voulu *= hesite;
+                // Un phare à peine plus faible que l'autre
+                if (a.feu == Feu.Croisement && a.cote < 0 && (defaut != null || TryGetComponent(out defaut))) voulu *= defaut.PhareGauche;
             }
             // Une ampoule chauffe vite et refroidit plus lentement
             float n = a.niveau < 0f ? voulu : Mathf.MoveTowards(a.niveau, voulu, dt / (voulu > a.niveau ? r.tempsDAmpoule.x : r.tempsDAmpoule.y) * Mathf.Max(1f, voulu, a.niveau));

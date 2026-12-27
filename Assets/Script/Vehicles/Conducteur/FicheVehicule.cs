@@ -59,6 +59,8 @@ public class FicheVehicule : ScriptableObject
     public List<Piece> pieces = new List<Piece>();
     public List<Contact> contacts = new List<Contact>();
 
+    [Tooltip("Neuve : aucun petit défaut. Ordinaire : un. Très vieille : deux.")] public AgeVehicule age = AgeVehicule.Ordinaire;
+
     [Header("Dans l'application Voitures du téléphone")]
     [Tooltip("Voiture récente, ou équipée d'un boîtier : elle accepte les commandes à distance (verrouiller, faire sonner). Décoché : elle n'affiche que ses informations.")] public bool connectee;
     [Tooltip("Marque et modèle inventés.")] public string modele = "";

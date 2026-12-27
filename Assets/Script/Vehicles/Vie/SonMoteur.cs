@@ -48,6 +48,9 @@ public class SonMoteur : MonoBehaviour
     public float TempsDeMarche { get => marche; set => marche = value; }
     /// <summary>Le moteur et l'échappement, dans le repère de la voiture.</summary>
     public Vector3 Avant => avant;
+    /// <summary>Volume de la boucle au ralenti : les petits défauts se mesurent par rapport à lui.</summary>
+    public float VolumeAuRalenti => fiche == null ? 0f : fiche.volume * 0.62f * 0.9f * Mathf.Pow(10f, fiche.niveauRelache.Evaluate(ralenti) / 20f);
+    public AudioClip Ventilateur => fiche != null ? fiche.ventilateur : null;
     public Vector3 Arriere => arriere;
     /// <summary>Régime et accélérateur imposés, pour les essais seulement.</summary>
     public (float regime, float gaz)? Impose { get; set; }

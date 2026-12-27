@@ -278,8 +278,8 @@ Teste dans la scène `Essai` et ajoute les éléments au fur et à mesure des be
 - [x] Face au soleil couchant, on distingue toujours une voiture arrêtée à 50 m
 - [x] Après 20 tunnels, la luminosité est exactement celle du départ
 - [x] Aucun tremblement de l'air la nuit, ni sous 33°
-- [ ] Une voiture garde le même défaut après une sauvegarde
-- [ ] Aucun défaut ne dépasse 8 % de volume, 1 mm, 0,5° ou 6 % de lumière
+- [x] Une voiture garde le même défaut après une sauvegarde
+- [x] Aucun défaut ne dépasse 8 % de volume, 1 mm, 0,5° ou 6 % de lumière
 - [ ] Sur 5 personnes qui conduisent 5 minutes sans être prévenues, une seule au plus remarque le défaut
 - [ ] À 100 km/h, vitre ouverte et radio à 6 : on entend encore les pneus murmurer
 - [ ] Accident, klaxon, radio à fond et appel en même temps : aucune saturation, et la voix reste compréhensible

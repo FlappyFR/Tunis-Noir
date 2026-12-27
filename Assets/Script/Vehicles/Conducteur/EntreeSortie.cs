@@ -551,7 +551,7 @@ public class EntreeSortie : MonoBehaviour
         MainsPourEntrer();
         PiedsPourEntrer();
         Poser(t < 0.42f ? corps.Local(h.Point(porte.Poignee)) : t < 0.85f ? corps.Local(h.Point(porte.Toit)) + new Vector3(0.1f * Sens, -0.45f, 0.1f) : t < 1.2f ? Assise(conducteur) + new Vector3(0f, 0.35f, 0.5f) : Loin());
-        if (Une(3, 1.32f)) Repere?.Invoke("Assis");
+        if (Une(3, 1.32f)) { Repere?.Invoke("Assis"); if (h.TryGetComponent(out DefautVehicule manie)) manie.SAssoit(conducteur ? -1 : 1); }
 
         // Assis, il n'attend plus rien : le joueur peut déjà rouler
         if (conducteur && t > 1.36f && !voiture.Car.HasDriver && lien.VeutRouler) lien.Demarrer();

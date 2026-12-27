@@ -64,3 +64,43 @@ MonoBehaviour:
   chocDuPhare: 4
   chocDeDetresse: 8
   bosse: 3.5
+  soleilBas: 20
+  soleilDeFace: 25
+  porteeDuSoleil: 250
+  forceDuVoile: 0.9
+  voileReduit: 0.4
+  couleurDuVoile: {r: 1, g: 0.9, b: 0.74, a: 1}
+  avantLePareSoleil: 2
+  apresLeSoleil: 5
+  habituer: {x: 1, y: 1.5}
+  expositionMaximale: 1.2
+  airChaudDes: 33
+  heuresChaudes: {x: 11, y: 17}
+  pixelsDeLAir: {x: 2, y: 1, z: 1}
+  airSurLaRoute: {x: 40, y: 150}
+  capotChaudApres: 300
+  forceDefauts: 1
+  defautPortiere:
+    fichiers:
+    - {fileID: 8300000, guid: b408972b81bd2db4b901018d3915457d, type: 3}
+    - {fileID: 8300000, guid: 5bd0060197b2ab3479564a9128aba2aa, type: 3}
+    - {fileID: 8300000, guid: 6762539ed51622b4caf02d24afd44e78, type: 3}
+    volume: 1
+    hauteur: 1
+    variation: 0.05
+  defautSiege:
+    fichiers:
+    - {fileID: 8300000, guid: 4a8fc837d4e7a1f4bbee3dbcbb32c645, type: 3}
+    - {fileID: 8300000, guid: c7678799faf8ce4488c29c40d95c2328, type: 3}
+    volume: 1
+    hauteur: 1
+    variation: 0.05
+  defautGants:
+    fichiers:
+    - {fileID: 8300000, guid: 2a0ec0589d4781248b6bd27f6a7c1f0c, type: 3}
+    - {fileID: 8300000, guid: 8a6afb4ffd200b44d9f815f8fb4307e4, type: 3}
+    - {fileID: 8300000, guid: 2c312c0fd08587543bed044d30b6f858, type: 3}
+    volume: 1
+    hauteur: 1
+    variation: 0.05
+  defautPlastique: {fileID: 8300000, guid: f24b224b03206dd47baaa2a726cfbe07, type: 3}

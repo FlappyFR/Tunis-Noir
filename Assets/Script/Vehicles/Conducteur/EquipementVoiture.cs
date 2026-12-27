@@ -110,6 +110,7 @@ public class EquipementVoiture : MonoBehaviour
     public void Klaxonner() => imageKlaxon = Time.frameCount;
     private int imageKlaxon = -10;
     private float finDuBlocage = -1f;
+    private DefautVehicule defaut;
     /// <summary>Après un gros choc, le klaxon reste coincé tant de secondes.</summary>
     public void BloquerLeKlaxon(float duree) => finDuBlocage = Time.time + duree;
 
@@ -234,6 +235,7 @@ public class EquipementVoiture : MonoBehaviour
         phase = marche ? phase + dt : 0f;
         // Ampoule grillée : le relais bat deux fois plus vite, de ce côté seulement
         float t = tic * (!Detresse && Clignotant != 0 && (feux != null || TryGetComponent(out feux)) && feux.ClignotantGrille(Clignotant) ? 0.5f : 1f);
+        if (defaut != null || TryGetComponent(out defaut)) t /= defaut.RythmeDesClignotants;
         allumee = marche && Mathf.Repeat(phase, t * 2f) < t || SignalAllume;
         if (allumee != avant && marche) Son(allumee ? sons.clignotantTic : sons.clignotantTac, transform.TransformPoint(-0.37f, 0.8f, 0.45f), 0.9f, 10f);
     }
