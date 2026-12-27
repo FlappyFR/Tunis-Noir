@@ -141,6 +141,8 @@ Point de départ : étiquette Git `avant-nuit`.
 | CORRECTIONS | Série globale, premier passage : 2 387 réussies, 54 échecs | corrigé | chaque essai en échec relancé seul après correction : tous réussis ; second passage complet ensuite |
 | CORRECTIONS | Série globale, passages 2 à 4 : 26, 13 puis 12 échecs pour 2 460 réussites | corrigé | chaque essai en échec relancé seul après correction. Restent 5 petits échecs occasionnels, décrits dans le bilan |
 | FLOU_DE_VITESSE | 1 à 3. Le flou, la bonne quantité, et quand il se coupe | faite | 24 réussies : 34,4 pixels à 50 km/h pour 33,8 attendus, même longueur à 30 images par seconde, voiture du joueur nette, rien à 14 km/h ni à pied, coupé 2 images quand la vue change. Conduite identique au chiffre près |
+| FLOU_DE_VITESSE | 4 et 5. Les roues, les autres véhicules et les passants | faite | 11 réussies : 31° à 50 km/h, 50° à 80, jamais à l'envers de 0 à 130 km/h, roues arrière nettes au frein à main, voiture en face floue. Vu en photo sur la Carthago et la Lada |
+| FLOU_DE_VITESSE | 6. La caméra qui réagit | faite | 9 réussies : +5° à 80 km/h, 29 cm plus près au freinage, rebond de 0,3 cm, 5,9° dans le virage, aucun mur traversé |
 | OUTIL | Carte à essayer soi-même : `Assets/Scenes/TerrainDeTest.unity` | faite | lancée sans erreur ; tous les éléments près du départ, avec panneaux, et une rue de 420 m |
 
 Anciens tests (armes, vie, chute) relancés après la dernière étape : 169 réussis, 0 échec. Le jeu compile aussi en dehors de l'éditeur.
@@ -425,6 +427,11 @@ Menu **Tunis Noir > Essais > Lancer tous les essais**. Le jeu démarre dans la s
 - La caméra du jeu n'utilisait aucun effet d'image. `EffetsImage` les allume seulement quand un effet en a besoin, sans changer les couleurs.
 - Le panneau de test de la vitesse est sur F7.
 
+- **Les roues de la conduite s'emballent.** Mesuré : à l'accélération, les roues avant tournent à 500 km/h quand la voiture est à 32, et les quatre se bloquent au moindre freinage. Je n'y ai pas touché. Mais ce qu'on voit et entend lit maintenant un état vraisemblable, dans `LectureConduite.Roue` : la roue suit le sol, patine seulement quand la voiture est coincée pleins gaz, se bloque au frein à main ou au freinage à fond qui dure.
+- Les jantes sont des modèles en 3D, sans image : chaque modèle est photographié une fois en jeu, et ce sont 12 positions de cette photo qui sont mélangées.
+- Étapes 4 à 6 dans un seul enregistrement : elles partagent les mêmes fichiers de réglages et d'essais.
+- Le champ de vision au repos reste à 55°, la valeur déjà réglée avec toi ; le document partait de 58°. Les +10° remplacent l'ancien élargissement, ils ne s'y ajoutent pas.
+
 ## Problèmes notés
 
 - Se relever après une chute : environ une fois sur huit, un os fait un à-coup de 5 à 6 cm au début (le document demande moins de 5). La case n'est donc pas cochée.
@@ -503,3 +510,4 @@ Menu **Tunis Noir > Essais > Lancer tous les essais**. Le jeu démarre dans la s
 - Occasionnel : un passant prudent touché par une balle ne va pas toujours jusqu'au muret (7 fois sur 8).
 - Occasionnel : l'essai du couvert derrière le mur de 1,3 m a échoué dans trois séries complètes, jamais seul ni dans la dernière. Cause inconnue ; l'essai note maintenant ce qui l'entoure quand il échoue.
 - Un objet net devant un décor flou garde un léger halo sur le décor : c'est une limite de l'effet d'Unity. Invisible sur la voiture dans les photos à 80 km/h.
+- Coût du flou : entre 0,9 et 2 ms par image selon le passage, en 1920 × 1080, sur la puce graphique intégrée AMD de ce PC. La limite de 1 ms n'est pas démontrée : test non coché.

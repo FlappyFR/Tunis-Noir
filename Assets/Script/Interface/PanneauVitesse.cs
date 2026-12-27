@@ -22,7 +22,7 @@ public partial class PanneauVitesse : PanneauBase
     }
 
     /// <summary>Temps passé par la carte graphique dans une étape du rendu, en nanosecondes.</summary>
-    internal static ProfilerRecorder CoutGpu(string etape) => ProfilerRecorder.StartNew(new ProfilerMarker(ProfilerCategory.Render, etape), 1, ProfilerRecorderOptions.Default | ProfilerRecorderOptions.GpuRecorder);
+    public static ProfilerRecorder CoutGpu(string etape) => ProfilerRecorder.StartNew(new ProfilerMarker(ProfilerCategory.Render, etape), 1, ProfilerRecorderOptions.Default | ProfilerRecorderOptions.GpuRecorder);
 
     private void OnDestroy() { if (mesure.Valid) mesure.Dispose(); }
 
@@ -34,9 +34,17 @@ public partial class PanneauVitesse : PanneauBase
             if (flou == null) flou = FindAnyObjectByType<FlouVitesse>();
             if (flou == null) return "–";
             if (!mesure.Valid) mesure = CoutGpu("MotionBlur");
-            return $"{(flou.Allume ? $"{flou.Intensite * 100f:0} %" : "coupé")} (vitesse {flou.Vitesse:0.00}, caméra {flou.Rotation:0.00} à {flou.Tourne:0}°/s), image de {flou.DureeImage * 1000f:0.0} ms, coût {mesure.LastValue * 1e-6:0.00} ms";
+            return $"{(flou.Allume ? $"{flou.Intensite * 100f:0} %" : "coupé")} (vitesse {flou.Vitesse:0.00}, caméra {flou.Rotation:0.00} à {flou.Tourne:0}°/s), image de {flou.DureeImage * 1000f:0.0} ms, coût {(mesure.LastValue > 0 ? $"{mesure.LastValue * 1e-6:0.00} ms" : "non mesurable ici")}";
         });
         AjouterInterrupteur("Flou de vitesse", () => FlouVitesse.Actif, v => FlouVitesse.Actif = v);
+        Ajouter("Roues", () =>
+        {
+            if (Conduite == null || !Conduite.TryGetComponent<RoueFloue>(out var r)) return "–";
+            return $"flou {r.Angle(0):0}°, {r.Angle(1):0}°, {r.Angle(2):0}°, {r.Angle(3):0}°";
+        });
+        AjouterInterrupteur("Roues floues", () => RoueFloue.Actif, v => RoueFloue.Actif = v);
+        Ajouter("Caméra", () => flou == null || !flou.TryGetComponent<CarCamera>(out var c) ? "–" : $"recul {c.ReculEnPlus * 100f:0} cm, champ +{c.ChampEnPlus ?? 0f:0.0}°, virage {c.LacetEnPlus:0.0}°, penchée {c.Roulis:0.0}°");
+        AjouterInterrupteur("Caméra qui réagit", () => CameraVitesse.Actif, v => CameraVitesse.Actif = v);
         AjouterInterrupteur("Voiture du joueur nette", () => VecteursVehicule.Actif, v => VecteursVehicule.Actif = v);
     }
 }

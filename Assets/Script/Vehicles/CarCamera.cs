@@ -86,7 +86,7 @@ public class CarCamera : MonoBehaviour
     private InputAction lookBackAction, lookMouseAction, lookGamepadAction;
     private float lookYaw, lookPitch;         // écart choisi par le joueur par rapport à la vue de derrière, en degrés
     private float lastLookTime;
-    private float currentDistance;            // distance réelle, murs compris
+    private float missing;                    // distance perdue à cause d'un mur
     private Camera cam;
     private Rigidbody carBody;
     private BoxCollider carBox;
@@ -102,6 +102,14 @@ public class CarCamera : MonoBehaviour
     /// <summary>Recul et angle ajoutés par la vue éloignée (voir CamerasVehicule). 0 = vue normale.</summary>
     public float DistanceEnPlus { get; set; }
     public float AngleEnPlus { get; set; }
+
+    /// <summary>Réactions à la conduite (voir CameraVitesse), en mètres et en degrés. La règle des murs s'applique après.</summary>
+    public float ReculEnPlus { get; set; }
+    public float HauteurEnPlus { get; set; }
+    public float LacetEnPlus { get; set; }
+    public float Roulis { get; set; }
+    /// <summary>Degrés ajoutés au champ de vision à la place de l'élargissement d'origine. null = celui d'origine.</summary>
+    public float? ChampEnPlus { get; set; }
 
     /// <summary>Voiture actuellement suivie.</summary>
     public CarController Car => car;
@@ -171,7 +179,7 @@ public class CarCamera : MonoBehaviour
         smoothHeight = car.transform.position.y;
         fovVelocity = 0f;
         lookYaw = lookPitch = 0f;
-        currentDistance = float.PositiveInfinity; // pas de mouvement de recul en montant dans la voiture
+        missing = 0f; // pas de mouvement de recul en montant dans la voiture
     }
 
     private void Update()
@@ -226,17 +234,20 @@ public class CarCamera : MonoBehaviour
         float carHeight = car.transform.position.y;
         smoothHeight = Mathf.Lerp(smoothHeight, carHeight, 1f - Mathf.Exp(-heightSmoothing * dt));
         smoothHeight = Mathf.Clamp(smoothHeight, carHeight - 0.4f, carHeight + 0.4f);
-        pivot.y += smoothHeight - carHeight;
+        pivot.y += smoothHeight - carHeight + HauteurEnPlus;
 
         Quaternion around = heading * Quaternion.Euler(Mathf.Max(pitch, LowestOrbit), yaw, 0f);
-        float wanted = size.z * 0.5f + gapBehindCar + DistanceEnPlus;
+        float wanted = size.z * 0.5f + gapBehindCar + DistanceEnPlus + ReculEnPlus;
         Vector3 position = pivot - around * Vector3.forward * KeepOutOfWalls(pivot, around * Vector3.back, wanted, dt);
         transform.position = position;
 
-        transform.rotation = heading * Quaternion.Euler(pitch, yaw, 0f);
+        transform.rotation = heading * Quaternion.Euler(pitch, yaw + LacetEnPlus, Roulis);
 
         float speed = Mathf.Clamp01(car.SpeedKmh / car.MaxSpeedKmh);
-        cam.fieldOfView = Mathf.SmoothDamp(cam.fieldOfView, restFov + speedWidening * speed, ref fovVelocity, wideningTime, Mathf.Infinity, dt);
+        float champ = restFov + (ChampEnPlus ?? speedWidening * speed);
+        cam.fieldOfView = Mathf.SmoothDamp(cam.fieldOfView, champ, ref fovVelocity, wideningTime, Mathf.Infinity, dt);
+        // À l'arrêt, elle revient exactement au départ
+        if (Mathf.Abs(cam.fieldOfView - champ) < 0.02f && Mathf.Abs(fovVelocity) < 0.05f) (cam.fieldOfView, fovVelocity) = (champ, 0f);
     }
 
     private void ReadLook(float dt)
@@ -274,9 +285,8 @@ public class CarCamera : MonoBehaviour
             allowed = Mathf.Min(allowed, hit.distance);
         }
         // Se rapproche tout de suite (pour ne jamais traverser un mur), recule en douceur
-        if (allowed < currentDistance) currentDistance = allowed;
-        else currentDistance = Mathf.Lerp(currentDistance, allowed, 1f - Mathf.Exp(-distanceRecovery * dt));
-        return currentDistance;
+        missing = Mathf.Max(wanted - allowed, missing * Mathf.Exp(-distanceRecovery * dt));
+        return wanted - missing;
     }
 
     private static Quaternion FlatRotation(Vector3 direction)

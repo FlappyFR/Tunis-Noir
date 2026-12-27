@@ -190,7 +190,32 @@ public static partial class EssaisVitesse
             autre.AddComponent<Rouler>().kmh = 80f;
             float cotes = await Suivie(autre.transform.position.z - h.transform.position.z, 5f);
             b.Vrai("une voiture à côté, à la même vitesse, est presque nette", cotes is > 3f and < 14f, $"{cotes:0} pixels");
+            // Elle arrive en face : 25 + 25 km/h, comme un poteau à 50
+            autre.transform.SetPositionAndRotation(h.transform.position + new Vector3(cote + 5f, 0f, 14f), Quaternion.Euler(0f, 180f, 0f));
+            fond.transform.localPosition = new Vector3(-1.6f, 2.6f, 0f);
+            Physics.SyncTransforms();
+            autre.GetComponent<Rouler>().kmh = 25f;
+            r.kmh = 25f;
+            float face = 0f; int vues = 0;
+            for (int i = 0; i < 120 && vues < 4; i++)
+            {
+                await b.Image();
+                if (Mathf.Abs(autre.transform.position.z - cam.transform.position.z) > 0.6f) continue;
+                float ecart = 0f;
+                void Ecart(ScriptableRenderContext c, Camera x) { if (x == cam) ecart = autre.GetComponentsInChildren<MeshRenderer>().First(m => m.name == "Cube" && m.enabled && m.transform != fond.transform).transform.position.z - x.transform.position.z; }
+                RenderPipelineManager.beginCameraRendering += Ecart;
+                await b.FinImage();
+                RenderPipelineManager.beginCameraRendering -= Ecart;
+                face += Largeur(Lire(rt), 1920, 1080, 960 - Mathf.RoundToInt(ecart / 5f * 974f), 120); vues++;
+            }
+            face /= Mathf.Max(1, vues);
+            // Le flou commence à 15 km/h et n'est complet qu'à 50 : à 25 km/h, il est réduit d'autant
+            float prevu = 33.8f * flou.Vitesse;
+            b.Egal("une voiture qui arrive en face est floue, selon la vitesse des deux", face, Mathf.Max(repos, prevu), 4f);
             Object.Destroy(autre);
+            var passant = GensDEssai.Creer(new Vector3(-20f, 0f, 4f));
+            b.Vrai("un passant a son propre mouvement, jambes comprises", passant.GetComponentsInChildren<SkinnedMeshRenderer>().All(x => x.motionVectorGenerationMode == MotionVectorGenerationMode.Object && x.skinnedMotionVectors));
+            GensDEssai.Vider();
         }
         finally
         {
@@ -219,8 +244,15 @@ public static partial class EssaisVitesse
         roule.kmh = 70f;
         await b.Attendre(1.5f);
         float normale = flou.Intensite, min = 1f, max = 0f;
-        for (int i = 0; i < 240; i++) { await b.Image(); min = Mathf.Min(min, flou.Intensite); max = Mathf.Max(max, flou.Intensite); }
-        b.Vrai("tout droit : l'intensité ne clignote pas", max - min < 0.02f && max > 0.5f, $"de {min:0.000} à {max:0.000}");
+        // La piste fait 300 m : on repart du début en chemin, sans compter les images coupées par ce saut
+        for (int i = 0, passer = 0; i < 3600; i++)
+        {
+            if (h.transform.position.z > 130f) { h.transform.position = new Vector3(-110f, h.transform.position.y, -170f); Physics.SyncTransforms(); passer = 6; }
+            await b.Image();
+            if (passer-- > 0) continue;
+            min = Mathf.Min(min, flou.Intensite); max = Mathf.Max(max, flou.Intensite);
+        }
+        b.Vrai("tout droit pendant 60 s : l'intensité ne clignote pas", max - min < 0.02f && max > 0.5f, $"de {min:0.000} à {max:0.000}");
         b.Egal("60 images par seconde : 0,75", normale, 0.75f, 0.02f);
         // À 60 images par seconde pour 50 pas de physique : la voiture doit avancer d'autant à chaque image dessinée
         float court = 9f, longs = 0f, z = 0f, caisse = 0f; bool vue = false;
@@ -245,12 +277,14 @@ public static partial class EssaisVitesse
         h.transform.position = new Vector3(-110f, h.transform.position.y, -170f); Physics.SyncTransforms();
         await b.FinImage();
         b.Vrai("voiture déplacée d'un coup : pas de flou", flou.Intensite == 0f);
+        roule.kmh = 100f;
         await b.Attendre(0.5f);
         b.Appuyer(Key.LeftCtrl);
         int nettes = 0, coupures = flou.Coupures;
         for (int i = 0; i < 6; i++) { await b.FinImage(); if (flou.Intensite == 0f) nettes++; await b.Image(); }
-        b.Vrai("changer de vue : 2 images sans flou", nettes == 2 && flou.Coupures == coupures + 1, $"{nettes} images, {flou.Coupures - coupures} coupure");
+        b.Vrai("changer de vue à 100 km/h : 2 images sans flou", nettes == 2 && flou.Coupures == coupures + 1, $"{nettes} images, {flou.Coupures - coupures} coupure");
         b.Relacher(Key.LeftCtrl);
+        roule.kmh = 70f;
         await b.Attendre(0.6f);
         // La souris fait tourner la caméra de 200° par seconde
         async Awaitable<float> Tourner() { for (int i = 0; i < 25; i++) { b.Souris(new Vector2(200f / 60f / 0.12f, 0f)); await b.Image(); } await b.FinImage(); return flou.Rotation; }
@@ -275,5 +309,156 @@ public static partial class EssaisVitesse
         await b.Attendre(0.5f);
         b.Vrai("à pied : effet éteint, image d'origine", !flou.Allume && !EffetsImage.Allumes);
         b.Vrai("le conducteur descendu retrouve son mouvement propre", b.Joueur.GetComponentsInChildren<SkinnedMeshRenderer>(true).All(r => r.motionVectorGenerationMode != MotionVectorGenerationMode.ForceNoMotion));
+    }
+
+    /// <summary>Les jantes : floues selon la vraie rotation de chaque roue, nettes au frein à main, jamais à l'envers.</summary>
+    [Essai(G, 902)]
+    public static async Awaitable Roues(Banc b)
+    {
+        var h = await AuVolant(b);
+        var r = h.GetComponent<RoueFloue>();
+        b.Vrai("à l'arrêt : la vraie jante", r != null && r.Angle(0) == 0f);
+        var pousse = h.gameObject.AddComponent<Rouler>();
+        async Awaitable A(float kmh) { pousse.kmh = kmh; h.transform.position = new Vector3(-110f, h.transform.position.y, -170f); Physics.SyncTransforms(); await b.Attendre(1f); }
+        float rayon = h.Conduite.Voiture.GetWheelCollider(0).radius;
+        float Prevu(float kmh) => Mathf.Min(60f, kmh / 3.6f / (2f * Mathf.PI * rayon) * 360f / 80f);
+        await A(50f);
+        b.Egal("50 km/h", r.Angle(0), Prevu(50f), 3f);
+        await A(80f);
+        b.Egal("80 km/h", r.Angle(0), Prevu(80f), 3f);
+        await A(15f);
+        b.Vrai("15 km/h : de nouveau la vraie jante", r.Angle(0) == 0f && h.Conduite.Voiture.GetWheelMesh(0).GetComponentsInChildren<MeshRenderer>().All(x => !x.forceRenderingOff));
+        // De 0 à 130 km/h : à l'image, une jante ne tourne jamais à l'envers. Cinq branches : elle paraît reculer au-delà d'un demi-écart, 36°
+        float pire = 0f, recule = 0f;
+        for (float v = 5f; v <= 130f; v += 5f)
+        {
+            if (h.transform.position.z > 120f) { h.transform.position = new Vector3(-110f, h.transform.position.y, -170f); Physics.SyncTransforms(); }
+            pousse.kmh = v;
+            await b.Attendre(0.25f);
+            pire = Mathf.Max(pire, r.Pas(0)); recule = Mathf.Min(recule, r.Pas(0));
+        }
+        b.Vrai("de 0 à 130 km/h : jamais à l'envers", pire < 30f && recule >= -0.5f, $"au plus {pire:0}° par image");
+        Object.Destroy(pousse);
+        await b.Attendre(0.1f);
+        // Frein à main à 40 km/h : l'arrière se bloque
+        h.transform.position = new Vector3(-110f, h.transform.position.y, -170f); h.Conduite.Corps.linearVelocity = Vector3.forward * (45f / 3.6f); Physics.SyncTransforms();
+        await b.Attendre(0.4f);
+        float avant = r.Angle(2);
+        b.Appuyer(Key.Space);
+        await b.Attendre(0.35f);
+        b.Vrai("frein à main vers 40 km/h : les roues arrière redeviennent nettes, pas celles de devant", avant > 5f && r.Angle(2) == 0f && r.Angle(3) == 0f && r.Angle(0) > 5f, $"arrière {avant:0}° puis {r.Angle(2):0}° et {r.Angle(3):0}°, avant {r.Angle(0):0}°, {h.Conduite.VitesseKmh:0} km/h");
+        b.ToutRelacher();
+        RoueFloue.Actif = false;
+        h.Conduite.Corps.linearVelocity = Vector3.forward * 20f;
+        await b.Attendre(0.3f);
+        b.Vrai("coupé : la vraie jante", r.Angle(0) == 0f);
+        RoueFloue.Actif = true;
+        h.Conduite.Corps.linearVelocity = Vector3.zero;
+        await b.Attendre(0.5f);
+        EssaisVoiture.Ranger(b, h);
+    }
+
+    /// <summary>La caméra réagit : champ, recul, freinage sans rebond, regard dans le virage, murs.</summary>
+    [Essai(G, 903)]
+    public static async Awaitable CameraQuiReagit(Banc b)
+    {
+        var h = await AuVolant(b);
+        var vue = Object.FindAnyObjectByType<CameraVitesse>().GetComponent<CarCamera>();
+        var react = vue.GetComponent<CameraVitesse>();
+        var cam = vue.GetComponent<Camera>();
+        await b.Attendre(1f);
+        float repos = cam.fieldOfView, distance = Recul(h, vue);
+        var r = h.gameObject.AddComponent<Rouler>();
+        r.kmh = 80f;
+        h.transform.position = new Vector3(-110f, h.transform.position.y, -190f); Physics.SyncTransforms();
+        await b.Attendre(6f);
+        b.Egal("à 80 km/h : 5° de champ en plus", cam.fieldOfView - repos, 5f, 0.3f);
+        b.Egal("et 30 cm de recul", Recul(h, vue) - distance, 0.3f, 0.06f);
+        Object.Destroy(r);
+        // Un vrai freinage depuis 100 km/h
+        h.transform.position = new Vector3(-110f, h.transform.position.y, -190f); Physics.SyncTransforms();
+        h.Conduite.Corps.linearVelocity = Vector3.forward * (100f / 3.6f);
+        b.Appuyer(Key.W);
+        await b.Attendre(1.5f);
+        b.Relacher(Key.W); b.Appuyer(Key.S);
+        float pres = 0f, rebond = -1f; bool arrete = false;
+        for (int i = 0; i < 900 && !arrete; i++) { await b.Image(); pres = Mathf.Min(pres, react.Ressort); arrete = h.Conduite.VitesseKmh < 1.5f; }
+        b.ToutRelacher();
+        for (int i = 0; i < 60; i++) { await b.Image(); rebond = Mathf.Max(rebond, react.Ressort); }
+        b.Vrai("freiner de 100 à 0 : plus près, de 35 cm au maximum", arrete && pres < -0.12f && pres >= -0.351f, $"{pres * 100f:0} cm");
+        b.Vrai("puis elle se stabilise sans rebond", rebond < 0.03f && Mathf.Abs(react.Ressort) < 0.01f, $"rebond {rebond * 100f:0.0} cm");
+        await b.Attendre(5f);
+        b.Vrai("à l'arrêt, le champ revient exactement au départ", cam.fieldOfView == repos, $"{cam.fieldOfView} pour {repos}");
+        // Virage à droite
+        h.transform.SetPositionAndRotation(new Vector3(-110f, h.transform.position.y, -100f), Quaternion.identity); Physics.SyncTransforms();
+        h.Conduite.Corps.linearVelocity = Vector3.forward * (45f / 3.6f);
+        b.Appuyer(Key.W); await b.Attendre(0.3f); b.Appuyer(Key.D);
+        float lacet = 0f, penche = 0f;
+        for (int i = 0; i < 80; i++) { await b.Image(); lacet = Mathf.Max(lacet, vue.LacetEnPlus); penche = Mathf.Min(penche, vue.Roulis); }
+        b.Vrai("virage à droite : elle regarde vers la sortie et se penche un peu", lacet > 1.5f && lacet <= 6f && penche < -0.4f && penche >= -1.5f, $"{lacet:0.0}°, {penche:0.0}°");
+        b.Souris(new Vector2(4f, 0f)); await b.Image(2); await b.Attendre(0.9f);
+        b.Vrai("le joueur tourne la caméra : elle le laisse faire", Mathf.Abs(vue.LacetEnPlus) < 1f, $"{vue.LacetEnPlus:0.0}°");
+        b.ToutRelacher();
+        CameraVitesse.Actif = false;
+        await b.Image(2);
+        b.Vrai("coupée : plus aucun décalage", vue.ReculEnPlus == 0f && vue.LacetEnPlus == 0f && vue.ChampEnPlus == null);
+        CameraVitesse.Actif = true;
+        h.Conduite.Corps.linearVelocity = Vector3.zero;
+        await b.Attendre(0.5f);
+        // Un mur juste derrière la voiture : la caméra reste devant lui, même quand la voiture pousse
+        h.transform.SetPositionAndRotation(new Vector3(-110f, h.transform.position.y, 0f), Quaternion.identity); Physics.SyncTransforms();
+        var mur = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        mur.transform.position = new Vector3(-110f, 3f, -4.2f); mur.transform.localScale = new Vector3(20f, 6f, 0.4f);
+        await b.Attendre(0.5f);
+        float loin = 99f;
+        b.Appuyer(Key.W);
+        for (int i = 0; i < 20; i++) { await b.Image(); loin = Mathf.Min(loin, vue.transform.position.z + 4f); }
+        b.Vrai("elle ne traverse pas le mur", loin > 0.1f, $"{loin:0.00} m devant");
+        b.ToutRelacher();
+        Object.Destroy(mur);
+        h.Conduite.Corps.linearVelocity = Vector3.zero;
+        await b.Attendre(1f);
+        EssaisVoiture.Ranger(b, h);
+    }
+    private static float Recul(Habitacle h, CarCamera c) => Vector3.ProjectOnPlane(h.transform.position - c.transform.position, Vector3.up).magnitude;
+
+    /// <summary>Le temps pris à la carte graphique par le flou, en 1920 × 1080.</summary>
+    [Essai(G, 904)]
+    public static async Awaitable CoutDuFlou(Banc b)
+    {
+        var (h, rue) = await EssaisPhotosVitesse.DansLaRue(b, 20f);
+        var e = new EssaisPhotosVitesse.Ecran();
+        var r = h.gameObject.AddComponent<Rouler>();
+        r.kmh = 80f;
+        await b.Attendre(1f);
+        // Temps d'une image entière, carte graphique comprise (on attend qu'elle ait fini), avec et sans : en alternant, pour que le reste s'annule
+        async Awaitable<float> Images(int n)
+        {
+            double t = 0; int k = 0;
+            for (int i = 0; i < n + 3; i++)
+            {
+                e.Attendre();
+                double a = Time.realtimeSinceStartupAsDouble;
+                await b.Image(); await b.FinImage();
+                e.Attendre();
+                if (i >= 3) { t += Time.realtimeSinceStartupAsDouble - a; k++; }
+            }
+            return (float)(t / k * 1000.0);
+        }
+        var ecarts = new System.Collections.Generic.List<float>();
+        float total = 0f;
+        for (int i = 0; i < 12; i++)
+        {
+            h.transform.position = new Vector3(h.transform.position.x, h.transform.position.y, EssaisPhotosVitesse.OrigineRue.z + 90f); Physics.SyncTransforms();
+            FlouVitesse.Actif = false; float sans = await Images(15);
+            FlouVitesse.Actif = true; float avec = await Images(15);
+            ecarts.Add(avec - sans); total += avec;
+        }
+        ecarts.Sort();
+        b.Note($"{SystemInfo.graphicsDeviceName} : le flou ajoute {ecarts[ecarts.Count / 2]:0.00} ms (médiane, de {ecarts[2]:0.00} à {ecarts[ecarts.Count - 3]:0.00}) à une image de {total / 12f:0.0} ms");
+        e.Fermer();
+        Object.Destroy(r); Object.Destroy(rue);
+        h.Conduite.Corps.linearVelocity = Vector3.zero;
+        EssaisVoiture.Ranger(b, h);
     }
 }

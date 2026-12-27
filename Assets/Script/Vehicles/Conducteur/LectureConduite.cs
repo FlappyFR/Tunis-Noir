@@ -37,6 +37,27 @@ public class LectureConduite : MonoBehaviour
     /// <summary>Quelqu'un est parti en laissant tourner le moteur.</summary>
     public bool ContactLaisse => contactManuel == true && !Voiture.EngineBroken;
 
+    /// <summary>
+    /// Ce que fait une roue, tel qu'on doit le voir et l'entendre. La conduite fait patiner les roues motrices dès qu'on accélère et bloque les quatre au moindre
+    /// coup de frein : pris tels quels, les pneus hurleraient sans arrêt. Ici, une roue suit le sol, et ne patine ou ne se bloque que quand une vraie voiture le ferait.
+    /// </summary>
+    public struct EtatRoue
+    {
+        /// <summary>Rotation, en degrés par seconde (positif = vers l'avant).</summary>
+        public float rotation;
+        /// <summary>1 = la limite : au-delà, le pneu glisse.</summary>
+        public float glissement;
+        /// <summary>Part du poids de la voiture sur cette roue : 1 = sa part normale.</summary>
+        public float charge;
+        public bool auSol, bloquee, patine;
+        /// <summary>Le point de contact, et la vitesse de la roue par rapport au sol.</summary>
+        public Vector3 point, normale, vitesse;
+    }
+    private EtatRoue[] etats = new EtatRoue[0];
+    private float freinAFond, coince;
+    public int NombreDeRoues => etats.Length;
+    public EtatRoue Roue(int i) => i >= 0 && i < etats.Length ? etats[i] : default;
+
     /// <summary>Le rapport change : ancien, nouveau.</summary>
     public event Action<int, int> RapportChange;
 
@@ -126,6 +147,56 @@ public class LectureConduite : MonoBehaviour
         FreinAMain = Conduite && autres > 0 && directrices > 0 && freinArriere / autres - freinAvant / directrices > 1500f;
 
         Boite(dt, gaz);
+        Roues(dt);
+    }
+
+    private void Roues(float dt)
+    {
+        int n = Voiture.WheelCount;
+        if (etats.Length != n) etats = new EtatRoue[n];
+        float v = Corps.linearVelocity.magnitude;
+        freinAFond = Frein > 0.9f && v > 5f ? freinAFond + dt : Mathf.MoveTowards(freinAFond, 0f, 4f * dt);
+        // Pleins gaz sans avancer : contre un mur, ou frein à main serré
+        coince = Accelerateur > 0.6f && MoteurAllume && v < 1.5f ? coince + dt : 0f;
+        for (int i = 0; i < n; i++)
+        {
+            var w = Voiture.GetWheelCollider(i);
+            if (w == null) { etats[i] = default; continue; }
+            ref var e = ref etats[i];
+            float avant = e.rotation;
+            bool directrice = Voiture.IsSteerWheel(i), motrice = Mathf.Abs(w.motorTorque) > 1f;
+            e.auSol = w.GetGroundHit(out var sol);
+            (e.bloquee, e.patine) = (false, false);
+            if (!e.auSol)
+            {
+                // En l'air : elle continue sur sa lancée
+                e.glissement = e.charge = 0f;
+                e.rotation = Mathf.MoveTowards(avant, 0f, (Frein > 0.1f || (FreinAMain && !directrice) ? 6000f : 200f) * dt);
+                continue;
+            }
+            (e.point, e.normale, e.vitesse) = (sol.point, sol.normal, Corps.GetPointVelocity(sol.point));
+            e.charge = Mathf.Clamp(sol.force * n / (Corps.mass * 9.81f), 0f, 3f);
+            float roule = Vector3.Dot(e.vitesse, sol.forwardDir) / w.radius * Mathf.Rad2Deg;
+            // En travers : la part de la limite déjà utilisée par le virage
+            float travers = Mathf.Abs(sol.sidewaysSlip) / Mathf.Max(0.05f, w.sidewaysFriction.extremumSlip) * Mathf.InverseLerp(1f, 4f, v);
+            float long_ = 0f;
+            if (FreinAMain && !directrice) { long_ = 1.5f * Mathf.InverseLerp(1f, 6f, v); e.bloquee = true; }
+            else if (Frein > 0f)
+            {
+                // Une vraie roue ne se bloque qu'à fond, et pas tout de suite
+                long_ = Mathf.Lerp(0.5f * Frein, 1.2f, Mathf.InverseLerp(0.45f, 1f, freinAFond));
+                e.bloquee = long_ >= 1f;
+            }
+            else if (motrice)
+            {
+                long_ = Mathf.Clamp01(Mathf.Abs(AccelerationAvant) / 6f) * Accelerateur;
+                if (coince > 0.35f) { long_ = Mathf.Min(1.6f, 1f + coince - 0.35f); e.patine = true; }
+            }
+            e.glissement = Mathf.Sqrt(travers * travers + long_ * long_);
+            float but = e.bloquee ? 0f : e.patine ? Mathf.Sign(w.motorTorque) * 2200f * Mathf.Min(1f, (coince - 0.35f) * 2f) : roule;
+            // Une roue lancée ne s'arrête pas dans l'instant
+            e.rotation = Mathf.MoveTowards(avant, but, 14000f * dt);
+        }
     }
 
     // La conduite n'a pas de rapports : ceux-ci servent seulement au levier, au régime et au son

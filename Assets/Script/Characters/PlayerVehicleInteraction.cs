@@ -116,6 +116,7 @@ public class PlayerVehicleInteraction : MonoBehaviour, IOccupant
 
         if (carCamera != null && !carCamera.TryGetComponent<CamerasVehicule>(out _)) carCamera.gameObject.AddComponent<CamerasVehicule>();
         if (carCamera != null && !carCamera.TryGetComponent<FlouVitesse>(out _)) carCamera.gameObject.AddComponent<FlouVitesse>();
+        if (carCamera != null && !carCamera.TryGetComponent<CameraVitesse>(out _)) carCamera.gameObject.AddComponent<CameraVitesse>();
         if (thirdPersonCamera == null)
             Debug.LogWarning("PlayerVehicleInteraction : aucune ThirdPersonCamera dans la scène.", this);
 

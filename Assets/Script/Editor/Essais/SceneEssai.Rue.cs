@@ -43,7 +43,8 @@ public static partial class SceneEssai
             if (Vector3.Dot(Vector3.Cross(b - a, c - a), normales[faces[0]]) < 0f) { faces.Reverse(); m.SetTriangles(faces, 0); }
             m.RecalculateTangents(); m.RecalculateBounds();
             o.AddComponent<MeshFilter>().sharedMesh = m;
-            o.AddComponent<MeshRenderer>().sharedMaterial = matiere;
+            var rendu = o.AddComponent<MeshRenderer>();
+            (rendu.sharedMaterial, rendu.motionVectorGenerationMode) = (matiere, MotionVectorGenerationMode.Camera); // un décor ne bouge jamais
             foreach (var x in boites) { var k = o.AddComponent<BoxCollider>(); (k.center, k.size) = (x.centre, x.taille); }
             return o;
         }

@@ -14,6 +14,8 @@ public static class OeilDuJoueur
     private static void Oublier() { vue = imposee = null; prochaine = 0f; }
 
     private static Camera imposee;
+    /// <summary>À moins de tant de mètres de la caméra du joueur.</summary>
+    public static bool Pres(Vector3 point, float metres) { var c = Camera; return c != null && (c.transform.position - point).sqrMagnitude < metres * metres; }
     /// <summary>Pour les essais : cette caméra est celle du joueur, même si elle dessine dans une image. null = de nouveau automatique.</summary>
     public static void Imposer(Camera c) { imposee = c; prochaine = 0f; }
 

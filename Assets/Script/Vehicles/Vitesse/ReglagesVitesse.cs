@@ -17,6 +17,22 @@ public class ReglagesVitesse : ScriptableObject
     [Tooltip("Après un choc : flou divisé par x pendant y secondes.")] public Vector2 choc = new Vector2(3f, 0.3f);
     [Tooltip("Durée d'image moyenne, sur tant d'images.")] [Range(1, 30)] public int moyenne = 10;
 
+    [Header("Roues")]
+    [Tooltip("La jante commence à se fondre à x km/h, fini à y.")] public Vector2 vitesseDesRoues = new Vector2(20f, 45f);
+    [Tooltip("Angle de flou maximal, en degrés.")] public float angleDesRoues = 60f;
+    [Tooltip("La jante floue ne tourne jamais de plus que cela entre deux images, pour ne pas sembler tourner à l'envers.")] public float pasDesRoues = 25f;
+
+    [Header("Caméra")]
+    [Tooltip("Mètres de recul par m/s² d'accélération.")] public float reculParAcceleration = 0.05f;
+    [Tooltip("Au plus près (freinage) et au plus loin (accélération), en mètres.")] public Vector2 limitesDuRecul = new Vector2(-0.35f, 0.30f);
+    [Tooltip("Le ressort est stable après tant de secondes.")] public float tempsDuRessort = 0.4f;
+    [Tooltip("Recul à 130 km/h, en mètres.")] public float reculParVitesse = 0.6f;
+    [Tooltip("Degrés ajoutés au champ de vision à 130 km/h.")] public float champ = 10f;
+    [Tooltip("Caméra plus basse à 130 km/h, en mètres.")] public float baisse = 0.10f;
+    [Tooltip("Regard vers la sortie du virage, en degrés.")] public float regardDansLeVirage = 6f;
+    [Tooltip("Reprend tant de secondes après que le joueur a tourné la caméra.")] public float repriseDuRegard = 1.5f;
+    [Tooltip("Penchement en virage, en degrés.")] public float penchement = 1.5f;
+
     /// <summary>Passage doux : 0 quand x vaut a ou moins, 1 quand il vaut b ou plus.</summary>
     public static float Passage(float a, float b, float x) => Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(a, b, x));
 

@@ -166,6 +166,9 @@ public class FlouVitesse : MonoBehaviour
     private void AvantLImage(ScriptableRenderContext contexte, Camera c)
     {
         if (c != cam || !Allume || borne == null) return;
+        // Rien ne passe à moins de 2 m de la caméra : à petite vitesse, aucun flou ne peut atteindre la limite
+        float plusLong = c.pixelHeight * 0.96f / Mathf.Max(0.1f, Mathf.Tan(c.fieldOfView * 0.5f * Mathf.Deg2Rad) * 2f) * conduite.VitesseKmh / 3.6f / 2f * DureeImage * Intensite;
+        if (plusLong < ReglagesVitesse.ParDefaut.longueurMaximale * c.pixelWidth && Tourne < 20f) return;
         // En mode « Camera and Objects », URP oublie son propre réglage Clamp : on borne le mouvement noté juste avant qu'il le lise
         matiere.SetVector(Limite, new Vector4(ReglagesVitesse.ParDefaut.longueurMaximale / Mathf.Max(0.0001f, effet.intensity.value * 2f), (float)c.pixelHeight / c.pixelWidth, 0f, 0f));
         c.GetUniversalAdditionalCameraData().scriptableRenderer.EnqueuePass(borne);
@@ -189,7 +192,8 @@ public class FlouVitesse : MonoBehaviour
             var r = image.Get<UniversalResourceData>();
             if (!r.motionVectorColor.IsValid()) return;
             var d = graphe.GetTextureDesc(r.motionVectorColor);
-            (d.name, d.clearBuffer) = ("Mouvement borné", false);
+            // Moitié moins de points de chaque côté : quatre fois moins cher, invisible une fois étalé
+            (d.name, d.clearBuffer, d.width, d.height) = ("Mouvement borné", false, Mathf.Max(1, d.width / 2), Mathf.Max(1, d.height / 2));
             var borne = graphe.CreateTexture(d);
             using (var b = graphe.AddRasterRenderPass<Donnees>("Borne du flou", out var x))
             {
