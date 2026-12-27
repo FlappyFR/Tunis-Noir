@@ -83,12 +83,20 @@ public class CommandesTelephone : MonoBehaviour
     private void ToucheDeSortie(float dt)
     {
         // La flèche droite sort le téléphone. Une fois sorti, elle sert à se déplacer dans l'écran.
-        bool appui = sortir.WasPressedThisFrame() || sortirManette.WasPressedThisFrame() && !Actif;
+        // Pendant que ça sonne, elle ne sert qu'à décrocher ou à refuser. En ligne, elle raccroche.
+        bool appui = sortir.WasPressedThisFrame() || sortirManette.WasPressedThisFrame() && (!Actif || telephone.Appels.Entrant);
+        if (telephone.EnAppel && inventaire != null && UneArmeEnMain && (retourSouris.WasPressedThisFrame() || gachette.WasPressedThisFrame())) { Rendre(); return; }
         if (appui)
         {
             tenueSortir = 0f;
             fait = false;
             aLaManette = !sortir.WasPressedThisFrame();
+            pourLAppel = telephone.Appels.Entrant || telephone.EnAppel;
+            sonnait = telephone.Appels.Entrant;
+        }
+        if (pourLAppel) { ToucheDAppel(dt); return; }
+        if (appui)
+        {
             // Rangé : il sort tout de suite. Lampe allumée : on attend de savoir si l'appui est court.
             ouvertParCetAppui = !telephone.Ouvert && !telephone.Lampe.Allumee;
             if (ouvertParCetAppui) telephone.Sortir();
@@ -103,7 +111,20 @@ public class CommandesTelephone : MonoBehaviour
         if (!fait && !ouvertParCetAppui) { if (telephone.Ouvert) telephone.Ranger(); else telephone.Sortir(); }
         tenueSortir = -1f;
     }
-    private bool fait, aLaManette;
+    private bool fait, aLaManette, pourLAppel, sonnait;
+
+    private void ToucheDAppel(float dt)
+    {
+        if (tenueSortir < 0f) { pourLAppel = false; return; }
+        if (aLaManette ? sortirManette.IsPressed() : sortir.IsPressed())
+        {
+            tenueSortir += dt;
+            if (tenueSortir > R.maintenu && !fait) { fait = true; if (sonnait) telephone.Appels.Refuser(); }
+            return;
+        }
+        if (!fait) { if (sonnait) telephone.Appels.Decrocher(); else telephone.Appels.Raccrocher(); }
+        (tenueSortir, pourLAppel) = (-1f, false);
+    }
 
     private void Naviguer(float dt)
     {
@@ -138,7 +159,8 @@ public class CommandesTelephone : MonoBehaviour
         Fleche(haut, ActionTelephone.Haut, dt);
         Fleche(bas, ActionTelephone.Bas, dt);
         Fleche(gauche, ActionTelephone.Gauche, dt);
-        Fleche(droite, ActionTelephone.Droite, dt);
+        // Pendant que ça sonne, la flèche droite de la manette décroche
+        if (!(telephone.Appels.Entrant || pourLAppel) || droite.activeControl?.device is not Gamepad) Fleche(droite, ActionTelephone.Droite, dt);
     }
 
     // Tenue, une flèche se répète : après 0,35 s, puis toutes les 0,11 s

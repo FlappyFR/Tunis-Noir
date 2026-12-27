@@ -20,6 +20,8 @@ public class HautParleur : MonoBehaviour
     public AudioClip Dernier { get; private set; }
     public int Joues { get; private set; }
 
+    public AudioClip ClipDeSonnerie => sonnerie != null ? sonnerie.clip : null;
+
     private static float Volume => Mathf.Clamp01(EtatTelephone.Actuel.reglages.volume * 0.1f);
 
     private void Awake()

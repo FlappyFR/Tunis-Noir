@@ -33,7 +33,21 @@ public class VueBandeau : MonoBehaviour
     public void Suivre(CentreNotifications c, Telephone t)
     {
         var n = c.Bandeau;
-        if (n != null && (n != derniere || combien != c.Regroupees))
+        // Un appel passe avant tout : qui, et quelle touche
+        bool appel = t.Appels.EnCours && !(t.Ouvert && !t.Appels.Entrant);
+        if (appel)
+        {
+            derniere = null;
+            fond.color = ThemeTelephone.Succes;
+            icone.text = PageTelephone.Caractere("e0b0");
+            string touche = CommandesJoueur.ALaManette ? "Flèche droite" : "F", quoi = t.Appels.Etape switch
+            {
+                EtapeDAppel.Entrant => $"{touche} : répondre  ·  maintenu : refuser", EtapeDAppel.EnLigne => $"{(int)t.Appels.Duree / 60}:{(int)t.Appels.Duree % 60:00}  ·  {touche} : raccrocher", _ => $"Ça sonne…  ·  {touche} : raccrocher",
+            };
+            application.text = t.Appels.Entrant ? "Appel entrant" : "Appel";
+            if (texte.text != quoi) { PageTelephone.Remplir(titre, t.Appels.Nom, L - 120f); PageTelephone.Remplir(texte, quoi, L - 110f); }
+        }
+        else if (n != null && (n != derniere || combien != c.Regroupees))
         {
             (derniere, combien) = (n, c.Regroupees);
             fond.color = c.Couleur(n);
@@ -43,7 +57,7 @@ public class VueBandeau : MonoBehaviour
             PageTelephone.Remplir(titre, combien >= 3 ? $"{combien} notifications" : n.titre, L - 120f);
             PageTelephone.Remplir(texte, combien >= 3 ? $"{n.titre} : {n.texte}" : n.texte, L - 120f);
         }
-        montre = Mathf.MoveTowards(montre, n != null && c.Calme ? 1f : 0f, Time.unscaledDeltaTime / 0.22f);
+        montre = Mathf.MoveTowards(montre, appel || n != null && c.Calme ? 1f : 0f, Time.unscaledDeltaTime / 0.22f);
         bool voir = montre > 0f;
         if (gameObject.activeSelf != voir) gameObject.SetActive(voir);
         if (!voir) return;

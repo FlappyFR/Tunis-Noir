@@ -176,9 +176,12 @@ public sealed class ApplicationMessages : ApplicationTelephone
         if (!string.IsNullOrEmpty(c.ecrit)) Ecrit(p, c);
         if (c.messages.Count == 0 && string.IsNullOrEmpty(c.ecrit)) { p.Y += 40f; p.Vide("e0b7", "Rien encore avec " + c.Fiche.nom + "."); }
 
+        appelerIci = default;
         EnTete(p, c);
         Pied(p, c);
+        if (appelerIci.zone != null) { string qui = appelerIci.cle; p.Toucher(appelerIci.zone, () => Telephone.Partager("telephone", new PartageTelephone { sorte = "appeler", texte = qui }), 30); }
     }
+    private (RectTransform zone, string cle) appelerIci;
 
     private void Bulle(PageTelephone p, Messagerie.Message m)
     {
@@ -239,6 +242,10 @@ public sealed class ApplicationMessages : ApplicationTelephone
         string dessous = c.Fiche.Groupe ? string.Join(", ", c.Fiche.membres.Where(m => m != null).Select(m => m.nom)) + ", vous" : c.Fiche.numero;
         PageTelephone.Ecrire(haut, dessous, 108f, 109f, 400f, 28f, 21, ThemeTelephone.TexteDoux);
         PageTelephone.Forme(haut, 0f, Entete - 2f, PageTelephone.L, 2f, ThemeTelephone.Trait);
+        if (c.Fiche.Groupe) return;
+        var appeler = PageTelephone.Forme(haut, PageTelephone.L - PageTelephone.Marge - 60f, 74f, 60f, 60f, ThemeTelephone.Carte, ThemeTelephone.Arrondi(30), "Appeler").rectTransform;
+        PageTelephone.Icone(appeler, "e0b0", 0f, 0f, 60f, 32, ThemeTelephone.Succes);
+        appelerIci = (appeler, c.contact);
     }
 
     private void Pied(PageTelephone p, Messagerie.Conversation c)

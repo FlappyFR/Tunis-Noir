@@ -227,6 +227,9 @@ public static class LaRue
         Noter(a);
     }
 
+    /// <summary>Appeler les secours pour quelqu'un compte comme le soigner.</summary>
+    public static void AppelerLesSecours(EtatBlesse e, GameObject joueur) => Soin(e, joueur);
+
     private static void Soin(EtatBlesse e, GameObject par)
     {
         if (par == null) return;

@@ -44,6 +44,21 @@ MonoBehaviour:
   vieParJour: 2
   heuresEntreDeuxMessages: 2
   photoLente: 5
+  placeOreille: {x: -0.087, y: 0.02, z: 0.052}
+  hautOreille: {x: -0.12, y: 0.86, z: -0.5}
+  dosOreille: {x: -0.96, y: -0.1, z: 0.18}
+  coudeOreille: {x: -0.55, y: -1, z: 0.25}
+  composer: 0.5
+  dureeDeSonnerie: 15
+  finDAppel: 0.4
+  ligneSansDialogue: 8
+  voix: 5
+  voixBasse: 2
+  refuseSous: 15
+  relationSiRefus: -2
+  relationSiManque: -1
+  relationSiReveille: -3
+  arriveeDesSecours: 15
   dureeDuBandeau: 4
   calmeAvantBandeau: 10
   sonnerieEntendueA: 8

@@ -20,6 +20,9 @@ public class Telephone : MonoBehaviour
     public TelephoneEnMain Main { get; private set; }
     /// <summary>Il le sort ou il l'a en main. Faux dès qu'il commence à le ranger.</summary>
     public bool Ouvert => Main.Actuelle is TelephoneEnMain.Etape.Sort or TelephoneEnMain.Etape.EnMain && Main.Tenu == TelephoneEnMain.Maniere.Ecran;
+    /// <summary>Le téléphone est à l'oreille : la souris, les flèches et le saut restent au jeu.</summary>
+    public bool EnAppel => Main.Actuelle is TelephoneEnMain.Etape.Sort or TelephoneEnMain.Etape.EnMain && Main.Tenu == TelephoneEnMain.Maniere.Oreille;
+    public Appels Appels { get; private set; }
     public Lampe Lampe { get; private set; }
     public HautParleur HautParleur { get; private set; }
     /// <summary>Attendre une heure (Réveil).</summary>
@@ -76,6 +79,8 @@ public class Telephone : MonoBehaviour
         Lampe = gameObject.AddComponent<Lampe>();
         HautParleur = gameObject.AddComponent<HautParleur>();
         Attente = gameObject.AddComponent<PasserLeTemps>();
+        Appels = gameObject.AddComponent<Appels>();
+        Appels.Preparer(this);
         Notifications = gameObject.AddComponent<CentreNotifications>();
         Notifications.Preparer(this);
         Notifications.Change += () => pageVerrou?.Redessiner();
@@ -200,6 +205,52 @@ public class Telephone : MonoBehaviour
         if (longtemps || NotificationEnAttente) { FermerLApplication(); Verrouille = true; pageVerrou.Perimer(); Ecran.Montrer(pageVerrou, 0); }
         else if (Ouverte != null) { Ouverte.Pause(false); Ouverte.Ouvrir(0); }
         else AllerAccueil(0);
+    }
+
+    // ------------------------------------------------------------------
+    // Pendant un appel (voir Appels)
+    // ------------------------------------------------------------------
+
+    /// <summary>Le porte à l'oreille, depuis la poche ou depuis la main. Faux si ses mains sont prises (voir Refus).</summary>
+    internal bool PorterALOreille()
+    {
+        if (EnAppel) return true;
+        if (!Ouvert)
+        {
+            Lampe.Regler(false);
+            if (!PeutSortir(out string raison)) { Refus = raison; return false; }
+            if (occupees != null) occupees.Liberer();
+            if (posture != null && posture.Actuelle != Posture.AuRepos) posture.MettreAuRepos();
+            if (!Main.Sortir()) { Refus = "les mains sont prises"; return false; }
+        }
+        Refus = "";
+        aServi = etaitOuvert = true;
+        enMemoire.Clear();
+        Main.Tenir(TelephoneEnMain.Maniere.Oreille);
+        return true;
+    }
+
+    /// <summary>L'appel est fini : il regarde l'écran.</summary>
+    internal void RegarderLaFin()
+    {
+        if (!EnAppel) return;
+        Main.Tenir(TelephoneEnMain.Maniere.Ecran);
+        MontrerLAppel();
+    }
+
+    /// <summary>ranger : il a parlé, il le remet dans sa poche. Sinon il le garde, pour rappeler ou écrire.</summary>
+    internal void AppelFini(bool ranger)
+    {
+        if (ranger && Ouvert) Ranger();
+        if (Ouverte is ApplicationAppels a) a.QuitterLAppel();
+    }
+
+    /// <summary>Sorti, il affiche l'appel en cours.</summary>
+    internal void MontrerLAppel()
+    {
+        if (!Ouvert || Trouver("telephone") is not ApplicationAppels a) return;
+        if (Verrouille || Ouverte != a) Ouvrir(a);
+        a.MontrerLAppel();
     }
 
     /// <summary>Ferme l'écran et le range. vite : pour viser, courir, ou après un coup. Lampe allumée : il garde le téléphone en main, pour éclairer.</summary>
@@ -412,7 +463,7 @@ public class Telephone : MonoBehaviour
 
     private void Update()
     {
-        if (etaitOuvert && !Ouvert) Fermer(); // un geste plus important a pris les bras
+        if (etaitOuvert && !Ouvert && !EnAppel) Fermer(); // un geste plus important a pris les bras
         SurveillerLaLampe();
         LireLeReseau();
         if (enregistrerDans > 0f && (enregistrerDans -= Time.deltaTime) <= 0f) EtatTelephone.Enregistrer();

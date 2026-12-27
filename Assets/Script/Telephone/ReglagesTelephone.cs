@@ -51,6 +51,21 @@ public class ReglagesTelephone : ScriptableObject
     [Tooltip("Heures de jeu entre deux messages non demandés.")] public float heuresEntreDeuxMessages = 2f;
     [Tooltip("Avec 2 barres, une photo met ce temps à partir, en secondes. Le double avec 1 barre.")] public float photoLente = 5f;
 
+    [Header("Appels")]
+    [Tooltip("Centre du téléphone depuis l'os de la tête, à l'oreille : droite, haut, avant, en mètres.")] public Vector3 placeOreille = new Vector3(-0.087f, 0.02f, 0.052f);
+    [Tooltip("Haut du téléphone, puis son dos, dans le repère de la tête.")] public Vector3 hautOreille = new Vector3(-0.12f, 0.86f, -0.5f);
+    public Vector3 dosOreille = new Vector3(-0.96f, -0.1f, 0.18f);
+    public Vector3 coudeOreille = new Vector3(-0.55f, -1f, 0.25f);
+    [Tooltip("Composer : le téléphone monte à l'oreille, en secondes.")] public float composer = 0.5f;
+    [Tooltip("Temps pour décrocher, en secondes.")] public float dureeDeSonnerie = 15f;
+    [Tooltip("À la fin, il regarde l'écran, en secondes.")] public float finDAppel = 0.4f;
+    [Tooltip("Sans dialogue, le contact raccroche après ce temps, en secondes.")] public float ligneSansDialogue = 8f;
+    [Tooltip("Distance où l'on entend la conversation, en mètres. Puis accroupi, à voix basse.")] public float voix = 5f;
+    public float voixBasse = 2f;
+    [Tooltip("Sous cette relation, il refuse l'appel.")] public float refuseSous = 15f;
+    public float relationSiRefus = -2f, relationSiManque = -1f, relationSiReveille = -3f;
+    [Tooltip("Les secours soignent le blessé après ce temps, en minutes de jeu.")] public float arriveeDesSecours = 15f;
+
     [Header("Notifications et réseau")]
     [Tooltip("Durée du bandeau, en secondes.")] public float dureeDuBandeau = 4f;
     [Tooltip("Après un combat, aucun bandeau pendant ce temps, en secondes.")] public float calmeAvantBandeau = 10f;

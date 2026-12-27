@@ -152,6 +152,7 @@ public class CommandesJoueur : MonoBehaviour
             if (bouge && (sprinter.WasPressedThisFrame() || sprinterStick.WasPressedThisFrame())) telephone.Ranger(true);
             else { sprinte = false; stickAuTrot = false; }
         }
+        if (telephone != null && telephone.EnAppel) sprinte = false; // au téléphone : le trot au plus
         Allure allure = sprinte ? Allure.Sprint : MarcheChoisie || personnage.AuPas || !stickAuTrot ? Allure.Marche : Allure.Trot;
 
         // Une fois l'allure choisie, le stick ne règle plus que la petite marche du tout début de sa course

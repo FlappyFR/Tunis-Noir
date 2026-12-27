@@ -700,7 +700,7 @@ Pour tester, continue dans la scène `Essai` et ajoute les éléments au fur et 
 - [x] Un message envoyé sans réseau arrive au retour du réseau, une seule fois et dans l'ordre
 - [x] Aucun bandeau pendant un combat, puis ils arrivent après 10 s de calme
 - [ ] Sauvegarder et recharger : conversations, photos, fonds et réglages identiques
-- [ ] Un contact proche décroche avec son propre téléphone
+- [x] Un contact proche décroche avec son propre téléphone
 - [ ] Une photo de deux personnes et d'une voiture garde bien les trois. Une personne cachée derrière un mur n'y est pas
 - [ ] Supprimer la photo utilisée en fond d'écran ne provoque aucune erreur
 - [ ] Une voiture appelée au dépannage n'apparaît et ne disparaît jamais sous les yeux du joueur
@@ -716,7 +716,7 @@ Pour tester, continue dans la scène `Essai` et ajoute les éléments au fur et 
 - [x] F maintenu allume la lampe en moins de 0,7 s, téléphone dans la poche
 - [x] La lumière suit la caméra sans que le bras traverse le corps, même à 60° sur le côté
 - [x] Avec un pistolet, la lumière et le canon visent le même point à 10 m, à 20 cm près
-- [ ] Pendant un appel entrant, F maintenu refuse l'appel et n'allume pas la lampe
+- [x] Pendant un appel entrant, F maintenu refuse l'appel et n'allume pas la lampe
 - [ ] Klaxon : même difficulté à 30, 60 et 120 images par seconde
 - [ ] Klaxonner avant le vert ne compte jamais comme une victoire
 - [x] De 14 h 30 à 1 h : 10 h 30 d'attente, affichées en 6 s. De 8 h à 8 h : 0 h

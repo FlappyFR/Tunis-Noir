@@ -96,7 +96,7 @@ public class CentreNotifications : MonoBehaviour
             while (file.Count > 0) { var x = file.Dequeue(); if (donnees.liste.Contains(x)) { derniere = x; n++; } }
             if (derniere != null) Montrer(derniere, n);
         }
-        if (vue == null && Bandeau != null) vue = VueBandeau.Creer();
+        if (vue == null && (Bandeau != null || telephone.Appels.EnCours)) vue = VueBandeau.Creer();
         if (vue != null) vue.Suivre(this, telephone);
     }
 

@@ -13,7 +13,7 @@ public class TelephoneEnMain : MonoBehaviour
 {
     public enum Etape { Range, Sort, EnMain, Rentre }
     /// <summary>Façon de le tenir : devant les yeux, en lampe devant la poitrine, ou contre la main qui tient l'arme.</summary>
-    public enum Maniere { Ecran, Lampe, Arme }
+    public enum Maniere { Ecran, Lampe, Arme, Oreille }
 
     public Etape Actuelle { get; private set; }
     public Maniere Tenu { get; private set; }
@@ -316,6 +316,12 @@ public class TelephoneEnMain : MonoBehaviour
         Quaternion telephone = Quaternion.LookRotation(vue, Vector3.ProjectOnPlane(Vector3.up, vue));
         EnLampe(repere, dt, out var placeLampe, out var telephoneLampe);
         if (Tenu == Maniere.Lampe) (place, telephone, versLeCoude) = (placeLampe, telephoneLampe, R.coudeLampe);
+        else if (Tenu == Maniere.Oreille)
+        {
+            // Contre l'oreille : il suit la tête exactement, l'écran contre la joue
+            Quaternion q = Quaternion.Inverse(repere) * corps.Tete.rotation * Quaternion.Inverse(corps.ReposTete);
+            (place, telephone, versLeCoude) = (t + q * R.placeOreille, Quaternion.LookRotation(q * R.dosOreille, q * R.hautOreille), R.coudeOreille);
+        }
         else if (Tenu == Maniere.Arme) (place, telephone, versLeCoude) = (contreLArme.position, contreLArme.rotation, R.coudeLampe);
         // Il change de façon de le tenir : l'écart avec l'ancienne place se referme en douceur
         if (passage <= 0f) (ecartDePlace, ecartDeRotation) = (derniere.position - place, derniere.rotation * Quaternion.Inverse(telephone));
