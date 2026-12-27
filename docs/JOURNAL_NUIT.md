@@ -144,6 +144,7 @@ Point de départ : étiquette Git `avant-nuit`.
 | VIE_DE_LA_VOITURE | 2. Pneus : son, traces, fumée | faite | 12 réussies : murmure à 0,68 de glissement, 0,15 s avant la première trace ; traces de 18 cm arrêtées avec les roues, effacées après 6 minutes ; 600 morceaux après 10 minutes de dérapage. Vu en photo |
 | VIE_DE_LA_VOITURE | 3. Feux du joueur et des PNJ | faite | 20 réussies : stop allumé en 83 ms (PNJ), visible à 150 m en plein jour, 85 battements par minute, 170 si l'ampoule est grillée, 4 vraies lumières au plus ; 87 réussies sur les gestes, la conduite et les moteurs. Vu en photo, de jour et de nuit |
 | FLOU_DE_VITESSE | 7. Vent et objets frôlés | faite | 18 réussies : 20 poteaux, 20 sons, tous du bon côté dans les haut-parleurs, à 21 ms près ; voiture voisine à la même vitesse muette ; six sons par seconde au plus ; vent mesuré à 50, 80 et 130 km/h, sous le moteur en charge et sous la radio à 5. Mesuré, pas écouté à l'oreille |
+| FLOU_DE_VITESSE | 8. Sillage : poussière, objets légers, linge, pigeons, passants | faite | 20 réussies : cent passages, jamais plus de 12 objets en mouvement, 42 objets déplacés et tous retombés ; trajectoire à 3 mm près (8 mm entre deux passages à vide) ; pigeons envolés entre 10 et 15 m avant la voiture ; passants : un pas de 35 cm, une fois toutes les 20 s, personne ne tombe. Vu en photo |
 | VIE_DE_LA_VOITURE | 1. Mixeur, moteur et résonance | faite | 40 réussies, mesurées à la sortie du son : de 800 à 6 000 tours, creux de 1,4 dB au plus, aucun clic ; lever le pied à 3 500 tours baisse de 8 dB ; tunnel 0,35 ; seize klaxons à l'oreille sans saturation |
 | FLOU_DE_VITESSE | 4 et 5. Les roues, les autres véhicules et les passants | faite | 11 réussies : 31° à 50 km/h, 50° à 80, jamais à l'envers de 0 à 130 km/h, roues arrière nettes au frein à main, voiture en face floue. Vu en photo sur la Carthago et la Lada |
 | FLOU_DE_VITESSE | 6. La caméra qui réagit | faite | 9 réussies : +5° à 80 km/h, 29 cm plus près au freinage, rebond de 0,3 cm, 5,9° dans le virage, aucun mur traversé |
@@ -455,6 +456,12 @@ Menu **Tunis Noir > Essais > Lancer tous les essais**. Le jeu démarre dans la s
 - **Vent et radio** : vitre ouverte, le vent demandé (× 1,8) couvrait la radio réglée à 5. Il baisse de moitié tant que la radio joue vitre ouverte.
 - « Jamais plus fort que le moteur » est mesuré moteur en charge. Pied levé à 130 km/h vitre ouverte, on peut entendre le vent davantage, comme dans une vraie voiture.
 - Un objet de plus de 3 m de long compte comme un mur : souffle continu au lieu d'un « vouf ». Les passants n'en font pas.
+
+- **Chats** : aucun modèle gratuit, réaliste et libre de droits trouvé. Seuls les pigeons réagissent.
+- **Insultes** : les dialogues viendront plus tard. Un passant en colère se tourne et agite le bras ; l'événement `PassantFrole.Reagit` attend les voix.
+- Un passant collé à un mur ne recule pas : il tomberait.
+- Les papiers et le linge comptent ensemble dans la limite de 12, pas les pigeons.
+- Les objets légers sont posés seulement sur le terrain de test : la vraie ville n'est pas modifiée.
 
 ## Problèmes notés
 

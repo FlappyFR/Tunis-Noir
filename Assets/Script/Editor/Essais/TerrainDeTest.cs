@@ -44,6 +44,7 @@ public static partial class SceneEssai
 
             // La rue passe juste derrière le départ, et file vers la droite. La voiture attend au début.
             Rue(new Vector3(-25f, 0f, -14f)).transform.rotation = Quaternion.Euler(0f, 90f, 0f);
+            Legers(Trouver("Rue"));
             Trouver("Voiture").SetPositionAndRotation(new Vector3(-6f, 0f, -16f), Quaternion.Euler(0f, 90f, 0f));
             var autre = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Vehicles/Carthago406/Carthago406.prefab"));
             autre.name = "Autre voiture";

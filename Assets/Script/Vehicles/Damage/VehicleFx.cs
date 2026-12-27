@@ -7,11 +7,11 @@ using UnityEngine;
 /// </summary>
 public static class VehicleFx
 {
-    private static ParticleSystem sparks, dust, tyres;
+    private static ParticleSystem sparks, dust, tyres, road;
 
     // Le projet ne recharge pas les scripts en entrant en Play
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    private static void ResetStatics() => sparks = dust = tyres = null;
+    private static void ResetStatics() => sparks = dust = tyres = road = null;
 
     /// <summary>Matériau des effets : Smoke, Dust, Spark, Fire, GlassStar, GlassNet, GlassGrain, PaintDamage, PaintDamagePlastic, Soot.</summary>
     public static Material LoadMaterial(string materialName) => Resources.Load<Material>("VehicleFx/" + materialName);
@@ -70,6 +70,46 @@ public static class VehicleFx
         };
         tyres.Emit(p, 1);
     }
+    /// <summary>Voile de poussière soulevé en roulant : bas, clair, et qui retombe. amount : 0 à 1.</summary>
+    public static void RoadDust(Vector3 position, Vector3 carried, float amount, float life)
+    {
+        if (amount <= 0f) return;
+        if (road == null) road = CreateRoadDust();
+        float tint = Random.Range(0.92f, 1.05f);
+        var p = new ParticleSystem.EmitParams
+        {
+            position = position + new Vector3(Random.Range(-0.25f, 0.25f), Random.Range(0.02f, 0.12f), Random.Range(-0.25f, 0.25f)),
+            velocity = carried * Random.Range(0.12f, 0.3f) + Vector3.up * Random.Range(0.35f, 0.8f) + Vector3.right * (Climat.Maintenant.vent / 3.6f * 0.12f) + Random.insideUnitSphere * 0.5f,
+            startLifetime = life * Random.Range(0.75f, 1f),
+            startSize = Random.Range(0.5f, 0.9f),
+            rotation = Random.Range(0f, 360f),
+            startColor = new Color(0.66f * tint, 0.60f * tint, 0.51f * tint, Random.Range(0.05f, 0.09f) + 0.11f * amount),
+        };
+        road.Emit(p, 1);
+    }
+    public static int RoadPuffs => road != null ? road.particleCount : 0;
+
+    private static ParticleSystem CreateRoadDust()
+    {
+        var ps = Create("Poussière de la route", "Dust", 220, out var r);
+        r.sortMode = ParticleSystemSortMode.OldestInFront;
+        var main = ps.main;
+        main.gravityModifier = 0.035f; // elle retombe
+        UsePuffs(ps);
+        var color = ps.colorOverLifetime;
+        color.enabled = true;
+        color.color = MakeGradient(new[] { (Color.white, 0f), (Color.white, 1f) }, new[] { (0f, 0f), (1f, 0.12f), (0.5f, 0.5f), (0f, 1f) });
+        var size = ps.sizeOverLifetime;
+        size.enabled = true;
+        size.size = new ParticleSystem.MinMaxCurve(1f, new AnimationCurve(new Keyframe(0f, 0.4f, 0f, 3f), new Keyframe(1f, 2.2f, 0.6f, 0f)));
+        var drag = ps.limitVelocityOverLifetime;
+        drag.enabled = true;
+        drag.dampen = 0f;
+        drag.drag = 1.8f;
+        ps.Play();
+        return ps;
+    }
+
     /// <summary>Bouffées de fumée de pneu visibles (tests).</summary>
     public static int TyrePuffs => tyres != null ? tyres.particleCount : 0;
 

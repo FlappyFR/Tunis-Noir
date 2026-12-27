@@ -18,6 +18,7 @@
 | Ventilateur du radiateur | `Assets/Audio/Moteur` | chungus43A, [Large cooling fan sound](https://freesound.org/s/783837/) | CC0 1.0 |
 | Pneus : murmure et chant (n° 2370), crissement (n° 2372) | `Assets/Audio/Pneus` | Joseph SARDIN, [BigSoundBank.com](https://bigsoundbank.com) | [CC0 1.0](https://bigsoundbank.com/licenses.html) |
 | Vent (n° 1714) et objets frôlés (n° 2987) | `Assets/Audio/Vent` | Joseph SARDIN, [BigSoundBank.com](https://bigsoundbank.com) | [CC0 1.0](https://bigsoundbank.com/licenses.html) |
+| Envol des pigeons (n° 0476) | `Assets/Audio/Vent` (`Envol_…`) | Joseph SARDIN, [BigSoundBank.com](https://bigsoundbank.com/flight-of-a-pigeon-s0476.html) | [CC0 1.0](https://bigsoundbank.com/licenses.html) |
 | Glock : tir, rechargement | `Assets/Weapons/Glock17` | mp3 fourni par l'équipe | inconnue, à vérifier avant la sortie |
 
 Crédit à afficher dans le générique : « Additional sounds: Joseph SARDIN - BigSoundBank.com ».
@@ -25,5 +26,7 @@ Crédit à afficher dans le générique : « Additional sounds: Joseph SARDIN - 
 Image du sang (`Assets/Textures/Sang/T_Sang.png`) : gouttes tirées de [Blood Splatter](https://opengameart.org/node/52811) d'ExileGL (CC0) ; taches de tissu, flaques et traces de main dessinées pour le jeu.
 
 Chaise en plastique (`Assets/Environment/ChaisePlastique`) : [Plastic Monobloc Chair 01](https://polyhaven.com/a/plastic_monobloc_chair_01) de Poly Haven (CC0).
+
+Objets légers de la rue (`Assets/Environment/Sillage`) : feuilles LeafSet024, papier Paper003, tissu Fabric066 et plastique Plastic006 d'[ambientCG](https://ambientcg.com), en 2K (CC0). Pigeon : [Low poly 3D pigeon model](https://opengameart.org/content/low-poly-3d-pigeon-model-rigged-animated-untextured) de mujtaba-io (CC0) ; plumage, pose au sol et formes des objets faits pour le jeu.
 
 Métal du distributeur (`Assets/Environment/Distributeur`) : Metal009 et Metal032 d'[ambientCG](https://ambientcg.com) (CC0). Modèle et sons de la machine faits pour le jeu.

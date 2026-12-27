@@ -47,6 +47,21 @@ public class ReglagesVitesse : ScriptableObject
     [Tooltip("On n'entend que ce qui passe à moins de tant de mètres.")] public float porteeDesPassages = 4f;
     [Tooltip("Rien en dessous, en km/h, par rapport à l'objet.")] public float vitesseDesPassages = 30f;
 
+    [Header("Sillage")]
+    [Tooltip("Autour de la voiture, en mètres.")] public float zoneDuSillage = 2.5f;
+    [Tooltip("Un peu plus longue derrière, en mètres.")] public float traineeDuSillage = 2f;
+    [Tooltip("Papiers et linge bougent à partir de cette force : (vitesse / 80)² × taille.")] public float forceDuSillage = 0.3f;
+    [Tooltip("Rien au-delà, en mètres de la caméra.")] public float porteeDuSillage = 40f;
+    [Tooltip("Objets légers et étoffes en mouvement, au maximum.")] public int objetsEnMouvement = 12;
+    [Tooltip("Les pigeons s'envolent quand une voiture arrive à tant de mètres.")] public float distanceDesPigeons = 15f;
+    [Tooltip("Un passant réagit à moins de tant de mètres…")] public float distanceDesPassants = 1.5f;
+    [Tooltip("… et au-dessus de tant de km/h.")] public float vitesseDesPassants = 40f;
+    [Tooltip("La même personne ne réagit pas deux fois en moins de tant de secondes.")] public float reposDesPassants = 20f;
+    [Tooltip("Poussière derrière les roues à partir de tant de km/h.")] public float vitesseDeLaPoussiere = 30f;
+    [Tooltip("Elle retombe en tant de secondes.")] public float dureeDeLaPoussiere = 2f;
+    [Tooltip("Une bouffée tous les tant de mètres.")] public float pasDeLaPoussiere = 0.7f;
+    [Range(0f, 1f)] public float forceDeLaPoussiere = 0.6f;
+
     /// <summary>Passage doux : 0 quand x vaut a ou moins, 1 quand il vaut b ou plus.</summary>
     public static float Passage(float a, float b, float x) => Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(a, b, x));
 
