@@ -45,11 +45,12 @@ public static partial class SceneEssai
             // La rue passe juste derrière le départ, et file vers la droite. La voiture attend au début.
             Rue(new Vector3(-25f, 0f, -14f)).transform.rotation = Quaternion.Euler(0f, 90f, 0f);
             Trouver("Voiture").SetPositionAndRotation(new Vector3(-6f, 0f, -16f), Quaternion.Euler(0f, 90f, 0f));
-            var lada = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Vehicles/Lada/Lada.prefab"));
-            lada.transform.SetPositionAndRotation(new Vector3(-20f, 0.05f, -16f), Quaternion.Euler(0f, 90f, 0f));
+            var autre = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Vehicles/Carthago406/Carthago406.prefab"));
+            autre.name = "Autre voiture";
+            autre.transform.SetPositionAndRotation(new Vector3(-20f, 0.05f, -16f), Quaternion.Euler(0f, 90f, 0f));
             Panneau(null, "VOITURES : monte et suis la rue.  Poteaux, façades, tunnel, ruelle étroite", new Vector3(0f, 0f, -9.5f), 180f);
 
-            Ranger(scene.GetRootGameObjects().Select(o => o.transform).Where(t => !new[] { "Soleil", "Sol", "Player", "Rue", "Voiture", "Lada", "Panneau" }.Contains(t.name)));
+            Ranger(scene.GetRootGameObjects().Select(o => o.transform).Where(t => !new[] { "Soleil", "Sol", "Player", "Rue", "Voiture", "Autre voiture", "Panneau" }.Contains(t.name)));
             if (!EditorSceneManager.SaveScene(scene, Terrain)) Debug.LogError("Terrain de test non enregistré.");
         }
         finally

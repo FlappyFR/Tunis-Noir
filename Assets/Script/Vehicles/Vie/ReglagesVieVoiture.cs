@@ -44,6 +44,27 @@ public class ReglagesVieVoiture : ScriptableObject
     [Tooltip("… tenu pendant tant de secondes.")] public float attenteDeLaFumee = 0.3f;
     public float bouffeesParRoue = 10f, dureeDeLaFumee = 1.5f;
 
+    [Header("Feux")]
+    [Tooltip("Une ampoule s'allume en x secondes et s'éteint en y.")] public Vector2 tempsDAmpoule = new Vector2(0.08f, 0.2f);
+    [Tooltip("Clignotants : battements par minute.")] public float battements = 85f;
+    [Tooltip("Un PNJ met son clignotant tant de mètres avant le carrefour.")] public float clignoteAvant = 30f;
+    [Tooltip("Au plus fort du faisceau : croisement, route.")] public Vector2 puissanceDesPhares = new Vector2(1800f, 3200f);
+    [Tooltip("En mètres : croisement, route.")] public Vector2 porteeDesPhares = new Vector2(80f, 160f);
+    [Tooltip("Angle total du faisceau, en degrés.")] public float ouvertureDesPhares = 76f;
+    [Tooltip("Forme du faisceau : croisement (coupé net sous l'horizon), route.")] public Texture2D[] faisceaux = new Texture2D[2];
+    [Tooltip("Vers le sol, en degrés : croisement, route.")] public Vector2 plongee = new Vector2(2.5f, 0.6f);
+    [Tooltip("Le faisceau plonge de tant de degrés quand on freine à 1 g, et se relève un peu quand on accélère.")] public float piqueAuFreinage = 1.1f;
+    [Tooltip("Rayon des halos la nuit, en mètres : phare, stop et clignotant, feu rouge.")] public Vector3 halos = new Vector3(0.55f, 0.28f, 0.17f);
+    [Tooltip("Un halo ne descend pas sous ce rayon, en pixels (écran de 1080 lignes).")] public float haloMinimum = 3.2f;
+    [Tooltip("Les halos s'effacent de x à y mètres.")] public Vector2 porteeDesHalos = new Vector2(260f, 420f);
+    [Tooltip("Lueur du tableau de bord sur les mains et le menton.")] public float lueurDuTableau = 0.035f;
+    [Tooltip("Au démarrage, les lampes baissent de cette part…")] [Range(0f, 0.5f)] public float baisseAuDemarrage = 0.15f;
+    [Tooltip("… pendant tant de secondes.")] public float dureeDeLaBaisse = 0.6f;
+    [Tooltip("Voitures de la circulation avec une ampoule grillée : une sur quarante.")] [Range(0f, 1f)] public float partAmpouleGrillee = 1f / 40f;
+    [Tooltip("Choc, en m/s, qui peut abîmer un phare.")] public float chocDuPhare = 4f;
+    [Tooltip("Choc, en m/s, qui met les feux de détresse.")] public float chocDeDetresse = 8f;
+    [Tooltip("Une bosse : accélération verticale, en m/s².")] public float bosse = 3.5f;
+
     private static ReglagesVieVoiture parDefaut;
     public static ReglagesVieVoiture ParDefaut
     {

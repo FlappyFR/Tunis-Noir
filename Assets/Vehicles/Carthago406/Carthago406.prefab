@@ -4168,6 +4168,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: d664beaa660d54742aa99455bdef9af1, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8571187428636176757}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: d664beaa660d54742aa99455bdef9af1, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 191787149546529881}
   m_SourcePrefab: {fileID: 100100000, guid: d664beaa660d54742aa99455bdef9af1, type: 3}
 --- !u!4 &157505839040016813 stripped
 Transform:
@@ -4694,6 +4697,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Habitacle
   fiche: {fileID: 11400000, guid: 9e432b9c801267d4a9723fe3ef0bb4b2, type: 2}
+--- !u!114 &191787149546529881
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8527060470821435984}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 716d796f7fac2e34fa870f20a3f6b437, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FeuxVehicule
+  fiche: {fileID: 11400000, guid: b4951033809ba674ca8584fff6e80eb3, type: 2}
 --- !u!4 &8731604068983233072 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 269017662481423665, guid: d664beaa660d54742aa99455bdef9af1, type: 3}

@@ -157,8 +157,8 @@ public static class EssaisVie
     {
         await b.Placer(new Vector3(-60f, 0f, -60f));
         var l = new List<GameObject>();
-        for (int i = 0; i < 11; i++) l.Add(Voiture("Lada/Lada", new Vector3(-60f + (i % 4) * 4f, 0.05f, -52f + i / 4 * 8f)));
-        l.Add(Voiture("Lada/Lada", new Vector3(-60f, 0.05f, 30f)));
+        for (int i = 0; i < 11; i++) l.Add(Voiture("Carthago406/Carthago406", new Vector3(-60f + (i % 4) * 4f, 0.05f, -52f + i / 4 * 8f)));
+        l.Add(Voiture("Carthago406/Carthago406", new Vector3(-60f, 0.05f, 30f)));
         foreach (var o in l) o.GetComponent<CarController>().AIControlled = true;
         await b.Attendre(1.5f);
         var m = l.Select(o => o.GetComponent<SonMoteur>()).ToArray();
@@ -356,5 +356,158 @@ public static class EssaisVie
         corps.linearVelocity = Vector3.zero;
         TracesPneus.Effacer();
         EssaisVoiture.Ranger(b, h);
+    }
+
+    [Essai(G, 1020)]
+    public static async Awaitable Feux(Banc b)
+    {
+        var h = await EssaisVitesse.AuVolant(b, -150f);
+        var c = h.Conduite; var f = h.GetComponent<FeuxVehicule>(); var e = h.GetComponent<EquipementVoiture>();
+        async Awaitable Lancer(float kmh)
+        {
+            b.ToutRelacher();
+            h.transform.SetPositionAndRotation(new Vector3(-110f, h.transform.position.y, -150f), Quaternion.identity); Physics.SyncTransforms();
+            c.Corps.angularVelocity = Vector3.zero; c.Corps.linearVelocity = Vector3.forward * (kmh / 3.6f); c.Remettre();
+            await b.Attendre(0.4f);
+        }
+        // Stop : allumé en moins de 0,1 s, éteint en 0,2 s. Le chrono part de la lecture du frein
+        await Lancer(70f);
+        b.Vrai("sans freiner : feux stop éteints", f.Niveau(Feu.Stop, -1, false) == 0f);
+        async Awaitable<float> Chrono(System.Func<bool> depart, System.Func<bool> fin) { float t = Time.time; while (!depart()) { t = Time.time; await b.FinImage(); } while (!fin()) await b.FinImage(); return Time.time - t; }
+        b.Appuyer(Key.S);
+        float monte = await Chrono(() => c.Frein > 0.05f, () => f.Niveau(Feu.Stop, -1, false) > 0.99f);
+        await b.Attendre(0.3f);
+        b.Relacher(Key.S);
+        float descend = await Chrono(() => c.Frein < 0.05f, () => f.Niveau(Feu.Stop, -1, false) <= 0f);
+        b.Vrai("feux stop : allumés en moins de 0,1 s, éteints en 0,2 s", monte < 0.1f && descend > 0.16f && descend < 0.25f, $"{monte * 1000f:0} ms, {descend * 1000f:0} ms");
+        // Marche arrière
+        await Lancer(0f);
+        b.Appuyer(Key.S); await b.Attendre(0.8f);
+        b.Vrai("marche arrière : feux blancs, stop éteints", f.Niveau(Feu.Recul, -1, false) > 0.9f && f.Niveau(Feu.Recul, 1, false) > 0.9f && f.Niveau(Feu.Stop, 1, false) == 0f);
+        b.ToutRelacher();
+        // Clignotants : 85 par minute ; grillé : deux fois plus vite, de ce côté seulement
+        async Awaitable<float> Battements(System.Func<bool> allume)
+        {
+            int n = 0; bool avant = allume(); float t0 = -1f, t1 = 0f;
+            for (float t = 0f; t < 5f; t += Time.deltaTime) { await b.Image(); bool m = allume(); if (m && !avant) { if (t0 < 0f) t0 = Time.time; else n++; t1 = Time.time; } avant = m; }
+            return n == 0 ? 0f : n * 60f / (t1 - t0);
+        }
+        await Lancer(0f);
+        e.MettreUnClignotant(1);
+        float normal = await Battements(() => e.LampesOranges);
+        b.Vrai("clignotant : 85 battements par minute", Mathf.Abs(normal - 85f) < 3f, normal);
+        f.Grillee = (Feu.Clignotant, 1, false);
+        float vite = await Battements(() => e.LampesOranges);
+        bool avantBat = false, arriereMort = true;
+        for (float t = 0f; t < 0.8f; t += Time.deltaTime) { await b.Image(); avantBat |= f.Niveau(Feu.Clignotant, 1, true) > 0.8f; arriereMort &= f.Niveau(Feu.Clignotant, 1, false) <= 0f; }
+        e.MettreUnClignotant(-1);
+        float autre = await Battements(() => e.LampesOranges);
+        b.Vrai("clignotant grillé : deux fois plus vite, de ce côté seulement", Mathf.Abs(vite - 170f) < 6f && Mathf.Abs(autre - 85f) < 3f && avantBat && arriereMort, $"{vite:0} à droite, {autre:0} à gauche");
+        e.MettreUnClignotant(-1); f.Grillee = null;
+        // Croisement, route, éteints
+        e.BasculerLesPhares(); await b.Attendre(0.4f);
+        var droit = f.Faisceau(1); var gauche = f.Faisceau(-1);
+        b.Vrai("phares : deux faisceaux, un seul avec des ombres", gauche.enabled && droit.enabled && (gauche.shadows != LightShadows.None) != (droit.shadows != LightShadows.None));
+        float basse = gauche.intensity, angle = Angle(gauche);
+        e.BasculerLesPhares(); await b.Attendre(0.2f);
+        b.Vrai("feux de route : plus fort et plus haut", e.PharesAllumes && e.PleinsPhares && gauche.intensity > basse * 1.4f && Angle(gauche) < angle - 1f, $"{angle:0.0}° puis {Angle(gauche):0.0}°");
+        e.BasculerLesPhares(); await b.Attendre(0.4f);
+        b.Vrai("puis éteints", !e.PharesAllumes && !gauche.enabled);
+        // Le faisceau plonge au freinage
+        e.Commander(true, 0, false);
+        await Lancer(80f);
+        float repos = Angle(gauche), plonge = 0f;
+        b.Appuyer(Key.S);
+        for (float t = 0f; t < 1.2f; t += Time.deltaTime) { await b.FinImage(); plonge = Mathf.Max(plonge, Angle(gauche) - repos); }
+        b.Vrai("le faisceau plonge au freinage", plonge > 0.3f, $"{plonge:0.00}°");
+        // Démarreur : 15 % de moins pendant 0,6 s
+        await Lancer(0f); await b.Attendre(0.4f);
+        e.Demarrer(true);
+        float bas = 1f, debut = Time.time, fini = 0f;
+        for (float t = 0f; t < 1.2f; t += Time.deltaTime) { await b.Image(); float n = f.Niveau(Feu.Croisement, -1, true); bas = Mathf.Min(bas, n); if (n < 0.99f) fini = Time.time - debut; }
+        b.Vrai("au démarrage, les phares baissent de 15 % pendant 0,6 s", Mathf.Abs(bas - 0.85f) < 0.01f && fini > 0.55f && fini < 0.72f, $"{bas:0.00} pendant {fini:0.00} s");
+        // Phare qui hésite : 2 ou 3 éclats sur une bosse, jamais plus de 3 par seconde
+        f.Hesite = -1;
+        await Lancer(30f);
+        c.Corps.AddForce(Vector3.up * 3.2f, ForceMode.VelocityChange);
+        var instants = new List<float>(); bool noir = false, autreOk = true;
+        for (float t = 0f; t < 2.5f; t += Time.deltaTime) { await b.Image(); float n = f.Niveau(Feu.Croisement, -1, true); if (n < 0.6f && !noir) instants.Add(Time.time); noir = n < 0.6f; autreOk &= f.Niveau(Feu.Croisement, 1, true) > 0.95f; }
+        float ecart = 9f; for (int i = 1; i < instants.Count; i++) ecart = Mathf.Min(ecart, instants[i] - instants[i - 1]);
+        b.Vrai("phare qui hésite : 2 ou 3 éclats, moins de 3 par seconde, puis il se reprend", instants.Count is 2 or 3 && ecart > 0.334f && !noir && autreOk, $"{instants.Count} éclats, écart {ecart:0.00} s");
+        f.Hesite = 0;
+        // Phare cassé
+        h.GetComponent<VehicleGlassDamage>().BriserLaVitre("Glass_Headlight_L", h.transform.TransformPoint(-0.55f, 0.62f, 2.1f), Vector3.back);
+        await b.Attendre(0.5f);
+        b.Vrai("phare cassé : il n'éclaire plus, l'autre oui", !f.Faisceau(-1).enabled && f.Faisceau(1).enabled);
+        // Un choc fort : détresse
+        h.GetComponent<ChocsVehicule>().Simuler(new Vector3(0f, 0f, -9f), new Vector3(0f, 0.5f, 2f));
+        await b.Attendre(0.5f);
+        b.Vrai("choc fort : feux de détresse", e.Detresse);
+        FeuxVehicule.Actif = false; await b.Attendre(0.4f);
+        b.Vrai("coupés : plus aucune lampe", f.Niveau(Feu.Croisement, 1, true) == 0f && !f.Faisceau(1).enabled && HalosFeux.LumieresAllumees == 0);
+        FeuxVehicule.Actif = true;
+        b.ToutRelacher();
+        EssaisVoiture.Ranger(b, h);
+    }
+    private static float Angle(Light l) => -Mathf.Asin(l.transform.forward.y) * Mathf.Rad2Deg;
+
+    [Essai(G, 1021)]
+    public static async Awaitable FeuxDesPNJ(Banc b)
+    {
+        await b.Placer(new Vector3(-120f, 0f, -196f));
+        var autre = Voiture("Carthago406/Carthago406", new Vector3(-120f, 0.1f, -180f));
+        var car = autre.GetComponent<CarController>(); var corps = autre.GetComponent<Rigidbody>();
+        await b.Image(5);
+        var f = autre.GetComponent<FeuxVehicule>(); var c = autre.GetComponent<LectureConduite>();
+        car.AIControlled = true;
+        corps.linearVelocity = Vector3.forward * 14f;
+        car.SetAIInput(0.3f, 0f); await b.Attendre(0.5f);
+        b.Vrai("PNJ qui roule : feux stop éteints", f.Niveau(Feu.Stop, 1, false) == 0f);
+        car.SetAIInput(-0.5f, 0f);
+        float t0 = Time.time;
+        while (c.Frein <= 0.05f) { t0 = Time.time; await b.FinImage(); }
+        while (f.Niveau(Feu.Stop, 1, false) < 0.99f) await b.FinImage();
+        b.Vrai("PNJ qui freine : feux stop en moins de 0,1 s", Time.time - t0 < 0.1f, $"{(Time.time - t0) * 1000f:0} ms");
+        for (float t = 0f; t < 6f && c.Vitesse > 0.55f; t += Time.deltaTime) await b.Image();
+        car.SetAIInput(0f, 0f); await b.Attendre(0.8f);
+        b.Vrai("PNJ arrêté : il garde le pied sur le frein", f.Niveau(Feu.Stop, 1, false) > 0.99f, $"{c.Vitesse:0.0} m/s");
+        // Nuit : ses phares s'allument seuls ; quatre vraies lumières au plus, même avec dix voitures
+        var autres = new List<GameObject>();
+        for (int i = 0; i < 9; i++) { var o = Voiture("Carthago406/Carthago406", new Vector3(-112f + i % 3 * 5f, 0.1f, -185f + i / 3 * 8f)); autres.Add(o); }
+        await b.Image(3);
+        foreach (var o in autres) { o.GetComponent<CarController>().AIControlled = true; o.GetComponent<CarController>().SetAIInput(0f, 0f); }
+        bool cycle = JourEtNuit.Actif; float heure = HeureJeu.Heure; int jour = HeureJeu.Jour;
+        JourEtNuit.Actif = true; HeureJeu.Regler(jour, 22f);
+        Time.timeScale = 6f;
+        await b.Jusqua(() => f.Phares && autres.All(o => o.GetComponent<FeuxVehicule>().Phares), 60f);
+        Time.timeScale = 1f; await b.Attendre(0.5f);
+        int plus = 0; for (int i = 0; i < 60; i++) { await b.Image(); plus = Mathf.Max(plus, HalosFeux.LumieresAllumees); }
+        b.Vrai("la nuit, chacun allume ses phares ; quatre vraies lumières au plus", f.Phares && f.Niveau(Feu.Croisement, 1, true) > 0.9f && plus == 4, $"{plus} lumières, {HalosFeux.Nombre} halos");
+        JourEtNuit.Actif = cycle; HeureJeu.Regler(jour, heure);
+        // Une ampoule grillée sur quarante
+        int grillees = 0; for (int i = 1; i <= 4000; i++) if (Hasard.De("ampoule", i * 7919 | 1) < ReglagesVieVoiture.ParDefaut.partAmpouleGrillee) grillees++;
+        b.Vrai("une voiture sur quarante a une ampoule grillée", grillees > 70 && grillees < 130, $"{grillees} sur 4000");
+        // Le feu stop se voit à 150 m, en plein jour : la même image, frein puis pas frein
+        foreach (var o in autres) Object.Destroy(o);
+        autre.transform.position = new Vector3(-120f, autre.transform.position.y, -41.4f); Physics.SyncTransforms();
+        corps.linearVelocity = Vector3.zero;
+        await b.Attendre(0.6f);
+        var cam = new GameObject("Œil").AddComponent<Camera>(); cam.enabled = false; cam.fieldOfView = 60f; cam.farClipPlane = 1000f;
+        cam.transform.SetPositionAndRotation(new Vector3(-119.3f, 1.4f, -193.5f), Quaternion.identity);
+        var rt = new RenderTexture(1920, 1080, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB); cam.targetTexture = rt;
+        cam.gameObject.AddComponent<UnityEngine.Rendering.Universal.UniversalAdditionalCameraData>().renderPostProcessing = true;
+        (int rouges, float force) Rouge()
+        {
+            cam.Render(); var t = new Texture2D(200, 100, TextureFormat.RGB24, false); var av = RenderTexture.active; RenderTexture.active = rt;
+            t.ReadPixels(new Rect(860, 490, 200, 100), 0, 0); RenderTexture.active = av; int n = 0; float plusRouge = 0f;
+            foreach (var p in t.GetPixels()) { float r = p.r - Mathf.Max(p.g, p.b); if (r > 0.25f) n++; plusRouge = Mathf.Max(plusRouge, r); }
+            Object.Destroy(t); return (n, plusRouge);
+        }
+        await b.FinImage(); var avec = Rouge();
+        { RenderTexture.active = rt; var g = new Texture2D(480, 270, TextureFormat.RGB24, false); g.ReadPixels(new Rect(720, 405, 480, 270), 0, 0); RenderTexture.active = null; System.IO.File.WriteAllBytes("Logs/Photos/feu_stop_150m.png", g.EncodeToPNG()); Object.Destroy(g); }
+        car.SetAIInput(0.05f, 0f); await b.Attendre(0.4f); await b.FinImage(); var sans = Rouge();
+        b.Vrai("feu stop visible à 150 m en plein jour", avec.rouges >= 8 && avec.rouges > sans.rouges * 3, $"{avec.rouges} points rouges au lieu de {sans.rouges}, force {avec.force:0.00}");
+        Object.Destroy(cam.gameObject); rt.Release();
+        Object.Destroy(autre);
     }
 }

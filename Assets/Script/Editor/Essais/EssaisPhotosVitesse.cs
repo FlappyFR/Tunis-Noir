@@ -84,14 +84,14 @@ public static partial class EssaisPhotosVitesse
         EssaisVoiture.Ranger(b, h);
     }
 
-    /// <summary>Les roues de près, à l'arrêt, à 30, 50 et 80 km/h, sur les deux voitures.</summary>
+    /// <summary>Les roues de près, à l'arrêt, à 30, 50 et 80 km/h, .</summary>
     [Essai(G, 961)]
     public static async Awaitable Roues(Banc b)
     {
         await b.Placer(new Vector3(-34f, 0f, -8f));
         var e = new Ecran();
         b.OuvrirPlanche(560, 420, 4, 3);
-        foreach (var nom in new[] { "Carthago406/Carthago406", "Lada/Lada" })
+        foreach (var nom in new[] { "Carthago406/Carthago406" })
         {
             var o = Object.Instantiate(UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>($"Assets/Vehicles/{nom}.prefab"), new Vector3(-20f, 0.06f, -60f), Quaternion.identity);
             var car = o.GetComponent<CarController>();
@@ -139,6 +139,55 @@ public static partial class EssaisPhotosVitesse
         b.FermerPlanche("traces_pneus");
         TracesPneus.Effacer();
         Object.Destroy(rue);
+        EssaisVoiture.Ranger(b, h);
+    }
+
+    [Essai("PhotosFeux", 963)]
+    public static async Awaitable Feux(Banc b)
+    {
+        var (h, rue) = await DansLaRue(b, 30f);
+        var e = h.GetComponent<EquipementVoiture>(); var f = h.GetComponent<FeuxVehicule>();
+        var autre = EssaisVie.Voiture("Carthago406/Carthago406", OrigineRue + new Vector3(-2.7f, 0.06f, 32f));
+        var l = autre.GetComponent<CarController>();
+        await b.Image(5);
+        l.AIControlled = true;
+        async Awaitable Serie(string nom)
+        {
+            b.OuvrirPlanche(960, 540, 2, 3);
+            Vector3 p = h.transform.position, q = autre.transform.position;
+            Vector3 entre = (p + q) * 0.5f;
+            // Stop des deux, vus de derrière
+            b.Appuyer(UnityEngine.InputSystem.Key.S); l.SetAIInput(0f, 0f); await b.Attendre(0.4f); await b.FinImage();
+            b.PhotoMonde(entre + new Vector3(0f, 1.5f, -8f), entre + new Vector3(0f, 0.6f, 0f), 42f);
+            b.PhotoMonde(q + new Vector3(0.5f, 1.1f, -4.6f), q + new Vector3(0f, 0.7f, -2f), 34f);
+            b.PhotoMonde(p + new Vector3(-0.6f, 1.1f, -4.6f), p + new Vector3(0f, 0.8f, -2f), 34f);
+            b.PhotoMonde(entre + new Vector3(0f, 1.6f, 9f), entre + new Vector3(0f, 0.6f, 0f), 42f);
+            b.PhotoMonde(entre + new Vector3(1.2f, 1.5f, -30f), entre + new Vector3(0f, 0.8f, 0f), 42f);
+            e.Commander(e.PharesAllumes, 0, true); await b.Jusqua(() => e.LampesOranges, 1f); await b.Attendre(0.12f); await b.FinImage();
+            b.PhotoMonde(p + new Vector3(-3.2f, 1.6f, -5.4f), p + new Vector3(0f, 0.6f, -0.5f), 45f);
+            e.Commander(e.PharesAllumes, 0, false);
+            b.ToutRelacher();
+            b.FermerPlanche(nom);
+        }
+        await Serie("feux_jour");
+        float heure = HeureJeu.Heure; int jour = HeureJeu.Jour;
+        bool cycle = JourEtNuit.Actif; JourEtNuit.Actif = true;
+        HeureJeu.Regler(jour, 22f);
+        e.Commander(true, 0, false);
+        await b.Attendre(1.5f);
+        await b.Jusqua(() => autre.GetComponent<FeuxVehicule>().Phares, 28f);
+        await Serie("feux_nuit");
+        // Dans l'habitacle : la lueur du tableau de bord ; dehors : croisement, puis route
+        b.OuvrirPlanche(960, 540, 2, 2);
+        Vector3 v = h.transform.position;
+        b.PhotoMonde(v + new Vector3(0.25f, 1.12f, 0.35f), v + new Vector3(-0.37f, 0.98f, -0.15f), 60f);
+        b.PhotoMonde(v + new Vector3(-0.1f, 1.15f, -0.45f), v + new Vector3(-0.4f, 0.9f, 0.5f), 60f);
+        b.PhotoMonde(v + new Vector3(0f, 2.2f, -5.5f), v + new Vector3(0f, 0.6f, 12f), 55f);
+        e.BasculerLesPhares(); await b.Attendre(0.5f); await b.FinImage();
+        b.PhotoMonde(v + new Vector3(0f, 2.2f, -5.5f), v + new Vector3(0f, 0.6f, 12f), 55f);
+        b.FermerPlanche("feux_nuit_2");
+        HeureJeu.Regler(jour, heure); JourEtNuit.Actif = cycle;
+        Object.Destroy(rue); Object.Destroy(autre);
         EssaisVoiture.Ranger(b, h);
     }
 }

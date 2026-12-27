@@ -3,7 +3,7 @@ using UnityEngine;
 
 /// <summary>
 /// Ce que les commandes de l'habitacle mettent en marche : contact, klaxon, clignotants, phares, essuie-glaces, vitres, frein à main,
-/// avec leurs lampes, leurs voyants et leurs sons. Les gestes du conducteur l'appellent au contact du doigt. N'a aucun effet sur la conduite.
+/// avec leurs voyants et leurs sons. Les lampes : FeuxVehicule. Les gestes du conducteur l'appellent au contact du doigt. N'a aucun effet sur la conduite.
 /// </summary>
 [DefaultExecutionOrder(13)] // après Habitacle et Portiere
 [RequireComponent(typeof(Habitacle))]
@@ -11,42 +11,21 @@ using UnityEngine;
 public class EquipementVoiture : MonoBehaviour
 {
     [Header("Clignotants")]
-    [Tooltip("Durée d'un tic, en secondes.")] [SerializeField] private float tic = 0.34f;
+    [Tooltip("Durée d'un tic, en secondes. 0,353 = 85 battements par minute.")] [SerializeField] private float tic = 0.353f;
     [Tooltip("Le volant doit être allé plus loin que x, puis être revenu à moins de y degrés : la manette revient toute seule.")] [SerializeField] private Vector2 retour = new Vector2(60f, 18f);
-
-    [Header("Phares")]
-    [SerializeField] private float portee = 55f;
-    [SerializeField] private float puissance = 120f;
-    [SerializeField] private Vector2 ouverture = new Vector2(22f, 68f);
-    [Tooltip("Inclinaison vers le sol, en degrés.")] [SerializeField] private float plongee = 2.5f;
 
     [Header("Essuie-glaces")]
     [Tooltip("Durée d'un aller-retour : lent, puis rapide.")] [SerializeField] private Vector2 balayage = new Vector2(1.35f, 0.85f);
 
-    private enum Lampe { Phare, Brouillard, Feu, Stop, Clignotant, VitreRouge, Cadran, Aiguille, Ecran }
     private enum Voyant { Gauche, Droite, Phares, Ceinture, Frein, Batterie, Huile, Moteur }
 
-    private class Ampoule
-    {
-        public Lampe type;
-        public int cote;                    // -1 = gauche, 1 = droite, 0 = au milieu
-        public string piece;                // pièce qui peut se détacher
-        public Color couleur;
-        public float niveau = -1f;
-        public readonly List<(Renderer rendu, int matiere)> surfaces = new List<(Renderer, int)>();
-    }
-
-    private static readonly int Emission = Shader.PropertyToID("_EmissionColor"), Couleur = Shader.PropertyToID("_BaseColor"), Decoupe = Shader.PropertyToID("_BaseMap_ST");
+    private static readonly int Couleur = Shader.PropertyToID("_BaseColor"), Decoupe = Shader.PropertyToID("_BaseMap_ST");
     private static MaterialPropertyBlock bloc;
 
-    private readonly List<Ampoule> ampoules = new List<Ampoule>();
     private readonly MeshRenderer[] voyants = new MeshRenderer[8];
-    private readonly Light[] phares = new Light[2], rouges = new Light[2];
-    private readonly Light[,] oranges = new Light[2, 2];
     private Habitacle h;
     private LectureConduite c;
     private SonsVehicule sons;
-    private VehicleDetachableParts pieces;
     private AudioSource avertisseur, moteurDeVitre, moteur, roulement;
     private float phase, commodo, commodoDroit, plusLoin, essuie, levier, clef, clefVoulue, attenteVoyants, ouvreFrein;
     private int coteVitre, imageVitre = -10;
@@ -55,6 +34,8 @@ public class EquipementVoiture : MonoBehaviour
     /// <summary>Le courant passe : tableau de bord, clignotants, vitres.</summary>
     public bool Contact => c.MoteurAllume || contactMain;
     public bool PharesAllumes { get; private set; }
+    /// <summary>Feux de route : plus loin, plus fort. Compte aussi comme phares allumés.</summary>
+    public bool PleinsPhares { get; private set; }
     public bool Detresse { get; private set; }
     /// <summary>-1 = gauche, 0 = aucun, 1 = droite.</summary>
     public int Clignotant { get; private set; }
@@ -76,10 +57,8 @@ public class EquipementVoiture : MonoBehaviour
     {
         h = GetComponent<Habitacle>();
         c = GetComponent<LectureConduite>();
-        TryGetComponent(out pieces);
         sons = h.Fiche != null && h.Fiche.sons != null ? h.Fiche.sons : ScriptableObject.CreateInstance<SonsVehicule>();
         bloc ??= new MaterialPropertyBlock();
-        TrouverLesLampes();
         CreerLesVoyants();
     }
 
@@ -94,15 +73,11 @@ public class EquipementVoiture : MonoBehaviour
         }
     }
 
-    private void OnEnable() { if (pieces != null) pieces.PartChanged += SurPiece; }
     private void OnDisable()
     {
-        if (pieces != null) pieces.PartChanged -= SurPiece;
         Klaxonne = false;
         foreach (var s in new[] { avertisseur, moteurDeVitre, moteur, roulement }) if (s != null) s.Stop();
     }
-
-    private void SurPiece(string nom, VehiclePartState etat) { foreach (var a in ampoules) if (a.piece == nom) a.niveau = -1f; }
 
     private void Son(SonVarie son, Vector3 ou, float pres = 1.2f, float loin = 18f, float volume = 1f) => SonsDuJeu.Jouer(son, ou, pres, loin, volume, transform);
     private void Son(SonVarie son, ContactVehicule ou, float volume = 1f) => Son(son, h.Point(ou), 1.2f, 18f, volume);
@@ -147,7 +122,7 @@ public class EquipementVoiture : MonoBehaviour
     private const float Eclat = 0.2f;
     private float debutDuSignal, finDuSignal = -1f, debutDeLAppel, finDeLAppel = -1f;
     private bool SignalAllume => Signale && Mathf.Repeat(Time.time - debutDuSignal, Eclat * 2f) < Eclat;
-    private bool Coup => Appelle && Mathf.Repeat(Time.time - debutDeLAppel, 0.6f) < 0.36f;
+    public bool Coup => Appelle && Mathf.Repeat(Time.time - debutDeLAppel, 0.6f) < 0.36f;
     private bool Bip => Signale && Mathf.Repeat(Time.time - debutDuSignal, Eclat * 2f) < 0.07f;
 
     /// <summary>-1 = gauche, 1 = droite. Une deuxième fois du même côté : arrêt.</summary>
@@ -167,7 +142,16 @@ public class EquipementVoiture : MonoBehaviour
         Son(sons.bouton, ContactVehicule.Detresse);
     }
 
-    public void BasculerLesPhares() { PharesAllumes = !PharesAllumes; Son(sons.manette, ContactVehicule.CommodoGauche); }
+    /// <summary>Éteints, croisement, route, éteints.</summary>
+    public void BasculerLesPhares() { (PharesAllumes, PleinsPhares) = (!PleinsPhares, PharesAllumes && !PleinsPhares); Son(sons.manette, ContactVehicule.CommodoGauche); }
+
+    /// <summary>Sans la main du joueur : conducteur PNJ, choc, panne.</summary>
+    public void Commander(bool phares, int clignotant, bool detresse)
+    {
+        if (detresse != Detresse || clignotant != Clignotant) phase = plusLoin = 0f;
+        if (phares != PharesAllumes) PleinsPhares = false;
+        (PharesAllumes, Clignotant, Detresse) = (phares, detresse ? 0 : clignotant, detresse);
+    }
 
     public void ReglerLesEssuieGlaces() { EssuieGlaces = (EssuieGlaces + 1) % 3; Son(sons.manette, ContactVehicule.CommodoDroit); }
 
@@ -206,7 +190,6 @@ public class EquipementVoiture : MonoBehaviour
         Pieces(dt);
         Clignoter(dt);
         Balayer(dt);
-        Eclairer(dt);
         Voyants();
         Boucles(dt);
     }
@@ -236,6 +219,7 @@ public class EquipementVoiture : MonoBehaviour
     /// <summary>Frein à main serré par le conducteur en se garant. Seulement le levier : la conduite garde la voiture immobile toute seule.</summary>
     public bool FreinDeParking { get; set; }
 
+    private FeuxVehicule feux;
     private void Clignoter(float dt)
     {
         if (Clignotant != 0)
@@ -248,7 +232,9 @@ public class EquipementVoiture : MonoBehaviour
         bool marche = Detresse || (Clignotant != 0 && Contact);
         bool avant = allumee;
         phase = marche ? phase + dt : 0f;
-        allumee = marche && Mathf.Repeat(phase, tic * 2f) < tic || SignalAllume;
+        // Ampoule grillée : le relais bat deux fois plus vite, de ce côté seulement
+        float t = tic * (!Detresse && Clignotant != 0 && (feux != null || TryGetComponent(out feux)) && feux.ClignotantGrille(Clignotant) ? 0.5f : 1f);
+        allumee = marche && Mathf.Repeat(phase, t * 2f) < t || SignalAllume;
         if (allumee != avant && marche) Son(allumee ? sons.clignotantTic : sons.clignotantTac, transform.TransformPoint(-0.37f, 0.8f, 0.45f), 0.9f, 10f);
     }
 
@@ -267,124 +253,6 @@ public class EquipementVoiture : MonoBehaviour
         float u = 0.5f - 0.5f * Mathf.Cos(essuie * Mathf.PI * 2f);
         h.Tourner(PieceVehicule.BalaiGauche, u * h.Course(PieceVehicule.BalaiGauche));
         h.Tourner(PieceVehicule.BalaiDroit, u * h.Course(PieceVehicule.BalaiDroit));
-    }
-
-    // ------------------------------------------------------------------
-    // Lampes
-    // ------------------------------------------------------------------
-
-    private void TrouverLesLampes()
-    {
-        foreach (var r in GetComponentsInChildren<MeshRenderer>(true))
-        {
-            var m = r.sharedMaterials;
-            for (int i = 0; i < m.Length; i++)
-            {
-                if (m[i] == null) continue;
-                string n = m[i].name;
-                Lampe? type = n.Contains("Light_Head") ? Lampe.Phare : n.Contains("Light_Fog") ? Lampe.Brouillard : n.Contains("Light_Tail") ? Lampe.Feu : n.Contains("Light_Brake") ? Lampe.Stop
-                    : n.Contains("Light_Indicator") ? Lampe.Clignotant : n.Contains("LensRed") ? Lampe.VitreRouge : n.Contains("GaugesRed") ? Lampe.Aiguille : n.Contains("Light_Gauges") ? Lampe.Cadran
-                    : n.EndsWith("_Panel") ? Lampe.Ecran : (Lampe?)null;
-                if (type == null) continue;
-                Transform piece = r.transform;
-                while (piece.parent != null && piece.parent != transform) piece = piece.parent;
-                int cote = type == Lampe.Clignotant ? (n.EndsWith("_L") ? -1 : 1) : type >= Lampe.Cadran ? 0 : piece.name.EndsWith("_L") ? -1 : piece.name.EndsWith("_R") ? 1 : 0;
-                string nom = piece.name.Replace("Glass_", "");
-                var a = ampoules.Find(x => x.type == type && x.cote == cote && x.piece == nom);
-                if (a == null)
-                    ampoules.Add(a = new Ampoule
-                    {
-                        type = type.Value, cote = cote, piece = nom,
-                        couleur = type switch
-                        {
-                            Lampe.Phare => new Color(1f, 0.93f, 0.80f) * 9f, Lampe.Brouillard => new Color(1f, 0.93f, 0.80f) * 5f,
-                            Lampe.Feu => new Color(1f, 0.06f, 0.03f) * 3f, Lampe.Stop => new Color(1f, 0.08f, 0.04f) * 9f,
-                            Lampe.Clignotant => new Color(1f, 0.42f, 0.04f) * 9f, Lampe.VitreRouge => new Color(0.55f, 0.018f, 0.014f),
-                            Lampe.Aiguille => new Color(1f, 0.08f, 0.02f), Lampe.Cadran => new Color(0.75f, 0.75f, 0.70f), _ => Color.white,
-                        },
-                    });
-                a.surfaces.Add((r, i));
-            }
-        }
-    }
-
-    private void Eclairer(float dt)
-    {
-        bool contact = Contact, feux = PharesAllumes && contact || Coup;
-        bool stop = c.Conduite && c.Frein > 0.05f;
-        foreach (var a in ampoules)
-        {
-            float voulu = a.type switch
-            {
-                Lampe.Phare => feux ? 1f : 0f,
-                Lampe.Brouillard => 0f,
-                Lampe.Feu => feux ? 1f : 0f,
-                Lampe.Stop => stop ? 1f : 0f,
-                Lampe.Clignotant => allumee && (Detresse || Signale || Clignotant == a.cote) ? 1f : 0f,
-                Lampe.VitreRouge => stop ? 1.8f : feux ? 0.55f : 0f,
-                // Le tableau de bord s'éclaire avec les phares ; de jour, une lueur
-                Lampe.Cadran => !contact ? 0f : feux ? 1f : 0.35f,
-                Lampe.Aiguille => !contact ? 0f : feux ? 1f : 0.7f,
-                _ => contact ? (feux ? 1f : 0.8f) : 0f,
-            };
-            // Fil arraché : plus de lumière
-            if (voulu > 0f && pieces != null && a.type < Lampe.Cadran && pieces.GetState(a.piece) == VehiclePartState.Detached) voulu = 0f;
-            // Une ampoule chauffe vite et refroidit un peu plus lentement
-            float n = a.niveau < 0f ? voulu : Mathf.MoveTowards(a.niveau, voulu, dt / (voulu > a.niveau ? 0.05f : 0.09f) * Mathf.Max(1f, voulu));
-            if (n == a.niveau) continue;
-            a.niveau = n;
-            foreach (var (rendu, matiere) in a.surfaces)
-            {
-                if (rendu == null) continue;
-                rendu.GetPropertyBlock(bloc, matiere);
-                bloc.SetColor(Emission, a.couleur * n);
-                rendu.SetPropertyBlock(bloc, matiere);
-            }
-        }
-        for (int i = 0; i < 2; i++)
-        {
-            int cote = i * 2 - 1;
-            Lumiere(ref phares[i], Niveau(Lampe.Phare, cote) * puissance, i == 0 ? "Point_Headlight_L" : "Point_Headlight_R", new Color(1f, 0.94f, 0.83f), portee, true);
-            Lumiere(ref rouges[i], Mathf.Max(Niveau(Lampe.Feu, cote) * 0.12f, Niveau(Lampe.Stop, cote) * 0.45f), i == 0 ? "Point_Taillight_L" : "Point_Taillight_R", new Color(1f, 0.07f, 0.04f), 3f, false);
-            float orange = allumee && (Detresse || Signale || Clignotant == cote) ? 0.3f : 0f;
-            Lumiere(ref oranges[i, 0], orange * (Entier("Headlight", cote) ? 1f : 0f), i == 0 ? "Point_Headlight_L" : "Point_Headlight_R", new Color(1f, 0.45f, 0.05f), 2.2f, false);
-            Lumiere(ref oranges[i, 1], orange * (Entier("Taillight", cote) ? 1f : 0f), i == 0 ? "Point_Taillight_L" : "Point_Taillight_R", new Color(1f, 0.45f, 0.05f), 2.2f, false);
-        }
-    }
-
-    private bool Entier(string piece, int cote) => pieces == null || pieces.GetState(piece + (cote < 0 ? "_L" : "_R")) != VehiclePartState.Detached;
-
-    private float Niveau(Lampe type, int cote)
-    {
-        float n = 0f;
-        foreach (var a in ampoules) if (a.type == type && a.cote == cote) n = Mathf.Max(n, a.niveau);
-        return n;
-    }
-
-    private void Lumiere(ref Light l, float intensite, string repere, Color couleur, float distance, bool faisceau)
-    {
-        if (l == null)
-        {
-            if (intensite <= 0f) return;
-            Transform ou = transform.Find(repere);
-            l = new GameObject(faisceau ? "Faisceau" : "Lueur").AddComponent<Light>();
-            l.transform.SetParent(transform, false);
-            float avant = ou != null && transform.InverseTransformPoint(ou.position).z > 0f ? 1f : -1f;
-            l.transform.localPosition = (ou != null ? transform.InverseTransformPoint(ou.position) : Vector3.zero) + Vector3.forward * (avant * (faisceau ? 0.08f : 0.16f));
-            l.type = faisceau ? LightType.Spot : LightType.Point;
-            l.color = couleur;
-            l.range = distance;
-            if (faisceau)
-            {
-                l.transform.localRotation = Quaternion.Euler(plongee, 0f, 0f);
-                l.innerSpotAngle = ouverture.x;
-                l.spotAngle = ouverture.y;
-                l.shadows = LightShadows.Hard;
-                l.shadowNearPlane = 0.3f;
-            }
-        }
-        l.enabled = intensite > 0.001f;
-        l.intensity = intensite;
     }
 
     // ------------------------------------------------------------------
@@ -423,6 +291,7 @@ public class EquipementVoiture : MonoBehaviour
     /// <summary>Ce voyant est allumé (tests) : Gauche, Droite, Phares, Ceinture, Frein, Batterie, Huile, Moteur.</summary>
     public bool VoyantAllume(string nom) => System.Enum.TryParse(nom, out Voyant v) && voyants[(int)v] != null && voyants[(int)v].enabled;
 
+    private bool voyantBleu;
     private void Voyants()
     {
         if (voyants[0] == null) return;
@@ -433,6 +302,16 @@ public class EquipementVoiture : MonoBehaviour
         Mettre(Voyant.Gauche, allumee && (Detresse || Clignotant < 0));
         Mettre(Voyant.Droite, allumee && (Detresse || Clignotant > 0));
         Mettre(Voyant.Phares, contact && PharesAllumes);
+        if (PleinsPhares != voyantBleu)
+        {
+            // Feux de route : le voyant passe au bleu
+            voyantBleu = PleinsPhares;
+            var r = voyants[(int)Voyant.Phares];
+            r.GetPropertyBlock(bloc);
+            bloc.SetColor(Couleur, voyantBleu ? new Color(0.12f, 0.3f, 1f) : new Color(0.1f, 1f, 0.2f));
+            r.SetPropertyBlock(bloc);
+            bloc.Clear();
+        }
         Mettre(Voyant.Ceinture, contact && CeintureOubliee);
         Mettre(Voyant.Frein, contact && (c.FreinAMain || attenteVoyants > 0.35f));
         Mettre(Voyant.Batterie, contact && attenteVoyants > 0f);

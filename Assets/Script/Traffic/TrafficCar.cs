@@ -120,6 +120,18 @@ public class TrafficCar : MonoBehaviour
     private static readonly List<TrafficCar> all = new List<TrafficCar>();
     public static IReadOnlyList<TrafficCar> All => all;
 
+    /// <summary>Côté du prochain virage, à moins de tant de mètres ou en train d'être pris : -1 = gauche, 0 = tout droit, 1 = droite. En Road Rage, il ne prévient personne.</summary>
+    public int CoteDuVirage(float metres)
+    {
+        if (RoadRage || !enabled) return 0;
+        foreach (var p in passages)
+        {
+            if (s - halfLength > p.exitS) continue;
+            return p.entryS - (s + halfLength) < metres && Mathf.Abs(p.turnAngle) > 25f ? (p.turnAngle > 0f ? 1 : -1) : 0;
+        }
+        return 0;
+    }
+
     private void Awake()
     {
         car = GetComponent<CarController>();

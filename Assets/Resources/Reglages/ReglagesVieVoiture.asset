@@ -43,3 +43,24 @@ MonoBehaviour:
   attenteDeLaFumee: 0.3
   bouffeesParRoue: 10
   dureeDeLaFumee: 1.5
+  tempsDAmpoule: {x: 0.08, y: 0.2}
+  battements: 85
+  clignoteAvant: 30
+  puissanceDesPhares: {x: 1800, y: 3200}
+  porteeDesPhares: {x: 80, y: 160}
+  ouvertureDesPhares: 76
+  faisceaux:
+  - {fileID: 2800000, guid: fe0f1bde17f87874bba8b0bfe1276cae, type: 3}
+  - {fileID: 2800000, guid: e34884dfc21808446b4c6fab88c248b0, type: 3}
+  plongee: {x: 2.5, y: 0.6}
+  piqueAuFreinage: 1.1
+  halos: {x: 0.55, y: 0.28, z: 0.17}
+  haloMinimum: 3.2
+  porteeDesHalos: {x: 260, y: 420}
+  lueurDuTableau: 0.035
+  baisseAuDemarrage: 0.15
+  dureeDeLaBaisse: 0.6
+  partAmpouleGrillee: 0.025
+  chocDuPhare: 4
+  chocDeDetresse: 8
+  bosse: 3.5

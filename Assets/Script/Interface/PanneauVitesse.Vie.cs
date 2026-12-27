@@ -18,6 +18,10 @@ public partial class PanneauVitesse
         AjouterInterrupteur("Son des pneus", () => SonPneus.Actif, v => SonPneus.Actif = v);
         AjouterInterrupteur("Traces de pneus", () => TracesPneus.Actif, v => TracesPneus.Actif = v);
         AjouterInterrupteur("Fumée des pneus", () => TracesPneus.Fumee, v => TracesPneus.Fumee = v);
+        Ajouter("Feux", () => Sur<FeuxVehicule>() is { } f ? $"{(f.Phares ? f.PleinsPhares ? "route" : "croisement" : "éteints")}{(f.Detresse ? ", détresse" : "")}{(f.Hesite != 0 ? ", un phare hésite" : "")}, {HalosFeux.Nombre} halos, {HalosFeux.LumieresAllumees} lumières" : "–");
+        AjouterInterrupteur("Feux", () => FeuxVehicule.Actif, v => FeuxVehicule.Actif = v);
+        AjouterInterrupteur("Halos des feux", () => HalosFeux.Actif, v => HalosFeux.Actif = v);
+        AjouterInterrupteur("Feux qui éclairent la rue", () => HalosFeux.Eclaire, v => HalosFeux.Eclaire = v);
         Ajouter("Rue", () => $"résonance {ResonanceRue.Valeur:0.00}{(ResonanceRue.Couvert ? ", couverte" : "")}, étouffé à {SonHabitacle.Etouffe:0} Hz");
         AjouterInterrupteur("Résonance des rues", () => ResonanceRue.Actif, v => ResonanceRue.Actif = v);
         Ajouter("Mélange", () => string.Join(", ", new[] { RangSon.Pneus, RangSon.Moteur, RangSon.Radio, RangSon.Vent }.Select(r => $"{r} {Mixage.Niveau(r):0} dB")));
