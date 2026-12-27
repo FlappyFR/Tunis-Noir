@@ -7,6 +7,13 @@ public class LumiereDeNuit : MonoBehaviour
     [Tooltip("Couleur de ce qui brille (l'ampoule, la vitre), si la matière a une émission.")] [ColorUsage(false, true)] [SerializeField] private Color brille = new Color(3f, 2.1f, 1.1f);
     [Tooltip("S'éteint à cette heure de la nuit (fenêtre, boutique). -1 = au matin.")] [SerializeField] private float eteintA = -1f;
 
+    /// <summary>Une vraie lumière allumée en ce moment. dehors : elle éclaire la rue, pas l'intérieur d'un tunnel.</summary>
+    public class Lampe { public Light lumiere; public bool dehors = true; }
+    private static readonly System.Collections.Generic.List<Lampe> allumees = new System.Collections.Generic.List<Lampe>();
+    public static System.Collections.Generic.IReadOnlyList<Lampe> Allumees => allumees;
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] private static void Vider() => allumees.Clear();
+    private Lampe[] lampes;
+
     public bool Allumee { get; private set; }
     private Light[] lumieres;
     private Renderer[] rendus;
@@ -19,6 +26,7 @@ public class LumiereDeNuit : MonoBehaviour
         lumieres = GetComponentsInChildren<Light>(true);
         rendus = GetComponentsInChildren<Renderer>(true);
         bloc = new MaterialPropertyBlock();
+        lampes = System.Array.ConvertAll(lumieres, l => new Lampe { lumiere = l });
         Montrer(false);
     }
 
@@ -30,9 +38,13 @@ public class LumiereDeNuit : MonoBehaviour
         if ((retard -= Time.deltaTime) <= 0f) Montrer(voulue);
     }
 
+    private void OnDisable() { if (lampes != null) foreach (var l in lampes) allumees.Remove(l); }
+    private void OnEnable() { if (Allumee) foreach (var l in lampes) if (!allumees.Contains(l)) allumees.Add(l); }
+
     private void Montrer(bool oui)
     {
         Allumee = oui;
+        foreach (var l in lampes) if (oui) allumees.Add(l); else allumees.Remove(l);
         foreach (var l in lumieres) l.enabled = oui;
         foreach (var r in rendus)
         {

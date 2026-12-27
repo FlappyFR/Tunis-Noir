@@ -50,17 +50,26 @@ public class AffichageFluide : MonoBehaviour
         connue = true;
     }
 
-    private void Montrer()
+    /// <summary>De la place calculée à la place montrée à cette image. Pour ce qui se dessine sur la voiture sans en être l'enfant (halos, lumières partagées).</summary>
+    public Matrix4x4 Decalage => Actif && isActiveAndEnabled && Ecart(out var p, out var vers, out var tourne) ? Matrix4x4.TRS(vers - tourne * p, tourne, Vector3.one) : Matrix4x4.identity;
+
+    private bool Ecart(out Vector3 p, out Vector3 vers, out Quaternion tourne)
     {
-        if (!connue || corps.isKinematic) return;
-        transform.GetPositionAndRotation(out var p, out var r);
+        (p, vers, tourne) = (default, default, Quaternion.identity);
+        if (!connue || corps.isKinematic) return false;
+        transform.GetPositionAndRotation(out p, out var r);
         float pas = Time.fixedDeltaTime, d = (p - avantP).magnitude;
         // À l'arrêt, ou déplacée d'un coup : rien à faire
-        if ((d < 1e-4f && Quaternion.Angle(avantR, r) < 0.01f) || d > 0.5f + 2f * pas * corps.linearVelocity.magnitude) return;
+        if ((d < 1e-4f && Quaternion.Angle(avantR, r) < 0.01f) || d > 0.5f + 2f * pas * corps.linearVelocity.magnitude) return false;
         float part = Mathf.Clamp01((Time.time - Time.fixedTime) / pas);
-        Quaternion tourne = Quaternion.Slerp(avantR, r, part) * Quaternion.Inverse(r);
-        Vector3 vers = Vector3.Lerp(avantP, p, part);
+        tourne = Quaternion.Slerp(avantR, r, part) * Quaternion.Inverse(r);
+        vers = Vector3.Lerp(avantP, p, part);
+        return true;
+    }
 
+    private void Montrer()
+    {
+        if (!Ecart(out var p, out var vers, out var tourne)) return;
         if (aRefaire) Refaire();
         decalees = pieces.Length;
         for (int i = 0; i < pieces.Length; i++) if (pieces[i].t != null) Decaler(ref pieces[i], p, vers, tourne);

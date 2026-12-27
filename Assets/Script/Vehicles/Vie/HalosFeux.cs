@@ -23,7 +23,7 @@ public class HalosFeux : MonoBehaviour
     private class Vraie { public Light lumiere; public long cle; public float part; public bool gardee; }
 
     private readonly List<Vector3> points = new List<Vector3>();
-    private readonly List<Vector4> coins = new List<Vector4>(), sens = new List<Vector4>(), teintes = new List<Vector4>();
+    private readonly List<Vector4> coins = new List<Vector4>(), elans = new List<Vector4>(), sens = new List<Vector4>(), teintes = new List<Vector4>();
     private readonly List<int> faces = new List<int>();
     private readonly List<Demande> demandes = new List<Demande>();
     private readonly Vraie[] vraies = new Vraie[Vraies];
@@ -38,8 +38,8 @@ public class HalosFeux : MonoBehaviour
     /// <summary>De 0 (plein jour) à 1 (nuit) : l'œil voit les halos bien plus grands la nuit.</summary>
     public static float Nuit { get; private set; }
 
-    /// <summary>Une lampe allumée à cette image. faisceau : 0 = feu rouge ou orange, 1 = phare.</summary>
-    public static void Ajouter(Vector3 place, Vector3 vers, Color couleur, float rayon, float faisceau)
+    /// <summary>Une lampe allumée à cette image. faisceau : 0 = feu rouge ou orange, 1 = phare, -1 = lampadaire (visible de partout). vitesse : la sienne, en m/s.</summary>
+    public static void Ajouter(Vector3 place, Vector3 vers, Color couleur, float rayon, float faisceau, Vector3 vitesse = default)
     {
         if (instance == null || !Actif || instance.points.Count >= Maximum * 4) return;
         for (int i = 0; i < 4; i++)
@@ -48,6 +48,7 @@ public class HalosFeux : MonoBehaviour
             instance.coins.Add(new Vector4(i % 2 * 2 - 1, i / 2 * 2 - 1, rayon, 0f));
             instance.sens.Add(new Vector4(vers.x, vers.y, vers.z, faisceau));
             instance.teintes.Add(couleur);
+            instance.elans.Add(vitesse * Time.deltaTime);
         }
     }
 
@@ -86,13 +87,13 @@ public class HalosFeux : MonoBehaviour
         {
             for (int i = faces.Count / 6; i < n; i++) { int k = i * 4; faces.Add(k); faces.Add(k + 2); faces.Add(k + 1); faces.Add(k + 1); faces.Add(k + 2); faces.Add(k + 3); }
             mesh.Clear();
-            mesh.SetVertices(points); mesh.SetUVs(0, coins); mesh.SetUVs(1, sens); mesh.SetUVs(2, teintes);
+            mesh.SetVertices(points); mesh.SetUVs(0, coins); mesh.SetUVs(1, sens); mesh.SetUVs(2, teintes); mesh.SetUVs(3, elans);
             mesh.SetTriangles(faces, 0, n * 6, 0, false);
             mesh.bounds = new Bounds(points[0], Vector3.one * 2000f);
             matiere.SetVector("_Portee", r.porteeDesHalos);
             matiere.SetFloat("_Minimum", r.haloMinimum);
         }
-        points.Clear(); coins.Clear(); sens.Clear(); teintes.Clear();
+        points.Clear(); coins.Clear(); sens.Clear(); teintes.Clear(); elans.Clear();
         Partager(Time.deltaTime);
         demandes.Clear();
     }

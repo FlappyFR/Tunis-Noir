@@ -51,6 +51,7 @@ public class FeuxVehicule : MonoBehaviour
     private Light tableau;
     private LectureConduite c;
     private Habitacle h;
+    private AffichageFluide fluide;
     private EquipementVoiture equipement;
     private VehicleDetachableParts pieces;
     private VehicleGlassDamage verres;
@@ -96,6 +97,7 @@ public class FeuxVehicule : MonoBehaviour
     private void Start()
     {
         TryGetComponent(out equipement);
+        TryGetComponent(out fluide);
         TryGetComponent(out degats);
         TryGetComponent(out circulation);
         if (TryGetComponent(out chocs)) chocs.Touchee += SurChoc;
@@ -290,13 +292,16 @@ public class FeuxVehicule : MonoBehaviour
         Vector3 avant = Vector3.zero, arriere = Vector3.zero, reculOu = Vector3.zero, oAvant = Vector3.zero, oArriere = Vector3.zero;
         for (int i = 0; i < 2 && joueur; i++) Faisceau(i, monde, caisse, r);
         if (!joueur) foreach (var l in phares) if (l != null) l.enabled = false;
+        // Halos et lumières partagées ne sont pas attachés à la voiture : ils se posent là où elle sera dessinée
+        Matrix4x4 vue = monde;
+        if (fluide != null) { vue = fluide.Decalage * monde; caisse = vue.rotation; }
 
         foreach (var a in ampoules)
         {
             if (a.decor != Decor.Aucun || a.niveau <= 0.003f || !visible) continue;
             foreach (var z in a.zones)
             {
-                Vector3 p = monde.MultiplyPoint3x4(z.centre), vers = caisse * (z.avant ? Vector3.forward : Vector3.back);
+                Vector3 p = vue.MultiplyPoint3x4(z.centre), vers = caisse * (z.avant ? Vector3.forward : Vector3.back);
                 bool phare = a.feu == Feu.Croisement;
                 var (teinte, rayon) = a.feu switch
                 {
@@ -307,7 +312,7 @@ public class FeuxVehicule : MonoBehaviour
                     _ => (new Color(1f, 0.05f, 0.03f) * 1.1f, r.halos.z),
                 };
                 // La nuit, la pupille s'ouvre : le halo grandit
-                HalosFeux.Ajouter(p, phare ? Quaternion.AngleAxis(Plongee(r), caisse * Vector3.right) * vers : vers, teinte * (a.niveau * Mathf.Lerp(0.8f, 1f, nuit)), rayon * Mathf.Lerp(0.6f, 1f, nuit), phare ? 1f : 0f);
+                HalosFeux.Ajouter(p, phare ? Quaternion.AngleAxis(Plongee(r), caisse * Vector3.right) * vers : vers, teinte * (a.niveau * Mathf.Lerp(0.8f, 1f, nuit)), rayon * Mathf.Lerp(0.6f, 1f, nuit), phare ? 1f : 0f, c.Corps.linearVelocity);
                 switch (a.feu)
                 {
                     case Feu.Croisement: avantFort += a.niveau * 0.5f; avant += p * 0.5f; break;
@@ -319,7 +324,7 @@ public class FeuxVehicule : MonoBehaviour
                 }
             }
         }
-        if (visible) Demander(joueur, nuit, loin, monde, caisse, avantFort, arriereRouge, recul, orangeAvant, orangeArriere, oAvant, oArriere, r);
+        if (visible) Demander(joueur, nuit, loin, vue, caisse, avantFort, arriereRouge, recul, orangeAvant, orangeArriere, oAvant, oArriere, r);
         foreach (var v in vitres) if (visible && v.aEcrire) Ecrire(v);
         Tableau(monde, loin, r);
     }

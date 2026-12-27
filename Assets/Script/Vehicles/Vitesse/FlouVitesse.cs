@@ -22,6 +22,9 @@ public class FlouVitesse : MonoBehaviour
     public static bool Actif { get; set; } = true;
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] private static void Remettre() => Actif = true;
 
+    /// <summary>Celui de la caméra du joueur, en voiture.</summary>
+    public static FlouVitesse DuJoueur { get; private set; }
+    public float Kmh => conduite != null ? conduite.VitesseKmh : 0f;
     /// <summary>Part du mouvement d'une image qui devient floue, de 0 à 1.</summary>
     public float Intensite { get; private set; }
     public float Vitesse { get; private set; }
@@ -59,10 +62,11 @@ public class FlouVitesse : MonoBehaviour
         cam = GetComponent<Camera>();
     }
 
-    private void OnEnable() => RenderPipelineManager.beginCameraRendering += AvantLImage;
+    private void OnEnable() { DuJoueur = this; RenderPipelineManager.beginCameraRendering += AvantLImage; }
     private void OnDisable()
     {
         RenderPipelineManager.beginCameraRendering -= AvantLImage;
+        if (DuJoueur == this) DuJoueur = null;
         Eteindre();
         Suivre(null);
     }

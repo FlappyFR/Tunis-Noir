@@ -62,6 +62,15 @@ public class ReglagesVitesse : ScriptableObject
     [Tooltip("Une bouffée tous les tant de mètres.")] public float pasDeLaPoussiere = 0.7f;
     [Range(0f, 1f)] public float forceDeLaPoussiere = 0.6f;
 
+    [Header("Lumières de la nuit")]
+    [Tooltip("Traînée la plus longue, en pixels (écran de 1080 lignes).")] public float trainee = 90f;
+    [Tooltip("Feux rouges et orange : une traînée plus courte que les phares.")] [Range(0f, 1f)] public float traineeRouge = 0.55f;
+    [Tooltip("Aucune traînée sous x km/h, entière à partir de y.")] public Vector2 vitesseDesTrainees = new Vector2(30f, 50f);
+    [Tooltip("Halo d'un lampadaire, en mètres.")] public float haloDesLampes = 0.38f;
+    [Tooltip("Rien au-delà, en mètres.")] public float porteeDesLampes = 160f;
+    [Tooltip("Un lampadaire balaie la voiture à moins de tant de mètres, vu de dessus.")] public float porteeDuBalayage = 9f;
+    [Tooltip("1 = la même lumière que la vraie lampe.")] public float forceDuBalayage = 1f;
+
     /// <summary>Passage doux : 0 quand x vaut a ou moins, 1 quand il vaut b ou plus.</summary>
     public static float Passage(float a, float b, float x) => Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(a, b, x));
 

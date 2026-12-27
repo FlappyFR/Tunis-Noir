@@ -145,6 +145,7 @@ Point de départ : étiquette Git `avant-nuit`.
 | VIE_DE_LA_VOITURE | 3. Feux du joueur et des PNJ | faite | 20 réussies : stop allumé en 83 ms (PNJ), visible à 150 m en plein jour, 85 battements par minute, 170 si l'ampoule est grillée, 4 vraies lumières au plus ; 87 réussies sur les gestes, la conduite et les moteurs. Vu en photo, de jour et de nuit |
 | FLOU_DE_VITESSE | 7. Vent et objets frôlés | faite | 18 réussies : 20 poteaux, 20 sons, tous du bon côté dans les haut-parleurs, à 21 ms près ; voiture voisine à la même vitesse muette ; six sons par seconde au plus ; vent mesuré à 50, 80 et 130 km/h, sous le moteur en charge et sous la radio à 5. Mesuré, pas écouté à l'oreille |
 | FLOU_DE_VITESSE | 8. Sillage : poussière, objets légers, linge, pigeons, passants | faite | 20 réussies : cent passages, jamais plus de 12 objets en mouvement, 42 objets déplacés et tous retombés ; trajectoire à 3 mm près (8 mm entre deux passages à vide) ; pigeons envolés entre 10 et 15 m avant la voiture ; passants : un pas de 35 cm, une fois toutes les 20 s, personne ne tombe. Vu en photo |
+| FLOU_DE_VITESSE | 9. Lumières de la nuit : halos étirés, balayage des lampadaires | faite | 13 réussies : balayage toujours sous un vrai lampadaire allumé, jamais sous celui qui est éteint, un passage toutes les 1,8 s à 50 km/h, de 2,3 m devant à 2,6 m derrière ; aucune traînée de jour ni sous 30 km/h, 90 pixels au plus, mes propres feux restent ronds. Vu en photo |
 | VIE_DE_LA_VOITURE | 1. Mixeur, moteur et résonance | faite | 40 réussies, mesurées à la sortie du son : de 800 à 6 000 tours, creux de 1,4 dB au plus, aucun clic ; lever le pied à 3 500 tours baisse de 8 dB ; tunnel 0,35 ; seize klaxons à l'oreille sans saturation |
 | FLOU_DE_VITESSE | 4 et 5. Les roues, les autres véhicules et les passants | faite | 11 réussies : 31° à 50 km/h, 50° à 80, jamais à l'envers de 0 à 130 km/h, roues arrière nettes au frein à main, voiture en face floue. Vu en photo sur la Carthago et la Lada |
 | FLOU_DE_VITESSE | 6. La caméra qui réagit | faite | 9 réussies : +5° à 80 km/h, 29 cm plus près au freinage, rebond de 0,3 cm, 5,9° dans le virage, aucun mur traversé |
@@ -463,6 +464,10 @@ Menu **Tunis Noir > Essais > Lancer tous les essais**. Le jeu démarre dans la s
 - Les papiers et le linge comptent ensemble dans la limite de 12, pas les pigeons.
 - Les objets légers sont posés seulement sur le terrain de test : la vraie ville n'est pas modifiée.
 
+- **Traînées** : les lampes opaques gardent le flou normal ; seuls les halos, transparents, sont étirés par `HaloFeu.shader`, avec le même mouvement à l'écran et la même part que le flou. Joueur qui met le flou à 0 : plus de traînées non plus.
+- **Bloom** : le jeu n'utilise pas celui d'URP (il changerait les couleurs de tout le reste) ; les halos en tiennent lieu et sont étirés à part.
+- **Balayage** : la lumière est posée tout près du toit, sur la ligne qui va au lampadaire ; elle n'éclaire donc que la voiture. Elle suit les objets `LumiereDeNuit` allumés.
+
 ## Problèmes notés
 
 - Se relever après une chute : environ une fois sur huit, un os fait un à-coup de 5 à 6 cm au début (le document demande moins de 5). La case n'est donc pas cochée.
@@ -545,3 +550,5 @@ Menu **Tunis Noir > Essais > Lancer tous les essais**. Le jeu démarre dans la s
 - Les sons sont mesurés, pas écoutés : le volume et le timbre du moteur restent à juger à l'oreille.
 - L'enregistrement « étapes 1 à 3 » du flou n'était pas arrivé sur GitHub, qui coupait l'envoi à cause de sa taille. Il y est depuis `b467c86`, et chaque envoi est maintenant contrôlé en ligne.
 - **Coupure brutale du PC** pendant l'étape 3, juste après une série d'essais. Aucune erreur de carte graphique ni de disque dans les journaux de Windows. Depuis, un seul Unity ouvert, 60 images par seconde au plus pendant les essais, et les processus d'importation au repos sont refermés.
+- **Halos décalés (défaut de l'étape Feux, corrigé)** : ils étaient posés à la place calculée de la voiture et non à la place affichée, jusqu'à 44 cm devant la lampe à 80 km/h. `AffichageFluide.Decalage` donne maintenant cette place ; mesuré à 0,0 cm de jeu.
+- **Envoi vers GitHub** : l'étape 8 (34 Mo de textures) a été refusée deux fois, le serveur a coupé l'attente (erreur 408).
