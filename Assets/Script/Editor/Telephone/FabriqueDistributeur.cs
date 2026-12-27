@@ -105,7 +105,7 @@ public static class FabriqueDistributeur
         m.SetColor("_BaseColor", c);
         m.SetFloat("_Metallic", metal);
         m.SetFloat("_Smoothness", lisse);
-        if (nom == "Vert") { m.EnableKeyword("_EMISSION"); m.SetColor("_EmissionColor", c * 1.2f); }
+        if (nom == "Vert") { m.EnableKeyword("_EMISSION"); m.globalIlluminationFlags = MaterialGlobalIlluminationFlags.RealtimeEmissive; m.SetColor("_EmissionColor", c * 1.2f); }
         if (image != null)
         {
             m.SetTexture("_BaseMap", AssetDatabase.LoadAssetAtPath<Texture2D>(D + image + "_couleur.jpg"));
