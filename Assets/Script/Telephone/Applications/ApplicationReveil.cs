@@ -44,6 +44,7 @@ public sealed class ApplicationReveil : ApplicationTelephone
         donnees.rappels.Remove(r);
         Telephone.HautParleur.Jouer(ReglagesTelephone.ParDefaut.alarme, 1f, false);
         Telephone.HautParleur.Vibrer(3);
+        Telephone.Notifications.Envoyer(Fiche.cle, r.quoi == "" ? "Rappel" : r.quoi, "Il est " + HeureJeu.Ecrire((float)(r.quand % 24d)));
         Redessiner();
     }, r.quoi == "" ? "Rappel" : r.quoi);
 

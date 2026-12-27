@@ -36,6 +36,8 @@ public abstract class ApplicationTelephone
     /// <summary>Appelée une fois, à la fin : se désabonner.</summary>
     public virtual void Retirer() { }
     protected virtual void Ouvre() { }
+    /// <summary>Le joueur a touché une de ses notifications : aller droit à ce qu'elle montre.</summary>
+    public virtual void OuvrirDepuisUneNotification(string argument) { }
     protected virtual void Ferme() { }
     /// <summary>Le joueur revient en arrière. Vrai : l'application s'en occupe elle-même.</summary>
     protected virtual bool SurRetour() => false;

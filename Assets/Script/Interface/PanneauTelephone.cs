@@ -15,6 +15,10 @@ public class PanneauTelephone : PanneauBase
         Ajouter("Heure", () => HeureJeu.Texte);
         AjouterBouton("Sortir / ranger", () => { if (T == null) return; if (T.Ouvert) T.Ranger(); else T.Sortir(); });
         AjouterBouton("Une heure plus tard", () => HeureJeu.Avancer(1.0));
+        Ajouter("Réseau", () => T == null ? "-" : T.Barres + " barres");
+        AjouterBouton("Une notification", () => T?.Notifications.Envoyer("reveil", "Essai", "Ceci est une notification d'essai"));
+        AjouterBouton("Couper le réseau 1 h", () => Reseau.CouperReseau(null, 1.0));
+        AjouterBouton("Rétablir le réseau", Reseau.Retablir);
     }
 
     private static Telephone T => Telephone.DuJoueur;

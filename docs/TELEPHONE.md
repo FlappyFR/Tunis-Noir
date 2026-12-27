@@ -698,7 +698,7 @@ Pour tester, continue dans la scène `Essai` et ajoute les éléments au fur et 
 - [ ] En voiture, la station de radio ne change pas quand on ouvre le téléphone
 - [ ] À 50 km/h, seuls les appels sont disponibles
 - [ ] Un message envoyé sans réseau arrive au retour du réseau, une seule fois et dans l'ordre
-- [ ] Aucun bandeau pendant un combat, puis ils arrivent après 10 s de calme
+- [x] Aucun bandeau pendant un combat, puis ils arrivent après 10 s de calme
 - [ ] Sauvegarder et recharger : conversations, photos, fonds et réglages identiques
 - [ ] Un contact proche décroche avec son propre téléphone
 - [ ] Une photo de deux personnes et d'une voiture garde bien les trois. Une personne cachée derrière un mur n'y est pas

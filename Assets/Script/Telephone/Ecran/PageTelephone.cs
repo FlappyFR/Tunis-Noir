@@ -156,6 +156,9 @@ public sealed class PageTelephone
 
     public static string Caractere(string hexa) => int.TryParse(hexa, System.Globalization.NumberStyles.HexNumber, null, out int c) ? ((char)c).ToString() : "";
 
+    /// <summary>Change un texte déjà dessiné, raccourci s'il dépasse.</summary>
+    public static void Remplir(Text t, string texte, float largeur) { t.text = (texte ?? "").Replace('\n', ' '); Raccourcir(t, largeur); }
+
     // Un texte trop long se termine par « … »
     private static void Raccourcir(Text t, float largeur)
     {

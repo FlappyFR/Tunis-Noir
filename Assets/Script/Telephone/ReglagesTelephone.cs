@@ -40,6 +40,14 @@ public class ReglagesTelephone : ScriptableObject
     public Color couleurLampe = new Color(0.9f, 0.95f, 1f);
     [Tooltip("Bloom d'une arme de poing tenue d'une seule main.")] public float bloomAvecLampe = 1.15f;
 
+    [Header("Notifications et réseau")]
+    [Tooltip("Durée du bandeau, en secondes.")] public float dureeDuBandeau = 4f;
+    [Tooltip("Après un combat, aucun bandeau pendant ce temps, en secondes.")] public float calmeAvantBandeau = 10f;
+    [Tooltip("En mode sonnerie, on l'entend jusqu'à cette distance, en mètres.")] public float sonnerieEntendueA = 8f;
+    public Vector3 centreDeLaVille;
+    [Tooltip("4 barres jusqu'à cette distance du centre, puis 2, 1, et plus rien, en mètres.")] public float rayonDeLaVille = 900f;
+    public float finDuReseau = 3000f;
+
     [System.Serializable] public class SonnerieFournie { public string nom = ""; public AudioClip son; }
 
     [Header("Sons (remplis par le menu)")]

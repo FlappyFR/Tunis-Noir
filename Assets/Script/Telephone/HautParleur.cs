@@ -60,6 +60,23 @@ public class HautParleur : MonoBehaviour
         sonnerie.volume = Volume;
         sonnerie.Play();
         finDeSonnerie = Time.time + duree;
+        prochainBruit = 0f;
+    }
+    private float prochainBruit;
+
+    /// <summary>La sonnerie s'entend autour de lui : où, jusqu'où, et le téléphone de qui. Peut trahir quelqu'un de caché.</summary>
+    public static event System.Action<Vector3, float, GameObject> Entendu;
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] private static void Vider() => Entendu = null;
+
+    /// <summary>Les gens proches entendent la sonnerie et tournent la tête.</summary>
+    public void SeFaireEntendre()
+    {
+        if (Volume <= 0f) return;
+        float portee = R.sonnerieEntendueA;
+        Vector3 ici = transform.position + Vector3.up;
+        Entendu?.Invoke(ici, portee, gameObject);
+        foreach (var c in CorpsPNJ.Tous)
+            if (c != null && c.gameObject != gameObject && c.Debout && c.Valide && (c.transform.position - transform.position).sqrMagnitude < portee * portee) c.Regard.Attirer(4, ici + Vector3.up * 0.3f, 1.4f);
     }
 
     /// <summary>Vibre plusieurs fois, dans la poche ou dans la main.</summary>
@@ -79,6 +96,7 @@ public class HautParleur : MonoBehaviour
         {
             sonnerie.volume = Volume;
             if (Time.time > finDeSonnerie) sonnerie.Stop();
+            else if (Time.time > prochainBruit) { prochainBruit = Time.time + 1f; SeFaireEntendre(); }
         }
         if (vibrations <= 0 || Time.time < prochaineVibration) return;
         vibrations--;

@@ -88,6 +88,28 @@ public class TelephoneEnMain : MonoBehaviour
     // Ordres
     // ------------------------------------------------------------------
 
+    private float sent = -1f;
+    /// <summary>Il a senti le téléphone vibrer : il touche sa poche, s'il ne fait rien d'important. Sinon il baisse à peine la tête.</summary>
+    public void SentirVibrer() { if (Actuelle == Etape.Range && !Affrontement.EnCours) sent = 0f; }
+    /// <summary>Sa main est sur sa poche (essais).</summary>
+    public bool ToucheSaPoche { get; private set; }
+
+    private void Poche(float dt)
+    {
+        ToucheSaPoche = false;
+        if (sent < 0f) return;
+        sent += dt;
+        if (sent > 1.15f || Actuelle != Etape.Range || !corps.Valide) { if (Actuelle == Etape.Range) mains.Relacher(0); sent = -1f; return; }
+        if (sent < 0.3f) return;
+        bool libre = etats.Corps == null && etats.HautLibre && etats.Haut == null && (tenue == null || !Arme) && (moteur == null || moteur.VitesseSol < 3f) && !mains.EstReservee(0);
+        if (regard != null && sent < 0.9f) regard.Attirer(5, corps.Bassin.position + transform.forward * 0.7f - transform.right * 0.45f, 0.1f);
+        if (!libre || sent > 0.85f) { mains.Relacher(0); return; }
+        Vector3 cote = -transform.right, poche = corps.Jambes[0].haut.position + cote * 0.085f + transform.forward * 0.045f - transform.up * 0.05f;
+        mains.Poser(0, poche, (cote + transform.forward * 0.35f).normalized, (-transform.up + transform.forward * 0.25f).normalized, 1f, 0.2f, Doigts.Detendus);
+        ToucheSaPoche = true;
+    }
+    private bool Arme => TryGetComponent<InventaireArmes>(out var i) && i.CaseEnMain != 0;
+
     /// <summary>Change sa façon de le tenir, sans le ranger. Le bras y va en douceur.</summary>
     public void Tenir(Maniere maniere)
     {
@@ -260,6 +282,7 @@ public class TelephoneEnMain : MonoBehaviour
 
     private void LateUpdate()
     {
+        Poche(Time.deltaTime);
         if (Actuelle == Etape.Range || !corps.Valide) return;
         if (!corps.Animator.enabled) { Lacher(); return; }
         float dt = Time.deltaTime;

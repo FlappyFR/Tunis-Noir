@@ -39,8 +39,11 @@ public class Telephone : MonoBehaviour
     /// <summary>Le joueur garde le doigt sur l'écran (clic gauche, Entrée ou A tenus).</summary>
     public bool Appuie { get; set; }
     /// <summary>Barres de réseau, de 0 à 4.</summary>
-    public int Barres => 4;
-    public bool NotificationEnAttente => false;
+    public int Barres { get; private set; } = 4;
+    /// <summary>Le réseau change : ancien nombre de barres, puis nouveau.</summary>
+    public event System.Action<int, int> ReseauChange;
+    public CentreNotifications Notifications { get; private set; }
+    public bool NotificationEnAttente => Notifications != null && Notifications.EnAttente.Count > 0;
     internal bool StatutCache => Ecran.Page != null && Ecran.Page.SansStatut;
 
     private readonly List<ApplicationTelephone> applications = new List<ApplicationTelephone>();
@@ -73,6 +76,9 @@ public class Telephone : MonoBehaviour
         Lampe = gameObject.AddComponent<Lampe>();
         HautParleur = gameObject.AddComponent<HautParleur>();
         Attente = gameObject.AddComponent<PasserLeTemps>();
+        Notifications = gameObject.AddComponent<CentreNotifications>();
+        Notifications.Preparer(this);
+        Notifications.Change += () => pageVerrou?.Redessiner();
         Main.Coque = CoqueChoisie;
         Ecran = gameObject.AddComponent<EcranTelephone>();
         Vue = gameObject.AddComponent<VueAgrandie>();
@@ -188,6 +194,9 @@ public class Telephone : MonoBehaviour
         Ecran.PrendreLaSouris(!CommandesJoueur.ALaManette);
         var etat = EtatTelephone.Actuel;
         bool longtemps = HeureJeu.Total - etat.dernierUsage > R.verrouApres || HeureJeu.Total < etat.dernierUsage;
+        if (EtatTelephone.Actuel.reglages.mode == 0) HautParleur.Jouer(R.deverrou, 0.35f);
+        // Il le sort parce qu'il vient de vibrer : droit au message
+        if (Notifications.Bandeau != null) { OuvrirLaNotification(Notifications.Bandeau); return; }
         if (longtemps || NotificationEnAttente) { FermerLApplication(); Verrouille = true; pageVerrou.Perimer(); Ecran.Montrer(pageVerrou, 0); }
         else if (Ouverte != null) { Ouverte.Pause(false); Ouverte.Ouvrir(0); }
         else AllerAccueil(0);
@@ -267,6 +276,7 @@ public class Telephone : MonoBehaviour
         enMemoire.Clear();
         EtatTelephone.Actuel.dernierUsage = HeureJeu.Total;
         Ouverte?.Pause(true);
+        if (EtatTelephone.Actuel.reglages.mode == 0) HautParleur.Jouer(R.verrou, 0.35f);
         Fermeture?.Invoke();
         EtatTelephone.Enregistrer();
     }
@@ -336,7 +346,50 @@ public class Telephone : MonoBehaviour
     }
 
     /// <summary>Remplit l'écran verrouillé.</summary>
-    internal void MontrerLesNotifications(PageTelephone p) { }
+    internal void MontrerLesNotifications(PageTelephone p)
+    {
+        int n = 0;
+        foreach (var x in Notifications.EnAttente)
+        {
+            if (n++ >= 4) break;
+            var ici = x;
+            const float H = 118f;
+            var c = PageTelephone.Forme(p.Contenu, PageTelephone.Marge, p.Y, p.LargeurUtile, H, new Color(0.07f, 0.08f, 0.1f, 0.78f), ThemeTelephone.Arrondi(26), "Notification").rectTransform;
+            PageTelephone.Icone(PageTelephone.Forme(c, 18f, 27f, 64f, 64f, Notifications.Couleur(x), ThemeTelephone.Porte).transform, Notifications.Icone(x), 0f, 2f, 64f, 36, Color.white);
+            float l = p.LargeurUtile - 120f;
+            PageTelephone.Ecrire(c, x.titre, 98f, 18f, l - 90f, 34f, 27, Color.white, 3);
+            PageTelephone.Ecrire(c, Calendrier.Relatif(x.quand), 98f, 20f, l, 30f, 21, new Color(1f, 1f, 1f, 0.6f), 1, TextAnchor.UpperRight, fixe: true);
+            PageTelephone.Ecrire(c, (x.texte ?? "").Replace('\n', ' '), 98f, 60f, l, 34f, 24, new Color(1f, 1f, 1f, 0.88f));
+            p.Toucher(c, () => OuvrirLaNotification(ici), 26);
+            p.Y += H + 10f;
+        }
+        if (Notifications.EnAttente.Count == 0) return;
+        if (Notifications.EnAttente.Count > 4) { PageTelephone.Ecrire(p.Contenu, $"et {Notifications.EnAttente.Count - 4} de plus", 0f, p.Y + 2f, PageTelephone.L, 30f, 22, Color.white, 1, TextAnchor.UpperCenter); p.Y += 36f; }
+        var effacer = PageTelephone.Forme(p.Contenu, 170f, p.Y + 6f, 200f, 52f, new Color(0f, 0f, 0f, 0.45f), ThemeTelephone.Arrondi(25), "Effacer").rectTransform;
+        PageTelephone.Ecrire(effacer, "Tout effacer", 0f, 0f, 200f, 50f, 22, Color.white, 2, TextAnchor.MiddleCenter, fixe: true);
+        p.Toucher(effacer, () => Notifications.ToutEffacer(), 25);
+    }
+
+    /// <summary>Ouvre ce que montre cette notification.</summary>
+    public void OuvrirLaNotification(Notification n)
+    {
+        var a = Trouver(n.application);
+        Notifications.Oublier(n.application, n.argument);
+        if (a == null) { AllerAccueil(1); return; }
+        if (a == Ouverte) a.RevenirAuDebut(); else Ouvrir(a);
+        a.OuvrirDepuisUneNotification(n.argument);
+    }
+
+    private float prochainesBarres;
+    private void LireLeReseau()
+    {
+        if ((prochainesBarres -= Time.deltaTime) > 0f) return;
+        prochainesBarres = 0.5f;
+        int b = Reseau.Barres(transform.position), avant = Barres;
+        if (b == avant) return;
+        Barres = b;
+        ReseauChange?.Invoke(avant, b);
+    }
 
     /// <summary>Un appui du joueur. Pendant la sortie, il est gardé et exécuté dès que le pouce est prêt.</summary>
     public void Recevoir(ActionTelephone a)
@@ -358,6 +411,7 @@ public class Telephone : MonoBehaviour
     {
         if (etaitOuvert && !Ouvert) Fermer(); // un geste plus important a pris les bras
         SurveillerLaLampe();
+        LireLeReseau();
         if (enregistrerDans > 0f && (enregistrerDans -= Time.deltaTime) <= 0f) EtatTelephone.Enregistrer();
         moteur.VitesseMaximale = Ouvert ? R.vitesse : 0f;
         while (Ouvert && Main.Pret && enMemoire.Count > 0) Executer(enMemoire.Dequeue());

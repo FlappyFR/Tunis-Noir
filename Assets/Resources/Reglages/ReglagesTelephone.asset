@@ -37,6 +37,12 @@ MonoBehaviour:
   forceLampe: 32
   couleurLampe: {r: 0.9, g: 0.95, b: 1, a: 1}
   bloomAvecLampe: 1.15
+  dureeDuBandeau: 4
+  calmeAvantBandeau: 10
+  sonnerieEntendueA: 8
+  centreDeLaVille: {x: 0, y: 0, z: 0}
+  rayonDeLaVille: 900
+  finDuReseau: 3000
   sonneries:
   - nom: "M\xE9lodie"
     son: {fileID: 8300000, guid: d0c4b1a818b65a346965e6edb7b6d182, type: 3}
