@@ -92,6 +92,10 @@ public class ReglagesTelephone : ScriptableObject
     [Tooltip("Il lève les yeux de temps en temps, en secondes (au hasard entre les deux).")] public Vector2 leveLesYeux = new Vector2(3f, 5f);
     public float dureeDuCoupDOeil = 0.8f;
 
+    [Header("En voiture")]
+    [Tooltip("Au-dessus, le conducteur ne peut plus que téléphoner, en km/h.")] public float arretEnVoiture = 10f;
+    [Tooltip("Hauteur de la version agrandie quand la voiture roule, en part de la hauteur choisie.")] public float agrandiEnRoulant = 0.72f;
+
     [Header("Commandes, en secondes")]
     [Tooltip("Au-delà, un bouton est « maintenu ».")] public float maintenu = 0.4f;
     [Tooltip("Clic droit tenu plus longtemps : il vise.")] public float viser = 0.15f;

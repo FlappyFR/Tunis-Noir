@@ -24,6 +24,7 @@ public enum ContactVehicule
     Retroviseur = 50, PareSoleilGauche = 51, PareSoleilDroit = 52, CeintureHauteGauche = 53, CeintureHauteDroite = 54,
     BoucleGauche = 55, BoucleDroite = 56, PoigneeDuToit = 57, TableauPassager = 58,
     EntreeGauche = 60, EntreeDroite = 61, // au sol, là où se tient celui qui ouvre
+    SupportTelephone = 62, PiedDuSupport = 63, // milieu du téléphone sur son support (normale = vers celui qui regarde l'écran), et là où le support est collé
 }
 
 /// <summary>
@@ -57,6 +58,11 @@ public class FicheVehicule : ScriptableObject
 
     public List<Piece> pieces = new List<Piece>();
     public List<Contact> contacts = new List<Contact>();
+
+    [Header("Dans l'application Voitures du téléphone")]
+    [Tooltip("Voiture récente, ou équipée d'un boîtier : elle accepte les commandes à distance (verrouiller, faire sonner). Décoché : elle n'affiche que ses informations.")] public bool connectee;
+    [Tooltip("Marque et modèle inventés.")] public string modele = "";
+    [Tooltip("Photo montrée dans la liste.")] public Texture2D photo;
 
     [Header("Équipement")]
     public SonsVehicule sons;

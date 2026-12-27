@@ -247,6 +247,27 @@ public static class PreparerCarthago
     // Fiche
     // ------------------------------------------------------------------
 
+    /// <summary>À droite du volant, au-dessus de l'écran de la radio, tourné vers le conducteur et un peu penché en arrière.</summary>
+    [MenuItem("Tunis Noir/Téléphone/Support du téléphone dans la Carthago")]
+    public static string SupportDuTelephone()
+    {
+        var f = AssetDatabase.LoadAssetAtPath<FicheVehicule>(Fiche);
+        SupportDuTelephone(f);
+        if (f.modele == "") (f.connectee, f.modele) = (true, "Carthago 406");
+        foreach (var c in f.contacts) c.nom = c.suit == P.Aucune ? c.contact.ToString() : $"{c.contact} (suit {c.suit})";
+        EditorUtility.SetDirty(f);
+        AssetDatabase.SaveAssets();
+        return $"ok : {f.contacts.Count} contacts";
+    }
+
+    private static void SupportDuTelephone(FicheVehicule f)
+    {
+        f.contacts.RemoveAll(c => c.contact is C.SupportTelephone or C.PiedDuSupport);
+        Quaternion q = Quaternion.Euler(12f, 28f, 0f); // l'arrière du téléphone regarde q * avant
+        f.contacts.Add(new FicheVehicule.Contact { contact = C.SupportTelephone, point = V(0.085f, 0.945f, 0.425f), normale = q * Vector3.back, doigts = q * Vector3.up });
+        f.contacts.Add(new FicheVehicule.Contact { contact = C.PiedDuSupport, point = V(0.105f, 0.916f, 0.535f), normale = Vector3.up, doigts = Vector3.forward });
+    }
+
     private static FicheVehicule RemplirLaFiche(List<(Vector3 a, Vector3 b, Vector3 c)> surface, Vector3 serrure)
     {
         var f = AssetDatabase.LoadAssetAtPath<FicheVehicule>(Fiche);
@@ -343,6 +364,8 @@ public static class PreparerCarthago
         Contact(C.Detresse, P.Detresse, V(0f, 0.915f, 0.501f), y, z);
         Contact(C.Retroviseur, P.Retroviseur, V(-0.045f, 1.165f, 0.176f), V(0f, -0.25f, -1f), y);
         Contact(C.TableauPassager, P.Aucune, V(0.42f, 0.86f, 0.47f), V(0f, 0.8f, -0.6f), V(0f, 0.6f, 0.8f), true, true);
+        SupportDuTelephone(f);
+        (f.connectee, f.modele, f.photo) = (true, "Carthago 406", AssetDatabase.LoadAssetAtPath<Texture2D>(Dossier + "Carthago406_Photo.jpg"));
 
         f.dossier = 23.5f;
         f.plancher = 0.219f;

@@ -488,6 +488,21 @@ MonoBehaviour:
     point: {x: 0.42, y: 0.832536, z: 0.49059805}
     normale: {x: 0.0012841551, y: -0.05908098, z: -0.99825233}
     doigts: {x: 0.0019414051, y: 0.9982515, z: -0.05907845}
+  - nom: SupportTelephone
+    contact: 62
+    suit: 0
+    point: {x: 0.085, y: 0.945, z: 0.425}
+    normale: {x: -0.4592125, y: 0.2079117, z: -0.86365306}
+    doigts: {x: 0.09760863, y: 0.9781476, z: 0.18357512}
+  - nom: PiedDuSupport
+    contact: 63
+    suit: 0
+    point: {x: 0.105, y: 0.916, z: 0.535}
+    normale: {x: 0, y: 1, z: 0}
+    doigts: {x: 0, y: 0, z: 1}
+  connectee: 1
+  modele: Carthago 406
+  photo: {fileID: 2800000, guid: 8041c9453a9ccee4f9b9d3ffd86d19d8, type: 3}
   sons: {fileID: 11400000, guid: 282ec52feb8d39a4f9643aae15c4bfee, type: 2}
   voyants: {fileID: 2100000, guid: 590ea10ba82d4274caa030c6d66940c4, type: 2}
   placeDesVoyants: {x: -0.37, y: 0.897, z: 0.4585}

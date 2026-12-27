@@ -13,7 +13,7 @@ using UnityEngine.UI;
 public class PasserLeTemps : MonoBehaviour
 {
     public enum Etape { Non, Rejoint, SInstalle, Passe, SeReleve }
-    public enum Endroit { Accroupi, Assis, Mur }
+    public enum Endroit { Accroupi, Assis, Mur, Voiture }
 
     [Tooltip("Il va s'asseoir ou s'adosser jusqu'à cette distance, en mètres.")] [SerializeField] private float portee = 3f;
     [Tooltip("Aucun ennemi plus près que ça, en mètres.")] [SerializeField] private float ennemiA = 30f;
@@ -46,6 +46,7 @@ public class PasserLeTemps : MonoBehaviour
     private Nage nage;
     private Etat etat;
     private PoseAuRepos pose;
+    private ReposAuVolant repos;
     private double debut, heures;
     private float t, dureeMontree, depuis, immobile;
     private Vector3 but;
@@ -83,12 +84,22 @@ public class PasserLeTemps : MonoBehaviour
         else if (sante != null && sante.EstHorsDeCombat) raison = "Vous êtes à terre.";
         else if (Affrontement.EnCours) raison = "Pas en plein combat.";
         else if (nage != null && (nage.EnCours || nage.Profondeur > 0.6f)) raison = "Pas dans l'eau.";
-        else if (!personnage.isActiveAndEnabled || !moteur.enabled) raison = "Descendez d'abord de la voiture.";
+        else if (AuVolant)
+        {
+            if (telephone.AuVolant.Voiture.SpeedKmh > 1.5f) raison = "Arrêtez d'abord la voiture.";
+            else if (EnnemiProche()) raison = "Quelqu'un vous en veut, tout près d'ici.";
+            else foreach (var r in Refus) { raison = r() ?? ""; if (raison != "") break; }
+        }
+        else if (!personnage.isActiveAndEnabled || !moteur.enabled) raison = "Pas maintenant, vous êtes occupé.";
         else if (!moteur.AuSol || moteur.Glisse || personnage.Etats.Corps != null) raison = "Pas maintenant, vous êtes occupé.";
         else if (EnnemiProche()) raison = "Quelqu'un vous en veut, tout près d'ici.";
         else foreach (var r in Refus) { raison = r() ?? ""; if (raison != "") break; }
         return raison == "";
     }
+
+    private bool AuVolant => telephone != null && telephone.AuVolant != null && telephone.AuVolant.Conduit;
+    // Les commandes qui le réveillent : marcher, ou accélérer et tourner
+    private float Commande => Ou == Endroit.Voiture && AuVolant ? Mathf.Max(Mathf.Abs(telephone.AuVolant.Voiture.ThrottleInput), Mathf.Abs(telephone.AuVolant.Voiture.SteerInput)) : commandes != null ? commandes.Stick.magnitude : 0f;
 
     private bool EnnemiProche()
     {
@@ -108,11 +119,17 @@ public class PasserLeTemps : MonoBehaviour
         if (telephone != null) telephone.RangerTout();
         (heures, Passees, ArretePar, Avancement, t) = (combien, 0d, "", 0f, 0f);
         dureeMontree = DureeMontree(combien);
-        Choisir();
-        Actuelle = Etape.Rejoint;
         depuis = Time.time;
         immobile = 0f;
-        stickLibre = commandes == null || commandes.Stick.magnitude < 0.3f;
+        if (AuVolant)
+        {
+            // Il reste à sa place
+            (Ou, Actuelle, Face) = (Endroit.Voiture, Etape.SInstalle, transform.forward);
+            if (repos == null) repos = gameObject.AddComponent<ReposAuVolant>();
+            repos.Prendre();
+        }
+        else { Choisir(); Actuelle = Etape.Rejoint; }
+        stickLibre = Commande < 0.3f;
         return true;
     }
 
@@ -192,12 +209,13 @@ public class PasserLeTemps : MonoBehaviour
     {
         Horloge();
         if (Actuelle == Etape.Non) return;
-        float dt = Time.deltaTime, stick = commandes != null ? commandes.Stick.magnitude : 0f;
+        if (Ou == Endroit.Voiture && !AuVolant) { Arreter(""); if (EnCours) Terminer(); return; } // il est descendu
+        float dt = Time.deltaTime, stick = Commande;
         if (stick < 0.3f) stickLibre = true;
         else if (stickLibre && Actuelle != Etape.SeReleve) { Arreter(""); return; }
         if (Actuelle != Etape.SeReleve && (Affrontement.EnCours || sante != null && sante.EstHorsDeCombat)) { Arreter("On vous attaque !"); return; }
         // Le dos au mur : la caméra passe devant lui, sauf si le joueur la tourne lui-même
-        if (Actuelle is Etape.SInstalle or Etape.Passe && Ou != Endroit.Accroupi && personnage.CameraPied != null && personnage.CameraPied.DernierMouvement < depuis)
+        if (Actuelle is Etape.SInstalle or Etape.Passe && Ou is Endroit.Assis or Endroit.Mur && personnage.CameraPied != null && personnage.CameraPied.DernierMouvement < depuis)
         {
             float devant = Quaternion.LookRotation(-Face).eulerAngles.y, ici = personnage.CameraPied.transform.eulerAngles.y, cote = Mathf.DeltaAngle(devant, ici) >= 0f ? 38f : -38f;
             personnage.CameraPied.TournerVers(devant + cote, 0.45f);
@@ -206,8 +224,8 @@ public class PasserLeTemps : MonoBehaviour
         {
             case Etape.Rejoint: Rejoindre(dt); break;
             case Etape.SInstalle:
-                if (Ou != Endroit.Accroupi) Tourner(dt);
-                if (Time.time - depuis > (Ou == Endroit.Accroupi ? 0.75f : 1f)) { Actuelle = Etape.Passe; debut = HeureJeu.Total; t = 0f; }
+                if (Ou is Endroit.Assis or Endroit.Mur) Tourner(dt);
+                if (Ou == Endroit.Voiture ? repos.Poids >= 1f || Time.time - depuis > 5f : Time.time - depuis > (Ou == Endroit.Accroupi ? 0.75f : 1f)) { Actuelle = Etape.Passe; debut = HeureJeu.Total; t = 0f; }
                 break;
             case Etape.Passe:
                 t += dt;
@@ -279,16 +297,16 @@ public class PasserLeTemps : MonoBehaviour
         if (Actuelle == Etape.Rejoint) { moteur.FaceVers = Vector3.zero; Terminer(); return; }
         (Actuelle, depuis) = (Etape.SeReleve, Time.time);
         if (Ou == Endroit.Accroupi) moteur.AccroupiVoulu = false;
-        pose.Rendre(jusquAuBout);
+        if (Ou == Endroit.Voiture) repos.Rendre(); else pose.Rendre(jusquAuBout);
         // Jusqu'au bout : il prend son temps pour se relever. Sinon le joueur est libre tout de suite.
         if (!jusquAuBout) Terminer();
-        else if (Ou != Endroit.Accroupi) personnage.Etats.Terminer(etat);
+        else if (Ou is Endroit.Assis or Endroit.Mur) personnage.Etats.Terminer(etat);
     }
 
     private void Terminer()
     {
         Actuelle = Etape.Non;
-        personnage.Etats.Terminer(etat);
+        if (Ou != Endroit.Voiture) personnage.Etats.Terminer(etat);
         Fini?.Invoke();
     }
 

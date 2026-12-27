@@ -3,7 +3,7 @@ using UnityEngine.InputSystem;
 
 /// <summary>
 /// Les touches du téléphone (docs/TELEPHONE.md, « Commandes »). Aucune application ne lit une touche elle-même.
-///   F / flèche droite de la manette : sortir. F court : ranger.
+///   F / flèche droite de la manette : sortir. F court : ranger. En voiture : F / X, car LB + flèche du haut sert déjà aux essuie-glaces.
 ///   Souris ou flèches : se déplacer. Clic gauche, Entrée, A : valider. Clic droit court, Retour arrière, B : retour.
 ///   Clic droit tenu ou gâchette : viser. Molette enfoncée ou stick droit : tourner la caméra.
 /// Tant que le téléphone est sorti, ces touches lui appartiennent (Actif) : les armes, le saut, la caméra et la vie les ignorent.
@@ -26,7 +26,7 @@ public class CommandesTelephone : MonoBehaviour
     private Telephone telephone;
     private InventaireArmes inventaire;
     private ReglagesTelephone R;
-    private InputAction sortir, sortirManette, haut, bas, gauche, droite, valider, clic, retour, retourSouris, retourManette, gachette, souris, molette;
+    private InputAction sortir, sortirManette, sortirEnVoiture, haut, bas, gauche, droite, valider, clic, retour, retourSouris, retourManette, gachette, souris, molette;
     private InputAction[] toutes;
     private float tenueSortir = -1f, tenueRetour = -1f, tenueB = -1f, repetition;
     private ActionTelephone direction;
@@ -38,7 +38,7 @@ public class CommandesTelephone : MonoBehaviour
         R = ReglagesTelephone.ParDefaut;
         toutes = new[]
         {
-            sortir = Bouton("Telephone", "<Keyboard>/f"), sortirManette = Bouton("TelephoneManette", "<Gamepad>/dpad/right"),
+            sortir = Bouton("Telephone", "<Keyboard>/f"), sortirManette = Bouton("TelephoneManette", "<Gamepad>/dpad/right"), sortirEnVoiture = Bouton("TelephoneEnVoiture", "<Gamepad>/buttonWest"),
             haut = Bouton("TelHaut", "<Keyboard>/upArrow", "<Gamepad>/dpad/up"), bas = Bouton("TelBas", "<Keyboard>/downArrow", "<Gamepad>/dpad/down"),
             gauche = Bouton("TelGauche", "<Keyboard>/leftArrow", "<Gamepad>/dpad/left"), droite = Bouton("TelDroite", "<Keyboard>/rightArrow", "<Gamepad>/dpad/right"),
             valider = Bouton("TelValider", "<Keyboard>/enter", "<Keyboard>/numpadEnter", "<Gamepad>/buttonSouth"), clic = Bouton("TelClic", "<Mouse>/leftButton"),
@@ -62,7 +62,9 @@ public class CommandesTelephone : MonoBehaviour
 
     private void Oublier() { tenueSortir = tenueRetour = tenueB = -1f; repetition = 0f; attendRelachement = ouvertParCetAppui = false; }
 
-    private bool UneArmeEnMain => inventaire != null && inventaire.CaseVoulue != 0;
+    private bool UneArmeEnMain => inventaire != null && inventaire.CaseVoulue != 0 && !telephone.AuVolant.Conduit;
+    // La flèche droite règle la radio quand il conduit
+    private InputAction DeLaManette => telephone.AuVolant.Conduit ? sortirEnVoiture : sortirManette;
 
     // Touches partagées avec le jeu : après la fermeture, elles ne lui reviennent qu'une fois relâchées
     private bool Enfoncees => valider.IsPressed() || clic.IsPressed() || retourSouris.IsPressed() || retourManette.IsPressed() || haut.IsPressed() || bas.IsPressed() || gauche.IsPressed() || droite.IsPressed();
@@ -75,7 +77,7 @@ public class CommandesTelephone : MonoBehaviour
         viseur = telephone.Ouvert && telephone.Appareil.Actif && telephone.Ecran.Page?.Declencheur != null;
         if (telephone.Ouvert && avant) Naviguer(dt);
         else { tenueRetour = tenueB = -1f; repetition = 0f; }
-        telephone.Appuie = telephone.Ouvert && telephone.Main.Pret && (clic.IsPressed() || valider.IsPressed());
+        telephone.Appuie = telephone.Ouvert && (telephone.Pret || telephone.AuVolant.Allume) && (clic.IsPressed() || valider.IsPressed());
 
         if (telephone.Ouvert) attendRelachement = true;
         else if (attendRelachement && !Enfoncees) attendRelachement = false;
@@ -86,7 +88,9 @@ public class CommandesTelephone : MonoBehaviour
     {
         // La flèche droite sort le téléphone. Une fois sorti, elle sert à se déplacer dans l'écran.
         // Pendant que ça sonne, elle ne sert qu'à décrocher ou à refuser. En ligne, elle raccroche.
-        bool appui = sortir.WasPressedThisFrame() || sortirManette.WasPressedThisFrame() && (!Actif || telephone.Appels.Entrant);
+        bool conduit = telephone.AuVolant.Conduit;
+        if (tenueSortir < 0f) manette = DeLaManette;
+        bool appui = sortir.WasPressedThisFrame() || manette.WasPressedThisFrame() && (!Actif || conduit || telephone.Appels.Entrant);
         if (telephone.EnAppel && inventaire != null && UneArmeEnMain && (retourSouris.WasPressedThisFrame() || gachette.WasPressedThisFrame())) { Rendre(); return; }
         if (appui)
         {
@@ -104,27 +108,28 @@ public class CommandesTelephone : MonoBehaviour
             if (ouvertParCetAppui) telephone.Sortir();
         }
         if (tenueSortir < 0f) return;
-        if (aLaManette ? sortirManette.IsPressed() : sortir.IsPressed())
+        if (aLaManette ? manette.IsPressed() : sortir.IsPressed())
         {
             tenueSortir += dt;
-            if (tenueSortir > R.maintenu && !fait) { fait = true; telephone.BasculerLaLampe(); }
+            if (tenueSortir > R.maintenu && !fait && !conduit) { fait = true; telephone.BasculerLaLampe(); }
             return;
         }
         if (!fait && !ouvertParCetAppui) { if (telephone.Ouvert) telephone.Ranger(); else telephone.Sortir(); }
         tenueSortir = -1f;
     }
     private bool fait, aLaManette, pourLAppel, sonnait;
+    private InputAction manette;
 
     private void ToucheDAppel(float dt)
     {
         if (tenueSortir < 0f) { pourLAppel = false; return; }
-        if (aLaManette ? sortirManette.IsPressed() : sortir.IsPressed())
+        if (aLaManette ? manette.IsPressed() : sortir.IsPressed())
         {
             tenueSortir += dt;
-            if (tenueSortir > R.maintenu && !fait) { fait = true; if (sonnait) telephone.Appels.Refuser(); }
+            if (tenueSortir > R.maintenu && !fait) { fait = true; if (sonnait) telephone.AuDoigt(telephone.Appels.Refuser); }
             return;
         }
-        if (!fait) { if (sonnait) telephone.Appels.Decrocher(); else telephone.Appels.Raccrocher(); }
+        if (!fait) { if (sonnait) telephone.AuDoigt(telephone.Appels.Decrocher); else telephone.AuDoigt(() => { if (telephone.EnAppel) telephone.Appels.Raccrocher(); }); }
         (tenueSortir, pourLAppel) = (-1f, false);
     }
 
@@ -155,11 +160,12 @@ public class CommandesTelephone : MonoBehaviour
         if (viseur && !PrendLaSouris) telephone.Ecran.LaisserLaSouris();
         if (clic.WasPressedThisFrame() && GameCursor.ImageDeCapture != Time.frameCount)
         {
-            if (viseur && !PrendLaSouris) { if (telephone.Main.Pret) telephone.Ecran.Page.Declencheur(); }
+            if (viseur && !PrendLaSouris) { if (telephone.Pret) telephone.AuDoigt(() => telephone.Ecran.Page?.Declencheur?.Invoke()); }
             else { telephone.Ecran.ClicSouris(); telephone.Recevoir(ActionTelephone.Valider); }
         }
 
-        if (PrendLaSouris) telephone.Ecran.Bouger(souris.ReadValue<Vector2>() * R.vitesseDeLaSouris);
+        // Le doigt va toucher : l'endroit choisi ne bouge plus
+        if (PrendLaSouris && !telephone.AuVolant.ToucheEnAttente) telephone.Ecran.Bouger(souris.ReadValue<Vector2>() * R.vitesseDeLaSouris);
         float m = molette.ReadValue<float>();
         if (m != 0f) telephone.Ecran.Defiler(Mathf.Abs(m) >= 60f ? m / 120f : m);
 

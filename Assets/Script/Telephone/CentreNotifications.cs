@@ -112,7 +112,7 @@ public class CentreNotifications : MonoBehaviour
         if (telephone.Ouvert) { if (mode == 0) telephone.HautParleur.Jouer(R.recu, 0.6f); return; }
         if (mode == 0) { telephone.HautParleur.Jouer(R.recu); telephone.HautParleur.SeFaireEntendre(); }
         else if (mode == 1) telephone.HautParleur.Vibrer(1);
-        if (mode != 2) telephone.Main.SentirVibrer();
+        if (mode != 2) telephone.SentirVibrer();
     }
 
     public Color Couleur(Notification n) => telephone.Trouver(n.application) is { } a ? a.Fiche.couleur : ThemeTelephone.Accent;

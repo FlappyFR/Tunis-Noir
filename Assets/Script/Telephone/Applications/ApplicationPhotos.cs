@@ -24,7 +24,7 @@ public sealed class ApplicationPhotos : ApplicationTelephone
 
     public override void Vivre(float dt)
     {
-        bool oui = EstOuverte && auViseur && Page != null && Page.Racine != null && Telephone.Ouvert && !Telephone.Verrouille && Telephone.Main.Actuelle == TelephoneEnMain.Etape.EnMain;
+        bool oui = EstOuverte && auViseur && Page != null && Page.Racine != null && Telephone.Ouvert && !Telephone.Verrouille && Telephone.EcranAllume && !Telephone.AttendLArret(this);
         if (oui != A.Actif) A.Regler(oui);
         eclat = Mathf.MoveTowards(eclat, 0f, dt / 0.18f);
     }

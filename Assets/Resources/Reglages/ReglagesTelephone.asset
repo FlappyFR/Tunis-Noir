@@ -59,6 +59,11 @@ MonoBehaviour:
   relationSiManque: -1
   relationSiReveille: -3
   arriveeDesSecours: 15
+  placePhoto: {x: -0.03, y: 0.02, z: 0.42}
+  placeSelfie: {x: -0.2, y: 0.1, z: 0.55}
+  partVisible: 0.3
+  distancePhoto: 40
+  forceDuFlash: 55
   dureeDuBandeau: 4
   calmeAvantBandeau: 10
   sonnerieEntendueA: 8
@@ -91,6 +96,8 @@ MonoBehaviour:
   vitesse: 1.2
   leveLesYeux: {x: 3, y: 5}
   dureeDuCoupDOeil: 0.8
+  arretEnVoiture: 10
+  agrandiEnRoulant: 0.72
   maintenu: 0.4
   viser: 0.15
   polices:

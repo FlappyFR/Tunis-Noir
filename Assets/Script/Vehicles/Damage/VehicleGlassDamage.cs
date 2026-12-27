@@ -63,6 +63,18 @@ public class VehicleGlassDamage : MonoBehaviour, IShotReceiver
         }
     }
 
+    /// <summary>Vitres cassées, puis fissurées. Les verres de phare ne comptent pas.</summary>
+    public void Compter(out int casses, out int fissures)
+    {
+        casses = fissures = 0;
+        foreach (var p in panes)
+        {
+            if (p.settings.kind == GlassKind.Lens) continue;
+            if (p.glass.State == VehicleGlassState.Broken) casses++;
+            else if (p.glass.State != VehicleGlassState.Intact) fissures++;
+        }
+    }
+
     public VehicleGlassState GetState(string glassName)
     {
         var pane = panes.Find(p => p.settings.glassName == glassName);

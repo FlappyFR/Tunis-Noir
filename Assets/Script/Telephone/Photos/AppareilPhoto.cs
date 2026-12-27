@@ -63,8 +63,22 @@ public class AppareilPhoto : MonoBehaviour
         Oeil.targetTexture = null;
         RenderTexture.ReleaseTemporary(Viseur);
         Viseur = null;
+        if (telephone.AuVolant.Support != null) telephone.AuVolant.Support.Rotule = Vector2.zero;
         if (telephone.Main.Tenu is TelephoneEnMain.Maniere.Photo or TelephoneEnMain.Maniere.Selfie) telephone.Main.Tenir(TelephoneEnMain.Maniere.Ecran);
     }
+
+    // Sur le support de la voiture, sa main tourne la rotule vers ce que regarde le joueur
+    private void TournerLaRotule()
+    {
+        var s = telephone.AuVolant.Support;
+        if (s == null || !telephone.AuVolant.Conduit) return;
+        var oeil = GameplayCamera;
+        if (Selfie || oeil == null) { s.Rotule = Vector2.zero; return; }
+        Vector3 d = s.transform.InverseTransformDirection(oeil.forward), n = -s.GetComponent<Habitacle>().Fiche.contacts.Find(c => c.contact == ContactVehicule.SupportTelephone).normale;
+        s.Rotule = new Vector2(Mathf.Clamp(Mathf.DeltaAngle(Mathf.Atan2(n.x, n.z) * Mathf.Rad2Deg, Mathf.Atan2(d.x, d.z) * Mathf.Rad2Deg), -60f, 45f), Mathf.Clamp(Mathf.Asin(d.y) * Mathf.Rad2Deg - Mathf.Asin(n.y) * Mathf.Rad2Deg, -20f, 25f));
+    }
+    private Transform GameplayCamera => telephone.AuVolant.Voiture != null && Camera.allCamerasCount > 0 && laCamera != null ? laCamera.transform : personnage != null ? personnage.Vue : null;
+    private CarCamera laCamera;
 
     private void Tenir() => telephone.Main.Tenir(Selfie ? TelephoneEnMain.Maniere.Selfie : TelephoneEnMain.Maniere.Photo);
     public void Retourner() { Selfie = !Selfie; Zoom = 1f; if (Actif) Tenir(); }
@@ -100,6 +114,8 @@ public class AppareilPhoto : MonoBehaviour
     {
         if (!Actif) return;
         telephone.Main.Vise = personnage != null && personnage.Vue != null ? personnage.Vue.forward : transform.forward;
+        if (laCamera == null && telephone.AuVolant.Conduit) laCamera = FindAnyObjectByType<CarCamera>();
+        TournerLaRotule();
         if (Rebours > 0f && (Rebours -= Time.deltaTime) <= 0f) { Rebours = 0f; (demande, demandeA) = (true, Time.time); }
         if (Time.time > prochainRegard) { Regarder(Time.time - prochainRegard + 0.2f); prochainRegard = Time.time + 0.2f; }
     }
@@ -107,18 +123,18 @@ public class AppareilPhoto : MonoBehaviour
     private void LateUpdate()
     {
         if (Oeil == null || enCours) return;
-        if (!Actif || !telephone.Main.Visible) { Oeil.enabled = false; eclair.enabled = false; return; }
-        var objet = telephone.Main.Objet.transform;
+        var objet = telephone.Objet;
+        if (!Actif || objet == null) { Oeil.enabled = false; eclair.enabled = false; return; }
         // L'objectif est en haut du téléphone : au dos, ou au-dessus de l'écran pour un selfie
         Vector3 place = objet.position + objet.up * 0.058f + objet.right * (Selfie ? 0f : -0.018f) + objet.forward * (Selfie ? -0.012f : 0.014f);
         // Le bras traverse un mur : l'objectif reste du bon côté
         Vector3 visage = transform.position + Vector3.up * ((moteur != null ? moteur.Hauteur : 1.75f) * 0.93f), vers = place - visage;
-        if (moteur != null && moteur.Rayon(visage, vers.normalized, vers.magnitude + 0.06f, out var mur)) place = visage + vers.normalized * Mathf.Max(0f, mur.distance - 0.06f);
+        if (moteur != null && moteur.enabled && !telephone.AuVolant.Conduit && moteur.Rayon(visage, vers.normalized, vers.magnitude + 0.06f, out var mur)) place = visage + vers.normalized * Mathf.Max(0f, mur.distance - 0.06f);
         Oeil.transform.SetPositionAndRotation(place, Selfie ? Quaternion.LookRotation(-objet.forward, objet.up) : objet.rotation);
         Oeil.fieldOfView = 2f * Mathf.Atan(Mathf.Tan((Selfie ? 36f : 32.5f) * Mathf.Deg2Rad) / Zoom) * Mathf.Rad2Deg;
         // Le viseur n'a pas besoin de plus de 30 images par seconde
         prochaineImage -= Time.unscaledDeltaTime;
-        Oeil.enabled = telephone.Main.Lever > 0.5f && (demande || prochaineImage <= 0f);
+        Oeil.enabled = (telephone.AuVolant.Conduit || telephone.Main.Lever > 0.5f) && (demande || prochaineImage <= 0f);
         if (Oeil.enabled) prochaineImage = Mathf.Max(0f, prochaineImage + 1f / 30f);
         eclair.enabled = Flash && (demande || Time.time < eclairJusqua);
         if (demande) Prendre();

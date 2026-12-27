@@ -22,6 +22,9 @@ public class HautParleur : MonoBehaviour
 
     public AudioClip ClipDeSonnerie => sonnerie != null ? sonnerie.clip : null;
 
+    private Telephone telephone;
+    private Transform Objet => (telephone != null || TryGetComponent(out telephone)) ? telephone.Objet : main.Visible ? main.Objet.transform : null;
+
     private static float Volume => Mathf.Clamp01(EtatTelephone.Actuel.reglages.volume * 0.1f);
 
     private void Awake()
@@ -102,7 +105,7 @@ public class HautParleur : MonoBehaviour
         }
         if (vibrations <= 0 || Time.time < prochaineVibration) return;
         vibrations--;
-        bool enMain = main.Visible;
+        bool enMain = Objet != null;
         var son = enMain ? R.vibreurMain : R.vibreurPoche;
         Jouer(son, enMain ? 0.5f : 0.35f, false);
         prochaineVibration = Time.time + (son != null ? son.length : 0.5f) + 0.25f;
@@ -111,7 +114,7 @@ public class HautParleur : MonoBehaviour
     private void LateUpdate()
     {
         if (!sonnerie.isPlaying && !court.isPlaying) return;
-        Vector3 ici = main.Visible ? main.Objet.transform.position : corps.Valide ? corps.Bassin.position - transform.right * 0.15f : transform.position + Vector3.up;
+        Vector3 ici = Objet != null ? Objet.position : corps.Valide ? corps.Bassin.position - transform.right * 0.15f : transform.position + Vector3.up;
         sonnerie.transform.position = court.transform.position = ici;
     }
 

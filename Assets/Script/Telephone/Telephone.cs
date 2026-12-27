@@ -19,9 +19,17 @@ public class Telephone : MonoBehaviour
 
     public TelephoneEnMain Main { get; private set; }
     /// <summary>Il le sort ou il l'a en main. Faux dès qu'il commence à le ranger.</summary>
-    public bool Ouvert => Main.Actuelle is TelephoneEnMain.Etape.Sort or TelephoneEnMain.Etape.EnMain && Main.FaceALEcran;
-    /// <summary>Le téléphone est à l'oreille : la souris, les flèches et le saut restent au jeu.</summary>
-    public bool EnAppel => Main.Actuelle is TelephoneEnMain.Etape.Sort or TelephoneEnMain.Etape.EnMain && Main.Tenu == TelephoneEnMain.Maniere.Oreille;
+    public bool Ouvert => Main.Actuelle is TelephoneEnMain.Etape.Sort or TelephoneEnMain.Etape.EnMain && Main.FaceALEcran || AuVolant.Ouvert && !AuVolant.EnLigne;
+    /// <summary>Le téléphone est à l'oreille, ou en mains libres : la souris, les flèches et le saut restent au jeu.</summary>
+    public bool EnAppel => Main.Actuelle is TelephoneEnMain.Etape.Sort or TelephoneEnMain.Etape.EnMain && Main.Tenu == TelephoneEnMain.Maniere.Oreille || AuVolant.EnLigne;
+    /// <summary>Quand il conduit, le téléphone est sur le support de la voiture.</summary>
+    public TelephoneAuVolant AuVolant { get; private set; }
+    /// <summary>L'écran éclaire.</summary>
+    public bool EcranAllume => Main.EcranAllume || AuVolant.EcranAllume;
+    /// <summary>L'écran répond aux appuis.</summary>
+    public bool Pret => AuVolant.Conduit ? AuVolant.Pret : Main.Pret;
+    /// <summary>L'objet, dans sa main ou sur le support. Null : dans la poche.</summary>
+    public Transform Objet => AuVolant.Support != null && AuVolant.Support.Telephone != null ? AuVolant.Support.Telephone : Main.Visible ? Main.Objet.transform : null;
     public Appels Appels { get; private set; }
     public Lampe Lampe { get; private set; }
     public AppareilPhoto Appareil { get; private set; }
@@ -52,7 +60,7 @@ public class Telephone : MonoBehaviour
 
     private readonly List<ApplicationTelephone> applications = new List<ApplicationTelephone>();
     private AccueilTelephone accueil;
-    private PageTelephone pageAccueil, pageVerrou;
+    private PageTelephone pageAccueil, pageVerrou, pageRoute;
     private bool aServi;
 
     private ReglagesTelephone R;
@@ -77,6 +85,10 @@ public class Telephone : MonoBehaviour
         etats = GetComponent<GestionnaireEtats>();
         if (!TryGetComponent<CommandesTelephone>(out _)) gameObject.AddComponent<CommandesTelephone>();
         ThemeTelephone.Appliquer(EtatTelephone.Actuel.reglages);
+        AuVolant = gameObject.AddComponent<TelephoneAuVolant>();
+        AuVolant.Preparer(this);
+        // Il monte en voiture pendant un appel : la conversation continue en mains libres
+        Main.Coupe += () => { if (Appels.EnCours && !Appels.Entrant && Appels.Etape != EtapeDAppel.Fin && AuVolant.Monte) AuVolant.EnLigne = true; };
         Lampe = gameObject.AddComponent<Lampe>();
         HautParleur = gameObject.AddComponent<HautParleur>();
         Attente = gameObject.AddComponent<PasserLeTemps>();
@@ -93,6 +105,7 @@ public class Telephone : MonoBehaviour
         accueil = new AccueilTelephone(this);
         pageAccueil = new PageTelephone(Ecran, accueil.Accueil);
         pageVerrou = new PageTelephone(Ecran, accueil.Verrou);
+        pageRoute = new PageTelephone(Ecran, accueil.EnRoute);
         InstallerLesApplications();
         EtatTelephone.Charge += SauvegardeChargee;
     }
@@ -171,6 +184,7 @@ public class Telephone : MonoBehaviour
     {
         raison = "";
         if (sante != null && sante.EstHorsDeCombat) raison = "hors de combat";
+        else if (AuVolant.Conduit) return AuVolant.Peut(out raison);
         else if (nage != null && (nage.EnCours || nage.Profondeur > 0.9f)) raison = "pas dans l'eau";
         else if (Affrontement.EnCours) raison = "pas pendant un combat";
         else if (!personnage.isActiveAndEnabled || !moteur.enabled || etats.Corps is { PrendLeHaut: true } || !etats.HautLibre) raison = "les mains sont prises";
@@ -183,12 +197,16 @@ public class Telephone : MonoBehaviour
     {
         if (Ouvert) return true;
         if (!PeutSortir(out string raison)) { Refus = raison; return false; }
-        if (occupees != null) occupees.Liberer();
-        if (posture != null && posture.Actuelle != Posture.AuRepos) posture.MettreAuRepos();
+        if (AuVolant.Conduit) AuVolant.Ouvrir();
+        else
+        {
+            if (occupees != null) occupees.Liberer();
+            if (posture != null && posture.Actuelle != Posture.AuRepos) posture.MettreAuRepos();
+            if (!Main.Sortir()) { Refus = "les mains sont prises"; return false; }
+            if (!Main.FaceALEcran) Main.Tenir(TelephoneEnMain.Maniere.Ecran);
+        }
         Refus = "";
         enMemoire.Clear();
-        if (!Main.Sortir()) { Refus = "les mains sont prises"; return false; }
-        if (!Main.FaceALEcran) Main.Tenir(TelephoneEnMain.Maniere.Ecran);
         if (!etaitOuvert) Allumer();
         etaitOuvert = true;
         Ouverture?.Invoke();
@@ -205,6 +223,8 @@ public class Telephone : MonoBehaviour
         if (EtatTelephone.Actuel.reglages.mode == 0) HautParleur.Jouer(R.deverrou, 0.35f);
         // Il le sort parce qu'il vient de vibrer : droit au message
         if (Notifications.Bandeau != null) { OuvrirLaNotification(Notifications.Bandeau); return; }
+        // En roulant, il n'y a que les appels : droit dessus
+        if (AuVolant.Roule) { if (Ouverte == null || !Ouverte.Fiche.enConduisant) Ouvrir("telephone"); else { Ouverte.Pause(false); Ouverte.Ouvrir(0); } return; }
         if (longtemps || NotificationEnAttente) { FermerLApplication(); Verrouille = true; pageVerrou.Perimer(); Ecran.Montrer(pageVerrou, 0); }
         else if (Ouverte != null) { Ouverte.Pause(false); Ouverte.Ouvrir(0); }
         else AllerAccueil(0);
@@ -218,6 +238,17 @@ public class Telephone : MonoBehaviour
     internal bool PorterALOreille()
     {
         if (EnAppel) return true;
+        if (AuVolant.Conduit)
+        {
+            (Refus, aServi, etaitOuvert, AuVolant.EnLigne) = ("", true, true, true);
+            enMemoire.Clear();
+            return true;
+        }
+        return PrendreALOreille();
+    }
+
+    private bool PrendreALOreille()
+    {
         if (!Ouvert)
         {
             Lampe.Regler(false);
@@ -237,9 +268,40 @@ public class Telephone : MonoBehaviour
     internal void RegarderLaFin()
     {
         if (!EnAppel) return;
-        Main.Tenir(TelephoneEnMain.Maniere.Ecran);
+        AuVolant.EnLigne = false;
+        if (Main.MainPrise) Main.Tenir(TelephoneEnMain.Maniere.Ecran);
         MontrerLAppel();
     }
+
+    /// <summary>Une action du joueur sur l'écran, venue d'une touche : en voiture, elle part quand son doigt arrive. À pied, tout de suite.</summary>
+    internal void AuDoigt(Action action) { if (AuVolant.Conduit) AuVolant.Toucher(action); else action(); }
+
+    // Il descend de voiture en pleine conversation : il porte le téléphone à l'oreille dès que sa main est libre
+    private void SuivreLAppel(float dt)
+    {
+        if (!AuVolant.EnLigne || AuVolant.Monte) { sansMain = 0f; return; }
+        if (!Appels.EnCours) { AuVolant.EnLigne = false; return; }
+        if (PrendreALOreille() || (sansMain += dt) > 3f) AuVolant.EnLigne = false;
+    }
+    private float sansMain;
+
+    // La voiture démarre ou s'arrête : l'application ouverte attend, puis reprend où elle en était
+    private void SurveillerLaRoute()
+    {
+        if (AuVolant.Roule == roulait) return;
+        roulait = AuVolant.Roule;
+        pageAccueil.Perimer();
+        if (Ouverte == null) { if (Ouvert && !Verrouille) Ecran.Montrer(pageAccueil, 0); return; }
+        if (Ouverte.Fiche.enConduisant) return;
+        if (roulait) { Ouverte.Pause(true); if (Ouvert) Ecran.Montrer(pageRoute, 0); }
+        else if (Ouvert) { Ouverte.Pause(false); Ouverte.Ouvrir(0); }
+    }
+    private bool roulait;
+    /// <summary>Cette application attend que la voiture s'arrête.</summary>
+    internal bool AttendLArret(ApplicationTelephone a) => AuVolant.Roule && !a.Fiche.enConduisant;
+
+    /// <summary>Il a senti une vibration : il touche sa poche, ou jette un coup d'œil au support.</summary>
+    internal void SentirVibrer() { if (AuVolant.Conduit) AuVolant.SentirVibrer(); else if (!Main.MainPrise) Main.SentirVibrer(); }
 
     /// <summary>ranger : il a parlé, il le remet dans sa poche. Sinon il le garde, pour rappeler ou écrire.</summary>
     internal void AppelFini(bool ranger)
@@ -251,7 +313,7 @@ public class Telephone : MonoBehaviour
     /// <summary>Sorti, il affiche l'appel en cours.</summary>
     internal void MontrerLAppel()
     {
-        if (!Ouvert || Trouver("telephone") is not ApplicationAppels a) return;
+        if (!Ouvert && !AuVolant.EcranAllume || Trouver("telephone") is not ApplicationAppels a) return;
         if (Verrouille || Ouverte != a) Ouvrir(a);
         a.MontrerLAppel();
     }
@@ -259,6 +321,7 @@ public class Telephone : MonoBehaviour
     /// <summary>Ferme l'écran et le range. vite : pour viser, courir, ou après un coup. Lampe allumée : il garde le téléphone en main, pour éclairer.</summary>
     public void Ranger(bool vite = false)
     {
+        if (AuVolant.Ouvert) { AuVolant.Fermer(); Fermer(); return; }
         if (Main.Actuelle == TelephoneEnMain.Etape.Range) return;
         if (Lampe.Allumee && Main.Actuelle != TelephoneEnMain.Etape.Rentre)
         {
@@ -289,6 +352,7 @@ public class Telephone : MonoBehaviour
             return true;
         }
         if (Lampe.GeneeParLArme) { Refus = "arme à deux mains"; return false; }
+        if (AuVolant.Conduit) { Refus = "il est sur son support"; return false; }
         if (Main.Actuelle is TelephoneEnMain.Etape.Range or TelephoneEnMain.Etape.Rentre)
         {
             if (!PeutSortir(out string raison)) { Refus = raison; return false; }
@@ -355,6 +419,7 @@ public class Telephone : MonoBehaviour
         FermerLApplication();
         Verrouille = false;
         Ouverte = a;
+        if (AttendLArret(a)) { Ecran.Montrer(pageRoute, deLAccueil ? 1 : 0); return; }
         a.Ouvrir(deLAccueil ? 1 : 0);
     }
 
@@ -453,8 +518,15 @@ public class Telephone : MonoBehaviour
     public void Recevoir(ActionTelephone a)
     {
         if (!Ouvert) return;
-        if (Main.Pret && enMemoire.Count == 0) Executer(a);
+        if (Pret && enMemoire.Count == 0) Traiter(a);
         else if (enMemoire.Count < 8) enMemoire.Enqueue(a);
+    }
+
+    // En voiture, choisir ne demande aucun geste ; toucher, si
+    private void Traiter(ActionTelephone a)
+    {
+        if (a is ActionTelephone.Valider or ActionTelephone.Retour) AuDoigt(() => { if (Ouvert) Executer(a); });
+        else Executer(a);
     }
 
     private void Executer(ActionTelephone a)
@@ -462,17 +534,20 @@ public class Telephone : MonoBehaviour
         if (Intercepter != null && Intercepter(a)) return;
         if (a != ActionTelephone.Retour) { Ecran.Recevoir(a); return; }
         if (Ouverte == null) Ranger();
-        else if (!Ouverte.Retour()) AllerAccueil();
+        else if (Ecran.Page == pageRoute || !Ouverte.Retour()) AllerAccueil();
     }
 
     private void Update()
     {
+        AuVolant.Avancer();
+        SuivreLAppel(Time.deltaTime);
+        SurveillerLaRoute();
         if (etaitOuvert && !Ouvert && !EnAppel) Fermer(); // un geste plus important a pris les bras
         SurveillerLaLampe();
         LireLeReseau();
         if (enregistrerDans > 0f && (enregistrerDans -= Time.deltaTime) <= 0f) EtatTelephone.Enregistrer();
         moteur.VitesseMaximale = Ouvert ? R.vitesse : 0f;
-        while (Ouvert && Main.Pret && enMemoire.Count > 0) Executer(enMemoire.Dequeue());
+        while (Ouvert && Pret && enMemoire.Count > 0) Traiter(enMemoire.Dequeue());
         float dt = Time.deltaTime;
         foreach (var a in applications) a.Vivre(dt);
     }

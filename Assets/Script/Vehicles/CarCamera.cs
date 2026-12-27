@@ -242,7 +242,7 @@ public class CarCamera : MonoBehaviour
     private void ReadLook(float dt)
     {
         Vector2 look = Vector2.zero;
-        if (Cursor.lockState == CursorLockMode.Locked)
+        if (Cursor.lockState == CursorLockMode.Locked && !CommandesTelephone.PrendLaSouris) // téléphone ouvert : la souris bouge le doigt
             look += lookMouseAction.ReadValue<Vector2>() * mouseSensitivity; // la souris donne déjà un déplacement par image
         look += lookGamepadAction.ReadValue<Vector2>() * (gamepadSensitivity * dt);
 

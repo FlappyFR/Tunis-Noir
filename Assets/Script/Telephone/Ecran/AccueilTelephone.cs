@@ -63,6 +63,8 @@ public sealed class AccueilTelephone
         var zone = PageTelephone.Zone(p.Contenu, x + (l - Cote) * 0.5f, y, Cote, Cote, a.Fiche.nom);
         PageTelephone.Forme(zone, 0f, 0f, Cote, Cote, a.Fiche.couleur, ThemeTelephone.Porte);
         PageTelephone.Icone(zone, a.Fiche.icone, 0f, 3f, Cote, 50, Color.white);
+        // En roulant, elle attend l'arrêt
+        if (telephone.AttendLArret(a)) PageTelephone.Forme(zone, 0f, 0f, Cote, Cote, new Color(0.05f, 0.06f, 0.08f, 0.68f), ThemeTelephone.Porte, "En attente");
         Ombre(PageTelephone.Ecrire(p.Contenu, a.Fiche.nom, x, y + Cote + 5f, l, 28f, 21, Color.white, 2, TextAnchor.UpperCenter, fixe: true));
         var rond = PageTelephone.Forme(zone, Cote - 24f, -8f, 32f, 32f, ThemeTelephone.Danger, ThemeTelephone.Arrondi(15), "Pastille");
         var t = PageTelephone.Ecrire(rond.transform, "", 0f, 0f, 32f, 31f, 21, Color.white, 3, TextAnchor.MiddleCenter, fixe: true);
@@ -78,6 +80,19 @@ public sealed class AccueilTelephone
         if (g.activeSelf != n > 0) g.SetActive(n > 0);
         string s = n > 9 ? "9+" : n.ToString();
         if (n > 0 && t.text != s) t.text = s;
+    }
+
+    /// <summary>La voiture roule : l'application ouverte attend l'arrêt.</summary>
+    public void EnRoute(PageTelephone p)
+    {
+        p.Transparente = true;
+        Voiles(p, 0.55f);
+        PageTelephone.Icone(PageTelephone.Forme(p.Contenu, (PageTelephone.L - 130f) * 0.5f, 330f, 130f, 130f, new Color(1f, 1f, 1f, 0.14f), ThemeTelephone.Arrondi(64)).transform, "e531", 0f, 0f, 130f, 72, Color.white);
+        PageTelephone.Ecrire(p.Contenu, "Vous conduisez", 0f, 490f, PageTelephone.L, 60f, 46, Color.white, 3, TextAnchor.UpperCenter, fixe: true);
+        PageTelephone.Ecrire(p.Contenu, telephone.Ouverte != null ? telephone.Ouverte.Fiche.nom + " attend l'arrêt." : "", 0f, 556f, PageTelephone.L, 40f, 28, new Color(1f, 1f, 1f, 0.85f), 1, TextAnchor.UpperCenter, fixe: true);
+        p.Y = 640f;
+        p.Bouton("Téléphoner", () => telephone.Ouvrir("telephone"), icone: "e0b0");
+        p.Y = 0f;
     }
 
     public void Verrou(PageTelephone p)

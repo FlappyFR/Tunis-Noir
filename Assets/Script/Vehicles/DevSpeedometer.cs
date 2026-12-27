@@ -19,7 +19,7 @@ public class DevSpeedometer : MonoBehaviour
             if (vehicle.Car != null && vehicle.Car.HasDriver)
             {
                 GUI.skin.label.fontSize = 28;
-                GUI.Label(new Rect(Screen.width - 170f, Screen.height - 55f, 160f, 45f), $"{vehicle.Car.SpeedKmh:0} km/h");
+                GUI.Label(new Rect(Telephone.DuJoueur != null && Telephone.DuJoueur.Vue.Montee > 0f ? 24f : Screen.width - 170f, Screen.height - 55f, 160f, 45f), $"{vehicle.Car.SpeedKmh:0} km/h");
                 GUI.skin.label.fontSize = 0;
                 return;
             }

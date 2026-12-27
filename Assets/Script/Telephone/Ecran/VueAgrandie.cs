@@ -15,7 +15,7 @@ public class VueAgrandie : MonoBehaviour
     private RectTransform racine;
     private CanvasGroup groupe;
     private Image coque;
-    private float montee;
+    private float montee, roule;
 
     /// <summary>L'image montrée (essais).</summary>
     public Texture Montree { get; private set; }
@@ -53,12 +53,14 @@ public class VueAgrandie : MonoBehaviour
 
     private void LateUpdate()
     {
-        bool voir = telephone.Ouvert && telephone.Main.EcranAllume && !Cachee;
+        bool voir = telephone.Ouvert && telephone.EcranAllume && !Cachee;
         montee = Mathf.MoveTowards(montee, voir ? 1f : 0f, Time.unscaledDeltaTime / (voir ? 0.16f : 0.12f));
         if (racine.gameObject.activeSelf != montee > 0f) racine.gameObject.SetActive(montee > 0f);
         if (montee <= 0f) return;
         var r = EtatTelephone.Actuel.reglages;
-        float echelle = Mathf.Clamp(r.taille, 50, 80) * 0.01f * 1080f / racine.sizeDelta.y, k = 1f - Mathf.Pow(1f - montee, 3f);
+        // En roulant, elle laisse voir la route
+        roule = Mathf.MoveTowards(roule, telephone.AuVolant.Roule ? 1f : 0f, Time.unscaledDeltaTime / 0.3f);
+        float echelle = Mathf.Clamp(r.taille, 50, 80) * 0.01f * 1080f / racine.sizeDelta.y * Mathf.Lerp(1f, ReglagesTelephone.ParDefaut.agrandiEnRoulant, Mathf.SmoothStep(0f, 1f, roule)), k = 1f - Mathf.Pow(1f - montee, 3f);
         racine.localScale = Vector3.one * echelle;
         racine.anchoredPosition = new Vector2(-46f, Mathf.Lerp(-racine.sizeDelta.y * echelle * 0.55f, 40f, k));
         groupe.alpha = Mathf.Clamp01(montee * 1.8f);

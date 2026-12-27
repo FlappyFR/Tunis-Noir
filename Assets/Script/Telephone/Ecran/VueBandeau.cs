@@ -40,7 +40,7 @@ public class VueBandeau : MonoBehaviour
             derniere = null;
             fond.color = ThemeTelephone.Succes;
             icone.text = PageTelephone.Caractere("e0b0");
-            string touche = CommandesJoueur.ALaManette ? "Flèche droite" : "F", quoi = t.Appels.Etape switch
+            string touche = CommandesJoueur.ALaManette ? t.AuVolant.Conduit ? "X" : "Flèche droite" : "F", quoi = t.Appels.Etape switch
             {
                 EtapeDAppel.Entrant => $"{touche} : répondre  ·  maintenu : refuser", EtapeDAppel.EnLigne => $"{(int)t.Appels.Duree / 60}:{(int)t.Appels.Duree % 60:00}  ·  {touche} : raccrocher", _ => $"Ça sonne…  ·  {touche} : raccrocher",
             };

@@ -181,6 +181,7 @@ public partial class GestesHabitacle : MonoBehaviour
                 nom = "couper", main = 1, enVirage = true, presse = true,
                 etapes = SeGarer(),
             });
+        if (!rapide) ReprendreLeTelephone();
         if (Attache) SeDetacher(rapide ? 0.18f : 0.24f);
     }
 

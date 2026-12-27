@@ -82,7 +82,9 @@ public class CommandesHabitacle : MonoBehaviour
     private void Update()
     {
         bool permis = gestes.Possible && Time.timeScale > 0f, majuscule = maj.IsPressed(), lb = epaule.IsPressed();
-        foreach (var t in toutes) t.Lire(maintien, t == radio ? majuscule : lb, permis);
+        // Téléphone ouvert : la croix de la manette et la molette sont à lui
+        bool telephone = CommandesTelephone.Actif;
+        foreach (var t in toutes) t.Lire(maintien, t == radio ? majuscule : lb, permis && !(telephone && (t == haut || t == bas || t == dpadGauche || t == dpadDroite)));
         gestes.Klaxon(permis && klaxon.IsPressed());
         gestes.Vitre(permis && (vitre.Tenue || vitre.Longue || (!bas.Modifiee && (bas.Tenue || bas.Longue))));
         if (!permis) { reste = 0f; return; }
@@ -107,7 +109,7 @@ public class CommandesHabitacle : MonoBehaviour
         else if (bas.Courte) gestes.Volume(-1);
 
         // Molette : un cran de bouton par cran de molette, quelle que soit la souris
-        float m = molette.ReadValue<float>();
+        float m = telephone ? 0f : molette.ReadValue<float>();
         if (m != 0f)
         {
             reste += Mathf.Abs(m) >= 60f ? m / 120f : m;

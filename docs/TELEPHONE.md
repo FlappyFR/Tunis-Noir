@@ -695,15 +695,15 @@ Pour tester, continue dans la scène `Essai` et ajoute les éléments au fur et 
 - [x] Un appui pendant la sortie est exécuté à 0,6 s
 - [x] Les deux écrans montrent toujours la même image
 - [ ] Tout se fait au clavier et à la souris, et tout se fait à la manette
-- [ ] En voiture, la station de radio ne change pas quand on ouvre le téléphone
-- [ ] À 50 km/h, seuls les appels sont disponibles
+- [x] En voiture, la station de radio ne change pas quand on ouvre le téléphone
+- [x] À 50 km/h, seuls les appels sont disponibles
 - [x] Un message envoyé sans réseau arrive au retour du réseau, une seule fois et dans l'ordre
 - [x] Aucun bandeau pendant un combat, puis ils arrivent après 10 s de calme
 - [ ] Sauvegarder et recharger : conversations, photos, fonds et réglages identiques
 - [x] Un contact proche décroche avec son propre téléphone
 - [ ] Une photo de deux personnes et d'une voiture garde bien les trois. Une personne cachée derrière un mur n'y est pas
 - [ ] Supprimer la photo utilisée en fond d'écran ne provoque aucune erreur
-- [ ] Une voiture appelée au dépannage n'apparaît et ne disparaît jamais sous les yeux du joueur
+- [x] Une voiture appelée au dépannage n'apparaît et ne disparaît jamais sous les yeux du joueur
 - [ ] M ouvre la carte sans sortir le téléphone. En voiture, Select court change la vue et Select maintenu ouvre la carte
 - [ ] Une course de 6 km coûte 5,8 dinars le jour et 8,7 la nuit
 - [ ] Le taxi n'apparaît jamais dans le champ de vision, et le joueur descend toujours sur un sol réel et libre

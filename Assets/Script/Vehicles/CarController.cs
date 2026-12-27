@@ -383,13 +383,22 @@ public class CarController : MonoBehaviour
         rb.AddForceAtPosition(-Vector3.ClampMagnitude(velocity, 1f) * force, hit.point);
     }
 
+    // Téléphone ouvert sur son support : les flèches du clavier servent à l'écran, il conduit avec les lettres
+    private static float ReadKeys(InputAction action, Key less, Key more)
+    {
+        float value = action.ReadValue<float>();
+        if (!CommandesTelephone.Actif || Keyboard.current is not { } keys || !(keys.upArrowKey.isPressed || keys.downArrowKey.isPressed || keys.leftArrowKey.isPressed || keys.rightArrowKey.isPressed)) return value;
+        if (action.activeControl != null && action.activeControl.device is Gamepad) return value;
+        return (keys[more].isPressed ? 1f : 0f) - (keys[less].isPressed ? 1f : 0f);
+    }
+
     private void FixedUpdate()
     {
         // Sans conducteur, les touches ne font rien (elles servent au personnage à pied)
         bool aiDriving = AIControlled && !HasDriver;
-        float throttle = HasDriver ? throttleAction.ReadValue<float>() : aiDriving ? aiThrottle : 0f;
-        float steer = HasDriver ? steerAction.ReadValue<float>() : aiDriving ? aiSteer : 0f;
-        bool handbrake = HasDriver ? handbrakeAction.IsPressed() : aiDriving && aiHandbrake;
+        float throttle = HasDriver ? ReadKeys(throttleAction, Key.S, Key.W) : aiDriving ? aiThrottle : 0f;
+        float steer = HasDriver ? ReadKeys(steerAction, Key.A, Key.D) : aiDriving ? aiSteer : 0f;
+        bool handbrake = HasDriver ? handbrakeAction.IsPressed() && !CommandesTelephone.Garde(handbrakeAction) : aiDriving && aiHandbrake;
         if (EngineBroken && throttle > 0f && ForwardSpeed > -0.5f) throttle = 0f;           // plus de moteur : pas d'accélération
         if (EngineBroken && throttle < 0f && ForwardSpeed < 0.5f) throttle = 0f;             // ni de marche arrière
         ThrottleInput = throttle;

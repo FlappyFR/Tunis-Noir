@@ -66,7 +66,7 @@ public class ReactionPhoto : MonoBehaviour
             corps.Regard.Attirer(1, tete - vers * 2f - Vector3.up * 0.8f, 0.2f);
             int m = Vector3.Dot(vers, transform.right) > 0f ? 1 : 0;
             Vector3 doigts = Vector3.ProjectOnPlane(Vector3.up, vers).normalized;
-            corps.Mains.PoserLePoignet(m, tete + vers * 0.19f - doigts * 0.1f, Quaternion.LookRotation(doigts, Vector3.Cross(vers, doigts) * (m == 1 ? 1f : -1f)), 1f, 0.2f, null, new Vector3(m == 1 ? 0.7f : -0.7f, -0.7f, 0.1f));
+            corps.Mains.PoserLePoignet(m, tete + vers * 0.19f - doigts * 0.1f, Quaternion.LookRotation(doigts, Vector3.Cross(vers, doigts) * (m == 1 ? 1f : -1f)), 1f, 0.2f, null, new Vector3(m == 1 ? 0.35f : -0.35f, -1f, 0.35f));
             return;
         }
         corps.Regard.Attirer(1, objectif, 0.2f);

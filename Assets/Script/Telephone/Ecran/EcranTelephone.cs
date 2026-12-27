@@ -301,7 +301,7 @@ public class EcranTelephone : MonoBehaviour
 
     private void LateUpdate()
     {
-        bool vit = telephone.Main.MainPrise && (telephone.Ouvert || telephone.Main.EcranAllume);
+        bool vit = telephone.AuVolant.Conduit ? telephone.Ouvert || telephone.AuVolant.EcranAllume : telephone.Main.MainPrise && (telephone.Ouvert || telephone.Main.EcranAllume);
         if (racine.activeSelf != vit) { racine.SetActive(vit); if (vit) { telephone.Main.Afficher(Image); ThemeTelephone.Appliquer(EtatTelephone.Actuel.reglages); AfficherLeFond(); minuteAffichee = barresAffichees = -1; prochaine = 0f; } }
         if (!vit) { oeil.enabled = false; return; }
         float dt = Time.unscaledDeltaTime;
@@ -317,7 +317,7 @@ public class EcranTelephone : MonoBehaviour
         }
         ToucherDuPouce();
         prochaine -= dt;
-        bool calcule = prochaine <= 0f && telephone.Main.Lever > 0.5f;
+        bool calcule = prochaine <= 0f && (telephone.AuVolant.Conduit || telephone.Main.Lever > 0.5f);
         oeil.enabled = calcule;
         if (!calcule) return;
         float pas = Mathf.Max(Cadence, dt);
@@ -333,7 +333,9 @@ public class EcranTelephone : MonoBehaviour
     {
         var e = Choisi;
         Vector2 p = ALaSouris || e == null || e.zone == null ? souris : Place(e.zone).center;
-        telephone.Main.Toucher(new Vector2(p.x / PageTelephone.L, 1f - p.y / PageTelephone.H), telephone.Appuie || Time.time - appuyeDepuis < 0.14f);
+        var la = new Vector2(p.x / PageTelephone.L, 1f - p.y / PageTelephone.H);
+        if (telephone.AuVolant.Conduit) telephone.AuVolant.Viser(la, telephone.Appuie);
+        else telephone.Main.Toucher(la, telephone.Appuie || Time.time - appuyeDepuis < 0.14f);
     }
 
     private void Bouger(float dt)

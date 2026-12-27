@@ -165,7 +165,7 @@ public class Appels : MonoBehaviour
         Aller(EtapeDAppel.Entrant);
         int mode = EtatTelephone.Actuel.reglages.mode, sonnerie = Repertoire.Etat(c).sonnerie;
         if (mode == 0) telephone.HautParleur.Sonner(sonnerie >= 0 ? sonnerie : c.sonnerie, R.dureeDeSonnerie);
-        if (mode != 2 && !telephone.Main.MainPrise) telephone.Main.SentirVibrer();
+        if (mode != 2) telephone.SentirVibrer();
         enVrai = PersonneAuTelephone.De(c, transform.position);
         if (enVrai != null) enVrai.Appeler();
         telephone.MontrerLAppel();

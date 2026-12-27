@@ -195,7 +195,19 @@ public class CorpsConducteur : MonoBehaviour
     /// <summary>Réglage du siège choisi pour ce corps, en mètres vers l'avant.</summary>
     public float Siege { get; private set; }
     /// <summary>Inclinaison du dossier choisie pour ce corps, en degrés depuis la verticale.</summary>
-    public float Dossier { get; private set; }
+    public float Dossier { get => dossierRegle + dossierEnPlus; private set => dossierRegle = value; }
+    /// <summary>Il couche son dossier pour se reposer : degrés en plus. Le siège suit.</summary>
+    public float DossierEnPlus
+    {
+        get => dossierEnPlus;
+        set
+        {
+            if (dossierEnPlus == value) return;
+            dossierEnPlus = value;
+            if (Assis) Voiture.Tourner(Conduit ? PieceVehicule.DossierConducteur : PieceVehicule.DossierPassager, Dossier - Voiture.Fiche.dossier);
+        }
+    }
+    private float dossierRegle, dossierEnPlus;
 
     // --- Mouvements ajoutés par les autres scripts, dans le repère de la voiture ---
     /// <summary>Rotation du buste en plus de la posture, en degrés : x vers l'avant, y vers la droite, z penché à droite.</summary>
@@ -242,7 +254,7 @@ public class CorpsConducteur : MonoBehaviour
         raccord = plie = elanPlie = 0f;
         for (int c = 0; c < 2; c++) { Mains[c].Oublier(); Pieds[c].Oublier(); }
         Regard = Epaules = Vector2.zero;
-        Bassin = TetePenchee = Hochement = 0f;
+        Bassin = TetePenchee = Hochement = dossierEnPlus = 0f;
         ReglerLeSiege();
         return true;
     }

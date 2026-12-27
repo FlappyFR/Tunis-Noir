@@ -138,6 +138,18 @@ public class EquipementVoiture : MonoBehaviour
     /// <summary>Après un gros choc, le klaxon reste coincé tant de secondes.</summary>
     public void BloquerLeKlaxon(float duree) => finDuBlocage = Time.time + duree;
 
+    /// <summary>Commande à distance : les clignotants s'allument tant de fois, avec un petit bip à chaque fois.</summary>
+    public void Signaler(int fois) => (debutDuSignal, finDuSignal) = (Time.time, Time.time + fois * Eclat * 2f);
+    /// <summary>« Où es-tu ? » : klaxon et phares, par coups, pendant tant de secondes.</summary>
+    public void Appeler(float duree) => (debutDeLAppel, finDeLAppel) = (Time.time, Time.time + duree);
+    public bool Signale => Time.time < finDuSignal;
+    public bool Appelle => Time.time < finDeLAppel;
+    private const float Eclat = 0.2f;
+    private float debutDuSignal, finDuSignal = -1f, debutDeLAppel, finDeLAppel = -1f;
+    private bool SignalAllume => Signale && Mathf.Repeat(Time.time - debutDuSignal, Eclat * 2f) < Eclat;
+    private bool Coup => Appelle && Mathf.Repeat(Time.time - debutDeLAppel, 0.6f) < 0.36f;
+    private bool Bip => Signale && Mathf.Repeat(Time.time - debutDuSignal, Eclat * 2f) < 0.07f;
+
     /// <summary>-1 = gauche, 1 = droite. Une deuxième fois du même côté : arrêt.</summary>
     public void MettreUnClignotant(int cote)
     {
@@ -189,7 +201,7 @@ public class EquipementVoiture : MonoBehaviour
         if (c.MoteurAllume) { contactMain = false; if (clefVoulue < 45f) clefVoulue = 45f; }
         else if (contactAvant && !contactMain) clefVoulue = 0f; // moteur coupé
         contactAvant = c.MoteurAllume;
-        if (Time.time < finDuBlocage) Klaxonner();
+        if (Time.time < finDuBlocage || Coup) Klaxonner();
 
         Pieces(dt);
         Clignoter(dt);
@@ -236,7 +248,7 @@ public class EquipementVoiture : MonoBehaviour
         bool marche = Detresse || (Clignotant != 0 && Contact);
         bool avant = allumee;
         phase = marche ? phase + dt : 0f;
-        allumee = marche && Mathf.Repeat(phase, tic * 2f) < tic;
+        allumee = marche && Mathf.Repeat(phase, tic * 2f) < tic || SignalAllume;
         if (allumee != avant && marche) Son(allumee ? sons.clignotantTic : sons.clignotantTac, transform.TransformPoint(-0.37f, 0.8f, 0.45f), 0.9f, 10f);
     }
 
@@ -298,7 +310,7 @@ public class EquipementVoiture : MonoBehaviour
 
     private void Eclairer(float dt)
     {
-        bool contact = Contact, feux = PharesAllumes && contact;
+        bool contact = Contact, feux = PharesAllumes && contact || Coup;
         bool stop = c.Conduite && c.Frein > 0.05f;
         foreach (var a in ampoules)
         {
@@ -308,7 +320,7 @@ public class EquipementVoiture : MonoBehaviour
                 Lampe.Brouillard => 0f,
                 Lampe.Feu => feux ? 1f : 0f,
                 Lampe.Stop => stop ? 1f : 0f,
-                Lampe.Clignotant => allumee && (Detresse || Clignotant == a.cote) ? 1f : 0f,
+                Lampe.Clignotant => allumee && (Detresse || Signale || Clignotant == a.cote) ? 1f : 0f,
                 Lampe.VitreRouge => stop ? 1.8f : feux ? 0.55f : 0f,
                 // Le tableau de bord s'éclaire avec les phares ; de jour, une lueur
                 Lampe.Cadran => !contact ? 0f : feux ? 1f : 0.35f,
@@ -334,7 +346,7 @@ public class EquipementVoiture : MonoBehaviour
             int cote = i * 2 - 1;
             Lumiere(ref phares[i], Niveau(Lampe.Phare, cote) * puissance, i == 0 ? "Point_Headlight_L" : "Point_Headlight_R", new Color(1f, 0.94f, 0.83f), portee, true);
             Lumiere(ref rouges[i], Mathf.Max(Niveau(Lampe.Feu, cote) * 0.12f, Niveau(Lampe.Stop, cote) * 0.45f), i == 0 ? "Point_Taillight_L" : "Point_Taillight_R", new Color(1f, 0.07f, 0.04f), 3f, false);
-            float orange = allumee && (Detresse || Clignotant == cote) ? 0.3f : 0f;
+            float orange = allumee && (Detresse || Signale || Clignotant == cote) ? 0.3f : 0f;
             Lumiere(ref oranges[i, 0], orange * (Entier("Headlight", cote) ? 1f : 0f), i == 0 ? "Point_Headlight_L" : "Point_Headlight_R", new Color(1f, 0.45f, 0.05f), 2.2f, false);
             Lumiere(ref oranges[i, 1], orange * (Entier("Taillight", cote) ? 1f : 0f), i == 0 ? "Point_Taillight_L" : "Point_Taillight_R", new Color(1f, 0.45f, 0.05f), 2.2f, false);
         }
@@ -439,7 +451,7 @@ public class EquipementVoiture : MonoBehaviour
     private void Boucles(float dt)
     {
         Klaxonne = Time.frameCount - imageKlaxon <= 1;
-        Tourner(ref avertisseur, sons.klaxon, new Vector3(0f, 0.45f, 1.9f), 4f, 120f, Klaxonne ? sons.volumeDuKlaxon : 0f, 1f, dt / 0.03f, "Klaxon");
+        Tourner(ref avertisseur, sons.klaxon, new Vector3(0f, 0.45f, 1.9f), 4f, 120f, Klaxonne ? sons.volumeDuKlaxon : Bip ? sons.volumeDuKlaxon * 0.16f : 0f, Bip && !Klaxonne ? 2.2f : 1f, dt / 0.03f, "Klaxon");
         Tourner(ref moteurDeVitre, sons.vitre, new Vector3(0.8f * coteVitre, 0.6f, 0.2f), 1f, 12f, Time.frameCount - imageVitre <= 1 ? sons.volumeDeLaVitre : 0f, 1f, dt / 0.05f, "Vitre");
         // Moteur : le même enregistrement, plus aigu et plus fort quand il monte en régime
         float regime = c.Regime / Mathf.Max(1f, h.Fiche.ralenti);
