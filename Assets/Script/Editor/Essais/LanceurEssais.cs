@@ -78,6 +78,7 @@ public static class LanceurEssais
             foreach (var (methode, essai) in tests)
             {
                 banc.TestEnCours = methode.Name;
+                TelephoneNeuf();
                 try { await (Awaitable)methode.Invoke(null, new object[] { banc }); }
                 catch (Exception e) { banc.Vrai("sans erreur", false, (e.InnerException ?? e).ToString()); }
                 banc.ToutRelacher();
@@ -97,6 +98,15 @@ public static class LanceurEssais
         Debug.Log("[T] " + bilan);
         Debug.Log("[T] DONE");
         if (quitterApres) EditorApplication.ExitPlaymode();
+    }
+
+    // Chaque essai commence avec un téléphone neuf : ni crédit, ni contact, ni réglage laissé par le précédent
+    private static void TelephoneNeuf()
+    {
+        if (!EtatTelephone.Dossier.Contains("essais_telephone")) return; // jamais la partie du joueur
+        if (File.Exists(EtatTelephone.Fichier)) File.Delete(EtatTelephone.Fichier);
+        EtatTelephone.Charger();
+        Messagerie.Recaler(); Portefeuille.Recaler(); Climat.Recaler(); MessagerieChut.Recaler(); CanauxDeChut.Recaler();
     }
 
     private static void Trouver(Banc b)

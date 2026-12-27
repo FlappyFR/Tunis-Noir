@@ -33,9 +33,33 @@ public class PanneauBlessures : PanneauBase
         Ajouter("Détail", () => R == null ? "-" : $"{R.Niveau}, {DetailReaction.Nombre} réaction(s) complète(s) sur {DetailReaction.Maximum}");
         AjouterInterrupteur("Montrer le sang", () => Sang.Visible, v => Sang.Visible = v);
         AjouterInterrupteur("Dessiner zones, balles, pas et appuis", () => DessinBlessures.Actif, v => DessinBlessures.Actif = v);
+        AjouterBouton("Faire venir un passant", () => FaireVenir(false));
+        AjouterBouton("Faire venir un adversaire armé", () => FaireVenir(true));
         AjouterBouton("Rejouer la même balle", () => RejouerBalle.MemePersonne());
         AjouterBouton("Personne suivante", () => RejouerBalle.PersonneSuivante());
         AjouterBouton("Remettre à neuf", () => { if (Qui == null) return; if (Qui.TryGetComponent<EtatBlesse>(out var e)) e.RemettreANeuf(); else Qui.RemettreANeuf(); });
+    }
+
+    // Pour essayer : quelqu'un devant le joueur. L'adversaire vient de plus loin, et tire
+    private static async void FaireVenir(bool ennemi)
+    {
+        var joueur = Telephone.DuJoueur;
+        var modele = ReglagesTelephone.ParDefaut.passant;
+        if (joueur == null || modele == null) return;
+        Vector3 devant = Vector3.ProjectOnPlane(RepereDeLieu.Oeil != null ? RepereDeLieu.Oeil.transform.forward : joueur.transform.forward, Vector3.up).normalized;
+        Vector3 place = joueur.transform.position + devant * (ennemi ? 14f : 5f);
+        if (Physics.Raycast(place + Vector3.up * 2f, Vector3.down, out var sol, 6f, ~0, QueryTriggerInteraction.Ignore)) place = sol.point;
+        var g = Instantiate(modele, place, Quaternion.LookRotation(-devant));
+        g.name = ennemi ? "Adversaire" : "Passant";
+        var ia = g.GetComponent<PedestrianAI>();
+        for (int i = 0; i < 60 && ia != null && ia.Corps == null; i++) await Awaitable.NextFrameAsync();
+        if (!ennemi || ia == null || ia.Corps == null || !ia.Corps.Valide) return;
+        ia.enabled = false;
+        var arme = g.AddComponent<ArmePNJ>();
+        EtatBlesse.Equiper(g);
+        var c = g.AddComponent<CombattantPNJ>();
+        foreach (var a in Marchand.Articles) if (a.arme != null) { arme.Donner(a.arme); break; }
+        c.Attaquer(joueur.transform);
     }
 
     private static ReactionBalle R => Qui != null && Qui.TryGetComponent<ReactionBalle>(out var r) ? r : null;

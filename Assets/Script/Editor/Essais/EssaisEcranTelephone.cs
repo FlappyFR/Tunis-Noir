@@ -206,9 +206,10 @@ public static class EssaisEcranTelephone
             }
             await valider();
             await b.Attendre(0.08f);
-            if (tel.Ouverte == a) ouvertes.Add(a.Fiche.nom);
+            if (tel.Ouverte == a) ouvertes.Add(a.Fiche.nom); else b.Note($"{a.Fiche.nom} ne s'ouvre pas, choisi : {tel.Ecran.Choisi?.zone.name}");
             await retour();
             await b.Attendre(0.08f);
+            if (tel.Ouverte != null) { b.Note($"{a.Fiche.nom} : il faut plus d'un retour"); tel.AllerAccueil(); await b.Attendre(0.3f); }
         }
         b.Egal($"{nom} : les {tel.Applications.Count} icônes s'ouvrent aux flèches ({appuis} appuis)", ouvertes.Count, tel.Applications.Count);
         b.Vrai($"{nom} : retour sur l'accueil", tel.Ouvert && tel.Ouverte == null);

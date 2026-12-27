@@ -39,10 +39,31 @@ public class ExtremitesAuSol : MonoBehaviour
                 Relever(jambe.milieu, jambe.bas, 0.085f);
                 if (jambe.pointe != null) Corriger(jambe, true);
             }
-            if (bras.pointe != null) Corriger(bras, false);
+            else if (jambe.pointe != null && corps.Ragdoll.TempsDePhysique < 0.35f) Corriger(jambe, true); // le relais : les jambes reviennent dans leurs limites
+            if (bras.pointe != null) { Corriger(bras, false); ReleverLePouce(s, c); }
         }
         retenu = physique;
     }
+
+    // La main posée sur la tranche : elle roule un peu, et le pouce ne s'enfonce pas dans le sol
+    private void ReleverLePouce(Squelette s, int c)
+    {
+        if (pouces[c] == null) pouces[c] = s.Animator.GetBoneTransform(c == 0 ? HumanBodyBones.LeftThumbDistal : HumanBodyBones.RightThumbDistal);
+        var m = s.Bras[c];
+        if (pouces[c] == null) return;
+        Vector3 a = m.bas.position, p = pouces[c].position, axe = (m.pointe.position - a).normalized, pied = a + axe * Vector3.Dot(p - a, axe), d = p - pied;
+        float l = d.magnitude;
+        if (l < 0.015f || !corps.Sol(new Vector3(p.x, Mathf.Max(p.y, a.y), p.z), out float y, out _) || y - a.y > 0.4f || p.y >= y + 0.018f) return;
+        // Des deux façons de rouler, celle qui remonte le pouce
+        float angle = 0f, mieux = p.y;
+        for (int i = -8; i <= 8; i++)
+        {
+            float h = pied.y + (Quaternion.AngleAxis(i * 10f, axe) * d).y;
+            if (h >= y + 0.018f ? mieux < y + 0.018f || Mathf.Abs(i * 10f) < Mathf.Abs(angle) : h > mieux) (angle, mieux) = (i * 10f, h);
+        }
+        m.bas.rotation = Quaternion.AngleAxis(angle, axe) * m.bas.rotation;
+    }
+    private readonly Transform[] pouces = new Transform[2];
 
     // Le crâne : le sommet et l'arrière de la tête restent au-dessus du sol
     private void ReleverLaTete(Squelette s)

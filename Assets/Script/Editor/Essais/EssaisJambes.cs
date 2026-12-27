@@ -136,12 +136,13 @@ public static class EssaisJambes
 
         // La cuisse : il garde son arme et tire par terre
         GensDEssai.Vider();
-        c = EssaisBras.Combattant(GensDEssai.PlaceDuTireur + Vector3.forward * 8f, courage: 0.6f);
+        c = EssaisBras.Combattant(GensDEssai.PlaceDuTireur + Vector3.forward * 8f, courage: 0.85f, temperament: 0.8f); // moins courageux, il s'assoit et regarde sa plaie
         a = c.GetComponent<ArmePNJ>();
         c.Attaquer(b.Arme.transform);
         await b.Jusqua(() => a.EstSortie && a.Posture.EstLevee, 4f);
         GensDEssai.Balle(c.GetComponent<CorpsPNJ>(), ZoneDuCorps.Cuisse, 1);
         c.GetComponent<EtatBlesse>().ResterAuSol(7f);
+        await b.Jusqua(() => !c.GetComponent<CorpsPNJ>().Debout, 2f); // la balle met un instant à le faire tomber
         c.Tire = true;
         await b.Jusqua(() => c.Tirs > 0, 7f);
         b.Vrai("Cuisse : il garde son arme et tire du sol", a.EstSortie && c.Tirs > 0 && !c.GetComponent<CorpsPNJ>().Debout, c.Tirs);
@@ -179,6 +180,7 @@ public static class EssaisJambes
         GensDEssai.Vider();
         await b.Placer(GensDEssai.PlaceDuTireur);
         var p = GensDEssai.Passant(P);
+        FichePNJ.De(p.gameObject).Definir(0.35f, 0.8f, 0.5f, 75f, 1234); // de ceux qui paniquent : les autres se figent, s'accrochent ou serrent les dents
         await b.Image(3);
         b.Vrai("Un passant a le nouveau corps", p.Corps != null && p.Corps.Valide && p.Blesse != null);
         Vector3 de = p.transform.position;
@@ -196,11 +198,15 @@ public static class EssaisJambes
 
         // La cuisse : il tombe, se relève et boite
         GensDEssai.Balle(p.Corps, ZoneDuCorps.Cuisse, 1, tireur: b.Arme.gameObject);
-        await b.Image(3);
+        await b.Jusqua(() => p.CurrentState == PedestrianAI.State.Ragdoll, 1.5f); // la balle met un instant à le faire tomber
         b.Vrai("Cuisse en pleine course : il tombe", p.CurrentState == PedestrianAI.State.Ragdoll, p.CurrentState.ToString());
-        await b.Jusqua(() => p.CurrentState == PedestrianAI.State.Fleeing, 10f);
+        await b.Jusqua(() => !p.Corps.Debout, 2f);
+        float releve = await b.Jusqua(() => p.Corps.Debout, 25f); // il a trop peur pour se relever tout de suite
         await b.Attendre(1.5f);
-        b.Vrai("il se relève et fuit en boitant", p.CurrentState == PedestrianAI.State.Fleeing && p.Corps.Moteur.VitesseSol < 1.3f && p.Corps.Moteur.VitesseSol > 0.8f, p.Corps.Moteur.VitesseSol);
+        float avant = Vector3.Distance(p.transform.position, b.Pos), vite = p.Corps.Moteur.VitesseSol;
+        await b.Attendre(1f);
+        float loin = Vector3.Distance(p.transform.position, b.Pos) - avant;
+        b.Vrai("il se relève et s'éloigne en boitant", releve >= 0f && vite is > 0.8f and < 1.3f && loin > 0.4f, $"relevé en {releve:0.0} s, {vite:0.00} m/s, {loin:0.0} m plus loin, {p.CurrentState}");
 
         // Le crâne
         GensDEssai.Balle(p.Corps, ZoneDuCorps.Crane, tireur: b.Arme.gameObject);

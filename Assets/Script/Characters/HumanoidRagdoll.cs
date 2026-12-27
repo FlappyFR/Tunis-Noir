@@ -37,6 +37,7 @@ public class HumanoidRagdoll : MonoBehaviour
         public ConfigurableJoint joint;
         public Part parent; // l'os physique au-dessus : il y a parfois un os non physique entre les deux (cou, clavicule)
         public Quaternion repos, repere, pose; // rotations par rapport à cet os
+        public float tolere; // dépassement que l'animation lui avait laissé, en degrés
         public Quaternion Relative => Quaternion.Inverse(parent.bone.rotation) * bone.rotation;
         public float raideur, coupleMaximum;
         public bool mou; // blessé : ce morceau n'a plus de force
@@ -123,7 +124,9 @@ public class HumanoidRagdoll : MonoBehaviour
             p.body.angularVelocity = mesure ? p.vitesseRotation : Vector3.zero;
             p.body.linearVelocity = choc + (mesure ? p.vitesse + Vector3.Cross(p.vitesseRotation, p.body.worldCenterOfMass - p.bone.position) : walkVelocity);
             if (p.joint != null) p.pose = p.Relative;
+            p.tolere = p.joint != null ? Mathf.Max(0f, Ecart(p, Quaternion.Inverse(p.parent.bone.rotation) * p.bone.rotation, out _, out _, out _, out _)) : 0f;
         }
+        physiqueDepuis = Time.time;
         finDesMuscles = -1f;
         if (inerteDepuis >= 0f) { inerteDepuis = -1f; foreach (var p in parts) if (EstUnPied(p)) p.collider.sharedMaterial = BodyMaterial; }
         foreach (var p in parts) p.mou = false;
@@ -690,18 +693,25 @@ public class HumanoidRagdoll : MonoBehaviour
         return Mathf.Max(p.joint.lowAngularXLimit.limit - x, x - p.joint.highAngularXLimit.limit, y - p.joint.angularYLimit.limit, z - p.joint.angularZLimit.limit);
     }
 
+    private float physiqueDepuis;
+    /// <summary>Depuis combien de temps la physique tient le corps, en secondes.</summary>
+    public float TempsDePhysique => IsRagdoll ? Time.time - physiqueDepuis : 0f;
+
     // Un bras coincé sous le corps peut vaincre la limite de son articulation : la physique cède sous le poids.
     // On le ramène dans ses limites, avec tout ce qui y est attaché, un peu à chaque pas de calcul.
     // affichage : juste avant l'image, on corrige ce que le dernier calcul a encore laissé passer.
     private void TenirLesLimites(bool affichage)
     {
-        const float jeu = 3f, parPas = 9f;
+        const float jeu = 3f, parPas = 9f, retour = 70f;
+        // La pose de l'animation dépassait parfois une limite : il y revient peu à peu, sinon la jambe saute et le pied passe sous le sol
+        float rendu = (Time.time - physiqueDepuis) * retour;
         foreach (var p in parts)
         {
             if (p.joint == null) continue;
             Quaternion parent = affichage ? p.parent.bone.rotation : p.parent.body.rotation, actuelle = affichage ? p.bone.rotation : p.body.rotation;
             float trop = Ecart(p, Quaternion.Inverse(parent) * actuelle, out float x, out _, out _, out Quaternion s);
-            if (trop <= jeu) continue;
+            float laisse = Mathf.Max(0f, p.tolere - rendu);
+            if (trop <= jeu + laisse) continue;
             float bonX = Mathf.Clamp(x, p.joint.lowAngularXLimit.limit, p.joint.highAngularXLimit.limit) * -0.5f * Mathf.Deg2Rad;
             float my = Mathf.Sin(p.joint.angularYLimit.limit * 0.5f * Mathf.Deg2Rad), mz = Mathf.Sin(p.joint.angularZLimit.limit * 0.5f * Mathf.Deg2Rad);
             s.y = Mathf.Clamp(s.y, -my, my);
@@ -712,6 +722,7 @@ public class HumanoidRagdoll : MonoBehaviour
             Quaternion r = bonne * Quaternion.Inverse(actuelle);
             if (r.w < 0f) r = new Quaternion(-r.x, -r.y, -r.z, -r.w);
             r.ToAngleAxis(out float angle, out Vector3 axe);
+            angle -= laisse;
             if (angle < 0.5f || float.IsInfinity(axe.x)) continue;
             if (affichage) { p.bone.rotation = Quaternion.AngleAxis(Mathf.Max(0f, angle - 1f), axe) * actuelle; continue; } // les os suivants suivent tout seuls
             r = Quaternion.AngleAxis(Mathf.Min(angle, Mathf.Max(parPas, angle * 0.6f)), axe);

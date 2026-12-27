@@ -5,6 +5,28 @@ using UnityEngine.UI;
 /// <summary>La liste des touches de développement. Ne cite pas sa classe : quand elle sera supprimée, cet essai le dira et ne cassera rien.</summary>
 public static class EssaisTouches
 {
+    // Les deux boutons du panneau F4 pour essayer les blessures
+    [Essai("Touches", 541)]
+    public static async Awaitable FaireVenirQuelquUn(Banc b)
+    {
+        await EssaisNotifications.Poche(b);
+        var p = Object.FindAnyObjectByType<PanneauBlessures>(FindObjectsInactive.Include);
+        var venir = typeof(PanneauBlessures).GetMethod("FaireVenir", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);
+        b.Vrai("le panneau existe", p != null && venir != null);
+        venir.Invoke(null, new object[] { false }); await b.Attendre(1f);
+        var passant = GameObject.Find("Passant");
+        b.Vrai("un passant, debout devant le joueur", passant != null && passant.GetComponent<CorpsPNJ>().Debout && Vector3.Distance(passant.transform.position, b.Pos) < 9f);
+        Object.Destroy(passant);
+        float vie = b.Sante.PointsDeVie;
+        venir.Invoke(null, new object[] { true }); await b.Attendre(1f);
+        var ennemi = GameObject.Find("Adversaire");
+        await b.Jusqua(() => ennemi == null || ennemi.GetComponent<ArmePNJ>() is { EstSortie: true }, 5f); await b.Attendre(0.8f);
+        b.Ecran("adversaire_du_panneau"); await b.Attendre(0.2f);
+        await b.Jusqua(() => b.Sante.PointsDeVie < vie, 25f);
+        b.Vrai("un adversaire sort son arme et tire", ennemi != null && ennemi.GetComponent<ArmePNJ>().EstSortie && b.Sante.PointsDeVie < vie, $"{vie:0} puis {b.Sante.PointsDeVie:0} points");
+        Object.Destroy(ennemi); Affrontement.Oublier(); await b.Attendre(0.3f);
+    }
+
     [Essai("Touches", 540)]
     public static async Awaitable ListeDesTouches(Banc b)
     {

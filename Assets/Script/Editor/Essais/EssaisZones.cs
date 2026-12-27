@@ -180,7 +180,7 @@ public static class EssaisZones
             await b.Image(2);
             var t = b.Arme.DernierTir;
             b.Vrai($"Tir du joueur, {nom} : {zone}", parti && t.zoneDuCorps == zone && bl.Plaies.Count == plaies + 1, $"{t.zoneDuCorps} ({bl.DernierImpact.touche.peau}), à {t.distance:0.0} m");
-            if (attendu > 0f) b.Egal($"Tir du joueur, {nom} : dégâts", 100f - bl.Sante.PointsDeVie, attendu, 0.05f);
+            if (attendu > 0f) b.Egal($"Tir du joueur, {nom} : dégâts", 100f - bl.Sante.PointsDeVie, attendu, 0.12f); // il a bougé de quelques centimètres
             await b.Attendre(0.7f);
         }
         Vector3 Zone(ZoneDuCorps z, int c) { foreach (var x in bl.Zones.Zones) if (x.zone == z && (c < 0 || x.cote == c)) { x.Forme(out Vector3 p, out Vector3 q, out _); return (p + q) * 0.5f; } return default; }

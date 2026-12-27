@@ -27,6 +27,7 @@ public static class EssaisBlesses
             int sons = SonsDuJeu.NombreJoues;
             GensDEssai.Balle(qui.Corps, z);
             await b.Image(2);
+            if (z == ZoneDuCorps.Coeur) { b.Vrai("Coeur : mort dans la même image", qui.Actuel == EtatDuCorps.Mort && fini == 1); await b.Jusqua(() => qui.Corps.Ragdoll.IsRagdoll, 1.5f); } // le corps met un instant à le savoir
             b.Vrai($"Glock, {z} : mort tout de suite, une seule annonce", qui.Actuel == EtatDuCorps.Mort && fini == 1 && !qui.Corps.Debout && qui.Corps.Ragdoll.IsRagdoll, $"{qui.Actuel}, {fini}");
             b.Vrai($"{z} : pas un cri, seulement l'impact", SonsDuJeu.NombreJoues - sons == 1, SonsDuJeu.NombreJoues - sons);
             b.Vrai($"{z} : état « Mort », priorité 100", qui.Corps.Etats.Corps != null && qui.Corps.Etats.Corps.Priorite == Priorites.HorsDeCombat, qui.Corps.Etats.Corps?.Nom);

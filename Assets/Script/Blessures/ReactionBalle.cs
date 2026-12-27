@@ -346,7 +346,8 @@ public class ReactionBalle : MonoBehaviour
         bool jambe = CalculImpact.EstUneJambe(resultat.zone) && impact.touche.cote >= 0;
         var d = new CorpsPNJ.DemandeDeChute
         {
-            geste = EnMiroir(c) ? f.miroir : f.geste, debut = f.debut + 0.05f * fiche.Hasard(41), // deux voisins ne partent jamais à la même image chemin = f.chemin, contact = f.contact, vitesse = Mathf.Lerp(0.9f, 1.1f, fiche.Hasard(35)),
+            geste = EnMiroir(c) ? f.miroir : f.geste, debut = f.debut + 0.05f * fiche.Hasard(41), // deux voisins ne partent jamais à la même image
+            chemin = f.chemin, contact = f.contact, vitesse = Mathf.Lerp(0.9f, 1.1f, fiche.Hasard(35)),
             elan = c == Chute.Emporte ? elan * 0.8f : elan * 0.6f, frein = c == Chute.Emporte ? 0.9f : 2.6f, conscient = etat.Conscient, muscles = etat.Conscient ? 0.55f : 0f,
             sansForce = jambe ? corps.Squelette.Jambes[impact.touche.cote].haut : null, mainTenue = appui.Main + 1,
         };

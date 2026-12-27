@@ -36,7 +36,7 @@ public class Secouriste : MonoBehaviour
     private ArmePNJ arme;
     private CombattantPNJ combattant;
     private GesteDeSoin geste;
-    private Vector3 abri, marche, bassinDepart;
+    private Vector3 abri, marche, bassinDepart, bougeDe;
     private bool aCouvrir, bas;
     private float depuis, prochain, cote, avance, bougeA, butAvant = 99f;
 
@@ -124,6 +124,7 @@ public class Secouriste : MonoBehaviour
     {
         if (!EnCours) return;
         if (geste != null) geste.Arreter();
+        LeTraverser(false);
         if (Blesse != null) { Blesse.Aide = null; if (Blesse.Corps.EstTire) Blesse.Corps.Lacher(); }
         Blesse = null;
         Etape = EtapeDeSecours.Aucune;
@@ -191,7 +192,7 @@ public class Secouriste : MonoBehaviour
             if (!aCouvrir) { Passer(EtapeDeSecours.SInstaller); return; }
             marche = Axe;
             bassinDepart = Blesse.Corps.Squelette.Bassin.position;
-            (bougeA, butAvant) = (Time.time, 99f);
+            (bougeDe, bougeA, butAvant) = (bassinDepart, Time.time, 99f);
             Passer(EtapeDeSecours.Tirer);
             return;
         }
@@ -207,9 +208,9 @@ public class Secouriste : MonoBehaviour
         corps.FaceVers = vers;
         corps.Moteur.AccroupiVoulu = true; // les jambes fléchies : il tire avec tout son poids
         geste.Commencer(GesteDAide.Tirer, Blesse);
-        float avant = DistanceTiree;
         DistanceTiree = Plat(bassin - bassinDepart).magnitude;
-        if (DistanceTiree > avant + 0.002f) bougeA = Time.time;
+        // Il avance encore, même quand il fait demi-tour avec lui et repasse près du départ
+        if (Plat(bassin - bougeDe).magnitude > 0.12f) (bougeDe, bougeA) = (bassin, Time.time);
         // Tout le corps du blessé doit être à l'abri, pas seulement celui qui tire
         bool arrive = but.magnitude < 0.2f || but.magnitude < 0.6f && (EstCache(bassin) || but.magnitude > butAvant + 0.001f && Time.time - depuis > 1.2f);
         butAvant = but.magnitude;
@@ -217,6 +218,7 @@ public class Secouriste : MonoBehaviour
         {
             geste.Arreter();
             Blesse.Corps.Lacher();
+            LeTraverser(false);
             Passer(EtapeDeSecours.SInstaller);
             return;
         }
@@ -228,6 +230,17 @@ public class Secouriste : MonoBehaviour
         corps.Avancer(d, d == Vector3.zero ? 0f : vitesseEnTirant, vers);
         // La prise : entre ses mains, à hauteur de ses genoux
         Blesse.Corps.TirePar(transform.position + vers.normalized * 0.42f + Vector3.up * 0.46f, vitesseEnTirant * 1.9f);
+        if (!leTraverse && Blesse.Corps.Ragdoll.IsRagdoll) LeTraverser(true);
+    }
+
+    // Tant qu'il le tire, son corps n'est pas une marche : sinon, bloqué contre un mur, il monterait dessus en le soulevant
+    private bool leTraverse;
+    private void LeTraverser(bool oui)
+    {
+        if (leTraverse == oui) return;
+        leTraverse = oui;
+        if (Blesse == null) return;
+        foreach (var c in Blesse.GetComponentsInChildren<Collider>(true)) if (c != null) Physics.IgnoreCollision(corps.Moteur.Corps, c, oui);
     }
 
     private void SInstaller()

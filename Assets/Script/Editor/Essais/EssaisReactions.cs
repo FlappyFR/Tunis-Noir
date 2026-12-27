@@ -235,6 +235,7 @@ public static class EssaisReactions
         GensDEssai.Vider();
         foreach (var (ou, place) in new[] { ("sol plat", GensDEssai.Place), ("escalier", b.SurEscalier()), ("pente de 20°", b.SurPente20()) })
         {
+            await b.Placer(ou == "escalier" ? b.PiedDeLEscalier(2f) : ou == "sol plat" ? GensDEssai.PlaceDuTireur : new Vector3(40f, 0f, -2f)); // de loin, il ne détaille pas ses pas
             var e = GensDEssai.Blessable(place, 180f);
             var p = e.GetComponent<Rattrapage>();
             await b.Attendre(0.5f);
@@ -260,6 +261,7 @@ public static class EssaisReactions
         }
 
         // Au bord d'un toit, poussé vers le vide
+        await b.Placer(GensDEssai.PlaceDuTireur);
         var bloc = GameObject.CreatePrimitive(PrimitiveType.Cube);
         bloc.transform.SetPositionAndRotation(GensDEssai.Place + new Vector3(0f, 2f, 0f), Quaternion.identity);
         bloc.transform.localScale = new Vector3(4f, 4f, 4f);

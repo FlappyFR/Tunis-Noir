@@ -104,6 +104,7 @@ public static class EssaisBras
     {
         GensDEssai.Vider();
         await b.Placer(GensDEssai.PlaceDuTireur);
+        const float Douleur = 1.4f; // blessé, il tire moins bien tant qu'il a mal (REACTIONS_AUX_BALLES.md)
         // Une arme à deux mains, l'autre bras touché
         var longue = UnityEngine.Object.Instantiate(GensDEssai.Glock);
         var so = new SerializedObject(longue);
@@ -116,7 +117,7 @@ public static class EssaisBras
         b.Vrai("Aucune gêne au départ", a.Bloom.Gene == 1f && a.Tir.LenteurRecharge == 1f);
         GensDEssai.Balle(c.GetComponent<CorpsPNJ>(), ZoneDuCorps.Bras, 0);
         await b.Image(2);
-        b.Vrai("Arme à deux mains, l'autre bras touché : bloom × 1,5 et recharge × 1,5", a.EstSortie && a.Bloom.Gene == 1.5f && a.Tir.LenteurRecharge == 1.5f, $"{a.Bloom.Gene} {a.Tir.LenteurRecharge}");
+        b.Vrai("Arme à deux mains, l'autre bras touché : bloom × 1,5 et recharge × 1,5", a.EstSortie && Mathf.Abs(a.Bloom.Gene - 1.5f * Douleur) < 0.01f && a.Tir.LenteurRecharge == 1.5f, $"{a.Bloom.Gene} {a.Tir.LenteurRecharge}");
         GensDEssai.Balle(c.GetComponent<CorpsPNJ>(), ZoneDuCorps.Bras, 1);
         await b.Image(2);
         b.Vrai("Les deux bras : plus d'arme possible", a.PlusDeBras && a.EnMain == null);
@@ -130,7 +131,7 @@ public static class EssaisBras
         GensDEssai.Balle(c.GetComponent<CorpsPNJ>(), ZoneDuCorps.Main, 1);
         await b.Attendre(0.3f);
         b.Vrai("Il reprend son arme", a.Reprendre(a.Perdue));
-        b.Vrai("de la main gauche : bloom × 1,6 et recharge × 1,8", a.MainGauche && a.Bloom.Gene == 1.6f && a.Tir.LenteurRecharge == 1.8f, $"{a.Bloom.Gene} {a.Tir.LenteurRecharge}");
+        b.Vrai("de la main gauche : bloom × 1,6 et recharge × 1,8", a.MainGauche && Mathf.Abs(a.Bloom.Gene - 1.6f * Douleur) < 0.01f && a.Tir.LenteurRecharge == 1.8f, $"{a.Bloom.Gene} {a.Tir.LenteurRecharge}");
         a.Viser(b.Arme.transform.position + Vector3.up * 1.2f);
         await b.Attendre(1.2f);
         float g = Vector3.Distance(a.EnMain.Modele.Poignee.position, c.GetComponent<Squelette>().Bras[0].bas.position);
