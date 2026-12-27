@@ -204,6 +204,14 @@ public class ThirdPersonCamera : MonoBehaviour
         retourLibre = 0f;
     }
 
+    /// <summary>La caméra tourne doucement jusqu'à cette direction. À appeler à chaque image ; renvoie vrai une fois arrivée.</summary>
+    public bool TournerVers(float voulu, float duree)
+    {
+        float ecart = Mathf.DeltaAngle(yaw, voulu);
+        yaw += ecart * (1f - Mathf.Exp(-Time.deltaTime / Mathf.Max(0.01f, duree)));
+        return Mathf.Abs(ecart) < 2f;
+    }
+
     private void Update()
     {
         GameCursor.HandleInput();

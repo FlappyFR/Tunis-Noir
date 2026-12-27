@@ -133,6 +133,7 @@ public sealed class Banc
 
     public void Brancher()
     {
+        JourEtNuit.Actif = false; // la même lumière pour tous les essais ; ceux du soleil la rendent
         // Jamais la vraie partie du joueur : les essais ont leur propre dossier
         EtatTelephone.Dossier = Path.Combine(Application.temporaryCachePath, "essais_telephone");
         if (Directory.Exists(EtatTelephone.Dossier)) Directory.Delete(EtatTelephone.Dossier, true);

@@ -70,7 +70,7 @@ public abstract class ApplicationTelephone
     }
 
     /// <summary>Redessine la page affichée, au même endroit.</summary>
-    protected void Redessiner() { if (EstOuverte) Page?.Redessiner(); else Page?.Perimer(); }
+    public void Redessiner() { if (EstOuverte) Page?.Redessiner(); else Page?.Perimer(); }
 
     internal void PerimerLesPages() { foreach (var p in pages) p.Perimer(); }
 
@@ -88,7 +88,7 @@ public abstract class ApplicationTelephone
     }
 
     internal bool Retour() => SurRetour() || Revenir();
-    protected void RevenirAuDebut() { while (Revenir()) { } }
+    public void RevenirAuDebut() { while (Revenir()) { } }
 
     private void ToutDetruire()
     {
@@ -105,6 +105,8 @@ public class PartageTelephone
     public string texte = "";
     public string fichier = "";
     public Vector3 lieu;
+    /// <summary>Une heure, une somme... -1 = rien.</summary>
+    public double nombre = -1d;
 }
 
 /// <summary>Remplace une application dont l'écran n'existe pas encore.</summary>

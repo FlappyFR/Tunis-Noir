@@ -22,6 +22,8 @@ public class Telephone : MonoBehaviour
     public bool Ouvert => Main.Actuelle is TelephoneEnMain.Etape.Sort or TelephoneEnMain.Etape.EnMain && Main.Tenu == TelephoneEnMain.Maniere.Ecran;
     public Lampe Lampe { get; private set; }
     public HautParleur HautParleur { get; private set; }
+    /// <summary>Attendre une heure (Réveil).</summary>
+    public PasserLeTemps Attente { get; private set; }
     /// <summary>Pourquoi il n'a pas pu le sortir, la dernière fois.</summary>
     public string Refus { get; private set; } = "";
     public event Action Ouverture, Fermeture;
@@ -70,6 +72,7 @@ public class Telephone : MonoBehaviour
         ThemeTelephone.Appliquer(EtatTelephone.Actuel.reglages);
         Lampe = gameObject.AddComponent<Lampe>();
         HautParleur = gameObject.AddComponent<HautParleur>();
+        Attente = gameObject.AddComponent<PasserLeTemps>();
         Main.Coque = CoqueChoisie;
         Ecran = gameObject.AddComponent<EcranTelephone>();
         Vue = gameObject.AddComponent<VueAgrandie>();

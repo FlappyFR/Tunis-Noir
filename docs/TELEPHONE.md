@@ -719,11 +719,11 @@ Pour tester, continue dans la scène `Essai` et ajoute les éléments au fur et 
 - [ ] Pendant un appel entrant, F maintenu refuse l'appel et n'allume pas la lampe
 - [ ] Klaxon : même difficulté à 30, 60 et 120 images par seconde
 - [ ] Klaxonner avant le vert ne compte jamais comme une victoire
-- [ ] De 14 h 30 à 1 h : 10 h 30 d'attente, affichées en 6 s. De 8 h à 8 h : 0 h
+- [x] De 14 h 30 à 1 h : 10 h 30 d'attente, affichées en 6 s. De 8 h à 8 h : 0 h
 - [ ] Attendre 10 h donne exactement les mêmes factures, prévisions et livraisons que laisser tourner le jeu 10 h
-- [ ] Un appel prévu à 18 h arrête une attente lancée de 14 h à 23 h, à 18 h
-- [ ] Une mission « nuit » s'ouvre à 22 h et se ferme à 6 h, y compris au passage de minuit
-- [ ] Attendre est refusé en combat, et la raison s'affiche
+- [x] Un appel prévu à 18 h arrête une attente lancée de 14 h à 23 h, à 18 h
+- [x] Une mission « nuit » s'ouvre à 22 h et se ferme à 6 h, y compris au passage de minuit
+- [x] Attendre est refusé en combat, et la raison s'affiche
 - [ ] Le livreur termine toujours : sac remis, posé ou commande annulée. Il ne reste jamais bloqué
 - [ ] Deux repas à la suite : le deuxième ne donne rien
 - [ ] Sur 1 000 jours simulés : environ 70, 20 et 10 % pour l'horoscope, et les douze phrases passent toutes avant qu'une seule ne revienne
