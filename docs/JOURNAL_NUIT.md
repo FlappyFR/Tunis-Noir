@@ -142,6 +142,7 @@ Point de départ : étiquette Git `avant-nuit`.
 | CORRECTIONS | Série globale, passages 2 à 4 : 26, 13 puis 12 échecs pour 2 460 réussites | corrigé | chaque essai en échec relancé seul après correction. Restent 5 petits échecs occasionnels, décrits dans le bilan |
 | FLOU_DE_VITESSE | 1 à 3. Le flou, la bonne quantité, et quand il se coupe | faite | 24 réussies : 34,4 pixels à 50 km/h pour 33,8 attendus, même longueur à 30 images par seconde, voiture du joueur nette, rien à 14 km/h ni à pied, coupé 2 images quand la vue change. Conduite identique au chiffre près |
 | VIE_DE_LA_VOITURE | 2. Pneus : son, traces, fumée | faite | 12 réussies : murmure à 0,68 de glissement, 0,15 s avant la première trace ; traces de 18 cm arrêtées avec les roues, effacées après 6 minutes ; 600 morceaux après 10 minutes de dérapage. Vu en photo |
+| VIE_DE_LA_VOITURE | 3. Feux du joueur et des PNJ | faite | 20 réussies : stop allumé en 83 ms (PNJ), visible à 150 m en plein jour, 85 battements par minute, 170 si l'ampoule est grillée, 4 vraies lumières au plus ; 87 réussies sur les gestes, la conduite et les moteurs. Vu en photo, de jour et de nuit |
 | VIE_DE_LA_VOITURE | 1. Mixeur, moteur et résonance | faite | 40 réussies, mesurées à la sortie du son : de 800 à 6 000 tours, creux de 1,4 dB au plus, aucun clic ; lever le pied à 3 500 tours baisse de 8 dB ; tunnel 0,35 ; seize klaxons à l'oreille sans saturation |
 | FLOU_DE_VITESSE | 4 et 5. Les roues, les autres véhicules et les passants | faite | 11 réussies : 31° à 50 km/h, 50° à 80, jamais à l'envers de 0 à 130 km/h, roues arrière nettes au frein à main, voiture en face floue. Vu en photo sur la Carthago et la Lada |
 | FLOU_DE_VITESSE | 6. La caméra qui réagit | faite | 9 réussies : +5° à 80 km/h, 29 cm plus près au freinage, rebond de 0,3 cm, 5,9° dans le virage, aucun mur traversé |
@@ -443,6 +444,13 @@ Menu **Tunis Noir > Essais > Lancer tous les essais**. Le jeu démarre dans la s
 - Une trace assombrit la route au lieu de la recouvrir : on garde le grain et les fissures du bitume.
 - Le bitume de la rue d'essai était dessiné 1,2 cm au-dessus du sol physique ; il a maintenant un vrai sol.
 
+- **Lada** : véhicule de test abandonné (décision du joueur). Tous les essais et le terrain de test utilisent la Carthago ; le modèle n'est pas supprimé.
+- La touche des phares fait maintenant éteints, croisement, route, éteints. En route, le voyant passe au bleu.
+- Le modèle n'a pas de feu de recul : une zone blanche est ajoutée au bas de la vitre rouge.
+- La caisse du jeu ne penche que de 0,17° au freinage : le reste d'une vraie plongée est ajouté au faisceau seulement.
+- Une petite lampe de plus, sans ombre, pour la lueur du tableau de bord : seulement la nuit et de près.
+- `DegatsVisibles` n'existe pas dans le projet : un phare compte comme cassé d'après `VehicleGlassDamage` et `VehicleDetachableParts`.
+
 ## Problèmes notés
 
 - Se relever après une chute : environ une fois sur huit, un os fait un à-coup de 5 à 6 cm au début (le document demande moins de 5). La case n'est donc pas cochée.
@@ -524,3 +532,4 @@ Menu **Tunis Noir > Essais > Lancer tous les essais**. Le jeu démarre dans la s
 - Coût du flou : entre 0,9 et 2 ms par image selon le passage, en 1920 × 1080, sur la puce graphique intégrée AMD de ce PC. La limite de 1 ms n'est pas démontrée : test non coché.
 - Les sons sont mesurés, pas écoutés : le volume et le timbre du moteur restent à juger à l'oreille.
 - L'enregistrement « étapes 1 à 3 » du flou n'était pas arrivé sur GitHub, qui coupait l'envoi à cause de sa taille. Il y est depuis `b467c86`, et chaque envoi est maintenant contrôlé en ligne.
+- **Coupure brutale du PC** pendant l'étape 3, juste après une série d'essais. Aucune erreur de carte graphique ni de disque dans les journaux de Windows. Depuis, un seul Unity ouvert, 60 images par seconde au plus pendant les essais, et les processus d'importation au repos sont refermés.

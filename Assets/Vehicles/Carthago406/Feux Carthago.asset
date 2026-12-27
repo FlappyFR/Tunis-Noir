@@ -17,62 +17,62 @@ MonoBehaviour:
     cote: -1
     avant: 1
     centre: {x: -0.52549934, y: 0.6090001, z: 2.1227007}
-    demi: {x: 0.07150078, y: 0.021000028, z: 0.050002098}
-    vitre: 
+    demi: {x: 0.075, y: 0.034, z: 0.2}
+    vitre: Glass_Headlight_L_LOD0
   - feu: 5
     cote: -1
     avant: 1
     centre: {x: -0.6999817, y: 0.61880916, z: 2.029832}
-    demi: {x: 0.01, y: 0.01, z: 0.014000893}
-    vitre: 
+    demi: {x: 0.05, y: 0.034, z: 0.2}
+    vitre: Glass_Headlight_L_LOD0
   - feu: 0
     cote: 1
     avant: 1
     centre: {x: 0.52549934, y: 0.6090001, z: 2.1227226}
-    demi: {x: 0.07150078, y: 0.021000028, z: 0.04998398}
-    vitre: 
+    demi: {x: 0.075, y: 0.034, z: 0.2}
+    vitre: Glass_Headlight_R_LOD0
   - feu: 5
     cote: 1
     avant: 1
     centre: {x: 0.70000076, y: 0.6192001, z: 2.0297985}
-    demi: {x: 0.01, y: 0.01, z: 0.013900757}
-    vitre: 
+    demi: {x: 0.05, y: 0.034, z: 0.2}
+    vitre: Glass_Headlight_R_LOD0
   - feu: 5
     cote: -1
     avant: 0
     centre: {x: -0.7399578, y: 0.8799818, z: -2.0900059}
-    demi: {x: 0.01, y: 0.01, z: 0.013999939}
-    vitre: 
+    demi: {x: 0.05, y: 0.034, z: 0.2}
+    vitre: Glass_Taillight_L_LOD0
   - feu: 2
     cote: -1
     avant: 0
     centre: {x: -0.6120796, y: 0.846, z: -2.1799183}
-    demi: {x: 0.01, y: 0.01, z: 0.013999939}
-    vitre: 
+    demi: {x: 0.044, y: 0.044, z: 0.2}
+    vitre: Glass_Taillight_L_LOD0
   - feu: 3
     cote: -1
     avant: 0
     centre: {x: -0.6819992, y: 0.8622704, z: -2.138297}
-    demi: {x: 0.01, y: 0.01, z: 0.013999939}
-    vitre: 
+    demi: {x: 0.05, y: 0.046, z: 0.2}
+    vitre: Glass_Taillight_L_LOD0
   - feu: 5
     cote: 1
     avant: 0
     centre: {x: 0.7400017, y: 0.88, z: -2.0898914}
-    demi: {x: 0.01, y: 0.01, z: 0.013999939}
-    vitre: 
+    demi: {x: 0.05, y: 0.034, z: 0.2}
+    vitre: Glass_Taillight_R_LOD0
   - feu: 2
     cote: 1
     avant: 0
     centre: {x: 0.61170197, y: 0.846, z: -2.1798906}
-    demi: {x: 0.01, y: 0.01, z: 0.013999939}
-    vitre: 
+    demi: {x: 0.044, y: 0.044, z: 0.2}
+    vitre: Glass_Taillight_R_LOD0
   - feu: 3
     cote: 1
     avant: 0
     centre: {x: 0.68187904, y: 0.8620182, z: -2.1382618}
-    demi: {x: 0.01, y: 0.01, z: 0.013999939}
-    vitre: 
+    demi: {x: 0.05, y: 0.046, z: 0.2}
+    vitre: Glass_Taillight_R_LOD0
   - feu: 4
     cote: -1
     avant: 0

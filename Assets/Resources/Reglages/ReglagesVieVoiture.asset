@@ -55,7 +55,7 @@ MonoBehaviour:
   plongee: {x: 2.5, y: 0.6}
   piqueAuFreinage: 1.1
   halos: {x: 0.55, y: 0.28, z: 0.17}
-  haloMinimum: 3.2
+  haloMinimum: 4.2
   porteeDesHalos: {x: 260, y: 420}
   lueurDuTableau: 0.035
   baisseAuDemarrage: 0.15

@@ -273,8 +273,8 @@ Teste dans la scène `Essai` et ajoute les éléments au fur et à mesure des be
 - [x] À 0,7 de glissement, le murmure s'entend **avant** toute trace
 - [x] Freiner roues bloquées : quatre traces, à la bonne largeur, qui s'arrêtent avec les roues
 - [x] 10 minutes de dérapage : jamais plus de 600 morceaux de trace
-- [ ] Feux stop allumés en moins de 0,1 s, y compris sur les PNJ
-- [ ] Un clignotant grillé bat deux fois plus vite, d'un seul côté
+- [x] Feux stop allumés en moins de 0,1 s, y compris sur les PNJ
+- [x] Un clignotant grillé bat deux fois plus vite, d'un seul côté
 - [ ] Face au soleil couchant, on distingue toujours une voiture arrêtée à 50 m
 - [ ] Après 20 tunnels, la luminosité est exactement celle du départ
 - [ ] Aucun tremblement de l'air la nuit, ni sous 33°

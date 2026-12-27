@@ -307,7 +307,7 @@ public class FeuxVehicule : MonoBehaviour
                     _ => (new Color(1f, 0.05f, 0.03f) * 1.1f, r.halos.z),
                 };
                 // La nuit, la pupille s'ouvre : le halo grandit
-                HalosFeux.Ajouter(p, phare ? Quaternion.AngleAxis(Plongee(r), caisse * Vector3.right) * vers : vers, teinte * (a.niveau * Mathf.Lerp(0.8f, 1f, nuit)), rayon * Mathf.Lerp(0.45f, 1f, nuit), phare ? 1f : 0f);
+                HalosFeux.Ajouter(p, phare ? Quaternion.AngleAxis(Plongee(r), caisse * Vector3.right) * vers : vers, teinte * (a.niveau * Mathf.Lerp(0.8f, 1f, nuit)), rayon * Mathf.Lerp(0.6f, 1f, nuit), phare ? 1f : 0f);
                 switch (a.feu)
                 {
                     case Feu.Croisement: avantFort += a.niveau * 0.5f; avant += p * 0.5f; break;

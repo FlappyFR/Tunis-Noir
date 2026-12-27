@@ -37,7 +37,10 @@ public static class PreparerLesFeux
                 var b = new Bounds(); bool vide = true;
                 var points = forme.vertices;
                 foreach (int k in forme.GetIndices(i)) { Vector3 p = racine.InverseTransformPoint(r.transform.TransformPoint(points[k])); if (vide) { b = new Bounds(p, Vector3.zero); vide = false; } else b.Encapsulate(p); }
-                l.Add(Z(f.Value, cote, r.name.StartsWith("Head"), b.center, Vector3.Max(b.extents, Vector3.one * 0.01f)));
+                // L'ampoule est minuscule : c'est la vitre autour d'elle qu'on voit s'allumer
+                bool avant = r.name.StartsWith("Head");
+                Vector3 demi = f switch { Feu.Croisement => new Vector3(0.075f, 0.034f, 0.2f), Feu.Stop => new Vector3(0.050f, 0.046f, 0.2f), Feu.Position => new Vector3(0.044f, 0.044f, 0.2f), _ => new Vector3(0.050f, 0.034f, 0.2f) };
+                l.Add(Z(f.Value, cote, avant, b.center, demi, "Glass_" + r.name));
             }
         }
         foreach (int cote in new[] { -1, 1 }) l.Add(Z(Feu.Recul, cote, false, new Vector3(0.585f * cote, 0.802f, -2.2f), new Vector3(0.040f, 0.020f, 0.2f), cote < 0 ? "Glass_Taillight_L_LOD0" : "Glass_Taillight_R_LOD0"));

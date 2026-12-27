@@ -436,6 +436,7 @@ public static partial class EssaisVitesse
     [Essai(G, 904)]
     public static async Awaitable CoutDuFlou(Banc b)
     {
+        int cadence = Application.targetFrameRate; Application.targetFrameRate = -1; // on mesure le vrai temps d'une image
         var (h, rue) = await EssaisPhotosVitesse.DansLaRue(b, 20f);
         var e = new EssaisPhotosVitesse.Ecran();
         var r = h.gameObject.AddComponent<Rouler>();
@@ -469,6 +470,7 @@ public static partial class EssaisVitesse
         e.Fermer();
         Object.Destroy(r); Object.Destroy(rue);
         h.Conduite.Corps.linearVelocity = Vector3.zero;
+        Application.targetFrameRate = cadence;
         EssaisVoiture.Ranger(b, h);
     }
 }

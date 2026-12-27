@@ -55,7 +55,7 @@ public class ReglagesVieVoiture : ScriptableObject
     [Tooltip("Vers le sol, en degrés : croisement, route.")] public Vector2 plongee = new Vector2(2.5f, 0.6f);
     [Tooltip("Le faisceau plonge de tant de degrés quand on freine à 1 g, et se relève un peu quand on accélère.")] public float piqueAuFreinage = 1.1f;
     [Tooltip("Rayon des halos la nuit, en mètres : phare, stop et clignotant, feu rouge.")] public Vector3 halos = new Vector3(0.55f, 0.28f, 0.17f);
-    [Tooltip("Un halo ne descend pas sous ce rayon, en pixels (écran de 1080 lignes).")] public float haloMinimum = 3.2f;
+    [Tooltip("Un halo ne descend pas sous ce rayon, en pixels (écran de 1080 lignes).")] public float haloMinimum = 4.2f;
     [Tooltip("Les halos s'effacent de x à y mètres.")] public Vector2 porteeDesHalos = new Vector2(260f, 420f);
     [Tooltip("Lueur du tableau de bord sur les mains et le menton.")] public float lueurDuTableau = 0.035f;
     [Tooltip("Au démarrage, les lampes baissent de cette part…")] [Range(0f, 0.5f)] public float baisseAuDemarrage = 0.15f;

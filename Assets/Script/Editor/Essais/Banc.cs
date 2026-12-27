@@ -131,8 +131,11 @@ public sealed class Banc
 
     private InputDevice[] vrais = Array.Empty<InputDevice>();
 
+    private int cadence = -1;
     public void Brancher()
     {
+        cadence = Application.targetFrameRate;
+        Application.targetFrameRate = 60; // le PC ne chauffe pas pour rien
         JourEtNuit.Actif = false; // la même lumière pour tous les essais ; ceux du soleil la rendent
         // Jamais la vraie partie du joueur : les essais ont leur propre dossier
         EtatTelephone.Dossier = Path.Combine(Application.temporaryCachePath, "essais_telephone");
@@ -210,6 +213,7 @@ public sealed class Banc
         Application.focusChanged -= SurFenetre;
         InputSystem.onBeforeUpdate -= GarderLesTouches;
         InputSystem.onAfterUpdate -= RemettreLesTouches;
+        Application.targetFrameRate = cadence;
         foreach (var d in InputSystem.devices.Where(d => d.name.StartsWith("Essai")).ToArray()) InputSystem.RemoveDevice(d);
         foreach (var d in vrais) if (d.added) InputSystem.EnableDevice(d);
         vrais = Array.Empty<InputDevice>();
