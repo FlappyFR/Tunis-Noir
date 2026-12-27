@@ -73,6 +73,7 @@ public class CommandesTelephone : MonoBehaviour
         ToucheDeSortie(dt);
         if (telephone.Ouvert && avant) Naviguer(dt);
         else { tenueRetour = tenueB = -1f; repetition = 0f; }
+        telephone.Appuie = telephone.Ouvert && telephone.Main.Pret && (clic.IsPressed() || valider.IsPressed());
 
         if (telephone.Ouvert) attendRelachement = true;
         else if (attendRelachement && !Enfoncees) attendRelachement = false;
@@ -119,6 +120,12 @@ public class CommandesTelephone : MonoBehaviour
         }
         if (retour.WasPressedThisFrame()) telephone.Recevoir(ActionTelephone.Retour);
         if (valider.WasPressedThisFrame()) telephone.Recevoir(ActionTelephone.Valider);
+        // Le clic qui recapture la souris (après Échap) ne touche pas l'écran
+        if (clic.WasPressedThisFrame() && GameCursor.ImageDeCapture != Time.frameCount) { telephone.Ecran.ClicSouris(); telephone.Recevoir(ActionTelephone.Valider); }
+
+        if (PrendLaSouris) telephone.Ecran.Bouger(souris.ReadValue<Vector2>() * R.vitesseDeLaSouris);
+        float m = molette.ReadValue<float>();
+        if (m != 0f) telephone.Ecran.Defiler(Mathf.Abs(m) >= 60f ? m / 120f : m);
 
         Fleche(haut, ActionTelephone.Haut, dt);
         Fleche(bas, ActionTelephone.Bas, dt);

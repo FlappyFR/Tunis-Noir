@@ -114,8 +114,8 @@ public static class EssaisTelephone
         var tel = T(b);
         var recus = new System.Collections.Generic.List<(ActionTelephone a, float t)>();
         float depart = 0f;
-        void Noter(ActionTelephone a) => recus.Add((a, Time.time - depart));
-        tel.Action += Noter;
+        bool Noter(ActionTelephone a) { recus.Add((a, Time.time - depart)); return true; }
+        tel.Intercepter = Noter;
         try
         {
             // Appuis pendant la sortie : gardés, exécutés à 0,6 s
@@ -186,7 +186,7 @@ public static class EssaisTelephone
             await b.Attendre(0.6f);
             b.Vrai("puis il est rangé", tel.Main.Actuelle == TelephoneEnMain.Etape.Range && !tel.Main.Visible);
         }
-        finally { tel.Action -= Noter; b.ToutRelacher(); if (b.Inventaire.CaseVoulue != 0) b.Inventaire.Choisir(0); }
+        finally { tel.Intercepter = null; b.ToutRelacher(); if (b.Inventaire.CaseVoulue != 0) b.Inventaire.Choisir(0); }
         await b.Attendre(0.8f);
     }
 
@@ -196,7 +196,7 @@ public static class EssaisTelephone
         await Neuf(b);
         var tel = T(b);
         var recus = new System.Collections.Generic.List<ActionTelephone>();
-        tel.Action += recus.Add;
+        tel.Intercepter = a => { recus.Add(a); return true; };
         try
         {
             bool epaule = b.Vue.EpauleDroite;
@@ -226,7 +226,7 @@ public static class EssaisTelephone
             b.Vrai("flèche gauche : l'épaule change", b.Vue.EpauleDroite != epaule);
             await b.TaperBouton(GamepadButton.DpadLeft); await b.Image(2);
         }
-        finally { tel.Action -= recus.Add; b.ToutRelacher(); }
+        finally { tel.Intercepter = null; b.ToutRelacher(); }
     }
 
     // Ce qui le range, ce qui le refuse

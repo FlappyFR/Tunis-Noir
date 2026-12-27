@@ -22,6 +22,8 @@ public class TelephoneEnMain : MonoBehaviour
     public bool MainPrise => Actuelle != Etape.Range;
     /// <summary>L'écran éclaire. Allumé en levant le téléphone, éteint dès qu'il le range.</summary>
     public bool EcranAllume => Actuelle == Etape.EnMain;
+    /// <summary>0 = dans la poche, 1 = devant les yeux.</summary>
+    public float Lever => leve;
     /// <summary>Il regarde devant lui, ou quelqu'un, au lieu de l'écran.</summary>
     public bool LeveLesYeux { get; private set; }
     public GameObject Objet => objet;

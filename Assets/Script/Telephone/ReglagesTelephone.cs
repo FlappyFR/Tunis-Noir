@@ -35,6 +35,17 @@ public class ReglagesTelephone : ScriptableObject
     [Tooltip("Au-delà, un bouton est « maintenu ».")] public float maintenu = 0.4f;
     [Tooltip("Clic droit tenu plus longtemps : il vise.")] public float viser = 0.15f;
 
+    [Header("Écran")]
+    [Tooltip("Léger, normal, moyen, épais.")] public Font[] polices;
+    public Font icones;
+    [Tooltip("Matière de la version agrandie : ignore la transparence de l'image.")] public Material imageOpaque;
+    [Tooltip("Fonds d'écran fournis.")] public Texture2D[] fonds;
+    [Tooltip("Vitesse du pouce à la souris.")] public float vitesseDeLaSouris = 1.35f;
+    [Tooltip("Heures de jeu sans y toucher avant que l'écran se verrouille.")] public float verrouApres = 3f;
+
+    /// <summary>0 léger, 1 normal, 2 moyen, 3 épais.</summary>
+    public Font Police(int graisse) => polices != null && polices.Length > graisse && polices[graisse] != null ? polices[graisse] : InterfaceJeu.Police;
+
     [Header("Modèle (fabriqué par le menu)")]
     public GameObject modele;
     [Tooltip("Force de la lueur de l'écran sur son visage.")] public float lueur = 0.02f;

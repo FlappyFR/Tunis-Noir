@@ -6,7 +6,8 @@ using UnityEngine;
 public enum ActionTelephone { Haut, Bas, Gauche, Droite, Valider, Retour }
 
 /// <summary>
-/// Le téléphone du joueur (docs/TELEPHONE.md) : sorti ou non, ce qui le fait ranger, et les appuis gardés en mémoire pendant qu'il le sort.
+/// Le téléphone du joueur (docs/TELEPHONE.md) : sorti ou non, ce qui le fait ranger, l'application ouverte et le retour.
+/// Les applications passent par ici pour se parler. Il ne connaît aucune d'elles : il lit les fiches de Resources/Telephone/Applications.
 /// </summary>
 [DefaultExecutionOrder(-24)] // après CommandesTelephone, avant les armes et le moteur
 [RequireComponent(typeof(TelephoneEnMain))]
@@ -21,9 +22,27 @@ public class Telephone : MonoBehaviour
     public bool Ouvert => Main.Actuelle is TelephoneEnMain.Etape.Sort or TelephoneEnMain.Etape.EnMain;
     /// <summary>Pourquoi il n'a pas pu le sortir, la dernière fois.</summary>
     public string Refus { get; private set; } = "";
-    /// <summary>Une action arrive à l'écran, une fois le pouce prêt.</summary>
-    public event Action<ActionTelephone> Action;
     public event Action Ouverture, Fermeture;
+    /// <summary>Pour les essais : reçoit les actions à la place de l'écran s'il renvoie vrai.</summary>
+    public Func<ActionTelephone, bool> Intercepter;
+
+    public EcranTelephone Ecran { get; private set; }
+    public VueAgrandie Vue { get; private set; }
+    public IReadOnlyList<ApplicationTelephone> Applications => applications;
+    /// <summary>L'application à l'écran, ou null (accueil, écran verrouillé).</summary>
+    public ApplicationTelephone Ouverte { get; private set; }
+    public bool Verrouille { get; private set; }
+    /// <summary>Le joueur garde le doigt sur l'écran (clic gauche, Entrée ou A tenus).</summary>
+    public bool Appuie { get; set; }
+    /// <summary>Barres de réseau, de 0 à 4.</summary>
+    public int Barres => 4;
+    public bool NotificationEnAttente => false;
+    internal bool StatutCache => Ecran.Page != null && Ecran.Page.SansStatut;
+
+    private readonly List<ApplicationTelephone> applications = new List<ApplicationTelephone>();
+    private AccueilTelephone accueil;
+    private PageTelephone pageAccueil, pageVerrou;
+    private bool aServi;
 
     private ReglagesTelephone R;
     private ThirdPersonController personnage;
@@ -46,7 +65,44 @@ public class Telephone : MonoBehaviour
         moteur = GetComponent<MoteurDeplacement>();
         etats = GetComponent<GestionnaireEtats>();
         if (!TryGetComponent<CommandesTelephone>(out _)) gameObject.AddComponent<CommandesTelephone>();
+        ThemeTelephone.Appliquer(EtatTelephone.Actuel.reglages);
+        Ecran = gameObject.AddComponent<EcranTelephone>();
+        Vue = gameObject.AddComponent<VueAgrandie>();
+        accueil = new AccueilTelephone(this);
+        pageAccueil = new PageTelephone(Ecran, accueil.Accueil);
+        pageVerrou = new PageTelephone(Ecran, accueil.Verrou);
+        InstallerLesApplications();
+        EtatTelephone.Charge += SauvegardeChargee;
     }
+
+    private void InstallerLesApplications()
+    {
+        var fiches = new List<FicheApplication>(Resources.LoadAll<FicheApplication>("Telephone/Applications"));
+        fiches.Sort((a, b) => a.ordre.CompareTo(b.ordre));
+        foreach (var f in fiches) Installer(f);
+    }
+
+    /// <summary>Ajoute une application : sa fiche nomme la classe qui la dessine.</summary>
+    public ApplicationTelephone Installer(FicheApplication f)
+    {
+        Type type = null;
+        if (!string.IsNullOrEmpty(f.ecran)) foreach (var code in AppDomain.CurrentDomain.GetAssemblies()) if ((type = code.GetType(f.ecran)) != null) break;
+        var a = type != null && typeof(ApplicationTelephone).IsAssignableFrom(type) ? (ApplicationTelephone)Activator.CreateInstance(type) : new ApplicationAbsente();
+        applications.Add(a);
+        a.Installer(this, f);
+        return a;
+    }
+
+    /// <summary>Retire une application installée en cours de partie.</summary>
+    public void Desinstaller(ApplicationTelephone a)
+    {
+        if (a == Ouverte) AllerAccueil();
+        a.Retirer();
+        applications.Remove(a);
+    }
+
+    public ApplicationTelephone Trouver(string cle) => applications.Find(a => a.Fiche.cle == cle);
+    public T Trouver<T>() where T : ApplicationTelephone => applications.Find(a => a is T) as T;
 
     private void Start()
     {
@@ -70,7 +126,11 @@ public class Telephone : MonoBehaviour
     {
         if (sante != null) sante.SanteChangee -= SanteChangee;
         if (arme != null) arme.Tir -= Tire;
+        EtatTelephone.Charge -= SauvegardeChargee;
+        foreach (var a in applications) a.Retirer();
     }
+
+    private void OnApplicationQuit() { if (aServi) EtatTelephone.Enregistrer(); }
 
     private void Tire(ArmeAFeu.TirEffectue _) { Affrontement.Signaler(); Ranger(true); }
     private void SanteChangee(float avant, float apres, float plafond)
@@ -106,9 +166,22 @@ public class Telephone : MonoBehaviour
         Refus = "";
         enMemoire.Clear();
         if (!Main.Sortir()) { Refus = "les mains sont prises"; return false; }
+        if (!etaitOuvert) Allumer();
         etaitOuvert = true;
         Ouverture?.Invoke();
         return true;
+    }
+
+    // Ce qu'il trouve en l'allumant : la page qu'il lisait, l'accueil, ou l'écran verrouillé
+    private void Allumer()
+    {
+        aServi = true;
+        Ecran.PrendreLaSouris(!CommandesJoueur.ALaManette);
+        var etat = EtatTelephone.Actuel;
+        bool longtemps = HeureJeu.Total - etat.dernierUsage > R.verrouApres || HeureJeu.Total < etat.dernierUsage;
+        if (longtemps || NotificationEnAttente) { FermerLApplication(); Verrouille = true; pageVerrou.Perimer(); Ecran.Montrer(pageVerrou, 0); }
+        else if (Ouverte != null) { Ouverte.Pause(false); Ouverte.Ouvrir(0); }
+        else AllerAccueil(0);
     }
 
     /// <summary>vite : pour viser, courir, ou après un coup.</summary>
@@ -122,10 +195,73 @@ public class Telephone : MonoBehaviour
     private void Fermer()
     {
         if (!etaitOuvert) return;
-        etaitOuvert = false;
+        etaitOuvert = Appuie = false;
         enMemoire.Clear();
+        EtatTelephone.Actuel.dernierUsage = HeureJeu.Total;
+        Ouverte?.Pause(true);
         Fermeture?.Invoke();
+        EtatTelephone.Enregistrer();
     }
+
+    private void SauvegardeChargee()
+    {
+        FermerLApplication();
+        ThemeTelephone.Appliquer(EtatTelephone.Actuel.reglages);
+        if (Ouvert) AllerAccueil(0);
+    }
+
+    // ------------------------------------------------------------------
+    // Applications
+    // ------------------------------------------------------------------
+
+    /// <summary>Ouvre une application, d'où que vienne la demande.</summary>
+    public void Ouvrir(ApplicationTelephone a)
+    {
+        if (a == null || a == Ouverte) return;
+        bool deLAccueil = Ouverte == null;
+        FermerLApplication();
+        Verrouille = false;
+        Ouverte = a;
+        a.Ouvrir(deLAccueil ? 1 : 0);
+    }
+
+    public void Ouvrir(string cle) => Ouvrir(Trouver(cle));
+
+    /// <summary>Donne quelque chose à une autre application (envoyer une photo, montrer un lieu). Faux si elle n'en veut pas.</summary>
+    public bool Partager(string cle, PartageTelephone partage)
+    {
+        var a = Trouver(cle);
+        return a != null && a.Partager(partage);
+    }
+
+    public void AllerAccueil(int sens = -1)
+    {
+        FermerLApplication();
+        Verrouille = false;
+        pageAccueil.Perimer();
+        Ecran.Montrer(pageAccueil, sens, true);
+    }
+
+    private void FermerLApplication()
+    {
+        if (Ouverte == null) return;
+        var a = Ouverte;
+        Ouverte = null;
+        a.Fermer();
+    }
+
+    /// <summary>Le joueur touche l'écran là où il n'y a rien.</summary>
+    internal void ToucherLeVide() { if (Verrouille) AllerAccueil(1); }
+
+    /// <summary>L'image d'un fond d'écran : un numéro, ou « photo:nom ». Une image disparue est remplacée par la première fournie.</summary>
+    public Texture Fond(string nom)
+    {
+        if (R.fonds == null || R.fonds.Length == 0) return null;
+        return R.fonds[int.TryParse(nom, out int n) && n >= 0 && n < R.fonds.Length ? n : 0];
+    }
+
+    /// <summary>Remplit l'écran verrouillé.</summary>
+    internal void MontrerLesNotifications(PageTelephone p) { }
 
     /// <summary>Un appui du joueur. Pendant la sortie, il est gardé et exécuté dès que le pouce est prêt.</summary>
     public void Recevoir(ActionTelephone a)
@@ -137,8 +273,10 @@ public class Telephone : MonoBehaviour
 
     private void Executer(ActionTelephone a)
     {
-        if (Action == null && a == ActionTelephone.Retour) { Ranger(); return; }
-        Action?.Invoke(a);
+        if (Intercepter != null && Intercepter(a)) return;
+        if (a != ActionTelephone.Retour) { Ecran.Recevoir(a); return; }
+        if (Ouverte == null) Ranger();
+        else if (!Ouverte.Retour()) AllerAccueil();
     }
 
     private void Update()
@@ -146,5 +284,7 @@ public class Telephone : MonoBehaviour
         if (etaitOuvert && !Ouvert) Fermer(); // un geste plus important a pris les bras
         moteur.VitesseMaximale = Ouvert ? R.vitesse : 0f;
         while (Ouvert && Main.Pret && enMemoire.Count > 0) Executer(enMemoire.Dequeue());
+        float dt = Time.deltaTime;
+        foreach (var a in applications) a.Vivre(dt);
     }
 }

@@ -693,7 +693,7 @@ Pour tester, continue dans la scène `Essai` et ajoute les éléments au fur et 
 - [x] Clic droit court : retour, sans jamais lever l'arme. Clic gauche : jamais de tir
 - [ ] Aucune touche de la manette ne fait deux choses à la fois quand le téléphone est sorti
 - [x] Un appui pendant la sortie est exécuté à 0,6 s
-- [ ] Les deux écrans montrent toujours la même image
+- [x] Les deux écrans montrent toujours la même image
 - [ ] Tout se fait au clavier et à la souris, et tout se fait à la manette
 - [ ] En voiture, la station de radio ne change pas quand on ouvre le téléphone
 - [ ] À 50 km/h, seuls les appels sont disponibles
@@ -731,8 +731,8 @@ Pour tester, continue dans la scène `Essai` et ajoute les éléments au fur et 
 - [ ] Un marchand ne propose jamais une arme au-dessus de son palier
 - [ ] Une arnaque ne prend jamais plus de 20 % du compte
 - [ ] « Ça m'intéresse » reste enregistré après un rechargement, et ne provoque rien d'autre
-- [ ] Ajouter une application vide demande une fiche et un écran, sans modifier `Telephone`
-- [ ] Téléphone rangé, il ne coûte rien : aucune image calculée
+- [x] Ajouter une application vide demande une fiche et un écran, sans modifier `Telephone`
+- [x] Téléphone rangé, il ne coûte rien : aucune image calculée
 
 ## À ne pas faire maintenant
 

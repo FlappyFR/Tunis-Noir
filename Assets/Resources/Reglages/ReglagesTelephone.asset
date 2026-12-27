@@ -30,6 +30,26 @@ MonoBehaviour:
   dureeDuCoupDOeil: 0.8
   maintenu: 0.4
   viser: 0.15
+  polices:
+  - {fileID: 12800000, guid: 2ffabc3467de5bb48b3f1b7c1654623a, type: 3}
+  - {fileID: 12800000, guid: f7b72db19f30e7247872affe40ab31b4, type: 3}
+  - {fileID: 12800000, guid: ea6ae98f19f9c3c489e342613add50eb, type: 3}
+  - {fileID: 12800000, guid: bed229990fa1c0c44b0bf3264a998e46, type: 3}
+  icones: {fileID: 12800000, guid: 669838c15d04f3945a72f8ee5d6cc845, type: 3}
+  imageOpaque: {fileID: 2100000, guid: b15d2ed73a07a404689bcfb2deb3ea37, type: 2}
+  fonds:
+  - {fileID: 2800000, guid: 0d18044ca32e936479bfbb3638f2ae0f, type: 3}
+  - {fileID: 2800000, guid: 8a3f5f2f951e1d445ba610986d29a1fd, type: 3}
+  - {fileID: 2800000, guid: 675f7de7583f28a4e8ee9141761c5c91, type: 3}
+  - {fileID: 2800000, guid: 44bb3ce915c4e184c9f725b48d11f551, type: 3}
+  - {fileID: 2800000, guid: 6104ed34c62c7c541932d3783d586d5c, type: 3}
+  - {fileID: 2800000, guid: c08df89b5d789d8448de1be841a2ee7f, type: 3}
+  - {fileID: 2800000, guid: da69697c227bf1643a35b525b8280980, type: 3}
+  - {fileID: 2800000, guid: 5e6cac75453e5b2468d98baad81c95dd, type: 3}
+  - {fileID: 2800000, guid: ee0508a3c9c2e9f4c99d8336d6219e41, type: 3}
+  - {fileID: 2800000, guid: c8b78e7b04e26e94fb57a6d2bcbcdc91, type: 3}
+  vitesseDeLaSouris: 1.35
+  verrouApres: 3
   modele: {fileID: 7525808793426421740, guid: 040008cf681862741bef0298417d9da4, type: 3}
   lueur: 0.02
   luminosite: 1.25

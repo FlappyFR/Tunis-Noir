@@ -1,0 +1,2 @@
+Barlow (Light, Regular, Medium, SemiBold) : Jeremy Tribby, licence SIL Open Font License 1.1 (OFL_Barlow.txt). https://github.com/google/fonts/tree/main/ofl/barlow
+Material Icons Round : Google, licence Apache 2.0 (LICENSE_MaterialIcons.txt). https://github.com/google/material-design-icons

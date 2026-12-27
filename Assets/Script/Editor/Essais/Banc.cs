@@ -133,6 +133,10 @@ public sealed class Banc
 
     public void Brancher()
     {
+        // Jamais la vraie partie du joueur : les essais ont leur propre dossier
+        EtatTelephone.Dossier = Path.Combine(Application.temporaryCachePath, "essais_telephone");
+        if (Directory.Exists(EtatTelephone.Dossier)) Directory.Delete(EtatTelephone.Dossier, true);
+        EtatTelephone.Charger();
         foreach (var d in InputSystem.devices.Where(d => d.name.StartsWith("Essai")).ToArray()) InputSystem.RemoveDevice(d);
         // Quelqu'un peut se servir du PC pendant les essais : la vraie souris et le vrai clavier ne doivent pas jouer à la place du banc
         vrais = InputSystem.devices.Where(d => d.enabled).ToArray();
