@@ -65,6 +65,18 @@ public class ReglagesVieVoiture : ScriptableObject
     [Tooltip("Choc, en m/s, qui met les feux de détresse.")] public float chocDeDetresse = 8f;
     [Tooltip("Une bosse : accélération verticale, en m/s².")] public float bosse = 3.5f;
 
+    [Header("Soleil")]
+    [Tooltip("Il éblouit sous cette hauteur, en degrés…")] public float soleilBas = 20f;
+    [Tooltip("… et à moins de tant de degrés de la direction de la voiture.")] public float soleilDeFace = 25f;
+    [Tooltip("Un immeuble plus loin ne cache plus le soleil, en mètres.")] public float porteeDuSoleil = 250f;
+    [Range(0f, 1.5f)] public float forceDuVoile = 0.9f;
+    [Tooltip("Réglage « éblouissement réduit » du joueur.")] [Range(0f, 1f)] public float voileReduit = 0.4f;
+    public Color couleurDuVoile = new Color(1f, 0.9f, 0.74f);
+    [Tooltip("Il baisse le pare-soleil après tant de secondes…")] public float avantLePareSoleil = 2f;
+    [Tooltip("… et le relève tant de secondes après être sorti du soleil.")] public float apresLeSoleil = 5f;
+    [Tooltip("Les yeux s'habituent en x secondes à la sortie d'un tunnel, y à l'entrée.")] public Vector2 habituer = new Vector2(1f, 1.5f);
+    [Tooltip("Luminosité ajoutée ou retirée au maximum.")] public float expositionMaximale = 1.2f;
+
     private static ReglagesVieVoiture parDefaut;
     public static ReglagesVieVoiture ParDefaut
     {

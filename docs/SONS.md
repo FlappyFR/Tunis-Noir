@@ -30,3 +30,5 @@ Chaise en plastique (`Assets/Environment/ChaisePlastique`) : [Plastic Monobloc C
 Objets légers de la rue (`Assets/Environment/Sillage`) : feuilles LeafSet024, papier Paper003, tissu Fabric066 et plastique Plastic006 d'[ambientCG](https://ambientcg.com), en 2K (CC0). Pigeon : [Low poly 3D pigeon model](https://opengameart.org/content/low-poly-3d-pigeon-model-rigged-animated-untextured) de mujtaba-io (CC0) ; plumage, pose au sol et formes des objets faits pour le jeu.
 
 Métal du distributeur (`Assets/Environment/Distributeur`) : Metal009 et Metal032 d'[ambientCG](https://ambientcg.com) (CC0). Modèle et sons de la machine faits pour le jeu.
+
+Poussière du pare-brise (`Assets/Resources/Vitesse/PoussiereDeVitre.jpg`) : SurfaceImperfections014 d'[ambientCG](https://ambientcg.com/view?id=SurfaceImperfections014), en 2K (CC0).

@@ -79,6 +79,14 @@ public partial class GestesHabitacle
         });
     }
 
+    /// <summary>Ébloui, sans pare-soleil sous la main : elle fait de l'ombre au-dessus des yeux.</summary>
+    public bool SAbriterDuSoleil() => Petit("s'abriter du soleil", new Etape
+    {
+        cible = "visière", aller = 0.4f, ecart = 0.04f, detour = new Vector3(0.2f, 0f, 1f), coude = new Vector3(0.75f, -0.6f, 0.3f),
+        prise = () => SurLeVisage(1, new Vector3(0.03f, 0.135f, 0.165f), new Vector3(-0.95f, 0.1f, 0.15f), 0.02f, Doigts.Plats),
+        reste = t => t < 1.8f && Tranquille,
+    });
+
     /// <summary>Embouteillage : une main levée, paume vers le ciel.</summary>
     public bool LeverUneMain() => Petit("lever une main", new Etape
     {

@@ -32,6 +32,11 @@ public partial class PanneauVitesse
         Ajouter("Nuit", () => $"nuit {HalosFeux.Nuit:0.00}, traînées {LumieresNuit.Etire:0.00}, {LumieresNuit.Allumees} lampadaires sur la voiture");
         AjouterInterrupteur("Traînées des lumières", () => LumieresNuit.Trainees, v => LumieresNuit.Trainees = v);
         AjouterInterrupteur("Balayage des lampadaires", () => LumieresNuit.Balayage, v => LumieresNuit.Balayage = v);
+        Ajouter("Soleil", () => $"contre-jour {LumiereConduite.ContreJour:0.00}, voile {LumiereConduite.ForceDuVoile:0.00}, ciel {LumiereConduite.Ciel:P0}, luminosité {LumiereConduite.Exposition:+0.00;-0.00;0}, pare-brise {(Sur<PareBriseSale>() is { } s ? s.Visible.ToString("0.00") : "–")}");
+        AjouterInterrupteur("Éblouissement", () => LumiereConduite.Voile, v => LumiereConduite.Voile = v);
+        AjouterInterrupteur("Réflexes face au soleil", () => LumiereConduite.Reflexes, v => LumiereConduite.Reflexes = v);
+        AjouterInterrupteur("Yeux qui s'habituent", () => LumiereConduite.Adaptation, v => LumiereConduite.Adaptation = v);
+        AjouterInterrupteur("Pare-brise sale", () => PareBriseSale.Actif, v => PareBriseSale.Actif = v);
         Ajouter("Rue", () => $"résonance {ResonanceRue.Valeur:0.00}{(ResonanceRue.Couvert ? ", couverte" : "")}, étouffé à {SonHabitacle.Etouffe:0} Hz");
         AjouterInterrupteur("Résonance des rues", () => ResonanceRue.Actif, v => ResonanceRue.Actif = v);
         Ajouter("Mélange", () => string.Join(", ", new[] { RangSon.Pneus, RangSon.Moteur, RangSon.Radio, RangSon.Vent }.Select(r => $"{r} {Mixage.Niveau(r):0} dB")));

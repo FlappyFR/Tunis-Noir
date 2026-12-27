@@ -275,8 +275,8 @@ Teste dans la scène `Essai` et ajoute les éléments au fur et à mesure des be
 - [x] 10 minutes de dérapage : jamais plus de 600 morceaux de trace
 - [x] Feux stop allumés en moins de 0,1 s, y compris sur les PNJ
 - [x] Un clignotant grillé bat deux fois plus vite, d'un seul côté
-- [ ] Face au soleil couchant, on distingue toujours une voiture arrêtée à 50 m
-- [ ] Après 20 tunnels, la luminosité est exactement celle du départ
+- [x] Face au soleil couchant, on distingue toujours une voiture arrêtée à 50 m
+- [x] Après 20 tunnels, la luminosité est exactement celle du départ
 - [ ] Aucun tremblement de l'air la nuit, ni sous 33°
 - [ ] Une voiture garde le même défaut après une sauvegarde
 - [ ] Aucun défaut ne dépasse 8 % de volume, 1 mm, 0,5° ou 6 % de lumière
