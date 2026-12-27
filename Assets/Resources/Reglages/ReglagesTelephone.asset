@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ba7a17c6b04cb54aa5d8d2e3c11b034, type: 3}
+  m_Name: ReglagesTelephone
+  m_EditorClassIdentifier: Assembly-CSharp::ReglagesTelephone
+  versLaPoche: 0.25
+  lever: 0.25
+  pouce: 0.1
+  ranger: 0.35
+  rangerVite: 0.18
+  place: {x: -0.02, y: -0.13, z: 0.37}
+  yeux: {x: 0, y: 0.075, z: 0.09}
+  retard: 0.12
+  coude: {x: -0.35, y: -1, z: -0.15}
+  dansLaMain: {x: 0.032, y: 0.026, z: 0.104}
+  angle: 52
+  penche: 10
+  chair: 0.0075
+  vitesse: 1.2
+  leveLesYeux: {x: 3, y: 5}
+  dureeDuCoupDOeil: 0.8
+  maintenu: 0.4
+  viser: 0.15
+  modele: {fileID: 7525808793426421740, guid: 040008cf681862741bef0298417d9da4, type: 3}
+  lueur: 0.02
+  luminosite: 1.25

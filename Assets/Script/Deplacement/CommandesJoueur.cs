@@ -28,7 +28,8 @@ public class CommandesJoueur : MonoBehaviour
     public bool VeutBouger()
     {
         if (!bouger.enabled) bouger.Enable();
-        return bouger.ReadValue<Vector2>().sqrMagnitude > 0.09f;
+        if (!fleches.enabled) fleches.Enable();
+        return bouger.ReadValue<Vector2>().sqrMagnitude > 0.09f || fleches.ReadValue<Vector2>().sqrMagnitude > 0.09f;
     }
 
     /// <summary>La dernière commande donnée vient de la manette (et non du clavier ou de la souris).</summary>
@@ -37,7 +38,8 @@ public class CommandesJoueur : MonoBehaviour
     private ThirdPersonController personnage;
     private ThirdPersonCamera vue;
     private MoteurDeplacement moteur;
-    private InputAction bouger, marcher, sprinter, sprinterStick, accroupir, sauter, lacher, couvrir;
+    private Telephone telephone;
+    private InputAction bouger, fleches, marcher, sprinter, sprinterStick, accroupir, sauter, lacher, couvrir;
     private ACouvert couvert;
     private Nage nage;
     private Saut saut;
@@ -60,7 +62,9 @@ public class CommandesJoueur : MonoBehaviour
             .With("Down", "<Keyboard>/s")
             .With("Left", "<Keyboard>/a")      // « a » = touche Q sur un clavier AZERTY
             .With("Right", "<Keyboard>/d");
-        bouger.AddCompositeBinding("2DVector")
+        // Les flèches à part : elles sont au téléphone quand il est sorti
+        fleches = new InputAction("BougerAuxFleches", InputActionType.Value);
+        fleches.AddCompositeBinding("2DVector")
             .With("Up", "<Keyboard>/upArrow")
             .With("Down", "<Keyboard>/downArrow")
             .With("Left", "<Keyboard>/leftArrow")
@@ -84,6 +88,7 @@ public class CommandesJoueur : MonoBehaviour
         echelle = GetComponent<MonterEchelle>();
         couvert = GetComponent<ACouvert>();
         nage = GetComponent<Nage>();
+        telephone = GetComponent<Telephone>();
     }
 
     private static InputAction Bouton(string nom, params string[] touches)
@@ -95,7 +100,7 @@ public class CommandesJoueur : MonoBehaviour
 
     private System.Collections.Generic.IEnumerable<InputAction> Toutes()
     {
-        yield return bouger; yield return marcher; yield return sprinter; yield return sprinterStick; yield return accroupir; yield return sauter; yield return lacher; yield return couvrir;
+        yield return bouger; yield return fleches; yield return marcher; yield return sprinter; yield return sprinterStick; yield return accroupir; yield return sauter; yield return lacher; yield return couvrir;
     }
 
     private void OnEnable()
@@ -115,7 +120,8 @@ public class CommandesJoueur : MonoBehaviour
 
     private void Update()
     {
-        Stick = Vector2.ClampMagnitude(bouger.ReadValue<Vector2>(), 1f);
+        bool telephoneSorti = telephone != null && telephone.Ouvert;
+        Stick = Vector2.ClampMagnitude(bouger.ReadValue<Vector2>() + (CommandesTelephone.Actif ? Vector2.zero : fleches.ReadValue<Vector2>()), 1f);
         float force = Stick.magnitude;
         bool bouge = force > 0.1f;
         if (bouge && bouger.activeControl != null) ALaManette = bouger.activeControl.device is Gamepad;
@@ -123,7 +129,7 @@ public class CommandesJoueur : MonoBehaviour
 
         if (marcher.WasPressedThisFrame()) MarcheChoisie = !MarcheChoisie;
         bool sAccroupit = accroupir.WasPressedThisFrame() && !personnage.AccroupiBloque;
-        if ((sAccroupit || lacher.WasPressedThisFrame()) && LacherPrise()) sAccroupit = false;
+        if ((sAccroupit || lacher.WasPressedThisFrame() && !CommandesTelephone.Garde(lacher)) && LacherPrise()) sAccroupit = false;
         if (sAccroupit && couvert != null && couvert.EnCours) { couvert.BasculerAccroupi(); sAccroupit = false; }
         bool dansLEau = nage != null && nage.EnCours;
         if (sAccroupit && !dansLEau) moteur.AccroupiVoulu = !moteur.AccroupiVoulu;
@@ -140,6 +146,12 @@ public class CommandesJoueur : MonoBehaviour
         if (sprinter.WasPressedThisFrame() || sprinterStick.WasPressedThisFrame()) sprintGagne = true;
         visait = personnage.AuPas;
         bool sprinte = SprintMaintenu && moteur.Souffle.PeutSprinter && (!personnage.AuPas || sprintGagne);
+        if (telephoneSorti)
+        {
+            // Sprinter range le téléphone. Sinon il marche, même si la touche était déjà tenue en le sortant.
+            if (bouge && (sprinter.WasPressedThisFrame() || sprinterStick.WasPressedThisFrame())) telephone.Ranger(true);
+            else { sprinte = false; stickAuTrot = false; }
+        }
         Allure allure = sprinte ? Allure.Sprint : MarcheChoisie || personnage.AuPas || !stickAuTrot ? Allure.Marche : Allure.Trot;
 
         // Une fois l'allure choisie, le stick ne règle plus que la petite marche du tout début de sa course
@@ -154,7 +166,11 @@ public class CommandesJoueur : MonoBehaviour
             if (couvert.EnCours && !SprintMaintenu) couvert.SprintRelache = true;
         }
 
-        if (sauter.WasPressedThisFrame()) SauterOuGrimper();
+        if (sauter.WasPressedThisFrame() && !CommandesTelephone.Garde(sauter))
+        {
+            if (telephoneSorti) telephone.Ranger(true);
+            SauterOuGrimper();
+        }
     }
 
     // Dans l'eau : le saut fait monter ou sortir, s'accroupir fait descendre ou plonger

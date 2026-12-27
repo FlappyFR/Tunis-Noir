@@ -30,6 +30,8 @@ public class MoteurDeplacement : MonoBehaviour
     public float MultiplicateurVitesse { get; set; } = 1f;
     /// <summary>Vitesse à garder en marchant avec quelqu'un, en m/s. 0 = la sienne.</summary>
     public float VitesseDeMarche { get; set; }
+    /// <summary>Jamais plus vite que cela, en m/s (téléphone en main). 0 = pas de limite.</summary>
+    public float VitesseMaximale { get; set; }
     /// <summary>Autre ralentissement : eau, bousculade... 1 = aucun.</summary>
     public float FacteurMilieu { get; set; } = 1f;
     public bool SprintInterdit { get; set; }
@@ -414,6 +416,7 @@ public class MoteurDeplacement : MonoBehaviour
             float normale = VitesseDeMarche > 0f && Allure is Allure.Marche or Allure.Trot ? VitesseDeMarche : Reglages.Ligne(Allure).vitesse;
             float v = normale * MultiplicateurVitesse * FacteurMilieu * ReglagesDeplacement.FacteurMontee(Pente);
             if (SurEscalier) v = Mathf.Min(v, Reglages.VitesseEscalier(Allure));
+            if (VitesseMaximale > 0f) v = Mathf.Min(v, VitesseMaximale);
             return Allure == Allure.Immobile ? 0f : v * DirectionVoulue.magnitude;
         }
     }

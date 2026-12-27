@@ -130,6 +130,9 @@ public class TenueArme : MonoBehaviour
         arme.Repliee = Repli > 0.25f;
     }
 
+    /// <summary>1 = la main gauche est prise ailleurs (téléphone) : elle ne vient pas soutenir l'arme.</summary>
+    public float SoutienRetenu { get; set; }
+
     private Pose imposee;
     private float poidsImpose;
     /// <summary>Un autre script place l'arme pour cette image (à couvert) : position de la poignée, direction du canon, poids de 0 à 1.</summary>
@@ -505,7 +508,7 @@ public class TenueArme : MonoBehaviour
             Vector3 poignee = modele.Poignee.position;
             Vector3 versDoigts = a.rotation * doigtsSoutien.normalized;
             Pose tenue = PaumeGauche(poignee + a.rotation * placeSoutien, versDoigts, Vector3.ProjectOnPlane(a.up, versDoigts));
-            force = soutien * w;
+            force = soutien * w * (1f - SoutienRetenu);
             cible = Pose.Melange(animee, tenue, Mathf.SmoothStep(0f, 1f, force));
             Ajouter(PriseSoutien, force);
             flexion = force;

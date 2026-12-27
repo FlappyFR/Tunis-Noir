@@ -72,6 +72,8 @@ public class ThirdPersonCamera : MonoBehaviour
     private Vector3 suivi, vitesseSuivi;
     private float epaule = 1f, vitesseEpaule, epauleLibreDepuis;
     private int epauleChoisie = 1;
+    /// <summary>Épaule choisie par le joueur.</summary>
+    public bool EpauleDroite => epauleChoisie > 0;
     private float ruelle, vitesseRuelle;
     private float elevation, vitesseElevation, reception, tempsReception, forceReception, pasSprint, balancement;
     private float yawAvantLibre, pitchAvantLibre, retourLibre, debutCourse;
@@ -205,7 +207,7 @@ public class ThirdPersonCamera : MonoBehaviour
     private void Update()
     {
         GameCursor.HandleInput();
-        if (changerEpaule.WasPressedThisFrame()) epauleChoisie = -epauleChoisie;
+        if (changerEpaule.WasPressedThisFrame() && !CommandesTelephone.Garde(changerEpaule)) epauleChoisie = -epauleChoisie;
     }
 
     private void SurReception(float hauteur)
@@ -238,7 +240,7 @@ public class ThirdPersonCamera : MonoBehaviour
         float sensibilite = Mathf.Lerp(1f, ReglagesCamera.SensibiliteVisee(r.enVisee.champ, r.marche.champ), viseeProgression);
 
         Vector2 regard = Vector2.zero;
-        if (Cursor.lockState == CursorLockMode.Locked)
+        if (Cursor.lockState == CursorLockMode.Locked && !CommandesTelephone.PrendLaSouris)
             regard = souris.ReadValue<Vector2>() * (r.sensibiliteSouris * sensibilite); // la souris donne déjà un déplacement : jamais multiplié par la durée de l'image
         Vector2 pousse = stick.ReadValue<Vector2>();
         float force = Mathf.InverseLerp(r.zoneMorte, 1f, pousse.magnitude);
@@ -267,8 +269,8 @@ public class ThirdPersonCamera : MonoBehaviour
     private void RegarderAutour(float dt)
     {
         // Flèche du haut : un appui court montre la barre de vie, un appui long regarde autour
-        flecheTenue = regarderAutourManette.IsPressed() ? flecheTenue + dt : 0f;
-        bool tenu = (regarderAutour.IsPressed() || flecheTenue > 0.2f) && !IsAiming && !RegardBloque;
+        flecheTenue = regarderAutourManette.IsPressed() && !CommandesTelephone.Actif ? flecheTenue + dt : 0f;
+        bool tenu = (regarderAutour.IsPressed() && !CommandesTelephone.Actif || flecheTenue > 0.2f) && !IsAiming && !RegardBloque;
         if (tenu && !RegardLibre && retourLibre <= 0f)
         {
             yawAvantLibre = yaw;

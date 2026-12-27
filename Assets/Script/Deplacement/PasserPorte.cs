@@ -40,6 +40,7 @@ public class PasserPorte : MonoBehaviour
     private ArmeAFeu arme;
     private PostureTir posture;
     private InventaireArmes inventaire;
+    private TelephoneEnMain telephone;
     private PlayerVehicleInteraction vehicules;
     private CommandesJoueur commandes;
     private InputAction fermer;
@@ -68,6 +69,7 @@ public class PasserPorte : MonoBehaviour
         arme = GetComponent<ArmeAFeu>();
         posture = GetComponent<PostureTir>();
         inventaire = GetComponent<InventaireArmes>();
+        telephone = GetComponent<TelephoneEnMain>();
         vehicules = GetComponent<PlayerVehicleInteraction>();
         commandes = GetComponent<CommandesJoueur>();
     }
@@ -77,7 +79,9 @@ public class PasserPorte : MonoBehaviour
     private void OnDestroy() => fermer?.Dispose();
 
     private bool ArmeEnMain => inventaire != null && inventaire.CaseVoulue != 0;
-    private bool BrasOccupes => (arme != null && arme.Occupee) || !etats.HautLibre;
+    // Téléphone dans la main gauche : la droite ouvre. Avec une arme dans la droite, il pousse de l'épaule.
+    private bool TelephoneEnMain => telephone != null && telephone.MainPrise;
+    private bool BrasOccupes => (arme != null && arme.Occupee) || !etats.HautLibre || (ArmeEnMain && TelephoneEnMain);
     private bool Vise => posture != null && posture.Fiche != null && posture.Actuelle != global::Posture.AuRepos;
 
     private void Update()
@@ -358,6 +362,7 @@ public class PasserPorte : MonoBehaviour
     private int MainDe(Porte p)
     {
         if (ArmeEnMain) return 0;
+        if (TelephoneEnMain) return 1;
         bool droite = LocalDroite(p, -1f);
         return p.jumelle != null ? (droite ? 0 : 1) : droite ? 1 : 0;
     }
@@ -413,7 +418,7 @@ public class PasserPorte : MonoBehaviour
             if (BrasOccupes || p.Angle > 66f) return;
             Vector3 poignee = p.Point(p.largeur - 0.07f, p.hauteurPoignee, -1f);
             // La main du côté des gonds : il se place de l'autre côté du battant, qui passe devant lui
-            int main = ArmeEnMain ? 0 : LocalDroite(p, 1f) ? 0 : 1;
+            int main = ArmeEnMain ? 0 : TelephoneEnMain ? 1 : LocalDroite(p, 1f) ? 0 : 1;
             Vector3 bras = poignee - squelette.Bras[main].haut.position;
             if (Vector3.Dot(bras, transform.forward) < 0.12f) return; // jamais en travers du corps ni derrière lui
             Poser(main, poignee, -p.FacePoussee, Vector3.up * 0.2f + p.Direction(p.Angle) * (main == 0 ? 1f : -1f) * (LocalDroite(p, 1f) ? 1f : -1f), 0.72f, 0.12f);
@@ -424,7 +429,7 @@ public class PasserPorte : MonoBehaviour
             if (resisteDepuis < 0f && Mathf.Abs(ici.y) > 0.85f) return;
             float cote = ici.y < 0f ? 1f : -1f;
             float secousse = resisteDepuis < 0f ? 0f : Mathf.Sin((Time.time - resisteDepuis) * 28f) * 0.012f * Mathf.Clamp01(1.4f - (Time.time - resisteDepuis) * 2.2f);
-            Poser(ArmeEnMain ? 0 : LocalDroite(p, ici.y) ? 1 : 0, p.Point(p.largeur - 0.07f, p.hauteurPoignee + secousse, cote) , p.FacePoussee * cote, p.Direction(p.Angle) * -1f + Vector3.up * 0.2f, 0.75f, 0.14f);
+            Poser(ArmeEnMain ? 0 : TelephoneEnMain || LocalDroite(p, ici.y) ? 1 : 0, p.Point(p.largeur - 0.07f, p.hauteurPoignee + secousse, cote) , p.FacePoussee * cote, p.Direction(p.Angle) * -1f + Vector3.up * 0.2f, 0.75f, 0.14f);
             return;
         }
         if (BrasOccupes || epaule > 0.4f || ici.y > 0.15f) return;
@@ -432,7 +437,7 @@ public class PasserPorte : MonoBehaviour
         if (distance > 0.95f) return;
         int c = MainDe(p);
         PousserAvec(p, c);
-        if (p.jumelle != null && !ArmeEnMain) PousserAvec(p.jumelle, 1 - c);
+        if (p.jumelle != null && !ArmeEnMain && !TelephoneEnMain) PousserAvec(p.jumelle, 1 - c);
     }
 
     // La main glisse vers les gonds si le bord s'éloigne trop : elle reste sur le battant tant que le bras y arrive

@@ -70,7 +70,7 @@ public class MainsOccupees : MonoBehaviour
         objet = null;
     }
 
-    private bool Libre => moteur.enabled && !moteur.Pilote && moteur.AuSol && !moteur.EstAccroupi && etats.Corps == null && etats.HautLibre && moteur.VitesseSol < vitesseMaximum && moteur.FaceVers == Vector3.zero
+    private bool Libre => moteur.enabled && !moteur.Pilote && moteur.AuSol && !moteur.EstAccroupi && etats.Corps == null && etats.Haut == null && etats.HautLibre && moteur.VitesseSol < vitesseMaximum && moteur.FaceVers == Vector3.zero
                           && (inventaire == null || (inventaire.CaseEnMain == 0 && inventaire.CaseVoulue == 0)) && (nage == null || nage.Profondeur < 0.8f) && (equilibre == null || equilibre.Vide == Vector3.zero);
 
     private void Update()

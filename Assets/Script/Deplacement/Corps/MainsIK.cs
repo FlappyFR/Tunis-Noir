@@ -56,6 +56,13 @@ public class MainsIK : MonoBehaviour
         (m.Point, m.normale, m.doigts, m.voulu, m.duree, m.demandee, m.auSol, m.os, m.coude) = (point, normale, doigts, poids, duree, true, false, null, coude);
     }
 
+    /// <summary>Place directement le poignet : repere = avant vers les doigts, haut vers le pouce. Pour tenir un objet dont la prise est connue.</summary>
+    public void PoserLePoignet(int cote, Vector3 poignet, Quaternion repere, float poids = 1f, float duree = 0.12f, float[] pliure = null, Vector3 coude = default)
+    {
+        Vector3 doigts = repere * Vector3.forward, n = Vector3.Cross(repere * Vector3.up, doigts) * (cote == 0 ? -1f : 1f);
+        Poser(cote, poignet + doigts * paume - n * epaisseur, n, doigts, poids, duree, pliure, coude);
+    }
+
     /// <summary>
     /// La main se pose sur le corps lui-même (blessure, gorge, front) et suit l'os. À redemander à chaque image.
     /// decalage, normale et doigts : dans le repère du personnage debout (x droite, y haut, z devant).

@@ -1,0 +1,387 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+/// <summary>
+/// Un vrai téléphone, tenu de la main gauche (docs/TELEPHONE.md, partie 1) : la main va à la poche, le lève devant le visage,
+/// le pouce suit l'endroit touché, la tête regarde l'écran. Aucune touche et aucune application ici : un PNJ peut s'en servir aussi.
+/// </summary>
+[DefaultExecutionOrder(58)] // après tous ceux qui demandent une main, juste avant MainsIK
+[RequireComponent(typeof(MainsIK), typeof(Squelette))]
+[DisallowMultipleComponent]
+public class TelephoneEnMain : MonoBehaviour
+{
+    public enum Etape { Range, Sort, EnMain, Rentre }
+
+    public Etape Actuelle { get; private set; }
+    /// <summary>L'objet est visible.</summary>
+    public bool Visible => objet != null && objet.activeSelf;
+    /// <summary>Le pouce est prêt : on peut toucher l'écran.</summary>
+    public bool Pret => Actuelle == Etape.EnMain && pret >= R.pouce;
+    /// <summary>Main gauche prise par le téléphone, même pendant qu'il le range.</summary>
+    public bool MainPrise => Actuelle != Etape.Range;
+    /// <summary>L'écran éclaire. Allumé en levant le téléphone, éteint dès qu'il le range.</summary>
+    public bool EcranAllume => Actuelle == Etape.EnMain;
+    /// <summary>Il regarde devant lui, ou quelqu'un, au lieu de l'écran.</summary>
+    public bool LeveLesYeux { get; private set; }
+    public GameObject Objet => objet;
+    /// <summary>Distance entre le bout du pouce et l'endroit touché, en mètres.</summary>
+    public float EcartDuPouce { get; private set; }
+
+    /// <summary>Le téléphone est entièrement rangé.</summary>
+    public event Action EstRange;
+    /// <summary>Un geste plus important a pris les bras.</summary>
+    public event Action Coupe;
+
+    private ReglagesTelephone R;
+    private MainsIK mains;
+    private Squelette corps;
+    private Regard regard;
+    private MoteurDeplacement moteur;
+    private GestionnaireEtats etats;
+    private TenueArme tenue;
+    private Etat etat;
+    private GameObject objet;
+    private Renderer ecran;
+    private Light lueur;
+    private MaterialPropertyBlock bloc;
+    private Texture image;
+
+    private float main, leve, pret, dureeRangement;   // main : 0 = libre, 1 = dans la poche ; leve : 0 = poche, 1 = devant les yeux
+    private Vector3 tete;                              // tête, lissée, dans le repère du personnage
+    private bool teteConnue;
+    private float prochainCoupDOeil, finCoupDOeil, prochaineVigilance;
+    private static readonly Collider[] autour = new Collider[32];
+
+    private readonly float[] doigts = new float[16], prise = new float[16];
+    private readonly List<(float[] pose, Vector3 bout, float cout)> pouces = new List<(float[], Vector3, float)>(); // bout du pouce, dans le repère du téléphone
+    /// <summary>De combien les doigts entrent dans le téléphone, en mètres (essais).</summary>
+    public float DoigtsDedans { get; private set; }
+    private readonly float[] pouce = new float[4], pouceVoulu = new float[4];
+    private Vector2 touche = new Vector2(0.6f, 0.45f);
+    private bool appuie;
+
+    private void Awake()
+    {
+        R = ReglagesTelephone.ParDefaut;
+        mains = GetComponent<MainsIK>();
+        corps = GetComponent<Squelette>();
+        regard = GetComponent<Regard>();
+        moteur = GetComponent<MoteurDeplacement>();
+        etats = GetComponent<GestionnaireEtats>();
+        etat = new Etat("Téléphone", Priorites.Geste) { Canal = Canal.Haut, Fin = coupe => { if (coupe) Lacher(); } };
+        bloc = new MaterialPropertyBlock();
+        if (!TryGetComponent<PoseDuTelephone>(out _)) gameObject.AddComponent<PoseDuTelephone>();
+    }
+
+    private void OnDisable() => Lacher();
+    private void OnDestroy() { if (objet != null) Destroy(objet); }
+
+    // ------------------------------------------------------------------
+    // Ordres
+    // ------------------------------------------------------------------
+
+    /// <summary>Commence à le sortir. Repart de là où est la main s'il était en train de le ranger. Faux si les bras sont pris.</summary>
+    public bool Sortir()
+    {
+        if (!isActiveAndEnabled || !corps.Valide) return false;
+        if (Actuelle is Etape.Sort or Etape.EnMain) return true;
+        if (etats != null && !etat.EnCours && (!etats.HautLibre || !etats.Demander(etat))) return false;
+        if (Actuelle == Etape.Range) { main = leve = 0f; teteConnue = false; PreparerLObjet(); }
+        Actuelle = Etape.Sort;
+        pret = 0f;
+        prochainCoupDOeil = 0f;
+        return true;
+    }
+
+    /// <summary>Le remet dans la poche. vite : il vise, court ou reçoit un coup.</summary>
+    public void Ranger(bool vite = false)
+    {
+        if (Actuelle == Etape.Range) return;
+        dureeRangement = Actuelle == Etape.Rentre && !vite ? dureeRangement : vite ? R.rangerVite : R.ranger;
+        Actuelle = Etape.Rentre;
+        appuie = false;
+    }
+
+    /// <summary>Endroit de l'écran sous le pouce (0 à 1, depuis le coin en bas à gauche), et s'il appuie.</summary>
+    public void Toucher(Vector2 endroit, bool appuyer) => (touche, appuie) = (new Vector2(Mathf.Clamp01(endroit.x), Mathf.Clamp01(endroit.y)), appuyer);
+
+    /// <summary>L'image affichée sur l'objet.</summary>
+    public void Afficher(Texture texture) => image = texture;
+
+    // Tout de suite, sans geste : le corps fait autre chose de plus important
+    private void Lacher()
+    {
+        if (Actuelle == Etape.Range) return;
+        Ranger(true);
+        Finir();
+        Coupe?.Invoke();
+    }
+
+    private void Finir()
+    {
+        Actuelle = Etape.Range;
+        main = leve = pret = 0f;
+        appuie = LeveLesYeux = false;
+        if (objet != null) objet.SetActive(false);
+        if (tenue != null) tenue.SoutienRetenu = 0f;
+        if (etat.EnCours) etats.Terminer(etat);
+        EstRange?.Invoke();
+    }
+
+    // ------------------------------------------------------------------
+    // Temps, regard
+    // ------------------------------------------------------------------
+
+    private void Update()
+    {
+        if (Actuelle == Etape.Range) return;
+        float dt = Time.deltaTime;
+        switch (Actuelle)
+        {
+            case Etape.Sort:
+                if (main < 1f) { float reste = main * R.versLaPoche + dt - R.versLaPoche; main = Mathf.Min(1f, main + dt / R.versLaPoche); if (main < 1f) break; dt = Mathf.Max(0f, reste); objet.SetActive(true); }
+                leve = Mathf.Min(1f, leve + dt / R.lever);
+                if (leve >= 1f) { Actuelle = Etape.EnMain; prochainCoupDOeil = Time.time + UnityEngine.Random.Range(R.leveLesYeux.x, R.leveLesYeux.y); }
+                break;
+            case Etape.EnMain: pret += dt; break;
+            case Etape.Rentre:
+                // Deux tiers du temps pour descendre, un tiers pour ressortir la main vide
+                if (leve > 0f) { leve -= dt / (dureeRangement * 0.65f); if (leve > 0f) break; leve = 0f; objet.SetActive(false); }
+                else main -= dt / (dureeRangement * 0.35f);
+                if (main <= 0f) { Finir(); return; }
+                break;
+        }
+        Regarder();
+    }
+
+    private void Regarder()
+    {
+        if (regard == null || Actuelle == Etape.Rentre || leve < 0.35f) { LeveLesYeux = false; return; }
+        if (Time.time > prochaineVigilance) { prochaineVigilance = Time.time + 0.25f; Vigilance(); }
+        // En marchant, il vérifie de temps en temps où il va
+        bool marche = moteur != null && moteur.VitesseSol > 0.3f;
+        if (marche && Actuelle == Etape.EnMain && Time.time > prochainCoupDOeil)
+        {
+            finCoupDOeil = Time.time + R.dureeDuCoupDOeil;
+            prochainCoupDOeil = finCoupDOeil + UnityEngine.Random.Range(R.leveLesYeux.x, R.leveLesYeux.y);
+        }
+        bool devant = marche && Time.time < finCoupDOeil;
+        LeveLesYeux = devant || regard.Priorite < 3;
+        if (devant) regard.Attirer(3, transform.position + moteur.Vitesse.normalized * 7f + Vector3.up * 1.3f, 0.15f);
+        else if (objet != null) regard.Attirer(3, objet.transform.position, 0.15f);
+    }
+
+    // Quelqu'un vient vers lui, ou une voiture approche : il lève les yeux
+    private void Vigilance()
+    {
+        int n = Physics.OverlapSphereNonAlloc(transform.position + Vector3.up, 16f, autour, ~0, QueryTriggerInteraction.Ignore);
+        float mieux = 2.2f; // secondes avant qu'il soit sur lui
+        Transform danger = null;
+        bool voiture = false;
+        for (int i = 0; i < n; i++)
+        {
+            var c = autour[i];
+            if (c.transform.IsChildOf(transform)) continue;
+            var corpsRigide = c.attachedRigidbody;
+            bool auto = corpsRigide != null && !corpsRigide.isKinematic && corpsRigide.mass > 300f;
+            Vector3 v = auto ? corpsRigide.linearVelocity : c is CharacterController p ? p.velocity : Vector3.zero;
+            if (v.sqrMagnitude < 0.25f) continue;
+            Vector3 vers = Vector3.ProjectOnPlane(transform.position - c.transform.position, Vector3.up);
+            float d = vers.magnitude - (auto ? 2.2f : 0.5f);
+            if (!auto && d > 4f || Vector3.Angle(v, vers) > (auto ? 14f : 25f)) continue;
+            float t = Mathf.Max(0f, d) / v.magnitude;
+            if (t >= mieux && (!auto || voiture)) continue;
+            if (t < mieux || auto && t < 3f) (mieux, danger, voiture) = (t, c.transform, auto);
+        }
+        if (danger == null) return;
+        if (!voiture && danger.GetComponentInChildren<Animator>() is { isHuman: true } a) danger = a.GetBoneTransform(HumanBodyBones.Head);
+        regard.Attirer(voiture ? 1 : 2, danger, 0.6f);
+    }
+
+    // ------------------------------------------------------------------
+    // La main
+    // ------------------------------------------------------------------
+
+    // Place du téléphone dans la main. x = côté paume, y = pouce, z = doigts. L'écran regarde à l'opposé de la paume.
+    private Quaternion DansLaMain()
+    {
+        float a = R.angle * Mathf.Deg2Rad;
+        Vector3 haut = Vector3.forward * Mathf.Cos(a) + Vector3.up * Mathf.Sin(a);
+        return Quaternion.AngleAxis(R.penche, haut) * Quaternion.LookRotation(Vector3.left, haut);
+    }
+
+    private void LateUpdate()
+    {
+        if (Actuelle == Etape.Range || !corps.Valide) return;
+        if (!corps.Animator.enabled) { Lacher(); return; }
+        float dt = Time.deltaTime;
+        Quaternion repere = Quaternion.Euler(0f, transform.eulerAngles.y + (regard != null ? regard.Torse * 0.7f : 0f), 0f);
+
+        // Devant les yeux : il suit la tête avec un peu de retard
+        Vector3 t = Quaternion.Inverse(repere) * (corps.Tete.position - transform.position);
+        tete = teteConnue ? Vector3.Lerp(tete, t, 1f - Mathf.Exp(-dt / R.retard)) : t;
+        teteConnue = true;
+        Vector3 place = tete + R.place, yeux = tete + R.yeux, vue = (place - yeux).normalized;
+        Quaternion telephone = Quaternion.LookRotation(vue, Vector3.ProjectOnPlane(Vector3.up, vue));
+        Quaternion dansLaMain = DansLaMain();
+        Quaternion mainHaut = telephone * Quaternion.Inverse(dansLaMain);
+        Vector3 poignetHaut = place - mainHaut * R.dansLaMain;
+
+        // Dans la poche : la paume contre la cuisse, les doigts vers le bas
+        Quaternion os = Quaternion.Inverse(repere) * corps.Bassin.rotation * Quaternion.Inverse(corps.Repos(corps.Bassin));
+        Vector3 doigtsBas = os * new Vector3(0.16f, -1f, 0.16f).normalized, normale = Vector3.ProjectOnPlane(os * new Vector3(-0.93f, 0.1f, 0.34f), doigtsBas).normalized;
+        Quaternion mainBas = Quaternion.LookRotation(doigtsBas, Vector3.Cross(doigtsBas, -normale));
+        // Elle s'enfonce, puis elle ressort avec le téléphone
+        float dedans = leve > 0f ? Mathf.Clamp01(1f - leve * 5f) : Mathf.SmoothStep(0f, 1f, (main - 0.55f) / 0.45f);
+        Vector3 poignetBas = Quaternion.Inverse(repere) * (corps.Bassin.position - transform.position) + os * new Vector3(-0.142f, -0.005f + 0.05f * (1f - dedans), 0.05f) - doigtsBas * 0.0f + normale * 0.03f;
+
+        // Le chemin passe devant le ventre, pas à travers
+        float s = Mathf.SmoothStep(0f, 1f, leve);
+        Vector3 milieu = Vector3.Lerp(poignetBas, poignetHaut, 0.4f) + new Vector3(-0.09f, 0f, 0.13f);
+        Vector3 poignet = Vector3.Lerp(Vector3.Lerp(poignetBas, milieu, s), Vector3.Lerp(milieu, poignetHaut, s), s);
+        Quaternion rotation = Quaternion.Slerp(mainBas, mainHaut, Mathf.SmoothStep(0f, 1f, leve * 1.15f));
+
+        AvancerLePouce(dt);
+        float serre = Actuelle == Etape.Sort && main < 1f ? 0f : 1f;
+        for (int i = 0; i < 16; i++) doigts[i] = Mathf.Lerp(Doigts.Plats[i], i < 3 ? pouce[i] : i == 15 ? pouce[3] : prise[i], serre);
+
+        mains.Reserver(0);
+        float duree = Actuelle == Etape.Rentre && leve <= 0f ? dureeRangement * 0.35f : R.versLaPoche * 0.8f;
+        mains.PoserLePoignet(0, transform.position + repere * poignet, repere * rotation, Actuelle == Etape.Rentre && leve <= 0f ? 0f : 1f, duree, doigts, Vector3.Lerp(new Vector3(-0.5f, -0.2f, -1f), R.coude, s));
+        if (tenue != null || TryGetComponent(out tenue)) tenue.SoutienRetenu = Mathf.Clamp01(main * 1.5f);
+        Eclairer();
+    }
+
+    // ------------------------------------------------------------------
+    // Le pouce
+    // ------------------------------------------------------------------
+
+    private static readonly Vector3 boite = new Vector3(0.0359f, 0.0751f, 0.0041f);
+
+    // De combien ce doigt entre dans le téléphone, chair comprise. p : base, articulations et bout, dans le repère du téléphone.
+    private float Dedans(Vector3[] p)
+    {
+        float pire = 0f;
+        for (int k = 0; k < 3; k++)
+            for (int j = 1; j <= 4; j++)
+            {
+                Vector3 q = Vector3.Lerp(p[k], p[k + 1], j / 4f);
+                var dehors = new Vector3(Mathf.Abs(q.x) - boite.x, Mathf.Abs(q.y) - boite.y, Mathf.Abs(q.z) - boite.z);
+                float d = Vector3.Max(dehors, Vector3.zero).magnitude + Mathf.Min(0f, Mathf.Max(dehors.x, Mathf.Max(dehors.y, dehors.z)));
+                pire = Mathf.Max(pire, R.chair - d);
+            }
+        return pire;
+    }
+
+    // Une fois pour toutes : les quatre doigts entourent le bord droit, et toutes les places que le pouce peut atteindre
+    private void ChercherLaPrise()
+    {
+        var d = corps.Doigts[0];
+        Quaternion versLeTelephone = Quaternion.Inverse(DansLaMain());
+        var p = new Vector3[4];
+        bool Lire(int doigt, float a, float b, float c, float o)
+        {
+            if (!d.Points(doigt, a, b, c, o, p)) return false;
+            for (int k = 0; k < 4; k++) p[k] = versLeTelephone * (p[k] - R.dansLaMain);
+            return true;
+        }
+        Doigts.Pommeau.CopyTo(prise, 0);
+        DoigtsDedans = 0f;
+        for (int i = 1; i < 5; i++)
+        {
+            float mieux = float.PositiveInfinity, dedans = 0f;
+            for (float a = 0f; a <= 84f; a += 6f)
+                for (float b = 0f; b <= 96f; b += 6f)
+                    for (float c = 6f; c <= 60f; c += 9f)
+                    {
+                        if (!Lire(i, a, b, c, 0f)) return;
+                        float entre = Dedans(p);
+                        // Le bout du doigt sur la tranche droite, à peine au-dessus de l'écran ; les phalanges se plient ensemble
+                        float cout = Mathf.Abs(p[3].x - (boite.x + R.chair)) * 1.2f + Mathf.Abs(p[3].z + 0.001f) + entre * 9f + Mathf.Abs(c - b * 0.6f) * 0.00012f + a * 0.00003f;
+                        if (cout >= mieux) continue;
+                        (mieux, dedans) = (cout, entre);
+                        (prise[i * 3], prise[i * 3 + 1], prise[i * 3 + 2]) = (a, b, c);
+                    }
+            DoigtsDedans = Mathf.Max(DoigtsDedans, dedans);
+        }
+        for (float o = -30f; o <= 60f; o += 10f)
+            for (float a = -20f; a <= 44f; a += 8f)
+                for (float b = 0f; b <= 60f; b += 12f)
+                    for (float c = 0f; c <= 48f; c += 16f)
+                    {
+                        if (!Lire(0, a, b, c, o)) return;
+                        float entre = Dedans(p);
+                        // Il passe devant l'écran, jamais derrière le téléphone
+                        if (entre > 0.004f || p[3].z > -boite.z - 0.006f || p[2].z > 0f) continue;
+                        pouces.Add((new[] { a, b, c, o }, p[3], entre * 0.02f + (Mathf.Abs(o) + Mathf.Abs(a)) * 0.0000004f));
+                    }
+    }
+
+    private void AvancerLePouce(float dt)
+    {
+        // L'écran : 67,6 × 146,5 mm, à 4,1 mm devant le centre. Le bout du pouce fait 8 mm d'épaisseur.
+        var cible = new Vector3((touche.x - 0.5f) * 0.0676f, (touche.y - 0.5f) * 0.1465f, -0.0041f - (appuie ? 0.0075f : 0.017f));
+        float mieux = float.PositiveInfinity;
+        foreach (var (pose, bout, dedans) in pouces)
+        {
+            Vector3 e = bout - cible;
+            float cout = e.sqrMagnitude + dedans * 0.1f;
+            if (cout >= mieux) continue;
+            mieux = cout;
+            pose.CopyTo(pouceVoulu, 0);
+            EcartDuPouce = new Vector2(e.x, e.y).magnitude;
+        }
+        float k = 1f - Mathf.Exp(-dt / 0.035f);
+        for (int i = 0; i < 4; i++) pouce[i] = Mathf.Lerp(pouce[i], pouceVoulu[i], k);
+    }
+
+    // ------------------------------------------------------------------
+    // L'objet
+    // ------------------------------------------------------------------
+
+    private void PreparerLObjet()
+    {
+        if (objet != null) return;
+        objet = R.modele != null ? Instantiate(R.modele) : GameObject.CreatePrimitive(PrimitiveType.Cube);
+        objet.name = "Téléphone de " + name;
+        if (R.modele == null) { Destroy(objet.GetComponent<Collider>()); objet.transform.localScale = new Vector3(0.0718f, 0.1502f, 0.0082f); }
+        var e = objet.transform.Find("Ecran");
+        ecran = e != null ? e.GetComponent<Renderer>() : null;
+        lueur = objet.GetComponentInChildren<Light>(true);
+        objet.SetActive(false);
+        ChercherLaPrise();
+        pouceVoulu.CopyTo(pouce, 0);
+    }
+
+    private void Eclairer()
+    {
+        float force = EcranAllume ? 1f : 0f;
+        if (ecran != null)
+        {
+            bloc.SetColor("_EmissionColor", Color.white * (force * R.luminosite));
+            if (image != null) bloc.SetTexture("_EmissionMap", image);
+            ecran.SetPropertyBlock(bloc);
+        }
+        if (lueur != null) { lueur.enabled = force > 0f; lueur.intensity = R.lueur * force; }
+    }
+
+    /// <summary>Appelé par PoseDuTelephone, quand la main est à sa place définitive.</summary>
+    internal void PlacerLObjet()
+    {
+        if (!Visible || !corps.Valide) return;
+        var main = corps.Bras[0].bas;
+        Quaternion q = main.rotation * corps.Doigts[0].Repere;
+        objet.transform.SetPositionAndRotation(main.position + q * R.dansLaMain, q * DansLaMain());
+    }
+}
+
+/// <summary>Garde le téléphone dans la main, une fois la main à sa place définitive.</summary>
+[DefaultExecutionOrder(101)] // après MainsIK, AdoucirMembres et TenueArme
+[DisallowMultipleComponent]
+public class PoseDuTelephone : MonoBehaviour
+{
+    private TelephoneEnMain main;
+    private void Awake() => main = GetComponent<TelephoneEnMain>();
+    private void LateUpdate() => main.PlacerLObjet();
+}

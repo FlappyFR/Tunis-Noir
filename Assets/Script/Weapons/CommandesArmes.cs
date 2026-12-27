@@ -43,6 +43,9 @@ public class CommandesArmes : MonoBehaviour
     private int choixEnAttente = -1;
 
     private bool brasLibres => etats == null || etats.HautLibre;
+    private Telephone telephone;
+    // Le téléphone garde le clic droit, le clic gauche et la molette tant qu'il est sorti
+    private bool viserTenu => viser.IsPressed() && !CommandesTelephone.Actif;
 
     private void Awake()
     {
@@ -95,6 +98,7 @@ public class CommandesArmes : MonoBehaviour
         menace = GetComponent<AimThreat>();
         etats = personnage.Etats;
         couvert = GetComponent<ACouvert>();
+        telephone = GetComponent<Telephone>();
         if (etats != null) etats.HautPris += LibererLesBras;
         vue = FindAnyObjectByType<ThirdPersonCamera>();
         if (vue == null) return;
@@ -114,7 +118,7 @@ public class CommandesArmes : MonoBehaviour
         GererLaRoue();
 
         // Une fenêtre avec des boutons est ouverte (panneau de test) : la souris ne tire pas
-        bool sourisOccupee = GameCursor.SourisLibre;
+        bool sourisOccupee = GameCursor.SourisLibre || CommandesTelephone.Actif;
         if (!brasLibres)
         {
             GarderEnMemoire(sourisOccupee);
@@ -126,7 +130,7 @@ public class CommandesArmes : MonoBehaviour
         if (choixEnAttente >= 0) { inventaire.Choisir(choixEnAttente); choixEnAttente = -1; }
         if (!roue.Ouverte)
         {
-            if (viseeAttendRelachement && !viser.IsPressed()) viseeAttendRelachement = false;
+            if (viseeAttendRelachement && !viserTenu) viseeAttendRelachement = false;
             ChangerDArme(sourisOccupee);
             if (ramasser.WasPressedThisFrame()) inventaire.Ramasser();
             if (lacher.WasPressedThisFrame()) inventaire.Lacher();
@@ -134,8 +138,12 @@ public class CommandesArmes : MonoBehaviour
 
         arme.TirBloque = roue.Ouverte;
         posture.BloquerLaVisee(roue.Ouverte);
-        arme.Viser(viser.IsPressed() && !viseeAttendRelachement && !sourisOccupee);
-        if (recharger.WasPressedThisFrame()) arme.Recharger();
+        arme.Viser(viserTenu && !viseeAttendRelachement && !sourisOccupee);
+        if (recharger.WasPressedThisFrame())
+        {
+            if (telephone != null && arme.AUneArme) telephone.Ranger(true);
+            arme.Recharger();
+        }
 
         if (arme.AUneArme && !sourisOccupee && !ClicDeCapture)
         {
@@ -186,8 +194,8 @@ public class CommandesArmes : MonoBehaviour
     {
         bool levee = posture.Fiche != null && posture.Actuelle != Posture.AuRepos;
         personnage.MultiplicateurVitesse = posture.MultiplicateurVitesse;
-        personnage.FaceALaCamera = levee || (arme.Occupee && viser.IsPressed());
-        personnage.AuPas = brasLibres && arme.AUneArme && viser.IsPressed() && !viseeAttendRelachement && !roue.Ouverte && !GameCursor.SourisLibre;
+        personnage.FaceALaCamera = levee || (arme.Occupee && viserTenu);
+        personnage.AuPas = brasLibres && arme.AUneArme && viserTenu && !viseeAttendRelachement && !roue.Ouverte && !GameCursor.SourisLibre;
         personnage.TirRecent = Time.timeAsDouble - arme.DernierTir.moment < 0.5 || arme.TirEnAttente;
         personnage.AccroupiBloque = roue.Ouverte || roue.ImageDeFermeture == Time.frameCount;
 
@@ -195,7 +203,7 @@ public class CommandesArmes : MonoBehaviour
         {
             // Pendant une recharge en gardant la visée, la caméra ne recule pas pour revenir aussitôt
             bool course = posture.Mouvement == Mouvement.Course || posture.Mouvement == Mouvement.Sprint;
-            vue.IsAiming = posture.ViseeActive || (arme.Occupee && viser.IsPressed() && !roue.Ouverte && !course);
+            vue.IsAiming = posture.ViseeActive || (arme.Occupee && viserTenu && !roue.Ouverte && !course);
             vue.ArmeLevee = levee && !vue.IsAiming;
             if (posture.Fiche != null) vue.DureeVisee = ConversionStats.LeverEnVisee(posture.Fiche.Mobilite);
             vue.RegardBloque = roue.Ouverte;
@@ -259,6 +267,7 @@ public class CommandesArmes : MonoBehaviour
         }
         else if (debutAppui >= 0f && roueTouche.IsPressed() && Time.unscaledTime - debutAppui >= dureeAppuiCourt)
         {
+            if (telephone != null) telephone.Ranger(true);
             roue.Ouvrir();
         }
 

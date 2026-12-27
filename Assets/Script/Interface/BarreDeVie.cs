@@ -169,7 +169,7 @@ public class BarreDeVie : MonoBehaviour
     private void Update()
     {
         // Au volant, la même touche sert au klaxon
-        if (montrer.WasPressedThisFrame() && !((corps != null || TryGetComponent(out corps)) && corps.Assis)) Bouger();
+        if (montrer.WasPressedThisFrame() && !CommandesTelephone.Garde(montrer) && !((corps != null || TryGetComponent(out corps)) && corps.Assis)) Bouger();
 
         float cible = DoitEtreVisible ? 1f : 0f;
         if (groupe.alpha != cible)

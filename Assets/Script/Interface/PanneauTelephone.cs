@@ -1,0 +1,21 @@
+using UnityEngine;
+
+/// <summary>Panneau de test du téléphone (touche F5). Un deuxième appui libère la souris et montre les boutons.</summary>
+[DisallowMultipleComponent]
+public class PanneauTelephone : PanneauBase
+{
+    protected override string Touche => "f5";
+
+    protected override void Awake()
+    {
+        base.Awake();
+        Ajouter("Téléphone", () => T == null ? "-" : T.Main.Actuelle + (T.Main.Pret ? ", prêt" : "") + (T.Refus != "" ? $" (refusé : {T.Refus})" : ""));
+        Ajouter("Regard", () => T == null ? "-" : T.Main.LeveLesYeux ? "devant lui" : T.Ouvert ? "l'écran" : "libre");
+        Ajouter("Calme depuis", () => float.IsInfinity(Affrontement.Calme) ? "toujours" : $"{Affrontement.Calme:0} s");
+        Ajouter("Heure", () => HeureJeu.Texte);
+        AjouterBouton("Sortir / ranger", () => { if (T == null) return; if (T.Ouvert) T.Ranger(); else T.Sortir(); });
+        AjouterBouton("Une heure plus tard", () => HeureJeu.Avancer(1.0));
+    }
+
+    private static Telephone T => Telephone.DuJoueur;
+}

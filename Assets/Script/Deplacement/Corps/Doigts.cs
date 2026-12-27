@@ -127,6 +127,30 @@ public sealed class Doigts
         return bouts[(doigt, pose)] = place;
     }
 
+    /// <summary>
+    /// Place de la base, des deux articulations et du bout d'un doigt pour ces flexions, dans le repère de la main (x = côté droit du repère, y = pouce, z = doigts).
+    /// Calcul pur : aucun os ne bouge. Sert à chercher une prise. opposition : pour le pouce seulement.
+    /// </summary>
+    public bool Points(int doigt, float a, float b, float c, float opposition, Vector3[] p)
+    {
+        if (os[doigt, 0] == null || os[doigt, 1] == null || os[doigt, 2] == null || os[doigt, 0].parent != mainOs) return false;
+        float taille = mainOs.lossyScale.x;
+        Quaternion q0 = repos[doigt, 0];
+        if (doigt == 0) q0 *= Quaternion.AngleAxis(opposition, axeOpposition);
+        q0 *= Quaternion.AngleAxis(a, axe[doigt, 0]);
+        Quaternion q1 = q0 * repos[doigt, 1] * Quaternion.AngleAxis(b, axe[doigt, 1]), q2 = q1 * repos[doigt, 2] * Quaternion.AngleAxis(c, axe[doigt, 2]);
+        Vector3 l1 = os[doigt, 1].localPosition, l2 = os[doigt, 2].localPosition;
+        // La dernière phalange continue tout droit, un peu plus courte que celle d'avant
+        Vector3 bout = Quaternion.Inverse(repos[doigt, 2]) * l2 * 0.85f;
+        p[0] = os[doigt, 0].localPosition;
+        p[1] = p[0] + q0 * l1;
+        p[2] = p[1] + q1 * l2;
+        p[3] = p[2] + q2 * bout;
+        Quaternion versLaMain = Quaternion.Inverse(Repere);
+        for (int i = 0; i < 4; i++) p[i] = versLaMain * (p[i] * taille);
+        return true;
+    }
+
     /// <summary>Entre le pouce et l'index, dans le repère de la main : là où l'on pince.</summary>
     public Vector3 PlaceDeLaPince(float[] pose) => (PlaceDuBout(0, pose) + PlaceDuBout(1, pose)) * 0.5f;
 

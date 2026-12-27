@@ -1,0 +1,146 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+/// <summary>
+/// Les touches du téléphone (docs/TELEPHONE.md, « Commandes »). Aucune application ne lit une touche elle-même.
+///   F / flèche droite de la manette : sortir. F court : ranger.
+///   Souris ou flèches : se déplacer. Clic gauche, Entrée, A : valider. Clic droit court, Retour arrière, B : retour.
+///   Clic droit tenu ou gâchette : viser. Molette enfoncée ou stick droit : tourner la caméra.
+/// Tant que le téléphone est sorti, ces touches lui appartiennent (Actif) : les armes, le saut, la caméra et la vie les ignorent.
+/// </summary>
+[DefaultExecutionOrder(-25)] // avant CommandesArmes et CommandesJoueur
+[RequireComponent(typeof(Telephone))]
+[DisallowMultipleComponent]
+public class CommandesTelephone : MonoBehaviour
+{
+    /// <summary>Le téléphone a la souris, les flèches, A, B et la croix de la manette.</summary>
+    public static bool Actif { get; private set; }
+    /// <summary>La souris bouge le pouce, pas la caméra.</summary>
+    public static bool PrendLaSouris => Actif && !(Mouse.current != null && Mouse.current.middleButton.isPressed);
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] private static void Vider() => Actif = false;
+
+    /// <summary>Cette touche de la manette sert au téléphone en ce moment : les autres scripts l'ignorent.</summary>
+    public static bool Garde(InputAction a) => Actif && a.activeControl != null && a.activeControl.device is Gamepad;
+
+    private Telephone telephone;
+    private InventaireArmes inventaire;
+    private ReglagesTelephone R;
+    private InputAction sortir, sortirManette, haut, bas, gauche, droite, valider, clic, retour, retourSouris, retourManette, gachette, souris, molette;
+    private InputAction[] toutes;
+    private float tenueSortir = -1f, tenueRetour = -1f, tenueB = -1f, repetition;
+    private ActionTelephone direction;
+    private bool attendRelachement, ouvertParCetAppui;
+
+    private void Awake()
+    {
+        telephone = GetComponent<Telephone>();
+        R = ReglagesTelephone.ParDefaut;
+        toutes = new[]
+        {
+            sortir = Bouton("Telephone", "<Keyboard>/f"), sortirManette = Bouton("TelephoneManette", "<Gamepad>/dpad/right"),
+            haut = Bouton("TelHaut", "<Keyboard>/upArrow", "<Gamepad>/dpad/up"), bas = Bouton("TelBas", "<Keyboard>/downArrow", "<Gamepad>/dpad/down"),
+            gauche = Bouton("TelGauche", "<Keyboard>/leftArrow", "<Gamepad>/dpad/left"), droite = Bouton("TelDroite", "<Keyboard>/rightArrow", "<Gamepad>/dpad/right"),
+            valider = Bouton("TelValider", "<Keyboard>/enter", "<Keyboard>/numpadEnter", "<Gamepad>/buttonSouth"), clic = Bouton("TelClic", "<Mouse>/leftButton"),
+            retour = Bouton("TelRetour", "<Keyboard>/backspace"), retourSouris = Bouton("TelRetourSouris", "<Mouse>/rightButton"), retourManette = Bouton("TelRetourB", "<Gamepad>/buttonEast"),
+            gachette = Bouton("TelViser", "<Gamepad>/leftTrigger"),
+            souris = new InputAction("TelSouris", InputActionType.Value, "<Mouse>/delta"), molette = new InputAction("TelMolette", InputActionType.Value, "<Mouse>/scroll/y"),
+        };
+    }
+
+    private static InputAction Bouton(string nom, params string[] touches)
+    {
+        var a = new InputAction(nom, InputActionType.Button);
+        foreach (var t in touches) a.AddBinding(t);
+        return a;
+    }
+
+    private void Start() => inventaire = GetComponent<InventaireArmes>();
+    private void OnEnable() { foreach (var a in toutes) a.Enable(); }
+    private void OnDisable() { foreach (var a in toutes) a.Disable(); Actif = false; Oublier(); }
+    private void OnDestroy() { foreach (var a in toutes) a.Dispose(); }
+
+    private void Oublier() { tenueSortir = tenueRetour = tenueB = -1f; repetition = 0f; attendRelachement = ouvertParCetAppui = false; }
+
+    private bool UneArmeEnMain => inventaire != null && inventaire.CaseVoulue != 0;
+
+    // Touches partagées avec le jeu : après la fermeture, elles ne lui reviennent qu'une fois relâchées
+    private bool Enfoncees => valider.IsPressed() || clic.IsPressed() || retourSouris.IsPressed() || retourManette.IsPressed() || haut.IsPressed() || bas.IsPressed() || gauche.IsPressed() || droite.IsPressed();
+
+    private void Update()
+    {
+        float dt = Time.deltaTime;
+        bool avant = telephone.Ouvert;
+        ToucheDeSortie(dt);
+        if (telephone.Ouvert && avant) Naviguer(dt);
+        else { tenueRetour = tenueB = -1f; repetition = 0f; }
+
+        if (telephone.Ouvert) attendRelachement = true;
+        else if (attendRelachement && !Enfoncees) attendRelachement = false;
+        Actif = telephone.Ouvert || attendRelachement;
+    }
+
+    private void ToucheDeSortie(float dt)
+    {
+        // La flèche droite sort le téléphone. Une fois sorti, elle sert à se déplacer dans l'écran.
+        bool appui = sortir.WasPressedThisFrame() || sortirManette.WasPressedThisFrame() && !Actif;
+        if (appui)
+        {
+            tenueSortir = 0f;
+            ouvertParCetAppui = !telephone.Ouvert;
+            if (ouvertParCetAppui) telephone.Sortir();
+        }
+        if (tenueSortir < 0f) return;
+        bool tenue = sortir.IsPressed() || ouvertParCetAppui && sortirManette.IsPressed();
+        if (tenue) { tenueSortir += dt; return; }
+        if (!ouvertParCetAppui && tenueSortir <= R.maintenu) telephone.Ranger();
+        tenueSortir = -1f;
+    }
+
+    private void Naviguer(float dt)
+    {
+        // Viser reste toujours possible
+        if (gachette.WasPressedThisFrame() && UneArmeEnMain) { Rendre(); return; }
+        if (retourSouris.WasPressedThisFrame()) tenueRetour = 0f;
+        else if (tenueRetour >= 0f)
+        {
+            if (retourSouris.IsPressed())
+            {
+                tenueRetour += dt;
+                if (tenueRetour > R.viser && UneArmeEnMain) { Rendre(); return; }
+            }
+            else { tenueRetour = -1f; telephone.Recevoir(ActionTelephone.Retour); }
+        }
+
+        if (retourManette.WasPressedThisFrame()) tenueB = 0f;
+        else if (tenueB >= 0f)
+        {
+            if (retourManette.IsPressed()) { tenueB += dt; if (tenueB > R.maintenu) { tenueB = -1f; telephone.Ranger(); return; } }
+            else { tenueB = -1f; telephone.Recevoir(ActionTelephone.Retour); }
+        }
+        if (retour.WasPressedThisFrame()) telephone.Recevoir(ActionTelephone.Retour);
+        if (valider.WasPressedThisFrame()) telephone.Recevoir(ActionTelephone.Valider);
+
+        Fleche(haut, ActionTelephone.Haut, dt);
+        Fleche(bas, ActionTelephone.Bas, dt);
+        Fleche(gauche, ActionTelephone.Gauche, dt);
+        Fleche(droite, ActionTelephone.Droite, dt);
+    }
+
+    // Tenue, une flèche se répète : après 0,35 s, puis toutes les 0,11 s
+    private void Fleche(InputAction a, ActionTelephone sens, float dt)
+    {
+        if (a.WasPressedThisFrame()) { direction = sens; repetition = 0.35f; telephone.Recevoir(sens); return; }
+        if (direction != sens || repetition <= 0f || !a.IsPressed()) return;
+        repetition -= dt;
+        if (repetition > 0f) return;
+        repetition = 0.11f;
+        telephone.Recevoir(sens);
+    }
+
+    // Il vise : le téléphone est rangé en vitesse, et la visée part tout de suite
+    private void Rendre()
+    {
+        telephone.Ranger(true);
+        Oublier();
+    }
+}

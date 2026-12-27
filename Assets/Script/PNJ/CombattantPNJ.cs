@@ -251,6 +251,7 @@ public class CombattantPNJ : MonoBehaviour, IGuetteur
         }
         if (Choix is Decision.HorsCombat or Decision.DernierSursaut) Decider(Decision.Calme);
         if (Choix == Decision.Calme || Cible == null || EnPause) return;
+        if (Choix != Decision.SeRend && Choix != Decision.Fuit && LaRue.EstLeJoueur(Cible.gameObject)) Affrontement.Signaler();
         if (Choix == Decision.Combat && !aSauveSaPeau && TropBlesse()) { aSauveSaPeau = true; if (fiche.Temperament < 0.5f) SeRendre(); else Decider(Decision.Fuit); return; }
         if (Choix == Decision.Combat && arme.EstSortie && corps.Allonge && etat != null && etat.Conscient) { TirerDuSol(); return; }
         if (corps.Debout) arme.PeutTirerAuSol = false;

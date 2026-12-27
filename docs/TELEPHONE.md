@@ -688,11 +688,11 @@ Pour tester, continue dans la scène `Essai` et ajoute les éléments au fur et 
 
 ## Tests
 
-- [ ] Sortir puis ranger 100 fois, avec des interruptions au hasard : aucun blocage, aucun téléphone resté dans la main
-- [ ] Viser range le téléphone et lève l'arme en moins de 0,2 s de plus que d'habitude
-- [ ] Clic droit court : retour, sans jamais lever l'arme. Clic gauche : jamais de tir
+- [x] Sortir puis ranger 100 fois, avec des interruptions au hasard : aucun blocage, aucun téléphone resté dans la main
+- [x] Viser range le téléphone et lève l'arme en moins de 0,2 s de plus que d'habitude
+- [x] Clic droit court : retour, sans jamais lever l'arme. Clic gauche : jamais de tir
 - [ ] Aucune touche de la manette ne fait deux choses à la fois quand le téléphone est sorti
-- [ ] Un appui pendant la sortie est exécuté à 0,6 s
+- [x] Un appui pendant la sortie est exécuté à 0,6 s
 - [ ] Les deux écrans montrent toujours la même image
 - [ ] Tout se fait au clavier et à la souris, et tout se fait à la manette
 - [ ] En voiture, la station de radio ne change pas quand on ouvre le téléphone

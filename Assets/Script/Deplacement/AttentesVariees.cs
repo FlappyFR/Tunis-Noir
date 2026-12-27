@@ -40,7 +40,7 @@ public class AttentesVariees : MonoBehaviour
     }
 
     private bool Tranquille => moteur.enabled && !moteur.Pilote && moteur.AuSol && moteur.Allure == Allure.Immobile && moteur.VitesseSol < 0.02f && !moteur.EstAccroupi && moteur.FaceVers == Vector3.zero
-                               && etats.Corps == null && etats.HautLibre && corps.isActiveAndEnabled && corps.GesteEnCours == null && corps.PartEnMarche <= 0f
+                               && etats.Corps == null && etats.Haut == null && etats.HautLibre && corps.isActiveAndEnabled && corps.GesteEnCours == null && corps.PartEnMarche <= 0f
                                && (inventaire == null || (inventaire.CaseEnMain == 0 && inventaire.CaseVoulue == 0)) && (pivot == null || !pivot.EnCours);
 
     private void Update()
