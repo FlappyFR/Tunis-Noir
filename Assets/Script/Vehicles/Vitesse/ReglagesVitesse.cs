@@ -71,6 +71,13 @@ public class ReglagesVitesse : ScriptableObject
     [Tooltip("Un lampadaire balaie la voiture à moins de tant de mètres, vu de dessus.")] public float porteeDuBalayage = 9f;
     [Tooltip("1 = la même lumière que la vraie lampe.")] public float forceDuBalayage = 1f;
 
+    [Header("Vibration")]
+    [Tooltip("Degrés à 90 et à 130 km/h. 0,08° = un pixel : ne pas dépasser.")] public Vector2 vibrationDeLaCamera = new Vector2(0.03f, 0.08f);
+    [Tooltip("Force dans la manette à 90 et à 130 km/h.")] public Vector2 vibrationDeLaManette = new Vector2(0.03f, 0.08f);
+    public float vibrationsParSeconde = 8f;
+    [Tooltip("Une bosse, dans la manette, pendant 0,06 s.")] [Range(0f, 0.3f)] public float bosseDansLaManette = 0.15f;
+    [Tooltip("Saut de la charge d'une roue (1 = à l'arrêt) : à partir de x, entière à y.")] public Vector2 bosse = new Vector2(0.4f, 1.2f);
+
     /// <summary>Passage doux : 0 quand x vaut a ou moins, 1 quand il vaut b ou plus.</summary>
     public static float Passage(float a, float b, float x) => Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(a, b, x));
 

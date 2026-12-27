@@ -108,6 +108,8 @@ public class CarCamera : MonoBehaviour
     public float HauteurEnPlus { get; set; }
     public float LacetEnPlus { get; set; }
     public float Roulis { get; set; }
+    /// <summary>Vibration (voir VibrationVitesse), en degrés.</summary>
+    public Vector2 Tremble { get; set; }
     /// <summary>Degrés ajoutés au champ de vision à la place de l'élargissement d'origine. null = celui d'origine.</summary>
     public float? ChampEnPlus { get; set; }
 
@@ -241,7 +243,7 @@ public class CarCamera : MonoBehaviour
         Vector3 position = pivot - around * Vector3.forward * KeepOutOfWalls(pivot, around * Vector3.back, wanted, dt);
         transform.position = position;
 
-        transform.rotation = heading * Quaternion.Euler(pitch, yaw + LacetEnPlus, Roulis);
+        transform.rotation = heading * Quaternion.Euler(pitch + Tremble.y, yaw + LacetEnPlus + Tremble.x, Roulis);
 
         float speed = Mathf.Clamp01(car.SpeedKmh / car.MaxSpeedKmh);
         float champ = restFov + (ChampEnPlus ?? speedWidening * speed);

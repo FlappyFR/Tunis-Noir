@@ -46,6 +46,7 @@ public partial class PanneauVitesse : PanneauBase
         AjouterInterrupteur("Roues floues", () => RoueFloue.Actif, v => RoueFloue.Actif = v);
         Ajouter("Caméra", () => flou == null || !flou.TryGetComponent<CarCamera>(out var c) ? "–" : $"recul {c.ReculEnPlus * 100f:0} cm, champ +{c.ChampEnPlus ?? 0f:0.0}°, virage {c.LacetEnPlus:0.0}°, penchée {c.Roulis:0.0}°");
         AjouterInterrupteur("Caméra qui réagit", () => CameraVitesse.Actif, v => CameraVitesse.Actif = v);
+        AjouterInterrupteur("Vibration", () => VibrationVitesse.Actif, v => VibrationVitesse.Actif = v);
         AjouterInterrupteur("Voiture du joueur nette", () => VecteursVehicule.Actif, v => VecteursVehicule.Actif = v);
     }
 }

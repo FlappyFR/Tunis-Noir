@@ -304,7 +304,7 @@ Teste dans la scène `Essai` et ajoute les éléments au fur et à mesure des be
 - [x] Une voiture à la même vitesse, à côté, ne fait aucun « vouf »
 - [x] 100 passages au milieu d'objets légers : jamais plus de 12 en mouvement, et la trajectoire de la voiture ne change pas
 - [x] Un passant ne réagit pas deux fois en moins de 20 s
-- [ ] La vibration ne dépasse jamais 0,08°
+- [x] La vibration ne dépasse jamais 0,08°
 - [x] Le balayage tombe toujours sous un vrai lampadaire allumé
 - [ ] Temps, distances et trajectoires de conduite identiques avant et après
 

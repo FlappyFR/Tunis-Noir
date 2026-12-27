@@ -146,6 +146,7 @@ Point de départ : étiquette Git `avant-nuit`.
 | FLOU_DE_VITESSE | 7. Vent et objets frôlés | faite | 18 réussies : 20 poteaux, 20 sons, tous du bon côté dans les haut-parleurs, à 21 ms près ; voiture voisine à la même vitesse muette ; six sons par seconde au plus ; vent mesuré à 50, 80 et 130 km/h, sous le moteur en charge et sous la radio à 5. Mesuré, pas écouté à l'oreille |
 | FLOU_DE_VITESSE | 8. Sillage : poussière, objets légers, linge, pigeons, passants | faite | 20 réussies : cent passages, jamais plus de 12 objets en mouvement, 42 objets déplacés et tous retombés ; trajectoire à 3 mm près (8 mm entre deux passages à vide) ; pigeons envolés entre 10 et 15 m avant la voiture ; passants : un pas de 35 cm, une fois toutes les 20 s, personne ne tombe. Vu en photo |
 | FLOU_DE_VITESSE | 9. Lumières de la nuit : halos étirés, balayage des lampadaires | faite | 13 réussies : balayage toujours sous un vrai lampadaire allumé, jamais sous celui qui est éteint, un passage toutes les 1,8 s à 50 km/h, de 2,3 m devant à 2,6 m derrière ; aucune traînée de jour ni sous 30 km/h, 90 pixels au plus, mes propres feux restent ronds. Vu en photo |
+| FLOU_DE_VITESSE | 10. Vibration de la caméra et de la manette | faite | 7 réussies : rien sous 60 km/h, 0,024° à 90, 0,067° à 130, jamais plus de 0,08° même à 170 ; 8,1 vibrations par seconde ; une bosse de 5 cm : 15 % pendant 0,07 s. Force envoyée à la manette lue dans le code, pas sentie en main |
 | VIE_DE_LA_VOITURE | 1. Mixeur, moteur et résonance | faite | 40 réussies, mesurées à la sortie du son : de 800 à 6 000 tours, creux de 1,4 dB au plus, aucun clic ; lever le pied à 3 500 tours baisse de 8 dB ; tunnel 0,35 ; seize klaxons à l'oreille sans saturation |
 | FLOU_DE_VITESSE | 4 et 5. Les roues, les autres véhicules et les passants | faite | 11 réussies : 31° à 50 km/h, 50° à 80, jamais à l'envers de 0 à 130 km/h, roues arrière nettes au frein à main, voiture en face floue. Vu en photo sur la Carthago et la Lada |
 | FLOU_DE_VITESSE | 6. La caméra qui réagit | faite | 9 réussies : +5° à 80 km/h, 29 cm plus près au freinage, rebond de 0,3 cm, 5,9° dans le virage, aucun mur traversé |
@@ -467,6 +468,8 @@ Menu **Tunis Noir > Essais > Lancer tous les essais**. Le jeu démarre dans la s
 - **Traînées** : les lampes opaques gardent le flou normal ; seuls les halos, transparents, sont étirés par `HaloFeu.shader`, avec le même mouvement à l'écran et la même part que le flou. Joueur qui met le flou à 0 : plus de traînées non plus.
 - **Bloom** : le jeu n'utilise pas celui d'URP (il changerait les couleurs de tout le reste) ; les halos en tiennent lieu et sont étirés à part.
 - **Balayage** : la lumière est posée tout près du toit, sur la ligne qui va au lampadaire ; elle n'éclaire donc que la voiture. Elle suit les objets `LumiereDeNuit` allumés.
+
+- **Manette** : elle vibre seulement si c'est elle qui conduit. Posée sur le bureau pendant qu'on joue au clavier, elle reste muette.
 
 ## Problèmes notés
 
