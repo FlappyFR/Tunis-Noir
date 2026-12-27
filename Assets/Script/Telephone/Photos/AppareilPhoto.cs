@@ -166,7 +166,27 @@ public class AppareilPhoto : MonoBehaviour
         Oeil.targetTexture = Viseur; // vide si l'application vient de se fermer
         Oeil.enabled = false;
         Graphics.Blit(rt, petite);
-        // L'image est lue et compressée à côté du jeu : aucun à-coup
+        Developper(p, rt, petite);
+    }
+
+    /// <summary>Capture d'un écran de téléphone : elle rejoint l'album, centrée sur du noir.</summary>
+    internal static PhotoPrise Capturer(Texture ecran, Vector3 place)
+    {
+        if (ecran == null || AlbumPhotos.Pleine) return null;
+        var p = new PhotoPrise { nom = AlbumPhotos.NouveauNom(), quand = HeureJeu.Total, quartier = Quartier.De(place), place = place };
+        var rt = RenderTexture.GetTemporary(Largeur, Hauteur, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
+        var petite = RenderTexture.GetTemporary(270, 360, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
+        // Toute la hauteur ; les bords de l'écran, noirs, remplissent les côtés
+        float large = (float)Largeur / Hauteur / ((float)ecran.width / ecran.height);
+        Graphics.Blit(ecran, rt, new Vector2(large, 1f), new Vector2((1f - large) * 0.5f, 0f));
+        Graphics.Blit(rt, petite);
+        Developper(p, rt, petite);
+        return p;
+    }
+
+    // L'image est lue et compressée à côté du jeu : aucun à-coup
+    private static void Developper(PhotoPrise p, RenderTexture rt, RenderTexture petite)
+    {
         byte[] a = null, b = null;
         void Finir()
         {

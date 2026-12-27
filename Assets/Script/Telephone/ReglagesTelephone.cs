@@ -88,6 +88,7 @@ public class ReglagesTelephone : ScriptableObject
     public AudioClip vibreurPoche, vibreurMain, sonne, occupe, fini, photo, envoye, recu, verrou, deverrou, alarme, paiement;
     [Tooltip("Le mini-jeu : le joueur, celui de derrière, un autre au loin, celui de devant.")] public AudioClip klaxon, klaxonDerriere, klaxonAuLoin, klaxonDevant;
     [Tooltip("Distributeur : une touche, la carte, les billets qui sortent, les billets pris.")] public SonVarie dabTouche = new SonVarie(), dabCarte = new SonVarie(), dabBillets = new SonVarie(), dabPrise = new SonVarie();
+    [Tooltip("Le passant qui sert de marchand de Chut.")] public GameObject passant;
     [Tooltip("Les billets que le joueur tient au distributeur.")] public GameObject liasse;
     [Tooltip("Horoscope : les pas de l'homme en claquettes.")] public SonVarie claquettes = new SonVarie();
 

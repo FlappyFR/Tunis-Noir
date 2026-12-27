@@ -68,7 +68,7 @@ public static class FabriqueDistributeur
 
     private static Vector3 Abs(Vector3 v) => new Vector3(Mathf.Abs(v.x), Mathf.Abs(v.y), Mathf.Abs(v.z));
 
-    private static Text Ecrit(Transform parent, string nom, Vector3 place, Quaternion sens, Vector2 taille, float echelle, int corps, Color couleur, Color fond)
+    internal static Text Ecrit(Transform parent, string nom, Vector3 place, Quaternion sens, Vector2 taille, float echelle, int corps, Color couleur, Color fond)
     {
         var c = new GameObject(nom).AddComponent<Canvas>();
         c.renderMode = RenderMode.WorldSpace;

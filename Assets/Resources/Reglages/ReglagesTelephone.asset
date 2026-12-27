@@ -121,6 +121,7 @@ MonoBehaviour:
     volume: 0.5
     hauteur: 1
     variation: 0.02
+  passant: {fileID: 4630851735548390379, guid: 0689ca13bc2121c49a1c5611680f6e28, type: 3}
   liasse: {fileID: 7085758146708553867, guid: e4715a63ef487bc42886c497c38da1f3, type: 3}
   claquettes:
     fichiers:

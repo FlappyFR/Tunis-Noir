@@ -64,6 +64,7 @@ public sealed class ApplicationReveil : ApplicationTelephone
     {
         if (partage == null || partage.nombre < 0d) return false;
         choisie = (float)(partage.nombre % 24d);
+        Telephone.Ouvrir(this);
         RevenirAuDebut();
         return true;
     }

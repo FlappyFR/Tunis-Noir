@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d85e85557555bc34dba951421749d35a, type: 3}
+  m_Name: 04_famille
+  m_EditorClassIdentifier: Assembly-CSharp::ArticleDeMarchand
+  cle: famille
+  nomDeCode: le petit bruyant et sa famille
+  palier: 2
+  prix: 1100
+  arme: {fileID: 11400000, guid: 913813ce10464914d957c062d8fe117f, type: 2}
+  munitions: 60

@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0369bb7591be3794bb058c40b11e84af, type: 3}
+  m_Name: port
+  m_EditorClassIdentifier: Assembly-CSharp::FicheCanal
+  cle: port
+  nom: Le Bruit du Port
+  genre: 3
+  admin: quai
+  icone: e532
+  couleur: {r: 0.18431373, g: 0.3647059, b: 0.47843137, a: 1}
+  inventions:
+  - Moi aussi j'ai vu un bateau.
+  achat: 
+  prix: 0
+  trace: 

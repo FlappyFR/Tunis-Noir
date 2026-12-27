@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0369bb7591be3794bb058c40b11e84af, type: 3}
+  m_Name: argent
+  m_EditorClassIdentifier: Assembly-CSharp::FicheCanal
+  cle: argent
+  nom: "Argent Facile 100 % L\xE9gal"
+  genre: 1
+  admin: mr_facile
+  icone: e263
+  couleur: {r: 0.29803923, g: 0.47843137, b: 0.22745098, a: 1}
+  inventions:
+  - "Moi j'ai envoy\xE9 z\xE9ro et re\xE7u z\xE9ro. \xC7a marche."
+  achat: Envoyer
+  prix: 50
+  trace: "Compte introuvable. Il \xE9crit toujours \xAB garentie \xBB."

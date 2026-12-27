@@ -727,10 +727,10 @@ Pour tester, continue dans la scène `Essai` et ajoute les éléments au fur et 
 - [ ] Le livreur termine toujours : sac remis, posé ou commande annulée. Il ne reste jamais bloqué
 - [ ] Deux repas à la suite : le deuxième ne donne rien
 - [x] Sur 1 000 jours simulés : environ 70, 20 et 10 % pour l'horoscope, et les douze phrases passent toutes avant qu'une seule ne revienne
-- [ ] Un message de Chut disparaît après 24 h de jeu, même en passant par Réveil ou par un rechargement
-- [ ] Un marchand ne propose jamais une arme au-dessus de son palier
-- [ ] Une arnaque ne prend jamais plus de 20 % du compte
-- [ ] « Ça m'intéresse » reste enregistré après un rechargement, et ne provoque rien d'autre
+- [x] Un message de Chut disparaît après 24 h de jeu, même en passant par Réveil ou par un rechargement
+- [x] Un marchand ne propose jamais une arme au-dessus de son palier
+- [x] Une arnaque ne prend jamais plus de 20 % du compte
+- [x] « Ça m'intéresse » reste enregistré après un rechargement, et ne provoque rien d'autre
 - [x] Ajouter une application vide demande une fiche et un écran, sans modifier `Telephone`
 - [x] Téléphone rangé, il ne coûte rien : aucune image calculée
 

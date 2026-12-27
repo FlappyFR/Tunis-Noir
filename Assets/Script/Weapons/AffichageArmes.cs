@@ -27,6 +27,7 @@ public class AffichageArmes : MonoBehaviour
     private InventaireArmes inventaire;
     private SoignerBlesse soin;
     private AuDistributeur billets;
+    private ChutDansLaRue chut;
     private ArmeAFeu arme;
     private PostureTir posture;
     private BloomEtRecul bloom;
@@ -158,7 +159,8 @@ public class AffichageArmes : MonoBehaviour
         // Message « ramasser »
         if (soin == null) inventaire.TryGetComponent(out soin);
         if (billets == null) inventaire.TryGetComponent(out billets);
-        string voulu = inventaire.ArmeAPortee ? $"E : ramasser le {inventaire.ArmeProche.Nom}" : soin != null && soin.Message != "" ? soin.Message : billets != null ? billets.Message : "";
+        if (chut == null) inventaire.TryGetComponent(out chut);
+        string voulu = inventaire.ArmeAPortee ? $"E : ramasser le {inventaire.ArmeProche.Nom}" : soin != null && soin.Message != "" ? soin.Message : billets != null && billets.Message != "" ? billets.Message : chut != null ? chut.Message : "";
         if (voulu != messageAffiche) message.text = messageAffiche = voulu;
 
         bool enMain = inventaire.APied && arme.AUneArme && (roue == null || !roue.Ouverte);
