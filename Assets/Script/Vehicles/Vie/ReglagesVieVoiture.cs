@@ -29,6 +29,21 @@ public class ReglagesVieVoiture : ScriptableObject
     [Tooltip("Une ruelle fait moins de x mètres entre les murs, une rue ordinaire plus de y.")] public Vector2 largeurs = new Vector2(5.5f, 9f);
     [Tooltip("Elle change en tant de secondes.")] public float passageDeResonance = 0.3f;
 
+    [Header("Pneus")]
+    [Tooltip("Boucles de 3 secondes : l'avertissement, le chant, le crissement.")] public AudioClip pneuMurmure;
+    public AudioClip pneuChante, pneuCrisse;
+    [Range(0f, 1f)] public float volumeDesPneus = 0.6f;
+    [Tooltip("Premier murmure à x de glissement, plein volume à y. 1 = la limite.")] public Vector2 glissementDuSon = new Vector2(0.6f, 1.2f);
+    [Tooltip("Rien sous x km/h, tout à partir de y.")] public Vector2 vitesseDesPneus = new Vector2(5f, 25f);
+    [Tooltip("Hauteur du son : tant de moins pour une roue deux fois plus chargée.")] [Range(0f, 0.2f)] public float hauteurSelonCharge = 0.08f;
+    public float porteeDesPneus = 60f;
+    [Tooltip("Un point de la trace tous les tant de mètres.")] public float pasDesTraces = 0.25f;
+    [Tooltip("Une trace reste x secondes, puis s'efface en y.")] public Vector2 dureeDesTraces = new Vector2(300f, 60f);
+    [Tooltip("La gomme se pose sur le grain de cette image de route.")] public Texture2D grainDesTraces;
+    [Tooltip("Fumée au-dessus de ce glissement…")] public float glissementDeLaFumee = 1.3f;
+    [Tooltip("… tenu pendant tant de secondes.")] public float attenteDeLaFumee = 0.3f;
+    public float bouffeesParRoue = 10f, dureeDeLaFumee = 1.5f;
+
     private static ReglagesVieVoiture parDefaut;
     public static ReglagesVieVoiture ParDefaut
     {

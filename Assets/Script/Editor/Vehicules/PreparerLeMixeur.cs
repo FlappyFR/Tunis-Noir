@@ -93,19 +93,41 @@ public static class PreparerLeMixeur
         Debug.Log("[Mixeur] créé");
     }
 
+    [MenuItem("Tunis Noir/Voiture/Préparer les réglages de la voiture")]
+    public static void Reglages()
+    {
+        T Trouver<T>(string chemin) where T : ScriptableObject
+        {
+            var x = AssetDatabase.LoadAssetAtPath<T>(chemin);
+            if (x == null) AssetDatabase.CreateAsset(x = ScriptableObject.CreateInstance<T>(), chemin);
+            return x;
+        }
+        Trouver<ReglagesVitesse>("Assets/Resources/Reglages/ReglagesVitesse.asset");
+        var r = Trouver<ReglagesVieVoiture>("Assets/Resources/Reglages/ReglagesVieVoiture.asset");
+        AudioClip Pneu(string n) { string f = "Assets/Audio/Pneus/" + n + ".wav"; Brut(f); return AssetDatabase.LoadAssetAtPath<AudioClip>(f); }
+        r.pneuMurmure = Pneu("Pneu_murmure"); r.pneuChante = Pneu("Pneu_chante"); r.pneuCrisse = Pneu("Pneu_crisse");
+        r.grainDesTraces = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Textures/Rue/Bitume_couleur.jpg");
+        EditorUtility.SetDirty(r);
+        AssetDatabase.SaveAssets();
+        Debug.Log("[Réglages] prêts, pneus " + (r.pneuMurmure && r.pneuChante && r.pneuCrisse) + ", grain " + (r.grainDesTraces != null));
+    }
+
+    // Des boucles courtes, jouées sans arrêt : pas de compression, donc pas de couture
+    private static void Brut(string chemin)
+    {
+        var i = (AudioImporter)AssetImporter.GetAtPath(chemin);
+        var s = i.defaultSampleSettings;
+        if (s.compressionFormat == AudioCompressionFormat.PCM && s.loadType == AudioClipLoadType.DecompressOnLoad && s.preloadAudioData) return;
+        (s.compressionFormat, s.loadType, s.preloadAudioData) = (AudioCompressionFormat.PCM, AudioClipLoadType.DecompressOnLoad, true);
+        i.defaultSampleSettings = s;
+        i.SaveAndReimport();
+    }
+
     [MenuItem("Tunis Noir/Voiture/Préparer les sons du moteur")]
     public static void Moteur()
     {
         foreach (string g in AssetDatabase.FindAssets("t:AudioClip", new[] { Dossier.TrimEnd('/') }))
-        {
-            var i = (AudioImporter)AssetImporter.GetAtPath(AssetDatabase.GUIDToAssetPath(g));
-            var s = i.defaultSampleSettings;
-            if (s.compressionFormat == AudioCompressionFormat.PCM && s.loadType == AudioClipLoadType.DecompressOnLoad && s.preloadAudioData) continue;
-            // Des boucles courtes, jouées sans arrêt : pas de compression, donc pas de couture
-            (s.compressionFormat, s.loadType, s.preloadAudioData) = (AudioCompressionFormat.PCM, AudioClipLoadType.DecompressOnLoad, true);
-            i.defaultSampleSettings = s;
-            i.SaveAndReimport();
-        }
+            Brut(AssetDatabase.GUIDToAssetPath(g));
         AudioClip Clip(string n) => AssetDatabase.LoadAssetAtPath<AudioClip>(Dossier + n + ".wav");
         FicheSonMoteur.Boucle B(string nom, float tours, int cycles) => new FicheSonMoteur.Boucle { nom = nom, fichier = Clip(nom), tours = tours, cycles = cycles };
         var f = AssetDatabase.LoadAssetAtPath<FicheSonMoteur>(Fiche);

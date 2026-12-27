@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 69af51cbceef7d942a636a8af54bfedf, type: 3}
+  m_Name: ReglagesVieVoiture
+  m_EditorClassIdentifier: Assembly-CSharp::ReglagesVieVoiture
+  passageDeCharge: 0.1
+  voituresCompletes: 3
+  voituresSimples: 6
+  porteeDuMoteur: 60
+  etouffe: 2500
+  vitesseDuSon: 343
+  chaudApres: 180
+  tics: 25
+  attenteDesTics: {x: 0.8, y: 1.12}
+  porteeDesTics: 3
+  dureeDuVentilateur: 20
+  chaleurDuVentilateur: 33
+  rayonDeResonance: 12
+  resonances: {x: 0.12, y: 0.22, z: 0.35}
+  largeurs: {x: 5.5, y: 9}
+  passageDeResonance: 0.3
+  pneuMurmure: {fileID: 8300000, guid: baa76b68d968be844b46f370ddb72366, type: 3}
+  pneuChante: {fileID: 8300000, guid: a19fcf6e9d313c447b822e0d1003cc4c, type: 3}
+  pneuCrisse: {fileID: 8300000, guid: 2f0bfd3f61f4d6c4c8a94920b723e69e, type: 3}
+  volumeDesPneus: 0.6
+  glissementDuSon: {x: 0.6, y: 1.2}
+  vitesseDesPneus: {x: 5, y: 25}
+  hauteurSelonCharge: 0.08
+  porteeDesPneus: 60
+  pasDesTraces: 0.25
+  dureeDesTraces: {x: 300, y: 60}
+  grainDesTraces: {fileID: 2800000, guid: 3c9ec16afa0599f40b0a8fc6f580927f, type: 3}
+  glissementDeLaFumee: 1.3
+  attenteDeLaFumee: 0.3
+  bouffeesParRoue: 10
+  dureeDeLaFumee: 1.5

@@ -98,7 +98,7 @@ public static partial class SceneEssai
         var volet = Matiere("Volet", new Color(0.13f, 0.32f, 0.5f));
         var vitre = Matiere("Fenêtre", new Color(0.05f, 0.06f, 0.07f));
 
-        new Maconnerie().Bloc(-4f, 4f, 0f, 0.012f, 0f, LongueurRue, false).Finir("Bitume", g, bitume);
+        new Maconnerie().Bloc(-4f, 4f, 0f, 0.012f, 0f, LongueurRue).Finir("Bitume", g, bitume);
         new Maconnerie().Bloc(4f, 7f, 0f, 0.14f, 0f, Souterrain - 5f).Bloc(-7f, -4f, 0f, 0.14f, 0f, Souterrain - 5f).Finir("Trottoirs", g, trottoir);
         var lignes = new Maconnerie();
         for (float z = 2f; z < Etroite - 4f; z += 7f) lignes.Bloc(-0.06f, 0.06f, 0f, 0.016f, z, z + 3f, false);

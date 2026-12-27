@@ -52,7 +52,7 @@ public class VoixMoteur : MonoBehaviour
     private int frequence;
     public AudioSource Son { get; private set; }
 
-    public static VoixMoteur Creer(Transform parent, Vector3 place, string nom, float pres, float loin, Vilebrequin arbre, IList<FicheSonMoteur.Boucle> boucles)
+    public static VoixMoteur Creer(Transform parent, Vector3 place, string nom, float pres, float loin, Vilebrequin arbre, IList<FicheSonMoteur.Boucle> boucles, RangSon rang = RangSon.Moteur)
     {
         int f = AudioSettings.outputSampleRate;
         if (un == null)
@@ -62,7 +62,7 @@ public class VoixMoteur : MonoBehaviour
             for (int i = 0; i < uns.Length; i++) uns[i] = 1f;
             un.SetData(uns, 0);
         }
-        var s = SonsDuJeu.Boucle(parent, place, un, pres, loin, nom, RangSon.Moteur);
+        var s = SonsDuJeu.Boucle(parent, place, un, pres, loin, nom, rang);
         var v = s.gameObject.AddComponent<VoixMoteur>();
         v.Son = s; v.arbre = arbre; v.frequence = f;
         v.sons = new float[boucles.Count][]; v.cycles = new int[boucles.Count];

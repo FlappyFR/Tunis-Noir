@@ -16,6 +16,7 @@
 | Claquement du levier de vitesse | `Assets/Audio/Moteur` (`Levier_…`) | mincedbeats, [Classic Car Ford Mustang Gear Stick](https://freesound.org/s/630543/) | CC0 1.0 |
 | Métal qui refroidit | `Assets/Audio/Moteur` (`Tic_…`) | CmdRobot, [Clicking Engine Cooldown](https://freesound.org/s/539514/) | CC0 1.0 |
 | Ventilateur du radiateur | `Assets/Audio/Moteur` | chungus43A, [Large cooling fan sound](https://freesound.org/s/783837/) | CC0 1.0 |
+| Pneus : murmure et chant (n° 2370), crissement (n° 2372) | `Assets/Audio/Pneus` | Joseph SARDIN, [BigSoundBank.com](https://bigsoundbank.com) | [CC0 1.0](https://bigsoundbank.com/licenses.html) |
 | Glock : tir, rechargement | `Assets/Weapons/Glock17` | mp3 fourni par l'équipe | inconnue, à vérifier avant la sortie |
 
 Crédit à afficher dans le générique : « Additional sounds: Joseph SARDIN - BigSoundBank.com ».

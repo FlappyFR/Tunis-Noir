@@ -7,11 +7,11 @@ using UnityEngine;
 /// </summary>
 public static class VehicleFx
 {
-    private static ParticleSystem sparks, dust;
+    private static ParticleSystem sparks, dust, tyres;
 
     // Le projet ne recharge pas les scripts en entrant en Play
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    private static void ResetStatics() => sparks = dust = null;
+    private static void ResetStatics() => sparks = dust = tyres = null;
 
     /// <summary>Matériau des effets : Smoke, Dust, Spark, Fire, GlassStar, GlassNet, GlassGrain, PaintDamage, PaintDamagePlastic, Soot.</summary>
     public static Material LoadMaterial(string materialName) => Resources.Load<Material>("VehicleFx/" + materialName);
@@ -51,6 +51,45 @@ public static class VehicleFx
             p.startColor = new Color(0.56f * tint, 0.52f * tint, 0.46f * tint, Random.Range(0.10f, 0.18f) + 0.2f * amount);
             dust.Emit(p, 1);
         }
+    }
+
+    /// <summary>Fumée blanche d'un pneu qui glisse, au ras du sol. carried : vitesse de la voiture ; back : vers l'arrière. amount : 0 à 1.</summary>
+    public static void TyreSmoke(Vector3 position, Vector3 carried, Vector3 back, float amount, float life)
+    {
+        if (tyres == null) tyres = CreateTyreSmoke();
+        var wind = Climat.Maintenant.vent / 3.6f * 0.25f;
+        var p = new ParticleSystem.EmitParams
+        {
+            position = position + Random.insideUnitSphere * 0.05f,
+            // Entraînée par l'air que la voiture déplace, puis freinée
+            velocity = carried * Random.Range(0.45f, 0.8f) + back * Random.Range(0.3f, 1.2f) + Vector3.up * Random.Range(0.15f, 0.5f) + Vector3.right * wind + Random.insideUnitSphere * 0.35f,
+            startLifetime = life * Random.Range(0.8f, 1f),
+            startSize = Random.Range(0.55f, 0.85f) * (1f + 0.4f * amount),
+            rotation = Random.Range(0f, 360f),
+            startColor = new Color(0.93f, 0.93f, 0.94f, Random.Range(0.09f, 0.14f) + 0.07f * amount),
+        };
+        tyres.Emit(p, 1);
+    }
+    /// <summary>Bouffées de fumée de pneu visibles (tests).</summary>
+    public static int TyrePuffs => tyres != null ? tyres.particleCount : 0;
+
+    private static ParticleSystem CreateTyreSmoke()
+    {
+        var ps = Create("Fumée des pneus", "Smoke", 160, out var r);
+        r.sortMode = ParticleSystemSortMode.OldestInFront;
+        UsePuffs(ps);
+        var color = ps.colorOverLifetime;
+        color.enabled = true;
+        color.color = MakeGradient(new[] { (Color.white, 0f), (Color.white, 1f) }, new[] { (0f, 0f), (1f, 0.08f), (0.5f, 0.45f), (0f, 1f) });
+        var size = ps.sizeOverLifetime;
+        size.enabled = true;
+        size.size = new ParticleSystem.MinMaxCurve(1f, new AnimationCurve(new Keyframe(0f, 0.45f, 0f, 5f), new Keyframe(1f, 3.8f, 1.2f, 0f)));
+        var drag = ps.limitVelocityOverLifetime;
+        drag.enabled = true;
+        drag.dampen = 0f;
+        drag.drag = 1.9f;
+        ps.Play();
+        return ps;
     }
 
     private static ParticleSystem Create(string objectName, string materialName, int max, out ParticleSystemRenderer renderer)

@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: edb81f1e137e8834da012ad96f2c7623, type: 3}
+  m_Name: ReglagesVitesse
+  m_EditorClassIdentifier: Assembly-CSharp::ReglagesVitesse
+  pose: 80
+  vitesseDuFlou: {x: 15, y: 50}
+  longueurMaximale: 0.05
+  rotation: {x: 60, y: 150}
+  resteEnTournant: 0.3
+  imagesCoupees: 2
+  choc: {x: 3, y: 0.3}
+  moyenne: 10
+  vitesseDesRoues: {x: 20, y: 45}
+  angleDesRoues: 60
+  pasDesRoues: 25
+  reculParAcceleration: 0.05
+  limitesDuRecul: {x: -0.35, y: 0.3}
+  tempsDuRessort: 0.4
+  reculParVitesse: 0.6
+  champ: 10
+  baisse: 0.1
+  regardDansLeVirage: 6
+  repriseDuRegard: 1.5
+  penchement: 1.5

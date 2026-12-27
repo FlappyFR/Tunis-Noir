@@ -67,6 +67,12 @@ public class LectureConduite : MonoBehaviour
     private float dernierChangement = float.NegativeInfinity, arretDepuis;
     private FicheVehicule fiche;
 
+    /// <summary>Tous les véhicules présents.</summary>
+    public static readonly System.Collections.Generic.List<LectureConduite> Toutes = new System.Collections.Generic.List<LectureConduite>();
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] private static void Vider() => Toutes.Clear();
+    private void OnEnable() => Toutes.Add(this);
+    private void OnDisable() => Toutes.Remove(this);
+
     private void Awake()
     {
         Voiture = GetComponent<CarController>();

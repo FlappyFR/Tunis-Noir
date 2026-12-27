@@ -270,9 +270,9 @@ Teste dans la scène `Essai` et ajoute les éléments au fur et à mesure des be
 - [x] Monter de 800 à 6 000 tours : aucun creux de volume, aucun clic entre deux boucles
 - [x] Le son suit le régime avec moins de 0,1 s de retard
 - [x] Lever le pied puis accélérer s'entend, à régime égal
-- [ ] À 0,7 de glissement, le murmure s'entend **avant** toute trace
-- [ ] Freiner roues bloquées : quatre traces, à la bonne largeur, qui s'arrêtent avec les roues
-- [ ] 10 minutes de dérapage : jamais plus de 600 morceaux de trace
+- [x] À 0,7 de glissement, le murmure s'entend **avant** toute trace
+- [x] Freiner roues bloquées : quatre traces, à la bonne largeur, qui s'arrêtent avec les roues
+- [x] 10 minutes de dérapage : jamais plus de 600 morceaux de trace
 - [ ] Feux stop allumés en moins de 0,1 s, y compris sur les PNJ
 - [ ] Un clignotant grillé bat deux fois plus vite, d'un seul côté
 - [ ] Face au soleil couchant, on distingue toujours une voiture arrêtée à 50 m

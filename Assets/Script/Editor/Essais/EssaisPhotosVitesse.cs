@@ -115,4 +115,30 @@ public static partial class EssaisPhotosVitesse
         b.FermerPlanche("roues_floues");
         e.Fermer();
     }
+
+    [Essai("PhotosVitesse", 962)]
+    public static async Awaitable Traces(Banc b)
+    {
+        var (h, rue) = await DansLaRue(b, 10f);
+        TracesPneus.Effacer();
+        var c = h.Conduite.Corps;
+        c.linearVelocity = Vector3.forward * (75f / 3.6f);
+        await b.Image(2);
+        b.Appuyer(UnityEngine.InputSystem.Key.Space);
+        await b.Attendre(0.55f); b.Appuyer(UnityEngine.InputSystem.Key.A); await b.Attendre(0.35f); b.Relacher(UnityEngine.InputSystem.Key.A);
+        await b.Attendre(0.12f);
+        b.OuvrirPlanche(960, 540, 2, 2);
+        Vector3 p = h.transform.position;
+        b.PhotoMonde(p + new Vector3(-4.5f, 1.6f, -8f), p + new Vector3(0f, 0.4f, -1f), 45f);
+        await b.Attendre(3f);
+        b.ToutRelacher();
+        p = h.transform.position;
+        b.PhotoMonde(p + new Vector3(-3f, 1.7f, -9f), p + new Vector3(0f, 0f, -2f), 50f);
+        b.PhotoMonde(p + h.transform.TransformDirection(new Vector3(-1.6f, 1.1f, -4.2f)), p + h.transform.TransformDirection(new Vector3(-0.5f, 0f, -2.2f)), 40f);
+        b.PhotoMonde(p + new Vector3(0f, 9f, -12f), p + new Vector3(0f, 0f, -5f), 45f);
+        b.FermerPlanche("traces_pneus");
+        TracesPneus.Effacer();
+        Object.Destroy(rue);
+        EssaisVoiture.Ranger(b, h);
+    }
 }

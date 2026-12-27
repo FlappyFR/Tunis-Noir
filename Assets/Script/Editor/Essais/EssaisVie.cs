@@ -250,4 +250,111 @@ public static class EssaisVie
         OptionsDuJoueur.Actuelles.moteur = 10;
         EssaisVoiture.Ranger(b, h);
     }
+
+    [Essai(G, 1010)]
+    public static async Awaitable PneusQuiPreviennent(Banc b)
+    {
+        var h = await EssaisVitesse.AuVolant(b, -170f);
+        var c = h.Conduite;
+        var p = h.GetComponent<SonPneus>();
+        h.GetComponent<EmetteurRadio>().Regler(null, 0, false);
+        TracesPneus.Effacer();
+        float Glisse() => Enumerable.Range(0, c.NombreDeRoues).Max(i => c.Roue(i).glissement);
+        float Fort() => Enumerable.Range(0, c.NombreDeRoues).Max(i => p.Volume(i));
+        async Awaitable Lancer(float kmh, float z = -170f)
+        {
+            b.ToutRelacher();
+            h.transform.SetPositionAndRotation(new Vector3(-110f, h.transform.position.y, z), Quaternion.identity); Physics.SyncTransforms();
+            c.Corps.angularVelocity = Vector3.zero; c.Corps.linearVelocity = Vector3.forward * (kmh / 3.6f);
+            c.Remettre();
+            await b.Image(3);
+        }
+        // Conduite tranquille : rien
+        await Lancer(50f);
+        float g = 0f, v = 0f;
+        for (float t = 0f; t < 2f; t += Time.deltaTime) { b.Appuyer(Key.W); await b.Image(); if (t > 0.3f) { g = Mathf.Max(g, Glisse()); v = Mathf.Max(v, Fort()); } }
+        b.Vrai("accélérer tout droit : les pneus se taisent", v < 0.05f, $"glissement {g:0.00}, volume {v:0.00}");
+        // Virage de plus en plus serré : le murmure vient avant toute trace
+        await Lancer(75f);
+        float murmure = -1f, trace = -1f; float debut = Time.time, gMurmure = 0f;
+        var droiteGauche = Vector2.zero;
+        for (float t = 0f; t < 3.5f; t += Time.deltaTime)
+        {
+            b.Appuyer(Key.W, Key.A);
+            await b.Image();
+            if (murmure < 0f && Fort() > 0.01f) { murmure = Time.time - debut; gMurmure = Glisse(); }
+            if (trace < 0f && TracesPneus.Nombre > 0) trace = Time.time - debut;
+            for (int i = 0; i < c.NombreDeRoues; i++) if (c.Voiture.GetWheelCollider(i).transform.localPosition.x + c.Voiture.GetWheelCollider(i).center.x > 0f) droiteGauche.y += p.Force(i); else droiteGauche.x += p.Force(i);
+        }
+        b.Vrai("en virage, le pneu murmure avant la première trace", murmure >= 0f && gMurmure < 0.95f && (trace < 0f || trace > murmure), $"murmure à {murmure:0.00} s (glissement {gMurmure:0.00}), trace {(trace < 0f ? "aucune" : $"à {trace:0.00} s")}");
+        b.Vrai("virage à gauche : on l'entend surtout à droite", droiteGauche.y > droiteGauche.x * 1.5f, $"{droiteGauche.y / Mathf.Max(0.01f, droiteGauche.x):0.0} fois plus");
+        // Frein à main : l'arrière bloqué, il hurle, il marque et il fume
+        await Lancer(60f); TracesPneus.Effacer();
+        b.Appuyer(Key.Space);
+        int bouffees = 0;
+        for (float t = 0f; t < 1.4f; t += Time.deltaTime) { await b.Image(); bouffees = Mathf.Max(bouffees, VehicleFx.TyrePuffs); }
+        b.Vrai("frein à main : les pneus arrière crissent, marquent et fument", p.Volume(2) > 0.5f && p.Volume(3) > 0.5f && TracesPneus.Nombre > 8 && bouffees > 4 && bouffees <= 22, $"volume {p.Volume(2):0.00}, {TracesPneus.Nombre} morceaux, {bouffees} bouffées");
+        b.ToutRelacher();
+        // Freinage à fond : quatre traces, à la largeur du pneu, qui s'arrêtent avec les roues
+        await Lancer(95f); TracesPneus.Effacer();
+        b.Appuyer(Key.S);
+        for (float t = 0f; t < 8f && c.VitesseKmh > 2f; t += Time.deltaTime) await b.Image();
+        b.ToutRelacher();
+        await b.Attendre(0.5f);
+        var lignes = new HashSet<int>(); float loin = -999f, large = 0f, etroit = 9f;
+        for (int i = 0; i < TracesPneus.Maximum; i++)
+            if (TracesPneus.Lire(i, out float l, out float n, out var m)) { Vector3 q = h.transform.InverseTransformPoint(m); lignes.Add(q.x > 0f ? 1 : 0); loin = Mathf.Max(loin, q.z); large = Mathf.Max(large, l); etroit = Mathf.Min(etroit, l); }
+        int nombre = TracesPneus.Nombre;
+        var roue = c.Voiture.GetWheelMesh(0).GetComponentsInChildren<Renderer>().Select(x => x.bounds.size.x).Max();
+        b.Vrai("freiner roues bloquées : des traces de chaque côté, à la largeur du pneu", lignes.Count == 2 && nombre > 8 && large < 0.31f && etroit > 0.11f, $"{nombre} morceaux, {etroit * 100f:0} à {large * 100f:0} cm, pneu de {roue * 100f:0} cm");
+        b.Vrai("elles s'arrêtent avec les roues", loin < 1.9f && loin > 0.6f, $"la dernière à {loin:0.0} m du milieu, essieu avant à {c.Voiture.GetWheelCollider(0).transform.localPosition.z:0.0} m");
+        await b.Attendre(0.3f);
+        b.Vrai("voiture arrêtée : aucun nouveau morceau", TracesPneus.Nombre == nombre);
+        TracesPneus.Vieillir(290f);
+        b.Vrai("après 4 min 50 : elles sont toujours là", TracesPneus.Nombre == nombre);
+        TracesPneus.Vieillir(40f);
+        TracesPneus.Lire(0, out _, out float moitie, out _);
+        TracesPneus.Vieillir(40f); await b.Image();
+        b.Vrai("après 6 minutes : effacées", TracesPneus.Nombre == 0 && moitie > 0f);
+        b.ToutRelacher();
+        // Contre un mur, pleins gaz : la roue motrice crisse à l'arrêt
+        await Lancer(0f, 0f);
+        var mur = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        mur.transform.position = new Vector3(-110f, 1f, 2.75f); mur.transform.localScale = new Vector3(6f, 3f, 0.5f);
+        await b.Attendre(0.3f);
+        b.Appuyer(Key.W); await b.Attendre(1.6f);
+        b.Vrai("contre un mur, pleins gaz : la roue patine et crisse même à l'arrêt", c.VitesseKmh < 4f && Fort() > 0.5f, $"{c.VitesseKmh:0.0} km/h, volume {Fort():0.00}");
+        b.ToutRelacher(); Object.Destroy(mur);
+        SonPneus.Actif = TracesPneus.Actif = false; TracesPneus.Effacer();
+        await Lancer(60f); b.Appuyer(Key.Space); await b.Attendre(0.6f);
+        b.Vrai("coupés : ni son, ni trace", Fort() == 0f && TracesPneus.Nombre == 0);
+        SonPneus.Actif = TracesPneus.Actif = true;
+        c.Corps.linearVelocity = Vector3.zero;
+        EssaisVoiture.Ranger(b, h);
+    }
+
+    [Essai(G, 1011)]
+    public static async Awaitable LongDerapage(Banc b)
+    {
+        // Dix minutes de dérapage en accéléré : la voiture tourne en rond, frein à main serré
+        var h = await EssaisVitesse.AuVolant(b, 0f);
+        TracesPneus.Effacer();
+        b.Appuyer(Key.Space);
+        await b.Image(3);
+        var corps = h.Conduite.Corps;
+        int plus = 0; float debut = Time.time;
+        Time.timeScale = 14f;
+        while (Time.time - debut < 600f)
+        {
+            float a = (Time.time - debut) * 0.8f;
+            corps.linearVelocity = new Vector3(Mathf.Cos(a), 0f, -Mathf.Sin(a)) * 11f + Vector3.up * corps.linearVelocity.y;
+            await b.Image();
+            plus = Mathf.Max(plus, TracesPneus.Nombre);
+        }
+        Time.timeScale = 1f;
+        b.Vrai("10 minutes de dérapage : jamais plus de 600 morceaux", plus > 400 && plus <= 600, plus);
+        corps.linearVelocity = Vector3.zero;
+        TracesPneus.Effacer();
+        EssaisVoiture.Ranger(b, h);
+    }
 }
