@@ -14,11 +14,14 @@ using UnityEngine.InputSystem;
 public class CommandesTelephone : MonoBehaviour
 {
     /// <summary>Le téléphone a la souris, les flèches, A, B et la croix de la manette.</summary>
-    public static bool Actif { get; private set; }
+    public static bool Actif => sorti || Ailleurs;
+    private static bool sorti;
+    /// <summary>Un autre écran se sert des mêmes touches (le distributeur). La souris, elle, reste à la caméra.</summary>
+    public static bool Ailleurs { get; set; }
     /// <summary>La souris bouge le pouce, pas la caméra. Molette enfoncée : l'inverse. Dans un viseur, c'est la caméra d'abord.</summary>
-    public static bool PrendLaSouris => Actif && viseur == (Mouse.current != null && Mouse.current.middleButton.isPressed);
+    public static bool PrendLaSouris => sorti && viseur == (Mouse.current != null && Mouse.current.middleButton.isPressed);
     private static bool viseur;
-    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] private static void Vider() => Actif = viseur = false;
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] private static void Vider() => sorti = Ailleurs = viseur = false;
 
     /// <summary>Cette touche de la manette sert au téléphone en ce moment : les autres scripts l'ignorent.</summary>
     public static bool Garde(InputAction a) => Actif && a.activeControl != null && a.activeControl.device is Gamepad;
@@ -64,7 +67,7 @@ public class CommandesTelephone : MonoBehaviour
         clic.started += c => telephone.MomentDeLAppui = c.time;
     }
 
-    private void OnDisable() { foreach (var a in toutes) a.Disable(); Actif = false; Oublier(); }
+    private void OnDisable() { foreach (var a in toutes) a.Disable(); sorti = false; Oublier(); }
     private void OnDestroy() { foreach (var a in toutes) a.Dispose(); }
 
     private void Oublier() { tenueSortir = tenueRetour = tenueB = -1f; repetition = 0f; attendRelachement = ouvertParCetAppui = false; }
@@ -88,7 +91,7 @@ public class CommandesTelephone : MonoBehaviour
 
         if (telephone.Ouvert) attendRelachement = true;
         else if (attendRelachement && !Enfoncees) attendRelachement = false;
-        Actif = telephone.Ouvert || attendRelachement;
+        sorti = telephone.Ouvert || attendRelachement;
     }
 
     private void ToucheDeSortie(float dt)

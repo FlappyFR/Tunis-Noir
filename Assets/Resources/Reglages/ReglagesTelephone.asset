@@ -97,6 +97,31 @@ MonoBehaviour:
   klaxonDerriere: {fileID: 8300000, guid: 29ac3e5ec6ca271459bab05361dd81ee, type: 3}
   klaxonAuLoin: {fileID: 8300000, guid: d120ce0c56279cc40a832f02745bbb6f, type: 3}
   klaxonDevant: {fileID: 8300000, guid: 4a5ecf3f9f9df2a4e8197b25c04a3742, type: 3}
+  dabTouche:
+    fichiers:
+    - {fileID: 8300000, guid: 6d7acff30807eda43a1f0199626ec387, type: 3}
+    volume: 0.35
+    hauteur: 1
+    variation: 0.02
+  dabCarte:
+    fichiers:
+    - {fileID: 8300000, guid: 5d67d4343d04b2a448925fe3e7c96aa8, type: 3}
+    volume: 0.6
+    hauteur: 1
+    variation: 0.02
+  dabBillets:
+    fichiers:
+    - {fileID: 8300000, guid: 476f9965abdb82d4cb0993377297bf27, type: 3}
+    volume: 0.7
+    hauteur: 1
+    variation: 0.02
+  dabPrise:
+    fichiers:
+    - {fileID: 8300000, guid: 60d04c15118f9244ea70441ff2a07109, type: 3}
+    volume: 0.5
+    hauteur: 1
+    variation: 0.02
+  liasse: {fileID: 7085758146708553867, guid: e4715a63ef487bc42886c497c38da1f3, type: 3}
   claquettes:
     fichiers:
     - {fileID: 8300000, guid: 62a9b8d3bc4913541b33eca21802a52b, type: 3}

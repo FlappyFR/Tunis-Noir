@@ -23,6 +23,9 @@ public class PanneauTelephone : PanneauBase
         AjouterBouton("Une notification", () => T?.Notifications.Envoyer("reveil", "Essai", "Ceci est une notification d'essai"));
         AjouterBouton("Couper le réseau 1 h", () => Reseau.CouperReseau(null, 1.0));
         AjouterBouton("Rétablir le réseau", Reseau.Retablir);
+        Ajouter("Argent", () => $"{Portefeuille.Court(Portefeuille.Especes)} en poche, {Portefeuille.Court(Portefeuille.Compte)} au compte");
+        AjouterBouton("Donner 1 000 DT en espèces", () => Portefeuille.RecevoirDesEspeces(1000 * Portefeuille.Dinar));
+        AjouterBouton("Une facture de 90 DT", () => Portefeuille.Facturer("Garage", 90 * Portefeuille.Dinar, Portefeuille.Categorie.Garage, 3d));
     }
 
     private static Telephone T => Telephone.DuJoueur;

@@ -15,3 +15,7 @@
 Crédit à afficher dans le générique : « Additional sounds: Joseph SARDIN - BigSoundBank.com ».
 
 Image du sang (`Assets/Textures/Sang/T_Sang.png`) : gouttes tirées de [Blood Splatter](https://opengameart.org/node/52811) d'ExileGL (CC0) ; taches de tissu, flaques et traces de main dessinées pour le jeu.
+
+Chaise en plastique (`Assets/Environment/ChaisePlastique`) : [Plastic Monobloc Chair 01](https://polyhaven.com/a/plastic_monobloc_chair_01) de Poly Haven (CC0).
+
+Métal du distributeur (`Assets/Environment/Distributeur`) : Metal009 et Metal032 d'[ambientCG](https://ambientcg.com) (CC0). Modèle et sons de la machine faits pour le jeu.

@@ -709,9 +709,9 @@ Pour tester, continue dans la scène `Essai` et ajoute les éléments au fur et 
 - [ ] Le taxi n'apparaît jamais dans le champ de vision, et le joueur descend toujours sur un sol réel et libre
 - [ ] Passer le trajet ou le regarder : même prix et même heure d'arrivée, à 5 % près
 - [ ] Une arme visible ou une cagoule : le chauffeur refuse, et rien n'est débité
-- [ ] Mille opérations au hasard : le total reste exact au millime près
-- [ ] Couper le réseau pendant un virement ne fait jamais disparaître ni doubler l'argent
-- [ ] Crédit de 2 000 : dix versements de 230, puis plus rien
+- [x] Mille opérations au hasard : le total reste exact au millime près
+- [x] Couper le réseau pendant un virement ne fait jamais disparaître ni doubler l'argent
+- [x] Crédit de 2 000 : dix versements de 230, puis plus rien
 - [ ] Sur 1 000 jours simulés, la prévision du lendemain est juste entre 82 et 88 % du temps
 - [x] F maintenu allume la lampe en moins de 0,7 s, téléphone dans la poche
 - [x] La lumière suit la caméra sans que le bras traverse le corps, même à 60° sur le côté

@@ -49,11 +49,21 @@ public static class Portefeuille
     {
         EtatTelephone.AvantDEnregistrer += () => EtatTelephone.Actuel.Ecrire(Cle, d);
         EtatTelephone.Charge += Relire;
-        HeureJeu.NouveauJour += _ => Jour();
         Relire();
     }
 
-    private static void Relire() { d = EtatTelephone.Actuel.Lire<Donnees>(Cle); Depart(); Change?.Invoke(); }
+    private static void Relire() { d = EtatTelephone.Actuel.Lire<Donnees>(Cle); Depart(); Recaler(); Change?.Invoke(); }
+
+    // La banque ouvre à 8 h : versements et rappels se font à ce moment-là, pas en pleine nuit
+    private const float Ouverture = 8f;
+    private static HeureJeu.RendezVous ouvre;
+    /// <summary>Prévoit la prochaine ouverture. À rappeler si l'heure est changée à la main.</summary>
+    public static void Recaler()
+    {
+        if (ouvre != null) HeureJeu.Annuler(ouvre);
+        double attente = HeureJeu.Attente(Ouverture);
+        ouvre = HeureJeu.Prevoir(HeureJeu.Total + (attente < 0.001d ? 24d : attente), () => { ouvre = null; Jour(); Recaler(); });
+    }
     private static void Depart() { if (!d.commence) (d.commence, d.especes, d.compte) = (true, EspecesDeDepart, CompteDeDepart); }
 
     /// <summary>« 1 250,500 DT »</summary>
@@ -171,7 +181,7 @@ public static class Portefeuille
         return Crediter("Crédit", montant, Categorie.Credit);
     }
 
-    // Une fois par jour de jeu, même sauté : versements et rappels
+    // Une fois par jour de jeu à l'ouverture, même si le temps est sauté : versements et rappels
     private static void Jour()
     {
         int jour = HeureJeu.Jour;
@@ -187,7 +197,7 @@ public static class Portefeuille
         }
         foreach (var f in d.factures)
         {
-            if (f.rappelee || f.limite - HeureJeu.Total > 48d) continue;
+            if (f.rappelee || (int)Math.Floor(f.limite / 24d) - jour > 2) continue;
             f.rappelee = true;
             Avis?.Invoke("Facture à payer", $"{f.nom} : {Ecrire(f.montant)}");
         }

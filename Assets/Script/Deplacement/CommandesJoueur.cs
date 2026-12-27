@@ -29,7 +29,7 @@ public class CommandesJoueur : MonoBehaviour
     {
         if (!bouger.enabled) bouger.Enable();
         if (!fleches.enabled) fleches.Enable();
-        return bouger.ReadValue<Vector2>().sqrMagnitude > 0.09f || fleches.ReadValue<Vector2>().sqrMagnitude > 0.09f;
+        return bouger.ReadValue<Vector2>().sqrMagnitude > 0.09f || !CommandesTelephone.Actif && fleches.ReadValue<Vector2>().sqrMagnitude > 0.09f;
     }
 
     /// <summary>La dernière commande donnée vient de la manette (et non du clavier ou de la souris).</summary>
