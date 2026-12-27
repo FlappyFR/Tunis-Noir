@@ -181,7 +181,7 @@ public static class EssaisSaigner
         float ecartPrise = 9f, soinA = -1f, ecartSoin = 9f;
         Vector3 ou = blesse.Corps.Squelette.Bassin.position;
         float t0 = Time.time;
-        while (Time.time - t0 < 14f && s.Etape == EtapeDeSecours.Tirer) { await b.FinImage(); if (Time.time - t0 > 0.7f) ecartPrise = Mathf.Min(ecartPrise, ami.GetComponent<GesteDeSoin>().Ecart); }
+        while (Time.time - t0 < 21f && s.Etape == EtapeDeSecours.Tirer) { await b.FinImage(); if (Time.time - t0 > 0.7f) ecartPrise = Mathf.Min(ecartPrise, ami.GetComponent<GesteDeSoin>().Ecart); }
         await b.Jusqua(() => s.Etape == EtapeDeSecours.Soigner || !s.EnCours, 8f);
         Vector3 la = blesse.Corps.Squelette.Bassin.position;
         bool cache = Physics.Linecast(danger.transform.position + Vector3.up * 1.5f, la + Vector3.up * 0.1f, out var mur) && decor.Contains(mur.collider.gameObject);

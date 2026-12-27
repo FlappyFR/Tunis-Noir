@@ -224,6 +224,7 @@ public class AppuiDecor : MonoBehaviour
         (Quoi, Main, Point, Normale, suivi, leger, Aide, pliure) = (c.quoi, c.main, c.point, c.normale, c.suivi, c.leger, c.aide, c.pliure);
         (pointLocal, normaleLocale, doigtsLocaux) = (suivi.InverseTransformPoint(c.point), suivi.InverseTransformDirection(c.normale), suivi.InverseTransformDirection(c.doigts));
         (Tient, fin, TempsDePose, PlusBas, Traces) = (false, false, 0f, 9f, 0);
+        (busteAvant, vitesseDuBuste) = (corps.Squelette.Colonne[^1].position, Vector3.zero);
         (depuis, finDeLaMain, tireJusqua, derniereTrace) = (Time.time, Time.time + 4f, -1f, 99f);
         epauleAvant = corps.Squelette.Bras[Main].haut.position.y;
         if (Aide != null) Aide.Regard.Attirer(1, transform.position + Vector3.up * 1.3f, 2f);
@@ -281,6 +282,9 @@ public class AppuiDecor : MonoBehaviour
         for (int c = 0; plaie != null && c < 2; c++) if (plaie.Presse && (plaie.Main == c || plaie.DeuxMains)) sangSurLaMain[c] = Time.time;
         if (Main < 0) return;
         var s = corps.Squelette;
+        Vector3 buste = s.Colonne[^1].position;
+        if (Time.deltaTime > 0f) vitesseDuBuste = Vector3.Lerp(vitesseDuBuste, Vector3.ClampMagnitude((buste - busteAvant) / Time.deltaTime, 6f), 0.5f);
+        busteAvant = buste;
         bool chute = corps.EnChute;
         if (corps.Debout) enSeRelevant = false;
         if (suivi == null || !s.Animator.enabled || !corps.Debout && !(chute && corps.ChuteConsciente) && !(enSeRelevant && corps.Actuelle == CorpsPNJ.Phase.SeReleve) || Aide != null && !Aide.Debout) { Lacher(); return; }
@@ -302,19 +306,34 @@ public class AppuiDecor : MonoBehaviour
             Tacher();
             if (leger != null)
             {
-                // Il tire dessus de tout son poids : l'objet bascule vers lui
+                // Il pèse dessus de tout son poids : l'objet part du côté où il tombe
                 tireJusqua = Time.time + 0.7f;
-                Vector3 versLui = transform.position - Point;
-                versLui.y = 0f;
-                leger.AddForceAtPosition((versLui.normalized * 1.3f + Vector3.up * 0.4f) * leger.mass, Point, ForceMode.Impulse);
+                leger.AddForceAtPosition((OuIlTombe * 1.3f + Vector3.up * 0.4f) * leger.mass, Point, ForceMode.Impulse);
             }
             Touche?.Invoke();
         }
-        if (Quoi == Genre.Leger && Tient && Time.time > tireJusqua) { Lacher(); return; }
+        if (Quoi == Genre.Leger && Tient)
+        {
+            if (Time.time > tireJusqua) { Lacher(); return; }
+            // Tant qu'il la tient, son poids l'entraîne (environ 60 N pour une chaise)
+            leger.AddForceAtPosition(OuIlTombe * (8f * leger.mass * Time.deltaTime), Point, ForceMode.Impulse);
+        }
         rattrapage.Freinage = Tient && Solide ? 0.6f : 1f;
         rattrapage.Attirance = Solide ? Rapprocher() : Vector3.zero;
         if (Aide != null) Aider();
     }
+
+    // Le côté où part son buste ; sans élan, il tire l'objet vers lui
+    private Vector3 OuIlTombe
+    {
+        get
+        {
+            Vector3 v = new Vector3(vitesseDuBuste.x, 0f, vitesseDuBuste.z), d = transform.position - Point;
+            d.y = 0f;
+            return (v.magnitude > 0.4f ? v : d).normalized;
+        }
+    }
+    private Vector3 busteAvant, vitesseDuBuste;
 
     // Il tombe : la main descend avec lui le long de l'appui, puis lâche
     private bool Glisser(Vector3 epaule, ref float loin)

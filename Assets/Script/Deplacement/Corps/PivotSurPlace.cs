@@ -42,20 +42,23 @@ public class PivotSurPlace : MonoBehaviour
     private bool Regarde => personnage != null && personnage.CameraPied != null && personnage.CameraPied.RegardLibre;
     private bool Arrete => moteur.enabled && moteur.AuSol && !moteur.Glisse && moteur.DirectionVoulue.sqrMagnitude < 0.0001f && moteur.VitesseSol < 0.1f;
 
+    // En photo, ses yeux sont sur l'écran du téléphone, que son bras ne peut pas emmener au-delà de 60° : c'est la caméra qui compte
+    private float Angle => personnage != null && personnage.Cadre ? regard.AngleDeLaVue : regard.Angle;
+
     private void Update()
     {
         if (etat.EnCours) { Tourner(); return; }
         bool cadre = personnage != null && personnage.Cadre;
         if (!Arrete || etats.Corps != null || Regarde && !cadre || corps.GesteEnCours != null || regard.Priorite < (cadre ? 3 : 5)) { attente = 0f; return; }
         float limite = cadre || personnage != null && personnage.FaceALaCamera ? seuilArme : seuil;
-        attente = Mathf.Abs(regard.Angle) > limite ? attente + Time.deltaTime : 0f;
+        attente = Mathf.Abs(Angle) > limite ? attente + Time.deltaTime : 0f;
         if (attente >= patience) Commencer();
     }
 
     private void Commencer()
     {
         attente = 0f;
-        float angle = regard.Angle;
+        float angle = Angle;
         bool droite = angle > 0f, demi = Mathf.Abs(angle) > seuilDemiTour;
         Geste g;
         float duree;
@@ -75,7 +78,7 @@ public class PivotSurPlace : MonoBehaviour
         if (!etats.Demander(etat)) return;
         angleDepart = AngleVise = angle;
         fait = 0f;
-        yawCamera = transform.eulerAngles.y + regard.Angle;
+        yawCamera = transform.eulerAngles.y + Angle;
         var m = corps.Catalogue.De(g);
         if (m == null || !corps.Jouer(g, 0.12f, m.mesures.duree / duree)) { etats.Terminer(etat); return; }
     }
@@ -85,8 +88,8 @@ public class PivotSurPlace : MonoBehaviour
         var m = corps.MesuresDuGeste;
         if (!Arrete || m == null) { etats.Terminer(etat); return; }
         // Si la caméra continue, la cible suit, sans dépasser 30° de plus
-        float ecart = Mathf.DeltaAngle(yawCamera, transform.eulerAngles.y + regard.Angle);
-        if (!moteur.EstAccroupi || Mathf.Abs(regard.Angle) < seuilDemiTour) AngleVise = angleDepart + Mathf.Clamp(ecart, -suite, suite);
+        float ecart = Mathf.DeltaAngle(yawCamera, transform.eulerAngles.y + Angle);
+        if (!moteur.EstAccroupi || Mathf.Abs(Angle) < seuilDemiTour) AngleVise = angleDepart + Mathf.Clamp(ecart, -suite, suite);
         float total = m.Cap(m.duree), part = Mathf.Abs(total) > 1f ? Mathf.Clamp01(m.Cap(corps.TempsDuGeste) / total) : Mathf.Clamp01(corps.TempsDuGeste / m.duree);
         bool fini = corps.TempsDuGeste >= m.duree - 0.001f;
         if (fini) part = 1f;

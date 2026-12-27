@@ -93,6 +93,7 @@ public static class EssaisAppui
             Secouer(e, 42f, Vector3.forward, zone);
             bool tombe = false, tenait = false;
             float haut = 0f, bas = 9f, lache = -1f, contact = -1f, dedans = -9f, t0 = Time.time;
+            string ou = "";
             e.Corps.AuContact += () => contact = Time.time - t0;
             while (Time.time - t0 < 3f)
             {
@@ -101,12 +102,12 @@ public static class EssaisAppui
                 if (appui.Tient) { tenait = true; haut = Mathf.Max(haut, appui.Point.y); bas = Mathf.Min(bas, appui.Point.y); }
                 else if (tenait && lache < 0f) lache = Time.time - t0;
                 var s = e.Corps.Squelette;
-                foreach (var o in new[] { s.Bras[0].pointe, s.Bras[1].pointe, s.Tete, s.Jambes[0].pointe, s.Jambes[1].pointe }) dedans = Mathf.Max(dedans, x > 0f ? o.position.x - (GensDEssai.Place.x + x) : o.position.z - (GensDEssai.Place.z + z));
+                foreach (var o in new[] { s.Bras[0].pointe, s.Bras[1].pointe, s.Tete, s.Jambes[0].pointe, s.Jambes[1].pointe }) { float v = x > 0f ? o.position.x - (GensDEssai.Place.x + x) : o.position.z - (GensDEssai.Place.z + z); if (v > dedans) { dedans = v; ou = $"{o.name} à {Time.time - t0:0.00} s, {(e.Corps.EnChute ? "animation" : e.Corps.Ragdoll.IsRagdoll ? "physique" : e.Corps.Debout ? "debout" : "couché")}, tient {appui.Tient}"; } }
             }
             b.Vrai($"Mur {nom}, secousse de 42 : il tombe quand même, retenu", tombe && e.GetComponent<ReactionBalle>().DerniereChute == Chute.Retenu, e.GetComponent<ReactionBalle>().DerniereChute.ToString());
             // Face au mur, ses genoux et sa tête le touchent avant : la physique prend le relais plus tôt
             b.Vrai(z > 0f ? $"Mur {nom} : la main glisse vers le bas jusqu'à ce que le corps touche le mur" : $"Mur {nom} : la main glisse vers le bas, puis lâche vers 60 cm", tenait && haut - bas > 0.15f && bas > 0.55f && bas < (z > 0f ? 1.15f : 0.75f), $"de {haut:0.00} à {bas:0.00} m, lâche à {lache:0.00} s, au sol à {contact:0.00} s");
-            b.Vrai($"Mur {nom} : ni main, ni tête, ni pied ne le traverse (3 cm)", dedans < 0.03f, $"{dedans * 100f:0.0} cm");
+            b.Vrai($"Mur {nom} : ni main, ni tête, ni pied ne le traverse (3 cm)", dedans < 0.03f, $"{dedans * 100f:0.0} cm, {ou}");
         }
         Ranger();
     }

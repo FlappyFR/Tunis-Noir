@@ -192,7 +192,7 @@ public class Secouriste : MonoBehaviour
             if (!aCouvrir) { Passer(EtapeDeSecours.SInstaller); return; }
             marche = Axe;
             bassinDepart = Blesse.Corps.Squelette.Bassin.position;
-            (bougeDe, bougeA, butAvant) = (bassinDepart, Time.time, 99f);
+            (bougeDe, bougeA, butAvant, detourCherche) = (bassinDepart, Time.time, 99f, false);
             Passer(EtapeDeSecours.Tirer);
             return;
         }
@@ -214,7 +214,7 @@ public class Secouriste : MonoBehaviour
         // Tout le corps du blessé doit être à l'abri, pas seulement celui qui tire
         bool arrive = but.magnitude < 0.2f || but.magnitude < 0.6f && (EstCache(bassin) || but.magnitude > butAvant + 0.001f && Time.time - depuis > 1.2f);
         butAvant = but.magnitude;
-        if (arrive || Time.time - depuis > 12f || Time.time - Mathf.Max(bougeA, depuis + 0.6f) > 1.5f)
+        if (arrive || Time.time - depuis > 20f || Time.time - Mathf.Max(bougeA, depuis + 0.6f) > 1.5f)
         {
             geste.Arreter();
             Blesse.Corps.Lacher();
@@ -225,12 +225,56 @@ public class Secouriste : MonoBehaviour
         if (Time.time - depuis < 0.6f) { corps.Avancer(Vector3.zero, 0f, vers); return; } // le temps de se baisser et de l'attraper
         // Il recule un peu au-delà de l'abri : le blessé est derrière lui dans la marche
         Vector3 fin = abri + but.normalized * 1.1f;
+        if (!detourCherche) { detourCherche = true; etapes = Detour(fin); }
+        while (etapes.Count > 0 && Plat(etapes[0] - transform.position).magnitude < 0.45f) etapes.RemoveAt(0);
+        if (etapes.Count > 0) fin = etapes[0];
         marche = Vector3.RotateTowards(marche, Plat(fin - transform.position).normalized, 70f * Mathf.Deg2Rad * Time.deltaTime, 0f);
         Vector3 d = Evitement.Libre(transform, marche, 0.5f) ? marche : Evitement.Chercher(transform, marche, ref cote, 0.8f);
         corps.Avancer(d, d == Vector3.zero ? 0f : vitesseEnTirant, vers);
         // La prise : entre ses mains, à hauteur de ses genoux
         Blesse.Corps.TirePar(transform.position + vers.normalized * 0.42f + Vector3.up * 0.46f, vitesseEnTirant * 1.9f);
         if (!leTraverse && Blesse.Corps.Ragdoll.IsRagdoll) LeTraverser(true);
+    }
+
+    // Un mur entre lui et l'abri : il passe par le bout le plus proche et s'y tient, au lieu d'hésiter devant
+    private bool detourCherche;
+    private System.Collections.Generic.List<Vector3> etapes = new System.Collections.Generic.List<Vector3>();
+    private System.Collections.Generic.List<Vector3> Detour(Vector3 fin)
+    {
+        var chemin = new System.Collections.Generic.List<Vector3>();
+        Vector3 ici = transform.position, v = Plat(fin - ici);
+        if (!Mur(ici, v.normalized, v.magnitude, out var mur)) return chemin;
+        Vector3 n = Plat(mur.normal).normalized, le_long = Vector3.Cross(Vector3.up, n);
+        float mieux = float.PositiveInfinity;
+        foreach (float s in new[] { 1f, -1f })
+            for (float k = 0.3f; k < 7f; k += 0.3f)
+            {
+                Vector3 o = new Vector3(mur.point.x, ici.y, mur.point.z) + n * 0.6f + le_long * (s * k);
+                if (Mur(o - le_long * (s * 0.3f), le_long * s, 0.3f, out _)) break; // un autre mur ferme ce côté
+                if (Mur(o, -n, 1.7f, out _)) continue;
+                Vector3 a = o + le_long * (s * 0.2f), c = a - n * 1.7f;
+                float total = Plat(a - ici).magnitude + Plat(fin - c).magnitude;
+                if (total < mieux) { mieux = total; chemin.Clear(); chemin.Add(a); chemin.Add(c); }
+                break;
+            }
+        return chemin;
+    }
+
+    // Un obstacle fixe sur ce trajet, à hauteur de taille. Les gens et les petits objets ne comptent pas
+    private static readonly RaycastHit[] murs = new RaycastHit[12];
+    private static bool Mur(Vector3 de, Vector3 vers, float distance, out RaycastHit mur)
+    {
+        mur = default;
+        float pres = float.PositiveInfinity;
+        int n = Physics.SphereCastNonAlloc(de + Vector3.up * 0.75f, 0.26f, vers, murs, distance, ~0, QueryTriggerInteraction.Ignore);
+        for (int i = 0; i < n; i++)
+        {
+            var t = murs[i];
+            if (t.distance <= 0f || t.distance >= pres || t.normal.y > 0.7f || t.collider is CharacterController || t.collider.GetComponentInParent<HumanoidRagdoll>() != null) continue;
+            if (t.collider.attachedRigidbody is { isKinematic: false, mass: < 15f }) continue;
+            (pres, mur) = (t.distance, t);
+        }
+        return pres < float.PositiveInfinity;
     }
 
     // Tant qu'il le tire, son corps n'est pas une marche : sinon, bloqué contre un mur, il monterait dessus en le soulevant

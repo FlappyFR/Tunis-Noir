@@ -40,10 +40,10 @@ public sealed class ApplicationBanque : ApplicationTelephone
     private void Garder() => EtatTelephone.Actuel.Ecrire("banque_ecran", d);
     private void Prevenir(string titre, string texte) => Telephone.Notifications.Envoyer(Fiche.cle, titre, texte);
 
-    // Mis KO par quelqu'un : il peut se faire vider les poches. Le compte, lui, est protégé.
+    // Battu par quelqu'un, il se réveille plus tard : on a pu lui vider les poches. Le compte, lui, est protégé.
     private void Battu(Sante qui, GameObject auteur)
     {
-        if (auteur == null || auteur == qui.gameObject || qui.Issue != Issue.KO) return;
+        if (auteur == null || auteur == qui.gameObject) return;
         if (Hasard.De("banque battu", HeureJeu.Jour, (long)HeureJeu.Heure) < 0.6f) Portefeuille.PerdreDesEspeces(0.4f);
     }
 

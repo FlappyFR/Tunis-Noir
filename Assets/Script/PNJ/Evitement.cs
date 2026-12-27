@@ -14,7 +14,7 @@ public static class Evitement
         voulue.Normalize();
         foreach (float a in Angles)
         {
-            float angle = cote != 0f ? Mathf.Abs(a) * (a * cote >= 0f ? 1f : -1f) * Mathf.Sign(cote) * Mathf.Sign(a == 0f ? 1f : 1f) : a;
+            float angle = cote < 0f ? -a : a; // d'abord le côté déjà pris
             Vector3 d = Quaternion.Euler(0f, angle, 0f) * voulue;
             if (!Libre(qui, d, devant)) continue;
             cote = Mathf.Abs(angle) < 1f ? Mathf.MoveTowards(cote, 0f, Time.deltaTime * 2f) : Mathf.Sign(angle);

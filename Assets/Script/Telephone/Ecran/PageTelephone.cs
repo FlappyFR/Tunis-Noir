@@ -49,7 +49,7 @@ public sealed class PageTelephone
 
     internal int choix = -1;
     /// <summary>Numéro de l'élément entouré, ou -1.</summary>
-    public int choixVisible => choix;
+    public int choixVisible { get => choix; set => choix = value; }
     internal float defile, defileVoulu;
     internal bool perimee;
     private readonly Action<PageTelephone> dessin;

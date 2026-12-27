@@ -48,11 +48,13 @@ public static class RejouerBalle
         return qui;
     }
 
-    // Deux images plus tard : l'animation l'a vraiment remis debout
+    // Deux images plus tard au moins : l'animation l'a vraiment remis debout
     private static IEnumerator Tirer(Blessures qui, ImpactBalle i, Quaternion avant)
     {
         yield return null;
         yield return null;
+        if (qui.TryGetComponent<CorpsPNJ>(out var corps) && corps.Squelette.Valide)
+            for (float t = 0f; t < 0.8f && corps.Squelette.Bassin.position.y - qui.transform.position.y < 0.8f; t += Time.deltaTime) yield return null;
         Vector3 d = qui.transform.rotation * Quaternion.Inverse(avant) * i.direction;
         qui.Recevoir(Construire(qui, i.touche.zone, i.touche.cote, i.degatsImpact, d, i.tireur, i.arme, i.distance, i.poussee, i.type));
     }

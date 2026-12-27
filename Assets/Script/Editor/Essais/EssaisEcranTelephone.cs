@@ -116,8 +116,9 @@ public static class EssaisEcranTelephone
             await b.FinImage();
             var bloc = new MaterialPropertyBlock();
             rendu.GetPropertyBlock(bloc);
-            b.Vrai($"{quand} : la main et la version agrandie montrent la même image", bloc.GetTexture("_EmissionMap") == tel.Ecran.Image && tel.Vue.Montree == tel.Ecran.Image && tel.Vue.Montee > 0.99f);
+            b.Vrai($"{quand} : la main et la version agrandie montrent la même image", bloc.GetTexture("_EmissionMap") == tel.Ecran.Image && tel.Vue.Montree == tel.Ecran.Image && tel.Vue.Montee > 0.99f, $"main {bloc.GetTexture("_EmissionMap")?.name}, grand {tel.Vue.Montree?.name} levé à {tel.Vue.Montee:0.00}, écran {tel.Ecran.Image?.name}");
         }
+        await b.Jusqua(() => tel.Vue.Montee >= 1f, 2f); // elle monte en temps réel, l'essai tourne plus vite
         await Memes("Accueil");
         tel.Ouvrir("banque");
         await b.Attendre(0.3f);
@@ -208,8 +209,9 @@ public static class EssaisEcranTelephone
             await b.Attendre(0.08f);
             if (tel.Ouverte == a) ouvertes.Add(a.Fiche.nom); else b.Note($"{a.Fiche.nom} ne s'ouvre pas, choisi : {tel.Ecran.Choisi?.zone.name}");
             await retour();
+            // L'appareil photo lève d'abord le téléphone : le retour s'exécute une fois la main en place
+            if (await b.Jusqua(() => tel.Ouverte == null, 1.2f) < 0f) b.Note($"{a.Fiche.nom} : un seul retour ne suffit pas");
             await b.Attendre(0.08f);
-            if (tel.Ouverte != null) { b.Note($"{a.Fiche.nom} : il faut plus d'un retour"); tel.AllerAccueil(); await b.Attendre(0.3f); }
         }
         b.Egal($"{nom} : les {tel.Applications.Count} icônes s'ouvrent aux flèches ({appuis} appuis)", ouvertes.Count, tel.Applications.Count);
         b.Vrai($"{nom} : retour sur l'accueil", tel.Ouvert && tel.Ouverte == null);

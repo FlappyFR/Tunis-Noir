@@ -375,7 +375,11 @@ public static class EssaisSuite
         await b.Attendre(2.5f);
         bool auSol = !gens[0].Corps.Debout;
         RejouerBalle.MemePersonne();
-        await b.Image(4);
+        for (int i = 0; i < 40; i++)
+        {
+            if (gens[0].Blessures.Plaies.Count > 0) break;
+            await b.Image();
+        }
         var p = gens[0].Blessures.Plaies;
         b.Vrai("Rejouer : la même personne, la même balle, une seule plaie", auSol && p.Count == 1 && p[0].zone == ZoneDuCorps.Cuisse && p[0].cote == 1 && Mathf.Abs(gens[0].GetComponent<ReactionBalle>().Derniere.secousse - secousse) < 0.01f, $"{p.Count} plaie(s), {secousse:0.0}");
         float haut = p.Count > 0 ? p[0].Point.y : 0f;

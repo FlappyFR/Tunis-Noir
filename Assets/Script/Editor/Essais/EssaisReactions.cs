@@ -511,7 +511,6 @@ public static class EssaisReactions
             while (Time.time - t0 < 3.4f)
             {
                 await b.FinImage();
-                if (Time.frameCount % 2 != 0) continue;
                 var (_, y) = Etendue(e, mesh, points, face);
                 if (y > pire) (pire, quoi) = (y, $"{ouMur} à {Time.time - t0:0.00} s, {(e.Corps.EnChute ? "animation" : e.Corps.Ragdoll.IsRagdoll ? "physique" : "couché")}");
             }

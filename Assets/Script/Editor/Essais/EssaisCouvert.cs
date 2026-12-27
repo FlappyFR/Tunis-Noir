@@ -1,3 +1,4 @@
+using System.Linq;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -250,6 +251,7 @@ public static class EssaisCouvert
             b.ClicDroit(true);
             float t0 = Time.time, dehors = -1f;
             await b.Jusqua(() => { if (dehors < 0f && c.Avancee >= 0.999f) dehors = Time.time - t0; return dehors >= 0f; }, 1.5f);
+            if (dehors < 0f) b.Note($"SUIVI autour {string.Join(" / ", Physics.OverlapSphere(b.Pos + Vector3.up, 1.6f).Where(x => !x.transform.IsChildOf(b.Joueur.transform)).Select(x => x.transform.root.name + ">" + x.name).Distinct().Take(12))} pos {b.Pos} yaw {b.Yaw:0} vue {b.Vue.Yaw:0} posture {Le<PostureTir>(b).Actuelle} corps {b.Etats.Corps?.Nom} haut libre {b.Etats.HautLibre} cases {b.Inventaire.CaseVoulue}/{b.Inventaire.CaseEnMain} arme occupée {b.Arme.Occupee} balles {b.Arme.Etat.balles} couvert {c.EnCours} vers {c.Vers} avancée {c.Avancee:0.00}");
             b.Egal($"{l.nom} : il sort en 0,25 s", dehors, 0.25f, 0.08f);
             b.Vrai($"{l.nom} : par le bon côté", c.Vers == l.sortie, c.Vers.ToString());
             await b.Attendre(0.35f);
@@ -456,16 +458,15 @@ public static class EssaisCouvert
         b.Vrai("PNJ : « cache-toi »", c.Avancee <= 0f && c.EnCours);
         c.Quitter();
         // Une voiture sert aussi de couvert
-        var auto = Object.FindAnyObjectByType<EnterableVehicle>();
-        if (auto != null)
-        {
-            Vector3 cote = auto.transform.right;
-            await b.Placer(auto.transform.position + cote * 1.7f - auto.transform.forward * 0.3f + Vector3.up * 0.02f, Quaternion.LookRotation(-cote).eulerAngles.y);
-            await b.Taper(Key.Q);
-            await b.Attendre(0.8f);
-            b.Vrai("une voiture sert de couvert", c.EnCours && !c.Haut, $"hauteur {c.Mur.hauteur:0.00} m");
-            c.Quitter();
-        }
+        await b.Placer(new Vector3(-30f, 0f, 0f));
+        var auto = await EssaisVoiture.Auto(b); // la sienne : celle de la scène a pu finir contre un mur dans un essai d'avant
+        Vector3 cote = auto.transform.right;
+        await b.Placer(auto.transform.position + cote * 1.7f - auto.transform.forward * 0.3f + Vector3.up * 0.02f, Quaternion.LookRotation(-cote).eulerAngles.y);
+        await b.Taper(Key.Q);
+        await b.Attendre(0.8f);
+        b.Vrai("une voiture sert de couvert", c.EnCours && !c.Haut, $"hauteur {c.Mur.hauteur:0.00} m");
+        c.Quitter();
+        EssaisVoiture.Ranger(b, auto);
     }
 
     // ------------------------------------------------------------------

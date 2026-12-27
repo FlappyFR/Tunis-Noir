@@ -33,6 +33,8 @@ public class Regard : MonoBehaviour
 
     /// <summary>Angle entre l'avant du corps et ce qu'il regarde. Peut dépasser 180° : il garde le côté par lequel on a tourné.</summary>
     public float Angle { get; private set; }
+    /// <summary>Angle entre l'avant du corps et la caméra, même s'il regarde autre chose (son téléphone).</summary>
+    public float AngleDeLaVue => Mathf.DeltaAngle(transform.eulerAngles.y, Camera().x);
     /// <summary>Angles des trois parties, en degrés (gauche-droite).</summary>
     public float Yeux => yYeux.valeur;
     public float Tete => yTete.valeur;

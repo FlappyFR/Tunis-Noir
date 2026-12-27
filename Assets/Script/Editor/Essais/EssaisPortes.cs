@@ -1,3 +1,4 @@
+using System.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -97,6 +98,7 @@ public static class EssaisPortes
     [Essai(G, 332)]
     public static async Awaitable CasDesPortes(Banc b)
     {
+        await MainsVides(b);
         // Longer une porte ne l'ouvre pas
         var p = Trouver("Porte simple");
         p.Remettre();
@@ -199,6 +201,7 @@ public static class EssaisPortes
     [Essai(M, 335)]
     public static async Awaitable MursEtRampe(Banc b)
     {
+        await MainsVides(b);
         var c = Le<ContactsMains>(b);
         // Mur seul : il va de z = 60 à 70, sa face est en x = 0,5
         await b.Placer(new Vector3(0f, 0f, 60.5f));
@@ -318,5 +321,15 @@ public static class EssaisPortes
         b.ToutRelacher();
         b.Inventaire.Choisir(0);
         await b.Attendre(1f);
+    }
+
+    // Une arme laissée en main par l'essai d'avant changerait ce que font ses mains
+    private static async Awaitable MainsVides(Banc b)
+    {
+        b.ToutRelacher();
+        if (b.Inventaire.CaseVoulue != 0) { b.Note($"une arme était encore en main (case {b.Inventaire.CaseVoulue})"); b.Inventaire.Choisir(0); }
+        await b.Jusqua(() => b.Inventaire.CaseEnMain == 0, 2f);
+        Le<MainsOccupees>(b).Liberer(); // après une longue attente, il les met de lui-même dans ses poches
+        b.Sante.RemettreANeuf();
     }
 }

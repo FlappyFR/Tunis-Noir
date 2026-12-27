@@ -277,7 +277,7 @@ public static class EssaisPassager
             return sonne;
         }, 26f);
         string tout = string.Join(", ", suite);
-        b.Vrai("coincé derrière une voiture : il souffle, lève une main, puis klaxonne", tout.Contains("Souffler, LeverLaMain, Klaxonner") && sonne, tout);
+        b.Vrai("coincé derrière une voiture : il souffle, lève une main, puis klaxonne", suite.IndexOf("Souffler") is >= 0 and var i && suite.IndexOf("LeverLaMain") is var j && j > i && suite.LastIndexOf("Klaxonner") > j && sonne, tout); // un petit geste au hasard peut se glisser entre deux
         AmbianceConducteur.Active = false;
         Object.Destroy(devant.gameObject);
         await b.Image(2);

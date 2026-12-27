@@ -81,18 +81,21 @@ public static class EssaisKlaxonHoroscope
         var app = t.Trouver<ApplicationKlaxon>();
         await EssaisEcranTelephone.Copier(b, t, "klaxon_accueil");
         await b.Taper(Key.UpArrow); await b.Attendre(0.15f);
+        // Le jeu compte en temps réel et l'essai tourne plus vite : les attentes sont larges
         float debut = Time.time;
         await b.Taper(Key.Enter);
-        await b.Jusqua(() => app.Jeu != null && app.Jeu.Actuelle == JeuKlaxon.Etape.Rouge, 2f);
+        await b.Jusqua(() => app.Jeu != null && app.Jeu.Actuelle == JeuKlaxon.Etape.Rouge, 40f);
         b.Vrai("une partie démarre en moins d'une seconde", app.Jeu != null && Time.time - debut < 1f, $"{Time.time - debut:0.00} s");
         await b.Attendre(0.5f);
         await EssaisEcranTelephone.Copier(b, t, "klaxon_rouge");
         for (int i = 0; i < 2; i++)
         {
-            await b.Jusqua(() => app.Jeu.Actuelle == JeuKlaxon.Etape.Vert, 6f);
+            await b.Jusqua(() => app.Jeu.Actuelle == JeuKlaxon.Etape.Vert, 40f);
+            double vert = Time.realtimeSinceStartupAsDouble; // les réflexes se mesurent en temps réel, l'essai tourne plus vite
+            await b.Jusqua(() => Time.realtimeSinceStartupAsDouble - vert > 0.2d, 6f);
             await b.Taper(Key.Enter);
             if (i == 0) { await b.Attendre(0.12f); b.Ecran("klaxon_ecran"); await EssaisEcranTelephone.Copier(b, t, "klaxon_gagne"); }
-            await b.Jusqua(() => app.Jeu.Actuelle == JeuKlaxon.Etape.Rouge, 3f);
+            await b.Jusqua(() => app.Jeu.Actuelle == JeuKlaxon.Etape.Rouge, 40f);
         }
         b.Vrai("deux manches gagnées à la touche Entrée", app.Jeu.Manches == 2 && app.Jeu.Vies == 3, $"{app.Jeu.Manches} manches, dernière en {app.Jeu.Reaction * 1000d:0} ms");
         Vector3 regard = voisin.Squelette.Tete.forward; float vers = Vector3.Angle(Vector3.ProjectOnPlane(regard, Vector3.up), b.Pos - voisin.transform.position);
@@ -104,15 +107,15 @@ public static class EssaisKlaxonHoroscope
         for (int i = 0; i < 12; i++) { await b.Attendre(0.1f); apres = Mathf.Min(apres, Vector3.Angle(Vector3.ProjectOnPlane(voisin.Squelette.Tete.forward, Vector3.up), b.Pos - voisin.transform.position)); }
         b.Vrai("à moins de 5 m, on se retourne", apres < 45f, $"{vers:0}° puis {apres:0}°");
         // Rangé : pause
-        await b.Jusqua(() => app.Jeu.Actuelle == JeuKlaxon.Etape.Rouge, 3f);
+        await b.Jusqua(() => app.Jeu.Actuelle == JeuKlaxon.Etape.Rouge, 40f);
         t.Ranger(); await b.Attendre(5f);
         b.Vrai("rangé : la partie attend", app.Jeu.EnPause && app.Jeu.Vies == 2 && app.Jeu.Manches == 2);
         t.Sortir(); await b.Jusqua(() => t.Pret, 2f); await b.Attendre(0.2f);
         b.Vrai("ressorti : elle reprend, manche recommencée", !app.Jeu.EnPause && app.Jeu.Actuelle == JeuKlaxon.Etape.Rouge);
         // Il laisse passer deux verts : fini
-        await b.Jusqua(() => app.Jeu.Actuelle == JeuKlaxon.Etape.TropTard, 7f); await b.Attendre(0.3f);
+        await b.Jusqua(() => app.Jeu.Actuelle == JeuKlaxon.Etape.TropTard, 40f); await b.Attendre(0.3f);
         await EssaisEcranTelephone.Copier(b, t, "klaxon_trop_tard");
-        await b.Jusqua(() => app.Jeu.Actuelle == JeuKlaxon.Etape.Fini, 12f); await b.Attendre(0.4f);
+        await b.Jusqua(() => app.Jeu.Actuelle == JeuKlaxon.Etape.Fini, 40f); await b.Attendre(0.4f);
         b.Vrai("trois vies perdues : la partie est finie, le record est gardé", app.Jeu.Actuelle == JeuKlaxon.Etape.Fini && app.MonRecord >= 2 && app.Contacts.Count == 3, $"record {app.MonRecord}");
         await EssaisEcranTelephone.Copier(b, t, "klaxon_fini");
         t.RangerTout(true); GensDEssai.Vider(); await b.Attendre(0.2f);

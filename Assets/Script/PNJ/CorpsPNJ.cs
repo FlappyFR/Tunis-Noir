@@ -270,11 +270,12 @@ public class CorpsPNJ : MonoBehaviour
         if (chute.face != Vector3.zero) return false; // il glisse le long du mur, exprès
         var s = Squelette;
         bool touche = false;
+        Vector3 recul = Vector3.zero;
         for (int i = 0; i < avantLeMur.Length; i++)
         {
             Transform o = i switch { 0 => s.Tete, 1 => s.Colonne[^1], 2 => s.Bassin, 3 => s.Bras[0].bas, 4 => s.Bras[1].bas, 5 => s.Jambes[0].milieu, 6 => s.Jambes[1].milieu, _ => s.Bras[0].milieu };
             float r = i == 0 ? 0.14f : i < 3 ? 0.2f : i < 5 ? 0.13f : 0.07f; // les mains : les doigts dépassent du poignet
-            Vector3 p = o.position;
+            Vector3 p = i == 0 ? o.position + o.rotation * Quaternion.Inverse(s.ReposTete) * new Vector3(0f, 0.108f, 0.04f) : o.position; // le milieu du crâne, pas la nuque
             if (mursVus && !touche && !(chute.mainTenue > 0 && (i is 3 or 4 or 7))) // accroché, ses bras ont le droit de toucher
             {
                 Vector3 d = p - avantLeMur[i];
@@ -283,13 +284,34 @@ public class CorpsPNJ : MonoBehaviour
                 {
                     int n = Physics.SphereCastNonAlloc(avantLeMur[i], r, d / l, touches, l * 2f + 0.03f, ~0, QueryTriggerInteraction.Ignore);
                     for (int k = 0; k < n && !touche; k++)
-                        touche = touches[k].distance > 0f && Mathf.Abs(touches[k].normal.y) < 0.6f && !touches[k].collider.transform.IsChildOf(transform);
+                    {
+                        var c = touches[k].collider;
+                        if (c.transform.IsChildOf(transform)) continue;
+                        Vector3 point = touches[k].point, normale = touches[k].normal;
+                        if (touches[k].distance > 0f ? Mathf.Abs(normale.y) >= 0.6f : !EntreDedans(c, avantLeMur[i], d, out point, out normale)) continue;
+                        touche = true;
+                        // Un geste rapide est déjà un peu entré quand on s'en aperçoit : il ressort avant que la physique commence
+                        float trop = r - Vector3.Dot(p - point, normale);
+                        if (trop > 0f) recul = Vector3.ProjectOnPlane(normale, Vector3.up).normalized * Mathf.Min(trop, 0.1f);
+                    }
                 }
             }
             avantLeMur[i] = p;
         }
         mursVus = true;
+        transform.position += recul;
         return touche;
+    }
+
+    // Il était déjà contre ce mur quand il a commencé à tomber : seul un geste vers lui compte
+    private static bool EntreDedans(Collider c, Vector3 de, Vector3 vers, out Vector3 point, out Vector3 normale)
+    {
+        point = normale = Vector3.zero;
+        if (c is MeshCollider { convex: false } or TerrainCollider) return false; // Unity ne sait pas y chercher le point le plus proche
+        point = c.ClosestPoint(de);
+        Vector3 n = de - point;
+        normale = n.normalized;
+        return n.sqrMagnitude > 1e-6f && Mathf.Abs(normale.y) < 0.6f && Vector3.Dot(vers, n) < 0f;
     }
 
     private static Etat Terre(string nom, int priorite) => new Etat(nom, priorite) { PiloteLeCorps = true, PrendLeHaut = true, IK = new Poids(0f, 0f, 0f, 0f) };

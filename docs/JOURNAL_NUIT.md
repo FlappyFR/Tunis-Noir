@@ -1,56 +1,74 @@
-# Journal de la nuit du 26 décembre 2026
+# Journal de travail (depuis la nuit du 26 décembre 2026)
 
 ## Bilan
 
-Toutes les étapes demandées sont codées et envoyées : DEPLACEMENT (14), VOITURE (11) et RADIO.
+Tout ce que tu as demandé est codé et envoyé, sauf le taxi et la livraison, que tu as reportés :
 
-**Tests** : série complète lancée une fois, à la fin, le 26 décembre : 1 426 vérifications réussies et 8 échecs, plus 170 anciennes vérifications (armes, vie, chute, roue) toutes réussies. Le jeu compile aussi en dehors de l'éditeur. Après les corrections, le groupe du couvert et la conduite ont été relancés : 125 réussies, 0 échec.
-Les 8 échecs, repris un par un :
+- **ZONES_DU_CORPS** : 9 étapes sur 9.
+- **REACTIONS_AUX_BALLES** : 9 étapes sur 9.
+- **TELEPHONE** : 13 étapes sur 14.
+- **Liste des touches** à droite de l'écran : faite.
+- Avant cela : DEPLACEMENT (14), VOITURE (11) et RADIO.
 
-- 6 venaient d'un même essai de couvert (mur de 1,3 m) : il n'est pas sorti du couvert au clic droit, sans doute un clic perdu par le banc d'essai. Relancé seul, il passe à 40 sur 40.
-- 1 venait de l'essai des petits gestes au volant : il comptait le temps passé à battre la mesure de la radio. Essai corrigé.
-- 1 pied glissait de 15 cm à l'arrêt, une fois. Relancé : 1 cm. Je n'ai pas pu le reproduire.
+**Tests** : la série globale a été lancée quatre fois en entier. Échecs, passage après passage : 54, 26, 13, puis 12 pour 2 460 réussites.
 
-En relançant, deux vrais défauts du tir à l'aveugle au coin d'un mur sont apparus, puis ont été corrigés : le coup partait parfois avant que le canon ait dépassé le bord, et un pied pouvait dépasser du mur.
+Les 12 derniers, repris un par un après correction :
 
-### À essayer demain, par ordre d'importance
+- 7 venaient des essais eux-mêmes (temps réel contre temps accéléré, voiture déplacée par un essai d'avant, mains dans les poches). Corrigés, ils passent.
+- 1 était un vrai défaut : une chaise attrapée en tombant ne bougeait presque pas. Elle bascule maintenant.
+- 4 n'arrivent que de temps en temps et passent quand on les relance : la voiture bouge de 2 cm quand une portière se referme sur quelqu'un (2 échecs), une main s'écarte de 1,6 cm du volant au freinage, un avant-bras entre de 4 cm dans le sol au choc d'une chute lancée. Pas corrigés.
 
-Ouvre la scène `Assets/Scenes/Essai.unity` et lance le jeu.
+Je n'ai pas relancé la série entière après ces toutes dernières corrections, seulement les essais concernés. Les 170 anciennes vérifications (armes, vie, chute, roue) passent aussi, et le jeu compile en dehors de l'éditeur.
 
-1. **Monter en voiture de loin** : à moins de 12 m d'une voiture que tu regardes, appuie sur E. Il y va tout seul, ouvre et s'assoit. Bouge pendant qu'il marche : tout s'annule.
-2. **Conduire** : mains sur le volant, levier, clé, ceinture, radio (R change de station, R maintenu l'allume ou l'éteint, molette pour le volume).
-3. **Sortir en roulant** : E sans freiner, il saute. À 20 km/h il roule au sol, à 50 il s'effondre et perd 30 points.
-4. **Se déplacer** : le trot est l'allure normale, Alt pour marcher, Maj pour sprinter, Ctrl pour s'accroupir. Grimpe, saute d'un toit, nage, mets-toi à couvert.
-5. **Écouter** : les sons ont été réglés sans oreilles. Dis-moi ceux qui sonnent faux.
-6. **Un accident**, avec puis sans ceinture.
+### À essayer, par ordre d'importance
 
-### Ce qui marche
+Ouvre `Assets/Scenes/SampleScene.unity` (la ville et ses passants) ou `Assets/Scenes/Essai.unity` (terrain vide), puis lance le jeu. La liste des touches est à droite, F6 la cache.
 
-- Déplacement complet : allures, caméra, sauts, chutes, escalade, échelle, portes, couvert, nage.
-- Voiture : entrer, sortir, glisser d'un siège à l'autre, gestes, chocs, saut en marche, voiture retournée, passager.
-- Radio : la même musique au même moment partout, son étouffé vitres fermées.
-- Ta conduite n'a pas changé : même trajet et mêmes vitesses que l'enregistrement fait avant de commencer.
+1. **Le téléphone** : F le sort. Appelle quelqu'un, prends une photo (clic gauche), ouvre Chut, la Banque et la Météo. En conduisant, F l'ouvre sur son support.
+2. **Tirer sur quelqu'un, zone par zone** : tête, bras, jambe, ventre. Il boite, lâche son arme, tient sa plaie, rampe ou tombe. F4, puis F4 encore : deux boutons font venir un passant ou un adversaire armé, un autre dessine les zones.
+3. **Soigner un blessé** : approche-toi et maintiens E.
+4. **Chut** : F5, « Chut : un marchand », puis écris-lui. Il répond, donne une heure et un lieu, et l'échange se fait en espèces.
+5. **Écouter** : cris, impacts, sonneries, klaxons et distributeur ont été réglés sans oreilles. Dis-moi ceux qui sonnent faux.
+6. **Monter en voiture de loin** : E à moins de 12 m d'une voiture que tu regardes. Bouge pour annuler.
+
+### À placer dans la ville (je n'ai rien posé, c'est ton choix)
+
+| Quoi | Où le trouver |
+| --- | --- |
+| Distributeur de billets | `Assets/Environment/Distributeur/Distributeur.prefab` |
+| Autocollants et papiers de Chut | `Assets/Environment/Chut` |
+| Lieux de rendez-vous | composant `LieuDeRendezVous` |
+| Quartiers et zones sans réseau | composants `Quartier` et `ZoneReseau` |
+| Garage, lampadaires | composants `Garage` et `LumiereDeNuit` |
+| Combattants, casques, gilets | composants `CombattantPNJ` et `Protection` |
 
 ### Ce qui ne marche pas, ou pas assez bien
 
-- **Se relever après une chute** : un os fait parfois un petit à-coup de 5 à 7 cm au début.
-- **Tomber dans l'eau évanoui** : le corps coule comme sur terre, puis il se remet à nager.
-- **Suspendu, en allant de côté** : ses jambes bougent peu. **Mur haut** : il le prend de face, pas de l'épaule.
-- **Démarrage à fond en voiture** : les roues avant patinent énormément. C'était déjà là ; je n'y ai pas touché.
-- **Rétroviseur intérieur** : miroir blanc, sans reflet.
-- **Pas fait** : s'appuyer contre une voiture ; des conducteurs PNJ (il n'y en a pas dans le jeu).
+- **Visages** : aucun ne bouge. Pas de grimace, de sourire ni de lèvres qui parlent.
+- **Appels** : pas de voix, seulement du texte. Les dialogues sont provisoires, comme demandé.
+- **Police et secours** : la police ne suit pas encore le joueur, et aucune ambulance ni dépanneuse ne se voit.
+- **Distinguer un blessé d'un mort** : à toi de juger sur `Logs/Photos/reaction_blesse_ou_mort.jpg`.
+- **Animations provisoires** : la licence de la bibliothèque LAFAN1 interdit la vente. Elles doivent être remplacées avant la sortie (liste dans `A_TELECHARGER.md`).
+- **Se relever** : parfois un petit à-coup de quelques centimètres au début.
+- **Voiture** : roues qui patinent beaucoup au démarrage à fond (déjà là, pas touché) ; rétroviseur intérieur blanc.
+- **Pas fait** : s'appuyer contre une voiture, conducteurs PNJ, carte du jeu.
+
+La liste complète est dans « Problèmes notés », tout en bas.
 
 ### Mes choix principaux
 
-La liste complète est dans « Mes choix », plus bas. Les trois à vérifier :
-
-- Le trot remplace la marche comme allure normale.
-- E sert d'abord à ce qui est tout près (porte, objet, arme), puis à une voiture éloignée.
+- Le joueur garde des dégâts simples ; seuls les autres personnages ont des zones et des blessures. Les enfants ne peuvent pas être touchés.
+- Le trot remplace la marche comme allure normale (Alt pour marcher).
+- Le contenu de Chut, des messages et de l'horoscope est court et provisoire. Tout se modifie dans `Assets/Resources/Telephone`.
 - Les sons du Glock viennent de ton mp3 : je ne connais pas leur licence, et le dépôt GitHub est public.
 
 ### Prochaine étape
 
-Remplacer les gestes provisoires par de vraies captures (liste dans `A_TELECHARGER.md`), puis donner un habitacle à la Lada pour qu'elle profite de tout ça.
+Placer les éléments ci-dessus dans la ville, puis remplacer les animations provisoires. Taxi et livraison ensuite, quand il y aura plus d'éléments.
+
+### À la sortie du jeu
+
+Supprimer `Assets/Script/Interface/AideDesTouches.cs` enlève la liste des touches. Rien d'autre ne l'utilise.
 
 ### À savoir sur ton PC
 
@@ -58,7 +76,7 @@ Remplacer les gestes provisoires par de vraies captures (liste dans `A_TELECHARG
 - **Son de Unity coupé** à ta demande : clic droit sur le haut-parleur de Windows, « Mélangeur de volume », remets le son de Unity.
 - `Assets/_Recovery` contient une copie de la scène d'essai, créée par Unity. Elle n'est pas envoyée sur GitHub et tu peux la supprimer.
 
-Point de départ : étiquette Git `avant-nuit`. Pour tout annuler : `git reset --hard avant-nuit` sur ta copie locale.
+Point de départ : étiquette Git `avant-nuit`.
 
 ## Avancement
 
@@ -121,6 +139,7 @@ Point de départ : étiquette Git `avant-nuit`. Pour tout annuler : `git reset -
 | TELEPHONE | 14. Livraison et taxi | reportée | À la demande de l'utilisateur : plus tard, quand il y aura plus d'éléments dans le jeu. Les icônes restent « Pas encore disponible » |
 | OUTIL | Liste des touches à droite de l'écran (F6 la cache) | faite | 7 réussies : à pied, armé, téléphone, appareil photo, appel entrant, en voiture, F6 |
 | CORRECTIONS | Série globale, premier passage : 2 387 réussies, 54 échecs | corrigé | chaque essai en échec relancé seul après correction : tous réussis ; second passage complet ensuite |
+| CORRECTIONS | Série globale, passages 2 à 4 : 26, 13 puis 12 échecs pour 2 460 réussites | corrigé | chaque essai en échec relancé seul après correction. Restent 4 petits échecs occasionnels, décrits dans le bilan |
 
 Anciens tests (armes, vie, chute) relancés après la dernière étape : 169 réussis, 0 échec. Le jeu compile aussi en dehors de l'éditeur.
 
@@ -388,6 +407,14 @@ Menu **Tunis Noir > Essais > Lancer tous les essais**. Le jeu démarre dans la s
 - Essais : chacun commence maintenant avec un téléphone neuf, dans un dossier d'essai. Ta partie n'est jamais touchée.
 - Quatre essais demandaient encore l'ancien comportement (avant REACTIONS_AUX_BALLES) et ont été remis d'accord avec le document : tir moins précis quand il a mal (× 1,4), le cœur touché qui met un instant à faire tomber, le tireur du sol qui doit être courageux, le passant qui panique.
 
+- **Départ de tous les gestes** : un geste lancé au milieu d'une image (une balle, un pivot) sautait d'un coup à sa première pose. Le raccord attend maintenant que la nouvelle pose soit dans les os (`AnimationCorps`). La tête faisait un bond de 28 cm au début d'une chute de côté : elle part maintenant en douceur.
+- Contre un mur : quand quelqu'un tombe, reste couché ou se relève tout près, la tête, les bras et les pieds ne rentrent plus dedans, et les doigts plient dessus.
+- L'ami qui tire un blessé contourne maintenant un mur par son bout le plus proche, au lieu d'hésiter devant. La mémoire du côté choisi ne marchait pas dans `Evitement` : c'est réparé pour tous les personnages.
+- Photo : le corps suit maintenant toujours la caméra au-delà de 60°. Avant, cela dépendait de la place du bras.
+- F4, « Rejouer la balle » : elle attend que la personne soit vraiment debout.
+- Banque : tombé à 0 point par la faute de quelqu'un, le joueur perd bien une partie de ses espèces (avant, seul un KO comptait, et le joueur n'est jamais KO).
+- Quelqu'un qui se rattrape à une chaise l'entraîne maintenant du côté où il tombe.
+
 ## Problèmes notés
 
 - Se relever après une chute : environ une fois sur huit, un os fait un à-coup de 5 à 6 cm au début (le document demande moins de 5). La case n'est donc pas cochée.
@@ -413,9 +440,9 @@ Menu **Tunis Noir > Essais > Lancer tous les essais**. Le jeu démarre dans la s
 - **Corrigé : il marchait droit dans la voiture** quand il fallait en faire le tour pour atteindre la portière. Le défaut datait de l'étape 5 ; il la contourne maintenant.
 - **Trouvé et réparé** : un passant qui se relevait sous une voiture la projetait à 130 km/h. Il attend maintenant que la voiture soit passée.
 - **Trottoir descendu avec la bonne jambe d'abord** : pas fait. La boiterie marche, mais le choix du pied au bord d'un trottoir reste au hasard.
-- Les anciens essais de `ZONES_DU_CORPS.md` (états, bras, jambes, passants) n'ont pas été relancés depuis que `ReactionBalle` décide du moment et de la façon de tomber. À voir à la série globale.
+- Les anciens essais de `ZONES_DU_CORPS.md` (états, bras, jambes, passants) ont été relancés et remis d'accord avec `ReactionBalle` à la série globale.
 - La chute « retenu » (main sur un appui jusqu'à ce qu'elle lâche) vient avec l'étape 7.
-- Le corps physique du joueur a changé de volume avec celui des PNJ : ses anciens essais de chute sont à revoir à la série globale.
+- Le corps physique du joueur a changé de volume avec celui des PNJ : ses anciens essais de chute ont été relancés à la série globale.
 - Les orteils du joueur passent sans doute un peu sous le sol quand il se relève : la correction n'existe que pour les PNJ.
 - Face à un mur tout proche, la main ne glisse que de 25 cm : les genoux touchent le mur et la physique prend le relais avant les 60 cm.
 - Le joueur ne sert pas encore d'appui à un PNJ blessé.
@@ -431,7 +458,7 @@ Menu **Tunis Noir > Essais > Lancer tous les essais**. Le jeu démarre dans la s
 - Pas encore fait pour les rivaux : la cicatrice sur la peau, l'arme plus légère quand le bras est faible (il n'y a que des pistolets), et « il vient en voiture ou entouré » (les PNJ ne conduisent pas).
 - Les blessés ne « parlent pas plus facilement » : il n'y a pas d'interrogatoire dans le jeu.
 - Téléphone : le pouce n'atteint pas les coins de l'écran, comme en vrai. Il va aussi près que possible.
-- Le crâne du modèle a une ligne d'ombre franche, visible sur les photos de près. Elle était là avant : à regarder à la fin.
+- ~~Le crâne du modèle a une ligne d'ombre franche~~ : corrigé à la fin.
 - Lampe : les PNJ n'ont pas de vraie vision. Ils tournent la tête et un signal `Lampe.LumiereVue` part, mais personne ne vient encore voir. À brancher avec la future vision.
 - Attente : « chez lui, il dort » n'est pas fait, il n'y a pas encore de maison. Les gens passent à vitesse normale pendant que le ciel défile.
 - Attente : s'asseoir et s'adosser sont calculés sans animation. À remplacer par de vraies animations.
@@ -449,7 +476,7 @@ Menu **Tunis Noir > Essais > Lancer tous les essais**. Le jeu démarre dans la s
 - Klaxon : le personnage ne sourit pas et ne souffle pas, le visage du modèle ne bouge pas.
 - Horoscope : l'homme n'a pas de vraies claquettes aux pieds, le modèle porte des chaussures. On les entend.
 - Horoscope : les onze autres scènes et les dix autres clins d'œil restent à écrire, comme demandé dans le document.
-- Banque : la perte d'espèces après un KO est écrite, mais pas encore essayée en jeu.
+- ~~Banque : la perte d'espèces quand quelqu'un le bat~~ : essayée et corrigée à la fin.
 - Banque : aucun distributeur n'est posé dans la ville, à vous de choisir les endroits.
 - La case « attendre 10 h » reste vide : factures et prévisions sont vérifiées et identiques, mais les livraisons n'existent pas encore.
 - Téléphone 13 : aucun autocollant, papier ou `LieuDeRendezVous` n'est posé dans la ville. À glisser depuis `Assets/Environment/Chut`. Sans lieu posé, le rendez-vous se fait dans un coin libre à une centaine de mètres. En attendant, le panneau F5 donne un marchand et tous les canaux.
@@ -462,3 +489,6 @@ Menu **Tunis Noir > Essais > Lancer tous les essais**. Le jeu démarre dans la s
 - Corrigé : contre un mur, un pied passait 14 cm sous le sol au moment où la physique prend le relais.
 - Corrigé : un ami qui tire un blessé à couvert abandonnait en faisant demi-tour, ou montait en l'air avec lui contre un muret.
 - Couché tout contre un mur, la tête peut encore y entrer de quelques centimètres, rarement (une fois sur trois passages).
+- Occasionnel : à l'arrêt, pendant le petit geste « il regarde autour », un pied glisse de 15 cm. Vu une fois en quatre passages, 1 cm les autres fois.
+- Occasionnel : un passant prudent touché par une balle ne va pas toujours jusqu'au muret (7 fois sur 8).
+- Occasionnel : l'essai du couvert derrière le mur de 1,3 m a échoué dans trois séries complètes, jamais seul ni dans la dernière. Cause inconnue ; l'essai note maintenant ce qui l'entoure quand il échoue.

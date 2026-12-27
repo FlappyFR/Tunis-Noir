@@ -42,7 +42,7 @@ public static class EssaisMessages
         await b.Jusqua(() => c.question != "", 6f);
         b.Vrai("Deux bulles, un bandeau, deux non lus", c.messages.Count == 2 && c.nonLus == 2 && tel.Notifications.Bandeau?.titre == slim.nom);
         await b.Taper(Key.F); await b.Jusqua(() => tel.Main.Pret, 1.5f);
-        b.Vrai("Sorti maintenant : la conversation s'ouvre, tout est lu", tel.Ouverte?.Fiche.cle == "messages" && c.nonLus == 0 && tel.Notifications.EnAttente.Count == 0);
+        b.Vrai("Sorti maintenant : la conversation s'ouvre, tout est lu", tel.Ouverte?.Fiche.cle == "messages" && c.nonLus == 0 && tel.Notifications.EnAttente.Count == 0, $"{tel.Ouverte?.Fiche.cle ?? "accueil"}, {c.nonLus} non lu(s), en attente : {string.Join(" / ", tel.Notifications.EnAttente.Select(n => n.titre + " " + n.texte))}");
         await b.Attendre(0.4f); await EssaisEcranTelephone.Copier(b, tel, "messages_question");
         // Répondre à la souris
         await EssaisEcranTelephone.Viser(b, tel, tel.Ecran.Page.Elements[0]); await EssaisEcranTelephone.Cliquer(b);

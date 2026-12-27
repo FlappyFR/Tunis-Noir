@@ -260,6 +260,7 @@ public class AnimationCorps : MonoBehaviour
 
     private void Appliquer()
     {
+        poseAJour = true;
         foreach (var p in liste)
         {
             melangeur.SetInputWeight(p.entree, p.poids);
@@ -614,7 +615,11 @@ public class AnimationCorps : MonoBehaviour
     }
 
     /// <summary>Le prochain changement de pose sera raccordé en « duree » secondes.</summary>
-    public void Melanger(float duree) => melangeDemande = Mathf.Max(melangeDemande, duree);
+    public void Melanger(float duree) => (melangeDemande, poseAJour) = (Mathf.Max(melangeDemande, duree), false);
+
+    // Un geste demandé après le calcul de l'image (une balle, un pivot) n'est dans les os qu'à l'image suivante :
+    // le raccord l'attend. Sinon il compare l'ancienne pose à elle-même, et le corps saute d'un coup à la nouvelle.
+    private bool poseAJour;
 
     /// <summary>
     /// Raccorde avec la pose actuelle des os, quelle que soit son origine (corps au sol après une chute).
@@ -635,6 +640,7 @@ public class AnimationCorps : MonoBehaviour
         bassinDernier = bassinAvantDernier = transform.InverseTransformPoint(corps.Bassin.position);
         aUneHistoire = true;
         melangeDemande = duree;
+        poseAJour = false;
     }
 
     private void PreparerInertie()
@@ -661,7 +667,15 @@ public class AnimationCorps : MonoBehaviour
     {
         if (!corps.Animator.enabled) { aUneHistoire = false; return; }
         float dt = Time.deltaTime;
-        if (melangeDemande > 0f && aUneHistoire && dt > 0f)
+        if (melangeDemande > 0f && !poseAJour && etire)
+        {
+            // Il repart d'une pose qui ne vient pas d'une animation : il la garde encore une image
+            for (int i = 0; i < os.Length; i++) { os[i].localRotation = derniere[i]; os[i].localPosition = etirement[i]; }
+            corps.Bassin.position = transform.TransformPoint(bassinDernier);
+            Pencher();
+            return;
+        }
+        if (melangeDemande > 0f && poseAJour && aUneHistoire && dt > 0f)
         {
             dureeDuGuide = 0f;
             if (guide)
@@ -693,7 +707,7 @@ public class AnimationCorps : MonoBehaviour
             if (tempsEtirement >= dureeEtirement) dureeEtirement = 0f;
             tempsEtirement += dt;
         }
-        melangeDemande = -1f;
+        if (poseAJour) melangeDemande = -1f;
         if (dureeDuGuide > 0f) for (int m = 0; m < 4; m++) (boutVoulu[m], pliVoulu[m]) = (Bout(m), Squelette.Direction(Membre(m)));
         ResteDuRaccord = 0f;
         if (tempsElan < 1.5f)

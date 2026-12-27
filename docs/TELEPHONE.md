@@ -691,18 +691,18 @@ Pour tester, continue dans la scène `Essai` et ajoute les éléments au fur et 
 - [x] Sortir puis ranger 100 fois, avec des interruptions au hasard : aucun blocage, aucun téléphone resté dans la main
 - [x] Viser range le téléphone et lève l'arme en moins de 0,2 s de plus que d'habitude
 - [x] Clic droit court : retour, sans jamais lever l'arme. Clic gauche : jamais de tir
-- [ ] Aucune touche de la manette ne fait deux choses à la fois quand le téléphone est sorti
+- [x] Aucune touche de la manette ne fait deux choses à la fois quand le téléphone est sorti
 - [x] Un appui pendant la sortie est exécuté à 0,6 s
 - [x] Les deux écrans montrent toujours la même image
-- [ ] Tout se fait au clavier et à la souris, et tout se fait à la manette
+- [x] Tout se fait au clavier et à la souris, et tout se fait à la manette
 - [x] En voiture, la station de radio ne change pas quand on ouvre le téléphone
 - [x] À 50 km/h, seuls les appels sont disponibles
 - [x] Un message envoyé sans réseau arrive au retour du réseau, une seule fois et dans l'ordre
 - [x] Aucun bandeau pendant un combat, puis ils arrivent après 10 s de calme
-- [ ] Sauvegarder et recharger : conversations, photos, fonds et réglages identiques
+- [x] Sauvegarder et recharger : conversations, photos, fonds et réglages identiques
 - [x] Un contact proche décroche avec son propre téléphone
-- [ ] Une photo de deux personnes et d'une voiture garde bien les trois. Une personne cachée derrière un mur n'y est pas
-- [ ] Supprimer la photo utilisée en fond d'écran ne provoque aucune erreur
+- [x] Une photo de deux personnes et d'une voiture garde bien les trois. Une personne cachée derrière un mur n'y est pas
+- [x] Supprimer la photo utilisée en fond d'écran ne provoque aucune erreur
 - [x] Une voiture appelée au dépannage n'apparaît et ne disparaît jamais sous les yeux du joueur
 - [ ] M ouvre la carte sans sortir le téléphone. En voiture, Select court change la vue et Select maintenu ouvre la carte
 - [ ] Une course de 6 km coûte 5,8 dinars le jour et 8,7 la nuit

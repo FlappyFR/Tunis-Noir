@@ -33,6 +33,7 @@ public class ExtremitesAuSol : MonoBehaviour
             if (!physique)
             {
                 // Une animation raccordée à une pose au sol peut passer dessous : coude, poignet, genou et cheville restent au-dessus
+                Relever(bras.haut.parent, bras.haut, 0.045f); // l'épaule
                 Relever(bras.haut, bras.milieu, 0.062f);
                 Relever(bras.milieu, bras.bas, 0.04f);
                 Relever(jambe.haut, jambe.milieu, 0.07f);
@@ -40,8 +41,10 @@ public class ExtremitesAuSol : MonoBehaviour
                 if (jambe.pointe != null) Corriger(jambe, true);
             }
             else if (jambe.pointe != null && corps.Ragdoll.TempsDePhysique < 0.35f) Corriger(jambe, true); // le relais : les jambes reviennent dans leurs limites
-            if (bras.pointe != null) { Corriger(bras, false); ReleverLePouce(s, c); }
+            if (bras.pointe != null) { Corriger(bras, false); ReleverLePouce(s, c); PlierContreLeMur(bras); }
         }
+        if (!corps.EnChute && !physique) SEcarterDuMur(s); else ecarte = 0f; // couché, ou en train de se relever
+        // en dernier : relever un coude peut l'approcher du mur
         retenu = physique;
     }
 
@@ -64,6 +67,52 @@ public class ExtremitesAuSol : MonoBehaviour
         m.bas.rotation = Quaternion.AngleAxis(angle, axe) * m.bas.rotation;
     }
     private readonly Transform[] pouces = new Transform[2];
+
+    // Une main lancée contre un mur : le poignet plie et les doigts glissent dessus, au lieu d'y entrer
+    private void PlierContreLeMur(Squelette.Membre m)
+    {
+        Vector3 a = m.bas.position, d = m.pointe.position - a;
+        float l = d.magnitude + 0.05f; // les doigts dépassent de leur dernier os
+        if (l < 0.08f) return;
+        d.Normalize();
+        // Le rayon part de l'avant-bras : le poignet peut déjà toucher
+        Vector3 de = Vector3.MoveTowards(a, m.milieu.position, 0.12f);
+        if (!corps.Moteur.Rayon(de, (a + d * l - de).normalized, Vector3.Distance(de, a + d * l) + 0.02f, out var mur) || Mathf.Abs(mur.normal.y) > 0.5f) return;
+        float k = Mathf.Clamp((Vector3.Dot(a - mur.point, mur.normal) - 0.02f) / l, -0.6f, 1f);
+        if (-Vector3.Dot(d, mur.normal) <= k) return;
+        Vector3 long_ = Vector3.ProjectOnPlane(d, mur.normal);
+        if (long_.sqrMagnitude < 0.001f) long_ = Vector3.up;
+        Quaternion r = Quaternion.FromToRotation(d, long_.normalized * Mathf.Sqrt(1f - k * k) - mur.normal * k);
+        m.bas.rotation = Quaternion.RotateTowards(Quaternion.identity, r, angleMaximum) * m.bas.rotation;
+    }
+
+    // Couché tout contre un mur : si la tête, un bras ou un pied y entrait, tout le corps s'en écarte
+    private void SEcarterDuMur(Squelette s)
+    {
+        Ecarter(s.Colonne[^1].position, s.Tete.position + s.Tete.rotation * Quaternion.Inverse(s.ReposTete) * new Vector3(0f, 0.108f, 0.04f), 0.13f);
+        for (int c = 0; c < 2; c++)
+        {
+            if (s.Jambes[c].pointe != null) Ecarter(s.Jambes[c].milieu.position, s.Jambes[c].pointe.position, 0.08f);
+            Ecarter(s.Colonne[^1].position, s.Bras[c].milieu.position, 0.07f);
+            Ecarter(s.Bras[c].milieu.position, s.Bras[c].bas.position, 0.06f);
+        }
+    }
+
+    private void Ecarter(Vector3 a, Vector3 bout, float rayon)
+    {
+        Vector3 v = bout - a;
+        float l = v.magnitude;
+        if (l < 0.05f || ecarte > 0.8f || !corps.Moteur.Rayon(a, v / l, l + rayon, out var mur) || Mathf.Abs(mur.normal.y) > 0.5f) return;
+        float trop = rayon - Vector3.Dot(bout - mur.point, mur.normal);
+        if (trop < 0.005f) return;
+        trop = Mathf.Min(trop, 0.15f);
+        ecarte += trop; // coincé entre deux murs, il ne fait pas des allers-retours sans fin
+        Vector3 pas = Vector3.ProjectOnPlane(mur.normal, Vector3.up).normalized * trop;
+        // Couché, sa capsule est coupée : on vérifie nous-mêmes qu'il y a la place de l'autre côté
+        if (corps.Moteur.Corps.enabled) corps.Moteur.AvancerAuSol(pas);
+        else if (!corps.Moteur.Rayon(corps.Squelette.Bassin.position + Vector3.up * 0.05f, mur.normal, 0.2f + trop, out _)) transform.position += pas;
+    }
+    private float ecarte;
 
     // Le crâne : le sommet et l'arrière de la tête restent au-dessus du sol
     private void ReleverLaTete(Squelette s)
