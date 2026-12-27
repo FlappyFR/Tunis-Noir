@@ -260,6 +260,7 @@ public static class EssaisPassager
     [Essai("Ambiance", 197)]
     public static async Awaitable Embouteillage(Banc b)
     {
+        HorlogeRadio.SurLeDisque = false; // l'heure de radio du joueur ne doit pas bouger
         var (h, corps) = await EssaisVoiture.AuVolant(b);
         await b.Attendre(1.5f);
         h.name = "Voiture du joueur"; // une seconde voiture d'essai remplacerait la première
