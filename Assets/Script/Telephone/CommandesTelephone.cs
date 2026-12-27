@@ -55,8 +55,15 @@ public class CommandesTelephone : MonoBehaviour
         return a;
     }
 
-    private void Start() => inventaire = GetComponent<InventaireArmes>();
+    private void Start() { inventaire = GetComponent<InventaireArmes>(); NoterLesAppuis(); }
     private void OnEnable() { foreach (var a in toutes) a.Enable(); }
+    // Le moment exact de l'appui, entre deux images : un jeu de réflexe ne doit pas dépendre du nombre d'images par seconde
+    private void NoterLesAppuis()
+    {
+        valider.started += c => telephone.MomentDeLAppui = c.time;
+        clic.started += c => telephone.MomentDeLAppui = c.time;
+    }
+
     private void OnDisable() { foreach (var a in toutes) a.Disable(); Actif = false; Oublier(); }
     private void OnDestroy() { foreach (var a in toutes) a.Dispose(); }
 

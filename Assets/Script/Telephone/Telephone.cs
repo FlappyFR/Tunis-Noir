@@ -24,6 +24,8 @@ public class Telephone : MonoBehaviour
     public bool EnAppel => Main.Actuelle is TelephoneEnMain.Etape.Sort or TelephoneEnMain.Etape.EnMain && Main.Tenu == TelephoneEnMain.Maniere.Oreille || AuVolant.EnLigne;
     /// <summary>Quand il conduit, le téléphone est sur le support de la voiture.</summary>
     public TelephoneAuVolant AuVolant { get; private set; }
+    /// <summary>Temps réel du dernier appui sur Entrée, A ou le clic (Time.realtimeSinceStartup).</summary>
+    public double MomentDeLAppui { get; internal set; }
     /// <summary>L'écran éclaire.</summary>
     public bool EcranAllume => Main.EcranAllume || AuVolant.EcranAllume;
     /// <summary>L'écran répond aux appuis.</summary>

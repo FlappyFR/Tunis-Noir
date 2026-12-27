@@ -73,11 +73,11 @@ public class HautParleur : MonoBehaviour
     public static event System.Action<Vector3, float, GameObject> Entendu;
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] private static void Vider() => Entendu = null;
 
-    /// <summary>Les gens proches entendent la sonnerie et tournent la tête.</summary>
-    public void SeFaireEntendre()
+    /// <summary>Les gens proches entendent le téléphone et tournent la tête. portee : 0 = celle de la sonnerie.</summary>
+    public void SeFaireEntendre(float portee = 0f)
     {
         if (Volume <= 0f) return;
-        float portee = R.sonnerieEntendueA;
+        if (portee <= 0f) portee = R.sonnerieEntendueA;
         Vector3 ici = transform.position + Vector3.up;
         Entendu?.Invoke(ici, portee, gameObject);
         foreach (var c in CorpsPNJ.Tous)

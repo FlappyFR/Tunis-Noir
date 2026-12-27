@@ -86,6 +86,8 @@ public class ReglagesTelephone : ScriptableObject
     [Header("Sons (remplis par le menu)")]
     public SonnerieFournie[] sonneries;
     public AudioClip vibreurPoche, vibreurMain, sonne, occupe, fini, photo, envoye, recu, verrou, deverrou, alarme, paiement;
+    [Tooltip("Le mini-jeu : le joueur, celui de derrière, un autre au loin, celui de devant.")] public AudioClip klaxon, klaxonDerriere, klaxonAuLoin, klaxonDevant;
+    [Tooltip("Horoscope : les pas de l'homme en claquettes.")] public SonVarie claquettes = new SonVarie();
 
     [Header("En marchant")]
     [Tooltip("Vitesse maximale, téléphone en main, en m/s.")] public float vitesse = 1.2f;

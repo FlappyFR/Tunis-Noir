@@ -27,6 +27,8 @@ public static class Messagerie
         public Envoi etat = Envoi.Envoye;
         /// <summary>Ce qui suit quand le contact l'aura reçu.</summary>
         public string suite = "";
+        /// <summary>Phrase que le contact renverra quand il l'aura reçu.</summary>
+        public string reponse = "";
         public bool DuJoueur => auteur == "";
     }
 
@@ -402,6 +404,16 @@ public static class Messagerie
         return m;
     }
 
+    /// <summary>Le joueur envoie un texte venu d'une autre application. reponse : ce que le contact renvoie, ou vide.</summary>
+    public static Message EnvoyerTexte(FicheContact contact, string texte, string reponse = "")
+    {
+        var c = De(contact);
+        var m = Ecrire(c, "", texte, HeureJeu.Total);
+        m.reponse = reponse ?? "";
+        Expedier(c, m);
+        return m;
+    }
+
     public static Message EnvoyerLieu(FicheContact contact, Vector3 place)
     {
         var c = De(contact);
@@ -430,6 +442,7 @@ public static class Messagerie
         m.etat = Envoi.Envoye;
         var contact = c.Fiche;
         if (m.suite != "") Suivre(Trouver(m.suite), HeureJeu.Total);
+        else if (!string.IsNullOrEmpty(m.reponse)) { Dire(contact, m.reponse, 2f); m.reponse = ""; }
         else if (m.photo != "" || m.lieu)
         {
             Partage?.Invoke(contact, m);

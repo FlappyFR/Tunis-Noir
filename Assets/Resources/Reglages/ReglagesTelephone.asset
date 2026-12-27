@@ -93,6 +93,18 @@ MonoBehaviour:
   deverrou: {fileID: 8300000, guid: cb8ada2858945ef419b95cb6c0d75c1f, type: 3}
   alarme: {fileID: 8300000, guid: e93bd0377d785a4408789573103d8ef5, type: 3}
   paiement: {fileID: 8300000, guid: 85bea640c6bb02c4a8983a6c216d8b81, type: 3}
+  klaxon: {fileID: 8300000, guid: ae5c68271f4783040b9863ee6d1634d7, type: 3}
+  klaxonDerriere: {fileID: 8300000, guid: 29ac3e5ec6ca271459bab05361dd81ee, type: 3}
+  klaxonAuLoin: {fileID: 8300000, guid: d120ce0c56279cc40a832f02745bbb6f, type: 3}
+  klaxonDevant: {fileID: 8300000, guid: 4a5ecf3f9f9df2a4e8197b25c04a3742, type: 3}
+  claquettes:
+    fichiers:
+    - {fileID: 8300000, guid: 62a9b8d3bc4913541b33eca21802a52b, type: 3}
+    - {fileID: 8300000, guid: 86f708fb99af396448d0db387fd489f8, type: 3}
+    - {fileID: 8300000, guid: 31f285fcc1162184eb090a4f5605dd17, type: 3}
+    volume: 0.7
+    hauteur: 1
+    variation: 0.06
   vitesse: 1.2
   leveLesYeux: {x: 3, y: 5}
   dureeDuCoupDOeil: 0.8

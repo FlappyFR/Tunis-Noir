@@ -67,6 +67,8 @@ public static class FabriqueApplications
             .Select(s => new ReglagesTelephone.SonnerieFournie { nom = s.Item1, son = Son(s.Item2) }).ToArray();
         (r.vibreurPoche, r.vibreurMain, r.sonne, r.occupe, r.fini, r.photo) = (Son("vibreur_poche"), Son("vibreur_main"), Son("appel_sonne"), Son("appel_occupe"), Son("appel_fini"), Son("photo"));
         (r.envoye, r.recu, r.verrou, r.deverrou, r.alarme, r.paiement) = (Son("message_envoye"), Son("message_recu"), Son("verrouillage"), Son("deverrouillage"), Son("alarme"), Son("paiement"));
+        (r.klaxon, r.klaxonDerriere, r.klaxonAuLoin, r.klaxonDevant) = (Son("klaxon_joueur"), Son("klaxon_derriere"), Son("klaxon_au_loin"), Son("klaxon_devant"));
+        r.claquettes = new SonVarie { fichiers = new[] { Son("claquette_1"), Son("claquette_2"), Son("claquette_3") }, volume = 0.7f, variation = 0.06f };
         EditorUtility.SetDirty(r);
         string rendu = MoteurDeRendu();
         AssetDatabase.SaveAssets();

@@ -717,8 +717,8 @@ Pour tester, continue dans la scène `Essai` et ajoute les éléments au fur et 
 - [x] La lumière suit la caméra sans que le bras traverse le corps, même à 60° sur le côté
 - [x] Avec un pistolet, la lumière et le canon visent le même point à 10 m, à 20 cm près
 - [x] Pendant un appel entrant, F maintenu refuse l'appel et n'allume pas la lampe
-- [ ] Klaxon : même difficulté à 30, 60 et 120 images par seconde
-- [ ] Klaxonner avant le vert ne compte jamais comme une victoire
+- [x] Klaxon : même difficulté à 30, 60 et 120 images par seconde
+- [x] Klaxonner avant le vert ne compte jamais comme une victoire
 - [x] De 14 h 30 à 1 h : 10 h 30 d'attente, affichées en 6 s. De 8 h à 8 h : 0 h
 - [ ] Attendre 10 h donne exactement les mêmes factures, prévisions et livraisons que laisser tourner le jeu 10 h
 - [x] Un appel prévu à 18 h arrête une attente lancée de 14 h à 23 h, à 18 h
@@ -726,7 +726,7 @@ Pour tester, continue dans la scène `Essai` et ajoute les éléments au fur et 
 - [x] Attendre est refusé en combat, et la raison s'affiche
 - [ ] Le livreur termine toujours : sac remis, posé ou commande annulée. Il ne reste jamais bloqué
 - [ ] Deux repas à la suite : le deuxième ne donne rien
-- [ ] Sur 1 000 jours simulés : environ 70, 20 et 10 % pour l'horoscope, et les douze phrases passent toutes avant qu'une seule ne revienne
+- [x] Sur 1 000 jours simulés : environ 70, 20 et 10 % pour l'horoscope, et les douze phrases passent toutes avant qu'une seule ne revienne
 - [ ] Un message de Chut disparaît après 24 h de jeu, même en passant par Réveil ou par un rechargement
 - [ ] Un marchand ne propose jamais une arme au-dessus de son palier
 - [ ] Une arnaque ne prend jamais plus de 20 % du compte

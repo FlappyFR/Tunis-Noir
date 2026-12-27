@@ -126,33 +126,12 @@ public class VoitureDuJoueur : MonoBehaviour
         Vector3 la = g != null ? g.transform.position : placeDeDepart;
         Quaternion sens = g != null ? g.transform.rotation : directionDeDepart;
         // Jamais sous les yeux du joueur, ni au départ ni à l'arrivée
-        if (Vue(transform.position, joueur) || Vue(la, joueur)) return;
+        if (Discretion.Vue(transform.position, joueur, transform) || Discretion.Vue(la, joueur, transform)) return;
         corps.linearVelocity = corps.angularVelocity = Vector3.zero;
         transform.SetPositionAndRotation(la + Vector3.up * 0.06f, sens);
         (corps.position, corps.rotation) = (transform.position, transform.rotation);
         if (TryGetComponent<VehicleDamage>(out var degats)) degats.Repair();
         Physics.SyncTransforms();
         MesVoitures.Finir(Fiche, g != null ? $"Réparée. Elle vous attend : {g.Nom}." : "Réparée et ramenée à sa place.");
-    }
-
-    private bool Vue(Vector3 place, Transform joueur)
-    {
-        float d = Vector3.Distance(place, joueur.position);
-        if (d < 18f) return true;
-        if (d > 300f) return false;
-        var oeil = RepereDeLieu.Oeil;
-        if (oeil == null) return true;
-        var cadre = GeometryUtility.CalculateFrustumPlanes(oeil);
-        if (!GeometryUtility.TestPlanesAABB(cadre, new Bounds(place + Vector3.up * 0.8f, new Vector3(5f, 2f, 5f)))) return false;
-        // Dans l'image : cachée seulement si un mur est devant, à trois endroits
-        foreach (var p in new[] { new Vector3(0f, 1.3f, 0f), new Vector3(2f, 0.9f, 0f), new Vector3(-2f, 0.9f, 0f) })
-        {
-            Vector3 vers = place + p - oeil.transform.position;
-            bool cache = false;
-            foreach (var t in Physics.RaycastAll(oeil.transform.position, vers.normalized, vers.magnitude - 0.5f, ~0, QueryTriggerInteraction.Ignore))
-                if (!t.transform.IsChildOf(transform) && !t.transform.IsChildOf(joueur)) { cache = true; break; }
-            if (!cache) return true;
-        }
-        return false;
     }
 }
