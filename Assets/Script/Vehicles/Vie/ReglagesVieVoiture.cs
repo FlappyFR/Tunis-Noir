@@ -69,7 +69,7 @@ public class ReglagesVieVoiture : ScriptableObject
     [Tooltip("Il éblouit sous cette hauteur, en degrés…")] public float soleilBas = 20f;
     [Tooltip("… et à moins de tant de degrés de la direction de la voiture.")] public float soleilDeFace = 25f;
     [Tooltip("Un immeuble plus loin ne cache plus le soleil, en mètres.")] public float porteeDuSoleil = 250f;
-    [Range(0f, 1.5f)] public float forceDuVoile = 0.9f;
+    [Range(0f, 1.5f)] public float forceDuVoile = 0.45f;
     [Tooltip("Réglage « éblouissement réduit » du joueur.")] [Range(0f, 1f)] public float voileReduit = 0.4f;
     public Color couleurDuVoile = new Color(1f, 0.9f, 0.74f);
     [Tooltip("Il baisse le pare-soleil après tant de secondes…")] public float avantLePareSoleil = 2f;

@@ -28,7 +28,7 @@ Shader "Hidden/TunisNoir/Eblouissement"
                 float3 v = normalize(i.vers);
                 float a = degrees(acos(clamp(dot(v, _EbloSoleil.xyz), -1, 1)));
                 float voile = 0.62 * exp(-a / 2.6) + 0.26 * exp(-a / 8) + 0.09 * exp(-a / 28);
-                voile *= lerp(1, 0.3, smoothstep(0, 0.04, -v.y));
+                voile *= lerp(1, 0.3, smoothstep(-0.12, 0.3, -v.y));
                 // Un léger bruit : sinon le dégradé se voit en bandes
                 float grain = frac(sin(dot(i.p.xy, float2(12.9898, 78.233))) * 43758.5453) - 0.5;
                 return half4(max(0, _EbloCouleur.rgb * voile * _EbloSoleil.w + grain / 255.0), 0);

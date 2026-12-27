@@ -118,7 +118,7 @@ public static class EssaisLampe
         await EssaisEcranTelephone.Cliquer(b);
         b.Vrai("Fond du verrouillage séparé", r.fondVerrou == "2" && r.fondAccueil == "4");
         await b.Taper(Key.Backspace); await b.Attendre(0.3f);
-        for (int i = 0; i < 20; i++) await b.Taper(Key.DownArrow);
+        await Vers(t => t == "Sonnerie");
         await b.Taper(Key.Enter); await b.Attendre(0.3f);
         await EssaisEcranTelephone.Copier(b, tel, "reglages_sonneries");
         for (int i = 0; i < 5; i++)

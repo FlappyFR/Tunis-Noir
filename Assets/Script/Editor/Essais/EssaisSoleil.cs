@@ -4,7 +4,7 @@ using UnityEngine;
 public static class EssaisSoleil
 {
     /// <summary>Met le soleil où on veut, le temps d'un essai.</summary>
-    private sealed class SoleilImpose : System.IDisposable
+    internal sealed class SoleilImpose : System.IDisposable
     {
         private readonly Light l = RenderSettings.sun; private readonly Quaternion r; private readonly Color c;
         public SoleilImpose() { (r, c) = (l.transform.rotation, l.color); }

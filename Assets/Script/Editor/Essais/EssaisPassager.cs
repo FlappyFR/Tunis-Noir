@@ -265,19 +265,31 @@ public static class EssaisPassager
         h.name = "Voiture du joueur"; // une seconde voiture d'essai remplacerait la première
         var devant = await EssaisVoiture.Auto(b, h.transform.position + h.transform.forward * 7.5f);
         var a = Le<AmbianceConducteur>(b);
-        AmbianceConducteur.Active = true;
-        var suite = new List<string>();
-        var avant = AmbianceConducteur.Petit.Aucun;
-        bool sonne = false;
-        await b.Jusqua(() =>
+        var rythme = Le<RythmeConducteur>(b);
+        // Battre la mesure (jusqu'à 20 s, au hasard) le fait patienter : d'abord sans, puis avec, exprès
+        foreach (bool musique in new[] { false, true })
         {
-            if (a.EnCours != avant && a.EnCours != AmbianceConducteur.Petit.Aucun) suite.Add(a.EnCours.ToString());
-            avant = a.EnCours;
-            sonne |= h.GetComponent<EquipementVoiture>().Klaxonne;
-            return sonne;
-        }, 26f);
-        string tout = string.Join(", ", suite);
-        b.Vrai("coincé derrière une voiture : il souffle, lève une main, puis klaxonne", suite.IndexOf("Souffler") is >= 0 and var i && suite.IndexOf("LeverLaMain") is var j && j > i && suite.LastIndexOf("Klaxonner") > j && sonne, tout); // un petit geste au hasard peut se glisser entre deux
+            rythme.enabled = false;
+            var radio = h.GetComponent<EmetteurRadio>();
+            var suite = new List<string>();
+            var avant = AmbianceConducteur.Petit.Aucun;
+            bool sonne = false, lance = false, pendant = false; float bat = 0f;
+            AmbianceConducteur.Active = true;
+            await b.Jusqua(() =>
+            {
+                if (a.EnCours != avant && a.EnCours != AmbianceConducteur.Petit.Aucun) { suite.Add(a.EnCours.ToString()); pendant |= rythme.enabled && rythme.Bat; }
+                avant = a.EnCours;
+                if (musique && !lance && suite.Contains("Souffler") && a.Tranquille) { rythme.enabled = true; lance = rythme.Commencer(false, 18f); if (!lance) rythme.enabled = false; }
+                if (rythme.enabled && rythme.Bat) bat += Time.deltaTime; else if (bat > 1f) rythme.enabled = false;
+                sonne |= h.GetComponent<EquipementVoiture>().Klaxonne;
+                return sonne;
+            }, musique ? 75f : 26f);
+            string tout = string.Join(", ", suite);
+            b.Vrai(musique ? "il bat la mesure 18 s au milieu : il reprend ensuite, jusqu'au klaxon" : "coincé derrière une voiture : il souffle, lève une main, puis klaxonne",
+                suite.IndexOf("Souffler") is >= 0 and var i && suite.IndexOf("LeverLaMain") is var j && j > i && suite.LastIndexOf("Klaxonner") > j && sonne && !pendant && (!musique || bat > 10f), $"{tout} ; {bat:0} s à battre la mesure, radio {(radio != null && radio.Marche ? "allumée" : "éteinte")}"); // un petit geste au hasard peut se glisser entre deux
+            await b.Jusqua(() => a.EnCours == AmbianceConducteur.Petit.Aucun, 5f);
+        }
+        rythme.enabled = true;
         AmbianceConducteur.Active = false;
         Object.Destroy(devant.gameObject);
         await b.Image(2);

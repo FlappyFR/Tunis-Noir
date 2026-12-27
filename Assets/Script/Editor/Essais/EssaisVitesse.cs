@@ -432,6 +432,23 @@ public static partial class EssaisVitesse
         return Vector3.ProjectOnPlane(milieu - c.transform.position, Vector3.up).magnitude;
     }
 
+    /// <summary>La photo d'une jante est prise une seule fois par modèle, quel que soit le nombre de voitures.</summary>
+    [Essai(G, 905)]
+    public static async Awaitable UnePhotoParModele(Banc b)
+    {
+        int Images() => Resources.FindObjectsOfTypeAll<RenderTexture>().Count(x => x.name.StartsWith("Jante, "));
+        int une = 0;
+        for (int i = 0; i < 5; i++)
+        {
+            var h = await AuVolant(b, -165f);
+            var r = h.gameObject.AddComponent<Rouler>(); r.kmh = 60f;
+            await b.Attendre(1f);
+            if (i == 0) { une = RoueFloue.NombreDePhotos; b.Vrai("la première voiture prend ses photos", une is > 0 and <= 4 && h.GetComponent<RoueFloue>().Angle(0) > 5f, $"{une} photos, {h.GetComponent<RoueFloue>().Angle(0):0}°"); }
+            Object.Destroy(r); await b.Image(); EssaisVoiture.Ranger(b, h); await b.Image(2);
+        }
+        b.Vrai("cinq voitures : aucune photo de plus, aucune image oubliée", RoueFloue.NombreDePhotos == une && Images() == une * 2, $"{RoueFloue.NombreDePhotos} photos, {Images()} images");
+    }
+
     /// <summary>Le temps pris à la carte graphique par le flou, en 1920 × 1080.</summary>
     [Essai(G, 904)]
     public static async Awaitable CoutDuFlou(Banc b)

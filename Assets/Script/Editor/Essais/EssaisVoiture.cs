@@ -125,6 +125,20 @@ public static partial class EssaisVoiture
         float t = await b.Jusqua(() => Equals(corps.Pieds[1].Cible, PieceVehicule.Frein) && corps.Pieds[1].Pose, 1f);
         b.Vrai("il passe au frein en moins de 0,15 s", t < 0.15f, $"{t:0.00} s");
         b.ToutRelacher();
+        // Tel qu'on le voit : la voiture et le corps se décalent ensemble, sans un millimètre entre eux
+        b.Appuyer(Key.W); await b.Attendre(1.5f);
+        AffichageFluide.Actif = true;
+        var fluide = h.GetComponent<AffichageFluide>(); float ecartVu = 0f, decale = 0f;
+        for (int i = 0; i < 60; i++)
+        {
+            await b.FinImage();
+            Matrix4x4 vu = fluide.Decalage * h.transform.localToWorldMatrix;
+            ecartVu = Mathf.Max(ecartVu, (vu.inverse.MultiplyPoint3x4(corps.Corps.Bassin.position) - bassin).magnitude);
+            decale = Mathf.Max(decale, (fluide.Decalage.MultiplyPoint3x4(h.transform.position) - h.transform.position).magnitude);
+        }
+        AffichageFluide.Actif = false;
+        b.Vrai("à la place affichée : le corps ne quitte pas son siège", decale > 0.05f && ecartVu < 0.03f, $"{ecartVu * 100f:0.0} cm, pour un décalage de {decale * 100f:0} cm");
+        b.ToutRelacher();
 
         b.Joueur.GetComponent<PlayerVehicleInteraction>().DescendreToutDeSuite(new Vector3(-20f, 0f, 0f));
         await b.Attendre(0.5f);

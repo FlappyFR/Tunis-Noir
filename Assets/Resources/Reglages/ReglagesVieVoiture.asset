@@ -67,7 +67,7 @@ MonoBehaviour:
   soleilBas: 20
   soleilDeFace: 25
   porteeDuSoleil: 250
-  forceDuVoile: 0.9
+  forceDuVoile: 0.45
   voileReduit: 0.4
   couleurDuVoile: {r: 1, g: 0.9, b: 0.74, a: 1}
   avantLePareSoleil: 2

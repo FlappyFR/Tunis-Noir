@@ -44,6 +44,8 @@ public static class LanceurEssais
         };
     }
 
+    private static readonly string[] avecAffichage = { "Conduite", "Vitesse", "Vie", "Passages", "Sillage", "Nuit", "Vibration", "ReglagesConduite", "Soleil", "Tunnels", "Chaleur", "Defauts", "DefautsEntree", "Melange", "Cout", "CinqMinutes" };
+
     /// <summary>
     /// Lance les essais, une fois en jeu. filtre : groupes ou noms de tests séparés par des virgules (vide = tous).
     /// </summary>
@@ -79,6 +81,10 @@ public static class LanceurEssais
             {
                 banc.TestEnCours = methode.Name;
                 TelephoneNeuf();
+                // Les essais d'avant FLOU_DE_VITESSE comparent le corps à la place calculée de la voiture : ils se passent du décalage d'affichage
+                // Le petit défaut de la voiture d'essai fausserait les autres mesures (un phare à 94 %, par exemple)
+                DefautVehicule.Actif = essai.Groupe is "Conduite" or "Defauts" or "DefautsEntree" or "CinqMinutes" or "Cout";
+                AffichageFluide.Actif = essai.Groupe.StartsWith("Photos") || avecAffichage.Contains(essai.Groupe);
                 try { await (Awaitable)methode.Invoke(null, new object[] { banc }); }
                 catch (Exception e) { banc.Vrai("sans erreur", false, (e.InnerException ?? e).ToString()); }
                 banc.ToutRelacher();

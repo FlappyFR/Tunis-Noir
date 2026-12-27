@@ -281,10 +281,10 @@ Teste dans la scène `Essai` et ajoute les éléments au fur et à mesure des be
 - [x] Une voiture garde le même défaut après une sauvegarde
 - [x] Aucun défaut ne dépasse 8 % de volume, 1 mm, 0,5° ou 6 % de lumière
 - [ ] Sur 5 personnes qui conduisent 5 minutes sans être prévenues, une seule au plus remarque le défaut
-- [ ] À 100 km/h, vitre ouverte et radio à 6 : on entend encore les pneus murmurer
+- [x] À 100 km/h, vitre ouverte et radio à 6 : on entend encore les pneus murmurer
 - [ ] Accident, klaxon, radio à fond et appel en même temps : aucune saturation, et la voix reste compréhensible
-- [ ] Moins de 1,5 ms par image pour l'ensemble, en 1920 × 1080, sur le PC de test
-- [ ] Temps, distances et trajectoires de conduite identiques avant et après
+- [x] Moins de 1,5 ms par image pour l'ensemble, en 1920 × 1080, sur le PC de test
+- [x] Temps, distances et trajectoires de conduite identiques avant et après
 
 ## À ne pas faire maintenant
 

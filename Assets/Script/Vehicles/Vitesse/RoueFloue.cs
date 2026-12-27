@@ -31,7 +31,10 @@ public class RoueFloue : MonoBehaviour
         public bool floue;
     }
 
-    private static readonly Dictionary<Mesh, Photo> photos = new Dictionary<Mesh, Photo>();
+    // Rangées par modèle de roue, et non par maillage : chaque voiture a sa propre copie du sien, pour pouvoir se déformer
+    private static readonly Dictionary<string, Photo> photos = new Dictionary<string, Photo>();
+    /// <summary>Photos gardées en mémoire (tests).</summary>
+    public static int NombreDePhotos => photos.Count;
     private static Mesh carre;
     private static Material matiere;
     private Roue[] roues;
@@ -42,7 +45,7 @@ public class RoueFloue : MonoBehaviour
     private static void Remettre()
     {
         Actif = true;
-        foreach (var p in photos.Values) { if (p.couleur != null) p.couleur.Release(); if (p.relief != null) p.relief.Release(); }
+        foreach (var p in photos.Values) { CoreUtils.Destroy(p.couleur); CoreUtils.Destroy(p.relief); }
         photos.Clear();
     }
 
@@ -212,7 +215,8 @@ public class RoueFloue : MonoBehaviour
             for (int s = 0; s < m.subMeshCount; s++) n += (int)m.GetIndexCount(s);
             if (n > tris) (tris, grand) = (n, x);
         }
-        var cle = grand.GetComponent<MeshFilter>().sharedMesh;
+        var maillage = grand.GetComponent<MeshFilter>().sharedMesh;
+        string cle = $"{maillage.name.Replace("(Clone)", "").Replace("Instance", "").Trim()}/{maillage.vertexCount}/{tris}/{(grand.sharedMaterial != null ? grand.sharedMaterial.name.Replace("(Instance)", "").Trim() : "")}";
         if (photos.TryGetValue(cle, out var p) && p.couleur != null) return p;
         p = new Photo();
         // Repère du disque : z vers l'extérieur, origine au centre
@@ -236,7 +240,7 @@ public class RoueFloue : MonoBehaviour
         RenderTexture Image(string nom, RenderTextureFormat f, bool srgb)
         {
             var d = new RenderTextureDescriptor(512, 512, f, 24) { msaaSamples = 4, useMipMap = true, autoGenerateMips = true, sRGB = srgb };
-            var t = new RenderTexture(d) { name = nom, filterMode = FilterMode.Trilinear, wrapMode = TextureWrapMode.Clamp, anisoLevel = 4, hideFlags = HideFlags.DontSave };
+            var t = new RenderTexture(d) { name = nom, filterMode = FilterMode.Trilinear, wrapMode = TextureWrapMode.Clamp, anisoLevel = 4 };
             t.Create();
             return t;
         }

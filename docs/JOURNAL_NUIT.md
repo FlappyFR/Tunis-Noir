@@ -1,6 +1,39 @@
 # Journal de travail (depuis la nuit du 26 décembre 2026)
 
-## Bilan
+## Bilan : flou de vitesse et vie de la voiture
+
+Les deux documents sont codés et envoyés :
+
+- **FLOU_DE_VITESSE** : 11 étapes sur 11.
+- **VIE_DE_LA_VOITURE** : 6 étapes sur 6.
+- **Terrain de test** : `Assets/Scenes/TerrainDeTest.unity`, avec tous les éléments à essayer côte à côte.
+
+**La conduite n'a pas changé** : sur le même trajet de 172 m, 0,0000 m et 0,000 km/h d'écart avec la mesure faite avant ce travail.
+
+**Tests** : les 320 essais ont tous été lancés à la fin, par paquets, soit environ 2 650 vérifications. Rien n'échoue encore. Ce qui avait échoué en route :
+
+- Les essais d'avant comparaient le corps à la place calculée de la voiture, alors que l'image la montre un peu plus loin (affichage fluide). Ils mesurent maintenant sans ce décalage. Un essai ajouté vérifie ce qu'on voit vraiment : le corps reste à 0,7 cm près sur son siège.
+- Le petit défaut de la voiture d'essai (un phare plus faible, par exemple) faussait d'autres mesures : il est coupé pendant ces essais-là.
+- L'essai des sonneries cherchait la dernière ligne des réglages, qui est maintenant « En voiture ».
+- Embouteillage : l'essai dépendait du hasard, parce que le conducteur patiente quand il bat la mesure de la radio. Les deux cas sont maintenant essayés exprès.
+- Deux échecs vus une seule fois, réussis au passage suivant : un passant qui marche trop vite, le vent à 130 km/h couvert par la radio. Cause non prouvée.
+
+### Pas atteint, ou pas vérifié
+
+- **Le flou coûte 1,6 ms le jour et 1,8 ms la nuit** sur la puce graphique intégrée de ce PC, pour une limite de 1 ms. Le reste coûte 0,5 ms au plus. Le flou se règle ou se coupe dans le téléphone.
+- **Les sons sont mesurés, pas écoutés** : volume et timbre à juger à l'oreille.
+- **La vibration de la manette** n'a pas été sentie en main.
+- **Cinq personnes au volant** pour voir si elles remarquent le petit défaut : à faire avec de vraies personnes.
+- **Voix pendant un accident** : rien ne sature (crête à 0,31), mais aucune voix d'appel n'est encore enregistrée.
+- **Pas de chat dans la rue** : aucun modèle gratuit assez réaliste trouvé, seulement des pigeons.
+- **Linge, papiers et pigeons** ne sont posés que sur le terrain de test. À placer dans la ville.
+
+### À essayer
+
+1. `TerrainDeTest.unity`, puis F7 : le panneau coupe ou force chaque effet, un par un.
+2. Dans le téléphone : Réglages, puis « En voiture ».
+
+## Bilan précédent : corps, réactions aux balles, téléphone
 
 Tout ce que tu as demandé est codé et envoyé, sauf le taxi et la livraison, que tu as reportés :
 
@@ -72,7 +105,6 @@ Supprimer `Assets/Script/Interface/AideDesTouches.cs` enlève la liste des touch
 
 ### À savoir sur ton PC
 
-- **Ta fenêtre Unity ouverte est figée** à cause d'un de mes tests, corrigé depuis. Ferme-la de force et rouvre le projet : tout est dedans.
 - **Son de Unity coupé** à ta demande : clic droit sur le haut-parleur de Windows, « Mélangeur de volume », remets le son de Unity.
 - `Assets/_Recovery` contient une copie de la scène d'essai, créée par Unity. Elle n'est pas envoyée sur GitHub et tu peux la supprimer.
 
@@ -151,6 +183,7 @@ Point de départ : étiquette Git `avant-nuit`.
 | VIE_DE_LA_VOITURE | 4. Soleil : éblouissement, pare-soleil, yeux qui s'habituent, pare-brise sale | faite | 18 réussies : pare-soleil baissé après 2,2 s, relevé 5,3 s après ; main prise, il attend, se protège d'une main, puis baisse le pare-soleil ; voiture à 50 m face au soleil couchant : contraste 5,6 % (8,9 % sans éblouissement) ; tunnel : −1,00 pendant 1,5 s, +0,84 pendant 1 s ; après 20 tunnels, correction exactement nulle ; balais : 93 % de la poussière de leur arc. Gestes et conduite de base refaits. Vu en photo |
 | VIE_DE_LA_VOITURE | 5. Chaleur : l'air tremble sur la route, au capot, à l'échappement | faite | 9 réussies : rien à 32,9°, ni la nuit, ni à 9 h ; à 40° et 14 h, 2 pixels au plus sur la route, 1 à l'échappement, 1 au capot après 5 minutes ; premier plan et ciel inchangés au pixel près ; rien au-delà de 90 km/h. Vu en photo |
 | VIE_DE_LA_VOITURE | 6. Petits défauts : un par voiture, selon son numéro | faite | 17 réussies : un seul défaut par voiture ordinaire, deux pour une très vieille, aucun pour une neuve ; le même après une sauvegarde ; bruits à 8 % du moteur au ralenti au plus ; aiguille 0,33° ; phare gauche à 94 % ; clignotants 3,7 % plus rapides ; un bruit au plus toutes les 30 à 90 s ; coupé, plus rien |
+| FLOU et VIE | Vérification finale | faite | 320 essais lancés, environ 2 650 vérifications ; conduite identique (0,0000 m sur 172 m) ; cinq minutes de route sans erreur : 16,4 ms par image au milieu, 31,6 ms pour la plus lente sur cent, 11 sons au plus, mémoire stable |
 | VIE_DE_LA_VOITURE | 1. Mixeur, moteur et résonance | faite | 40 réussies, mesurées à la sortie du son : de 800 à 6 000 tours, creux de 1,4 dB au plus, aucun clic ; lever le pied à 3 500 tours baisse de 8 dB ; tunnel 0,35 ; seize klaxons à l'oreille sans saturation |
 | FLOU_DE_VITESSE | 4 et 5. Les roues, les autres véhicules et les passants | faite | 11 réussies : 31° à 50 km/h, 50° à 80, jamais à l'envers de 0 à 130 km/h, roues arrière nettes au frein à main, voiture en face floue. Vu en photo sur la Carthago et la Lada |
 | FLOU_DE_VITESSE | 6. La caméra qui réagit | faite | 9 réussies : +5° à 80 km/h, 29 cm plus près au freinage, rebond de 0,3 cm, 5,9° dans le virage, aucun mur traversé |
@@ -484,6 +517,8 @@ Menu **Tunis Noir > Essais > Lancer tous les essais**. Le jeu démarre dans la s
 - **Température** : lue dans `Climat` (celle du téléphone), et non dans `Meteo` qui ne contient pas de degrés. Réglage « Air chaud » dans la page « En voiture ».
 
 - **Petits défauts** : les limites du document sont écrites dans le code (`DefautVehicule`), aucun réglage ne peut les dépasser. L'âge d'un modèle est dans sa fiche ; la Carthago est « ordinaire ». Au panneau F7 : défaut × 10 et défaut suivant, pour les tests seulement.
+- Éblouissement : le voile, l'effet le plus visible, a été divisé par deux (0,9 puis 0,45), comme le document le demande à la fin.
+- Flou laissé en qualité moyenne : la qualité basse ne gagne que 0,05 à 0,2 ms.
 
 ## Problèmes notés
 
@@ -541,7 +576,7 @@ Menu **Tunis Noir > Essais > Lancer tous les essais**. Le jeu démarre dans la s
 - Voitures : aucun `Garage` posé dans la ville, à toi de choisir les places.
 - Voitures : le jeu ne sauvegarde pas encore la place réelle des voitures. Au chargement, l'application repart de l'endroit où la scène met la voiture.
 - Voitures : la dépanneuse elle-même ne se voit pas. La voiture change de place seulement quand personne ne la regarde.
-- Voitures : pas de saleté, elle n'existe pas dans le jeu.
+- ~~Voitures : pas de saleté~~ : elle existe maintenant.
 - En voiture : la règle du passager est prête, mais le joueur n'est jamais passager tant que le taxi est reporté.
 - Klaxon : le personnage ne sourit pas et ne souffle pas, le visage du modèle ne bouge pas.
 - Horoscope : l'homme n'a pas de vraies claquettes aux pieds, le modèle porte des chaussures. On les entend.
@@ -568,4 +603,8 @@ Menu **Tunis Noir > Essais > Lancer tous les essais**. Le jeu démarre dans la s
 - L'enregistrement « étapes 1 à 3 » du flou n'était pas arrivé sur GitHub, qui coupait l'envoi à cause de sa taille. Il y est depuis `b467c86`, et chaque envoi est maintenant contrôlé en ligne.
 - **Coupure brutale du PC** pendant l'étape 3, juste après une série d'essais. Aucune erreur de carte graphique ni de disque dans les journaux de Windows. Depuis, un seul Unity ouvert, 60 images par seconde au plus pendant les essais, et les processus d'importation au repos sont refermés.
 - **Halos décalés (défaut de l'étape Feux, corrigé)** : ils étaient posés à la place calculée de la voiture et non à la place affichée, jusqu'à 44 cm devant la lampe à 80 km/h. `AffichageFluide.Decalage` donne maintenant cette place ; mesuré à 0,0 cm de jeu.
-- **Envoi vers GitHub** : l'étape 8 (34 Mo de textures) a été refusée deux fois, le serveur a coupé l'attente (erreur 408).
+- **Envoi vers GitHub** : l'étape 8 (34 Mo de textures) a été refusée deux fois, le serveur a coupé l'attente (erreur 408). Réglé : les gros fichiers partent un par un, puis la branche. Rien n'a été forcé ni réécrit.
+- **Corrigé, vrai défaut de l'étape Roues** : chaque voiture refaisait ses propres photos de jantes, 27 Mo par roue, jamais libérées. La mémoire aurait grossi à chaque voiture. Une seule photo par modèle maintenant : mémoire graphique de 3,6 à 0,9 Go.
+- Corrigé : le voile du soleil dessinait une ligne nette sur les façades, à hauteur de l'horizon.
+- Le PC a manqué de mémoire pendant la première série complète, arrêtée en route. Elle a été refaite par paquets.
+- Le document dit que l'option « Interpolate » d'Unity ne change pas la conduite. C'est faux ici : 18 cm et 0,7 km/h d'écart. D'où l'affichage fluide, qui ne touche pas à la physique.
