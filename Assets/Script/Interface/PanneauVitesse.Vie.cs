@@ -37,6 +37,8 @@ public partial class PanneauVitesse
         AjouterInterrupteur("Réflexes face au soleil", () => LumiereConduite.Reflexes, v => LumiereConduite.Reflexes = v);
         AjouterInterrupteur("Yeux qui s'habituent", () => LumiereConduite.Adaptation, v => LumiereConduite.Adaptation = v);
         AjouterInterrupteur("Pare-brise sale", () => PareBriseSale.Actif, v => PareBriseSale.Actif = v);
+        Ajouter("Chaleur", () => $"{AirChaud.Temperature:0}°, l'air tremble de {AirChaud.Pixels.x:0.0} px sur la route, {AirChaud.Pixels.y:0.0} au capot, {AirChaud.Pixels.z:0.0} à l'échappement");
+        AjouterInterrupteur("Air chaud", () => AirChaud.Actif, v => AirChaud.Actif = v);
         Ajouter("Rue", () => $"résonance {ResonanceRue.Valeur:0.00}{(ResonanceRue.Couvert ? ", couverte" : "")}, étouffé à {SonHabitacle.Etouffe:0} Hz");
         AjouterInterrupteur("Résonance des rues", () => ResonanceRue.Actif, v => ResonanceRue.Actif = v);
         Ajouter("Mélange", () => string.Join(", ", new[] { RangSon.Pneus, RangSon.Moteur, RangSon.Radio, RangSon.Vent }.Select(r => $"{r} {Mixage.Niveau(r):0} dB")));

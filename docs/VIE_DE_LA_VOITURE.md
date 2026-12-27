@@ -277,7 +277,7 @@ Teste dans la scène `Essai` et ajoute les éléments au fur et à mesure des be
 - [x] Un clignotant grillé bat deux fois plus vite, d'un seul côté
 - [x] Face au soleil couchant, on distingue toujours une voiture arrêtée à 50 m
 - [x] Après 20 tunnels, la luminosité est exactement celle du départ
-- [ ] Aucun tremblement de l'air la nuit, ni sous 33°
+- [x] Aucun tremblement de l'air la nuit, ni sous 33°
 - [ ] Une voiture garde le même défaut après une sauvegarde
 - [ ] Aucun défaut ne dépasse 8 % de volume, 1 mm, 0,5° ou 6 % de lumière
 - [ ] Sur 5 personnes qui conduisent 5 minutes sans être prévenues, une seule au plus remarque le défaut

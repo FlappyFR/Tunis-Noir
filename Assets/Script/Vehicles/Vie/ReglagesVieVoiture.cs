@@ -77,6 +77,13 @@ public class ReglagesVieVoiture : ScriptableObject
     [Tooltip("Les yeux s'habituent en x secondes à la sortie d'un tunnel, y à l'entrée.")] public Vector2 habituer = new Vector2(1f, 1.5f);
     [Tooltip("Luminosité ajoutée ou retirée au maximum.")] public float expositionMaximale = 1.2f;
 
+    [Header("Air chaud")]
+    [Tooltip("L'air tremble à partir de tant de degrés…")] public float airChaudDes = 33f;
+    [Tooltip("… entre ces deux heures.")] public Vector2 heuresChaudes = new Vector2(11f, 17f);
+    [Tooltip("Pixels au maximum (écran de 1080 lignes) : route, capot, échappement.")] public Vector3 pixelsDeLAir = new Vector3(2f, 1f, 1f);
+    [Tooltip("Sur la route, de x à y mètres.")] public Vector2 airSurLaRoute = new Vector2(40f, 150f);
+    [Tooltip("Capot chaud après tant de secondes de conduite.")] public float capotChaudApres = 300f;
+
     private static ReglagesVieVoiture parDefaut;
     public static ReglagesVieVoiture ParDefaut
     {

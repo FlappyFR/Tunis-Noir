@@ -149,6 +149,7 @@ Point de départ : étiquette Git `avant-nuit`.
 | FLOU_DE_VITESSE | 10. Vibration de la caméra et de la manette | faite | 7 réussies : rien sous 60 km/h, 0,024° à 90, 0,067° à 130, jamais plus de 0,08° même à 170 ; 8,1 vibrations par seconde ; une bosse de 5 cm : 15 % pendant 0,07 s. Force envoyée à la manette lue dans le code, pas sentie en main |
 | FLOU_DE_VITESSE | 11. Réglages du joueur : téléphone, Réglages, En voiture | faite | 7 réussies : chaque ligne change son réglage, tout se retrouve après une sauvegarde ; flou à 0 % : effet, passe d'image et travail sur la voiture tous arrêtés. Vu en photo |
 | VIE_DE_LA_VOITURE | 4. Soleil : éblouissement, pare-soleil, yeux qui s'habituent, pare-brise sale | faite | 18 réussies : pare-soleil baissé après 2,2 s, relevé 5,3 s après ; main prise, il attend, se protège d'une main, puis baisse le pare-soleil ; voiture à 50 m face au soleil couchant : contraste 5,6 % (8,9 % sans éblouissement) ; tunnel : −1,00 pendant 1,5 s, +0,84 pendant 1 s ; après 20 tunnels, correction exactement nulle ; balais : 93 % de la poussière de leur arc. Gestes et conduite de base refaits. Vu en photo |
+| VIE_DE_LA_VOITURE | 5. Chaleur : l'air tremble sur la route, au capot, à l'échappement | faite | 9 réussies : rien à 32,9°, ni la nuit, ni à 9 h ; à 40° et 14 h, 2 pixels au plus sur la route, 1 à l'échappement, 1 au capot après 5 minutes ; premier plan et ciel inchangés au pixel près ; rien au-delà de 90 km/h. Vu en photo |
 | VIE_DE_LA_VOITURE | 1. Mixeur, moteur et résonance | faite | 40 réussies, mesurées à la sortie du son : de 800 à 6 000 tours, creux de 1,4 dB au plus, aucun clic ; lever le pied à 3 500 tours baisse de 8 dB ; tunnel 0,35 ; seize klaxons à l'oreille sans saturation |
 | FLOU_DE_VITESSE | 4 et 5. Les roues, les autres véhicules et les passants | faite | 11 réussies : 31° à 50 km/h, 50° à 80, jamais à l'envers de 0 à 130 km/h, roues arrière nettes au frein à main, voiture en face floue. Vu en photo sur la Carthago et la Lada |
 | FLOU_DE_VITESSE | 6. La caméra qui réagit | faite | 9 réussies : +5° à 80 km/h, 29 cm plus près au freinage, rebond de 0,3 cm, 5,9° dans le virage, aucun mur traversé |
@@ -478,6 +479,8 @@ Menu **Tunis Noir > Essais > Lancer tous les essais**. Le jeu démarre dans la s
 - **Éblouissement** : un voile dessiné autour du soleil, seulement si rien ne le cache, plus faible sous l'horizon pour que la route reste lisible. Réglage « Éblouissement : normal ou réduit » dans la page « En voiture ».
 - **Saleté** : il n'y en avait pas dans le jeu. Chaque voiture a la sienne d'après son numéro, et elle revient en un quart d'heure de route. Seul le pare-brise est sale : la carrosserie n'est pas touchée.
 - **Paupières** : plissées à moitié ; le personnage actuel porte des lunettes de soleil, on voit donc surtout la tête qui se baisse.
+
+- **Température** : lue dans `Climat` (celle du téléphone), et non dans `Meteo` qui ne contient pas de degrés. Réglage « Air chaud » dans la page « En voiture ».
 
 ## Problèmes notés
 

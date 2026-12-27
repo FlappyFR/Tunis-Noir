@@ -43,6 +43,7 @@ public sealed class ApplicationReglages : ApplicationTelephone
         p.Interrupteur("Flou en tournant", o.flouEnTournant, v => { o.flouEnTournant = v; Changer(); }, "Quand je tourne la caméra");
         p.Interrupteur("Traînées de lumière", o.trainees, v => { o.trainees = v; Changer(); }, "La nuit");
         p.Choix("Éblouissement", new[] { "Normal", "Réduit" }, o.eblouissementReduit ? 1 : 0, v => { o.eblouissementReduit = v == 1; Changer(); });
+        p.Interrupteur("Air chaud", o.airChaud, v => { o.airChaud = v; Changer(); }, "Il tremble en pleine canicule");
         p.Section("Mouvement");
         p.Curseur("Caméra", o.mouvements, 0, 100, 10, v => { o.mouvements = v; Changer(); }, " %");
         p.Curseur("Vibration", o.vibration, 0, 100, 10, v => { o.vibration = v; Changer(); }, " %");

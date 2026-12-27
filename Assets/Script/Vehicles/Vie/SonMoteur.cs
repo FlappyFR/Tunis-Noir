@@ -46,6 +46,9 @@ public class SonMoteur : MonoBehaviour
     public bool VentilateurTourne => Time.time < finVentilateur;
     /// <summary>Secondes de conduite depuis le dernier démarrage (les essais l'avancent).</summary>
     public float TempsDeMarche { get => marche; set => marche = value; }
+    /// <summary>Le moteur et l'échappement, dans le repère de la voiture.</summary>
+    public Vector3 Avant => avant;
+    public Vector3 Arriere => arriere;
     /// <summary>Régime et accélérateur imposés, pour les essais seulement.</summary>
     public (float regime, float gaz)? Impose { get; set; }
     public bool Complet => detail == Detail.Complet;
