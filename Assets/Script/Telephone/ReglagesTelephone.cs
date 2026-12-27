@@ -40,6 +40,17 @@ public class ReglagesTelephone : ScriptableObject
     public Color couleurLampe = new Color(0.9f, 0.95f, 1f);
     [Tooltip("Bloom d'une arme de poing tenue d'une seule main.")] public float bloomAvecLampe = 1.15f;
 
+    [Header("Écrire à deux mains")]
+    [Tooltip("Paume droite, depuis le centre du téléphone, en mètres.")] public Vector3 mainDroite = new Vector3(0.045f, -0.045f, 0.022f);
+    [Tooltip("Sens où regarde la paume droite.")] public Vector3 paumeDroite = new Vector3(0.75f, 0.1f, 0.65f);
+    [Tooltip("Sens des doigts droits.")] public Vector3 doigtsDroite = new Vector3(-0.55f, 0.75f, 0.35f);
+
+    [Header("Messages")]
+    [Tooltip("Messages non demandés, au maximum, par jour de jeu.")] public int messagesParJour = 4;
+    [Tooltip("Messages de la vie des contacts, en moyenne, par jour de jeu.")] public float vieParJour = 2f;
+    [Tooltip("Heures de jeu entre deux messages non demandés.")] public float heuresEntreDeuxMessages = 2f;
+    [Tooltip("Avec 2 barres, une photo met ce temps à partir, en secondes. Le double avec 1 barre.")] public float photoLente = 5f;
+
     [Header("Notifications et réseau")]
     [Tooltip("Durée du bandeau, en secondes.")] public float dureeDuBandeau = 4f;
     [Tooltip("Après un combat, aucun bandeau pendant ce temps, en secondes.")] public float calmeAvantBandeau = 10f;

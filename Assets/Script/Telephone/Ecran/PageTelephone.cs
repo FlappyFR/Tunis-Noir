@@ -55,6 +55,8 @@ public sealed class PageTelephone
     internal void Construire()
     {
         if (Racine != null && !perimee) return;
+        // Une conversation qui montrait son dernier message le montre encore quand un autre arrive
+        bool auBout = Racine == null || defileVoulu >= DefileMaximum - 4f;
         if (Racine != null) Detruire();
         perimee = false;
         Racine = Zone(Ecran.Corps, 0f, 0f, L, H, "Page");
@@ -68,7 +70,7 @@ public sealed class PageTelephone
             var fond = Forme(Racine, 0f, 0f, L, H, ThemeTelephone.Fond, null, "Fond");
             fond.transform.SetAsFirstSibling();
         }
-        defileVoulu = ParLeBas && choix < 0 ? DefileMaximum : Mathf.Clamp(defileVoulu, 0f, DefileMaximum);
+        defileVoulu = ParLeBas && auBout ? DefileMaximum : Mathf.Clamp(defileVoulu, 0f, DefileMaximum);
         defile = defileVoulu;
         choix = Mathf.Min(choix, Elements.Count - 1);
         PlacerLeContenu();

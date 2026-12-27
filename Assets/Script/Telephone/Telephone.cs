@@ -332,6 +332,9 @@ public class Telephone : MonoBehaviour
     /// <summary>Le joueur touche l'écran là où il n'y a rien.</summary>
     internal void ToucherLeVide() { if (Verrouille) AllerAccueil(1); }
 
+    /// <summary>Une photo prise par le joueur, ou null si elle n'existe plus.</summary>
+    public Texture Image(string photo) => null;
+
     /// <summary>L'image d'un fond d'écran : un numéro, ou « photo:nom ». Une image disparue est remplacée par la première fournie.</summary>
     public Texture Fond(string nom) => Fond(nom, out _);
 

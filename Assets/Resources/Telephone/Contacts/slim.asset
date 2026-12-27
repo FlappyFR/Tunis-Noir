@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: db88938c4a23b8b49856fcb6ae987842, type: 3}
+  m_Name: slim
+  m_EditorClassIdentifier: Assembly-CSharp::FicheContact
+  cle: slim
+  nom: Slim
+  numero: 22 415 760
+  photo: {fileID: 0}
+  couleur: {r: 0.18431373, g: 0.43137255, b: 0.56078434, a: 1}
+  sonnerie: -1
+  connuAuDebut: 1
+  secours: 0
+  membres: []
+  relation: 72
+  seLeve: 9
+  seCouche: 1
+  travailleDe: 11
+  travailleA: 19
+  joursDeTravail: 63
+  recoitUnePhoto:
+  - Haha, mabrouk
+  - "C'est o\xF9 \xE7a ?"
+  recoitUnLieu:
+  - Ok, j'arrive pas loin
+  - "Behi, je vois o\xF9 c'est"

@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 71f948fe128fe62449dd5cc5cfe696a5, type: 3}
+  m_Name: on_ma_dit
+  m_EditorClassIdentifier: Assembly-CSharp::FicheMessage
+  cle: on_ma_dit
+  contact: {fileID: 11400000, guid: 8df868d128b0cd7459abf74f2cf59244, type: 2}
+  origine: 3
+  condition:
+    jourMinimum: 0
+    aPartirDe: 9
+    jusqua: 22
+    relationMinimum: 0
+    relationMaximum: 100
+    apres: {fileID: 0}
+    evenement: 
+    gravite: 3
+    bonneAction: 0
+    uneSeuleFois: 0
+    joursDeRepos: 3
+  delai: 2
+  bulles:
+  - auteur: {fileID: 0}
+    texte: "On m'a dit que c'\xE9tait toi, {jour}"
+  - auteur: {fileID: 0}
+    texte: "\xC0 {quartier}. C'est vrai ?"
+  reponses:
+  - texte: Ce n'est pas moi
+    relation: -2
+    suite: {fileID: 11400000, guid: 4fdc57732946a2b40be3cf16ac902a94, type: 2}
+  - texte: Je n'avais pas le choix
+    relation: -4
+    suite: {fileID: 11400000, guid: 446f094bec2c10c4fb59109ecb161a50, type: 2}
+  - texte: "Qui t'a dit \xE7a ?"
+    relation: -3
+    suite: {fileID: 11400000, guid: 4fdc57732946a2b40be3cf16ac902a94, type: 2}
+  suite: {fileID: 0}
+  patience: 6
+  relationDuSilence: -6
+  suiteDuSilence: {fileID: 0}

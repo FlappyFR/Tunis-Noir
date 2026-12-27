@@ -72,6 +72,13 @@ public static class LaRue
         EtatBlesse.UnePerte += Perte;
     }
 
+    /// <summary>Ajoute un acte au journal, d'où qu'il vienne (une mission, un essai).</summary>
+    public static void Noter(ActeDeRue a)
+    {
+        journal.Add(a);
+        if (journal.Count > Memoire) journal.RemoveAt(0);
+    }
+
     /// <summary>La rue oublie tout (essais, nouvelle partie).</summary>
     public static void Oublier() { dossiers.Clear(); reputations.Clear(); journal.Clear(); SignatureTireur.Oublier(); Rancunes.Oublier(); }
 
@@ -217,8 +224,7 @@ public static class LaRue
 
     private static void Ecrire(ActeDeRue a)
     {
-        journal.Add(a);
-        if (journal.Count > Memoire) journal.RemoveAt(0);
+        Noter(a);
     }
 
     private static void Soin(EtatBlesse e, GameObject par)

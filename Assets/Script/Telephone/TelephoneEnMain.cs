@@ -88,6 +88,26 @@ public class TelephoneEnMain : MonoBehaviour
     // Ordres
     // ------------------------------------------------------------------
 
+    private float ecrit = -1f;
+    /// <summary>Il écrit un message : la main droite vient tenir l'autre bord, si elle est libre.</summary>
+    public void EcrireADeuxMains(float duree) { if (Tenu == Maniere.Ecran) ecrit = duree; }
+    /// <summary>La main droite tient le téléphone (essais).</summary>
+    public bool ADeuxMains { get; private set; }
+
+    private void DeuxMains(float dt)
+    {
+        ecrit -= dt;
+        bool voulu = ecrit > 0f && Actuelle != Etape.Rentre && Tenu == Maniere.Ecran && !Arme && (etats == null || etats.Haut == null || etats.Haut == etat) && (moteur == null || moteur.VitesseSol < 2.5f) && (ADeuxMains || !mains.EstReservee(1));
+        if (!voulu) { if (ADeuxMains) mains.Relacher(1); ADeuxMains = false; return; }
+        ADeuxMains = true;
+        mains.Reserver(1);
+        // Le bord droit repose sur les doigts, le pouce passe devant l'écran
+        Quaternion q = Quaternion.Euler(0f, transform.eulerAngles.y + (regard != null ? regard.Torse * 0.7f : 0f), 0f);
+        Vector3 centre = transform.position + q * derniere.position;
+        Quaternion tel = q * derniere.rotation;
+        mains.Poser(1, centre + tel * R.mainDroite, tel * R.paumeDroite.normalized, tel * R.doigtsDroite.normalized, 1f, 0.22f, Doigts.Detendus);
+    }
+
     private float sent = -1f;
     /// <summary>Il a senti le téléphone vibrer : il touche sa poche, s'il ne fait rien d'important. Sinon il baisse à peine la tête.</summary>
     public void SentirVibrer() { if (Actuelle == Etape.Range && !Affrontement.EnCours) sent = 0f; }
@@ -326,6 +346,7 @@ public class TelephoneEnMain : MonoBehaviour
         float serre = Actuelle == Etape.Sort && main < 1f ? 0f : 1f;
         for (int i = 0; i < 16; i++) doigts[i] = Mathf.Lerp(Doigts.Plats[i], i < 3 ? pouce[i] : i == 15 ? pouce[3] : prise[i], serre);
 
+        DeuxMains(dt);
         mains.Reserver(0);
         float duree = Actuelle == Etape.Rentre && leve <= 0f ? dureeRangement * 0.35f : R.versLaPoche * 0.8f;
         mains.PoserLePoignet(0, transform.position + repere * poignet, repere * rotation, Actuelle == Etape.Rentre && leve <= 0f ? 0f : 1f, duree, doigts, Vector3.Lerp(new Vector3(-0.5f, -0.2f, -1f), versLeCoude, s));

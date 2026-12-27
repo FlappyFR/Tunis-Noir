@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 71f948fe128fe62449dd5cc5cfe696a5, type: 3}
+  m_Name: rendez_vous_garage
+  m_EditorClassIdentifier: Assembly-CSharp::FicheMessage
+  cle: rendez_vous_garage
+  contact: {fileID: 11400000, guid: 0047b9741e321d94e847975ebe38c433, type: 2}
+  origine: 0
+  condition:
+    jourMinimum: 0
+    aPartirDe: 9
+    jusqua: 22
+    relationMinimum: 0
+    relationMaximum: 100
+    apres: {fileID: 0}
+    evenement: 
+    gravite: 1
+    bonneAction: 0
+    uneSeuleFois: 1
+    joursDeRepos: 4
+  delai: 1
+  bulles:
+  - auteur: {fileID: 0}
+    texte: Weldi, j'ai quelque chose pour toi au garage
+  - auteur: {fileID: 0}
+    texte: "Passe avant 14 h, apr\xE8s je ferme"
+  reponses:
+  - texte: J'arrive
+    relation: 2
+    suite: {fileID: 11400000, guid: 5b5ff4231d1ca5243a25d05e3584e1f8, type: 2}
+  - texte: Pas aujourd'hui, tonton
+    relation: -1
+    suite: {fileID: 11400000, guid: 2f03076d5aebc7b44832c385a5753210, type: 2}
+  suite: {fileID: 0}
+  patience: 6
+  relationDuSilence: -2
+  suiteDuSilence: {fileID: 11400000, guid: 2f03076d5aebc7b44832c385a5753210, type: 2}

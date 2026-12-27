@@ -37,6 +37,13 @@ MonoBehaviour:
   forceLampe: 32
   couleurLampe: {r: 0.9, g: 0.95, b: 1, a: 1}
   bloomAvecLampe: 1.15
+  mainDroite: {x: 0.045, y: -0.045, z: 0.022}
+  paumeDroite: {x: 0.75, y: 0.1, z: 0.65}
+  doigtsDroite: {x: -0.55, y: 0.75, z: 0.35}
+  messagesParJour: 4
+  vieParJour: 2
+  heuresEntreDeuxMessages: 2
+  photoLente: 5
   dureeDuBandeau: 4
   calmeAvantBandeau: 10
   sonnerieEntendueA: 8

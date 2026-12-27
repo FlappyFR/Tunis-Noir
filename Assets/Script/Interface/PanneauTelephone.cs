@@ -16,6 +16,8 @@ public class PanneauTelephone : PanneauBase
         AjouterBouton("Sortir / ranger", () => { if (T == null) return; if (T.Ouvert) T.Ranger(); else T.Sortir(); });
         AjouterBouton("Une heure plus tard", () => HeureJeu.Avancer(1.0));
         Ajouter("Réseau", () => T == null ? "-" : T.Barres + " barres");
+        AjouterBouton("Message : le garage", () => Messagerie.Envoyer(Messagerie.Trouver("rendez_vous_garage"), true));
+        AjouterBouton("Message : avenue bloquée", () => Messagerie.Evenement("avenue bloquée", "l'avenue"));
         AjouterBouton("Une notification", () => T?.Notifications.Envoyer("reveil", "Essai", "Ceci est une notification d'essai"));
         AjouterBouton("Couper le réseau 1 h", () => Reseau.CouperReseau(null, 1.0));
         AjouterBouton("Rétablir le réseau", Reseau.Retablir);

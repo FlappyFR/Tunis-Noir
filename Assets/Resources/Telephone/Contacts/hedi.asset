@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: db88938c4a23b8b49856fcb6ae987842, type: 3}
+  m_Name: hedi
+  m_EditorClassIdentifier: Assembly-CSharp::FicheContact
+  cle: hedi
+  nom: "Tonton H\xE9di"
+  numero: 71 336 902
+  photo: {fileID: 0}
+  couleur: {r: 0.47843137, g: 0.39215687, b: 0.19607843, a: 1}
+  sonnerie: -1
+  connuAuDebut: 1
+  secours: 0
+  membres: []
+  relation: 58
+  seLeve: 5.5
+  seCouche: 21.5
+  travailleDe: 7
+  travailleA: 14
+  joursDeTravail: 63
+  recoitUnePhoto:
+  - "Je vois rien sur ce petit \xE9cran"
+  - "Belle voiture, \xE7a"
+  recoitUnLieu:
+  - Behi. Reste pas trop tard
+  - "Je connais, \xE0 c\xF4t\xE9 du garage"

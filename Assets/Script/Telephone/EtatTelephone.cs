@@ -29,6 +29,8 @@ public class EtatTelephone
     [Serializable] private class Tiroir { public string cle, json; }
 
     public int version = 1;
+    /// <summary>Tirée une fois par partie : voir Hasard.</summary>
+    public int graine;
     /// <summary>Heure du jeu (HeureJeu.Total). 0 = jamais enregistrée.</summary>
     public double heure;
     public double dernierUsage = -1000d;
@@ -74,6 +76,7 @@ public class EtatTelephone
         try { if (File.Exists(Fichier)) Actuel = JsonUtility.FromJson<EtatTelephone>(File.ReadAllText(Fichier)) ?? new EtatTelephone(); }
         catch (Exception e) { Debug.LogWarning("Téléphone : sauvegarde illisible, on repart à neuf. " + e.Message); }
         Actuel.reglages ??= new ReglagesDuJoueur();
+        if (Actuel.graine == 0) Actuel.graine = UnityEngine.Random.Range(1, int.MaxValue);
         Charge?.Invoke();
     }
 

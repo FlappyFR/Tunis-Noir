@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 71f948fe128fe62449dd5cc5cfe696a5, type: 3}
+  m_Name: cafe_ce_soir
+  m_EditorClassIdentifier: Assembly-CSharp::FicheMessage
+  cle: cafe_ce_soir
+  contact: {fileID: 11400000, guid: fd575e86e166737418ee21a942b053ea, type: 2}
+  origine: 1
+  condition:
+    jourMinimum: 0
+    aPartirDe: 9
+    jusqua: 22
+    relationMinimum: 0
+    relationMaximum: 100
+    apres: {fileID: 0}
+    evenement: 
+    gravite: 1
+    bonneAction: 0
+    uneSeuleFois: 1
+    joursDeRepos: 4
+  delai: 1
+  bulles:
+  - auteur: {fileID: 0}
+    texte: Aslema khouya
+  - auteur: {fileID: 0}
+    texte: "Tu passes au caf\xE9 ce soir ?"
+  reponses:
+  - texte: Oui, garde-moi une place
+    relation: 3
+    suite: {fileID: 11400000, guid: 45a3e7beb3fc80f4a82cb9fe09b4af2b, type: 2}
+  - texte: "Pas ce soir, j'ai un truc \xE0 faire"
+    relation: -1
+    suite: {fileID: 11400000, guid: c0fa44fec926d244c9ab47ce64afff35, type: 2}
+  - texte: On verra
+    relation: 0
+    suite: {fileID: 0}
+  suite: {fileID: 0}
+  patience: 6
+  relationDuSilence: -2
+  suiteDuSilence: {fileID: 11400000, guid: 1883f36724dff8f4ab20252152bd4f2f, type: 2}

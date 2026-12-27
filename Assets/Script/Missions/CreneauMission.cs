@@ -61,7 +61,7 @@ public class CreneauMission
     }
 
     private static Moments De(MomentDuJour m) => m switch { MomentDuJour.Matin => Moments.Matin, MomentDuJour.Jour => Moments.Jour, MomentDuJour.Soir => Moments.Soir, _ => Moments.Nuit };
-    private static JoursDeSemaine Du(int jour) => (JoursDeSemaine)(1 << ((((int)Calendrier.Date(jour).DayOfWeek) + 6) % 7));
+    public static JoursDeSemaine Du(int jour) => (JoursDeSemaine)(1 << ((((int)Calendrier.Date(jour).DayOfWeek) + 6) % 7));
 
     private static string Lister(Moments m) => Joindre(m, (Moments.Matin, "le matin"), (Moments.Jour, "la journée"), (Moments.Soir, "le soir"), (Moments.Nuit, "la nuit"));
     private static string Lister(JoursDeSemaine j) => Joindre(j, (JoursDeSemaine.Lundi, "lundi"), (JoursDeSemaine.Mardi, "mardi"), (JoursDeSemaine.Mercredi, "mercredi"), (JoursDeSemaine.Jeudi, "jeudi"), (JoursDeSemaine.Vendredi, "vendredi"), (JoursDeSemaine.Samedi, "samedi"), (JoursDeSemaine.Dimanche, "dimanche"));

@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 71f948fe128fe62449dd5cc5cfe696a5, type: 3}
+  m_Name: match_ce_soir
+  m_EditorClassIdentifier: Assembly-CSharp::FicheMessage
+  cle: match_ce_soir
+  contact: {fileID: 11400000, guid: 92f0b8fc6adc27d42a7e8cb4e13c8aaa, type: 2}
+  origine: 1
+  condition:
+    jourMinimum: 0
+    aPartirDe: 15
+    jusqua: 22
+    relationMinimum: 0
+    relationMaximum: 100
+    apres: {fileID: 0}
+    evenement: 
+    gravite: 1
+    bonneAction: 0
+    uneSeuleFois: 0
+    joursDeRepos: 6
+  delai: 1
+  bulles:
+  - auteur: {fileID: 11400000, guid: fd575e86e166737418ee21a942b053ea, type: 2}
+    texte: Qui regarde le match ce soir ?
+  - auteur: {fileID: 11400000, guid: 8df868d128b0cd7459abf74f2cf59244, type: 2}
+    texte: Moi je finis tard, gardez-moi une place
+  - auteur: {fileID: 11400000, guid: 0047b9741e321d94e847975ebe38c433, type: 2}
+    texte: Je viens si personne ne crie dans mes oreilles
+  reponses:
+  - texte: Je viens
+    relation: 1
+    suite: {fileID: 11400000, guid: d5a505cd3473ccc42b4db79ff88241e4, type: 2}
+  - texte: Pas moi, je dors
+    relation: 0
+    suite: {fileID: 0}
+  suite: {fileID: 0}
+  patience: 6
+  relationDuSilence: 0
+  suiteDuSilence: {fileID: 0}
