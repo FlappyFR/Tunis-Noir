@@ -11,13 +11,18 @@ public static class OeilDuJoueur
     private static float prochaine;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    private static void Oublier() { vue = null; prochaine = 0f; }
+    private static void Oublier() { vue = imposee = null; prochaine = 0f; }
+
+    private static Camera imposee;
+    /// <summary>Pour les essais : cette caméra est celle du joueur, même si elle dessine dans une image. null = de nouveau automatique.</summary>
+    public static void Imposer(Camera c) { imposee = c; prochaine = 0f; }
 
     /// <summary>Null s'il n'y a aucune caméra à l'écran.</summary>
     public static Camera Camera
     {
         get
         {
+            if (imposee != null) return imposee;
             if (Time.unscaledTime < prochaine && (vue == null || vue.isActiveAndEnabled)) return vue;
             prochaine = Time.unscaledTime + 0.5f;
             vue = null;

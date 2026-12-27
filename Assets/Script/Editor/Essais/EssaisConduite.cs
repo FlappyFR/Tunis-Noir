@@ -69,5 +69,7 @@ public static class EssaisConduite
         }
         b.Vrai("même trajet, à 1 % près", reference.Length == mesures.Count && pireDistance < longueur * 0.01f, $"écart {pireDistance:0.000} m sur {longueur:0} m");
         b.Vrai("même vitesse, à 1 km/h près", pireVitesse < 1f, $"{pireVitesse:0.00} km/h");
+        // Sur la machine qui a fait la référence, le résultat est le même au chiffre près : le moindre écart veut dire qu'on a touché à la conduite
+        b.Vrai("identique au chiffre près", mesures.SequenceEqual(reference.Select(l => l.Trim())), $"écart {pireDistance:0.0000} m, {pireVitesse:0.000} km/h");
     }
 }

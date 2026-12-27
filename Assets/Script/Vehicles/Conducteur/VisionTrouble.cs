@@ -14,10 +14,8 @@ public class VisionTrouble : MonoBehaviour
     /// <summary>Force actuelle, de 0 à 1.</summary>
     public float Force { get; private set; }
 
-    private Volume volume, neutre;
-    private VolumeProfile profil, sansEffet;
-    private UniversalAdditionalCameraData image;
-    private bool avant;
+    private Volume volume;
+    private VolumeProfile profil;
     private DepthOfField net;
     private float voulue, retour = 1f;
 
@@ -46,29 +44,12 @@ public class VisionTrouble : MonoBehaviour
         profil.Add<ChromaticAberration>(true).intensity.Override(0.35f);
         profil.Add<Vignette>(true).intensity.Override(0.42f);
         volume.sharedProfile = profil;
-        // La caméra du jeu n'utilise pas les effets d'image : on les allume seulement pendant ce temps, sans changer les couleurs
-        neutre = o.AddComponent<Volume>();
-        neutre.isGlobal = true;
-        neutre.priority = 49f;
-        sansEffet = ScriptableObject.CreateInstance<VolumeProfile>();
-        sansEffet.Add<Bloom>(true).intensity.Override(0f);
-        sansEffet.Add<Tonemapping>(true).mode.Override(TonemappingMode.None);
-        sansEffet.Add<Vignette>(true).intensity.Override(0f);
-        neutre.sharedProfile = sansEffet;
     }
 
     private void Allumer(bool visible)
     {
-        volume.enabled = neutre.enabled = visible;
-        if (visible)
-        {
-            var c = OeilDuJoueur.Camera;
-            image = c != null ? c.GetUniversalAdditionalCameraData() : null;
-            if (image == null) return;
-            avant = image.renderPostProcessing;
-            image.renderPostProcessing = true;
-        }
-        else if (image != null) { image.renderPostProcessing = avant; image = null; }
+        volume.enabled = visible;
+        EffetsImage.Demander(this, visible);
     }
 
     private void Update()
@@ -77,7 +58,7 @@ public class VisionTrouble : MonoBehaviour
         Force = Mathf.MoveTowards(Force, actif ? voulue : 0f, Time.deltaTime / (Force < voulue ? 0.08f : retour));
         bool visible = Force > 0.001f;
         if (volume == null) { if (!visible) return; Creer(); volume.enabled = false; }
-        if (volume.enabled != visible || (visible && image == null)) Allumer(visible);
+        if (volume.enabled != visible) Allumer(visible);
         if (!visible) return;
         // Le flou va et vient, comme les yeux qui cherchent à faire le point
         float onde = 0.85f + 0.15f * Mathf.Sin(Time.time * 3.1f);
@@ -86,5 +67,5 @@ public class VisionTrouble : MonoBehaviour
     }
 
     private void OnDisable() { Force = voulue = 0f; if (volume != null && volume.enabled) Allumer(false); }
-    private void OnDestroy() { if (profil != null) Destroy(profil); if (sansEffet != null) Destroy(sansEffet); }
+    private void OnDestroy() { if (profil != null) Destroy(profil); }
 }

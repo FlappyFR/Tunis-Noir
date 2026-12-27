@@ -140,6 +140,8 @@ Point de départ : étiquette Git `avant-nuit`.
 | OUTIL | Liste des touches à droite de l'écran (F6 la cache) | faite | 7 réussies : à pied, armé, téléphone, appareil photo, appel entrant, en voiture, F6 |
 | CORRECTIONS | Série globale, premier passage : 2 387 réussies, 54 échecs | corrigé | chaque essai en échec relancé seul après correction : tous réussis ; second passage complet ensuite |
 | CORRECTIONS | Série globale, passages 2 à 4 : 26, 13 puis 12 échecs pour 2 460 réussites | corrigé | chaque essai en échec relancé seul après correction. Restent 5 petits échecs occasionnels, décrits dans le bilan |
+| FLOU_DE_VITESSE | 1 à 3. Le flou, la bonne quantité, et quand il se coupe | faite | 24 réussies : 34,4 pixels à 50 km/h pour 33,8 attendus, même longueur à 30 images par seconde, voiture du joueur nette, rien à 14 km/h ni à pied, coupé 2 images quand la vue change. Conduite identique au chiffre près |
+| OUTIL | Carte à essayer soi-même : `Assets/Scenes/TerrainDeTest.unity` | faite | lancée sans erreur ; tous les éléments près du départ, avec panneaux, et une rue de 420 m |
 
 Anciens tests (armes, vie, chute) relancés après la dernière étape : 169 réussis, 0 échec. Le jeu compile aussi en dehors de l'éditeur.
 
@@ -415,6 +417,14 @@ Menu **Tunis Noir > Essais > Lancer tous les essais**. Le jeu démarre dans la s
 - Banque : tombé à 0 point par la faute de quelqu'un, le joueur perd bien une partie de ses espèces (avant, seul un KO comptait, et le joueur n'est jamais KO).
 - Quelqu'un qui se rattrape à une chaise l'entraîne maintenant du côté où il tombe.
 
+**Flou et vitesse**
+
+- Étapes 1, 2 et 3 dans un seul enregistrement : c'est le même script, elles ne marchent pas l'une sans l'autre.
+- Le document demande de mettre la voiture en « Interpolate ». Je ne l'ai pas fait : mesuré, ce réglage change la conduite (jusqu'à 0,71 km/h d'écart sur le trajet de référence). `AffichageFluide` donne la même image fluide en décalant seulement ce qui se voit, le temps du dessin. La conduite reste identique au chiffre près, et le test de conduite l'exige désormais.
+- `Clamp` ne fait rien dans le mode « Camera and Objects » d'URP. La limite de 5 % est donc appliquée au mouvement lui-même, juste avant l'effet.
+- La caméra du jeu n'utilisait aucun effet d'image. `EffetsImage` les allume seulement quand un effet en a besoin, sans changer les couleurs.
+- Le panneau de test de la vitesse est sur F7.
+
 ## Problèmes notés
 
 - Se relever après une chute : environ une fois sur huit, un os fait un à-coup de 5 à 6 cm au début (le document demande moins de 5). La case n'est donc pas cochée.
@@ -492,3 +502,4 @@ Menu **Tunis Noir > Essais > Lancer tous les essais**. Le jeu démarre dans la s
 - Occasionnel : à l'arrêt, pendant le petit geste « il regarde autour », un pied glisse de 15 cm. Vu une fois en quatre passages, 1 cm les autres fois.
 - Occasionnel : un passant prudent touché par une balle ne va pas toujours jusqu'au muret (7 fois sur 8).
 - Occasionnel : l'essai du couvert derrière le mur de 1,3 m a échoué dans trois séries complètes, jamais seul ni dans la dernière. Cause inconnue ; l'essai note maintenant ce qui l'entoure quand il échoue.
+- Un objet net devant un décor flou garde un léger halo sur le décor : c'est une limite de l'effet d'Unity. Invisible sur la voiture dans les photos à 80 km/h.

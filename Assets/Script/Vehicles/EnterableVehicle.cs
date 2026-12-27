@@ -58,6 +58,10 @@ public class EnterableVehicle : MonoBehaviour
     {
         Car = GetComponent<CarController>();
         box = GetComponent<BoxCollider>();
+        // Ce qui fait vivre n'importe quel véhicule sans toucher à sa conduite
+        if (!TryGetComponent<LectureConduite>(out _)) gameObject.AddComponent<LectureConduite>();
+        if (!TryGetComponent<VecteursVehicule>(out _)) gameObject.AddComponent<VecteursVehicule>();
+        if (!TryGetComponent<AffichageFluide>(out _)) gameObject.AddComponent<AffichageFluide>();
     }
 
     private void OnEnable() => all.Add(this);

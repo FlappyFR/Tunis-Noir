@@ -1,0 +1,33 @@
+using System;
+
+/// <summary>Les choix de confort du joueur en voiture : ce que certaines personnes ne supportent pas doit pouvoir se couper.</summary>
+[Serializable]
+public class OptionsDuJoueur
+{
+    /// <summary>Flou de vitesse, de 0 (coupé, gratuit) à 100 %.</summary>
+    public int flou = 70;
+    /// <summary>Garder un peu de flou quand la caméra tourne vite.</summary>
+    public bool flouEnTournant;
+    /// <summary>Mouvements de la caméra en voiture, de 0 à 100 %.</summary>
+    public int mouvements = 100;
+    /// <summary>Vibration de la caméra et de la manette, de 0 à 100 %.</summary>
+    public int vibration = 100;
+    /// <summary>Traînées des lumières, la nuit.</summary>
+    public bool trainees = true;
+    /// <summary>De 0 à 10.</summary>
+    public int moteur = 10, pneus = 10;
+    public bool eblouissementReduit;
+    public bool airChaud = true;
+
+    private const string Cle = "conduite";
+    public static OptionsDuJoueur Actuelles { get; private set; } = new OptionsDuJoueur();
+
+    [UnityEngine.RuntimeInitializeOnLoadMethod(UnityEngine.RuntimeInitializeLoadType.AfterAssembliesLoaded)]
+    private static void Brancher()
+    {
+        EtatTelephone.AvantDEnregistrer += () => EtatTelephone.Actuel.Ecrire(Cle, Actuelles);
+        EtatTelephone.Charge += Relire;
+        Relire();
+    }
+    private static void Relire() => Actuelles = EtatTelephone.Actuel.Lire<OptionsDuJoueur>(Cle);
+}

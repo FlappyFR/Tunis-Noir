@@ -80,6 +80,7 @@ public class PlayerVehicleInteraction : MonoBehaviour, IOccupant
         if (!TryGetComponent<AmbianceConducteur>(out _)) gameObject.AddComponent<AmbianceConducteur>();
         if (!TryGetComponent<ReactionChocs>(out _)) gameObject.AddComponent<ReactionChocs>();
         if (!TryGetComponent<PanneauVoiture>(out _)) gameObject.AddComponent<PanneauVoiture>();
+        if (!TryGetComponent<PanneauVitesse>(out _)) gameObject.AddComponent<PanneauVitesse>();
         auVolant = new Etat("Au volant", Priorites.AuVolant) { PiloteLeCorps = true, PrendLeHaut = true, IK = new Poids() };
         player = GetComponent<ThirdPersonController>();
         weapons = GetComponent<InventaireArmes>();
@@ -114,6 +115,7 @@ public class PlayerVehicleInteraction : MonoBehaviour, IOccupant
         if (carCamera == null && thirdPersonCamera != null) carCamera = thirdPersonCamera.gameObject.AddComponent<CarCamera>();
 
         if (carCamera != null && !carCamera.TryGetComponent<CamerasVehicule>(out _)) carCamera.gameObject.AddComponent<CamerasVehicule>();
+        if (carCamera != null && !carCamera.TryGetComponent<FlouVitesse>(out _)) carCamera.gameObject.AddComponent<FlouVitesse>();
         if (thirdPersonCamera == null)
             Debug.LogWarning("PlayerVehicleInteraction : aucune ThirdPersonCamera dans la scène.", this);
 
