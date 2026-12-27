@@ -132,8 +132,18 @@ public sealed class Banc
     private InputDevice[] vrais = Array.Empty<InputDevice>();
 
     private int cadence = -1;
+    private static Banc branche;
+
+    /// <summary>Un essai interrompu en route ne se termine jamais : on rend quand même le clavier, la souris et les réglages.</summary>
+    public static void ToutRendre()
+    {
+        branche?.Debrancher();
+        foreach (var d in InputSystem.devices.Where(d => d.native && !d.enabled).ToArray()) InputSystem.EnableDevice(d);
+    }
+
     public void Brancher()
     {
+        branche = this;
         cadence = Application.targetFrameRate;
         Application.targetFrameRate = 60; // le PC ne chauffe pas pour rien
         JourEtNuit.Actif = false; // la même lumière pour tous les essais ; ceux du soleil la rendent
@@ -208,6 +218,8 @@ public sealed class Banc
 
     public void Debrancher()
     {
+        if (branche != this) return; // déjà fait
+        branche = null;
         Boucle(false);
         InputSystem.onDeviceChange -= SurPeripherique;
         Application.focusChanged -= SurFenetre;

@@ -37,6 +37,7 @@ public static class LanceurEssais
         {
             // Les essais tournent même quand la fenêtre n'est pas devant, mais le réglage du jeu ne change pas
             if (etat == PlayModeStateChange.EnteredEditMode && SessionState.GetBool(CleFond, false)) { PlayerSettings.runInBackground = false; SessionState.EraseBool(CleFond); }
+            if (etat is PlayModeStateChange.EnteredEditMode or PlayModeStateChange.EnteredPlayMode) Banc.ToutRendre();
             if (etat != PlayModeStateChange.EnteredPlayMode) return;
             string filtre = SessionState.GetString(CleFiltre, "");
             SessionState.EraseString(CleFiltre);
