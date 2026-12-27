@@ -21,6 +21,8 @@ public class VueAgrandie : MonoBehaviour
     public Texture Montree { get; private set; }
     /// <summary>0 = cachée, 1 = en place.</summary>
     public float Montee => montee;
+    /// <summary>Hauteur, en part de l'écran du joueur.</summary>
+    public float Hauteur => racine == null ? 0f : racine.sizeDelta.y * racine.localScale.y / 1080f;
     /// <summary>Le joueur ne veut pas la voir (lampe allumée, jeu en photo).</summary>
     public bool Cachee { get; set; }
 

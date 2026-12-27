@@ -65,7 +65,9 @@ public class BloomEtRecul : MonoBehaviour
     }
 
     /// <summary>Ouverture TOTALE du cône de tir en ce moment, en degrés : une balle s'écarte au maximum de la moitié.</summary>
-    public float BloomActuel => BloomDeBase * EffetDuMouvement * EffetDesTirs * (TirAveugle ? 2f : 1f) * Gene;
+    public float BloomActuel => BloomDeBase * EffetDuMouvement * EffetDesTirs * (TirAveugle ? 2f : 1f) * Gene * Soutien;
+    /// <summary>L'autre main ne soutient pas l'arme (elle tient une lampe) : plus de 1.</summary>
+    public float Soutien { get; set; } = 1f;
     /// <summary>Un bras blessé ou la mauvaise main : le cône s'ouvre. 1 = rien.</summary>
     public float Gene { get; set; } = 1f;
 

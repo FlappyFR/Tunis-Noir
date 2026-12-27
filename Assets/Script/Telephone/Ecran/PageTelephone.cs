@@ -44,6 +44,8 @@ public sealed class PageTelephone
     public float Pied { get; set; }
 
     internal int choix = -1;
+    /// <summary>Numéro de l'élément entouré, ou -1.</summary>
+    public int choixVisible => choix;
     internal float defile, defileVoulu;
     internal bool perimee;
     private readonly Action<PageTelephone> dessin;
@@ -321,7 +323,7 @@ public sealed class PageTelephone
         float l = LargeurUtile - 56f, y = h - 34f, part = Mathf.InverseLerp(minimum, maximum, valeur);
         Forme(c, 28f, y, l, 10f, ThemeTelephone.Trait, ThemeTelephone.Arrondi(5));
         if (part > 0.02f) Forme(c, 28f, y, l * part, 10f, ThemeTelephone.Accent, ThemeTelephone.Arrondi(5));
-        Forme(c, 28f + l * part - 14f, y - 9f, 28f, 28f, Color.white, ThemeTelephone.Arrondi(13));
+        Forme(c, 28f + l * part - 14f, y - 9f, 28f, 28f, ThemeTelephone.Sombre ? Color.white : ThemeTelephone.Accent, ThemeTelephone.Arrondi(13));
         var e = Toucher(c, null, 26, Aller);
         // Au doigt : la valeur suit l'endroit touché
         e.valider = () => { float u = (Ecran.EndroitDans(c).x - 28f) / l; if (u < -0.05f || u > 1.05f) return; int v = Mathf.RoundToInt(Mathf.Lerp(minimum, maximum, u) / pas) * pas; if (v != valeur) changer(Mathf.Clamp(v, minimum, maximum)); };
@@ -357,6 +359,8 @@ public sealed class PageTelephone
         {
             int k = i;
             var c = Forme(Contenu, Marge + i * l + (l - 62f) * 0.5f, Y, 62f, 62f, couleurs[i].couleur, ThemeTelephone.Porte, "Couleur");
+            if (!ThemeTelephone.Sombre) Forme(c.transform, 0f, 0f, 62f, 62f, new Color(0f, 0f, 0f, 0.14f), ThemeTelephone.Porte).transform.SetAsFirstSibling();
+            if (!ThemeTelephone.Sombre) Forme(c.transform, 2f, 2f, 58f, 58f, couleurs[i].couleur, ThemeTelephone.Porte);
             if (i == actuelle) Icone(c.transform, "e5ca", 0f, 0f, 62f, 36, couleurs[i].couleur.grayscale > 0.7f ? Color.black : Color.white);
             Toucher(c.rectTransform, () => changer(k), 26);
         }

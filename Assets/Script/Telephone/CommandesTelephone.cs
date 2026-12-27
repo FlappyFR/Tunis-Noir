@@ -87,15 +87,23 @@ public class CommandesTelephone : MonoBehaviour
         if (appui)
         {
             tenueSortir = 0f;
-            ouvertParCetAppui = !telephone.Ouvert;
+            fait = false;
+            aLaManette = !sortir.WasPressedThisFrame();
+            // Rangé : il sort tout de suite. Lampe allumée : on attend de savoir si l'appui est court.
+            ouvertParCetAppui = !telephone.Ouvert && !telephone.Lampe.Allumee;
             if (ouvertParCetAppui) telephone.Sortir();
         }
         if (tenueSortir < 0f) return;
-        bool tenue = sortir.IsPressed() || ouvertParCetAppui && sortirManette.IsPressed();
-        if (tenue) { tenueSortir += dt; return; }
-        if (!ouvertParCetAppui && tenueSortir <= R.maintenu) telephone.Ranger();
+        if (aLaManette ? sortirManette.IsPressed() : sortir.IsPressed())
+        {
+            tenueSortir += dt;
+            if (tenueSortir > R.maintenu && !fait) { fait = true; telephone.BasculerLaLampe(); }
+            return;
+        }
+        if (!fait && !ouvertParCetAppui) { if (telephone.Ouvert) telephone.Ranger(); else telephone.Sortir(); }
         tenueSortir = -1f;
     }
+    private bool fait, aLaManette;
 
     private void Naviguer(float dt)
     {

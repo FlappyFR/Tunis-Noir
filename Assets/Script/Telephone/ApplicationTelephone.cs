@@ -72,6 +72,8 @@ public abstract class ApplicationTelephone
     /// <summary>Redessine la page affichée, au même endroit.</summary>
     protected void Redessiner() { if (EstOuverte) Page?.Redessiner(); else Page?.Perimer(); }
 
+    internal void PerimerLesPages() { foreach (var p in pages) p.Perimer(); }
+
     internal void Ouvrir(int sens = 1)
     {
         if (pages.Count == 0) pages.Add(new PageTelephone(Telephone.Ecran, Accueil));

@@ -15,6 +15,8 @@ public class Clignement : MonoBehaviour
     [SerializeField] private float duree = 0.16f;
     [Tooltip("Rotation des os des paupières du haut et du bas pour fermer l'œil, en degrés.")] [SerializeField] private Vector2 angles = new Vector2(24f, 7f);
 
+    /// <summary>Il plisse les yeux (lumière en face) : de 0 à 1.</summary>
+    public float Plisse { get; set; }
     /// <summary>0 = ouverts, 1 = fermés.</summary>
     public float Fermeture { get; private set; }
     public int Nombre { get; private set; }
@@ -68,6 +70,7 @@ public class Clignement : MonoBehaviour
         float t = (Time.time - debut) / duree;
         // Il ferme plus vite qu'il n'ouvre
         Fermeture = t < 0f || t > 1f ? 0f : t < 0.4f ? Mathf.SmoothStep(0f, 1f, t / 0.4f) : Mathf.SmoothStep(1f, 0f, (t - 0.4f) / 0.6f);
+        Fermeture = Mathf.Max(Fermeture, Plisse);
         foreach (var (p, r, a) in os) if (p != null) p.rotation = Quaternion.AngleAxis(a * Fermeture, corps.Tete.rotation * Quaternion.Inverse(corps.ReposTete) * Vector3.right) * (p.parent.rotation * r);
         foreach (var (r, i) in formes) if (r != null) r.SetBlendShapeWeight(i, Fermeture * 100f);
     }

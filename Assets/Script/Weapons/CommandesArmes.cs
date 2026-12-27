@@ -141,7 +141,7 @@ public class CommandesArmes : MonoBehaviour
         arme.Viser(viserTenu && !viseeAttendRelachement && !sourisOccupee);
         if (recharger.WasPressedThisFrame())
         {
-            if (telephone != null && arme.AUneArme) telephone.Ranger(true);
+            if (telephone != null && arme.AUneArme) telephone.RangerTout(true);
             arme.Recharger();
         }
 

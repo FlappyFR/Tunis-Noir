@@ -19,7 +19,9 @@ public class Telephone : MonoBehaviour
 
     public TelephoneEnMain Main { get; private set; }
     /// <summary>Il le sort ou il l'a en main. Faux dès qu'il commence à le ranger.</summary>
-    public bool Ouvert => Main.Actuelle is TelephoneEnMain.Etape.Sort or TelephoneEnMain.Etape.EnMain;
+    public bool Ouvert => Main.Actuelle is TelephoneEnMain.Etape.Sort or TelephoneEnMain.Etape.EnMain && Main.Tenu == TelephoneEnMain.Maniere.Ecran;
+    public Lampe Lampe { get; private set; }
+    public HautParleur HautParleur { get; private set; }
     /// <summary>Pourquoi il n'a pas pu le sortir, la dernière fois.</summary>
     public string Refus { get; private set; } = "";
     public event Action Ouverture, Fermeture;
@@ -66,6 +68,9 @@ public class Telephone : MonoBehaviour
         etats = GetComponent<GestionnaireEtats>();
         if (!TryGetComponent<CommandesTelephone>(out _)) gameObject.AddComponent<CommandesTelephone>();
         ThemeTelephone.Appliquer(EtatTelephone.Actuel.reglages);
+        Lampe = gameObject.AddComponent<Lampe>();
+        HautParleur = gameObject.AddComponent<HautParleur>();
+        Main.Coque = CoqueChoisie;
         Ecran = gameObject.AddComponent<EcranTelephone>();
         Vue = gameObject.AddComponent<VueAgrandie>();
         accueil = new AccueilTelephone(this);
@@ -166,6 +171,7 @@ public class Telephone : MonoBehaviour
         Refus = "";
         enMemoire.Clear();
         if (!Main.Sortir()) { Refus = "les mains sont prises"; return false; }
+        Main.Tenir(TelephoneEnMain.Maniere.Ecran);
         if (!etaitOuvert) Allumer();
         etaitOuvert = true;
         Ouverture?.Invoke();
@@ -184,13 +190,72 @@ public class Telephone : MonoBehaviour
         else AllerAccueil(0);
     }
 
-    /// <summary>vite : pour viser, courir, ou après un coup.</summary>
+    /// <summary>Ferme l'écran et le range. vite : pour viser, courir, ou après un coup. Lampe allumée : il garde le téléphone en main, pour éclairer.</summary>
     public void Ranger(bool vite = false)
     {
         if (Main.Actuelle == TelephoneEnMain.Etape.Range) return;
+        if (Lampe.Allumee && Main.Actuelle != TelephoneEnMain.Etape.Rentre)
+        {
+            if (!Ouvert) return;
+            Main.Tenir(TelephoneEnMain.Maniere.Lampe);
+            Fermer();
+            return;
+        }
         Main.Ranger(vite);
         Fermer();
     }
+
+    /// <summary>Range tout, lampe comprise : il a besoin de ses deux mains.</summary>
+    public void RangerTout(bool vite = false)
+    {
+        Lampe.Regler(false);
+        Ranger(vite);
+    }
+
+    /// <summary>Allume ou éteint la lampe, téléphone en main ou dans la poche. Faux si c'est impossible (voir Refus).</summary>
+    public bool BasculerLaLampe()
+    {
+        if (Lampe.Allumee)
+        {
+            bool ecran = Ouvert;
+            Lampe.Regler(false);
+            if (!ecran) Main.Ranger();
+            return true;
+        }
+        if (Lampe.GeneeParLArme) { Refus = "arme à deux mains"; return false; }
+        if (Main.Actuelle is TelephoneEnMain.Etape.Range or TelephoneEnMain.Etape.Rentre)
+        {
+            if (!PeutSortir(out string raison)) { Refus = raison; return false; }
+            if (occupees != null) occupees.Liberer();
+            if (!Main.Sortir()) { Refus = "les mains sont prises"; return false; }
+        }
+        Refus = "";
+        Lampe.Regler(true);
+        Main.Tenir(TelephoneEnMain.Maniere.Lampe);
+        Fermer();
+        return true;
+    }
+
+    // Les gestes qui prennent les deux mains éteignent la lampe
+    private void SurveillerLaLampe()
+    {
+        if (!Lampe.Allumee) return;
+        if (sante != null && sante.EstHorsDeCombat || nage != null && (nage.EnCours || nage.Profondeur > 1.1f) || !personnage.isActiveAndEnabled
+            || arme != null && arme.Occupee || Lampe.GeneeParLArme) RangerTout(true);
+    }
+
+    private static Color CoqueChoisie => ThemeTelephone.Coques[Mathf.Clamp(EtatTelephone.Actuel.reglages.coque, 0, ThemeTelephone.Coques.Length - 1)].couleur;
+
+    /// <summary>Un réglage a changé : tout s'applique tout de suite, et s'enregistre une seconde plus tard.</summary>
+    public void ReglagesChanges()
+    {
+        Main.Coque = CoqueChoisie;
+        Ouverte?.PerimerLesPages();
+        pageAccueil.Perimer();
+        Ecran.ReglagesChanges();
+        enregistrerDans = 1f;
+    }
+    private float enregistrerDans;
 
     private void Fermer()
     {
@@ -207,6 +272,7 @@ public class Telephone : MonoBehaviour
     {
         FermerLApplication();
         ThemeTelephone.Appliquer(EtatTelephone.Actuel.reglages);
+        Main.Coque = CoqueChoisie;
         if (Ouvert) AllerAccueil(0);
     }
 
@@ -254,10 +320,16 @@ public class Telephone : MonoBehaviour
     internal void ToucherLeVide() { if (Verrouille) AllerAccueil(1); }
 
     /// <summary>L'image d'un fond d'écran : un numéro, ou « photo:nom ». Une image disparue est remplacée par la première fournie.</summary>
-    public Texture Fond(string nom)
+    public Texture Fond(string nom) => Fond(nom, out _);
+
+    /// <summary>perdu : cette image n'existe plus.</summary>
+    public Texture Fond(string nom, out bool perdu)
     {
+        perdu = false;
         if (R.fonds == null || R.fonds.Length == 0) return null;
-        return R.fonds[int.TryParse(nom, out int n) && n >= 0 && n < R.fonds.Length ? n : 0];
+        if (int.TryParse(nom, out int n) && n >= 0 && n < R.fonds.Length) return R.fonds[n];
+        perdu = true;
+        return R.fonds[0];
     }
 
     /// <summary>Remplit l'écran verrouillé.</summary>
@@ -282,6 +354,8 @@ public class Telephone : MonoBehaviour
     private void Update()
     {
         if (etaitOuvert && !Ouvert) Fermer(); // un geste plus important a pris les bras
+        SurveillerLaLampe();
+        if (enregistrerDans > 0f && (enregistrerDans -= Time.deltaTime) <= 0f) EtatTelephone.Enregistrer();
         moteur.VitesseMaximale = Ouvert ? R.vitesse : 0f;
         while (Ouvert && Main.Pret && enMemoire.Count > 0) Executer(enMemoire.Dequeue());
         float dt = Time.deltaTime;

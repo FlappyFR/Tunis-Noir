@@ -88,11 +88,14 @@ public sealed class AccueilTelephone
         Ombre(PageTelephone.Ecrire(p.Contenu, Calendrier.Aujourdhui, 0f, 318f, PageTelephone.L, 40f, 30, Color.white, 2, TextAnchor.UpperCenter, fixe: true));
         p.Y = 420f;
         telephone.MontrerLesNotifications(p);
-        if (p.Elements.Count == 0)
-        {
-            PageTelephone.Icone(p.Contenu, "e898", (PageTelephone.L - 60f) * 0.5f, 1040f, 60f, 40, new Color(1f, 1f, 1f, 0.85f));
-            Ombre(PageTelephone.Ecrire(p.Contenu, "Touchez pour ouvrir", 0f, 1100f, PageTelephone.L, 30f, 23, new Color(1f, 1f, 1f, 0.85f), 1, TextAnchor.UpperCenter, fixe: true));
-        }
+        // Au clavier et à la manette : ouvrir d'abord, la lampe à côté
+        var ouvrir = PageTelephone.Zone(p.Contenu, 160f, 1026f, 220f, 112f, "Ouvrir");
+        p.Toucher(ouvrir, () => telephone.AllerAccueil(1), 40);
+        var lampe = PageTelephone.Forme(p.Contenu, 40f, 1042f, 80f, 80f, telephone.Lampe.Allumee ? new Color(1f, 0.95f, 0.78f, 0.95f) : new Color(0f, 0f, 0f, 0.45f), ThemeTelephone.Arrondi(39), "Lampe");
+        PageTelephone.Icone(lampe.transform, telephone.Lampe.Allumee ? "f00b" : "f00a", 0f, 0f, 80f, 40, telephone.Lampe.Allumee ? Color.black : Color.white);
+        p.Toucher(lampe.rectTransform, () => { telephone.BasculerLaLampe(); p.Redessiner(); }, 39);
+        PageTelephone.Icone(p.Contenu, "e898", (PageTelephone.L - 60f) * 0.5f, 1040f, 60f, 40, new Color(1f, 1f, 1f, 0.85f));
+        Ombre(PageTelephone.Ecrire(p.Contenu, "Touchez pour ouvrir", 0f, 1100f, PageTelephone.L, 30f, 23, new Color(1f, 1f, 1f, 0.85f), 1, TextAnchor.UpperCenter, fixe: true));
         p.ChaqueImage = _ => { int m = Mathf.FloorToInt(HeureJeu.Heure * 60f); if (m == minute) return; minute = m; heure.text = HeureJeu.Texte; };
         p.Y = Mathf.Min(p.Y, 1100f);
     }

@@ -319,13 +319,17 @@ public class CorpsPNJ : MonoBehaviour
 
     /// <summary>Nombre de corps qui peuvent utiliser la physique en même temps. Au-delà, les plus anciens se figent dès qu'ils ne bougent plus.</summary>
     public const int CorpsPhysiquesMaximum = 8;
-    private static readonly System.Collections.Generic.List<CorpsPNJ> physiques = new System.Collections.Generic.List<CorpsPNJ>();
+    private static readonly System.Collections.Generic.List<CorpsPNJ> physiques = new System.Collections.Generic.List<CorpsPNJ>(), tous = new System.Collections.Generic.List<CorpsPNJ>();
+    /// <summary>Tous les corps présents dans la scène.</summary>
+    public static System.Collections.Generic.IReadOnlyList<CorpsPNJ> Tous => tous;
     public static int NombreDeCorpsPhysiques => physiques.Count;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    private static void OublierLesCorps() => physiques.Clear();
+    private static void OublierLesCorps() { physiques.Clear(); tous.Clear(); }
 
     private void OnDestroy() => physiques.Remove(this);
+    private void OnEnable() => tous.Add(this);
+    private void OnDisable() => tous.Remove(this);
 
     private static void LimiterLesCorps()
     {

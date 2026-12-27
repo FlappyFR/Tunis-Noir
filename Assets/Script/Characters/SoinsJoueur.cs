@@ -66,7 +66,7 @@ public class SoinsJoueur : MonoBehaviour
 
     private void Update()
     {
-        if (poser.WasPressedThisFrame() && !CommandesTelephone.Garde(poser) && PoserUnBandage() && Telephone.DuJoueur != null) Telephone.DuJoueur.Ranger(true);
+        if (poser.WasPressedThisFrame() && !CommandesTelephone.Garde(poser) && PoserUnBandage() && Telephone.DuJoueur != null) Telephone.DuJoueur.RangerTout(true);
         if (sante.PoseUnBandage && !(SurPlace && MainsLibres)) sante.InterrompreBandage();
     }
 }

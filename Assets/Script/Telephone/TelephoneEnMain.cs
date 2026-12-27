@@ -12,16 +12,21 @@ using UnityEngine;
 public class TelephoneEnMain : MonoBehaviour
 {
     public enum Etape { Range, Sort, EnMain, Rentre }
+    /// <summary>Façon de le tenir : devant les yeux, en lampe devant la poitrine, ou contre la main qui tient l'arme.</summary>
+    public enum Maniere { Ecran, Lampe, Arme }
 
     public Etape Actuelle { get; private set; }
+    public Maniere Tenu { get; private set; }
+    /// <summary>Où l'arrière du téléphone doit regarder (lampe), dans le monde.</summary>
+    public Vector3 Vise { get; set; }
     /// <summary>L'objet est visible.</summary>
     public bool Visible => objet != null && objet.activeSelf;
     /// <summary>Le pouce est prêt : on peut toucher l'écran.</summary>
-    public bool Pret => Actuelle == Etape.EnMain && pret >= R.pouce;
+    public bool Pret => Actuelle == Etape.EnMain && Tenu == Maniere.Ecran && pret >= R.pouce;
     /// <summary>Main gauche prise par le téléphone, même pendant qu'il le range.</summary>
     public bool MainPrise => Actuelle != Etape.Range;
     /// <summary>L'écran éclaire. Allumé en levant le téléphone, éteint dès qu'il le range.</summary>
-    public bool EcranAllume => Actuelle == Etape.EnMain;
+    public bool EcranAllume => Actuelle == Etape.EnMain && Tenu == Maniere.Ecran;
     /// <summary>0 = dans la poche, 1 = devant les yeux.</summary>
     public float Lever => leve;
     /// <summary>Il regarde devant lui, ou quelqu'un, au lieu de l'écran.</summary>
@@ -83,6 +88,44 @@ public class TelephoneEnMain : MonoBehaviour
     // Ordres
     // ------------------------------------------------------------------
 
+    /// <summary>Change sa façon de le tenir, sans le ranger. Le bras y va en douceur.</summary>
+    public void Tenir(Maniere maniere)
+    {
+        if (maniere == Tenu) return;
+        Tenu = maniere;
+        pret = 0f;
+        appuie = false;
+        if (placeConnue) passage = 0f;
+        prochainCoupDOeil = Time.time + 2f;
+    }
+
+    /// <summary>Couleur de la coque.</summary>
+    public Color Coque { get => coque; set { coque = value; Colorer(); } }
+    private Color coque = ThemeTelephone.Coques[0].couleur;
+
+    private void Colorer()
+    {
+        if (objet == null || !objet.TryGetComponent<Renderer>(out var r) || R.modele == null) return;
+        var b = new MaterialPropertyBlock();
+        b.SetColor("_BaseColor", coque);
+        r.SetPropertyBlock(b, 2);
+        b.SetColor("_BaseColor", Color.Lerp(coque, Color.black, 0.25f));
+        b.SetFloat("_Metallic", 0.25f);
+        r.SetPropertyBlock(b, 0);
+        LampeVisible(ledAllumee);
+    }
+
+    private bool ledAllumee;
+    /// <summary>La petite lampe au dos brille.</summary>
+    internal void LampeVisible(bool oui)
+    {
+        ledAllumee = oui;
+        if (objet == null || !objet.TryGetComponent<Renderer>(out var r) || R.modele == null) return;
+        var b = new MaterialPropertyBlock();
+        b.SetColor("_EmissionColor", oui ? new Color(1f, 0.98f, 0.94f) * 6f : Color.black);
+        r.SetPropertyBlock(b, 4);
+    }
+
     /// <summary>Commence à le sortir. Repart de là où est la main s'il était en train de le ranger. Faux si les bras sont pris.</summary>
     public bool Sortir()
     {
@@ -123,6 +166,8 @@ public class TelephoneEnMain : MonoBehaviour
     private void Finir()
     {
         Actuelle = Etape.Range;
+        Tenu = Maniere.Ecran;
+        (passage, placeConnue) = (1f, false);
         main = leve = pret = 0f;
         appuie = LeveLesYeux = false;
         if (objet != null) objet.SetActive(false);
@@ -146,7 +191,7 @@ public class TelephoneEnMain : MonoBehaviour
                 leve = Mathf.Min(1f, leve + dt / R.lever);
                 if (leve >= 1f) { Actuelle = Etape.EnMain; prochainCoupDOeil = Time.time + UnityEngine.Random.Range(R.leveLesYeux.x, R.leveLesYeux.y); }
                 break;
-            case Etape.EnMain: pret += dt; break;
+            case Etape.EnMain: if (passage > 0.85f) pret += dt; break;
             case Etape.Rentre:
                 // Deux tiers du temps pour descendre, un tiers pour ressortir la main vide
                 if (leve > 0f) { leve -= dt / (dureeRangement * 0.65f); if (leve > 0f) break; leve = 0f; objet.SetActive(false); }
@@ -159,7 +204,7 @@ public class TelephoneEnMain : MonoBehaviour
 
     private void Regarder()
     {
-        if (regard == null || Actuelle == Etape.Rentre || leve < 0.35f) { LeveLesYeux = false; return; }
+        if (regard == null || Actuelle == Etape.Rentre || leve < 0.35f || Tenu != Maniere.Ecran) { LeveLesYeux = false; return; }
         if (Time.time > prochaineVigilance) { prochaineVigilance = Time.time + 0.25f; Vigilance(); }
         // En marchant, il vérifie de temps en temps où il va
         bool marche = moteur != null && moteur.VitesseSol > 0.3f;
@@ -224,8 +269,18 @@ public class TelephoneEnMain : MonoBehaviour
         Vector3 t = Quaternion.Inverse(repere) * (corps.Tete.position - transform.position);
         tete = teteConnue ? Vector3.Lerp(tete, t, 1f - Mathf.Exp(-dt / R.retard)) : t;
         teteConnue = true;
-        Vector3 place = tete + R.place, yeux = tete + R.yeux, vue = (place - yeux).normalized;
+        Vector3 place = tete + R.place, yeux = tete + R.yeux, vue = (place - yeux).normalized, versLeCoude = R.coude;
         Quaternion telephone = Quaternion.LookRotation(vue, Vector3.ProjectOnPlane(Vector3.up, vue));
+        EnLampe(repere, dt, out var placeLampe, out var telephoneLampe);
+        if (Tenu == Maniere.Lampe) (place, telephone, versLeCoude) = (placeLampe, telephoneLampe, R.coudeLampe);
+        else if (Tenu == Maniere.Arme) (place, telephone, versLeCoude) = (contreLArme.position, contreLArme.rotation, R.coudeLampe);
+        // Il change de façon de le tenir : l'écart avec l'ancienne place se referme en douceur
+        if (passage <= 0f) (ecartDePlace, ecartDeRotation) = (derniere.position - place, derniere.rotation * Quaternion.Inverse(telephone));
+        passage = Mathf.MoveTowards(passage, 1f, dt / R.changerDeTenue);
+        float reste = 1f - Mathf.SmoothStep(0f, 1f, passage);
+        if (reste > 0f) (place, telephone) = (place + ecartDePlace * reste, Quaternion.Slerp(Quaternion.identity, ecartDeRotation, reste) * telephone);
+        derniere = new Pose(place, telephone);
+        placeConnue = true;
         Quaternion dansLaMain = DansLaMain();
         Quaternion mainHaut = telephone * Quaternion.Inverse(dansLaMain);
         Vector3 poignetHaut = place - mainHaut * R.dansLaMain;
@@ -250,9 +305,64 @@ public class TelephoneEnMain : MonoBehaviour
 
         mains.Reserver(0);
         float duree = Actuelle == Etape.Rentre && leve <= 0f ? dureeRangement * 0.35f : R.versLaPoche * 0.8f;
-        mains.PoserLePoignet(0, transform.position + repere * poignet, repere * rotation, Actuelle == Etape.Rentre && leve <= 0f ? 0f : 1f, duree, doigts, Vector3.Lerp(new Vector3(-0.5f, -0.2f, -1f), R.coude, s));
+        mains.PoserLePoignet(0, transform.position + repere * poignet, repere * rotation, Actuelle == Etape.Rentre && leve <= 0f ? 0f : 1f, duree, doigts, Vector3.Lerp(new Vector3(-0.5f, -0.2f, -1f), versLeCoude, s));
         if (tenue != null || TryGetComponent(out tenue)) tenue.SoutienRetenu = Mathf.Clamp01(main * 1.5f);
         Eclairer();
+    }
+
+    // ------------------------------------------------------------------
+    // En lampe
+    // ------------------------------------------------------------------
+
+    private Pose derniere, contreLArme = new Pose(new Vector3(-0.05f, 1.4f, 0.4f), Quaternion.identity);
+    private Vector3 ecartDePlace, poitrine, brasLent;
+    private Quaternion ecartDeRotation = Quaternion.identity;
+    private Vector2 vers;
+    private float passage = 1f, sprint;
+    private bool placeConnue, lampeConnue;
+
+    /// <summary>Angle entre l'avant du corps et la lampe (gauche-droite), avant la limite du bras.</summary>
+    public float AngleDeLampe { get; private set; }
+
+    // Devant la poitrine, l'arrière vers l'avant. Suit Vise avec 0,1 s de retard, et bouge avec les bras de la marche.
+    private void EnLampe(Quaternion repere, float dt, out Vector3 place, out Quaternion telephone)
+    {
+        Vector3 d = Quaternion.Inverse(repere) * (Vise.sqrMagnitude > 0.01f ? Vise.normalized : transform.forward);
+        float cote = Mathf.Atan2(d.x, d.z) * Mathf.Rad2Deg, haut = Mathf.Asin(Mathf.Clamp(d.y, -1f, 1f)) * Mathf.Rad2Deg;
+        AngleDeLampe = Mathf.DeltaAngle(transform.eulerAngles.y, repere.eulerAngles.y + cote);
+        var voulu = new Vector2(Mathf.Clamp(cote, -R.angleLampe.x, R.angleLampe.x), Mathf.Clamp(haut, -R.angleLampe.y, R.angleLampe.y));
+        // Derrière lui : la lampe ne saute pas d'un côté à l'autre
+        if (Mathf.Abs(cote) > 140f && Mathf.Sign(cote) != Mathf.Sign(vers.x) && lampeConnue) voulu.x = Mathf.Sign(vers.x) * R.angleLampe.x;
+        Vector3 t = Quaternion.Inverse(repere) * (corps.Colonne[^1].position - transform.position), bras = Quaternion.Inverse(repere) * (corps.Bras[0].bas.position - corps.Bras[0].haut.position);
+        if (Tenu != Maniere.Lampe || !lampeConnue) (vers, poitrine, brasLent) = (voulu, t, bras);
+        lampeConnue = Tenu == Maniere.Lampe;
+        vers = Vector2.Lerp(vers, voulu, 1f - Mathf.Exp(-dt / R.retardLampe));
+        poitrine = Vector3.Lerp(poitrine, t, 1f - Mathf.Exp(-dt / 0.06f));
+        brasLent = Vector3.Lerp(brasLent, bras, 1f - Mathf.Exp(-dt / 0.5f));
+        // Le bras de l'animation : à peine en marchant, beaucoup en sprintant
+        sprint = Mathf.MoveTowards(sprint, moteur != null && moteur.Allure == Allure.Sprint ? 1f : 0f, dt / 0.25f);
+        Vector3 balance = (bras - brasLent) * Mathf.Lerp(0.14f, 0.75f, sprint);
+        place = poitrine + Quaternion.Euler(0f, vers.x * 0.7f, 0f) * R.placeLampe + Vector3.up * (vers.y * 0.0022f - 0.06f * sprint) + balance * 0.5f;
+        telephone = Quaternion.Euler(-vers.y - balance.z * 70f + balance.y * 40f, vers.x + balance.x * 60f, 0f);
+    }
+
+    /// <summary>Contre la main droite, une fois l'arme à sa place définitive : le poignet gauche passe sous le poignet droit.</summary>
+    internal void ContreLArme(Vector3 poignetDroit, Vector3 canon)
+    {
+        if (!Visible || !corps.Valide) return;
+        Quaternion repere = Quaternion.Euler(0f, transform.eulerAngles.y + (regard != null ? regard.Torse * 0.7f : 0f), 0f);
+        Quaternion q = Quaternion.LookRotation(canon, Vector3.up) * Quaternion.Euler(0f, 0f, R.pencheArme);
+        Vector3 centre = poignetDroit + Quaternion.LookRotation(canon, Vector3.up) * R.placeArme;
+        contreLArme = new Pose(Quaternion.Inverse(repere) * (centre - transform.position), Quaternion.Inverse(repere) * q);
+        if (Tenu != Maniere.Arme || Actuelle != Etape.EnMain) return;
+        // MainsIK a déjà amené la main à la place de l'image d'avant : il ne reste que l'écart de cette image
+        float w = Mathf.SmoothStep(0f, 1f, passage);
+        Quaternion main = q * Quaternion.Inverse(DansLaMain());
+        var bras = corps.Bras[0];
+        Vector3 poignet = Vector3.Lerp(bras.bas.position, centre - main * R.dansLaMain, w);
+        Quaternion tourne = Quaternion.Slerp(bras.bas.rotation, main * Quaternion.Inverse(corps.Doigts[0].Repere), w);
+        Squelette.DeuxOs(bras, poignet, bras.milieu.position - (bras.haut.position + bras.bas.position) * 0.5f);
+        bras.bas.rotation = tourne;
     }
 
     // ------------------------------------------------------------------
@@ -352,6 +462,7 @@ public class TelephoneEnMain : MonoBehaviour
         ecran = e != null ? e.GetComponent<Renderer>() : null;
         lueur = objet.GetComponentInChildren<Light>(true);
         objet.SetActive(false);
+        Colorer();
         ChercherLaPrise();
         pouceVoulu.CopyTo(pouce, 0);
     }
@@ -384,6 +495,13 @@ public class TelephoneEnMain : MonoBehaviour
 public class PoseDuTelephone : MonoBehaviour
 {
     private TelephoneEnMain main;
-    private void Awake() => main = GetComponent<TelephoneEnMain>();
-    private void LateUpdate() => main.PlacerLObjet();
+    private ArmeAFeu arme;
+    private Squelette corps;
+    private void Awake() => (main, corps) = (GetComponent<TelephoneEnMain>(), GetComponent<Squelette>());
+    private void LateUpdate()
+    {
+        if (arme == null) arme = GetComponent<ArmeAFeu>();
+        if (arme != null && arme.Modele != null && arme.Modele.EstTenue && main.Visible) main.ContreLArme(corps.Bras[1].bas.position, arme.Modele.Bouche.forward);
+        main.PlacerLObjet();
+    }
 }

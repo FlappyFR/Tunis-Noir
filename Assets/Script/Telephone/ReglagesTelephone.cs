@@ -26,6 +26,26 @@ public class ReglagesTelephone : ScriptableObject
     [Tooltip("Le téléphone penche vers les doigts, en degrés.")] public float penche = 10f;
     [Tooltip("Épaisseur de chair autour des os des doigts, en mètres.")] public float chair = 0.0075f;
 
+    [Header("En lampe")]
+    [Tooltip("Place du téléphone depuis le haut de la poitrine, tourné vers la lumière : droite, haut, avant, en mètres.")] public Vector3 placeLampe = new Vector3(-0.1f, 0.02f, 0.36f);
+    public Vector3 coudeLampe = new Vector3(-0.6f, -1f, -0.1f);
+    [Tooltip("La main suit la caméra jusqu'à cet angle, sur le côté puis en hauteur. Au-delà, le buste tourne.")] public Vector2 angleLampe = new Vector2(60f, 40f);
+    [Tooltip("Retard de la main sur la caméra, en secondes.")] public float retardLampe = 0.1f;
+    [Tooltip("Temps pour passer de l'écran à la lampe, ou l'inverse, en secondes.")] public float changerDeTenue = 0.24f;
+    [Tooltip("Centre du téléphone depuis le poignet droit, dans le sens du canon : droite, haut, avant.")] public Vector3 placeArme = new Vector3(-0.092f, 0.005f, 0.015f);
+    [Tooltip("Il le penche vers la gauche contre l'arme, en degrés.")] public float pencheArme = 14f;
+    [Tooltip("Ouverture du cône : bord, puis centre, en degrés.")] public Vector2 cone = new Vector2(60f, 14f);
+    public float porteeLampe = 12f;
+    public float forceLampe = 32f;
+    public Color couleurLampe = new Color(0.9f, 0.95f, 1f);
+    [Tooltip("Bloom d'une arme de poing tenue d'une seule main.")] public float bloomAvecLampe = 1.15f;
+
+    [System.Serializable] public class SonnerieFournie { public string nom = ""; public AudioClip son; }
+
+    [Header("Sons (remplis par le menu)")]
+    public SonnerieFournie[] sonneries;
+    public AudioClip vibreurPoche, vibreurMain, sonne, occupe, fini, photo, envoye, recu, verrou, deverrou, alarme, paiement;
+
     [Header("En marchant")]
     [Tooltip("Vitesse maximale, téléphone en main, en m/s.")] public float vitesse = 1.2f;
     [Tooltip("Il lève les yeux de temps en temps, en secondes (au hasard entre les deux).")] public Vector2 leveLesYeux = new Vector2(3f, 5f);

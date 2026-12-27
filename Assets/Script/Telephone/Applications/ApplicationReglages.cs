@@ -1,0 +1,73 @@
+using System.Linq;
+using UnityEngine;
+
+/// <summary>Les réglages du téléphone (docs/TELEPHONE.md, partie 7). Tout s'applique tout de suite et se sauvegarde.</summary>
+public sealed class ApplicationReglages : ApplicationTelephone
+{
+    private static ReglagesDuJoueur J => EtatTelephone.Actuel.reglages;
+    private static ReglagesTelephone R => ReglagesTelephone.ParDefaut;
+    private bool verrou;
+
+    private void Changer() => Telephone.ReglagesChanges();
+
+    protected override void Accueil(PageTelephone p)
+    {
+        p.Titre("Réglages");
+        p.Section("Écran");
+        p.Ligne("Fond d'écran", "Accueil et verrouillage", valider: () => Aller(Fonds), icone: "e3f4", fleche: true);
+        p.Choix("Apparence", new[] { "Claire", "Sombre", "Selon l'heure" }, J.apparence, v => { J.apparence = v; Changer(); });
+        p.Choix("Texte", new[] { "Normal", "Grand", "Très grand" }, J.tailleDuTexte, v => { J.tailleDuTexte = v; Changer(); });
+        p.Curseur("Écran agrandi", J.taille, 50, 80, 5, v => { J.taille = v; Changer(); }, " %");
+        p.Couleurs("Accents", ThemeTelephone.Accents, J.accent, v => { J.accent = v; Changer(); });
+        p.Couleurs("Coque", ThemeTelephone.Coques, J.coque, v => { J.coque = v; Changer(); });
+        p.Section("Son");
+        p.Choix("Mode", new[] { "Sonnerie", "Vibreur", "Silence" }, J.mode, v =>
+        {
+            J.mode = v;
+            Changer();
+            if (v == 1) Telephone.HautParleur.Vibrer(1);
+        });
+        p.Curseur("Volume", J.volume, 0, 10, 1, v => { J.volume = v; Changer(); Telephone.HautParleur.Jouer(R.recu); });
+        p.Ligne("Sonnerie", null, NomDeLaSonnerie(J.sonnerie), () => Aller(Sonneries), "e405", ThemeTelephone.Hexa(0x5A4A93), fleche: true);
+    }
+
+    public static string NomDeLaSonnerie(int i) => R.sonneries != null && i >= 0 && i < R.sonneries.Length ? R.sonneries[i].nom : "-";
+
+    private void Fonds(PageTelephone p)
+    {
+        p.Titre("Fond d'écran");
+        p.Rangee(("Accueil", () => { verrou = false; Redessiner(); }, !verrou), ("Verrouillage", () => { verrou = true; Redessiner(); }, verrou));
+        p.Espace(6f);
+        string actuel = verrou ? J.fondVerrou : J.fondAccueil;
+        var noms = Enumerable.Range(0, R.fonds?.Length ?? 0).Select(i => i.ToString()).ToList();
+        if (Telephone.Fond(actuel, out bool perdu) != null && perdu) actuel = "0";
+        p.Vignettes(noms.Count, 3, 1.9f, i => Telephone.Fond(noms[i]), i => Choisir(noms[i]), i => noms[i] == actuel);
+    }
+
+    private void Choisir(string nom)
+    {
+        if (verrou) J.fondVerrou = nom; else J.fondAccueil = nom;
+        Changer();
+    }
+
+    private void Sonneries(PageTelephone p)
+    {
+        p.Titre("Sonnerie");
+        for (int i = 0; i < (R.sonneries?.Length ?? 0); i++)
+        {
+            int k = i;
+            p.Ligne(R.sonneries[i].nom, null, i == J.sonnerie ? "Choisie" : null, () =>
+            {
+                // Le même : l'écouter ou l'arrêter
+                if (J.sonnerie == k && Telephone.HautParleur.Sonne) { Telephone.HautParleur.Arreter(); return; }
+                J.sonnerie = k;
+                Changer();
+                Telephone.HautParleur.Sonner(k, 6f);
+            }, i == J.sonnerie ? "e5ca" : "e405", i == J.sonnerie ? ThemeTelephone.Accent : ThemeTelephone.Trait);
+        }
+    }
+
+    protected override bool SurRetour() { Telephone.HautParleur.Arreter(); return false; }
+    protected override void Ferme() => Telephone.HautParleur.Arreter();
+    public override void Pause(bool enPause) { if (enPause) Telephone.HautParleur.Arreter(); }
+}

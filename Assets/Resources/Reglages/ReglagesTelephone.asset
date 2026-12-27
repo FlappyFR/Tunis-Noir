@@ -25,6 +25,41 @@ MonoBehaviour:
   angle: 52
   penche: 10
   chair: 0.0075
+  placeLampe: {x: -0.1, y: 0.02, z: 0.36}
+  coudeLampe: {x: -0.6, y: -1, z: -0.1}
+  angleLampe: {x: 60, y: 40}
+  retardLampe: 0.1
+  changerDeTenue: 0.24
+  placeArme: {x: -0.092, y: 0.005, z: 0.015}
+  pencheArme: 14
+  cone: {x: 60, y: 14}
+  porteeLampe: 12
+  forceLampe: 32
+  couleurLampe: {r: 0.9, g: 0.95, b: 1, a: 1}
+  bloomAvecLampe: 1.15
+  sonneries:
+  - nom: "M\xE9lodie"
+    son: {fileID: 8300000, guid: d0c4b1a818b65a346965e6edb7b6d182, type: 3}
+  - nom: "Press\xE9e"
+    son: {fileID: 8300000, guid: 3902db23a104dc14c8b9d22a31e71e9c, type: 3}
+  - nom: Grave
+    son: {fileID: 8300000, guid: 144819b4f37818445ac4b588f09be1e8, type: 3}
+  - nom: Oiseau
+    son: {fileID: 8300000, guid: 7dc1bbab5767d6f4cad408893cd601b1, type: 3}
+  - nom: "Ancien t\xE9l\xE9phone"
+    son: {fileID: 8300000, guid: 1faa88fed09f1e449b36108d242e3692, type: 3}
+  vibreurPoche: {fileID: 8300000, guid: 058f675ffcbc7ee408ddc6cfff5f56c3, type: 3}
+  vibreurMain: {fileID: 8300000, guid: 869160d10d4b4914ea46b0e33c28a635, type: 3}
+  sonne: {fileID: 8300000, guid: d6e26c41f80ccf240969528e89638584, type: 3}
+  occupe: {fileID: 8300000, guid: 8c4783e5548e4e04dbbf30aef8c3a661, type: 3}
+  fini: {fileID: 8300000, guid: d1d7bcaccb3cb3b4893ee1d24c7a1235, type: 3}
+  photo: {fileID: 8300000, guid: 074f9aea1c915ba4c8779501ca5eaa5f, type: 3}
+  envoye: {fileID: 8300000, guid: 92d5fce72bff48f42b69b4558274d273, type: 3}
+  recu: {fileID: 8300000, guid: d44be512164eca04684027707c4b6487, type: 3}
+  verrou: {fileID: 8300000, guid: 9e207f8d86ce4bf4694ae0797dec516f, type: 3}
+  deverrou: {fileID: 8300000, guid: cb8ada2858945ef419b95cb6c0d75c1f, type: 3}
+  alarme: {fileID: 8300000, guid: e93bd0377d785a4408789573103d8ef5, type: 3}
+  paiement: {fileID: 8300000, guid: 85bea640c6bb02c4a8983a6c216d8b81, type: 3}
   vitesse: 1.2
   leveLesYeux: {x: 3, y: 5}
   dureeDuCoupDOeil: 0.8

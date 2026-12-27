@@ -62,10 +62,15 @@ public static class FabriqueApplications
             }
             return AssetDatabase.LoadAssetAtPath<Texture2D>(c);
         }).ToArray();
+        AudioClip Son(string n) => AssetDatabase.LoadAssetAtPath<AudioClip>($"Assets/Audio/Telephone/{n}.ogg");
+        r.sonneries = new[] { ("Mélodie", "sonnerie_1_melodie"), ("Pressée", "sonnerie_2_pressee"), ("Grave", "sonnerie_3_grave"), ("Oiseau", "sonnerie_4_oiseau"), ("Ancien téléphone", "sonnerie_5_ancienne") }
+            .Select(s => new ReglagesTelephone.SonnerieFournie { nom = s.Item1, son = Son(s.Item2) }).ToArray();
+        (r.vibreurPoche, r.vibreurMain, r.sonne, r.occupe, r.fini, r.photo) = (Son("vibreur_poche"), Son("vibreur_main"), Son("appel_sonne"), Son("appel_occupe"), Son("appel_fini"), Son("photo"));
+        (r.envoye, r.recu, r.verrou, r.deverrou, r.alarme, r.paiement) = (Son("message_envoye"), Son("message_recu"), Son("verrouillage"), Son("deverrouillage"), Son("alarme"), Son("paiement"));
         EditorUtility.SetDirty(r);
         string rendu = MoteurDeRendu();
         AssetDatabase.SaveAssets();
-        return $"{Toutes.Length} applications, {r.polices.Count(p => p != null)} polices, icônes {(r.icones != null ? "oui" : "NON")}, {r.fonds.Length} fonds, {rendu}";
+        return $"{Toutes.Length} applications, {r.polices.Count(p => p != null)} polices, icônes {(r.icones != null ? "oui" : "NON")}, {r.fonds.Length} fonds, {r.sonneries.Count(s => s.son != null)} sonneries, {rendu}";
     }
 
     // Un moteur sans aucun effet, ajouté à la fin de la liste : les autres caméras ne changent pas

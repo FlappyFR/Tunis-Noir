@@ -34,6 +34,7 @@ public class EcranTelephone : MonoBehaviour
     private Text heure, reseau, batterie;
     private Image point;
     private CanvasGroup groupeStatut;
+    private Image fondStatut;
     private Vector2 souris = new Vector2(330f, 620f);
     private float prochaine, appuyeDepuis = -1f, tenue, depuisTransition = 1f;
     private int sensTransition;
@@ -78,6 +79,7 @@ public class EcranTelephone : MonoBehaviour
         // Bandeau du haut
         var statut = PageTelephone.Zone(t, 0f, 0f, PageTelephone.L, HautDuStatut, "Statut");
         groupeStatut = statut.gameObject.AddComponent<CanvasGroup>();
+        fondStatut = PageTelephone.Forme(statut, 0f, 0f, PageTelephone.L, HautDuStatut, Color.clear);
         heure = PageTelephone.Ecrire(statut, "10:00", 34f, 8f, 120f, 36f, 26, Color.white, 2, TextAnchor.MiddleLeft, fixe: true);
         point = PageTelephone.Forme(statut, 112f, 21f, 10f, 10f, Color.white, ThemeTelephone.Arrondi(4));
         reseau = PageTelephone.Icone(statut, "e202", PageTelephone.L - 100f, 8f, 36f, 26, Color.white);
@@ -403,6 +405,8 @@ public class EcranTelephone : MonoBehaviour
         if (attend != pointAffiche || point.gameObject.activeSelf != attend) { pointAffiche = attend; point.gameObject.SetActive(attend); }
         bool cache = Page != null && telephone.StatutCache;
         groupeStatut.alpha = cache ? 0f : 1f;
+        // La page défile dessous : l'heure reste lisible
+        fondStatut.color = Page != null && !Page.Transparente && Page.defile > 2f ? new Color(ThemeTelephone.Fond.r, ThemeTelephone.Fond.g, ThemeTelephone.Fond.b, 1f) : Color.clear;
         // Reste au-dessus des pages
         groupeStatut.transform.SetSiblingIndex(Corps.GetSiblingIndex() + 1);
     }

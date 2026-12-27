@@ -130,6 +130,10 @@ public static class FabriqueTelephone
         image.globalIlluminationFlags = MaterialGlobalIlluminationFlags.RealtimeEmissive;
         image.SetColor("_EmissionColor", Color.white);
 
+        flash.EnableKeyword("_EMISSION");
+        flash.globalIlluminationFlags = MaterialGlobalIlluminationFlags.RealtimeEmissive;
+        flash.SetColor("_EmissionColor", Color.white);
+
         var g = new GameObject("Telephone");
         g.AddComponent<MeshFilter>().sharedMesh = corps;
         g.AddComponent<MeshRenderer>().sharedMaterials = new[] { cadre, verre, arriere, lentille, flash };

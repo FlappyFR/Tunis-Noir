@@ -8,6 +8,8 @@
 | Blessés : balle dans le corps, balle sur une arme, corps qui tombe (n° 2452 à 2456, 2459 à 2463, 2465 à 2468, 1084) | `Assets/Audio/Corps` | Joseph SARDIN, [BigSoundBank.com](https://bigsoundbank.com) | [CC0 1.0](https://bigsoundbank.com/licenses.html) |
 | Casque et gilet touchés (n° 1410 à 1412, 2958) | `Assets/Audio/Corps` | Joseph SARDIN, [BigSoundBank.com](https://bigsoundbank.com) | [CC0 1.0](https://bigsoundbank.com/licenses.html) |
 | Blessés : souffles coupés, cris, gémissements | `Assets/Audio/Corps` (`Cri_…`, `Gemit_…`) | OpenGameArt : [grunts of male death and pain](https://opengameart.org/comment/3008), [Hurt Sound Effects](https://opengameart.org/content/hurt-sound-effects), [Male Grunt/Yelling sounds](https://opengameart.org/content/male-gruntyelling-sounds) de HaelDB | CC0 |
+| Téléphone : vibreur, tonalités, photo, messages, verrouillage, alarme, paiement, sonnerie « Ancien téléphone » (n° 0089, 0142, 0190, 0307, 1035, 1036, 1313, 1417, 1610, 1614, 2064, 2645) | `Assets/Audio/Telephone` | Joseph SARDIN, [BigSoundBank.com](https://bigsoundbank.com) | [CC0 1.0](https://bigsoundbank.com/licenses.html) |
+| Téléphone : sonneries « Mélodie », « Pressée », « Grave » et « Oiseau » | `Assets/Audio/Telephone` | OpenGameArt : [Some simple game ringtones](https://opengameart.org/node/153251) (nia-mi), [Modern Ringtone](https://opengameart.org/node/147990) (zane-little-music) | CC0 |
 | Glock : tir, rechargement | `Assets/Weapons/Glock17` | mp3 fourni par l'équipe | inconnue, à vérifier avant la sortie |
 
 Crédit à afficher dans le générique : « Additional sounds: Joseph SARDIN - BigSoundBank.com ».
