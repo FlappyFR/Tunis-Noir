@@ -32,3 +32,22 @@ MonoBehaviour:
   regardDansLeVirage: 6
   repriseDuRegard: 1.5
   penchement: 1.5
+  vent: {fileID: 8300000, guid: aa2f19ed64b8c9f45883f9cf56097ef0, type: 3}
+  volumeDuVent: 0.22
+  ventSousLaRadio: 0.5
+  ventVitreOuverte: 1.8
+  clarteDuVent: {x: 700, y: 5000}
+  souffleDuMur: {fileID: 8300000, guid: ace98d57f1f45354788a184bfb7ad356, type: 3}
+  volumeDuSouffle: 0.45
+  passagesDePoteau:
+  - {fileID: 8300000, guid: 1da152dc62d1bd84eacb03491462f729, type: 3}
+  - {fileID: 8300000, guid: a26ff39337e587e41864f8d6a1741dbc, type: 3}
+  - {fileID: 8300000, guid: 6b9df5f7a132e5847b1b2ae5b082afde, type: 3}
+  - {fileID: 8300000, guid: 3bb8599ca40bccb48a769301eb9dafd1, type: 3}
+  passagesDeVoiture:
+  - {fileID: 8300000, guid: 70ea1d7c881219440a6eabea95923388, type: 3}
+  - {fileID: 8300000, guid: 65e96c8385cca674c8eaa18169d453a7, type: 3}
+  - {fileID: 8300000, guid: be50b9d40489e9e4cb8b8045835639e0, type: 3}
+  volumeDesPassages: 0.8
+  porteeDesPassages: 4
+  vitesseDesPassages: 30

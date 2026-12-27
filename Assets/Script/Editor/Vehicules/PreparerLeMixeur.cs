@@ -102,7 +102,12 @@ public static class PreparerLeMixeur
             if (x == null) AssetDatabase.CreateAsset(x = ScriptableObject.CreateInstance<T>(), chemin);
             return x;
         }
-        Trouver<ReglagesVitesse>("Assets/Resources/Reglages/ReglagesVitesse.asset");
+        var v = Trouver<ReglagesVitesse>("Assets/Resources/Reglages/ReglagesVitesse.asset");
+        AudioClip Air(string n) { string f = "Assets/Audio/Vent/" + n + ".wav"; Brut(f); return AssetDatabase.LoadAssetAtPath<AudioClip>(f); }
+        v.vent = Air("Vent_voiture"); v.souffleDuMur = Air("Vent_mur");
+        v.passagesDePoteau = new[] { Air("Passage_poteau_1"), Air("Passage_poteau_2"), Air("Passage_poteau_3"), Air("Passage_poteau_4") };
+        v.passagesDeVoiture = new[] { Air("Passage_voiture_1"), Air("Passage_voiture_2"), Air("Passage_voiture_3") };
+        EditorUtility.SetDirty(v);
         var r = Trouver<ReglagesVieVoiture>("Assets/Resources/Reglages/ReglagesVieVoiture.asset");
         AudioClip Pneu(string n) { string f = "Assets/Audio/Pneus/" + n + ".wav"; Brut(f); return AssetDatabase.LoadAssetAtPath<AudioClip>(f); }
         r.pneuMurmure = Pneu("Pneu_murmure"); r.pneuChante = Pneu("Pneu_chante"); r.pneuCrisse = Pneu("Pneu_crisse");

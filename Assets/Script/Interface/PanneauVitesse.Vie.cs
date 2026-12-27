@@ -22,6 +22,9 @@ public partial class PanneauVitesse
         AjouterInterrupteur("Feux", () => FeuxVehicule.Actif, v => FeuxVehicule.Actif = v);
         AjouterInterrupteur("Halos des feux", () => HalosFeux.Actif, v => HalosFeux.Actif = v);
         AjouterInterrupteur("Feux qui éclairent la rue", () => HalosFeux.Eclaire, v => HalosFeux.Eclaire = v);
+        Ajouter("Air", () => Sur<SonPassage>() is { } a ? $"vent {a.VolumeDuVent:0.00}, murs {a.VolumeDuMur(-1):0.00} et {a.VolumeDuMur(1):0.00}{(a.Couvert ? ", sous un toit" : "")}" : "–");
+        AjouterInterrupteur("Vent", () => SonPassage.Vent, v => SonPassage.Vent = v);
+        AjouterInterrupteur("Souffle des objets frôlés", () => SonPassage.Actif, v => SonPassage.Actif = v);
         Ajouter("Rue", () => $"résonance {ResonanceRue.Valeur:0.00}{(ResonanceRue.Couvert ? ", couverte" : "")}, étouffé à {SonHabitacle.Etouffe:0} Hz");
         AjouterInterrupteur("Résonance des rues", () => ResonanceRue.Actif, v => ResonanceRue.Actif = v);
         Ajouter("Mélange", () => string.Join(", ", new[] { RangSon.Pneus, RangSon.Moteur, RangSon.Radio, RangSon.Vent }.Select(r => $"{r} {Mixage.Niveau(r):0} dB")));

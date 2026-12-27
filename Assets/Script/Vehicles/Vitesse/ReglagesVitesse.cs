@@ -33,6 +33,20 @@ public class ReglagesVitesse : ScriptableObject
     [Tooltip("Reprend tant de secondes après que le joueur a tourné la caméra.")] public float repriseDuRegard = 1.5f;
     [Tooltip("Penchement en virage, en degrés.")] public float penchement = 1.5f;
 
+    [Header("Vent et passages")]
+    [Tooltip("Boucle du vent, entendu depuis l'habitacle.")] public AudioClip vent;
+    [Tooltip("Volume à 130 km/h, vitre ouverte.")] [Range(0f, 1f)] public float volumeDuVent = 0.22f;
+    [Tooltip("Vitre ouverte et radio allumée : ce qui reste du vent, pour que la radio passe toujours au-dessus.")] [Range(0f, 1f)] public float ventSousLaRadio = 0.5f;
+    [Tooltip("Vitre ouverte ou brisée : tant de fois plus fort.")] public float ventVitreOuverte = 1.8f;
+    [Tooltip("Rien au-dessus, en Hz : vitres fermées, vitre ouverte.")] public Vector2 clarteDuVent = new Vector2(700f, 5000f);
+    [Tooltip("Boucle du souffle le long d'un mur.")] public AudioClip souffleDuMur;
+    [Range(0f, 1f)] public float volumeDuSouffle = 0.45f;
+    [Tooltip("Poteau, arbre, panneau : très court et sec.")] public AudioClip[] passagesDePoteau = new AudioClip[0];
+    [Tooltip("Voiture garée ou croisée, entrée d'un tunnel : plus grave.")] public AudioClip[] passagesDeVoiture = new AudioClip[0];
+    [Range(0f, 1f)] public float volumeDesPassages = 0.8f;
+    [Tooltip("On n'entend que ce qui passe à moins de tant de mètres.")] public float porteeDesPassages = 4f;
+    [Tooltip("Rien en dessous, en km/h, par rapport à l'objet.")] public float vitesseDesPassages = 30f;
+
     /// <summary>Passage doux : 0 quand x vaut a ou moins, 1 quand il vaut b ou plus.</summary>
     public static float Passage(float a, float b, float x) => Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(a, b, x));
 
