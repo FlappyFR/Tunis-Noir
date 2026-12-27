@@ -440,6 +440,7 @@ public class EquipementVoiture : MonoBehaviour
         Mettre(Voyant.Moteur, contact && (attenteVoyants > 0f || Abime));
     }
 
+    private SonMoteur vraiMoteur;
     private VehicleDamage degats;
     /// <summary>Le moteur a souffert : voyant orange, démarrage difficile.</summary>
     public bool Abime => (degats != null || TryGetComponent(out degats)) && degats.Sante != null && degats.Sante.Proportion < 0.5f;
@@ -453,9 +454,11 @@ public class EquipementVoiture : MonoBehaviour
         Klaxonne = Time.frameCount - imageKlaxon <= 1;
         Tourner(ref avertisseur, sons.klaxon, new Vector3(0f, 0.45f, 1.9f), 4f, 120f, Klaxonne ? sons.volumeDuKlaxon : Bip ? sons.volumeDuKlaxon * 0.16f : 0f, Bip && !Klaxonne ? 2.2f : 1f, dt / 0.03f, "Klaxon");
         Tourner(ref moteurDeVitre, sons.vitre, new Vector3(0.8f * coteVitre, 0.6f, 0.2f), 1f, 12f, Time.frameCount - imageVitre <= 1 ? sons.volumeDeLaVitre : 0f, 1f, dt / 0.05f, "Vitre");
-        // Moteur : le même enregistrement, plus aigu et plus fort quand il monte en régime
+        if (Klaxonne) Mixage.Choc();
+        // Moteur : SonMoteur le joue avec de vraies boucles. S'il est coupé, le même enregistrement, plus aigu et plus fort quand il monte en régime
+        bool ancien = !(vraiMoteur != null || TryGetComponent(out vraiMoteur)) || !vraiMoteur.Remplace;
         float regime = c.Regime / Mathf.Max(1f, h.Fiche.ralenti);
-        Tourner(ref moteur, sons.ralenti, new Vector3(0f, 0.6f, 1.3f), 2.2f, 60f, c.MoteurAllume ? sons.volumeDuMoteur * Mathf.Clamp(0.55f + 0.12f * (regime - 1f) + 0.35f * c.Accelerateur, 0f, 1f) : 0f,
+        Tourner(ref moteur, sons.ralenti, new Vector3(0f, 0.6f, 1.3f), 2.2f, 60f, ancien && c.MoteurAllume ? sons.volumeDuMoteur * Mathf.Clamp(0.55f + 0.12f * (regime - 1f) + 0.35f * c.Accelerateur, 0f, 1f) : 0f,
                 Mathf.Clamp(Mathf.Pow(Mathf.Max(0.5f, regime), 0.6f), 0.7f, 2.9f), dt / 0.25f, "Moteur");
         float vite = Mathf.InverseLerp(8f, 120f, Mathf.Abs(c.VitesseKmh)) * Mathf.Clamp01(c.RouesAuSol / 2f);
         Tourner(ref roulement, sons.route, new Vector3(0f, 0.4f, 0f), 2f, 35f, sons.volumeDeLaRoute * Mathf.Sqrt(vite) * (1f + 0.8f * Mathf.Max(VitreOuverte(-1), VitreOuverte(1))), Mathf.Lerp(0.72f, 1.2f, vite), dt / 0.3f, "Roulement");
@@ -467,7 +470,7 @@ public class EquipementVoiture : MonoBehaviour
         if (s == null)
         {
             if (volume <= 0f) return;
-            s = SonsDuJeu.Boucle(transform, place, fichier, pres, loin, nom);
+            s = SonsDuJeu.Boucle(transform, place, fichier, pres, loin, nom, nom == "Klaxon" ? RangSon.Chocs : nom == "Moteur" ? RangSon.Moteur : nom == "Roulement" ? RangSon.Vent : RangSon.Autres);
             s.volume = 0f;
         }
         s.volume = Mathf.MoveTowards(s.volume, volume, pas);

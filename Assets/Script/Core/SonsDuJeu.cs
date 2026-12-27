@@ -37,7 +37,7 @@ public class SonsDuJeu : MonoBehaviour
     /// portee : distance où on ne l'entend plus. suivi : objet que le son accompagne (l'arme en main), ou null.
     /// hauteur : multiplie la hauteur du son (la voix d'une personne).
     /// </summary>
-    public static void Jouer(SonVarie son, Vector3 position, float pres, float portee, float volume = 1f, Transform suivi = null, float hauteur = 1f)
+    public static void Jouer(SonVarie son, Vector3 position, float pres, float portee, float volume = 1f, Transform suivi = null, float hauteur = 1f, RangSon rang = RangSon.Autres)
     {
         if (!Application.isPlaying || son == null || volume <= 0f || !son.Choisir(out var fichier, out float force, out float ton)) return;
         if (instance == null) instance = new GameObject("Sons du jeu").AddComponent<SonsDuJeu>();
@@ -52,6 +52,7 @@ public class SonsDuJeu : MonoBehaviour
         s.minDistance = pres;
         s.maxDistance = Mathf.Max(pres + 0.1f, portee);
         s.priority = portee > 100f ? 64 : 160; // un tir passe avant une douille
+        Mixage.Ranger(s, rang);
         s.SetCustomCurve(AudioSourceCurveType.CustomRolloff, Attenuation(pres / s.maxDistance));
         s.Play();
         Derniere = s;
@@ -61,7 +62,7 @@ public class SonsDuJeu : MonoBehaviour
     // Comme dans la réalité (deux fois plus loin = deux fois moins fort), mais vraiment silencieux au bout de la portée
     private static readonly Dictionary<int, AnimationCurve> courbes = new Dictionary<int, AnimationCurve>();
     /// <summary>Prépare un haut-parleur qui tourne en boucle (moteur, klaxon...) avec la même atténuation que les autres sons.</summary>
-    public static AudioSource Boucle(Transform parent, Vector3 place, AudioClip fichier, float pres, float portee, string nom)
+    public static AudioSource Boucle(Transform parent, Vector3 place, AudioClip fichier, float pres, float portee, string nom, RangSon rang = RangSon.Autres)
     {
         var objet = new GameObject(nom);
         objet.transform.SetParent(parent, false);
@@ -73,6 +74,7 @@ public class SonsDuJeu : MonoBehaviour
         s.spatialBlend = 1f;
         s.dopplerLevel = 0f;
         s.spread = 40f;
+        Mixage.Ranger(s, rang);
         s.minDistance = pres;
         s.maxDistance = portee;
         s.rolloffMode = AudioRolloffMode.Custom;

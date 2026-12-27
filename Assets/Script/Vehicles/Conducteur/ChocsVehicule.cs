@@ -132,6 +132,7 @@ public class ChocsVehicule : MonoBehaviour
         if (c.nouveau) debut = Time.time;
         Dernier = c;
         HeureDuDernier = Time.time;
+        if (c.force > 2f && OeilDuJoueur.Pres(transform.TransformPoint(c.point), 30f)) Mixage.Choc();
         Touchee?.Invoke(c);
         if (c.force < 1.5f) return;
         // La tôle finit de se froisser quelques images plus tard

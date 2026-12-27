@@ -228,13 +228,12 @@ public class EmetteurRadio : MonoBehaviour
     {
         for (int i = 0; i < canaux.Length; i++)
         {
-            var s = SonsDuJeu.Boucle(transform, place, null, pres, portee, i == 2 ? "Radio (voix)" : "Radio " + (i + 1));
+            var s = SonsDuJeu.Boucle(transform, place, null, pres, portee, i == 2 ? "Radio (voix)" : "Radio " + (i + 1), RangSon.Radio);
             s.loop = false;
-            s.priority = 32;
             canaux[i] = new Canal { son = s, etouffe = s.gameObject.AddComponent<AudioLowPassFilter>(), recale = -10f };
             if (petitHautParleur) s.gameObject.AddComponent<AudioHighPassFilter>().cutoffFrequency = 260f;
         }
-        gresillement = SonsDuJeu.Boucle(transform, place, BouclesDeTest.Gresillement, pres, portee, "Radio (grésillement)");
+        gresillement = SonsDuJeu.Boucle(transform, place, BouclesDeTest.Gresillement, pres, portee, "Radio (grésillement)", RangSon.Radio);
         if (EntreDeuxStations) gresillement.Play();
     }
 

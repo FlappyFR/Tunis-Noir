@@ -19,6 +19,7 @@ public partial class PanneauVitesse : PanneauBase
         base.Awake();
         corps = GetComponent<CorpsConducteur>();
         Flou();
+        Vie();
     }
 
     /// <summary>Temps passé par la carte graphique dans une étape du rendu, en nanosecondes.</summary>

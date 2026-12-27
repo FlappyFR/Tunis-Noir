@@ -141,6 +141,7 @@ Point de départ : étiquette Git `avant-nuit`.
 | CORRECTIONS | Série globale, premier passage : 2 387 réussies, 54 échecs | corrigé | chaque essai en échec relancé seul après correction : tous réussis ; second passage complet ensuite |
 | CORRECTIONS | Série globale, passages 2 à 4 : 26, 13 puis 12 échecs pour 2 460 réussites | corrigé | chaque essai en échec relancé seul après correction. Restent 5 petits échecs occasionnels, décrits dans le bilan |
 | FLOU_DE_VITESSE | 1 à 3. Le flou, la bonne quantité, et quand il se coupe | faite | 24 réussies : 34,4 pixels à 50 km/h pour 33,8 attendus, même longueur à 30 images par seconde, voiture du joueur nette, rien à 14 km/h ni à pied, coupé 2 images quand la vue change. Conduite identique au chiffre près |
+| VIE_DE_LA_VOITURE | 1. Mixeur, moteur et résonance | faite | 40 réussies, mesurées à la sortie du son : de 800 à 6 000 tours, creux de 1,4 dB au plus, aucun clic ; lever le pied à 3 500 tours baisse de 8 dB ; tunnel 0,35 ; seize klaxons à l'oreille sans saturation |
 | FLOU_DE_VITESSE | 4 et 5. Les roues, les autres véhicules et les passants | faite | 11 réussies : 31° à 50 km/h, 50° à 80, jamais à l'envers de 0 à 130 km/h, roues arrière nettes au frein à main, voiture en face floue. Vu en photo sur la Carthago et la Lada |
 | FLOU_DE_VITESSE | 6. La caméra qui réagit | faite | 9 réussies : +5° à 80 km/h, 29 cm plus près au freinage, rebond de 0,3 cm, 5,9° dans le virage, aucun mur traversé |
 | OUTIL | Carte à essayer soi-même : `Assets/Scenes/TerrainDeTest.unity` | faite | lancée sans erreur ; tous les éléments près du départ, avec panneaux, et une rue de 420 m |
@@ -432,6 +433,11 @@ Menu **Tunis Noir > Essais > Lancer tous les essais**. Le jeu démarre dans la s
 - Étapes 4 à 6 dans un seul enregistrement : elles partagent les mêmes fichiers de réglages et d'essais.
 - Le champ de vision au repos reste à 55°, la valeur déjà réglée avec toi ; le document partait de 58°. Les +10° remplacent l'ancien élargissement, ils ne s'y ajoutent pas.
 
+- **Moteur : une seule vraie voiture**, une Renault 19 enregistrée sous le capot, pour les neuf boucles : le timbre ne change donc pas d'un régime à l'autre. L'échappement est celui d'une Peugeot 404.
+- **Vilebrequin commun** (`Vilebrequin.cs`) : avec un haut-parleur par boucle, le moteur et l'échappement s'annulaient par moments, jusqu'à 9 dB d'écart d'un essai à l'autre. Toutes les boucles sont maintenant lues à la même position du cycle. Il ne faut plus que 2 haut-parleurs par voiture.
+- L'effet Doppler est calculé d'après les vraies vitesses, pas par Unity : la caméra bouge trop pour qu'il soit régulier.
+- Unity n'a pas de vrai limiteur : c'est un compresseur sur le groupe principal, vérifié avec seize klaxons.
+
 ## Problèmes notés
 
 - Se relever après une chute : environ une fois sur huit, un os fait un à-coup de 5 à 6 cm au début (le document demande moins de 5). La case n'est donc pas cochée.
@@ -511,3 +517,5 @@ Menu **Tunis Noir > Essais > Lancer tous les essais**. Le jeu démarre dans la s
 - Occasionnel : l'essai du couvert derrière le mur de 1,3 m a échoué dans trois séries complètes, jamais seul ni dans la dernière. Cause inconnue ; l'essai note maintenant ce qui l'entoure quand il échoue.
 - Un objet net devant un décor flou garde un léger halo sur le décor : c'est une limite de l'effet d'Unity. Invisible sur la voiture dans les photos à 80 km/h.
 - Coût du flou : entre 0,9 et 2 ms par image selon le passage, en 1920 × 1080, sur la puce graphique intégrée AMD de ce PC. La limite de 1 ms n'est pas démontrée : test non coché.
+- Les sons sont mesurés, pas écoutés : le volume et le timbre du moteur restent à juger à l'oreille.
+- L'enregistrement « étapes 1 à 3 » du flou n'était pas arrivé sur GitHub, qui coupait l'envoi à cause de sa taille. Il y est depuis `b467c86`, et chaque envoi est maintenant contrôlé en ligne.

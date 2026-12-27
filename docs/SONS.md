@@ -10,6 +10,12 @@
 | Blessés : souffles coupés, cris, gémissements | `Assets/Audio/Corps` (`Cri_…`, `Gemit_…`) | OpenGameArt : [grunts of male death and pain](https://opengameart.org/comment/3008), [Hurt Sound Effects](https://opengameart.org/content/hurt-sound-effects), [Male Grunt/Yelling sounds](https://opengameart.org/content/male-gruntyelling-sounds) de HaelDB | CC0 |
 | Téléphone : vibreur, tonalités, photo, messages, verrouillage, alarme, paiement, sonnerie « Ancien téléphone » (n° 0089, 0142, 0190, 0307, 1035, 1036, 1313, 1417, 1610, 1614, 2064, 2645) | `Assets/Audio/Telephone` | Joseph SARDIN, [BigSoundBank.com](https://bigsoundbank.com) | [CC0 1.0](https://bigsoundbank.com/licenses.html) |
 | Téléphone : sonneries « Mélodie », « Pressée », « Grave » et « Oiseau » | `Assets/Audio/Telephone` | OpenGameArt : [Some simple game ringtones](https://opengameart.org/node/153251) (nia-mi), [Modern Ringtone](https://opengameart.org/node/147990) (zane-little-music) | CC0 |
+| Moteur : 9 boucles, de 800 à 5 520 tr/min, en charge et pied levé, tirées d'une seule Renault 19 | `Assets/Audio/Moteur` (`Moteur_…`) | lovretta, [Renault 19 underhood acceleration](https://freesound.org/s/141240/) | CC0 1.0 |
+| Échappement : 3 boucles, Peugeot 404 de 1964 | `Assets/Audio/Moteur` (`Echappement_…`) | Sadiquecat, [Peugeot 404 1964 Injection, near exhaust](https://freesound.org/s/647562/) | CC0 1.0 |
+| Marche arrière : sifflement de la boîte (n° 0849) | `Assets/Audio/Moteur` | Joseph SARDIN, [BigSoundBank.com](https://bigsoundbank.com) | [CC0 1.0](https://bigsoundbank.com/licenses.html) |
+| Claquement du levier de vitesse | `Assets/Audio/Moteur` (`Levier_…`) | mincedbeats, [Classic Car Ford Mustang Gear Stick](https://freesound.org/s/630543/) | CC0 1.0 |
+| Métal qui refroidit | `Assets/Audio/Moteur` (`Tic_…`) | CmdRobot, [Clicking Engine Cooldown](https://freesound.org/s/539514/) | CC0 1.0 |
+| Ventilateur du radiateur | `Assets/Audio/Moteur` | chungus43A, [Large cooling fan sound](https://freesound.org/s/783837/) | CC0 1.0 |
 | Glock : tir, rechargement | `Assets/Weapons/Glock17` | mp3 fourni par l'équipe | inconnue, à vérifier avant la sortie |
 
 Crédit à afficher dans le générique : « Additional sounds: Joseph SARDIN - BigSoundBank.com ».

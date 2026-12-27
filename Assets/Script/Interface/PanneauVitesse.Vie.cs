@@ -1,0 +1,22 @@
+using System.Linq;
+using UnityEngine;
+
+// Le même panneau (F7), pour la vie de la voiture : sons, pneus, feux, lumière, chaleur, défauts
+public partial class PanneauVitesse
+{
+    private T Sur<T>() where T : Component => Conduite != null && Conduite.TryGetComponent<T>(out var x) ? x : null;
+
+    private void Vie()
+    {
+        Ajouter("Moteur", () =>
+        {
+            var m = Sur<SonMoteur>();
+            return m == null ? "–" : $"{m.Regime:0} tr/min, rapport {Conduite.Rapport}, charge {m.Charge * 100f:0} %, {string.Join(", ", m.Boucles().Select(b => $"{b.nom.Replace("Moteur_", "").Replace("Echappement_", "éch. ")} {b.volume * 100f:0}"))}";
+        });
+        AjouterInterrupteur("Vrai son de moteur", () => SonMoteur.Actif, v => SonMoteur.Actif = v);
+        Ajouter("Rue", () => $"résonance {ResonanceRue.Valeur:0.00}{(ResonanceRue.Couvert ? ", couverte" : "")}, étouffé à {SonHabitacle.Etouffe:0} Hz");
+        AjouterInterrupteur("Résonance des rues", () => ResonanceRue.Actif, v => ResonanceRue.Actif = v);
+        Ajouter("Mélange", () => string.Join(", ", new[] { RangSon.Pneus, RangSon.Moteur, RangSon.Radio, RangSon.Vent }.Select(r => $"{r} {Mixage.Niveau(r):0} dB")));
+        AjouterInterrupteur("Mélange des sons", () => Mixage.Actif, v => Mixage.Actif = v);
+    }
+}

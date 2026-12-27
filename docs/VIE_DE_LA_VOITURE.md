@@ -267,9 +267,9 @@ Teste dans la scène `Essai` et ajoute les éléments au fur et à mesure des be
 
 ## Tests
 
-- [ ] Monter de 800 à 6 000 tours : aucun creux de volume, aucun clic entre deux boucles
-- [ ] Le son suit le régime avec moins de 0,1 s de retard
-- [ ] Lever le pied puis accélérer s'entend, à régime égal
+- [x] Monter de 800 à 6 000 tours : aucun creux de volume, aucun clic entre deux boucles
+- [x] Le son suit le régime avec moins de 0,1 s de retard
+- [x] Lever le pied puis accélérer s'entend, à régime égal
 - [ ] À 0,7 de glissement, le murmure s'entend **avant** toute trace
 - [ ] Freiner roues bloquées : quatre traces, à la bonne largeur, qui s'arrêtent avec les roues
 - [ ] 10 minutes de dérapage : jamais plus de 600 morceaux de trace

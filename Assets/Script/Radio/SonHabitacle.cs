@@ -29,11 +29,13 @@ public class SonHabitacle : MonoBehaviour
     /// <summary>Le joueur est assis dans cette voiture.</summary>
     public bool JoueurDedans { get; private set; }
 
+    /// <summary>Le joueur n'entend rien de la rue au-dessus de cette fréquence, en Hz.</summary>
+    public static float Etouffe { get; private set; } = 22000f;
     /// <summary>frequenceMax = 700 × (8000 / 700) ^ ouverture</summary>
     public static float Frequence(float ouverture) => Fermee * Mathf.Pow(Grande / Fermee, Mathf.Clamp01(ouverture));
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    private static void ResetStatics() { joueur = null; chercheJoueur = 0f; }
+    private static void ResetStatics() { joueur = null; chercheJoueur = 0f; Etouffe = 22000f; }
 
     private void Awake()
     {
@@ -111,5 +113,12 @@ public class SonHabitacle : MonoBehaviour
         // Du dehors au dedans, l'oreille entend monter les aigus régulièrement : en octaves, pas en hertz
         radio.FrequenceMax = Mathf.Exp(Mathf.Lerp(Mathf.Log(Frequence(Ouverture)), Mathf.Log(22000f), radio.Dedans));
         radio.Alimentee = equipement == null || equipement.Contact;
+        // Le monde entendu depuis l'habitacle : assourdi vitres fermées, plus clair dès qu'une vitre ou une portière s'ouvre
+        if (JoueurDedans || radio.Dedans > 0f)
+        {
+            float ferme = ReglagesVieVoiture.ParDefaut.etouffe;
+            Etouffe = Mathf.Exp(Mathf.Lerp(Mathf.Log(22000f), Mathf.Lerp(Mathf.Log(ferme), Mathf.Log(22000f), Ouverture), radio.Dedans));
+            if (Mixage.Mixeur != null) Mixage.Mixeur.SetFloat("Etouffe", Etouffe);
+        }
     }
 }

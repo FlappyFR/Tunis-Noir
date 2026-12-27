@@ -1,0 +1,363 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77519bf5132c69a4c8689cb1af0e72b7, type: 3}
+  m_Name: Moteur 4 cylindres
+  m_EditorClassIdentifier: Assembly-CSharp::FicheSonMoteur
+  charge:
+  - nom: Moteur_Ralenti
+    fichier: {fileID: 8300000, guid: a293e3c5e083b314d8d93583eb4affe5, type: 3}
+    tours: 798
+    cycles: 20
+  - nom: Moteur_Bas_charge
+    fichier: {fileID: 8300000, guid: fa9c2747885c77d4a846547fafcbf932, type: 3}
+    tours: 1800
+    cycles: 44
+  - nom: Moteur_Moyen_charge
+    fichier: {fileID: 8300000, guid: ba19533084e23014f99ae0cb787f902b, type: 3}
+    tours: 2460
+    cycles: 60
+  - nom: Moteur_Haut_charge
+    fichier: {fileID: 8300000, guid: 6fa9f68ad01fbff48a791481a48e9120, type: 3}
+    tours: 4140
+    cycles: 102
+  - nom: Moteur_TresHaut_charge
+    fichier: {fileID: 8300000, guid: 9dd766d8af0c6724f82ebe52beb3c4c1, type: 3}
+    tours: 5520
+    cycles: 136
+  relache:
+  - nom: Moteur_Ralenti
+    fichier: {fileID: 8300000, guid: a293e3c5e083b314d8d93583eb4affe5, type: 3}
+    tours: 798
+    cycles: 20
+  - nom: Moteur_Bas_relache
+    fichier: {fileID: 8300000, guid: a076575c56151dd4193fea6ee8855927, type: 3}
+    tours: 1620
+    cycles: 40
+  - nom: Moteur_Moyen_relache
+    fichier: {fileID: 8300000, guid: bc5dad075677a5a49b2722d02036b6ff, type: 3}
+    tours: 2370
+    cycles: 57
+  - nom: Moteur_Haut_relache
+    fichier: {fileID: 8300000, guid: 5ea6eb82c6841084a85828e9c93ed201, type: 3}
+    tours: 3720
+    cycles: 90
+  - nom: Moteur_TresHaut_relache
+    fichier: {fileID: 8300000, guid: 334812bb0d8577c4f988a29fc998cdfc, type: 3}
+    tours: 5040
+    cycles: 126
+  echappement:
+  - nom: Echappement_Ralenti
+    fichier: {fileID: 8300000, guid: 961763e93c09d3b4f82d2a57b7656096, type: 3}
+    tours: 1140
+    cycles: 28
+  - nom: Echappement_Moyen
+    fichier: {fileID: 8300000, guid: 5730d3f2a35299246bb6fde93b88782f, type: 3}
+    tours: 1680
+    cycles: 42
+  - nom: Echappement_Haut
+    fichier: {fileID: 8300000, guid: 39ff967f92444554da2e0f6bd650ab3c, type: 3}
+    tours: 2700
+    cycles: 68
+  volume: 0.42
+  partRelache: 0.5
+  partEchappement: 0.55
+  niveauEnCharge:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 800
+      value: -2.4
+      inSlope: 0
+      outSlope: -0.0013333329
+      tangentMode: 69
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1100
+      value: -2.8
+      inSlope: -0.0013333329
+      outSlope: 0.0137142865
+      tangentMode: 69
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1450
+      value: 2
+      inSlope: 0.0137142865
+      outSlope: 0.0054285717
+      tangentMode: 69
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1800
+      value: 3.9
+      inSlope: 0.0054285717
+      outSlope: -0.015151516
+      tangentMode: 69
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 2130
+      value: -1.1
+      inSlope: -0.015151516
+      outSlope: -0.0024242422
+      tangentMode: 69
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 2460
+      value: -1.9
+      inSlope: -0.0024242422
+      outSlope: -0.00022727279
+      tangentMode: 69
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 2900
+      value: -2
+      inSlope: -0.00022727279
+      outSlope: 0.0009999999
+      tangentMode: 69
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 3300
+      value: -1.6
+      inSlope: 0.0009999999
+      outSlope: 0.0021428573
+      tangentMode: 69
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 3720
+      value: -0.7
+      inSlope: 0.0021428573
+      outSlope: 0.0035714286
+      tangentMode: 69
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 4140
+      value: 0.8
+      inSlope: 0.0035714286
+      outSlope: -0.0004347826
+      tangentMode: 69
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 4600
+      value: 0.6
+      inSlope: -0.0004347826
+      outSlope: 0.0020454545
+      tangentMode: 69
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 5040
+      value: 1.5
+      inSlope: 0.0020454545
+      outSlope: 0.002916667
+      tangentMode: 69
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 5520
+      value: 2.9
+      inSlope: 0.002916667
+      outSlope: 0.0022916666
+      tangentMode: 69
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 6000
+      value: 4
+      inSlope: 0.0022916666
+      outSlope: 0
+      tangentMode: 69
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  niveauRelache:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 800
+      value: -3.5
+      inSlope: 0
+      outSlope: 0.0056666667
+      tangentMode: 69
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1100
+      value: -1.8
+      inSlope: 0.0056666667
+      outSlope: 0.014285714
+      tangentMode: 69
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1450
+      value: 3.2
+      inSlope: 0.014285714
+      outSlope: -0.009714286
+      tangentMode: 69
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1800
+      value: -0.2
+      inSlope: -0.009714286
+      outSlope: -0.0054545454
+      tangentMode: 69
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 2130
+      value: -2
+      inSlope: -0.0054545454
+      outSlope: -0.0018181815
+      tangentMode: 69
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 2460
+      value: -2.6
+      inSlope: -0.0018181815
+      outSlope: -0.00068181864
+      tangentMode: 69
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 2900
+      value: -2.9
+      inSlope: -0.00068181864
+      outSlope: 0.0015000004
+      tangentMode: 69
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 3300
+      value: -2.3
+      inSlope: 0.0015000004
+      outSlope: 0.0028571426
+      tangentMode: 69
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 3720
+      value: -1.1
+      inSlope: 0.0028571426
+      outSlope: -0.0016666665
+      tangentMode: 69
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 4140
+      value: -1.8
+      inSlope: -0.0016666665
+      outSlope: 0.0010869565
+      tangentMode: 69
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 4600
+      value: -1.3
+      inSlope: 0.0010869565
+      outSlope: 0.003409091
+      tangentMode: 69
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 5040
+      value: 0.2
+      inSlope: 0.003409091
+      outSlope: 0.0010416667
+      tangentMode: 69
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 5520
+      value: 0.7
+      inSlope: 0.0010416667
+      outSlope: 0.00020833338
+      tangentMode: 69
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 6000
+      value: 0.8
+      inSlope: 0.00020833338
+      outSlope: 0
+      tangentMode: 69
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  levier:
+    fichiers:
+    - {fileID: 8300000, guid: 0632332bd5e9c3e4bbcab4743ada13e4, type: 3}
+    - {fileID: 8300000, guid: 2a56a6a6db2fd174cb698962f33f2f68, type: 3}
+    - {fileID: 8300000, guid: bc674c2719bcdc0449c534d6a7defb4e, type: 3}
+    - {fileID: 8300000, guid: 7c61debbd7b03264daf289554bd56cd5, type: 3}
+    volume: 0.28
+    hauteur: 1
+    variation: 0.04
+  siffle: {fileID: 8300000, guid: aea6d1d7b9bb709489471d8d10d50c19, type: 3}
+  toursDuSifflement: 3510
+  volumeDuSifflement: 0.1
+  tic:
+    fichiers:
+    - {fileID: 8300000, guid: 928e7699a0364aa46a410cc6a57961bb, type: 3}
+    - {fileID: 8300000, guid: 3a4a3b34c6c2046438cf7ca844cb4505, type: 3}
+    - {fileID: 8300000, guid: 3c8cf8a1be7dbb14982e3f26f8c53d44, type: 3}
+    - {fileID: 8300000, guid: 86662e4ba974e5e4e8b9a59acd95bf71, type: 3}
+    - {fileID: 8300000, guid: 745f30e4d62a1c14ab091ad86e91b091, type: 3}
+    - {fileID: 8300000, guid: 9978bebe8c89bc747a89de08affd38ce, type: 3}
+    - {fileID: 8300000, guid: dcaa01c4632b80a4581f1094975b8647, type: 3}
+    - {fileID: 8300000, guid: 60f9e170765aef34db218ffee0e7f066, type: 3}
+    volume: 0.3
+    hauteur: 1
+    variation: 0.08
+  ventilateur: {fileID: 8300000, guid: 374bfaa2f815a184180497d414691bf2, type: 3}
+  volumeDuVentilateur: 0.12
