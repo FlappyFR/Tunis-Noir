@@ -29,6 +29,25 @@ public sealed class ApplicationReglages : ApplicationTelephone
         });
         p.Curseur("Volume", J.volume, 0, 10, 1, v => { J.volume = v; Changer(); Telephone.HautParleur.Jouer(R.recu); });
         p.Ligne("Sonnerie", null, NomDeLaSonnerie(J.sonnerie), () => Aller(Sonneries), "e405", ThemeTelephone.Hexa(0x5A4A93), fleche: true);
+        p.Section("Conduite");
+        p.Ligne("En voiture", "Flou, vibration, volumes", valider: () => Aller(EnVoiture), icone: "e531", couleur: ThemeTelephone.Hexa(0x2F6B5E), fleche: true);
+    }
+
+    // Certaines personnes ne supportent pas ces effets : chacun se coupe
+    private void EnVoiture(PageTelephone p)
+    {
+        var o = OptionsDuJoueur.Actuelles;
+        p.Titre("En voiture");
+        p.Section("Image");
+        p.Curseur("Flou de vitesse", o.flou, 0, 100, 10, v => { o.flou = v; Changer(); }, " %");
+        p.Interrupteur("Flou en tournant", o.flouEnTournant, v => { o.flouEnTournant = v; Changer(); }, "Quand je tourne la caméra");
+        p.Interrupteur("Traînées de lumière", o.trainees, v => { o.trainees = v; Changer(); }, "La nuit");
+        p.Section("Mouvement");
+        p.Curseur("Caméra", o.mouvements, 0, 100, 10, v => { o.mouvements = v; Changer(); }, " %");
+        p.Curseur("Vibration", o.vibration, 0, 100, 10, v => { o.vibration = v; Changer(); }, " %");
+        p.Section("Volume");
+        p.Curseur("Moteur", o.moteur, 0, 10, 1, v => { o.moteur = v; Changer(); });
+        p.Curseur("Pneus", o.pneus, 0, 10, 1, v => { o.pneus = v; Changer(); });
     }
 
     public static string NomDeLaSonnerie(int i) => R.sonneries != null && i >= 0 && i < R.sonneries.Length ? R.sonneries[i].nom : "-";

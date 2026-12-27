@@ -297,7 +297,7 @@ Teste dans la scène `Essai` et ajoute les éléments au fur et à mesure des be
 - [x] Frein à main à 40 km/h : les roues arrière redeviennent nettes
 - [x] Aucune roue ne semble tourner à l'envers entre 0 et 130 km/h
 - [ ] Le flou coûte moins de 1 ms par image en 1920 × 1080, et tout le reste moins de 1 ms, sur le PC de test
-- [ ] À 0 %, le flou est absent et ne coûte rien
+- [x] À 0 %, le flou est absent et ne coûte rien
 - [x] À 80 km/h, le champ de vision a gagné 5°. À l'arrêt, il est revenu exactement au départ
 - [x] Freiner de 100 à 0 : la caméra se rapproche de 35 cm au maximum, puis se stabilise sans rebond visible
 - [x] Le long de 20 poteaux : 20 sons, du bon côté, au bon moment à 0,05 s près

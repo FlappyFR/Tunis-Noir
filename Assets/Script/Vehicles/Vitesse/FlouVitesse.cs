@@ -101,7 +101,7 @@ public class FlouVitesse : MonoBehaviour
         var r = ReglagesVitesse.ParDefaut;
         var o = OptionsDuJoueur.Actuelles;
         Suivre(voiture.enabled ? voiture.Car : null);
-        if (vecteurs != null) vecteurs.Tenir(true);
+        if (vecteurs != null) vecteurs.Tenir(Actif && o.flou > 0);
 
         // Une moyenne sur quelques images, sinon le flou tremble
         durees[suivante] = dt;
