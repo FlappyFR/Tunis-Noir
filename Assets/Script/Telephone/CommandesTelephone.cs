@@ -15,9 +15,10 @@ public class CommandesTelephone : MonoBehaviour
 {
     /// <summary>Le téléphone a la souris, les flèches, A, B et la croix de la manette.</summary>
     public static bool Actif { get; private set; }
-    /// <summary>La souris bouge le pouce, pas la caméra.</summary>
-    public static bool PrendLaSouris => Actif && !(Mouse.current != null && Mouse.current.middleButton.isPressed);
-    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] private static void Vider() => Actif = false;
+    /// <summary>La souris bouge le pouce, pas la caméra. Molette enfoncée : l'inverse. Dans un viseur, c'est la caméra d'abord.</summary>
+    public static bool PrendLaSouris => Actif && viseur == (Mouse.current != null && Mouse.current.middleButton.isPressed);
+    private static bool viseur;
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] private static void Vider() => Actif = viseur = false;
 
     /// <summary>Cette touche de la manette sert au téléphone en ce moment : les autres scripts l'ignorent.</summary>
     public static bool Garde(InputAction a) => Actif && a.activeControl != null && a.activeControl.device is Gamepad;
@@ -71,6 +72,7 @@ public class CommandesTelephone : MonoBehaviour
         float dt = Time.deltaTime;
         bool avant = telephone.Ouvert;
         ToucheDeSortie(dt);
+        viseur = telephone.Ouvert && telephone.Appareil.Actif && telephone.Ecran.Page?.Declencheur != null;
         if (telephone.Ouvert && avant) Naviguer(dt);
         else { tenueRetour = tenueB = -1f; repetition = 0f; }
         telephone.Appuie = telephone.Ouvert && telephone.Main.Pret && (clic.IsPressed() || valider.IsPressed());
@@ -150,7 +152,12 @@ public class CommandesTelephone : MonoBehaviour
         if (retour.WasPressedThisFrame()) telephone.Recevoir(ActionTelephone.Retour);
         if (valider.WasPressedThisFrame()) telephone.Recevoir(ActionTelephone.Valider);
         // Le clic qui recapture la souris (après Échap) ne touche pas l'écran
-        if (clic.WasPressedThisFrame() && GameCursor.ImageDeCapture != Time.frameCount) { telephone.Ecran.ClicSouris(); telephone.Recevoir(ActionTelephone.Valider); }
+        if (viseur && !PrendLaSouris) telephone.Ecran.LaisserLaSouris();
+        if (clic.WasPressedThisFrame() && GameCursor.ImageDeCapture != Time.frameCount)
+        {
+            if (viseur && !PrendLaSouris) { if (telephone.Main.Pret) telephone.Ecran.Page.Declencheur(); }
+            else { telephone.Ecran.ClicSouris(); telephone.Recevoir(ActionTelephone.Valider); }
+        }
 
         if (PrendLaSouris) telephone.Ecran.Bouger(souris.ReadValue<Vector2>() * R.vitesseDeLaSouris);
         float m = molette.ReadValue<float>();

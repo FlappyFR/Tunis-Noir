@@ -19,11 +19,12 @@ public class Telephone : MonoBehaviour
 
     public TelephoneEnMain Main { get; private set; }
     /// <summary>Il le sort ou il l'a en main. Faux dès qu'il commence à le ranger.</summary>
-    public bool Ouvert => Main.Actuelle is TelephoneEnMain.Etape.Sort or TelephoneEnMain.Etape.EnMain && Main.Tenu == TelephoneEnMain.Maniere.Ecran;
+    public bool Ouvert => Main.Actuelle is TelephoneEnMain.Etape.Sort or TelephoneEnMain.Etape.EnMain && Main.FaceALEcran;
     /// <summary>Le téléphone est à l'oreille : la souris, les flèches et le saut restent au jeu.</summary>
     public bool EnAppel => Main.Actuelle is TelephoneEnMain.Etape.Sort or TelephoneEnMain.Etape.EnMain && Main.Tenu == TelephoneEnMain.Maniere.Oreille;
     public Appels Appels { get; private set; }
     public Lampe Lampe { get; private set; }
+    public AppareilPhoto Appareil { get; private set; }
     public HautParleur HautParleur { get; private set; }
     /// <summary>Attendre une heure (Réveil).</summary>
     public PasserLeTemps Attente { get; private set; }
@@ -83,6 +84,8 @@ public class Telephone : MonoBehaviour
         Appels.Preparer(this);
         Notifications = gameObject.AddComponent<CentreNotifications>();
         Notifications.Preparer(this);
+        Appareil = gameObject.AddComponent<AppareilPhoto>();
+        Appareil.Preparer(this);
         Notifications.Change += () => pageVerrou?.Redessiner();
         Main.Coque = CoqueChoisie;
         Ecran = gameObject.AddComponent<EcranTelephone>();
@@ -185,7 +188,7 @@ public class Telephone : MonoBehaviour
         Refus = "";
         enMemoire.Clear();
         if (!Main.Sortir()) { Refus = "les mains sont prises"; return false; }
-        Main.Tenir(TelephoneEnMain.Maniere.Ecran);
+        if (!Main.FaceALEcran) Main.Tenir(TelephoneEnMain.Maniere.Ecran);
         if (!etaitOuvert) Allumer();
         etaitOuvert = true;
         Ouverture?.Invoke();
@@ -384,7 +387,7 @@ public class Telephone : MonoBehaviour
     internal void ToucherLeVide() { if (Verrouille) AllerAccueil(1); }
 
     /// <summary>Une photo prise par le joueur, ou null si elle n'existe plus.</summary>
-    public Texture Image(string photo) => null;
+    public Texture Image(string photo) => AlbumPhotos.Image(photo);
 
     /// <summary>L'image d'un fond d'écran : un numéro, ou « photo:nom ». Une image disparue est remplacée par la première fournie.</summary>
     public Texture Fond(string nom) => Fond(nom, out _);
@@ -395,6 +398,7 @@ public class Telephone : MonoBehaviour
         perdu = false;
         if (R.fonds == null || R.fonds.Length == 0) return null;
         if (int.TryParse(nom, out int n) && n >= 0 && n < R.fonds.Length) return R.fonds[n];
+        if (nom != null && nom.StartsWith("photo:") && AlbumPhotos.Image(nom.Substring(6)) is { } photo) return photo;
         perdu = true;
         return R.fonds[0];
     }

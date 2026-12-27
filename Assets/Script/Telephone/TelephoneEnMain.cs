@@ -12,8 +12,10 @@ using UnityEngine;
 public class TelephoneEnMain : MonoBehaviour
 {
     public enum Etape { Range, Sort, EnMain, Rentre }
-    /// <summary>Façon de le tenir : devant les yeux, en lampe devant la poitrine, ou contre la main qui tient l'arme.</summary>
-    public enum Maniere { Ecran, Lampe, Arme, Oreille }
+    /// <summary>Façon de le tenir : devant les yeux, en lampe devant la poitrine, contre la main qui tient l'arme, à l'oreille, en train de cadrer.</summary>
+    public enum Maniere { Ecran, Lampe, Arme, Oreille, Photo, Selfie }
+    /// <summary>Il a l'écran sous les yeux.</summary>
+    public bool FaceALEcran => Tenu is Maniere.Ecran or Maniere.Photo or Maniere.Selfie;
 
     public Etape Actuelle { get; private set; }
     public Maniere Tenu { get; private set; }
@@ -22,11 +24,11 @@ public class TelephoneEnMain : MonoBehaviour
     /// <summary>L'objet est visible.</summary>
     public bool Visible => objet != null && objet.activeSelf;
     /// <summary>Le pouce est prêt : on peut toucher l'écran.</summary>
-    public bool Pret => Actuelle == Etape.EnMain && Tenu == Maniere.Ecran && pret >= R.pouce;
+    public bool Pret => Actuelle == Etape.EnMain && FaceALEcran && pret >= R.pouce;
     /// <summary>Main gauche prise par le téléphone, même pendant qu'il le range.</summary>
     public bool MainPrise => Actuelle != Etape.Range;
     /// <summary>L'écran éclaire. Allumé en levant le téléphone, éteint dès qu'il le range.</summary>
-    public bool EcranAllume => Actuelle == Etape.EnMain && Tenu == Maniere.Ecran;
+    public bool EcranAllume => Actuelle == Etape.EnMain && FaceALEcran;
     /// <summary>0 = dans la poche, 1 = devant les yeux.</summary>
     public float Lever => leve;
     /// <summary>Il regarde devant lui, ou quelqu'un, au lieu de l'écran.</summary>
@@ -246,7 +248,7 @@ public class TelephoneEnMain : MonoBehaviour
 
     private void Regarder()
     {
-        if (regard == null || Actuelle == Etape.Rentre || leve < 0.35f || Tenu != Maniere.Ecran) { LeveLesYeux = false; return; }
+        if (regard == null || Actuelle == Etape.Rentre || leve < 0.35f || !FaceALEcran) { LeveLesYeux = false; return; }
         if (Time.time > prochaineVigilance) { prochaineVigilance = Time.time + 0.25f; Vigilance(); }
         // En marchant, il vérifie de temps en temps où il va
         bool marche = moteur != null && moteur.VitesseSol > 0.3f;
@@ -323,6 +325,19 @@ public class TelephoneEnMain : MonoBehaviour
             (place, telephone, versLeCoude) = (t + q * R.placeOreille, Quaternion.LookRotation(q * R.dosOreille, q * R.hautOreille), R.coudeOreille);
         }
         else if (Tenu == Maniere.Arme) (place, telephone, versLeCoude) = (contreLArme.position, contreLArme.rotation, R.coudeLampe);
+        else if (Tenu == Maniere.Photo)
+        {
+            // Devant ses yeux, l'objectif dans la direction de la caméra du jeu
+            place = tete + Quaternion.Euler(0f, vers.x * 0.85f, 0f) * R.placePhoto + Vector3.up * (vers.y * 0.004f);
+            telephone = Quaternion.Euler(-vers.y, vers.x, 0f);
+        }
+        else if (Tenu == Maniere.Selfie)
+        {
+            // Bras tendu : le téléphone tourne autour de sa tête et la regarde toujours
+            place = tete + Quaternion.Euler(0f, Mathf.Clamp(vers.x, -40f, 25f), 0f) * R.placeSelfie + Vector3.up * (Mathf.Clamp(vers.y, -20f, 20f) * -0.006f);
+            vue = (place - tete - new Vector3(0f, 0.045f, 0.02f)).normalized;
+            telephone = Quaternion.LookRotation(vue, Vector3.ProjectOnPlane(Vector3.up, vue));
+        }
         // Il change de façon de le tenir : l'écart avec l'ancienne place se referme en douceur
         if (passage <= 0f) (ecartDePlace, ecartDeRotation) = (derniere.position - place, derniere.rotation * Quaternion.Inverse(telephone));
         passage = Mathf.MoveTowards(passage, 1f, dt / R.changerDeTenue);
@@ -384,8 +399,9 @@ public class TelephoneEnMain : MonoBehaviour
         // Derrière lui : la lampe ne saute pas d'un côté à l'autre
         if (Mathf.Abs(cote) > 140f && Mathf.Sign(cote) != Mathf.Sign(vers.x) && lampeConnue) voulu.x = Mathf.Sign(vers.x) * R.angleLampe.x;
         Vector3 t = Quaternion.Inverse(repere) * (corps.Colonne[^1].position - transform.position), bras = Quaternion.Inverse(repere) * (corps.Bras[0].bas.position - corps.Bras[0].haut.position);
-        if (Tenu != Maniere.Lampe || !lampeConnue) (vers, poitrine, brasLent) = (voulu, t, bras);
-        lampeConnue = Tenu == Maniere.Lampe;
+        bool suit = Tenu is Maniere.Lampe or Maniere.Photo or Maniere.Selfie;
+        if (!suit || !lampeConnue) (vers, poitrine, brasLent) = (voulu, t, bras);
+        lampeConnue = suit;
         vers = Vector2.Lerp(vers, voulu, 1f - Mathf.Exp(-dt / R.retardLampe));
         poitrine = Vector3.Lerp(poitrine, t, 1f - Mathf.Exp(-dt / 0.06f));
         brasLent = Vector3.Lerp(brasLent, bras, 1f - Mathf.Exp(-dt / 0.5f));

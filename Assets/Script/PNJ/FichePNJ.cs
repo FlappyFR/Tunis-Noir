@@ -22,6 +22,7 @@ public class FichePNJ : MonoBehaviour
     [Tooltip("Chef de bande : il ne se rend pas facilement.")] [SerializeField] private bool chef = false;
     [Tooltip("Même numéro = même bande : ils se soucient les uns des autres. 0 = aucune.")] [SerializeField] private int bande = 0;
     [Tooltip("Les gardes et les lieutenants se préparent à la manière du joueur, pas les hommes de main.")] [SerializeField] private RangDeBande rang = RangDeBande.HommeDeMain;
+    [Tooltip("Il fait partie de la police.")] [SerializeField] private bool policier = false;
     [Tooltip("Un enfant n'est jamais une cible : les balles ne le touchent pas.")] [SerializeField] private bool enfant = false;
     [Tooltip("Fixé une fois pour toutes. 0 = d'après le nom de l'objet.")] [SerializeField] private int nombrePersonnel = 0;
 
@@ -39,6 +40,7 @@ public class FichePNJ : MonoBehaviour
     public bool Chef => chef || rang == RangDeBande.Chef;
     public RangDeBande Rang { get => chef ? RangDeBande.Chef : rang; set => rang = value; }
     public bool Enfant => enfant;
+    public bool Policier { get => policier; set => policier = value; }
     public int Bande { get => bande; set => bande = value; }
     public int NombrePersonnel { get { if (nombrePersonnel == 0) nombrePersonnel = Empreinte(name); return nombrePersonnel; } set => nombrePersonnel = value; }
 

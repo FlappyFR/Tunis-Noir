@@ -40,6 +40,10 @@ public sealed class PageTelephone
     public bool ParLeBas { get; set; }
     /// <summary>Plein écran : l'heure et le réseau disparaissent.</summary>
     public bool SansStatut { get; set; }
+    /// <summary>La page est un viseur : la souris reste à la caméra, et le clic gauche fait ceci.</summary>
+    public Action Declencheur { get; set; }
+    /// <summary>La molette fait ceci au lieu de défiler.</summary>
+    public Action<float> Molette { get; set; }
     /// <summary>Place gardée en bas pour des éléments fixes.</summary>
     public float Pied { get; set; }
 
@@ -63,6 +67,7 @@ public sealed class PageTelephone
         Racine.gameObject.AddComponent<CanvasGroup>();
         Contenu = Zone(Racine, 0f, 0f, L, H, "Contenu");
         (Y, Transparente, ChaqueImage, ParLeBas, Pied, SansStatut) = (HautDePage, false, null, false, 0f, false);
+        (Declencheur, Molette) = (null, null);
         Elements.Clear();
         dessin(this);
         if (!Transparente)

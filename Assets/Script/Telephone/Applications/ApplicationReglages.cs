@@ -41,6 +41,7 @@ public sealed class ApplicationReglages : ApplicationTelephone
         string actuel = verrou ? J.fondVerrou : J.fondAccueil;
         var noms = Enumerable.Range(0, R.fonds?.Length ?? 0).Select(i => i.ToString()).ToList();
         if (Telephone.Fond(actuel, out bool perdu) != null && perdu) actuel = "0";
+        if (AlbumPhotos.Toutes.Count > 0) p.Ligne("Mes photos", actuel.StartsWith("photo:") ? "Une photo est choisie" : null, null, () => Telephone.Ouvrir("photos"), "e412", ThemeTelephone.Hexa(0x9A4B2A), fleche: true);
         p.Vignettes(noms.Count, 3, 1.9f, i => Telephone.Fond(noms[i]), i => Choisir(noms[i]), i => noms[i] == actuel);
     }
 

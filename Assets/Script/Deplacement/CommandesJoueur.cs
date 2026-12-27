@@ -243,6 +243,8 @@ public class CommandesJoueur : MonoBehaviour
     // personne ne court à reculons, on se retourne.
     private Vector3 DirectionDuCorps(Allure allure)
     {
+        // En photo : il marche dans tous les sens en gardant son cadrage. À l'arrêt, PivotSurPlace le tourne.
+        if (personnage.Cadre) return moteur.DirectionVoulue.sqrMagnitude < 0.0001f && moteur.VitesseSol < 0.3f ? Vector3.zero : AvantDeLaVue();
         if (!personnage.FaceALaCamera || allure == Allure.Sprint) return Vector3.zero;
         // À l'arrêt, les pieds restent en place : le torse suit la visée, et PivotSurPlace tourne le corps si besoin
         if (moteur.DirectionVoulue.sqrMagnitude < 0.0001f && moteur.VitesseSol < 0.3f) return transform.forward;

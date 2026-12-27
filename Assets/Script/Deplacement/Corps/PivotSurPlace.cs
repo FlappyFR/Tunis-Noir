@@ -45,8 +45,9 @@ public class PivotSurPlace : MonoBehaviour
     private void Update()
     {
         if (etat.EnCours) { Tourner(); return; }
-        if (!Arrete || etats.Corps != null || Regarde || corps.GesteEnCours != null || regard.Priorite < 5) { attente = 0f; return; }
-        float limite = personnage != null && personnage.FaceALaCamera ? seuilArme : seuil;
+        bool cadre = personnage != null && personnage.Cadre;
+        if (!Arrete || etats.Corps != null || Regarde && !cadre || corps.GesteEnCours != null || regard.Priorite < (cadre ? 3 : 5)) { attente = 0f; return; }
+        float limite = cadre || personnage != null && personnage.FaceALaCamera ? seuilArme : seuil;
         attente = Mathf.Abs(regard.Angle) > limite ? attente + Time.deltaTime : 0f;
         if (attente >= patience) Commencer();
     }

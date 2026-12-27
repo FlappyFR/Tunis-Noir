@@ -189,6 +189,9 @@ public class EcranTelephone : MonoBehaviour
     /// <summary>En allumant l'écran : le doigt suit la souris, ou un contour suit les flèches.</summary>
     internal void PrendreLaSouris(bool oui) { ALaSouris = oui; if (oui && Page != null) Page.choix = -1; }
 
+    /// <summary>La souris est à la caméra : un contour montre ce qui est choisi.</summary>
+    internal void LaisserLaSouris() { if (!ALaSouris) return; ALaSouris = false; if (Page != null && Page.choix < 0 && Page.Elements.Count > 0) Page.choix = 0; }
+
     /// <summary>Clic : toujours là où est le doigt, même si le joueur utilisait les flèches juste avant.</summary>
     internal void ClicSouris() { if (ALaSouris) return; ALaSouris = true; ChoisirSousLaSouris(); }
 
@@ -218,6 +221,7 @@ public class EcranTelephone : MonoBehaviour
     public void Defiler(float crans)
     {
         if (Page == null || Mathf.Abs(crans) < 0.01f) return;
+        if (Page.Molette != null) { Page.Molette(crans); return; }
         Page.defileVoulu = Mathf.Clamp(Page.defileVoulu - crans * 130f, 0f, Page.DefileMaximum);
     }
 

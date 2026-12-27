@@ -66,6 +66,13 @@ public class ReglagesTelephone : ScriptableObject
     public float relationSiRefus = -2f, relationSiManque = -1f, relationSiReveille = -3f;
     [Tooltip("Les secours soignent le blessé après ce temps, en minutes de jeu.")] public float arriveeDesSecours = 15f;
 
+    [Header("Photos")]
+    [Tooltip("Place du téléphone depuis l'os de la tête, quand il cadre : droite, haut, avant, en mètres.")] public Vector3 placePhoto = new Vector3(-0.03f, 0.02f, 0.42f);
+    [Tooltip("La même, bras tendu, pour un selfie.")] public Vector3 placeSelfie = new Vector3(-0.2f, 0.1f, 0.55f);
+    [Tooltip("Une personne ou un véhicule compte sur la photo à partir de cette part visible.")] [Range(0f, 1f)] public float partVisible = 0.3f;
+    [Tooltip("Et jusqu'à cette distance sans zoom, en mètres.")] public float distancePhoto = 40f;
+    public float forceDuFlash = 55f;
+
     [Header("Notifications et réseau")]
     [Tooltip("Durée du bandeau, en secondes.")] public float dureeDuBandeau = 4f;
     [Tooltip("Après un combat, aucun bandeau pendant ce temps, en secondes.")] public float calmeAvantBandeau = 10f;

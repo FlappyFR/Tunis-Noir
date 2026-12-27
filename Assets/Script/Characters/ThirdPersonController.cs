@@ -40,6 +40,8 @@ public class ThirdPersonController : MonoBehaviour
     public float StandingHeight => Moteur.Reglages.hauteurDebout;
     /// <summary>Mis à vrai par CommandesArmes quand l'arme est levée : le corps suit la caméra et on se déplace en pas chassés.</summary>
     public bool FaceALaCamera { get; set; }
+    /// <summary>Il cadre une photo : le corps suit l'appareil.</summary>
+    public bool Cadre { get; set; }
     /// <summary>Mis à vrai par CommandesArmes quand le joueur vise : on ne court pas en visant.</summary>
     public bool AuPas { get; set; }
     /// <summary>Un tir vient de partir : même en courant vers l'arrière, le corps reste tourné vers la cible.</summary>
