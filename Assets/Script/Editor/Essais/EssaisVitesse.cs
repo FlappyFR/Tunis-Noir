@@ -373,6 +373,9 @@ public static partial class EssaisVitesse
         h.transform.position = new Vector3(-110f, h.transform.position.y, -190f); Physics.SyncTransforms();
         await b.Attendre(6f);
         b.Egal("à 80 km/h : 5° de champ en plus", cam.fieldOfView - repos, 5f, 0.3f);
+        float debut = Recul(h, vue) - distance;
+        await b.FinImage();
+        b.Note($"en début d'image +{debut:0.000} m, à la fin +{Recul(h, vue) - distance:0.000} m");
         b.Egal("et 30 cm de recul", Recul(h, vue) - distance, 0.3f, 0.06f);
         Object.Destroy(r);
         // Un vrai freinage depuis 100 km/h
@@ -420,7 +423,14 @@ public static partial class EssaisVitesse
         await b.Attendre(1f);
         EssaisVoiture.Ranger(b, h);
     }
-    private static float Recul(Habitacle h, CarCamera c) => Vector3.ProjectOnPlane(h.transform.position - c.transform.position, Vector3.up).magnitude;
+    // Par rapport à la carrosserie affichée : la position physique avance par pas de 0,02 s, soit 44 cm à 80 km/h
+    private static float Recul(Habitacle h, CarCamera c)
+    {
+        var car = h.GetComponent<CarController>();
+        Vector3 milieu = Vector3.zero;
+        for (int i = 0; i < car.WheelCount; i++) milieu += car.GetWheelMesh(i).position / car.WheelCount;
+        return Vector3.ProjectOnPlane(milieu - c.transform.position, Vector3.up).magnitude;
+    }
 
     /// <summary>Le temps pris à la carte graphique par le flou, en 1920 × 1080.</summary>
     [Essai(G, 904)]
