@@ -712,7 +712,7 @@ Pour tester, continue dans la scène `Essai` et ajoute les éléments au fur et 
 - [x] Mille opérations au hasard : le total reste exact au millime près
 - [x] Couper le réseau pendant un virement ne fait jamais disparaître ni doubler l'argent
 - [x] Crédit de 2 000 : dix versements de 230, puis plus rien
-- [ ] Sur 1 000 jours simulés, la prévision du lendemain est juste entre 82 et 88 % du temps
+- [x] Sur 1 000 jours simulés, la prévision du lendemain est juste entre 82 et 88 % du temps
 - [x] F maintenu allume la lampe en moins de 0,7 s, téléphone dans la poche
 - [x] La lumière suit la caméra sans que le bras traverse le corps, même à 60° sur le côté
 - [x] Avec un pistolet, la lumière et le canon visent le même point à 10 m, à 20 cm près

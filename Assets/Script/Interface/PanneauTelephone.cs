@@ -25,6 +25,8 @@ public class PanneauTelephone : PanneauBase
         AjouterBouton("Rétablir le réseau", Reseau.Retablir);
         Ajouter("Argent", () => $"{Portefeuille.Court(Portefeuille.Especes)} en poche, {Portefeuille.Court(Portefeuille.Compte)} au compte");
         AjouterBouton("Donner 1 000 DT en espèces", () => Portefeuille.RecevoirDesEspeces(1000 * Portefeuille.Dinar));
+        Ajouter("Temps", () => { var r = Climat.Maintenant; return $"{Climat.Nom(r.ciel)}, {r.temperature:0}°, vent {r.vent:0} km/h"; });
+        AjouterBouton("Demain, un orage", () => Climat.Imposer(HeureJeu.Jour + 1, Ciel.Orage));
         AjouterBouton("Une facture de 90 DT", () => Portefeuille.Facturer("Garage", 90 * Portefeuille.Dinar, Portefeuille.Categorie.Garage, 3d));
     }
 
