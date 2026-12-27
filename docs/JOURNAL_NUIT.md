@@ -14,9 +14,9 @@ Tout ce que tu as demandé est codé et envoyé, sauf le taxi et la livraison, q
 
 Les 12 derniers, repris un par un après correction :
 
-- 7 venaient des essais eux-mêmes (temps réel contre temps accéléré, voiture déplacée par un essai d'avant, mains dans les poches). Corrigés, ils passent.
+- 6 venaient des essais eux-mêmes (temps réel contre temps accéléré, voiture déplacée par un essai d'avant, mains dans les poches). Corrigés, ils passent.
 - 1 était un vrai défaut : une chaise attrapée en tombant ne bougeait presque pas. Elle bascule maintenant.
-- 4 n'arrivent que de temps en temps et passent quand on les relance : la voiture bouge de 2 cm quand une portière se referme sur quelqu'un (2 échecs), une main s'écarte de 1,6 cm du volant au freinage, un avant-bras entre de 4 cm dans le sol au choc d'une chute lancée. Pas corrigés.
+- 5 n'arrivent que de temps en temps et passent quand on les relance : la voiture bouge de 2 cm quand une portière se referme sur quelqu'un (2 échecs), une main s'écarte de 1,6 cm du volant au freinage, un avant-bras entre de 4 cm dans le sol au choc d'une chute lancée, un pied glisse de 15 cm à l'arrêt. Pas corrigés.
 
 Je n'ai pas relancé la série entière après ces toutes dernières corrections, seulement les essais concernés. Les 170 anciennes vérifications (armes, vie, chute, roue) passent aussi, et le jeu compile en dehors de l'éditeur.
 
@@ -139,7 +139,7 @@ Point de départ : étiquette Git `avant-nuit`.
 | TELEPHONE | 14. Livraison et taxi | reportée | À la demande de l'utilisateur : plus tard, quand il y aura plus d'éléments dans le jeu. Les icônes restent « Pas encore disponible » |
 | OUTIL | Liste des touches à droite de l'écran (F6 la cache) | faite | 7 réussies : à pied, armé, téléphone, appareil photo, appel entrant, en voiture, F6 |
 | CORRECTIONS | Série globale, premier passage : 2 387 réussies, 54 échecs | corrigé | chaque essai en échec relancé seul après correction : tous réussis ; second passage complet ensuite |
-| CORRECTIONS | Série globale, passages 2 à 4 : 26, 13 puis 12 échecs pour 2 460 réussites | corrigé | chaque essai en échec relancé seul après correction. Restent 4 petits échecs occasionnels, décrits dans le bilan |
+| CORRECTIONS | Série globale, passages 2 à 4 : 26, 13 puis 12 échecs pour 2 460 réussites | corrigé | chaque essai en échec relancé seul après correction. Restent 5 petits échecs occasionnels, décrits dans le bilan |
 
 Anciens tests (armes, vie, chute) relancés après la dernière étape : 169 réussis, 0 échec. Le jeu compile aussi en dehors de l'éditeur.
 
