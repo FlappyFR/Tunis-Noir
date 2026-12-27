@@ -274,6 +274,10 @@ public static class EssaisPassager
             var suite = new List<string>();
             var avant = AmbianceConducteur.Petit.Aucun;
             bool sonne = false, lance = false, pendant = false; float bat = 0f;
+            // La radio peut être en train de parler : on avance jusqu'à un vrai morceau, à son début
+            bool Morceau() { var l = radio.EnCours; return l.morceau != null && l.morceau.genre == GenreRadio.Musique && l.morceau.DureeDuTemps > 0f && l.avant == null && l.voix == null && l.temps is > 8.0 and < 40.0; }
+            if (musique) radio.Regler(CatalogueRadio.ParDefaut.Stations[0], 6, true); // elle peut être éteinte au départ
+            if (musique) for (int k = 0; k < 200 && !Morceau(); k++) { HorlogeRadio.Avancer(15.0); await b.Image(2); }
             AmbianceConducteur.Active = true;
             await b.Jusqua(() =>
             {
