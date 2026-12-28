@@ -1,5 +1,23 @@
 # Journal de travail (depuis la nuit du 26 décembre 2026)
 
+## Bilan : les rues de La Goulette, d'après le document PGES
+
+Source : PGES du projet de voirie et de drainage, commune de La Goulette, octobre 2017, 87 pages lues, photos comprises. Détail dans `docs/VILLE.md`.
+
+- **Chaque rue a un nom, en français et en arabe** : 212 rues. 90 viennent de la carte, 1 du document, **121 sont inventés** et marqués comme tels. Les 278 petits accès disent quelle rue ils desservent.
+- **1369 coins de rue** sont prêts pour poser les panneaux. Aucun panneau n'est encore posé.
+- **Largeurs du document retrouvées dans le jeu**, mesurées d'une bordure à l'autre : République, Mohamed Ali, Skolly et Travail 6 m, Bahreïn 8 m, à 5 cm près.
+- **État des rues** : bitume propre, usé ou en écailles, 36 nids-de-poule de 3 à 6 cm qui se remplissent quand il pleut, béton fissuré rue de Soliman, bordures rouges et blanches avenue de la République.
+- **Maisons de plain-pied** : c'était 0 dans les quartiers d'habitation, alors que le document dit « la majorité ». Maintenant 62 % à La Goulette Neuve, 67 % à Khereddine, 52 % à la Petite Sicile. Seulement 35 % au Casino, où les maisons sont collées à des immeubles.
+
+### À savoir
+
+- **Pas trouvées sur la carte** : impasse Sidi Errayesse, rue El Anbar, rue Omar Ibn Khattab.
+- **À confirmer** : la « rue premier juin » du document. Je l'ai placée sur la grande avenue double de la Petite Sicile, d'après une adresse publiée. Le petit bâtiment du transformateur, rue de Marrakech, est aussi une supposition.
+- Le document cite les rues abîmées sans dire où sont les trous. Leur nombre et leur place sont choisis par moi. Dans les rues très étroites, il y en a moins : 1 rue de Marrakech, 2 rue Ali Trad.
+- **Corrigé, vieux défaut** : les fissures du bitume ne se voyaient plus nulle part, la moitié d'une ligne de la matière s'était retrouvée dans un commentaire.
+- **Corrigé** : la rue Ibn Khaldoun est en béton sur la carte, le jeu la mettait en bitume.
+
 ## Bilan : La Goulette en blocs gris
 
 Scène : `Assets/Scenes/LaGoulette.unity`. Mode d'emploi : `docs/VILLE.md`.

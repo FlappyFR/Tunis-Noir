@@ -63,7 +63,7 @@ Shader "TunisNoir/SolTunis"
                     fissure *= saturate(usure * 2.2); couleur *= 1 - fissure * 0.55; rugueux = saturate(rugueux + fissure * 0.1);
                     [branch] if (usure > 0.45 && loin < 40) { float zone = smoothstep(0.62 - usure * 0.22, 0.74 - usure * 0.22, Nuages(i.w.xz * 0.21 + 83)) * smoothstep(0.45, 0.7, usure); float e = smoothstep(0.075, 0.02, Ecailles(i.w.xz * 4.3 + Nuages(i.w.xz * 1.3) * 0.6)) * zone * smoothstep(40, 16, loin); couleur *= (1 + zone * 0.1) * (1 - e * 0.5); rugueux = saturate(rugueux + e * 0.1); }
                     couleur *= 1 + (usure - 0.35) * 0.22; // le vieux bitume est gris clair
-                    [branch] if (trou > 0.001) { float pres = smoothstep(18, 6, loin), sable = Nuages(i.w.xz * 5.3 + 11), caillou = lerp(0.6, smoothstep(0.03, 0.3, Ecailles(i.w.xz * 21)), pres), bordTrou = smoothstep(0.02, 0.16, trou) * smoothstep(0.55, 0.2, trou); float3 fond = lerp(float3(0.150, 0.130, 0.106), float3(0.255, 0.232, 0.198), saturate(sable * 1.5 - 0.35)) * (0.6 + 0.55 * caillou); couleur = lerp(couleur, fond, smoothstep(0.2, 0.5, trou + (sable - 0.5) * 0.3) * 0.92) * (1 - bordTrou * 0.5); rugueux = lerp(rugueux, 1, trou); }
+                    [branch] if (trou > 0.001) { float pres = smoothstep(18, 6, loin), sable = Nuages(i.w.xz * 5.3 + 11), caillou = lerp(0.6, smoothstep(0.03, 0.3, Ecailles(i.w.xz * 21)), pres), bordTrou = smoothstep(0.02, 0.16, trou) * smoothstep(0.55, 0.2, trou); float3 fond = lerp(float3(0.108, 0.095, 0.080), float3(0.200, 0.182, 0.157), saturate(sable * 1.5 - 0.35)) * (0.82 + 0.28 * caillou) * (0.8 + 0.4 * Bruit(i.w.xz * 57)); couleur = lerp(couleur, fond, smoothstep(0.2, 0.5, trou + (sable - 0.5) * 0.3) * 0.92) * (1 - bordTrou * 0.5); rugueux = lerp(rugueux, 1, trou); }
                     couleur = lerp(couleur, couleur * 1.12 + float3(0.05, 0.04, 0.02), smoothstep(0.12, 0.0, i.c.b) * 0.9); // le sable s'amasse au bord
                 }
                 else if (tranche == 12 && i.c.r > 0.5)
@@ -76,7 +76,7 @@ Shader "TunisNoir/SolTunis"
                 else if (tranche == 5 || tranche == 9)
                 {
                     couleur = lerp(couleur, couleur * float3(0.8, 0.85, 0.6), smoothstep(0.55, 0.7, moyen) * (tranche == 5 ? 0.7 : 0.25));
-                    [branch] if (tranche == 9 && i.c.r > 0.5 && loin < 40) { float e = smoothstep(0.06, 0.015, Ecailles(i.w.xz * 1.1 + Nuages(i.w.xz) * 0.5)) * smoothstep(40, 16, loin); couleur *= (1 - e * 0.5) * lerp(0.8, 1, smoothstep(0.35, 0.6, moyen)); } // béton dégradé
+                    [branch] if (tranche == 9 && i.c.r > 0.5 && loin < 40) { float e = smoothstep(0.026, 0.006, Ecailles(i.w.xz * 1.1 + Nuages(i.w.xz) * 0.5)) * smoothstep(40, 16, loin); couleur *= (1 - e * 0.5) * lerp(0.8, 1, smoothstep(0.35, 0.6, moyen)); } // béton dégradé
                 }
                 n = Tordre(n, i.w, i.uv, t); return Eclairer(i, n, saturate(couleur), 0, saturate(1 - rugueux), occ, 0);
             }
