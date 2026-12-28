@@ -42,13 +42,19 @@ public class PedestrianSpawner : MonoBehaviour
     {
         public PedestrianAI pedestrian;
         public float deathTime = -1f;
+        public Personne qui;
     }
+
+    // Toujours les mêmes habitants : le mauvais temps en garde certains chez eux (docs/METEO.md, partie 3)
+    private struct Personne { public int nombre; public bool renfort; }
+    private readonly List<Personne> dedans = new List<Personne>();
+    private int prochainNombre = 7919;
+    private Personne Nouveau(bool renfort = false) => new Personne { nombre = prochainNombre++, renfort = renfort };
 
     private readonly List<Entry> population = new List<Entry>();
     private Bounds walkArea;
     private Bounds buildingFootprint;
     private Transform player;
-    private int pendingSpawns;
     private float nextCheck;
     private static readonly RaycastHit[] hits = new RaycastHit[16];
 
@@ -74,19 +80,21 @@ public class PedestrianSpawner : MonoBehaviour
 
         // Les passants déjà dans la scène font partie de la population
         foreach (var existing in FindObjectsByType<PedestrianAI>(FindObjectsInactive.Exclude))
+        {
             Register(existing);
+            population[^1].qui = new Personne { nombre = FichePNJ.De(existing.gameObject).NombrePersonnel };
+        }
 
         // On complète jusqu'au nombre voulu, n'importe où autour du bâtiment
-        int missing = count - population.Count;
-        for (int attempt = 0; attempt < missing * 20 && missing > 0; attempt++)
+        for (int i = population.Count; i < count; i++) dedans.Add(Nouveau());
+        for (int i = Mathf.CeilToInt(count * 0.3f); i > 0; i--) dedans.Add(Nouveau(true)); // ceux des soirs de canicule
+        for (int attempt = 0, tries = dedans.Count * 20, i = 0; attempt < tries && i < dedans.Count; attempt++)
         {
-            if (TryFindSpawnPoint(false, out Vector3 point))
-            {
-                Spawn(point);
-                missing--;
-            }
+            if (!FrequentationMeteo.Sort(dedans[i].nombre, dedans[i].renfort)) { i++; continue; }
+            if (!TryFindSpawnPoint(false, out Vector3 point)) continue;
+            Spawn(point, dedans[i]);
+            dedans.RemoveAt(i);
         }
-        pendingSpawns = Mathf.Max(0, missing);
     }
 
     private void Update()
@@ -99,10 +107,10 @@ public class PedestrianSpawner : MonoBehaviour
             var entry = population[i];
             var pedestrian = entry.pedestrian;
 
-            if (pedestrian == null) // détruit par autre chose
+            if (pedestrian == null) // rentré chez lui, ou détruit par autre chose
             {
                 population.RemoveAt(i);
-                pendingSpawns++;
+                dedans.Add(entry.qui);
                 continue;
             }
 
@@ -111,7 +119,7 @@ public class PedestrianSpawner : MonoBehaviour
             {
                 Destroy(pedestrian.gameObject);
                 population.RemoveAt(i);
-                pendingSpawns++;
+                dedans.Add(Nouveau(entry.qui.renfort));
                 continue;
             }
 
@@ -127,31 +135,34 @@ public class PedestrianSpawner : MonoBehaviour
             // Le joueur ne voit plus le corps : il disparaît, un nouveau passant arrivera ailleurs
             Destroy(pedestrian.gameObject);
             population.RemoveAt(i);
-            pendingSpawns++;
+            dedans.Add(Nouveau(entry.qui.renfort));
         }
 
         // Nouveaux passants, uniquement là où le joueur ne regarde pas
-        while (pendingSpawns > 0 && pedestrianPrefab != null)
+        for (int i = dedans.Count - 1; i >= 0 && pedestrianPrefab != null; i--)
         {
+            if (!FrequentationMeteo.Sort(dedans[i].nombre, dedans[i].renfort)) continue;
             bool found = false;
             for (int attempt = 0; attempt < 30 && !found; attempt++)
             {
                 if (TryFindSpawnPoint(true, out Vector3 point))
                 {
-                    Spawn(point);
+                    Spawn(point, dedans[i]);
                     found = true;
                 }
             }
             if (!found) break; // on réessaiera au prochain passage
-            pendingSpawns--;
+            dedans.RemoveAt(i);
         }
     }
 
-    private void Spawn(Vector3 point)
+    private void Spawn(Vector3 point, Personne qui)
     {
         if (pedestrianPrefab == null) return;
         var pedestrian = Instantiate(pedestrianPrefab, point, Quaternion.Euler(0f, Random.Range(0f, 360f), 0f));
+        FichePNJ.De(pedestrian.gameObject).NombrePersonnel = qui.nombre;
         Register(pedestrian);
+        population[^1].qui = qui;
     }
 
     private void Register(PedestrianAI pedestrian)
@@ -190,7 +201,10 @@ public class PedestrianSpawner : MonoBehaviour
     }
 
     /// <summary>Le joueur voit-il ce point ? (dans le champ de la caméra et sans obstacle entre les deux)</summary>
-    private bool IsVisible(Vector3 point, Transform ignore)
+    private static bool IsVisible(Vector3 point, Transform ignore) => VuParLeJoueur(point, ignore);
+
+    /// <summary>Le joueur voit-il ce point ? Sert à ne jamais rien faire disparaître sous ses yeux.</summary>
+    public static bool VuParLeJoueur(Vector3 point, Transform ignore)
     {
         var cam = OeilDuJoueur.Camera; // la caméra du joueur n'a pas toujours l'étiquette MainCamera
         if (cam == null) return false;
@@ -200,6 +214,7 @@ public class PedestrianSpawner : MonoBehaviour
         if (viewport.z <= 0f || viewport.x < -0.1f || viewport.x > 1.1f || viewport.y < -0.1f || viewport.y > 1.1f)
             return false;
 
+        var joueur = JoueurDansLaRue.Lire();
         Vector3 origin = cam.transform.position;
         Vector3 toPoint = point - origin;
         float distance = toPoint.magnitude;
@@ -208,7 +223,7 @@ public class PedestrianSpawner : MonoBehaviour
         {
             var t = hits[i].collider.transform;
             if (ignore != null && t.IsChildOf(ignore)) continue;
-            if (player != null && t.IsChildOf(player)) continue;          // le joueur ne se cache pas la vue
+            if (joueur.existe && (t.IsChildOf(joueur.racine) || joueur.enVoiture && t.IsChildOf(joueur.vehicule))) continue; // ni le joueur ni sa voiture ne lui cachent la vue
             if (t.GetComponentInParent<PedestrianAI>() != null) continue; // les passants non plus
             return false; // un mur, une voiture... cache le point
         }

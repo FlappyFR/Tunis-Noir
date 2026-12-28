@@ -153,7 +153,7 @@ public static class EssaisHabitants
         Salah.Lien.tenue = "une autre tenue";
         await Devant(b, Salah, 7f);
         float hesite = await b.Jusqua(() => Salah.Actuelle == Reconnaissance.Phase.Hesite, 2f), salue = await b.Jusqua(() => Salah.AttendUneReponse, 3f);
-        b.Vrai("Autre tenue : il salue avec une seconde de retard", hesite >= 0f && salue is > 0.85f and < 1.15f, salue);
+        b.Vrai("Autre tenue : il salue avec une seconde de retard", hesite >= 0f && salue is > 0.8f and < 1.2f, salue);
         // Pas de salut à travers un mur
         await Preparer(b, Moncef, 60f);
         await b.Placer(Rue + new Vector3(-12f, 0.2f, 17f), 180f);

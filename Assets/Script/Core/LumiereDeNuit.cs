@@ -20,6 +20,8 @@ public class LumiereDeNuit : MonoBehaviour
     private MaterialPropertyBlock bloc;
     private float retard;
     private bool voulue;
+    private string quartier;
+    [Tooltip("Sur pile ou sur batterie : une coupure de courant ne l'éteint pas.")] [SerializeField] private bool autonome = false;
 
     private void Awake()
     {
@@ -33,6 +35,8 @@ public class LumiereDeNuit : MonoBehaviour
     private void Update()
     {
         bool v = JourEtNuit.FaitNuit && !(eteintA >= 0f && Mathf.Repeat(HeureJeu.Heure - eteintA, 24f) < 12f);
+        // Une coupure : tout s'éteint d'un coup, et revient par morceaux
+        if (v && !autonome && Courant.Coupee(quartier ??= Quartier.De(transform.position))) { voulue = false; if (Allumee) Montrer(false); return; }
         if (v != voulue) { voulue = v; retard = Random.Range(0f, 0.8f); }
         if (voulue == Allumee) return;
         if ((retard -= Time.deltaTime) <= 0f) Montrer(voulue);

@@ -140,7 +140,7 @@ public class Lampe : MonoBehaviour
             if (c == null || !c.Debout || c.gameObject == gameObject || !c.Valide || c.Squelette.Tete == null) continue;
             Vector3 tete = c.Squelette.Tete.position + Vector3.up * 0.06f, ecart = tete - source;
             float d = ecart.magnitude;
-            if (d > 40f) continue;
+            if (d > 40f * SensMeteo.Vue) continue;
             Vector3 face = c.Squelette.Tete.rotation * Quaternion.Inverse(c.Squelette.ReposTete) * Vector3.forward;
             // En plein visage, à moins de 5 m
             if (d < 5f && Vector3.Angle(sens, ecart) < R.cone.x * 0.3f && Vector3.Dot(face, -ecart / d) > 0.3f && Libre(source, tete, c.transform))

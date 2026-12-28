@@ -25,6 +25,7 @@ public partial class ReglagesRue : ScriptableObject
 
     [Header("Témoins")]
     [Tooltip("On reconnaît quelqu'un jusqu'à cette distance, en mètres.")] public float vue = 40f;
+    [Tooltip("Certitude en moins la nuit.")] public float certitudeDeNuit = 10f;
     [Tooltip("Certitude en plus de la victime qui a survécu.")] public float certitudeDuSurvivant = 30f;
 
     [Header("Signature")]

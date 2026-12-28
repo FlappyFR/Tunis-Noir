@@ -75,6 +75,7 @@ public static class EssaisCiel
             for (float t = 0f; t < duree; t += Time.deltaTime)
             {
                 await b.Image();
+                if (CielMeteo.Eclair > 0f) { await b.Jusqua(() => CielMeteo.Eclair <= 0f, 20f); (soleil, air, fond) = (RenderSettings.sun.intensity, RenderSettings.fogDensity, RenderSettings.fogColor); continue; } // un éclair, lui, doit sauter
                 sautSoleil = Mathf.Max(sautSoleil, Mathf.Abs(RenderSettings.sun.intensity - soleil)); sautAir = Mathf.Max(sautAir, Mathf.Abs(RenderSettings.fogDensity - air));
                 sautFond = Mathf.Max(sautFond, Mathf.Abs(RenderSettings.fogColor.r - fond.r));
                 (soleil, air, fond) = (RenderSettings.sun.intensity, RenderSettings.fogDensity, RenderSettings.fogColor);

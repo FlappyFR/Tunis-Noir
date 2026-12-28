@@ -67,7 +67,7 @@ public static class Meteo
         if (!verrou.pris || total < verrou.debut) return e;
         double p = (total - verrou.debut) / Climat.DureeDuPassage(verrou.depart.ciel, verrou.libere ? e.ciel : verrou.ciel);
         if (verrou.libere) { if (p >= 1d) return e; }
-        else { float saison = Climat.DeSaison(total); e = FicheMeteo.De(verrou.ciel).Etat(verrou.ciel == Ciel.VentDeSable ? 180f : e.direction); e.temperature += saison; }
+        else { float saison = Climat.DeSaison(total); e = FicheMeteo.De(verrou.ciel).Etat(verrou.ciel == Ciel.VentDeSable ? 180f : e.direction, total); e.temperature += saison; }
         return EtatMeteo.Entre(verrou.depart, e, (float)p);
     }
 

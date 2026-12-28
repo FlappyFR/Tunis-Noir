@@ -110,7 +110,7 @@ public static class Climat
     // Le vent garde à peu près sa direction dans la journée ; le chéhili vient toujours du sud
     private static float Direction(Ciel c, int jour) => c == Ciel.VentDeSable ? 180f + (Hasard.De("chehili", jour) - 0.5f) * 40f : Hasard.De("direction", jour) * 360f;
 
-    private static EtatMeteo Vise(CalendrierMeteo.Morceau m) => FicheMeteo.De(m.ciel).Etat(Direction(m.ciel, (int)Math.Floor(m.debut / 24d)));
+    private static EtatMeteo Vise(CalendrierMeteo.Morceau m, double total) => FicheMeteo.De(m.ciel).Etat(Direction(m.ciel, (int)Math.Floor(m.debut / 24d)), total);
 
     /// <summary>Heures de jeu que dure un passage, dans un sens comme dans l'autre : 60 s, 90 s pour un orage, 120 s pour le sable.</summary>
     public static double DureeDuPassage(Ciel de, Ciel vers) => Mathf.Max(60f, Mathf.Max(FicheMeteo.De(de).passage, FicheMeteo.De(vers).passage)) / 150d;
@@ -124,11 +124,11 @@ public static class Climat
         var m = l[i];
         CalendrierMeteo.Morceau avant;
         if (i > 0) avant = l[i - 1]; else { var hier = Morceaux(jour - 1); avant = hier[^1]; }
-        var vise = Vise(m);
+        var vise = Vise(m, total);
         double p = (total - m.debut) / DureeDuPassage(avant.ciel, m.ciel);
         if (p >= 1d) return vise;
         // Le passage part de l'état où on était vraiment, même si le précédent n'était pas fini
-        var depart = profondeur < 4 ? SansSaison(m.debut - 0.0001d, profondeur + 1) : Vise(avant);
+        var depart = profondeur < 4 ? SansSaison(m.debut - 0.0001d, profondeur + 1) : Vise(avant, total);
         return EtatMeteo.Entre(depart, vise, (float)p);
     }
 

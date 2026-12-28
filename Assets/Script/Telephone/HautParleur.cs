@@ -78,6 +78,7 @@ public class HautParleur : MonoBehaviour
     {
         if (Volume <= 0f) return;
         if (portee <= 0f) portee = R.sonnerieEntendueA;
+        portee *= SensMeteo.Ouie;
         Vector3 ici = transform.position + Vector3.up;
         Entendu?.Invoke(ici, portee, gameObject);
         foreach (var c in CorpsPNJ.Tous)

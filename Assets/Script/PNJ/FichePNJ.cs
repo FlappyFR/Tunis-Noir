@@ -3,6 +3,9 @@ using UnityEngine;
 /// <summary>Genre de personne : donne une solidité et un poids de départ quand la fiche ne dit rien.</summary>
 public enum TypeDePersonne { Adulte, PersonneAgee, Adolescent, Employe, EnForme, Travailleur }
 
+/// <summary>Son travail, quand il compte : certains sortent par tous les temps (docs/METEO.md, partie 3).</summary>
+public enum Metier { Aucun, Livreur, Taxi, Policier, Secours, Pecheur, Docker, Macon }
+
 /// <summary>Sa place dans une bande.</summary>
 public enum RangDeBande { HommeDeMain, Garde, Lieutenant, Chef }
 
@@ -24,6 +27,8 @@ public class FichePNJ : MonoBehaviour
     [Tooltip("Les gardes et les lieutenants se préparent à la manière du joueur, pas les hommes de main.")] [SerializeField] private RangDeBande rang = RangDeBande.HommeDeMain;
     [Tooltip("Il fait partie de la police.")] [SerializeField] private bool policier = false;
     [Tooltip("Un enfant n'est jamais une cible : les balles ne le touchent pas.")] [SerializeField] private bool enfant = false;
+    [Tooltip("Obligé ou habitué à sortir par mauvais temps.")] [SerializeField] private Metier metier = Metier.Aucun;
+    [Tooltip("Il a un enfant avec lui : il rentre dès que le temps devient dangereux.")] [SerializeField] private bool avecEnfant = false;
     [Tooltip("Fixé une fois pour toutes. 0 = d'après le nom de l'objet.")] [SerializeField] private int nombrePersonnel = 0;
 
     public float Courage => courage >= 0f ? courage : Mathf.Clamp01(0.42f + (Hasard(1) + Hasard(2) - 1f) * 0.42f);
@@ -40,6 +45,9 @@ public class FichePNJ : MonoBehaviour
     public bool Chef => chef || rang == RangDeBande.Chef;
     public RangDeBande Rang { get => chef ? RangDeBande.Chef : rang; set => rang = value; }
     public bool Enfant => enfant;
+    public TypeDePersonne Genre { get => genre; set => genre = value; }
+    public Metier Metier { get => metier; set => metier = value; }
+    public bool AvecEnfant { get => avecEnfant; set => avecEnfant = value; }
     public bool Policier { get => policier; set => policier = value; }
     public int Bande { get => bande; set => bande = value; }
     public int NombrePersonnel { get { if (nombrePersonnel == 0) nombrePersonnel = Empreinte(name); return nombrePersonnel; } set => nombrePersonnel = value; }

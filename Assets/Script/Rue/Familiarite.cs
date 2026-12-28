@@ -95,7 +95,7 @@ public static class Familiarite
     {
         if (jour == HeureJeu.Jour) return false;
         jour = HeureJeu.Jour;
-        Ajouter(l, gain);
+        Ajouter(l, gain * FrequentationMeteo.Rapprochement(l));
         return true;
     }
 

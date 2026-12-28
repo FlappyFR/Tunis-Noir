@@ -135,7 +135,8 @@ public class TrafficSpawner : MonoBehaviour
         }
 
         // Une nouvelle voiture par passage, hors de la vue du joueur
-        if (cars.Count < maxCars) TrySpawn(minSpawnDistance, true);
+        // Par mauvais temps, celles qui partent ne sont pas remplacées
+        if (cars.Count < Mathf.RoundToInt(maxCars * FrequentationMeteo.Voitures)) TrySpawn(minSpawnDistance, true);
     }
 
     private Vector3 PlayerPosition

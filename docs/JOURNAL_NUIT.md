@@ -192,6 +192,8 @@ Point de départ : étiquette Git `avant-nuit`.
 | METEO | 2. Le ciel | faite | 6 réussies : distance de vue de chaque temps, passages sans saut, une personne visible à 15 m de nuit dans le sable, le brouillard, l'orage. Photo `ciel_temps` regardée. Relancés : soleil, tunnels, pare-brise, sons de la ville |
 | METEO | 3. La pluie | faite | 26 réussies, 1 non atteinte (coût, voir « Problèmes notés ») : trempé en 60 s, sec en 4 ou 10 min, attendre 10 h = même sol, après 50 averses exactement sec, aucune goutte dans la maison, silence d'un coup sous le pont. Photo `pluie` regardée |
 | METEO | 4. La route | faite | 28 réussies : **à sec, conduite identique au chiffre près**, mouillé × 1,43, flaque de 8 mm rien à 65 km/h et tout à 85, deux roues dans l'eau : elle tire vers l'eau, chaque creux de 3 mm se voit, gerbes, balais automatiques. Photos `route_mouillee` et `gerbe` regardées |
+| METEO | 5. La rue | faite | Groupe « RueMeteo » réussi : 41 personnes sur 100 dehors sous la pluie et toujours les mêmes, 10 passants abrités au sec, ceux qui rentrent ne disparaissent jamais sous les yeux du joueur, un tir s'entend à 150 / 75 / 22,5 m, pas mouillés effacés en 60 s, trois habitants. Photos `rue_abri` et `rue_pas_mouilles` regardées |
+| METEO | 6. L'orage | faite | Groupe « Orage » réussi : tonnerre 2,94 s après un éclair à 1 km, premier grondement 60 s avant la pluie, jamais plus de 3 flashs par seconde, jamais à moins de 30 m de quelqu'un, grêle une fois sur quatre, coupure 35 fois sur cent dans un seul quartier, sauvegarde en plein orage. Photos `orage_coupure`, `orage_eclair` et `orage_grele` regardées |
 
 Anciens tests (armes, vie, chute) relancés après la dernière étape : 169 réussis, 0 échec. Le jeu compile aussi en dehors de l'éditeur.
 
@@ -530,6 +532,12 @@ Menu **Tunis Noir > Essais > Lancer tous les essais**. Le jeu démarre dans la s
 - **Météo, conduite** : `CarController` ne reçoit qu'une multiplication, `w.grip * w.adherence`. L'eau et le vent poussent la voiture depuis `EffetsMeteoConduite`.
 - **Météo, balais** : quatre positions au lieu de trois (arrêt, lente, moyenne, rapide), toujours avec la touche O. Deux essais existants ont été adaptés à ce changement.
 - **Météo, flaques** : une cuvette de plus de 60 mm n'est pas une flaque, elle appartiendra aux inondations. Dans une vraie rue : poser un `CarteFlaques`, puis « Tunis Noir → Météo → Mesurer les creux de la route ».
+- **Météo, témoins** : le guide des PNJ n'est pas sur ce PC. La certitude d'un témoin est déduite des 40 du document : la moitié de la vue perdue, -20 pour la gêne, -10 la nuit (`SensMeteo.Certitude`).
+- **Météo, passants** : chacun a une identité fixe et un rang fixe. Quand il pleut, ce sont donc toujours les mêmes qui restent, et ils reviennent après.
+- **Météo, habitants** : trois sont posés dans la rue d'essai (Si Béchir et sa chaise, Nizar le serveur, Am Hédi le pêcheur), avec les corps déjà présents dans le projet. Les six autres rôles sont prêts dans `HabitantMeteo`.
+- **Météo, abris et sorties** : poser un `PointAbri` sous chaque porche et un `PointSortie` devant chaque porte où l'on peut rentrer.
+- **Météo, courant** : une seule question à poser, `Courant.Coupe(place)`. `LumiereDeNuit` y répond déjà ; cocher « autonome » pour une lampe sur batterie.
+- **Météo, foudre** : elle ne tombe que sur un `PointDeFoudre`, à poser au sommet d'un pylône, d'une antenne ou d'un arbre isolé.
 - **Nuits couvertes** : le ciel renvoie un peu de lumière sur le sol, sinon la rue était noire sous un ciel clair.
 
 ## Problèmes notés
@@ -541,6 +549,12 @@ Menu **Tunis Noir > Essais > Lancer tous les essais**. Le jeu démarre dans la s
 - Météo : la réplique du chauffeur de taxi sur la première pluie n'est pas écrite, il n'y a pas encore de taxi qui parle.
 - Météo : gouttes et sol mouillé coûtent 1,3 à 1,7 ms en 1920 × 1080 sur la puce intégrée de ce PC, pour une limite de 1,5. À reprendre dans la mesure finale.
 - Météo : les sons ont été mesurés, pas écoutés.
+- **Corrigé, circulation** : le joueur n'était parfois plus trouvé par les voitures au second lancement du jeu, car une minuterie gardait l'heure du lancement d'avant.
+- **Corrigé, météo** : à la coupure de courant, le halo d'un lampadaire restait jusqu'à une demi-seconde dans la pluie.
+- Essai « Autre tenue » : la tolérance passe de 0,85–1,15 s à 0,8–1,2 s, car la mesure commence une image en retard. Le jeu n'a pas changé.
+- Météo : feux de circulation, caméras et rideaux électriques n'existent pas encore dans le jeu. La coupure n'éteint donc que lampadaires, enseignes et fenêtres.
+- Météo : les passants n'ont pas de voiture à eux, donc personne ne court vers la sienne. Pas encore de police : la recherche ralentie par la pluie n'est pas branchée.
+- Météo : les phrases des habitants sont provisoires, à relire.
 - **Images du ciel** (`Assets/Resources/Meteo/Ciel`, quatre photos) : provisoires, origine et licence non notées quand elles ont été ajoutées. À vérifier ou à remplacer avant toute sortie.
 - L'essai « le café baisse d'autant » mesurait avant la fin du fondu de 1,5 s : il attend maintenant.
 

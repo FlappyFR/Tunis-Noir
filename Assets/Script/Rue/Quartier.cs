@@ -14,6 +14,8 @@ public class Quartier : MonoBehaviour
     private void OnDisable() => tous.Remove(this);
 
     public string Nom => nom;
+    /// <summary>Tous les quartiers de la scène, chacun une fois.</summary>
+    public static IEnumerable<string> Noms { get { var vus = new HashSet<string>(); foreach (var q in tous) if (q != null && vus.Add(q.nom)) yield return q.nom; } }
     public static string De(Vector3 p)
     {
         foreach (var q in tous) if (q != null && new Bounds(q.transform.position, q.taille).Contains(p)) return q.nom;

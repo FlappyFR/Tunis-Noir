@@ -869,13 +869,15 @@ public static class ThirdPersonControllerCache
 {
     private static ThirdPersonController cached;
     private static float nextSearch;
+    // Sans ça, l'heure de la partie précédente restait : au lancement suivant, personne ne voyait le joueur pendant plusieurs secondes
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] private static void Vider() { cached = null; nextSearch = 0f; }
 
     public static ThirdPersonController Get()
     {
         if (cached == null && Time.time >= nextSearch)
         {
             cached = Object.FindAnyObjectByType<ThirdPersonController>();
-            nextSearch = Time.time + 2f;
+            nextSearch = Time.time + 0.5f;
         }
         return cached;
     }

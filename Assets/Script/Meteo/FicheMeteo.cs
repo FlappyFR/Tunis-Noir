@@ -32,10 +32,20 @@ public class FicheMeteo : ScriptableObject
     [Header("Les gens")]
     public float pietons = 1f;
     public float voitures = 1f;
+    [Tooltip("Piétons et voitures de 11 h à 17 h, puis de 20 h à 2 h : la canicule vide la rue à midi et la remplit la nuit.")] public Vector2 aMidi = Vector2.one, leSoir = Vector2.one;
     [Tooltip("Multiplie la distance à laquelle on voit.")] public float vue = 1f;
     [Tooltip("Multiplie la distance à laquelle on entend.")] public float ouie = 1f;
     [Tooltip("Points de certitude en moins pour un témoin.")] public float gene;
 
+    /// <summary>L'état visé à cette heure, sans la température de la saison.</summary>
+    public EtatMeteo Etat(float direction, double heure)
+    {
+        var e = Etat(direction);
+        float h = (float)(heure - System.Math.Floor(heure / 24d) * 24d), midi = Mathf.Clamp01(Mathf.Min(h - 10.5f, 17.5f - h) * 2f), soir = Mathf.Clamp01(h > 12f ? (h - 19.5f) * 2f : (2.5f - h) * 2f);
+        e.pietons *= Mathf.Lerp(Mathf.Lerp(1f, aMidi.x, midi), leSoir.x, soir);
+        e.voitures *= Mathf.Lerp(Mathf.Lerp(1f, aMidi.y, midi), leSoir.y, soir);
+        return e;
+    }
     /// <summary>L'état visé, sans la température de la saison.</summary>
     public EtatMeteo Etat(float direction) => new EtatMeteo
     {
@@ -73,7 +83,7 @@ public class FicheMeteo : ScriptableObject
             case Ciel.Deluge: T("Déluge", 100f, 80f, 45f, 250f, -8f, 0.2f, 97f); spectaculaire = true; passage = 90f; Q(1f, 2f); G(0.05f, 0.25f, 0.35f, 0.4f, 30f); break;
             case Ciel.VentFort: T("Vent fort", 30f, 0f, 70f, 8000f, -3f, 0.95f, 50f); Q(4f, 12f); G(0.7f, 0.95f, 1f, 0.7f); break;
             case Ciel.VentDeSable: T("Vent de sable", 40f, 0f, 65f, 150f, 7f, 0.45f, 18f); poussiere = 1f; spectaculaire = true; passage = 120f; Q(2f, 5f, 11f, 16f); G(0.1f, 0.4f, 0.35f, 0.5f, 40f); break;
-            case Ciel.Canicule: T("Canicule", 0f, 0f, 8f, 6000f, 9f, 1.05f, 25f); break;
+            case Ciel.Canicule: T("Canicule", 0f, 0f, 8f, 6000f, 9f, 1.05f, 25f); (aMidi, leSoir) = (new Vector2(0.25f, 0.7f), new Vector2(1.3f, 1f)); break;
             case Ciel.Neige: T("Neige", 100f, 0f, 5f, 600f, -9f, 1.4f, 85f); neige = 1f; G(1.3f, 0.3f, 0.8f, 0.6f); break;
         }
     }

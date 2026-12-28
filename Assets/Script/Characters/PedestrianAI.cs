@@ -147,6 +147,16 @@ public class PedestrianAI : MonoBehaviour, ICibleVivante, IGuetteur
     /// <summary>Un autre script le fait marcher (salut, poste, conversation). Il continue de surveiller les dangers. À redemander à chaque image.</summary>
     public void Prendre() => prisJusqua = Time.frameCount + 1;
     private bool Pris => Time.frameCount <= prisJusqua;
+    /// <summary>L'envoie là, en contournant les obstacles, tant qu'il n'a pas peur. À redemander à chaque image. Vrai : il y est.</summary>
+    public bool Aller(Vector3 ou, float vitesse, float pres, Vector3 face = default)
+    {
+        if (state is not (State.Walking or State.Idle) || corps != null && (!corps.Debout || !blesse.PeutAgir || suite != null && suite.Dirige || secours != null && secours.EnCours)) return false;
+        Prendre();
+        Vector3 d = Flat(ou - transform.position);
+        bool arrive = d.magnitude < pres;
+        Locomote(arrive ? Vector3.zero : SteerThrottled(d.normalized, Mathf.Min(1.5f, d.magnitude)), arrive ? 0f : vitesse * InjuryFactor, walkTurnTime, Time.deltaTime, arrive ? face : default);
+        return arrive;
+    }
     private int prisJusqua = -1;
 
     // Distance (vue de dessus) entre un point et la zone de marche : 0 si le point est dedans
@@ -542,6 +552,7 @@ public class PedestrianAI : MonoBehaviour, ICibleVivante, IGuetteur
 
             Vector3 threatPos = threat.transform.position;
             float noticeDistance = threat.DistanceRemarquee > 0f ? threat.DistanceRemarquee : detectionDistance;
+            noticeDistance = Mathf.Max(alwaysNoticeDistance, noticeDistance * SensMeteo.Vue);
             if (Vector3.Distance(threatPos, transform.position) > noticeDistance) continue;
 
             // Déjà en fuite : il suffit que la menace soit toujours là et visible pour continuer à fuir

@@ -79,7 +79,7 @@ public class CielMeteo : MonoBehaviour
         t = Color.Lerp(t, new Color(0.92f, 0.86f, 1.08f), orage * 0.7f);
         t = Color.Lerp(t, new Color(1.18f, 0.88f, 0.55f), e.poussiere);
         if (e.neige > 0f) t = Color.Lerp(t, new Color(0.88f, 0.97f, 1.18f), e.neige);
-        float diffus = e.lumiere * Mathf.Lerp(1f, 1.45f, voile) + Eclair * (1.4f - clair * 0.7f);
+        float diffus = e.lumiere * Mathf.Lerp(1f, 1.45f, voile) + Eclair * (0.7f - clair * 0.4f);
         // La nuit, un ciel couvert renvoie un peu la lumière de la ville : on distingue toujours quelqu'un à 15 m
         diffus = Mathf.Lerp(Mathf.Max(diffus, 0.85f), diffus, clair);
         RenderSettings.ambientSkyColor *= t * diffus; RenderSettings.ambientEquatorColor *= t * diffus; RenderSettings.ambientGroundColor *= t * diffus; RenderSettings.ambientLight *= t * diffus;
@@ -99,7 +99,7 @@ public class CielMeteo : MonoBehaviour
         horizon = Color.Lerp(horizon, Color.Lerp(new Color(0.060f, 0.036f, 0.018f), new Color(0.74f, 0.47f, 0.22f), clair) * (0.55f + e.lumiere), e.poussiere);
         if (e.neige > 0f) horizon = Color.Lerp(horizon, Color.Lerp(new Color(0.075f, 0.085f, 0.115f), new Color(0.75f, 0.79f, 0.85f), clair), e.neige);
         horizon = Color.Lerp(horizon, new Color(0.88f, 0.87f, 0.83f), EtatMeteo.Passage(36f, 42f, e.temperature) * clair * 0.6f * (1f - e.poussiere));
-        horizon += new Color(0.5f, 0.55f, 0.7f) * (Eclair * 0.3f);
+        horizon += new Color(0.5f, 0.55f, 0.7f) * (Eclair * 0.22f);
         horizon.a = 1f;
         Brouillard = horizon;
         if (!EffetsEau.CameraDansLEau)
@@ -241,7 +241,7 @@ public class CielMeteo : MonoBehaviour
         for (int i = 0; i < n; i++)
         {
             var l = proches[i].l;
-            if (l == null) { lampes[i] = teintes[i] = Vector4.zero; continue; }
+            if (l == null || !l.isActiveAndEnabled) { lampes[i] = teintes[i] = Vector4.zero; continue; }
             Vector3 p = l.transform.position;
             lampes[i] = new Vector4(p.x, p.y, p.z, l.range);
             teintes[i] = l.color.linear * (l.useColorTemperature ? Mathf.CorrelatedColorTemperatureToRGB(l.colorTemperature) : Color.white) * (0.05f * Mathf.Min(1.5f, Mathf.Sqrt(Mathf.Max(0f, l.intensity)) * 0.4f));

@@ -66,6 +66,7 @@ public static partial class SceneEssai
         carte.cases = new Vector2Int(20, 520);
         Physics.SyncTransforms();
         FabriqueMeteo.Mesurer(carte);
+        GensDuQuartier(g, metal, toile);
         EauDuQuartier(g);
     }
     static partial void EauDuQuartier(Transform g);

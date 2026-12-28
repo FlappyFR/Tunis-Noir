@@ -440,10 +440,11 @@ public class ArmeAFeu : MonoBehaviour
     // Les passants qui entendent le tir paniquent
     private void PrevenirLesTemoins()
     {
-        Adrenaline.Tirer(transform.position, Fiche.BruitDuTir, gameObject);
+        float portee = Fiche.BruitDuTir * SensMeteo.Ouie; // la pluie et le tonnerre le couvrent
+        Adrenaline.Tirer(transform.position, portee, gameObject);
         foreach (var passant in PedestrianAI.All)
         {
-            if (passant != null && Vector3.Distance(passant.transform.position, transform.position) <= Fiche.BruitDuTir)
+            if (passant != null && Vector3.Distance(passant.transform.position, transform.position) <= portee)
                 passant.Panic(transform.position, false);
         }
     }

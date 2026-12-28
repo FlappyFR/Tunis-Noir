@@ -53,7 +53,12 @@ public partial class Reconnaissance : MonoBehaviour
     public GesteSocial Gestes => gestes;
     public string NomDuJoueur => ReglagesRue.ParDefaut.nomDuJoueur != "" ? ReglagesRue.ParDefaut.nomDuJoueur : surnomDuJoueur;
     /// <summary>Distance à laquelle il reconnaît le joueur en ce moment (m). 0 : visage caché.</summary>
-    public float DistanceDeReconnaissance => ApparenceDuJoueur.VisageCache ? 0f : Familiarite.Distance(Lien.valeur, false, FaitNuit);
+    public float DistanceDeReconnaissance => ApparenceDuJoueur.VisageCache ? 0f : Familiarite.Distance(Lien.valeur, false, FaitNuit) * SensMeteo.Vue;
+    /// <summary>Le temps ou une mission lui donne un autre poste : où, et vers où il regarde. Nul : le sien.</summary>
+    public (Vector3 ou, Vector3 face, float vitesse)? PosteImpose { get; set; }
+    /// <summary>Il se tient à son poste, le sien ou celui qu'on lui a donné.</summary>
+    public bool AuPoste => Vector3.ProjectOnPlane((PosteImpose?.ou ?? poste) - transform.position, Vector3.up).magnitude < 0.8f;
+    public Vector3 Poste => poste;
     public static bool FaitNuit => JourEtNuit.FaitNuit || HeureJeu.Moment == MomentDuJour.Nuit;
 
     private static ReglagesRue R => ReglagesRue.ParDefaut;
@@ -169,7 +174,7 @@ public partial class Reconnaissance : MonoBehaviour
     private string voitureVue = ""; // retenue quand elle est passée : avant cela, elle est encore nouvelle
 
     private float Portee(in JoueurDansLaRue j) =>
-        ApparenceDuJoueur.VisageCache ? 0f : Familiarite.Distance(Lien.valeur, j.enVoiture && Familiarite.ConnaitLaVoiture(Lien, j.voiture), FaitNuit);
+        ApparenceDuJoueur.VisageCache ? 0f : Familiarite.Distance(Lien.valeur, j.enVoiture && Familiarite.ConnaitLaVoiture(Lien, j.voiture), FaitNuit) * SensMeteo.Vue;
 
     private static readonly RaycastHit[] touches = new RaycastHit[12];
     private bool Voit(in JoueurDansLaRue j)
@@ -328,6 +333,7 @@ public partial class Reconnaissance : MonoBehaviour
     private void TenirLePoste(Vector3 face = default)
     {
         if (!resteAuPoste) { if (face != default) { PrendreLesJambes(); corps.Avancer(Vector3.zero, 0f, face); } return; }
+        if (PosteImpose is { } m) { Aller(m.ou, 0.35f, m.vitesse, m.face); return; }
         Aller(poste, 0.35f, 1.35f, face != default && face.sqrMagnitude > 0.01f && Vector3.Angle(face, faceAuPoste) < 100f ? face : faceAuPoste);
     }
 

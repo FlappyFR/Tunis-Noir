@@ -170,20 +170,22 @@ public static class LaRue
 
     private static void ChercherLesTemoins(ActeDeRue a)
     {
+        bool nuit = Reconnaissance.FaitNuit;
+        float vue = R.vue * SensMeteo.Vue; // pluie, brume et sable rapprochent tout le monde
         Vector3 fait = a.lieu + Vector3.up * 1.2f, auteur = a.auteur.transform.position + Vector3.up * 1.5f;
         foreach (var z in ZonesDuCorps.Tous)
         {
             if (z == null || z.gameObject == a.auteur || z.gameObject == a.victime.gameObject || z.TryGetComponent<EtatBlesse>(out var e) && !e.Conscient) continue;
             Vector3 oeil = z.transform.position + Vector3.up * 1.6f;
             float loin = Vector3.Distance(oeil, auteur);
-            if (Mathf.Min(loin, Vector3.Distance(oeil, fait)) > R.vue || !Voit(z.transform, oeil, auteur, a) && !Voit(z.transform, oeil, fait, a)) continue;
-            a.temoins.Add(new Temoin { qui = z.gameObject, certitude = Mathf.Clamp(100f - loin / R.vue * 60f, 10f, 100f), visage = loin < 15f, arme = loin < 25f });
+            if (Mathf.Min(loin, Vector3.Distance(oeil, fait)) > vue || !Voit(z.transform, oeil, auteur, a) && !Voit(z.transform, oeil, fait, a)) continue;
+            a.temoins.Add(new Temoin { qui = z.gameObject, certitude = SensMeteo.Certitude(loin, R.vue, nuit), visage = loin < 15f * SensMeteo.Vue, arme = loin < 25f * SensMeteo.Vue });
         }
         // La victime encore consciente a tout vu, et de près
         if (a.victime.EstVivant && a.victime.Sante.Issue != Issue.Mort && a.acte != Acte.LaisserPartir)
         {
             float loin = Vector3.Distance(a.lieu, a.auteur.transform.position);
-            a.temoins.Add(new Temoin { qui = a.victime.gameObject, certitude = Mathf.Min(100f, Mathf.Clamp(100f - loin / R.vue * 60f, 10f, 100f) + R.certitudeDuSurvivant), visage = true, voix = true, arme = true });
+            a.temoins.Add(new Temoin { qui = a.victime.gameObject, certitude = SensMeteo.Certitude(loin, R.vue, nuit, R.certitudeDuSurvivant), visage = true, voix = true, arme = true });
         }
     }
 

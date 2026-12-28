@@ -349,6 +349,36 @@ public class VehicleDeformation : MonoBehaviour
         return Deform(impactPoints, impactDirections, impactRadii, impactDepths, 1, impactSpeed);
     }
 
+    /// <summary>Un grêlon : une bosse de quelques millimètres sur le toit ou le capot. Ne compte pas comme un choc, n'abîme rien d'autre.</summary>
+    public void Grelonner()
+    {
+        if (meshes.Count == 0 || grelons >= 24) return;
+        // Une tôle large et haute : toit, capot ou coffre
+        float haut = 0f;
+        foreach (var m in meshes) haut = Mathf.Max(haut, m.WorldBounds.max.y);
+        float plancher = transform.position.y + (haut - transform.position.y) * 0.55f;
+        tolesPlates.Clear();
+        foreach (var m in meshes) { Bounds b = m.WorldBounds; if (b.size.x * b.size.z > 0.5f && b.max.y > plancher) tolesPlates.Add(b); }
+        if (tolesPlates.Count == 0) return;
+        Bounds t = tolesPlates[UnityEngine.Random.Range(0, tolesPlates.Count)];
+        var p = new Vector3(UnityEngine.Random.Range(t.min.x, t.max.x), t.max.y, UnityEngine.Random.Range(t.min.z, t.max.z));
+        p = SnapToBody(p, Vector3.down);
+        float creux = UnityEngine.Random.Range(0.003f, 0.007f);
+        bool touche = false;
+        foreach (var m in meshes)
+        {
+            Bounds b = m.WorldBounds; b.Expand(0.28f);
+            if (!b.Contains(p)) continue;
+            m.AddDent(p, Vector3.down, 0.14f, creux, maxDisplacement);
+            touche |= m.Commit();
+        }
+        if (touche) grelons++;
+    }
+    private static readonly List<Bounds> tolesPlates = new List<Bounds>();
+    private int grelons;
+    /// <summary>Petites bosses de grêle reçues.</summary>
+    public int Grelons => grelons;
+
     // Tous les points d'un même choc, avec un seul envoi de chaque mesh à la carte graphique
     private bool Deform(Vector3[] points, Vector3[] directions, float[] radii, float[] depths, int count, float impactSpeed)
     {

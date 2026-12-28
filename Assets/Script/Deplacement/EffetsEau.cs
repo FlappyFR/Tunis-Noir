@@ -39,8 +39,8 @@ public class EffetsEau : MonoBehaviour
 
     /// <summary>Le brouillard est celui de l'eau : la météo n'y touche pas.</summary>
     public static bool CameraDansLEau { get; private set; }
-    private static ParticleSystem gouttes, ronds, bulles, traces;
-    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] private static void Vider() { gouttes = ronds = bulles = traces = null; CameraDansLEau = false; }
+    private static ParticleSystem gouttes, ronds, bulles;
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] private static void Vider() { gouttes = ronds = bulles = null; CameraDansLEau = false; }
 
     private static SonsDuCorps Sons => SonsDuCorps.ParDefaut;
 
@@ -123,9 +123,9 @@ public class EffetsEau : MonoBehaviour
             Rond(e, 0.35f + 0.5f * force, 0.5f);
             SonsDuJeu.Jouer(Sons.pasDansLEau, e, 1.5f, 25f, Mathf.Lerp(0.35f, 1f, force));
         }
-        else if (mouille.Valeur > 0.08f && moteur.AuSol && moteur.Rayon(p + Vector3.up * 0.25f, Vector3.down, 0.6f, out var sol) && sol.normal.y > 0.9f)
+        else if (TracesMouillees.Marcher(moteur, p, squelette.Jambes[pied].pointe.position - p, mouille.Valeur))
         {
-            Trace(sol.point, squelette.Jambes[pied].pointe.position - p, mouille.Valeur);
+            Traces++;
             if (mouille.Valeur > 0.5f && v > 0.5f) SonsDuJeu.Jouer(Sons.pasDansLEau, p, 1f, 10f, 0.16f);
         }
     }
@@ -315,7 +315,7 @@ public class EffetsEau : MonoBehaviour
     // Particules
     // ------------------------------------------------------------------
 
-    private static ParticleSystem Creer(string nom, int max, ParticleSystemRenderMode mode, float gravite)
+    internal static ParticleSystem Creer(string nom, int max, ParticleSystemRenderMode mode, float gravite)
     {
         var ps = new GameObject(nom).AddComponent<ParticleSystem>();
         ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
@@ -332,7 +332,7 @@ public class EffetsEau : MonoBehaviour
         return ps;
     }
 
-    private static void Disparaitre(ParticleSystem ps, float debut)
+    internal static void Disparaitre(ParticleSystem ps, float debut)
     {
         var c = ps.colorOverLifetime;
         c.enabled = true;
@@ -395,17 +395,5 @@ public class EffetsEau : MonoBehaviour
         float vie = Mathf.Clamp((nage.Eau.Surface - p.y) / 0.5f, 0.15f, 7f);
         bulles.Emit(new ParticleSystem.EmitParams { position = p, velocity = v + Vector3.up * 0.3f, startSize = taille * 1.6f, startLifetime = vie, startColor = new Color(0.85f, 0.96f, 1f, opacite) }, 1);
         Bulles++;
-    }
-
-    private void Trace(Vector3 p, Vector3 vers, float force)
-    {
-        if (traces == null)
-        {
-            traces = Creer("Traces mouillées", 220, ParticleSystemRenderMode.HorizontalBillboard, 0f);
-            Disparaitre(traces, 0.4f);
-        }
-        float cap = Quaternion.LookRotation(Vector3.ProjectOnPlane(vers, Vector3.up)).eulerAngles.y;
-        traces.Emit(new ParticleSystem.EmitParams { position = p + Vector3.up * 0.012f + Quaternion.Euler(0f, cap, 0f) * Vector3.forward * 0.07f, startSize3D = new Vector3(0.15f, 0.36f, 1f), rotation3D = new Vector3(0f, 0f, cap), startLifetime = Random.Range(18f, 28f), startColor = new Color(0.05f, 0.05f, 0.055f, 0.55f * Mathf.Clamp01(force * 1.3f)) }, 1);
-        Traces++;
     }
 }

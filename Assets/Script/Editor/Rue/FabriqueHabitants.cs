@@ -21,6 +21,10 @@ public static class FabriqueHabitants
         s.AppendLine(Habitant("Moncef", "Male_Adult_03", "m004", "epicier_moncef", "mon fils", 0.45f, 0.35f, TypeDePersonne.PersonneAgee, "une bouteille d'eau", 800, "Et voilà mon fils, bien fraîche.", "Tiens, je t'ai gardé le journal."));
         s.AppendLine(Habitant("Walid", "Male_Adult_08", "m014", "serveur_walid", "champion", 0.5f, 0.55f, TypeDePersonne.Employe, "un café", 1000, "Un express pour {0}, un !", "Ta table est libre, je l'ai gardée."));
         s.AppendLine(Habitant("Am Salah", "Male_Adult_05", "m009", "pecheur_salah", "capitaine", 0.7f, 0.25f, TypeDePersonne.Travailleur, "", 0, "", "Il me reste un loup de ce matin. Il est pour toi."));
+        // Le faux quartier de la météo : mêmes modèles, en attendant d'autres visages
+        s.AppendLine(Habitant("Si Béchir", "Male_Adult_03", "m004", "vieux_bechir", "mon petit", 0.8f, 0.4f, TypeDePersonne.PersonneAgee, "", 0, "", ""));
+        s.AppendLine(Habitant("Nizar", "Male_Adult_08", "m014", "serveur_nizar", "chef", 0.45f, 0.6f, TypeDePersonne.Employe, "", 0, "", ""));
+        s.AppendLine(Habitant("Am Hédi", "Male_Adult_05", "m009", "pecheur_hedi", "capitaine", 0.7f, 0.2f, TypeDePersonne.Travailleur, "", 0, "", ""));
         AssetDatabase.SaveAssets();
         return s.ToString();
     }

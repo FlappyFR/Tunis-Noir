@@ -1,0 +1,50 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+/// <summary>
+/// Le courant, quartier par quartier (docs/METEO.md, partie 2). Coupé : lampadaires, enseignes et fenêtres s'éteignent d'un coup. Feux de circulation, caméras et rideaux électriques n'existent pas encore : ils n'auront qu'à lire Coupe().
+/// </summary>
+public static class Courant
+{
+    [Serializable] public class Panne { public string quartier = ""; public double de, fin; public string raison = ""; }
+    [Serializable] private class Donnees { public List<Panne> pannes = new List<Panne>(); }
+    private static Donnees d = new Donnees();
+    private static readonly HashSet<string> coupes = new HashSet<string>();
+
+    /// <summary>Le courant vient de partir (vrai) ou de revenir (faux) dans ce quartier.</summary>
+    public static event Action<string, bool> Change;
+    public static IReadOnlyList<Panne> Pannes => d.pannes;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] private static void Vider() { d = new Donnees(); coupes.Clear(); Change = null; }
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterAssembliesLoaded)]
+    private static void Ecouter()
+    {
+        EtatTelephone.AvantDEnregistrer += () => EtatTelephone.Actuel.Ecrire("courant", d);
+        EtatTelephone.Charge += () => d = EtatTelephone.Actuel.Lire<Donnees>("courant");
+        d = EtatTelephone.Actuel.Lire<Donnees>("courant");
+    }
+
+    /// <summary>Coupe ce quartier. debut : voir HeureJeu.Total ; minutes : réelles.</summary>
+    public static Panne Couper(string quartier, double debut, float minutes, string raison)
+    {
+        var p = new Panne { quartier = quartier, de = debut, fin = debut + minutes * 60d / 150d, raison = raison };
+        d.pannes.Add(p);
+        return p;
+    }
+    public static void Retablir(string quartier) => d.pannes.RemoveAll(p => p.quartier == quartier);
+
+    public static bool Coupee(string quartier) => coupes.Count > 0 && coupes.Contains(quartier);
+    public static bool Coupe(Vector3 place) => coupes.Count > 0 && coupes.Contains(Quartier.De(place));
+
+    internal static void Rafraichir()
+    {
+        if (d.pannes.Count == 0 && coupes.Count == 0) return;
+        double t = HeureJeu.Total;
+        d.pannes.RemoveAll(p => p.fin <= t);
+        foreach (var p in d.pannes) if (p.de <= t && coupes.Add(p.quartier)) Change?.Invoke(p.quartier, true);
+        List<string> rendus = null;
+        foreach (var q in coupes) if (!d.pannes.Exists(p => p.quartier == q && p.de <= t)) (rendus ??= new List<string>()).Add(q);
+        if (rendus != null) foreach (var q in rendus) { coupes.Remove(q); Change?.Invoke(q, false); }
+    }
+}
