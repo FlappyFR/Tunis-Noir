@@ -20,7 +20,7 @@ public static class Familiarite
         public string cle;
         public float valeur, sommet;
         /// <summary>Jour du dernier gain de chaque sorte, et dernier jour où il a vu le joueur.</summary>
-        public int vu = Jamais, repondu = Jamais, parle = Jamais, dernierJour = Jamais, retenu = Jamais, garde = Jamais, prevenu = Jamais;
+        public int vu = Jamais, repondu = Jamais, parle = Jamais, dernierJour = Jamais, retenu = Jamais, garde = Jamais, prevenu = Jamais, partage = Jamais;
         /// <summary>Jours d'absence avant la dernière rencontre, tant qu'il n'en a pas parlé.</summary>
         public int absence;
         public int ignores;
@@ -112,6 +112,8 @@ public static class Familiarite
     public static void Repondre(Lien l) { l.ignores = 0; l.boude = false; UneFoisParJour(l, ref l.repondu, R.gainSalut); change = true; }
     /// <summary>Le joueur lui parle ou lui achète quelque chose.</summary>
     public static void Parler(Lien l) => UneFoisParJour(l, ref l.parle, R.gainParole);
+    /// <summary>Il marche sous le parapluie du joueur. Vrai : la première fois de la journée.</summary>
+    public static bool Partager(Lien l, float gain) { if (l.partage == HeureJeu.Jour) return false; l.partage = HeureJeu.Jour; Ajouter(l, gain); return true; }
     /// <summary>Le joueur lui rend service (une mission peut l'appeler).</summary>
     public static void RendreService(string cle) => Ajouter(De(cle), R.gainService);
     /// <summary>Ils vivent un moment fort ensemble (une mission peut l'appeler).</summary>

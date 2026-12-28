@@ -18,6 +18,12 @@ public class Desequilibre : MonoBehaviour
 
     public bool EnCours => etat != null && etat.EnCours;
     public int Nombre { get; private set; }
+    /// <summary>Dérapages sur un carrelage mouillé : l'avertissement avant la chute (docs/METEO.md, partie 6).</summary>
+    public int Derapages { get; private set; }
+    /// <summary>Le temps qu'il a pour redresser, puis le repos avant de pouvoir glisser encore.</summary>
+    public const float Avertissement = 0.35f, ReposCarrelage = 60f;
+    private float debutDerapage = -1f, dernierCarrelage = -100f;
+    private Vector3 sensDuDerapage;
 
     private MoteurDeplacement moteur;
     private GestionnaireEtats etats;
@@ -70,6 +76,13 @@ public class Desequilibre : MonoBehaviour
         }
         float y = transform.position.y, monte = y - yAvant;
         yAvant = y;
+        if (debutDerapage >= 0f)
+        {
+            // Les pieds partent tout droit ; s'il insiste, il trébuche
+            if (moteur.enabled && !moteur.Pilote && moteur.AuSol) moteur.Pousser(sensDuDerapage * (1.6f * dt));
+            if (Time.time - debutDerapage > Avertissement) { debutDerapage = -1f; if (moteur.AllureVoulue == Allure.Sprint && moteur.DirectionVoulue.sqrMagnitude > 0.2f && Vector3.Angle(sensDuDerapage, moteur.DirectionVoulue) > 50f) Trebucher(sensDuDerapage, 0.6f); }
+            return;
+        }
         if (!moteur.enabled || moteur.Pilote || !moteur.AuSol || moteur.Allure != Allure.Sprint || moteur.VitesseSol < vitesseMinimum || moteur.SurEscalier || etats.Corps != null) { tourne = false; return; }
         // Un obstacle bas pris en pleine course (une marche d'escalier ou une pente ne comptent pas)
         if (monte > 0.05f && !moteur.SurEscalier && Mathf.Abs(moteur.Pente) < 8f && Time.time - dernier > repos && Marche(out float h) && h >= 0.1f && h <= 0.36f && Random.value < chances.x) { Trebucher(moteur.Vitesse, 0.6f); return; }
@@ -78,6 +91,12 @@ public class Desequilibre : MonoBehaviour
         if (serre && !tourne && Time.time - dernierVirage > 1.5f)
         {
             dernierVirage = Time.time;
+            if (Time.time - dernierCarrelage > ReposCarrelage && Vector3.Angle(moteur.Vitesse, moteur.DirectionVoulue) > 90f && SolLisse.Glisse(moteur))
+            {
+                (debutDerapage, dernierCarrelage, sensDuDerapage, tourne) = (Time.time, Time.time, moteur.Vitesse.normalized, true);
+                Derapages++; SonsDuJeu.Jouer(SonsDuCorps.ParDefaut.pasDansLEau, transform.position, 1.2f, 16f, 0.6f);
+                return;
+            }
             if (Time.time - dernier > repos && Random.value < chances.y) Trebucher(moteur.Vitesse, 0.4f);
         }
         tourne = serre;

@@ -40,6 +40,7 @@ public class Suspension : MonoBehaviour
     private readonly Vector3[] tenues = new Vector3[2], departs = new Vector3[2];
     private readonly float[] pas = { 1f, 1f };
     private float glisse, vitesse, sol;
+    private float mouille = 1f, prise;
     private bool lachee;
     private ThirdPersonController personnage;
     private CommandesJoueur commandes;
@@ -76,10 +77,11 @@ public class Suspension : MonoBehaviour
         bord = b;
         (tenues[0], tenues[1], pas[0], pas[1]) = (gauche, droite, 1f, 1f);
         glisse = vitesse = 0f;
+        mouille = CorpsMeteo.Bord(b.point); prise = 0f;
         lachee = false;
         saut.Oublier();
         moteur.QuitterLeSol(); // il ne touche plus le sol, mais il ne tombe pas : l'état tient le corps
-        moteur.Souffle.ParSeconde = souffle;
+        moteur.Souffle.ParSeconde = souffle * mouille;
         if (corps.GesteEnCours != Geste.SuspenduAttente) corps.Jouer(Geste.SuspenduAttente, 0.25f);
         BordAttrape?.Invoke();
         return true;
@@ -123,7 +125,8 @@ public class Suspension : MonoBehaviour
         if (moteur.AuSol && !moteur.Pilote) DernierBordLache = float.PositiveInfinity;
         if (!etat.EnCours) return;
         float dt = Time.deltaTime;
-        moteur.Souffle.ParSeconde = souffle;
+        moteur.Souffle.ParSeconde = souffle * mouille;
+        prise += dt;
         if (regard != null && moteur.DirectionVoulue.sqrMagnitude < 0.01f) regard.Attirer(4, bord.point + Vector3.up * 0.3f, 0.2f);
 
         // Plus de souffle : les doigts glissent
@@ -137,6 +140,7 @@ public class Suspension : MonoBehaviour
         DeCote(dt);
         Vector3 place = Place(bord);
         place.y -= glisse > 0f ? 0.03f * Mathf.Clamp01(glisse / dureeGlisse) : 0f;
+        if (mouille > 1f && prise < 0.7f) place.y -= 0.025f * Mathf.Sin(prise / 0.7f * Mathf.PI); // bord mouillé : les doigts glissent un peu, puis tiennent
         transform.SetPositionAndRotation(Vector3.MoveTowards(transform.position, place, 1.5f * dt), Quaternion.RotateTowards(transform.rotation, Quaternion.LookRotation(-bord.normale), 240f * dt));
         Mains(dt);
         prises.Mur(bord, true);

@@ -20,6 +20,8 @@ public class Sang : MonoBehaviour
         public Quaternion rotation;
         public float debut, finale, duree;
         public bool sol;
+        public float lave, regarde; // effacé par la pluie ou le sable ; prochain coup d'œil vers le ciel
+        public bool abrite;
     }
 
     private static Sang instance;
@@ -142,7 +144,7 @@ public class Sang : MonoBehaviour
 
     private static void Choisir(Tache t, int numero)
     {
-        t.debut = Time.time;
+        t.debut = Time.time; t.lave = t.regarde = 0f; t.projecteur.fadeFactor = 1f;
         t.projecteur.uvScale = new Vector2(0.25f, 0.25f);
         t.projecteur.uvBias = new Vector2(numero % 4 * 0.25f, (3 - numero / 4) * 0.25f);
     }
@@ -176,6 +178,8 @@ public class Sang : MonoBehaviour
     // Après les animations, l'IK et la physique
     private void LateUpdate()
     {
+        float efface = TracesEffacees.Maintenant * Time.deltaTime;
+        if (efface > 0f) { foreach (var t in sols) Laver(t, efface); foreach (var t in corps) Laver(t, efface); }
         foreach (var t in corps)
         {
             if (!t.projecteur.gameObject.activeSelf) continue;
@@ -185,6 +189,18 @@ public class Sang : MonoBehaviour
             t.projecteur.transform.SetPositionAndRotation(os.TransformPoint(t.point), os.rotation * t.rotation);
         }
         foreach (var t in sols) if (t.projecteur.gameObject.activeSelf && Time.time - t.debut < t.duree + 0.5f) Grandir(t, t.projecteur.size.x);
+    }
+
+    // Dehors seulement. Sur les gens, une plaie qui n'est pas soignée tache encore
+    private static void Laver(Tache t, float efface)
+    {
+        if (!t.projecteur.gameObject.activeSelf) return;
+        if (Time.time >= t.regarde) { t.regarde = Time.time + 1.5f; t.abrite = CarteAbri.Abrite(t.projecteur.transform.position + Vector3.up * (t.sol ? 0.4f : 0.9f)); }
+        if (t.abrite) return;
+        float reste = t.sol || t.plaie == null || t.plaie.soignee ? 0f : 0.45f;
+        t.lave = Mathf.Min(1f - reste, t.lave + efface);
+        t.projecteur.fadeFactor = 1f - t.lave;
+        if (t.lave >= 1f) { t.plaie = null; t.projecteur.gameObject.SetActive(false); }
     }
 
     private static void Grandir(Tache t, float debut)

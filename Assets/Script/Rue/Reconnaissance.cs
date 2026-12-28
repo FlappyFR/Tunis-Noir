@@ -174,7 +174,8 @@ public partial class Reconnaissance : MonoBehaviour
     private string voitureVue = ""; // retenue quand elle est passée : avant cela, elle est encore nouvelle
 
     private float Portee(in JoueurDansLaRue j) =>
-        ApparenceDuJoueur.VisageCache ? 0f : Familiarite.Distance(Lien.valeur, j.enVoiture && Familiarite.ConnaitLaVoiture(Lien, j.voiture), FaitNuit) * SensMeteo.Vue;
+        ApparenceDuJoueur.VisageCache || j.embuee && !Familiarite.ConnaitLaVoiture(Lien, j.voiture) ? 0f : Familiarite.Distance(Lien.valeur, j.enVoiture && Familiarite.ConnaitLaVoiture(Lien, j.voiture), FaitNuit) * SensMeteo.Vue
+        * (1f - Parapluie.GeneDe(j.enVoiture || j.racine == null ? null : j.racine.gameObject, corps.Squelette.Tete.position) / 100f); // la toile lui cache le visage
 
     private static readonly RaycastHit[] touches = new RaycastHit[12];
     private bool Voit(in JoueurDansLaRue j)

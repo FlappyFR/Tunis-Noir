@@ -17,7 +17,7 @@ public class AmbianceConducteur : MonoBehaviour
     [Tooltip("Il commence à s'impatienter après ce temps derrière une voiture arrêtée, en secondes.")] [SerializeField] private float patience = 6f;
     [SerializeField] private float distance = 7f;
 
-    public enum Petit { Aucun, Tapoter, Front, Redresser, Bailler, Eventer, Coude, Passant, Retroviseur, PareSoleil, Souffler, LeverLaMain, Klaxonner }
+    public enum Petit { Aucun, Tapoter, Front, Redresser, Bailler, Eventer, Coude, Passant, Retroviseur, PareSoleil, Souffler, LeverLaMain, Klaxonner, Buee }
 
     /// <summary>Gestes au hasard permis. Coupé pendant les essais.</summary>
     public static bool Active { get; set; } = true;
@@ -38,6 +38,8 @@ public class AmbianceConducteur : MonoBehaviour
     private float prochain, t, calme, arrete, prochainRayon, etape;
     private Light soleil;
     private bool devant;
+    private Buee buee;
+    private float prochaineBuee;
     private static readonly RaycastHit[] touches = new RaycastHit[12];
     private static readonly Petit[] choix = { Petit.Tapoter, Petit.Front, Petit.Redresser, Petit.Bailler, Petit.Eventer, Petit.Coude, Petit.Passant, Petit.Retroviseur, Petit.PareSoleil };
 
@@ -81,6 +83,9 @@ public class AmbianceConducteur : MonoBehaviour
         if (EnCours != Petit.Aucun) { Jouer(dt); return; }
         bool tranquille = Tranquille;
         calme = tranquille ? calme + dt : 0f;
+        // Il n'y voit plus : en ligne droite ou à l'arrêt, il essuie. Rien à demander au joueur
+        if (buee == null || buee.gameObject != h.gameObject) h.TryGetComponent(out buee);
+        if (buee != null && buee.Valeur >= Buee.SeuilEssuyer && !buee.Ventilation && calme > 0.6f && Time.time > prochaineBuee && Faire(Petit.Buee)) { prochaineBuee = Time.time + 20f; return; }
         if (!Active) return;
         Embouteillage(dt, tranquille);
         if (EnCours != Petit.Aucun || calme < 0.8f || Time.time < prochain) return;
@@ -109,6 +114,7 @@ public class AmbianceConducteur : MonoBehaviour
             Petit.PareSoleil => Soleil(out bool baisser) && gestes.PareSoleil(baisser),
             Petit.LeverLaMain => gestes.LeverUneMain(),
             Petit.Klaxonner => Klaxonner(),
+            Petit.Buee => gestes.EssuyerLaBuee(),
             _ => false,
         };
         if (!ok) return false;

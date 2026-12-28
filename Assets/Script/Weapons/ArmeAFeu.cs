@@ -280,7 +280,7 @@ public class ArmeAFeu : MonoBehaviour
         }
 
         float tirage = tirageEnrayage != null ? tirageEnrayage() : UnityEngine.Random.value;
-        if (tirage < ConversionStats.ProbabiliteEnrayage(Mathf.Max(0f, Fiche.Fiabilite - Etat.usure)))
+        if (tirage < ConversionStats.ProbabiliteEnrayage(Mathf.Max(0f, Fiche.Fiabilite - Etat.usure)) * CorpsMeteo.Enrayage(transform.position)) // le sable : × 5
         {
             Etat.enrayee = true; // la balle ne part pas
             if (Modele != null) Modele.JouerEnrayage();

@@ -112,7 +112,7 @@ public class Grimper : MonoBehaviour
     {
         Vector3 v = moteur.Vitesse;
         if (!Preparer(b, g, duree, depuis, g == Geste.MonterPas ? 0.8f : 0.85f)) return false;
-        if (g == Geste.SeHisser || g == Geste.SuspenduRemonter || g == Geste.SortieBord) moteur.Souffle.Changer(souffleHisser);
+        if (g == Geste.SeHisser || g == Geste.SuspenduRemonter || g == Geste.SortieBord) moteur.Souffle.Changer(souffleHisser * CorpsMeteo.Bord(b.point));
         // Un dessus étroit : il passe de l'autre côté dans l'élan
         avanceEnsuite = b.epaisseur < 0.35f && b.placeDerriere;
         yArrivee = b.point.y;
@@ -125,7 +125,7 @@ public class Grimper : MonoBehaviour
     private bool Attraper(in Bord b)
     {
         if (!Preparer(b, Geste.AttraperBord, dureeAttraper + dureeRemonter, 0f, 0.9f)) return false;
-        moteur.Souffle.Changer(souffleHisser);
+        moteur.Souffle.Changer(souffleHisser * CorpsMeteo.Bord(b.point));
         remonteEnsuite = true;
         vitesse = mesures.duree / dureeAttraper;
         yArrivee = Mathf.Max(transform.position.y, b.point.y - suspension.Portee);

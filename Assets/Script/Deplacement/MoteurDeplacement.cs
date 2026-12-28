@@ -81,6 +81,8 @@ public class MoteurDeplacement : MonoBehaviour
 
     /// <summary>Contrôle de la trajectoire en l'air : 1 = normal, 0 = aucun.</summary>
     public float FacteurControleEnLair { get; set; } = 1f;
+    /// <summary>Contre le vent de sable : 0,85 (voir CorpsMeteo). 1 = normal.</summary>
+    public float FacteurMeteo { get; set; } = 1f;
     /// <summary>Normale du mur touché pendant cette image, ou zéro.</summary>
     public Vector3 MurTouche => contreUnMur ? normaleDuMur : Vector3.zero;
     /// <summary>Point de contact avec ce mur.</summary>
@@ -414,7 +416,7 @@ public class MoteurDeplacement : MonoBehaviour
         get
         {
             float normale = VitesseDeMarche > 0f && Allure is Allure.Marche or Allure.Trot ? VitesseDeMarche : Reglages.Ligne(Allure).vitesse;
-            float v = normale * MultiplicateurVitesse * FacteurMilieu * ReglagesDeplacement.FacteurMontee(Pente);
+            float v = normale * MultiplicateurVitesse * FacteurMilieu * FacteurMeteo * ReglagesDeplacement.FacteurMontee(Pente);
             if (SurEscalier) v = Mathf.Min(v, Reglages.VitesseEscalier(Allure));
             if (VitesseMaximale > 0f) v = Mathf.Min(v, VitesseMaximale);
             return Allure == Allure.Immobile ? 0f : v * DirectionVoulue.magnitude;

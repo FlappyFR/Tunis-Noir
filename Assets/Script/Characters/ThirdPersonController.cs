@@ -116,6 +116,7 @@ public class ThirdPersonController : MonoBehaviour
         Composant<PoseNage>();
         Composant<Apnee>();
         Composant<Mouille>();
+        Composant<CorpsMeteo>();
         Composant<EffetsEau>();
         Composant<Ramasser>();
         Composant<SoignerBlesse>();
@@ -125,6 +126,8 @@ public class ThirdPersonController : MonoBehaviour
         Composant<PanneauDeplacement>();
         Composant<PanneauBlessures>();
         Composant<PanneauTelephone>();
+        Composant<Parapluie>();
+        Composant<ParapluieDuJoueur>();
         Composant<SalutDuJoueur>();
         Composant<VitreEtVille>();
         Composant<PanneauRue>();

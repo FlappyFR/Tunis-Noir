@@ -78,10 +78,13 @@ public class PasserPorte : MonoBehaviour
     private void OnDisable() { fermer?.Disable(); Finir(); }
     private void OnDestroy() => fermer?.Dispose();
 
-    private bool ArmeEnMain => inventaire != null && inventaire.CaseVoulue != 0;
+    private Parapluie parapluie;
+    private int MainDuParapluie => (parapluie != null || TryGetComponent(out parapluie)) && parapluie.EnMain ? parapluie.Main : -1;
+    // La main droite est prise, par une arme ou un parapluie : la gauche ouvre
+    private bool ArmeEnMain => inventaire != null && inventaire.CaseVoulue != 0 || MainDuParapluie == 1;
     // Téléphone dans la main gauche : la droite ouvre. Avec une arme dans la droite, il pousse de l'épaule.
     private bool TelephoneEnMain => telephone != null && telephone.MainPrise;
-    private bool BrasOccupes => (arme != null && arme.Occupee) || !etats.HautLibre || (ArmeEnMain && TelephoneEnMain);
+    private bool BrasOccupes => (arme != null && arme.Occupee) || !etats.HautLibre || (ArmeEnMain && TelephoneEnMain) || MainDuParapluie == 0;
     private bool Vise => posture != null && posture.Fiche != null && posture.Actuelle != global::Posture.AuRepos;
 
     private void Update()

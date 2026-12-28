@@ -92,7 +92,7 @@ public class HabitantMeteo : MonoBehaviour
     {
         if (!Meteo.Actif && Actuelle == Famille.Beau) return;
         Deplacer();
-        if (Time.time < prochain) return;
+        if (Time.time < prochain || ParapluieDuJoueur.Avec == lui) return; // il marche sous le parapluie du joueur
         prochain = Time.time + 1f;
         var f = Meteo.Actif ? De(Meteo.Etat) : Famille.Beau;
         // Ceux qui tiennent boutique n'attendent pas qu'il soit là
@@ -194,7 +194,7 @@ public class HabitantMeteo : MonoBehaviour
     // Deux fois par heure de jeu, une traînée d'eau sur le trottoir, sèche en 40 s
     private bool Arroser()
     {
-        if (Time.time < prochainArrosage) return false;
+        if (Time.time < prochainArrosage || CaniculeMeteo.EauCoupee(Quartier.De(poste0))) return false;
         Vector3 cote = transform.parent != null ? transform.parent.forward : Vector3.forward, p = poste0 + cote * (arrose * 0.8f - 1.6f);
         if (Vector3.ProjectOnPlane(p - transform.position, Vector3.up).magnitude > 0.6f) { lui.PosteImpose = (p, cote, 1.1f); return true; }
         Vector3 devant = Vector3.Cross(Vector3.up, cote) * 0.9f;
@@ -249,6 +249,9 @@ public class HabitantMeteo : MonoBehaviour
         var j = JoueurDansLaRue.Lire();
         if (!j.existe || !j.Entend || (j.tete - transform.position).sqrMagnitude > 100f || !lui.Disponible || lui.Actuelle != Reconnaissance.Phase.Tranquille) return false;
         if (role == RoleDeRue.Pecheur && Actuelle == Famille.Pluie) { Annoncer(); return true; }
+        if (role == RoleDeRue.Serveur && Actuelle == Famille.Chaleur && CaniculeMeteo.EauCoupee(Quartier.De(poste0))) { Dire("Plus une goutte au robinet depuis ce matin. Le café, tu le veux en poudre ?"); return true; }
+        // Elle tend une bouteille à qui passe devant elle
+        if (role == RoleDeRue.MereDeFamille && Actuelle == Famille.Chaleur) { if (j.enVoiture || (j.tete - transform.position).sqrMagnitude > 16f) return false; if (CorpsMeteo.DuJoueur != null) CorpsMeteo.DuJoueur.Boire(); }
         if (!phrases.TryGetValue((role, Actuelle), out var l)) return true;
         Dire(l[Mathf.Min(l.Length - 1, (int)(fiche.Hasard(43 + HeureJeu.Jour) * l.Length))]);
         return true;

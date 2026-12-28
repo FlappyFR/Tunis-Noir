@@ -341,7 +341,8 @@ public class EffetsEau : MonoBehaviour
         c.color = g;
     }
 
-    private static void Goutte(Vector3 p, Vector3 v, float taille, float opacite)
+    /// <summary>Une goutte qui tombe.</summary>
+    internal static void Goutte(Vector3 p, Vector3 v, float taille, float opacite)
     {
         if (gouttes == null)
         {

@@ -154,14 +154,15 @@ public static class EssaisRueMeteo
     public static async Awaitable LesTroisHabitants(Banc b)
     {
         var vieux = Qui(RoleDeRue.VieuxMonsieur); var serveur = Qui(RoleDeRue.Serveur); var pecheur = Qui(RoleDeRue.Pecheur);
-        Vector3 chaise0 = vieux.chaise.position;
+        // Sa place d'origine : un essai d'avant a pu la déplacer
+        Vector3 chaise0 = (Vector3)typeof(HabitantMeteo).GetField("chaise0", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).GetValue(vieux);
         try
         {
             await b.Placer(Ici(2f, 0.05f, 30f), 0f);
             // Une averse de deux heures, au milieu de la journée
             EssaisCiel.Mettre(Ciel.GrandSoleil, 11.9f); SolMouille.Secher();
             // Un essai d'avant a pu les envoyer se mettre à l'abri : ils reviennent d'abord à leur place
-            await b.Jusqua(() => new[] { vieux, serveur, pecheur }.All(x => x.Actuelle == HabitantMeteo.Famille.Beau && x.GetComponent<Reconnaissance>().PosteImpose == null && x.GetComponent<Reconnaissance>().AuPoste), 25f);
+            await b.Jusqua(() => new[] { vieux, serveur, pecheur }.All(x => x.Actuelle == HabitantMeteo.Famille.Beau && x.GetComponent<Reconnaissance>().PosteImpose == null && x.GetComponent<Reconnaissance>().AuPoste) && Vector3.Distance(vieux.chaise.position, chaise0) < 0.02f, 25f);
             Climat.Imposer(HeureJeu.Jour, Ciel.Pluie, 12f, 2f); HeureJeu.Regler(HeureJeu.Jour, 12.45f);
             await b.Attendre(9f);
             float bouge = Vector3.ProjectOnPlane(vieux.chaise.position - chaise0, Vector3.up).magnitude;

@@ -86,6 +86,14 @@ public partial class Reconnaissance
     // ------------------------------------------------------------------
 
     public string Invite => vend != "" ? $"E : {vend} ({Portefeuille.Court(prix)})" : $"E : parler à {nom}";
+    private (string quoi, int prix, string phrase)? dHabitude;
+    /// <summary>Il vend autre chose pour un moment. Null : il reprend ce qu'il vend d'habitude.</summary>
+    public void Proposer(string quoi, int combien = 0, string phrase = "")
+    {
+        dHabitude ??= (vend, prix, phraseDeVente);
+        (vend, prix, phraseDeVente) = quoi != null ? (quoi, combien, phrase) : dHabitude.Value;
+        if (quoi == null) dHabitude = null;
+    }
     public bool PeutParler => corps != null && Disponible && Actuelle != Phase.Rentre;
 
     /// <summary>Le joueur lui parle, ou lui achète ce qu'il vend. Faux : il refuse.</summary>
@@ -96,9 +104,11 @@ public partial class Reconnaissance
         var avis = Avis;
         if (!ApparenceDuJoueur.VisageCache && avis.x <= R.respectBas && avis.y < R.peurHaute && Niveau != NiveauDeLien.Inconnu && vend == "") { Geste(GesteDeRue.DetournerLaTete); return false; }
         corps.Regard.Attirer(1, j.tete, 1.5f);
-        if (vend != "")
+        bool parapluie = vend == VendeurDeParapluies.Article && ParapluieDuJoueur.DuJoueur != null;
+        if (parapluie && ParapluieDuJoueur.DuJoueur.P.Possede) Parler("Tu en as déjà un. Tu veux le marier ?");
+        else if (vend != "")
         {
-            if (Portefeuille.PayerEnEspeces(prix)) Parler(phraseDeVente != "" ? phraseDeVente : $"Et voilà, {vend} !");
+            if (Portefeuille.PayerEnEspeces(prix)) { if (vend.Contains("d'eau") && CorpsMeteo.DuJoueur != null) CorpsMeteo.DuJoueur.Boire(); if (parapluie) ParapluieDuJoueur.DuJoueur.Recevoir(); Parler(phraseDeVente != "" ? phraseDeVente : $"Et voilà, {vend} !"); }
             else { Dire("pas assez", j); Geste(GesteDeRue.HausserLesEpaules); return false; }
         }
         else if (!Prevenir(j) && !Garder(j)) Dire("bavarder", j);

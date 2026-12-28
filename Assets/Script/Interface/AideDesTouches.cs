@@ -66,6 +66,7 @@ public class AideDesTouches : MonoBehaviour
         }
         string m = Moment();
         if (Gamepad.current != null) m += " +";
+        if (ParapluieDuJoueur.DuJoueur != null && ParapluieDuJoueur.DuJoueur.P.Possede) m += " "; // une ligne de plus
         if (m == moment) return;
         moment = m;
         texte.text = Ecrire(m.TrimEnd('+', ' '), Gamepad.current != null);
@@ -120,6 +121,7 @@ public class AideDesTouches : MonoBehaviour
                 L("Armes", "1 à 8 / molette"); L("Roue des armes", "Tab (tenir)", "LB (tenir)");
                 L("Bandage", "b", "croix bas"); L("Barre de vie", "h", "croix haut"); L("Regarder autour", "Clic molette", "croix haut");
                 if (!arme) L("Saluer", "g", "croix G");
+                if (ParapluieDuJoueur.DuJoueur != null && ParapluieDuJoueur.DuJoueur.P.Possede) L("Parapluie", "p", "croix G (tenir)");
                 L("Téléphone", "f", "croix D"); L("Lampe", "f (tenir)", "croix D (tenir)");
                 break;
             case "À couvert":

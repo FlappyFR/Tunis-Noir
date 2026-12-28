@@ -29,6 +29,8 @@ public class SalutDuJoueur : MonoBehaviour
     /// <summary>La flèche de la manette sert à saluer en ce moment : elle ne change pas d'épaule.</summary>
     public static bool Garde(InputAction a) => instance != null && instance.MainsVides && a.activeControl != null && a.activeControl.device is Gamepad;
 
+    /// <summary>Une arme est sortie : la flèche change d'épaule.</summary>
+    public static bool ArmeSortie => instance != null && !instance.MainsVides;
     private bool MainsVides => armes == null || !armes.ArmeSortie;
 
     private void Awake()
@@ -67,7 +69,7 @@ public class SalutDuJoueur : MonoBehaviour
         }
         if (!APied) { APortee = null; return; }
         if (Time.time >= prochaineRecherche) { prochaineRecherche = Time.time + 0.15f; APortee = QuelquUnATable(); }
-        if (saluer.WasPressedThisFrame() && !CommandesTelephone.Garde(saluer) && Time.time >= prochain) Saluer();
+        if ((saluer.WasPressedThisFrame() && !CommandesTelephone.Garde(saluer) && !ParapluieDuJoueur.Garde(saluer) || ParapluieDuJoueur.AppuiCourt) && Time.time >= prochain) Saluer();
         if (APortee != null && parler.WasPressedThisFrame()) APortee.Aborder();
     }
 

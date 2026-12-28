@@ -51,7 +51,12 @@ public class Ramasser : MonoBehaviour
     private void OnDestroy() => touche.Dispose();
 
     /// <summary>Un objet est à portée de main : la touche E le prend.</summary>
-    public bool APortee => corps.Valide && !EnCours && ObjetARamasser.Proche((corps.Bras[0].haut.position + corps.Bras[1].haut.position) * 0.5f, portee) != null;
+    public bool APortee => corps.Valide && !EnCours && ObjetARamasser.Proche((corps.Bras[0].haut.position + corps.Bras[1].haut.position) * 0.5f, portee) != null || corps.Valide && !EnCours && ParTerre() != null;
+
+    // Au sol, juste devant ses pieds : trop bas pour le bras seul
+    private bool AuxPieds(ObjetARamasser o) { Vector3 d = o.transform.position - transform.position; return d.y is > -0.3f and < 0.6f && new Vector2(d.x, d.z).magnitude < 0.95f; }
+    private ObjetARamasser ParTerre() { var o = ObjetARamasser.Proche(transform.position, 1.1f); return o != null && AuxPieds(o) ? o : null; }
+    private GesteSocial dos;
 
     /// <summary>Prend l'objet le plus proche, s'il y en a un à portée de main.</summary>
     public bool Demander()
@@ -61,9 +66,13 @@ public class Ramasser : MonoBehaviour
         if (!dansLEau && (etats.Corps != null || !etats.HautLibre)) return false;
         Vector3 buste = (corps.Bras[0].haut.position + corps.Bras[1].haut.position) * 0.5f;
         var o = ObjetARamasser.Proche(buste, portee + 0.25f);
+        if (o == null && !dansLEau) o = ParTerre();
         if (o == null) return false;
         cote = Vector3.Dot(o.transform.position - buste, transform.right) >= 0f ? 1 : 0;
-        if (Vector3.Distance(corps.Bras[cote].haut.position, o.transform.position) > portee) return false;
+        bool bas = !dansLEau && AuxPieds(o);
+        if (!bas && Vector3.Distance(corps.Bras[cote].haut.position, o.transform.position) > portee) return false;
+        if (mains.EstReservee(cote) && !mains.EstReservee(1 - cote)) cote = 1 - cote;
+        if (bas) (dos = GesteSocial.De(gameObject)).Penche = 58f; // il se baisse
         (objet, debut, tenu, EnCours) = (o, Time.time, false, true);
         if (regard != null) regard.Attirer(2, o.transform.position, aller);
         return true;
@@ -105,6 +114,7 @@ public class Ramasser : MonoBehaviour
     private void Finir()
     {
         if (EnCours && mains != null) mains.Relacher(cote);
+        if (dos != null) { dos.Penche = 0f; dos = null; }
         EnCours = tenu = false;
         objet = null;
     }

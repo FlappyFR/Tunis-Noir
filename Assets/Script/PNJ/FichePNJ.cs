@@ -32,7 +32,8 @@ public class FichePNJ : MonoBehaviour
     [Tooltip("Fixé une fois pour toutes. 0 = d'après le nom de l'objet.")] [SerializeField] private int nombrePersonnel = 0;
 
     public float Courage => courage >= 0f ? courage : Mathf.Clamp01(0.42f + (Hasard(1) + Hasard(2) - 1f) * 0.42f);
-    public float Temperament => temperament >= 0f ? temperament : Hasard(3);
+    /// <summary>La canicule rend tout le monde plus nerveux (docs/METEO.md, partie 2).</summary>
+    public float Temperament => Mathf.Clamp01((temperament >= 0f ? temperament : Hasard(3)) + CaniculeMeteo.Nerfs);
     public float Solidite => solidite >= 0f ? solidite : genre switch
     {
         TypeDePersonne.PersonneAgee => 0.2f, TypeDePersonne.Adolescent or TypeDePersonne.Employe => Mathf.Lerp(0.3f, 0.4f, Hasard(4)), TypeDePersonne.EnForme => Mathf.Lerp(0.5f, 0.6f, Hasard(4)),

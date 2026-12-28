@@ -13,9 +13,9 @@ public class SonMeteo : MonoBehaviour
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] private static void Vider() { Actif = true; Instance = null; }
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)] private static void Creer() { Instance = new GameObject("Son de la météo").AddComponent<SonMeteo>(); DontDestroyOnLoad(Instance.gameObject); }
 
-    public enum Couche { Air, Sol, Tole, Bache, Eau, Toit, Vitre, Grele, Vent, Sable, Cigales, Ruelle }
-    private readonly AudioSource[] sources = new AudioSource[12];
-    private readonly float[] niveaux = new float[12];
+    public enum Couche { Air, Sol, Tole, Bache, Eau, Toit, Vitre, Grele, Vent, Sable, Cigales, Ruelle, Parapluie }
+    private readonly AudioSource[] sources = new AudioSource[13];
+    private readonly float[] niveaux = new float[13];
     private AudioLowPassFilter filtreAir;
     private float prochaineRecherche;
     private readonly Vector3[] places = new Vector3[3];
@@ -32,7 +32,7 @@ public class SonMeteo : MonoBehaviour
     private static AudioClip Fichier(Couche c)
     {
         var s = SonsDeMeteo.ParDefaut;
-        return c switch { Couche.Ruelle => s.Sifflement, Couche.Air => s.Pluie_air, Couche.Sol => s.Pluie_sol, Couche.Tole => s.Pluie_tole, Couche.Bache => s.Pluie_bache, Couche.Eau => s.Pluie_eau, Couche.Toit => s.Pluie_toit, Couche.Vitre => s.Pluie_vitre, Couche.Grele => s.Grele, Couche.Vent => s.Vent_ville, Couche.Sable => s.Sable, _ => s.Cigales };
+        return c switch { Couche.Ruelle => s.Sifflement, Couche.Parapluie => s.Pluie_bache, Couche.Air => s.Pluie_air, Couche.Sol => s.Pluie_sol, Couche.Tole => s.Pluie_tole, Couche.Bache => s.Pluie_bache, Couche.Eau => s.Pluie_eau, Couche.Toit => s.Pluie_toit, Couche.Vitre => s.Pluie_vitre, Couche.Grele => s.Grele, Couche.Vent => s.Vent_ville, Couche.Sable => s.Sable, _ => s.Cigales };
     }
 
     private void Update()
@@ -53,13 +53,18 @@ public class SonMeteo : MonoBehaviour
 
         float pluie = Mathf.Clamp01(Mathf.Sqrt(e.pluie / 60f)), proche = Abrite ? 0.30f : 1f;
         if (Interieur) proche = 0.06f;
+        // Sous un parapluie, la pluie est sur la toile, juste au-dessus des oreilles
+        bool toile = !Abrite && !EnVoiture && ParapluieDuJoueur.SousLaToile;
+        if (toile) proche = 0.55f;
         float ouverte = EnVoiture ? Mathf.Lerp(0.16f, 0.8f, j.vitre) : 1f;
-        float air = pluie * (Interieur ? 0.12f : Abrite ? 0.75f : 1f) * ouverte;
+        float air = pluie * (Interieur ? 0.12f : Abrite ? 0.75f : toile ? 0.6f : 1f) * ouverte;
         // Sous un pont, le silence tombe d'un coup ; à pied, on glisse sous un porche
         float vite = EnVoiture ? dt / 0.06f : dt / 0.5f;
         Regler(Couche.Air, 0.75f * air, vite, o);
         Regler(Couche.Sol, 0.6f * pluie * proche * ouverte, vite, o);
         float gouttes = EtatMeteo.Passage(0.5f, 18f, e.pluie);
+        Regler(Couche.Parapluie, toile ? 0.8f * gouttes : 0f, dt / 0.2f, o);
+        if (sources[(int)Couche.Parapluie] != null) sources[(int)Couche.Parapluie].pitch = 1.22f;
         for (int i = 0; i < 3; i++) Regler(Couche.Tole + i, gouttes * (distances[i] < 10f ? 0.9f : 0f) * (Interieur ? 0.25f : 1f) * ouverte, dt / 0.5f, places[i]);
         Regler(Couche.Toit, EnVoiture && !Abrite ? 0.85f * Mathf.Clamp01(0.25f + 0.75f * pluie) * (pluie > 0f ? 1f : 0f) : 0f, dt / 0.06f, o);
         Regler(Couche.Vitre, Interieur && !EnVoiture ? 0.55f * pluie : 0f, dt / 0.5f, o);
@@ -90,9 +95,7 @@ public class SonMeteo : MonoBehaviour
             if (SolMouille.D.plein > 3f && CarteFlaques.Profondeur(new Vector3(o.x, o.y - 1.7f, o.z)) > 3f) Garder(2, o + Vector3.down * 1.6f, o);
         }
         // Dedans : un toit aussi à 2,5 m tout autour
-        int n = 0;
-        if (CarteAbri.Abrite(o)) for (int k = 0; k < 4; k++) if (CarteAbri.Abrite(o + Quaternion.Euler(0f, k * 90f, 0f) * Vector3.forward * 2.5f)) n++;
-        Interieur = n >= 4 && Entoure(o);
+        Interieur = DansUnePiece(o);
         ruelle = VentMeteo.Force > 40f ? Ruelle(o) : 0f;
     }
     private void Garder(int genre, Vector3 p, Vector3 o) { float d = Vector3.Distance(p, o); if (d < distances[genre] && !CarteAbri.Abrite(p + Vector3.up * 0.6f)) (distances[genre], places[genre]) = (d, p); }
@@ -107,6 +110,13 @@ public class SonMeteo : MonoBehaviour
             if (Physics.Raycast(o, d, out var a, 5f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore) && Physics.Raycast(o, -d, out var b, 5f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore)) mieux = Mathf.Min(mieux, a.distance + b.distance);
         }
         return 1f - EtatMeteo.Passage(3.5f, 5f, mieux);
+    }
+    /// <summary>Un toit au-dessus et tout autour, et des murs : une pièce.</summary>
+    public static bool DansUnePiece(Vector3 o)
+    {
+        if (!CarteAbri.Abrite(o)) return false;
+        for (int k = 0; k < 4; k++) if (!CarteAbri.Abrite(o + Quaternion.Euler(0f, k * 90f, 0f) * Vector3.forward * 2.5f)) return false;
+        return Entoure(o);
     }
     // Des murs sur trois côtés : une pièce, pas un pont
     private static bool Entoure(Vector3 o) { int m = 0; for (int k = 0; k < 4; k++) if (Physics.Raycast(o, Quaternion.Euler(0f, 45f + k * 90f, 0f) * Vector3.forward, 14f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore)) m++; return m >= 3; }

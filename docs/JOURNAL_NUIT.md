@@ -196,6 +196,8 @@ Point de départ : étiquette Git `avant-nuit`.
 | METEO | 6. L'orage | faite | Groupe « Orage » réussi : tonnerre 2,94 s après un éclair à 1 km, premier grondement 60 s avant la pluie, jamais plus de 3 flashs par seconde, jamais à moins de 30 m de quelqu'un, grêle une fois sur quatre, coupure 35 fois sur cent dans un seul quartier, sauvegarde en plein orage. Photos `orage_coupure`, `orage_eclair` et `orage_grele` regardées |
 | METEO | 7. Les inondations | faite | Groupe « Inondation » réussi : 75 cm en 5 min avec un drainage de 25, 20 cm avec 80, attendre = laisser passer, voiture limitée à 15 km/h dans 32 cm, moteur coupé en 5 s dans 50 cm et reparti 60 s après la sortie, deux voisins la poussent, le joueur aussi, un passant refuse plus de 20 cm, un conducteur fait demi-tour, égout débouché en 5 s. **Conduite à sec toujours identique au chiffre près.** Photos `inondation*` regardées |
 | METEO | 8. Le vent, le vent de sable | faite | Groupe « Vent » réussi : rafales de 0,6 à 1,3, linge, enseigne, palmier, volet et papiers, parasols fermés par le serveur, un chapeau rattrapé, une enseigne qui prévient 3 s avant et ne tombe jamais sur un passant, un mur de sable qui avance de 12 m/s, rideau baissé avant lui, visages couverts, balais qui grincent, « LAVE MOI » sur une voiture garée. Photos `vent_*` regardées |
+| METEO | 9. Canicule, corps, buée | faite | Groupe « Corps et météo » réussi : souffle × 1,25 et × 0,8 en pleine chaleur, boire ou l'ombre calment, une panne de courant un jour sur quatre entre 14 h et 18 h, marche × 0,85 contre le sable, armes enrayées 5 fois plus, bord mouillé 1,5 fois plus cher, carrelage qui prévient avant de faire tomber, sang et traces lavés, buée essuyée en 0,8 s (main à 0,6 cm de la vitre), dessin du passager qui réapparaît, souffle visible par grand froid. Photos `corps_*` regardées |
+| METEO | 10. Le parapluie | faite | Groupe « Parapluie » réussi : ouvert en 0,5 s, main sur la poignée à 1,6 cm près, à droite avec le téléphone, à gauche avec une arme (bloom × 1,15), lâché quand il n'y a plus de main, retourné après 5 s de grand vent et cassé à la troisième fois, six fois moins mouillé, gêne de 40 vu d'en haut, 8 dinars, partagé (+3 une fois par jour), oublié puis rapporté, passants compris. Photos `parapluie_*` regardées |
 
 Anciens tests (armes, vie, chute) relancés après la dernière étape : 169 réussis, 0 échec. Le jeu compile aussi en dehors de l'éditeur.
 
@@ -546,6 +548,12 @@ Menu **Tunis Noir > Essais > Lancer tous les essais**. Le jeu démarre dans la s
 - **Météo, vent** : une seule rafale pour tout le jeu (`VentMeteo`). Papiers, linge et auvents étaient déjà faits pour le passage des voitures : le vent les pousse maintenant aussi, sans rien ajouter.
 - **Météo, chutes** : seul un `PointDeChute` peut tomber, une ou deux fois par quartier et par tempête. Le joueur resté dessous perd 15 points au plus, et n'en meurt pas.
 - **Météo, sable** : pendant la tempête, `ApparenceDuJoueur.VisageCache` est vrai pour tout le monde.
+- **Météo, corps** : les réglages de la chaleur, du sable et de l'eau sont dans `CorpsMeteo`. La propreté est sauvegardée, la pluie lave.
+- **Météo, boire** : acheter « une bouteille d'eau », ou l'eau que la mère de famille tend. Deux heures de jeu sans avoir chaud, pas d'animation de gorgée.
+- **Météo, buée** : elle ne monte que vitres fermées, par temps froid. Le conducteur l'essuie seul à 0,5, puis met la ventilation (bouton posé au-dessus de la radio : le modèle n'en a pas).
+- **Météo, parapluie** : `P` au clavier. À la manette, la flèche gauche servait déjà à saluer et à changer d'épaule : appui court, rien ne change ; appui long, le parapluie. Sans parapluie, la flèche réagit comme avant.
+- **Météo, parapluie posé** : dans une pièce, `P` le pose au lieu de l'ouvrir. S'il repart sans lui, une connaissance du quartier le rapporte 4 h de jeu plus tard.
+- **Météo, vendeurs** : poser `VendeurDeParapluies` sur un habitant qui vend quelque chose. Il change d'article tant qu'il pleut.
 - **Nuits couvertes** : le ciel renvoie un peu de lumière sur le sol, sinon la rue était noire sous un ciel clair.
 
 ## Problèmes notés
@@ -566,6 +574,11 @@ Menu **Tunis Noir > Essais > Lancer tous les essais**. Le jeu démarre dans la s
 - Météo : pantalon relevé, chaussures à la main et ancien porté sur le dos demandent des animations que le jeu n'a pas.
 - Météo : pas de chiens qui se taisent, de cigarettes, de scooters garés ni de mer blanche : rien de tout cela n'existe encore dans le jeu.
 - Météo : l'alarme des commerces n'existe pas encore. Quand elle existera, elle devra ignorer la cagoule si `VentMeteo.VisagesCouverts` est vrai.
+- Météo : `Climatiseur`, `SolLisse`, `VitreEmbuee` et `VendeurDeParapluies` sont à poser dans la vraie ville. Ils n'existent que dans la scène d'essai.
+- Météo : pas de chats sous les voitures, de concert de klaxons, de cocktail Molotov ni de scooters qui tombent : rien de tout cela n'existe encore.
+- Météo : `VapeurBouche.Trahit` dit si un garde voit le souffle du joueur. Aucun garde ne cherche encore quelqu'un à couvert : à brancher.
+- Météo : le parapluie ne frappe pas, le jeu n'a pas de mêlée. `Parapluie.Tordre()` est prêt. Pas de taxi non plus où l'oublier.
+- Météo : les bruits du parapluie (ouvrir, retourner, gouttes) reprennent en provisoire le volet et la bâche.
 - **Images du ciel** (`Assets/Resources/Meteo/Ciel`, quatre photos) : provisoires, origine et licence non notées quand elles ont été ajoutées. À vérifier ou à remplacer avant toute sortie.
 - L'essai « le café baisse d'autant » mesurait avant la fin du fondu de 1,5 s : il attend maintenant.
 

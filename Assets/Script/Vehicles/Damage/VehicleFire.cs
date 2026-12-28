@@ -52,6 +52,9 @@ public class VehicleFire : MonoBehaviour
     private Light glow;
     private float burnedFor, length, middleZ;
     private bool burnedOut;
+    private float weather = 1f, nextLook;
+    /// <summary>Durée du feu par ce temps : 1 = normale.</summary>
+    public float Weather => weather;
 
     private Material charMaterial;
     private MaterialPropertyBlock block;
@@ -99,7 +102,8 @@ public class VehicleFire : MonoBehaviour
 
         Spread = Mathf.Min(1f, Spread + dt / Mathf.Max(spreadTime, 1f));
         if (Spread >= engineDiesAt && health != null && !health.EstHorsDeCombat) health.RecevoirDegats(health.PointsDeVie);
-        if (Spread >= 1f) burnedFor += dt;
+        if (Time.time >= nextLook) { nextLook = Time.time + 1f; weather = Meteo.Actif ? TracesEffacees.DureeDuFeu(Meteo.Etat, CarteAbri.Abrite(transform.position + Vector3.up * 1.6f)) : 1f; }
+        if (Spread >= 1f) burnedFor += dt / weather; // la pluie l'éteint, le vent l'attise (docs/METEO.md, partie 6)
         float fade = 1f - Mathf.Clamp01((burnedFor - fullBurnTime) / FadeTime);
         engine.Burn(Spread, length, middleZ);
         UpdateFlames(fade);
@@ -173,6 +177,7 @@ public class VehicleFire : MonoBehaviour
         float total = 0f;
         Vector3 middle = Vector3.zero;
         Vector3 windSpeed = body != null ? Vector3.ClampMagnitude(body.linearVelocity * 0.06f, 1.5f) : Vector3.zero;
+        if (Meteo.Actif) windSpeed -= Vector3.ClampMagnitude(VentMeteo.Souffle * 0.07f, 1.3f); // il penche avec le vent
         foreach (var h in hearths)
         {
             float level = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(h.start, h.full, Spread)) * fade;

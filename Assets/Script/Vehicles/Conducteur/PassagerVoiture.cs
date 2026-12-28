@@ -339,6 +339,10 @@ public class PassagerVoiture : MonoBehaviour, IOccupant
             ChangerLaStation();
         }
 
+        // La vitre est embuée : il dessine du bout du doigt, une fois par buée
+        if (buee == null || buee.gameObject != h.gameObject) h.TryGetComponent(out buee);
+        if (buee != null) { if (buee.Valeur < 0.2f) aDessine = false; else if (Automatique && !aDessine && buee.Valeur > 0.45f && c.Acceleration.magnitude < 2f) DessinerSurLaVitre(); }
+
         Vector3 penche = Vector3.zero;
         for (int i = 0; i < 2; i++)
         {
@@ -421,6 +425,46 @@ public class PassagerVoiture : MonoBehaviour, IOccupant
                 reste = t => t < 0.9f,
             } },
         };
+        return true;
+    }
+
+    private Buee buee;
+    private bool aDessine;
+
+    /// <summary>Du bout de l'index, un visage qui sourit dans la buée de sa vitre (docs/METEO.md, partie 6).</summary>
+    public bool DessinerSurLaVitre()
+    {
+        if (!Assis || buee == null && !h.TryGetComponent(out buee) || gestes[1] != null || tendLesBras || tientPoignee || h.Valeur(PieceVehicule.VitreDroite) > 0.05f) return false;
+        const float Rayon = 0.055f;
+        // Le tour, un œil, l'autre, puis le sourire. x vers l'avant de la voiture ; vu de l'intérieur, l'avant est à gauche
+        static Vector2 Tour(float a, float r) => new Vector2(Mathf.Sin(a), Mathf.Cos(a)) * r;
+        (float duree, Func<float, Vector2> ou)[] traits =
+        {
+            (1.5f, k => Tour(k * Mathf.PI * 2f, Rayon)), (0.12f, k => new Vector2(0.018f, 0.020f - 0.008f * k)), (0.12f, k => new Vector2(-0.018f, 0.020f - 0.008f * k)),
+            (0.6f, k => Tour(Mathf.Lerp(0.62f, 1.38f, k) * Mathf.PI, Rayon * 0.55f)),
+        };
+        if (!buee.Point(Buee.Place.Droite, 0f, 0f, Vector2.zero, out var milieu, out _)) return false;
+        float avance = h.PointAuRepos(ContactVehicule.TableauPassager).z - 0.30f - milieu.z;
+        Vector3 Ici(Vector2 d, out Vector3 dehors) { buee.Point(Buee.Place.Droite, 0f, -0.05f, new Vector2(Mathf.Min(avance, 0.2f), 0f) + d, out var p, out dehors); return p; }
+        aDessine = true;
+        var etapes = new Etape[traits.Length];
+        for (int i = 0; i < traits.Length; i++)
+        {
+            var (duree, ou) = traits[i]; int n = i; float k = 0f; bool pose = false;
+            etapes[i] = new Etape
+            {
+                cible = "vitre embuée " + i, aller = i == 0 ? 0.6f : 0.16f, ecart = i == 0 ? 0.04f : 0.012f, detour = Vector3.left, coude = new Vector3(0.1f, -1f, -0.2f), buste = new Vector3(4f, 6f, 3f), yeux = () => Ici(Vector2.zero, out _),
+                prise = () => { Vector3 p = Ici(ou(k), out var dehors); return Prise.ParLeBout(p, (dehors * 0.8f + new Vector3(0f, 0.25f, 0.55f)).normalized, new Vector3(0f, 0.95f, -0.3f), corps.Corps.Doigts[1].PlaceDuBout(1, Doigts.Index), Doigts.Index); },
+                reste = t =>
+                {
+                    if (!pose && n == 0) buee.Commencer(Buee.Place.Droite, true);
+                    k = Mathf.Clamp01(t / duree); buee.Toucher(Buee.Place.Droite, Ici(ou(k), out _), 0.0065f * (n is 1 or 2 ? 1.3f : 1f), !pose, n switch { 0 => 3.1f, 3 => 1.5f, _ => 0.45f }); pose = true;
+                    regard.Accompagner(Ici(Vector2.zero, out _), 0.12f);
+                    return t < duree;
+                },
+            };
+        }
+        gestes[1] = new Geste { nom = "dessiner", main = 1, etapes = etapes };
         return true;
     }
 

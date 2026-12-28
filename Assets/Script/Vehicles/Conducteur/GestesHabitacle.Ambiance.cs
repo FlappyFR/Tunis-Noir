@@ -87,6 +87,40 @@ public partial class GestesHabitacle
         reste = t => t < 1.8f && Tranquille,
     });
 
+    /// <summary>La buée le gêne : il essuie le pare-brise de la main, en 0,8 s, puis met la ventilation (docs/METEO.md, partie 6).</summary>
+    public bool EssuyerLaBuee()
+    {
+        if (h == null || !h.TryGetComponent<Buee>(out var buee) || !buee.Point(Buee.Place.PareBrise, 0f, 0f, Vector2.zero, out var milieu, out _)) return false;
+        const float Duree = 0.8f; float u = 0f; bool commence = false;
+        float x0 = h.PointAuRepos(ContactVehicule.Klaxon).x; // devant lui
+        // Un aller et retour, un peu plus haut au retour
+        Vector3 Ici(float k, out Vector3 dehors)
+        {
+            float a = k < 0.55f ? Mathf.SmoothStep(0f, 1f, k / 0.55f) : 1f - Mathf.SmoothStep(0f, 1f, (k - 0.55f) / 0.45f);
+            buee.Point(Buee.Place.PareBrise, 0f, 0f, new Vector2(x0 - milieu.x + Mathf.Lerp(0.26f, -0.06f, a), 0.05f + (k < 0.55f ? 0f : 0.10f) + 0.05f * Mathf.Sin(a * Mathf.PI)), out var p, out dehors);
+            return p;
+        }
+        return Petit("essuyer la buée", new Etape
+        {
+            cible = "pare-brise", aller = 0.5f, ecart = 0.03f, detour = new Vector3(0.1f, 0.2f, -0.9f), buste = new Vector3(24f, 0f, 3f), coude = new Vector3(0.7f, -0.6f, 0.2f),
+            prise = () => { Vector3 p = Ici(u, out var dehors); return Prise.Sur(1, p, dehors, new Vector3(-0.35f, 0.9f, -0.4f), 0.03f, corps.Corps.Doigts[1].LongueurPaume * 0.8f, Doigts.Plats); },
+            reste = t =>
+            {
+                if (!commence) { commence = true; buee.Commencer(Buee.Place.PareBrise); }
+                u = Mathf.Clamp01(t / Duree); buee.Toucher(Buee.Place.PareBrise, Ici(u, out _), 0.062f);
+                return t < Duree && Tranquille;
+            },
+        }, new Etape
+        {
+            cible = "bouton : ventilation", aller = 0.4f, ecart = 0.035f, buste = new Vector3(5f, 0f, 2f), yeux = () => Ventilation(),
+            prise = () => Toucher(1, 1, Ventilation(), new Vector3(0.12f, -0.12f, 1f), new Vector3(-0.75f, 0.65f, 0f), Doigts.Index),
+            contact = () => { e.SonDeBouton(h.Point(ContactVehicule.RadioMarche)); buee.Ventilation = true; },
+            reste = t => t < 0.18f,
+        });
+    }
+    // Le bouton de la ventilation, juste au-dessus de la radio
+    private Vector3 Ventilation() => h.PointAuRepos(ContactVehicule.RadioMarche) + new Vector3(0f, 0.045f, -0.004f);
+
     /// <summary>Embouteillage : une main levée, paume vers le ciel.</summary>
     public bool LeverUneMain() => Petit("lever une main", new Etape
     {

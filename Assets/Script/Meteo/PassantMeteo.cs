@@ -42,6 +42,7 @@ public class PassantMeteo : MonoBehaviour
         float dt = Mathf.Min(5f, Time.time - vu);
         vu = Time.time;
         var e = Meteo.Etat;
+        if (TryGetComponent<Parapluie>(out var toile) && toile.Protege) dt *= 1f - Parapluie.Protection;
         bool dessous = CarteAbri.Abrite(transform.position + Vector3.up * 1.75f);
         Trempe = Mathf.MoveTowards(Trempe, dessous || e.pluie < 0.1f ? 0f : 1f, dt * (dessous || e.pluie < 0.1f ? 1f / 120f : e.pluie / 600f));
         LaisserDesTraces();

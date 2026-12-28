@@ -6,10 +6,14 @@ using UnityEngine.UI;
 public class SousTitres : MonoBehaviour
 {
     private static SousTitres instance;
-    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] private static void Vider() => (instance, Actuel) = (null, "");
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] private static void Vider() => (instance, Actuel, qui_) = (null, "", null);
 
     /// <summary>La phrase affichée, ou vide.</summary>
     public static string Actuel { get; private set; } = "";
+
+    /// <summary>Cette personne est en train de parler.</summary>
+    public static bool Parle(Transform qui) => qui_ != null && Actuel != "" && (qui_ == qui || qui_.IsChildOf(qui));
+    private static Transform qui_;
 
     private Text texte;
     private CanvasGroup groupe;
@@ -26,7 +30,7 @@ public class SousTitres : MonoBehaviour
         if (duree <= 0f) duree = Duree(phrase);
         instance.texte.text = string.IsNullOrEmpty(qui) ? phrase : $"<color=#F2C66D>{qui} :</color> {phrase}";
         instance.fin = Time.time + duree;
-        Actuel = phrase;
+        Actuel = phrase; qui_ = source;
     }
 
     /// <summary>Le temps de lire cette phrase, en secondes.</summary>

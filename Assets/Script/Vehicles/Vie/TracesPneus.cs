@@ -21,7 +21,8 @@ public class TracesPneus : MonoBehaviour
     private readonly List<LectureConduite> partis = new List<LectureConduite>();
     private readonly Vector3[] points = new Vector3[Maximum * 4];
     private readonly Vector4[] infos = new Vector4[Maximum * 4];
-    private readonly bool[] pris = new bool[Maximum];
+    private readonly bool[] pris = new bool[Maximum], abrites = new bool[Maximum];
+    private float prochainLavage;
     private int suivant;
     private Mesh mesh;
     private Material matiere;
@@ -70,6 +71,7 @@ public class TracesPneus : MonoBehaviour
         matiere.SetFloat("_Heure", Time.time);
         matiere.SetVector("_Duree", r.dureeDesTraces);
         if (dt <= 0f) return;
+        Laver(r);
         foreach (var c in LectureConduite.Toutes)
         {
             if (c.NombreDeRoues == 0 || !OeilDuJoueur.Pres(c.transform.position, 120f)) continue;
@@ -139,6 +141,21 @@ public class TracesPneus : MonoBehaviour
         (b.dernier, b.bordG, b.bordD, b.noir, b.morceau) = (p, g, d, noir, -1);
     }
 
+    // La pluie et le sable les font vieillir plus vite, dehors seulement (docs/METEO.md, partie 6)
+    private void Laver(ReglagesVieVoiture r)
+    {
+        if (Time.time < prochainLavage) return;
+        float efface = TracesEffacees.Maintenant * 0.5f * (r.dureeDesTraces.x + r.dureeDesTraces.y);
+        prochainLavage = Time.time + 0.5f;
+        if (efface <= 0f) return;
+        for (int i = 0; i < Maximum; i++)
+        {
+            if (!pris[i] || abrites[i] || Reste(i) <= 0f) continue;
+            for (int k = i * 4; k < i * 4 + 4; k++) infos[k].z -= efface;
+            change = true;
+        }
+    }
+
     // Finit en fondu
     private void Fermer(Ruban b)
     {
@@ -161,6 +178,7 @@ public class TracesPneus : MonoBehaviour
     private void Ecrire(int i, Vector3 g0, Vector3 d0, Vector3 g1, Vector3 d1, float noir0, float noir1, float largeur)
     {
         int k = i * 4;
+        abrites[i] = CarteAbri.Abrite(g0 + Vector3.up * 0.4f);
         if (zone.size == Vector3.zero) zone = new Bounds(g0, Vector3.one);
         zone.Encapsulate(g0); zone.Encapsulate(d1);
         (points[k], points[k + 1], points[k + 2], points[k + 3]) = (g0, d0, g1, d1);

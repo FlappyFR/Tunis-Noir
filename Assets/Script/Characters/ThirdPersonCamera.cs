@@ -215,7 +215,7 @@ public class ThirdPersonCamera : MonoBehaviour
     private void Update()
     {
         GameCursor.HandleInput();
-        if (changerEpaule.WasPressedThisFrame() && !CommandesTelephone.Garde(changerEpaule) && !SalutDuJoueur.Garde(changerEpaule)) epauleChoisie = -epauleChoisie;
+        if (changerEpaule.WasPressedThisFrame() && !CommandesTelephone.Garde(changerEpaule) && !SalutDuJoueur.Garde(changerEpaule) && !ParapluieDuJoueur.Garde(changerEpaule) || ParapluieDuJoueur.AppuiCourt && SalutDuJoueur.ArmeSortie) epauleChoisie = -epauleChoisie;
     }
 
     private void SurReception(float hauteur)

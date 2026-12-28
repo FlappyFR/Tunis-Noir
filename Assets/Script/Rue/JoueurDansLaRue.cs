@@ -9,6 +9,8 @@ public struct JoueurDansLaRue
     public float vitesse;
     /// <summary>Vitre la plus ouverte, de 0 à 1. À pied : 1.</summary>
     public float vitre;
+    /// <summary>Vitres embuées : on ne voit pas qui conduit.</summary>
+    public bool embuee;
     /// <summary>Identifiant de la voiture, toujours le même.</summary>
     public string voiture;
 
@@ -54,6 +56,7 @@ public struct JoueurDansLaRue
         if (v.TryGetComponent<EquipementVoiture>(out var e)) lu.vitre = Mathf.Max(e.VitreOuverte(-1), e.VitreOuverte(1));
         // Une vitre cassée ou une portière ouverte comptent aussi
         if (v.TryGetComponent<SonHabitacle>(out var son)) lu.vitre = Mathf.Max(lu.vitre, son.Ouverture >= 0.5f ? 1f : 0f);
+        lu.embuee = lu.vitre < 0.3f && v.TryGetComponent<Buee>(out var buee) && buee.Cache;
         var p = PassagerVoiture.De(v);
         lu.passagerInconnu = p != null && p.Assis && !p.TryGetComponent<Reconnaissance>(out _);
     }

@@ -14,6 +14,8 @@ public class Mouille : MonoBehaviour
 
     /// <summary>Ce qui le protège de la pluie : un parapluie, une voiture. De 0 à 1.</summary>
     public float Protege { get; set; }
+    /// <summary>Assis dans une voiture fermée, par temps froid : rien ne sèche, l'eau passe sur les vitres (voir Buee).</summary>
+    public bool SansAir { get; set; }
     /// <summary>0 = sec, 1 = trempé.</summary>
     public float Valeur { get; private set; }
     /// <summary>Hauteur du corps qui a été dans l'eau, en mètres : les gouttes ne tombent pas de plus haut.</summary>
@@ -52,7 +54,7 @@ public class Mouille : MonoBehaviour
         else Pluie(dt);
         if (Valeur <= 0f) { Hauteur = 0f; visageMouille = false; }
 
-        bool libre = moteur.enabled && moteur.AuSol && etats.Corps == null && corps.GesteEnCours == null && moteur.VitesseSol < 1.8f && eau < 0.7f && (inventaire == null || inventaire.CaseEnMain == 0);
+        bool libre = moteur.enabled && moteur.AuSol && etats.Corps == null && corps.GesteEnCours == null && moteur.VitesseSol < 1.8f && eau < 0.7f && (inventaire == null || inventaire.CaseEnMain == 0) && !mains.EstReservee(1);
         if (debutEssuyage >= 0f)
         {
             if (!libre || Time.time - debutEssuyage > dureeEssuyage) { debutEssuyage = -1f; visageMouille = false; }
@@ -72,10 +74,13 @@ public class Mouille : MonoBehaviour
         if (recoit > 0.1f)
         {
             Valeur = Mathf.MoveTowards(Valeur, 1f, recoit / 10f * dt / 60f);
+            // Sous un parapluie, seul le bas du pantalon est vraiment mouillé
+            if (Protege > 0.5f) { Hauteur = Mathf.Max(Hauteur, 0.45f); return; }
             if (Valeur > 0.1f) Hauteur = 1.8f;
             if (Valeur > 0.6f) visageMouille = true;
             return;
         }
+        if (SansAir && !moteur.enabled) return;
         bool soleil = !Abrite && e.pluie < 0.1f && CielMeteo.Direct * CielMeteo.Clarte > 0.7f;
         Valeur = Mathf.MoveTowards(Valeur, 0f, dt / (soleil ? sechage * 0.5f : sechage));
     }
