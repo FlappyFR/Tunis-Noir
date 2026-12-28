@@ -723,39 +723,39 @@ Pour l'étape 4, une ligne droite de 200 m avec trois flaques de profondeur rég
 
 ## Tests
 
-- [ ] Sur 100 sacs simulés, chacun contient exactement les 10 journées prévues
-- [ ] Jamais deux temps spectaculaires deux jours de suite, sauf après une canicule
-- [ ] Été, grand soleil : 22° à 6 h, 27,5° à 10 h 30, 33° à 15 h. Canicule : 42° à 15 h
-- [ ] Aucun changement de temps en moins de 60 s, sauf pendant une attente avec Réveil
-- [ ] Attendre 10 h donne le même temps, le même sol et le même niveau d'eau que laisser tourner 10 h
-- [ ] **Par temps sec, même trajet, même temps et même distance de freinage qu'avant**, à 1 % près
-- [ ] Sol mouillé : distance de freinage × 1,43, à 5 % près
-- [ ] Flaque de 8 mm : aucun flottement à 65 km/h, complet à 85 km/h
-- [ ] Deux roues dans l'eau à 80 km/h : la voiture tire du côté de la flaque
-- [ ] Chaque flaque visible a une profondeur, et chaque profondeur de 3 mm ou plus se voit
-- [ ] Après 50 averses, l'adhérence sur sol sec est revenue exactement à 1
-- [ ] Il ne pleut jamais sous un toit, un pont ou un auvent
-- [ ] 100 habitants sans métier obligé, sous la pluie : 40 dehors, à 5 près, et toujours les mêmes
-- [ ] Aucun PNJ ne disparaît sous les yeux du joueur
-- [ ] Un tir s'entend à 150 m par beau temps, 75 m sous l'orage, 23 m pendant le tonnerre
-- [ ] Témoin à 10 m, la nuit, sous l'orage : certitude de 40
-- [ ] Déluge de 5 min : 75 cm avec un drainage de 25, 20 cm avec 80
-- [ ] Moteur coupé après 5 s dans plus de 40 cm d'eau, et redémarrage possible 60 s après la sortie
-- [ ] Essuie-glaces : les gouttes disparaissent dans leur arc, la buée reste
-- [ ] Buée : vitres couvertes en 10 min seul et sec, en un peu moins de 3 min trempé. Aucune au-dessus de 15°
-- [ ] Aucune vapeur devant la bouche à 12° et plus
-- [ ] La saison ne change jamais sans `ChangerSaison`, même après 60 jours
-- [ ] Aucun nom de jour, aucun mois et aucun numéro de jour dans l'application Météo
-- [ ] Changer de saison ne modifie ni aujourd'hui ni demain
-- [ ] La neige tombe une seule fois par partie, même après un rechargement ou une attente avec Réveil
-- [ ] Pendant la neige, aucun rival n'attaque et aucune carte dangereuse ne sort
-- [ ] À midi, le lendemain, l'adhérence est revenue à celle d'un sol normal
-- [ ] Parapluie : téléphone, pistolet, porte, voiture et escalade, sans main fantôme ni objet bloqué
-- [ ] Vent de 60 km/h : il se retourne en 5 s, et casse au troisième retournement
-- [ ] Jamais plus de 3 flashs par seconde
-- [ ] Vent de sable la nuit : une personne reste visible à 15 m
-- [ ] Sauvegarder en plein orage puis recharger : même temps, mêmes flaques, même niveau d'eau
-- [ ] Un déluge, 25 PNJ proches et la voiture du joueur : l'objectif de fluidité de `CLAUDE.md` est tenu
+- [x] Sur 100 sacs simulés, chacun contient exactement les 10 journées prévues — *SacsDeMeteo, 400 sacs*
+- [x] Jamais deux temps spectaculaires deux jours de suite, sauf après une canicule — *SacsDeMeteo*
+- [x] Été, grand soleil : 22° à 6 h, 27,5° à 10 h 30, 33° à 15 h. Canicule : 42° à 15 h — *SaisonsEtTemperatures*
+- [x] Aucun changement de temps en moins de 60 s, sauf pendant une attente avec Réveil — *SaisonsEtTemperatures*
+- [x] Attendre 10 h donne le même temps, le même sol et le même niveau d'eau que laisser tourner 10 h — *LeSolSeMouilleEtSeche, LeTableauDesEaux, DixHeuresPareilles*
+- [x] **Par temps sec, même trajet, même temps et même distance de freinage qu'avant**, à 1 % près — *ConduiteIdentique : 0,000 m d'écart*
+- [x] Sol mouillé : distance de freinage × 1,43, à 5 % près — *FreinerSurLeMouille : × 1,435*
+- [x] Flaque de 8 mm : aucun flottement à 65 km/h, complet à 85 km/h — *Aquaplaning*
+- [x] Deux roues dans l'eau à 80 km/h : la voiture tire du côté de la flaque — *Aquaplaning*
+- [x] Chaque flaque visible a une profondeur, et chaque profondeur de 3 mm ou plus se voit — *ChaqueFlaqueSeVoit*
+- [x] Après 50 averses, l'adhérence sur sol sec est revenue exactement à 1 — *LeSolSeMouilleEtSeche*
+- [x] Il ne pleut jamais sous un toit, un pont ou un auvent — *JamaisSousUnToit*
+- [x] 100 habitants sans métier obligé, sous la pluie : 40 dehors, à 5 près, et toujours les mêmes — *QuiSort : 41, et LaFouleBaisse*
+- [x] Aucun PNJ ne disparaît sous les yeux du joueur — *ChacunSonAbri, LaFouleBaisse*
+- [x] Un tir s'entend à 150 m par beau temps, 75 m sous l'orage, 23 m pendant le tonnerre — *CeQuIlsVoientEtEntendent*
+- [x] Témoin à 10 m, la nuit, sous l'orage : certitude de 40 — *CeQuIlsVoientEtEntendent*
+- [x] Déluge de 5 min : 75 cm avec un drainage de 25, 20 cm avec 80 — *LeTableauDesEaux*
+- [x] Moteur coupé après 5 s dans plus de 40 cm d'eau, et redémarrage possible 60 s après la sortie — *LaVoitureDansLEau*
+- [x] Essuie-glaces : les gouttes disparaissent dans leur arc, la buée reste — *BalaisEtPareBrise, IlEssuieLaBuee*
+- [x] Buée : vitres couvertes en 10 min seul et sec, en un peu moins de 3 min trempé. Aucune au-dessus de 15° — *LaBueeSeCalcule*
+- [x] Aucune vapeur devant la bouche à 12° et plus — *LaBueeSeCalcule*
+- [x] La saison ne change jamais sans `ChangerSaison`, même après 60 jours — *SaisonsEtTemperatures*
+- [x] Aucun nom de jour, aucun mois et aucun numéro de jour dans l'application Météo — *MilleJoursDeMeteo*
+- [x] Changer de saison ne modifie ni aujourd'hui ni demain — *SaisonsEtTemperatures*
+- [x] La neige tombe une seule fois par partie, même après un rechargement ou une attente avec Réveil — *UneSeuleNuit*
+- [ ] Pendant la neige, aucun rival n'attaque et aucune carte dangereuse ne sort — *moitié prouvée : LaTreve, aucun rival n'attaque. Les cartes d'événements n'existent pas encore dans le jeu : le jour venu, elles devront lire `NuitDeNeige.Treve`*
+- [x] À midi, le lendemain, l'adhérence est revenue à celle d'un sol normal — *FreinerSurLaNeige*
+- [x] Parapluie : téléphone, pistolet, porte, voiture et escalade, sans main fantôme ni objet bloqué — *ParapluieEtLesAutresGestes et le groupe Parapluie*
+- [x] Vent de 60 km/h : il se retourne en 5 s, et casse au troisième retournement — *LeVent*
+- [x] Jamais plus de 3 flashs par seconde — *EclairsEtTonnerre*
+- [x] Vent de sable la nuit : une personne reste visible à 15 m — *QuelquUnAQuinzeMetres*
+- [x] Sauvegarder en plein orage puis recharger : même temps, mêmes flaques, même niveau d'eau — *LOrageArrive, MissionEtSauvegarde*
+- [ ] Un déluge, 25 PNJ proches et la voiture du joueur : l'objectif de fluidité de `CLAUDE.md` est tenu — *pas tenu sur ce PC (puce AMD intégrée, 1920 × 1080, dans l'éditeur) : 18 à 22 ms selon la mesure, contre 32 avant correction. Par beau temps, au même endroit : 17 à 18 ms. Essai : DelugeVingtCinqPassants*
 
 ## À ne pas faire maintenant
 

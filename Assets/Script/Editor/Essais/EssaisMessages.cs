@@ -176,9 +176,9 @@ public static class EssaisMessages
         b.Vrai("Il dort : il répond à son réveil", nuitTard == 1 && Messagerie.De(C("hedi")).messages.Count == 2);
 
         // Attendre ou jouer : les mêmes messages
-        string Partie(int pas) { HeureJeu.Regler(20, 9f); Messagerie.Oublier(); foreach (var c in Repertoire.Tous) Repertoire.Etat(c).relation = c.relation; for (int i = 0; i < pas; i++) HeureJeu.Avancer(72d / pas); return string.Join("|", Messagerie.Conversations.SelectMany(c => c.messages).OrderBy(x => x.numero).Select(x => $"{x.auteur}:{x.texte}:{x.quand:0.000}")); }
+        string Partie(int pas) { HeureJeu.Regler(20, 9f); Messagerie.Oublier(); for (int i = 0; i < 10; i++) { var f = Fiche("essai_jour" + i, C(i % 2 == 0 ? "slim" : "hedi"), OrigineDuMessage.Vie, 1f, "Bonjour " + i); (f.condition.uneSeuleFois, f.condition.joursDeRepos, f.condition.aPartirDe, f.condition.jusqua) = (false, 0, 0f, 24f); } foreach (var c in Repertoire.Tous) Repertoire.Etat(c).relation = c.relation; for (int i = 0; i < pas; i++) HeureJeu.Avancer(72d / pas); return string.Join("|", Messagerie.Conversations.SelectMany(c => c.messages).OrderBy(x => x.numero).Select(x => $"{x.auteur}:{x.texte}:{x.quand:0.000}")); }
         string un = Partie(1), mille = Partie(3000);
-        b.Vrai($"Trois jours d'un coup ou en 3 000 pas : les mêmes messages ({un.Split('|').Length})", un == mille && un.Length > 10);
+        b.Vrai($"Trois jours d'un coup ou en 3 000 pas : les mêmes messages ({(un == "" ? 0 : un.Split('|').Length)} et {(mille == "" ? 0 : mille.Split('|').Length)})", un == mille && un != "");
         EtatTelephone.Enregistrer(); EtatTelephone.Charger();
         b.Vrai("Sauvegarder et recharger : conversations identiques", string.Join("|", Messagerie.Conversations.SelectMany(c => c.messages).OrderBy(x => x.numero).Select(x => $"{x.auteur}:{x.texte}:{x.quand:0.000}")) == mille);
         HeureJeu.Regler(1, 10f); Midi(); HeureJeu.Regler(1, 10f); Messagerie.Recaler(); LaRue.Oublier(); tel.Notifications.ToutEffacer();

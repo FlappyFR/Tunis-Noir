@@ -222,9 +222,12 @@ public static class EssaisTelephone
             b.Bouton(GamepadButton.East, false);
             await b.Attendre(0.6f);
             b.Vrai("rangé, les boutons reprennent leur rôle", !CommandesTelephone.Actif);
+            // Depuis LA_RUE_REAGIT, la flèche salue quand il a les mains vides ; une arme sortie, elle change d'épaule
             await b.TaperBouton(GamepadButton.DpadLeft); await b.Image(2);
-            b.Vrai("flèche gauche : l'épaule change", b.Vue.EpauleDroite != epaule);
-            await b.TaperBouton(GamepadButton.DpadLeft); await b.Image(2);
+            b.Vrai("flèche gauche, mains vides : il salue, l'épaule ne bouge pas", b.Vue.EpauleDroite == epaule);
+            await b.Attendre(1f); await b.Armer(); await b.Attendre(0.3f); await b.TaperBouton(GamepadButton.DpadLeft); await b.Image(2);
+            b.Vrai("flèche gauche, arme sortie : l'épaule change", b.Vue.EpauleDroite != epaule);
+            await b.TaperBouton(GamepadButton.DpadLeft); await b.Image(2); b.Inventaire.Choisir(0); await b.Attendre(0.8f);
         }
         finally { tel.Intercepter = null; b.ToutRelacher(); }
     }

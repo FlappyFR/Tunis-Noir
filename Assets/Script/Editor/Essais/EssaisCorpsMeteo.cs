@@ -80,13 +80,13 @@ public static class EssaisCorpsMeteo
         try
         {
             var c = b.Joueur.GetComponent<CorpsMeteo>(); var gestes = b.Joueur.GetComponent<CorpsEtMeteo>();
-            await b.Placer(Ici(-14f, 0.2f, 120f), 0f); c.Proprete = 100f;
+            await b.Placer(Ici(-14f, 0.2f, 134f), 0f); c.Proprete = 100f; // en plein terrain vague, loin de la ruelle
             await EssaisPluie.Temps(b, Ciel.VentDeSable); await b.Attendre(1.2f);
-            b.Vrai("il est dans le sable", c.DansLeSable && VentMeteo.VisagesCouverts);
+            b.Vrai("il est dans le sable", c.DansLeSable && VentMeteo.VisagesCouverts, $"poussière {Meteo.Etat.poussiere:0.00}, vent {Meteo.Etat.vent:0}, abrité {CarteAbri.Abrite(b.Pos + Vector3.up * 1.7f)}, {Meteo.Etat.ciel}");
             float Vers(Vector3 v) => Quaternion.LookRotation(v).eulerAngles.y;
             async Awaitable<float> Marche(Vector3 sens)
             {
-                await b.Placer(Ici(-14f, 0.2f, 120f), Vers(sens)); await b.Image(5); b.Appuyer(Key.W); await b.Attendre(2.2f); float v = b.Moteur.VitesseSol; return v;
+                await b.Placer(Ici(-14f, 0.2f, 134f), Vers(sens)); await b.Image(5); b.Appuyer(Key.W); await b.Attendre(2.2f); float v = b.Moteur.VitesseSol; return v;
             }
             Vector3 vent = Meteo.Etat.VersOu;
             float dos = await Marche(vent); b.Vrai("dos au vent : rien", c.FaceAuVent < 0.01f && gestes.EnCours != CorpsEtMeteo.Reaction.Bras, c.FaceAuVent); b.ToutRelacher();
@@ -101,7 +101,7 @@ public static class EssaisCorpsMeteo
             c.Proprete = 15f; await b.Image(3); p = b.Pos; b.PhotoMonde(p + b.Joueur.transform.forward * 2.3f + Vector3.up * 1.4f, p + Vector3.up * 1.05f, 44f); b.FermerPlanche("corps_sable");
             // Armes
             var glock = b.Arme.Fiche != null ? b.Arme.Fiche.Fiabilite : 0f;
-            b.Egal("enrayage : × 5 dans le sable", CorpsMeteo.Enrayage(Ici(-14f, 1.4f, 120f)), 5f, 0f); b.Egal("× 1 à l'abri", CorpsMeteo.Enrayage(Ici(11f, 1.4f, 11.5f)), 1f, 0f);
+            b.Egal("enrayage : × 5 dans le sable", CorpsMeteo.Enrayage(Ici(-14f, 1.4f, 134f)), 5f, 0f); b.Egal("× 1 à l'abri", CorpsMeteo.Enrayage(Ici(11f, 1.4f, 11.5f)), 1f, 0f);
             b.Inventaire.Choisir(1); await b.Attendre(1.2f); bool enrayee = false;
             if (b.Arme.Fiche != null)
             {

@@ -88,10 +88,11 @@ public static class EssaisVitreEtSaluts
         b.Vrai("Dans un virage serré, le geste attend la fin du virage", attend && part >= 0f, part);
         // Une voiture qu'il ne connaît pas : il hésite, puis le dit
         string cle = JoueurDansLaRue.Lire().voiture;
-        w.Lien.voiture = "une autre";
+        await b.Jusqua(() => gestes.EnCours(0) != GestesHabitacle.Salut, 4f); await b.Attendre(0.3f); // sinon il répond à ce signe-là
+        w.Lien.voitures.Clear(); w.Lien.voiture = "une autre"; // l'essai précédent la lui a déjà montrée
         await Garer(b, h, Rue + new Vector3(-6f, 0.05f, 0f));
         float hesite = await b.Jusqua(() => w.Actuelle == Reconnaissance.Phase.Hesite, 2f), salue = await b.Jusqua(() => w.AttendUneReponse, 3f);
-        b.Vrai("Voiture nouvelle : il hésite une seconde, puis la remarque", hesite >= 0f && salue is > 0.85f and < 1.15f && (w.DernierePhrase.Contains("voiture") || w.DernierePhrase.Contains("machine")), w.DernierePhrase);
+        b.Vrai("Voiture nouvelle : il hésite une seconde, puis la remarque", hesite >= 0f && salue is > 0.85f and < 1.15f && (w.DernierePhrase.Contains("voiture") || w.DernierePhrase.Contains("machine")), $"{w.DernierePhrase} hésite {hesite:0.00}, salue {salue:0.00}");
         // Vue cinq jours : reconnue de 10 m plus loin
         var l = w.Lien;
         l.voitures.Clear();

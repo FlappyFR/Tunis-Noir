@@ -64,6 +64,7 @@ public static class Foudre
         private float prochain = -1f, prochaineLecture, dernierFlash = -10f, flash, montre, prochaineBosse;
         private double premiere = double.PositiveInfinity;
         private bool gronde;
+        private int passage;
         private Light lampe;
         private LineRenderer[] traits;
         private Material matiere;
@@ -269,11 +270,11 @@ public static class Foudre
             prochaineBosse = Time.time + 0.4f;
             var j = JoueurDansLaRue.Lire();
             Vector3 o = j.existe ? j.tete : transform.position;
-            int k = 0;
+            int k = passage++; // et pas le numéro d'image : à 60 images par seconde, il tomberait toujours sur le même reste
             foreach (var v in LectureConduite.Toutes)
             {
                 if (v == null || (v.transform.position - o).sqrMagnitude > 60f * 60f || CarteAbri.Abrite(v.transform.position + Vector3.up * 1.7f) || !v.TryGetComponent<VehicleDeformation>(out var t)) continue;
-                if ((k++ + Time.frameCount) % 3 == 0) t.Grelonner(); // une voiture sur trois à chaque passage
+                if (k++ % 3 == 0) t.Grelonner(); // une voiture sur trois à chaque passage
             }
         }
     }

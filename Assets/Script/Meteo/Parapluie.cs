@@ -171,7 +171,7 @@ public class Parapluie : MonoBehaviour
                 break;
             case Etape.Ferme:
                 ouverture = Mathf.Min(ouverture, 1f - EtatMeteo.Passage(0f, 0.17f, t));
-                if (t >= Duree) { Actuelle = Etape.Range; Rendre(); }
+                if (t >= Duree) { Actuelle = Etape.Range; enVoiture = false; Rendre(); }
                 break;
         }
         retour = Mathf.MoveTowards(retour, retourVoulu, dt / (retourVoulu > 0f ? 0.13f : 0.35f));
@@ -183,6 +183,8 @@ public class Parapluie : MonoBehaviour
     // Vrai : il peut le garder. Renversé, il le lâche ; les bras pris ou en courant, il le referme
     private bool Tenable()
     {
+        // Au volant, l'animation est coupée aussi : il n'est pas tombé pour autant, il le replie
+        if (corps.Valide && !corps.Animator.enabled && TryGetComponent<CorpsConducteur>(out var volant) && volant.Assis) { enVoiture = true; Fermer(true); return true; }
         if (!corps.Valide || !corps.Animator.enabled || etats != null && etats.Corps is { Priorite: >= Priorites.Choc }) { Lacher(); return false; }
         if (!MainPour(out _)) { Lacher(); return false; }
         if (PeutLeTenir) return true;
@@ -191,6 +193,7 @@ public class Parapluie : MonoBehaviour
         return true;
     }
     private float dernierSol;
+    private bool enVoiture;
 
     private void Changer()
     {
@@ -320,7 +323,7 @@ public class Parapluie : MonoBehaviour
     internal void Suivre()
     {
         if (Modele == null) return;
-        bool la = corps.Valide && corps.Animator.enabled && moteur != null && moteur.enabled;
+        bool la = corps.Valide && moteur != null && (corps.Animator.enabled && moteur.enabled || enVoiture && Actuelle == Etape.Ferme);
         if (Modele.gameObject.activeSelf != la) Modele.gameObject.SetActive(la);
         if (!la) return;
         Ceinture(out var ceinture, out var bas);

@@ -182,4 +182,24 @@ public static class EssaisPluie
         b.Vrai("gouttes et sol mouillé sous un déluge, en 1920 × 1080 : moins de 1,5 ms", tout < 1.5d, $"{tout:0.00} ms, dont gouttes {gouttes:0.00}, sol {sol:0.00}, sur {SystemInfo.graphicsDeviceName}");
         e.Fermer(); Rendre(); await b.Image(2);
     }
+
+    /// <summary>La case du document : un déluge, 25 passants proches et la voiture du joueur, sous 16,7 ms par image. Comparé au même endroit par beau temps.</summary>
+    [Essai("MeteoFluide", 995)]
+    public static async Awaitable DelugeVingtCinqPassants(Banc b)
+    {
+        await b.Placer(Ici(-2f, 0.05f, 40f), 0f); var h = await EssaisVoiture.Auto(b, Ici(2f, 0.06f, 40f)); b.Joueur.GetComponent<PlayerVehicleInteraction>().MonterToutDeSuite(h.GetComponent<EnterableVehicle>()); await b.Image(20);
+        for (int i = 0; i < 25; i++) GensDEssai.Passant(Ici(-4.5f + i % 5 * 0.7f, 0.05f, 44f + i * 1.1f), 180f, 18f); await b.Attendre(3f);
+        var e = new EssaisPhotosVitesse.Ecran(); int cadence = Application.targetFrameRate, vsync = QualitySettings.vSyncCount; Application.targetFrameRate = -1; QualitySettings.vSyncCount = 0; Time.captureDeltaTime = 0f;
+        // Deux mesures : l'image telle que le joueur la reçoit (processeur et carte graphique travaillent en même temps), puis les deux mis bout à bout, plus sévère, pour comparer
+        async Awaitable<(double image, double pire, double milieu, double jeu, double carte)> Mesurer()
+        {
+            var montre = new System.Diagnostics.Stopwatch(); List<double> l = new List<double>(), jeu = new List<double>(), carte = new List<double>(); using var boucle = Unity.Profiling.ProfilerRecorder.StartNew(Unity.Profiling.ProfilerCategory.Internal, "PlayerLoop"); using var gpu = Unity.Profiling.ProfilerRecorder.StartNew(Unity.Profiling.ProfilerCategory.Render, "GPU Frame Time");
+            async Awaitable Suite(bool attendre) { await b.Image(60); l.Clear(); jeu.Clear(); carte.Clear(); for (int i = 0; i < 240; i++) { montre.Restart(); await b.Image(); if (attendre) e.Attendre(); l.Add(montre.Elapsed.TotalMilliseconds); jeu.Add(boucle.LastValue / 1e6); carte.Add(gpu.LastValue / 1e6); } l.Sort(); jeu.Sort(); carte.Sort(); }
+            await Suite(false); double image = l[120], pire = l[228], seul = jeu[120], puce = carte[120]; await Suite(true); return (image, pire, l[120], seul, puce);
+        }
+        await Temps(b, Ciel.GrandSoleil); var beau = await Mesurer(); await Temps(b, Ciel.Deluge); SolMouille.D.humidite = 1f; SolMouille.D.plein = 40f; var deluge = await Mesurer(); await Temps(b, Ciel.GrandSoleil); var encore = await Mesurer();
+        double sec = (beau.milieu + encore.milieu) / 2; Application.targetFrameRate = cadence; QualitySettings.vSyncCount = vsync; Time.captureDeltaTime = 1f / 60f;
+        b.Vrai("déluge, 25 passants et la voiture du joueur en 1920 × 1080 : 16,7 ms ou moins", deluge.image <= 16.7, $"{deluge.image:0.0} ms (95 % sous {deluge.pire:0.0}) ; beau temps {(beau.image + encore.image) / 2:0.0} ms ; le jeu sans l'éditeur : processeur {deluge.jeu:0.0} (beau {beau.jeu:0.0}), carte {deluge.carte:0.0} (beau {beau.carte:0.0}) ; bout à bout {deluge.milieu:0.0} et {sec:0.0} ms, dans l'éditeur, sur {SystemInfo.graphicsDeviceName}");
+        e.Fermer(); GensDEssai.Vider(); Rendre(); await b.Image(2);
+    }
 }

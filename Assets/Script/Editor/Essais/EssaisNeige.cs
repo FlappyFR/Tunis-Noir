@@ -160,7 +160,7 @@ public static class EssaisNeige
         try
         {
             await b.Placer(Ici(-2f, 0.05f, 62f), 0f); await Nuit(b, 5d);
-            int n0 = EmpreintesNeige.Total; for (int i = 0; i < 3; i++) GensDEssai.Passant(Ici(1f + i, 0.05f, 66f + i), 180f); await b.Attendre(6f); int autres = EmpreintesNeige.Total - n0;
+            int n0 = EmpreintesNeige.Total; for (int i = 0; i < 3; i++) GensDEssai.Passant(Ici(1f + i, 0.05f, 66f + i), 180f); await b.Attendre(6f); await b.Jusqua(() => EmpreintesNeige.Total - n0 > 10, 12f); int autres = EmpreintesNeige.Total - n0; // l'un d'eux s'arrête parfois pour regarder tomber la neige
             b.Vrai("les passants laissent aussi leurs pas", autres > 10, autres);
             b.Appuyer(UnityEngine.InputSystem.Key.W); await b.Attendre(6f); b.ToutRelacher(); await b.Attendre(0.5f);
             b.OuvrirPlanche(960, 540, 2, 2); b.PhotoMonde(b.Pos + new Vector3(0.8f, 1.7f, 1.2f), b.Pos + new Vector3(0f, 0f, -2.6f), 60f); b.PhotoMonde(Ici(2f, 2.2f, 58f), Ici(2f, 0f, 63f), 60f);
@@ -188,7 +188,7 @@ public static class EssaisNeige
             HeureJeu.Avancer(4.5d); await b.Attendre(12f); b.PhotoVue();
             var f = GameObject.Find("Téléphone levé"); Vector3 t = f != null ? f.transform.position : Ici(0f, 1.4f, 30f);
             b.PhotoMonde(t + (f != null ? f.transform.right * 1.6f + f.transform.forward * 1.3f : new Vector3(1.6f, 0.4f, -3f)) + Vector3.up * 0.2f, t - Vector3.up * 0.25f, 50f);
-            b.PhotoMonde(Ici(0.6f, 1.7f, 44.6f), Ici(SceneEssai.Bonhomme.x, 1.0f, SceneEssai.Bonhomme.z + 1.2f), 45f);
+            b.PhotoMonde(Ici(SceneEssai.Bonhomme.x - 2.4f, 1.7f, SceneEssai.Bonhomme.z + 3.6f), Ici(SceneEssai.Bonhomme.x, 1.0f, SceneEssai.Bonhomme.z + 1.2f), 45f);
             GensDEssai.Vider(); await b.Placer(Ici(-3f, 0.05f, 24f), 0f);
             HeureJeu.Regler(41, 8.2f); await b.Attendre(3f); b.PhotoVue();
             HeureJeu.Regler(41, 9.8f); await b.Attendre(3f); b.PhotoVue();

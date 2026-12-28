@@ -4,7 +4,7 @@ using UnityEngine;
 public static partial class SceneEssai
 {
     /// <summary>La nuit de la neige (docs/METEO.md, partie 8) : le capot au bonhomme, la table du thé, le tas du lendemain, le cadre du café, et les fenêtres qui s'allument.</summary>
-    public static readonly Vector3 Bonhomme = new Vector3(3.0f, 0f, 41f), TableDuThe = new Vector3(-5.2f, 0.14f, 38.4f), TasDuCoin = new Vector3(-6.7f, 0.14f, 24.2f), CadreDuMur = new Vector3(10f, 1.75f, 93.77f);
+    public static readonly Vector3 Bonhomme = new Vector3(4.05f, 0.07f, 45f), TableDuThe = new Vector3(-5.2f, 0.14f, 38.4f), TasDuCoin = new Vector3(-6.7f, 0.14f, 24.2f), CadreDuMur = new Vector3(10f, 1.75f, 93.77f);
 
     static partial void NeigeDuQuartier(Transform g)
     {
@@ -12,8 +12,8 @@ public static partial class SceneEssai
         var neige = Matiere("Neige tassée", new Color(0.86f, 0.90f, 0.95f)); var sale = Matiere("Neige sale", new Color(0.44f, 0.42f, 0.39f)); var noir = Matiere("Vitrine noire", new Color(0.05f, 0.05f, 0.06f)); var bois = Matiere("Bois", new Color(0.33f, 0.20f, 0.11f));
         var carotte = Matiere("Carotte", new Color(0.86f, 0.36f, 0.08f)); var metal = Matiere("Poteau", new Color(0.3f, 0.3f, 0.32f)); var verre = Matiere("Glace", new Color(0.86f, 0.92f, 0.95f)); var tole = Matiere("Tôle bleue", new Color(0.16f, 0.27f, 0.40f)); var caisse = Matiere("Caisse", new Color(0.62f, 0.47f, 0.28f));
 
-        // Une vieille voiture garée, et un bonhomme sur son capot
-        var auto = new GameObject("Voiture garée").transform; auto.SetParent(s, false); auto.localPosition = Bonhomme;
+        // Une vieille voiture garée à cheval sur le trottoir, hors de la voie, et un bonhomme sur son capot
+        var auto = new GameObject("Voiture garée").transform; auto.SetParent(s, false); auto.SetLocalPositionAndRotation(Bonhomme, Quaternion.Euler(0f, 0f, 5.7f));
         Poser("Caisse de la voiture", auto, new Vector3(0f, 0.28f, 0f), new Vector3(1.6f, 0.55f, 3.9f), tole); Poser("Habitacle", auto, new Vector3(0f, 0.83f, -0.35f), new Vector3(1.4f, 0.5f, 1.9f), noir);
         foreach (float x in new[] { -0.7f, 0.7f }) foreach (float z in new[] { -1.2f, 1.2f }) Mobile(Rond("Roue", auto, new Vector3(x, 0.3f, z), 0.6f, 0.2f, Vector3.right, noir));
         var b = DeNeige("Bonhomme", s, Bonhomme + new Vector3(0f, 0.81f, 1.3f), 4f, 12f, true);

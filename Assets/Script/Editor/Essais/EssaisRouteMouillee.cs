@@ -153,6 +153,8 @@ public static class EssaisRouteMouillee
         await b.Placer(Ici(-6f, 0.2f, 100f)); await EssaisPluie.Temps(b, Ciel.Couvert); CarteAbri.Refaire();
         SolMouille.D.plein = 40f; await b.Image(5);
         var carte = CarteFlaques.Toutes[0];
+        // Un papier ou un sac posé sur l'eau cache la flaque : ce n'est pas ce qu'on mesure
+        var papiers = Object.FindObjectsByType<ReagitAuSillage>(FindObjectsInactive.Exclude).SelectMany(r => r.GetComponentsInChildren<Renderer>()).Where(r => r.enabled).ToArray(); foreach (var r in papiers) r.enabled = false;
         var cam = new GameObject("Œil d'essai").AddComponent<Camera>(); cam.enabled = false; cam.fieldOfView = 60f; cam.farClipPlane = 80f;
         const int L = 960, H = 540; var rt = new RenderTexture(L, H, 24); cam.aspect = L / (float)H; cam.targetTexture = rt;
         string ou = ""; int vues = 0, cachees = 0, fausses = 0, seches = 0;
@@ -171,11 +173,12 @@ public static class EssaisRouteMouillee
                     if (s.z < 1f || i < 0 || j < 0 || i >= L || j >= H || CarteAbri.Abrite(p + Vector3.up * 0.3f)) continue;
                     var q = avec[j * L + i]; var r = sans[j * L + i];
                     bool vu = Mathf.Abs(q.r - r.r) + Mathf.Abs(q.g - r.g) + Mathf.Abs(q.b - r.b) > 6;
-                    if (mm >= 3f) { if (vu) vues++; else { cachees++; if (cachees % 40 == 1) ou += $"({p.x - SceneEssai.RueMeteo.x:0.0}, {p.z - SceneEssai.RueMeteo.z:0.0}) {mm:0} mm {q.r}/{r.r} ; "; } } else if (mm <= 0.05f) { if (vu) fausses++; else seches++; }
+                    if (mm >= 3f) { if (vu) vues++; else { cachees++; if (cachees % 40 == 1) ou += $"({p.x - SceneEssai.RueMeteo.x:0.0}, {p.z - SceneEssai.RueMeteo.z:0.0}) {mm:0} mm {q.r}/{r.r}, devant : {(Physics.Linecast(cam.transform.position, p + Vector3.up * 0.03f, out var devant) ? devant.collider.transform.root.name + "/" + devant.collider.name : "rien")} ; "; } } else if (mm <= 0.05f) { if (vu) fausses++; else seches++; }
                 }
         }
         b.Vrai("chaque creux de 3 mm ou plus se voit, et rien d'autre ne brille", vues > 200 && cachees == 0 && fausses == 0 && seches > 100, $"{vues} vues, {cachees} cachées, {fausses} fausses, {seches} sèches {ou}");
-        rt.Release(); Object.Destroy(cam.gameObject); EssaisPluie.Rendre(); await b.Image(2);
+        rt.Release(); Object.Destroy(cam.gameObject); foreach (var r in papiers) if (r != null) r.enabled = true;
+        EssaisPluie.Rendre(); await b.Image(2);
     }
 
     [Essai(G, 554)]

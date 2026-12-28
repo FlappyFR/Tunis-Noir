@@ -222,4 +222,26 @@ public static class EssaisParapluie
         }
         finally { Finir(); }
     }
+
+    /// <summary>La case du document : porte, voiture et escalade, sans main fantôme ni objet bloqué.</summary>
+    [Essai(G, 632)]
+    public static async Awaitable ParapluieEtLesAutresGestes(Banc b)
+    {
+        try
+        {
+            var mains = b.Joueur.GetComponent<MainsIK>(); var tenue = b.Joueur.GetComponent<TenueArme>();
+            string Fantome() => P.EnMain ? (MainAuManche(b) < 0.06f ? "" : $"main à {MainAuManche(b) * 100f:0} cm du manche") : tenue != null && tenue.SoutienRetenu > 0.01f ? "la main gauche reste en l'air" : "";
+            // Une porte : il la pousse et passe
+            await Pret(b); await b.Taper(Key.P); await b.Jusqua(() => P.Protege, 2f); var (passe, duree, _, dedans) = await EssaisPortes.Passer(b, 0, Allure.Marche, true); await b.Attendre(0.8f); await b.FinImage();
+            b.Vrai("il passe une porte avec son parapluie", passe && P.Possede && Fantome() == "", $"{duree:0.0} s, {P.Actuelle}, {Fantome()}");
+            // Une échelle : il a besoin de ses deux mains
+            P.Fermer(true); await b.Jusqua(() => P.Actuelle == Parapluie.Etape.Range, 2f); await b.Placer(EssaisGrimper.Maison + new Vector3(0f, 0f, -0.9f)); await b.Taper(Key.P); await b.Jusqua(() => P.Protege, 2f); bool ouvert = P.Protege; await b.Taper(Key.Space); var e = b.Joueur.GetComponent<MonterEchelle>();
+            await b.Attendre(0.4f); b.Appuyer(Key.W); await b.Attendre(1.2f); await b.FinImage(); b.Vrai("à l'échelle, il le range et monte à deux mains", ouvert && e.EnCours && P.Actuelle == Parapluie.Etape.Range && P.Possede && Fantome() == "", $"ouvert {ouvert}, échelle {e.EnCours}, {P.Actuelle} {Fantome()}"); b.ToutRelacher();
+            // La voiture : ouvert dehors, rangé dedans, toujours à lui en sortant
+            var (h, g, c, lien) = await EssaisEntree.Installer(b, new Vector3(-93.2f, 0f, -122.5f), 20f); await b.Taper(Key.P); await b.Jusqua(() => P.Protege, 2f); ouvert = P.Protege; await b.Taper(Key.E); await b.Jusqua(() => c.Assis && g.EnCours == EntreeSortie.Phase.Aucune, 12f); await b.Attendre(1.5f); await b.FinImage();
+            b.Vrai("il monte en voiture : le parapluie est rangé, les deux mains au volant", ouvert && c.Assis && P.Actuelle == Parapluie.Etape.Range && P.Possede && c.Mains[0].Manque < 0.05f && c.Mains[1].Manque < 0.05f, $"ouvert {ouvert}, assis {c.Assis}, {P.Actuelle}, mains à {c.Mains[0].Manque * 100f:0} et {c.Mains[1].Manque * 100f:0} cm");
+            await b.Taper(Key.E); await b.Jusqua(() => !c.Assis && g.EnCours == EntreeSortie.Phase.Aucune && b.Joueur.enabled, 12f); await b.Attendre(0.5f); await b.Taper(Key.P); await b.Jusqua(() => P.Protege, 2f); await b.Attendre(0.5f); await b.FinImage(); b.Vrai("il en sort et le rouvre", P.Protege && Fantome() == "", $"{P.Actuelle} {Fantome()}");
+        }
+        finally { b.ToutRelacher(); Finir(); }
+    }
 }

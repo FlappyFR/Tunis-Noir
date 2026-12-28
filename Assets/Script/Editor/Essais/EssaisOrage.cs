@@ -88,9 +88,9 @@ public static class EssaisOrage
             b.Vrai("l'orage est là", Meteo.Etat.orage && Foudre.D.enCours);
             // Sauvegarder en plein orage
             var d = Foudre.D; Courant.Couper("la ville", HeureJeu.Total, 5f, "essai"); await b.Image(2);
-            string avant = $"{d.debut} {d.greleDe} {d.eclairs} {Courant.Coupee("la ville")} {SolMouille.D.humidite:0.000} {SolMouille.D.plein:0.00}";
+            string avant = $"{d.debut:0.000000} {d.greleDe:0.000000} {d.eclairs} {Courant.Coupee("la ville")} {SolMouille.D.humidite:0.000} {SolMouille.D.plein:0.00}";
             EtatTelephone.Enregistrer(); Foudre.D.debut = 0d; Courant.Retablir("la ville"); SolMouille.Secher(); EtatTelephone.Charger(); await b.Image(2);
-            d = Foudre.D; string apres = $"{d.debut} {d.greleDe} {d.eclairs} {Courant.Coupee("la ville")} {SolMouille.D.humidite:0.000} {SolMouille.D.plein:0.00}";
+            d = Foudre.D; string apres = $"{d.debut:0.000000} {d.greleDe:0.000000} {d.eclairs} {Courant.Coupee("la ville")} {SolMouille.D.humidite:0.000} {SolMouille.D.plein:0.00}";
             b.Vrai("recharger en plein orage : même orage, même coupure, même eau", avant == apres, $"{avant} | {apres}");
         }
         finally { Foudre.Tonnerre -= T; Rendre(); }
@@ -105,7 +105,7 @@ public static class EssaisOrage
             await EssaisPluie.Temps(b, Ciel.Orage, 22f);
             string q = Quartier.De(Ici(4.6f, 6f, 12f));
             foreach (var x in Courant.Pannes.ToArray()) Courant.Retablir(x.quartier); // celle que cet orage a peut-être tirée au sort
-            List<LumiereDeNuit> rue = Object.FindObjectsByType<LumiereDeNuit>(FindObjectsInactive.Exclude).Where(l => Quartier.De(l.transform.position) == q).ToList();
+            List<LumiereDeNuit> rue = Object.FindObjectsByType<LumiereDeNuit>(FindObjectsInactive.Exclude).Where(l => Quartier.De(l.transform.position) == q && l.name != "Fenêtre de chambre").ToList(); // les chambres dorment dès 20 h 30
             await b.Attendre(1.2f);
             b.Vrai("la nuit, les lampadaires éclairent", rue.Count > 3 && rue.All(l => l.Allumee), rue.Count);
             b.OuvrirPlanche(560, 420, 3, 1); b.PhotoVue();
@@ -125,16 +125,17 @@ public static class EssaisOrage
     public static async Awaitable JamaisSurQuelquun(Banc b)
     {
         int touches = 0; void Sur(PointDeFoudre p) => touches++;
-        Foudre.Tombee += Sur;
+        Foudre.Tombee += Sur; var ailleurs = new List<GameObject>();
         try
         {
             var p = PointDeFoudre.Tous.First();
+            foreach (var r in Reconnaissance.Tous.ToArray()) if (Vector3.ProjectOnPlane(r.transform.position - p.transform.position, Vector3.up).magnitude < 32f) { r.gameObject.SetActive(false); ailleurs.Add(r.gameObject); } // le vendeur du carrefour la retient, comme prévu
             await b.Placer(Ici(-20f, 0.2f, 80f), 0f);
             await EssaisPluie.Temps(b, Ciel.Orage);
             b.Vrai("quelqu'un à 25 m : interdit", !p.Libre); Foudre.Declencher(-1f, -1f, p); await b.Image();
             b.Egal("elle ne tombe pas là", touches, 0);
             await b.Placer(Ici(-3f, 0.2f, 60f), -20f); await b.Attendre(0.3f);
-            b.Vrai("personne à 30 m : permis", p.Libre); Foudre.Declencher(-1f, -1f, p); await b.FinImage();
+            b.Vrai("personne à 30 m : permis", p.Libre, string.Join(", ", PedestrianAI.All.Select(x => (x.name, x.BodyPosition)).Concat(CorpsPNJ.Tous.Select(x => (x.name, x.transform.position))).Concat(EnterableVehicle.All.Select(x => (x.name, x.transform.position))).Where(x => Vector3.ProjectOnPlane(x.Item2 - p.transform.position, Vector3.up).magnitude < 30f).Select(x => $"{x.name} {x.Item2 - Ici(0f, 0f, 0f)}").Distinct())); Foudre.Declencher(-1f, -1f, p); await b.FinImage();
             b.Egal("elle tombe sur le pylône", touches, 1);
             b.OuvrirPlanche(560, 420, 2, 1); b.PhotoMonde(Ici(-3f, 1.7f, 60f), Ici(-20f, 14f, 105f), 60f);
             await b.Attendre(2f); await EssaisPluie.Temps(b, Ciel.Orage, 22f); Foudre.Declencher(1.5f, -15f); await b.FinImage(); b.PhotoMonde(Ici(-3f, 1.7f, 10f), Ici(-20f, 12f, 70f), 60f); b.FermerPlanche("orage_eclair");
@@ -144,7 +145,7 @@ public static class EssaisOrage
             for (float t = 0f; t < 1.5f; t += Time.deltaTime) { await b.Image(); haut = Mathf.Max(haut, CielMeteo.Eclair); saut = Mathf.Max(saut, CielMeteo.Eclair - avant); avant = CielMeteo.Eclair; }
             b.Vrai("éclairs réduits : trois fois plus faible, sans à-coup", haut is > 0.05f and <= 0.31f && saut < 0.02f, $"{haut:0.00}, {saut:0.000} par image");
         }
-        finally { OptionsDuJoueur.Actuelles.eclairsReduits = false; Foudre.Tombee -= Sur; Rendre(); }
+        finally { OptionsDuJoueur.Actuelles.eclairsReduits = false; Foudre.Tombee -= Sur; foreach (var o in ailleurs) if (o != null) o.SetActive(true); Rendre(); }
     }
 
     [Essai(G, 575)]

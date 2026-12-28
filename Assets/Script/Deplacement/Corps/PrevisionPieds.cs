@@ -96,13 +96,15 @@ public class PrevisionPieds : MonoBehaviour
         if (v.valable && (!change || reste < 0.08f)) return;
         v.vitesse = vitesse;
 
-        // Le plus petit déplacement qui éloigne assez le pied des arêtes
+        // Le plus petit déplacement qui éloigne assez le pied des arêtes. Sol plat : le premier essai est déjà le meilleur possible
         float mieux = float.NegativeInfinity, choix = 0f;
+        (centre, axe) = (arriveeNaturelle, sens); tour++;
         for (int i = 0; i <= 24; i++)
         {
-            float s = (i + 1) / 2 * 0.01f * (i % 2 == 0 ? 1f : -1f);
-            if (Mathf.Abs(s) > deplacementMaximum + 0.001f) break;
-            float d = Arete(arriveeNaturelle + sens * s, sens);
+            int cm = (i + 1) / 2 * (i % 2 == 0 ? 1 : -1);
+            float s = cm * 0.01f;
+            if (Mathf.Abs(s) > deplacementMaximum + 0.001f || mieux >= distanceArete + 0.03f) break;
+            float d = Arete(cm);
             float note = Mathf.Min(d, distanceArete + 0.03f) - Mathf.Abs(s) * 0.02f; // 3 cm de marge pour les imprévus
             if (note > mieux + 0.002f) { mieux = note; choix = s; }
         }
@@ -138,13 +140,28 @@ public class PrevisionPieds : MonoBehaviour
         return h + v.bosse * Mathf.Sin(Mathf.Clamp01(p) * Mathf.PI);
     }
 
-    // Distance entre ce point et la première arête (changement de hauteur brusque), devant ou derrière
-    private float Arete(Vector3 p, Vector3 sens)
+    // Les points sondés autour de l'arrivée, tous les centimètres le long du pas : chacun une seule fois par prévision, même s'il sert à plusieurs essais
+    private static readonly float[] hauteurs = new float[49];
+    private static readonly int[] sonde = new int[49];
+    private static int tour;
+    private Vector3 centre, axe;
+    private float Hauteur(int cm)
     {
-        if (!Sol(p, out var ici)) return -1f;
-        for (float d = 0.02f; d <= 0.121f; d += 0.01f)
-            foreach (float s in new[] { d, -d })
-                if (!Sol(p + sens * s, out var h) || Mathf.Abs(h.point.y - ici.point.y) > 0.045f + d * 0.6f) return d;
+        int k = cm + 24;
+        if (sonde[k] != tour) { sonde[k] = tour; hauteurs[k] = Sol(centre + axe * (cm * 0.01f), out var h) ? h.point.y : float.NaN; }
+        return hauteurs[k];
+    }
+
+    // Distance entre ce point et la première arête (changement de hauteur brusque ou vide), devant ou derrière
+    private float Arete(int cm)
+    {
+        float ici = Hauteur(cm);
+        if (float.IsNaN(ici)) return -1f;
+        for (int d = 2; d <= 12; d++)
+        {
+            float permis = 0.045f + d * 0.006f;
+            if (!(Mathf.Abs(Hauteur(cm + d) - ici) <= permis) || !(Mathf.Abs(Hauteur(cm - d) - ici) <= permis)) return d * 0.01f; // NaN : jamais « <= »
+        }
         return 0.13f;
     }
 

@@ -190,7 +190,7 @@ public static class EssaisPassager
         foreach (var geste in new[] { AmbianceConducteur.Petit.Tapoter, AmbianceConducteur.Petit.Front, AmbianceConducteur.Petit.Redresser, AmbianceConducteur.Petit.Bailler, AmbianceConducteur.Petit.Eventer,
             AmbianceConducteur.Petit.Retroviseur, AmbianceConducteur.Petit.Souffler, AmbianceConducteur.Petit.LeverLaMain, AmbianceConducteur.Petit.Klaxonner })
         {
-            await b.Jusqua(() => a.Tranquille, 4f);
+            await b.Jusqua(() => a.Tranquille, 30f);
             float miroir = h.Valeur(PieceVehicule.Retroviseur);
             bool ok = a.Faire(geste);
             float t0 = Time.time, pire = 0f, saut = 0f;

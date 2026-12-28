@@ -49,7 +49,7 @@ public class ObjetsSuspendus : MonoBehaviour
         if (joueur == null && Time.unscaledTime > cherche)
         {
             cherche = Time.unscaledTime + 1f;
-            var m = FindAnyObjectByType<MoteurDeplacement>(FindObjectsInactive.Include);
+            var m = FindAnyObjectByType<ThirdPersonController>(FindObjectsInactive.Include); // les passants ont aussi un MoteurDeplacement
             if (m != null) joueur = m.transform;
         }
         if (joueur == null || (joueur.position - transform.position).sqrMagnitude > distance * distance) return;

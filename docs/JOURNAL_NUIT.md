@@ -200,6 +200,7 @@ Point de départ : étiquette Git `avant-nuit`.
 | METEO | 10. Le parapluie | faite | Groupe « Parapluie » réussi : ouvert en 0,5 s, main sur la poignée à 1,6 cm près, à droite avec le téléphone, à gauche avec une arme (bloom × 1,15), lâché quand il n'y a plus de main, retourné après 5 s de grand vent et cassé à la troisième fois, six fois moins mouillé, gêne de 40 vu d'en haut, 8 dinars, partagé (+3 une fois par jour), oublié puis rapporté, passants compris. Photos `parapluie_*` regardées |
 | METEO | 11. Les conséquences | faite | Groupe « Suites » réussi : boue, sable et mer forte jusqu'au lendemain, les mêmes qu'on attende ou non, poisson et eau × 1,5, plus de glace en canicule, première pluie depuis cinq jours fêtée une heure, cinq souvenirs au plus, boutique inondée puis fermée, visite du responsable en bottes. Photos `suites_boutique` et `suites_bottes` regardées. Relancés : la rue, les inondations, le réseau, le courant, les égouts, 75 réussies |
 | METEO | 12. La nuit de neige | faite | Groupe « Neige » réussi : une seule fois par partie, même après sauvegarde ou attente, elle attend la fin d'une mission, 4 cm en 10 min réelles, freinage × 2,9, à midi exactement comme avant, aucun rival n'attaque, trêve rompue par un tir et respect × 2, 500 empreintes au plus, trois chutes sans mal, boules de neige, photo au mur du café. Photos `neige` et `neige_traces` regardées |
+| METEO | Vérification finale | faite | Tous les groupes d'essais du jeu relancés, par paquets. 31 cases sur 33 cochées dans `docs/METEO.md`, avec le nom de l'essai qui prouve chacune. Reste : la fluidité sous un déluge (18 à 22 ms sur ce PC, 16,7 demandés) et les cartes d'événements, qui n'existent pas encore |
 
 Anciens tests (armes, vie, chute) relancés après la dernière étape : 169 réussis, 0 échec. Le jeu compile aussi en dehors de l'éditeur.
 
@@ -573,7 +574,12 @@ Menu **Tunis Noir > Essais > Lancer tous les essais**. Le jeu démarre dans la s
 - **Météo, conduite existante** : lever le pied bloque les roues avant (elles tombent à 0 tour/min). Je n'y ai pas touché, mais dans une flaque la roue restée au sec freinait plus que l'eau : la résistance de l'eau a été réglée en conséquence.
 - Météo : le confort du passager et la crispation du conducteur n'existent pas encore dans le jeu. L'aquaplaning est donné par `LectureConduite.Flotte` pour le jour où ils existeront.
 - Météo : la réplique du chauffeur de taxi sur la première pluie n'est pas écrite, il n'y a pas encore de taxi qui parle.
-- Météo : gouttes et sol mouillé coûtent 1,3 à 1,7 ms en 1920 × 1080 sur la puce intégrée de ce PC, pour une limite de 1,5. À reprendre dans la mesure finale.
+- Météo : gouttes et sol mouillé coûtent 1,2 à 1,75 ms en 1920 × 1080 sur la puce intégrée de ce PC, pour une limite de 1,5 : à la limite, selon la mesure.
+- **Pas atteint, météo** : déluge, 25 passants et la voiture du joueur en 1920 × 1080 : 18 à 22 ms par image dans l'éditeur, pour 16,7 demandés. Par beau temps au même endroit : 17 à 18 ms. La puce graphique intégrée est à sa limite (14 à 16 ms).
+- **Corrigé, vaut pour tout le jeu** : pour choisir où poser un pied, chaque passant lançait jusqu'à 575 rayons, souvent aux mêmes endroits. Chaque point n'est plus sondé qu'une fois : 49 rayons au plus, 23 sur sol plat, même résultat (25 essais des pieds réussis). Avec 29 personnes : de 7,2 à 1,0 ms sous le déluge, de 2,8 à 0,75 ms par beau temps.
+- **Corrigé, météo** : monter en voiture le parapluie ouvert le faisait tomber par terre. Il le replie et le garde.
+- **Corrigé, voiture** : le pendentif du rétroviseur et la caisse pouvaient suivre un passant au lieu du joueur.
+- Trois essais dépendaient du hasard ou de l'essai précédent (messages sur trois jours, voiture nouvelle, flèche gauche de la manette). Le jeu était juste, les essais sont corrigés.
 - Météo : les sons ont été mesurés, pas écoutés.
 - **Corrigé, circulation** : le joueur n'était parfois plus trouvé par les voitures au second lancement du jeu, car une minuterie gardait l'heure du lancement d'avant.
 - **Corrigé, météo** : à la coupure de courant, le halo d'un lampadaire restait jusqu'à une demi-seconde dans la pluie.

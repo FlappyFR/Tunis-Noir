@@ -119,7 +119,8 @@ public class ReponseCaisse : MonoBehaviour
         {
             if (Time.unscaledTime < chercheJoueur) return;
             chercheJoueur = Time.unscaledTime + 1f;
-            joueur = FindAnyObjectByType<MoteurDeplacement>();
+            var p = FindAnyObjectByType<ThirdPersonController>(); // les passants ont aussi un MoteurDeplacement
+            joueur = p != null ? p.GetComponent<MoteurDeplacement>() : null;
             if (joueur == null) return;
         }
         Vector3 pieds = joueur.transform.position;

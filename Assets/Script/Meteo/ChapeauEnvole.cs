@@ -37,9 +37,9 @@ public class ChapeauEnvole : MonoBehaviour
         return false;
     }
 
+    private void Awake() => EnCours = this; // tout de suite : jamais deux chapeaux dans la même image
     private void Start()
     {
-        EnCours = this;
         debut = Time.time;
         if (forme == null) forme = Tourner();
         if (feutre == null) feutre = new Material(Shader.Find("Universal Render Pipeline/Lit")) { color = new Color(0.24f, 0.19f, 0.15f), hideFlags = HideFlags.HideAndDontSave };

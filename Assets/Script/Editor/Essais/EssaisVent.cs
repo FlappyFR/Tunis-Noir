@@ -43,7 +43,7 @@ public static class EssaisVent
     {
         try
         {
-            await b.Placer(Ici(3f, 0.05f, 53f), 0f); await EssaisPluie.Temps(b, Ciel.Couvert); await b.Attendre(1f); await b.Jusqua(() => ReagitAuSillage.EnMouvement == 0, 15f);
+            await b.Placer(Ici(3f, 0.05f, 53f), 0f); await EssaisPluie.Temps(b, Ciel.Couvert); await b.Attendre(1f); await b.Jusqua(() => ReagitAuSillage.EnMouvement == 0 && Object.FindObjectsByType<AuVent>(FindObjectsInactive.Exclude).All(x => x.Ecart == 0f), 40f); // l'enseigne se balance encore de l'essai d'avant
             Vector3 coin = Ici(0f, 0f, 48f); T[] La<T>(System.Collections.Generic.IEnumerable<T> l) where T : Component => l.Where(x => (x.transform.position - coin).sqrMagnitude < 1600f).ToArray();
             var etoffes = La(ReagitAuSillage.Tous.Where(x => x.Quoi == ReagitAuSillage.Genre.Etoffe)); var papiers = La(ReagitAuSillage.Tous.Where(x => x.Quoi is not (ReagitAuSillage.Genre.Etoffe or ReagitAuSillage.Genre.Pigeon)));
             var places = papiers.Select(p => p.transform.position).ToArray(); var parasols = La(Object.FindObjectsByType<Parasol>(FindObjectsInactive.Exclude));
