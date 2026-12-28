@@ -119,6 +119,7 @@ public class AideDesTouches : MonoBehaviour
                 if (arme) { L("Viser", "Clic droit", "LT"); L("Tirer", "Clic gauche", "RT"); L("Recharger", "r", "X"); L("Lâcher l'arme", "g"); L("Changer d'épaule", "t", "croix G"); }
                 L("Armes", "1 à 8 / molette"); L("Roue des armes", "Tab (tenir)", "LB (tenir)");
                 L("Bandage", "b", "croix bas"); L("Barre de vie", "h", "croix haut"); L("Regarder autour", "Clic molette", "croix haut");
+                if (!arme) L("Saluer", "g", "croix G");
                 L("Téléphone", "f", "croix D"); L("Lampe", "f (tenir)", "croix D (tenir)");
                 break;
             case "À couvert":
@@ -158,7 +159,7 @@ public class AideDesTouches : MonoBehaviour
                 L("Choisir", "Flèches", "croix"); L("Valider", "Entrée / e", "A"); L("Retour", "Retour arrière", "B"); L("Partir", "w a s d", "stick G");
                 break;
         }
-        s.Append("\n<color=#FFFFFF80>F1 armes · F2 déplacement · F3 voiture\nF4 blessures · F5 téléphone\nF6 cacher cette liste · F7 vitesse</color>");
+        s.Append("\n<color=#FFFFFF80>F1 armes · F2 déplacement · F3 voiture\nF4 blessures · F5 téléphone\nF6 cacher cette liste · F7 vitesse · F8 rue</color>");
         return s.ToString();
     }
 }

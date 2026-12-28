@@ -17,6 +17,7 @@ Pour comparer deux animations en jouant : touche **F2**, puis les cases « Autre
 | --- | --- | --- | --- |
 | zezette | Joueur | Modèle du projet | provisoire |
 | Male_Adult_01 | Second modèle, pour vérifier que rien ne dépend du premier | [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox), licence MIT | provisoire |
+| Male_Adult_03, 05 et 08 | Moncef l'épicier, Am Salah le pêcheur et Walid le serveur, trois habitants qui connaissent le joueur (`Assets/Characters/Habitants`) | [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox), licence MIT | provisoire |
 
 `zezette` a été gardé : son squelette Humanoid est complet (mains, doigts, deux os de colonne, haut du torse) et ses proportions sont celles des acteurs des captures. Il lui manque seulement les os des yeux : leur part du regard est donnée à la tête.
 

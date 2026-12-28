@@ -11,7 +11,7 @@ public enum Signature { Aucune, Genoux, Bras, Tete, Coeur, SansTuer }
 /// Tous les tableaux de la partie 5 de docs/ZONES_DU_CORPS.md. Fichier facultatif : Assets/Resources/Reglages/ReglagesRue.asset.
 /// </summary>
 [CreateAssetMenu(menuName = "Tunis Noir/Réglages de la rue", fileName = "ReglagesRue", order = 27)]
-public class ReglagesRue : ScriptableObject
+public partial class ReglagesRue : ScriptableObject
 {
     [Serializable]
     public struct LigneActe { public Acte acte; public float respect, peur; public int gravite; public bool positif; public LigneActe(Acte a, float r, float p, int g, bool bon = false) { acte = a; respect = r; peur = p; gravite = g; positif = bon; } }

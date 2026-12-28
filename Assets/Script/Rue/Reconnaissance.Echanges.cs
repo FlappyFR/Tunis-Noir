@@ -1,0 +1,109 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+// Ce qu'il remarque, ce qu'il garde pour un proche, ce qu'il vend, et les saluts entre habitants.
+public partial class Reconnaissance
+{
+    private static readonly Dictionary<(CorpsPNJ, CorpsPNJ), double> entreEux = new Dictionary<(CorpsPNJ, CorpsPNJ), double>();
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] private static void ViderLesPaires() => entreEux.Clear();
+    /// <summary>Combien de fois des gens se sont salués entre eux (essais).</summary>
+    public static int SalutsEntreEux { get; private set; }
+
+    private static bool NouvelleVoiture(in JoueurDansLaRue j, Familiarite.Lien l)
+    {
+        if (!j.enVoiture || l.voiture == "" || l.voiture == j.voiture) return false;
+        foreach (var v in l.voitures) if (v.cle == j.voiture && v.fois > 0) return false;
+        return true;
+    }
+
+    // Une chose qui a changé depuis la dernière fois. Une seule à la fois. Vrai : il l'a dite à la place du bonjour.
+    private bool Remarquer(in JoueurDansLaRue j, Familiarite.Lien l)
+    {
+        bool connue = j.enVoiture && NouvelleVoiture(j, l);
+        if (j.enVoiture) Familiarite.VoirLaVoiture(l, j.voiture);
+        string coupe = ApparenceDuJoueur.Coupe;
+        bool autreCoupe = l.coupe != coupe && l.coupe != "";
+        if (coupe != "") l.coupe = coupe;
+        if (l.absence > 0 && Dire("absence", j)) { l.absence = 0; return true; }
+        if (Niveau < NiveauDeLien.DuQuartier) return false;
+        if (j.blesse && loin < 8f && Dire("blessure", j)) return true;
+        if (connue && Dire("voiture", j)) return true;
+        if (autreCoupe && loin < 8f && Dire("coupe", j)) return true;
+        return j.passagerInconnu && loin < 8f && Dire("passager", j);
+    }
+
+    // Un proche, dans un quartier qui respecte le joueur, l'avertit parfois
+    private bool Prevenir(in JoueurDansLaRue j)
+    {
+        var l = Lien;
+        if (Niveau != NiveauDeLien.Proche || Avis.x < R.respectHaut || l.prevenu == HeureJeu.Jour || Hasard.De("previent" + cle, HeureJeu.Jour) > 0.3f || !Dire("previent", j)) return false;
+        l.prevenu = HeureJeu.Jour;
+        return true;
+    }
+
+    private bool Garder(in JoueurDansLaRue j)
+    {
+        var l = Lien;
+        if (Niveau != NiveauDeLien.Proche || phraseGarde == "" || l.garde == HeureJeu.Jour || !j.Entend) return false;
+        l.garde = HeureJeu.Jour;
+        Parler(phraseGarde);
+        return true;
+    }
+
+    private void Parler(string phrase) { DernierePhrase = RepliquesDeRue.Dire(phrase, NomDuJoueur); SousTitres.Dire(nom, DernierePhrase, 0f, transform); }
+
+    // ------------------------------------------------------------------
+    // Lui parler, lui acheter quelque chose (touche E)
+    // ------------------------------------------------------------------
+
+    public string Invite => vend != "" ? $"E : {vend} ({Portefeuille.Court(prix)})" : $"E : parler à {nom}";
+    public bool PeutParler => corps != null && Disponible && Actuelle != Phase.Rentre;
+
+    /// <summary>Le joueur lui parle, ou lui achète ce qu'il vend. Faux : il refuse.</summary>
+    public bool Aborder()
+    {
+        if (!PeutParler) return false;
+        var j = JoueurDansLaRue.Lire();
+        var avis = Avis;
+        if (!ApparenceDuJoueur.VisageCache && avis.x <= R.respectBas && avis.y < R.peurHaute && Niveau != NiveauDeLien.Inconnu && vend == "") { Geste(GesteDeRue.DetournerLaTete); return false; }
+        corps.Regard.Attirer(1, j.tete, 1.5f);
+        if (vend != "")
+        {
+            if (Portefeuille.PayerEnEspeces(prix)) Parler(phraseDeVente != "" ? phraseDeVente : $"Et voilà, {vend} !");
+            else { Dire("pas assez", j); Geste(GesteDeRue.HausserLesEpaules); return false; }
+        }
+        else if (!Prevenir(j) && !Garder(j)) Dire("bavarder", j);
+        if (!ApparenceDuJoueur.VisageCache) { Familiarite.Voir(Lien); Familiarite.Parler(Lien); }
+        if (Actuelle == Phase.Attend) { Familiarite.Repondre(Lien); Actuelle = Phase.Tranquille; }
+        if (!gestes.EnCours) Geste(GesteDeRue.SigneDeTete);
+        return true;
+    }
+
+    // ------------------------------------------------------------------
+    // Le joueur n'est pas le centre du monde
+    // ------------------------------------------------------------------
+
+    private void SaluerUnAutre()
+    {
+        if (gestes.EnCours || Time.frameCount % 5 != 0) return;
+        foreach (var c in CorpsPNJ.Tous)
+        {
+            if (c == null || c == corps || !c.Debout || !c.Valide) continue;
+            Vector3 d = Vector3.ProjectOnPlane(c.transform.position - transform.position, Vector3.up);
+            if (d.sqrMagnitude > 25f || d.sqrMagnitude < 0.5f || Vector3.Angle(transform.forward, d) > 100f || Vector3.Angle(c.transform.forward, -d) > 100f) continue;
+            var paire = entreEux.ContainsKey((c, corps)) ? (c, corps) : (corps, c);
+            if (entreEux.TryGetValue(paire, out double quand) && Depuis(quand) < R.memePersonne) continue;
+            // Deux habitants se connaissent. Un passant de la foule, une fois sur trois
+            bool habitant = c.TryGetComponent<Reconnaissance>(out var autre);
+            if (habitant && (!autre.Disponible || autre.Actuelle != Phase.Tranquille || autre.gestes == null || autre.gestes.EnCours) || !habitant && c.TryGetComponent<PedestrianAI>(out var p) && p.enabled && p.CurrentState is not (PedestrianAI.State.Walking or PedestrianAI.State.Idle)) continue;
+            entreEux[paire] = RepliquesDeRue.Horloge;
+            if (entreEux.Count > 400) entreEux.Clear();
+            if (!habitant && FichePNJ.De(c.gameObject).Hasard(80) > 0.34f) continue;
+            Transform la = c.Squelette.Tete, moi = corps.Squelette.Tete;
+            gestes.Jouer(d.magnitude < 2.5f ? GesteDeRue.SigneDeTete : GesteDeRue.MainLevee, () => la != null ? la.position : transform.position + transform.forward);
+            GesteSocial.De(c.gameObject).Jouer(GesteDeRue.SigneDeTete, () => moi != null ? moi.position : Vector3.zero, 1f);
+            SalutsEntreEux++;
+            return;
+        }
+    }
+}

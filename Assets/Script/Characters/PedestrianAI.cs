@@ -144,6 +144,11 @@ public class PedestrianAI : MonoBehaviour, ICibleVivante, IGuetteur
     private Bounds walkArea;
     private bool hasWalkArea;
 
+    /// <summary>Un autre script le fait marcher (salut, poste, conversation). Il continue de surveiller les dangers. À redemander à chaque image.</summary>
+    public void Prendre() => prisJusqua = Time.frameCount + 1;
+    private bool Pris => Time.frameCount <= prisJusqua;
+    private int prisJusqua = -1;
+
     // Distance (vue de dessus) entre un point et la zone de marche : 0 si le point est dedans
     private float DistanceOutsideArea(Vector3 p)
     {
@@ -316,12 +321,12 @@ public class PedestrianAI : MonoBehaviour, ICibleVivante, IGuetteur
 
             case State.Idle:
                 CheckThreats();
-                if (state == State.Idle) UpdateIdle(dt);
+                if (state == State.Idle && !Pris) UpdateIdle(dt);
                 break;
 
             default:
                 CheckThreats();
-                if (state == State.Walking) UpdateWalk(dt);
+                if (state == State.Walking && !Pris) UpdateWalk(dt);
                 break;
         }
 
