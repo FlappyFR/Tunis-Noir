@@ -188,6 +188,8 @@ Point de départ : étiquette Git `avant-nuit`.
 | FLOU_DE_VITESSE | 4 et 5. Les roues, les autres véhicules et les passants | faite | 11 réussies : 31° à 50 km/h, 50° à 80, jamais à l'envers de 0 à 130 km/h, roues arrière nettes au frein à main, voiture en face floue. Vu en photo sur la Carthago et la Lada |
 | FLOU_DE_VITESSE | 6. La caméra qui réagit | faite | 9 réussies : +5° à 80 km/h, 29 cm plus près au freinage, rebond de 0,3 cm, 5,9° dans le virage, aucun mur traversé |
 | OUTIL | Carte à essayer soi-même : `Assets/Scenes/TerrainDeTest.unity` | faite | lancée sans erreur ; tous les éléments près du départ, avec panneaux, et une rue de 420 m |
+| METEO | 1. Calendrier, état du temps, fiches | faite | 28 réussies : 400 sacs de dix jours, températures du document au dixième, alertes trois heures avant, attente et sauvegarde ; une fiche par temps dans `Assets/Resources/Meteo/Fiches` |
+| METEO | 2. Le ciel | faite | 6 réussies : distance de vue de chaque temps, passages sans saut, une personne visible à 15 m de nuit dans le sable, le brouillard, l'orage. Photo `ciel_temps` regardée. Relancés : soleil, tunnels, pare-brise, sons de la ville |
 
 Anciens tests (armes, vie, chute) relancés après la dernière étape : 169 réussis, 0 échec. Le jeu compile aussi en dehors de l'éditeur.
 
@@ -520,7 +522,14 @@ Menu **Tunis Noir > Essais > Lancer tous les essais**. Le jeu démarre dans la s
 - Éblouissement : le voile, l'effet le plus visible, a été divisé par deux (0,9 puis 0,45), comme le document le demande à la fin.
 - Flou laissé en qualité moyenne : la qualité basse ne gagne que 0,05 à 0,2 ms.
 
+- **Météo, ciel** : `JourEtNuit` place le soleil et la lune, `CielMeteo` ajoute nuages, brouillard et couleurs. Coupé, il rend exactement la lumière de la scène.
+- **Nuits couvertes** : le ciel renvoie un peu de lumière sur le sol, sinon la rue était noire sous un ciel clair.
+
 ## Problèmes notés
+
+- **Corrigé, météo** : l'ombre des nuages se dessinait par-dessus toute l'image et la rendait blanche. Unity dessine toutes les passes d'une matière de ciel : cette passe a maintenant son propre fichier.
+- **Images du ciel** (`Assets/Resources/Meteo/Ciel`, quatre photos) : provisoires, origine et licence non notées quand elles ont été ajoutées. À vérifier ou à remplacer avant toute sortie.
+- L'essai « le café baisse d'autant » mesurait avant la fin du fondu de 1,5 s : il attend maintenant.
 
 - Se relever après une chute : environ une fois sur huit, un os fait un à-coup de 5 à 6 cm au début (le document demande moins de 5). La case n'est donc pas cochée.
 - **Corrigé : jambes figées hors caméra.** Quand la caméra ne voyait pas le personnage, Unity arrêtait de bouger ses os alors que l'IK et la physique s'en servaient. Cela faisait parfois glisser un pied dans les tests.

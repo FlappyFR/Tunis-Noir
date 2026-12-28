@@ -115,13 +115,10 @@ public static class LanceurEssais
         if (File.Exists(EtatTelephone.Fichier)) File.Delete(EtatTelephone.Fichier);
         EtatTelephone.Charger();
         // La météo est tirée au sort : une alerte à l'orage au milieu d'un essai s'ajouterait aux messages qu'il compte
-        for (int g = EtatTelephone.Actuel.graine, k = 0; k < 400; k++)
-        {
-            EtatTelephone.Actuel.graine = (int)((g + k * 7919L) % 2000000000L) + 1;
-            bool calme = true;
-            for (int j = 0; j < 8 && calme; j++) calme = Climat.EvenementDu(j) == null;
-            if (calme) break;
-        }
+        Climat.ToujoursCalme = true;
+        Climat.Calendrier.D.depart = Climat.Calendrier.D.saison = Saison.Automne; // la lumière et la chaleur que ces essais ont toujours connues
+        Climat.Oublier();
+        Meteo.Actif = false; // ceux de la météo la rendent
         Messagerie.Recaler(); Portefeuille.Recaler(); Climat.Recaler(); MessagerieChut.Recaler(); CanauxDeChut.Recaler();
     }
 

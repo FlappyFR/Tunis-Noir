@@ -16,6 +16,13 @@ public class JourEtNuit : MonoBehaviour
     /// <summary>La nuit tombe (vrai) ou le jour se lève (faux) : lampadaires, vitrines, phares.</summary>
     public static event Action<bool> NuitChange;
     public static bool FaitNuit { get; private set; }
+    /// <summary>CielMeteo dessine le ciel : ici on ne garde que le soleil et la lune.</summary>
+    internal static bool CielPris { get; set; }
+    public Light Soleil => soleil;
+    /// <summary>Le ciel de la scène, tel qu'il était avant nous.</summary>
+    internal Material CielDOrigine => cielDOrigine;
+    /// <summary>Vers le vrai soleil, même sous l'horizon.</summary>
+    public Vector3 VersLeSoleil { get; private set; }
 
     private const float Latitude = 36.8f, MidiSolaire = 12.2f; // Tunis
 
@@ -30,7 +37,7 @@ public class JourEtNuit : MonoBehaviour
     public float Hauteur { get; private set; }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    private static void Vider() { DeLaScene = null; NuitChange = null; FaitNuit = false; Actif = true; }
+    private static void Vider() { DeLaScene = null; NuitChange = null; FaitNuit = false; Actif = true; CielPris = false; }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     private static void Lancer()
@@ -67,7 +74,7 @@ public class JourEtNuit : MonoBehaviour
     /// <summary>Vraie place du soleil à Tunis à cette heure-là : hauteur et azimut depuis le nord, en degrés.</summary>
     public static void Place(float heure, int jour, out float hauteur, out float azimut)
     {
-        float declinaison = -23.44f * Mathf.Cos(2f * Mathf.PI * (Calendrier.Date(jour).DayOfYear + 10) / 365f) * Mathf.Deg2Rad, h = 15f * (heure - MidiSolaire) * Mathf.Deg2Rad, l = Latitude * Mathf.Deg2Rad;
+        float declinaison = -23.44f * Mathf.Cos(2f * Mathf.PI * (Climat.JourDeLAnnee(jour) + 10) / 365f) * Mathf.Deg2Rad, h = 15f * (heure - MidiSolaire) * Mathf.Deg2Rad, l = Latitude * Mathf.Deg2Rad;
         float s = Mathf.Sin(l) * Mathf.Sin(declinaison) + Mathf.Cos(l) * Mathf.Cos(declinaison) * Mathf.Cos(h);
         hauteur = Mathf.Asin(s) * Mathf.Rad2Deg;
         azimut = Mathf.Atan2(-Mathf.Sin(h) * Mathf.Cos(declinaison), Mathf.Sin(declinaison) * Mathf.Cos(l) - Mathf.Cos(declinaison) * Mathf.Sin(l) * Mathf.Cos(h)) * Mathf.Rad2Deg;
@@ -76,7 +83,7 @@ public class JourEtNuit : MonoBehaviour
     /// <summary>Lever et coucher du soleil ce jour-là, en heures.</summary>
     public static (float lever, float coucher) LeverEtCoucher(int jour)
     {
-        float declinaison = -23.44f * Mathf.Cos(2f * Mathf.PI * (Calendrier.Date(jour).DayOfYear + 10) / 365f) * Mathf.Deg2Rad;
+        float declinaison = -23.44f * Mathf.Cos(2f * Mathf.PI * (Climat.JourDeLAnnee(jour) + 10) / 365f) * Mathf.Deg2Rad;
         float demi = Mathf.Acos(Mathf.Clamp((Mathf.Sin(-0.83f * Mathf.Deg2Rad) - Mathf.Sin(Latitude * Mathf.Deg2Rad) * Mathf.Sin(declinaison)) / (Mathf.Cos(Latitude * Mathf.Deg2Rad) * Mathf.Cos(declinaison)), -1f, 1f)) * Mathf.Rad2Deg / 15f;
         return (MidiSolaire - demi, MidiSolaire + demi);
     }
@@ -87,6 +94,7 @@ public class JourEtNuit : MonoBehaviour
         if (!Actif) { if (applique) Rendre(); return; }
         Place(HeureJeu.Heure, HeureJeu.Jour, out float h, out float azimut);
         Hauteur = h;
+        VersLeSoleil = -(Quaternion.Euler(h, azimut + decalage + 180f, 0f) * Vector3.forward);
         applique = true;
         bool nuit = FaitNuit ? h < 1f : h < -1.5f;
         if (nuit != FaitNuit) { FaitNuit = nuit; NuitChange?.Invoke(nuit); }
@@ -109,7 +117,7 @@ public class JourEtNuit : MonoBehaviour
         (RenderSettings.ambientSkyColor, RenderSettings.ambientEquatorColor, RenderSettings.ambientGroundColor, RenderSettings.ambientLight) = (ciel0 * teinte, horizon0 * teinte, sol0 * teinte, lumiere0 * teinte);
         RenderSettings.reflectionIntensity = reflets0 * Mathf.Lerp(0.05f, 1f, clair);
         if (RenderSettings.ambientMode == AmbientMode.Skybox) RenderSettings.ambientIntensity = ambiance0 * Mathf.Lerp(0.6f, 1f, clair);
-        if (ciel == null) return;
+        if (ciel == null || CielPris) return;
         if (RenderSettings.skybox != ciel) RenderSettings.skybox = ciel;
         ciel.SetFloat("_Exposure", cielDOrigine.GetFloat("_Exposure") * Mathf.Lerp(0.035f, 1f, clair));
         // L'ambiance prise dans le ciel ne se refait que quand il a vraiment changé

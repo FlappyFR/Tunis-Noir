@@ -15,8 +15,7 @@ public sealed class ApplicationMeteo : ApplicationTelephone
     private void Prevenir(Climat.Evenement e) => Telephone.Notifications.Envoyer(Fiche.cle, "Alerte : " + Climat.Nom(e.Quoi).ToLowerInvariant(), "À partir de " + HeureJeu.Ecrire((float)(e.Debut % 24d)));
 
     protected override void Ouvre() => depuis = 0;
-    public override void Vivre(float dt) { Climat.AppliquerAuCorps(); }
-
+    
     // Une ou deux formes l'une sur l'autre : le soleil derrière son nuage, l'éclair dessous
     private static void Icone(Transform parent, float x, float y, float cote, Ciel c, bool nuit)
     {
@@ -27,10 +26,14 @@ public sealed class ApplicationMeteo : ApplicationTelephone
         {
             case Ciel.Canicule: I("e1ff", 0f, 0f, 0.8f, ThemeTelephone.Hexa(0xFF8A5C)); break;
             case Ciel.GrandSoleil: I(nuit ? "ef44" : "e430", 0f, 0f, 0.8f, nuit ? Color.white : soleil); break;
-            case Ciel.Eclaircies: Astre(); I("e2bd", -0.06f, 0.08f, 0.7f, gris); break;
-            case Ciel.Nuages: I("e2bd", 0f, 0f, 0.8f, gris); break;
-            case Ciel.Averses: Astre(); I("ebdb", -0.06f, 0.08f, 0.72f, eau); break;
+            case Ciel.Nuageux: Astre(); I("e2bd", -0.06f, 0.08f, 0.7f, gris); break;
+            case Ciel.Couvert: I("e2bd", 0f, 0f, 0.8f, gris); break;
+            case Ciel.Brume: I("e818", 0f, 0f, 0.8f, gris); break;
+            case Ciel.VentFort: I("efd8", 0f, 0f, 0.8f, gris); break;
+            case Ciel.PluieFine: Astre(); I("ebdb", -0.06f, 0.08f, 0.72f, eau); break;
             case Ciel.Pluie: I("ebdb", 0f, 0f, 0.82f, eau); break;
+            case Ciel.Deluge: I("ebdb", 0f, 0f, 0.92f, ThemeTelephone.Hexa(0x6FB4F0)); break;
+            case Ciel.Neige: I("eb3b", 0f, 0f, 0.8f, Color.white); break;
             case Ciel.Orage: I("e2bd", 0f, -0.1f, 0.8f, ThemeTelephone.Hexa(0xB4C0CC)); I("e3e7", 0f, 0.2f, 0.52f, soleil); break;
             default: I("efd8", 0f, 0f, 0.8f, ThemeTelephone.Hexa(0xF0C88A)); break;
         }
@@ -105,6 +108,9 @@ public sealed class ApplicationMeteo : ApplicationTelephone
         p.Toucher(c, () => { if (depuis >= Total - Colonnes) { depuis = 0; Redessiner(); } else Aller(1); }, 26, Aller);
     }
 
+    /// <summary>Jamais un nom de jour, un mois ou un numéro (docs/METEO.md).</summary>
+    public static readonly string[] NomsDesJours = { "Aujourd'hui", "Demain", "Après-demain", "Dans 3 jours", "Dans 4 jours" };
+
     private void Jours(PageTelephone p, int jour)
     {
         var j = new Journee[5];
@@ -117,8 +123,8 @@ public sealed class ApplicationMeteo : ApplicationTelephone
         for (int i = 0; i < 5; i++)
         {
             float y = 10f + i * Rang;
-            string nom = i == 0 ? "Aujourd'hui" : i == 1 ? "Demain" : Calendrier.NomDuJour(j[i].jour);
-            PageTelephone.Ecrire(c, char.ToUpper(nom[0]) + nom.Substring(1), 24f, y, 150f, Rang, 26, Color.white, 2, TextAnchor.MiddleLeft, fixe: true);
+            string nom = NomsDesJours[i];
+            PageTelephone.Ecrire(c, nom, 24f, y, 150f, Rang, nom.Length > 11 ? 22 : 26, Color.white, 2, TextAnchor.MiddleLeft, fixe: true);
             Icone(c, 162f, y + 9f, 44f, j[i].ciel, false);
             PageTelephone.Ecrire(c, Degres(j[i].minimum), X0 - 58f, y, 48f, Rang, 25, Doux, 1, TextAnchor.MiddleRight, fixe: true);
             PageTelephone.Ecrire(c, Degres(j[i].maximum), X1 + 8f, y, 50f, Rang, 26, Color.white, 2, TextAnchor.MiddleRight, fixe: true);
@@ -138,8 +144,8 @@ public sealed class ApplicationMeteo : ApplicationTelephone
     {
         (int haut, int bas) = (ciel, nuit) switch
         {
-            (Ciel.VentDeSable, _) => (0xA9793F, 0xD8B071), (Ciel.Canicule, false) => (0xC75A2B, 0xF0A24B), (Ciel.Orage, _) => (0x1C2430, 0x3C4A5C),
-            (_, true) => (0x0B1530, 0x24375E), (Ciel.GrandSoleil, _) => (0x2272B8, 0x6FB9E6), (Ciel.Eclaircies, _) => (0x3A7DB5, 0x86BBDD), _ => (0x4A5C6E, 0x7F92A3),
+            (Ciel.VentDeSable, _) => (0xA9793F, 0xD8B071), (Ciel.Canicule, false) => (0xC75A2B, 0xF0A24B), (Ciel.Orage or Ciel.Deluge, _) => (0x1C2430, 0x3C4A5C), (Ciel.Brume, false) => (0x8C9AA6, 0xC3CCD2),
+            (_, true) => (0x0B1530, 0x24375E), (Ciel.GrandSoleil, _) => (0x2272B8, 0x6FB9E6), (Ciel.Nuageux or Ciel.VentFort, _) => (0x3A7DB5, 0x86BBDD), _ => (0x4A5C6E, 0x7F92A3),
         };
         var z = PageTelephone.Zone(p.Racine, 0f, 0f, L, H, "Fond du ciel");
         z.SetAsFirstSibling();
@@ -150,28 +156,28 @@ public sealed class ApplicationMeteo : ApplicationTelephone
         float A(float a, float b) => Mathf.Lerp(a, b, (float)r.NextDouble());
         RectTransform halo = null;
 
-        if (nuit && ciel is Ciel.GrandSoleil or Ciel.Eclaircies)
+        if (nuit && ciel is Ciel.GrandSoleil or Ciel.Nuageux or Ciel.Canicule)
             for (int i = 0; i < 26; i++) { float s = A(2f, 5f); F(z, A(0f, L), A(20f, 520f), s, s, new Color(1f, 1f, 1f, A(0.25f, 0.8f)), ThemeTelephone.Arrondi(2)); }
-        if (!nuit && ciel is Ciel.GrandSoleil or Ciel.Canicule or Ciel.Eclaircies)
+        if (!nuit && ciel is Ciel.GrandSoleil or Ciel.Canicule or Ciel.Nuageux or Ciel.VentFort)
         {
             halo = PageTelephone.Zone(z, 452f, 132f, 0f, 0f, "Soleil");
             for (int i = 14; i >= 1; i--) { float d = 110f + i * 28f; F(halo, -d * 0.5f, d * -0.5f, d, d, new Color(1f, 0.93f, 0.72f, 0.028f + 0.05f / i), InterfaceJeu.Rond); }
             F(halo, -58f, -58f, 116f, 116f, ThemeTelephone.Hexa(0xFFE9B0), InterfaceJeu.Rond);
         }
-        int nuages = ciel switch { Ciel.Eclaircies => 3, Ciel.Nuages => 6, Ciel.Averses => 5, Ciel.Pluie or Ciel.Orage => 7, _ => 0 };
+        int nuages = ciel switch { Ciel.Nuageux or Ciel.VentFort => 3, Ciel.Couvert => 6, Ciel.PluieFine or Ciel.Brume or Ciel.Neige => 5, Ciel.Pluie or Ciel.Orage or Ciel.Deluge => 7, _ => 0 };
         for (int i = 0; i < nuages; i++)
         {
             float e = A(0.8f, 1.5f);
             var n = PageTelephone.Zone(z, A(-160f, L), A(30f, 330f), 300f * e, 110f * e, "Nuage");
             // Opaques : les bosses d'un même nuage ne se voient pas l'une à travers l'autre
             var c = Color.Lerp(ThemeTelephone.Hexa(haut), ThemeTelephone.Hexa(bas), 0.3f);
-            c = Color.Lerp(c, Color.white, (ciel == Ciel.Orage || nuit ? 0.09f : ciel == Ciel.Eclaircies ? 0.42f : 0.18f) + A(-0.03f, 0.03f));
+            c = Color.Lerp(c, Color.white, (ciel is Ciel.Orage or Ciel.Deluge || nuit ? 0.09f : ciel is Ciel.Nuageux or Ciel.VentFort ? 0.42f : 0.18f) + A(-0.03f, 0.03f));
             F(n, 0f, 46f * e, 300f * e, 64f * e, c, ThemeTelephone.Arrondi(32));
             F(n, 50f * e, 0f, 110f * e, 110f * e, c, InterfaceJeu.Rond);
             F(n, 130f * e, 14f * e, 96f * e, 96f * e, c, InterfaceJeu.Rond);
-            mobiles.Add((n, new Vector2(A(5f, 12f), 0f), -320f * e, L + 20f));
+            mobiles.Add((n, new Vector2(A(5f, 12f) * (ciel == Ciel.VentFort ? 5f : 1f), 0f), -320f * e, L + 20f));
         }
-        int gouttes = ciel switch { Ciel.Averses => 26, Ciel.Pluie => 44, Ciel.Orage => 56, _ => 0 };
+        int gouttes = ciel switch { Ciel.PluieFine => 26, Ciel.Pluie => 44, Ciel.Orage => 56, Ciel.Deluge => 80, _ => 0 };
         for (int i = 0; i < gouttes; i++)
         {
             float v = A(620f, 900f);

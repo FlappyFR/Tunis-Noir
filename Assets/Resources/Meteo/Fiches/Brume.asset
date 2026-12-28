@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 617bf68766e041e42911b6d0856e372b, type: 3}
+  m_Name: Brume
+  m_EditorClassIdentifier: Assembly-CSharp::FicheMeteo
+  ciel: 8
+  nom: Brume
+  nuages: 40
+  pluie: 0
+  neige: 0
+  vent: 3
+  visibilite: 250
+  ecart: -2
+  lumiere: 0.6
+  poussiere: 0
+  brume: 1
+  humidite: 95
+  orage: 0
+  duree: {x: 2, y: 4}
+  debut: {x: 5, y: 7}
+  spectaculaire: 0
+  passage: 60
+  pietons: 0.8
+  voitures: 0.9
+  vue: 0.5
+  ouie: 0.9
+  gene: 20

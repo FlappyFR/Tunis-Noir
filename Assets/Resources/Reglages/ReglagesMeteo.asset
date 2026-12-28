@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: da6845dd1d9165d4f90b7938170178b7, type: 3}
+  m_Name: ReglagesMeteo
+  m_EditorClassIdentifier: Assembly-CSharp::ReglagesMeteo
+  temperatures:
+  - {x: 8, y: 16}
+  - {x: 12, y: 22}
+  - {x: 22, y: 33}
+  - {x: 16, y: 26}
+  jourDeLAnnee: 0f00000069000000c400000020010000i
+  dureeApresLHistoire: 10
+  sacs:
+  - cartes: 010000000100000002000000030000000800000004000000050000000500000009000000i
+    surprises: 060000000700000009000000i
+    chances:
+    - 0.6
+    - 0.25
+    - 0.15
+  - cartes: 010000000100000001000000010000000200000002000000040000000500000009000000i
+    surprises: 060000000a00000008000000i
+    chances:
+    - 0.4
+    - 0.4
+    - 0.2
+  - cartes: 01000000010000000100000001000000010000000200000000000000000000000a000000i
+    surprises: 060000000900000008000000i
+    chances:
+    - 0.5
+    - 0.3
+    - 0.2
+  - cartes: 010000000100000001000000020000000200000003000000040000000500000006000000i
+    surprises: 070000000a00000009000000i
+    chances:
+    - 0.5
+    - 0.25
+    - 0.25

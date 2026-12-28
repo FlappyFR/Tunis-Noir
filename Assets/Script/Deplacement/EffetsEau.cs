@@ -37,8 +37,10 @@ public class EffetsEau : MonoBehaviour
     private FogMode modeAvant;
     private float densiteAvant;
 
+    /// <summary>Le brouillard est celui de l'eau : la météo n'y touche pas.</summary>
+    public static bool CameraDansLEau { get; private set; }
     private static ParticleSystem gouttes, ronds, bulles, traces;
-    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] private static void Vider() => gouttes = ronds = bulles = traces = null;
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] private static void Vider() { gouttes = ronds = bulles = traces = null; CameraDansLEau = false; }
 
     private static SonsDuCorps Sons => SonsDuCorps.ParDefaut;
 

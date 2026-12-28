@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 617bf68766e041e42911b6d0856e372b, type: 3}
+  m_Name: PluieFine
+  m_EditorClassIdentifier: Assembly-CSharp::FicheMeteo
+  ciel: 4
+  nom: Pluie fine
+  nuages: 95
+  pluie: 2
+  neige: 0
+  vent: 20
+  visibilite: 3000
+  ecart: -4
+  lumiere: 0.5
+  poussiere: 0
+  brume: 0
+  humidite: 85
+  orage: 0
+  duree: {x: 2, y: 8}
+  debut: {x: 0, y: 24}
+  spectaculaire: 0
+  passage: 60
+  pietons: 0.75
+  voitures: 1.05
+  vue: 0.9
+  ouie: 0.95
+  gene: 5

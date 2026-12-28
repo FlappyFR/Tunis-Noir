@@ -1,6 +1,6 @@
 using System;
 
-/// <summary>La saison, d'après le mois.</summary>
+/// <summary>La saison, décidée par l'histoire.</summary>
 public enum Saison { Hiver, Printemps, Ete, Automne }
 
 /// <summary>Les dates du jeu, à partir de HeureJeu : le jour 1 est un lundi d'octobre. L'année n'est jamais affichée.</summary>
@@ -27,5 +27,6 @@ public static class Calendrier
         return ecart <= 0 ? HeureJeu.Ecrire((float)(total - jour * 24d)) : ecart == 1 ? "hier" : ecart < 7 ? NomDuJour(jour) : Court(jour);
     }
 
-    public static Saison SaisonDe(int jour) => Date(jour).Month switch { 12 or 1 or 2 => Saison.Hiver, 3 or 4 or 5 => Saison.Printemps, 6 or 7 or 8 => Saison.Ete, _ => Saison.Automne };
+    /// <summary>La saison ne suit pas la date : c'est l'histoire qui en décide (Climat.ChangerSaison).</summary>
+    public static Saison SaisonDe(int jour) => Climat.SaisonDu(jour);
 }

@@ -43,7 +43,7 @@ public static class EssaisVille
         var e = h.GetComponent<EquipementVoiture>();
         if (!e.Contact) e.TournerLaClef(1);
         await Ouvrir(b, h, -1);
-        await b.Attendre(1f);
+        await b.Attendre(2f); // la source s'installe en fondu, en 1,5 s
         var v = VitreEtVille.DuJoueur;
         b.Egal("Fermée : une rumeur étouffée", v.Presence, 0.12f, 0.005f);
         b.Egal("Il ne reste que les graves : 700 Hz", v.Frequence, 700f, 5f);
@@ -104,7 +104,7 @@ public static class EssaisVille
         b.Vrai("Friture : midi et soir", A("Friture", 12.5f) && A("Friture", 20f) && !A("Friture", 16f));
         b.Vrai("École : midi et fin d'après-midi, pas le dimanche", A("École", 12.2f) && A("École", 17.2f) && !A("École", 10f) && !A("École", 12.2f, 7));
         b.Vrai("Chantier : la journée, pas sous la pluie", A("Chantier", 10f) && !A("Chantier", 20f) && !A("Chantier", 10f, 2, Ciel.Pluie));
-        b.Vrai("Mer : toujours, plus forte par gros temps", A("Mer", 3f) && S("Mer").Force(2, 3f, Ciel.Nuages, Mer.Forte) > S("Mer").Force(2, 3f, Ciel.Nuages, Mer.Calme));
+        b.Vrai("Mer : toujours, plus forte par gros temps", A("Mer", 3f) && S("Mer").Force(2, 3f, Ciel.Couvert, Mer.Forte) > S("Mer").Force(2, 3f, Ciel.Couvert, Mer.Calme));
         int soirs = Enumerable.Range(1, 40).Count(j => A("Balcon", 21f, j));
         b.Vrai("Balcon : le soir, au hasard", soirs is > 6 and < 28 && !Enumerable.Range(1, 40).Any(j => A("Balcon", 15f, j)), $"{soirs} soirs sur 40");
         b.Vrai("Café plus fort les soirs de match", S("Café").Force(3, 20f, Ciel.GrandSoleil, Mer.Belle) > S("Café").Force(2, 20f, Ciel.GrandSoleil, Mer.Belle));

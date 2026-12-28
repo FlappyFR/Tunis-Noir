@@ -89,12 +89,13 @@ public class LumiereConduite : MonoBehaviour
     {
         var soleil = RenderSettings.sun;
         float but = 0f, butVoile = 0f;
-        if (voiture != null && soleil != null && soleil.isActiveAndEnabled && Meteo.Actuel != Temps.Pluie)
+        if (voiture != null && soleil != null && soleil.isActiveAndEnabled)
         {
             Vector3 vers = -soleil.transform.forward;
             float haut = Mathf.Asin(Mathf.Clamp(vers.y, -1f, 1f)) * Mathf.Rad2Deg;
             float cote = Vector3.Angle(Vector3.ProjectOnPlane(vers, Vector3.up), Vector3.ProjectOnPlane(voiture.transform.forward, Vector3.up));
             float bas = haut <= 0f ? 0f : 1f - ReglagesVitesse.Passage(r.soleilBas - 5f, r.soleilBas, haut);
+            bas *= Mathf.Clamp01(CielMeteo.Direct * 1.3f - 0.3f); // les nuages, la brume et le sable l'éteignent
             // La lune n'éblouit personne
             if (JourEtNuit.DeLaScene != null && JourEtNuit.Actif) bas *= Mathf.InverseLerp(-1f, 1f, JourEtNuit.DeLaScene.Hauteur);
             if (bas > 0f && Time.time >= prochainSoleil)

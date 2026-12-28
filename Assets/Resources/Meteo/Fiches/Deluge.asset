@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 617bf68766e041e42911b6d0856e372b, type: 3}
+  m_Name: Deluge
+  m_EditorClassIdentifier: Assembly-CSharp::FicheMeteo
+  ciel: 7
+  nom: "D\xE9luge"
+  nuages: 100
+  pluie: 80
+  neige: 0
+  vent: 45
+  visibilite: 250
+  ecart: -8
+  lumiere: 0.2
+  poussiere: 0
+  brume: 0
+  humidite: 97
+  orage: 0
+  duree: {x: 1, y: 2}
+  debut: {x: 0, y: 24}
+  spectaculaire: 1
+  passage: 90
+  pietons: 0.05
+  voitures: 0.25
+  vue: 0.35
+  ouie: 0.4
+  gene: 30

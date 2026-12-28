@@ -1,17 +1,6 @@
 using System;
 using UnityEngine;
 
-public enum Temps { Doux, Soleil, Canicule, Pluie }
-
-/// <summary>Le temps qu'il fait. Le système de météo n'existe pas encore : il lui suffira d'écrire ici.</summary>
-public static class Meteo
-{
-    private static Temps actuel;
-    public static event Action<Temps> Change;
-    public static Temps Actuel { get => actuel; set { if (value == actuel) return; actuel = value; Change?.Invoke(value); } }
-    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] private static void Vider() { actuel = Temps.Doux; Change = null; }
-}
-
 /// <summary>
 /// Le corps réagit au temps (docs/DEPLACEMENT.md, partie 13) : main en visière face au soleil, front essuyé en pleine canicule, épaules rentrées et tête basse sous la pluie.
 /// À l'abri d'un toit, il ne fait rien.
