@@ -2,7 +2,7 @@
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre -3 -9
 == 93164495
-adresse : 0 | - | Le Bac et bord du port
+adresse : 3 | Rue des Grues | Le Bac et bord du port
 nature : Atelier | Italien | technique | 1896 | port
 forme : entrepôt | Suppose
 lieu : bâtiment du port | Terrain | w93164784
@@ -18,7 +18,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 93164504
-adresse : 0 | - | Le Bac et bord du port
+adresse : 7 | Rue des Pilotes | Le Bac et bord du port
 nature : Atelier | Moderne | atelier | 1982 | usine
 forme : entrepôt | Suppose
 lieu : usine | Terrain | w93164946
@@ -34,7 +34,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 93164714
-adresse : 0 | - | Le Bac et bord du port
+adresse : 1 | Rue de la Vigie | Le Bac et bord du port
 nature : Atelier | Moderne | atelier | 1974 | usine
 forme : abri | Carte
 lieu : usine | Terrain | w93164946
@@ -50,7 +50,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 665875169
-adresse : 0 | - | Le Bac et bord du port
+adresse : 9 | Rue des Pilotes | Le Bac et bord du port
 nature : Atelier | Moderne | restaurant | 1963 | restaurant
 forme : entrepôt | Suppose
 lieu : restaurant | Carte | w665875169

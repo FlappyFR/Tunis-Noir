@@ -41,7 +41,7 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 432.744,992.123 434.978,995.743 422.801,1003.255 417.688,994.968 431.585,986.393 434.465,991.061
-niveau : 0 | 6.36 | 32 | lisse | -
+niveau : 0 | 3.16 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -56,7 +56,7 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 434.941,985.109 438.97,983.667 441.39,990.428 437.361,991.87
-niveau : 0 | 6.2 | 31 | lisse | -
+niveau : 0 | 3.1 | 31 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -118,7 +118,7 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 476.217,915.196 487.368,909.45 492.709,919.815 481.558,925.561
-niveau : 0 | 6.2 | 31 | lisse | -
+niveau : 0 | 3.1 | 31 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -133,7 +133,7 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 491.619,905.338 496.671,901.721 500.005,906.379 494.954,909.996
-niveau : 0 | 6.2 | 31 | lisse | -
+niveau : 0 | 3.1 | 31 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -164,7 +164,7 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 411.825,931.545 419.766,926.551 422.39,930.723 420.957,931.624 426.492,940.425 419.985,944.518
-niveau : 0 | 6.13 | 32 | lisse | -
+niveau : 0 | 3.13 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -180,7 +180,7 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 423.336,919.535 430.297,916.681 435.739,929.952 428.778,932.806
-niveau : 0 | 8.3 | 28 | lisse | -
+niveau : 0 | 4.5 | 28 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -195,7 +195,7 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 462.739,923.919 471.377,919.885 476.449,930.745 467.811,934.779
-niveau : 0 | 7.8 | 29 | lisse | -
+niveau : 0 | 4 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

@@ -50,7 +50,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1217313134
-adresse : 0 | - | La Goulette Neuve
+adresse : 6 | Rue Hassen Bakkouch | La Goulette Neuve
 nature : Villa | Recent | logement | 2022 | -
 forme : villa | Suppose
 etat : 74.122 | 60 | 0 | 0 | 349.676 | 0
@@ -73,14 +73,14 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -269.207,-10.265 -261.592,-17.415 -254.398,-9.755 -262.013,-2.604
-niveau : 0 | 6.19 | 32 | lisse | -
+niveau : 0 | 3.19 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1217313138
-adresse : 0 | - | La Goulette Neuve
+adresse : 1 | Rue de Zaghouan | La Goulette Neuve
 nature : Villa | Moderne | logement | 1981 | -
 forme : villa | Suppose
 etat : 49.422 | 60 | 0 | 0 | 330.165 | 0
@@ -88,7 +88,7 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -279.886,-22.956 -272.695,-29.535 -265.146,-21.284 -272.337,-14.705
-niveau : 0 | 6.4 | 31 | lisse | -
+niveau : 0 | 3.2 | 31 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

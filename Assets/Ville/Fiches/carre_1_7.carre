@@ -116,7 +116,7 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 178.207,726.284 178.024,725.909 186.742,721.663 191.354,731.132 181.673,735.847 182.624,737.798 175.29,741.37 169.911,730.325
-niveau : 0 | 6.2 | 31 | lisse | -
+niveau : 0 | 3.2 | 31 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -146,7 +146,7 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 129.221,725.634 138.33,740.414 133.375,743.467 124.267,728.687
-niveau : 0 | 7.64 | 28 | lisse | -
+niveau : 0 | 3.84 | 28 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -155,13 +155,13 @@ commerce : - | - | non
 == 1226682731
 adresse : 8 | Rue Eddakhla | Casino
 nature : MaisonEtapes | Etapes | logement | 1995 | -
-forme : immeuble | Suppose
+forme : maison | Suppose
 etat : 19.815 | 60 | 0 | 0 | 381.392 | 0
 reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 194.862,735.535 188.756,739.251 186.111,734.904 192.217,731.188
-niveau : 0 | 9.35 | 30 | lisse | -
+niveau : 0 | 3.15 | 30 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

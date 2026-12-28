@@ -80,7 +80,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 703381159
-adresse : 0 | - | Avenue Franklin-Roosevelt
+adresse : 10 | Rue Abderrahman Mami | Avenue Franklin-Roosevelt
 nature : ImmeubleAncien | ArtDeco | logement | 1927 | -
 forme : immeuble | Suppose
 etat : 55.972 | 60 | 0 | 0 | 80.433 | 0
@@ -187,7 +187,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 703381166
-adresse : 0 | - | Avenue Franklin-Roosevelt
+adresse : 2 | Rue de Nefta | Avenue Franklin-Roosevelt
 nature : MaisonItalienne | Italien | logement | 1910 | -
 forme : immeuble | Suppose
 etat : 87.631 | 60 | 0 | 0 | 94.296 | 0

@@ -139,7 +139,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1365637986
-adresse : 0 | - | Avenue Franklin-Roosevelt
+adresse : 1 | Rue des Dauphins | Avenue Franklin-Roosevelt
 nature : MaisonItalienne | Italien | logement | 1894 | -
 forme : immeuble | Suppose
 etat : 73.376 | 60 | 0 | 0 | 26.533 | 0

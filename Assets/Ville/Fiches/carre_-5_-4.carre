@@ -17,7 +17,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 685007443
-adresse : 0 | - | Petite Sicile
+adresse : 13 | Avenue du 1er Juin 1955 | Petite Sicile
 nature : ImmeubleRecent | Recent | logement | 2022 | -
 forme : immeuble | Carte
 etat : 38.656 | 60 | 0 | 0 | 269.954 | 0
@@ -32,7 +32,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 685007444
-adresse : 0 | - | Petite Sicile
+adresse : 15 | Avenue du 1er Juin 1955 | Petite Sicile
 nature : MaisonItalienne | Italien | logement | 1904 | -
 forme : immeuble | Carte
 etat : 45.596 | 60 | 0 | 0 | 255.555 | 0
@@ -47,7 +47,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 685007445
-adresse : 0 | - | Petite Sicile
+adresse : 2 | Rue de Raguse | Petite Sicile
 nature : MaisonItalienne | Italien | logement | 1901 | -
 forme : immeuble | Carte
 etat : 50.26 | 60 | 0 | 0 | 331.02 | 0
@@ -62,7 +62,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 685007446
-adresse : 0 | - | Petite Sicile
+adresse : 5 | Avenue du 1er Juin 1955 | Petite Sicile
 nature : ImmeubleRecent | Recent | logement | 2020 | -
 forme : immeuble | Carte
 etat : 45.752 | 60 | 0 | 0 | 329.742 | 0
@@ -70,14 +70,14 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -465.365,-323.841 -467.704,-326.769 -470.639,-324.425 -476.774,-332.106 -467.36,-339.625 -464.919,-336.569 -461.965,-338.929 -455.976,-331.316 -462.193,-326.374
-niveau : 0 | 12.1 | 32 | lisse | -
+niveau : 0 | 15.1 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 685007447
-adresse : 0 | - | Petite Sicile
+adresse : 9 | Avenue du 1er Juin 1955 | Petite Sicile
 nature : Ruine | Ruine | logement | 1920 | -
 forme : immeuble | Carte
 etat : 5 | 60 | 0 | 0 | 315.34 | 0
@@ -85,7 +85,7 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -453.48,-347.474 -450.746,-349.569 -445.246,-342.394 -454.226,-335.512 -456.65,-338.675 -459.841,-336.23 -465.997,-344.055 -456.462,-351.364
-niveau : 0 | 7.73 | 31 | lisse | -
+niveau : 0 | 11.53 | 31 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -107,7 +107,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 685007449
-adresse : 0 | - | Petite Sicile
+adresse : 1 | Rue de Raguse | Petite Sicile
 nature : ImmeubleRecent | Recent | logement | 1998 | -
 forme : immeuble | Carte
 etat : 49.688 | 60 | 0 | 0 | 369.561 | 0
@@ -137,7 +137,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1226682754
-adresse : 0 | - | Petite Sicile
+adresse : 7 | Avenue du 1er Juin 1955 | Petite Sicile
 nature : ImmeubleModerne | Moderne | logement et commerce | 1978 | tourisme
 forme : immeuble | Suppose
 lieu : site à voir | Carte | n283684315

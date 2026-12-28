@@ -17,7 +17,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1226682011
-adresse : 0 | - | Casino
+adresse : 4 | Rue El Moutanabbi | Casino
 nature : ImmeubleModerne | Moderne | logement | 1982 | -
 forme : immeuble | Suppose
 etat : 52.356 | 60 | 0 | 0 | 359.922 | 0
@@ -32,7 +32,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1365637983
-adresse : 0 | - | La Goulette Neuve
+adresse : 2 | Rue El Moutanabbi | La Goulette Neuve
 nature : ImmeubleAncien | Italien | logement | 1899 | -
 forme : immeuble | Suppose
 etat : 51.315 | 60 | 0 | 0 | 337.302 | 0

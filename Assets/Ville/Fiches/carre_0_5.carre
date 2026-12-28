@@ -32,7 +32,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1226681992
-adresse : 0 | - | Casino
+adresse : 8 | Rue El Moutanabbi | Casino
 nature : ImmeubleAncien | Italien | logement | 1914 | -
 forme : immeuble | Suppose
 etat : 57.188 | 60 | 0 | 0 | 372.409 | 0
@@ -77,7 +77,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1226682747
-adresse : 0 | - | Casino
+adresse : 6 | Rue El Moutanabbi | Casino
 nature : Villa | Moderne | logement | 1976 | -
 forme : villa | Suppose
 etat : 38.274 | 60 | 0 | 0 | 372.405 | 0
@@ -94,13 +94,13 @@ commerce : - | - | non
 == 1365842712
 adresse : 14 | Rue de l'Avenir | Casino
 nature : MaisonItalienne | Italien | logement | 1886 | -
-forme : immeuble | Suppose
+forme : maison | Suppose
 etat : 77.193 | 60 | 0 | 0 | 349.219 | 0
 reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 79.819,552.356 72.823,554.857 70.071,547.158 77.067,544.657
-niveau : 0 | 11.6 | 28 | lisse | -
+niveau : 0 | 4 | 28 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

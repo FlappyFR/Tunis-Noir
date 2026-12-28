@@ -2,7 +2,7 @@
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre -2 -11
 == 26207407
-adresse : 0 | - | Le Bac et bord du port
+adresse : 9 | Quai Nord | Le Bac et bord du port
 nature : Atelier | Moderne | café | 1958 | café
 forme : abri | Carte
 lieu : bâtiment du port | Terrain | w93164784
@@ -22,7 +22,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 122303239
-adresse : 0 | - | Le Bac et bord du port
+adresse : 1 | Rue des Chaînes | Le Bac et bord du port
 nature : Atelier | Moderne | technique | 1958 | port
 forme : abri | Carte
 lieu : bâtiment du port | Terrain | w93164784
@@ -38,7 +38,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 122303300
-adresse : 0 | - | Le Bac et bord du port
+adresse : 2 | Rue des Chaînes | Le Bac et bord du port
 nature : Atelier | Moderne | technique | 1975 | port
 forme : entrepôt | Suppose
 lieu : gare maritime | Carte | n10216551187
@@ -54,7 +54,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1226682766
-adresse : 0 | - | Le Bac et bord du port
+adresse : 2 | Quai du Large | Le Bac et bord du port
 nature : Atelier | Moderne | atelier | 1956 | usine
 forme : entrepôt | Suppose
 lieu : usine | Terrain | w93164946

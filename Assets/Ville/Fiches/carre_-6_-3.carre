@@ -2,7 +2,7 @@
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre -6 -3
 == 1004746563
-adresse : 0 | - | Petite Sicile
+adresse : 2 | Rue de Catane | Petite Sicile
 nature : ImmeubleRecent | Recent | logement | 2009 | -
 forme : immeuble | Carte
 etat : 70.751 | 60 | 0 | 0 | 419.814 | 0
@@ -32,7 +32,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1004746582
-adresse : 0 | - | Petite Sicile
+adresse : 2 | Rue d'Agrigente | Petite Sicile
 nature : ImmeubleAncien | Italien | logement et commerce | 1885 | -
 forme : immeuble | Carte
 lieu : pharmacie | Suppose | -
@@ -48,7 +48,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1369778923
-adresse : 0 | - | Petite Sicile
+adresse : 3 | Avenue du 1er Juin 1955 | Petite Sicile
 nature : LogementCollectif | Moderne | café | 1974 | café
 forme : immeuble | Suppose
 lieu : café | Carte | n6552077247
@@ -64,7 +64,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1369778929
-adresse : 0 | - | Petite Sicile
+adresse : 4 | Rue de Catane | Petite Sicile
 nature : ImmeubleAncien | Italien | logement | 1918 | -
 forme : immeuble | Suppose
 etat : 41.198 | 60 | 0 | 0 | 415.475 | 0

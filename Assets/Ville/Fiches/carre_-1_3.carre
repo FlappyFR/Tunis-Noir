@@ -48,7 +48,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1226682742
-adresse : 0 | - | La Goulette Neuve
+adresse : 18 | Rue du Lac | La Goulette Neuve
 nature : Villa | Recent | logement | 2014 | -
 forme : villa | Suppose
 etat : 82.426 | 60 | 0 | 0 | 331.922 | 0
@@ -56,7 +56,7 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -74.163,338.927 -60.979,330.832 -59.486,333.262 -62.597,335.173 -57.5,343.473 -68.681,350.338 -72.83,343.581 -71.723,342.901
-niveau : 0 | 6.2 | 31 | lisse | -
+niveau : 0 | 3.2 | 31 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -71,7 +71,7 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -60.61,329.798 -49.655,324.509 -43.716,336.812 -56.124,342.801 -60.049,334.67 -58.596,333.969
-niveau : 0 | 7.8 | 29 | lisse | -
+niveau : 0 | 4 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -93,7 +93,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1369794852
-adresse : 0 | - | La Goulette Neuve
+adresse : 20 | Rue du Lac | La Goulette Neuve
 nature : Annexe | Etapes | logement | 1965 | -
 forme : annexe | Suppose
 etat : 37.767 | 60 | 0 | 0 | 317.616 | 0

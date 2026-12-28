@@ -10,7 +10,7 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 572.83,641.463 564.166,627.036 573.534,621.321 582.983,635.826
-niveau : 0 | 6.2 | 28 | lisse | -
+niveau : 0 | 3.2 | 28 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -71,7 +71,7 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 600.59,664.16 604.452,672.504 603.572,672.912 606.162,678.509 593.359,684.435 591.396,680.193 594.534,678.741 590.045,669.041
-niveau : 0 | 7.78 | 31 | lisse | -
+niveau : 0 | 3.98 | 31 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -125,7 +125,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1226683915
-adresse : 9 | Ferid El Atrach | Avenue Franklin-Roosevelt
+adresse : 9 | Rue Ferid El Atrach | Avenue Franklin-Roosevelt
 nature : Villa | ArtDeco | logement | 1933 | -
 forme : villa | Suppose
 etat : 84.551 | 60 | 0 | 0 | 142.101 | 0

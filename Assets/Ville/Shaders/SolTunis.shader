@@ -54,20 +54,22 @@ Shader "TunisNoir/SolTunis"
                 if (tranche == 0 || tranche == 1)
                 {
                     // usure : 0 neuf, 0,35 une rue ordinaire, 1 fissuré partout. trou : de 0 au bord à 1 au fond d'un nid-de-poule
-                    float usure = i.c.r, trou = i.c.g, pieces = saturate(0.25 + usure * 2.2);
+                    float usure = tranche == 1 ? max(i.c.r, 0.35) : i.c.r, trou = i.c.g, pieces = saturate(0.25 + usure * 2.2);
+                    // La photo du bitume a ses propres fentes : sur une rue en bon état, elles sont bouchées
+                    [branch] if (usure < 0.3) { float3 uni = SAMPLE_TEXTURE2D_ARRAY_LOD(_Couleurs, sampler_Couleurs, uv, tranche, 6).rgb * r1.yzw * (1 + (large - 0.5) * 0.35); couleur = lerp(max(couleur, uni * 0.8), couleur, smoothstep(0.1, 0.3, usure)); }
                     // Le bitume se souvient : tranchées, nids-de-poule bouchés, traces de pneus, taches d'huile
                     float age, bord, r = Rustine(i.w.xz * 0.11, 0, age, bord); couleur *= lerp(1, lerp(0.62, 1.22, age), r * pieces) * (1 - pieces * bord * 0.35 * smoothstep(60, 20, loin)); float a2, b2, s = Rustine(i.w.xz * 0.23 + 40, 5, a2, b2); couleur *= lerp(1, lerp(0.72, 1.12, a2), s * step(0.5, large)) * (1 - b2 * 0.25 * step(0.5, large) * smoothstep(40, 15, loin));
                     float f = abs(Nuages(i.w.xz * 0.55 + 3) - 0.5); float fissure = smoothstep(0.007, 0.001, f) * smoothstep(0.52, 0.68, large) * smoothstep(0.42, 0.6, Bruit(i.w.xz * 1.9 + 71)) * smoothstep(35, 12, loin); // par morceaux : jamais un trait continu
                     fissure *= saturate(usure * 2.2); couleur *= 1 - fissure * 0.55; rugueux = saturate(rugueux + fissure * 0.1);
                     [branch] if (usure > 0.45 && loin < 40) { float zone = smoothstep(0.62 - usure * 0.22, 0.74 - usure * 0.22, Nuages(i.w.xz * 0.21 + 83)) * smoothstep(0.45, 0.7, usure); float e = smoothstep(0.075, 0.02, Ecailles(i.w.xz * 4.3 + Nuages(i.w.xz * 1.3) * 0.6)) * zone * smoothstep(40, 16, loin); couleur *= (1 + zone * 0.1) * (1 - e * 0.5); rugueux = saturate(rugueux + e * 0.1); }
                     couleur *= 1 + (usure - 0.35) * 0.22; // le vieux bitume est gris clair
-                    [branch] if (trou > 0.001) { float grain = H1(floor(i.w.xz * 34)), bordTrou = smoothstep(0.02, 0.16, trou) * smoothstep(0.5, 0.2, trou); float3 fond = lerp(float3(0.17, 0.145, 0.115), float3(0.34, 0.30, 0.25), grain * grain); couleur = lerp(couleur, fond, smoothstep(0.2, 0.5, trou + (grain - 0.5) * 0.15) * 0.9) * (1 - bordTrou * 0.45); rugueux = lerp(rugueux, 1, trou); }
+                    [branch] if (trou > 0.001) { float pres = smoothstep(18, 6, loin), sable = Nuages(i.w.xz * 5.3 + 11), caillou = lerp(0.6, smoothstep(0.03, 0.3, Ecailles(i.w.xz * 21)), pres), bordTrou = smoothstep(0.02, 0.16, trou) * smoothstep(0.55, 0.2, trou); float3 fond = lerp(float3(0.150, 0.130, 0.106), float3(0.255, 0.232, 0.198), saturate(sable * 1.5 - 0.35)) * (0.6 + 0.55 * caillou); couleur = lerp(couleur, fond, smoothstep(0.2, 0.5, trou + (sable - 0.5) * 0.3) * 0.92) * (1 - bordTrou * 0.5); rugueux = lerp(rugueux, 1, trou); }
                     couleur = lerp(couleur, couleur * 1.12 + float3(0.05, 0.04, 0.02), smoothstep(0.12, 0.0, i.c.b) * 0.9); // le sable s'amasse au bord
                 }
                 else if (tranche == 12 && i.c.r > 0.5)
                 {
                     // Un mètre rouge, un mètre blanc, la peinture partie aux chocs
-                    float s = frac(i.uv.x * 0.5), f = max(fwidth(i.uv.x) * 0.5, 0.004), rouge = smoothstep(0, f, s) * smoothstep(0.5 + f, 0.5, s), parti = smoothstep(0.62, 0.72, Bruit(i.w.xz * 9 + i.w.y * 23)) * 0.8; couleur = lerp(lerp(float3(0.74, 0.73, 0.69), float3(0.47, 0.075, 0.07), rouge) * (0.82 + 0.3 * moyen), couleur, parti);
+                    float s = frac(i.uv.x * 0.5), f = max(fwidth(i.uv.x) * 0.5, 0.004), rouge = smoothstep(0, f, s) * smoothstep(0.5 + f, 0.5, s), parti = smoothstep(0.60, 0.68, Bruit(i.uv * float2(13, 41)) * 0.55 + Bruit(i.uv * float2(47, 90) + 7) * 0.45) * 0.75; couleur = lerp(lerp(float3(0.74, 0.73, 0.69), float3(0.47, 0.075, 0.07), rouge) * (0.82 + 0.3 * moyen), couleur, parti);
                 }
                 else if (tranche == 2) { couleur *= 1 - 0.25 * smoothstep(0.55, 0.75, moyen) - 0.12 * smoothstep(0.68, 0.72, Bruit(i.w.xz * 7)); }
                 else if (tranche == 6) { float mouille = smoothstep(0.42, 0.12, i.c.b); couleur *= lerp(1, 0.55, mouille); rugueux = lerp(rugueux, 0.35, mouille); }

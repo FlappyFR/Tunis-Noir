@@ -11,19 +11,33 @@ public static class ImagesGoulette
     private struct Vue { public string nom; public float heure; public Ciel ciel; public Vector3 oeil, cible; public float champ; }
 
     [Essai("GouletteImages", 930)]
-    public static async Awaitable GouletteDixImages(Banc b)
+    public static async Awaitable GouletteDixImages(Banc b) => b.Egal("dix images prises dans le jeu", await Photographier(b, Vues), 10);
+    /// <summary>Ce que le document PGES a changé dans les rues.</summary>
+    [Essai("GouletteImagesRues", 931)]
+    public static async Awaitable GouletteImagesDesRues(Banc b) => b.Egal("six images des rues", await Photographier(b, Rues), 6);
+
+    private static async Awaitable<int> Photographier(Banc b, System.Func<IEnumerable<Vue>> vues)
     {
         await EssaisGoulette.Ouvrir(b); Directory.CreateDirectory(Dossier); int jour = HeureJeu.Jour, prises = 0; var libre = b.Vue.enabled; var cam = OeilDuJoueur.Camera; float champ = cam.fieldOfView; b.Vue.enabled = false; var corps = b.Joueur.GetComponentsInChildren<Renderer>().Where(r => r.enabled).ToArray();
         try
         {
-            foreach (var v in Vues())
+            foreach (var v in vues())
             {
                 EssaisCiel.Mettre(v.ciel == Ciel.Canicule ? Ciel.GrandSoleil : v.ciel, v.heure, jour); if (v.ciel != Ciel.Canicule) { SolMouille.D.humidite = 1f; SolMouille.D.plein = 25f; } else SolMouille.Secher(); await b.Placer(new Vector3(v.oeil.x, v.oeil.y + 0.2f, v.oeil.z)); foreach (var r in corps) r.enabled = false; cam.transform.SetPositionAndRotation(v.oeil, Quaternion.LookRotation(v.cible - v.oeil)); cam.fieldOfView = v.champ; await EssaisGoulette.Prete(b);
                 for (float t = 0f; t < 2.5f; t += Time.unscaledDeltaTime) { cam.transform.SetPositionAndRotation(v.oeil, Quaternion.LookRotation(v.cible - v.oeil)); await b.Image(); } Prendre(cam, Dossier + v.nom + ".jpg"); prises++;
             }
         }
         finally { EssaisCiel.Rendre(); SolMouille.Secher(); JourEtNuit.Actif = true; foreach (var r in corps) if (r != null) r.enabled = true; cam.fieldOfView = champ; b.Vue.enabled = libre; }
-        b.Egal("dix images prises dans le jeu", prises, 10);
+        return prises;
+    }
+
+    private static IEnumerable<Vue> Rues()
+    {
+        var sol = VilleCalculee.Sol(); Vector3 H(Vector3 p, float h) => p + Vector3.up * h; SceneGoulette.Trottoir("Avenue de la République", new P2(330, 200), 0.6, out var a, out var sa); yield return new Vue { nom = "rues_1_republique_bordures", heure = 10f, oeil = H(a, 1.65f), cible = H(a + sa * new Vector3(-6f, 0f, 16f), 0.2f), champ = 60f };
+        SceneGoulette.Trottoir("Rue Mohamed Ali", new P2(100, 100), 0.6, out var m, out var sm); yield return new Vue { nom = "rues_2_mohamed_ali_paves", heure = 10f, oeil = H(m, 1.65f), cible = H(m + sm * new Vector3(-1f, 0f, 9f), 0f), champ = 60f };
+        var x = sol.trous.Where(t => t.rue == "Rue du Travail").OrderByDescending(t => t.r).First(); Vector3 c = new Vector3((float)x.c.x, (float)sol.Hauteur(x.c), (float)x.c.z); SceneGoulette.Trottoir("Rue du Travail", x.c, 1.0, out var tr, out var st); Vector3 long_ = st * Vector3.forward; yield return new Vue { nom = "rues_3_travail_ecailles", heure = 15f, oeil = H(c - long_ * 11f, 1.65f), cible = H(c + long_ * 6f, 0.3f), champ = 60f };
+        yield return new Vue { nom = "rues_4_nid_de_poule", heure = 15f, oeil = H(c - long_ * 3f, 1.4f), cible = c, champ = 55f }; yield return new Vue { nom = "rues_5_nid_de_poule_pluie", heure = 15f, ciel = Ciel.Pluie, oeil = H(c - long_ * 3f, 1.4f), cible = c, champ = 55f };
+        SceneGoulette.Trottoir("Rue de Soliman", new P2(-23, -161), -1.7, out var s, out var ss); yield return new Vue { nom = "rues_6_soliman_beton", heure = 12f, oeil = H(s, 1.65f), cible = H(s + ss * Vector3.forward * 9f, 0.4f), champ = 65f };
     }
 
     private static IEnumerable<Vue> Vues()

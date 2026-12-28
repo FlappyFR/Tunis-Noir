@@ -2,7 +2,7 @@
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre -4 -8
 == 26207072
-adresse : 0 | - | Le Bac et bord du port
+adresse : 3 | Rue de la Grande Porte | Le Bac et bord du port
 nature : Atelier | Etapes | commerce | 1973 | commerce
 forme : entrepôt | Suppose
 lieu : centre commercial | Carte | w26207072
@@ -18,7 +18,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1226683584
-adresse : 0 | - | Le Bac et bord du port
+adresse : 2 | Rue du Sextant | Le Bac et bord du port
 nature : Atelier | Moderne | technique | 1972 | port
 forme : entrepôt | Suppose
 lieu : bâtiment du port | Terrain | w93164784
@@ -34,7 +34,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1226683585
-adresse : 0 | - | Le Bac et bord du port
+adresse : 4 | Rue du Sextant | Le Bac et bord du port
 nature : Atelier | Moderne | technique | 1972 | port
 forme : entrepôt | Suppose
 lieu : bâtiment du port | Terrain | w93164784
@@ -50,7 +50,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1226683586
-adresse : 0 | - | Le Bac et bord du port
+adresse : 1 | Rue du Sextant | Le Bac et bord du port
 nature : Atelier | Etapes | technique | 1980 | port
 forme : entrepôt | Suppose
 lieu : bâtiment du port | Terrain | w93164784

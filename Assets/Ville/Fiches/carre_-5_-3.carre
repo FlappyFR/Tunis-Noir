@@ -17,7 +17,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 685007455
-adresse : 0 | - | Petite Sicile
+adresse : 4 | Rue de Raguse | Petite Sicile
 nature : ImmeubleRecent | Recent | logement | 2011 | -
 forme : immeuble | Suppose
 etat : 44.906 | 60 | 0 | 0 | 331.798 | 0
@@ -102,7 +102,7 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -482.125,-200.247 -491.206,-190.42 -505.435,-203.571 -496.354,-213.397
-niveau : 0 | 6.31 | 29 | lisse | -
+niveau : 0 | 3.21 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -117,7 +117,7 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -485.32,-221.313 -476.978,-212.349 -483.325,-206.442 -491.667,-215.405
-niveau : 0 | 6.4 | 31 | lisse | -
+niveau : 0 | 3.2 | 31 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

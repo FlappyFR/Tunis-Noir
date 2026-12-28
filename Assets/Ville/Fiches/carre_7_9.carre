@@ -2,7 +2,7 @@
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre 7 9
 == 1365839907
-adresse : 0 | - | Khereddine
+adresse : 1 | Impasse de la Plage | Khereddine
 nature : Villa | Moderne | logement | 1963 | -
 forme : villa | Suppose
 etat : 58.482 | 60 | 0 | 0 | 161.702 | 0
@@ -10,7 +10,7 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 782.253,911.329 774.785,916.354 770.413,909.857 785.043,900.014 789.683,906.91 782.522,911.729
-niveau : 0 | 6.4 | 29 | lisse | -
+niveau : 0 | 3.2 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -25,7 +25,7 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 773.897,919.318 769.459,921.643 764.593,912.358 769.031,910.032
-niveau : 0 | 6.4 | 31 | lisse | -
+niveau : 0 | 3.2 | 31 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -40,7 +40,7 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 792.605,926.75 798.151,934.88 784.14,944.438 778.593,936.309
-niveau : 0 | 6.36 | 32 | lisse | -
+niveau : 0 | 3.16 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -55,7 +55,7 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 798.722,945.953 789.397,952.623 784.389,945.621 793.713,938.951
-niveau : 0 | 6.2 | 31 | lisse | -
+niveau : 0 | 3.1 | 31 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

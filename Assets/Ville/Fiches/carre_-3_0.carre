@@ -10,14 +10,14 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -235.015,11.647 -225.635,22.102 -236.043,31.439 -245.422,20.983
-niveau : 0 | 6.2 | 30 | lisse | -
+niveau : 0 | 3.1 | 30 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1217313132
-adresse : 10 | Rue Hassen Bakkouch | La Goulette Neuve
+adresse : 18 | Rue Hassen Bakkouch | La Goulette Neuve
 nature : LogementCollectif | Moderne | logement | 1978 | -
 forme : immeuble | Suppose
 etat : 32.402 | 60 | 0 | 0 | 332.227 | 0
@@ -40,14 +40,14 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -246.056,2.751 -252.849,9.148 -259.883,1.677 -253.09,-4.72
-niveau : 0 | 6.48 | 29 | lisse | -
+niveau : 0 | 3.28 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1217313137
-adresse : 0 | - | La Goulette Neuve
+adresse : 8 | Rue Hassen Bakkouch | La Goulette Neuve
 nature : ImmeubleModerne | Moderne | logement | 1955 | -
 forme : immeuble | Suppose
 etat : 59.951 | 60 | 0 | 0 | 351.112 | 0
@@ -70,7 +70,7 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -264.176,53.284 -267.413,55.998 -275.449,46.417 -267.53,39.776 -256.467,52.966 -261.149,56.893
-niveau : 0 | 6.4 | 28 | lisse | -
+niveau : 0 | 3.2 | 28 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -85,14 +85,14 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -290.68,58.65 -278.465,46.853 -267.749,57.862 -277.376,68.083 -280.963,64.321 -278.822,62.101 -280.74,60.137 -283.533,63.311
-niveau : 0 | 7.77 | 31 | lisse | -
+niveau : 0 | 3.97 | 31 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1226681322
-adresse : 9 | Rue Hassen Bakkouch | La Goulette Neuve
+adresse : 11 | Rue Hassen Bakkouch | La Goulette Neuve
 nature : MaisonEtapes | Etapes | logement | 1990 | -
 forme : maison | Suppose
 etat : 22.227 | 60 | 0 | 0 | 369.126 | 0
@@ -100,14 +100,14 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -228.224,85.383 -221.924,92.652 -228.455,97.746 -234.219,91.798
-niveau : 0 | 6.23 | 29 | lisse | -
+niveau : 0 | 3.13 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1367354588
-adresse : 5 | Rue Hassen Bakkouch | La Goulette Neuve
+adresse : 7 | Rue Hassen Bakkouch | La Goulette Neuve
 nature : MaisonEtapes | Etapes | logement | 1984 | -
 forme : maison | Suppose
 etat : 30.241 | 60 | 0 | 0 | 374.152 | 0
@@ -115,7 +115,7 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -259.612,56.456 -255.734,53.947 -251.337,60.743 -255.215,63.252
-niveau : 0 | 6.2 | 32 | lisse | -
+niveau : 0 | 3.1 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -130,14 +130,14 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -266.578,61.926 -260.297,57.728 -256.108,63.996 -262.389,68.194
-niveau : 0 | 6.4 | 30 | lisse | -
+niveau : 0 | 3.2 | 30 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1369794838
-adresse : 2 | Rue Hassen Bakkouch | La Goulette Neuve
+adresse : 10 | Rue Hassen Bakkouch | La Goulette Neuve
 nature : ImmeubleModerne | Moderne | logement | 1980 | -
 forme : immeuble | Suppose
 etat : 42.804 | 60 | 0 | 0 | 352.575 | 0
@@ -152,7 +152,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1369794839
-adresse : 4 | Rue Hassen Bakkouch | La Goulette Neuve
+adresse : 12 | Rue Hassen Bakkouch | La Goulette Neuve
 nature : Villa | Moderne | logement | 1959 | -
 forme : villa | Suppose
 etat : 17.848 | 60 | 0 | 0 | 355.743 | 0
@@ -167,7 +167,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1369794840
-adresse : 6 | Rue Hassen Bakkouch | La Goulette Neuve
+adresse : 14 | Rue Hassen Bakkouch | La Goulette Neuve
 nature : Villa | Moderne | logement | 1967 | -
 forme : villa | Suppose
 etat : 44.781 | 60 | 0 | 0 | 351.122 | 0
@@ -182,7 +182,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1369794841
-adresse : 8 | Rue Hassen Bakkouch | La Goulette Neuve
+adresse : 16 | Rue Hassen Bakkouch | La Goulette Neuve
 nature : MaisonItalienne | Italien | logement | 1893 | -
 forme : maison | Suppose
 etat : 34.963 | 60 | 0 | 0 | 350.254 | 0
@@ -197,7 +197,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1369794869
-adresse : 7 | Rue Hassen Bakkouch | La Goulette Neuve
+adresse : 9 | Rue Hassen Bakkouch | La Goulette Neuve
 nature : ImmeubleModerne | Moderne | logement | 1971 | -
 forme : maison | Suppose
 etat : 36.907 | 60 | 0 | 0 | 373.416 | 0
@@ -212,7 +212,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1369794870
-adresse : 1 | Rue Hassen Bakkouch | La Goulette Neuve
+adresse : 5 | Rue Hassen Bakkouch | La Goulette Neuve
 nature : MaisonEtapes | Etapes | logement | 1960 | -
 forme : maison | Suppose
 etat : 43.603 | 60 | 0 | 0 | 382.843 | 0
@@ -220,7 +220,7 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -265.314,76.206 -263.458,74.186 -265.581,72.166 -259.05,66.629 -249.084,60.481 -244.061,67.505 -252.787,74.452 -254.642,72.433 -257.908,75.24 -255.526,77.171 -259.139,80.678
-niveau : 0 | 6.2 | 31 | lisse | -
+niveau : 0 | 3.1 | 31 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

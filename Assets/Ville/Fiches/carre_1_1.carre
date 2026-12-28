@@ -65,7 +65,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 684999393
-adresse : 0 | - | Avenue Franklin-Roosevelt
+adresse : 3 | Rue de Djerba | Avenue Franklin-Roosevelt
 nature : MaisonItalienne | ArtDeco | logement | 1940 | -
 forme : immeuble | Suppose
 etat : 80.299 | 60 | 0 | 0 | 43.794 | 0
@@ -128,7 +128,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 684999397
-adresse : 0 | - | Avenue Franklin-Roosevelt
+adresse : 1 | Rue de Djerba | Avenue Franklin-Roosevelt
 nature : ImmeubleModerne | Moderne | logement | 1962 | -
 forme : immeuble | Suppose
 etat : 50.335 | 60 | 0 | 0 | 50.791 | 0

@@ -6,138 +6,138 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 -27216340,mosquée,bâtiment,1,mosquée,carte,"1, Avenue Habib Bourguiba",Petite Sicile,-346.6,-359.1,36.814764,10.302615
 -14410820,collège,maison,2,collège,"carte, terrain autour","7, Rue des Écoles",Petite Sicile,-257.8,-89.4,36.817194,10.303610
 -13547980,fort,bâtiment,1,fort,carte,"4, Avenue Habib Bourguiba",Petite Sicile,-253.7,-396.0,36.814432,10.303657
-26013761,agence de voyages,entrepôt,1,agence de voyages,carte,sans adresse,Le Bac et bord du port,-276.0,-688.5,36.811796,10.303407
-26013781,usine,entrepôt,1,usine,"carte, terrain autour",sans adresse,Le Bac et bord du port,-113.3,-856.8,36.810280,10.305230
-26206978,bâtiment du port,entrepôt,1,bâtiment du port,"carte, terrain autour",sans adresse,Le Bac et bord du port,-780.5,-296.7,36.815326,10.297752
+26013761,agence de voyages,entrepôt,1,agence de voyages,carte,"8, Boulevard du Port",Le Bac et bord du port,-276.0,-688.5,36.811796,10.303407
+26013781,usine,entrepôt,1,usine,"carte, terrain autour","5, Avenue des Croisières",Le Bac et bord du port,-113.3,-856.8,36.810280,10.305230
+26206978,bâtiment du port,entrepôt,1,bâtiment du port,"carte, terrain autour","2, Rue de Syracuse",Le Bac et bord du port,-780.5,-296.7,36.815326,10.297752
 26206985,bâtiment du port,entrepôt,1,bâtiment du port,"carte, terrain autour",sans adresse,Le Bac et bord du port,-814.5,-407.8,36.814325,10.297371
-26206992,bâtiment du port,entrepôt,1,bâtiment du port,"carte, terrain autour",sans adresse,Le Bac et bord du port,-896.3,-352.1,36.814827,10.296455
-26206997,bâtiment du port,entrepôt,1,bâtiment du port,"carte, terrain autour",sans adresse,Le Bac et bord du port,-929.1,-409.8,36.814307,10.296087
-26207000,bâtiment du port,entrepôt,1,bâtiment du port,"carte, terrain autour",sans adresse,Le Bac et bord du port,-925.1,-504.7,36.813452,10.296132
-26207013,usine,entrepôt,1,usine,"carte, terrain autour",sans adresse,Le Bac et bord du port,-703.6,-492.4,36.813563,10.298614
-26207029,bâtiment du port,entrepôt,1,bâtiment du port,"carte, terrain autour",sans adresse,Le Bac et bord du port,-813.1,-598.4,36.812608,10.297387
-26207036,bâtiment du port,entrepôt,1,bâtiment du port,"carte, terrain autour",sans adresse,Le Bac et bord du port,-692.9,-692.1,36.811763,10.298734
-26207042,bâtiment du port,entrepôt,1,bâtiment du port,"carte, terrain autour",sans adresse,Le Bac et bord du port,-572.0,-786.6,36.810912,10.300089
-26207049,douane,entrepôt,1,douane,"carte, bâtiment le plus proche",sans adresse,Le Bac et bord du port,-451.5,-881.7,36.810055,10.301439
-26207051,bâtiment du port,abri,1,bâtiment du port,"carte, terrain autour",sans adresse,Le Bac et bord du port,-330.4,-975.7,36.809208,10.302797
-26207057,douane,abri,1,douane,"carte, bâtiment le plus proche",sans adresse,Le Bac et bord du port,-300.0,-944.9,36.809486,10.303138
-26207059,bâtiment du port,entrepôt,1,bâtiment du port,"carte, terrain autour",sans adresse,Le Bac et bord du port,-354.7,-860.6,36.810245,10.302525
-26207072,centre commercial,entrepôt,1,centre commercial,carte,sans adresse,Le Bac et bord du port,-304.0,-796.2,36.810826,10.303093
-26207084,bâtiment du port,entrepôt,1,bâtiment du port,"carte, terrain autour",sans adresse,Le Bac et bord du port,-389.0,-594.4,36.812644,10.302140
-26207094,bâtiment du port,entrepôt,1,bâtiment du port,"carte, terrain autour",sans adresse,Le Bac et bord du port,-363.2,-645.8,36.812180,10.302429
-26207096,bureau,entrepôt,1,bureau,carte,sans adresse,Le Bac et bord du port,-196.7,-751.5,36.811228,10.304295
-26207402,bâtiment du port,abri,1,bâtiment du port,"carte, terrain autour",sans adresse,Le Bac et bord du port,-166.5,-982.9,36.809143,10.304634
-26207407,bâtiment du port,abri,1,bâtiment du port + café + point d'information + épicerie + agence de voyages,"carte, terrain autour",sans adresse,Le Bac et bord du port,-195.8,-1082.4,36.808247,10.304306
-26207447,restaurant,entrepôt,1,restaurant,carte,sans adresse,Le Bac et bord du port,-29.5,-923.3,36.809680,10.306169
-26207488,entrepôt,entrepôt,1,,supposé,sans adresse,Le Bac et bord du port,305.3,-946.0,36.809475,10.309922
-26207497,immeuble,immeuble,1,,supposé,sans adresse,Le Bac et bord du port,263.5,-902.5,36.809868,10.309453
-26207498,entrepôt,entrepôt,1,,supposé,sans adresse,Le Bac et bord du port,231.1,-872.5,36.810138,10.309090
-26207501,entrepôt,entrepôt,1,,supposé,sans adresse,Le Bac et bord du port,168.7,-833.1,36.810493,10.308390
-26207503,immeuble,immeuble,2,,supposé,sans adresse,Le Bac et bord du port,92.4,-881.8,36.810054,10.307536
-26207512,entrepôt,entrepôt,1,,supposé,sans adresse,Le Bac et bord du port,30.4,-944.3,36.809491,10.306840
-26207516,usine,entrepôt,1,usine,"carte, terrain autour",sans adresse,Le Bac et bord du port,135.2,-1173.1,36.807429,10.308015
-26207523,usine,entrepôt,1,usine,"carte, terrain autour",sans adresse,Le Bac et bord du port,184.3,-1222.2,36.806987,10.308565
-26207533,usine,entrepôt,1,usine,"carte, terrain autour",sans adresse,Le Bac et bord du port,-63.8,-1065.0,36.808403,10.305784
-26207534,entrepôt,entrepôt,1,,supposé,sans adresse,Le Bac et bord du port,-31.0,-1037.6,36.808650,10.306152
-26207537,usine,entrepôt,1,usine,"carte, terrain autour",sans adresse,Le Bac et bord du port,-14.4,-1104.0,36.808052,10.306338
-26207540,usine,entrepôt,1,usine,"carte, terrain autour",sans adresse,Le Bac et bord du port,75.9,-1170.8,36.807450,10.307351
-26207547,usine,entrepôt,1,usine,"carte, terrain autour",sans adresse,Le Bac et bord du port,-88.7,-1084.8,36.808224,10.305506
-26207795,salle de sport,immeuble,1,salle de sport,carte,sans adresse,Le Bac et bord du port,-90.0,-694.9,36.811738,10.305491
+26206992,bâtiment du port,entrepôt,1,bâtiment du port,"carte, terrain autour","4, Rue du Bac",Le Bac et bord du port,-896.3,-352.1,36.814827,10.296455
+26206997,bâtiment du port,entrepôt,1,bâtiment du port,"carte, terrain autour","1, Rue des Conteneurs",Le Bac et bord du port,-929.1,-409.8,36.814307,10.296087
+26207000,bâtiment du port,entrepôt,1,bâtiment du port,"carte, terrain autour","2, Rue des Grues",Le Bac et bord du port,-925.1,-504.7,36.813452,10.296132
+26207013,usine,entrepôt,1,usine,"carte, terrain autour","1, Rue de Trapani",Le Bac et bord du port,-703.6,-492.4,36.813563,10.298614
+26207029,bâtiment du port,entrepôt,1,bâtiment du port,"carte, terrain autour","1, Quai Nord",Le Bac et bord du port,-813.1,-598.4,36.812608,10.297387
+26207036,bâtiment du port,entrepôt,1,bâtiment du port,"carte, terrain autour","3, Quai Nord",Le Bac et bord du port,-692.9,-692.1,36.811763,10.298734
+26207042,bâtiment du port,entrepôt,1,bâtiment du port,"carte, terrain autour","5, Quai Nord",Le Bac et bord du port,-572.0,-786.6,36.810912,10.300089
+26207049,douane,entrepôt,1,douane,"carte, bâtiment le plus proche","7, Quai Nord",Le Bac et bord du port,-451.5,-881.7,36.810055,10.301439
+26207051,bâtiment du port,abri,1,bâtiment du port,"carte, terrain autour","1, Rue des Pilotes",Le Bac et bord du port,-330.4,-975.7,36.809208,10.302797
+26207057,douane,abri,1,douane,"carte, bâtiment le plus proche","3, Rue des Pilotes",Le Bac et bord du port,-300.0,-944.9,36.809486,10.303138
+26207059,bâtiment du port,entrepôt,1,bâtiment du port,"carte, terrain autour","1, Rue de la Grande Porte",Le Bac et bord du port,-354.7,-860.6,36.810245,10.302525
+26207072,centre commercial,entrepôt,1,centre commercial,carte,"3, Rue de la Grande Porte",Le Bac et bord du port,-304.0,-796.2,36.810826,10.303093
+26207084,bâtiment du port,entrepôt,1,bâtiment du port,"carte, terrain autour","4, Boulevard du Port",Le Bac et bord du port,-389.0,-594.4,36.812644,10.302140
+26207094,bâtiment du port,entrepôt,1,bâtiment du port,"carte, terrain autour","1, Rue du Gouvernail",Le Bac et bord du port,-363.2,-645.8,36.812180,10.302429
+26207096,bureau,entrepôt,1,bureau,carte,"7, Avenue des Croisières",Le Bac et bord du port,-196.7,-751.5,36.811228,10.304295
+26207402,bâtiment du port,abri,1,bâtiment du port,"carte, terrain autour","3, Rue des Chaînes",Le Bac et bord du port,-166.5,-982.9,36.809143,10.304634
+26207407,bâtiment du port,abri,1,bâtiment du port + café + point d'information + épicerie + agence de voyages,"carte, terrain autour","9, Quai Nord",Le Bac et bord du port,-195.8,-1082.4,36.808247,10.304306
+26207447,restaurant,entrepôt,1,restaurant,carte,"3, Avenue des Croisières",Le Bac et bord du port,-29.5,-923.3,36.809680,10.306169
+26207488,entrepôt,entrepôt,1,,supposé,"1, Quai des Pêcheurs",Le Bac et bord du port,305.3,-946.0,36.809475,10.309922
+26207497,immeuble,immeuble,1,,supposé,"3, Quai des Pêcheurs",Le Bac et bord du port,263.5,-902.5,36.809868,10.309453
+26207498,entrepôt,entrepôt,1,,supposé,"5, Quai des Pêcheurs",Le Bac et bord du port,231.1,-872.5,36.810138,10.309090
+26207501,entrepôt,entrepôt,1,,supposé,"9, Quai des Pêcheurs",Le Bac et bord du port,168.7,-833.1,36.810493,10.308390
+26207503,immeuble,immeuble,2,,supposé,"2, Rue des Mareyeurs",Le Bac et bord du port,92.4,-881.8,36.810054,10.307536
+26207512,entrepôt,entrepôt,1,,supposé,"10, Avenue des Croisières",Le Bac et bord du port,30.4,-944.3,36.809491,10.306840
+26207516,usine,entrepôt,1,usine,"carte, terrain autour","16, Quai du Môle",Le Bac et bord du port,135.2,-1173.1,36.807429,10.308015
+26207523,usine,entrepôt,1,usine,"carte, terrain autour","18, Quai du Môle",Le Bac et bord du port,184.3,-1222.2,36.806987,10.308565
+26207533,usine,entrepôt,1,usine,"carte, terrain autour","1, Avenue des Croisières",Le Bac et bord du port,-63.8,-1065.0,36.808403,10.305784
+26207534,entrepôt,entrepôt,1,,supposé,"4, Avenue des Croisières",Le Bac et bord du port,-31.0,-1037.6,36.808650,10.306152
+26207537,usine,entrepôt,1,usine,"carte, terrain autour","2, Quai du Môle",Le Bac et bord du port,-14.4,-1104.0,36.808052,10.306338
+26207540,usine,entrepôt,1,usine,"carte, terrain autour","10, Quai du Môle",Le Bac et bord du port,75.9,-1170.8,36.807450,10.307351
+26207547,usine,entrepôt,1,usine,"carte, terrain autour","1, Quai du Large",Le Bac et bord du port,-88.7,-1084.8,36.808224,10.305506
+26207795,salle de sport,immeuble,1,salle de sport,carte,"1, Impasse des Hameçons",Le Bac et bord du port,-90.0,-694.9,36.811738,10.305491
 90999827,usine,entrepôt,1,usine,"carte, terrain autour","1, Rue du Travail",Khereddine,31.3,1694.2,36.833267,10.306851
 90999856,usine,entrepôt,1,usine,"carte, terrain autour",sans adresse,Khereddine,-66.9,1787.8,36.834110,10.305750
 90999871,usine,entrepôt,1,usine,"carte, terrain autour","1, Rue des Usines",Khereddine,-240.5,1882.3,36.834962,10.303805
 90999899,usine,entrepôt,1,usine,"carte, terrain autour",sans adresse,Khereddine,-112.6,1806.8,36.834281,10.305238
 93164132,bâtiment du port,entrepôt,1,bâtiment du port,"carte, terrain autour",sans adresse,Le Bac et bord du port,-407.2,-685.1,36.811827,10.301936
-93164162,bâtiment du port,entrepôt,1,bâtiment du port,"carte, terrain autour",sans adresse,Le Bac et bord du port,-757.6,-650.4,36.812139,10.298009
-93164163,entrepôt,entrepôt,1,,supposé,sans adresse,Le Bac et bord du port,133.1,-809.3,36.810708,10.307991
-93164192,bâtiment du port,entrepôt,1,bâtiment du port,"carte, terrain autour",sans adresse,Le Bac et bord du port,-630.0,-566.5,36.812896,10.299439
-93164244,usine,entrepôt,1,usine,"carte, terrain autour",sans adresse,Le Bac et bord du port,-273.3,-748.4,36.811256,10.303437
-93164370,douane,entrepôt,1,douane,carte,sans adresse,Le Bac et bord du port,-447.6,-793.4,36.810851,10.301484
-93164395,usine,entrepôt,1,usine,"carte, terrain autour",sans adresse,Le Bac et bord du port,-183.6,-905.1,36.809844,10.304442
-93164456,bâtiment du port,entrepôt,1,bâtiment du port,"carte, terrain autour",sans adresse,Le Bac et bord du port,-665.8,-553.8,36.813010,10.299038
-93164495,bâtiment du port,entrepôt,1,bâtiment du port,"carte, terrain autour",sans adresse,Le Bac et bord du port,-298.5,-853.3,36.810310,10.303154
-93164504,usine,entrepôt,1,usine,"carte, terrain autour",sans adresse,Le Bac et bord du port,-230.8,-876.1,36.810105,10.303913
+93164162,bâtiment du port,entrepôt,1,bâtiment du port,"carte, terrain autour","2, Rue de la Bascule",Le Bac et bord du port,-757.6,-650.4,36.812139,10.298009
+93164163,entrepôt,entrepôt,1,,supposé,"11, Quai des Pêcheurs",Le Bac et bord du port,133.1,-809.3,36.810708,10.307991
+93164192,bâtiment du port,entrepôt,1,bâtiment du port,"carte, terrain autour","2, Rue des Amarres",Le Bac et bord du port,-630.0,-566.5,36.812896,10.299439
+93164244,usine,entrepôt,1,usine,"carte, terrain autour","6, Rue du Sextant",Le Bac et bord du port,-273.3,-748.4,36.811256,10.303437
+93164370,douane,entrepôt,1,douane,carte,"1, Rue des Grues",Le Bac et bord du port,-447.6,-793.4,36.810851,10.301484
+93164395,usine,entrepôt,1,usine,"carte, terrain autour","2, Rue de la Vigie",Le Bac et bord du port,-183.6,-905.1,36.809844,10.304442
+93164456,bâtiment du port,entrepôt,1,bâtiment du port,"carte, terrain autour","1, Rue des Treuils",Le Bac et bord du port,-665.8,-553.8,36.813010,10.299038
+93164495,bâtiment du port,entrepôt,1,bâtiment du port,"carte, terrain autour","3, Rue des Grues",Le Bac et bord du port,-298.5,-853.3,36.810310,10.303154
+93164504,usine,entrepôt,1,usine,"carte, terrain autour","7, Rue des Pilotes",Le Bac et bord du port,-230.8,-876.1,36.810105,10.303913
 93164507,maison,maison,1,,supposé,sans adresse,Le Bac et bord du port,49.2,-891.9,36.809963,10.307051
-93164550,bâtiment du port,entrepôt,1,bâtiment du port,"carte, terrain autour",sans adresse,Le Bac et bord du port,-202.1,-927.9,36.809639,10.304235
-93164563,usine,entrepôt,1,usine,"carte, terrain autour",sans adresse,Le Bac et bord du port,-116.7,-853.0,36.810314,10.305192
-93164565,usine,entrepôt,1,usine,"carte, terrain autour",sans adresse,Le Bac et bord du port,113.7,-1200.3,36.807184,10.307775
-93164616,bâtiment du port,entrepôt,1,bâtiment du port,"carte, terrain autour",sans adresse,Le Bac et bord du port,-675.8,-429.0,36.814135,10.298925
-93164684,bâtiment du port,entrepôt,1,bâtiment du port,"carte, terrain autour",sans adresse,Le Bac et bord du port,-113.7,-996.8,36.809018,10.305226
-93164714,usine,abri,1,usine,"carte, terrain autour",sans adresse,Le Bac et bord du port,-231.1,-803.4,36.810761,10.303910
-93164822,usine,entrepôt,1,usine,"carte, terrain autour",sans adresse,Le Bac et bord du port,-175.8,-835.0,36.810476,10.304530
-93164824,maison,maison,1,,supposé,sans adresse,Le Bac et bord du port,72.5,-863.3,36.810221,10.307313
-93164850,usine,entrepôt,1,usine,"carte, terrain autour",sans adresse,Le Bac et bord du port,-717.7,-486.4,36.813617,10.298456
-93164880,bureau,entrepôt,1,bureau,carte,sans adresse,Le Bac et bord du port,-567.3,-397.6,36.814417,10.300142
-93164937,bâtiment du port,entrepôt,1,bâtiment du port,"carte, terrain autour",sans adresse,Le Bac et bord du port,-710.4,-589.9,36.812684,10.298538
-93164938,entrepôt,entrepôt,1,,supposé,sans adresse,Le Bac et bord du port,101.2,-839.0,36.810439,10.307634
-93164964,bâtiment du port,entrepôt,1,bâtiment du port,"carte, terrain autour",sans adresse,Le Bac et bord du port,-672.7,-545.2,36.813087,10.298961
+93164550,bâtiment du port,entrepôt,1,bâtiment du port,"carte, terrain autour","1, Rue de la Rade",Le Bac et bord du port,-202.1,-927.9,36.809639,10.304235
+93164563,usine,entrepôt,1,usine,"carte, terrain autour","1, Impasse du Compas",Le Bac et bord du port,-116.7,-853.0,36.810314,10.305192
+93164565,usine,entrepôt,1,usine,"carte, terrain autour","12, Quai du Môle",Le Bac et bord du port,113.7,-1200.3,36.807184,10.307775
+93164616,bâtiment du port,entrepôt,1,bâtiment du port,"carte, terrain autour","5, Rue de Trapani",Le Bac et bord du port,-675.8,-429.0,36.814135,10.298925
+93164684,bâtiment du port,entrepôt,1,bâtiment du port,"carte, terrain autour","4, Rue des Chaînes",Le Bac et bord du port,-113.7,-996.8,36.809018,10.305226
+93164714,usine,abri,1,usine,"carte, terrain autour","1, Rue de la Vigie",Le Bac et bord du port,-231.1,-803.4,36.810761,10.303910
+93164822,usine,entrepôt,1,usine,"carte, terrain autour","6, Rue de la Vigie",Le Bac et bord du port,-175.8,-835.0,36.810476,10.304530
+93164824,maison,maison,1,,supposé,"2, Rue des Chalutiers",Le Bac et bord du port,72.5,-863.3,36.810221,10.307313
+93164850,usine,entrepôt,1,usine,"carte, terrain autour","2, Impasse des Charpentiers",Le Bac et bord du port,-717.7,-486.4,36.813617,10.298456
+93164880,bureau,entrepôt,1,bureau,carte,"1, Rue de Syracuse",Le Bac et bord du port,-567.3,-397.6,36.814417,10.300142
+93164937,bâtiment du port,entrepôt,1,bâtiment du port,"carte, terrain autour","4, Rue de la Bascule",Le Bac et bord du port,-710.4,-589.9,36.812684,10.298538
+93164938,entrepôt,entrepôt,1,,supposé,"6, Rue des Chalutiers",Le Bac et bord du port,101.2,-839.0,36.810439,10.307634
+93164964,bâtiment du port,entrepôt,1,bâtiment du port,"carte, terrain autour","6, Rue de la Bascule",Le Bac et bord du port,-672.7,-545.2,36.813087,10.298961
 94512483,station-service,immeuble,5,station-service,"carte, terrain autour","42, Avenue Habib Bourguiba","Centre, avenue Habib-Bourguiba",144.7,348.5,36.821140,10.308122
-94512509,station-service,maison,2,station-service,"carte, terrain autour",sans adresse,Le Bac et bord du port,-674.9,-191.8,36.816272,10.298936
+94512509,station-service,immeuble,3,station-service,"carte, terrain autour","2, Avenue du 1er Juin 1955",Le Bac et bord du port,-674.9,-191.8,36.816272,10.298936
 94512625,station-service,immeuble,4,station-service,"carte, terrain autour","40, Avenue Habib Bourguiba","Centre, avenue Habib-Bourguiba",128.8,328.8,36.820962,10.307944
 101011768,hôpital,immeuble,2,hôpital,"carte, terrain autour","2, Rue Aziza Othmana",Khereddine,815.2,1234.8,36.829127,10.315637
 101011801,banque,immeuble,3,banque + agence de voyages + café,carte,"1, Rue de la Mosquée",Petite Sicile,-178.1,-281.7,36.815462,10.304504
 101011879,collège,maison,2,collège,"carte, terrain autour","4, Rue de Damas",La Goulette Neuve,-227.5,-40.5,36.817635,10.303951
 101012139,école,immeuble,2,école,"carte, terrain autour","22, Rue Abou El Kacem Chebbi",Khereddine,458.4,1042.9,36.827398,10.311638
 101012226,école,maison,2,école,"carte, terrain autour",sans adresse,Khereddine,488.8,1051.1,36.827472,10.311978
-122303238,bâtiment public,immeuble,1,bâtiment public,carte,sans adresse,Le Bac et bord du port,-268.8,-903.7,36.809856,10.303487
-122303239,bâtiment du port,abri,1,bâtiment du port,"carte, terrain autour",sans adresse,Le Bac et bord du port,-194.1,-1026.1,36.808753,10.304325
-122303295,café,immeuble,3,café,supposé,sans adresse,Petite Sicile,-461.0,-401.5,36.814382,10.301333
-122303300,gare maritime,entrepôt,1,gare maritime,carte,sans adresse,Le Bac et bord du port,-138.3,-1047.8,36.808559,10.304950
-124542410,maison,maison,2,,supposé,sans adresse,Khereddine,201.1,1071.6,36.827656,10.308754
-128946411,police,entrepôt,1,police,"carte, terrain autour",sans adresse,Casino,109.2,866.5,36.825808,10.307724
+122303238,bâtiment public,immeuble,1,bâtiment public,carte,"5, Rue des Pilotes",Le Bac et bord du port,-268.8,-903.7,36.809856,10.303487
+122303239,bâtiment du port,abri,1,bâtiment du port,"carte, terrain autour","1, Rue des Chaînes",Le Bac et bord du port,-194.1,-1026.1,36.808753,10.304325
+122303295,café,immeuble,3,café,supposé,"11, Avenue du 1er Juin 1955",Petite Sicile,-461.0,-401.5,36.814382,10.301333
+122303300,gare maritime,entrepôt,1,gare maritime,carte,"2, Rue des Chaînes",Le Bac et bord du port,-138.3,-1047.8,36.808559,10.304950
+124542410,maison,maison,1,,supposé,sans adresse,Khereddine,201.1,1071.6,36.827656,10.308754
+128946411,police,entrepôt,1,police,"carte, terrain autour","3, Digue du Lac",Casino,109.2,866.5,36.825808,10.307724
 142843368,police,entrepôt,1,police,carte,"5, Rue de la Mosquée",Front de mer,-154.2,-330.3,36.815024,10.304772
 142843370,hôtel,immeuble,6,hôtel + bar,carte,"10, Rue de Bagdad",Front de mer,-79.7,-253.7,36.815714,10.305607
 142843371,immeuble,immeuble,4,,supposé,"5, Rue de Bagdad",Front de mer,-60.9,-229.9,36.815929,10.305818
 142843382,immeuble,immeuble,4,,supposé,"7, Avenue de la République",Front de mer,-158.4,-367.1,36.814692,10.304725
-152181855,vente de voitures,entrepôt,1,vente de voitures,carte,sans adresse,Le Bac et bord du port,-1462.1,28.0,36.818252,10.290113
+152181855,vente de voitures,entrepôt,1,vente de voitures,carte,"1, Impasse des Aigrettes",Le Bac et bord du port,-1462.1,28.0,36.818252,10.290113
 152181866,centrale électrique,entrepôt,1,centrale électrique,"carte, terrain autour",sans adresse,Le Bac et bord du port,-1426.8,-263.2,36.815628,10.290508
-152181873,bâtiment du port,entrepôt,1,bâtiment du port,"carte, terrain autour",sans adresse,Le Bac et bord du port,-690.2,-534.5,36.813184,10.298765
+152181873,bâtiment du port,entrepôt,1,bâtiment du port,"carte, terrain autour","3, Rue de la Bascule",Le Bac et bord du port,-690.2,-534.5,36.813184,10.298765
 152181876,centrale électrique,entrepôt,1,centrale électrique,"carte, terrain autour",sans adresse,Le Bac et bord du port,-1439.0,-268.5,36.815581,10.290371
 152181879,centrale électrique,entrepôt,1,centrale électrique,"carte, terrain autour",sans adresse,Le Bac et bord du port,-1413.2,-255.8,36.815695,10.290661
-152181880,centrale électrique,entrepôt,1,centrale électrique,"carte, terrain autour",sans adresse,Le Bac et bord du port,-1461.7,-372.0,36.814648,10.290117
-152181881,bâtiment du port,annexe,1,bâtiment du port,"carte, terrain autour",sans adresse,Le Bac et bord du port,-995.3,-398.9,36.814406,10.295345
-152181887,villa,villa,1,,supposé,sans adresse,Le Bac et bord du port,-899.5,-273.1,36.815539,10.296419
-202786282,mairie,immeuble,2,mairie,carte,sans adresse,Petite Sicile,-332.0,-69.5,36.817373,10.302779
-204804227,villa,villa,1,,supposé,sans adresse,Le Bac et bord du port,-1086.1,-437.8,36.814055,10.294327
-204804228,maison,maison,1,,supposé,sans adresse,Le Bac et bord du port,-1070.7,-419.5,36.814220,10.294500
-204804530,bâtiment du port,entrepôt,1,bâtiment du port,"carte, terrain autour",sans adresse,Le Bac et bord du port,-731.2,-570.8,36.812856,10.298305
-208872980,bâtiment du port,entrepôt,1,bâtiment du port,"carte, terrain autour",sans adresse,Le Bac et bord du port,-403.5,-572.0,36.812846,10.301978
-209309822,maison,maison,2,,supposé,"25, Rue Abou El Kacem Chebbi",Khereddine,497.2,1168.0,36.828525,10.312072
-209309823,agence immobilière,maison,2,agence immobilière,supposé,"1, Rue de la Gare",Khereddine,445.5,1169.5,36.828539,10.311493
-209309824,villa,villa,2,,supposé,sans adresse,Khereddine,434.0,1188.7,36.828711,10.311365
-209316897,villa,villa,2,,supposé,"2, Rue Imam El Ghazali",Khereddine,914.7,1107.8,36.827983,10.316752
+152181880,centrale électrique,entrepôt,1,centrale électrique,"carte, terrain autour","1, Route du Pont de Radès",Le Bac et bord du port,-1461.7,-372.0,36.814648,10.290117
+152181881,bâtiment du port,annexe,1,bâtiment du port,"carte, terrain autour","2, Rue du Bac",Le Bac et bord du port,-995.3,-398.9,36.814406,10.295345
+152181887,villa,villa,1,,supposé,"3, Rue du Bac",Le Bac et bord du port,-899.5,-273.1,36.815539,10.296419
+202786282,mairie,immeuble,2,mairie,carte,"2, Rue Hassen Bakkouch",Petite Sicile,-332.0,-69.5,36.817373,10.302779
+204804227,villa,villa,1,,supposé,"1, Impasse des Bateliers",Le Bac et bord du port,-1086.1,-437.8,36.814055,10.294327
+204804228,maison,maison,1,,supposé,"1, Rue du Bac",Le Bac et bord du port,-1070.7,-419.5,36.814220,10.294500
+204804530,bâtiment du port,entrepôt,1,bâtiment du port,"carte, terrain autour","1, Rue de la Bascule",Le Bac et bord du port,-731.2,-570.8,36.812856,10.298305
+208872980,bâtiment du port,entrepôt,1,bâtiment du port,"carte, terrain autour","2, Boulevard du Port",Le Bac et bord du port,-403.5,-572.0,36.812846,10.301978
+209309822,maison,maison,1,,supposé,"25, Rue Abou El Kacem Chebbi",Khereddine,497.2,1168.0,36.828525,10.312072
+209309823,agence immobilière,maison,1,agence immobilière,supposé,"1, Rue de la Gare",Khereddine,445.5,1169.5,36.828539,10.311493
+209309824,villa,villa,1,,supposé,sans adresse,Khereddine,434.0,1188.7,36.828711,10.311365
+209316897,villa,villa,1,,supposé,"2, Rue Imam El Ghazali",Khereddine,914.7,1107.8,36.827983,10.316752
 586089599,maison,maison,2,,supposé,"2, Rue de Rabat","Centre, avenue Habib-Bourguiba",-236.5,-180.4,36.816374,10.303849
 586089601,immeuble,immeuble,2,,supposé,"4, Rue Hammadi Ben Ammar",Petite Sicile,-434.7,-277.4,36.815500,10.301628
 586296262,immeuble,immeuble,4,,supposé,"9, Rue El Farabi",Avenue Franklin-Roosevelt,514.4,541.1,36.822876,10.312266
-586298590,immeuble,immeuble,3,,supposé,sans adresse,Casino,53.6,488.7,36.822404,10.307101
+586298590,immeuble,immeuble,3,,supposé,"1, Rue Ibn Zeidoun",Casino,53.6,488.7,36.822404,10.307101
 586298592,épicerie,immeuble,3,épicerie,supposé,"10, Rue de l'Avenir",Casino,59.5,496.2,36.822472,10.307167
-586298595,bureau,immeuble,3,bureau,supposé,sans adresse,Casino,76.6,476.4,36.822293,10.307359
+586298595,bureau,immeuble,3,bureau,supposé,"3, Rue Ibn Zeidoun",Casino,76.6,476.4,36.822293,10.307359
 586298598,immeuble,immeuble,2,,supposé,sans adresse,Casino,95.6,510.9,36.822604,10.307571
-586298600,maison,maison,2,,supposé,sans adresse,Casino,102.9,519.3,36.822679,10.307654
+586298600,maison,maison,1,,supposé,sans adresse,Casino,102.9,519.3,36.822679,10.307654
 586298603,restaurant,immeuble,3,restaurant,supposé,"49, Avenue Habib Bourguiba",Casino,156.2,449.1,36.822047,10.308250
 586298606,immeuble,immeuble,3,,supposé,"9, Rue de l'Avenir",Casino,-5.2,446.7,36.822025,10.306442
-586409241,villa,villa,2,,supposé,"1, Rue du Général Khaireddine",Khereddine,573.4,631.5,36.823690,10.312927
+586409241,villa,villa,1,,supposé,"1, Rue du Général Khaireddine",Khereddine,573.4,631.5,36.823690,10.312927
 586409242,épicerie,immeuble,4,épicerie,supposé,"2, Rue Mohamed Ali",Avenue Franklin-Roosevelt,557.8,640.8,36.823774,10.312752
 586409243,immeuble,immeuble,3,,supposé,"4, Rue Mohamed Ali",Khereddine,575.2,659.8,36.823946,10.312947
-586409244,villa,villa,2,,supposé,"4, Rue du Général Khaireddine",Khereddine,640.6,681.1,36.824138,10.313679
+586409244,villa,villa,1,,supposé,"4, Rue du Général Khaireddine",Khereddine,640.6,681.1,36.824138,10.313679
 586409245,maison,maison,2,,supposé,sans adresse,Khereddine,705.8,661.7,36.823963,10.314411
-586409246,villa,villa,2,,supposé,sans adresse,Khereddine,692.4,645.0,36.823812,10.314260
+586409246,villa,villa,1,,supposé,sans adresse,Khereddine,692.4,645.0,36.823812,10.314260
 586409247,maison,maison,2,,supposé,"2, Rue du Général Khaireddine",Khereddine,634.2,669.4,36.824032,10.313607
 586409248,maison,maison,2,,supposé,"3, Rue Habib Thameur",Khereddine,508.0,719.1,36.824480,10.312193
 586409249,épicerie,maison,2,épicerie,supposé,"6, Rue El Mamoun",Khereddine,451.3,824.4,36.825429,10.311558
-586409250,maison,maison,2,,supposé,"9, زنقة الرمادة",Khereddine,443.8,811.8,36.825315,10.311474
-586409251,villa,villa,2,,supposé,"1, Rue Abou El Kacem Chebbi",Khereddine,303.5,836.8,36.825541,10.309901
-586409252,maison,maison,2,,supposé,"3, Rue Abou El Kacem Chebbi",Khereddine,324.5,864.9,36.825794,10.310137
-586409253,villa,villa,2,,supposé,"6, Rue du Canal",Khereddine,318.6,888.5,36.826006,10.310071
-586409254,villa,villa,2,,supposé,"5, Rue Abou El Kacem Chebbi",Khereddine,339.0,892.8,36.826045,10.310300
+586409250,maison,maison,1,,supposé,"9, Impasse Remada",Khereddine,443.8,811.8,36.825315,10.311474
+586409251,villa,villa,1,,supposé,"1, Rue Abou El Kacem Chebbi",Khereddine,303.5,836.8,36.825541,10.309901
+586409252,maison,maison,1,,supposé,"3, Rue Abou El Kacem Chebbi",Khereddine,324.5,864.9,36.825794,10.310137
+586409253,villa,villa,1,,supposé,"6, Rue du Canal",Khereddine,318.6,888.5,36.826006,10.310071
+586409254,villa,villa,1,,supposé,"5, Rue Abou El Kacem Chebbi",Khereddine,339.0,892.8,36.826045,10.310300
 586409255,villa,villa,2,,supposé,"5, Rue El Mamoun",Khereddine,480.4,838.3,36.825554,10.311885
 586409256,immeuble,immeuble,2,,supposé,"7, Rue El Mamoun",Khereddine,513.2,819.7,36.825386,10.312252
-586409257,villa,villa,2,,supposé,"9, Rue El Mamoun",Khereddine,538.4,809.0,36.825290,10.312534
-586409258,maison,maison,2,,supposé,"15, Rue Habib Thameur",Khereddine,561.0,825.3,36.825437,10.312788
+586409257,villa,villa,1,,supposé,"9, Rue El Mamoun",Khereddine,538.4,809.0,36.825290,10.312534
+586409258,maison,maison,1,,supposé,"15, Rue Habib Thameur",Khereddine,561.0,825.3,36.825437,10.312788
 586409259,maison,maison,2,,supposé,sans adresse,Khereddine,566.5,861.4,36.825762,10.312850
 586409260,villa,villa,2,,supposé,"20, Rue Habib Thameur",Khereddine,614.0,847.8,36.825640,10.313381
 586409261,banque,immeuble,2,banque,supposé,"19, Rue Mohamed Ali",Khereddine,651.6,858.8,36.825739,10.313803
 586409262,immeuble,immeuble,3,,supposé,"20, Rue Mohamed Ali",Khereddine,704.6,879.3,36.825923,10.314397
-665875169,restaurant,entrepôt,1,restaurant,carte,sans adresse,Le Bac et bord du port,-267.6,-844.6,36.810389,10.303501
+665875169,restaurant,entrepôt,1,restaurant,carte,"9, Rue des Pilotes",Le Bac et bord du port,-267.6,-844.6,36.810389,10.303501
 672757913,marché,immeuble,4,marché,carte,"10, Avenue Habib Bourguiba",Avenue Franklin-Roosevelt,-82.4,-62.5,36.817437,10.305577
 674296536,supermarché,immeuble,2,supermarché,carte,"3, Rue Omar Khayyam",Khereddine,276.5,1612.3,36.832529,10.309599
 674296540,banque,immeuble,3,banque,carte,"1, Rue Omar Khayyam",Khereddine,9.8,1235.0,36.829129,10.306610
@@ -152,63 +152,63 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 684999389,coiffeur,immeuble,4,coiffeur,supposé,"49, Avenue de la République",Avenue Franklin-Roosevelt,213.0,204.8,36.819846,10.308887
 684999391,restaurant,immeuble,4,restaurant,carte,"40, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,163.9,157.8,36.819422,10.308338
 684999392,agence immobilière,immeuble,4,agence immobilière,supposé,"38, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,155.2,146.6,36.819321,10.308240
-684999393,immeuble,immeuble,3,,supposé,sans adresse,Avenue Franklin-Roosevelt,150.2,129.0,36.819162,10.308183
+684999393,immeuble,immeuble,3,,supposé,"3, Rue de Djerba",Avenue Franklin-Roosevelt,150.2,129.0,36.819162,10.308183
 684999394,café,immeuble,3,café,supposé,"36, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,139.2,137.4,36.819238,10.308060
 684999395,restaurant,immeuble,4,restaurant,supposé,"32, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,130.2,117.7,36.819060,10.307959
 684999396,café,immeuble,4,café,supposé,"34, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,127.5,127.9,36.819153,10.307929
-684999397,immeuble,immeuble,4,,supposé,sans adresse,Avenue Franklin-Roosevelt,140.5,117.2,36.819056,10.308074
+684999397,immeuble,immeuble,4,,supposé,"1, Rue de Djerba",Avenue Franklin-Roosevelt,140.5,117.2,36.819056,10.308074
 684999398,épicerie,immeuble,3,épicerie,supposé,"30, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,117.8,105.4,36.818950,10.307820
-684999402,immeuble,immeuble,3,,supposé,sans adresse,Front de mer,131.2,82.6,36.818744,10.307971
+684999402,immeuble,immeuble,3,,supposé,"4, Rue de Djerba",Front de mer,131.2,82.6,36.818744,10.307971
 684999403,coiffeur,immeuble,4,coiffeur,supposé,"39, Avenue de la République",Front de mer,142.1,72.3,36.818651,10.308093
-684999407,immeuble,immeuble,3,,supposé,sans adresse,Avenue Franklin-Roosevelt,106.8,65.2,36.818587,10.307697
-684999408,immeuble,immeuble,3,,supposé,sans adresse,Front de mer,118.7,55.5,36.818500,10.307831
-684999409,immeuble,immeuble,3,,supposé,sans adresse,Front de mer,124.9,50.7,36.818456,10.307899
-684999410,immeuble,immeuble,4,,supposé,sans adresse,Front de mer,130.0,46.7,36.818421,10.307957
+684999407,immeuble,immeuble,3,,supposé,"1, Rue de Nefta",Avenue Franklin-Roosevelt,106.8,65.2,36.818587,10.307697
+684999408,immeuble,immeuble,3,,supposé,"2, Impasse de Douz",Front de mer,118.7,55.5,36.818500,10.307831
+684999409,immeuble,immeuble,3,,supposé,"4, Impasse de Douz",Front de mer,124.9,50.7,36.818456,10.307899
+684999410,immeuble,immeuble,4,,supposé,"6, Impasse de Douz",Front de mer,130.0,46.7,36.818421,10.307957
 684999415,café,immeuble,4,café,supposé,"28, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,110.3,93.4,36.818842,10.307737
 685007434,immeuble,immeuble,3,,supposé,sans adresse,Front de mer,-231.8,-518.5,36.813327,10.303902
 685007435,immeuble,immeuble,4,,supposé,"1, Rue El Karaka",Front de mer,-222.4,-496.2,36.813529,10.304007
 685007437,usine,entrepôt,1,usine,"carte, terrain autour",sans adresse,Le Bac et bord du port,-385.5,-505.2,36.813447,10.302180
 685007438,usine,entrepôt,1,usine,"carte, terrain autour",sans adresse,Le Bac et bord du port,-350.1,-525.9,36.813261,10.302576
-685007439,usine,entrepôt,1,usine,"carte, terrain autour",sans adresse,Le Bac et bord du port,-307.4,-568.2,36.812880,10.303054
-685007440,usine,entrepôt,1,usine,"carte, terrain autour",sans adresse,Le Bac et bord du port,-318.5,-585.4,36.812725,10.302930
+685007439,usine,entrepôt,1,usine,"carte, terrain autour","1, Boulevard du Port",Le Bac et bord du port,-307.4,-568.2,36.812880,10.303054
+685007440,usine,entrepôt,1,usine,"carte, terrain autour","3, Boulevard du Port",Le Bac et bord du port,-318.5,-585.4,36.812725,10.302930
 685007441,immeuble,immeuble,5,,carte,"6, Rue El Edrissi",Petite Sicile,-384.4,-378.8,36.814586,10.302191
 685007442,immeuble,immeuble,5,,carte,"4, Rue El Edrissi",Petite Sicile,-412.9,-357.0,36.814783,10.301872
-685007443,immeuble,immeuble,4,,carte,sans adresse,Petite Sicile,-417.7,-369.9,36.814667,10.301818
-685007444,immeuble,immeuble,3,,carte,sans adresse,Petite Sicile,-407.0,-381.5,36.814563,10.301938
-685007445,immeuble,immeuble,2,,carte,sans adresse,Petite Sicile,-461.8,-317.9,36.815136,10.301324
-685007446,immeuble,immeuble,4,,carte,sans adresse,Petite Sicile,-466.4,-331.7,36.815011,10.301273
-685007447,immeuble,immeuble,2,,carte,sans adresse,Petite Sicile,-455.6,-343.2,36.814907,10.301393
+685007443,immeuble,immeuble,4,,carte,"13, Avenue du 1er Juin 1955",Petite Sicile,-417.7,-369.9,36.814667,10.301818
+685007444,immeuble,immeuble,3,,carte,"15, Avenue du 1er Juin 1955",Petite Sicile,-407.0,-381.5,36.814563,10.301938
+685007445,immeuble,immeuble,2,,carte,"2, Rue de Raguse",Petite Sicile,-461.8,-317.9,36.815136,10.301324
+685007446,immeuble,immeuble,5,,carte,"5, Avenue du 1er Juin 1955",Petite Sicile,-466.4,-331.7,36.815011,10.301273
+685007447,immeuble,immeuble,3,,carte,"9, Avenue du 1er Juin 1955",Petite Sicile,-455.6,-343.2,36.814907,10.301393
 685007448,immeuble,immeuble,5,,carte,"2, Rue El Edrissi",Petite Sicile,-434.4,-339.4,36.814941,10.301631
-685007449,immeuble,immeuble,5,,carte,sans adresse,Petite Sicile,-497.0,-302.3,36.815276,10.300929
+685007449,immeuble,immeuble,5,,carte,"1, Rue de Raguse",Petite Sicile,-497.0,-302.3,36.815276,10.300929
 685007452,immeuble,immeuble,4,,supposé,"1, Rue El Edrissi",Petite Sicile,-440.4,-306.3,36.815240,10.301564
-685007455,immeuble,immeuble,3,,supposé,sans adresse,Petite Sicile,-453.8,-297.2,36.815322,10.301414
-703381151,immeuble,immeuble,4,,supposé,sans adresse,Front de mer,101.9,22.2,36.818200,10.307642
+685007455,immeuble,immeuble,3,,supposé,"4, Rue de Raguse",Petite Sicile,-453.8,-297.2,36.815322,10.301414
+703381151,immeuble,immeuble,4,,supposé,"12, Rue Abderrahman Mami",Front de mer,101.9,22.2,36.818200,10.307642
 703381153,glacier,immeuble,4,glacier,carte,"5, Rue d'El Qods",Avenue Franklin-Roosevelt,73.9,-0.9,36.817992,10.307328
 703381154,immeuble,immeuble,3,,supposé,"3, Rue d'El Qods",Avenue Franklin-Roosevelt,60.1,8.0,36.818072,10.307174
 703381155,immeuble,immeuble,3,,supposé,"1, Rue d'El Qods",Avenue Franklin-Roosevelt,48.5,19.4,36.818174,10.307043
 703381156,restaurant,immeuble,4,restaurant,carte,"16, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,62.2,38.0,36.818342,10.307197
 703381157,boulangerie,immeuble,3,boulangerie,supposé,"18, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,67.4,47.5,36.818428,10.307255
 703381158,restaurant,immeuble,4,restaurant,"carte, bâtiment le plus proche","20, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,72.6,53.7,36.818484,10.307314
-703381159,immeuble,immeuble,3,,supposé,sans adresse,Avenue Franklin-Roosevelt,84.6,38.5,36.818346,10.307448
+703381159,immeuble,immeuble,3,,supposé,"10, Rue Abderrahman Mami",Avenue Franklin-Roosevelt,84.6,38.5,36.818346,10.307448
 703381160,maison,maison,2,,supposé,sans adresse,Avenue Franklin-Roosevelt,75.6,27.1,36.818244,10.307347
 703381161,maison,maison,2,,supposé,sans adresse,Avenue Franklin-Roosevelt,68.8,18.8,36.818169,10.307272
 703381162,café,immeuble,3,café,supposé,"14, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,55.3,29.6,36.818267,10.307120
 703381163,maison,maison,2,,supposé,sans adresse,Avenue Franklin-Roosevelt,81.9,13.6,36.818123,10.307418
 703381164,maison,maison,2,,supposé,sans adresse,Front de mer,91.2,6.9,36.818062,10.307522
 703381165,restaurant,immeuble,2,restaurant,carte,"22, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,82.7,68.8,36.818620,10.307426
-703381166,immeuble,immeuble,3,,supposé,sans adresse,Avenue Franklin-Roosevelt,93.4,58.7,36.818529,10.307547
-703381182,immeuble,immeuble,3,,supposé,sans adresse,Avenue Franklin-Roosevelt,-22.4,-105.7,36.817048,10.306249
-703381183,immeuble,immeuble,3,,supposé,"12, Rue Hassen Bakkouch",Avenue Franklin-Roosevelt,-11.7,-94.4,36.817150,10.306369
-703381184,marchand de légumes,immeuble,3,marchand de légumes,supposé,"14, Rue Hassen Bakkouch",Front de mer,-4.8,-104.4,36.817059,10.306447
-703381185,immeuble,immeuble,4,,supposé,"16, Rue Hassen Bakkouch",Front de mer,2.4,-114.2,36.816971,10.306527
-703381186,immeuble,immeuble,4,,supposé,sans adresse,Front de mer,-13.2,-124.8,36.816876,10.306353
+703381166,immeuble,immeuble,3,,supposé,"2, Rue de Nefta",Avenue Franklin-Roosevelt,93.4,58.7,36.818529,10.307547
+703381182,immeuble,immeuble,3,,supposé,"1, Passage des Andalous",Avenue Franklin-Roosevelt,-22.4,-105.7,36.817048,10.306249
+703381183,immeuble,immeuble,3,,supposé,"20, Rue Hassen Bakkouch",Avenue Franklin-Roosevelt,-11.7,-94.4,36.817150,10.306369
+703381184,marchand de légumes,immeuble,3,marchand de légumes,supposé,"22, Rue Hassen Bakkouch",Front de mer,-4.8,-104.4,36.817059,10.306447
+703381185,immeuble,immeuble,4,,supposé,"24, Rue Hassen Bakkouch",Front de mer,2.4,-114.2,36.816971,10.306527
+703381186,immeuble,immeuble,4,,supposé,"3, Passage des Andalous",Front de mer,-13.2,-124.8,36.816876,10.306353
 703381189,restaurant,immeuble,4,restaurant,carte,"10, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,-62.7,-117.3,36.816943,10.305797
 703381190,immeuble,immeuble,3,,carte,"1, Rue El Emir Abdelkader",Avenue Franklin-Roosevelt,-49.7,-140.0,36.816739,10.305943
 703381191,restaurant,maison,1,restaurant,carte,"3, Rue El Emir Abdelkader",Front de mer,-39.0,-147.3,36.816673,10.306063
 703381192,immeuble,immeuble,3,,supposé,"1, Rue de Soliman",Front de mer,-20.4,-142.8,36.816714,10.306271
 703381193,maison,maison,1,,carte,"5, Rue El Emir Abdelkader",Front de mer,-30.9,-155.6,36.816598,10.306153
-703381194,immeuble,immeuble,3,,supposé,sans adresse,Avenue Franklin-Roosevelt,-36.2,-126.2,36.816863,10.306095
-703381195,immeuble,immeuble,3,,supposé,sans adresse,Front de mer,-26.5,-131.6,36.816814,10.306203
+703381194,immeuble,immeuble,3,,supposé,"2, Passage des Andalous",Avenue Franklin-Roosevelt,-36.2,-126.2,36.816863,10.306095
+703381195,immeuble,immeuble,3,,supposé,"4, Passage des Andalous",Front de mer,-26.5,-131.6,36.816814,10.306203
 703381196,restaurant,immeuble,3,restaurant + administration,carte,"12, Avenue Habib Bourguiba",Avenue Franklin-Roosevelt,-57.0,-27.8,36.817750,10.305861
 703381197,restaurant,immeuble,4,restaurant + téléphonie,carte,"1, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,-27.8,-15.9,36.817857,10.306188
 703381198,maison,maison,2,,supposé,sans adresse,Avenue Franklin-Roosevelt,-33.1,4.0,36.818036,10.306129
@@ -281,53 +281,53 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 703399761,immeuble,immeuble,4,,supposé,"2, Rue El Kehna",Avenue Franklin-Roosevelt,-98.1,-183.4,36.816347,10.305401
 703399762,immeuble,immeuble,3,,supposé,"1, Rue de Bagdad",Avenue Franklin-Roosevelt,-97.4,-199.8,36.816200,10.305408
 703399763,immeuble,immeuble,3,,supposé,"1, Rue Ali Trad",Avenue Franklin-Roosevelt,-83.6,-195.3,36.816240,10.305563
-823009311,gare,maison,2,gare,carte,sans adresse,Petite Sicile,-412.9,6.8,36.818061,10.301872
-826240218,lavage auto,abri,2,lavage auto,"carte, bâtiment le plus proche",sans adresse,Khereddine,158.0,1753.3,36.833799,10.308271
+823009311,gare,maison,1,gare,carte,sans adresse,Petite Sicile,-412.9,6.8,36.818061,10.301872
+826240218,lavage auto,abri,1,lavage auto,"carte, bâtiment le plus proche",sans adresse,Khereddine,158.0,1753.3,36.833799,10.308271
 1004357557,immeuble,immeuble,4,,supposé,"2, Rue Scipion",Petite Sicile,-416.6,-240.8,36.815830,10.301831
 1004357558,immeuble,immeuble,2,,supposé,"1, Rue de Palestine",Petite Sicile,-396.2,-209.9,36.816108,10.302059
 1004357559,immeuble,immeuble,2,,supposé,"7, Rue Hannibal",Petite Sicile,-344.7,-252.7,36.815723,10.302637
-1004357560,maison,maison,2,,supposé,"5, Rue Hannibal",Petite Sicile,-330.4,-249.0,36.815756,10.302797
-1004746563,immeuble,immeuble,3,,carte,sans adresse,Petite Sicile,-541.4,-278.1,36.815494,10.300432
-1004746567,poste,maison,2,poste,carte,sans adresse,Petite Sicile,-384.3,-183.8,36.816344,10.302192
-1004746568,école,immeuble,2,école + école,carte,sans adresse,Petite Sicile,-488.9,-149.7,36.816651,10.301021
-1004746576,immeuble,immeuble,2,,supposé,sans adresse,Petite Sicile,-618.0,-177.5,36.816401,10.299573
-1004746577,immeuble,immeuble,2,,supposé,sans adresse,Petite Sicile,-540.8,-121.2,36.816908,10.300439
-1004746578,maison,maison,2,,supposé,sans adresse,Petite Sicile,-511.8,-99.7,36.817102,10.300764
+1004357560,maison,maison,1,,supposé,"5, Rue Hannibal",Petite Sicile,-330.4,-249.0,36.815756,10.302797
+1004746563,immeuble,immeuble,3,,carte,"2, Rue de Catane",Petite Sicile,-541.4,-278.1,36.815494,10.300432
+1004746567,poste,maison,1,poste,carte,"2, Avenue du 2 Mars 1934",Petite Sicile,-384.3,-183.8,36.816344,10.302192
+1004746568,école,immeuble,2,école + école,carte,"2, Impasse Amilcar",Petite Sicile,-488.9,-149.7,36.816651,10.301021
+1004746576,immeuble,immeuble,2,,supposé,"1, Rue de Palerme",Petite Sicile,-618.0,-177.5,36.816401,10.299573
+1004746577,immeuble,immeuble,2,,supposé,"5, Rue de Palerme",Petite Sicile,-540.8,-121.2,36.816908,10.300439
+1004746578,maison,maison,2,,supposé,"7, Rue de Palerme",Petite Sicile,-511.8,-99.7,36.817102,10.300764
 1004746580,épicerie,maison,2,épicerie,supposé,"9, Rue de Palestine",Petite Sicile,-476.7,-82.9,36.817253,10.301157
 1004746581,immeuble,immeuble,5,,carte,"2, Rue Hammadi Ben Ammar",Petite Sicile,-503.2,-240.8,36.815830,10.300861
-1004746582,pharmacie,immeuble,2,pharmacie,supposé,sans adresse,Petite Sicile,-520.7,-221.2,36.816007,10.300664
-1004748620,villa,villa,2,,supposé,"5, Rue de Palestine",Petite Sicile,-427.9,-161.5,36.816544,10.301704
-1004748621,villa,villa,2,,supposé,sans adresse,Petite Sicile,-454.9,-141.9,36.816721,10.301401
-1004748624,immeuble,immeuble,3,,supposé,sans adresse,Petite Sicile,-531.7,-143.6,36.816706,10.300541
-1004748625,immeuble,immeuble,3,,supposé,sans adresse,Petite Sicile,-495.0,-116.3,36.816952,10.300952
-1004748626,immeuble,immeuble,4,,carte,sans adresse,Petite Sicile,-517.0,-174.6,36.816427,10.300706
+1004746582,pharmacie,immeuble,2,pharmacie,supposé,"2, Rue d'Agrigente",Petite Sicile,-520.7,-221.2,36.816007,10.300664
+1004748620,villa,villa,1,,supposé,"5, Rue de Palestine",Petite Sicile,-427.9,-161.5,36.816544,10.301704
+1004748621,villa,villa,1,,supposé,"2, Rue de Kerkouane",Petite Sicile,-454.9,-141.9,36.816721,10.301401
+1004748624,immeuble,immeuble,3,,supposé,"6, Rue de Palerme",Petite Sicile,-531.7,-143.6,36.816706,10.300541
+1004748625,immeuble,immeuble,3,,supposé,"8, Rue de Palerme",Petite Sicile,-495.0,-116.3,36.816952,10.300952
+1004748626,immeuble,immeuble,4,,carte,"1, Rue de Byrsa",Petite Sicile,-517.0,-174.6,36.816427,10.300706
 1004748631,coiffeur,immeuble,2,coiffeur,supposé,"5, Rue Hammadi Ben Ammar",Petite Sicile,-374.9,-285.8,36.815424,10.302298
-1004748632,villa,villa,2,,supposé,sans adresse,Petite Sicile,-473.6,-100.5,36.817095,10.301192
+1004748632,villa,villa,1,,supposé,"1, Rue d'Utique",Petite Sicile,-473.6,-100.5,36.817095,10.301192
 1004748633,garage automobile,maison,2,garage automobile,supposé,"6, Rue de Palestine",Petite Sicile,-433.7,-133.1,36.816801,10.301639
 1004748634,maison,maison,2,,supposé,"4, Rue de Palestine",Petite Sicile,-425.8,-141.2,36.816728,10.301728
-1004748635,maison,maison,2,,supposé,sans adresse,Petite Sicile,-423.1,-128.7,36.816840,10.301758
+1004748635,maison,maison,1,,supposé,sans adresse,Petite Sicile,-423.1,-128.7,36.816840,10.301758
 1004748636,villa,villa,2,,supposé,"10, Rue de Palestine",Petite Sicile,-447.7,-100.5,36.817094,10.301482
 1004748637,maison,maison,2,,supposé,sans adresse,Petite Sicile,-437.6,-92.9,36.817163,10.301596
-1004748638,villa,villa,2,,supposé,"12, Rue de Palestine",Petite Sicile,-464.4,-85.1,36.817234,10.301295
-1004748639,villa,villa,2,,supposé,sans adresse,Petite Sicile,-457.5,-95.8,36.817136,10.301372
-1004748641,maison,maison,2,,supposé,"8, Rue de Palestine",Petite Sicile,-445.8,-109.5,36.817013,10.301504
-1004748642,maison,maison,2,,supposé,sans adresse,Petite Sicile,-426.4,-111.8,36.816993,10.301721
-1004748643,maison,maison,2,,supposé,sans adresse,Petite Sicile,-430.5,-101.2,36.817088,10.301675
+1004748638,villa,villa,1,,supposé,"12, Rue de Palestine",Petite Sicile,-464.4,-85.1,36.817234,10.301295
+1004748639,villa,villa,2,,supposé,"3, Rue d'Utique",Petite Sicile,-457.5,-95.8,36.817136,10.301372
+1004748641,maison,maison,1,,supposé,"8, Rue de Palestine",Petite Sicile,-445.8,-109.5,36.817013,10.301504
+1004748642,maison,maison,1,,supposé,sans adresse,Petite Sicile,-426.4,-111.8,36.816993,10.301721
+1004748643,maison,maison,1,,supposé,sans adresse,Petite Sicile,-430.5,-101.2,36.817088,10.301675
 1004748645,immeuble,immeuble,2,,supposé,sans adresse,Petite Sicile,-446.7,-78.3,36.817295,10.301493
-1004748647,maison,maison,2,,supposé,"7, Rue de Palestine",Petite Sicile,-450.0,-131.4,36.816816,10.301456
-1004748648,immeuble,immeuble,2,,supposé,sans adresse,Petite Sicile,-319.5,-288.4,36.815401,10.302919
-1004748649,maison,maison,2,,supposé,sans adresse,Petite Sicile,-334.0,-275.0,36.815522,10.302756
-1004748651,villa,villa,2,,supposé,"3, Rue Hannibal",Petite Sicile,-316.5,-264.2,36.815620,10.302953
+1004748647,maison,maison,1,,supposé,"7, Rue de Palestine",Petite Sicile,-450.0,-131.4,36.816816,10.301456
+1004748648,immeuble,immeuble,2,,supposé,"1, Impasse des Éléphants",Petite Sicile,-319.5,-288.4,36.815401,10.302919
+1004748649,maison,maison,2,,supposé,"3, Impasse des Éléphants",Petite Sicile,-334.0,-275.0,36.815522,10.302756
+1004748651,villa,villa,1,,supposé,"3, Rue Hannibal",Petite Sicile,-316.5,-264.2,36.815620,10.302953
 1004748652,villa,villa,2,,supposé,"1, Rue Hannibal",Petite Sicile,-295.6,-286.6,36.815417,10.303187
-1004748653,restaurant,maison,2,restaurant,carte,"3, Avenue Habib Bourguiba",Petite Sicile,-278.0,-302.6,36.815274,10.303385
-1158955770,usine,entrepôt,1,usine,"carte, terrain autour",sans adresse,Khereddine,-159.0,1858.9,36.834751,10.304718
+1004748653,restaurant,maison,1,restaurant,carte,"3, Avenue Habib Bourguiba",Petite Sicile,-278.0,-302.6,36.815274,10.303385
+1158955770,usine,entrepôt,1,usine,"carte, terrain autour","3, Rue des Usines",Khereddine,-159.0,1858.9,36.834751,10.304718
 1217130286,bureau,immeuble,4,bureau,supposé,"30, Avenue Habib Bourguiba","Centre, avenue Habib-Bourguiba",29.0,140.1,36.819263,10.306825
 1217313105,immeuble,immeuble,3,,supposé,"2, Rue des Écoles",Petite Sicile,-274.8,-168.1,36.816485,10.303420
 1217313106,banque,immeuble,6,banque,"carte, bâtiment le plus proche","7, Avenue Habib Bourguiba","Centre, avenue Habib-Bourguiba",-239.0,-213.4,36.816077,10.303821
 1217313107,immeuble,immeuble,2,,supposé,"1, Rue de Rabat",Petite Sicile,-284.3,-198.3,36.816213,10.303314
 1217313108,épicerie,immeuble,3,épicerie,supposé,"1, Rue des Écoles",Petite Sicile,-323.4,-157.6,36.816580,10.302875
 1217313109,immeuble,immeuble,4,,supposé,"2, Avenue Ali Bach Hamba",Petite Sicile,-307.0,-121.8,36.816902,10.303059
-1217313110,maison,maison,2,,supposé,sans adresse,Petite Sicile,-317.6,-134.9,36.816784,10.302941
+1217313110,maison,maison,1,,supposé,sans adresse,Petite Sicile,-317.6,-134.9,36.816784,10.302941
 1217313111,maison,maison,2,,supposé,"5, Rue des Écoles",Petite Sicile,-290.5,-137.3,36.816763,10.303245
 1217313112,villa,villa,2,,supposé,"3, Rue des Écoles",Petite Sicile,-302.9,-152.3,36.816628,10.303105
 1217313113,café,immeuble,4,café + café,carte,"11, Avenue Habib Bourguiba","Centre, avenue Habib-Bourguiba",-165.9,-114.4,36.816969,10.304641
@@ -342,28 +342,28 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 1217313122,immeuble,immeuble,2,,supposé,"2, Rue Hannibal",Petite Sicile,-354.0,-176.8,36.816406,10.302532
 1217313123,immeuble,immeuble,3,,supposé,"1, Rue Hédi Chaker",Petite Sicile,-382.2,-137.2,36.816764,10.302216
 1217313124,maison,maison,2,,supposé,"3, Rue Hédi Chaker",Petite Sicile,-405.5,-105.9,36.817045,10.301955
-1217313125,maison,maison,2,,supposé,"5, Rue Hédi Chaker",Petite Sicile,-413.3,-95.0,36.817144,10.301868
+1217313125,maison,maison,1,,supposé,"5, Rue Hédi Chaker",Petite Sicile,-413.3,-95.0,36.817144,10.301868
 1217313126,villa,villa,2,,supposé,"7, Rue Hédi Chaker",Petite Sicile,-422.3,-81.3,36.817267,10.301767
 1217313127,immeuble,immeuble,4,,supposé,"6, Rue des Écoles","Centre, avenue Habib-Bourguiba",-235.2,-113.4,36.816978,10.303864
 1217313128,immeuble,immeuble,4,,supposé,"8, Rue des Écoles","Centre, avenue Habib-Bourguiba",-223.6,-99.0,36.817108,10.303994
 1217313129,pharmacie,immeuble,4,pharmacie,carte,"13, Avenue Habib Bourguiba","Centre, avenue Habib-Bourguiba",-130.4,-49.6,36.817553,10.305039
-1217313131,maison,maison,2,,supposé,"3, Rue de Damas",La Goulette Neuve,-235.5,21.5,36.818194,10.303860
-1217313132,immeuble,immeuble,3,,supposé,"10, Rue Hassen Bakkouch",La Goulette Neuve,-209.3,47.4,36.818427,10.304154
-1217313134,villa,villa,2,,supposé,sans adresse,La Goulette Neuve,-287.2,-9.2,36.817917,10.303281
-1217313135,villa,villa,2,,supposé,"1, Avenue du 2 Mars 1934",La Goulette Neuve,-261.8,-10.0,36.817910,10.303566
-1217313136,villa,villa,2,,supposé,"2, Rue de Damas",La Goulette Neuve,-253.0,2.2,36.818020,10.303665
-1217313137,immeuble,immeuble,3,,supposé,sans adresse,La Goulette Neuve,-272.5,9.7,36.818087,10.303446
-1217313138,villa,villa,2,,supposé,sans adresse,La Goulette Neuve,-272.5,-22.1,36.817801,10.303446
+1217313131,maison,maison,1,,supposé,"3, Rue de Damas",La Goulette Neuve,-235.5,21.5,36.818194,10.303860
+1217313132,immeuble,immeuble,3,,supposé,"18, Rue Hassen Bakkouch",La Goulette Neuve,-209.3,47.4,36.818427,10.304154
+1217313134,villa,villa,2,,supposé,"6, Rue Hassen Bakkouch",La Goulette Neuve,-287.2,-9.2,36.817917,10.303281
+1217313135,villa,villa,1,,supposé,"1, Avenue du 2 Mars 1934",La Goulette Neuve,-261.8,-10.0,36.817910,10.303566
+1217313136,villa,villa,1,,supposé,"2, Rue de Damas",La Goulette Neuve,-253.0,2.2,36.818020,10.303665
+1217313137,immeuble,immeuble,3,,supposé,"8, Rue Hassen Bakkouch",La Goulette Neuve,-272.5,9.7,36.818087,10.303446
+1217313138,villa,villa,1,,supposé,"1, Rue de Zaghouan",La Goulette Neuve,-272.5,-22.1,36.817801,10.303446
 1217313139,immeuble,immeuble,3,,supposé,"10, Rue des Écoles","Centre, avenue Habib-Bourguiba",-204.4,-76.4,36.817311,10.304210
 1217313140,villa,villa,2,,supposé,"12, Rue des Écoles","Centre, avenue Habib-Bourguiba",-184.9,-57.2,36.817485,10.304427
 1217313141,collège,annexe,1,collège,"carte, terrain autour","9, Rue des Écoles","Centre, avenue Habib-Bourguiba",-212.7,-59.5,36.817464,10.304116
 1217313142,villa,villa,2,,supposé,"9, Rue de Rabat","Centre, avenue Habib-Bourguiba",-173.9,-70.3,36.817366,10.304551
 1217313145,coiffeur,immeuble,2,coiffeur,supposé,"13, Rue des Écoles",La Goulette Neuve,-153.8,14.3,36.818129,10.304776
-1217313147,immeuble,immeuble,2,,supposé,"13, Rue Hassen Bakkouch",La Goulette Neuve,-175.6,85.5,36.818770,10.304532
+1217313147,immeuble,immeuble,2,,supposé,"15, Rue Hassen Bakkouch",La Goulette Neuve,-175.6,85.5,36.818770,10.304532
 1217313148,immeuble,immeuble,2,,supposé,"2, Rue Del Jazaier",La Goulette Neuve,-172.4,119.3,36.819075,10.304567
-1217313149,maison,maison,2,,supposé,sans adresse,La Goulette Neuve,-197.1,103.1,36.818929,10.304291
-1217313150,immeuble,immeuble,2,,supposé,"11, Rue Hassen Bakkouch",La Goulette Neuve,-193.5,91.2,36.818822,10.304331
-1217313151,maison,maison,2,,supposé,"4, Rue Del Jazaier",La Goulette Neuve,-153.8,109.0,36.818982,10.304776
+1217313149,maison,maison,1,,supposé,sans adresse,La Goulette Neuve,-197.1,103.1,36.818929,10.304291
+1217313150,immeuble,immeuble,2,,supposé,"13, Rue Hassen Bakkouch",La Goulette Neuve,-193.5,91.2,36.818822,10.304331
+1217313151,maison,maison,1,,supposé,"4, Rue Del Jazaier",La Goulette Neuve,-153.8,109.0,36.818982,10.304776
 1217313152,maison,maison,2,,supposé,sans adresse,La Goulette Neuve,-177.4,105.1,36.818947,10.304511
 1217313153,école,immeuble,3,école,"carte, terrain autour","21, Rue Ibn Khaldoun",Casino,379.3,686.5,36.824186,10.310751
 1217313154,école,immeuble,3,école,"carte, terrain autour","58, Avenue Habib Bourguiba",Casino,337.7,692.0,36.824236,10.310285
@@ -379,7 +379,7 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 1226680297,immeuble,immeuble,4,,supposé,"33, Avenue Habib Bourguiba","Centre, avenue Habib-Bourguiba",29.3,222.3,36.820003,10.306828
 1226680298,immeuble,immeuble,4,,supposé,"4, Rue de Marrakech","Centre, avenue Habib-Bourguiba",53.2,302.5,36.820726,10.307096
 1226680300,immeuble,immeuble,4,,supposé,"4, Rue Ibn Khaldoun","Centre, avenue Habib-Bourguiba",170.9,333.8,36.821008,10.308415
-1226680301,immeuble,immeuble,3,,supposé,sans adresse,Casino,545.8,553.8,36.822991,10.312618
+1226680301,immeuble,immeuble,3,,supposé,"6, Rue Franklin Roosevelt",Casino,545.8,553.8,36.822991,10.312618
 1226680303,immeuble,immeuble,4,,supposé,"67, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,419.3,527.9,36.822757,10.311200
 1226680304,restaurant,immeuble,4,restaurant,"carte, bâtiment le plus proche","88, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,468.4,524.2,36.822724,10.311749
 1226680307,restaurant,immeuble,3,restaurant,supposé,"80, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,426.5,474.3,36.822274,10.311280
@@ -399,7 +399,7 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 1226680324,immeuble,immeuble,4,,supposé,"32, Rue Cheikh Abdelaziz Thaalbi",Casino,335.8,461.3,36.822157,10.310264
 1226680325,immeuble,immeuble,3,,supposé,"9, Rue Cheikh Abdelaziz Thaalbi",Casino,316.1,477.3,36.822301,10.310043
 1226680326,immeuble,immeuble,2,,supposé,"14, Rue Ibn Khaldoun",Casino,308.8,507.6,36.822574,10.309961
-1226680327,villa,villa,2,,supposé,"4, Avenue Pasteur",Casino,319.7,506.3,36.822562,10.310084
+1226680327,villa,villa,1,,supposé,"4, Avenue Pasteur",Casino,319.7,506.3,36.822562,10.310084
 1226680328,immeuble,immeuble,3,,supposé,"12, Rue Ibn Khaldoun",Casino,294.7,488.0,36.822397,10.309803
 1226680329,villa,villa,2,,supposé,"10, Rue Ibn Khaldoun",Casino,281.8,472.4,36.822257,10.309659
 1226680330,immeuble,immeuble,3,,supposé,"30, Rue Cheikh Abdelaziz Thaalbi",Avenue Franklin-Roosevelt,311.0,431.2,36.821886,10.309985
@@ -409,16 +409,16 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 1226680612,immeuble,immeuble,3,,supposé,"28, Rue Ibn Khaldoun",Casino,422.5,640.5,36.823772,10.311236
 1226680613,immeuble,immeuble,2,,supposé,sans adresse,Casino,211.1,788.6,36.825106,10.308866
 1226680614,immeuble,immeuble,4,,supposé,"1, Rue Eddakhla",Casino,171.1,774.0,36.824974,10.308417
-1226680615,immeuble,immeuble,3,,supposé,sans adresse,Casino,250.7,734.4,36.824618,10.309310
-1226680616,épicerie,immeuble,4,épicerie,supposé,sans adresse,Casino,279.3,713.3,36.824428,10.309631
+1226680615,immeuble,immeuble,3,,supposé,"1, Rue El Khansa",Casino,250.7,734.4,36.824618,10.309310
+1226680616,épicerie,immeuble,4,épicerie,supposé,"2, Rue El Khansa",Casino,279.3,713.3,36.824428,10.309631
 1226680617,agence immobilière,immeuble,3,agence immobilière,supposé,"61, Avenue Habib Bourguiba",Casino,295.4,698.1,36.824291,10.309810
 1226680618,école,immeuble,3,école,"carte, terrain autour","19, Rue Ibn Khaldoun",Casino,393.3,643.3,36.823797,10.310907
 1226680619,école,immeuble,3,école,"carte, terrain autour","5, Rue El Farabi",Casino,378.5,632.5,36.823699,10.310743
 1226680620,école,immeuble,3,école,"carte, terrain autour","3, Rue El Farabi",Casino,362.3,645.7,36.823819,10.310561
 1226680621,école,immeuble,3,école,"carte, terrain autour","1, Rue El Farabi",Casino,338.6,665.7,36.823998,10.310295
 1226680622,restauration rapide,immeuble,3,restauration rapide,supposé,"1, Rue Franklin Roosevelt",Avenue Franklin-Roosevelt,478.9,595.5,36.823366,10.311868
-1226680624,maison,maison,2,,supposé,sans adresse,Avenue Franklin-Roosevelt,470.2,602.1,36.823426,10.311769
-1226680625,villa,villa,2,,supposé,"40, Rue Cheikh Abdelaziz Thaalbi",Casino,461.6,611.5,36.823510,10.311674
+1226680624,maison,maison,1,,supposé,sans adresse,Avenue Franklin-Roosevelt,470.2,602.1,36.823426,10.311769
+1226680625,villa,villa,1,,supposé,"40, Rue Cheikh Abdelaziz Thaalbi",Casino,461.6,611.5,36.823510,10.311674
 1226680628,villa,villa,2,,supposé,"26, Rue Ibn Khaldoun",Casino,403.9,616.7,36.823557,10.311027
 1226680630,immeuble,immeuble,4,,supposé,"7, Rue de Paris",Casino,324.4,639.0,36.823758,10.310136
 1226680633,immeuble,immeuble,3,,supposé,"9, Rue Ibn Khaldoun",Casino,316.5,557.3,36.823022,10.310047
@@ -434,8 +434,8 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 1226680649,immeuble,immeuble,3,,supposé,"3, Rue Ibn Khaldoun",Casino,259.9,481.8,36.822342,10.309412
 1226680650,immeuble,immeuble,3,,supposé,"16, Rue Ibn Khaldoun",Casino,338.0,539.5,36.822861,10.310288
 1226680652,synagogue,bâtiment,1,synagogue,carte,"6, Rue Ibn Khaldoun",Casino,234.7,404.6,36.821646,10.309131
-1226680653,villa,villa,2,,supposé,"8, Rue Ibn Khaldoun",Casino,270.7,460.0,36.822145,10.309534
-1226680654,villa,villa,2,,supposé,"3, Rue Ibn Sina",Casino,281.1,449.4,36.822050,10.309651
+1226680653,villa,villa,1,,supposé,"8, Rue Ibn Khaldoun",Casino,270.7,460.0,36.822145,10.309534
+1226680654,villa,villa,1,,supposé,"3, Rue Ibn Sina",Casino,281.1,449.4,36.822050,10.309651
 1226680655,villa,villa,2,,supposé,"7, Rue Cheikh Abdelaziz Thaalbi",Casino,289.8,442.9,36.821991,10.309748
 1226680657,immeuble,immeuble,3,,supposé,"4, Rue Ibn Sina",Casino,267.4,428.6,36.821862,10.309497
 1226680819,poissonnerie,immeuble,4,poissonnerie,supposé,"4, Rue Chedly Khaznadar","Centre, avenue Habib-Bourguiba",194.7,366.7,36.821304,10.308682
@@ -456,7 +456,7 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 1226680853,villa,villa,2,,supposé,"5, Rue Fattouma Bourguiba",Avenue Franklin-Roosevelt,150.6,208.3,36.819877,10.308188
 1226680856,marchand de légumes,immeuble,4,marchand de légumes,supposé,"25, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,142.9,191.6,36.819726,10.308102
 1226680857,bureau,immeuble,3,bureau,supposé,"14, Rue Cheikh Abdelaziz Thaalbi",Avenue Franklin-Roosevelt,119.4,204.8,36.819845,10.307838
-1226680859,villa,villa,2,,supposé,"10, Rue Cheikh Abdelaziz Thaalbi",Avenue Franklin-Roosevelt,65.7,145.9,36.819314,10.307237
+1226680859,villa,villa,1,,supposé,"10, Rue Cheikh Abdelaziz Thaalbi",Avenue Franklin-Roosevelt,65.7,145.9,36.819314,10.307237
 1226680862,immeuble,immeuble,4,,supposé,"31, Avenue Habib Bourguiba","Centre, avenue Habib-Bourguiba",2.2,188.7,36.819700,10.306525
 1226680863,immeuble,immeuble,4,,supposé,"29, Avenue Habib Bourguiba","Centre, avenue Habib-Bourguiba",-1.5,167.2,36.819507,10.306483
 1226680864,immeuble,immeuble,4,,supposé,"27, Avenue Habib Bourguiba","Centre, avenue Habib-Bourguiba",-16.8,151.7,36.819367,10.306312
@@ -467,15 +467,15 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 1226681282,immeuble,immeuble,5,,supposé,"45, Avenue Habib Bourguiba","Centre, avenue Habib-Bourguiba",96.6,340.9,36.821072,10.307583
 1226681283,immeuble,immeuble,4,,supposé,"15, Rue de Marrakech",La Goulette Neuve,75.0,398.8,36.821594,10.307341
 1226681284,immeuble,immeuble,3,,supposé,"19, Rue de Marrakech",Casino,97.3,435.2,36.821922,10.307590
-1226681285,maison,maison,2,,supposé,sans adresse,La Goulette Neuve,83.7,427.5,36.821852,10.307438
-1226681286,annexe,annexe,1,,supposé,"17, Rue de Marrakech",La Goulette Neuve,92.5,422.6,36.821808,10.307537
+1226681285,maison,maison,1,,supposé,sans adresse,La Goulette Neuve,83.7,427.5,36.821852,10.307438
+1226681286,transformateur,annexe,1,transformateur,"document, bâtiment à confirmer","17, Rue de Marrakech",La Goulette Neuve,92.5,422.6,36.821808,10.307537
 1226681287,immeuble,immeuble,6,,supposé,"6, Rue de Marrakech","Centre, avenue Habib-Bourguiba",67.1,330.3,36.820977,10.307252
 1226681288,immeuble,immeuble,4,,supposé,"43, Avenue Habib Bourguiba","Centre, avenue Habib-Bourguiba",75.2,306.9,36.820766,10.307343
 1226681289,immeuble,immeuble,3,,supposé,"9, Rue de Marrakech",La Goulette Neuve,33.1,310.6,36.820799,10.306871
 1226681290,villa,villa,2,,supposé,"11, Rue de Marrakech",La Goulette Neuve,44.3,337.5,36.821041,10.306996
 1226681291,immeuble,immeuble,2,,supposé,sans adresse,La Goulette Neuve,5.3,339.0,36.821055,10.306560
 1226681292,vêtements,immeuble,4,vêtements,supposé,"39, Avenue Habib Bourguiba","Centre, avenue Habib-Bourguiba",64.4,279.8,36.820521,10.307222
-1226681293,maison,maison,2,,supposé,sans adresse,La Goulette Neuve,-10.4,256.9,36.820315,10.306384
+1226681293,maison,maison,1,,supposé,sans adresse,La Goulette Neuve,-10.4,256.9,36.820315,10.306384
 1226681294,immeuble,immeuble,2,,supposé,"6, Rue de l'Avenir",La Goulette Neuve,-31.9,303.2,36.820733,10.306142
 1226681295,vêtements,immeuble,2,vêtements,supposé,"4, Rue de l'Avenir",La Goulette Neuve,-47.5,280.5,36.820528,10.305967
 1226681296,maison,maison,2,,supposé,"7, Rue de Marrakech",La Goulette Neuve,21.4,291.2,36.820624,10.306740
@@ -483,35 +483,35 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 1226681298,coiffeur,immeuble,2,coiffeur,supposé,"3, Rue Abou El Ala El Maari",La Goulette Neuve,-102.6,220.1,36.819983,10.305350
 1226681299,immeuble,immeuble,3,,supposé,"2, Rue de l'Avenir",La Goulette Neuve,-67.8,254.0,36.820289,10.305741
 1226681300,immeuble,immeuble,2,,supposé,"1, Rue de l'Avenir",La Goulette Neuve,-87.1,282.0,36.820541,10.305524
-1226681301,épicerie,maison,2,épicerie,supposé,"1, Rue Abderrahman Mami",La Goulette Neuve,-87.7,193.1,36.819740,10.305518
+1226681301,épicerie,maison,1,épicerie,supposé,"1, Rue Abderrahman Mami",La Goulette Neuve,-87.7,193.1,36.819740,10.305518
 1226681302,maison,maison,2,,supposé,sans adresse,La Goulette Neuve,-77.1,225.6,36.820033,10.305636
-1226681303,maison,maison,2,,supposé,"11, Rue de Tripoli",La Goulette Neuve,-55.5,183.6,36.819655,10.305878
+1226681303,maison,maison,1,,supposé,"11, Rue de Tripoli",La Goulette Neuve,-55.5,183.6,36.819655,10.305878
 1226681305,maison,maison,2,,supposé,"3, Rue Ibn Hani",La Goulette Neuve,-188.4,177.2,36.819597,10.304388
-1226681306,immeuble,immeuble,2,,supposé,sans adresse,La Goulette Neuve,-206.2,167.3,36.819507,10.304189
-1226681307,annexe,annexe,1,,supposé,sans adresse,La Goulette Neuve,-184.6,196.2,36.819768,10.304431
+1226681306,immeuble,immeuble,2,,supposé,"6, Rue du Lac",La Goulette Neuve,-206.2,167.3,36.819507,10.304189
+1226681307,annexe,annexe,1,,supposé,"12, Rue du Lac",La Goulette Neuve,-184.6,196.2,36.819768,10.304431
 1226681308,immeuble,immeuble,2,,supposé,"6, Rue Abou El Ala El Maari",La Goulette Neuve,-144.6,196.4,36.819769,10.304879
-1226681309,maison,maison,2,,supposé,"4, Rue Abou El Ala El Maari",La Goulette Neuve,-164.3,213.6,36.819924,10.304659
-1226681310,villa,villa,2,,supposé,"4, Rue Ibn Hani",La Goulette Neuve,-165.7,176.8,36.819593,10.304643
-1226681311,villa,villa,2,,supposé,"6, Rue Ibn Hani",La Goulette Neuve,-156.1,185.8,36.819674,10.304751
-1226681312,villa,villa,2,,supposé,"2, Rue Ibn Hani",La Goulette Neuve,-188.6,153.7,36.819385,10.304386
-1226681313,immeuble,immeuble,3,,supposé,sans adresse,La Goulette Neuve,-221.8,144.3,36.819301,10.304014
-1226681314,vêtements,maison,2,vêtements,supposé,sans adresse,La Goulette Neuve,-220.0,157.4,36.819418,10.304034
-1226681315,maison,maison,2,,supposé,sans adresse,La Goulette Neuve,-245.2,166.0,36.819496,10.303752
-1226681316,maison,maison,2,,supposé,sans adresse,La Goulette Neuve,-226.5,174.5,36.819572,10.303961
+1226681309,maison,maison,1,,supposé,"4, Rue Abou El Ala El Maari",La Goulette Neuve,-164.3,213.6,36.819924,10.304659
+1226681310,villa,villa,1,,supposé,"4, Rue Ibn Hani",La Goulette Neuve,-165.7,176.8,36.819593,10.304643
+1226681311,villa,villa,1,,supposé,"6, Rue Ibn Hani",La Goulette Neuve,-156.1,185.8,36.819674,10.304751
+1226681312,villa,villa,1,,supposé,"2, Rue Ibn Hani",La Goulette Neuve,-188.6,153.7,36.819385,10.304386
+1226681313,immeuble,immeuble,3,,supposé,"2, Rue du Lac",La Goulette Neuve,-221.8,144.3,36.819301,10.304014
+1226681314,vêtements,maison,2,vêtements,supposé,"4, Rue du Lac",La Goulette Neuve,-220.0,157.4,36.819418,10.304034
+1226681315,maison,maison,1,,supposé,"1, Rue du Lac",La Goulette Neuve,-245.2,166.0,36.819496,10.303752
+1226681316,maison,maison,1,,supposé,"3, Rue du Lac",La Goulette Neuve,-226.5,174.5,36.819572,10.303961
 1226681317,annexe,annexe,1,,supposé,sans adresse,La Goulette Neuve,-145.1,178.1,36.819605,10.304874
-1226681318,villa,villa,2,,supposé,"3, Rue Hassen Bakkouch",La Goulette Neuve,-266.2,48.8,36.818440,10.303517
-1226681319,villa,villa,2,,supposé,"1, Rue de Damas",La Goulette Neuve,-278.6,57.4,36.818517,10.303377
-1226681322,maison,maison,2,,supposé,"9, Rue Hassen Bakkouch",La Goulette Neuve,-228.2,91.8,36.818827,10.303943
-1226681323,villa,villa,2,,supposé,sans adresse,La Goulette Neuve,-254.2,113.7,36.819025,10.303651
+1226681318,villa,villa,1,,supposé,"3, Rue Hassen Bakkouch",La Goulette Neuve,-266.2,48.8,36.818440,10.303517
+1226681319,villa,villa,1,,supposé,"1, Rue de Damas",La Goulette Neuve,-278.6,57.4,36.818517,10.303377
+1226681322,maison,maison,1,,supposé,"11, Rue Hassen Bakkouch",La Goulette Neuve,-228.2,91.8,36.818827,10.303943
+1226681323,villa,villa,1,,supposé,sans adresse,La Goulette Neuve,-254.2,113.7,36.819025,10.303651
 1226681324,restaurant,immeuble,2,restaurant,supposé,"6, Rue Del Jazaier",La Goulette Neuve,-125.0,92.0,36.818829,10.305099
 1226681325,maison,maison,2,,supposé,sans adresse,La Goulette Neuve,-127.5,78.9,36.818711,10.305071
-1226681326,villa,villa,2,,supposé,"8, Rue Del Jazaier",La Goulette Neuve,-104.9,87.1,36.818785,10.305324
-1226681327,villa,villa,2,,supposé,"5, Rue de Tripoli",La Goulette Neuve,-112.9,70.8,36.818638,10.305234
+1226681326,villa,villa,1,,supposé,"8, Rue Del Jazaier",La Goulette Neuve,-104.9,87.1,36.818785,10.305324
+1226681327,villa,villa,1,,supposé,"5, Rue de Tripoli",La Goulette Neuve,-112.9,70.8,36.818638,10.305234
 1226681968,immeuble,immeuble,4,,supposé,"17, Avenue Habib Bourguiba","Centre, avenue Habib-Bourguiba",-75.4,45.7,36.818412,10.305654
-1226681969,villa,villa,2,,supposé,"3, Rue de Tripoli",La Goulette Neuve,-125.1,59.5,36.818537,10.305098
+1226681969,villa,villa,1,,supposé,"3, Rue de Tripoli",La Goulette Neuve,-125.1,59.5,36.818537,10.305098
 1226681970,villa,villa,2,,supposé,"2, Rue de Tripoli","Centre, avenue Habib-Bourguiba",-87.9,62.3,36.818561,10.305514
 1226681971,immeuble,immeuble,4,,supposé,"19, Avenue Habib Bourguiba","Centre, avenue Habib-Bourguiba",-65.7,63.9,36.818576,10.305764
-1226681972,villa,villa,2,,supposé,"13, Rue Del Jazaier","Centre, avenue Habib-Bourguiba",-73.3,92.4,36.818833,10.305678
+1226681972,villa,villa,1,,supposé,"13, Rue Del Jazaier","Centre, avenue Habib-Bourguiba",-73.3,92.4,36.818833,10.305678
 1226681975,café,immeuble,5,café,"carte, bâtiment le plus proche","15, Avenue Habib Bourguiba","Centre, avenue Habib-Bourguiba",-107.7,-17.7,36.817841,10.305293
 1226681976,immeuble,immeuble,3,,supposé,"17, Rue de l'Avenir",Casino,77.4,648.9,36.823847,10.307368
 1226681977,immeuble,immeuble,3,,supposé,"15, Rue de l'Avenir",Casino,73.1,596.0,36.823370,10.307320
@@ -528,10 +528,10 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 1226681988,immeuble,immeuble,3,,supposé,"55, Avenue Habib Bourguiba",Casino,211.9,549.5,36.822952,10.308875
 1226681989,café,immeuble,4,café,supposé,"53, Avenue Habib Bourguiba",Casino,182.9,526.7,36.822746,10.308550
 1226681990,immeuble,immeuble,4,,supposé,"21, Rue de Marrakech",Casino,127.9,505.3,36.822553,10.307933
-1226681991,immeuble,immeuble,3,,supposé,sans adresse,Casino,101.5,576.0,36.823190,10.307638
-1226681992,immeuble,immeuble,3,,supposé,sans adresse,Casino,25.4,526.9,36.822748,10.306785
+1226681991,immeuble,immeuble,3,,supposé,"1, Impasse Ziryab",Casino,101.5,576.0,36.823190,10.307638
+1226681992,immeuble,immeuble,3,,supposé,"8, Rue El Moutanabbi",Casino,25.4,526.9,36.822748,10.306785
 1226681993,immeuble,immeuble,3,,supposé,"13, Rue de l'Avenir",Casino,45.5,537.8,36.822846,10.307010
-1226681994,immeuble,immeuble,6,,supposé,sans adresse,Casino,120.5,565.9,36.823099,10.307850
+1226681994,immeuble,immeuble,6,,supposé,"3, Impasse Ziryab",Casino,120.5,565.9,36.823099,10.307850
 1226681995,immeuble,immeuble,4,,supposé,"12, Rue de l'Avenir",Casino,68.9,519.3,36.822680,10.307272
 1226681996,immeuble,immeuble,3,,supposé,"37, Rue de Marrakech",Casino,235.9,688.7,36.824206,10.309144
 1226681997,immeuble,immeuble,3,,supposé,"3, Rue Eddakhla",Casino,195.7,756.0,36.824812,10.308693
@@ -541,67 +541,67 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 1226682001,vêtements,immeuble,6,vêtements,supposé,"6, Rue Bechir Sfar",Casino,204.2,723.7,36.824521,10.308788
 1226682002,villa,villa,2,,supposé,"8, Rue Bechir Sfar",Casino,211.7,753.7,36.824792,10.308872
 1226682003,pharmacie,immeuble,3,pharmacie,supposé,"4, Rue Bechir Sfar",Casino,184.8,683.6,36.824160,10.308571
-1226682004,villa,villa,2,,supposé,"5, Rue Bechir Sfar",Casino,180.5,731.3,36.824589,10.308523
+1226682004,villa,villa,1,,supposé,"5, Rue Bechir Sfar",Casino,180.5,731.3,36.824589,10.308523
 1226682005,villa,villa,2,,supposé,"19, Rue de l'Avenir",Casino,94.4,653.6,36.823890,10.307558
 1226682006,villa,villa,2,,supposé,"3, Rue du Bahreïn",Casino,118.6,720.2,36.824490,10.307829
-1226682007,boulangerie,immeuble,3,boulangerie,supposé,"3, Avenue Pasteur",Casino,202.5,658.2,36.823931,10.308770
+1226682007,boulangerie,immeuble,3,boulangerie,supposé,"1, Avenue Pasteur",Casino,202.5,658.2,36.823931,10.308770
 1226682008,immeuble,immeuble,3,,supposé,"27, Rue de Marrakech",Casino,177.1,595.5,36.823366,10.308485
 1226682009,immeuble,immeuble,3,,supposé,"25, Rue de Marrakech",Casino,165.9,570.5,36.823140,10.308360
 1226682010,villa,villa,2,,supposé,"23, Rue de Marrakech",Casino,152.2,550.2,36.822958,10.308206
-1226682011,immeuble,immeuble,3,,supposé,sans adresse,Casino,-1.2,483.0,36.822353,10.306486
+1226682011,immeuble,immeuble,3,,supposé,"4, Rue El Moutanabbi",Casino,-1.2,483.0,36.822353,10.306486
 1226682012,immeuble,immeuble,4,,supposé,"11, Rue de l'Avenir",Casino,12.6,468.5,36.822222,10.306641
 1226682013,café,immeuble,3,café + restaurant,carte,"51, Avenue Habib Bourguiba",Casino,169.2,478.3,36.822310,10.308396
 1226682014,vêtements,immeuble,3,vêtements,supposé,"1, Rue Chedly Khaznadar",Casino,107.3,462.7,36.822169,10.307702
 1226682015,immeuble,immeuble,3,,supposé,"35, Rue de Marrakech",Casino,223.8,672.7,36.824061,10.309008
-1226682016,villa,villa,2,,supposé,"2, Rue Ibn Sina",Casino,161.4,509.5,36.822591,10.308309
-1226682017,maison,maison,2,,supposé,"18, Rue de Marrakech",Casino,150.3,487.9,36.822397,10.308184
-1226682724,immeuble,immeuble,3,,supposé,"2, Rue du Bahreïn",Casino,87.9,707.7,36.824377,10.307485
-1226682725,maison,maison,2,,supposé,sans adresse,Casino,79.3,700.9,36.824316,10.307388
-1226682726,maison,maison,2,,supposé,sans adresse,Casino,131.3,734.5,36.824619,10.307972
-1226682727,villa,villa,2,,supposé,sans adresse,Casino,195.9,816.1,36.825354,10.308696
+1226682016,villa,villa,1,,supposé,"2, Rue Ibn Sina",Casino,161.4,509.5,36.822591,10.308309
+1226682017,maison,maison,1,,supposé,"18, Rue de Marrakech",Casino,150.3,487.9,36.822397,10.308184
+1226682724,maison,maison,1,,supposé,"2, Rue du Bahreïn",Casino,87.9,707.7,36.824377,10.307485
+1226682725,maison,maison,1,,supposé,sans adresse,Casino,79.3,700.9,36.824316,10.307388
+1226682726,maison,maison,1,,supposé,sans adresse,Casino,131.3,734.5,36.824619,10.307972
+1226682727,villa,villa,1,,supposé,sans adresse,Casino,195.9,816.1,36.825354,10.308696
 1226682728,maison,maison,2,,supposé,sans adresse,Casino,212.0,811.7,36.825315,10.308876
 1226682729,annexe,annexe,1,,supposé,sans adresse,Casino,225.9,793.7,36.825152,10.309032
-1226682731,immeuble,immeuble,3,,supposé,"8, Rue Eddakhla",Casino,190.5,735.2,36.824625,10.308635
-1226682732,coiffeur,immeuble,3,coiffeur,supposé,"1, Avenue Pasteur",Casino,188.8,660.3,36.823950,10.308616
+1226682731,maison,maison,1,,supposé,"8, Rue Eddakhla",Casino,190.5,735.2,36.824625,10.308635
+1226682732,coiffeur,maison,1,coiffeur,supposé,"5, Rue du Bahreïn",Casino,188.8,660.3,36.823950,10.308616
 1226682734,maison,maison,2,,supposé,sans adresse,Casino,143.9,616.3,36.823553,10.308113
 1226682735,villa,villa,2,,supposé,sans adresse,Casino,142.6,604.9,36.823451,10.308099
-1226682736,villa,villa,2,,supposé,"4, Rue du Bahreïn",Casino,99.8,693.3,36.824247,10.307618
+1226682736,villa,villa,1,,supposé,"4, Rue du Bahreïn",Casino,99.8,693.3,36.824247,10.307618
 1226682737,restaurant,immeuble,3,restaurant,supposé,"2, Rue Bechir Sfar",Casino,175.4,664.7,36.823990,10.308466
-1226682738,maison,maison,2,,supposé,sans adresse,Casino,13.0,664.5,36.823987,10.306645
-1226682739,tabac,immeuble,2,tabac,supposé,sans adresse,La Goulette Neuve,1.1,370.8,36.821341,10.306512
+1226682738,maison,maison,1,,supposé,sans adresse,Casino,13.0,664.5,36.823987,10.306645
+1226682739,tabac,immeuble,2,tabac,supposé,"3, Rue El Moutanabbi",La Goulette Neuve,1.1,370.8,36.821341,10.306512
 1226682740,café,immeuble,2,café,supposé,"3, Rue de l'Avenir",La Goulette Neuve,-67.8,319.1,36.820876,10.305740
 1226682741,immeuble,immeuble,2,,supposé,"8, Rue de l'Avenir",La Goulette Neuve,-15.6,349.9,36.821153,10.306325
-1226682742,villa,villa,2,,supposé,sans adresse,La Goulette Neuve,-65.8,341.0,36.821073,10.305762
-1226682743,villa,villa,2,,supposé,"5, Rue de l'Avenir",La Goulette Neuve,-52.6,333.7,36.821007,10.305911
-1226682744,villa,villa,2,,supposé,sans adresse,La Goulette Neuve,-174.5,268.0,36.820415,10.304544
-1226682745,villa,villa,2,,supposé,sans adresse,La Goulette Neuve,-163.1,323.2,36.820912,10.304671
-1226682746,villa,villa,2,,supposé,sans adresse,La Goulette Neuve,-191.1,250.3,36.820255,10.304358
-1226682747,villa,villa,2,,supposé,sans adresse,Casino,10.6,513.4,36.822626,10.306619
+1226682742,villa,villa,1,,supposé,"18, Rue du Lac",La Goulette Neuve,-65.8,341.0,36.821073,10.305762
+1226682743,villa,villa,1,,supposé,"5, Rue de l'Avenir",La Goulette Neuve,-52.6,333.7,36.821007,10.305911
+1226682744,villa,villa,1,,supposé,"9, Rue du Lac",La Goulette Neuve,-174.5,268.0,36.820415,10.304544
+1226682745,villa,villa,1,,supposé,sans adresse,La Goulette Neuve,-163.1,323.2,36.820912,10.304671
+1226682746,villa,villa,1,,supposé,sans adresse,La Goulette Neuve,-191.1,250.3,36.820255,10.304358
+1226682747,villa,villa,2,,supposé,"6, Rue El Moutanabbi",Casino,10.6,513.4,36.822626,10.306619
 1226682748,immeuble,immeuble,3,,supposé,"13, Rue de Marrakech",La Goulette Neuve,60.1,364.0,36.821280,10.307174
-1226682749,villa,villa,2,,supposé,sans adresse,La Goulette Neuve,20.5,355.3,36.821201,10.306729
-1226682750,boucherie,immeuble,2,boucherie,supposé,sans adresse,La Goulette Neuve,-328.5,-3.8,36.817966,10.302819
-1226682751,café,immeuble,5,café,"carte, bâtiment le plus proche",sans adresse,Petite Sicile,-405.4,-12.8,36.817884,10.301956
-1226682752,maison,maison,2,,supposé,sans adresse,La Goulette Neuve,-208.8,208.9,36.819882,10.304160
+1226682749,villa,villa,1,,supposé,"1, Rue El Moutanabbi",La Goulette Neuve,20.5,355.3,36.821201,10.306729
+1226682750,boucherie,immeuble,2,boucherie,supposé,"1, Rue Hassen Bakkouch",La Goulette Neuve,-328.5,-3.8,36.817966,10.302819
+1226682751,café,immeuble,5,café,"carte, bâtiment le plus proche","1, Rue de Sicile",Petite Sicile,-405.4,-12.8,36.817884,10.301956
+1226682752,maison,maison,1,,supposé,"5, Rue du Lac",La Goulette Neuve,-208.8,208.9,36.819882,10.304160
 1226682753,maison,maison,2,,supposé,sans adresse,Petite Sicile,-441.5,-9.6,36.817913,10.301551
-1226682754,site à voir,immeuble,3,site à voir,carte,sans adresse,Petite Sicile,-494.3,-375.2,36.814619,10.300960
+1226682754,site à voir,immeuble,3,site à voir,carte,"7, Avenue du 1er Juin 1955",Petite Sicile,-494.3,-375.2,36.814619,10.300960
 1226682755,zone militaire,entrepôt,1,zone militaire,"carte, terrain autour",sans adresse,Le Bac et bord du port,60.0,-801.2,36.810781,10.307172
-1226682756,zone militaire,entrepôt,1,zone militaire,"carte, terrain autour",sans adresse,Le Bac et bord du port,0.2,-692.5,36.811760,10.306502
+1226682756,zone militaire,entrepôt,1,zone militaire,"carte, terrain autour","6, Rue du Bastion",Le Bac et bord du port,0.2,-692.5,36.811760,10.306502
 1226682757,usine,entrepôt,1,usine,"carte, terrain autour",sans adresse,Le Bac et bord du port,-161.0,-648.9,36.812152,10.304696
-1226682758,usine,entrepôt,1,usine,"carte, terrain autour",sans adresse,Le Bac et bord du port,-163.6,-624.3,36.812374,10.304666
-1226682759,usine,entrepôt,1,usine,"carte, terrain autour",sans adresse,Le Bac et bord du port,-146.9,-661.8,36.812036,10.304854
+1226682758,usine,entrepôt,1,usine,"carte, terrain autour","3, Rue du Bastion",Le Bac et bord du port,-163.6,-624.3,36.812374,10.304666
+1226682759,usine,entrepôt,1,usine,"carte, terrain autour","1, Rue des Filets",Le Bac et bord du port,-146.9,-661.8,36.812036,10.304854
 1226682760,usine,entrepôt,1,usine,"carte, terrain autour",sans adresse,Le Bac et bord du port,-159.2,-685.1,36.811826,10.304716
-1226682764,restaurant,immeuble,1,restaurant,"carte, bâtiment le plus proche",sans adresse,Le Bac et bord du port,-10.3,-1045.8,36.808576,10.306384
-1226682765,maison,maison,2,,supposé,sans adresse,Le Bac et bord du port,-21.3,-1059.4,36.808454,10.306261
-1226682766,usine,entrepôt,1,usine,"carte, terrain autour",sans adresse,Le Bac et bord du port,-103.2,-1099.6,36.808092,10.305343
-1226682767,station-service,immeuble,2,station-service,"carte, terrain autour",sans adresse,Le Bac et bord du port,49.6,-1107.9,36.808016,10.307056
-1226682769,immeuble,immeuble,2,,supposé,sans adresse,Le Bac et bord du port,-45.8,-1015.7,36.808848,10.305986
-1226682770,café,maison,1,café,supposé,sans adresse,Le Bac et bord du port,21.5,-1010.3,36.808897,10.306741
-1226682773,maison,maison,1,,supposé,sans adresse,Le Bac et bord du port,34.3,-991.3,36.809067,10.306884
-1226683580,immeuble,immeuble,1,,supposé,sans adresse,Le Bac et bord du port,356.5,-988.2,36.809095,10.310495
-1226683584,bâtiment du port,entrepôt,1,bâtiment du port,"carte, terrain autour",sans adresse,Le Bac et bord du port,-313.0,-767.9,36.811081,10.302992
-1226683585,bâtiment du port,entrepôt,1,bâtiment du port,"carte, terrain autour",sans adresse,Le Bac et bord du port,-328.2,-736.8,36.811361,10.302821
-1226683586,bâtiment du port,entrepôt,1,bâtiment du port,"carte, terrain autour",sans adresse,Le Bac et bord du port,-358.8,-792.3,36.810861,10.302479
-1226683587,usine,entrepôt,1,usine,"carte, terrain autour",sans adresse,Le Bac et bord du port,-691.6,-462.1,36.813836,10.298749
+1226682764,restaurant,immeuble,1,restaurant,"carte, bâtiment le plus proche","1, Rue des Voiliers",Le Bac et bord du port,-10.3,-1045.8,36.808576,10.306384
+1226682765,maison,maison,2,,supposé,"2, Avenue des Croisières",Le Bac et bord du port,-21.3,-1059.4,36.808454,10.306261
+1226682766,usine,entrepôt,1,usine,"carte, terrain autour","2, Quai du Large",Le Bac et bord du port,-103.2,-1099.6,36.808092,10.305343
+1226682767,station-service,immeuble,2,station-service,"carte, terrain autour","14, Quai du Môle",Le Bac et bord du port,49.6,-1107.9,36.808016,10.307056
+1226682769,immeuble,immeuble,2,,supposé,"8, Avenue des Croisières",Le Bac et bord du port,-45.8,-1015.7,36.808848,10.305986
+1226682770,café,maison,1,café,supposé,"4, Rue des Marins",Le Bac et bord du port,21.5,-1010.3,36.808897,10.306741
+1226682773,maison,maison,1,,supposé,"3, Rue des Voiliers",Le Bac et bord du port,34.3,-991.3,36.809067,10.306884
+1226683580,immeuble,immeuble,1,,supposé,"2, Quai des Pêcheurs",Le Bac et bord du port,356.5,-988.2,36.809095,10.310495
+1226683584,bâtiment du port,entrepôt,1,bâtiment du port,"carte, terrain autour","2, Rue du Sextant",Le Bac et bord du port,-313.0,-767.9,36.811081,10.302992
+1226683585,bâtiment du port,entrepôt,1,bâtiment du port,"carte, terrain autour","4, Rue du Sextant",Le Bac et bord du port,-328.2,-736.8,36.811361,10.302821
+1226683586,bâtiment du port,entrepôt,1,bâtiment du port,"carte, terrain autour","1, Rue du Sextant",Le Bac et bord du port,-358.8,-792.3,36.810861,10.302479
+1226683587,usine,entrepôt,1,usine,"carte, terrain autour","3, Rue de Trapani",Le Bac et bord du port,-691.6,-462.1,36.813836,10.298749
 1226683588,immeuble,immeuble,5,,supposé,"2, Rue Haroun Errachid",Khereddine,674.5,623.6,36.823619,10.314060
 1226683589,immeuble,immeuble,2,,supposé,"14, Rue El Mamoun",Khereddine,674.4,694.4,36.824257,10.314059
 1226683590,immeuble,immeuble,2,,supposé,"5, Rue Haroun Errachid",Khereddine,661.8,675.5,36.824087,10.313917
@@ -611,67 +611,67 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 1226683594,immeuble,immeuble,2,,supposé,"6, Rue du Général Khaireddine",Khereddine,650.2,702.2,36.824327,10.313788
 1226683595,tabac,immeuble,2,tabac,supposé,"7, Rue du Général Khaireddine",Khereddine,610.4,696.6,36.824277,10.313342
 1226683596,boulangerie,immeuble,4,boulangerie,supposé,"7, Rue Mohamed Ali",Khereddine,576.7,730.2,36.824580,10.312963
-1226683597,villa,villa,2,,supposé,sans adresse,Khereddine,551.0,700.4,36.824312,10.312676
+1226683597,villa,villa,1,,supposé,sans adresse,Khereddine,551.0,700.4,36.824312,10.312676
 1226683598,immeuble,immeuble,2,,supposé,"10, Rue Habib Thameur",Khereddine,545.0,732.3,36.824599,10.312608
 1226683599,immeuble,immeuble,3,,supposé,"12, Rue Habib Thameur",Khereddine,556.0,753.0,36.824785,10.312732
 1226683600,téléphonie,immeuble,2,téléphonie,supposé,"8, Rue Mohamed Ali",Khereddine,600.2,716.8,36.824459,10.313227
 1226683601,immeuble,immeuble,3,,supposé,"4, Rue Habib Thameur",Khereddine,525.1,690.6,36.824223,10.312385
-1226683602,immeuble,immeuble,2,,supposé,"5, Ferid El Atrach",Khereddine,455.2,721.7,36.824504,10.311602
-1226683605,maison,maison,2,,supposé,"1, Ferid El Atrach",Khereddine,339.0,808.8,36.825288,10.310299
+1226683602,immeuble,immeuble,2,,supposé,"5, Rue Ferid El Atrach",Khereddine,455.2,721.7,36.824504,10.311602
+1226683605,maison,maison,1,,supposé,"1, Rue Ferid El Atrach",Khereddine,339.0,808.8,36.825288,10.310299
 1226683606,café,immeuble,2,café,carte,"63, Avenue Habib Bourguiba",Khereddine,359.9,812.5,36.825322,10.310533
 1226683607,immeuble,immeuble,2,,supposé,"4, Rue Abou El Kacem Chebbi",Khereddine,335.6,842.4,36.825591,10.310261
-1226683608,villa,villa,2,,supposé,"2, Rue Abou El Kacem Chebbi",Khereddine,325.1,823.0,36.825416,10.310143
-1226683609,villa,villa,2,,supposé,"4, Rue du Canal",Khereddine,300.7,865.0,36.825795,10.309871
+1226683608,villa,villa,1,,supposé,"2, Rue Abou El Kacem Chebbi",Khereddine,325.1,823.0,36.825416,10.310143
+1226683609,villa,villa,1,,supposé,"4, Rue du Canal",Khereddine,300.7,865.0,36.825795,10.309871
 1226683610,restaurant,immeuble,2,restaurant,carte,"67, Avenue Habib Bourguiba",Khereddine,375.3,845.0,36.825614,10.310706
 1226683611,restauration rapide,immeuble,4,restauration rapide,carte,"64, Avenue Habib Bourguiba",Khereddine,424.1,831.0,36.825488,10.311254
 1226683612,immeuble,immeuble,5,,supposé,"62, Avenue Habib Bourguiba",Khereddine,404.6,806.0,36.825263,10.311034
 1226683613,immeuble,immeuble,3,,supposé,"3, Rue Ali Belhouane",Khereddine,466.9,806.9,36.825271,10.311733
-1226683614,villa,villa,2,,supposé,"1, زنقة الرمادة",Khereddine,419.0,778.1,36.825012,10.311196
-1226683615,villa,villa,2,,supposé,"4, زنقة الرمادة",Khereddine,448.2,786.2,36.825085,10.311523
+1226683614,villa,villa,1,,supposé,"1, Impasse Remada",Khereddine,419.0,778.1,36.825012,10.311196
+1226683615,villa,villa,1,,supposé,"4, Impasse Remada",Khereddine,448.2,786.2,36.825085,10.311523
 1226683616,immeuble,immeuble,3,,supposé,"2, Rue Ali Belhouane",Khereddine,471.5,747.5,36.824736,10.311785
 1226683617,pharmacie,immeuble,2,pharmacie,supposé,"4, Rue Ali Belhouane",Khereddine,486.1,764.0,36.824885,10.311949
 1226683618,immeuble,immeuble,2,,supposé,"10, Rue El Mamoun",Khereddine,532.8,776.5,36.824998,10.312471
 1226683619,immeuble,immeuble,3,,supposé,"8, Rue El Mamoun",Khereddine,510.0,792.0,36.825137,10.312216
-1226683620,villa,villa,2,,supposé,"8, Rue Ali Belhouane",Khereddine,492.8,798.1,36.825192,10.312024
-1226683621,villa,villa,2,,supposé,"6, Rue Ali Belhouane",Khereddine,496.0,781.0,36.825038,10.312060
+1226683620,villa,villa,1,,supposé,"8, Rue Ali Belhouane",Khereddine,492.8,798.1,36.825192,10.312024
+1226683621,villa,villa,1,,supposé,"6, Rue Ali Belhouane",Khereddine,496.0,781.0,36.825038,10.312060
 1226683622,immeuble,immeuble,4,,supposé,"11, Rue Habib Thameur",Khereddine,521.9,758.9,36.824839,10.312349
 1226683623,immeuble,immeuble,2,,supposé,"7, Rue Habib Thameur",Khereddine,509.1,741.5,36.824682,10.312206
 1226683624,immeuble,immeuble,3,,supposé,"1, Rue Habib Thameur",Khereddine,493.8,693.0,36.824245,10.312034
-1226683625,immeuble,immeuble,2,,supposé,"7, Ferid El Atrach",Khereddine,474.0,702.9,36.824334,10.311813
-1226683626,villa,villa,2,,supposé,"5, Rue du Général Khaireddine",Khereddine,597.9,674.2,36.824075,10.313202
+1226683625,immeuble,immeuble,2,,supposé,"7, Rue Ferid El Atrach",Khereddine,474.0,702.9,36.824334,10.311813
+1226683626,villa,villa,1,,supposé,"5, Rue du Général Khaireddine",Khereddine,597.9,674.2,36.824075,10.313202
 1226683627,restaurant,immeuble,3,restaurant,supposé,"6, Rue Mohamed Ali",Khereddine,579.0,679.3,36.824121,10.312989
-1226683628,maison,maison,2,,supposé,"8, Rue Habib Thameur",Khereddine,538.7,717.2,36.824463,10.312538
-1226683629,villa,villa,2,,supposé,"12, Rue El Mamoun",Khereddine,568.0,743.8,36.824703,10.312866
+1226683628,maison,maison,1,,supposé,"8, Rue Habib Thameur",Khereddine,538.7,717.2,36.824463,10.312538
+1226683629,villa,villa,1,,supposé,"12, Rue El Mamoun",Khereddine,568.0,743.8,36.824703,10.312866
 1226683910,immeuble,immeuble,3,,supposé,"2, Rue Habib Thameur",Khereddine,510.9,678.6,36.824115,10.312226
 1226683911,villa,villa,2,,supposé,"6, Rue Habib Thameur",Khereddine,531.5,707.1,36.824372,10.312457
-1226683912,villa,villa,2,,supposé,"9, Rue du Général Khaireddine",Khereddine,627.5,722.6,36.824512,10.313533
+1226683912,villa,villa,1,,supposé,"9, Rue du Général Khaireddine",Khereddine,627.5,722.6,36.824512,10.313533
 1226683913,villa,villa,2,,supposé,sans adresse,Khereddine,486.8,711.2,36.824409,10.311955
 1226683914,café,immeuble,3,café,supposé,"1, Rue Mohamed Ali",Avenue Franklin-Roosevelt,533.6,652.5,36.823880,10.312481
-1226683915,villa,villa,2,,supposé,"9, Ferid El Atrach",Avenue Franklin-Roosevelt,519.6,659.8,36.823946,10.312324
+1226683915,villa,villa,2,,supposé,"9, Rue Ferid El Atrach",Avenue Franklin-Roosevelt,519.6,659.8,36.823946,10.312324
 1226683916,maison,maison,2,,supposé,sans adresse,Khereddine,479.2,735.4,36.824627,10.311871
 1226683917,maison,maison,2,,supposé,"9, Rue Habib Thameur",Khereddine,528.6,744.8,36.824711,10.312425
-1226683918,vêtements,maison,2,vêtements,supposé,"3, زنقة الرمادة",Khereddine,427.2,788.3,36.825104,10.311288
-1226683919,maison,maison,2,,supposé,"5, زنقة الرمادة",Khereddine,432.5,797.8,36.825189,10.311347
-1226683920,annexe,annexe,1,,supposé,"7, زنقة الرمادة",Khereddine,435.3,805.9,36.825262,10.311378
+1226683918,vêtements,maison,1,vêtements,supposé,"3, Impasse Remada",Khereddine,427.2,788.3,36.825104,10.311288
+1226683919,maison,maison,2,,supposé,"5, Impasse Remada",Khereddine,432.5,797.8,36.825189,10.311347
+1226683920,annexe,annexe,1,,supposé,"7, Impasse Remada",Khereddine,435.3,805.9,36.825262,10.311378
 1226683921,café,immeuble,3,café,supposé,"65, Avenue Habib Bourguiba",Khereddine,366.2,824.8,36.825433,10.310604
 1226683922,immeuble,immeuble,3,,supposé,sans adresse,Khereddine,348.7,851.2,36.825671,10.310408
 1226683923,maison,maison,2,,supposé,sans adresse,Khereddine,346.9,840.6,36.825575,10.310388
 1226683924,maison,maison,2,,supposé,"8, Rue Abou El Kacem Chebbi",Khereddine,352.0,864.9,36.825794,10.310446
-1226683925,maison,maison,2,,supposé,"2, Rue El Mamoun",Khereddine,361.6,881.3,36.825942,10.310553
-1226683926,café,villa,2,café,carte,"4, Rue El Mamoun",Khereddine,384.5,867.2,36.825815,10.310810
-1226683927,villa,villa,2,,supposé,"3, Ferid El Atrach",Khereddine,350.6,801.6,36.825223,10.310429
+1226683925,maison,maison,1,,supposé,"2, Rue El Mamoun",Khereddine,361.6,881.3,36.825942,10.310553
+1226683926,café,villa,1,café,carte,"4, Rue El Mamoun",Khereddine,384.5,867.2,36.825815,10.310810
+1226683927,villa,villa,1,,supposé,"3, Rue Ferid El Atrach",Khereddine,350.6,801.6,36.825223,10.310429
 1226683928,immeuble,immeuble,3,,supposé,"6, Rue Abou El Kacem Chebbi",Khereddine,339.6,863.3,36.825780,10.310306
-1226683929,villa,villa,2,,supposé,"2, Rue du Canal",Khereddine,289.3,845.3,36.825617,10.309742
+1226683929,villa,villa,1,,supposé,"2, Rue du Canal",Khereddine,289.3,845.3,36.825617,10.309742
 1226683930,annexe,annexe,1,,supposé,"5, Rue Habib Thameur",Khereddine,520.0,731.8,36.824595,10.312328
 1226683931,annexe,annexe,1,,supposé,"3, Rue du Général Khaireddine",Khereddine,590.6,664.0,36.823983,10.313119
-1226683932,maison,maison,2,,supposé,sans adresse,Khereddine,652.8,599.2,36.823400,10.313817
-1226683933,café,maison,2,café,"carte, bâtiment le plus proche",sans adresse,Khereddine,657.6,552.8,36.822982,10.313870
-1226683934,villa,villa,2,,supposé,sans adresse,Khereddine,668.9,563.6,36.823079,10.313997
+1226683932,maison,maison,1,,supposé,sans adresse,Khereddine,652.8,599.2,36.823400,10.313817
+1226683933,café,maison,1,café,"carte, bâtiment le plus proche",sans adresse,Khereddine,657.6,552.8,36.822982,10.313870
+1226683934,villa,villa,1,,supposé,sans adresse,Khereddine,668.9,563.6,36.823079,10.313997
 1226683938,immeuble,immeuble,3,,supposé,"4, Rue Franklin Roosevelt",Avenue Franklin-Roosevelt,504.7,577.1,36.823200,10.312157
 1226683939,immeuble,immeuble,3,,supposé,sans adresse,Petite Sicile,-298.6,-307.2,36.815232,10.303154
 1226683940,maison,maison,2,,supposé,"6, Rue Hammadi Ben Ammar",Petite Sicile,-402.8,-295.5,36.815337,10.301985
-1226683941,maison,maison,1,,supposé,sans adresse,Le Bac et bord du port,323.7,-935.6,36.809569,10.310128
-1226683942,usine,entrepôt,1,usine,"carte, terrain autour",sans adresse,Le Bac et bord du port,138.8,-1222.8,36.806982,10.308055
+1226683941,maison,maison,1,,supposé,"4, Quai des Pêcheurs",Le Bac et bord du port,323.7,-935.6,36.809569,10.310128
+1226683942,usine,entrepôt,1,usine,"carte, terrain autour","5, Quai du Large",Le Bac et bord du port,138.8,-1222.8,36.806982,10.308055
 1365102740,vêtements,immeuble,2,vêtements,carte,"4, Rue Haroun Errachid",Khereddine,733.0,709.3,36.824392,10.314715
 1365102741,immeuble,immeuble,2,,supposé,"9, Rue Haroun Errachid",Khereddine,702.2,739.1,36.824660,10.314371
 1365102742,coiffeur,immeuble,3,coiffeur,supposé,"8, Rue du Général Khaireddine",Khereddine,676.2,746.6,36.824727,10.314079
@@ -680,8 +680,8 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 1365102745,immeuble,immeuble,2,,supposé,"14, Rue Habib Thameur",Khereddine,580.6,788.1,36.825102,10.313007
 1365102746,immeuble,immeuble,2,,supposé,"13, Rue Mohamed Ali",Khereddine,612.5,795.8,36.825171,10.313364
 1365102747,immeuble,immeuble,2,,supposé,"13, Rue Habib Thameur",Khereddine,554.7,798.3,36.825194,10.312717
-1365102748,maison,maison,2,,supposé,"2, Bain",Khereddine,489.7,853.1,36.825688,10.311989
-1365102749,immeuble,immeuble,3,,supposé,"4, Bain",Khereddine,499.0,869.0,36.825831,10.312093
+1365102748,maison,maison,2,,supposé,"2, Impasse du Bain",Khereddine,489.7,853.1,36.825688,10.311989
+1365102749,immeuble,immeuble,3,,supposé,"4, Impasse du Bain",Khereddine,499.0,869.0,36.825831,10.312093
 1365102750,maison,maison,2,,supposé,sans adresse,Khereddine,534.3,843.0,36.825597,10.312489
 1365102751,immeuble,immeuble,3,,supposé,"12, Rue Ali Belhouane",Khereddine,548.5,867.7,36.825819,10.312647
 1365102752,immeuble,immeuble,2,,supposé,"7, Rue Ali Belhouane",Khereddine,518.6,903.6,36.826142,10.312313
@@ -689,221 +689,221 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 1365102754,immeuble,immeuble,2,,supposé,"12, Rue Abou El Kacem Chebbi",Khereddine,389.6,929.8,36.826379,10.310867
 1365102755,maison,maison,2,,supposé,"14, Rue Abou El Kacem Chebbi",Khereddine,401.3,947.8,36.826541,10.310997
 1365102756,boucherie,immeuble,3,boucherie,supposé,"77, Avenue Habib Bourguiba",Khereddine,456.7,986.3,36.826888,10.311619
-1365102757,villa,villa,2,,supposé,"4, Rue Abou Tammam",Khereddine,435.7,1004.9,36.827055,10.311384
-1365102758,villa,villa,2,,supposé,"20, Rue Abou El Kacem Chebbi",Khereddine,426.8,994.9,36.826965,10.311283
-1365102759,villa,villa,2,,supposé,"6, Rue Abou Tammam",Khereddine,447.9,1004.2,36.827049,10.311520
-1365102760,maison,maison,2,,supposé,sans adresse,Khereddine,438.2,987.8,36.826901,10.311411
-1365102761,maison,maison,2,,supposé,"15, Rue Abou El Kacem Chebbi",Khereddine,395.2,1004.2,36.827049,10.310930
-1365102762,villa,villa,2,,supposé,"2, Rue Abou Tammam",Khereddine,405.0,1023.1,36.827220,10.311039
-1365102763,villa,villa,2,,supposé,"11, Rue Abou El Kacem Chebbi",Khereddine,376.5,969.6,36.826737,10.310720
+1365102757,villa,villa,1,,supposé,"4, Rue Abou Tammam",Khereddine,435.7,1004.9,36.827055,10.311384
+1365102758,villa,villa,1,,supposé,"20, Rue Abou El Kacem Chebbi",Khereddine,426.8,994.9,36.826965,10.311283
+1365102759,villa,villa,1,,supposé,"6, Rue Abou Tammam",Khereddine,447.9,1004.2,36.827049,10.311520
+1365102760,maison,maison,1,,supposé,sans adresse,Khereddine,438.2,987.8,36.826901,10.311411
+1365102761,maison,maison,1,,supposé,"15, Rue Abou El Kacem Chebbi",Khereddine,395.2,1004.2,36.827049,10.310930
+1365102762,villa,villa,1,,supposé,"2, Rue Abou Tammam",Khereddine,405.0,1023.1,36.827220,10.311039
+1365102763,villa,villa,1,,supposé,"11, Rue Abou El Kacem Chebbi",Khereddine,376.5,969.6,36.826737,10.310720
 1365102764,immeuble,immeuble,2,,supposé,"1, Rue El Mamoun",Khereddine,336.3,931.7,36.826395,10.310269
-1365102765,maison,maison,2,,supposé,"7, Rue Abou El Kacem Chebbi",Khereddine,354.3,931.6,36.826394,10.310471
-1365102766,villa,villa,2,,supposé,"10, Rue du Canal",Khereddine,358.8,984.2,36.826869,10.310521
-1365102767,villa,villa,2,,supposé,"8, Rue du Canal",Khereddine,348.8,961.9,36.826668,10.310409
+1365102765,maison,maison,1,,supposé,"7, Rue Abou El Kacem Chebbi",Khereddine,354.3,931.6,36.826394,10.310471
+1365102766,villa,villa,1,,supposé,"10, Rue du Canal",Khereddine,358.8,984.2,36.826869,10.310521
+1365102767,villa,villa,1,,supposé,"8, Rue du Canal",Khereddine,348.8,961.9,36.826668,10.310409
 1365102768,immeuble,immeuble,2,,supposé,"13, Rue Abou El Kacem Chebbi",Khereddine,382.9,984.2,36.826869,10.310791
-1365102769,villa,villa,2,,supposé,"9, Rue Abou El Kacem Chebbi",Khereddine,365.0,942.8,36.826495,10.310591
+1365102769,villa,villa,1,,supposé,"9, Rue Abou El Kacem Chebbi",Khereddine,365.0,942.8,36.826495,10.310591
 1365102770,annexe,annexe,1,,supposé,sans adresse,Khereddine,360.7,949.2,36.826554,10.310542
-1365102771,villa,villa,2,,supposé,"3, Rue Abou Tammam",Khereddine,415.8,1046.9,36.827434,10.311161
-1365102772,maison,maison,2,,supposé,"17, Rue Abou El Kacem Chebbi",Khereddine,430.5,1061.5,36.827566,10.311325
-1365102773,maison,maison,2,,supposé,"4, Rue de la Gare",Khereddine,398.6,1070.4,36.827646,10.310968
-1365102774,villa,villa,2,,supposé,"5, Rue Ali Belhouane",Khereddine,510.0,882.3,36.825950,10.312216
+1365102771,villa,villa,1,,supposé,"3, Rue Abou Tammam",Khereddine,415.8,1046.9,36.827434,10.311161
+1365102772,maison,maison,1,,supposé,"17, Rue Abou El Kacem Chebbi",Khereddine,430.5,1061.5,36.827566,10.311325
+1365102773,maison,maison,1,,supposé,"4, Rue de la Gare",Khereddine,398.6,1070.4,36.827646,10.310968
+1365102774,villa,villa,1,,supposé,"5, Rue Ali Belhouane",Khereddine,510.0,882.3,36.825950,10.312216
 1365102775,immeuble,immeuble,2,,supposé,"9, Rue Ali Belhouane",Khereddine,532.4,928.4,36.826366,10.312468
-1365102776,villa,villa,2,,supposé,"10, Rue Abou Tammam",Khereddine,541.3,948.7,36.826548,10.312567
-1365102777,villa,villa,2,,supposé,"8, Rue Abou Tammam",Khereddine,529.3,951.4,36.826573,10.312432
+1365102776,villa,villa,1,,supposé,"10, Rue Abou Tammam",Khereddine,541.3,948.7,36.826548,10.312567
+1365102777,villa,villa,1,,supposé,"8, Rue Abou Tammam",Khereddine,529.3,951.4,36.826573,10.312432
 1365102778,villa,villa,2,,supposé,"18, Rue Ali Belhouane",Khereddine,558.7,908.4,36.826186,10.312762
-1365102779,villa,villa,2,,supposé,"17, Rue Habib Thameur",Khereddine,574.2,840.9,36.825578,10.312936
-1365102780,maison,maison,2,,supposé,sans adresse,Khereddine,560.8,849.6,36.825656,10.312785
+1365102779,villa,villa,1,,supposé,"17, Rue Habib Thameur",Khereddine,574.2,840.9,36.825578,10.312936
+1365102780,maison,maison,1,,supposé,sans adresse,Khereddine,560.8,849.6,36.825656,10.312785
 1365102781,café,immeuble,3,café,carte,"11, Rue Mohamed Ali",Khereddine,599.3,774.9,36.824983,10.313217
-1365102782,entrepôt,maison,2,entrepôt,supposé,"15, Rue Mohamed Ali",Khereddine,623.3,816.5,36.825358,10.313486
-1365102783,maison,maison,2,,supposé,"17, Rue Mohamed Ali",Khereddine,631.8,830.1,36.825480,10.313581
+1365102782,entrepôt,maison,1,entrepôt,supposé,"15, Rue Mohamed Ali",Khereddine,623.3,816.5,36.825358,10.313486
+1365102783,maison,maison,1,,supposé,"17, Rue Mohamed Ali",Khereddine,631.8,830.1,36.825480,10.313581
 1365102784,immeuble,immeuble,3,,supposé,"16, Rue Habib Thameur",Khereddine,601.3,820.8,36.825396,10.313239
 1365102785,maison,maison,2,,supposé,"18, Rue Habib Thameur",Khereddine,606.2,839.8,36.825568,10.313294
 1365102786,immeuble,immeuble,3,,supposé,"22, Rue Habib Thameur",Khereddine,632.3,875.7,36.825891,10.313586
 1365102787,restauration rapide,immeuble,2,restauration rapide,supposé,"12, Rue Mohamed Ali",Khereddine,637.5,776.6,36.824998,10.313645
-1365102788,villa,villa,2,,supposé,"7, Rue Haroun Errachid",Khereddine,697.5,724.6,36.824529,10.314317
-1365102789,immeuble,immeuble,3,,supposé,sans adresse,Khereddine,754.1,734.7,36.824620,10.314952
+1365102788,villa,villa,1,,supposé,"7, Rue Haroun Errachid",Khereddine,697.5,724.6,36.824529,10.314317
+1365102789,immeuble,immeuble,3,,supposé,"8, Impasse de la Plage",Khereddine,754.1,734.7,36.824620,10.314952
 1365637967,église,immeuble,3,église,"carte, terrain autour","3, Rue de Palestine",Petite Sicile,-432.6,-212.5,36.816085,10.301652
 1365637969,église,maison,2,église,"carte, terrain autour","2, Impasse Apolon",Petite Sicile,-444.4,-205.4,36.816149,10.301519
-1365637970,église,maison,2,église,"carte, terrain autour","4, Impasse Apolon",Petite Sicile,-429.3,-183.4,36.816347,10.301688
-1365637971,maison,maison,2,,supposé,sans adresse,Petite Sicile,-381.4,-225.9,36.815964,10.302226
+1365637970,église,maison,1,église,"carte, terrain autour","4, Impasse Apolon",Petite Sicile,-429.3,-183.4,36.816347,10.301688
+1365637971,maison,maison,2,,supposé,"2, Rue Justinien",Petite Sicile,-381.4,-225.9,36.815964,10.302226
 1365637972,annexe,annexe,1,,supposé,"4, Rue Scipion",Petite Sicile,-382.5,-204.2,36.816160,10.302213
 1365637973,maison,maison,1,,supposé,sans adresse,Le Bac et bord du port,-632.5,-74.5,36.817329,10.299411
-1365637974,boucherie,maison,2,boucherie,supposé,"2, Avenue Habib Bourguiba",Petite Sicile,-331.0,-422.2,36.814195,10.302790
+1365637974,boucherie,maison,1,boucherie,supposé,"2, Avenue Habib Bourguiba",Petite Sicile,-331.0,-422.2,36.814195,10.302790
 1365637976,villa,villa,2,,supposé,"4, Rue El Jazzar","Centre, avenue Habib-Bourguiba",-187.7,-124.6,36.816877,10.304396
 1365637977,restaurant,immeuble,4,restaurant,carte,"9, Avenue Habib Bourguiba","Centre, avenue Habib-Bourguiba",-191.8,-162.0,36.816540,10.304350
 1365637978,villa,villa,2,,supposé,"2, Rue de Palestine",Petite Sicile,-415.0,-148.7,36.816660,10.301849
-1365637980,villa,villa,2,,supposé,sans adresse,La Goulette Neuve,-44.2,255.2,36.820300,10.306005
-1365637981,villa,villa,2,,supposé,sans adresse,La Goulette Neuve,-30.7,277.5,36.820500,10.306156
-1365637982,villa,villa,2,,supposé,sans adresse,La Goulette Neuve,-1.2,268.0,36.820415,10.306486
-1365637983,immeuble,immeuble,3,,supposé,sans adresse,La Goulette Neuve,-19.4,420.5,36.821789,10.306282
+1365637980,villa,villa,1,,supposé,sans adresse,La Goulette Neuve,-44.2,255.2,36.820300,10.306005
+1365637981,villa,villa,1,,supposé,sans adresse,La Goulette Neuve,-30.7,277.5,36.820500,10.306156
+1365637982,villa,villa,1,,supposé,sans adresse,La Goulette Neuve,-1.2,268.0,36.820415,10.306486
+1365637983,immeuble,immeuble,3,,supposé,"2, Rue El Moutanabbi",La Goulette Neuve,-19.4,420.5,36.821789,10.306282
 1365637984,immeuble,immeuble,4,,supposé,"55, Avenue de la République",Avenue Franklin-Roosevelt,381.8,406.8,36.821666,10.310779
-1365637986,immeuble,immeuble,3,,supposé,sans adresse,Avenue Franklin-Roosevelt,365.7,400.9,36.821613,10.310598
+1365637986,immeuble,immeuble,3,,supposé,"1, Rue des Dauphins",Avenue Franklin-Roosevelt,365.7,400.9,36.821613,10.310598
 1365637987,banque,immeuble,4,banque,carte,"74, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,371.1,416.7,36.821755,10.310659
-1365637988,immeuble,immeuble,3,,supposé,"16, Rue de Marrakech",Casino,134.2,455.8,36.822108,10.308004
+1365637988,maison,maison,1,,supposé,"16, Rue de Marrakech",Casino,134.2,455.8,36.822108,10.308004
 1365637989,maison,maison,2,,supposé,"2, Rue Chedly Khaznadar",Casino,87.9,439.6,36.821961,10.307485
 1365637990,villa,villa,2,,supposé,"14, Rue de Marrakech",Casino,124.9,448.9,36.822045,10.307900
 1365637991,villa,villa,2,,supposé,"3, Rue de Paris",Casino,297.7,603.1,36.823435,10.309836
-1365637992,restaurant,maison,2,restaurant,supposé,"10, Rue Mohamed Ali",Khereddine,621.4,756.0,36.824812,10.313464
+1365637992,restaurant,maison,1,restaurant,supposé,"10, Rue Mohamed Ali",Khereddine,621.4,756.0,36.824812,10.313464
 1365637993,immeuble,immeuble,3,,supposé,"10, Rue Haroun Errachid",Khereddine,766.2,770.2,36.824940,10.315088
 1365637994,immeuble,immeuble,3,,supposé,"14, Rue du Général Khaireddine",Khereddine,715.3,807.4,36.825276,10.314517
 1365637995,immeuble,immeuble,3,,supposé,"13, Rue Abou Tammam",Khereddine,784.8,810.9,36.825307,10.315296
-1365637996,villa,villa,2,,supposé,"11, Rue du Général Khaireddine",Khereddine,649.3,761.2,36.824859,10.313778
+1365637996,villa,villa,1,,supposé,"11, Rue du Général Khaireddine",Khereddine,649.3,761.2,36.824859,10.313778
 1365637997,immeuble,immeuble,3,,supposé,"15, Rue du Général Khaireddine",Khereddine,683.6,823.8,36.825424,10.314162
 1365637998,immeuble,immeuble,3,,supposé,"17, Rue du Général Khaireddine",Khereddine,700.6,842.4,36.825591,10.314352
-1365637999,maison,maison,2,,supposé,"18, Rue Mohamed Ali",Khereddine,682.0,858.2,36.825733,10.314143
+1365637999,maison,maison,1,,supposé,"18, Rue Mohamed Ali",Khereddine,682.0,858.2,36.825733,10.314143
 1365638000,immeuble,immeuble,2,,supposé,"13, Rue du Général Khaireddine",Khereddine,660.0,781.0,36.825038,10.313897
 1365638001,salle de sport,immeuble,5,salle de sport,supposé,"14, Rue Mohamed Ali",Khereddine,660.5,804.6,36.825250,10.313903
 1365638002,immeuble,immeuble,3,,supposé,"19, Rue Habib Thameur",Khereddine,602.4,884.9,36.825974,10.313252
 1365638003,immeuble,immeuble,3,,supposé,"16, Rue Abou El Kacem Chebbi",Khereddine,411.1,964.3,36.826689,10.311107
 1365638004,poissonnerie,immeuble,3,poissonnerie,supposé,"75, Avenue Habib Bourguiba",Khereddine,441.3,961.7,36.826666,10.311446
-1365638005,usine,entrepôt,1,usine,"carte, terrain autour",sans adresse,Le Bac et bord du port,182.2,-1242.1,36.806807,10.308542
-1365638006,usine,entrepôt,1,usine,"carte, terrain autour",sans adresse,Le Bac et bord du port,193.7,-1203.8,36.807153,10.308671
-1365638007,usine,entrepôt,1,usine,"carte, terrain autour",sans adresse,Le Bac et bord du port,-73.8,-1100.7,36.808082,10.305673
-1365638008,usine,entrepôt,1,usine,"carte, terrain autour",sans adresse,Le Bac et bord du port,-65.2,-1106.2,36.808032,10.305770
-1365638009,usine,entrepôt,1,usine,"carte, terrain autour",sans adresse,Le Bac et bord du port,-45.3,-898.3,36.809906,10.305993
-1365638010,usine,entrepôt,1,usine,"carte, terrain autour",sans adresse,Le Bac et bord du port,-162.0,-839.3,36.810437,10.304685
-1365638013,bâtiment du port,entrepôt,1,bâtiment du port,"carte, terrain autour",sans adresse,Le Bac et bord du port,-327.9,-633.5,36.812291,10.302825
-1365839885,centrale électrique,entrepôt,1,centrale électrique,carte,sans adresse,Le Bac et bord du port,-1450.3,-145.3,36.816691,10.290246
-1365839887,usine,entrepôt,1,usine,"carte, terrain autour",sans adresse,Le Bac et bord du port,-1308.7,-162.3,36.816538,10.291832
-1365839888,maison,maison,1,,supposé,sans adresse,Le Bac et bord du port,193.4,-833.1,36.810493,10.308667
-1365839889,villa,villa,2,,supposé,sans adresse,Khereddine,814.2,831.0,36.825488,10.315625
+1365638005,usine,entrepôt,1,usine,"carte, terrain autour","7, Quai du Large",Le Bac et bord du port,182.2,-1242.1,36.806807,10.308542
+1365638006,usine,entrepôt,1,usine,"carte, terrain autour","20, Quai du Môle",Le Bac et bord du port,193.7,-1203.8,36.807153,10.308671
+1365638007,usine,entrepôt,1,usine,"carte, terrain autour","3, Quai du Large",Le Bac et bord du port,-73.8,-1100.7,36.808082,10.305673
+1365638008,usine,entrepôt,1,usine,"carte, terrain autour","1, Quai du Môle",Le Bac et bord du port,-65.2,-1106.2,36.808032,10.305770
+1365638009,usine,entrepôt,1,usine,"carte, terrain autour","2, Impasse du Compas",Le Bac et bord du port,-45.3,-898.3,36.809906,10.305993
+1365638010,usine,entrepôt,1,usine,"carte, terrain autour","4, Rue de la Vigie",Le Bac et bord du port,-162.0,-839.3,36.810437,10.304685
+1365638013,bâtiment du port,entrepôt,1,bâtiment du port,"carte, terrain autour","6, Boulevard du Port",Le Bac et bord du port,-327.9,-633.5,36.812291,10.302825
+1365839885,centrale électrique,entrepôt,1,centrale électrique,carte,"2, Impasse des Aigrettes",Le Bac et bord du port,-1450.3,-145.3,36.816691,10.290246
+1365839887,usine,entrepôt,1,usine,"carte, terrain autour","4, Impasse des Aigrettes",Le Bac et bord du port,-1308.7,-162.3,36.816538,10.291832
+1365839888,maison,maison,1,,supposé,"7, Quai des Pêcheurs",Le Bac et bord du port,193.4,-833.1,36.810493,10.308667
+1365839889,villa,villa,2,,supposé,"4, Impasse de la Plage",Khereddine,814.2,831.0,36.825488,10.315625
 1365839890,immeuble,immeuble,2,,supposé,"11, Rue Abou Tammam",Khereddine,766.4,842.1,36.825589,10.315090
 1365839891,villa,villa,2,,supposé,"8, Rue Haroun Errachid",Khereddine,746.5,757.8,36.824829,10.314867
-1365839892,villa,villa,2,,supposé,sans adresse,Khereddine,801.1,842.1,36.825588,10.315479
-1365839893,immeuble,immeuble,3,,supposé,sans adresse,Khereddine,829.3,863.8,36.825784,10.315794
+1365839892,villa,villa,1,,supposé,sans adresse,Khereddine,801.1,842.1,36.825588,10.315479
+1365839893,immeuble,immeuble,3,,supposé,"2, Impasse de la Plage",Khereddine,829.3,863.8,36.825784,10.315794
 1365839894,maison,maison,2,,supposé,"14, Rue Ali Belhouane",Khereddine,547.5,879.9,36.825929,10.312636
-1365839895,restauration rapide,maison,2,restauration rapide,supposé,"16, Rue Ali Belhouane",Khereddine,558.2,890.2,36.826022,10.312757
+1365839895,restauration rapide,maison,1,restauration rapide,supposé,"16, Rue Ali Belhouane",Khereddine,558.2,890.2,36.826022,10.312757
 1365839896,pâtisserie,immeuble,3,pâtisserie,supposé,"12, Rue Abou Tammam",Khereddine,581.2,917.2,36.826265,10.313013
-1365839897,villa,villa,2,,supposé,"14, Rue Abou Tammam",Khereddine,693.4,851.5,36.825673,10.314272
+1365839897,villa,villa,1,,supposé,"14, Rue Abou Tammam",Khereddine,693.4,851.5,36.825673,10.314272
 1365839898,annexe,annexe,1,,supposé,"16, Rue Mohamed Ali",Khereddine,674.3,833.2,36.825508,10.314057
 1365839899,maison,maison,2,,supposé,"14, Rue Haroun Errachid",Khereddine,772.8,794.8,36.825162,10.315161
 1365839900,annexe,annexe,1,,supposé,"12, Rue Haroun Errachid",Khereddine,754.6,778.3,36.825013,10.314957
-1365839901,villa,villa,2,,supposé,"6, Rue Haroun Errachid",Khereddine,731.8,742.4,36.824689,10.314702
-1365839902,maison,maison,2,,supposé,"11, Rue Haroun Errachid",Khereddine,715.9,748.6,36.824746,10.314523
-1365839903,maison,maison,2,,supposé,sans adresse,Khereddine,820.7,839.0,36.825560,10.315698
-1365839904,villa,villa,2,,supposé,"18, Rue du Général Khaireddine",Khereddine,755.0,890.6,36.826025,10.314962
-1365839905,villa,villa,2,,supposé,"16, Rue du Général Khaireddine",Khereddine,737.4,861.1,36.825760,10.314765
-1365839906,villa,villa,2,,supposé,sans adresse,Khereddine,800.1,895.5,36.826070,10.315467
-1365839907,villa,villa,2,,supposé,sans adresse,Khereddine,780.1,908.2,36.826184,10.315243
-1365839908,villa,villa,2,,supposé,"20, Rue du Général Khaireddine",Khereddine,769.2,915.8,36.826253,10.315122
-1365839909,villa,villa,2,,supposé,"22, Rue du Général Khaireddine",Khereddine,788.4,935.6,36.826431,10.315336
-1365839910,maison,maison,2,,supposé,"24, Rue du Général Khaireddine",Khereddine,791.6,945.8,36.826523,10.315372
+1365839901,villa,villa,1,,supposé,"6, Rue Haroun Errachid",Khereddine,731.8,742.4,36.824689,10.314702
+1365839902,maison,maison,1,,supposé,"11, Rue Haroun Errachid",Khereddine,715.9,748.6,36.824746,10.314523
+1365839903,maison,maison,2,,supposé,"6, Impasse de la Plage",Khereddine,820.7,839.0,36.825560,10.315698
+1365839904,villa,villa,1,,supposé,"18, Rue du Général Khaireddine",Khereddine,755.0,890.6,36.826025,10.314962
+1365839905,villa,villa,1,,supposé,"16, Rue du Général Khaireddine",Khereddine,737.4,861.1,36.825760,10.314765
+1365839906,villa,villa,1,,supposé,"3, Impasse de la Plage",Khereddine,800.1,895.5,36.826070,10.315467
+1365839907,villa,villa,1,,supposé,"1, Impasse de la Plage",Khereddine,780.1,908.2,36.826184,10.315243
+1365839908,villa,villa,1,,supposé,"20, Rue du Général Khaireddine",Khereddine,769.2,915.8,36.826253,10.315122
+1365839909,villa,villa,1,,supposé,"22, Rue du Général Khaireddine",Khereddine,788.4,935.6,36.826431,10.315336
+1365839910,maison,maison,1,,supposé,"24, Rue du Général Khaireddine",Khereddine,791.6,945.8,36.826523,10.315372
 1365839911,villa,villa,2,,supposé,sans adresse,Khereddine,820.9,926.6,36.826350,10.315701
 1365839912,immeuble,immeuble,2,,supposé,sans adresse,Khereddine,846.2,928.3,36.826365,10.315984
-1365839913,immeuble,immeuble,2,,supposé,sans adresse,Khereddine,879.2,949.9,36.826560,10.316354
-1365839914,maison,maison,2,,supposé,sans adresse,Khereddine,898.7,961.3,36.826662,10.316572
+1365839913,immeuble,immeuble,2,,supposé,"5, Impasse de la Plage",Khereddine,879.2,949.9,36.826560,10.316354
+1365839914,maison,maison,1,,supposé,"7, Impasse de la Plage",Khereddine,898.7,961.3,36.826662,10.316572
 1365839915,immeuble,immeuble,2,,supposé,"32, Rue Habib Thameur",Khereddine,690.0,977.4,36.826808,10.314233
-1365839916,villa,villa,2,,supposé,"30, Rue Habib Thameur",Khereddine,684.1,962.8,36.826676,10.314167
-1365839917,villa,villa,2,,supposé,"28, Rue Habib Thameur",Khereddine,671.0,950.3,36.826563,10.314020
-1365839918,villa,villa,2,,supposé,"26, Rue Habib Thameur",Khereddine,669.2,934.7,36.826423,10.314000
-1365839919,villa,villa,2,,supposé,"24, Rue Habib Thameur",Khereddine,665.0,923.2,36.826319,10.313954
+1365839916,villa,villa,1,,supposé,"30, Rue Habib Thameur",Khereddine,684.1,962.8,36.826676,10.314167
+1365839917,villa,villa,1,,supposé,"28, Rue Habib Thameur",Khereddine,671.0,950.3,36.826563,10.314020
+1365839918,villa,villa,1,,supposé,"26, Rue Habib Thameur",Khereddine,669.2,934.7,36.826423,10.314000
+1365839919,villa,villa,1,,supposé,"24, Rue Habib Thameur",Khereddine,665.0,923.2,36.826319,10.313954
 1365839920,café,immeuble,3,café,supposé,"23, Rue Habib Thameur",Khereddine,655.4,969.8,36.826739,10.313846
-1365839921,villa,villa,2,,supposé,"25, Rue Habib Thameur",Khereddine,677.4,1004.8,36.827055,10.314092
+1365839921,villa,villa,1,,supposé,"25, Rue Habib Thameur",Khereddine,677.4,1004.8,36.827055,10.314092
 1365839922,immeuble,immeuble,2,,supposé,"34, Rue Habib Thameur",Khereddine,703.8,992.3,36.826942,10.314388
 1365839923,immeuble,immeuble,3,,supposé,"23, Rue Mohamed Ali",Khereddine,720.5,975.7,36.826792,10.314575
 1365839924,maison,maison,2,,supposé,sans adresse,Khereddine,654.1,977.3,36.826807,10.313831
 1365839925,stade,immeuble,2,stade,"carte, terrain autour","9, Rue Abou Tammam",Khereddine,621.1,928.6,36.826368,10.313461
 1365839926,maison,maison,2,,supposé,"21, Rue Habib Thameur",Khereddine,654.4,949.6,36.826557,10.313834
-1365839927,maison,maison,2,,supposé,sans adresse,Khereddine,625.2,988.0,36.826903,10.313507
-1365839928,maison,maison,2,,supposé,sans adresse,Khereddine,638.4,984.9,36.826875,10.313655
-1365839929,villa,villa,2,,supposé,sans adresse,Khereddine,646.6,995.1,36.826967,10.313747
-1365839930,maison,maison,2,,supposé,sans adresse,Khereddine,622.1,1011.1,36.827111,10.313472
-1365839931,maison,maison,2,,supposé,"6, Rue du Docteur Skolly",Khereddine,659.5,1019.4,36.827186,10.313892
+1365839927,maison,maison,2,,supposé,"4, Impasse El Bayrouni",Khereddine,625.2,988.0,36.826903,10.313507
+1365839928,maison,maison,2,,supposé,"6, Impasse El Bayrouni",Khereddine,638.4,984.9,36.826875,10.313655
+1365839929,villa,villa,1,,supposé,"3, Impasse El Bayrouni",Khereddine,646.6,995.1,36.826967,10.313747
+1365839930,maison,maison,1,,supposé,"1, Impasse El Bayrouni",Khereddine,622.1,1011.1,36.827111,10.313472
+1365839931,maison,maison,1,,supposé,"6, Rue du Docteur Skolly",Khereddine,659.5,1019.4,36.827186,10.313892
 1365839932,immeuble,immeuble,3,,supposé,"26, Rue Ali Belhouane",Khereddine,633.1,1031.2,36.827293,10.313595
-1365839933,maison,maison,2,,supposé,sans adresse,Khereddine,612.1,996.4,36.826979,10.313361
-1365839934,villa,villa,2,,supposé,"2, Impasse Abou Tammam",Khereddine,549.4,996.3,36.826978,10.312658
-1365839935,maison,maison,2,,supposé,"11, Rue Ali Belhouane",Khereddine,559.5,985.0,36.826876,10.312771
-1365841026,pâtisserie,maison,2,pâtisserie,supposé,"1, Impasse Abou Tammam",Khereddine,538.2,1000.6,36.827016,10.312533
+1365839933,maison,maison,1,,supposé,"2, Impasse El Bayrouni",Khereddine,612.1,996.4,36.826979,10.313361
+1365839934,villa,villa,1,,supposé,"2, Impasse Abou Tammam",Khereddine,549.4,996.3,36.826978,10.312658
+1365839935,maison,maison,1,,supposé,"11, Rue Ali Belhouane",Khereddine,559.5,985.0,36.826876,10.312771
+1365841026,pâtisserie,maison,1,pâtisserie,supposé,"1, Impasse Abou Tammam",Khereddine,538.2,1000.6,36.827016,10.312533
 1365841027,pâtisserie,immeuble,3,pâtisserie,supposé,"72, Avenue Habib Bourguiba",Khereddine,508.6,991.9,36.826938,10.312200
 1365841028,boucherie,immeuble,3,boucherie,supposé,"68, Avenue Habib Bourguiba",Khereddine,464.9,909.8,36.826198,10.311710
 1365841029,immeuble,immeuble,3,,supposé,"66, Avenue Habib Bourguiba",Khereddine,452.5,894.9,36.826064,10.311571
-1365841030,villa,villa,2,,supposé,"1, Impasse Ahmed Kheireddine",Khereddine,482.5,897.5,36.826088,10.311908
-1365841031,maison,maison,2,,supposé,"3, Impasse Ahmed Kheireddine",Khereddine,484.5,917.5,36.826268,10.311930
-1365841032,villa,villa,2,,supposé,"5, Bain",Khereddine,475.4,883.3,36.825959,10.311828
-1365841033,maison,maison,2,,supposé,"3, Bain",Khereddine,467.7,868.3,36.825824,10.311741
-1365841034,restauration rapide,maison,2,restauration rapide,supposé,"3, Rue El Mamoun",Khereddine,458.5,854.5,36.825700,10.311638
-1365841035,maison,maison,2,,supposé,"1, Bain",Khereddine,463.1,844.9,36.825613,10.311691
-1365841036,villa,villa,2,,supposé,sans adresse,Khereddine,527.5,832.5,36.825502,10.312412
+1365841030,villa,villa,1,,supposé,"1, Impasse Ahmed Kheireddine",Khereddine,482.5,897.5,36.826088,10.311908
+1365841031,maison,maison,1,,supposé,"3, Impasse Ahmed Kheireddine",Khereddine,484.5,917.5,36.826268,10.311930
+1365841032,villa,villa,2,,supposé,"5, Impasse du Bain",Khereddine,475.4,883.3,36.825959,10.311828
+1365841033,maison,maison,1,,supposé,"3, Impasse du Bain",Khereddine,467.7,868.3,36.825824,10.311741
+1365841034,restauration rapide,maison,1,restauration rapide,supposé,"3, Rue El Mamoun",Khereddine,458.5,854.5,36.825700,10.311638
+1365841035,maison,maison,1,,supposé,"1, Impasse du Bain",Khereddine,463.1,844.9,36.825613,10.311691
+1365841036,villa,villa,1,,supposé,sans adresse,Khereddine,527.5,832.5,36.825502,10.312412
 1365841037,annexe,annexe,1,,supposé,"10, Rue Ali Belhouane",Khereddine,531.3,870.0,36.825839,10.312455
-1365841038,maison,maison,2,,supposé,"2, Impasse Ahmed Kheireddine",Khereddine,495.8,905.9,36.826163,10.312057
+1365841038,maison,maison,1,,supposé,"2, Impasse Ahmed Kheireddine",Khereddine,495.8,905.9,36.826163,10.312057
 1365841039,café,immeuble,2,café,supposé,"69, Avenue Habib Bourguiba",Khereddine,398.2,885.3,36.825978,10.310963
 1365841040,boulangerie,immeuble,2,boulangerie,supposé,"71, Avenue Habib Bourguiba",Khereddine,408.0,908.3,36.826185,10.311073
-1365841041,villa,villa,2,,supposé,sans adresse,Khereddine,419.2,935.5,36.826430,10.311199
-1365841042,station-service,maison,2,station-service,"carte, terrain autour","73, Avenue Habib Bourguiba",Khereddine,429.5,924.7,36.826333,10.311314
-1365841043,maison,maison,2,,supposé,"70, Avenue Habib Bourguiba",Khereddine,469.6,927.3,36.826356,10.311763
-1365841044,maison,maison,2,,supposé,"7, Rue Abou Tammam",Khereddine,594.1,943.5,36.826502,10.313158
+1365841041,villa,villa,1,,supposé,sans adresse,Khereddine,419.2,935.5,36.826430,10.311199
+1365841042,station-service,maison,1,station-service,"carte, terrain autour","73, Avenue Habib Bourguiba",Khereddine,429.5,924.7,36.826333,10.311314
+1365841043,maison,maison,1,,supposé,"70, Avenue Habib Bourguiba",Khereddine,469.6,927.3,36.826356,10.311763
+1365841044,maison,maison,1,,supposé,"7, Rue Abou Tammam",Khereddine,594.1,943.5,36.826502,10.313158
 1365841045,maison,maison,2,,supposé,"20, Rue Ali Belhouane",Khereddine,588.7,959.8,36.826649,10.313098
-1365841046,villa,villa,2,,supposé,sans adresse,Khereddine,604.6,958.2,36.826634,10.313276
+1365841046,villa,villa,1,,supposé,sans adresse,Khereddine,604.6,958.2,36.826634,10.313276
 1365841047,maison,maison,2,,supposé,"22, Rue Ali Belhouane",Khereddine,595.7,973.7,36.826774,10.313176
 1365841048,immeuble,immeuble,3,,supposé,"24, Rue Ali Belhouane",Khereddine,602.3,983.7,36.826864,10.313251
-1365841049,maison,maison,2,,supposé,"13, Rue Ali Belhouane",Khereddine,572.4,1002.1,36.827030,10.312915
-1365841050,maison,maison,2,,supposé,"15, Rue Ali Belhouane",Khereddine,584.9,1013.9,36.827136,10.313055
-1365841051,villa,villa,2,,supposé,"6, Impasse Abou Tammam",Khereddine,566.4,1027.5,36.827259,10.312848
+1365841049,maison,maison,1,,supposé,"13, Rue Ali Belhouane",Khereddine,572.4,1002.1,36.827030,10.312915
+1365841050,maison,maison,1,,supposé,"15, Rue Ali Belhouane",Khereddine,584.9,1013.9,36.827136,10.313055
+1365841051,villa,villa,1,,supposé,"6, Impasse Abou Tammam",Khereddine,566.4,1027.5,36.827259,10.312848
 1365841052,immeuble,immeuble,2,,supposé,"17, Rue Ali Belhouane",Khereddine,603.1,1046.6,36.827431,10.313260
 1365841053,maison,maison,2,,supposé,sans adresse,Khereddine,581.9,1053.1,36.827489,10.313022
-1365841054,tabac,maison,2,tabac,supposé,"2, Rue du Docteur Skolly",Khereddine,571.4,1068.2,36.827626,10.312904
+1365841054,tabac,maison,1,tabac,supposé,"2, Rue du Docteur Skolly",Khereddine,571.4,1068.2,36.827626,10.312904
 1365841055,coiffeur,maison,2,coiffeur,supposé,"76, Avenue Habib Bourguiba",Khereddine,533.0,1021.7,36.827207,10.312474
-1365841056,épicerie,maison,2,épicerie,supposé,"74, Avenue Habib Bourguiba",Khereddine,519.8,1010.0,36.827101,10.312326
+1365841056,épicerie,maison,1,épicerie,supposé,"74, Avenue Habib Bourguiba",Khereddine,519.8,1010.0,36.827101,10.312326
 1365841057,annexe,annexe,1,,supposé,sans adresse,Khereddine,530.6,1001.7,36.827026,10.312447
-1365841058,boulangerie,maison,2,boulangerie,supposé,"78, Avenue Habib Bourguiba",Khereddine,539.5,1040.4,36.827375,10.312547
+1365841058,boulangerie,maison,1,boulangerie,supposé,"78, Avenue Habib Bourguiba",Khereddine,539.5,1040.4,36.827375,10.312547
 1365841059,restauration rapide,immeuble,3,restauration rapide,carte,"80, Avenue Habib Bourguiba",Khereddine,545.9,1061.4,36.827564,10.312619
 1365841060,banque,immeuble,2,banque,supposé,"82, Avenue Habib Bourguiba",Khereddine,559.8,1080.8,36.827739,10.312774
 1365841061,maison,maison,2,,supposé,"19, Rue Ali Belhouane",Khereddine,626.2,1075.0,36.827687,10.313519
-1365841062,maison,maison,2,,supposé,"28, Rue Ali Belhouane",Khereddine,647.2,1068.4,36.827628,10.313754
-1365841063,restauration rapide,maison,2,restauration rapide,supposé,"79, Avenue Habib Bourguiba",Khereddine,506.7,1055.7,36.827513,10.312179
+1365841062,maison,maison,1,,supposé,"28, Rue Ali Belhouane",Khereddine,647.2,1068.4,36.827628,10.313754
+1365841063,restauration rapide,maison,1,restauration rapide,supposé,"79, Avenue Habib Bourguiba",Khereddine,506.7,1055.7,36.827513,10.312179
 1365841064,immeuble,immeuble,2,,supposé,sans adresse,Khereddine,500.7,1072.5,36.827665,10.312112
 1365841065,immeuble,immeuble,2,,supposé,"24, Rue Abou El Kacem Chebbi",Khereddine,487.0,1092.8,36.827847,10.311959
-1365841066,villa,villa,2,,supposé,"21, Rue Abou El Kacem Chebbi",Khereddine,452.5,1105.2,36.827959,10.311571
-1365841067,maison,maison,2,,supposé,"19, Rue Abou El Kacem Chebbi",Khereddine,443.5,1093.5,36.827853,10.311471
-1365841068,maison,maison,2,,supposé,sans adresse,Khereddine,429.8,1081.0,36.827741,10.311317
+1365841066,villa,villa,1,,supposé,"21, Rue Abou El Kacem Chebbi",Khereddine,452.5,1105.2,36.827959,10.311571
+1365841067,maison,maison,1,,supposé,"19, Rue Abou El Kacem Chebbi",Khereddine,443.5,1093.5,36.827853,10.311471
+1365841068,maison,maison,1,,supposé,sans adresse,Khereddine,429.8,1081.0,36.827741,10.311317
 1365841069,immeuble,immeuble,2,,supposé,"8, Rue de la Gare",Khereddine,424.5,1101.6,36.827927,10.311258
-1365841070,maison,maison,2,,supposé,"10, Rue de la Gare",Khereddine,429.0,1117.7,36.828072,10.311308
-1365841071,restaurant,maison,2,restaurant,supposé,"23, Rue Abou El Kacem Chebbi",Khereddine,469.6,1122.6,36.828116,10.311763
+1365841070,maison,maison,1,,supposé,"10, Rue de la Gare",Khereddine,429.0,1117.7,36.828072,10.311308
+1365841071,restaurant,maison,1,restaurant,supposé,"23, Rue Abou El Kacem Chebbi",Khereddine,469.6,1122.6,36.828116,10.311763
 1365841072,villa,villa,2,,supposé,"6, Rue de la Gare",Khereddine,406.8,1083.8,36.827766,10.311060
 1365841073,annexe,annexe,1,,supposé,"1, Rue Abou Tammam",Khereddine,392.9,1060.1,36.827552,10.310903
-1365841074,villa,villa,2,,supposé,"2, Rue de la Gare",Khereddine,386.6,1063.9,36.827587,10.310833
+1365841074,villa,villa,1,,supposé,"2, Rue de la Gare",Khereddine,386.6,1063.9,36.827587,10.310833
 1365841075,maison,maison,2,,supposé,"18, Rue Abou El Kacem Chebbi",Khereddine,419.6,980.4,36.826834,10.311202
 1365841076,immeuble,immeuble,2,,supposé,"60, Avenue Habib Bourguiba",Khereddine,385.9,776.2,36.824994,10.310825
-1365841077,villa,villa,2,,supposé,"2, زنقة الرمادة",Khereddine,442.6,773.4,36.824969,10.311461
-1365841078,villa,villa,2,,supposé,"1, Rue Ali Belhouane",Khereddine,428.1,740.7,36.824674,10.311298
+1365841077,villa,villa,1,,supposé,"2, Impasse Remada",Khereddine,442.6,773.4,36.824969,10.311461
+1365841078,villa,villa,1,,supposé,"1, Rue Ali Belhouane",Khereddine,428.1,740.7,36.824674,10.311298
 1365841079,épicerie,immeuble,3,épicerie,supposé,"21, Rue Mohamed Ali",Khereddine,688.0,916.1,36.826255,10.314211
 1365841080,maison,maison,2,,supposé,"9, Rue Mohamed Ali",Khereddine,607.1,766.9,36.824910,10.313304
 1365841416,école,maison,2,école,"carte, terrain autour","5, Rue Abou Tammam",Khereddine,475.0,1015.8,36.827154,10.311824
 1365841417,annexe,annexe,1,,supposé,"4, Impasse Abou Tammam",Khereddine,561.3,1017.4,36.827168,10.312791
 1365841418,immeuble,immeuble,2,,supposé,"4, Rue du Docteur Skolly",Khereddine,590.0,1067.3,36.827617,10.313113
-1365841419,villa,villa,2,,supposé,"1, Rue du Docteur Skolly",Khereddine,607.6,1087.3,36.827798,10.313310
+1365841419,villa,villa,1,,supposé,"1, Rue du Docteur Skolly",Khereddine,607.6,1087.3,36.827798,10.313310
 1365841420,immeuble,immeuble,3,,supposé,"23, Rue Ali Belhouane",Khereddine,627.5,1106.8,36.827973,10.313533
 1365841421,maison,maison,2,,supposé,"21, Rue Ali Belhouane",Khereddine,632.2,1089.0,36.827813,10.313586
 1365841422,immeuble,immeuble,3,,supposé,"30, Rue Ali Belhouane",Khereddine,672.0,1090.1,36.827823,10.314032
 1365841423,immeuble,immeuble,3,,supposé,"32, Rue Ali Belhouane",Khereddine,688.0,1105.3,36.827960,10.314211
 1365841424,maison d'hôtes,immeuble,3,maison d'hôtes,"carte, bâtiment le plus proche","2, Rue Ibrahim Ibn El Aghleb",Khereddine,689.8,1127.3,36.828158,10.314231
-1365841425,villa,villa,2,,supposé,sans adresse,Khereddine,705.1,1089.6,36.827818,10.314402
-1365841426,villa,villa,2,,supposé,"29, Rue Habib Thameur",Khereddine,711.2,1069.8,36.827640,10.314471
-1365841427,maison,maison,2,,supposé,sans adresse,Khereddine,696.2,1077.0,36.827705,10.314303
-1365841428,villa,villa,2,,supposé,"31, Rue Habib Thameur",Khereddine,720.7,1081.8,36.827748,10.314578
+1365841425,villa,villa,1,,supposé,sans adresse,Khereddine,705.1,1089.6,36.827818,10.314402
+1365841426,villa,villa,1,,supposé,"29, Rue Habib Thameur",Khereddine,711.2,1069.8,36.827640,10.314471
+1365841427,maison,maison,1,,supposé,sans adresse,Khereddine,696.2,1077.0,36.827705,10.314303
+1365841428,villa,villa,1,,supposé,"31, Rue Habib Thameur",Khereddine,720.7,1081.8,36.827748,10.314578
 1365841429,maison,maison,2,,supposé,"7, Rue du Docteur Skolly",Khereddine,681.5,1051.2,36.827473,10.314139
 1365841430,immeuble,immeuble,3,,supposé,"5, Rue du Docteur Skolly",Khereddine,670.3,1053.3,36.827491,10.314012
 1365841431,annexe,annexe,1,,supposé,sans adresse,Khereddine,672.4,1060.6,36.827557,10.314037
 1365841432,villa,villa,2,,supposé,"27, Rue Habib Thameur",Khereddine,699.0,1043.6,36.827404,10.314335
 1365841433,immeuble,immeuble,2,,supposé,"4, Rue du 13 Août",Khereddine,846.1,964.7,36.826693,10.315983
 1365841434,immeuble,immeuble,3,,supposé,"2, Rue du 13 Août",Khereddine,824.0,976.1,36.826795,10.315735
-1365841435,maison,maison,2,,supposé,"3, Rue du 13 Août",Khereddine,851.2,1002.7,36.827036,10.316040
+1365841435,maison,maison,1,,supposé,"3, Rue du 13 Août",Khereddine,851.2,1002.7,36.827036,10.316040
 1365841436,agence immobilière,immeuble,2,agence immobilière,supposé,"1, Rue du 13 Août",Khereddine,838.1,1012.8,36.827127,10.315894
-1365841437,maison,maison,2,,supposé,"5, Rue du 13 Août",Khereddine,866.3,1005.6,36.827061,10.316210
-1365841438,maison,maison,2,,supposé,"7, Rue du 13 Août",Khereddine,876.1,1017.0,36.827164,10.316319
-1365841439,maison,maison,2,,supposé,"6, Rue Ibrahim Ibn El Aghleb",Khereddine,854.3,1031.7,36.827297,10.316074
+1365841437,maison,maison,1,,supposé,"5, Rue du 13 Août",Khereddine,866.3,1005.6,36.827061,10.316210
+1365841438,maison,maison,1,,supposé,"7, Rue du 13 Août",Khereddine,876.1,1017.0,36.827164,10.316319
+1365841439,maison,maison,1,,supposé,"6, Rue Ibrahim Ibn El Aghleb",Khereddine,854.3,1031.7,36.827297,10.316074
 1365841440,annexe,annexe,1,,supposé,sans adresse,Khereddine,861.3,1022.7,36.827216,10.316154
 1365841441,immeuble,immeuble,3,,supposé,"24, Rue Mohamed Ali",Khereddine,780.0,1012.0,36.827119,10.315242
 1365841442,maison,maison,2,,supposé,"26, Rue Mohamed Ali",Khereddine,805.3,1037.1,36.827345,10.315525
 1365841443,maison,maison,2,,supposé,"22, Rue Mohamed Ali",Khereddine,768.9,994.1,36.826958,10.315118
 1365841444,immeuble,immeuble,3,,supposé,"9, Rue du 13 Août",Khereddine,889.2,1047.7,36.827441,10.316466
-1365841445,villa,villa,2,,supposé,"3, Rue Ibrahim Ibn El Aghleb",Khereddine,838.0,1073.6,36.827675,10.315892
-1365841446,épicerie,maison,2,épicerie,supposé,"30, Rue Mohamed Ali",Khereddine,822.5,1083.3,36.827762,10.315719
-1365841447,villa,villa,2,,supposé,"21, Rue du Général Khaireddine",Khereddine,852.1,1098.4,36.827898,10.316050
-1365841448,villa,villa,2,,supposé,"19, Rue du Général Khaireddine",Khereddine,847.6,1087.8,36.827803,10.316000
+1365841445,villa,villa,1,,supposé,"3, Rue Ibrahim Ibn El Aghleb",Khereddine,838.0,1073.6,36.827675,10.315892
+1365841446,épicerie,maison,1,épicerie,supposé,"30, Rue Mohamed Ali",Khereddine,822.5,1083.3,36.827762,10.315719
+1365841447,villa,villa,1,,supposé,"21, Rue du Général Khaireddine",Khereddine,852.1,1098.4,36.827898,10.316050
+1365841448,villa,villa,1,,supposé,"19, Rue du Général Khaireddine",Khereddine,847.6,1087.8,36.827803,10.316000
 1365841449,immeuble,immeuble,3,,supposé,"28, Rue Mohamed Ali",Khereddine,802.7,1060.1,36.827552,10.315497
 1365841450,annexe,annexe,1,,supposé,"4, Rue Ibrahim Ibn El Aghleb",Khereddine,820.6,1056.4,36.827520,10.315698
-1365841451,café,maison,2,café,supposé,"27, Rue Mohamed Ali",Khereddine,764.2,1050.2,36.827463,10.315065
+1365841451,café,maison,1,café,supposé,"27, Rue Mohamed Ali",Khereddine,764.2,1050.2,36.827463,10.315065
 1365841452,immeuble,immeuble,3,,supposé,"38, Rue Habib Thameur",Khereddine,745.1,1060.2,36.827554,10.314851
 1365841453,immeuble,immeuble,3,,supposé,"36, Rue Habib Thameur",Khereddine,739.8,1039.4,36.827366,10.314792
 1365841454,immeuble,immeuble,2,,supposé,"9, Rue du Docteur Skolly",Khereddine,720.9,1026.0,36.827245,10.314580
@@ -914,61 +914,61 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 1365841459,maison,maison,2,,supposé,"1, Rue Ibrahim Ibn El Aghleb",Khereddine,790.3,1094.8,36.827866,10.315357
 1365841460,maison,maison,2,,supposé,"29, Rue Mohamed Ali",Khereddine,797.8,1105.9,36.827966,10.315441
 1365841461,bureau,immeuble,3,bureau,supposé,"31, Rue Mohamed Ali",Khereddine,808.5,1111.4,36.828015,10.315562
-1365841462,maison,maison,2,,supposé,"35, Rue Mohamed Ali",Khereddine,821.7,1134.8,36.828225,10.315709
-1365841463,villa,villa,2,,supposé,"40, Rue Habib Thameur",Khereddine,786.6,1131.6,36.828197,10.315316
+1365841462,maison,maison,1,,supposé,"35, Rue Mohamed Ali",Khereddine,821.7,1134.8,36.828225,10.315709
+1365841463,villa,villa,1,,supposé,"40, Rue Habib Thameur",Khereddine,786.6,1131.6,36.828197,10.315316
 1365841464,immeuble,immeuble,3,,supposé,"33, Rue Habib Thameur",Khereddine,747.3,1132.1,36.828202,10.314876
 1365841465,maison,maison,2,,supposé,"33, Rue Mohamed Ali",Khereddine,811.8,1126.1,36.828147,10.315598
 1365842707,maison,maison,2,,supposé,sans adresse,Casino,208.5,807.1,36.825273,10.308837
-1365842708,villa,villa,2,,supposé,sans adresse,Casino,263.8,775.7,36.824990,10.309457
-1365842709,police,entrepôt,1,police,"carte, terrain autour",sans adresse,Casino,93.5,869.0,36.825831,10.307548
-1365842710,maison,maison,2,,supposé,sans adresse,Casino,28.8,659.8,36.823945,10.306822
+1365842708,villa,villa,1,,supposé,sans adresse,Casino,263.8,775.7,36.824990,10.309457
+1365842709,police,entrepôt,1,police,"carte, terrain autour","1, Digue du Lac",Casino,93.5,869.0,36.825831,10.307548
+1365842710,maison,maison,1,,supposé,sans adresse,Casino,28.8,659.8,36.823945,10.306822
 1365842711,café,maison,2,café,supposé,"7, Rue de l'Avenir",La Goulette Neuve,-6.7,432.3,36.821895,10.306425
-1365842712,immeuble,immeuble,3,,supposé,"14, Rue de l'Avenir",Casino,74.9,549.8,36.822954,10.307340
-1365842713,villa,villa,2,,supposé,sans adresse,Casino,137.4,538.5,36.822853,10.308040
-1365842716,villa,villa,2,,supposé,"1, Rue de Korbous",La Goulette Neuve,-160.2,58.8,36.818530,10.304704
-1365842717,maison,maison,2,,supposé,sans adresse,Avenue Franklin-Roosevelt,-37.9,-8.7,36.817922,10.306075
+1365842712,maison,maison,1,,supposé,"14, Rue de l'Avenir",Casino,74.9,549.8,36.822954,10.307340
+1365842713,villa,villa,1,,supposé,sans adresse,Casino,137.4,538.5,36.822853,10.308040
+1365842716,villa,villa,1,,supposé,"1, Rue de Korbous",La Goulette Neuve,-160.2,58.8,36.818530,10.304704
+1365842717,maison,maison,1,,supposé,sans adresse,Avenue Franklin-Roosevelt,-37.9,-8.7,36.817922,10.306075
 1365842718,immeuble,immeuble,2,,supposé,"5, Rue de Damas",La Goulette Neuve,-204.6,-3.8,36.817965,10.304207
-1365842721,villa,villa,2,,supposé,"11, Rue des Écoles",La Goulette Neuve,-169.7,-4.2,36.817962,10.304598
-1365842722,villa,villa,2,,supposé,sans adresse,La Goulette Neuve,-179.5,2.4,36.818021,10.304488
-1365842723,maison,maison,2,,supposé,"2, Avenue du 2 Mars 1934",La Goulette Neuve,-194.3,10.0,36.818090,10.304323
-1365842724,maison,maison,2,,supposé,"4, Avenue du 2 Mars 1934",La Goulette Neuve,-186.3,16.8,36.818151,10.304412
+1365842721,villa,villa,1,,supposé,"11, Rue des Écoles",La Goulette Neuve,-169.7,-4.2,36.817962,10.304598
+1365842722,villa,villa,1,,supposé,sans adresse,La Goulette Neuve,-179.5,2.4,36.818021,10.304488
+1365842723,maison,maison,1,,supposé,"4, Avenue du 2 Mars 1934",La Goulette Neuve,-194.3,10.0,36.818090,10.304323
+1365842724,maison,maison,1,,supposé,"6, Avenue du 2 Mars 1934",La Goulette Neuve,-186.3,16.8,36.818151,10.304412
 1365842725,immeuble,immeuble,3,,supposé,"4, Rue de Korbous",La Goulette Neuve,-165.0,36.5,36.818329,10.304651
 1365842726,maison,maison,2,,supposé,"2, Rue de Korbous",La Goulette Neuve,-174.5,43.3,36.818390,10.304544
 1365842727,maison,maison,2,,supposé,sans adresse,La Goulette Neuve,-173.7,24.0,36.818216,10.304553
-1365842728,maison,maison,2,,supposé,"6, Avenue du 2 Mars 1934",La Goulette Neuve,-184.1,31.4,36.818283,10.304436
-1365842729,immeuble,immeuble,3,,supposé,"8, Avenue du 2 Mars 1934",La Goulette Neuve,-152.3,67.4,36.818608,10.304793
-1365842730,restaurant,immeuble,3,restaurant,supposé,"10, Avenue du 2 Mars 1934",La Goulette Neuve,-144.2,74.2,36.818669,10.304883
-1365842731,poissonnerie,maison,2,poissonnerie,supposé,"3, Rue de Korbous",La Goulette Neuve,-153.3,53.9,36.818485,10.304781
-1365842732,maison,maison,2,,supposé,"7, Rue de Korbous",La Goulette Neuve,-136.1,36.1,36.818326,10.304975
-1365842733,maison,maison,2,,supposé,"5, Rue de Korbous",La Goulette Neuve,-147.3,43.4,36.818391,10.304850
-1365842734,maison,maison,2,,supposé,sans adresse,La Goulette Neuve,-138.3,50.9,36.818459,10.304950
+1365842728,maison,maison,2,,supposé,"8, Avenue du 2 Mars 1934",La Goulette Neuve,-184.1,31.4,36.818283,10.304436
+1365842729,immeuble,immeuble,3,,supposé,"10, Avenue du 2 Mars 1934",La Goulette Neuve,-152.3,67.4,36.818608,10.304793
+1365842730,restaurant,immeuble,3,restaurant,supposé,"12, Avenue du 2 Mars 1934",La Goulette Neuve,-144.2,74.2,36.818669,10.304883
+1365842731,poissonnerie,maison,1,poissonnerie,supposé,"3, Rue de Korbous",La Goulette Neuve,-153.3,53.9,36.818485,10.304781
+1365842732,maison,maison,1,,supposé,"7, Rue de Korbous",La Goulette Neuve,-136.1,36.1,36.818326,10.304975
+1365842733,maison,maison,1,,supposé,"5, Rue de Korbous",La Goulette Neuve,-147.3,43.4,36.818391,10.304850
+1365842734,maison,maison,1,,supposé,sans adresse,La Goulette Neuve,-138.3,50.9,36.818459,10.304950
 1365842735,maison,maison,2,,supposé,sans adresse,La Goulette Neuve,-143.1,57.1,36.818515,10.304896
 1365842736,annexe,annexe,1,,supposé,sans adresse,La Goulette Neuve,-146.8,60.6,36.818546,10.304855
 1365842737,annexe,annexe,1,,supposé,sans adresse,La Goulette Neuve,-143.3,65.4,36.818589,10.304894
-1365842738,maison,maison,2,,supposé,"1, Rue de Tripoli",La Goulette Neuve,-127.6,45.8,36.818413,10.305070
+1365842738,maison,maison,1,,supposé,"1, Rue de Tripoli",La Goulette Neuve,-127.6,45.8,36.818413,10.305070
 1365842739,annexe,annexe,1,,supposé,sans adresse,La Goulette Neuve,-25.2,284.8,36.820566,10.306217
 1365842740,annexe,annexe,1,,supposé,sans adresse,La Goulette Neuve,-3.9,313.0,36.820821,10.306456
 1365842741,bureau,immeuble,4,bureau,supposé,"35, Avenue Habib Bourguiba","Centre, avenue Habib-Bourguiba",37.7,244.7,36.820205,10.306922
 1365851620,villa,villa,2,,supposé,sans adresse,Avenue Franklin-Roosevelt,-114.9,-227.3,36.815951,10.305213
 1365851621,maison,maison,2,,supposé,sans adresse,Petite Sicile,-240.5,-213.8,36.816073,10.303804
 1365851622,annexe,annexe,1,,supposé,"3, Rue de la Mosquée",Petite Sicile,-168.6,-325.9,36.815063,10.304610
-1365851624,maison,maison,1,,supposé,sans adresse,Le Bac et bord du port,-67.8,-642.5,36.812210,10.305740
+1365851624,maison,maison,1,,supposé,"1, Rue du Bastion",Le Bac et bord du port,-67.8,-642.5,36.812210,10.305740
 1365851625,usine,annexe,1,usine,"carte, terrain autour",sans adresse,Le Bac et bord du port,-328.5,-530.4,36.813220,10.302818
-1365851626,usine,entrepôt,1,usine,"carte, terrain autour",sans adresse,Le Bac et bord du port,-117.8,-719.6,36.811515,10.305180
-1365851627,bâtiment du port,entrepôt,1,bâtiment du port,"carte, terrain autour",sans adresse,Le Bac et bord du port,-291.3,-717.7,36.811533,10.303235
-1365851628,bâtiment du port,entrepôt,1,bâtiment du port,"carte, terrain autour",sans adresse,Le Bac et bord du port,-344.1,-826.0,36.810557,10.302643
-1365851629,maison,maison,1,,supposé,sans adresse,Le Bac et bord du port,78.6,-854.8,36.810297,10.307381
-1365851630,zone militaire,entrepôt,1,zone militaire,"carte, terrain autour",sans adresse,Le Bac et bord du port,14.8,-749.0,36.811251,10.306666
-1365851631,zone militaire,entrepôt,1,zone militaire,"carte, terrain autour",sans adresse,Le Bac et bord du port,-33.8,-788.6,36.810894,10.306121
-1365851632,maison,maison,1,,supposé,sans adresse,Le Bac et bord du port,-15.4,-982.1,36.809150,10.306327
-1365851633,entrepôt,entrepôt,1,,supposé,sans adresse,Le Bac et bord du port,-4.5,-966.8,36.809289,10.306450
-1365851634,maison,maison,1,,supposé,sans adresse,Le Bac et bord du port,8.4,-985.5,36.809119,10.306594
-1365851635,maison,maison,2,,supposé,sans adresse,Le Bac et bord du port,26.2,-979.5,36.809174,10.306793
-1365851637,usine,entrepôt,1,usine,"carte, terrain autour",sans adresse,Le Bac et bord du port,20.2,-1130.1,36.807817,10.306726
-1365851638,usine,entrepôt,1,usine,"carte, terrain autour",sans adresse,Le Bac et bord du port,44.3,-1150.7,36.807631,10.306997
-1365851639,usine,entrepôt,1,usine,"carte, terrain autour",sans adresse,Le Bac et bord du port,37.0,-1138.7,36.807739,10.306915
-1365851640,maison,maison,1,,supposé,sans adresse,Le Bac et bord du port,-55.3,-1033.4,36.808688,10.305880
-1365851641,station-service,maison,2,station-service,"carte, terrain autour",sans adresse,Le Bac et bord du port,-656.3,-202.7,36.816173,10.299145
+1365851626,usine,entrepôt,1,usine,"carte, terrain autour","2, Rue des Filets",Le Bac et bord du port,-117.8,-719.6,36.811515,10.305180
+1365851627,bâtiment du port,entrepôt,1,bâtiment du port,"carte, terrain autour","3, Rue du Sextant",Le Bac et bord du port,-291.3,-717.7,36.811533,10.303235
+1365851628,bâtiment du port,entrepôt,1,bâtiment du port,"carte, terrain autour","2, Rue des Entrepôts",Le Bac et bord du port,-344.1,-826.0,36.810557,10.302643
+1365851629,maison,maison,1,,supposé,"4, Rue des Chalutiers",Le Bac et bord du port,78.6,-854.8,36.810297,10.307381
+1365851630,zone militaire,entrepôt,1,zone militaire,"carte, terrain autour","4, Rue du Bastion",Le Bac et bord du port,14.8,-749.0,36.811251,10.306666
+1365851631,zone militaire,entrepôt,1,zone militaire,"carte, terrain autour","2, Rue du Bastion",Le Bac et bord du port,-33.8,-788.6,36.810894,10.306121
+1365851632,maison,maison,1,,supposé,"2, Rue des Marins",Le Bac et bord du port,-15.4,-982.1,36.809150,10.306327
+1365851633,entrepôt,entrepôt,1,,supposé,"1, Rue des Marins",Le Bac et bord du port,-4.5,-966.8,36.809289,10.306450
+1365851634,maison,maison,1,,supposé,"3, Rue des Marins",Le Bac et bord du port,8.4,-985.5,36.809119,10.306594
+1365851635,maison,maison,2,,supposé,"5, Rue des Marins",Le Bac et bord du port,26.2,-979.5,36.809174,10.306793
+1365851637,usine,entrepôt,1,usine,"carte, terrain autour","4, Quai du Môle",Le Bac et bord du port,20.2,-1130.1,36.807817,10.306726
+1365851638,usine,entrepôt,1,usine,"carte, terrain autour","6, Quai du Môle",Le Bac et bord du port,44.3,-1150.7,36.807631,10.306997
+1365851639,usine,entrepôt,1,usine,"carte, terrain autour","8, Quai du Môle",Le Bac et bord du port,37.0,-1138.7,36.807739,10.306915
+1365851640,maison,maison,1,,supposé,"6, Avenue des Croisières",Le Bac et bord du port,-55.3,-1033.4,36.808688,10.305880
+1365851641,station-service,immeuble,3,station-service,"carte, terrain autour","1, Avenue du 1er Juin 1955",Le Bac et bord du port,-656.3,-202.7,36.816173,10.299145
 1365851642,maison,maison,2,,supposé,sans adresse,Le Bac et bord du port,-1099.0,-596.9,36.812621,10.294183
 1365851643,café,villa,1,café,"carte, bâtiment le plus proche",sans adresse,Le Bac et bord du port,-1111.9,-596.3,36.812627,10.294037
 1365851644,annexe,annexe,1,,supposé,sans adresse,Le Bac et bord du port,-1108.3,-583.8,36.812739,10.294079
@@ -982,9 +982,9 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 1365940015,salle de sport,immeuble,4,salle de sport,supposé,"78, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,402.4,451.2,36.822066,10.311010
 1365940016,bar,immeuble,4,bar,carte,"57, Avenue de la République",Avenue Franklin-Roosevelt,416.8,445.1,36.822011,10.311171
 1365940017,annexe,annexe,1,,supposé,"82, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,431.1,490.7,36.822422,10.311332
-1367354588,maison,maison,2,,supposé,"5, Rue Hassen Bakkouch",La Goulette Neuve,-255.5,58.6,36.818528,10.303637
-1367354589,villa,villa,2,,supposé,sans adresse,La Goulette Neuve,-261.3,63.0,36.818567,10.303571
-1367357724,immeuble,immeuble,3,,supposé,sans adresse,Front de mer,107.3,47.3,36.818426,10.307702
+1367354588,maison,maison,1,,supposé,"7, Rue Hassen Bakkouch",La Goulette Neuve,-255.5,58.6,36.818528,10.303637
+1367354589,villa,villa,1,,supposé,sans adresse,La Goulette Neuve,-261.3,63.0,36.818567,10.303571
+1367357724,immeuble,immeuble,3,,supposé,"4, Rue de Nefta",Front de mer,107.3,47.3,36.818426,10.307702
 1367357725,villa,villa,2,,supposé,sans adresse,Front de mer,102.7,-1.0,36.817991,10.307651
 1367357727,villa,villa,2,,supposé,"10, Rue El Farabi",Front de mer,498.4,500.7,36.822512,10.312086
 1367357728,immeuble,immeuble,3,,supposé,"8, Rue El Farabi",Avenue Franklin-Roosevelt,483.0,511.4,36.822608,10.311913
@@ -997,17 +997,17 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 1367987493,immeuble,immeuble,4,,supposé,"27, Avenue de la République",Front de mer,10.9,-144.3,36.816700,10.306623
 1367987494,café,immeuble,4,café,carte,"29, Avenue de la République",Front de mer,27.3,-139.4,36.816744,10.306806
 1367987495,immeuble,immeuble,3,,supposé,"6, Rue de Soliman",Front de mer,13.4,-129.1,36.816836,10.306651
-1367987496,pâtisserie,immeuble,4,pâtisserie,supposé,"18, Rue Hassen Bakkouch",Front de mer,27.9,-122.7,36.816894,10.306812
+1367987496,pâtisserie,immeuble,4,pâtisserie,supposé,"26, Rue Hassen Bakkouch",Front de mer,27.9,-122.7,36.816894,10.306812
 1367987497,café,immeuble,4,café,carte,"7, Rue d'El Qods",Front de mer,101.6,-28.2,36.817746,10.307639
 1367987498,immeuble,immeuble,3,,supposé,"33, Avenue de la République",Front de mer,115.3,-7.7,36.817931,10.307792
 1367987499,immeuble,immeuble,3,,supposé,"31, Avenue de la République",Front de mer,108.0,-17.8,36.817840,10.307711
 1367987500,café,immeuble,3,café,"carte, bâtiment le plus proche","35, Avenue de la République",Front de mer,116.6,10.9,36.818098,10.307806
 1367987501,café,villa,2,café,carte,"37, Avenue de la République",Front de mer,141.9,41.0,36.818369,10.308090
-1367987502,immeuble,immeuble,4,,supposé,sans adresse,Front de mer,128.7,67.8,36.818611,10.307943
+1367987502,immeuble,immeuble,4,,supposé,"2, Rue de Djerba",Front de mer,128.7,67.8,36.818611,10.307943
 1367987504,immeuble,immeuble,3,,supposé,"7, Rue Fattouma Bourguiba",Avenue Franklin-Roosevelt,190.8,175.4,36.819581,10.308638
 1367987505,immeuble,immeuble,3,,supposé,"9, Rue Ibn Rochd",Avenue Franklin-Roosevelt,233.1,232.1,36.820091,10.309112
 1367987506,restauration rapide,immeuble,4,restauration rapide,supposé,"56, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,257.9,284.4,36.820563,10.309390
-1367987507,café,immeuble,3,café,carte,sans adresse,Avenue Franklin-Roosevelt,302.0,330.0,36.820974,10.309884
+1367987507,café,immeuble,3,café,carte,"2, Rue des Mouettes",Avenue Franklin-Roosevelt,302.0,330.0,36.820974,10.309884
 1369404577,immeuble,immeuble,4,,supposé,"43, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,261.6,337.7,36.821043,10.309432
 1369404578,entrepôt,immeuble,4,entrepôt,supposé,"45, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,270.1,352.9,36.821180,10.309527
 1369404580,restaurant,immeuble,4,restaurant,carte,"51, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,301.8,386.8,36.821485,10.309883
@@ -1040,12 +1040,12 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 1369407174,villa,villa,2,,supposé,"24, Rue Ibn Khaldoun",Casino,384.4,597.6,36.823385,10.310809
 1369407175,immeuble,immeuble,3,,supposé,"20, Rue Ibn Khaldoun",Casino,362.8,571.8,36.823152,10.310566
 1369407176,villa,villa,2,,supposé,"18, Rue Ibn Khaldoun",Casino,356.3,558.8,36.823035,10.310493
-1369407178,villa,villa,2,,supposé,"7, Rue El Farabi",Casino,412.3,606.0,36.823461,10.311121
+1369407178,villa,villa,1,,supposé,"7, Rue El Farabi",Casino,412.3,606.0,36.823461,10.311121
 1369407179,immeuble,immeuble,3,,supposé,"6, Rue de Paris",Casino,339.1,616.5,36.823555,10.310300
 1369407180,immeuble,immeuble,3,,supposé,"5, Rue de Paris",Casino,309.4,616.7,36.823558,10.309968
 1369407181,immeuble,immeuble,4,,supposé,"56, Avenue Habib Bourguiba",Casino,305.4,644.6,36.823809,10.309923
 1369407182,salle de sport,immeuble,3,salle de sport,supposé,"54, Avenue Habib Bourguiba",Casino,288.4,612.2,36.823517,10.309732
-1369407183,villa,villa,2,,supposé,"1, Rue de Paris",Casino,286.1,584.7,36.823269,10.309706
+1369407183,villa,villa,1,,supposé,"1, Rue de Paris",Casino,286.1,584.7,36.823269,10.309706
 1369407184,immeuble,immeuble,3,,supposé,"2, Avenue Pasteur",Casino,283.3,536.7,36.822836,10.309676
 1369407185,immeuble,immeuble,3,,supposé,"2, Rue de Paris",Casino,297.8,572.5,36.823159,10.309837
 1369407186,immeuble,immeuble,3,,supposé,"4, Rue de Paris",Casino,313.2,583.0,36.823254,10.310010
@@ -1071,17 +1071,17 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 1369407882,restaurant,immeuble,4,restaurant,carte,"39, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,231.9,285.2,36.820570,10.309099
 1369407883,coiffeur,immeuble,4,coiffeur,supposé,"31, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,181.6,242.8,36.820188,10.308536
 1369407884,maison,maison,2,,supposé,sans adresse,"Centre, avenue Habib-Bourguiba",123.2,279.0,36.820515,10.307881
-1369778920,immeuble,immeuble,3,,supposé,sans adresse,Petite Sicile,-582.0,-157.6,36.816580,10.299977
-1369778921,immeuble,immeuble,5,,supposé,sans adresse,Petite Sicile,-604.3,-201.0,36.816189,10.299727
-1369778923,café,immeuble,4,café,carte,sans adresse,Petite Sicile,-569.8,-242.6,36.815814,10.300114
-1369778924,maison,maison,2,,supposé,"2, Rue de Phénicie",Petite Sicile,-493.8,-201.9,36.816181,10.300966
-1369778925,villa,villa,2,,supposé,"1, Rue Hammadi Ben Ammar",Petite Sicile,-484.3,-213.9,36.816073,10.301072
+1369778920,immeuble,immeuble,3,,supposé,"3, Rue de Palerme",Petite Sicile,-582.0,-157.6,36.816580,10.299977
+1369778921,immeuble,immeuble,5,,supposé,"2, Rue de Palerme",Petite Sicile,-604.3,-201.0,36.816189,10.299727
+1369778923,café,immeuble,4,café,carte,"3, Avenue du 1er Juin 1955",Petite Sicile,-569.8,-242.6,36.815814,10.300114
+1369778924,maison,maison,1,,supposé,"2, Rue de Phénicie",Petite Sicile,-493.8,-201.9,36.816181,10.300966
+1369778925,villa,villa,1,,supposé,"1, Rue Hammadi Ben Ammar",Petite Sicile,-484.3,-213.9,36.816073,10.301072
 1369778926,maison,maison,2,,supposé,"3, Rue Hammadi Ben Ammar",Petite Sicile,-477.2,-218.5,36.816031,10.301152
 1369778927,église,maison,2,église,"carte, terrain autour",sans adresse,Petite Sicile,-457.1,-210.9,36.816100,10.301377
-1369778929,immeuble,immeuble,2,,supposé,sans adresse,Petite Sicile,-530.5,-263.8,36.815623,10.300554
+1369778929,immeuble,immeuble,2,,supposé,"4, Rue de Catane",Petite Sicile,-530.5,-263.8,36.815623,10.300554
 1369778931,immeuble,immeuble,4,,supposé,"3, Rue El Edrissi",Petite Sicile,-426.3,-310.5,36.815202,10.301723
-1369791457,immeuble,immeuble,3,,supposé,sans adresse,Petite Sicile,-556.4,-178.1,36.816395,10.300264
-1369791458,station-service,maison,2,station-service,"carte, terrain autour",sans adresse,Petite Sicile,-628.4,-218.5,36.816031,10.299457
+1369791457,immeuble,immeuble,3,,supposé,"4, Rue de Palerme",Petite Sicile,-556.4,-178.1,36.816395,10.300264
+1369791458,station-service,maison,1,station-service,"carte, terrain autour","4, Avenue du 1er Juin 1955",Petite Sicile,-628.4,-218.5,36.816031,10.299457
 1369791459,villa,villa,2,,supposé,"6, Rue Ibn Sina",Avenue Franklin-Roosevelt,294.8,414.0,36.821731,10.309804
 1369791460,café,immeuble,3,café,supposé,"53, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,332.4,405.7,36.821656,10.310225
 1369791461,villa,villa,2,,supposé,"5, Rue Ibn Sina",Avenue Franklin-Roosevelt,323.2,412.4,36.821716,10.310122
@@ -1098,24 +1098,24 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 1369791472,immeuble,immeuble,3,,supposé,"19, Rue Cheikh Abdelaziz Thaalbi",Casino,437.9,620.8,36.823594,10.311407
 1369791473,immeuble,immeuble,4,,supposé,"44, Avenue Habib Bourguiba","Centre, avenue Habib-Bourguiba",164.1,381.1,36.821434,10.308339
 1369791474,café,immeuble,4,café,"carte, bâtiment le plus proche","72, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,356.0,391.5,36.821527,10.310490
-1369794838,immeuble,immeuble,2,,supposé,"2, Rue Hassen Bakkouch",La Goulette Neuve,-245.8,38.4,36.818346,10.303745
-1369794839,villa,villa,2,,supposé,"4, Rue Hassen Bakkouch",La Goulette Neuve,-226.9,65.5,36.818590,10.303957
-1369794840,villa,villa,2,,supposé,"6, Rue Hassen Bakkouch",La Goulette Neuve,-218.1,72.6,36.818654,10.304055
-1369794841,maison,maison,2,,supposé,"8, Rue Hassen Bakkouch",La Goulette Neuve,-212.9,80.4,36.818725,10.304114
+1369794838,immeuble,immeuble,2,,supposé,"10, Rue Hassen Bakkouch",La Goulette Neuve,-245.8,38.4,36.818346,10.303745
+1369794839,villa,villa,2,,supposé,"12, Rue Hassen Bakkouch",La Goulette Neuve,-226.9,65.5,36.818590,10.303957
+1369794840,villa,villa,2,,supposé,"14, Rue Hassen Bakkouch",La Goulette Neuve,-218.1,72.6,36.818654,10.304055
+1369794841,maison,maison,2,,supposé,"16, Rue Hassen Bakkouch",La Goulette Neuve,-212.9,80.4,36.818725,10.304114
 1369794842,immeuble,immeuble,2,,supposé,"9, Rue de Tripoli",La Goulette Neuve,-76.5,149.3,36.819345,10.305642
-1369794843,villa,villa,2,,supposé,"9, Rue Del Jazaier",La Goulette Neuve,-111.6,113.5,36.819022,10.305250
+1369794843,villa,villa,1,,supposé,"9, Rue Del Jazaier",La Goulette Neuve,-111.6,113.5,36.819022,10.305250
 1369794844,poissonnerie,immeuble,3,poissonnerie,supposé,"7, Rue de Tripoli",La Goulette Neuve,-91.6,124.3,36.819120,10.305473
-1369794845,maison,maison,2,,supposé,"11, Rue Del Jazaier",La Goulette Neuve,-98.6,103.4,36.818932,10.305395
+1369794845,maison,maison,1,,supposé,"11, Rue Del Jazaier",La Goulette Neuve,-98.6,103.4,36.818932,10.305395
 1369794846,téléphonie,immeuble,4,téléphonie,supposé,"25, Avenue Habib Bourguiba","Centre, avenue Habib-Bourguiba",-22.0,130.2,36.819173,10.306253
 1369794847,immeuble,immeuble,4,,supposé,"23, Avenue Habib Bourguiba","Centre, avenue Habib-Bourguiba",-33.1,117.7,36.819061,10.306129
 1369794848,immeuble,immeuble,3,,supposé,"2, Passage de Cordoue","Centre, avenue Habib-Bourguiba",-33.7,126.4,36.819139,10.306122
 1369794849,immeuble,immeuble,5,,supposé,"41, Avenue Habib Bourguiba","Centre, avenue Habib-Bourguiba",69.1,293.8,36.820647,10.307275
-1369794850,villa,villa,2,,supposé,"8, Rue de Marrakech","Centre, avenue Habib-Bourguiba",88.6,382.7,36.821449,10.307492
-1369794851,villa,villa,2,,supposé,sans adresse,La Goulette Neuve,-115.8,317.7,36.820863,10.305202
-1369794852,annexe,annexe,1,,supposé,sans adresse,La Goulette Neuve,-43.7,348.4,36.821139,10.306010
+1369794850,villa,villa,1,,supposé,"8, Rue de Marrakech","Centre, avenue Habib-Bourguiba",88.6,382.7,36.821449,10.307492
+1369794851,villa,villa,1,,supposé,"11, Rue du Lac",La Goulette Neuve,-115.8,317.7,36.820863,10.305202
+1369794852,annexe,annexe,1,,supposé,"20, Rue du Lac",La Goulette Neuve,-43.7,348.4,36.821139,10.306010
 1369794853,annexe,annexe,1,,supposé,"1, Rue Abou El Ala El Maari",La Goulette Neuve,-143.7,217.9,36.819964,10.304889
-1369794854,villa,villa,2,,supposé,sans adresse,La Goulette Neuve,-201.5,218.3,36.819967,10.304242
-1369794855,maison,maison,2,,supposé,sans adresse,La Goulette Neuve,-224.0,211.7,36.819907,10.303990
+1369794854,villa,villa,1,,supposé,"7, Rue du Lac",La Goulette Neuve,-201.5,218.3,36.819967,10.304242
+1369794855,maison,maison,1,,supposé,sans adresse,La Goulette Neuve,-224.0,211.7,36.819907,10.303990
 1369794856,quincaillerie,immeuble,3,quincaillerie,supposé,"4, Rue Abderrahman Mami",La Goulette Neuve,-98.0,174.5,36.819572,10.305401
 1369794857,immeuble,immeuble,3,,supposé,"2, Rue Abderrahman Mami",La Goulette Neuve,-108.5,175.7,36.819583,10.305284
 1369794858,entrepôt,immeuble,3,entrepôt,supposé,"3, Avenue du 2 Mars 1934",La Goulette Neuve,-126.1,147.0,36.819325,10.305086
@@ -1129,10 +1129,10 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 1369794866,maison,maison,2,,supposé,sans adresse,La Goulette Neuve,-121.9,161.8,36.819458,10.305133
 1369794867,maison,maison,2,,supposé,sans adresse,La Goulette Neuve,-116.3,166.7,36.819503,10.305197
 1369794868,maison,maison,2,,supposé,sans adresse,La Goulette Neuve,-137.2,152.0,36.819370,10.304962
-1369794869,maison,maison,2,,supposé,"7, Rue Hassen Bakkouch",La Goulette Neuve,-236.2,86.0,36.818775,10.303852
-1369794870,maison,maison,2,,supposé,"1, Rue Hassen Bakkouch",La Goulette Neuve,-255.2,70.2,36.818632,10.303639
+1369794869,maison,maison,2,,supposé,"9, Rue Hassen Bakkouch",La Goulette Neuve,-236.2,86.0,36.818775,10.303852
+1369794870,maison,maison,1,,supposé,"5, Rue Hassen Bakkouch",La Goulette Neuve,-255.2,70.2,36.818632,10.303639
 1369794871,annexe,annexe,1,,supposé,"2, Passage du Moulin à Vent",La Goulette Neuve,-219.5,56.3,36.818507,10.304039
-1369794872,villa,villa,2,,supposé,sans adresse,La Goulette Neuve,-310.9,-34.1,36.817692,10.303016
+1369794872,villa,villa,1,,supposé,"4, Rue Hassen Bakkouch",La Goulette Neuve,-310.9,-34.1,36.817692,10.303016
 1369794873,immeuble,immeuble,4,,supposé,"11, Rue de Rabat","Centre, avenue Habib-Bourguiba",-161.6,-38.5,36.817653,10.304689
 1369794874,immeuble,immeuble,3,,supposé,"13, Rue de Rabat","Centre, avenue Habib-Bourguiba",-151.1,-21.9,36.817803,10.304806
 1369794875,café,immeuble,3,café,supposé,"15, Rue de Rabat","Centre, avenue Habib-Bourguiba",-146.8,-15.5,36.817861,10.304854
@@ -1141,9 +1141,9 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 1369794878,café,immeuble,3,café,carte,"7, Rue El Emir Abdelkader",Front de mer,-13.6,-170.8,36.816461,10.306347
 1418622762,coiffeur,immeuble,3,coiffeur,supposé,"3, Rue Mohamed Ali",Khereddine,544.1,672.3,36.824058,10.312598
 1418622763,immeuble,immeuble,3,,supposé,"5, Rue Mohamed Ali",Khereddine,551.0,682.9,36.824154,10.312676
-1418623070,villa,villa,2,,supposé,"31, Rue de Marrakech",Casino,209.4,640.9,36.823775,10.308846
+1418623070,villa,villa,1,,supposé,"31, Rue de Marrakech",Casino,209.4,640.9,36.823775,10.308846
 1418623071,café,maison,2,café,supposé,"33, Rue de Marrakech",Casino,222.7,651.4,36.823870,10.308996
-1418623072,villa,villa,2,,supposé,sans adresse,Casino,216.5,654.7,36.823899,10.308926
+1418623072,villa,villa,1,,supposé,sans adresse,Casino,216.5,654.7,36.823899,10.308926
 1418624277,immeuble,immeuble,3,,supposé,"18, Rue de l'Avenir",Casino,127.4,653.7,36.823891,10.307928
 1418624278,immeuble,immeuble,3,,supposé,"22, Rue de l'Avenir",Casino,131.4,661.4,36.823960,10.307973
 1418624279,annexe,annexe,1,,supposé,"20, Rue de l'Avenir",Casino,125.7,661.3,36.823959,10.307909
@@ -1153,18 +1153,18 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 1418625640,annexe,annexe,1,,supposé,sans adresse,La Goulette Neuve,-175.1,209.8,36.819890,10.304537
 1418625641,annexe,annexe,1,,supposé,sans adresse,La Goulette Neuve,-173.7,204.9,36.819847,10.304553
 1418625642,abri,abri,1,,supposé,sans adresse,La Goulette Neuve,-178.7,203.1,36.819831,10.304497
-1418625643,villa,villa,2,,supposé,sans adresse,La Goulette Neuve,-181.3,210.7,36.819899,10.304468
+1418625643,villa,villa,1,,supposé,"16, Rue du Lac",La Goulette Neuve,-181.3,210.7,36.819899,10.304468
 1418625644,restaurant,maison,2,restaurant,supposé,"9, Rue Ibn Hani",La Goulette Neuve,-178.9,198.4,36.819788,10.304495
 1418625645,maison,maison,2,,supposé,"11, Rue Ibn Hani",La Goulette Neuve,-170.6,201.3,36.819814,10.304588
 1418625646,annexe,annexe,1,,supposé,"13, Rue Ibn Hani",La Goulette Neuve,-165.8,203.3,36.819832,10.304641
 1418625647,annexe,annexe,1,,supposé,"2, Rue Abou El Ala El Maari",La Goulette Neuve,-172.6,215.3,36.819940,10.304566
-1418625648,maison,maison,2,,supposé,sans adresse,La Goulette Neuve,-187.9,203.0,36.819829,10.304395
-1418625649,annexe,annexe,1,,supposé,sans adresse,La Goulette Neuve,-196.6,198.4,36.819788,10.304297
+1418625648,maison,maison,2,,supposé,"14, Rue du Lac",La Goulette Neuve,-187.9,203.0,36.819829,10.304395
+1418625649,annexe,annexe,1,,supposé,"10, Rue du Lac",La Goulette Neuve,-196.6,198.4,36.819788,10.304297
 1418625650,annexe,annexe,1,,supposé,sans adresse,La Goulette Neuve,-193.1,195.7,36.819764,10.304335
 1418625651,café,immeuble,3,café,supposé,"7, Rue Ibn Hani",La Goulette Neuve,-179.7,188.4,36.819697,10.304486
 1418625652,annexe,annexe,1,,supposé,sans adresse,La Goulette Neuve,-180.3,193.0,36.819739,10.304479
-1418625653,maison,maison,2,,supposé,sans adresse,La Goulette Neuve,-187.6,191.9,36.819729,10.304397
+1418625653,maison,maison,1,,supposé,sans adresse,La Goulette Neuve,-187.6,191.9,36.819729,10.304397
 1418625654,maison,maison,2,,supposé,"5, Rue Ibn Hani",La Goulette Neuve,-184.9,182.1,36.819641,10.304427
-1418625655,immeuble,immeuble,3,,supposé,sans adresse,La Goulette Neuve,-196.2,186.2,36.819678,10.304301
-1418625656,maison,maison,2,,supposé,sans adresse,La Goulette Neuve,-194.8,179.5,36.819618,10.304317
+1418625655,immeuble,immeuble,3,,supposé,"8, Rue du Lac",La Goulette Neuve,-196.2,186.2,36.819678,10.304301
+1418625656,maison,maison,1,,supposé,sans adresse,La Goulette Neuve,-194.8,179.5,36.819618,10.304317
 1418625657,annexe,annexe,1,,supposé,"1, Rue Ibn Hani",La Goulette Neuve,-191.6,173.0,36.819559,10.304352

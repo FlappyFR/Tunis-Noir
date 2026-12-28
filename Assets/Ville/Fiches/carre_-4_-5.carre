@@ -11,7 +11,7 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -322.641,-418.622 -330.716,-413.109 -339.389,-425.813 -331.314,-431.326
-niveau : 0 | 8.3 | 32 | lisse | -
+niveau : 0 | 4.5 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

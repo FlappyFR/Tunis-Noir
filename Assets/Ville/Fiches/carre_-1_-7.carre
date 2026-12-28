@@ -2,7 +2,7 @@
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre -1 -7
 == 26207795
-adresse : 0 | - | Le Bac et bord du port
+adresse : 1 | Impasse des Hameçons | Le Bac et bord du port
 nature : Public | Moderne | public | 1974 | sport
 forme : immeuble | Suppose
 lieu : salle de sport | Carte | w26207795
@@ -18,7 +18,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1365851624
-adresse : 0 | - | Le Bac et bord du port
+adresse : 1 | Rue du Bastion | Le Bac et bord du port
 nature : MaisonEtapes | Etapes | logement | 1975 | terrain vide
 forme : maison | Suppose
 etat : 20.241 | 60 | 0 | 0 | 33.929 | 0

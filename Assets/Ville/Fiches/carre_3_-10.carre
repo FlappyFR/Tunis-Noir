@@ -2,7 +2,7 @@
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre 3 -10
 == 26207488
-adresse : 0 | - | Le Bac et bord du port
+adresse : 1 | Quai des Pêcheurs | Le Bac et bord du port
 nature : Atelier | Etapes | logement | 1992 | -
 forme : entrepôt | Suppose
 etat : 25.248 | 60 | 0 | 0 | 418.71 | 0
@@ -17,7 +17,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1226683580
-adresse : 0 | - | Le Bac et bord du port
+adresse : 2 | Quai des Pêcheurs | Le Bac et bord du port
 nature : Ruine | Ruine | logement | 1895 | -
 forme : immeuble | Suppose
 etat : 5 | 60 | 0 | 0 | 484.804 | 0
@@ -32,7 +32,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1226683941
-adresse : 0 | - | Le Bac et bord du port
+adresse : 4 | Quai des Pêcheurs | Le Bac et bord du port
 nature : Ruine | Ruine | logement | 1900 | -
 forme : maison | Suppose
 etat : 7.434 | 60 | 0 | 0 | 425.174 | 0

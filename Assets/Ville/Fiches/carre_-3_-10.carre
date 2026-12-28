@@ -2,7 +2,7 @@
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre -3 -10
 == 26207057
-adresse : 0 | - | Le Bac et bord du port
+adresse : 3 | Rue des Pilotes | Le Bac et bord du port
 nature : Atelier | Moderne | technique | 1977 | douane
 forme : abri | Carte
 lieu : douane | Proche | n6210561211
@@ -18,7 +18,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 93164550
-adresse : 0 | - | Le Bac et bord du port
+adresse : 1 | Rue de la Rade | Le Bac et bord du port
 nature : Atelier | Moderne | technique | 1951 | port
 forme : entrepôt | Suppose
 lieu : bâtiment du port | Terrain | w93164784
@@ -34,7 +34,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 122303238
-adresse : 0 | - | Le Bac et bord du port
+adresse : 5 | Rue des Pilotes | Le Bac et bord du port
 nature : Public | Moderne | public | 1979 | administration
 forme : immeuble | Suppose
 lieu : bâtiment public | Carte | n1367084923

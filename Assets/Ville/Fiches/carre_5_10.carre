@@ -11,7 +11,7 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 532.822,997.198 537.836,994.214 543.654,1003.99 538.64,1006.974
-niveau : 0 | 6.9 | 28 | lisse | -
+niveau : 0 | 3.8 | 28 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -26,7 +26,7 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 581.173,992.507 585.252,1000.078 563.585,1011.75 559.506,1004.179
-niveau : 0 | 7.78 | 29 | lisse | -
+niveau : 0 | 3.98 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -41,7 +41,7 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 575.46,1011.585 588.365,1005.503 590.625,1010.299 591.886,1009.704 594.731,1015.741 580.565,1022.417
-niveau : 0 | 6.2 | 29 | lisse | -
+niveau : 0 | 3.1 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -56,7 +56,7 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 571.34,1029.846 565.127,1032.844 561.435,1025.193 567.648,1022.195
-niveau : 0 | 6.4 | 32 | lisse | -
+niveau : 0 | 3.2 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -87,7 +87,7 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 562.005,1059.168 569.33,1054.772 581.97,1075.836 572.894,1081.283 562.142,1063.366 563.894,1062.315
-niveau : 0 | 6.9 | 29 | lisse | -
+niveau : 0 | 3.8 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -119,7 +119,7 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 530.384,1009.685 521.566,1013.963 523.619,1018.193 516.447,1021.672 509.519,1007.395 525.508,999.637
-niveau : 0 | 8.21 | 31 | lisse | -
+niveau : 0 | 4.41 | 31 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -150,7 +150,7 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 532.455,1037.966 544.446,1033.524 547.595,1042.024 533.508,1047.243 532.031,1043.256 534.127,1042.479
-niveau : 0 | 8.3 | 29 | lisse | -
+niveau : 0 | 4.5 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -198,7 +198,7 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 500.769,1056.327 508.653,1050.047 512.72,1055.153 504.836,1061.433
-niveau : 0 | 6.9 | 32 | lisse | -
+niveau : 0 | 3.8 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

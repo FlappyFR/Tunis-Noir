@@ -18,7 +18,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1217313147
-adresse : 13 | Rue Hassen Bakkouch | La Goulette Neuve
+adresse : 15 | Rue Hassen Bakkouch | La Goulette Neuve
 nature : MaisonEtapes | Etapes | logement | 2002 | -
 forme : immeuble | Suppose
 etat : 9.037 | 60 | 0 | 0 | 320.885 | 0
@@ -33,7 +33,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1217313150
-adresse : 11 | Rue Hassen Bakkouch | La Goulette Neuve
+adresse : 13 | Rue Hassen Bakkouch | La Goulette Neuve
 nature : ImmeubleAncien | ArtDeco | logement | 1932 | -
 forme : immeuble | Suppose
 etat : 53.069 | 60 | 0 | 0 | 339.054 | 0
@@ -87,7 +87,7 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -102.604,82.704 -100.025,88.168 -107.258,91.581 -109.837,86.117
-niveau : 0 | 6.4 | 31 | lisse | -
+niveau : 0 | 3.2 | 31 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -102,7 +102,7 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -121.506,65.472 -112.592,60.687 -104.339,76.065 -113.253,80.849
-niveau : 0 | 6.4 | 31 | lisse | -
+niveau : 0 | 3.2 | 31 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -117,7 +117,7 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -134.453,65.966 -132.081,64.127 -134.041,61.599 -119.431,50.27 -114.857,56.169 -131.839,69.337
-niveau : 0 | 6.34 | 29 | lisse | -
+niveau : 0 | 3.14 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -132,7 +132,7 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -151.933,61.364 -159.898,67.488 -168.481,56.324 -160.515,50.2
-niveau : 0 | 6.37 | 29 | lisse | -
+niveau : 0 | 3.17 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -147,14 +147,14 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -187.938,-0.375 -182.063,-5.406 -180.502,-3.582 -179.346,-4.792 -171.207,4.714 -178.347,10.827
-niveau : 0 | 7.8 | 30 | lisse | -
+niveau : 0 | 4 | 30 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1365842723
-adresse : 2 | Avenue du 2 Mars 1934 | La Goulette Neuve
+adresse : 4 | Avenue du 2 Mars 1934 | La Goulette Neuve
 nature : MaisonItalienne | Italien | logement | 1908 | -
 forme : maison | Suppose
 etat : 31.477 | 60 | 0 | 0 | 297.763 | 0
@@ -162,14 +162,14 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -202.376,10.52 -190.994,1.173 -189.324,3.207 -198.369,10.635 -195.59,14.018 -186.342,6.423 -184.738,8.376 -196.324,17.89
-niveau : 0 | 7.8 | 30 | lisse | -
+niveau : 0 | 4 | 30 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1365842724
-adresse : 4 | Avenue du 2 Mars 1934 | La Goulette Neuve
+adresse : 6 | Avenue du 2 Mars 1934 | La Goulette Neuve
 nature : MaisonEtapes | Etapes | logement | 1963 | -
 forme : maison | Suppose
 etat : 24.973 | 60 | 0 | 0 | 298.34 | 0
@@ -177,7 +177,7 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -195.678,17.985 -184.407,8.883 -184.168,9.179 -182.235,7.961 -180.177,10.509 -181.486,11.566 -179.866,13.572 -179.069,12.626 -176.818,15.414 -189.49,25.648
-niveau : 0 | 6.2 | 29 | lisse | -
+niveau : 0 | 3.1 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -229,7 +229,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1365842728
-adresse : 6 | Avenue du 2 Mars 1934 | La Goulette Neuve
+adresse : 8 | Avenue du 2 Mars 1934 | La Goulette Neuve
 nature : ImmeubleModerne | Moderne | logement | 1964 | -
 forme : maison | Suppose
 etat : 23.373 | 60 | 0 | 0 | 302.697 | 0
@@ -244,7 +244,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1365842729
-adresse : 8 | Avenue du 2 Mars 1934 | La Goulette Neuve
+adresse : 10 | Avenue du 2 Mars 1934 | La Goulette Neuve
 nature : ImmeubleModerne | Moderne | logement | 1957 | -
 forme : immeuble | Suppose
 etat : 45.41 | 60 | 0 | 0 | 291.577 | 0
@@ -259,7 +259,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1365842730
-adresse : 10 | Avenue du 2 Mars 1934 | La Goulette Neuve
+adresse : 12 | Avenue du 2 Mars 1934 | La Goulette Neuve
 nature : ImmeubleModerne | Moderne | logement et commerce | 1980 | -
 forme : immeuble | Suppose
 lieu : restaurant | Suppose | -
@@ -284,7 +284,7 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -150.26,60.799 -154.112,56.593 -160.416,49.432 -157.229,46.627 -152.059,52.501 -151.876,52.34 -152.386,51.76 -151.981,51.302 -150.596,53.081 -147.761,56.302 -147.116,55.734 -146.02,56.979
-niveau : 0 | 6.9 | 31 | lisse | -
+niveau : 0 | 3.8 | 31 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -299,7 +299,7 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -144.38,35.331 -135.041,27.924 -127.846,36.995 -137.067,44.309
-niveau : 0 | 6.2 | 29 | lisse | -
+niveau : 0 | 3.1 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -314,7 +314,7 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -148.447,50.936 -150.415,48.582 -151.775,49.72 -156.153,44.484 -144.987,35.147 -140.762,40.199 -141.904,41.154 -140.108,43.302 -138.787,42.197 -137.908,43.277 -141.286,46.102 -141.885,45.386 -142.275,45.788 -142.186,46.071 -145.258,48.64 -147.377,46.107 -147.954,46.431 -145.94,48.84
-niveau : 0 | 7.8 | 29 | lisse | -
+niveau : 0 | 4 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -329,7 +329,7 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -135.703,46.468 -134.538,47.835 -134.79,48.253 -133.306,49.994 -133.539,50.404 -129.492,55.153 -130.201,55.757 -133.885,51.435 -140.49,57.064 -141.512,55.872 -141.235,55.636 -145.423,50.756 -144.668,50.112 -144.408,50.364 -143.785,49.833 -143.552,50.106 -142.521,49.227 -140.751,50.944 -138.58,49.093 -140.827,46.457 -137.846,43.916
-niveau : 0 | 7.8 | 29 | lisse | -
+niveau : 0 | 4 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -389,7 +389,7 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -128.002,54.579 -136.317,44.659 -132.301,41.293 -131.402,42.366 -130.259,41.191 -131.063,40.231 -127.701,37.413 -121.275,45.079 -121.954,45.648 -119.369,48.732 -122.164,50.371 -122.678,49.997 -125.392,52.273 -132.375,43.943 -133.472,44.863 -126.432,53.262
-niveau : 0 | 6.2 | 32 | lisse | -
+niveau : 0 | 3.1 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

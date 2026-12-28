@@ -2,7 +2,7 @@
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre 1 0
 == 684999402
-adresse : 0 | - | Front de mer
+adresse : 4 | Rue de Djerba | Front de mer
 nature : ImmeubleModerne | Moderne | logement | 1972 | -
 forme : immeuble | Suppose
 etat : 73.615 | 60 | 0 | 0 | 54.428 | 0
@@ -33,7 +33,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 684999407
-adresse : 0 | - | Avenue Franklin-Roosevelt
+adresse : 1 | Rue de Nefta | Avenue Franklin-Roosevelt
 nature : MaisonEtapes | Etapes | logement | 1986 | -
 forme : immeuble | Suppose
 etat : 57.093 | 60 | 0 | 0 | 81.383 | 0
@@ -48,7 +48,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 684999408
-adresse : 0 | - | Front de mer
+adresse : 2 | Impasse de Douz | Front de mer
 nature : MaisonItalienne | ArtDeco | logement | 1937 | -
 forme : immeuble | Suppose
 etat : 80.392 | 60 | 0 | 0 | 73.319 | 0
@@ -63,7 +63,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 684999409
-adresse : 0 | - | Front de mer
+adresse : 4 | Impasse de Douz | Front de mer
 nature : MaisonItalienne | ArtDeco | logement | 1927 | -
 forme : immeuble | Suppose
 etat : 89.966 | 60 | 0 | 0 | 70.078 | 0
@@ -78,7 +78,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 684999410
-adresse : 0 | - | Front de mer
+adresse : 6 | Impasse de Douz | Front de mer
 nature : ImmeubleModerne | Moderne | logement | 1955 | -
 forme : immeuble | Suppose
 etat : 61.811 | 60 | 0 | 0 | 67.828 | 0
@@ -109,7 +109,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 703381151
-adresse : 0 | - | Front de mer
+adresse : 12 | Rue Abderrahman Mami | Front de mer
 nature : MaisonEtapes | Etapes | logement | 1987 | -
 forme : immeuble | Suppose
 etat : 84.762 | 60 | 0 | 0 | 57.586 | 0
@@ -124,7 +124,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1367357724
-adresse : 0 | - | Front de mer
+adresse : 4 | Rue de Nefta | Front de mer
 nature : MaisonEtapes | Etapes | logement | 2001 | -
 forme : immeuble | Suppose
 etat : 64.958 | 60 | 0 | 0 | 78.937 | 0
@@ -171,7 +171,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1367987502
-adresse : 0 | - | Front de mer
+adresse : 2 | Rue de Djerba | Front de mer
 nature : ImmeubleRecent | Recent | logement | 2012 | -
 forme : immeuble | Suppose
 etat : 95 | 60 | 0 | 0 | 59.612 | 0

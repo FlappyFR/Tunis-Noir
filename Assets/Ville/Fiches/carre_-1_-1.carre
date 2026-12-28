@@ -36,7 +36,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 703381183
-adresse : 12 | Rue Hassen Bakkouch | Avenue Franklin-Roosevelt
+adresse : 20 | Rue Hassen Bakkouch | Avenue Franklin-Roosevelt
 nature : MaisonEtapes | Etapes | logement | 2002 | -
 forme : immeuble | Suppose
 etat : 77.928 | 60 | 0 | 0 | 105.037 | 0
@@ -108,7 +108,7 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -43.504,-10.672 -38.977,-14.791 -35.124,-10.556 -36.032,-9.73 -32.472,-5.817 -36.092,-2.524
-niveau : 0 | 6.12 | 29 | lisse | -
+niveau : 0 | 3.02 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

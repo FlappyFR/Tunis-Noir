@@ -10,7 +10,7 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 497.595,1156.399 507.2,1173.704 496.719,1179.521 487.115,1162.216
-niveau : 0 | 6.11 | 28 | lisse | -
+niveau : 0 | 3.01 | 28 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -26,7 +26,7 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 440.176,1167.913 446.999,1164.154 450.845,1171.136 444.022,1174.895
-niveau : 0 | 6.71 | 29 | lisse | -
+niveau : 0 | 3.61 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -41,7 +41,7 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 429.927,1186.16 433.713,1183.853 438.178,1191.18 434.392,1193.487
-niveau : 0 | 7.8 | 32 | lisse | -
+niveau : 0 | 4 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -56,7 +56,7 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 461.276,1105.722 448.234,1112.881 443.708,1104.636 456.75,1097.477
-niveau : 0 | 6.2 | 28 | lisse | -
+niveau : 0 | 3.2 | 28 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -86,7 +86,7 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 433.134,1108.992 433.592,1108.715 440.101,1120.4 425.499,1128.534 417.894,1114.883 431.959,1107.047
-niveau : 0 | 6.2 | 28 | lisse | -
+niveau : 0 | 3.1 | 28 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -102,7 +102,7 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 479.568,1129.403 471.448,1134.552 459.567,1115.818 467.686,1110.668
-niveau : 0 | 7.09 | 28 | lisse | -
+niveau : 0 | 3.99 | 28 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

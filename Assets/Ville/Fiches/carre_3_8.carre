@@ -10,7 +10,7 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 301.762,845.063 295.185,835.203 305.155,828.552 311.732,838.413
-niveau : 0 | 7.8 | 28 | lisse | -
+niveau : 0 | 4 | 28 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -25,7 +25,7 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 323.238,872.027 317.467,863.21 325.797,857.758 331.568,866.575
-niveau : 0 | 6.2 | 31 | lisse | -
+niveau : 0 | 3.1 | 31 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -40,7 +40,7 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 315.181,896.659 309.796,887.502 322.032,880.306 327.417,889.464
-niveau : 0 | 7.8 | 30 | lisse | -
+niveau : 0 | 4 | 30 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -55,14 +55,14 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 336.529,898.476 332.817,892.193 341.556,887.029 345.269,893.312
-niveau : 0 | 6.2 | 30 | lisse | -
+niveau : 0 | 3.2 | 30 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1226683605
-adresse : 1 | Ferid El Atrach | Khereddine
+adresse : 1 | Rue Ferid El Atrach | Khereddine
 nature : MaisonEtapes | Etapes | logement | 1989 | -
 forme : maison | Suppose
 etat : 64.036 | 60 | 0 | 0 | 371.989 | 0
@@ -70,7 +70,7 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 334.953,802.248 336.317,805.213 342.842,802.211 347.094,811.456 336.429,816.361 330.814,804.151
-niveau : 0 | 6.2 | 29 | lisse | -
+niveau : 0 | 3.1 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -116,7 +116,7 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 315.94,819.45 326.914,813.366 334.197,826.506 323.223,832.589
-niveau : 0 | 5.99 | 29 | lisse | -
+niveau : 0 | 2.99 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -131,7 +131,7 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 291.801,856.184 301.836,852.491 309.683,873.812 299.648,877.505
-niveau : 0 | 7.8 | 28 | lisse | -
+niveau : 0 | 4 | 28 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -223,7 +223,7 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 355.044,877.555 364.268,874.22 368.193,885.079 358.969,888.413
-niveau : 0 | 6.09 | 29 | lisse | -
+niveau : 0 | 2.99 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -239,14 +239,14 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 394.678,869.375 379.18,876.091 374.397,865.054 389.896,858.338
-niveau : 0 | 8.3 | 30 | lisse | -
+niveau : 0 | 4.5 | 30 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1226683927
-adresse : 3 | Ferid El Atrach | Khereddine
+adresse : 3 | Rue Ferid El Atrach | Khereddine
 nature : Villa | Moderne | logement | 1973 | -
 forme : villa | Suppose
 etat : 67.248 | 60 | 0 | 0 | 361.085 | 0
@@ -254,7 +254,7 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 352.309,797.219 354.984,803.172 348.814,805.945 346.139,799.992
-niveau : 0 | 6.4 | 30 | lisse | -
+niveau : 0 | 3.2 | 30 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

@@ -16,6 +16,7 @@ Chaque bloc porte deux informations : sa **forme** (maison, villa, immeuble, ent
 | Carte | OpenStreetMap le dit pour ce bâtiment |
 | Proche | Un point de la carte, à moins de 15 m : c'est sans doute ce bâtiment |
 | Terrain | Le bâtiment est posé dans ce terrain : port, usine, école |
+| Document | Un document écrit le dit, mais le bâtiment exact reste à confirmer |
 | Suppose | **Inventé**, d'après la rue et la taille. À vérifier |
 
 - **Voir :** ouvre `docs/Cartes/LIEUX.svg` dans un navigateur. Passe la souris sur un bloc pour lire ce que c'est. Couleur pâle : supposé.
@@ -34,11 +35,51 @@ Chaque bloc porte deux informations : sa **forme** (maison, villa, immeuble, ent
 
 Pour ajouter un genre : une ligne dans `Usages.Genres`.
 
+## Les noms des rues, pour les panneaux
+
+Chaque rue a un nom **en français et en arabe**, comme sur les vraies plaques. Chaque nom dit d'où il vient :
+
+| Origine | Ce que ça veut dire |
+| --- | --- |
+| carte | Le vrai nom, donné par OpenStreetMap. S'il manquait une des deux langues, je l'ai ajoutée |
+| document | Le vrai nom, donné par le document PGES |
+| prolongement | Un morceau sans nom, tout droit après une rue nommée : il prend le même nom |
+| inventé | **Nom de fiction.** À remplacer dès que quelqu'un connaît le vrai |
+
+Les petites allées, les parkings et les passages n'ont pas de nom à eux : ils disent quelle rue ils desservent, et n'ont pas de panneau.
+
+- **Voir :** `docs/Cartes/LIEUX.svg`. En vert, un vrai nom. En violet penché, un nom inventé.
+- **Relire en tableau :** `docs/Cartes/RUES.csv` : quartier, longueur, largeur, revêtement, état, nombre de coins.
+- **Corriger :** change la ligne dans `docs/Cartes/noms_rues.csv` (`voie` est le numéro OpenStreetMap), mets l'origine à `document`, puis menu **Tunis Noir → Ville → Registre des lieux**.
+- **Poser les panneaux plus tard :** `LieuxVille.Actif.coins` donne chaque coin où deux rues se croisent, avec la rue, la place et la direction. `RueEn(place, out rue)` donne la rue où l'on se trouve : utile aussi pour le téléphone et le GPS. Aucun panneau n'est encore posé dans la ville.
+
+## Ce que le document PGES a changé
+
+Source : « PGES du projet de voirie et de drainage, commune de La Goulette », EnviPro 2000, octobre 2017. Il décrit les rues **avant** travaux. Les travaux prévus ne sont pas construits dans le jeu.
+
+| Ce que dit le document | Dans le jeu |
+| --- | --- |
+| Avenue de la République : 6 m de chaussée, trottoirs de 2 m en pavés, bon état ; bordures rouges et blanches sur la photo | Fait |
+| Rues Mohamed Ali et du Docteur Skolly (« Sakali ») : 6 m et 2 m, pavés, bon état | Fait |
+| Rue du Bahreïn : 8 m et 2 m, mauvais état, pas de drainage | Fait, avec un point bas où l'eau reste |
+| Rue du Travail : 6 m et 2 m, mauvais état | Fait : bitume en écailles, nids-de-poule |
+| Rue de Soliman (« Slimen ») : 3,5 m, très étroite, béton abîmé | Fait, sauf là où les murs de la carte laissent moins de place |
+| Nids-de-poule et fissures : 1er Juin, Mami, Ali Trad, Ibn El Aghleb, Avicenne, Marrakech, El Kehna | Fait. Le nombre et la place exacte des trous sont choisis par moi |
+| La plupart des logements n'ont qu'un rez-de-chaussée | Fait dans les quartiers d'habitation, sur les maisons supposées seulement |
+| Une rue sur deux reliée aux égouts de pluie, réseau en mauvais état | L'eau part 30 % moins vite |
+| Impasse Sidi Errayesse, rue El Anbar, rue Omar Ibn Khattab | **Pas trouvées sur la carte.** À montrer par quelqu'un qui connaît |
+| Un transformateur rue de Marrakech | Un petit bâtiment de la rue, noté « à confirmer » |
+| Quartier de l'Aouina, budget, chantier, lois | Ignoré : hors de La Goulette ou sans effet sur la ville |
+
+Pour changer une largeur ou un état : `docs/Cartes/mesures_rues.csv`. Le sol se refait tout seul.
+
 ## Où est la vérité
 
 | Ce que tu veux changer | Le fichier | Ensuite |
 | --- | --- | --- |
 | Un nombre d'étages, un type, une époque, une couleur que tu connais en vrai | `docs/Cartes/corrections.csv` | Générer le bâtiment |
+| Le nom d'une rue | `docs/Cartes/noms_rues.csv` | Menu Ville → Registre des lieux |
+| La largeur ou l'état d'une rue | `docs/Cartes/mesures_rues.csv` | Rien : le sol se refait tout seul |
 | La hauteur d'une rue, un point bas | `docs/Cartes/points_hauteur.csv` | Rien : le sol se refait tout seul |
 | Ce qu'est un bâtiment : banque, café, école… | La fenêtre « Bâtiments », bouton **Noter** | Rien |
 | Le style d'un quartier | `Assets/Ville/Quartiers/`, dans l'inspecteur | Générer le quartier |
@@ -86,6 +127,7 @@ Les distances sont dans `Assets/Ville/ReglagesVille.asset`.
 ## Pour les autres systèmes
 
 - `Batiment.De(id)` ou `GetComponent<Batiment>()` sur un mur : ce que c'est (`Genre`, `Forme`, `Lieux`, `Origine`), adresse, quartier, état.
+- `LieuxVille.Actif.RueEn(place, out rue)` : le nom de la rue, en français et en arabe.
 - `TypeSol.Sous(place)` : le sol sous un point. Il change le son des pas et la vibration, **jamais l'adhérence**.
 - Les flaques de la ville viennent des vrais creux du sol, avec le même calcul que « Mesurer les creux de la route ». Rien à relancer : elles se refont avec le sol.
 - `OndeDuSol.Passer(...)` : à appeler par le futur train et les camions. Les flaques tremblent deux secondes avant.

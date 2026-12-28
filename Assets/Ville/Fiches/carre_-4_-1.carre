@@ -2,7 +2,7 @@
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre -4 -1
 == 202786282
-adresse : 0 | - | Petite Sicile
+adresse : 2 | Rue Hassen Bakkouch | Petite Sicile
 nature : Public | Recent | public | 2010 | administration
 forme : immeuble | Suppose
 lieu : mairie | Carte | w202786282
@@ -18,7 +18,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1226682750
-adresse : 0 | - | La Goulette Neuve
+adresse : 1 | Rue Hassen Bakkouch | La Goulette Neuve
 nature : MaisonEtapes | Etapes | logement et commerce | 1968 | -
 forme : immeuble | Suppose
 lieu : boucherie | Suppose | -
@@ -34,7 +34,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1369794872
-adresse : 0 | - | La Goulette Neuve
+adresse : 4 | Rue Hassen Bakkouch | La Goulette Neuve
 nature : Villa | ArtDeco | logement | 1924 | -
 forme : villa | Suppose
 etat : 52.6 | 60 | 0 | 0 | 351.095 | 0
@@ -42,7 +42,7 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -306.811,-34.299 -311.372,-30.09 -314.939,-33.956 -310.379,-38.165
-niveau : 0 | 7.8 | 32 | lisse | -
+niveau : 0 | 4 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

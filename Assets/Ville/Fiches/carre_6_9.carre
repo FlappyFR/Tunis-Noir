@@ -25,7 +25,7 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 678.293,957.9 679.735,960.565 692.325,953.755 696.772,961.975 677.657,972.316 671.768,961.43
-niveau : 0 | 6.27 | 28 | lisse | -
+niveau : 0 | 3.07 | 28 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -40,7 +40,7 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 663.883,945.129 669.67,941.635 678.013,955.456 672.226,958.95
-niveau : 0 | 6.45 | 30 | lisse | -
+niveau : 0 | 3.25 | 30 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -55,7 +55,7 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 673.973,927.586 677.778,933.464 665.332,941.52 663.048,937.992 661.187,939.197 659.665,936.847
-niveau : 0 | 6.43 | 29 | lisse | -
+niveau : 0 | 3.23 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -70,7 +70,7 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 654.001,922.641 672.84,915.345 676.082,923.716 657.242,931.012
-niveau : 0 | 6.2 | 29 | lisse | -
+niveau : 0 | 3.2 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -139,7 +139,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1365839927
-adresse : 0 | - | Khereddine
+adresse : 4 | Impasse El Bayrouni | Khereddine
 nature : MaisonEtapes | Etapes | logement | 1959 | -
 forme : maison | Suppose
 etat : 68.013 | 60 | 0 | 0 | 287.677 | 0
@@ -154,7 +154,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1365839928
-adresse : 0 | - | Khereddine
+adresse : 6 | Impasse El Bayrouni | Khereddine
 nature : MaisonEtapes | Etapes | logement | 1964 | -
 forme : maison | Suppose
 etat : 30.813 | 60 | 0 | 0 | 274.605 | 0
@@ -169,7 +169,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1365839929
-adresse : 0 | - | Khereddine
+adresse : 3 | Impasse El Bayrouni | Khereddine
 nature : Villa | Recent | logement | 2003 | -
 forme : villa | Suppose
 etat : 58.951 | 60 | 0 | 0 | 265.998 | 0
@@ -177,14 +177,14 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 651.532,987.697 655.49,994.523 641.693,1002.522 637.735,995.696
-niveau : 0 | 6.2 | 32 | lisse | -
+niveau : 0 | 3.2 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1365839933
-adresse : 0 | - | Khereddine
+adresse : 2 | Impasse El Bayrouni | Khereddine
 nature : MaisonEtapes | Etapes | logement | 2003 | -
 forme : maison | Suppose
 etat : 32.475 | 60 | 0 | 0 | 300.461 | 0
@@ -192,7 +192,7 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 602.417,996.023 615.896,987.498 621.82,996.865 608.342,1005.39
-niveau : 0 | 6.2 | 32 | lisse | -
+niveau : 0 | 3.1 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -207,7 +207,7 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 599.1,949.107 602.917,947.437 610.45,964.658 604.23,967.378 601.249,960.562 603.652,959.511
-niveau : 0 | 7.8 | 32 | lisse | -
+niveau : 0 | 4 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

@@ -2,7 +2,7 @@
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre 0 4
 == 586298590
-adresse : 0 | - | Casino
+adresse : 1 | Rue Ibn Zeidoun | Casino
 nature : MaisonEtapes | Etapes | logement | 1973 | -
 forme : immeuble | Suppose
 etat : 37.812 | 60 | 0 | 0 | 325.108 | 0
@@ -33,7 +33,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 586298595
-adresse : 0 | - | Casino
+adresse : 3 | Rue Ibn Zeidoun | Casino
 nature : ImmeubleModerne | Moderne | logement et commerce | 1980 | -
 forme : immeuble | Suppose
 lieu : bureau | Suppose | -
@@ -72,7 +72,7 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 79.684,426.921 85.712,424.033 87.663,428.106 81.635,430.994
-niveau : 0 | 6.2 | 32 | lisse | -
+niveau : 0 | 3.1 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -82,6 +82,7 @@ commerce : - | - | non
 adresse : 17 | Rue de Marrakech | La Goulette Neuve
 nature : Annexe | Moderne | logement | 1964 | -
 forme : annexe | Suppose
+lieu : transformateur | Document | -
 etat : 54.556 | 60 | 0 | 0 | 250.209 | 0
 reel : non | 0
 jeu : non | non | - | ferme | habite

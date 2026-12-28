@@ -2,7 +2,7 @@
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre -3 1
 == 1226681306
-adresse : 0 | - | La Goulette Neuve
+adresse : 6 | Rue du Lac | La Goulette Neuve
 nature : MaisonEtapes | Etapes | logement | 1997 | -
 forme : immeuble | Suppose
 etat : 27.347 | 60 | 0 | 0 | 388.278 | 0
@@ -17,7 +17,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1226681313
-adresse : 0 | - | La Goulette Neuve
+adresse : 2 | Rue du Lac | La Goulette Neuve
 nature : ImmeubleModerne | Moderne | logement | 1958 | -
 forme : immeuble | Suppose
 etat : 15.8 | 60 | 0 | 0 | 391.14 | 0
@@ -32,7 +32,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1226681314
-adresse : 0 | - | La Goulette Neuve
+adresse : 4 | Rue du Lac | La Goulette Neuve
 nature : MaisonItalienne | ArtDeco | logement et commerce | 1944 | -
 forme : maison | Suppose
 lieu : vêtements | Suppose | -
@@ -48,7 +48,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1226681315
-adresse : 0 | - | La Goulette Neuve
+adresse : 1 | Rue du Lac | La Goulette Neuve
 nature : MaisonEtapes | Etapes | logement | 1994 | terrain vide
 forme : maison | Suppose
 etat : 28.959 | 60 | 0 | 0 | 421.819 | 0
@@ -56,14 +56,14 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -240.143,169.286 -246.472,171.908 -250.298,162.671 -243.969,160.049
-niveau : 0 | 6.2 | 32 | lisse | -
+niveau : 0 | 3.1 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1226681316
-adresse : 0 | - | La Goulette Neuve
+adresse : 3 | Rue du Lac | La Goulette Neuve
 nature : MaisonEtapes | Etapes | logement | 1966 | terrain vide
 forme : maison | Suppose
 etat : 11.476 | 60 | 0 | 0 | 409.46 | 0
@@ -71,7 +71,7 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -231.634,172.744 -228.592,169.484 -221.405,176.191 -224.447,179.451
-niveau : 0 | 6.2 | 32 | lisse | -
+niveau : 0 | 3.1 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -86,7 +86,7 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -255.01,108.601 -249.075,112.918 -253.392,118.851 -259.326,114.535
-niveau : 0 | 6.4 | 30 | lisse | -
+niveau : 0 | 3.2 | 30 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

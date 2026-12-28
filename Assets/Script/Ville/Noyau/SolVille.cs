@@ -62,15 +62,18 @@ namespace TunisNoir.Ville
 
         private void Revetir()
         {
-            var fin = new Dictionary<long, double>(); Paths64 Bandes(Troncon t, double plus) { var l = new Paths64(); l.AddRange(DeCote(t.ligne, t.chaussee * 0.5 + t.trottoirDroite + plus, true)); l.AddRange(DeCote(t.ligne, t.chaussee * 0.5 + t.trottoirGauche + plus, false)); return l; }
+            var fin = new Dictionary<long, double>(); var coulees = new HashSet<Troncon>(); Paths64 Bandes(Troncon t, double plus) { var l = new Paths64(); l.AddRange(DeCote(t.ligne, t.chaussee * 0.5 + t.trottoirDroite + plus, true)); l.AddRange(DeCote(t.ligne, t.chaussee * 0.5 + t.trottoirGauche + plus, false)); return l; }
             foreach (var t in plan.troncons.Where(t => !t.voie.pont))
             {
                 var m = t.voie.mesure; string sol = m != null && m.sol != "" ? m.sol : t.voie.revetement switch { "asphalt" => "bitume", "concrete" => "béton", _ => "" };
                 if (t.voie.classe == ClasseVoie.Pietonne) { if (sol == "béton") betons.AddRange(Decoupe.Ruban(new[] { t.ligne }, t.chaussee * 0.5 + 0.1)); else if (sol == "bitume") bitumes.AddRange(Decoupe.Ruban(new[] { t.ligne }, t.chaussee * 0.5 + 0.1)); }
+                else if (sol == "béton") coulees.Add(t);
                 if (m == null) continue;
                 if (m.trottoirEn == "autobloquant") paves.AddRange(Bandes(t, 1.4)); if (m.bordurePeinte) peintes.AddRange(Decoupe.Ruban(new[] { t.ligne }, t.chaussee * 0.5 + 0.9, EndType.Butt));
                 fin.TryGetValue(t.voie.id, out double s); for (int i = 1; i < t.ligne.Count; i++) { P2 a = t.ligne[i - 1], b = t.ligne[i]; double e = t.chaussee * 0.5 + 4; etats.Poser(new P2(Math.Min(a.x, b.x) - e, Math.Min(a.z, b.z) - e), new P2(Math.Max(a.x, b.x) + e, Math.Max(a.z, b.z) + e), new Etat { a = a, b = b, demi = t.chaussee * 0.5, s0 = s, m = m }); s += P2.Distance(a, b); } fin[t.voie.id] = s;
             }
+            // Une rue en béton s'arrête au bord des rues en bitume qu'elle croise
+            if (coulees.Count > 0) { var autres = plan.troncons.Where(t => !t.voie.pont && t.voie.classe != ClasseVoie.Pietonne && !coulees.Contains(t) && coulees.Any(c => c.ligne.Any(p => t.ligne.Any(q => P2.Distance(p, q) < 12)))).Select(t => Decoupe.Ruban(new[] { t.ligne }, t.chaussee * 0.5)).ToList(); var b = Decoupe.Union(coulees.Select(t => Decoupe.Ruban(new[] { t.ligne }, t.chaussee * 0.5 + 0.1)).Aggregate(new Paths64(), (a, x) => { a.AddRange(x); return a; })); foreach (var a in autres) b = Decoupe.Moins(b, a); betons.AddRange(b); }
             paves = Decoupe.Union(paves); betons = Decoupe.Union(betons); bitumes = Decoupe.Moins(Decoupe.Union(bitumes), betons);
             // La pierre de la bordure, large de 16 cm, seulement là où elle est peinte
             peintes = Decoupe.Et(Decoupe.Union(peintes), Decoupe.Et(zones[Genre.Trottoir], Decoupe.Gonfler(zones[Genre.Route], 0.16, JoinType.Round)));
@@ -108,6 +111,7 @@ namespace TunisNoir.Ville
         private IEnumerable<(Paths64 zone, int mat, bool peint)> Morceaux(Genre g, Paths64 z, bool loin)
         {
             if (g == Genre.Trottoir) { if (!loin && peintes.Count > 0) { var b = Decoupe.Et(z, peintes); if (b.Count > 0) { yield return (b, Matieres.Bordure, true); z = Decoupe.Moins(z, peintes); } } if (paves.Count > 0) { var b = Decoupe.Et(z, paves); if (b.Count > 0) { yield return (b, Matieres.Pave, false); z = Decoupe.Moins(z, paves); } } }
+            else if (g == Genre.Route && betons.Count > 0) { var b = Decoupe.Et(z, betons); if (b.Count > 0) { yield return (b, Matieres.CimentSol, false); z = Decoupe.Moins(z, betons); } }
             else if (g == Genre.Pietonne) { foreach (var (sol, mat) in new[] { (betons, Matieres.CimentSol), (bitumes, Matieres.BitumeVieux) }) { if (sol.Count == 0) continue; var b = Decoupe.Et(z, sol); if (b.Count == 0) continue; yield return (b, mat, false); z = Decoupe.Moins(z, sol); } }
             if (z.Count > 0) yield return (z, Matiere(g), false);
         }
@@ -197,7 +201,7 @@ namespace TunisNoir.Ville
             foreach (var kv in zones)
             {
                 var m = new Maille(); double pas = gros > 0 ? gros : kv.Key is Genre.Route or Genre.Trottoir or Genre.Pietonne ? Maille1 : Maille2;
-                if (kv.Key == Genre.Route && gros <= 0) { var dedans = Clipper.RectClip(boite, routeCoeur); var tout = Clipper.RectClip(boite, kv.Value); Remplir(m, kv.Key, dedans, pas, x0, z0); Remplir(m, kv.Key, Decoupe.Moins(tout, dedans), pas, x0, z0); }
+                if (kv.Key == Genre.Route && gros <= 0) { var dedans = Clipper.RectClip(boite, routeCoeur); var tout = Clipper.RectClip(boite, kv.Value); foreach (var zone in new[] { dedans, Decoupe.Moins(tout, dedans) }) foreach (var (part, mat, _) in Morceaux(kv.Key, zone, false)) Remplir(m, kv.Key, part, pas, x0, z0, mat); }
                 else { var z = Clipper.RectClip(boite, kv.Value); if (z.Count > 0) foreach (var (part, mat, peint) in Morceaux(kv.Key, z, gros > 0)) Remplir(m, kv.Key, part, pas, x0, z0, mat, peint); }
                 if (kv.Key != Genre.Route && gros <= 0) Jupe(m, kv.Key, kv.Value, x0, z0);
                 if (m.Triangles > 0) c.mailles[kv.Key] = m;

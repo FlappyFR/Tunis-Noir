@@ -2,7 +2,7 @@
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre 1 8
 == 128946411
-adresse : 0 | - | Casino
+adresse : 3 | Digue du Lac | Casino
 nature : Atelier | ArtDeco | technique | 1928 | zone fermée
 forme : entrepôt | Suppose
 lieu : police | Terrain | w128946357
@@ -26,7 +26,7 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 201.181,816.59 194.877,821.285 190.647,815.604 196.951,810.91
-niveau : 0 | 6.4 | 30 | lisse | -
+niveau : 0 | 3.2 | 30 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

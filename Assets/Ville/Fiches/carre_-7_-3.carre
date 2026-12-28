@@ -2,23 +2,23 @@
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre -7 -3
 == 1365851641
-adresse : 0 | - | Le Bac et bord du port
+adresse : 1 | Avenue du 1er Juin 1955 | Le Bac et bord du port
 nature : ImmeubleModerne | Moderne | station-service | 1951 | station-service
-forme : maison | Suppose
+forme : immeuble | Suppose
 lieu : station-service | Terrain | w152182002
 etat : 52.965 | 60 | 0 | 0 | 555.149 | 0
 reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -655.097,-213.4 -645.588,-201.29 -657.413,-192.005 -666.922,-204.114
-niveau : 0 | 7.2 | 28 | lisse | -
+niveau : 0 | 10.4 | 28 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1369778921
-adresse : 0 | - | Petite Sicile
+adresse : 2 | Rue de Palerme | Petite Sicile
 nature : ImmeubleRecent | Recent | logement | 2021 | -
 forme : immeuble | Suppose
 etat : 69.053 | 60 | 0 | 0 | 508.119 | 0
@@ -33,7 +33,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1369791458
-adresse : 0 | - | Petite Sicile
+adresse : 4 | Avenue du 1er Juin 1955 | Petite Sicile
 nature : MaisonItalienne | Italien | station-service | 1918 | station-service
 forme : maison | Suppose
 lieu : station-service | Terrain | w152182002
@@ -42,7 +42,7 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -626.19,-224.387 -622.191,-219.662 -630.534,-212.601 -634.533,-217.325
-niveau : 0 | 7.8 | 31 | lisse | -
+niveau : 0 | 4 | 31 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

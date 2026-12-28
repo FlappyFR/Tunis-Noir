@@ -10,7 +10,7 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 106.198,515.55 107.861,519.027 99.652,522.952 98.008,519.515
-niveau : 0 | 7.8 | 28 | lisse | -
+niveau : 0 | 4 | 28 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -48,7 +48,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1226681991
-adresse : 0 | - | Casino
+adresse : 1 | Impasse Ziryab | Casino
 nature : ImmeubleModerne | Moderne | logement | 1961 | -
 forme : immeuble | Suppose
 etat : 53.844 | 60 | 0 | 0 | 341.516 | 0
@@ -63,7 +63,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1226681994
-adresse : 0 | - | Casino
+adresse : 3 | Impasse Ziryab | Casino
 nature : ImmeubleRecent | Recent | logement | 2004 | -
 forme : immeuble | Suppose
 etat : 53.582 | 60 | 0 | 0 | 320.254 | 0
@@ -131,7 +131,7 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 168.062,515.066 155.161,514.551 155.683,501.469 159.031,501.603 158.888,505.174 168.442,505.555
-niveau : 0 | 6.2 | 30 | lisse | -
+niveau : 0 | 3.2 | 30 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -146,7 +146,7 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 139.735,533.902 142.207,540.408 135.037,543.134 132.564,536.628
-niveau : 0 | 8.07 | 32 | lisse | -
+niveau : 0 | 4.27 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

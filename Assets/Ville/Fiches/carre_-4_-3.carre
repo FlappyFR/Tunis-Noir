@@ -40,7 +40,7 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -334.212,-245.019 -334.822,-246.765 -332.847,-249.238 -333.405,-250.106 -331.92,-251.965 -332.45,-253.014 -331.059,-254.755 -325.278,-250.136 -330.047,-244.165
-niveau : 0 | 7.8 | 31 | lisse | -
+niveau : 0 | 4 | 31 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -63,7 +63,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1004748648
-adresse : 0 | - | Petite Sicile
+adresse : 1 | Impasse des Éléphants | Petite Sicile
 nature : Villa | ArtDeco | logement | 1948 | -
 forme : immeuble | Suppose
 etat : 55.211 | 60 | 0 | 0 | 211.981 | 0
@@ -78,7 +78,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1004748649
-adresse : 0 | - | Petite Sicile
+adresse : 3 | Impasse des Éléphants | Petite Sicile
 nature : Ruine | Ruine | logement | 1920 | -
 forme : maison | Suppose
 etat : 5 | 60 | 0 | 0 | 230.594 | 0
@@ -101,14 +101,14 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -316.121,-257.568 -322.784,-263.902 -316.42,-270.596 -310.385,-264.858
-niveau : 0 | 6.4 | 29 | lisse | -
+niveau : 0 | 3.2 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1365637971
-adresse : 0 | - | Petite Sicile
+adresse : 2 | Rue Justinien | Petite Sicile
 nature : MaisonEtapes | Etapes | logement | 1992 | -
 forme : maison | Suppose
 etat : 20.002 | 60 | 0 | 0 | 293.532 | 0

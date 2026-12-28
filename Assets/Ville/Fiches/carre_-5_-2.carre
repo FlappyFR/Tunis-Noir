@@ -2,7 +2,7 @@
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre -5 -2
 == 1004746568
-adresse : 0 | - | Petite Sicile
+adresse : 2 | Impasse Amilcar | Petite Sicile
 nature : Public | ArtDeco | public | 1943 | école
 forme : immeuble | Suppose
 lieu : école | Carte | n8592228429
@@ -27,14 +27,14 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -428.841,-150.803 -433.535,-155.763 -432.285,-157.383 -434.106,-157.861 -429.609,-163.287 -434.007,-167.193 -428.94,-171.388 -420.419,-163.476
-niveau : 0 | 6.4 | 30 | lisse | -
+niveau : 0 | 3.2 | 30 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1004748621
-adresse : 0 | - | Petite Sicile
+adresse : 2 | Rue de Kerkouane | Petite Sicile
 nature : Villa | Moderne | logement | 1956 | -
 forme : villa | Suppose
 etat : 26.296 | 60 | 0 | 0 | 397.957 | 0
@@ -42,14 +42,14 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -454.324,-135.599 -461.89,-141.37 -455.448,-148.827 -447.962,-141.447
-niveau : 0 | 6.4 | 28 | lisse | -
+niveau : 0 | 3.2 | 28 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1004748625
-adresse : 0 | - | Petite Sicile
+adresse : 8 | Rue de Palerme | Petite Sicile
 nature : ImmeubleRecent | Recent | logement | 2010 | -
 forme : immeuble | Suppose
 etat : 64.555 | 60 | 0 | 0 | 445.492 | 0
@@ -64,7 +64,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1004748632
-adresse : 0 | - | Petite Sicile
+adresse : 1 | Rue d'Utique | Petite Sicile
 nature : Villa | Recent | logement | 2021 | -
 forme : villa | Suppose
 etat : 33.415 | 60 | 0 | 0 | 436.135 | 0
@@ -72,7 +72,7 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -477.004,-92.941 -485.659,-98.722 -483.776,-100.986 -481.84,-99.399 -480.537,-100.875 -479.003,-100.021 -476.379,-103.483 -478.084,-104.782 -475.585,-107.678 -470.062,-103.428 -467.439,-106.657 -462.38,-103.028 -468.412,-96.004 -472.115,-99.344
-niveau : 0 | 6.2 | 28 | lisse | -
+niveau : 0 | 3.2 | 28 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -118,7 +118,7 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -423.167,-135.3 -417.697,-131.382 -420.892,-125.833 -425.897,-119.83 -427.601,-121.017 -423.452,-126.233 -428.172,-129.285
-niveau : 0 | 7.77 | 32 | lisse | -
+niveau : 0 | 3.97 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -148,7 +148,7 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -452.619,-109.367 -448.366,-115.844 -438.919,-109.64 -443.172,-103.163
-niveau : 0 | 7.8 | 32 | lisse | -
+niveau : 0 | 4 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -163,7 +163,7 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -433.138,-112.511 -430.137,-117.441 -419.687,-111.079 -422.687,-106.15
-niveau : 0 | 7.8 | 29 | lisse | -
+niveau : 0 | 4 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -178,7 +178,7 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -428.306,-108.766 -422.74,-105.573 -426.245,-100.748 -424.652,-100.138 -429.51,-93.449 -441.064,-101.842 -439.879,-103.473 -435.248,-101.175
-niveau : 0 | 7.91 | 29 | lisse | -
+niveau : 0 | 4.11 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -193,7 +193,7 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -453.315,-120.551 -461.033,-127.698 -445.937,-142.18 -439.307,-135.444
-niveau : 0 | 7.8 | 28 | lisse | -
+niveau : 0 | 4 | 28 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -224,7 +224,7 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -437.524,-193.354 -428.041,-181.721 -417.488,-190.324 -413.986,-186.028 -429.924,-173.034 -442.91,-188.963
-niveau : 0 | 6.2 | 30 | lisse | -
+niveau : 0 | 3.1 | 30 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

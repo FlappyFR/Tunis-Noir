@@ -2,7 +2,7 @@
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre -7 -6
 == 93164192
-adresse : 0 | - | Le Bac et bord du port
+adresse : 2 | Rue des Amarres | Le Bac et bord du port
 nature : Atelier | Etapes | technique | 1996 | port
 forme : entrepôt | Suppose
 lieu : bâtiment du port | Terrain | w93164784
@@ -18,7 +18,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 93164456
-adresse : 0 | - | Le Bac et bord du port
+adresse : 1 | Rue des Treuils | Le Bac et bord du port
 nature : Atelier | Moderne | technique | 1981 | port
 forme : entrepôt | Suppose
 lieu : bâtiment du port | Terrain | w93164784
@@ -34,7 +34,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 93164964
-adresse : 0 | - | Le Bac et bord du port
+adresse : 6 | Rue de la Bascule | Le Bac et bord du port
 nature : Atelier | Moderne | technique | 1961 | port
 forme : entrepôt | Suppose
 lieu : bâtiment du port | Terrain | w93164784
@@ -50,7 +50,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 152181873
-adresse : 0 | - | Le Bac et bord du port
+adresse : 3 | Rue de la Bascule | Le Bac et bord du port
 nature : Atelier | Moderne | technique | 1970 | port
 forme : entrepôt | Suppose
 lieu : bâtiment du port | Terrain | w93164784

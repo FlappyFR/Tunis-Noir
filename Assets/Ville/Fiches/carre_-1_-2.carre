@@ -19,7 +19,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 703381182
-adresse : 0 | - | Avenue Franklin-Roosevelt
+adresse : 1 | Passage des Andalous | Avenue Franklin-Roosevelt
 nature : MaisonItalienne | ArtDeco | logement | 1948 | -
 forme : immeuble | Suppose
 etat : 65.334 | 60 | 0 | 0 | 116.743 | 0
@@ -34,7 +34,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 703381184
-adresse : 14 | Rue Hassen Bakkouch | Front de mer
+adresse : 22 | Rue Hassen Bakkouch | Front de mer
 nature : ImmeubleModerne | Moderne | logement et commerce | 1965 | -
 forme : immeuble | Suppose
 lieu : marchand de légumes | Suppose | -
@@ -50,7 +50,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 703381186
-adresse : 0 | - | Front de mer
+adresse : 3 | Passage des Andalous | Front de mer
 nature : ImmeubleModerne | Moderne | logement | 1973 | -
 forme : immeuble | Suppose
 etat : 78.441 | 60 | 0 | 0 | 99.798 | 0
@@ -142,7 +142,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 703381194
-adresse : 0 | - | Avenue Franklin-Roosevelt
+adresse : 2 | Passage des Andalous | Avenue Franklin-Roosevelt
 nature : MaisonEtapes | Etapes | logement | 1992 | -
 forme : immeuble | Suppose
 etat : 73.88 | 60 | 0 | 0 | 101.533 | 0
@@ -157,7 +157,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 703381195
-adresse : 0 | - | Front de mer
+adresse : 4 | Passage des Andalous | Front de mer
 nature : MaisonEtapes | Etapes | logement | 1992 | -
 forme : immeuble | Suppose
 etat : 76.419 | 60 | 0 | 0 | 94.21 | 0
