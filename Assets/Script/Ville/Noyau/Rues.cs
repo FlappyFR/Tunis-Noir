@@ -70,6 +70,8 @@ namespace TunisNoir.Ville
                         P2 u = (t.ligne[Math.Min(n - 1, i + 1)] - t.ligne[Math.Max(0, i - 1)]).Unite; nor[i] = u.Droite;
                         double dr = murs.Rayon(t.ligne[i], nor[i], Vue, out _), g = murs.Rayon(t.ligne[i], nor[i] * -1, Vue, out _);
                         ok[i] = dr + g < 24 && dr + g > 1; o[i] = (dr - g) * 0.5;
+                        // Une rue mesurée dont un seul côté est bâti : elle s'écarte juste assez du mur pour avoir sa vraie largeur
+                        if (!ok[i] && t.voie.mesure is { chaussee: > 0 } m) { double demi = m.chaussee * 0.5 + m.trottoir; if (dr < demi && g > demi) { ok[i] = true; o[i] = Math.Max(dr - demi, demi - g); } else if (g < demi && dr > demi) { ok[i] = true; o[i] = Math.Min(demi - g, dr - demi); } }
                     }
                     // Un seul renfoncement ne doit pas tordre la rue : la médiane de neuf points
                     for (int i = 0; i < n; i++)
@@ -108,6 +110,12 @@ namespace TunisNoir.Ville
             }
             var v = t.voie; double g = Centile(gauche, 0.12), dr = Centile(droite, 0.12), libre = 2 * Math.Min(g, dr), voulu = v.chaussee; t.espace = g + dr;
             t.trottoirGauche = t.trottoirDroite = 0;
+            if (v.mesure is { chaussee: > 0 } vrai)
+            {
+                // La largeur du document. Les murs de la carte gardent le dernier mot : le trottoir cède d'abord, la chaussée ensuite
+                bool sans = vrai.trottoir <= 0; t.chaussee = sans ? vrai.chaussee : Geo.Borne(libre - 1.2, Math.Min(3.2, vrai.chaussee), vrai.chaussee); if (sans) return;
+                double d2 = t.chaussee * 0.5; t.trottoirGauche = g - d2 < 0.6 ? 0 : Math.Min(vrai.trottoir, g - d2); t.trottoirDroite = dr - d2 < 0.6 ? 0 : Math.Min(vrai.trottoir, dr - d2); return;
+            }
             if (v.classe == ClasseVoie.Pietonne) { t.chaussee = Geo.Borne(libre - 0.2, 1.0, voulu); return; }
             if (v.classe == ClasseVoie.Ruelle) { t.chaussee = Geo.Borne(libre - 0.2, 2.4, voulu); return; }
             double ideal = v.classe == ClasseVoie.Avenue ? 2.5 : v.classe == ClasseVoie.Importante ? 1.8 : 1.2, minimum = v.classe == ClasseVoie.Habitation ? 3.2 : 5.5;

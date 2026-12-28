@@ -25,6 +25,7 @@ MonoBehaviour:
     niveaux: 4
     etat: 55
     standing: 55
+    rdc: 0.3
     ecartMax: 2
     teintes:
     - creme

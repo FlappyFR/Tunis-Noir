@@ -30,6 +30,11 @@ namespace TunisNoir.Ville
     {
         public long id; public string nom; public string genre; public ClasseVoie classe; public List<long> noeuds; public List<P2> ligne;
         public bool sensUnique, pont;
+        /// <summary>Le nom en arabe, pour les plaques. nom est en français, ou null : un accès, qui sert alors une rue.</summary>
+        public string arabe, sert; public OrigineNom origine; public bool panneau;
+        /// <summary>Le revêtement écrit sur la carte, ou null. mesure : ce qu'un document en dit, ou null.</summary>
+        public string revetement; public MesureDeRue mesure;
+        public string RueOuDesservie => nom ?? sert ?? "";
         /// <summary>Largeur typique de ce genre de rue. La vraie est dans ses tronçons.</summary>
         public double chaussee;
         public double Longueur { get { double l = 0; for (int i = 1; i < ligne.Count; i++) l += P2.Distance(ligne[i - 1], ligne[i]); return l; } }
@@ -62,6 +67,7 @@ namespace TunisNoir.Ville
         /// <summary>La terre ferme et l'eau, en contours fermés. Les trous sont dans l'autre sens.</summary>
         public List<List<P2>> terre = new List<List<P2>>(), commune = new List<List<P2>>(), cote = new List<List<P2>>();
         public readonly List<string> rapport = new List<string>();
+        public RuesConnues rues = new RuesConnues();
         public int batimentsDansLaCarte, colles, coupes, redresses, simplifies;
         private Dictionary<long, BatimentCarte> parId;
         public BatimentCarte Batiment(long id) { if (parId == null) parId = batiments.ToDictionary(b => b.id); return parId.TryGetValue(id, out var v) ? v : null; }
@@ -69,9 +75,9 @@ namespace TunisNoir.Ville
         private static readonly CultureInfo I = CultureInfo.InvariantCulture;
         public static double Metres(string s) { if (s == null) return 0; s = s.Replace("m", "").Replace(',', '.').Trim(); return double.TryParse(s, NumberStyles.Float, I, out var v) ? v : 0; }
 
-        public static PlanVille Construire(CarteOsm osm, ReglagesImport r)
+        public static PlanVille Construire(CarteOsm osm, ReglagesImport r, RuesConnues rues = null)
         {
-            var p = new PlanVille();
+            var p = new PlanVille(); if (rues != null) p.rues = rues;
             Paths64 garde = new Paths64();
             if (osm.Relations.TryGetValue(r.limite, out var limite)) garde = Decoupe.Vers(osm.Anneaux(limite, "outer"));
             if (garde.Count == 0) { p.rapport.Add("limite communale introuvable : toute la boîte est gardée"); garde.Add(Boite(r.min, r.max)); }
@@ -194,7 +200,8 @@ namespace TunisNoir.Ville
                 bool pont = w["bridge"] != null && w["bridge"] != "no";
                 if (rail) { rails.Add(new RailCarte { id = w.id, genre = w["railway"], ligne = l, pont = pont }); continue; }
                 if (w["tunnel"] == "yes" || w["area"] == "yes" || !Classes.TryGetValue(w["highway"], out var c)) { if (w["highway"] is "construction" or "proposed") rapport.Add($"voie {w.id} : {w["highway"]}, laissée de côté"); continue; }
-                voies.Add(new VoieCarte { id = w.id, nom = w["name:fr"] ?? w["name"], genre = w["highway"], classe = c, noeuds = w.noeuds.Where(osm.Noeuds.ContainsKey).ToList(), ligne = l, sensUnique = w["oneway"] == "yes" || w["junction"] == "roundabout", pont = pont, chaussee = LargeurTypique(c, w["highway"], w["oneway"] == "yes", Metres(w["lanes"])) });
+                rues.noms.TryGetValue(w.id, out var dit); string nom = dit == null ? w["name:fr"] ?? w["name"] : dit.nom == "" ? null : dit.nom; MesureDeRue mesure = null; if (nom != null) rues.mesures.TryGetValue(nom, out mesure);
+                voies.Add(new VoieCarte { id = w.id, nom = nom, arabe = dit != null ? dit.arabe : w["name:ar"] ?? w["name"], sert = dit?.sert, origine = dit?.origine ?? OrigineNom.Carte, panneau = dit?.panneau ?? nom != null, revetement = w["surface"], mesure = mesure, genre = w["highway"], classe = c, noeuds = w.noeuds.Where(osm.Noeuds.ContainsKey).ToList(), ligne = l, sensUnique = w["oneway"] == "yes" || w["junction"] == "roundabout", pont = pont, chaussee = LargeurTypique(c, w["highway"], w["oneway"] == "yes", Metres(w["lanes"])) });
             }
         }
 

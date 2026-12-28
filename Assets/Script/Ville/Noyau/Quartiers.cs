@@ -15,6 +15,8 @@ namespace TunisNoir.Ville
         /// <summary>Parts : italien, art déco, moderne, par étapes, récent, ruine.</summary>
         public double[] styles = new double[6];
         public double niveaux = 2, etat = 50, standing = 50;
+        /// <summary>La part des maisons inventées qui n'ont qu'un rez-de-chaussée.</summary>
+        public double rdc;
         public int ecartMax = 1;
         /// <summary>Familles de teintes de la palette, avec leur poids.</summary>
         public string[] teintes = { "blanc", "creme" }; public double[] poidsTeintes = { 3, 2 };
@@ -70,13 +72,15 @@ namespace TunisNoir.Ville
         {
             Q("Avenue Franklin-Roosevelt", 15, 25, 25, 15, 20, 0, 3, 60, 62, 2, "creme 4,blanc 4,ocre 2,rose 1,bleu 1", "3,1,3,1,1", .5, .6, .8, .5, 38, new[] { "Avenue Franklin Roosevelt", "Rue Franklin Roosevelt" }),
             Q("Front de mer", 5, 20, 25, 15, 35, 0, 4, 70, 72, 2, "blanc 6,creme 2,sable 2,bleu 1", "4,1,4,1,0", .4, .6, .6, .5, 40, new[] { "Avenue de la République" }),
-            Q("Centre, avenue Habib-Bourguiba", 15, 20, 35, 15, 15, 0, 4, 55, 55, 2, "creme 4,blanc 3,gris 2,ocre 2,rose 1", "2,1,3,2,1", .5, .8, .9, .4, 42, new[] { "Avenue Habib Bourguiba" }, -330, -110, -190, -260, 260, 430, 100, 430, -130, 20, -330, 30),
-            Q("Petite Sicile", 40, 10, 10, 10, 20, 10, 2, 35, 38, 1, "ocre 4,rose 3,creme 3,sable 2,blanc 1", "3,3,1,3,2", .8, .7, .4, .2, 0, null, -640, -330, -170, -560, -130, -330, -190, -260, -330, -110, -420, -20, -640, -100),
-            Q("La Goulette Neuve", 5, 15, 35, 35, 10, 0, 2, 50, 45, 1, "blanc 5,creme 3,gris 2,bleu 1,vert 1", "4,1,2,2,1", .8, .8, .4, .3, 0, null, -330, 30, -130, 20, 100, 430, -150, 430, -420, 250),
-            Q("Casino", 10, 25, 30, 20, 15, 0, 3, 60, 58, 1, "blanc 4,creme 4,rose 1,ocre 1,bleu 1", "3,2,3,1,1", .6, .7, .5, .4, 0, null, -150, 430, 260, 430, 700, 430, 640, 505, 160, 930, -80, 800),
-            Q("Khereddine", 10, 25, 25, 25, 15, 0, 2, 60, 60, 1, "blanc 5,creme 3,sable 1,bleu 1,rose 1", "4,2,2,1,1", .6, .7, .4, .6, 0, null, 160, 930, 640, 505, 950, 560, 1400, 1300, 700, 1600, 300, 1300),
+            Q("Centre, avenue Habib-Bourguiba", 15, 20, 35, 15, 15, 0, 4, 55, 55, 2, "creme 4,blanc 3,gris 2,ocre 2,rose 1", "2,1,3,2,1", .5, .8, .9, .4, 42, new[] { "Avenue Habib Bourguiba" }, -330, -110, -190, -260, 260, 430, 100, 430, -130, 20, -330, 30).Bas(.3),
+            Q("Petite Sicile", 40, 10, 10, 10, 20, 10, 2, 35, 38, 1, "ocre 4,rose 3,creme 3,sable 2,blanc 1", "3,3,1,3,2", .8, .7, .4, .2, 0, null, -640, -330, -170, -560, -130, -330, -190, -260, -330, -110, -420, -20, -640, -100).Bas(.55),
+            Q("La Goulette Neuve", 5, 15, 35, 35, 10, 0, 2, 50, 45, 1, "blanc 5,creme 3,gris 2,bleu 1,vert 1", "4,1,2,2,1", .8, .8, .4, .3, 0, null, -330, 30, -130, 20, 100, 430, -150, 430, -420, 250).Bas(.95),
+            Q("Casino", 10, 25, 30, 20, 15, 0, 3, 60, 58, 1, "blanc 4,creme 4,rose 1,ocre 1,bleu 1", "3,2,3,1,1", .6, .7, .5, .4, 0, null, -150, 430, 260, 430, 700, 430, 640, 505, 160, 930, -80, 800).Bas(.95),
+            Q("Khereddine", 10, 25, 25, 25, 15, 0, 2, 60, 60, 1, "blanc 5,creme 3,sable 1,bleu 1,rose 1", "4,2,2,1,1", .6, .7, .4, .6, 0, null, 160, 930, 640, 505, 950, 560, 1400, 1300, 700, 1600, 300, 1300).Bas(.95),
             Q("Le Bac et bord du port", 5, 0, 30, 45, 5, 15, 1, 30, 28, 1, "gris 4,blanc 2,creme 2,sable 2", "2,1,2,3,1", .6, .5, .3, .1, 0, null, -1800, 700, -640, 250, -640, -330, -170, -560, 400, -600, 500, -1500, -1800, -1500),
         };
+        /// <summary>Hors des avenues, la plupart des maisons n'ont qu'un rez-de-chaussée (PGES 2017, p. 26).</summary>
+        private static QuartierArchi Bas(this QuartierArchi q, double part) { q.rdc = part; return q; }
         private static QuartierArchi Q(string nom, double it, double ad, double mo, double et, double re, double ru, double niv, double etat, double standing, int ecart, string teintes, string menuiseries, double linge, double paraboles, double enseignes, double arbres, double demi, string[] rues, params double[] contour)
         {
             var t = teintes.Split(','); var I = System.Globalization.CultureInfo.InvariantCulture;

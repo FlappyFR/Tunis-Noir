@@ -1,0 +1,14 @@
+rue,chaussee,trottoir,sol,trottoir_en,bordure,etat,trous,vers_x,vers_z,source
+Rue de Soliman,3.5,0,béton,,,mauvais,0,,,PGES 2017 p. 26 (« Rue Slimen ») : très étroite ; en partie en béton dégradé
+Avenue de la République,6,2,,autobloquant,rouge et blanc,bon,0,,,PGES 2017 p. 26 et photo p. 31
+Rue Mohamed Ali,6,2,,autobloquant,,bon,0,,,PGES 2017 p. 26 et photo p. 30
+Rue du Docteur Skolly,6,2,,autobloquant,,bon,0,,,PGES 2017 p. 26 (« Rue Dr Sakali ») et photo p. 30
+Rue du Bahreïn,8,2,,,,mauvais,5,,,PGES 2017 p. 26 et photo p. 30 : il manque un réseau de drainage
+Rue du Travail,6,2,,,,mauvais,8,,,PGES 2017 p. 26 et photo p. 30 : bitume fissuré en écailles
+Avenue du 1er Juin 1955,,,,,,abîmé,8,,,PGES 2017 p. 16 (« rue premier juin »)
+Rue Abderrahman Mami,,,,,,abîmé,4,-77,215,PGES 2017 p. 16 : près de la station
+Rue Ali Trad,,,,,,abîmé,3,,,PGES 2017 p. 16
+Rue Ibrahim Ibn El Aghleb,,,,,,abîmé,4,597,1215,PGES 2017 p. 16 : en face du café
+Rue Ibn Sina,,,,,,abîmé,4,,,PGES 2017 p. 16 (« rue Avicenne »)
+Rue de Marrakech,,,,,,abîmé,5,92,422,PGES 2017 p. 16 : près du poste électrique (place supposée)
+Rue El Kehna,,,bitume,,,abîmé,0,,,PGES 2017 p. 16 : revêtement en enrobé

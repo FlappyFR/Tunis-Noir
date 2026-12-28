@@ -86,7 +86,7 @@ namespace TunisNoir.Ville
             foreach (var f in fiches)
             {
                 var b = plan.Batiment(f.id); var p = parcelles[f.id]; var w = parts[f.id]; var d = De(f); P2 c = b.Centre; corrections.TryGetValue(f.id, out var corr);
-                f.quartier = quartiers.Dominant(w).nom; f.rue = p.rue?.voie.nom ?? ""; f.distanceMer = Distance(eaux, c); f.niveauxReels = b.niveauxReels > 0; f.hauteurReelle = b.hauteurReelle; f.notes.AddRange(b.notes);
+                f.quartier = quartiers.Dominant(w).nom; f.rue = p.rue?.voie.RueOuDesservie ?? ""; f.distanceMer = Distance(eaux, c); f.niveauxReels = b.niveauxReels > 0; f.hauteurReelle = b.hauteurReelle; f.notes.AddRange(b.notes);
                 foreach (var l in plan.lieux.Where(l => !l.ecarte && l.batiment != f.id).Select(l => (l, d: P2.Distance(l.p, c))).Where(x => x.d < x.l.rayon).OrderBy(x => x.d).ThenBy(x => x.l.source, StringComparer.Ordinal).Take(6)) f.lieuxProches.Add($"{l.l.type} à {l.d:0} m");
                 var lieu = LieuxSpeciaux.De(plan, f.id); f.lieu = lieu?.type ?? ""; string t = f.lieu;
                 f.destination = t switch { "" => "logement", "café" or "restaurant" or "banque" or "commerce" or "poste" or "station-service" or "marché" or "bureau" => t, "hôtel" => "hôtel", "école" or "santé" or "administration" or "spectacle et culture" or "sport" => "public", "usine" or "entrepôt" or "atelier" or "centrale électrique" or "port" or "douane" or "zone fermée" => lieu.batiment == f.id || t is "zone fermée" or "centrale électrique" or "port" ? "technique" : "atelier", _ => "logement" };
@@ -160,6 +160,12 @@ namespace TunisNoir.Ville
             {
                 var c = trio.SelectMany(i => i.batiments).Where(f => !f.niveauxReels && f.groupe == f.id && f.type is TypeBatiment.Hotel or TypeBatiment.ImmeubleRecent && plan.Batiment(f.id).Aire > 110 && !parcelles[f.id].enCoeurDIlot).OrderByDescending(f => De(f).T("exception")).FirstOrDefault(); if (c == null || !De(c).Chance("exception/oui", 0.6)) continue;
                 exceptions.Add(c.id); ilotDe[c.id].exception = true; nombre[c.id] = Math.Min(nombre[c.id] + De(c).Entier("exception/plus", 1, 2), 8); c.notes.Add("plus haut que ses voisins, exprès : " + (c.type == TypeBatiment.Hotel ? "hôtel" : "immeuble récent"));
+            }
+            // Majorité de logements en rez-de-chaussée, d'architecture simple (PGES 2017, p. 21 et 26). Seulement les maisons inventées, et jamais celle qui ferait baisser un immeuble collé à elle
+            foreach (var f in fiches)
+            {
+                if (f.niveauxReels || exceptions.Contains(f.id) || f.type is not (TypeBatiment.Villa or TypeBatiment.MaisonPatio or TypeBatiment.MaisonItalienne or TypeBatiment.MaisonEtapes) || plan.Batiment(f.id).Aire >= 260 || !De(f, true).Chance("rdc", quartiers.Mixte(parts[f.id], q => q.rdc))) continue;
+                if (!voisins[f.id].Any(v => !Petit(parId[v]) && nombre[v] > 1 + EcartMax(parId[v], f))) nombre[f.id] = 1;
             }
             // La règle des voisins, jusqu'à ce que rien ne change. On ne baisse que les hauteurs inventées.
             for (bool encore = true; encore;)

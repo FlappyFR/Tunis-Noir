@@ -25,6 +25,7 @@ MonoBehaviour:
     niveaux: 3
     etat: 60
     standing: 58
+    rdc: 0.95
     ecartMax: 1
     teintes:
     - blanc

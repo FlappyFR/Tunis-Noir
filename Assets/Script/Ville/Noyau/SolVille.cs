@@ -48,8 +48,68 @@ namespace TunisNoir.Ville
             Prendre(Genre.Cour, Decoupe.Gonfler(bati, 5, JoinType.Round)); zones[Genre.Terrain] = Propre(libre);
             routeCoeur = Decoupe.Gonfler(zones[Genre.Route], -LargeurCaniveau, JoinType.Round);
             bordRoute = new Bords(zones[Genre.Route], 8); bordMer = new Bords(Decoupe.Union(terre), 25); bordPlage = new Bords(zones[Genre.Plage], 25); bordTrottoir = new Bords(zones[Genre.Trottoir], 8);
+            Revetir();
             // On ne garde que La Goulette. Coupé en dernier : hauteurs et caniveaux sont ceux de la vraie rue, pas de la coupe
-            dehors = Propre(Decoupe.Moins(solide, plan.Ville)); foreach (var g in zones.Keys.ToList()) zones[g] = Propre(Decoupe.Et(zones[g], plan.Ville)); routeCoeur = Decoupe.Et(routeCoeur, plan.Ville);
+            dehors = Propre(Decoupe.Moins(solide, plan.Ville)); foreach (var g in zones.Keys.ToList()) zones[g] = Propre(Decoupe.Et(zones[g], plan.Ville)); routeCoeur = Decoupe.Et(routeCoeur, plan.Ville); Trouer();
+        }
+
+        // ----- Ce que les documents disent des rues : pavés, béton, bordures peintes, bitume usé, nids-de-poule -----
+        /// <summary>Un nid-de-poule : un vrai creux, tenu dans une seule maille de la chaussée. fond en mètres.</summary>
+        public class Trou { public P2 c; public double r, fond, a, b; public string rue; }
+        public readonly List<Trou> trous = new List<Trou>(); private readonly Grille<Trou> trou = new Grille<Trou>(4); private readonly Dictionary<(int, int), Trou> percees = new Dictionary<(int, int), Trou>();
+        private class Etat { public P2 a, b; public double demi, s0; public MesureDeRue m; }
+        private readonly Grille<Etat> etats = new Grille<Etat>(10); private Paths64 paves = new Paths64(), betons = new Paths64(), bitumes = new Paths64(), peintes = new Paths64();
+
+        private void Revetir()
+        {
+            var fin = new Dictionary<long, double>(); Paths64 Bandes(Troncon t, double plus) { var l = new Paths64(); l.AddRange(DeCote(t.ligne, t.chaussee * 0.5 + t.trottoirDroite + plus, true)); l.AddRange(DeCote(t.ligne, t.chaussee * 0.5 + t.trottoirGauche + plus, false)); return l; }
+            foreach (var t in plan.troncons.Where(t => !t.voie.pont))
+            {
+                var m = t.voie.mesure; string sol = m != null && m.sol != "" ? m.sol : t.voie.revetement switch { "asphalt" => "bitume", "concrete" => "béton", _ => "" };
+                if (t.voie.classe == ClasseVoie.Pietonne) { if (sol == "béton") betons.AddRange(Decoupe.Ruban(new[] { t.ligne }, t.chaussee * 0.5 + 0.1)); else if (sol == "bitume") bitumes.AddRange(Decoupe.Ruban(new[] { t.ligne }, t.chaussee * 0.5 + 0.1)); }
+                if (m == null) continue;
+                if (m.trottoirEn == "autobloquant") paves.AddRange(Bandes(t, 1.4)); if (m.bordurePeinte) peintes.AddRange(Decoupe.Ruban(new[] { t.ligne }, t.chaussee * 0.5 + 0.9, EndType.Butt));
+                fin.TryGetValue(t.voie.id, out double s); for (int i = 1; i < t.ligne.Count; i++) { P2 a = t.ligne[i - 1], b = t.ligne[i]; double e = t.chaussee * 0.5 + 4; etats.Poser(new P2(Math.Min(a.x, b.x) - e, Math.Min(a.z, b.z) - e), new P2(Math.Max(a.x, b.x) + e, Math.Max(a.z, b.z) + e), new Etat { a = a, b = b, demi = t.chaussee * 0.5, s0 = s, m = m }); s += P2.Distance(a, b); } fin[t.voie.id] = s;
+            }
+            paves = Decoupe.Union(paves); betons = Decoupe.Union(betons); bitumes = Decoupe.Moins(Decoupe.Union(bitumes), betons);
+            // La pierre de la bordure, large de 16 cm, seulement là où elle est peinte
+            peintes = Decoupe.Et(Decoupe.Union(peintes), Decoupe.Et(zones[Genre.Trottoir], Decoupe.Gonfler(zones[Genre.Route], 0.16, JoinType.Round)));
+        }
+        /// <summary>De 0, bitume neuf, à 1, fissuré partout.</summary>
+        public double Usure(P2 p)
+        {
+            double s = 0, w = 0, k = 0; foreach (var e in etats.Autour(p, 0.01)) { double u = 1 - Geo.Passage(e.demi, e.demi + 4, Geo.Ecart(e.a, e.b, p)); if (u <= 0) continue; double v = e.m.Usure; if (e.m.vers is P2 q) v = Geo.Entre(v, MesureDeRue.Ordinaire, Geo.Passage(30, 60, P2.Distance(p, q))); s += u * v; w += u; k = Math.Max(k, u); }
+            return w > 0 ? Geo.Entre(MesureDeRue.Ordinaire, s / w, k) : MesureDeRue.Ordinaire;
+        }
+        /// <summary>Le chemin le long de la rue à la bordure peinte la plus proche : les bandes rouges et blanches se suivent d'un bout à l'autre.</summary>
+        private bool Peinte(P2 p, out double chemin) { double m = double.MaxValue; chemin = 0; foreach (var e in etats.Autour(p, 0.01)) { if (!e.m.bordurePeinte) continue; P2 q = Geo.PlusProche(e.a, e.b, p, out _); double d = P2.Distance(p, q); if (d < e.demi + 0.95 && d < m) { m = d; chemin = e.s0 + P2.Distance(e.a, q); } } return m < double.MaxValue; }
+
+        /// <summary>Les nids-de-poule des rues abîmées : sous le passage des roues, à 7 m au moins l'un de l'autre, toujours les mêmes.</summary>
+        private void Trouer()
+        {
+            foreach (var g in plan.troncons.Where(t => !t.voie.pont && t.voie.classe != ClasseVoie.Pietonne && t.voie.mesure is { trous: > 0 }).GroupBy(t => t.voie.mesure))
+            {
+                var choix = new List<(double rang, P2 p, long id)>(); foreach (var t in g) { double s = 0; int k = 0; for (int i = 1; i < t.ligne.Count; i++) { P2 a = t.ligne[i - 1], d = t.ligne[i] - a; double l = d.Longueur; P2 u = d.Unite; for (; s < l; s += 0.6, k++) { double cote = HasardStable.Entre(t.Id, "trou/cote/" + k, t.chaussee < 4.5 ? 0 : 0.14, 0.34) * t.chaussee * (HasardStable.Chance(t.Id, "trou/gauche/" + k, 0.5) ? -1 : 1); P2 p = a + u * s + u.Droite * cote; if (g.Key.vers is P2 v && P2.Distance(p, v) > 60) continue; choix.Add((HasardStable.Tirage(t.Id, "trou/" + k), p, t.Id * 1000 + k)); } s -= l; } }
+                int reste = g.Key.trous; foreach (var (_, p, id) in choix.OrderBy(c => c.rang).ThenBy(c => c.id))
+                {
+                    if (reste == 0) break; if (trou.Autour(p, 8).Any(o => P2.Distance(o.c, p) < 7)) continue; int i = (int)Math.Floor(p.x / Maille1), j = (int)Math.Floor(p.z / Maille1); if (percees.ContainsKey((i, j))) continue;
+                    var carre = new Rect64(L(i * Maille1), L(j * Maille1), L((i + 1) * Maille1), L((j + 1) * Maille1)); if (Decoupe.Aire(Clipper.RectClip(carre, routeCoeur)) < Maille1 * Maille1 - 1e-4) continue;
+                    double r = HasardStable.Entre(id, "rayon", 0.36, 0.72), jeu = Maille1 * 0.5 - 0.22 - r * 1.32; P2 c = new P2((i + 0.5) * Maille1 + Geo.Borne(p.x - (i + 0.5) * Maille1, -jeu, jeu), (j + 0.5) * Maille1 + Geo.Borne(p.z - (j + 0.5) * Maille1, -jeu, jeu));
+                    var n = new Trou { c = c, r = r, fond = HasardStable.Entre(id, "fond", 0.035, 0.06), a = HasardStable.Entre(id, "a", 0, 6.28), b = HasardStable.Entre(id, "b", 0, 6.28), rue = g.Key.rue }; trous.Add(n); percees[(i, j)] = n; trou.Poser(new P2(c.x - r * 1.4, c.z - r * 1.4), new P2(c.x + r * 1.4, c.z + r * 1.4), n); reste--;
+                }
+            }
+        }
+        /// <summary>De combien le bitume est enfoncé ici, en mètres. dedans : de 0 au bord à 1 au fond.</summary>
+        public double Enfonce(P2 p, out double dedans)
+        {
+            double h = 0; dedans = 0; foreach (var t in trou.Autour(p, 0.01)) { P2 d = p - t.c; double l = d.Longueur; if (l > t.r * 1.32) continue; double a = Math.Atan2(d.z, d.x), r = t.r * (1 + 0.15 * Math.Sin(2 * a + t.a) + 0.1 * Math.Sin(3 * a + t.b) + 0.06 * Math.Sin(5 * a + t.a + t.b)), k = 1 - Geo.Passage(0.5, 1, l / r); if (k > dedans) { dedans = k; h = t.fond * k; } } return h;
+        }
+        /// <summary>Une zone, coupée selon ce qui la recouvre. loin : sans la pierre des bordures.</summary>
+        private IEnumerable<(Paths64 zone, int mat, bool peint)> Morceaux(Genre g, Paths64 z, bool loin)
+        {
+            if (g == Genre.Trottoir) { if (!loin && peintes.Count > 0) { var b = Decoupe.Et(z, peintes); if (b.Count > 0) { yield return (b, Matieres.Bordure, true); z = Decoupe.Moins(z, peintes); } } if (paves.Count > 0) { var b = Decoupe.Et(z, paves); if (b.Count > 0) { yield return (b, Matieres.Pave, false); z = Decoupe.Moins(z, paves); } } }
+            else if (g == Genre.Pietonne) { foreach (var (sol, mat) in new[] { (betons, Matieres.CimentSol), (bitumes, Matieres.BitumeVieux) }) { if (sol.Count == 0) continue; var b = Decoupe.Et(z, sol); if (b.Count == 0) continue; yield return (b, mat, false); z = Decoupe.Moins(z, sol); } }
+            if (z.Count > 0) yield return (z, Matiere(g), false);
         }
         private static Paths64 Propre(Paths64 a) { var r = new Paths64(); foreach (var p in Clipper.SimplifyPaths(a, 0.004 * Decoupe.Echelle, true)) if (Math.Abs(Clipper.Area(p)) > 0.05 * Decoupe.Echelle * Decoupe.Echelle) r.Add(p); return r; }
         /// <summary>Une bande d'un seul côté de la ligne.</summary>
@@ -107,7 +167,7 @@ namespace TunisNoir.Ville
                 default: { double d = bordMer.A(p, 30); return b + t * 1.6 + 0.08 - 0.5 * (1 - Geo.Passage(0, 6, d)) * (b < 1.8 ? 1 : 0); }
             }
         }
-        private double Chaussee(P2 p, double b, double t) { double d = bordRoute.A(p, 7); return b + t - Caniveau * (1 - Geo.Passage(0, LargeurCaniveau, d)) + Bombe * Math.Min(d, 6); }
+        private double Chaussee(P2 p, double b, double t) { double d = bordRoute.A(p, 7); return b + t - Caniveau * (1 - Geo.Passage(0, LargeurCaniveau, d)) + Bombe * Math.Min(d, 6) - Enfonce(p, out _); }
         private double Trottoir(P2 p, double b, double t)
         {
             // 12 à 20 cm, jamais tout à fait régulier ; abaissé devant les garages
@@ -138,7 +198,7 @@ namespace TunisNoir.Ville
             {
                 var m = new Maille(); double pas = gros > 0 ? gros : kv.Key is Genre.Route or Genre.Trottoir or Genre.Pietonne ? Maille1 : Maille2;
                 if (kv.Key == Genre.Route && gros <= 0) { var dedans = Clipper.RectClip(boite, routeCoeur); var tout = Clipper.RectClip(boite, kv.Value); Remplir(m, kv.Key, dedans, pas, x0, z0); Remplir(m, kv.Key, Decoupe.Moins(tout, dedans), pas, x0, z0); }
-                else { var z = Clipper.RectClip(boite, kv.Value); Remplir(m, kv.Key, z, pas, x0, z0); }
+                else { var z = Clipper.RectClip(boite, kv.Value); if (z.Count > 0) foreach (var (part, mat, peint) in Morceaux(kv.Key, z, gros > 0)) Remplir(m, kv.Key, part, pas, x0, z0, mat, peint); }
                 if (kv.Key != Genre.Route && gros <= 0) Jupe(m, kv.Key, kv.Value, x0, z0);
                 if (m.Triangles > 0) c.mailles[kv.Key] = m;
             }
@@ -155,15 +215,16 @@ namespace TunisNoir.Ville
         }
         private static long L(double v) => (long)Math.Round(v * Decoupe.Echelle);
 
-        private void Remplir(Maille m, Genre g, Paths64 zone, double pas, double x0, double z0)
+        private void Remplir(Maille m, Genre g, Paths64 zone, double pas, double x0, double z0, int sol = -1, bool peint = false)
         {
-            if (zone.Count == 0) return; int n = (int)Math.Round(Carre / pas); var sommets = new Dictionary<(long, long), int>(); int mat = Matiere(g);
+            if (zone.Count == 0) return; int n = (int)Math.Round(Carre / pas); var sommets = new Dictionary<(long, long), int>(); int mat = sol < 0 ? Matiere(g) : sol; bool bitume = g == Genre.Route || mat == Matieres.BitumeVieux && g == Genre.Pietonne || mat == Matieres.CimentSol && g == Genre.Pietonne;
             int Sommet(Point64 q)
             {
                 if (sommets.TryGetValue((q.X, q.Y), out int k)) return k; P2 p = P(q); double h = Hauteur(g, p); const double e = 0.12;
                 double dx = (Hauteur(g, new P2(p.x + e, p.z)) - Hauteur(g, new P2(p.x - e, p.z))) / (2 * e), dz = (Hauteur(g, new P2(p.x, p.z + e)) - Hauteur(g, new P2(p.x, p.z - e))) / (2 * e); if (g is Genre.Route or Genre.Trottoir) { dx = Geo.Borne(dx, -0.12, 0.12); dz = Geo.Borne(dz, -0.12, 0.12); }
                 double bord = g == Genre.Route ? Math.Min(1, bordRoute.A(p, 4) / 4) : g == Genre.Trottoir ? Math.Min(1, bordTrottoir.A(p, 2) / 2) : g == Genre.Plage ? Math.Min(1, bordMer.A(p, 20) / 20) : 1;
-                k = m.S(p.x - x0, h, p.z - z0, -dx, 1, -dz, p.x, p.z, mat, 255, 0, 0, bord, 0); sommets[(q.X, q.Y)] = k; return k;
+                double creux = 0; if (g == Genre.Route && trous.Count > 0) Enfonce(p, out creux); double u = p.x, v = p.z; if (peint) { Peinte(p, out u); v = bordRoute.A(p, 1); }
+                k = m.S(p.x - x0, h, p.z - z0, -dx, 1, -dz, u, v, mat, 255, peint ? 1 : bitume ? Usure(p) : 0, creux, bord, 0); sommets[(q.X, q.Y)] = k; return k;
             }
             for (int i = 0; i < n; i++)
             {
@@ -171,9 +232,18 @@ namespace TunisNoir.Ville
                 for (int j = 0; j < n; j++)
                 {
                     var cellule = Clipper.RectClip(new Rect64(L(x0 + i * pas), L(z0 + j * pas), L(x0 + (i + 1) * pas), L(z0 + (j + 1) * pas)), colonne); if (cellule.Count == 0) continue;
+                    if (g == Genre.Route && pas == Maille1 && percees.Count > 0 && percees.ContainsKey(((int)Math.Round(x0 / pas) + i, (int)Math.Round(z0 / pas) + j)) && Decoupe.Aire(cellule) > pas * pas - 1e-4) { Percer(m, Sommet, x0 + i * pas, z0 + j * pas, pas); continue; }
                     foreach (var t in Triangles(cellule)) m.TVers(Sommet(t[0]), Sommet(t[1]), Sommet(t[2]), 0, 1, 0);
                 }
             }
+        }
+        /// <summary>La maille d'un nid-de-poule : une grille fine au milieu, et seulement les quatre coins au bord. Les voisines ne voient donc aucune différence, et rien ne s'ouvre entre elles.</summary>
+        private static void Percer(Maille m, Func<Point64, int> sommet, double x, double z, double pas)
+        {
+            const int n = 11; const double marge = 0.2; int S(double a, double b) => sommet(new Point64(L(a), L(b))); double p = (pas - 2 * marge) / n; var q = new int[n + 1, n + 1]; for (int i = 0; i <= n; i++) for (int j = 0; j <= n; j++) q[i, j] = S(x + marge + i * p, z + marge + j * p);
+            void Vers(int a, int b, int c) => m.TVers(a, b, c, 0, 1, 0); for (int i = 0; i < n; i++) for (int j = 0; j < n; j++) { Vers(q[i, j], q[i + 1, j], q[i + 1, j + 1]); Vers(q[i, j], q[i + 1, j + 1], q[i, j + 1]); }
+            int[] coin = { S(x, z), S(x + pas, z), S(x + pas, z + pas), S(x, z + pas) }; const int h = (n + 1) / 2;
+            for (int c = 0; c < 4; c++) { int V(int k) => c switch { 0 => q[k, 0], 1 => q[n, k], 2 => q[n - k, n], _ => q[0, n - k] }; int a = coin[c], b = coin[(c + 1) % 4]; for (int k = 0; k < n; k++) Vers(k < h ? a : b, V(k), V(k + 1)); Vers(a, b, V(h)); }
         }
         /// <summary>Un seul contour convexe : en éventail. Sinon, triangulation de Delaunay sous contraintes.</summary>
         public static IEnumerable<Path64> Triangles(Paths64 c)
@@ -195,7 +265,7 @@ namespace TunisNoir.Ville
         /// <summary>Le côté vertical d'une zone plus haute que sa voisine : bordure de trottoir, bord de quai.</summary>
         private void Jupe(Maille m, Genre g, Paths64 zone, double x0, double z0)
         {
-            double fond = g is Genre.Trottoir or Genre.Place or Genre.Parc ? 0.32 : 0.25; int mat = g == Genre.Trottoir || g == Genre.Place || g == Genre.Parc ? Matieres.Bordure : Matiere(g); double pas = g is Genre.Trottoir or Genre.Pietonne ? Maille1 : Maille2;
+            double fond = g is Genre.Trottoir or Genre.Place or Genre.Parc ? 0.32 : 0.25; int mat = g == Genre.Trottoir || g == Genre.Place || g == Genre.Parc ? Matieres.Bordure : Matiere(g); double pas = g is Genre.Trottoir or Genre.Pietonne ? Maille1 : Maille2; bool peut = g == Genre.Trottoir && peintes.Count > 0;
             foreach (var c in zone) for (int i = 0; i < c.Count; i++)
                 {
                     P2 a = P(c[i]), b = P(c[(i + 1) % c.Count]); if (Math.Max(a.x, b.x) < x0 || Math.Min(a.x, b.x) > x0 + Carre || Math.Max(a.z, b.z) < z0 || Math.Min(a.z, b.z) > z0 + Carre) continue;
@@ -203,8 +273,8 @@ namespace TunisNoir.Ville
                     for (int k = 1; k < t.Count; k++)
                     {
                         if (t[k] - t[k - 1] < 1e-7) continue; P2 p = a + (b - a) * t[k - 1], q = a + (b - a) * t[k], w = (p + q) * 0.5; if (w.x < x0 || w.x >= x0 + Carre || w.z < z0 || w.z >= z0 + Carre) continue; double hp = Hauteur(g, p), hq = Hauteur(g, q), bas = fond;
-                        if (bordMer.A(w, 0.5) < 0.05) bas = Math.Max(fond, 3.2 + Math.Max(hp, hq)); avant = t[k - 1] * l; double apres = t[k] * l;
-                        int s0 = m.S(p.x - x0, hp, p.z - z0, n.x, 0, n.z, avant, 0, mat, 255), s1 = m.S(q.x - x0, hq, q.z - z0, n.x, 0, n.z, apres, 0, mat, 255), s2 = m.S(q.x - x0, hq - bas, q.z - z0, n.x, 0, n.z, apres, -bas, mat, 255), s3 = m.S(p.x - x0, hp - bas, p.z - z0, n.x, 0, n.z, avant, -bas, mat, 255);
+                        if (bordMer.A(w, 0.5) < 0.05) bas = Math.Max(fond, 3.2 + Math.Max(hp, hq)); avant = t[k - 1] * l; double apres = t[k] * l, rouge = 0; if (peut && bordRoute.A(w, 0.5) < 0.05 && Peinte(p, out double c0) && Peinte(q, out double c1)) { rouge = 1; avant = c0; apres = c1; }
+                        int s0 = m.S(p.x - x0, hp, p.z - z0, n.x, 0, n.z, avant, 0, mat, 255, rouge), s1 = m.S(q.x - x0, hq, q.z - z0, n.x, 0, n.z, apres, 0, mat, 255, rouge), s2 = m.S(q.x - x0, hq - bas, q.z - z0, n.x, 0, n.z, apres, -bas, mat, 255, rouge), s3 = m.S(p.x - x0, hp - bas, p.z - z0, n.x, 0, n.z, avant, -bas, mat, 255, rouge);
                         m.TVers(s0, s1, s2, n.x, 0, n.z); m.TVers(s0, s2, s3, n.x, 0, n.z);
                     }
                 }

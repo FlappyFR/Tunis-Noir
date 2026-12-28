@@ -25,6 +25,7 @@ MonoBehaviour:
     niveaux: 2
     etat: 35
     standing: 38
+    rdc: 0.55
     ecartMax: 1
     teintes:
     - ocre

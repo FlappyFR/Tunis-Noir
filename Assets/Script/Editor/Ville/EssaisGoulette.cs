@@ -113,6 +113,45 @@ public static class EssaisGoulette
         b.Vrai("la voiture roule dans la ville sans rien accrocher", pointe > 45f && perte < 4f && bond < 0.8f && ecart < 2.5f, $"ligne droite de {mieux:0} m, {fait:0} m faits, pointe {pointe:0} km/h, plus gros à-coup {perte:0.0} km/h, plus gros bond {bond:0.00} m/s, dérive {ecart:0.0} m"); b.Joueur.GetComponent<PlayerVehicleInteraction>().DescendreToutDeSuite(V(d + u.Droite * 3)); Object.Destroy(h.gameObject); await b.Image(3);
     }
 
+    /// <summary>Chaque rue a son nom dans les deux langues, et ce que les documents disent des rues se retrouve sous les pieds : largeurs, nids-de-poule.</summary>
+    [Essai("GouletteRues", 907)]
+    public static async Awaitable GouletteNomsDesRues(Banc b)
+    {
+        await Ouvrir(b); var plan = VilleCalculee.Plan(); var sol = VilleCalculee.Sol(); var r = LieuxVille.Actif; var muettes = plan.voies.Where(v => v.RueOuDesservie == "").ToList(); b.Vrai("chaque voie de la carte a un nom, ou dit quelle rue elle dessert", muettes.Count == 0 && plan.rues.fautes.Count == 0, $"{plan.voies.Count} voies, {muettes.Count} sans nom {string.Join(" ", muettes.Take(5).Select(v => v.id))} {string.Join(" ; ", plan.rues.fautes.Take(3))}");
+        var sans = r.rues.Where(x => x.nom == "" || !RuesConnues.Arabe(x.nomArabe)).ToList(); var doubles = r.rues.GroupBy(x => x.nomArabe).Where(g => g.Count() > 1).ToList(); b.Vrai("chaque rue a son nom en français et en arabe", r.rues.Length > 150 && sans.Count == 0 && doubles.Count == 0 && r.rues.Select(x => x.nom).Distinct().Count() == r.rues.Length, $"{r.rues.Length} rues, {r.rues.Count(x => x.origine == OrigineNom.Invente)} noms inventés, {sans.Count} incomplètes, {doubles.Count} en double {string.Join(" ; ", doubles.Take(3).Select(g => string.Join(" = ", g.Select(x => x.nom))))}");
+        int justes = 0, coins = 0; foreach (var c in r.coins) { coins++; if (r.RueEn(c.place + new Vector3(c.vers.x, 0f, c.vers.y) * 2f, out var x, 6f) && x.nom == r.rues[c.rue].nom) justes++; } b.Vrai("à chaque coin, le jeu retrouve la bonne rue", coins > 300 && justes >= coins * 0.97f, $"{justes} sur {coins}");
+        // Les largeurs du document, mesurées dans le jeu d'une bordure à l'autre
+        foreach (var m in plan.rues.mesures.Values.Where(m => m.chaussee > 0 && m.trottoir > 0))
+        {
+            var t = plan.troncons.Where(x => x.voie.mesure == m && !x.voie.pont && x.ligne.All(plan.DansLaCommune)).OrderByDescending(x => x.Longueur).First(); double moitie = t.Longueur * 0.5; P2 c = t.ligne[0], u = (t.ligne[1] - t.ligne[0]).Unite; for (int i = 1; i < t.ligne.Count; i++) { double l = P2.Distance(t.ligne[i - 1], t.ligne[i]); u = (t.ligne[i] - t.ligne[i - 1]).Unite; if (moitie <= l) { c = t.ligne[i - 1] + u * moitie; break; } moitie -= l; }
+            await b.Placer(new Vector3((float)c.x, (float)sol.Hauteur(c) + 0.3f, (float)c.z)); await Prete(b); var larges = new List<float>(); for (int k = -4; k <= 4; k++) { float large = 0f; bool vu = true; foreach (int cote in new[] { -1, 1 }) { float y = float.NaN; bool bord = false; for (float d = 0f; d < 8f; d += 0.04f) { P2 p = c + u * (k * 1.5) + u.Droite * (cote * d); if (!Sol(new Vector3((float)p.x, (float)sol.Hauteur(p), (float)p.z), out var h)) break; if (h.point.y - y > 0.045f) { large += d; bord = true; break; } y = h.point.y; } vu &= bord; } if (vu) larges.Add(large); }
+            larges.Sort(); float dit = (float)m.chaussee, fait = larges.Count == 0 ? 0f : larges[larges.Count / 2]; b.Vrai($"{m.rue} : {dit:0.0} m entre les bordures", Mathf.Abs(fait - dit) < 0.25f, $"{fait:0.00} m mesurés, en {larges.Count} endroits ; morceau de {t.Longueur:0} m, voulu {t.chaussee:0.0}");
+        }
+        // Un nid-de-poule par rue abîmée : un vrai creux dans le sol
+        foreach (var g in sol.trous.GroupBy(x => x.rue))
+        {
+            var x = g.First(); await b.Placer(new Vector3((float)x.c.x, (float)sol.Hauteur(x.c) + 0.3f, (float)x.c.z)); await Prete(b); await b.Placer(b.Pos + Vector3.right * 3f); await b.Image(2); float Y(P2 p) => Sol(new Vector3((float)p.x, (float)sol.Hauteur(p), (float)p.z), out var h) ? h.point.y : float.NaN; float autour = 0f; for (int k = 0; k < 8; k++) autour += Y(x.c + new P2(System.Math.Cos(k * 0.785), System.Math.Sin(k * 0.785)) * (x.r * 1.38)) / 8f; float creux = autour - Y(x.c);
+            b.Vrai($"{x.rue} : le nid-de-poule est creusé", creux > x.fond * 0.6f && creux < 0.09f, $"{creux * 100f:0.0} cm pour {x.fond * 100:0.0} voulus, {g.Count()} dans la rue");
+        }
+    }
+
+    /// <summary>Une roue passe dans un nid-de-poule : la voiture le sent, sans être jetée ni accrochée.</summary>
+    [Essai("GouletteRues", 908)]
+    public static async Awaitable GouletteNidDePoule(Banc b)
+    {
+        await Ouvrir(b); var plan = VilleCalculee.Plan(); var sol = VilleCalculee.Sol(); SolVille.Trou trou = null; P2 u = default; double mieux = 0;
+        foreach (var x in sol.trous) foreach (var t in plan.troncons.Where(t => t.voie.nom == x.rue && t.chaussee >= 5.5)) for (int i = 1; i < t.ligne.Count; i++) { P2 a = t.ligne[i - 1], c = t.ligne[i], v = (c - a).Unite; if (Geo.Ecart(a, c, x.c) > t.chaussee * 0.5) continue; foreach (var (de, w) in new[] { (a, v), (c, v * -1) }) { double avant = (x.c - de).x * w.x + (x.c - de).z * w.z, apres = P2.Distance(a, c) - avant; if (Math.Min(avant, 70) + Math.Min(apres, 25) > mieux && avant > 35 && apres > 12) (trou, u, mieux) = (x, w, Math.Min(avant, 70) + Math.Min(apres, 25)); } }
+        b.Vrai("une ligne droite mène à un nid-de-poule", trou != null); if (trou == null) return; P2 vise = trou.c - u.Droite * 0.75, d = vise - u * 34; float yaw = Mathf.Atan2((float)u.x, (float)u.z) * Mathf.Rad2Deg; Vector3 V(P2 p) => new Vector3((float)p.x, (float)sol.Hauteur(p), (float)p.z); await Poser(b, V(d + u.Droite * 2.5), yaw); var h = await EssaisVoiture.Auto(b, V(d) + Vector3.up * 0.1f, yaw);
+        try
+        {
+            b.Joueur.GetComponent<PlayerVehicleInteraction>().MonterToutDeSuite(h.GetComponent<EnterableVehicle>()); await b.Image(20); var corps = h.GetComponent<Rigidbody>(); var auto = h.GetComponent<CarController>(); var roues = h.GetComponentsInChildren<WheelCollider>(); float fait = 0f, pres = 9f, perte = 0f, bond = 0f, avant = 0f, vitesse = 0f, penche = 0f, bas = 0f; bool aGauche = false, aDroite = false; b.Appuyer(Key.W);
+            for (float t = 0f; t < 9f && fait < 42f; t += Time.fixedDeltaTime) { await Awaitable.FixedUpdateAsync(); Vector3 q = corps.position - V(d); fait = (float)(q.x * u.x + q.z * u.z); float cote = (float)(q.x * u.Droite.x + q.z * u.Droite.z), vers = cote + 1.2f * Vector3.Dot(corps.linearVelocity, new Vector3((float)u.Droite.x, 0f, (float)u.Droite.z)); bool g = vers > 0.15f, dr = vers < -0.15f; if (g != aGauche) { if (g) b.Appuyer(Key.A); else b.Relacher(Key.A); aGauche = g; } if (dr != aDroite) { if (dr) b.Appuyer(Key.D); else b.Relacher(Key.D); aDroite = dr; } float v = auto.SpeedKmh; if (fait > 27f) { perte = Mathf.Max(perte, avant - v); bond = Mathf.Max(bond, Mathf.Abs(corps.linearVelocity.y)); penche = Mathf.Max(penche, Vector3.Angle(corps.transform.up, Vector3.up)); foreach (var w in roues) if (w.GetGroundHit(out var s)) { float e = Vector2.Distance(new Vector2(s.point.x, s.point.z), new Vector2((float)trou.c.x, (float)trou.c.z)); if (e < pres) { pres = e; vitesse = v; bas = (float)sol.Hauteur(trou.c) - s.point.y; } } } avant = v; } b.ToutRelacher();
+            b.Vrai("une roue passe dans le trou", pres < trou.r, $"{trou.rue}, à {pres:0.00} m du milieu, trou de {trou.r:0.00} m de rayon, {vitesse:0} km/h, roue {bas * 100f:0.0} cm plus bas"); b.Vrai("la voiture le franchit sans être jetée ni accrochée", fait >= 42f && perte < 5f && bond < 1.2f && penche < 12f, $"{fait:0} m faits, à-coup {perte:0.0} km/h, bond {bond:0.00} m/s, penchée de {penche:0.0}° au plus");
+        }
+        finally { b.ToutRelacher(); b.Joueur.GetComponent<PlayerVehicleInteraction>().DescendreToutDeSuite(V(d + u.Droite * 3)); Object.Destroy(h.gameObject); }
+        await b.Image(3);
+    }
+
     [Essai(Gm, 910)]
     public static async Awaitable GouletteEau(Banc b)
     {

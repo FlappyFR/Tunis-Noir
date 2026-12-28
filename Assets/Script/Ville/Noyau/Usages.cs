@@ -8,7 +8,8 @@ namespace TunisNoir.Ville
     public enum FamilleLieu { Logement, Commerce, Restauration, Argent, Hotel, Sante, Ecole, Administration, Securite, Transport, Port, Industrie, Culte, Histoire, Loisirs, Nature, Annexe, Divers }
 
     /// <summary>D'où vient l'information, du plus sûr au moins sûr. Equipe : noté à la main. Carte : écrit dans OpenStreetMap. Proche : un point de la carte à moins de 15 m. Terrain : le terrain autour. Suppose : inventé d'après la rue et la taille.</summary>
-    public enum OrigineLieu { Equipe, Carte, Proche, Terrain, Suppose }
+    public enum OrigineLieu { Equipe, Carte, Proche, Terrain, Suppose, /// <summary>Un document dit qu'il est dans cette rue, pas dans quel bâtiment.</summary>
+        Document }
 
     /// <summary>Une chose qu'on trouve dans un bâtiment : une banque, un café, une école.</summary>
     public class UsageLieu { public string genre; public OrigineLieu origine; /// <summary>L'objet d'OpenStreetMap, ou rien.</summary>
@@ -33,7 +34,7 @@ namespace TunisNoir.Ville
         /// <summary>Une forme de bâtiment, pas un lieu où l'on va.</summary>
         public static bool EstUneForme(string genre) => Famille(genre) is FamilleLieu.Logement or FamilleLieu.Annexe || genre == "entrepôt";
         public static string Nom(FamilleLieu f) => f switch { FamilleLieu.Argent => "Banque et argent", FamilleLieu.Hotel => "Hôtel", FamilleLieu.Sante => "Santé", FamilleLieu.Ecole => "École", FamilleLieu.Securite => "Police et douane", FamilleLieu.Port => "Port et mer", FamilleLieu.Culte => "Lieu de culte", FamilleLieu.Histoire => "Histoire", FamilleLieu.Loisirs => "Sport et loisirs", FamilleLieu.Annexe => "Annexe et abri", _ => f.ToString() };
-        public static string Dire(OrigineLieu o) => o switch { OrigineLieu.Equipe => "noté par l'équipe", OrigineLieu.Carte => "carte", OrigineLieu.Proche => "carte, bâtiment le plus proche", OrigineLieu.Terrain => "carte, terrain autour", _ => "supposé" };
+        public static string Dire(OrigineLieu o) => o switch { OrigineLieu.Equipe => "noté par l'équipe", OrigineLieu.Carte => "carte", OrigineLieu.Proche => "carte, bâtiment le plus proche", OrigineLieu.Terrain => "carte, terrain autour", OrigineLieu.Document => "document, bâtiment à confirmer", _ => "supposé" };
 
         /// <summary>Le genre précis d'un lieu de la carte, d'après ses étiquettes. type : la grande catégorie déjà trouvée par LieuxSpeciaux.</summary>
         public static string Preciser(string type, Func<string, string> o)
@@ -96,11 +97,11 @@ namespace TunisNoir.Ville
             f.forme = dit ?? (f.type == TypeBatiment.Abri ? "abri" : f.type == TypeBatiment.Annexe ? "annexe" : f.type == TypeBatiment.Reserve ? "bâtiment" : f.type == TypeBatiment.Atelier ? "entrepôt" : Grand(f, b) ? "immeuble" : f.type == TypeBatiment.Villa ? "villa" : "maison");
             static bool Grand(FicheBatiment f, BatimentCarte b) => f.niveaux.Count >= 3 || b.Aire >= 260;
         }
-        /// <summary>Ce que l'équipe a noté passe avant tout. « banque » ou « banque + café » ; une forme seule (« maison ») dit qu'il n'y a pas de lieu. Rend ce qui n'est pas compris, ou "".</summary>
+        /// <summary>Ce que l'équipe a noté passe avant tout. « banque » ou « banque + café » ; « banque ? » : le lieu existe, le bâtiment est à confirmer ; une forme seule (« maison ») dit qu'il n'y a pas de lieu. Rend ce qui n'est pas compris, ou "".</summary>
         public static string Imposer(FicheBatiment f, string texte)
         {
-            if (string.IsNullOrWhiteSpace(texte)) return ""; var mots = texte.Split('+').Select(m => m.Trim().ToLowerInvariant()).Where(m => m != "").ToList(); var faux = mots.Where(m => !Existe(m)).ToList(); if (faux.Count > 0) return string.Join(", ", faux);
-            foreach (var m in mots.Where(EstUneForme)) { f.forme = m; f.formeOrigine = OrigineLieu.Equipe; } f.usages = mots.Where(m => !EstUneForme(m)).Select(m => new UsageLieu { genre = m, origine = OrigineLieu.Equipe }).ToList(); return "";
+            if (string.IsNullOrWhiteSpace(texte)) return ""; bool Doute(string m) => m.EndsWith("?"); var dits = texte.Split('+').Select(m => m.Trim().ToLowerInvariant()).Where(m => m.Trim('?', ' ') != "").ToList(); var mots = dits.Select(m => m.TrimEnd('?', ' ')).ToList(); var faux = mots.Where(m => !Existe(m)).ToList(); if (faux.Count > 0) return string.Join(", ", faux);
+            foreach (var m in mots.Where(EstUneForme)) { f.forme = m; f.formeOrigine = OrigineLieu.Equipe; } f.usages = dits.Where(m => !EstUneForme(m.TrimEnd('?', ' '))).Select(m => new UsageLieu { genre = m.TrimEnd('?', ' '), origine = Doute(m) ? OrigineLieu.Document : OrigineLieu.Equipe }).ToList(); return "";
         }
     }
 }

@@ -11,6 +11,8 @@ public class LieuxVille : ScriptableObject
 {
     [Tooltip("Un par bâtiment.")] public BlocVille[] blocs = new BlocVille[0];
     [Tooltip("Banques, cafés, écoles, plages, gares… Plusieurs peuvent être dans le même bâtiment.")] public LieuVille[] lieux = new LieuVille[0];
+    [Tooltip("Toutes les rues, avec leur nom en français et en arabe.")] public RueVille[] rues = new RueVille[0];
+    [Tooltip("Chaque coin où deux rues se croisent : la place des futures plaques.")] public CoinDeRue[] coins = new CoinDeRue[0];
     [NonSerialized] private Dictionary<long, int> parId;
 
     /// <summary>Le registre de la ville affichée, ou null.</summary>
@@ -31,6 +33,12 @@ public class LieuxVille : ScriptableObject
     {
         float mieux = float.MaxValue; lieu = default; for (int i = 0; i < lieux.Length; i++) { if (lieux[i].genre != genre || sansLesSupposes && lieux[i].origine == OrigineLieu.Suppose) continue; float d = (new Vector2(lieux[i].place.x, lieux[i].place.z) - new Vector2(p.x, p.z)).sqrMagnitude; if (d < mieux) { mieux = d; lieu = lieux[i]; } } return mieux < float.MaxValue;
     }
+    /// <summary>La rue sous ce point ou à côté, jusqu'à cette distance de son milieu. Faux s'il n'y en a pas.</summary>
+    public bool RueEn(Vector3 p, out RueVille rue, float max = 25f)
+    {
+        var q = new Vector2(p.x, p.z); float mieux = max * max; int r = -1; for (int i = 0; i < rues.Length; i++) { var b = rues[i].boite; if (p.x < b.xMin - max || p.x > b.xMax + max || p.z < b.yMin - max || p.z > b.yMax + max) continue; foreach (var t in rues[i].traits) for (int k = 1; k < t.points.Length; k++) { Vector2 a = t.points[k - 1], d = t.points[k] - a; float d2 = (a + d * Mathf.Clamp01(Vector2.Dot(q - a, d) / Mathf.Max(1e-4f, d.sqrMagnitude)) - q).sqrMagnitude; if (d2 < mieux) { mieux = d2; r = i; } } }
+        rue = r < 0 ? default : rues[r]; return r >= 0;
+    }
     /// <summary>La couleur d'une famille, la même sur toutes les cartes.</summary>
     public static Color32 Couleur(FamilleLieu f) { uint c = Couleurs[(int)f]; return new Color32((byte)(c >> 16), (byte)(c >> 8), (byte)c, 255); }
     // Dans l'ordre de FamilleLieu
@@ -44,6 +52,16 @@ public struct BlocVille
     public long id; [Tooltip("Ce qu'on affiche : « banque », ou « immeuble » s'il n'y a pas de lieu.")] public string genre; [Tooltip("maison, immeuble, entrepôt…")] public string forme; public FamilleLieu famille; public OrigineLieu origine;
     public string adresse, quartier; public Vector3 centre; public float hauteur; public int niveaux; public Vector2[] contour; public int premierLieu, lieux;
 }
+
+/// <summary>Une rue : ses deux noms, comme sur une plaque tunisienne, et son tracé.</summary>
+[Serializable]
+public struct RueVille
+{
+    public string nom, nomArabe; [Tooltip("Invente : nom de fiction, à remplacer dès qu'on connaît le vrai.")] public OrigineNom origine; public string quartier; public float longueur, chaussee; public Rect boite; public TraitDeRue[] traits;
+}
+[Serializable] public struct TraitDeRue { public Vector2[] points; }
+/// <summary>Un coin où passe une rue nommée et où elle en croise une autre. rue : son rang dans LieuxVille.rues. vers : la direction où elle part.</summary>
+[Serializable] public struct CoinDeRue { public int rue; public Vector3 place; public Vector2 vers; }
 
 /// <summary>Un lieu sur la carte. batiment vaut 0 pour une plage, un parc, une gare sans bâtiment.</summary>
 [Serializable]

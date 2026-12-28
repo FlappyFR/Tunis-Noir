@@ -16,6 +16,8 @@ public static class SceneGoulette
 {
     public const string Chemin = "Assets/Scenes/LaGoulette.unity", Alentours = "Assets/Ville/Alentours/golfe.alentours";
     private const string Outil = "Fait par l'outil";
+    /// <summary>Égouts de pluie en mauvais état, une rue sur deux seulement y est reliée (PGES 2017, p. 25) : l'eau part moins vite que ne le dit la richesse du quartier.</summary>
+    private const float Drainage = 0.7f;
 
     [MenuItem("Tunis Noir/Ville/Créer ou mettre à jour la scène de La Goulette")]
     public static void Creer()
@@ -56,7 +58,7 @@ public static class SceneGoulette
         var quartiers = Neuf<Transform>("Quartiers"); foreach (var g in VilleCalculee.Ville().fiches.Where(f => f.quartier != "").GroupBy(f => f.quartier).OrderBy(g => g.Key, System.StringComparer.Ordinal))
         {
             var xs = g.Select(f => Geo.Centre(f.contour).x).OrderBy(x => x).ToList(); var zs = g.Select(f => Geo.Centre(f.contour).z).OrderBy(x => x).ToList(); double Q(List<double> l, double t) => l[(int)(t * (l.Count - 1))]; double x0 = Q(xs, 0.04) - 20, x1 = Q(xs, 0.96) + 20, z0 = Q(zs, 0.04) - 20, z1 = Q(zs, 0.96) + 20; double etat = g.Average(f => f.standing);
-            var o = new GameObject(g.Key); o.transform.SetParent(quartiers, false); o.transform.position = new Vector3((float)(x0 + x1) * 0.5f, 0f, (float)(z0 + z1) * 0.5f); o.AddComponent<Quartier>().Definir(g.Key, new Vector3((float)(x1 - x0), 200f, (float)(z1 - z0)), Mathf.Round(Mathf.Lerp(22f, 80f, Mathf.InverseLerp(30f, 80f, (float)etat))), false);
+            var o = new GameObject(g.Key); o.transform.SetParent(quartiers, false); o.transform.position = new Vector3((float)(x0 + x1) * 0.5f, 0f, (float)(z0 + z1) * 0.5f); o.AddComponent<Quartier>().Definir(g.Key, new Vector3((float)(x1 - x0), 200f, (float)(z1 - z0)), Mathf.Round(Mathf.Lerp(22f, 80f, Mathf.InverseLerp(30f, 80f, (float)etat)) * Drainage), false);
         }
     }
     public static List<PointHauteur> Points() => File.Exists(VilleCalculee.Points) ? SolVille.LirePoints(File.ReadLines(VilleCalculee.Points)) : PointsLaGoulette.Creer(VilleCalculee.Plan());
