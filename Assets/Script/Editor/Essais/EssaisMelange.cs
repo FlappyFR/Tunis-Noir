@@ -20,6 +20,55 @@ public static class EssaisMelange
         }
     }
 
+    // Part de la note qui tient pendant 20 images, de 0 à 1 : une sirène en a une, un frottement non
+    private static readonly float[] tenu = new float[2048];
+    private static int images;
+    private static bool Note(out float note)
+    {
+        AudioListener.GetSpectrumData(spectre, 0, FFTWindow.BlackmanHarris);
+        if (images == 0) Array.Clear(tenu, 0, tenu.Length);
+        for (int i = 0; i < tenu.Length; i++) tenu[i] += spectre[i] * spectre[i];
+        note = 0f;
+        if (++images < 20) return false;
+        images = 0;
+        float pas = AudioSettings.outputSampleRate * 0.5f / tenu.Length, total = 0f; int pic = 0;
+        for (int i = (int)(300f / pas); i < tenu.Length; i++) { total += tenu[i]; if (pic == 0 || tenu[i] > tenu[pic]) pic = i; }
+        for (int i = pic - 3; i <= pic + 3; i++) if (i > 0 && i < tenu.Length) note += tenu[i];
+        if (total < 1e-4f) return false; // trop faible : ce ne sont pas les pneus
+        note /= total;
+        return true;
+    }
+
+    [Essai("Melange", 1092)]
+    public static async Awaitable PneusSansNote(Banc b)
+    {
+        var h = await EssaisVitesse.AuVolant(b, -170f);
+        var c = h.Conduite; var radio = h.GetComponent<EmetteurRadio>(); var o = OptionsDuJoueur.Actuelles; int moteur = o.moteur;
+        o.moteur = 0; SonPassage.Vent = SonPassage.Actif = false; SonHabitacleRoulement(h, false); radio.Regler(null, 0, false);
+        foreach (float kmh in new[] { 50f, 80f })
+        {
+            float somme = 0f, glisse = 0f; int n = 0;
+            foreach (var cote in new[] { Key.A, Key.D })
+            {
+                b.ToutRelacher();
+                h.transform.SetPositionAndRotation(new Vector3(-110f, h.transform.position.y, -170f), Quaternion.identity); Physics.SyncTransforms();
+                c.Corps.angularVelocity = Vector3.zero; c.Corps.linearVelocity = Vector3.forward * (kmh / 3.6f); c.Remettre();
+                await b.Image(3);
+                for (float t = 0f; t < 3f; t += Time.deltaTime)
+                {
+                    b.Appuyer(Key.W, cote); await b.Image();
+                    float g = Enumerable.Range(0, c.NombreDeRoues).Max(i => c.Roue(i).glissement);
+                    if (t < 0.4f || g < 0.68f) { images = 0; continue; }
+                    glisse = Mathf.Max(glisse, g);
+                    if (Note(out float note)) { somme += note; n++; }
+                }
+            }
+            b.Vrai($"tourner à {kmh:0} km/h : les pneus frottent, sans note de sirène", n > 8 && somme / n < 0.15f, $"note : {100f * somme / Mathf.Max(1, n):0} % du son sur {n} mesures, glissement jusqu'à {glisse:0.00}");
+        }
+        b.ToutRelacher(); o.moteur = moteur; SonPassage.Vent = SonPassage.Actif = true; SonHabitacleRoulement(h, true);
+        EssaisVoiture.Ranger(b, h);
+    }
+
     [Essai("Melange", 1093)]
     public static async Awaitable Murmure(Banc b)
     {

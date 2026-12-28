@@ -608,3 +608,4 @@ Menu **Tunis Noir > Essais > Lancer tous les essais**. Le jeu démarre dans la s
 - Corrigé : le voile du soleil dessinait une ligne nette sur les façades, à hauteur de l'horizon.
 - Le PC a manqué de mémoire pendant la première série complète, arrêtée en route. Elle a été refaite par paquets.
 - Le document dit que l'option « Interpolate » d'Unity ne change pas la conduite. C'est faux ici : 18 cm et 0,7 km/h d'écart. D'où l'affichage fluide, qui ne touche pas à la physique.
+- **Corrigé : bruit de sirène dans les virages**. C'était le « chant » des pneus : presque une seule note, jouée par quatre roues à la fois. Les trois sons sont refaits à partir d'un vrai enregistrement, sans note. Mesuré en virage : la note passe de 22 % à 12-13 % du son.
