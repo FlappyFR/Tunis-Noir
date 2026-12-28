@@ -46,7 +46,7 @@ public class PassantMeteo : MonoBehaviour
         bool dessous = CarteAbri.Abrite(transform.position + Vector3.up * 1.75f);
         Trempe = Mathf.MoveTowards(Trempe, dessous || e.pluie < 0.1f ? 0f : 1f, dt * (dessous || e.pluie < 0.1f ? 1f / 120f : e.pluie / 600f));
         LaisserDesTraces();
-        bool fuir = Meteo.Actif && FrequentationMeteo.SeGate(e) && !FrequentationMeteo.Sort(fiche, e) && Ia.CurrentState is PedestrianAI.State.Walking or PedestrianAI.State.Idle;
+        bool fuir = Meteo.Actif && !FrequentationMeteo.OnReste && FrequentationMeteo.SeGate(e) && !FrequentationMeteo.Sort(fiche, e) && Ia.CurrentState is PedestrianAI.State.Walking or PedestrianAI.State.Idle;
         if (TryGetComponent<CartonPareBrise>(out _)) { Passer(Phase.Dehors); return; } // il protège une voiture
         switch (Actuelle)
         {

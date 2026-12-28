@@ -45,6 +45,7 @@ public static class Inondation
     // L'état de la ville
     // ------------------------------------------------------------------
 
+    public static IReadOnlyList<Etat> Tous => d.quartiers;
     public static Etat De(string quartier)
     {
         foreach (var q in d.quartiers) if (q.quartier == quartier) return q;

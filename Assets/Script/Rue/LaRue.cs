@@ -152,6 +152,7 @@ public static class LaRue
         var l = R.De(acte);
         a.visibilite = 1f - Mathf.Pow(0.5f, a.temoins.Count);
         (a.respect, a.peur, a.gravite, a.positif) = (l.respect * a.visibilite, l.peur * a.visibilite, l.gravite, l.positif);
+        if (NuitDeNeige.EnCours && EstLeJoueur(auteur) && a.respect < 0f) a.respect *= 2f; // cette nuit-là, on ne le lui pardonnera jamais
         return a;
     }
 

@@ -66,6 +66,7 @@ public class SourceVille : MonoBehaviour
         if (chance < 1f && Hasard.De("ville " + name, jour, Mathf.FloorToInt(heure * 4f)) >= chance) return 0f;
         float f = 1f;
         if (sousLaPluie < 1f) f *= Mathf.Lerp(1f, sousLaPluie, EtatMeteo.Passage(0.5f, 6f, FicheMeteo.De(ciel).pluie));
+        if (ciel == Ciel.Neige) f *= 0.6f; // la neige avale la ville
         if (suitLaMer) f *= 0.55f + 0.15f * (int)mer;
         if (soirDeMatch != 1f && SoirDeMatch(jour, heure)) f *= soirDeMatch;
         return f;

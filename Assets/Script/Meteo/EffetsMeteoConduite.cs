@@ -60,7 +60,7 @@ public class EffetsMeteoConduite : MonoBehaviour
     public static float Allure(in EtatMeteo e)
     {
         float a = e.pluie <= 10f ? Mathf.Lerp(1f, 0.85f, e.pluie / 10f) : Mathf.Lerp(0.85f, 0.65f, (e.pluie - 10f) / 30f);
-        return Mathf.Min(a, Mathf.Lerp(1f, 0.5f, e.poussiere / 0.9f), Mathf.Lerp(1f, 0.6f, e.neige));
+        return Mathf.Min(a, Mathf.Lerp(1f, 0.5f, e.poussiere / 0.9f), Mathf.Lerp(1f, 0.4f, e.neige));
     }
     private static int imageAllure = -1; private static float allure = 1f;
     public static float AllureDesGens { get { if (!Meteo.Actif) return 1f; if (imageAllure != Time.frameCount) (imageAllure, allure) = (Time.frameCount, Allure(Meteo.Etat)); return allure; } }
@@ -118,6 +118,17 @@ public class EffetsMeteoConduite : MonoBehaviour
         touche = false;
     }
 
+    // Deux traits dans la neige, tous les 50 cm
+    private readonly Vector3[] marques = new Vector3[8];
+    private void Marquer(int i, Vector3 p)
+    {
+        if (i >= marques.Length) return;
+        Vector3 d = p - marques[i];
+        if (d.sqrMagnitude < 0.25f) return;
+        if (d.sqrMagnitude < 4f) EmpreintesNeige.Rouler(p, d);
+        marques[i] = p;
+    }
+
     private void FixedUpdate()
     {
         int n = c.WheelCount;
@@ -143,6 +154,7 @@ public class EffetsMeteoConduite : MonoBehaviour
                 flottements[i] = Flottement(profondeurs[i], kmh);
                 but = AvecFlottement(abri ? 1f : Adherence(Mathf.Max(mouilles[i], Mathf.Clamp01(profondeurs[i])), SolMouille.Sable, SolMouille.Savonneux, SolMouille.Grele, NuitDeNeige.Adherence), flottements[i]);
                 Flotte += flottements[i] / n;
+                if (NuitDeNeige.Adherence < 0.8f && !abri) Marquer(i, h.point);
                 float r = crue > 0f ? ResistanceCrue(crue, kmh, puissance) : Resistance(profondeurs[i], kmh);
                 // Au contact de la roue : deux roues dans l'eau, et la voiture tire de ce côté
                 if (r > 0f) corps.AddForceAtPosition(-Vector3.ProjectOnPlane(corps.linearVelocity, h.normal).normalized * (r * corps.mass / n), h.point + Vector3.up * 0.15f);

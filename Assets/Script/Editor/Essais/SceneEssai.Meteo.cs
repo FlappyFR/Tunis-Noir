@@ -71,11 +71,15 @@ public static partial class SceneEssai
         VentDuQuartier(g);
         CorpsDuQuartier(g);
         ParapluiesDuQuartier(g);
+        SuitesDuQuartier(g);
+        NeigeDuQuartier(g);
     }
     static partial void EauDuQuartier(Transform g);
     static partial void VentDuQuartier(Transform g);
     static partial void CorpsDuQuartier(Transform g);
     static partial void ParapluiesDuQuartier(Transform g);
+    static partial void SuitesDuQuartier(Transform g);
+    static partial void NeigeDuQuartier(Transform g);
 
     private static void Son(GameObject o, SurfacePluie.Genre genre) => o.AddComponent<SurfacePluie>().genre = genre;
 

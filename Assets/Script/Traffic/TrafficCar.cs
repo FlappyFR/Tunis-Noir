@@ -260,6 +260,7 @@ public class TrafficCar : MonoBehaviour
         // Le temps qu'il fait : un conducteur sur dix ne ralentit pas
         bool imprudent = noiseSeed > 900f && EffetsMeteoConduite.Imprudents(transform.position);
         float v0 = speedLimit * (RoadRage || imprudent ? 1f : EffetsMeteoConduite.AllureDesGens), ecart = RoadRage || imprudent ? headway : headway * EffetsMeteoConduite.EcartDesGens;
+        if (Meteo.Actif && !RoadRage) v0 = Mathf.Min(v0, NuitDeNeige.LimiteDesGens); // sur la neige, même le plus pressé
         if (headingError > 40f) v0 = Mathf.Min(v0, 3f);   // mal orientée (après un choc) : on se remet doucement
         float a = RoadRage ? car.MaxAccelerationAt(0f) : comfortableAcceleration;
         float b = RoadRage ? rageBraking : comfortableBraking;

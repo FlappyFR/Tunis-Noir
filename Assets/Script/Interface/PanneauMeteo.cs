@@ -28,7 +28,7 @@ public partial class PanneauMeteo : PanneauBase
         AjouterBouton("Remplir les flaques", () => { SolMouille.D.plein = Mathf.Min(60f, SolMouille.D.plein + 8f); SolMouille.D.evapore = 0f; SolMouille.D.humidite = 1f; });
         AjouterBouton("Tout sécher", SolMouille.Secher);
         AjouterBouton("Arc-en-ciel", () => { if (CielMeteo.Instance != null) CielMeteo.Instance.MontrerLArc(); });
-        Route(); Orage(); Eau(); LeVent(); Corps(); LeParapluie(); Neige();
+        Route(); Orage(); Eau(); LeVent(); Corps(); LeParapluie(); LesSuites(); Neige();
     }
 
     partial void Route();
@@ -37,5 +37,6 @@ public partial class PanneauMeteo : PanneauBase
     partial void LeVent();
     partial void Corps();
     partial void LeParapluie();
+    partial void LesSuites();
     partial void Neige();
 }

@@ -40,6 +40,8 @@ public class BruitsDePas : MonoBehaviour
         dernier[pied] = Time.time;
         var son = v > 2.4f ? SonsDuCorps.ParDefaut.pasCourse : SonsDuCorps.ParDefaut.pasMarche;
         Vector3 p = squelette.Jambes[pied].bas.position;
+        // Dans la neige, il craque et il laisse sa trace
+        if (NuitDeNeige.Neige > 0f && EmpreintesNeige.Marcher(moteur, p, squelette.Jambes[pied].pointe.position - p)) son = SonsDeMeteo.ParDefaut.pasDansLaNeige;
         DernierVolume = moteur.EstAccroupi ? Selon(volumes, 0f) * Mathf.Lerp(0.7f, 1.6f, v / 2f) : Selon(volumes, Rang(v));
         var l = moteur.Reglages;
         float bruit = moteur.EstAccroupi ? Mathf.Lerp(l.accroupi.bruit, l.accroupiRapide.bruit, Mathf.InverseLerp(l.accroupi.vitesse, l.accroupiRapide.vitesse, v)) : Selon(new Vector4(0f, l.marche.bruit, l.trot.bruit, l.sprint.bruit), Rang(v));

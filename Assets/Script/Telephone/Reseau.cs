@@ -29,6 +29,9 @@ public static class Reseau
     /// <summary>Annule toutes les coupures en cours.</summary>
     public static void Retablir() { coupures.Clear(); Retour?.Invoke(); }
 
+    /// <summary>Le mauvais temps est passé : relire les barres.</summary>
+    internal static void Revenir() => Retour?.Invoke();
+
     /// <summary>Barres à cet endroit, de 0 à 4.</summary>
     public static int Barres(Vector3 p)
     {
@@ -39,6 +42,6 @@ public static class Reseau
         if (d > r.finDuReseau) n = 0;
         else if (d > r.rayonDeLaVille) n = d > Mathf.Lerp(r.rayonDeLaVille, r.finDuReseau, 0.5f) ? 1 : 2;
         foreach (var z in zones) if (z != null && z.Contient(p)) n = Mathf.Min(n, z.Barres);
-        return n;
+        return Mathf.Max(0, n - ConsequencesMeteo.BarresEnMoins);
     }
 }

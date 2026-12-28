@@ -220,7 +220,7 @@ public static class EssaisRueMeteo
         Vector3 ici = new Vector3(-300f, 0f, -300f);
         var sol = Terrain.CreateTerrainGameObject(new TerrainData { heightmapResolution = 33, size = new Vector3(70f, 10f, 70f) }); sol.transform.position = ici - new Vector3(35f, 0f, 35f);
         var maison = GameObject.CreatePrimitive(PrimitiveType.Cube); maison.name = "Maison de la foule"; (maison.transform.position, maison.transform.localScale) = (ici + Vector3.up * 4f, new Vector3(9f, 8f, 9f));
-        var habitants = Reconnaissance.Tous.ToArray(); foreach (var h in habitants) h.gameObject.SetActive(false); // ils compteraient parmi les dix
+        var habitants = Object.FindObjectsByType<PedestrianAI>(FindObjectsInactive.Exclude).Select(p => p.gameObject).Concat(Reconnaissance.Tous.Select(r => r.gameObject)).Distinct().ToArray(); foreach (var h in habitants) h.SetActive(false); // ils compteraient parmi les dix
         var g = new GameObject("Population"); g.SetActive(false);
         var so = new SerializedObject(g.AddComponent<PedestrianSpawner>());
         so.FindProperty("pedestrianPrefab").objectReferenceValue = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Characters/Pedestrian.prefab").GetComponent<PedestrianAI>();
@@ -236,7 +236,7 @@ public static class EssaisRueMeteo
             List<PedestrianAI> Foule() => PedestrianAI.All.Where(p => p != null && !avant.Contains(p)).ToList();
             string Qui() => string.Join(" ", Foule().Select(p => FichePNJ.De(p.gameObject).NombrePersonnel).OrderBy(n => n));
             g.SetActive(true); await b.Attendre(1f);
-            b.Egal("au soleil : dix passants", Foule().Count, 10); string tous = Qui();
+            b.Vrai("au soleil : dix passants", Foule().Count == 10, $"{Foule().Count}, déjà là : {string.Join(", ", avant.Select(p => p == null ? "parti" : p.name))}"); string tous = Qui();
             await EssaisPluie.Temps(b, Ciel.Pluie); await b.Jusqua(() => Foule().Count <= 4, 18f); await b.Attendre(1.5f);
             b.Egal("sous la pluie, il en reste quatre", Foule().Count, 4f, 1f); string tetus = Qui();
             await EssaisPluie.Temps(b, Ciel.GrandSoleil); await b.Attendre(2.5f);
@@ -249,7 +249,7 @@ public static class EssaisRueMeteo
         {
             FrequentationMeteo.Rentre -= Parti; EssaisPluie.Rendre();
             foreach (var p in PedestrianAI.All.ToArray()) if (p != null && p.name.StartsWith("Pedestrian(Clone)")) Object.DestroyImmediate(p.gameObject);
-            foreach (var h in habitants) if (h != null) h.gameObject.SetActive(true);
+            foreach (var h in habitants) if (h != null) h.SetActive(true);
             Object.DestroyImmediate(g); Object.DestroyImmediate(sol); Object.DestroyImmediate(maison);
         }
     }

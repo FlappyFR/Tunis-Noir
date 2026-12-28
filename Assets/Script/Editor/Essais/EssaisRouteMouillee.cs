@@ -28,7 +28,7 @@ public static class EssaisRouteMouillee
     }
 
     // De 0 à 80 km/h puis un freinage à fond : temps, distance d'arrêt, écart de côté
-    private static async Awaitable<(float temps, float arret, float cote)> Mesurer(Banc b, Habitacle h, bool elan)
+    internal static async Awaitable<(float temps, float arret, float cote)> Mesurer(Banc b, Habitacle h, bool elan)
     {
         var c = h.Conduite; var corps = c.Corps;
         b.ToutRelacher();

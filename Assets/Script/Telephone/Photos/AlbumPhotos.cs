@@ -75,6 +75,21 @@ public static class AlbumPhotos
         Change?.Invoke();
     }
 
+    /// <summary>Garde une copie de cette photo sous un autre nom : elle survit même si le joueur l'efface de son album.</summary>
+    public static bool Encadrer(string nom, string cle)
+    {
+        try { if (!File.Exists(Chemin(nom, false))) return false; File.Copy(Chemin(nom, false), Chemin(cle, false), true); return true; }
+        catch (IOException e) { Debug.LogWarning("Cadre : " + e.Message); return false; }
+    }
+    /// <summary>L'image encadrée, ou null. À détruire par celui qui la demande.</summary>
+    public static Texture2D Encadree(string cle)
+    {
+        if (!File.Exists(Chemin(cle, false))) return null;
+        var t = new Texture2D(2, 2, TextureFormat.RGB24, true) { name = cle, wrapMode = TextureWrapMode.Clamp };
+        if (t.LoadImage(File.ReadAllBytes(Chemin(cle, false)), true)) return t;
+        UnityEngine.Object.Destroy(t); return null;
+    }
+
     public static void Supprimer(string nom)
     {
         if (donnees.photos.RemoveAll(p => p.nom == nom) == 0) return;

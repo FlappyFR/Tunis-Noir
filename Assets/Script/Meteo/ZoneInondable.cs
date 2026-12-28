@@ -17,6 +17,10 @@ public class ZoneInondable : MonoBehaviour
     public static List<ZoneInondable> Pleines => pleines;
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] private static void Vider() { toutes.Clear(); pleines.Clear(); matiere = null; System.Array.Clear(ondes, 0, ondes.Length); }
 
+    /// <summary>Hauteur du point le plus bas, sans eau.</summary>
+    public float Fond => fond;
+    public Vector2 Taille => eau.taille;
+    public bool Couvre(Vector3 p) => eau.Couvre(p);
     /// <summary>Hauteur d'eau au point le plus bas, en mètres.</summary>
     public float Hauteur { get; private set; }
     /// <summary>Dernière voiture ressortie de l'autre côté sans caler : les autres osent.</summary>

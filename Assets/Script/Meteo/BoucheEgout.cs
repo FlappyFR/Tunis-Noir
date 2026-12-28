@@ -12,6 +12,8 @@ public class BoucheEgout : MonoBehaviour
     [Tooltip("Ce qui la bouche : montré quand elle est bouchée.")] public GameObject dechets;
     [Tooltip("La chaise plantée dedans : montrée quand l'eau cache le trou.")] public GameObject chaise;
 
+    [Tooltip("Dans la seule rue du cortège : débouchée avant une visite officielle, et elle seule.")] public bool cortege;
+
     private static readonly List<BoucheEgout> toutes = new List<BoucheEgout>();
     public static IReadOnlyList<BoucheEgout> Toutes => toutes;
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] private static void Vider() => toutes.Clear();
@@ -31,6 +33,7 @@ public class BoucheEgout : MonoBehaviour
         if (Time.time < prochain) return;
         prochain = Time.time + 0.2f;
         bool b = Meteo.Actif && Bouchee;
+        if (b && cortege && ConsequencesMeteo.EnCours(SuiteMeteo.Visite, Quartier) && !OeilDuJoueur.Pres(transform.position, 15f)) Bouchee = b = false;
         if (dechets != null && dechets.activeSelf != b) dechets.SetActive(b);
         float eau = Inondation.Profondeur(transform.position);
         Dangereuse = sansPlaque && eau > 0.3f;

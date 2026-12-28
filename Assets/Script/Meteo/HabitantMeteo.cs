@@ -10,9 +10,9 @@ public enum RoleDeRue { VieuxMonsieur, SonAmi, Serveur, VendeurDePoisson, Client
 /// </summary>
 [RequireComponent(typeof(Reconnaissance))]
 [DisallowMultipleComponent]
-public class HabitantMeteo : MonoBehaviour
+public partial class HabitantMeteo : MonoBehaviour
 {
-    public enum Famille { Beau, Pluie, Sable, Chaleur }
+    public enum Famille { Beau, Pluie, Sable, Chaleur, Neige }
     private enum Lieu { Poste, Abri, Dedans }
 
     public RoleDeRue role;
@@ -36,6 +36,7 @@ public class HabitantMeteo : MonoBehaviour
     private float prochain, depuis, parler, prochaineOmbre, prochainArrosage;
     private int arrose;
     private bool parle;
+    private int doute = int.MinValue;
     private Vector3 ombre;
 
     private static readonly Dictionary<(RoleDeRue, Famille), string[]> phrases = new Dictionary<(RoleDeRue, Famille), string[]>
@@ -63,6 +64,15 @@ public class HabitantMeteo : MonoBehaviour
         [(RoleDeRue.MereDeFamille, Famille.Pluie)] = new[] { "Tout le monde à la maison ! Tout de suite !" },
         [(RoleDeRue.MereDeFamille, Famille.Sable)] = new[] { "Fermez tout, je mouille les rideaux." },
         [(RoleDeRue.MereDeFamille, Famille.Chaleur)] = new[] { "Tiens, bois. Et reste pas au soleil." },
+        [(RoleDeRue.VieuxMonsieur, Famille.Neige)] = new[] { "Je l'ai déjà vue, moi. J'avais six ans, et personne m'a cru non plus." },
+        [(RoleDeRue.SonAmi, Famille.Neige)] = new[] { "Il raconte, il raconte… attends, tiens-moi ça, je fais une boule." },
+        [(RoleDeRue.Serveur, Famille.Neige)] = new[] { "Café ouvert ! À minuit, oui ! Et c'est gratuit, oui ! Demain je serai ruiné." },
+        [(RoleDeRue.VendeurDePoisson, Famille.Neige)] = new[] { "Toute ma vie j'achète la glace. Là, elle tombe. Passe-moi une caisse." },
+        [(RoleDeRue.Cliente, Famille.Neige)] = new[] { "Celle-là, au moins, tu peux pas me dire qu'elle a augmenté." },
+        [(RoleDeRue.JeuneEnScooter, Famille.Neige)] = new[] { "Trois fois. En dix mètres. Et je recommence." },
+        [(RoleDeRue.Adolescent, Famille.Neige)] = new[] { "J'ai plus de batterie. J'ai jamais été aussi content de plus avoir de batterie." },
+        [(RoleDeRue.MereDeFamille, Famille.Neige)] = new[] { "Les enfants veulent rentrer. Moi, non." },
+        [(RoleDeRue.Pecheur, Famille.Neige)] = new[] { "Regarde comme elle tombe dans la mer. Pas un bruit. La mer dit rien." },
         [(RoleDeRue.Pecheur, Famille.Sable)] = new[] { "Les filets sont rentrés depuis hier soir. Elle sentait le sud, la mer." },
         [(RoleDeRue.Pecheur, Famille.Chaleur)] = new[] { "Je sors à trois heures. Après, même le poisson dort." },
     };
@@ -92,9 +102,14 @@ public class HabitantMeteo : MonoBehaviour
     {
         if (!Meteo.Actif && Actuelle == Famille.Beau) return;
         Deplacer();
+        NuitBlanche();
         if (Time.time < prochain || ParapluieDuJoueur.Avec == lui) return; // il marche sous le parapluie du joueur
         prochain = Time.time + 1f;
         var f = Meteo.Actif ? De(Meteo.Etat) : Famille.Beau;
+        if (NuitDeNeige.EnCours) f = Famille.Neige;
+        // La seule fois où il ne sait pas
+        if (role == RoleDeRue.Pecheur && NuitDeNeige.CeSoir && doute != HeureJeu.Jour) { var j = JoueurDansLaRue.Lire(); if (j.existe && j.Entend && (j.tete - transform.position).sqrMagnitude < 64f && lui.Disponible && lui.Actuelle == Reconnaissance.Phase.Tranquille) { doute = HeureJeu.Jour; Dire("Ce soir… ce soir, je ne sais pas."); } }
+        if (f == Famille.Pluie && FrequentationMeteo.OnReste) f = Famille.Beau; // la première pluie : on la prend sur la tête
         // Ceux qui tiennent boutique n'attendent pas qu'il soit là
         if (Meteo.Actif && role is RoleDeRue.VendeurDePoisson or RoleDeRue.Serveur && VentMeteo.SableArrive) f = Famille.Sable;
         if (f != Actuelle) (Actuelle, depuis, parler, parle) = (f, Time.time, Time.time + 1f + 3f * fiche.Hasard(42), false);
@@ -112,7 +127,7 @@ public class HabitantMeteo : MonoBehaviour
         bool attend = Time.time - depuis < 9f; // il dit d'abord ce qu'il en pense
         return (role, Actuelle) switch
         {
-            (_, Famille.Beau) => Lieu.Poste,
+            (_, Famille.Beau or Famille.Neige) => Lieu.Poste, // cette nuit-là, tout le monde descend
             (RoleDeRue.VieuxMonsieur, Famille.Sable) or (RoleDeRue.VendeurDePoisson, Famille.Sable) or (RoleDeRue.MereDeFamille, Famille.Sable or Famille.Pluie) => attend ? Lieu.Poste : Lieu.Dedans,
             (RoleDeRue.Cliente, Famille.Sable) => Lieu.Dedans,
             (RoleDeRue.Cliente, Famille.Chaleur) => h is >= 5f and < 9f ? Lieu.Poste : Lieu.Dedans,
@@ -127,6 +142,7 @@ public class HabitantMeteo : MonoBehaviour
     private void Placer()
     {
         var lieu = Ou();
+        if (role == RoleDeRue.JeuneEnScooter && NuitDeNeige.EnCours && Chutes < ChutesDuJeune) return;
         if (Ranger()) return;
         if (role == RoleDeRue.Serveur && Actuelle == Famille.Chaleur && Arroser()) return;
         if (lieu == Lieu.Dedans && dedans != null) { lui.PosteImpose = (dedans.position, dedans.forward, 1.5f); return; }
@@ -248,6 +264,7 @@ public class HabitantMeteo : MonoBehaviour
     {
         var j = JoueurDansLaRue.Lire();
         if (!j.existe || !j.Entend || (j.tete - transform.position).sqrMagnitude > 100f || !lui.Disponible || lui.Actuelle != Reconnaissance.Phase.Tranquille) return false;
+        if (Actuelle == Famille.Neige && (role == RoleDeRue.Serveur && HeureJeu.Heure > 12f || role == RoleDeRue.JeuneEnScooter && Chutes < ChutesDuJeune)) return false; // il rouvre à minuit ; lui, il tombe d'abord
         if (role == RoleDeRue.Pecheur && Actuelle == Famille.Pluie) { Annoncer(); return true; }
         if (role == RoleDeRue.Serveur && Actuelle == Famille.Chaleur && CaniculeMeteo.EauCoupee(Quartier.De(poste0))) { Dire("Plus une goutte au robinet depuis ce matin. Le café, tu le veux en poudre ?"); return true; }
         // Elle tend une bouteille à qui passe devant elle
@@ -261,6 +278,7 @@ public class HabitantMeteo : MonoBehaviour
     public void Annoncer()
     {
         FinAnnoncee = double.PositiveInfinity;
+        if (NuitDeNeige.CeSoir) { Dire("Ce soir… ce soir, je ne sais pas."); return; }
         for (double h = 0.02d; h <= 12d && double.IsInfinity(FinAnnoncee); h += 0.02d) if (Meteo.A(HeureJeu.Total + h).pluie < 0.1f) FinAnnoncee = HeureJeu.Total + h;
         if (double.IsInfinity(FinAnnoncee)) { Dire("Celle-là, elle est venue pour rester. Rentre chez toi."); return; }
         double rond = System.Math.Ceiling(FinAnnoncee * 12d - 0.01d) / 12d; // cinq minutes de marge au plus, jamais trop tôt

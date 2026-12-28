@@ -20,7 +20,7 @@ public static class Familiarite
         public string cle;
         public float valeur, sommet;
         /// <summary>Jour du dernier gain de chaque sorte, et dernier jour où il a vu le joueur.</summary>
-        public int vu = Jamais, repondu = Jamais, parle = Jamais, dernierJour = Jamais, retenu = Jamais, garde = Jamais, prevenu = Jamais, partage = Jamais;
+        public int vu = Jamais, repondu = Jamais, parle = Jamais, dernierJour = Jamais, retenu = Jamais, garde = Jamais, prevenu = Jamais, partage = Jamais, meteo = Jamais;
         /// <summary>Jours d'absence avant la dernière rencontre, tant qu'il n'en a pas parlé.</summary>
         public int absence;
         public int ignores;

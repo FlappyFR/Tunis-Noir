@@ -61,7 +61,8 @@ public static class Meteo
     public static void LibererMeteo() { if (Verrouillee) verrou = new Verrou { depart = A(HeureJeu.Total), pris = true, libere = true, ciel = verrou.ciel, debut = HeureJeu.Total }; }
 
     /// <summary>Le temps qu'il fait à cette heure-là, verrou compris.</summary>
-    public static EtatMeteo A(double total)
+    public static EtatMeteo A(double total) => Verrouillee && total >= verrou.debut ? SansNeige(total) : NuitDeNeige.Appliquer(total, SansNeige(total));
+    private static EtatMeteo SansNeige(double total)
     {
         var e = Climat.Etat(total);
         if (!verrou.pris || total < verrou.debut) return e;

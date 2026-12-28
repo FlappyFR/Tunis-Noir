@@ -22,6 +22,20 @@ Shader "Hidden/TunisNoir/SolMouille"
             #include "Abri.hlsl"
             #include "Reflet.hlsl"
             float _HumiditeSol, _SableSol, _PluieSol; float4 _NeigeSol, _CielSol, _RubanSol; // ruban : sens du vent, force, chemin fait
+            float _NiveauDuSol;
+            float4 _BoueZones[4], _BoueNiveaux[4]; int _BoueNombre; // milieu et demi-tailles ; hauteur atteinte, force, angle
+            // La boue d'une crue : partout où l'eau est montée, même sous un pont
+            float Boue(float3 w)
+            {
+                float b = 0;
+                for (int k = 0; k < _BoueNombre; k++)
+                {
+                    float2 d = w.xz - _BoueZones[k].xy; d = float2(d.x * _BoueNiveaux[k].z - d.y * _BoueNiveaux[k].w, d.x * _BoueNiveaux[k].w + d.y * _BoueNiveaux[k].z);
+                    float bas = _BoueNiveaux[k].x - w.y;
+                    b = max(b, smoothstep(0, 0.12, bas) * step(bas, 1.6) * all(abs(d) < _BoueZones[k].zw) * _BoueNiveaux[k].y);
+                }
+                return b;
+            }
             TEXTURE2D(_CarteFlaques); SAMPLER(sampler_CarteFlaques);
             float4 _CarteFlaquesInfo, _NiveauFlaques;
             struct V { float4 p : SV_POSITION; };
@@ -60,7 +74,8 @@ Shader "Hidden/TunisNoir/SolMouille"
                 float ecart = abs(w.y - Sommet(w.xz));
                 float ciel = 1 - smoothstep(0.10, 0.22, ecart);
                 // Au bord d'un abri, la pluie poussée par le vent mouille un peu : transition en 30 cm
-                if (ciel <= 0) discard;
+                float vase = 0; [branch] if (_BoueNombre > 0) vase = Boue(w);
+                if (ciel <= 0 && vase <= 0) discard;
                 // Le voisin le plus proche de chaque côté : pas de contour clair autour des gens
                 float2 px = 1 / _ScaledScreenParams.xy;
                 float4 o = mul(UNITY_MATRIX_I_VP, ComputeClipSpacePosition(uv, 0)), dx = mul(UNITY_MATRIX_I_VP, ComputeClipSpacePosition(uv + float2(px.x, 0), 0)) - o, dy = mul(UNITY_MATRIX_I_VP, ComputeClipSpacePosition(uv + float2(0, px.y), 0)) - o;
@@ -70,7 +85,7 @@ Shader "Hidden/TunisNoir/SolMouille"
                 q = o - dy + dz * SampleSceneDepth(uv - float2(0, px.y)); float3 h0 = w - q.xyz / q.w;
                 q = o + dy + dz * SampleSceneDepth(uv + float2(0, px.y)); float3 h1 = q.xyz / q.w - w;
                 float3 n = normalize(cross(dot(h0, h0) < dot(h1, h1) ? h0 : h1, dot(g0, g0) < dot(g1, g1) ? g0 : g1) + float3(0, 1e-9, 0)); n *= sign(n.y + 1e-5);
-                ciel *= smoothstep(0.55, 0.85, n.y);
+                ciel *= smoothstep(0.55, 0.85, n.y); vase *= smoothstep(0.75, 0.95, n.y);
                 float3 v = _WorldSpaceCameraPos - w; float loin = length(v); v /= loin;
                 ciel *= 1 - smoothstep(38, 48, max(abs(w.x - _CarteAbriInfo.y), abs(w.z - _CarteAbriInfo.z)) * 48 / max(1, _CarteAbriInfo.w));
 
@@ -136,13 +151,24 @@ Shader "Hidden/TunisNoir/SolMouille"
                     LIGHT_LOOP_END
                     #endif
                 }
+                // La fonte : la route d'abord, les toits et l'ombre en dernier
+                [branch] if (_NeigeSol.w > 0.001 && neige > 0)
+                {
+                    float2 c = (w.xz - _CarteFlaquesInfo.xy) * _CarteFlaquesInfo.zw;
+                    bool route = _CarteFlaquesInfo.z > 0 && all(c > 0.09) && all(c < 0.91), tard = w.y > _NiveauDuSol + 2.2 || (dot(soleil.color, 1) > 0.25 && ombre < 0.4);
+                    float garde = saturate(route ? 1 - _NeigeSol.w * 1.8 : tard ? 1 - _NeigeSol.w : 1 - (_NeigeSol.w - 0.1) / 0.7);
+                    neige *= smoothstep(g * 0.95 - 0.04, g * 0.95 + 0.10, garde * 1.2);
+                }
+                // En plaques, plus épaisse dans les creux, craquelée en séchant
+                [branch] if (vase > 0.003) vase = saturate(vase * 1.7 - 0.9 * Bruit(w.xz * 0.9) - 0.35 * Bruit(w.xz * 3.7)) * (0.88 + 0.12 * smoothstep(0.35, 0.65, Bruit(w.xz * 11)));
                 float blanc = saturate(neige + grele * (1 - neige));
-                float couvre = saturate(max(max(sable, blanc), gadoue * 0.55));
+                float couvre = saturate(max(max(max(sable, blanc), gadoue * 0.55), vase * 0.92 * (1 - blanc)));
                 [branch] if (couvre > 0.003)
                 {
                     float grainNeige = 0.94 + 0.1 * Bruit(w.xz * 22) + 0.05 * Bruit(w.xz * 3);
                     float3 a = sable * float3(0.52, 0.36, 0.19) * (0.85 + 0.3 * g) + blanc * float3(0.80, 0.84, 0.90) * grainNeige * (1 - sable) + gadoue * (1 - blanc) * (1 - sable) * float3(0.17, 0.17, 0.18);
                     a /= max(1e-3, sable + blanc * (1 - sable) + gadoue * (1 - blanc) * (1 - sable));
+                    a = lerp(a, float3(0.074, 0.052, 0.033) * (0.7 + 0.6 * Bruit(w.xz * 2.3)) * lerp(0.9, 1.15, Bruit(w.xz * 17)), saturate(vase * (1 - blanc) / max(1e-3, couvre)));
                     float3 lum = SampleSH(half3(0, 1, 0)) + soleil.color * ombre * saturate(soleil.direction.y);
                     #if defined(_ADDITIONAL_LIGHTS)
                     InputData inputData = (InputData)0; inputData.positionWS = w; inputData.normalizedScreenSpaceUV = uv;
@@ -152,6 +178,8 @@ Shader "Hidden/TunisNoir/SolMouille"
                         lum += l.color * l.distanceAttenuation * saturate(l.direction.y);
                     LIGHT_LOOP_END
                     #endif
+                    // La neige renvoie toutes les couleurs : la nuit, elle est à peine bleue, jamais peinte en bleu
+                    lum = lerp(lum, dot(lum, float3(0.213, 0.715, 0.072)) * float3(0.92, 0.98, 1.12), blanc * 0.72);
                     reste *= 1 - couvre;
                     plus = plus * (1 - couvre * 0.85) + a * lum * couvre;
                 }

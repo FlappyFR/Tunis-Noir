@@ -47,7 +47,7 @@ public class VoitureCalee : MonoBehaviour
         // Deux voisins au plus, qui ne fuient rien. Ils la sortent, la poussent encore quelques mètres, et s'en vont
         bool noyee = meteo.EauAuxRoues > 0.1f;
         sorti = noyee ? 0f : sorti + Time.deltaTime;
-        if (sorti > 3f) { Renvoyer(); return; }
+        if (sorti > 3f) { if (aides.Count > 1) ConsequencesMeteo.Annoncer("voisins qui poussent une voiture", Quartier.De(transform.position + Vector3.up), 0f, 5f); Renvoyer(); return; }
         if (Time.time - depuis > 4f && aides.Count < 2 && Time.time >= prochaine)
         {
             prochaine = Time.time + 2f;

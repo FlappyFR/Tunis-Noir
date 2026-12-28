@@ -198,6 +198,8 @@ Point de départ : étiquette Git `avant-nuit`.
 | METEO | 8. Le vent, le vent de sable | faite | Groupe « Vent » réussi : rafales de 0,6 à 1,3, linge, enseigne, palmier, volet et papiers, parasols fermés par le serveur, un chapeau rattrapé, une enseigne qui prévient 3 s avant et ne tombe jamais sur un passant, un mur de sable qui avance de 12 m/s, rideau baissé avant lui, visages couverts, balais qui grincent, « LAVE MOI » sur une voiture garée. Photos `vent_*` regardées |
 | METEO | 9. Canicule, corps, buée | faite | Groupe « Corps et météo » réussi : souffle × 1,25 et × 0,8 en pleine chaleur, boire ou l'ombre calment, une panne de courant un jour sur quatre entre 14 h et 18 h, marche × 0,85 contre le sable, armes enrayées 5 fois plus, bord mouillé 1,5 fois plus cher, carrelage qui prévient avant de faire tomber, sang et traces lavés, buée essuyée en 0,8 s (main à 0,6 cm de la vitre), dessin du passager qui réapparaît, souffle visible par grand froid. Photos `corps_*` regardées |
 | METEO | 10. Le parapluie | faite | Groupe « Parapluie » réussi : ouvert en 0,5 s, main sur la poignée à 1,6 cm près, à droite avec le téléphone, à gauche avec une arme (bloom × 1,15), lâché quand il n'y a plus de main, retourné après 5 s de grand vent et cassé à la troisième fois, six fois moins mouillé, gêne de 40 vu d'en haut, 8 dinars, partagé (+3 une fois par jour), oublié puis rapporté, passants compris. Photos `parapluie_*` regardées |
+| METEO | 11. Les conséquences | faite | Groupe « Suites » réussi : boue, sable et mer forte jusqu'au lendemain, les mêmes qu'on attende ou non, poisson et eau × 1,5, plus de glace en canicule, première pluie depuis cinq jours fêtée une heure, cinq souvenirs au plus, boutique inondée puis fermée, visite du responsable en bottes. Photos `suites_boutique` et `suites_bottes` regardées. Relancés : la rue, les inondations, le réseau, le courant, les égouts, 75 réussies |
+| METEO | 12. La nuit de neige | faite | Groupe « Neige » réussi : une seule fois par partie, même après sauvegarde ou attente, elle attend la fin d'une mission, 4 cm en 10 min réelles, freinage × 2,9, à midi exactement comme avant, aucun rival n'attaque, trêve rompue par un tir et respect × 2, 500 empreintes au plus, trois chutes sans mal, boules de neige, photo au mur du café. Photos `neige` et `neige_traces` regardées |
 
 Anciens tests (armes, vie, chute) relancés après la dernière étape : 169 réussis, 0 échec. Le jeu compile aussi en dehors de l'éditeur.
 
@@ -554,6 +556,14 @@ Menu **Tunis Noir > Essais > Lancer tous les essais**. Le jeu démarre dans la s
 - **Météo, parapluie** : `P` au clavier. À la manette, la flèche gauche servait déjà à saluer et à changer d'épaule : appui court, rien ne change ; appui long, le parapluie. Sans parapluie, la flèche réagit comme avant.
 - **Météo, parapluie posé** : dans une pièce, `P` le pose au lieu de l'ouvrir. S'il repart sans lui, une connaissance du quartier le rapporte 4 h de jeu plus tard.
 - **Météo, vendeurs** : poser `VendeurDeParapluies` sur un habitant qui vend quelque chose. Il change d'article tant qu'il pleut.
+- **Météo, conséquences** : tout passe par `ConsequencesMeteo` (événement `ConsequenceMeteo` : quartier, argent local, entraide, pression immobilière). Le futur système de quartiers n'aura qu'à l'écouter.
+- **Météo, drainage** : `ConsequencesMeteo.ChangerDrainage` prend un changement (+ ou - 20 au plus par choix), pas une valeur.
+- **Météo, responsable** : ses « 20 min » de tournage sont des minutes de jeu. Il n'a pas de nom ni de parti : « Un monsieur en bottes neuves ».
+- **Météo, neige** : l'histoire appelle `NuitDeNeige.LancerNeige(raison)`. Avant 18 h en hiver, elle tombe le soir même à 21 h, sinon le lendemain. Pendant une mission ou un combat, elle attend jusqu'à 2 h, puis passe à la nuit suivante.
+- **Météo, trêve** : `NuitDeNeige.Treve`. Un tir du joueur la termine, même sans toucher personne ; un tir de quelqu'un d'autre, non.
+- **Météo, neige au matin** : la lumière × 1,4 ne vaut que la nuit. Gardée en plein jour, elle éblouissait.
+- **Météo, neige qui fond** : à midi, la route est sèche, sinon l'adhérence ne serait pas redevenue normale comme le demande le document.
+- **Météo, photo de la neige** : la première photo prise cette nuit-là (pas un selfie) est copiée pour le mur du café. L'effacer du téléphone ne l'enlève pas du mur.
 - **Nuits couvertes** : le ciel renvoie un peu de lumière sur le sol, sinon la rue était noire sous un ciel clair.
 
 ## Problèmes notés
@@ -579,6 +589,12 @@ Menu **Tunis Noir > Essais > Lancer tous les essais**. Le jeu démarre dans la s
 - Météo : `VapeurBouche.Trahit` dit si un garde voit le souffle du joueur. Aucun garde ne cherche encore quelqu'un à couvert : à brancher.
 - Météo : le parapluie ne frappe pas, le jeu n'a pas de mêlée. `Parapluie.Tordre()` est prêt. Pas de taxi non plus où l'oublier.
 - Météo : les bruits du parapluie (ouvrir, retourner, gouttes) reprennent en provisoire le volet et la bâche.
+- Météo : pas encore de journal du monde, de taxi, de livraison, de laveur de voitures, de balcons ni de balais. Les fonctions sont prêtes (`AttenteTaxi`, `DelaiLivraison`…), rien ne les appelle.
+- Météo : `Commerce`, `DecorDeSuite`, `PanneauFlottant`, `ResponsableEnBottes`, `DecorDeNeige`, `CadreDuCafe`, `BoucheEgout.cortege` et `Quartier.deuxCotes` sont à poser dans la vraie ville. Ils n'existent que dans la scène d'essai.
+- Météo : le metteur en scène et les rivaux n'existent pas encore. La trêve agit sur `CombattantPNJ` ; le futur metteur en scène devra lire `NuitDeNeige.Treve`.
+- Météo : la neige n'a ni pyjamas, ni enfants (donc pas d'enfant qui garde le tas), ni gens qui dorment dehors : aucun modèle. Le jeune tombe à pied, il n'y a pas de scooter. L'ami, le vendeur de poisson, la cliente, le jeune, l'adolescent et la mère ont leurs phrases et leurs gestes, mais pas encore de personnage dans la rue.
+- Météo : bonhomme, voiture garée, tas, verres de thé, bottes, caméra, meubles et panneaux sont des formes simples, à remplacer. Toutes les phrases sont provisoires.
+- Météo : la neige se pose aussi sur le dessus des chaussures, comme sur le sol.
 - **Images du ciel** (`Assets/Resources/Meteo/Ciel`, quatre photos) : provisoires, origine et licence non notées quand elles ont été ajoutées. À vérifier ou à remplacer avant toute sortie.
 - L'essai « le café baisse d'autant » mesurait avant la fin du fondu de 1,5 s : il attend maintenant.
 

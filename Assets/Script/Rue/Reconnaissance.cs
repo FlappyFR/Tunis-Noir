@@ -217,6 +217,7 @@ public partial class Reconnaissance : MonoBehaviour
         var l = Lien;
         var avis = Avis;
         manierePrevue = Choisir(Niveau, avis.x, avis.y);
+        if (NuitDeNeige.Treve) { l.boude = false; l.ignores = 0; } // des gens fâchés depuis des mois se parlent
         if (AttendRetour(manierePrevue) && l.boude) return; // il attend que le joueur commence
         if (manierePrevue is not (Maniere.Regard or Maniere.SeDetourne or Maniere.Rentre) && !RueLibre()) return;
         passage = true;
@@ -397,7 +398,7 @@ public partial class Reconnaissance : MonoBehaviour
         }
         if (Time.time < prochainePhrase) return;
         prochainePhrase = Time.time + 9f + 6f * UnityEngine.Random.value;
-        if (!Prevenir(j) && !Garder(j)) Dire("discute", j);
+        if (!Prevenir(j) && !Garder(j) && !DuTemps(j)) Dire("discute", j);
         if (UnityEngine.Random.value < 0.4f) Geste(GesteDeRue.HausserLesEpaules);
     }
 

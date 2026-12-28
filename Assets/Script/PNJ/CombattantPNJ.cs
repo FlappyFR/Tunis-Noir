@@ -86,6 +86,8 @@ public class CombattantPNJ : MonoBehaviour, IGuetteur
     /// <summary>Il entre dans le combat contre cette personne.</summary>
     public void Attaquer(Transform cible)
     {
+        // La nuit de la neige : ils se regardent, et passent leur chemin
+        if (cible != null && NuitDeNeige.Treve && LaRue.EstLeJoueur(cible.gameObject)) { if (corps != null && corps.Valide) corps.Regard.Attirer(1, cible.position + Vector3.up * 1.6f, 2f); return; }
         Cible = cible;
         if (cible == null) { Decider(Decision.Calme); return; }
         if (!rencontre && LaRue.EstLeJoueur(cible.gameObject)) { rencontre = true; Impression = LaRue.PremiereImpression(Quartier.De(transform.position)); }
@@ -100,6 +102,7 @@ public class CombattantPNJ : MonoBehaviour, IGuetteur
     // Une balle : il sait maintenant d'où vient le danger
     private void Blesse(ImpactBalle i, ResultatImpact r)
     {
+        if (i.tireur != null && LaRue.EstLeJoueur(i.tireur)) NuitDeNeige.Rompre();
         if (Cible == null && i.tireur != null && i.tireur != gameObject) Attaquer(i.tireur.transform);
     }
 

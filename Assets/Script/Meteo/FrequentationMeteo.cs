@@ -14,7 +14,9 @@ public static class FrequentationMeteo
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     private static void Creer() => UnityEngine.Object.DontDestroyOnLoad(new GameObject("Fréquentation").AddComponent<Battement>().gameObject);
 
-    public static float Pietons => Meteo.Actif ? Meteo.Etat.pietons : 1f;
+    public static float Pietons => !Meteo.Actif ? 1f : OnReste ? Mathf.Max(1f, Meteo.Etat.pietons) * ConsequencesMeteo.MondeDehors : Meteo.Etat.pietons;
+    /// <summary>La première pluie depuis cinq jours, ou une longue coupure : tout le monde sort, personne ne court.</summary>
+    public static bool OnReste => ConsequencesMeteo.MondeDehors > 1f;
     public static float Voitures => Meteo.Actif ? Meteo.Etat.voitures : 1f;
 
     /// <summary>Un temps qu'on fuit. Sous un ciel gris, il y a un peu moins de monde, mais personne ne court.</summary>

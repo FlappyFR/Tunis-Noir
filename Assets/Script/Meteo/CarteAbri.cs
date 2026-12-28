@@ -51,7 +51,7 @@ public class CarteAbri : MonoBehaviour
     private void Update()
     {
         // Par beau temps et sol sec, personne n'en a besoin
-        bool utile = Meteo.Actif && (Meteo.Etat.pluie > 0f || Meteo.Etat.neige > 0f || SolMouille.Humidite > 0f || SolMouille.Sable > 0f || SolMouille.Grele > 0f || voulue);
+        bool utile = Meteo.Actif && (Meteo.Etat.pluie > 0f || Meteo.Etat.neige > 0f || SolMouille.Humidite > 0f || SolMouille.Sable > 0f || SolMouille.Grele > 0f || SolAffiche.Neige > 0f || SolAffiche.BoueVisible || voulue);
         voulue = false;
         if (enCours && travail.IsCompleted) Finir(true);
         if (utile) Suivre(false);

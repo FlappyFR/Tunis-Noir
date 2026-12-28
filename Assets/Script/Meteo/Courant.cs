@@ -7,7 +7,7 @@ using UnityEngine;
 /// </summary>
 public static class Courant
 {
-    [Serializable] public class Panne { public string quartier = ""; public double de, fin; public string raison = ""; }
+    [Serializable] public class Panne { public string quartier = ""; public double de, fin; public string raison = ""; /* -1 : seulement ce côté de l'avenue (voir Quartier.Cote) */ public int cote; }
     [Serializable] private class Donnees { public List<Panne> pannes = new List<Panne>(); }
     private static Donnees d = new Donnees();
     private static readonly HashSet<string> coupes = new HashSet<string>();
@@ -35,7 +35,15 @@ public static class Courant
     public static void Retablir(string quartier) => d.pannes.RemoveAll(p => p.quartier == quartier);
 
     public static bool Coupee(string quartier) => coupes.Count > 0 && coupes.Contains(quartier);
-    public static bool Coupe(Vector3 place) => coupes.Count > 0 && coupes.Contains(Quartier.De(place));
+    public static bool Coupe(Vector3 place) => coupes.Count > 0 && Coupe(Quartier.De(place), place);
+    /// <summary>Le courant est coupé ici, dans ce quartier déjà connu. Une coupure « choisie » épargne l'autre côté de l'avenue.</summary>
+    public static bool Coupe(string quartier, Vector3 place)
+    {
+        if (!Coupee(quartier)) return false;
+        double t = HeureJeu.Total;
+        foreach (var p in d.pannes) if (p.quartier == quartier && p.de <= t) { if (p.cote == 0) return true; int c = Quartier.Cote(quartier, place); if (c == 0 || c == p.cote) return true; }
+        return false;
+    }
 
     internal static void Rafraichir()
     {

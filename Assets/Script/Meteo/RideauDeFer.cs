@@ -16,6 +16,9 @@ public class RideauDeFer : MonoBehaviour
     public bool electrique = true;
     /// <summary>Fermé pour une autre raison : la nuit, un commerçant absent (voir ConsequencesMeteo).</summary>
     public bool Impose { get; set; }
+    /// <summary>L'eau l'a tordu : il pend de travers et ne ferme plus jusqu'en bas.</summary>
+    public bool Tordu { get => tordu; set { if (tordu == value) return; tordu = value; Poser(); } }
+    private bool tordu;
     /// <summary>0 : levé, 1 : baissé.</summary>
     public float Baisse { get; private set; }
 
@@ -31,11 +34,11 @@ public class RideauDeFer : MonoBehaviour
         {
             prochain = Time.time + 0.5f;
             bool v = Impose || Meteo.Actif && VentMeteo.SableArrive;
-            if (v != voulu) { voulu = v; retard = Time.time + Hasard.De(name, Mathf.RoundToInt(transform.position.x * 10f), Mathf.RoundToInt(transform.position.z * 10f)) * 20f; } // chacun à son heure
+            if (v != voulu) { voulu = v; retard = Time.time + (Impose ? 0.05f : 1f) * Hasard.De(name, Mathf.RoundToInt(transform.position.x * 10f), Mathf.RoundToInt(transform.position.z * 10f)) * 20f; } // chacun à son heure
         }
-        float but = voulu ? 1f : CaniculeMeteo.MiClos ? 0.5f : 0f; // à demi baissé contre la chaleur
+        float but = voulu ? tordu ? 0.88f : 1f : CaniculeMeteo.MiClos ? 0.5f : 0f; // à demi baissé contre la chaleur
         if (Baisse == but || Time.time < retard || electrique && Courant.Coupe(transform.position)) return;
-        if (Baisse is 0f or 0.5f or 1f) SonsDuJeu.Jouer(SonsDeMeteo.ParDefaut.rideau, transform.position, 3f, 40f, 0.8f, null, 1f, RangSon.Autres);
+        if (Baisse is 0f or 0.5f or 0.88f or 1f) SonsDuJeu.Jouer(SonsDeMeteo.ParDefaut.rideau, transform.position, 3f, 40f, 0.8f, null, 1f, RangSon.Autres);
         Baisse = Mathf.MoveTowards(Baisse, but, Time.deltaTime / 3.5f);
         Poser();
     }
@@ -44,5 +47,6 @@ public class RideauDeFer : MonoBehaviour
         if (tablier == null) return;
         var t = tablier.localScale; t.y = Mathf.Max(0.02f, hauteur * Baisse); tablier.localScale = t;
         tablier.localPosition = new Vector3(tablier.localPosition.x, -t.y * 0.5f, tablier.localPosition.z);
+        tablier.localRotation = tordu ? Quaternion.Euler(1.5f, 0f, 3.2f) : Quaternion.identity;
     }
 }
