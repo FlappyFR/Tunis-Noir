@@ -1,0 +1,248 @@
+# Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
+# Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
+carre 2 3
+== 1226680821
+adresse : 28 | Rue Cheikh Abdelaziz Thaalbi | Avenue Franklin-Roosevelt
+nature : MaisonEtapes | Etapes | logement | 1973 | -
+forme : immeuble | Suppose
+etat : 51.364 | 60 | 0 | 0 | 97.314 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 268.992,394.589 281.88,383.827 294.553,399.002 281.666,409.765
+niveau : 0 | 9.19 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226680836
+adresse : 41 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
+nature : ImmeubleAncien | Italien | logement et commerce | 1906 | -
+forme : immeuble | Suppose
+lieu : quincaillerie | Suppose | -
+etat : 93.173 | 60 | 0 | 0 | 82.231 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 245.901,324.775 252.162,319.064 258.584,326.104 252.323,331.815
+niveau : 0 | 12.1 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226680839
+adresse : 8 | Rue Chedly Khaznadar | Avenue Franklin-Roosevelt
+nature : MaisonItalienne | Italien | logement | 1902 | -
+forme : immeuble | Suppose
+etat : 64.625 | 60 | 0 | 0 | 121.904 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 216.206,348.766 221.776,355.548 215.473,360.724 209.903,353.942
+niveau : 0 | 11.6 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226680840
+adresse : 6 | Rue Chedly Khaznadar | Centre, avenue Habib-Bourguiba
+nature : Villa | ArtDeco | logement | 1925 | -
+forme : villa | Suppose
+etat : 78.765 | 60 | 0 | 0 | 130.728 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 202.986,360.589 208.97,355.338 214.355,361.475 208.371,366.726
+niveau : 0 | 7.8 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226680841
+adresse : 5 | Rue Cheikh Abdelaziz Thaalbi | Avenue Franklin-Roosevelt
+nature : MaisonEtapes | Etapes | logement | 1968 | -
+forme : immeuble | Suppose
+etat : 44.843 | 60 | 0 | 0 | 131.628 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 219.609,369.243 228.063,361.678 236.258,370.837 227.804,378.402
+niveau : 0 | 9.3 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365939224
+adresse : 62 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
+nature : ImmeubleRecent | Recent | logement et commerce | 2022 | -
+forme : immeuble | Suppose
+lieu : laverie | Suppose | -
+etat : 83.21 | 60 | 0 | 0 | 76.83 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 302.147,318.126 288.354,330.174 280.902,321.704 287.856,315.81 294.875,309.86
+niveau : 0 | 13.2 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365939225
+adresse : 60 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
+nature : ImmeubleRecent | Recent | logement et commerce | 2022 | -
+forme : immeuble | Suppose
+lieu : agence immobilière | Suppose | -
+etat : 71.747 | 60 | 0 | 0 | 67.028 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 295.058,309.705 280.773,321.814 273.131,312.455 287.644,300.624
+niveau : 0 | 13.2 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1369404577
+adresse : 43 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
+nature : ImmeubleRecent | Recent | logement | 2006 | -
+forme : immeuble | Suppose
+etat : 95 | 60 | 0 | 0 | 93.136 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 255.392,341.933 254.098,343.154 250.824,339.436 252.849,337.572 255.347,335.785 254.17,334.709 258.738,331.113 259.728,332.079 263.752,328.272 266.081,330.825 267.018,330.203 270.444,334.32 269.739,335.241 271.604,337.583 260.299,347.571
+niveau : 0 | 12.2 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1369404578
+adresse : 45 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
+nature : ImmeubleAncien | ArtDeco | logement et commerce | 1940 | -
+forme : immeuble | Suppose
+lieu : entrepôt | Suppose | -
+etat : 87.521 | 60 | 0 | 0 | 107.973 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 262.04,351.148 270.564,343.647 276.215,350.069 275.526,350.675 278.34,353.872 268.825,362.351 265.911,359.035 266.523,358.324 264.001,355.455 265.02,354.559 263.382,352.673
+niveau : 0 | 15.9 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1369404583
+adresse : 10 | Rue Chedly Khaznadar | Avenue Franklin-Roosevelt
+nature : ImmeubleModerne | Moderne | logement | 1979 | -
+forme : immeuble | Suppose
+etat : 76.894 | 60 | 0 | 0 | 98.944 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 224.163,343.695 244.092,326.78 249.816,333.524 229.888,350.439
+niveau : 0 | 9.6 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1369407873
+adresse : 49 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
+nature : ImmeubleRecent | Recent | logement | 2004 | -
+forme : immeuble | Suppose
+etat : 71.852 | 60 | 0 | 0 | 96.744 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 292.018,362.474 270.956,381.032 266.893,376.334 267.751,375.685 273.537,370.702 272.117,369.238 270.658,367.735 281.831,357.507 285.522,354.007
+niveau : 0 | 15.2 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1369407874
+adresse : 22 | Rue Cheikh Abdelaziz Thaalbi | Avenue Franklin-Roosevelt
+nature : MaisonEtapes | Etapes | logement | 2002 | -
+forme : immeuble | Suppose
+etat : 42.791 | 60 | 0 | 0 | 114.253 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 260.92,354.909 258.366,357.184 260.636,359.76 247.673,370.135 236.682,357.658 251.154,344.718
+niveau : 0 | 9.12 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1369407875
+adresse : 24 | Rue Cheikh Abdelaziz Thaalbi | Avenue Franklin-Roosevelt
+nature : MaisonPatio | Italien | logement | 1912 | -
+forme : maison | Suppose
+etat : 69.093 | 60 | 0 | 0 | 119.587 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 264.49,366.215 261.656,368.892 253.761,375.395 248.756,369.268 259.662,360.54
+niveau : 0 | 7.88 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1369407876
+adresse : 0 | - | Avenue Franklin-Roosevelt
+nature : MaisonItalienne | ArtDeco | logement | 1932 | -
+forme : maison | Suppose
+etat : 78.269 | 60 | 0 | 0 | 113.422 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 260.922,354.908 263.414,352.72 265.02,354.559 264.001,355.455 266.523,358.324 265.911,359.035 268.825,362.351 264.49,366.215 259.661,360.54 260.636,359.76 258.366,357.184
+niveau : 0 | 7.8 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1369407877
+adresse : 26 | Rue Cheikh Abdelaziz Thaalbi | Avenue Franklin-Roosevelt
+nature : MaisonEtapes | Etapes | logement | 2001 | -
+forme : immeuble | Suppose
+etat : 39.419 | 60 | 0 | 0 | 113.159 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 262.737,376.286 261.294,374.587 264.407,371.942 267.702,375.686 266.893,376.334 268.836,378.581 265.214,381.658 264.176,380.436 259.355,384.531 256.705,381.411
+niveau : 0 | 9.47 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1369407878
+adresse : 47 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
+nature : ImmeubleAncien | Italien | logement et commerce | 1900 | -
+forme : immeuble | Suppose
+lieu : marchand de légumes | Suppose | -
+etat : 91.029 | 60 | 0 | 0 | 105.251 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 281.831,357.507 270.658,367.735 273.456,370.618 267.736,375.696 261.618,368.774 278.456,353.768
+niveau : 0 | 15.9 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

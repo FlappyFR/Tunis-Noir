@@ -1,0 +1,50 @@
+# Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
+# Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
+carre -4 -1
+== 202786282
+adresse : 0 | - | Petite Sicile
+nature : Public | Recent | public | 2010 | administration
+forme : immeuble | Suppose
+lieu : mairie | Carte | w202786282
+etat : 42.574 | 60 | 0 | 0 | 343.667 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -345.186,-97.657 -306.99,-55.099 -319.989,-43.524 -336.487,-61.912 -340.546,-58.306 -348.532,-67.195 -343.625,-71.556 -354.465,-89.7
+niveau : 0 | 6.2 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226682750
+adresse : 0 | - | La Goulette Neuve
+nature : MaisonEtapes | Etapes | logement et commerce | 1968 | -
+forme : immeuble | Suppose
+lieu : boucherie | Suppose | -
+etat : 29.309 | 60 | 0 | 0 | 384.335 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -335.296,11.615 -344.607,0.041 -320.556,-19.308 -314.425,-11.687 -316.63,-9.914 -313.324,-5.805 -320.66,0.097 -322.992,-2.802 -325.658,-0.657 -323.451,2.086
+niveau : 0 | 6.9 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1369794872
+adresse : 0 | - | La Goulette Neuve
+nature : Villa | ArtDeco | logement | 1924 | -
+forme : villa | Suppose
+etat : 52.6 | 60 | 0 | 0 | 351.095 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -306.811,-34.299 -311.372,-30.09 -314.939,-33.956 -310.379,-38.165
+niveau : 0 | 7.8 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

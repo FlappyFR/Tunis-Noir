@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3734dd344bf795048ae32a349429cec4, type: 3}
+  m_Name: Centre avenue Habib-Bourguiba
+  m_EditorClassIdentifier: Assembly-CSharp::FicheQuartierArchi
+  ordre: 3
+  donnees:
+    nom: Centre, avenue Habib-Bourguiba
+    styles:
+    - 15
+    - 20
+    - 35
+    - 15
+    - 15
+    - 0
+    niveaux: 4
+    etat: 55
+    standing: 55
+    ecartMax: 2
+    teintes:
+    - creme
+    - blanc
+    - gris
+    - ocre
+    - rose
+    poidsTeintes:
+    - 4
+    - 3
+    - 2
+    - 2
+    - 1
+    menuiseries:
+    - 2
+    - 1
+    - 3
+    - 2
+    - 1
+    linge: 0.5
+    paraboles: 0.8
+    enseignes: 0.9
+    arbres: 0.4
+    contour:
+    - -330
+    - -110
+    - -190
+    - -260
+    - 260
+    - 430
+    - 100
+    - 430
+    - -130
+    - 20
+    - -330
+    - 30
+    rues:
+    - Avenue Habib Bourguiba
+    demiLargeur: 42

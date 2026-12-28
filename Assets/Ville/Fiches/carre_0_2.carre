@@ -1,0 +1,158 @@
+# Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
+# Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
+carre 0 2
+== 1226680286
+adresse : 34 | Avenue Habib Bourguiba | Centre, avenue Habib-Bourguiba
+nature : LogementCollectif | Moderne | logement | 1957 | -
+forme : immeuble | Suppose
+etat : 65.899 | 60 | 0 | 0 | 141.393 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 78.67,250.581 61.916,230.043 95.172,202.914 111.926,223.453
+niveau : 0 | 12.8 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226680287
+adresse : 2 | Rue de Marrakech | Centre, avenue Habib-Bourguiba
+nature : ImmeubleModerne | Moderne | logement | 1966 | -
+forme : immeuble | Suppose
+etat : 74.295 | 60 | 0 | 0 | 203.989 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -3.498,205.912 8.601,199.209 13.544,210.451 13.348,210.551 23.287,231.836 11.385,237.34
+niveau : 0 | 12.8 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226680295
+adresse : 5 | Rue de Marrakech | La Goulette Neuve
+nature : ImmeubleModerne | Moderne | logement et commerce | 1971 | -
+forme : immeuble | Suppose
+lieu : coiffeur | Suppose | -
+etat : 45.611 | 60 | 0 | 0 | 228.066 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 25.351,282.914 12.928,288.543 4.905,270.837 5.493,270.57 -0.383,257.603 10.051,252.875 16.157,266.349 17.558,265.714
+niveau : 0 | 10.38 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226680296
+adresse : 37 | Avenue Habib Bourguiba | Centre, avenue Habib-Bourguiba
+nature : ImmeubleRecent | Recent | logement et commerce | 2013 | -
+forme : immeuble | Suppose
+lieu : quincaillerie | Suppose | -
+etat : 75.156 | 60 | 0 | 0 | 200.718 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 38.87,250.146 51.033,243.968 61.885,263.486 35.118,284.182 23.537,261.421 23.162,261.61 16.506,248.526 17.648,247.949 12.536,237.895 19.201,234.532 24.991,245.918 29.372,243.71 40.659,265.894 45.611,263.397
+niveau : 0 | 13.2 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226680297
+adresse : 33 | Avenue Habib Bourguiba | Centre, avenue Habib-Bourguiba
+nature : ImmeubleModerne | Moderne | logement | 1960 | -
+forme : immeuble | Suppose
+etat : 49.789 | 60 | 0 | 0 | 188.065 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 16.14,214.67 29.194,207.7 42.558,232.726 36.871,235.763 35.252,232.732 29.749,235.671 25.118,226.999 23.324,227.957 20.36,222.405 20.29,222.442
+niveau : 0 | 12.8 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226681292
+adresse : 39 | Avenue Habib Bourguiba | Centre, avenue Habib-Bourguiba
+nature : ImmeubleAncien | ArtDeco | logement et commerce | 1929 | -
+forme : immeuble | Suppose
+lieu : vêtements | Suppose | -
+etat : 71.818 | 60 | 0 | 0 | 189.62 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 72.413,282.617 63.964,289.617 62.18,286.544 55.84,276.859 65.822,270.325
+niveau : 0 | 15.9 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226681296
+adresse : 7 | Rue de Marrakech | La Goulette Neuve
+nature : MaisonItalienne | Italien | logement | 1887 | -
+forme : maison | Suppose
+etat : 37.695 | 60 | 0 | 0 | 231.73 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 17.325,291.952 22.584,287.28 25.475,290.534 20.216,295.206
+niveau : 0 | 7.8 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365842741
+adresse : 35 | Avenue Habib Bourguiba | Centre, avenue Habib-Bourguiba
+nature : ImmeubleModerne | Moderne | logement et commerce | 1970 | -
+forme : immeuble | Suppose
+lieu : bureau | Suppose | -
+etat : 64.506 | 60 | 0 | 0 | 192.303 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 31.282,242.179 37.224,238.794 37.848,239.515 38.99,238.761 43.523,246.24 44.047,247.517 39.421,249.866 38.848,249.126 36.216,250.846
+niveau : 0 | 13.6 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1369791466
+adresse : 36 | Avenue Habib Bourguiba | Centre, avenue Habib-Bourguiba
+nature : ImmeubleRecent | Recent | logement et commerce | 2003 | -
+forme : immeuble | Suppose
+lieu : boucherie | Suppose | -
+etat : 72.984 | 60 | 0 | 0 | 153.945 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 96.938,247.378 104.722,258.293 98.555,262.692 99.945,264.641 90.504,271.374 82.558,260.233 89.828,255.047 88.6,253.325
+niveau : 0 | 19.2 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1369794849
+adresse : 41 | Avenue Habib Bourguiba | Centre, avenue Habib-Bourguiba
+nature : ImmeubleModerne | Moderne | logement | 1981 | -
+forme : immeuble | Suppose
+etat : 67.008 | 60 | 0 | 0 | 193.496 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 57.897,294.88 73.136,282.762 80.1,295.045 64.181,303.629
+niveau : 0 | 16 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

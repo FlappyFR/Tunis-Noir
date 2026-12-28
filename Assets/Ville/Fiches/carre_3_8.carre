@@ -1,0 +1,293 @@
+# Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
+# Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
+carre 3 8
+== 586409251
+adresse : 1 | Rue Abou El Kacem Chebbi | Khereddine
+nature : Villa | ArtDeco | logement | 1940 | -
+forme : villa | Suppose
+etat : 61.923 | 60 | 0 | 0 | 410.969 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 301.762,845.063 295.185,835.203 305.155,828.552 311.732,838.413
+niveau : 0 | 7.8 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 586409252
+adresse : 3 | Rue Abou El Kacem Chebbi | Khereddine
+nature : MaisonEtapes | Etapes | logement | 1973 | -
+forme : maison | Suppose
+etat : 60.548 | 60 | 0 | 0 | 424.591 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 323.238,872.027 317.467,863.21 325.797,857.758 331.568,866.575
+niveau : 0 | 6.2 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 586409253
+adresse : 6 | Rue du Canal | Khereddine
+nature : Villa | ArtDeco | logement | 1923 | -
+forme : villa | Suppose
+etat : 46.098 | 60 | 0 | 0 | 445.486 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 315.181,896.659 309.796,887.502 322.032,880.306 327.417,889.464
+niveau : 0 | 7.8 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 586409254
+adresse : 5 | Rue Abou El Kacem Chebbi | Khereddine
+nature : Villa | Recent | logement | 2019 | -
+forme : villa | Suppose
+etat : 80.045 | 60 | 0 | 0 | 434.709 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 336.529,898.476 332.817,892.193 341.556,887.029 345.269,893.312
+niveau : 0 | 6.2 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226683605
+adresse : 1 | Ferid El Atrach | Khereddine
+nature : MaisonEtapes | Etapes | logement | 1989 | -
+forme : maison | Suppose
+etat : 64.036 | 60 | 0 | 0 | 371.989 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 334.953,802.248 336.317,805.213 342.842,802.211 347.094,811.456 336.429,816.361 330.814,804.151
+niveau : 0 | 6.2 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226683606
+adresse : 63 | Avenue Habib Bourguiba | Khereddine
+nature : ImmeubleModerne | Moderne | café | 1955 | café
+forme : immeuble | Suppose
+lieu : café | Carte | n6343893954
+etat : 55.23 | 60 | 0 | 0 | 362.919 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 373.563,815.524 364.959,819.028 364.12,816.968 360.552,818.421 362.213,822.499 351.623,826.812 345.876,812.701 357.677,807.895 355.27,801.985 366.231,797.521
+niveau : 0 | 7.28 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226683607
+adresse : 4 | Rue Abou El Kacem Chebbi | Khereddine
+nature : Villa | ArtDeco | logement | 1940 | -
+forme : immeuble | Suppose
+etat : 77.338 | 60 | 0 | 0 | 401.046 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 324.435,837.677 339.639,829.967 338.976,828.661 343.738,826.247 347.678,834.018 336.651,839.609 337.076,840.446 334.119,841.946 341.762,857.019 334.278,860.814 330.715,853.788 332.218,853.026
+niveau : 0 | 7.8 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226683608
+adresse : 2 | Rue Abou El Kacem Chebbi | Khereddine
+nature : Villa | Recent | logement | 2013 | -
+forme : villa | Suppose
+etat : 59.207 | 60 | 0 | 0 | 390.256 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 315.94,819.45 326.914,813.366 334.197,826.506 323.223,832.589
+niveau : 0 | 5.99 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226683609
+adresse : 4 | Rue du Canal | Khereddine
+nature : Villa | ArtDeco | logement | 1930 | -
+forme : villa | Suppose
+etat : 65.719 | 60 | 0 | 0 | 438.232 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 291.801,856.184 301.836,852.491 309.683,873.812 299.648,877.505
+niveau : 0 | 7.8 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226683610
+adresse : 67 | Avenue Habib Bourguiba | Khereddine
+nature : MaisonEtapes | Etapes | restaurant | 2001 | restaurant
+forme : immeuble | Suppose
+lieu : restaurant | Carte | n6512178021
+etat : 66.713 | 60 | 0 | 0 | 374.981 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 388.852,850.557 371.838,859.621 367.382,851.256 370.047,849.837 367.771,845.564 361.988,848.645 358.528,842.152 377.696,831.941 379.831,835.948 384.311,833.562 387.821,840.152 384.307,842.024
+niveau : 0 | 6.93 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226683921
+adresse : 65 | Avenue Habib Bourguiba | Khereddine
+nature : ImmeubleModerne | Moderne | logement et commerce | 1981 | -
+forme : immeuble | Suppose
+lieu : café | Suppose | -
+etat : 62.708 | 60 | 0 | 0 | 366.768 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 372.496,825.435 363.017,830.272 359.927,824.216 369.406,819.379
+niveau : 0 | 10.4 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226683922
+adresse : 0 | - | Khereddine
+nature : ImmeubleRecent | Recent | logement | 2001 | -
+forme : immeuble | Suppose
+etat : 67.096 | 60 | 0 | 0 | 397.847 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 351.157,844.055 356.193,852.312 346.161,858.431 341.125,850.174
+niveau : 0 | 9.2 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226683923
+adresse : 0 | - | Khereddine
+nature : MaisonItalienne | ArtDeco | logement | 1938 | -
+forme : maison | Suppose
+etat : 52.172 | 60 | 0 | 0 | 391.655 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 351.806,843.685 345.951,846.365 341.93,837.582 347.784,834.902
+niveau : 0 | 7.8 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226683924
+adresse : 8 | Rue Abou El Kacem Chebbi | Khereddine
+nature : MaisonItalienne | ArtDeco | logement | 1924 | -
+forme : maison | Suppose
+etat : 75.064 | 60 | 0 | 0 | 405.353 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 359.909,867.974 352.074,872.475 348.515,866.279 345.812,867.832 343.239,863.354 353.777,857.3
+niveau : 0 | 7.8 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226683925
+adresse : 2 | Rue El Mamoun | Khereddine
+nature : MaisonEtapes | Etapes | logement | 1964 | -
+forme : maison | Suppose
+etat : 50.731 | 60 | 0 | 0 | 411.256 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 355.044,877.555 364.268,874.22 368.193,885.079 358.969,888.413
+niveau : 0 | 6.09 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226683926
+adresse : 4 | Rue El Mamoun | Khereddine
+nature : Villa | ArtDeco | café | 1938 | café
+forme : villa | Suppose
+lieu : café | Carte | n6343893955
+etat : 71.61 | 60 | 0 | 0 | 385.749 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 394.678,869.375 379.18,876.091 374.397,865.054 389.896,858.338
+niveau : 0 | 8.3 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226683927
+adresse : 3 | Ferid El Atrach | Khereddine
+nature : Villa | Moderne | logement | 1973 | -
+forme : villa | Suppose
+etat : 67.248 | 60 | 0 | 0 | 361.085 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 352.309,797.219 354.984,803.172 348.814,805.945 346.139,799.992
+niveau : 0 | 6.4 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226683928
+adresse : 6 | Rue Abou El Kacem Chebbi | Khereddine
+nature : ImmeubleRecent | Recent | logement | 2019 | -
+forme : immeuble | Suppose
+etat : 68.059 | 60 | 0 | 0 | 412.82 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 343.609,863.142 343.239,863.354 343.546,863.888 337.338,866.928 335.408,862.987 341.961,859.777
+niveau : 0 | 9.14 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365841039
+adresse : 69 | Avenue Habib Bourguiba | Khereddine
+nature : ImmeubleAncien | Italien | logement et commerce | 1908 | -
+forme : immeuble | Suppose
+lieu : café | Suppose | -
+etat : 59.322 | 60 | 0 | 0 | 390.576 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 385.524,883.93 403.181,873.521 410.533,887.737 403.181,892.098 401.914,890.81 393.402,897.169
+niveau : 0 | 8.3 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

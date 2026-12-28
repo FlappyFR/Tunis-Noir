@@ -1,0 +1,19 @@
+# Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
+# Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
+carre -1 12
+== 674296541
+adresse : 0 | - | Khereddine
+nature : ImmeubleAncien | ArtDeco | commerce | 1942 | commerce
+forme : immeuble | Suppose
+lieu : vente de voitures | Carte | w674296541
+etat : 65.361 | 60 | 0 | 0 | 958.972 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -57.415,1254.938 -49.682,1252.629 -28.528,1283.359 -35.814,1290.117 -44.834,1294.112 -66.16,1263.133
+niveau : 0 | 8.3 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

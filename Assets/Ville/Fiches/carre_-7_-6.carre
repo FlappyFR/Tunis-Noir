@@ -1,0 +1,67 @@
+# Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
+# Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
+carre -7 -6
+== 93164192
+adresse : 0 | - | Le Bac et bord du port
+nature : Atelier | Etapes | technique | 1996 | port
+forme : entrepôt | Suppose
+lieu : bâtiment du port | Terrain | w93164784
+etat : 8.594 | 60 | 0 | 0 | 456.839 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -631.28,-574.619 -621.797,-565.725 -628.758,-558.303 -638.241,-567.198
+niveau : 0 | 4.907 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 93164456
+adresse : 0 | - | Le Bac et bord du port
+nature : Atelier | Moderne | technique | 1981 | port
+forme : entrepôt | Suppose
+lieu : bâtiment du port | Terrain | w93164784
+etat : 5 | 60 | 0 | 0 | 490.602 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -671.528,-553.339 -664.203,-559.109 -659.947,-553.749 -667.888,-548.589
+niveau : 0 | 5.801 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 93164964
+adresse : 0 | - | Le Bac et bord du port
+nature : Atelier | Moderne | technique | 1961 | port
+forme : entrepôt | Suppose
+lieu : bâtiment du port | Terrain | w93164784
+etat : 40.587 | 60 | 0 | 0 | 496.518 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -680.516,-548.219 -673.782,-553.55 -664.816,-542.222 -671.549,-536.892
+niveau : 0 | 5.438 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 152181873
+adresse : 0 | - | Le Bac et bord du port
+nature : Atelier | Moderne | technique | 1970 | port
+forme : entrepôt | Suppose
+lieu : bâtiment du port | Terrain | w93164784
+etat : 45.324 | 60 | 0 | 0 | 513.037 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -695.983,-534.198 -688.629,-540.066 -684.346,-534.698 -691.7,-528.83
+niveau : 0 | 4.755 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

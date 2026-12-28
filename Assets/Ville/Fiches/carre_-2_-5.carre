@@ -1,0 +1,50 @@
+# Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
+# Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
+carre -2 -5
+== 703382497
+adresse : 3 | Avenue de la République | Front de mer
+nature : ImmeubleRecent | Recent | café | 2022 | café
+forme : immeuble | Suppose
+lieu : café | Carte | n3164506612
+etat : 95 | 60 | 0 | 0 | 32.552 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -205.594,-447.998 -196.846,-452.038 -194.728,-447.451 -190.183,-449.55 -192.145,-453.797 -184.671,-457.249 -175.656,-437.731 -182.684,-434.486 -184.378,-438.154 -190.123,-435.501 -188.684,-432.385 -196.678,-428.692
+niveau : 0 | 16.2 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 703382500
+adresse : 1 | Avenue de la République | Front de mer
+nature : MaisonEtapes | Etapes | logement et commerce | 1993 | -
+forme : immeuble | Suppose
+lieu : épicerie | Suppose | -
+etat : 65.318 | 60 | 0 | 0 | 27.45 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -184.695,-457.237 -188.234,-455.603 -196.655,-451.714 -199.637,-458.637 -192.249,-461.87 -193.464,-464.693 -188.776,-466.712
+niveau : 0 | 10 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 703382501
+adresse : 1 | Rue de la Caserne | Front de mer
+nature : ImmeubleModerne | Moderne | logement | 1966 | -
+forme : immeuble | Suppose
+etat : 69.477 | 60 | 0 | 0 | 37.586 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -182.8,-396.885 -185.29,-403.354 -188.341,-402.897 -190.952,-409.68 -188.468,-410.636 -189.78,-414.045 -183.622,-416.416 -182.908,-414.561 -176.629,-416.978 -170.689,-401.547
+niveau : 0 | 9.6 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

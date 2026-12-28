@@ -1,0 +1,187 @@
+# Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
+# Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
+carre 0 1
+== 703381222
+adresse : 28 | Avenue Habib Bourguiba | Centre, avenue Habib-Bourguiba
+nature : Public | Moderne | public | 1969 | administration
+forme : immeuble | Suppose
+lieu : administration | Carte | n4796346621
+etat : 74.643 | 60 | 0 | 0 | 182.458 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -10.846,95.495 -1.02,87.904 16.19,106.867 2.327,117.345
+niveau : 0 | 13.36 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1217130286
+adresse : 30 | Avenue Habib Bourguiba | Centre, avenue Habib-Bourguiba
+nature : ImmeubleAncien | ArtDeco | logement et commerce | 1944 | -
+forme : immeuble | Suppose
+lieu : bureau | Suppose | -
+etat : 85.082 | 60 | 0 | 0 | 164.616 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 16.291,142.278 3.903,125.321 21.786,112.258 53.064,155.073 31.469,170.848 24.179,160.868 36.33,151.991 24.731,136.113
+niveau : 0 | 15.83 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226680859
+adresse : 10 | Rue Cheikh Abdelaziz Thaalbi | Avenue Franklin-Roosevelt
+nature : Villa | Moderne | logement | 1960 | -
+forme : villa | Suppose
+etat : 65.611 | 60 | 0 | 0 | 129.917 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 71.204,143.696 76.287,149.781 68.25,156.496 55.34,141.043 62.476,135.081 70.303,144.449
+niveau : 0 | 6.4 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226680862
+adresse : 31 | Avenue Habib Bourguiba | Centre, avenue Habib-Bourguiba
+nature : ImmeubleAncien | Italien | logement | 1889 | -
+forme : immeuble | Suppose
+etat : 80.103 | 60 | 0 | 0 | 201.318 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 11.834,177.93 16.999,187.36 -5.858,199.879 -12.001,188.663 -0.454,182.338 0.525,184.124
+niveau : 0 | 15.4 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1369404597
+adresse : 12 | Rue Cheikh Abdelaziz Thaalbi | Avenue Franklin-Roosevelt
+nature : Villa | ArtDeco | logement | 1939 | -
+forme : villa | Suppose
+etat : 75.406 | 60 | 0 | 0 | 121.726 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 71.538,154.969 74.399,158.193 77.284,155.633 81.117,159.952 82.664,159.266 86.996,164.148 85.652,165.341 86.456,166.247 79.799,172.154 67.628,158.439
+niveau : 0 | 7.8 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1369404601
+adresse : 23 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
+nature : ImmeubleAncien | Italien | logement | 1891 | -
+forme : immeuble | Suppose
+etat : 61.68 | 60 | 0 | 0 | 104.728 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 77.606,136.043 80.827,133.113 82.014,134.034 95.076,123.869 100.046,129.817 84.182,143.822
+niveau : 0 | 15.41 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1369407156
+adresse : 21 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
+nature : ImmeubleModerne | Moderne | café | 1974 | café
+forme : immeuble | Suppose
+lieu : café | Carte | n6512178027
+etat : 59.587 | 60 | 0 | 0 | 110.949 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 69.255,127.62 79.739,119.197 79.007,117.91 84.244,112.883 91.507,121.117 74.68,134.856
+niveau : 0 | 13.6 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1369407157
+adresse : 19 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
+nature : ImmeubleAncien | ArtDeco | restaurant | 1928 | restaurant
+forme : immeuble | Suppose
+lieu : restaurant | Carte | n6512178028
+etat : 70.791 | 60 | 0 | 0 | 113.484 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 64.749,110.319 76.25,100.243 84.708,111.595 77.446,118.01 75.144,115.535 71.369,118.92
+niveau : 0 | 12.1 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1369407160
+adresse : 6 | Rue Cheikh Abdelaziz Thaalbi | Avenue Franklin-Roosevelt
+nature : ImmeubleRecent | Recent | logement | 2015 | -
+forme : immeuble | Suppose
+etat : 70.629 | 60 | 0 | 0 | 141.16 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 36.25,115.182 51.985,103.19 55.349,107.605 52.772,109.568 55.251,112.821 53.272,114.329 55.821,117.674 47.092,122.726 43.6,119.01 40.796,121.147
+niveau : 0 | 12.2 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1369407161
+adresse : 8 | Rue Cheikh Abdelaziz Thaalbi | Avenue Franklin-Roosevelt
+nature : Villa | Moderne | logement | 1967 | -
+forme : villa | Suppose
+etat : 41.872 | 60 | 0 | 0 | 137.358 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 43.903,127.296 56.121,117.924 64.637,129.026 52.419,138.398
+niveau : 0 | 6.4 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1369407162
+adresse : 3 | Rue Abderrahman Mami | Avenue Franklin-Roosevelt
+nature : Villa | Recent | logement | 2005 | -
+forme : villa | Suppose
+etat : 83.234 | 60 | 0 | 0 | 147.608 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 32.911,101.91 38.309,97.274 45.244,105.35 39.846,109.986
+niveau : 0 | 6.2 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1369791468
+adresse : 32 | Avenue Habib Bourguiba | Centre, avenue Habib-Bourguiba
+nature : LogementCollectif | Moderne | logement | 1974 | -
+forme : immeuble | Suppose
+etat : 65.703 | 60 | 0 | 0 | 143.189 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 48.6,185.748 69.166,170.434 90.668,195.514 58.896,219.085 42.765,191.852 49.635,187.124
+niveau : 0 | 16.13 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

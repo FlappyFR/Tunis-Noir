@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3734dd344bf795048ae32a349429cec4, type: 3}
+  m_Name: Petite Sicile
+  m_EditorClassIdentifier: Assembly-CSharp::FicheQuartierArchi
+  ordre: 4
+  donnees:
+    nom: Petite Sicile
+    styles:
+    - 40
+    - 10
+    - 10
+    - 10
+    - 20
+    - 10
+    niveaux: 2
+    etat: 35
+    standing: 38
+    ecartMax: 1
+    teintes:
+    - ocre
+    - rose
+    - creme
+    - sable
+    - blanc
+    poidsTeintes:
+    - 4
+    - 3
+    - 3
+    - 2
+    - 1
+    menuiseries:
+    - 3
+    - 3
+    - 1
+    - 3
+    - 2
+    linge: 0.8
+    paraboles: 0.7
+    enseignes: 0.4
+    arbres: 0.2
+    contour:
+    - -640
+    - -330
+    - -170
+    - -560
+    - -130
+    - -330
+    - -190
+    - -260
+    - -330
+    - -110
+    - -420
+    - -20
+    - -640
+    - -100
+    rues: []
+    demiLargeur: 0

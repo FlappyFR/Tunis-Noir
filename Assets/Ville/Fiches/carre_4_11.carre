@@ -1,0 +1,110 @@
+# Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
+# Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
+carre 4 11
+== 209309822
+adresse : 25 | Rue Abou El Kacem Chebbi | Khereddine
+nature : MaisonEtapes | Etapes | logement | 1960 | -
+forme : maison | Suppose
+etat : 58.696 | 60 | 0 | 0 | 438.182 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 497.595,1156.399 507.2,1173.704 496.719,1179.521 487.115,1162.216
+niveau : 0 | 6.11 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 209309823
+adresse : 1 | Rue de la Gare | Khereddine
+nature : MaisonEtapes | Etapes | logement et commerce | 1980 | -
+forme : maison | Suppose
+lieu : agence immobilière | Suppose | -
+etat : 18.062 | 60 | 0 | 0 | 489.852 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 440.176,1167.913 446.999,1164.154 450.845,1171.136 444.022,1174.895
+niveau : 0 | 6.71 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 209309824
+adresse : 0 | - | Khereddine
+nature : Villa | ArtDeco | logement | 1945 | -
+forme : villa | Suppose
+etat : 50.477 | 60 | 0 | 0 | 501.981 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 429.927,1186.16 433.713,1183.853 438.178,1191.18 434.392,1193.487
+niveau : 0 | 7.8 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365841066
+adresse : 21 | Rue Abou El Kacem Chebbi | Khereddine
+nature : Villa | Recent | logement | 2017 | -
+forme : villa | Suppose
+etat : 76.551 | 60 | 0 | 0 | 471.71 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 461.276,1105.722 448.234,1112.881 443.708,1104.636 456.75,1097.477
+niveau : 0 | 6.2 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365841069
+adresse : 8 | Rue de la Gare | Khereddine
+nature : ImmeubleModerne | Moderne | logement | 1950 | -
+forme : immeuble | Suppose
+etat : 59.738 | 60 | 0 | 0 | 498.289 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 449.082,1119.541 445.05,1121.977 436.116,1107.19 433.134,1108.992 430.161,1104.07 417.006,1112.018 405.278,1092.607 417.362,1085.306 424.031,1096.343 427.544,1094.22 430.193,1098.605 434.764,1095.844
+niveau : 0 | 6.4 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365841070
+adresse : 10 | Rue de la Gare | Khereddine
+nature : MaisonEtapes | Etapes | logement | 1958 | -
+forme : maison | Suppose
+etat : 26.869 | 60 | 0 | 0 | 497.456 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 433.134,1108.992 433.592,1108.715 440.101,1120.4 425.499,1128.534 417.894,1114.883 431.959,1107.047
+niveau : 0 | 6.2 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365841071
+adresse : 23 | Rue Abou El Kacem Chebbi | Khereddine
+nature : MaisonEtapes | Etapes | logement et commerce | 1990 | -
+forme : maison | Suppose
+lieu : restaurant | Suppose | -
+etat : 41.674 | 60 | 0 | 0 | 459.378 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 479.568,1129.403 471.448,1134.552 459.567,1115.818 467.686,1110.668
+niveau : 0 | 7.09 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

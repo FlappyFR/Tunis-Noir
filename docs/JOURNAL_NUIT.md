@@ -1,5 +1,25 @@
 # Journal de travail (depuis la nuit du 26 décembre 2026)
 
+## Bilan : La Goulette en blocs gris
+
+Scène : `Assets/Scenes/LaGoulette.unity`. Mode d'emploi : `docs/VILLE.md`.
+
+- **La ville** : 1169 bâtiments de la carte, en blocs gris, à la bonne place. Rues, trottoirs, caniveaux, plage, quais, mer, Boukornine.
+- **Chaque bloc dit ce qu'il est** : immeuble, maison, villa, banque, café, école… et d'où vient l'information. Carte à ouvrir : `docs/Cartes/LIEUX.svg`.
+- **Seulement La Goulette** : autour, une plaine grise et vide.
+- **Mis de côté, pas effacé** : les façades détaillées (images dans `docs/Cartes/Detail/`). Leurs pièces et leurs images, 130 Mo, sont seulement sur ce PC.
+
+### Pas fait, ou à savoir
+
+- **161 usages sont inventés**, d'après la rue et la taille du bâtiment. Ils sont marqués « Suppose », en pâle sur la carte.
+- **15 hauteurs seulement** viennent de la carte. Les autres sont estimées.
+- **La nuit est presque noire** : les blocs n'ont pas de fenêtres et il n'y a pas de lampadaires.
+- À 130 km/h : aucun bâtiment en retard, mais quelques images à 40 ms.
+- **Corrigé : 2 échelles de quai sur 5 ne servaient à rien**, elles montaient contre le mur d'un hangar. L'ancien essai disait « réussi » à tort : il comptait un temps dépassé comme une réussite.
+- **Les bords des flaques sont en dents de scie** à certains endroits de la chaussée. À lisser.
+- La voiture a été essayée sur 267 m d'avenue, pas sur toute la ville.
+- **Unity s'est figé** pendant que mon outil effaçait des carrés un par un : il relisait tout le projet à chaque fois. Ils sont maintenant effacés d'un coup.
+
 ## Bilan : flou de vitesse et vie de la voiture
 
 Les deux documents sont codés et envoyés :

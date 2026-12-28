@@ -1,0 +1,67 @@
+# Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
+# Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
+carre -2 -9
+== 26013781
+adresse : 0 | - | Le Bac et bord du port
+nature : Atelier | Moderne | atelier | 1971 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164946
+etat : 25.327 | 60 | 0 | 0 | 233.493 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -185.315,-797.896 -144.328,-829.204 -137.204,-819.878 -70.799,-870.602 -85.84,-890.292 -154.731,-837.669 -185.792,-878.333 -95.115,-947.597 -26.516,-857.791 -155.693,-759.118
+niveau : 0 | 5.979 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 93164563
+adresse : 0 | - | Le Bac et bord du port
+nature : Atelier | Moderne | atelier | 1952 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164946
+etat : 12.341 | 60 | 0 | 0 | 231.988 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -130.024,-849.103 -109.252,-864.656 -103.383,-856.817 -124.155,-841.264
+niveau : 0 | 5.038 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 93164822
+adresse : 0 | - | Le Bac et bord du port
+nature : Atelier | Moderne | atelier | 1974 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164946
+etat : 22.24 | 60 | 0 | 0 | 252.364 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -187.518,-822.067 -172.659,-833.246 -185.708,-850.589 -180.069,-854.832 -162.933,-832.055 -183.43,-816.633
+niveau : 0 | 5.383 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365638010
+adresse : 0 | - | Le Bac et bord du port
+nature : Atelier | Etapes | atelier | 1970 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164946
+etat : 10.674 | 60 | 0 | 0 | 247.405 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -158.812,-843.012 -156.388,-837.571 -164.373,-834.014 -167.532,-841.105 -159.939,-844.488
+niveau : 0 | 4.843 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

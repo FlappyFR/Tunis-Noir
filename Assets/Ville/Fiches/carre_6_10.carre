@@ -1,0 +1,243 @@
+# Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
+# Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
+carre 6 10
+== 1365839921
+adresse : 25 | Rue Habib Thameur | Khereddine
+nature : Villa | ArtDeco | logement | 1937 | -
+forme : villa | Suppose
+etat : 44.959 | 60 | 0 | 0 | 235.159 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 682.201,995.332 685.621,1002.539 682.579,1003.982 686.357,1011.943 675.931,1016.89 667.34,998.785 677.164,994.124 678.557,997.061
+niveau : 0 | 7.8 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365839930
+adresse : 0 | - | Khereddine
+nature : MaisonEtapes | Etapes | logement | 1986 | -
+forme : maison | Suppose
+etat : 58.655 | 60 | 0 | 0 | 290.65 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 627.727,1001.849 631.126,1008.771 627.866,1010.371 629.896,1014.505 617.755,1020.466 612.327,1009.41
+niveau : 0 | 6.21 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365839931
+adresse : 6 | Rue du Docteur Skolly | Khereddine
+nature : MaisonEtapes | Etapes | logement | 1958 | -
+forme : maison | Suppose
+etat : 49.147 | 60 | 0 | 0 | 253.666 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 652.07,1019.64 664.057,1012.471 667.4,1018.061 659.272,1022.923 660.178,1024.952 656.546,1027.124
+niveau : 0 | 6.26 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365839932
+adresse : 26 | Rue Ali Belhouane | Khereddine
+nature : ImmeubleRecent | Recent | logement | 2005 | -
+forme : immeuble | Suppose
+etat : 80.981 | 60 | 0 | 0 | 281.123 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 644.129,1036.377 631.435,1043.332 621.986,1026.086 634.679,1019.131
+niveau : 0 | 9.25 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365841052
+adresse : 17 | Rue Ali Belhouane | Khereddine
+nature : Villa | ArtDeco | logement | 1930 | -
+forme : immeuble | Suppose
+etat : 86.751 | 60 | 0 | 0 | 312.763 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 594.009,1039.131 603.032,1033.771 614.185,1052.546 602.872,1059.266 592.755,1042.235 595.045,1040.875
+niveau : 0 | 7.85 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365841061
+adresse : 19 | Rue Ali Belhouane | Khereddine
+nature : MaisonEtapes | Etapes | logement | 1967 | -
+forme : maison | Suppose
+etat : 45.779 | 60 | 0 | 0 | 295.752 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 634.785,1076.701 621.232,1082.196 617.661,1073.387 631.213,1067.892
+niveau : 0 | 6.07 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365841062
+adresse : 28 | Rue Ali Belhouane | Khereddine
+nature : MaisonEtapes | Etapes | logement | 1987 | -
+forme : maison | Suppose
+etat : 61.868 | 60 | 0 | 0 | 273.78 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 655.553,1073.854 646.929,1078.383 638.876,1063.051 647.501,1058.521
+niveau : 0 | 6.31 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365841419
+adresse : 1 | Rue du Docteur Skolly | Khereddine
+nature : Villa | Moderne | logement | 1982 | -
+forme : villa | Suppose
+etat : 85.367 | 60 | 0 | 0 | 316.896 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 600.982,1083.804 610.512,1077.735 619.738,1092.222 616.789,1094.1 612.865,1087.938 600.188,1096.011 596.533,1090.273 602.629,1086.391
+niveau : 0 | 6.4 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365841421
+adresse : 21 | Rue Ali Belhouane | Khereddine
+nature : MaisonItalienne | Italien | logement | 1919 | -
+forme : maison | Suppose
+etat : 70.387 | 60 | 0 | 0 | 293.826 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 634.87,1078.017 642.951,1092.633 629.58,1100.025 621.5,1085.409
+niveau : 0 | 7.8 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365841422
+adresse : 30 | Rue Ali Belhouane | Khereddine
+nature : ImmeubleModerne | Moderne | logement | 1961 | -
+forme : immeuble | Suppose
+etat : 56.54 | 60 | 0 | 0 | 256.517 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 657.861,1092.445 680.985,1078.912 686.181,1087.789 663.056,1101.323
+niveau : 0 | 9.52 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365841427
+adresse : 0 | - | Khereddine
+nature : MaisonEtapes | Etapes | logement | 1958 | -
+forme : maison | Suppose
+etat : 38.432 | 60 | 0 | 0 | 229.281 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 703.577,1078.544 696.073,1084.476 688.873,1075.367 696.377,1069.435
+niveau : 0 | 6.2 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365841429
+adresse : 7 | Rue du Docteur Skolly | Khereddine
+nature : MaisonItalienne | ArtDeco | logement | 1922 | -
+forme : maison | Suppose
+etat : 46.71 | 60 | 0 | 0 | 236.41 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 679.322,1040.819 692.217,1052.326 689.027,1055.901 688.218,1055.179 684.066,1059.831 681.664,1057.688 679.121,1060.539 674.069,1056.03 676.952,1052.8 672.32,1048.665
+niveau : 0 | 7.8 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365841430
+adresse : 5 | Rue du Docteur Skolly | Khereddine
+nature : ImmeubleModerne | Moderne | logement | 1972 | -
+forme : immeuble | Suppose
+etat : 56.117 | 60 | 0 | 0 | 247.867 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 672.618,1048.952 675.162,1053.819 667.908,1057.612 665.364,1052.745
+niveau : 0 | 9.6 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365841431
+adresse : 0 | - | Khereddine
+nature : Annexe | Recent | logement | 2012 | -
+forme : annexe | Suppose
+etat : 75.5 | 60 | 0 | 0 | 247.394 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 674.635,1057.657 675.986,1061.465 670.25,1063.5 668.899,1059.692
+niveau : 0 | 2.886 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365841432
+adresse : 27 | Rue Habib Thameur | Khereddine
+nature : Villa | Recent | logement | 2007 | -
+forme : villa | Suppose
+etat : 95 | 60 | 0 | 0 | 217.708 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 708.671,1052.022 700.25,1056.322 689.427,1035.127 697.848,1030.827
+niveau : 0 | 6.2 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365841458
+adresse : 3 | Rue du Docteur Skolly | Khereddine
+nature : ImmeubleModerne | Moderne | logement | 1951 | -
+forme : immeuble | Suppose
+etat : 47.175 | 60 | 0 | 0 | 253.833 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 651.339,1051.03 659.759,1046.089 667.476,1059.238 665.813,1060.214 670.876,1068.84 673.799,1067.124 673.284,1066.247 677.912,1063.531 680.316,1067.628 681.917,1066.689 684.716,1071.457 668.807,1080.794
+niveau : 0 | 9.59 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

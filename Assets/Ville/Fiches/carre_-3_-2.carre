@@ -1,0 +1,168 @@
+# Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
+# Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
+carre -3 -2
+== 586089599
+adresse : 2 | Rue de Rabat | Centre, avenue Habib-Bourguiba
+nature : MaisonPatio | Italien | logement | 1894 | -
+forme : maison | Suppose
+etat : 60.964 | 60 | 0 | 0 | 198.959 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -238.118,-173.907 -244.194,-180.433 -235.468,-186.947 -228.607,-180.433
+niveau : 0 | 7.8 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1217313105
+adresse : 2 | Rue des Écoles | Petite Sicile
+nature : LogementCollectif | Moderne | logement | 1953 | -
+forme : immeuble | Suppose
+etat : 55.801 | 60 | 0 | 0 | 236.055 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -297.047,-197.477 -297.265,-197.244 -295.458,-195.555 -288.141,-186.702 -288.777,-186.176 -273.286,-167.435 -269.502,-170.562 -267.255,-167.843 -259.298,-174.42 -261.864,-177.525 -258.59,-180.231 -245.503,-164.398 -256.377,-155.41 -253.315,-151.705 -266.171,-141.079 -290.125,-170.059 -290.996,-169.338 -307.533,-189.345 -297.31,-197.795
+niveau : 0 | 9.7 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1217313107
+adresse : 1 | Rue de Rabat | Petite Sicile
+nature : ImmeubleAncien | Italien | logement | 1897 | -
+forme : immeuble | Suppose
+etat : 17.018 | 60 | 0 | 0 | 224.575 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -284.472,-210.932 -271.082,-198.418 -278.931,-190.019 -280.655,-191.629 -285.598,-186.34 -297.265,-197.244
+niveau : 0 | 7.84 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1217313111
+adresse : 5 | Rue des Écoles | Petite Sicile
+nature : MaisonItalienne | Italien | logement | 1899 | -
+forme : maison | Suppose
+etat : 18.67 | 60 | 0 | 0 | 267.982 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -290.072,-148.517 -279.326,-135.691 -290.841,-126.044 -301.587,-138.87
+niveau : 0 | 7.7 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1217313114
+adresse : 4 | Rue de Rabat | Centre, avenue Habib-Bourguiba
+nature : ImmeubleModerne | Moderne | logement | 1961 | -
+forme : immeuble | Suppose
+etat : 63.052 | 60 | 0 | 0 | 196.624 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -206.529,-140.046 -208.343,-138.585 -220.469,-153.639 -212.356,-160.174 -206.039,-152.331 -199.942,-157.242 -195.198,-151.353 -195.996,-150.71 -188.149,-140.968 -199.746,-131.626
+niveau : 0 | 12.8 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1217313115
+adresse : 4 | Rue des Écoles | Centre, avenue Habib-Bourguiba
+nature : MaisonPatio | Italien | logement | 1888 | -
+forme : maison | Suppose
+etat : 55.709 | 60 | 0 | 0 | 240.732 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -251.441,-134.886 -247.563,-129.795 -241.498,-134.415 -233.79,-124.296 -244.015,-116.506 -250.425,-124.92 -252.104,-123.641 -257.282,-130.437
+niveau : 0 | 7.8 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1217313116
+adresse : 5 | Rue de Rabat | Centre, avenue Habib-Bourguiba
+nature : Villa | ArtDeco | logement | 1947 | -
+forme : villa | Suppose
+etat : 61.485 | 60 | 0 | 0 | 223.612 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -222.309,-133.858 -229.451,-128.007 -234.068,-133.643 -236.795,-131.409 -238.973,-134.068 -236.4,-136.175 -239.667,-140.162 -232.371,-146.14
+niveau : 0 | 7.8 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1217313118
+adresse : 7 | Rue de Rabat | Centre, avenue Habib-Bourguiba
+nature : Villa | ArtDeco | logement | 1944 | -
+forme : villa | Suppose
+etat : 74.857 | 60 | 0 | 0 | 224.895 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -213.123,-122.092 -221.672,-114.25 -224.767,-117.624 -222.704,-119.517 -225.79,-122.881 -219.305,-128.83
+niveau : 0 | 8.03 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1217313119
+adresse : 2 | Rue El Jazzar | Centre, avenue Habib-Bourguiba
+nature : Villa | ArtDeco | logement | 1933 | -
+forme : villa | Suppose
+etat : 86.03 | 60 | 0 | 0 | 224.088 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -205.888,-118.615 -197.203,-109.211 -208.669,-98.622 -217.354,-108.026
+niveau : 0 | 7.8 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1217313120
+adresse : 3 | Rue de Rabat | Petite Sicile
+nature : Ruine | Ruine | logement | 1887 | -
+forme : maison | Suppose
+etat : 5 | 60 | 0 | 0 | 221.813 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -280.079,-186.828 -273.556,-194.059 -259.354,-181.245 -265.878,-174.014
+niveau : 0 | 7.8 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1217313127
+adresse : 6 | Rue des Écoles | Centre, avenue Habib-Bourguiba
+nature : ImmeubleModerne | Moderne | logement | 1974 | -
+forme : immeuble | Suppose
+etat : 60.424 | 60 | 0 | 0 | 241.927 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -226.9,-110.525 -234.166,-104.686 -243.452,-116.239 -236.187,-122.079
+niveau : 0 | 12.8 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

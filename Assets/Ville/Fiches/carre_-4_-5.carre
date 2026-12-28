@@ -1,0 +1,19 @@
+# Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
+# Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
+carre -4 -5
+== 1365637974
+adresse : 2 | Avenue Habib Bourguiba | Petite Sicile
+nature : MaisonItalienne | Italien | logement et commerce | 1892 | -
+forme : maison | Suppose
+lieu : boucherie | Suppose | -
+etat : 42.512 | 60 | 0 | 0 | 169.635 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -322.641,-418.622 -330.716,-413.109 -339.389,-425.813 -331.314,-431.326
+niveau : 0 | 8.3 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

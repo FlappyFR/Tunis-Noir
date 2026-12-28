@@ -1,0 +1,214 @@
+# Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
+# Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
+carre -2 2
+== 1226681298
+adresse : 3 | Rue Abou El Ala El Maari | La Goulette Neuve
+nature : ImmeubleAncien | ArtDeco | logement et commerce | 1932 | -
+forme : immeuble | Suppose
+lieu : coiffeur | Suppose | -
+etat : 47.283 | 60 | 0 | 0 | 310.676 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -76.357,234.666 -81.139,240.636 -86.412,243.277 -98.672,233.545 -97.432,231.991 -108.495,223.202 -111.288,224.6 -113.206,220.805 -119.032,216.177 -120.701,212.881 -116.623,210.84 -114.714,208.454 -121.548,211.872 -126.732,201.606 -118.247,197.356 -111.252,202.905 -108.79,201.673 -104.73,204.902 -101.696,210.906 -106.8,217.265 -101.563,214.646
+niveau : 0 | 8.3 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226681309
+adresse : 4 | Rue Abou El Ala El Maari | La Goulette Neuve
+nature : MaisonEtapes | Etapes | logement | 1997 | -
+forme : maison | Suppose
+etat : 17.451 | 60 | 0 | 0 | 369.075 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -162.627,211.306 -158.487,209.341 -156.515,214.147 -166.472,220.561 -171.317,211.294 -165.187,206.9
+niveau : 0 | 6.36 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226682744
+adresse : 0 | - | La Goulette Neuve
+nature : Villa | Moderne | logement | 1965 | terrain vide
+forme : villa | Suppose
+etat : 45.025 | 60 | 0 | 0 | 393.776 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -182.702,266.132 -170.837,260.454 -166.29,269.955 -178.154,275.634
+niveau : 0 | 6.4 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226682746
+adresse : 0 | - | La Goulette Neuve
+nature : Villa | ArtDeco | logement | 1930 | terrain vide
+forme : villa | Suppose
+etat : 59.554 | 60 | 0 | 0 | 404.154 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -184.935,258.797 -190.807,261.307 -198.566,243.16 -190.878,239.874 -184.667,254.402 -186.482,255.179
+niveau : 0 | 7.74 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1369794853
+adresse : 1 | Rue Abou El Ala El Maari | La Goulette Neuve
+nature : Annexe | Moderne | logement | 1950 | -
+forme : annexe | Suppose
+etat : 55.961 | 60 | 0 | 0 | 350.004 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -147.349,217.468 -141.577,214.985 -140.137,218.333 -145.908,220.816
+niveau : 0 | 2.707 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1418625639
+adresse : 0 | - | La Goulette Neuve
+nature : Annexe | Etapes | logement | 1958 | -
+forme : annexe | Suppose
+etat : 33.767 | 60 | 0 | 0 | 381.656 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -182.478,204.734 -180.736,203.326 -178.812,205.706 -176.715,204.01 -175.043,206.077 -178.882,209.18
+niveau : 0 | 2.87 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1418625640
+adresse : 0 | - | La Goulette Neuve
+nature : Annexe | Etapes | logement | 1994 | -
+forme : annexe | Suppose
+etat : 24.067 | 60 | 0 | 0 | 378.87 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -178.291,209.278 -175.008,206.559 -171.976,210.22 -175.259,212.939
+niveau : 0 | 2.636 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1418625641
+adresse : 0 | - | La Goulette Neuve
+nature : Annexe | Etapes | logement | 1990 | -
+forme : annexe | Suppose
+etat : 26.002 | 60 | 0 | 0 | 376.453 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -176.112,204.08 -174.263,202.436 -171.314,205.752 -173.163,207.397
+niveau : 0 | 2.701 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1418625642
+adresse : 0 | - | La Goulette Neuve
+nature : Abri | Moderne | logement | 1969 | -
+forme : abri | Suppose
+etat : 50.203 | 60 | 0 | 0 | 380.973 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -180.42,202.557 -178.933,201.399 -177.04,203.714 -178.499,204.906
+niveau : 0 | 2.866 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1418625643
+adresse : 0 | - | La Goulette Neuve
+nature : Villa | Moderne | logement | 1950 | -
+forme : villa | Suppose
+etat : 52.009 | 60 | 0 | 0 | 385.137 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -186.356,207.96 -182.779,205.179 -176.313,213.497 -179.891,216.278
+niveau : 0 | 6.4 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1418625645
+adresse : 11 | Rue Ibn Hani | La Goulette Neuve
+nature : MaisonEtapes | Etapes | logement | 1968 | -
+forme : maison | Suppose
+etat : 5 | 60 | 0 | 0 | 372.618 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -174.958,199.304 -171.062,196.238 -167.075,201.304 -169.053,202.862 -166.895,205.604 -168.812,207.113
+niveau : 0 | 6.2 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1418625646
+adresse : 13 | Rue Ibn Hani | La Goulette Neuve
+nature : Annexe | ArtDeco | logement | 1942 | -
+forme : annexe | Suppose
+etat : 40.767 | 60 | 0 | 0 | 368.411 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -168.279,203.038 -165.591,200.86 -163.386,203.582 -166.073,205.76
+niveau : 0 | 2.788 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1418625647
+adresse : 2 | Rue Abou El Ala El Maari | La Goulette Neuve
+nature : Annexe | ArtDeco | logement | 1932 | -
+forme : annexe | Suppose
+etat : 55.32 | 60 | 0 | 0 | 377.574 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -175.469,214.047 -172.244,212.189 -169.726,216.56 -172.951,218.418
+niveau : 0 | 2.766 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1418625648
+adresse : 0 | - | La Goulette Neuve
+nature : MaisonEtapes | Etapes | logement | 1964 | -
+forme : maison | Suppose
+etat : 44.147 | 60 | 0 | 0 | 389.86 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -191.79,200.765 -188.69,198.551 -183.91,205.244 -187.011,207.459
+niveau : 0 | 6.02 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

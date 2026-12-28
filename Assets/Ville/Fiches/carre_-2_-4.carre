@@ -1,0 +1,111 @@
+# Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
+# Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
+carre -2 -4
+== 142843368
+adresse : 5 | Rue de la Mosquée | Front de mer
+nature : Atelier | Moderne | technique | 1959 | zone fermée
+forme : entrepôt | Suppose
+lieu : police | Carte | w142843368
+etat : 76.02 | 60 | 0 | 0 | 43.538 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -152.571,-345.551 -137.832,-329.005 -154.427,-313.335 -171.121,-334.498
+niveau : 0 | 5.563 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 142843382
+adresse : 7 | Avenue de la République | Front de mer
+nature : ImmeubleRecent | Recent | logement | 2000 | -
+forme : immeuble | Suppose
+etat : 86.554 | 60 | 0 | 0 | 32.84 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -167.082,-379.389 -155.243,-384.779 -147.089,-366.87 -150.23,-357.649 -165.262,-350.805 -170.888,-363.163 -161.616,-367.384
+niveau : 0 | 12.2 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 703382502
+adresse : 5 | Avenue de la République | Front de mer
+nature : ImmeubleModerne | Moderne | restaurant | 1963 | restaurant
+forme : immeuble | Suppose
+lieu : restaurant | Proche | n6274661888
+etat : 83.876 | 60 | 0 | 0 | 39.134 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -185.752,-391.002 -169.006,-398.724 -163.181,-386.094 -179.927,-378.371
+niveau : 0 | 13.34 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 703382503
+adresse : 9 | Avenue de la République | Front de mer
+nature : ImmeubleRecent | Recent | logement et commerce | 2014 | -
+forme : immeuble | Suppose
+lieu : restaurant | Suppose | -
+etat : 90.025 | 60 | 0 | 0 | 40.393 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -130.67,-321.462 -147.253,-305.779 -154.406,-313.342 -137.832,-329.012
+niveau : 0 | 13.2 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 703382504
+adresse : 11 | Avenue de la République | Front de mer
+nature : ImmeubleModerne | Moderne | logement | 1977 | -
+forme : immeuble | Suppose
+etat : 67.428 | 60 | 0 | 0 | 38.917 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -125.543,-316.269 -138.284,-304.198 -142.413,-300.579 -147.293,-305.734 -130.617,-321.518
+niveau : 0 | 12.8 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 703382509
+adresse : 13 | Avenue de la République | Front de mer
+nature : ImmeubleRecent | Recent | logement | 2021 | -
+forme : immeuble | Suppose
+etat : 95 | 60 | 0 | 0 | 31.798 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -128.805,-301.408 -126.148,-303.923 -128.508,-306.416 -131.118,-303.944 -134.566,-307.723 -125.433,-316.372 -115.778,-306.174 -125.101,-297.348
+niveau : 0 | 12.2 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365851622
+adresse : 3 | Rue de la Mosquée | Petite Sicile
+nature : Annexe | Etapes | logement | 2003 | -
+forme : annexe | Suppose
+etat : 32.895 | 60 | 0 | 0 | 58.507 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -165.689,-325.709 -168.889,-323.003 -171.552,-326.152 -168.352,-328.858
+niveau : 0 | 2.881 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

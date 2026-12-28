@@ -1,0 +1,94 @@
+# Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
+# Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
+carre -3 1
+== 1226681306
+adresse : 0 | - | La Goulette Neuve
+nature : MaisonEtapes | Etapes | logement | 1997 | -
+forme : immeuble | Suppose
+etat : 27.347 | 60 | 0 | 0 | 388.278 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -194.097,171.633 -206.724,177.793 -207.259,176.697 -213.252,179.62 -216.298,173.377 -215.27,172.875 -219.459,164.289 -211.152,160.236 -207.484,167.755 -208.33,168.167 -208.234,168.363 -204.103,166.347 -206.486,161.462 -205.529,160.995 -207.97,155.991 -201.013,152.598 -195.747,163.393 -197.661,164.327
+niveau : 0 | 6.2 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226681313
+adresse : 0 | - | La Goulette Neuve
+nature : ImmeubleModerne | Moderne | logement | 1958 | -
+forme : immeuble | Suppose
+etat : 15.8 | 60 | 0 | 0 | 391.14 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -227.236,154.994 -244.502,132.644 -239.473,128.759 -229.362,141.847 -218.809,133.694 -211.206,143.535 -205.717,139.295 -202.435,143.543 -206.563,146.731 -202.809,151.591 -212.615,159.166 -215.649,155.371 -213.123,153.419 -217.635,147.577
+niveau : 0 | 9.47 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226681314
+adresse : 0 | - | La Goulette Neuve
+nature : MaisonItalienne | ArtDeco | logement et commerce | 1944 | -
+forme : maison | Suppose
+lieu : vêtements | Suppose | -
+etat : 39.791 | 60 | 0 | 0 | 395.502 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -212.792,159.098 -218.498,163.82 -219.459,164.289 -219.345,164.521 -219.684,164.802 -227.193,155.73 -220.301,150.026
+niveau : 0 | 8.5 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226681315
+adresse : 0 | - | La Goulette Neuve
+nature : MaisonEtapes | Etapes | logement | 1994 | terrain vide
+forme : maison | Suppose
+etat : 28.959 | 60 | 0 | 0 | 421.819 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -240.143,169.286 -246.472,171.908 -250.298,162.671 -243.969,160.049
+niveau : 0 | 6.2 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226681316
+adresse : 0 | - | La Goulette Neuve
+nature : MaisonEtapes | Etapes | logement | 1966 | terrain vide
+forme : maison | Suppose
+etat : 11.476 | 60 | 0 | 0 | 409.46 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -231.634,172.744 -228.592,169.484 -221.405,176.191 -224.447,179.451
+niveau : 0 | 6.2 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226681323
+adresse : 0 | - | La Goulette Neuve
+nature : Villa | Moderne | logement | 1978 | -
+forme : villa | Suppose
+etat : 25.661 | 60 | 0 | 0 | 402.64 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -255.01,108.601 -249.075,112.918 -253.392,118.851 -259.326,114.535
+niveau : 0 | 6.4 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

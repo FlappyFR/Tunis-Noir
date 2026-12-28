@@ -1,0 +1,19 @@
+# Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
+# Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
+carre 0 -7
+== 1226682756
+adresse : 0 | - | Le Bac et bord du port
+nature : Atelier | Etapes | technique | 1987 | zone fermée
+forme : entrepôt | Suppose
+lieu : zone militaire | Terrain | w93164882
+etat : 44.574 | 60 | 0 | 0 | 37.675 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -17.778,-690.699 -13.848,-704.7 -2.211,-701.433 -3.945,-695.254 5.491,-692.605 7.079,-698.261 18.696,-695 14.912,-681.521
+niveau : 0 | 5.896 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

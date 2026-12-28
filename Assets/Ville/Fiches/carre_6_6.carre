@@ -1,0 +1,154 @@
+# Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
+# Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
+carre 6 6
+== 586409244
+adresse : 4 | Rue du Général Khaireddine | Khereddine
+nature : Villa | Moderne | logement | 1952 | -
+forme : villa | Suppose
+etat : 61.965 | 60 | 0 | 0 | 77.838 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 637.992,688.712 632.548,680.804 643.121,673.527 648.565,681.435
+niveau : 0 | 6.4 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 586409246
+adresse : 0 | - | Khereddine
+nature : Villa | Recent | logement | 2006 | -
+forme : villa | Suppose
+etat : 85.071 | 60 | 0 | 0 | 14.816 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 688.918,654.669 681.53,644.448 695.806,635.304 703.274,645.38
+niveau : 0 | 6.42 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 586409247
+adresse : 2 | Rue du Général Khaireddine | Khereddine
+nature : MaisonEtapes | Etapes | logement | 1963 | -
+forme : maison | Suppose
+etat : 47.998 | 60 | 0 | 0 | 75.725 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 644.139,669.479 629.552,678.235 624.166,669.261 634.932,662.802 638.839,660.649
+niveau : 0 | 6.2 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226683588
+adresse : 2 | Rue Haroun Errachid | Khereddine
+nature : ImmeubleRecent | Recent | logement | 2021 | -
+forme : immeuble | Suppose
+etat : 81.76 | 60 | 0 | 0 | 14.784 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 651.918,616.546 675.254,604.199 680.296,613.728 686.675,610.353 697.413,630.648 676.88,641.512 675.097,638.143 673.224,639.134 671.345,635.584 664.037,639.451
+niveau : 0 | 15.2 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226683589
+adresse : 14 | Rue El Mamoun | Khereddine
+nature : Villa | ArtDeco | logement | 1923 | -
+forme : immeuble | Suppose
+etat : 73.157 | 60 | 0 | 0 | 55.507 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 676.179,700.897 666.823,706.063 660.512,694.634 682.12,682.702 688.336,693.959 676.084,700.725
+niveau : 0 | 7.8 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226683590
+adresse : 5 | Rue Haroun Errachid | Khereddine
+nature : MaisonEtapes | Etapes | logement | 1965 | -
+forme : immeuble | Suppose
+etat : 52.581 | 60 | 0 | 0 | 56.71 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 664.231,662.853 673.074,681.701 659.352,688.139 650.509,669.291
+niveau : 0 | 6.2 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226683591
+adresse : 3 | Rue Haroun Errachid | Khereddine
+nature : MaisonItalienne | Italien | logement | 1897 | -
+forme : maison | Suppose
+etat : 72.941 | 60 | 0 | 0 | 55.695 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 640.444,659.827 660.624,650.634 662.872,655.57 642.692,664.763
+niveau : 0 | 7.81 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226683592
+adresse : 1 | Rue Haroun Errachid | Khereddine
+nature : ImmeubleAncien | ArtDeco | logement | 1945 | -
+forme : immeuble | Suppose
+etat : 63.464 | 60 | 0 | 0 | 54.063 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 661.391,648.205 634.934,662.804 629.746,653.403 656.204,638.804
+niveau : 0 | 11.6 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226683593
+adresse : 0 | - | Khereddine
+nature : Villa | Moderne | logement | 1972 | -
+forme : villa | Suppose
+etat : 74.983 | 60 | 0 | 0 | 60.464 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 617.343,644.527 633.385,635.798 638.792,645.734 622.75,654.463
+niveau : 0 | 6.49 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226683595
+adresse : 7 | Rue du Général Khaireddine | Khereddine
+nature : ImmeubleAncien | ArtDeco | logement et commerce | 1934 | -
+forme : immeuble | Suppose
+lieu : tabac | Suppose | -
+etat : 76.818 | 60 | 0 | 0 | 111.66 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 624.093,707.767 613.39,714.011 606.532,702.254 603.305,704.137 601.022,700.224 607.97,696.171 606.208,693.15 602.274,695.445 599.57,690.81 596.532,692.582 594.567,689.213 609.547,680.475 613.185,686.713 614.632,685.869 619.612,694.406 610.883,699.498 612.749,702.697 619.006,699.046
+niveau : 0 | 8.22 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

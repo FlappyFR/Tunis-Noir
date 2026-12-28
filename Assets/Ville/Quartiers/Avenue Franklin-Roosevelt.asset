@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3734dd344bf795048ae32a349429cec4, type: 3}
+  m_Name: Avenue Franklin-Roosevelt
+  m_EditorClassIdentifier: Assembly-CSharp::FicheQuartierArchi
+  ordre: 1
+  donnees:
+    nom: Avenue Franklin-Roosevelt
+    styles:
+    - 15
+    - 25
+    - 25
+    - 15
+    - 20
+    - 0
+    niveaux: 3
+    etat: 60
+    standing: 62
+    ecartMax: 2
+    teintes:
+    - creme
+    - blanc
+    - ocre
+    - rose
+    - bleu
+    poidsTeintes:
+    - 4
+    - 4
+    - 2
+    - 1
+    - 1
+    menuiseries:
+    - 3
+    - 1
+    - 3
+    - 1
+    - 1
+    linge: 0.5
+    paraboles: 0.6
+    enseignes: 0.8
+    arbres: 0.5
+    contour: []
+    rues:
+    - Avenue Franklin Roosevelt
+    - Rue Franklin Roosevelt
+    demiLargeur: 38

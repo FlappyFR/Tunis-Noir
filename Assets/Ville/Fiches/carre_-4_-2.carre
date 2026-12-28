@@ -1,0 +1,110 @@
+# Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
+# Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
+carre -4 -2
+== 1004746567
+adresse : 0 | - | Petite Sicile
+nature : MaisonItalienne | Italien | poste | 1897 | poste
+forme : maison | Suppose
+lieu : poste | Carte | w1004746567
+etat : 40.997 | 60 | 0 | 0 | 315.881 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -384.949,-179.266 -388.926,-183.522 -383.734,-188.374 -379.757,-184.118
+niveau : 0 | 8.3 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1217313108
+adresse : 1 | Rue des Écoles | Petite Sicile
+nature : ImmeubleAncien | ArtDeco | logement et commerce | 1935 | -
+forme : immeuble | Suppose
+lieu : épicerie | Suppose | -
+etat : 23.792 | 60 | 0 | 0 | 280.257 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -345.524,-152.007 -339.409,-157.442 -340.096,-158.215 -313.934,-181.471 -300.285,-166.116 -304.946,-161.973 -313.364,-171.442 -314.698,-170.256 -306.767,-161.333 -314.625,-154.348 -311.681,-151.036 -327.014,-137.407 -325.251,-135.424 -328.342,-132.677
+niveau : 0 | 12.07 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1217313109
+adresse : 2 | Avenue Ali Bach Hamba | Petite Sicile
+nature : ImmeubleRecent | Recent | logement | 2010 | -
+forme : immeuble | Suppose
+etat : 60.991 | 60 | 0 | 0 | 290.6 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -318.147,-122.462 -313.961,-125.784 -315.11,-127.231 -306.538,-134.035 -295.381,-119.978 -308.138,-109.853
+niveau : 0 | 12.2 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1217313110
+adresse : 0 | - | Petite Sicile
+nature : MaisonEtapes | Etapes | logement | 1971 | -
+forme : maison | Suppose
+etat : 22.934 | 60 | 0 | 0 | 290.117 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -325.72,-137.37 -318.027,-143.406 -309.441,-132.463 -317.133,-126.427
+niveau : 0 | 6.15 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1217313112
+adresse : 3 | Rue des Écoles | Petite Sicile
+nature : Villa | Recent | logement | 2021 | -
+forme : villa | Suppose
+etat : 39.046 | 60 | 0 | 0 | 267.681 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -311.838,-154.183 -303.798,-161.026 -293.652,-149.106 -298.082,-145.336 -300.097,-147.703 -303.707,-144.631
+niveau : 0 | 6.2 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1217313122
+adresse : 2 | Rue Hannibal | Petite Sicile
+nature : ImmeubleAncien | Italien | logement | 1902 | -
+forme : immeuble | Suppose
+etat : 31.166 | 60 | 0 | 0 | 294.321 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -366.513,-175.309 -353.939,-189.412 -341.561,-178.377 -354.135,-164.273
+niveau : 0 | 7.97 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1217313123
+adresse : 1 | Rue Hédi Chaker | Petite Sicile
+nature : LogementCollectif | Moderne | logement | 1972 | -
+forme : immeuble | Suppose
+etat : 29.113 | 60 | 0 | 0 | 339.923 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -402.55,-127.345 -392.259,-142.45 -389.869,-140.822 -380.076,-155.196 -382.489,-156.219 -380.102,-159.722 -361.234,-146.867 -369.512,-134.715 -375.329,-138.678 -379.682,-132.289 -375.399,-129.371 -384.948,-115.354
+niveau : 0 | 9.7 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

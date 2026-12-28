@@ -1,0 +1,19 @@
+# Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
+# Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
+carre -5 18
+== 674296542
+adresse : 0 | - | Khereddine
+nature : ImmeubleRecent | Recent | commerce | 2020 | commerce
+forme : immeuble | Suppose
+lieu : vente de voitures | Carte | w674296542
+etat : 91.683 | 60 | 0 | 0 | 1499.502 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -453.396,1817.543 -440.699,1809.797 -443.501,1806.257 -438.674,1803.228 -435.872,1807.023 -429.011,1801.452 -397.497,1849.027 -415.03,1861.678 -423.925,1860.157
+niveau : 0 | 10.43 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

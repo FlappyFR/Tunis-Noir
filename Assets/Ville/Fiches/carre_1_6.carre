@@ -1,0 +1,233 @@
+# Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
+# Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
+carre 1 6
+== 1226681978
+adresse : 16 | Rue de l'Avenir | Casino
+nature : LogementCollectif | Moderne | logement et commerce | 1952 | -
+forme : immeuble | Suppose
+lieu : café | Suppose | -
+etat : 37.993 | 60 | 0 | 0 | 355.918 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 102.4,596.082 112.26,591.287 116.872,600.77 123.655,597.472 132.382,615.417 129.392,616.871 136.8,632.106 138.748,631.159 141.092,635.98 132.689,640.066 132.809,640.312 118.099,647.465 113.453,637.91 113.054,638.104 105.459,622.484 113.368,618.638
+niveau : 0 | 13.6 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226681979
+adresse : 8 | Rue du Bahreïn | Casino
+nature : ImmeubleAncien | ArtDeco | logement | 1928 | -
+forme : immeuble | Suppose
+etat : 62.58 | 60 | 0 | 0 | 353.907 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 166.401,650.186 149.19,665.489 147.682,666.676 146.504,667.353 144.541,665.378 140.187,660.406 141.954,659.308 140.035,657.133 138.661,658.054 132.273,650.219 133.665,649.353 138.697,646.634 161.619,636.147
+niveau : 0 | 11.6 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226681980
+adresse : 21 | Rue de l'Avenir | Casino
+nature : MaisonEtapes | Etapes | logement | 1993 | -
+forme : immeuble | Suppose
+etat : 47.751 | 60 | 0 | 0 | 405.23 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 89.705,686.129 83.69,676.981 111.125,658.942 117.927,669.287 112.351,672.953 110.594,670.281 107.776,672.134 119.16,689.446 113.493,693.172 103.08,677.335
+niveau : 0 | 9.2 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226681981
+adresse : 29 | Rue de Marrakech | Casino
+nature : ImmeubleModerne | Moderne | logement et commerce | 1959 | -
+forme : immeuble | Suppose
+lieu : entrepôt | Suppose | -
+etat : 43.564 | 60 | 0 | 0 | 303.153 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 171.71,619.601 197.584,601.135 205.659,614.885 180.159,634.205
+niveau : 0 | 10.41 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226681982
+adresse : 1 | Rue Bechir Sfar | Casino
+nature : ImmeubleAncien | ArtDeco | logement | 1925 | -
+forme : immeuble | Suppose
+etat : 61.406 | 60 | 0 | 0 | 377.267 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 176.349,701.833 166.089,707.692 158.407,694.342 153.071,697.383 156.345,703.076 138.474,713.252 130.542,698.615 134.843,694.842 140.178,689.415 146.468,684.243 152.339,678.273 164.161,669.195 173.896,689.337 170.577,691.823
+niveau : 0 | 11.56 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226682003
+adresse : 4 | Rue Bechir Sfar | Casino
+nature : MaisonItalienne | Italien | logement et commerce | 1887 | -
+forme : immeuble | Suppose
+lieu : pharmacie | Suppose | -
+etat : 50.17 | 60 | 0 | 0 | 348.477 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 194.444,697.115 188.487,699.805 175.091,670.14 181.048,667.45
+niveau : 0 | 12.1 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226682732
+adresse : 1 | Avenue Pasteur | Casino
+nature : MaisonEtapes | Etapes | logement et commerce | 1971 | -
+forme : immeuble | Suppose
+lieu : coiffeur | Suppose | -
+etat : 36.966 | 60 | 0 | 0 | 330.071 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 189.52,654.826 193.349,663.235 188.001,665.671 184.171,657.261
+niveau : 0 | 10 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226682734
+adresse : 0 | - | Casino
+nature : MaisonEtapes | Etapes | logement | 1960 | -
+forme : maison | Suppose
+etat : 24.516 | 60 | 0 | 0 | 335.481 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 136.524,612.537 146.997,608.593 151.279,619.962 140.805,623.906
+niveau : 0 | 6.2 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226682735
+adresse : 0 | - | Casino
+nature : Villa | Recent | logement | 2017 | -
+forme : villa | Suppose
+etat : 66.042 | 60 | 0 | 0 | 328.774 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 143.705,599.658 147.625,606.812 141.559,610.136 137.638,602.982
+niveau : 0 | 6.2 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226682737
+adresse : 2 | Rue Bechir Sfar | Casino
+nature : MaisonItalienne | Italien | logement et commerce | 1894 | -
+forme : immeuble | Suppose
+lieu : restaurant | Suppose | -
+etat : 49.597 | 60 | 0 | 0 | 343.189 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 170.95,662.375 176.78,659.832 179.928,667.05 174.098,669.592
+niveau : 0 | 12.1 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1418624277
+adresse : 18 | Rue de l'Avenir | Casino
+nature : MaisonEtapes | Etapes | logement | 1963 | -
+forme : immeuble | Suppose
+etat : 53.999 | 60 | 0 | 0 | 372.881 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 124.854,655.474 122.795,656.648 121.054,653.593 130.154,648.404 132.544,652.597 130.82,653.581 132.108,655.841 126.792,658.872
+niveau : 0 | 9.05 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1418624278
+adresse : 22 | Rue de l'Avenir | Casino
+nature : MaisonEtapes | Etapes | logement | 1964 | -
+forme : immeuble | Suppose
+etat : 23.798 | 60 | 0 | 0 | 375.134 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 125.605,663.922 129.075,661.706 127.622,659.432 133.654,655.58 137.31,661.306 127.81,667.373
+niveau : 0 | 9.3 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1418624279
+adresse : 20 | Rue de l'Avenir | Casino
+nature : Annexe | Moderne | logement | 1960 | -
+forme : annexe | Suppose
+etat : 60.783 | 60 | 0 | 0 | 379.228 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 123.678,660.5 126.306,659.155 127.77,662.016 125.143,663.361
+niveau : 0 | 2.542 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1418624280
+adresse : 24 | Rue de l'Avenir | Casino
+nature : Annexe | ArtDeco | logement | 1943 | -
+forme : annexe | Suppose
+etat : 60.899 | 60 | 0 | 0 | 377.358 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 131.111,667.875 134.728,665.127 137.254,668.451 133.637,671.2
+niveau : 0 | 2.838 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1418624281
+adresse : 6 | Rue du Bahreïn | Casino
+nature : Villa | Recent | logement | 2011 | -
+forme : villa | Suppose
+etat : 67.953 | 60 | 0 | 0 | 374.835 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 133.942,671.702 141.833,665.558 144.969,669.586 137.078,675.729
+niveau : 0 | 6.2 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

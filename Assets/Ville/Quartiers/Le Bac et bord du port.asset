@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3734dd344bf795048ae32a349429cec4, type: 3}
+  m_Name: Le Bac et bord du port
+  m_EditorClassIdentifier: Assembly-CSharp::FicheQuartierArchi
+  ordre: 8
+  donnees:
+    nom: Le Bac et bord du port
+    styles:
+    - 5
+    - 0
+    - 30
+    - 45
+    - 5
+    - 15
+    niveaux: 1
+    etat: 30
+    standing: 28
+    ecartMax: 1
+    teintes:
+    - gris
+    - blanc
+    - creme
+    - sable
+    poidsTeintes:
+    - 4
+    - 2
+    - 2
+    - 2
+    menuiseries:
+    - 2
+    - 1
+    - 2
+    - 3
+    - 1
+    linge: 0.6
+    paraboles: 0.5
+    enseignes: 0.3
+    arbres: 0.1
+    contour:
+    - -1800
+    - 700
+    - -640
+    - 250
+    - -640
+    - -330
+    - -170
+    - -560
+    - 400
+    - -600
+    - 500
+    - -1500
+    - -1800
+    - -1500
+    rues: []
+    demiLargeur: 0

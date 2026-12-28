@@ -1,0 +1,19 @@
+# Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
+# Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
+carre 0 16
+== 90999827
+adresse : 1 | Rue du Travail | Khereddine
+nature : Atelier | Moderne | atelier | 1952 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 53.658 | 60 | 0 | 0 | 1028.655 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 31.579,1720.931 6.061,1688.166 32.105,1667.882 54.965,1697.234 48.657,1702.148 51.314,1705.56
+niveau : 0 | 5.991 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

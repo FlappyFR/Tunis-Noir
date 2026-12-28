@@ -1,0 +1,18 @@
+# Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
+# Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
+carre 3 7
+== 1365841076
+adresse : 60 | Avenue Habib Bourguiba | Khereddine
+nature : ImmeubleModerne | Moderne | logement | 1965 | -
+forme : immeuble | Suppose
+etat : 61.022 | 60 | 0 | 0 | 319.376 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 370.936,774.033 390.788,760.416 400.013,773.822 397.783,775.031 400.013,778.66 397.988,779.57 398.497,780.98 395.865,782.5 396.775,784.209 393.839,786.229 392.215,783.909 379.448,791.278 370.936,776.241 371.953,775.131
+niveau : 0 | 6.4 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

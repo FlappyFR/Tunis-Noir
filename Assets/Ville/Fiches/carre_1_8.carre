@@ -1,0 +1,34 @@
+# Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
+# Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
+carre 1 8
+== 128946411
+adresse : 0 | - | Casino
+nature : Atelier | ArtDeco | technique | 1928 | zone fermée
+forme : entrepôt | Suppose
+lieu : police | Terrain | w128946357
+etat : 64.931 | 60 | 0 | 0 | 534.304 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 101.422,862.404 115.101,862.187 115.157,865.709 118.113,865.663 118.186,870.259 101.551,870.523
+niveau : 0 | 5.834 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226682727
+adresse : 0 | - | Casino
+nature : Villa | Moderne | logement | 1973 | -
+forme : villa | Suppose
+etat : 67.053 | 60 | 0 | 0 | 442.373 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 201.181,816.59 194.877,821.285 190.647,815.604 196.951,810.91
+niveau : 0 | 6.4 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

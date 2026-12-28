@@ -1,0 +1,67 @@
+# Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
+# Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
+carre -4 -8
+== 26207072
+adresse : 0 | - | Le Bac et bord du port
+nature : Atelier | Etapes | commerce | 1973 | commerce
+forme : entrepôt | Suppose
+lieu : centre commercial | Carte | w26207072
+etat : 13.257 | 60 | 0 | 0 | 299.53 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -332.464,-811.995 -311.95,-827.747 -275.645,-780.467 -278.404,-778.122 -296.054,-764.578
+niveau : 0 | 6.952 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226683584
+adresse : 0 | - | Le Bac et bord du port
+nature : Atelier | Moderne | technique | 1972 | port
+forme : entrepôt | Suppose
+lieu : bâtiment du port | Terrain | w93164784
+etat : 31.305 | 60 | 0 | 0 | 282.544 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -301.585,-762.239 -311.937,-756.638 -316.831,-765.684 -320.287,-763.814 -325.334,-773.144 -313.396,-779.603 -311.002,-775.178 -320.717,-769.922 -319.458,-767.595 -307.874,-773.863
+niveau : 0 | 4.615 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226683585
+adresse : 0 | - | Le Bac et bord du port
+nature : Atelier | Moderne | technique | 1972 | port
+forme : entrepôt | Suppose
+lieu : bâtiment du port | Terrain | w93164784
+etat : 31.841 | 60 | 0 | 0 | 267.089 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -335.316,-740.509 -334.124,-739.118 -327.147,-745.097 -319.48,-736.15 -328.716,-728.236 -337.574,-738.574
+niveau : 0 | 5.21 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226683586
+adresse : 0 | - | Le Bac et bord du port
+nature : Atelier | Etapes | technique | 1980 | port
+forme : entrepôt | Suppose
+lieu : bâtiment du port | Terrain | w93164784
+etat : 16.507 | 60 | 0 | 0 | 329.757 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -366.283,-794.06 -358.587,-799.948 -351.329,-790.46 -359.025,-784.573
+niveau : 0 | 4.791 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

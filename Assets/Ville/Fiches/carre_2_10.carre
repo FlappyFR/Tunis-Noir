@@ -1,0 +1,18 @@
+# Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
+# Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
+carre 2 10
+== 124542410
+adresse : 0 | - | Khereddine
+nature : MaisonItalienne | Italien | logement | 1910 | terrain vide
+forme : maison | Suppose
+etat : 66.761 | 60 | 0 | 0 | 657.716 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 198.441,1069.423 202.67,1066.038 206.739,1071.909 199.458,1076.903 195.389,1071.032
+niveau : 0 | 7.8 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

@@ -249,18 +249,18 @@ Ce dernier signe est toujours juste : lis-le dans `CalendrierMeteo`. Rien ne l'e
 
 ## Tests
 
-- [ ] La côte du jeu suit celle de la carte, à 2 m près
-- [ ] Aucun trou et aucune marche entre deux carrés de 100 m
-- [ ] Aucune rue à plus de 2 % de pente, sauf rampes et ponts
+- [x] La côte du jeu suit celle de la carte, à 2 m près *(menu « Vérifier la carte et le sol »)*
+- [x] Aucun trou et aucune marche entre deux carrés de 100 m *(menu « Vérifier la carte et le sol » : 36 raccords mesurés, au centre)*
+- [x] Aucune rue à plus de 2 % de pente, sauf rampes et ponts *(menu « Vérifier la carte et le sol » : 1,2 % au plus)*
 - [ ] Une bille posée au milieu d'une rue finit dans un caniveau, puis vers une bouche d'égout
 - [ ] Aucun bâtiment ne flotte, aucune porte n'est enterrée ou suspendue
-- [ ] Une voiture traverse toute la ville sans accrocher un raccord du sol
-- [ ] Depuis n'importe quel point de l'eau, une sortie existe à moins de 80 m du bord atteint
+- [ ] Une voiture traverse toute la ville sans accrocher un raccord du sol *(`GouletteEnVoiture` : 267 m d'avenue seulement, jusqu'à 121 km/h)*
+- [x] Depuis n'importe quel point de l'eau, une sortie existe à moins de 80 m du bord atteint *(menu « Vérifier la carte et le sol » : 70 m de quai au plus sans sortie ; `GouletteEau` : 5 échelles essayées)*
 - [ ] Le Boukornine est au sud, avec ses deux sommets, à la bonne taille
 - [ ] Les flaques tremblent avant qu'on entende le train, et jamais sans raison
 - [ ] Aucun type de sol ne change l'adhérence ni la distance de freinage
 - [ ] Une tranchée ou une réparation ne change jamais d'étape sous les yeux du joueur
-- [ ] Un nuage coiffe le Boukornine avant chaque pluie, et jamais sans pluie ensuite
+- [x] Un nuage coiffe le Boukornine avant chaque pluie, et jamais sans pluie ensuite *(`GouletteNuage`)*
 - [ ] À 1 km au large, de jour et de nuit : l'objectif de fluidité est tenu
 
 ## À ne pas faire maintenant

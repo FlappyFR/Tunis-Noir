@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3734dd344bf795048ae32a349429cec4, type: 3}
+  m_Name: Front de mer
+  m_EditorClassIdentifier: Assembly-CSharp::FicheQuartierArchi
+  ordre: 2
+  donnees:
+    nom: Front de mer
+    styles:
+    - 5
+    - 20
+    - 25
+    - 15
+    - 35
+    - 0
+    niveaux: 4
+    etat: 70
+    standing: 72
+    ecartMax: 2
+    teintes:
+    - blanc
+    - creme
+    - sable
+    - bleu
+    poidsTeintes:
+    - 6
+    - 2
+    - 2
+    - 1
+    menuiseries:
+    - 4
+    - 1
+    - 4
+    - 1
+    - 0
+    linge: 0.4
+    paraboles: 0.6
+    enseignes: 0.6
+    arbres: 0.5
+    contour: []
+    rues:
+    - "Avenue de la R\xE9publique"
+    demiLargeur: 40

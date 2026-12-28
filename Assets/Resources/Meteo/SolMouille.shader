@@ -36,12 +36,15 @@ Shader "Hidden/TunisNoir/SolMouille"
                 }
                 return b;
             }
-            TEXTURE2D(_CarteFlaques); SAMPLER(sampler_CarteFlaques);
+            TEXTURE2D(_CarteFlaques); SAMPLER(sampler_CarteFlaques); TEXTURE2D(_CarteNiveaux);
             float4 _CarteFlaquesInfo, _NiveauFlaques;
             struct V { float4 p : SV_POSITION; };
             V vert(float4 p : POSITION) { V o; o.p = float4(p.xy, UNITY_NEAR_CLIP_VALUE, 1); return o; }
             float H(float2 p) { float3 q = frac(p.xyx * 0.1031); q += dot(q, q.yzx + 33.33); return frac((q.x + q.y) * q.z); }
             float Bruit(float2 p) { float2 i = floor(p), f = frac(p); f = f * f * (3 - 2 * f); return lerp(lerp(H(i), H(i + float2(1, 0)), f.x), lerp(H(i + float2(0, 1)), H(i + 1), f.x), f.y); }
+            float4 _OndesDuSol[4]; int _OndesDuSolNombre;
+            // Le train ou un camion arrive : l'eau le sait avant nous (docs/TERRAIN.md, partie 6.1)
+            float Tremble(float3 w) { float r = 0; for (int i = 0; i < _OndesDuSolNombre; i++) r = max(r, _OndesDuSol[i].w * (1 - smoothstep(0, 25, distance(w, _OndesDuSol[i].xyz)))); return r; }
             // Les ronds des gouttes dans l'eau
             float2 Ronds(float2 p, float force)
             {
@@ -96,7 +99,13 @@ Shader "Hidden/TunisNoir/SolMouille"
                 if (_CarteFlaquesInfo.z > 0)
                 {
                     float2 c = (w.xz - _CarteFlaquesInfo.xy) * _CarteFlaquesInfo.zw;
-                    if (all(c > 0) && all(c < 1)) eau = max(0, min(SAMPLE_TEXTURE2D_LOD(_CarteFlaques, sampler_CarteFlaques, c, 0).r, _NiveauFlaques.x) - _NiveauFlaques.y);
+                    if (all(c > 0) && all(c < 1))
+                    {
+                        float creux = SAMPLE_TEXTURE2D_LOD(_CarteFlaques, sampler_CarteFlaques, c, 0).r;
+                        // En ville, on connaît aussi la hauteur de l'eau : elle s'arrête net au pied d'une bordure
+                        if (_NiveauFlaques.z > 0 && creux > 0) { float d = distance(w, _WorldSpaceCameraPos); creux = clamp((SAMPLE_TEXTURE2D_LOD(_CarteNiveaux, sampler_CarteFlaques, c, 0).r - w.y) * 1000 + d * d * 0.001, 0, creux * 4); }
+                        eau = max(0, min(creux, _NiveauFlaques.x) - _NiveauFlaques.y);
+                    }
                 }
                 // 3 mm et plus : toujours visible
                 float flaque = smoothstep(0.4, 2.6, eau + (g - 0.5) * 0.8) * ciel;
@@ -132,6 +141,7 @@ Shader "Hidden/TunisNoir/SolMouille"
                 {
                     float2 r = 0;
                     [branch] if (flaque > 0.05 && _PluieSol > 0 && loin < 22) r = Ronds(w.xz, _PluieSol) * 0.10 * flaque * smoothstep(22, 15, loin);
+                    [branch] if (flaque > 0.05 && _OndesDuSolNombre > 0 && loin < 22) r += Ronds(w.xz * 0.6 + 31, Tremble(w)) * 0.09 * flaque * smoothstep(22, 15, loin);
                     float grain = (1 - flaque) * 0.05;
                     float hasard = H(floor(w.xz * 90)); float3 m = normalize(float3(r.x + (hasard - 0.5) * grain, 1, r.y + (frac(hasard * 37) - 0.5) * grain));
                     m = normalize(lerp(n, m, 0.9));

@@ -1,0 +1,311 @@
+# Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
+# Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
+carre -1 0
+== 703381198
+adresse : 0 | - | Avenue Franklin-Roosevelt
+nature : MaisonItalienne | ArtDeco | logement | 1939 | -
+forme : maison | Suppose
+etat : 77.424 | 60 | 0 | 0 | 157.283 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -21.274,1.027 -39.082,15.736 -44.121,6.303 -28.144,-7.296
+niveau : 0 | 7.8 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 703381199
+adresse : 14 | Avenue Habib Bourguiba | Centre, avenue Habib-Bourguiba
+nature : ImmeubleModerne | Moderne | restaurant | 1954 | restaurant
+forme : immeuble | Suppose
+lieu : restaurant | Carte | n6301144049
+etat : 54.632 | 60 | 0 | 0 | 175.213 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -39.094,15.714 -50.954,25.84 -68.273,-4.028 -56.782,-13.961 -53.944,-9.954 -44.121,6.303
+niveau : 0 | 13.65 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 703381204
+adresse : 16 | Avenue Habib Bourguiba | Centre, avenue Habib-Bourguiba
+nature : ImmeubleAncien | ArtDeco | logement et commerce | 1935 | -
+forme : immeuble | Suppose
+lieu : garage automobile | Suppose | -
+etat : 75.028 | 60 | 0 | 0 | 166.887 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -17.193,10.252 -27.15,18.992 -45.802,34.515 -50.954,25.84 -39.074,15.73 -23.421,2.801
+niveau : 0 | 12.1 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 703381205
+adresse : 3 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
+nature : ImmeubleRecent | Recent | logement | 2000 | -
+forme : immeuble | Suppose
+etat : 95 | 60 | 0 | 0 | 141.388 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -6.283,0.932 -17.218,10.223 -23.407,2.817 -12.426,-6.326
+niveau : 0 | 12.2 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 703381206
+adresse : 5 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
+nature : ImmeubleRecent | Recent | logement et commerce | 2021 | -
+forme : immeuble | Suppose
+lieu : épicerie | Suppose | -
+etat : 88.653 | 60 | 0 | 0 | 147.149 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 1.258,9.788 -0.027,11.36 -19.695,27.692 -27.147,18.99 -17.206,10.238 -6.314,0.958
+niveau : 0 | 13.46 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 703381212
+adresse : 22 | Avenue Habib Bourguiba | Centre, avenue Habib-Bourguiba
+nature : ImmeubleModerne | Moderne | banque | 1966 | banque
+forme : immeuble | Suppose
+lieu : banque | Carte | n6300053861
+etat : 70.828 | 60 | 0 | 0 | 178.958 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -23.109,75.041 -31.54,59.16 -24.028,55.376 -15.391,69.858
+niveau : 0 | 13.6 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 703381213
+adresse : 24 | Avenue Habib Bourguiba | Centre, avenue Habib-Bourguiba
+nature : ImmeubleModerne | Moderne | logement et commerce | 1961 | -
+forme : immeuble | Suppose
+lieu : boulangerie | Suppose | -
+etat : 46.12 | 60 | 0 | 0 | 178.546 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -23.109,75.041 -15.391,69.858 -13.547,68.433 -8.185,74.744 -17.978,84.007
+niveau : 0 | 13.6 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 703381214
+adresse : 20 | Avenue Habib Bourguiba | Centre, avenue Habib-Bourguiba
+nature : ImmeubleModerne | Moderne | logement et commerce | 1982 | -
+forme : immeuble | Suppose
+lieu : coiffeur | Suppose | -
+etat : 50.136 | 60 | 0 | 0 | 176.906 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -31.54,59.16 -35.627,52.058 -25.047,46.848 -19.833,53.143 -24.028,55.376
+niveau : 0 | 13.58 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 703381215
+adresse : 18 | Avenue Habib Bourguiba | Centre, avenue Habib-Bourguiba
+nature : MaisonEtapes | Etapes | logement | 1977 | -
+forme : immeuble | Suppose
+etat : 50.242 | 60 | 0 | 0 | 178.051 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -25.093,46.871 -35.627,52.058 -39.838,44.079 -31.999,38.348
+niveau : 0 | 12.4 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 703381217
+adresse : 0 | - | Avenue Franklin-Roosevelt
+nature : ImmeubleModerne | Moderne | logement | 1953 | -
+forme : maison | Suppose
+etat : 64.546 | 60 | 0 | 0 | 152.287 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -1.049,57.728 -11.919,44.129 -7.567,40.573 -1.357,48.171 3.271,44.389 7.979,50.122
+niveau : 0 | 6.36 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 703381218
+adresse : 0 | - | Centre, avenue Habib-Bourguiba
+nature : MaisonItalienne | ArtDeco | logement | 1948 | -
+forme : maison | Suppose
+etat : 72.982 | 60 | 0 | 0 | 167.078 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -31.993,38.355 -22.58,30.737 -15.675,39.27 -25.083,46.883
+niveau : 0 | 7.9 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 703381219
+adresse : 0 | - | Centre, avenue Habib-Bourguiba
+nature : MaisonEtapes | Etapes | logement | 1975 | -
+forme : maison | Suppose
+etat : 36.415 | 60 | 0 | 0 | 164.853 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -10.689,45.668 -19.805,53.177 -25.043,46.853 -15.753,39.332
+niveau : 0 | 5.98 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 703381220
+adresse : 0 | - | Centre, avenue Habib-Bourguiba
+nature : ImmeubleModerne | Moderne | logement | 1955 | -
+forme : maison | Suppose
+etat : 52.941 | 60 | 0 | 0 | 162.682 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -1.039,57.741 -3.453,59.947 -9.643,65.128 -19.681,53.075 -10.689,45.668
+niveau : 0 | 6.4 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 703381221
+adresse : 2 | Impasse El Hana | Centre, avenue Habib-Bourguiba
+nature : MaisonEtapes | Etapes | logement | 1972 | -
+forme : immeuble | Suppose
+etat : 48.675 | 60 | 0 | 0 | 165.518 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 1.878,66.242 -8.184,74.745 -13.565,68.411 -3.462,59.954
+niveau : 0 | 9.3 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 703381224
+adresse : 26 | Avenue Habib Bourguiba | Centre, avenue Habib-Bourguiba
+nature : ImmeubleModerne | Moderne | logement et commerce | 1980 | -
+forme : immeuble | Suppose
+lieu : restaurant | Suppose | -
+etat : 78.504 | 60 | 0 | 0 | 180.223 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -1.034,87.915 -5.937,91.703 -10.844,95.493 -15.427,87.159 -7.886,80.07
+niveau : 0 | 16.8 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226680292
+adresse : 21 | Avenue Habib Bourguiba | Centre, avenue Habib-Bourguiba
+nature : ImmeubleAncien | ArtDeco | logement et commerce | 1946 | -
+forme : immeuble | Suppose
+lieu : café | Suppose | -
+etat : 83.175 | 60 | 0 | 0 | 213.285 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -31.674,101.563 -48.609,109.986 -61.921,85.761 -51.821,80.512 -52.463,79.646 -60.359,83.863 -64.633,75.917 -49.67,67.938
+niveau : 0 | 15.9 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226681968
+adresse : 17 | Avenue Habib Bourguiba | Centre, avenue Habib-Bourguiba
+nature : ImmeubleModerne | Moderne | logement | 1965 | -
+forme : immeuble | Suppose
+etat : 46.034 | 60 | 0 | 0 | 216.123 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -87.526,42.249 -91.212,44.382 -93.306,40.765 -86.271,36.693 -84.642,39.506 -80.33,37.01 -78.986,39.331 -69.614,33.906 -60.755,49.211 -77.789,59.07
+niveau : 0 | 12.71 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226681970
+adresse : 2 | Rue de Tripoli | Centre, avenue Habib-Bourguiba
+nature : Villa | ArtDeco | logement | 1928 | -
+forme : villa | Suppose
+etat : 56.303 | 60 | 0 | 0 | 235.255 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -98.659,49.994 -88.713,46.396 -81.155,67.284 -82.838,67.893 -79.487,77.157 -86.048,79.53 -92.457,61.816 -88.233,60.287 -90.217,54.803 -96.143,56.948
+niveau : 0 | 7.8 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226681971
+adresse : 19 | Avenue Habib Bourguiba | Centre, avenue Habib-Bourguiba
+nature : ImmeubleModerne | Moderne | logement | 1966 | -
+forme : immeuble | Suppose
+etat : 52.508 | 60 | 0 | 0 | 215.541 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -57.966,57.764 -54.114,65.957 -70.049,73.45 -76.293,60.172 -64.751,54.744 -62.359,59.83
+niveau : 0 | 12.95 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226681972
+adresse : 13 | Rue Del Jazaier | Centre, avenue Habib-Bourguiba
+nature : Villa | ArtDeco | logement | 1936 | -
+forme : villa | Suppose
+etat : 60.989 | 60 | 0 | 0 | 235.8 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -64.116,96.758 -75.492,101.974 -82.041,87.825 -72.155,82.609
+niveau : 0 | 7.8 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

@@ -1,0 +1,175 @@
+# Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
+# Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
+carre 3 6
+== 1217313153
+adresse : 21 | Rue Ibn Khaldoun | Casino
+nature : Public | ArtDeco | public | 1931 | école
+forme : immeuble | Suppose
+lieu : école | Terrain | w672757997
+etat : 67.694 | 60 | 0 | 0 | 243.398 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 412.023,668.319 354.563,712.775 347.095,703.387 405.59,659.774
+niveau : 0 | 11.6 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1217313154
+adresse : 58 | Avenue Habib Bourguiba | Casino
+nature : Public | Moderne | public | 1963 | école
+forme : immeuble | Suppose
+lieu : école | Terrain | w672757997
+etat : 77.544 | 60 | 0 | 0 | 264.395 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 348.603,699.669 341.885,705.162 326.306,685.142 334.907,679.338
+niveau : 0 | 10.27 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226680618
+adresse : 19 | Rue Ibn Khaldoun | Casino
+nature : Public | Etapes | public | 1988 | école
+forme : immeuble | Suppose
+lieu : école | Terrain | w672757997
+etat : 37.3 | 60 | 0 | 0 | 198.053 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 384.025,639.741 390.853,633.686 402.48,646.797 395.652,652.852
+niveau : 0 | 9.18 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226680619
+adresse : 5 | Rue El Farabi | Casino
+nature : Public | Italien | public | 1905 | école
+forme : immeuble | Suppose
+lieu : école | Terrain | w672757997
+etat : 60.821 | 60 | 0 | 0 | 193.329 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 383.205,634.702 373.136,642.2 367.75,634.966 384.197,622.72 390.305,630.924 387.346,633.127 384.868,629.798 381.449,632.344
+niveau : 0 | 11.66 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226680620
+adresse : 3 | Rue El Farabi | Casino
+nature : Public | Recent | public | 2010 | école
+forme : immeuble | Suppose
+lieu : école | Terrain | w672757997
+etat : 93.261 | 60 | 0 | 0 | 212 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 367.199,635.8 372.36,643.131 357.835,655.475 352.053,648.672
+niveau : 0 | 9.2 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226680621
+adresse : 1 | Rue El Farabi | Casino
+nature : Public | Etapes | public | 2000 | école
+forme : immeuble | Suppose
+lieu : école | Terrain | w672757997
+etat : 33.242 | 60 | 0 | 0 | 240.403 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 326.224,670.352 344.165,656.06 346.492,658.982 349.715,656.415 352.269,659.62 331.105,676.479
+niveau : 0 | 9.3 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226680630
+adresse : 7 | Rue de Paris | Casino
+nature : ImmeubleModerne | Moderne | logement | 1950 | -
+forme : immeuble | Suppose
+etat : 34.547 | 60 | 0 | 0 | 223.927 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 336.065,643.486 328.307,649.569 330.612,652.509 327.644,654.835 316.391,640.483 319.345,638.167 313.213,630.346 320.985,624.252
+niveau : 0 | 12.8 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1369407179
+adresse : 6 | Rue de Paris | Casino
+nature : ImmeubleModerne | Moderne | logement | 1982 | -
+forme : immeuble | Suppose
+etat : 64.212 | 60 | 0 | 0 | 197.021 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 354.951,621.883 353.871,622.821 355.623,624.841 344.017,634.912 321.66,609.15 334.347,598.14
+niveau : 0 | 9.6 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1369407180
+adresse : 5 | Rue de Paris | Casino
+nature : MaisonEtapes | Etapes | logement | 1970 | -
+forme : immeuble | Suppose
+etat : 62.22 | 60 | 0 | 0 | 214.219 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 320.434,620.344 311.462,626.96 307.633,621.768 304.916,623.773 298.138,614.583 309.828,605.962
+niveau : 0 | 9.3 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1369407181
+adresse : 56 | Avenue Habib Bourguiba | Casino
+nature : LogementCollectif | Moderne | logement | 1978 | -
+forme : immeuble | Suppose
+etat : 77.052 | 60 | 0 | 0 | 239.003 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 293.972,642.158 296.229,640.712 287.666,627.346 292.683,624.132 290.742,621.102 296.341,617.515 305.355,631.586 301.355,634.149 303.366,637.288 308.03,634.3 324.349,659.774 310.812,668.446
+niveau : 0 | 12.8 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1369407188
+adresse : 17 | Rue Ibn Khaldoun | Casino
+nature : ImmeubleRecent | Recent | logement et commerce | 2014 | -
+forme : immeuble | Suppose
+lieu : restaurant | Suppose | -
+etat : 82.771 | 60 | 0 | 0 | 175.512 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 364.593,597.089 378.587,613.161 372.282,618.65 360.85,605.522 358.625,607.459 355.801,604.747
+niveau : 0 | 10.2 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

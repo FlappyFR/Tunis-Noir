@@ -1,0 +1,125 @@
+# Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
+# Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
+carre 0 4
+== 586298590
+adresse : 0 | - | Casino
+nature : MaisonEtapes | Etapes | logement | 1973 | -
+forme : immeuble | Suppose
+etat : 37.812 | 60 | 0 | 0 | 325.108 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 49.261,498.504 43.478,486.577 58.272,478.908 63.482,490.938
+niveau : 0 | 9.3 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 586298592
+adresse : 10 | Rue de l'Avenir | Casino
+nature : MaisonItalienne | Italien | logement et commerce | 1920 | -
+forme : immeuble | Suppose
+lieu : épicerie | Suppose | -
+etat : 58.637 | 60 | 0 | 0 | 326.969 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 63.482,490.938 65.151,489.917 67.685,495.699 53.177,502.202 51.126,497.512
+niveau : 0 | 12.1 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 586298595
+adresse : 0 | - | Casino
+nature : ImmeubleModerne | Moderne | logement et commerce | 1980 | -
+forme : immeuble | Suppose
+lieu : bureau | Suppose | -
+etat : 50.04 | 60 | 0 | 0 | 300.793 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 72.404,488.829 64.33,473.038 80.381,463.738 89.089,480.074
+niveau : 0 | 10.34 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226681284
+adresse : 19 | Rue de Marrakech | Casino
+nature : ImmeubleModerne | Moderne | logement | 1969 | -
+forme : immeuble | Suppose
+etat : 62.136 | 60 | 0 | 0 | 256.141 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 90.431,432.402 88.314,433.569 87.109,431.382 97.665,425.565 105.894,440.499 97.456,445.149
+niveau : 0 | 9.6 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226681285
+adresse : 0 | - | La Goulette Neuve
+nature : MaisonEtapes | Etapes | logement | 1967 | -
+forme : maison | Suppose
+etat : 27.031 | 60 | 0 | 0 | 259.932 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 79.684,426.921 85.712,424.033 87.663,428.106 81.635,430.994
+niveau : 0 | 6.2 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226681286
+adresse : 17 | Rue de Marrakech | La Goulette Neuve
+nature : Annexe | Moderne | logement | 1964 | -
+forme : annexe | Suppose
+etat : 54.556 | 60 | 0 | 0 | 250.209 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 96.407,423.578 92.779,424.989 92.457,424.161 89.641,425.256 88.432,422.148 94.876,419.642
+niveau : 0 | 2.863 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226682012
+adresse : 11 | Rue de l'Avenir | Casino
+nature : ImmeubleRecent | Recent | logement | 2000 | -
+forme : immeuble | Suppose
+etat : 80.602 | 60 | 0 | 0 | 339.929 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 14.243,449.779 25.515,486.633 14.802,489.909 8.595,469.614 3.548,471.157 -1.516,454.599
+niveau : 0 | 12.3 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365637989
+adresse : 2 | Rue Chedly Khaznadar | Casino
+nature : MaisonItalienne | Italien | logement | 1907 | -
+forme : maison | Suppose
+etat : 49.569 | 60 | 0 | 0 | 265.682 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 80.917,431.897 85.953,429.392 94.866,447.317 89.829,449.821
+niveau : 0 | 7.57 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

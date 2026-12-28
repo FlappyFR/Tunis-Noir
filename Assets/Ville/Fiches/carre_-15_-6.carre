@@ -1,0 +1,18 @@
+# Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
+# Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
+carre -15 -6
+== 1365851645
+adresse : 0 | - | Le Bac et bord du port
+nature : Annexe | Italien | logement | 1919 | chantier
+forme : annexe | Suppose
+etat : 17.6 | 60 | 0 | 0 | 1245.281 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -1417.352,-591.547 -1422.5,-591.358 -1422.67,-596.008 -1417.522,-596.196
+niveau : 0 | 2.617 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

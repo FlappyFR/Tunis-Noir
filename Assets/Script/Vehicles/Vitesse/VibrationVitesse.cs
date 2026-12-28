@@ -23,7 +23,8 @@ public class VibrationVitesse : MonoBehaviour
     private LectureConduite conduite;
     private Gamepad tenue;
     private readonly float[] charges = new float[8], bosses = new float[8], forces = new float[8];
-    private float phase, graine;
+    private float phase, graine, chemin, prochainSol;
+    private TypeSol sol;
 
     private void Awake() { voiture = GetComponent<CarCamera>(); graine = Random.value * 100f; }
     private void OnDisable() => Arreter();
@@ -69,6 +70,10 @@ public class VibrationVitesse : MonoBehaviour
             if (bosses[i] > 0f) bosse = Mathf.Max(bosse, forces[i]);
         }
         float route = Selon(r.vibrationDeLaManette, v) * part;
+        // Les yeux fermés, on sent la rue : bitume, dalles, terre (docs/TERRAIN.md). L'adhérence, elle, ne change jamais
+        chemin = Mathf.Repeat(chemin + v / 3.6f * dt, 3000f);
+        if (t >= prochainSol || t < prochainSol - 1f) { prochainSol = t + 0.1f; sol = TypeSol.Sous(voiture.Car.transform.position); }
+        if (sol != null) route = Mathf.Max(route, sol.Secousse(chemin, v) * part);
         Manette = new Vector2(route, bosse * r.bosseDansLaManette * part);
 
         // Seulement si c'est elle qui conduit : une manette posée sur le bureau ne doit pas ronfler

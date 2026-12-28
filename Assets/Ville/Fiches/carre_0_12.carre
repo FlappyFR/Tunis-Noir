@@ -1,0 +1,19 @@
+# Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
+# Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
+carre 0 12
+== 674296540
+adresse : 1 | Rue Omar Khayyam | Khereddine
+nature : ImmeubleRecent | Recent | banque | 2003 | banque
+forme : immeuble | Suppose
+lieu : banque | Carte | w674296540
+etat : 77.07 | 60 | 0 | 0 | 897.442 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -4.292,1243.808 2.061,1240.268 2.819,1234.697 4.095,1232.677 2.311,1229.126 -4.8,1232.921 -8.869,1226.596 -4.8,1223.056 -7.093,1218.75 8.922,1209.894 28.239,1237.982 28.239,1244.562 6.379,1260.254 -3.783,1245.827
+niveau : 0 | 10.2 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

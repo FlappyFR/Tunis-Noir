@@ -1,0 +1,34 @@
+# Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
+# Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
+carre -7 -2
+== 94512509
+adresse : 0 | - | Le Bac et bord du port
+nature : ImmeubleModerne | Moderne | station-service | 1954 | station-service
+forme : maison | Suppose
+lieu : station-service | Terrain | w152182002
+etat : 28.671 | 60 | 0 | 0 | 576.592 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -677.096,-196.324 -665.104,-188.278 -682.538,-190.831
+niveau : 0 | 7.25 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1004746576
+adresse : 0 | - | Petite Sicile
+nature : ImmeubleAncien | Italien | logement | 1918 | -
+forme : immeuble | Suppose
+etat : 33.158 | 60 | 0 | 0 | 530.001 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -638.221,-185.77 -631.859,-195.414 -597.214,-167.97 -603.736,-159.78
+niveau : 0 | 7.66 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

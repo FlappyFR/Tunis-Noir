@@ -100,7 +100,7 @@ public class AppareilPhoto : MonoBehaviour
         Oeil.transform.SetParent(transform, false);
         Oeil.enabled = false;
         Oeil.nearClipPlane = 0.03f;
-        Oeil.farClipPlane = 600f;
+        Oeil.farClipPlane = Horizon.Actif != null ? Horizon.Portee : 600f; // en ville, la photo montre aussi le golfe et la montagne
         Oeil.cullingMask = ~(1 << 5); // tout sauf l'interface
         Oeil.GetUniversalAdditionalCameraData().renderPostProcessing = true;
         eclair = new GameObject("Flash").AddComponent<Light>();

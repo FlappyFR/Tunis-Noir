@@ -1,0 +1,19 @@
+# Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
+# Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
+carre 8 12
+== 101011768
+adresse : 2 | Rue Aziza Othmana | Khereddine
+nature : Public | ArtDeco | public | 1945 | santé
+forme : immeuble | Suppose
+lieu : hôpital | Terrain | w101011882
+etat : 83.654 | 60 | 0 | 0 | 125.091 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 846.105,1226.711 847.28,1228.702 826.479,1240.97 825.054,1238.555 822.679,1239.956 825.323,1244.44 816.415,1249.695 814.973,1247.25 798.368,1257.044 796.762,1254.322 780.513,1263.906 774.391,1253.527 780.827,1249.731 777.702,1244.433 814.718,1222.6 817.461,1227.252 814.439,1229.034 818.549,1236.001 823.866,1232.865 816.617,1220.575 830.538,1212.364 837.637,1224.401 842.03,1221.809 834.685,1209.356 845.829,1202.783 856.371,1220.657
+niveau : 0 | 7.84 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

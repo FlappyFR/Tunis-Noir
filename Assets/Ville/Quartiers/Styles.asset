@@ -1,0 +1,2038 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f13112f8370153346bf058c5c4354538, type: 3}
+  m_Name: Styles
+  m_EditorClassIdentifier: Assembly-CSharp::DictionnaireStyles
+  regles:
+  - nom: WIN_CasementSingle_WS60x60_Static
+    categorie: cadre
+    famille: CasementSingle
+    taille: WS
+    accords:
+    - 1
+    - 1
+    - 0.3
+    - 1
+    - 0
+    - 1
+    standing: 2
+    frequence: 4
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: WIN_CasementSingle_WN80x120_Static
+    categorie: cadre
+    famille: CasementSingle
+    taille: WN
+    accords:
+    - 1
+    - 1
+    - 0.3
+    - 1
+    - 0
+    - 1
+    standing: 2
+    frequence: 4
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: WIN_CasementDouble_WM120x130_Static
+    categorie: cadre
+    famille: CasementDouble
+    taille: WM
+    accords:
+    - 1
+    - 1
+    - 1
+    - 1
+    - 0
+    - 1
+    standing: 2
+    frequence: 5
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: WIN_CasementDouble_WL160x130_Static
+    categorie: cadre
+    famille: CasementDouble
+    taille: WL
+    accords:
+    - 1
+    - 1
+    - 1
+    - 1
+    - 0
+    - 1
+    standing: 2
+    frequence: 5
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: WIN_Sliding2_WM120x130_Static
+    categorie: cadre
+    famille: Sliding2
+    taille: WM
+    accords:
+    - 0
+    - 0.3
+    - 1
+    - 1
+    - 1
+    - 0
+    standing: 2
+    frequence: 4
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: WIN_Sliding2_WL160x130_Static
+    categorie: cadre
+    famille: Sliding2
+    taille: WL
+    accords:
+    - 0
+    - 0.3
+    - 1
+    - 1
+    - 1
+    - 0
+    standing: 2
+    frequence: 4
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: WIN_Sliding3_WL160x130_Static
+    categorie: cadre
+    famille: Sliding3
+    taille: WL
+    accords:
+    - 0
+    - 0
+    - 1
+    - 0.3
+    - 1
+    - 0
+    standing: 2
+    frequence: 3
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: WIN_Sliding3_WXL240x130_Static
+    categorie: cadre
+    famille: Sliding3
+    taille: WXL
+    accords:
+    - 0
+    - 0
+    - 1
+    - 0.3
+    - 1
+    - 0
+    standing: 2
+    frequence: 3
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: WIN_Transom_WL160x130_Static
+    categorie: cadre
+    famille: Transom
+    taille: WL
+    accords:
+    - 0
+    - 0.3
+    - 1
+    - 0.3
+    - 0.3
+    - 0
+    standing: 2
+    frequence: 2
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: WIN_Transom_WXL240x130_Static
+    categorie: cadre
+    famille: Transom
+    taille: WXL
+    accords:
+    - 0
+    - 0.3
+    - 1
+    - 0.3
+    - 0.3
+    - 0
+    standing: 2
+    frequence: 2
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: WIN_Barred_WS60x60_Static
+    categorie: cadre
+    famille: Barred
+    taille: WS
+    accords:
+    - 1
+    - 0.3
+    - 1
+    - 1
+    - 0
+    - 1
+    standing: 1
+    frequence: 1
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: WIN_Barred_WN80x120_Static
+    categorie: cadre
+    famille: Barred
+    taille: WN
+    accords:
+    - 1
+    - 0.3
+    - 1
+    - 1
+    - 0
+    - 1
+    standing: 1
+    frequence: 1
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: WIN_Jalousie_WS60x60_Static
+    categorie: cadre
+    famille: Jalousie
+    taille: WS
+    accords:
+    - 0
+    - 0.3
+    - 1
+    - 1
+    - 0
+    - 0.3
+    standing: 1
+    frequence: 2
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: WIN_Jalousie_WN80x120_Static
+    categorie: cadre
+    famille: Jalousie
+    taille: WN
+    accords:
+    - 0
+    - 0.3
+    - 1
+    - 1
+    - 0
+    - 0.3
+    standing: 1
+    frequence: 2
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: WIN_Arched_WN80x120_Static
+    categorie: cadre
+    famille: Arched
+    taille: WN
+    accords:
+    - 1
+    - 1
+    - 0
+    - 0.3
+    - 0
+    - 1
+    standing: 3
+    frequence: 2
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: WIN_Arched_WM120x130_Static
+    categorie: cadre
+    famille: Arched
+    taille: WM
+    accords:
+    - 1
+    - 1
+    - 0
+    - 0.3
+    - 0
+    - 1
+    standing: 3
+    frequence: 2
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: WIN_Lattice_WM120x130_Static
+    categorie: cadre
+    famille: Lattice
+    taille: WM
+    accords:
+    - 0.3
+    - 1
+    - 0
+    - 0
+    - 0
+    - 0.3
+    standing: 3
+    frequence: 1
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: WIN_Lattice_WL160x130_Static
+    categorie: cadre
+    famille: Lattice
+    taille: WL
+    accords:
+    - 0.3
+    - 1
+    - 0
+    - 0
+    - 0
+    - 0.3
+    standing: 3
+    frequence: 1
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: WIN_PVCTiltTurn_WN80x120_Static
+    categorie: cadre
+    famille: PVCTiltTurn
+    taille: WN
+    accords:
+    - 0
+    - 0
+    - 0.3
+    - 1
+    - 1
+    - 0
+    standing: 3
+    frequence: 4
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: WIN_PVCTiltTurn_WM120x130_Static
+    categorie: cadre
+    famille: PVCTiltTurn
+    taille: WM
+    accords:
+    - 0
+    - 0
+    - 0.3
+    - 1
+    - 1
+    - 0
+    standing: 3
+    frequence: 4
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: WIN_PVCTiltTurn_WL160x130_Static
+    categorie: cadre
+    famille: PVCTiltTurn
+    taille: WL
+    accords:
+    - 0
+    - 0
+    - 0.3
+    - 1
+    - 1
+    - 0
+    standing: 3
+    frequence: 4
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: WIN_FrenchCasement_PF140x220_Static
+    categorie: cadre
+    famille: FrenchCasement
+    taille: PF
+    accords:
+    - 1
+    - 1
+    - 1
+    - 1
+    - 0
+    - 1
+    standing: 2
+    frequence: 5
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: WIN_FrenchSliding_PF140x220_Static
+    categorie: cadre
+    famille: FrenchSliding
+    taille: PF
+    accords:
+    - 0
+    - 0.3
+    - 1
+    - 0.3
+    - 1
+    - 0
+    standing: 3
+    frequence: 4
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: DOOR_PanelWood_D1100x220_Intact_Static
+    categorie: porte
+    famille: PanelWood
+    taille: D1
+    accords:
+    - 1
+    - 1
+    - 0.3
+    - 1
+    - 0
+    - 1
+    standing: 2
+    frequence: 5
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: DOOR_MetalGrille_D1100x220_Intact_Static
+    categorie: porte
+    famille: MetalGrille
+    taille: D1
+    accords:
+    - 0
+    - 0.3
+    - 1
+    - 1
+    - 0.3
+    - 0.3
+    standing: 1
+    frequence: 4
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: DOOR_GlazedAlu_D1100x220_Intact_Static
+    categorie: porte
+    famille: GlazedAlu
+    taille: D1
+    accords:
+    - 0
+    - 0.3
+    - 1
+    - 0.3
+    - 1
+    - 0
+    standing: 2
+    frequence: 3
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: DOOR_DecoSurround_D1100x220_Intact_Static
+    categorie: porte
+    famille: DecoSurround
+    taille: D1
+    accords:
+    - 0.3
+    - 1
+    - 0.3
+    - 0
+    - 0
+    - 0.3
+    standing: 3
+    frequence: 2
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: DOOR_ModernFlush_D1100x220_Intact_Static
+    categorie: porte
+    famille: ModernFlush
+    taille: D1
+    accords:
+    - 0
+    - 0
+    - 0.3
+    - 0.3
+    - 1
+    - 0
+    standing: 3
+    frequence: 4
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: DOOR_WroughtIron_D1100x220_Intact_Static
+    categorie: porte
+    famille: WroughtIron
+    taille: D1
+    accords:
+    - 0.3
+    - 1
+    - 1
+    - 0.3
+    - 0
+    - 0.3
+    standing: 3
+    frequence: 2
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: DOOR_SheetMetal_D1100x220_Intact_Static
+    categorie: porte
+    famille: SheetMetal
+    taille: D1
+    accords:
+    - 0
+    - 0
+    - 0.3
+    - 1
+    - 0
+    - 1
+    standing: 1
+    frequence: 4
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: DOOR_ArchedWood_D1100x220_Intact_Static
+    categorie: porte
+    famille: ArchedWood
+    taille: D1
+    accords:
+    - 1
+    - 1
+    - 0
+    - 0.3
+    - 0
+    - 1
+    standing: 3
+    frequence: 1
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: DOOR_MetalDouble_D2150x240_Intact_Static
+    categorie: porte
+    famille: MetalDouble
+    taille: D2
+    accords:
+    - 0
+    - 0.3
+    - 1
+    - 1
+    - 0.3
+    - 0.3
+    standing: 1
+    frequence: 4
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: DOOR_Traditional_D2150x240_Intact_Static
+    categorie: porte
+    famille: Traditional
+    taille: D2
+    accords:
+    - 1
+    - 0.3
+    - 0
+    - 0.3
+    - 0
+    - 1
+    standing: 2
+    frequence: 3
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: DOOR_StuddedKhoukha_D2150x240_Intact_Static
+    categorie: porte
+    famille: StuddedKhoukha
+    taille: D2
+    accords:
+    - 1
+    - 0.3
+    - 0
+    - 0.3
+    - 0
+    - 1
+    standing: 3
+    frequence: 1
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: DOOR_DoubleWoodGlazed_D2150x240_Intact_Static
+    categorie: porte
+    famille: DoubleWoodGlazed
+    taille: D2
+    accords:
+    - 1
+    - 1
+    - 1
+    - 0.3
+    - 0
+    - 0.3
+    standing: 2
+    frequence: 4
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: DOOR_PanelFanlight_D2150x240_Intact_Static
+    categorie: porte
+    famille: PanelFanlight
+    taille: D2
+    accords:
+    - 1
+    - 1
+    - 0.3
+    - 0.3
+    - 0.3
+    - 1
+    standing: 3
+    frequence: 3
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: GARAGE_RollUp_G1260x240_Closed_Static
+    categorie: garage
+    famille: RollUp
+    taille: G1
+    accords:
+    - 0.3
+    - 0.3
+    - 1
+    - 1
+    - 0.3
+    - 0.3
+    standing: 1
+    frequence: 5
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: GARAGE_Sectional_G1260x240_Closed_Static
+    categorie: garage
+    famille: Sectional
+    taille: G1
+    accords:
+    - 0
+    - 0
+    - 0.3
+    - 0.3
+    - 1
+    - 0
+    standing: 3
+    frequence: 4
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: GARAGE_Swing_G1260x240_Closed_Static
+    categorie: garage
+    famille: Swing
+    taille: G1
+    accords:
+    - 1
+    - 1
+    - 1
+    - 1
+    - 0
+    - 1
+    standing: 2
+    frequence: 4
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: GARAGE_SwingWicket_G1260x240_Closed_Static
+    categorie: garage
+    famille: SwingWicket
+    taille: G1
+    accords:
+    - 0.3
+    - 0.3
+    - 1
+    - 1
+    - 0
+    - 0.3
+    standing: 1
+    frequence: 3
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: GARAGE_Folding_G1260x240_Closed_Static
+    categorie: garage
+    famille: Folding
+    taille: G1
+    accords:
+    - 0.3
+    - 0.3
+    - 1
+    - 1
+    - 0
+    - 0.3
+    standing: 1
+    frequence: 2
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: GARAGE_Tilting_G1260x240_Closed_Static
+    categorie: garage
+    famille: Tilting
+    taille: G1
+    accords:
+    - 0
+    - 0.3
+    - 1
+    - 0.3
+    - 1
+    - 0
+    standing: 2
+    frequence: 3
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: GARAGE_ShopShutter_SH280x270_Closed_Static
+    categorie: vitrine
+    famille: ShopShutter
+    taille: SH
+    accords:
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    standing: 2
+    frequence: 5
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: GARAGE_ShopGrille_SH280x270_Closed_Static
+    categorie: vitrine
+    famille: ShopGrille
+    taille: SH
+    accords:
+    - 0.3
+    - 0.3
+    - 1
+    - 1
+    - 1
+    - 0
+    standing: 2
+    frequence: 2
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: SHUT_RollerPVC_WN80x120_Open_Static
+    categorie: volet
+    famille: RollerPVC
+    taille: WN
+    accords:
+    - 0
+    - 0
+    - 1
+    - 1
+    - 1
+    - 0
+    standing: 2
+    frequence: 4
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: SHUT_RollerPVC_WM120x130_Open_Static
+    categorie: volet
+    famille: RollerPVC
+    taille: WM
+    accords:
+    - 0
+    - 0
+    - 1
+    - 1
+    - 1
+    - 0
+    standing: 2
+    frequence: 4
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: SHUT_RollerPVC_WL160x130_Open_Static
+    categorie: volet
+    famille: RollerPVC
+    taille: WL
+    accords:
+    - 0
+    - 0
+    - 1
+    - 1
+    - 1
+    - 0
+    standing: 2
+    frequence: 4
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: SHUT_RollerPVC_PF140x220_Open_Static
+    categorie: volet
+    famille: RollerPVC
+    taille: PF
+    accords:
+    - 0
+    - 0
+    - 1
+    - 1
+    - 1
+    - 0
+    standing: 2
+    frequence: 4
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: SHUT_RollerAlu_WM120x130_Open_Static
+    categorie: volet
+    famille: RollerAlu
+    taille: WM
+    accords:
+    - 0
+    - 0
+    - 0.3
+    - 0.3
+    - 1
+    - 0
+    standing: 3
+    frequence: 3
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: SHUT_RollerAlu_WXL240x130_Open_Static
+    categorie: volet
+    famille: RollerAlu
+    taille: WXL
+    accords:
+    - 0
+    - 0
+    - 0.3
+    - 0.3
+    - 1
+    - 0
+    standing: 3
+    frequence: 3
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: SHUT_Persiennes_WN80x120_Open_Static
+    categorie: volet
+    famille: Persiennes
+    taille: WN
+    accords:
+    - 1
+    - 1
+    - 0.3
+    - 1
+    - 0
+    - 1
+    standing: 2
+    frequence: 5
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: SHUT_Persiennes_WM120x130_Open_Static
+    categorie: volet
+    famille: Persiennes
+    taille: WM
+    accords:
+    - 1
+    - 1
+    - 0.3
+    - 1
+    - 0
+    - 1
+    standing: 2
+    frequence: 5
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: SHUT_Persiennes_PF140x220_Open_Static
+    categorie: volet
+    famille: Persiennes
+    taille: PF
+    accords:
+    - 1
+    - 1
+    - 0.3
+    - 1
+    - 0
+    - 1
+    standing: 2
+    frequence: 5
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: SHUT_Board_WN80x120_Open_Static
+    categorie: volet
+    famille: Board
+    taille: WN
+    accords:
+    - 1
+    - 0.3
+    - 0
+    - 1
+    - 0
+    - 1
+    standing: 1
+    frequence: 3
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: SHUT_Board_WM120x130_Open_Static
+    categorie: volet
+    famille: Board
+    taille: WM
+    accords:
+    - 1
+    - 0.3
+    - 0
+    - 1
+    - 0
+    - 1
+    standing: 1
+    frequence: 3
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: SHUT_Mashrabiya_WM120x130_Open_Static
+    categorie: volet
+    famille: Mashrabiya
+    taille: WM
+    accords:
+    - 0.3
+    - 1
+    - 0
+    - 0
+    - 0
+    - 0.3
+    standing: 3
+    frequence: 1
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: SHUT_Italian_WM120x130_Open_Static
+    categorie: volet
+    famille: Italian
+    taille: WM
+    accords:
+    - 1
+    - 1
+    - 1
+    - 0.3
+    - 0
+    - 1
+    standing: 2
+    frequence: 4
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: SHUT_Italian_WL160x130_Open_Static
+    categorie: volet
+    famille: Italian
+    taille: WL
+    accords:
+    - 1
+    - 1
+    - 1
+    - 0.3
+    - 0
+    - 1
+    standing: 2
+    frequence: 4
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: SHUT_Italian_PF140x220_Open_Static
+    categorie: volet
+    famille: Italian
+    taille: PF
+    accords:
+    - 1
+    - 1
+    - 1
+    - 0.3
+    - 0
+    - 1
+    standing: 2
+    frequence: 4
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: RAIL_Grille_Window_Flat_WN80x120
+    categorie: grille
+    famille: Flat
+    taille: WN
+    accords:
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    standing: 1
+    frequence: 5
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: RAIL_Grille_Window_Flat_WM120x130
+    categorie: grille
+    famille: Flat
+    taille: WM
+    accords:
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    standing: 1
+    frequence: 5
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: RAIL_Grille_Window_Flat_WL160x130
+    categorie: grille
+    famille: Flat
+    taille: WL
+    accords:
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    standing: 1
+    frequence: 5
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: RAIL_Grille_Window_Curved_WN80x120
+    categorie: grille
+    famille: Curved
+    taille: WN
+    accords:
+    - 1
+    - 1
+    - 0.3
+    - 1
+    - 0
+    - 1
+    standing: 2
+    frequence: 3
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: RAIL_Grille_Window_Curved_WM120x130
+    categorie: grille
+    famille: Curved
+    taille: WM
+    accords:
+    - 1
+    - 1
+    - 0.3
+    - 1
+    - 0
+    - 1
+    standing: 2
+    frequence: 3
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: RAIL_Grille_Window_Diamond_WM120x130
+    categorie: grille
+    famille: Diamond
+    taille: WM
+    accords:
+    - 0.3
+    - 1
+    - 1
+    - 1
+    - 0.3
+    - 0.3
+    standing: 2
+    frequence: 3
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: RAIL_Grille_Window_Diamond_WL160x130
+    categorie: grille
+    famille: Diamond
+    taille: WL
+    accords:
+    - 0.3
+    - 1
+    - 1
+    - 1
+    - 0.3
+    - 0.3
+    standing: 2
+    frequence: 3
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: RAIL_Grille_Window_Scrolls_WM120x130
+    categorie: grille
+    famille: Scrolls
+    taille: WM
+    accords:
+    - 1
+    - 1
+    - 0.3
+    - 0.3
+    - 0
+    - 1
+    standing: 3
+    frequence: 3
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: FACADE_Surround_Flat_WN80x120
+    categorie: entour
+    famille: Flat
+    taille: WN
+    accords:
+    - 1
+    - 1
+    - 1
+    - 1
+    - 0.3
+    - 1
+    standing: 2
+    frequence: 5
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: FACADE_Surround_Flat_WM120x130
+    categorie: entour
+    famille: Flat
+    taille: WM
+    accords:
+    - 1
+    - 1
+    - 1
+    - 1
+    - 0.3
+    - 1
+    standing: 2
+    frequence: 5
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: FACADE_Surround_Flat_WL160x130
+    categorie: entour
+    famille: Flat
+    taille: WL
+    accords:
+    - 1
+    - 1
+    - 1
+    - 1
+    - 0.3
+    - 1
+    standing: 2
+    frequence: 5
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: FACADE_Surround_Flat_PF140x220
+    categorie: entour
+    famille: Flat
+    taille: PF
+    accords:
+    - 1
+    - 1
+    - 1
+    - 1
+    - 0.3
+    - 1
+    standing: 2
+    frequence: 5
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: FACADE_Surround_Keystone_WM120x130
+    categorie: entour
+    famille: Keystone
+    taille: WM
+    accords:
+    - 1
+    - 1
+    - 0
+    - 0
+    - 0
+    - 1
+    standing: 3
+    frequence: 3
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: FACADE_Surround_Keystone_PF140x220
+    categorie: entour
+    famille: Keystone
+    taille: PF
+    accords:
+    - 1
+    - 1
+    - 0
+    - 0
+    - 0
+    - 1
+    standing: 3
+    frequence: 3
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: FACADE_Surround_Stone_WM120x130
+    categorie: entour
+    famille: Stone
+    taille: WM
+    accords:
+    - 1
+    - 0.3
+    - 0
+    - 0.3
+    - 0
+    - 1
+    standing: 2
+    frequence: 2
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: FACADE_Surround_Stone_D1100x220
+    categorie: entour
+    famille: Stone
+    taille: D1
+    accords:
+    - 1
+    - 0.3
+    - 0
+    - 0.3
+    - 0
+    - 1
+    standing: 2
+    frequence: 2
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: FACADE_Surround_Arched_WN80x120
+    categorie: entour
+    famille: Arched
+    taille: WN
+    accords:
+    - 1
+    - 1
+    - 0
+    - 0
+    - 0
+    - 1
+    standing: 3
+    frequence: 2
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: FACADE_Surround_Arched_WM120x130
+    categorie: entour
+    famille: Arched
+    taille: WM
+    accords:
+    - 1
+    - 1
+    - 0
+    - 0
+    - 0
+    - 1
+    standing: 3
+    frequence: 2
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: FACADE_Hood_Sloped_WM120x130
+    categorie: entour
+    famille: Hood_Sloped
+    taille: WM
+    accords:
+    - 0.3
+    - 1
+    - 1
+    - 1
+    - 0
+    - 0.3
+    standing: 2
+    frequence: 3
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: FACADE_Hood_Sloped_WL160x130
+    categorie: entour
+    famille: Hood_Sloped
+    taille: WL
+    accords:
+    - 0.3
+    - 1
+    - 1
+    - 1
+    - 0
+    - 0.3
+    standing: 2
+    frequence: 3
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: FACADE_TilePanel_D1100x220
+    categorie: entour
+    famille: TilePanel
+    taille: D1
+    accords:
+    - 1
+    - 1
+    - 0.3
+    - 1
+    - 0
+    - 1
+    standing: 2
+    frequence: 3
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: FACADE_TilePanel_D2150x240
+    categorie: entour
+    famille: TilePanel
+    taille: D2
+    accords:
+    - 1
+    - 1
+    - 0.3
+    - 1
+    - 0
+    - 1
+    standing: 2
+    frequence: 3
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: FACADE_Pediment_D1100x220
+    categorie: entour
+    famille: Pediment
+    taille: D1
+    accords:
+    - 1
+    - 1
+    - 0
+    - 0
+    - 0
+    - 1
+    standing: 3
+    frequence: 2
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: FACADE_Surround_Box_WN80x120
+    categorie: entour
+    famille: Box
+    taille: WN
+    accords:
+    - 0
+    - 0.3
+    - 1
+    - 0.3
+    - 1
+    - 0
+    standing: 2
+    frequence: 3
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: FACADE_Surround_Box_WM120x130
+    categorie: entour
+    famille: Box
+    taille: WM
+    accords:
+    - 0
+    - 0.3
+    - 1
+    - 0.3
+    - 1
+    - 0
+    standing: 2
+    frequence: 3
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: FACADE_Surround_Box_WL160x130
+    categorie: entour
+    famille: Box
+    taille: WL
+    accords:
+    - 0
+    - 0.3
+    - 1
+    - 0.3
+    - 1
+    - 0
+    standing: 2
+    frequence: 3
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: FACADE_Eyebrow_Curved_WN80x120
+    categorie: entour
+    famille: Eyebrow_Curved
+    taille: WN
+    accords:
+    - 0.3
+    - 1
+    - 0.3
+    - 0.3
+    - 0
+    - 0.3
+    standing: 2
+    frequence: 3
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: FACADE_Eyebrow_Curved_WM120x130
+    categorie: entour
+    famille: Eyebrow_Curved
+    taille: WM
+    accords:
+    - 0.3
+    - 1
+    - 0.3
+    - 0.3
+    - 0
+    - 0.3
+    standing: 2
+    frequence: 3
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: RAIL_VerticalBars_Seg050
+    categorie: garde
+    famille: VerticalBars
+    taille: 
+    accords:
+    - 1
+    - 1
+    - 1
+    - 1
+    - 0.3
+    - 1
+    standing: 1
+    frequence: 5
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: RAIL_HorizontalTubes_Seg050
+    categorie: garde
+    famille: HorizontalTubes
+    taille: 
+    accords:
+    - 0
+    - 1
+    - 1
+    - 0.3
+    - 1
+    - 0
+    standing: 2
+    frequence: 3
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: RAIL_Decorative_Seg050
+    categorie: garde
+    famille: Decorative
+    taille: 
+    accords:
+    - 1
+    - 1
+    - 0.3
+    - 1
+    - 0
+    - 1
+    standing: 2
+    frequence: 4
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: RAIL_Masonry_Seg050
+    categorie: garde
+    famille: Masonry
+    taille: 
+    accords:
+    - 0.3
+    - 1
+    - 1
+    - 1
+    - 1
+    - 0.3
+    standing: 1
+    frequence: 3
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: RAIL_LowWallBars_Seg050
+    categorie: garde
+    famille: LowWallBars
+    taille: 
+    accords:
+    - 0
+    - 1
+    - 1
+    - 1
+    - 0.3
+    - 0
+    standing: 2
+    frequence: 4
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: RAIL_Glass_Seg050
+    categorie: garde
+    famille: Glass
+    taille: 
+    accords:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 1
+    - 0
+    standing: 3
+    frequence: 5
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: RAIL_Claustra_Seg050
+    categorie: garde
+    famille: Claustra
+    taille: 
+    accords:
+    - 0
+    - 0.3
+    - 1
+    - 1
+    - 0
+    - 0
+    standing: 1
+    frequence: 3
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: RAIL_Balusters_Seg050
+    categorie: garde
+    famille: Balusters
+    taille: 
+    accords:
+    - 1
+    - 0.3
+    - 0
+    - 0.3
+    - 0
+    - 1
+    standing: 3
+    frequence: 2
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: RAIL_Diamond_Seg050
+    categorie: garde
+    famille: Diamond
+    taille: 
+    accords:
+    - 0.3
+    - 1
+    - 1
+    - 1
+    - 0
+    - 0.3
+    standing: 2
+    frequence: 3
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: RAIL_Scrolls_Seg050
+    categorie: garde
+    famille: Scrolls
+    taille: 
+    accords:
+    - 1
+    - 1
+    - 0
+    - 0.3
+    - 0
+    - 1
+    standing: 3
+    frequence: 3
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: RAIL_Bombe_Seg050
+    categorie: garde
+    famille: Bombe
+    taille: 
+    accords:
+    - 1
+    - 1
+    - 0
+    - 0.3
+    - 0
+    - 1
+    standing: 3
+    frequence: 2
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: ROOF_Parapet_Low_Seg050
+    categorie: muret
+    famille: Low
+    taille: 
+    accords:
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    standing: 1
+    frequence: 5
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: ROOF_Parapet_High_Seg050
+    categorie: muret
+    famille: High
+    taille: 
+    accords:
+    - 0.3
+    - 0.3
+    - 1
+    - 1
+    - 1
+    - 0.3
+    standing: 2
+    frequence: 3
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: ROOF_Parapet_Stepped_Seg050
+    categorie: muret
+    famille: Stepped
+    taille: 
+    accords:
+    - 0
+    - 1
+    - 0.3
+    - 0.3
+    - 0
+    - 0.3
+    standing: 2
+    frequence: 3
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: ROOF_Parapet_Claustra_Seg050
+    categorie: muret
+    famille: Claustra
+    taille: 
+    accords:
+    - 0
+    - 0.3
+    - 1
+    - 1
+    - 0
+    - 0
+    standing: 1
+    frequence: 3
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: ROOF_Parapet_Rail_Seg050
+    categorie: muret
+    famille: Rail
+    taille: 
+    accords:
+    - 0
+    - 0.3
+    - 1
+    - 0.3
+    - 1
+    - 0
+    standing: 2
+    frequence: 2
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: ROOF_Parapet_Cornice_Seg050
+    categorie: muret
+    famille: Cornice
+    taille: 
+    accords:
+    - 1
+    - 1
+    - 0
+    - 0
+    - 0
+    - 1
+    standing: 2
+    frequence: 4
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: ROOF_Parapet_Unfinished_Seg050
+    categorie: muret
+    famille: Unfinished
+    taille: 
+    accords:
+    - 0
+    - 0
+    - 0
+    - 1
+    - 0
+    - 0.3
+    standing: 1
+    frequence: 4
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: ROOF_Parapet_Balustrade_Seg050
+    categorie: muret
+    famille: Balustrade
+    taille: 
+    accords:
+    - 1
+    - 1
+    - 0
+    - 0
+    - 0
+    - 1
+    standing: 3
+    frequence: 3
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: bandeau_Flush10
+    categorie: bandeau
+    famille: Flush10
+    taille: 
+    accords:
+    - 0.3
+    - 1
+    - 1
+    - 1
+    - 1
+    - 0.3
+    standing: 1
+    frequence: 4
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: bandeau_Flat20
+    categorie: bandeau
+    famille: Flat20
+    taille: 
+    accords:
+    - 1
+    - 1
+    - 1
+    - 1
+    - 0.3
+    - 1
+    standing: 2
+    frequence: 4
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: bandeau_Double25
+    categorie: bandeau
+    famille: Double25
+    taille: 
+    accords:
+    - 1
+    - 1
+    - 0
+    - 0
+    - 0
+    - 1
+    standing: 3
+    frequence: 3
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: bandeau_Tiled20
+    categorie: bandeau
+    famille: Tiled20
+    taille: 
+    accords:
+    - 0.3
+    - 1
+    - 0
+    - 0.3
+    - 0
+    - 0.3
+    standing: 2
+    frequence: 1
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: bandeau_Moulded35
+    categorie: bandeau
+    famille: Moulded35
+    taille: 
+    accords:
+    - 1
+    - 0.3
+    - 0
+    - 0
+    - 0
+    - 1
+    standing: 3
+    frequence: 3
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: corniche_Cornice30
+    categorie: corniche
+    famille: Cornice30
+    taille: 
+    accords:
+    - 1
+    - 1
+    - 0.3
+    - 0.3
+    - 0
+    - 1
+    standing: 2
+    frequence: 4
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: corniche_Moulded35
+    categorie: corniche
+    famille: Moulded35
+    taille: 
+    accords:
+    - 1
+    - 1
+    - 0
+    - 0
+    - 0
+    - 1
+    standing: 3
+    frequence: 3
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: corniche_Flat20
+    categorie: corniche
+    famille: Flat20
+    taille: 
+    accords:
+    - 0.3
+    - 1
+    - 1
+    - 1
+    - 1
+    - 0.3
+    standing: 1
+    frequence: 4
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: FACADE_Corner_Quoins_Stone
+    categorie: angle
+    famille: Quoins_Stone
+    taille: 
+    accords:
+    - 1
+    - 0.3
+    - 0
+    - 0
+    - 0
+    - 1
+    standing: 3
+    frequence: 2
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: FACADE_Corner_Pilaster_Accent
+    categorie: angle
+    famille: Pilaster_Accent
+    taille: 
+    accords:
+    - 1
+    - 1
+    - 0.3
+    - 0
+    - 0
+    - 1
+    standing: 2
+    frequence: 2
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: FACADE_Corner_EdgeTrim
+    categorie: angle
+    famille: EdgeTrim
+    taille: 
+    accords:
+    - 0.3
+    - 1
+    - 1
+    - 0.3
+    - 0.3
+    - 0.3
+    standing: 2
+    frequence: 2
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: FACADE_Corner_Pilaster_Tiled
+    categorie: angle
+    famille: Pilaster_Tiled
+    taille: 
+    accords:
+    - 0
+    - 1
+    - 0.3
+    - 0.3
+    - 0
+    - 0.3
+    standing: 2
+    frequence: 1
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []
+  - nom: angle_aucun
+    categorie: angle
+    famille: aucun
+    taille: 
+    accords:
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    standing: 2
+    frequence: 7
+    bannie: 0
+    bannieDansLesQuartiers: []
+    bannieSurLesBatiments: 
+    incompatibles: []

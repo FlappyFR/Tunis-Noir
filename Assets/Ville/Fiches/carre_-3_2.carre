@@ -1,0 +1,48 @@
+# Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
+# Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
+carre -3 2
+== 1226682752
+adresse : 0 | - | La Goulette Neuve
+nature : MaisonEtapes | Etapes | logement | 1991 | terrain vide
+forme : maison | Suppose
+etat : 32.724 | 60 | 0 | 0 | 411.547 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -207.322,202.242 -201.984,209.221 -210.211,215.514 -215.549,208.535
+niveau : 0 | 6.17 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1369794854
+adresse : 0 | - | La Goulette Neuve
+nature : Villa | Moderne | logement | 1957 | terrain vide
+forme : villa | Suppose
+etat : 56.546 | 60 | 0 | 0 | 406.436 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -200.211,211.299 -194.568,219.662 -202.778,225.201 -208.421,216.838
+niveau : 0 | 6.4 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1369794855
+adresse : 0 | - | La Goulette Neuve
+nature : MaisonEtapes | Etapes | logement | 1965 | terrain vide
+forme : maison | Suppose
+etat : 27.656 | 60 | 0 | 0 | 426.986 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -221.527,206.557 -218.331,212.104 -226.399,216.753 -229.595,211.207
+niveau : 0 | 6.2 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

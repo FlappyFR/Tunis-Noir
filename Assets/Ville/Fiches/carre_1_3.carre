@@ -1,0 +1,142 @@
+# Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
+# Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
+carre 1 3
+== 94512483
+adresse : 42 | Avenue Habib Bourguiba | Centre, avenue Habib-Bourguiba
+nature : ImmeubleModerne | Moderne | station-service | 1960 | station-service
+forme : immeuble | Suppose
+lieu : station-service | Terrain | w202786321
+etat : 68.381 | 60 | 0 | 0 | 161.567 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 134.712,340.669 142.996,335.944 154.638,356.353 146.355,361.078
+niveau : 0 | 16.89 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 94512625
+adresse : 40 | Avenue Habib Bourguiba | Centre, avenue Habib-Bourguiba
+nature : ImmeubleAncien | Italien | station-service | 1920 | station-service
+forme : immeuble | Suppose
+lieu : station-service | Terrain | w202786321
+etat : 80.159 | 60 | 0 | 0 | 162.977 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 131.334,319.828 138.669,332.998 130.17,337.732 125.644,329.604 119.915,332.795 117.107,327.751
+niveau : 0 | 15.4 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226680300
+adresse : 4 | Rue Ibn Khaldoun | Centre, avenue Habib-Bourguiba
+nature : MaisonEtapes | Etapes | logement | 1993 | -
+forme : immeuble | Suppose
+etat : 36.579 | 60 | 0 | 0 | 132.121 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 142.929,320.698 149.789,315.455 152.408,318.882 158.603,314.148 160.589,316.747 175.613,305.266 188.644,322.317 180.2,328.77 186.458,336.959 183.228,339.428 193.577,352.97 177.172,365.507
+niveau : 0 | 12.57 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226680819
+adresse : 4 | Rue Chedly Khaznadar | Centre, avenue Habib-Bourguiba
+nature : ImmeubleRecent | Recent | logement et commerce | 2003 | -
+forme : immeuble | Suppose
+lieu : poissonnerie | Suppose | -
+etat : 69.901 | 60 | 0 | 0 | 142.515 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 208.518,368.601 194.09,381.543 180.332,366.205 196.992,351.262 202.577,357.489 200.346,359.49
+niveau : 0 | 13.2 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226680838
+adresse : 3 | Rue Cheikh Abdelaziz Thaalbi | Centre, avenue Habib-Bourguiba
+nature : ImmeubleRecent | Recent | logement | 1998 | -
+forme : immeuble | Suppose
+etat : 53.711 | 60 | 0 | 0 | 120.391 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 203.443,343.4 209.318,338.726 216.291,347.49 203.26,357.858 196.726,349.646 193.935,351.867 185.905,341.775 189.261,339.105 181.527,329.386 188.119,324.14
+niveau : 0 | 15.2 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226680843
+adresse : 2 | Rue Ibn Khaldoun | Centre, avenue Habib-Bourguiba
+nature : MaisonItalienne | ArtDeco | logement | 1922 | -
+forme : immeuble | Suppose
+etat : 81.282 | 60 | 0 | 0 | 139.375 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 137.215,309.753 146.185,302.598 153.518,311.79 144.548,318.945
+niveau : 0 | 11.35 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226681279
+adresse : 47 | Avenue Habib Bourguiba | Centre, avenue Habib-Bourguiba
+nature : LogementCollectif | Moderne | café | 1977 | café
+forme : immeuble | Suppose
+lieu : café | Carte | n6512178025
+etat : 50.497 | 60 | 0 | 0 | 204.098 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 148.324,417.684 134.477,426.018 131.515,421.135 135.03,419.715 128.026,407.33 121.263,410.559 117.391,401.293 125.706,395.755 124.189,392.415 116.873,396.821 111.654,387.432 109.155,388.265 106.996,384.702 108.995,383.548 112.537,382.017 104.186,368.245 101.616,366.292 98.324,360.577 92.56,351.077 92.364,348.913 100.304,344.13 105.042,351.932 110.271,351.477 120.094,367.657 123.922,375.725 123.342,376.546
+niveau : 0 | 13.6 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226681280
+adresse : 10 | Rue de Marrakech | Centre, avenue Habib-Bourguiba
+nature : Villa | ArtDeco | logement | 1931 | -
+forme : immeuble | Suppose
+etat : 56.307 | 60 | 0 | 0 | 224.196 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 92.278,386.703 95.282,385.241 94.07,382.75 100.073,379.829 112.143,404.636 103.136,409.018
+niveau : 0 | 7.84 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1369791473
+adresse : 44 | Avenue Habib Bourguiba | Centre, avenue Habib-Bourguiba
+nature : ImmeubleRecent | Recent | logement | 2008 | -
+forme : immeuble | Suppose
+etat : 56.987 | 60 | 0 | 0 | 171.697 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 159.95,404.423 149.868,386.3 152.446,382.993 146.915,373.561 158.969,363.14 157.737,361.92 162.288,358.002 184.558,383.116
+niveau : 0 | 12.2 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

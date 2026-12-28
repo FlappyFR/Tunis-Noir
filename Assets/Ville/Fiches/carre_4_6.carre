@@ -1,0 +1,153 @@
+# Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
+# Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
+carre 4 6
+== 1226680611
+adresse : 17 | Rue Cheikh Abdelaziz Thaalbi | Casino
+nature : ImmeubleModerne | Moderne | logement | 1954 | -
+forme : immeuble | Suppose
+etat : 39.54 | 60 | 0 | 0 | 150.992 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 409.694,597.462 419.482,588.795 432.036,602.711 441.466,615.162 433.008,622.808 424.126,612.055 417.091,603.31 415.413,604.653
+niveau : 0 | 9.6 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226680612
+adresse : 28 | Rue Ibn Khaldoun | Casino
+nature : ImmeubleModerne | Moderne | logement | 1958 | -
+forme : immeuble | Suppose
+etat : 75.082 | 60 | 0 | 0 | 184.893 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 438.656,649.742 429.796,656.844 423.881,650.907 420.99,652.893 416.19,647.089 418.982,644.038 406.866,629.167 415.083,622.52
+niveau : 0 | 9.6 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226680624
+adresse : 0 | - | Avenue Franklin-Roosevelt
+nature : MaisonEtapes | Etapes | logement | 1979 | -
+forme : maison | Suppose
+etat : 59.802 | 60 | 0 | 0 | 130.439 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 465.919,600.24 468.931,597.646 474.398,603.994 471.385,606.588
+niveau : 0 | 6.2 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226680625
+adresse : 40 | Rue Cheikh Abdelaziz Thaalbi | Casino
+nature : Villa | Recent | logement | 2011 | -
+forme : villa | Suppose
+etat : 85.016 | 60 | 0 | 0 | 142.472 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 453.637,610.999 462.758,603.495 469.67,611.896 460.549,619.4
+niveau : 0 | 6.08 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226680628
+adresse : 26 | Rue Ibn Khaldoun | Casino
+nature : Villa | Moderne | logement | 1982 | -
+forme : villa | Suppose
+etat : 58.572 | 60 | 0 | 0 | 169.388 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 403.254,607.201 409.547,615.239 410.766,614.285 413.86,618.237 403.824,626.093 394.438,614.102
+niveau : 0 | 6.4 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226683624
+adresse : 1 | Rue Habib Thameur | Khereddine
+nature : ImmeubleModerne | Moderne | logement | 1954 | -
+forme : immeuble | Suppose
+etat : 70.103 | 60 | 0 | 0 | 183.491 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 492.796,693.949 483.317,698.961 479.378,691.5 487.341,687.288 486.27,685.263 495.254,680.512 506.693,702.141 499.218,706.094
+niveau : 0 | 9.6 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1369407178
+adresse : 7 | Rue El Farabi | Casino
+nature : Villa | Moderne | logement | 1966 | -
+forme : villa | Suppose
+etat : 67.04 | 60 | 0 | 0 | 156.45 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 416.403,607.701 413.051,610.379 408.276,604.402 411.629,601.724
+niveau : 0 | 6.4 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1369791470
+adresse : 23 | Rue Cheikh Abdelaziz Thaalbi | Casino
+nature : MaisonPatio | Italien | logement | 1890 | -
+forme : maison | Suppose
+etat : 51.554 | 60 | 0 | 0 | 170.516 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 437.062,637.118 449.602,625.674 457.439,634.261 444.898,645.705
+niveau : 0 | 7.8 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1369791471
+adresse : 21 | Rue Cheikh Abdelaziz Thaalbi | Casino
+nature : Villa | Moderne | logement | 1954 | -
+forme : villa | Suppose
+etat : 48.013 | 60 | 0 | 0 | 166.16 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 450.021,624.498 435.831,637.01 430.337,630.779 444.528,618.267
+niveau : 0 | 6.4 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1369791472
+adresse : 19 | Rue Cheikh Abdelaziz Thaalbi | Casino
+nature : ImmeubleRecent | Recent | logement | 2017 | -
+forme : immeuble | Suppose
+etat : 65.312 | 60 | 0 | 0 | 160.95 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 431.846,623.859 441.471,615.156 443.868,617.807 434.244,626.51
+niveau : 0 | 9.2 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

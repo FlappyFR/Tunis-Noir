@@ -1,0 +1,16 @@
+# Les sols de la ville (docs/TERRAIN.md, partie 8). Même écriture que facades.matieres.
+taille 2048
+0;Bitume;asphalt_02;3;0;0.8;0;1;1;1
+1;Vieux bitume;worn_asphalt;2;0;0.9;0;1.5;1.5;1.55
+2;Trottoir;square_concrete_pavers;1.8;0;0.8;0.006;0.92;1.12;1.35
+3;Pavés;brick_pavement_02;2;0;0.9;0.01;1.3;1.28;1.25
+4;Dalles;concrete_tiles_02;1.825;0;0.8;0.005;1.25;1.22;1.15
+5;Terre;coast_sand_03;2.3;0;1;0;0.95;0.84;0.74
+6;Sable;coast_sand_03;3;0;0.9;0;1.25;1.18;1.05
+7;Herbe;sparse_grass;2;0;0.9;0;0.8;1.35;1.7
+8;Vase sèche;mud_cracked_dry_03;1.5;0;1;0.015;0.75;0.72;0.68
+9;Ciment au sol;concrete_floor_worn_001;3;0;0.7;0;1.4;1.4;1.4
+10;Ballast;gravel_stones;2;0;1;0.03;1.2;1.15;1.1
+11;Rochers;rock_boulder_dry;1.8;0;1;0.04;1;1;1
+12;Bordure;concrete_wall_008;2.7;0;0.8;0;0.9;0.9;0.9
+13;Sable mouillé;damp_sand;2.04;0;0.8;0;1;1;1

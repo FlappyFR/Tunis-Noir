@@ -1,0 +1,79 @@
+# Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
+# Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
+carre 0 -9
+== 26207503
+adresse : 0 | - | Le Bac et bord du port
+nature : ImmeubleModerne | Moderne | logement | 1973 | -
+forme : immeuble | Suppose
+etat : 20.563 | 60 | 0 | 0 | 243.312 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 79.913,-882.287 95.289,-894.009 104.952,-881.334 89.576,-869.612
+niveau : 0 | 6.4 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 93164507
+adresse : 0 | - | Le Bac et bord du port
+nature : Ruine | Ruine | logement | 1912 | -
+forme : maison | Suppose
+etat : 5 | 60 | 0 | 0 | 241.06 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 43.456,-893.669 48.464,-897.816 54.877,-890.071 49.868,-885.925
+niveau : 0 | 4 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 93164824
+adresse : 0 | - | Le Bac et bord du port
+nature : Ruine | Ruine | logement | 1893 | -
+forme : maison | Suppose
+etat : 5 | 60 | 0 | 0 | 219.155 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 63.693,-861.638 76.328,-871.415 81.339,-864.94 68.704,-855.163
+niveau : 0 | 4 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226682755
+adresse : 0 | - | Le Bac et bord du port
+nature : Atelier | Italien | technique | 1901 | zone fermée
+forme : entrepôt | Suppose
+lieu : zone militaire | Terrain | w93164882
+etat : 10.469 | 60 | 0 | 0 | 156.38 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 80.713,-794.584 72.402,-788.575 73.064,-787.66 61.528,-779.319 52.671,-791.57 46.759,-787.296 44.036,-791.062 49.459,-794.982 40.402,-807.51 48.144,-813.106 44.142,-818.642 47.851,-821.324 51.602,-816.135 59.932,-822.156 69.01,-809.598 73.106,-812.559 74.968,-809.983 71.43,-807.425
+niveau : 0 | 4.715 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365851629
+adresse : 0 | - | Le Bac et bord du port
+nature : MaisonEtapes | Etapes | logement | 2001 | -
+forme : maison | Suppose
+etat : 26.861 | 60 | 0 | 0 | 213.196 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 78.552,-861.128 84.846,-854.157 78.659,-848.571 72.365,-855.541
+niveau : 0 | 3.19 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

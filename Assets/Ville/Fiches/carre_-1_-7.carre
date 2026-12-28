@@ -1,0 +1,34 @@
+# Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
+# Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
+carre -1 -7
+== 26207795
+adresse : 0 | - | Le Bac et bord du port
+nature : Public | Moderne | public | 1974 | sport
+forme : immeuble | Suppose
+lieu : salle de sport | Carte | w26207795
+etat : 41.001 | 60 | 0 | 0 | 88.968 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -123.172,-699.414 -84.887,-727.634 -57.317,-690.258 -94.077,-662.049
+niveau : 0 | 3.2 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365851624
+adresse : 0 | - | Le Bac et bord du port
+nature : MaisonEtapes | Etapes | logement | 1975 | terrain vide
+forme : maison | Suppose
+etat : 20.241 | 60 | 0 | 0 | 33.929 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -71.534,-651.702 -59.69,-636.867 -64.138,-633.316 -75.982,-648.151
+niveau : 0 | 3.1 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

@@ -1,0 +1,218 @@
+# Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
+# Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
+carre 4 9
+== 1365102755
+adresse : 14 | Rue Abou El Kacem Chebbi | Khereddine
+nature : MaisonItalienne | Italien | logement | 1913 | -
+forme : maison | Suppose
+etat : 64.66 | 60 | 0 | 0 | 423.375 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 390.442,946.932 405.571,937.878 412.083,948.759 396.954,957.813
+niveau : 0 | 7.8 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365102756
+adresse : 77 | Avenue Habib Bourguiba | Khereddine
+nature : ImmeubleModerne | Moderne | logement et commerce | 1972 | -
+forme : immeuble | Suppose
+lieu : boucherie | Suppose | -
+etat : 60.793 | 60 | 0 | 0 | 408.587 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 440.62,982.055 460.77,970.781 472.977,992.598 464.499,997.342 462.81,994.323 451.139,1000.854
+niveau : 0 | 10.4 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365102758
+adresse : 20 | Rue Abou El Kacem Chebbi | Khereddine
+nature : Villa | Moderne | logement | 1953 | -
+forme : villa | Suppose
+etat : 51.936 | 60 | 0 | 0 | 435.552 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 432.744,992.123 434.978,995.743 422.801,1003.255 417.688,994.968 431.585,986.393 434.465,991.061
+niveau : 0 | 6.36 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365102760
+adresse : 0 | - | Khereddine
+nature : MaisonEtapes | Etapes | logement | 1992 | -
+forme : maison | Suppose
+etat : 48.098 | 60 | 0 | 0 | 422.457 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 434.941,985.109 438.97,983.667 441.39,990.428 437.361,991.87
+niveau : 0 | 6.2 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365638003
+adresse : 16 | Rue Abou El Kacem Chebbi | Khereddine
+nature : ImmeubleRecent | Recent | logement | 2000 | -
+forme : immeuble | Suppose
+etat : 48.072 | 60 | 0 | 0 | 426.217 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 421.931,967.234 408.121,975.392 403.574,967.696 404.264,967.288 400.508,960.931 413.628,953.18
+niveau : 0 | 9.2 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365638004
+adresse : 75 | Avenue Habib Bourguiba | Khereddine
+nature : ImmeubleModerne | Moderne | logement et commerce | 1951 | -
+forme : immeuble | Suppose
+lieu : poissonnerie | Suppose | -
+etat : 46.126 | 60 | 0 | 0 | 401.98 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 425.38,958.127 446.934,945.39 457.804,963.786 448.313,969.394 444.859,963.55 443.969,964.076 447.203,969.548 438.533,974.671 441.084,978.987 436.765,981.539 433.057,975.264 434.873,974.191
+niveau : 0 | 10.4 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365841028
+adresse : 68 | Avenue Habib Bourguiba | Khereddine
+nature : ImmeubleModerne | Moderne | logement et commerce | 1968 | -
+forme : immeuble | Suppose
+lieu : boucherie | Suppose | -
+etat : 62.615 | 60 | 0 | 0 | 349.937 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 454.827,910.903 463.421,899.747 474.912,908.599 466.318,919.755
+niveau : 0 | 10.4 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365841031
+adresse : 3 | Impasse Ahmed Kheireddine | Khereddine
+nature : MaisonEtapes | Etapes | logement | 1975 | -
+forme : maison | Suppose
+etat : 50.54 | 60 | 0 | 0 | 340.289 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 476.217,915.196 487.368,909.45 492.709,919.815 481.558,925.561
+niveau : 0 | 6.2 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365841038
+adresse : 2 | Impasse Ahmed Kheireddine | Khereddine
+nature : MaisonEtapes | Etapes | logement | 1992 | -
+forme : maison | Suppose
+etat : 31.057 | 60 | 0 | 0 | 324.051 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 491.619,905.338 496.671,901.721 500.005,906.379 494.954,909.996
+niveau : 0 | 6.2 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365841040
+adresse : 71 | Avenue Habib Bourguiba | Khereddine
+nature : MaisonEtapes | Etapes | logement et commerce | 1975 | -
+forme : immeuble | Suppose
+lieu : boulangerie | Suppose | -
+etat : 47.841 | 60 | 0 | 0 | 394.579 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 395.407,907.872 415.632,895.337 420.016,902.412 419.58,904.893 417.742,906.724 413.47,910.136 411.001,906.152 407.279,907.777 410.258,912.582 412.38,911.792 414.55,915.293 404.042,921.806
+niveau : 0 | 6.9 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365841041
+adresse : 0 | - | Khereddine
+nature : Villa | Recent | logement | 2007 | -
+forme : villa | Suppose
+etat : 47.618 | 60 | 0 | 0 | 401.632 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 411.825,931.545 419.766,926.551 422.39,930.723 420.957,931.624 426.492,940.425 419.985,944.518
+niveau : 0 | 6.13 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365841042
+adresse : 73 | Avenue Habib Bourguiba | Khereddine
+nature : MaisonItalienne | Italien | station-service | 1913 | station-service
+forme : maison | Suppose
+lieu : station-service | Terrain | w677525576
+etat : 55.529 | 60 | 0 | 0 | 386.87 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 423.336,919.535 430.297,916.681 435.739,929.952 428.778,932.806
+niveau : 0 | 8.3 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365841043
+adresse : 70 | Avenue Habib Bourguiba | Khereddine
+nature : MaisonItalienne | ArtDeco | logement | 1928 | -
+forme : maison | Suppose
+etat : 65.618 | 60 | 0 | 0 | 357.891 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 462.739,923.919 471.377,919.885 476.449,930.745 467.811,934.779
+niveau : 0 | 7.8 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365841075
+adresse : 18 | Rue Abou El Kacem Chebbi | Khereddine
+nature : MaisonEtapes | Etapes | logement | 2004 | -
+forme : maison | Suppose
+etat : 55.701 | 60 | 0 | 0 | 430.631 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 408.417,984.484 408.384,976.383 430.726,976.293 430.758,984.394
+niveau : 0 | 6.2 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

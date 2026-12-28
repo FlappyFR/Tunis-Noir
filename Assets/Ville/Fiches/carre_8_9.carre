@@ -1,0 +1,93 @@
+# Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
+# Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
+carre 8 9
+== 1365839911
+adresse : 0 | - | Khereddine
+nature : Villa | ArtDeco | logement | 1929 | -
+forme : villa | Suppose
+etat : 62.238 | 60 | 0 | 0 | 118.015 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 826.098,927.804 818.974,931.538 815.739,925.367 822.863,921.633
+niveau : 0 | 7.8 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365839912
+adresse : 0 | - | Khereddine
+nature : ImmeubleAncien | ArtDeco | logement | 1943 | -
+forme : immeuble | Suppose
+etat : 70.621 | 60 | 0 | 0 | 98.368 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 847.553,913.525 858.908,936.26 859.495,935.967 859.87,936.717 845.895,943.697 840.74,933.377 845.133,931.183 843.605,928.124 837.085,931.38 832.038,921.275
+niveau : 0 | 7.77 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365839913
+adresse : 0 | - | Khereddine
+nature : ImmeubleAncien | ArtDeco | logement | 1924 | -
+forme : immeuble | Suppose
+etat : 90.155 | 60 | 0 | 0 | 60.996 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 895.557,960.784 889.329,963.087 888.085,959.722 882.396,961.825 879.676,954.468 872.937,956.96 870.269,949.746 867.732,950.684 863.108,938.18 870.682,935.38 872.394,940.008 876.19,938.604 880.044,949.029 889.868,945.396
+niveau : 0 | 7.62 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365839914
+adresse : 0 | - | Khereddine
+nature : MaisonEtapes | Etapes | logement | 1988 | -
+forme : maison | Suppose
+etat : 51.913 | 60 | 0 | 0 | 40.979 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 897.968,965.405 895.267,958.894 899.344,957.202 902.046,963.714
+niveau : 0 | 6.27 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365841433
+adresse : 4 | Rue du 13 Août | Khereddine
+nature : Villa | ArtDeco | logement | 1924 | -
+forme : immeuble | Suppose
+etat : 85.483 | 60 | 0 | 0 | 75.73 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 840.224,971.187 833.229,959.117 843.856,952.957 849.731,963.095 853.145,961.116 861.879,976.185 859.309,977.675 854.436,969.267 846.911,973.628 844.171,968.9
+niveau : 0 | 7.8 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365841434
+adresse : 2 | Rue du 13 Août | Khereddine
+nature : ImmeubleModerne | Moderne | logement | 1951 | -
+forme : immeuble | Suppose
+etat : 51.744 | 60 | 0 | 0 | 92.029 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 805.692,975.161 821.44,965.264 822.639,967.172 830.882,961.992 840.453,977.223 838.417,978.502 841.526,983.45 836.105,986.856 832.231,980.69 828.391,983.103 827.204,981.214 821.55,984.767 821.756,985.094 814.714,989.519
+niveau : 0 | 9.6 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

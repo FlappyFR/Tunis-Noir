@@ -1,0 +1,125 @@
+# Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
+# Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
+carre 2 5
+== 1226680642
+adresse : 52 | Avenue Habib Bourguiba | Casino
+nature : LogementCollectif | Moderne | banque | 1962 | banque
+forme : immeuble | Suppose
+lieu : banque | Carte | n6300054989
+etat : 67.701 | 60 | 0 | 0 | 202.986 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 223.334,512.356 238.377,501.98 244.248,510.425 245.711,509.426 251.198,517.305 249.414,518.537 253.34,524.175 252.858,524.508 256.329,529.501 257.462,528.713 267.205,542.718 258.961,548.411 267.143,561.495 256.596,569.596 244.819,550.786 248.049,548.556 250.734,552.417 255.267,549.288 253.474,546.713 250.235,548.944 235.79,528.181 234.817,528.847
+niveau : 0 | 13.6 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226680644
+adresse : 7 | Rue Ibn Khaldoun | Casino
+nature : ImmeubleRecent | Recent | logement | 2006 | -
+forme : immeuble | Suppose
+etat : 81.528 | 60 | 0 | 0 | 161.306 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 281.338,517.927 291.697,509.459 307.489,529.257 298.694,536.702 284.871,521.467
+niveau : 0 | 9.06 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226680645
+adresse : 5 | Rue Ibn Khaldoun | Casino
+nature : MaisonEtapes | Etapes | logement | 1959 | -
+forme : immeuble | Suppose
+etat : 31.076 | 60 | 0 | 0 | 162.267 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 274.978,492.978 283.645,502.614 273.744,511.52 265.076,501.884
+niveau : 0 | 9.3 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226681987
+adresse : 20 | Rue de Marrakech | Casino
+nature : LogementCollectif | Moderne | logement et commerce | 1977 | -
+forme : immeuble | Suppose
+lieu : café | Suppose | -
+etat : 58.083 | 60 | 0 | 0 | 263.5 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 184.674,555.78 179.954,557.833 176.314,549.543 189.072,543.995 203.42,576.71 208.041,574.69 209.531,578.097 204.972,580.083 208.095,583.49 212.966,581.371 220.051,589.105 223.45,586.02 226.368,589.205 219.408,573.325 228.455,569.396 235.522,585.521 231.614,587.219 234.692,590.57 213.707,609.636 211.164,610.745 198.691,582.303 198.271,582.691 192.989,576.932 190.732,571.782 191.41,571.161
+niveau : 0 | 13.6 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226681988
+adresse : 55 | Avenue Habib Bourguiba | Casino
+nature : ImmeubleRecent | Recent | logement | 2007 | -
+forme : immeuble | Suppose
+etat : 79.291 | 60 | 0 | 0 | 240.298 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 211.357,525.066 230.15,563.755 210.803,573.152 202.445,555.945 203.308,555.526 198.061,544.723 200.081,543.742 194.894,533.062
+niveau : 0 | 9.17 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1369407183
+adresse : 1 | Rue de Paris | Casino
+nature : Villa | ArtDeco | logement | 1939 | -
+forme : villa | Suppose
+etat : 85.862 | 60 | 0 | 0 | 207.02 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 280.943,573.411 292.757,586.154 291.861,586.984 296.675,592.176 292.038,596.474 275.412,578.539
+niveau : 0 | 7.8 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1369407184
+adresse : 2 | Avenue Pasteur | Casino
+nature : ImmeubleAncien | ArtDeco | logement | 1943 | -
+forme : immeuble | Suppose
+etat : 64.251 | 60 | 0 | 0 | 178.704 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 291.782,529.086 298.456,536.793 280.29,552.522 274.34,545.65 275.574,544.581 272.877,541.465 273.675,540.312 270.189,536.286 269.256,534.816 284.782,521.373
+niveau : 0 | 11.6 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1369407185
+adresse : 2 | Rue de Paris | Casino
+nature : MaisonEtapes | Etapes | logement | 1995 | -
+forme : immeuble | Suppose
+etat : 31.963 | 60 | 0 | 0 | 190.201 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 288.406,570.045 297.004,562.874 307.122,575.006 298.558,582.218
+niveau : 0 | 9.3 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

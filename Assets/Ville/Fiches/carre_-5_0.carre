@@ -1,0 +1,19 @@
+# Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
+# Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
+carre -5 0
+== 823009311
+adresse : 0 | - | Petite Sicile
+nature : MaisonItalienne | Italien | logement | 1904 | -
+forme : maison | Suppose
+lieu : gare | Carte | -
+etat : 34.276 | 60 | 0 | 0 | 454.789 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -426.756,3.677 -422.911,-3.285 -399.066,9.884 -402.911,16.846
+niveau : 0 | 7.8 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

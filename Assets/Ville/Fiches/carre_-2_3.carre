@@ -1,0 +1,33 @@
+# Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
+# Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
+carre -2 3
+== 1226682745
+adresse : 0 | - | La Goulette Neuve
+nature : Villa | Recent | logement | 2009 | terrain vide
+forme : villa | Suppose
+etat : 71.972 | 60 | 0 | 0 | 405.353 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -162.375,313.537 -154.045,326.456 -163.931,332.831 -172.262,319.912
+niveau : 0 | 6.24 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1369794851
+adresse : 0 | - | La Goulette Neuve
+nature : Villa | Moderne | logement | 1969 | -
+forme : villa | Suppose
+etat : 53.042 | 60 | 0 | 0 | 361.17 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -119.916,316.509 -115.722,313.395 -111.627,318.912 -115.82,322.025
+niveau : 0 | 6.39 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

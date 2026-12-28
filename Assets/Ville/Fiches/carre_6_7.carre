@@ -1,0 +1,187 @@
+# Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
+# Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
+carre 6 7
+== 1226683594
+adresse : 6 | Rue du Général Khaireddine | Khereddine
+nature : ImmeubleAncien | ArtDeco | logement | 1945 | -
+forme : immeuble | Suppose
+etat : 52.767 | 60 | 0 | 0 | 80.283 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 638.442,696.289 643.958,694.017 642.202,689.755 653.054,685.285 663.047,709.545 651.396,714.344 652.566,717.184 646.835,719.544 641.12,705.67 642.134,705.252
+niveau : 0 | 7.82 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226683600
+adresse : 8 | Rue Mohamed Ali | Khereddine
+nature : ImmeubleAncien | ArtDeco | logement et commerce | 1944 | -
+forme : immeuble | Suppose
+lieu : téléphonie | Suppose | -
+etat : 78.417 | 60 | 0 | 0 | 130.774 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 622.102,736.021 604.817,743.957 581.104,692.311 582.759,691.551 580.231,686.044 588.242,682.366 592.358,691.332 591.865,691.558 606.255,722.899 614.368,719.175
+niveau : 0 | 8.3 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226683912
+adresse : 9 | Rue du Général Khaireddine | Khereddine
+nature : Villa | Recent | logement | 2014 | -
+forme : villa | Suppose
+etat : 79.106 | 60 | 0 | 0 | 110.246 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 625.103,725.289 623.128,726.627 619.254,720.905 628.203,714.846 635.468,725.578 628.495,730.299
+niveau : 0 | 6.2 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365102742
+adresse : 8 | Rue du Général Khaireddine | Khereddine
+nature : ImmeubleRecent | Recent | logement et commerce | 2018 | -
+forme : immeuble | Suppose
+lieu : coiffeur | Suppose | -
+etat : 56.312 | 60 | 0 | 0 | 83.585 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 660.259,737.433 676.173,729.276 686.638,749.694 687.227,749.392 691.189,757.12 677.364,764.206 673.29,756.258 672.523,756.651 668.942,749.666 673.289,747.438 671.49,743.927 665.232,747.135
+niveau : 0 | 10.34 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365102743
+adresse : 10 | Rue du Général Khaireddine | Khereddine
+nature : MaisonEtapes | Etapes | logement | 1972 | -
+forme : immeuble | Suppose
+etat : 54.665 | 60 | 0 | 0 | 89.738 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 677.678,769.147 699.074,758.692 697.986,756.465 707.551,751.791 709.433,755.642 704.824,757.894 709.332,767.119 682.979,779.996
+niveau : 0 | 6.2 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365102746
+adresse : 13 | Rue Mohamed Ali | Khereddine
+nature : MaisonEtapes | Etapes | logement | 1974 | -
+forme : immeuble | Suppose
+etat : 62.092 | 60 | 0 | 0 | 163.728 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 600.518,790.323 614.264,782.434 624.013,799.422 617.115,803.381 618.798,806.312 611.951,810.242
+niveau : 0 | 6.18 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365102787
+adresse : 12 | Rue Mohamed Ali | Khereddine
+nature : ImmeubleModerne | Moderne | logement et commerce | 1956 | -
+forme : immeuble | Suppose
+lieu : restauration rapide | Suppose | -
+etat : 74.99 | 60 | 0 | 0 | 132.238 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 625.564,770.235 638.642,763.091 649.486,782.94 636.408,790.085
+niveau : 0 | 7.2 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365102788
+adresse : 7 | Rue Haroun Errachid | Khereddine
+nature : Villa | Moderne | logement | 1977 | -
+forme : villa | Suppose
+etat : 71.103 | 60 | 0 | 0 | 52.969 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 704.296,725.69 694.623,730.853 690.661,723.43 700.334,718.268
+niveau : 0 | 6.4 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365637992
+adresse : 10 | Rue Mohamed Ali | Khereddine
+nature : MaisonItalienne | ArtDeco | logement et commerce | 1924 | -
+forme : maison | Suppose
+lieu : restaurant | Suppose | -
+etat : 59.07 | 60 | 0 | 0 | 132.671 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 623.561,743.435 628.525,754.587 622.857,757.11 626.225,764.676 631.223,762.451 632.371,765.03 621.379,769.923 611.899,748.626
+niveau : 0 | 8.3 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365637996
+adresse : 11 | Rue du Général Khaireddine | Khereddine
+nature : Villa | ArtDeco | logement | 1947 | -
+forme : villa | Suppose
+etat : 65.779 | 60 | 0 | 0 | 113.169 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 652.207,752.185 658.459,763.721 646.451,770.228 640.2,758.692
+niveau : 0 | 7.8 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365638000
+adresse : 13 | Rue du Général Khaireddine | Khereddine
+nature : ImmeubleModerne | Moderne | logement | 1957 | -
+forme : immeuble | Suppose
+etat : 61.624 | 60 | 0 | 0 | 120.206 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 659.442,778.671 655.792,771.154 662.558,767.869 664.751,772.385 668.254,770.684 673.458,781.398 648.904,793.322 645.158,785.608
+niveau : 0 | 6.4 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365841080
+adresse : 9 | Rue Mohamed Ali | Khereddine
+nature : MaisonEtapes | Etapes | logement | 1985 | -
+forme : maison | Suppose
+etat : 63.087 | 60 | 0 | 0 | 150.556 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 610.449,769.885 606.769,771.402 603.662,763.858 607.341,762.342
+niveau : 0 | 6 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

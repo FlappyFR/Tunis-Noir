@@ -1,0 +1,96 @@
+# Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
+# Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
+carre 0 -2
+== 703381185
+adresse : 16 | Rue Hassen Bakkouch | Front de mer
+nature : ImmeubleAncien | ArtDeco | logement | 1929 | -
+forme : immeuble | Suppose
+etat : 80.912 | 60 | 0 | 0 | 94.066 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -10.06,-118.984 -0.342,-127.243 14.858,-109.407 5.132,-101.118
+niveau : 0 | 15.4 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1367987491
+adresse : 25 | Avenue de la République | Front de mer
+nature : MaisonEtapes | Etapes | café | 1999 | café
+forme : immeuble | Suppose
+lieu : café | Proche | n6301144053
+etat : 58.253 | 60 | 0 | 0 | 70.093 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -5.159,-154.721 -2.176,-157.179 -2.805,-157.942 6.611,-165.702 13.951,-156.796 1.552,-146.578
+niveau : 0 | 13.1 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1367987493
+adresse : 27 | Avenue de la République | Front de mer
+nature : ImmeubleAncien | ArtDeco | logement | 1927 | -
+forme : immeuble | Suppose
+etat : 71.839 | 60 | 0 | 0 | 83.169 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 24.724,-150.004 4.996,-131.016 -2.757,-140.26 18.148,-157.283
+niveau : 0 | 15.46 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1367987494
+adresse : 29 | Avenue de la République | Front de mer
+nature : ImmeubleAncien | ArtDeco | café | 1939 | café
+forme : immeuble | Suppose
+lieu : café | Carte | n6301144052
+etat : 84.062 | 60 | 0 | 0 | 82.542 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 14.297,-139.803 24.64,-148.913 27.488,-145.679 30.392,-148.237 41.269,-135.886 37.628,-132.679 35.201,-135.436 31.755,-132.401 30.294,-134.061 27.031,-131.187 24.633,-133.91 21.735,-131.358
+niveau : 0 | 15.9 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1367987495
+adresse : 6 | Rue de Soliman | Front de mer
+nature : MaisonEtapes | Etapes | logement | 1968 | -
+forme : immeuble | Suppose
+etat : 59.927 | 60 | 0 | 0 | 88.971 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 5.159,-128.603 15.227,-137.231 21.738,-129.633 11.669,-121.006
+niveau : 0 | 9.3 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1367987496
+adresse : 18 | Rue Hassen Bakkouch | Front de mer
+nature : MaisonEtapes | Etapes | logement et commerce | 1979 | -
+forme : immeuble | Suppose
+lieu : pâtisserie | Suppose | -
+etat : 68.108 | 60 | 0 | 0 | 73.224 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 45.905,-128.852 30.774,-116.342 29.722,-117.614 20.54,-110.022 12.152,-120.167 21.761,-128.155 25.273,-131.058 27.646,-128.188 31.039,-130.994 32.434,-129.307 35.995,-132.251 37.98,-129.85 42.197,-133.336
+niveau : 0 | 13.1 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

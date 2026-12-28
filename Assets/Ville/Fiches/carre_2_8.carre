@@ -1,0 +1,48 @@
+# Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
+# Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
+carre 2 8
+== 1226682728
+adresse : 0 | - | Casino
+nature : ImmeubleModerne | Moderne | logement | 1974 | -
+forme : maison | Suppose
+etat : 51.772 | 60 | 0 | 0 | 429.966 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 216.334,810.68 210.457,815.972 207.609,812.808 213.486,807.517
+niveau : 0 | 6.4 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226683929
+adresse : 2 | Rue du Canal | Khereddine
+nature : Villa | ArtDeco | logement | 1948 | -
+forme : villa | Suppose
+etat : 56.093 | 60 | 0 | 0 | 424.084 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 295.187,849.288 288.427,852.337 283.42,841.234 290.179,838.186
+niveau : 0 | 7.8 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365842707
+adresse : 0 | - | Casino
+nature : ImmeubleModerne | Moderne | logement | 1974 | -
+forme : maison | Suppose
+etat : 64.402 | 60 | 0 | 0 | 427.967 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 203.349,806.959 210.168,802.278 213.617,807.302 206.798,811.983
+niveau : 0 | 6.4 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

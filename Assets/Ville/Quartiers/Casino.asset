@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3734dd344bf795048ae32a349429cec4, type: 3}
+  m_Name: Casino
+  m_EditorClassIdentifier: Assembly-CSharp::FicheQuartierArchi
+  ordre: 6
+  donnees:
+    nom: Casino
+    styles:
+    - 10
+    - 25
+    - 30
+    - 20
+    - 15
+    - 0
+    niveaux: 3
+    etat: 60
+    standing: 58
+    ecartMax: 1
+    teintes:
+    - blanc
+    - creme
+    - rose
+    - ocre
+    - bleu
+    poidsTeintes:
+    - 4
+    - 4
+    - 1
+    - 1
+    - 1
+    menuiseries:
+    - 3
+    - 2
+    - 3
+    - 1
+    - 1
+    linge: 0.6
+    paraboles: 0.7
+    enseignes: 0.5
+    arbres: 0.4
+    contour:
+    - -150
+    - 430
+    - 260
+    - 430
+    - 700
+    - 430
+    - 640
+    - 505
+    - 160
+    - 930
+    - -80
+    - 800
+    rues: []
+    demiLargeur: 0

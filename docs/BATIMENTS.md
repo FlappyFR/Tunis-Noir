@@ -998,10 +998,10 @@ La phase 2 viendra sur demande, en commençant par un café, une épicerie, un h
 
 ## Tests
 
-- [ ] Le nombre de bâtiments de la scène est celui de la carte, moins les cas notés dans le rapport
-- [ ] Chaque étiquette du tableau trouvée dans le fichier donne un `LieuSpecial`, ou une ligne expliquant pourquoi non
-- [ ] Aucun coin de bâtiment ne s'écarte de plus de 30 cm de la carte
-- [ ] Une rue mesurée dans le jeu a la bonne longueur, à 1 % près
+- [x] Le nombre de bâtiments de la scène est celui de la carte, moins les cas notés dans le rapport *(`GouletteCarte` : 1169 sur 1170)*
+- [x] Chaque étiquette du tableau trouvée dans le fichier donne un `LieuSpecial`, ou une ligne expliquant pourquoi non *(`GouletteCeQueCest` : 244 lieux, 0 perdu)*
+- [x] Aucun coin de bâtiment ne s'écarte de plus de 30 cm de la carte *(menu « Vérifier la carte et le sol » : 29 cm au pire. 76 bâtiments mis à part : ils se chevauchent dans la carte, donc coupés)*
+- [x] Une rue mesurée dans le jeu a la bonne longueur, à 1 % près *(`GouletteCarte`)*
 - [ ] Générer deux fois, dans deux ordres différents, sur deux ordinateurs : fiches identiques
 - [ ] Changer les volets d'un bâtiment ne change ni sa couleur, ni ses portes, ni ses voisins
 - [ ] Ajouter 50 pièces au catalogue ne modifie aucun bâtiment déjà sauvegardé
@@ -1024,7 +1024,7 @@ La phase 2 viendra sur demande, en commençant par un café, une épicerie, un h
 - [ ] Collé à un mur modulaire, à toutes les distances : aucune fente visible entre deux pièces
 - [ ] Aucun vrai nom de commerce, et aucune enseigne en arabe non relue
 - [ ] Zone de test, de nuit, sous la pluie, avec 25 PNJ : l'objectif de fluidité est tenu
-- [ ] Traverser la ville à 130 km/h : aucun bâtiment n'apparaît sous les yeux du joueur
+- [x] Traverser la ville à 130 km/h : aucun bâtiment n'apparaît sous les yeux du joueur *(`GouletteA130`, en blocs gris : à refaire avec les façades)*
 - [ ] Une personne qui connaît La Goulette reconnaît le quartier sur 7 images sur 10, sans légende
 
 ## À ne pas faire maintenant

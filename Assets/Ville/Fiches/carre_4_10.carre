@@ -1,0 +1,186 @@
+# Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
+# Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
+carre 4 10
+== 101012139
+adresse : 22 | Rue Abou El Kacem Chebbi | Khereddine
+nature : Public | ArtDeco | public | 1939 | école
+forme : immeuble | Suppose
+lieu : école | Terrain | w101012071
+etat : 75.259 | 60 | 0 | 0 | 450.687 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 465.949,1071.546 441.063,1030.956 466.197,1015.546 470.88,1023.183 461.324,1029.042 458.683,1024.735 451.265,1029.284 474.108,1066.543
+niveau : 0 | 7.8 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 101012226
+adresse : 0 | - | Khereddine
+nature : Public | Etapes | public | 1982 | école
+forme : maison | Suppose
+lieu : école | Terrain | w101012071
+etat : 28.551 | 60 | 0 | 0 | 426.715 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 476.029,1053.606 496.982,1041.035 501.552,1048.652 480.599,1061.223
+niveau : 0 | 6.21 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365102757
+adresse : 4 | Rue Abou Tammam | Khereddine
+nature : Villa | ArtDeco | logement | 1940 | -
+forme : villa | Suppose
+etat : 75.046 | 60 | 0 | 0 | 436.479 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 424.496,1006.086 430.339,1002.857 429.585,1001.492 444.236,993.396 447.418,999.155 440.111,1003.193 443.133,1008.662 429.945,1015.949
+niveau : 0 | 7.86 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365102759
+adresse : 6 | Rue Abou Tammam | Khereddine
+nature : Villa | Moderne | logement | 1969 | -
+forme : villa | Suppose
+etat : 73.231 | 60 | 0 | 0 | 427.78 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 448.007,999.822 451.65,1006.556 447.765,1008.658 444.122,1001.924
+niveau : 0 | 6.4 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365102762
+adresse : 2 | Rue Abou Tammam | Khereddine
+nature : Villa | Moderne | logement | 1980 | -
+forme : villa | Suppose
+etat : 46.298 | 60 | 0 | 0 | 470.919 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 396.166,1019.537 408.571,1013.388 413.226,1022.778 408.892,1024.926 411.21,1029.601 403.139,1033.602
+niveau : 0 | 6.4 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365102771
+adresse : 3 | Rue Abou Tammam | Khereddine
+nature : Villa | Moderne | logement | 1950 | -
+forme : villa | Suppose
+etat : 77.556 | 60 | 0 | 0 | 480.927 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 403.826,1047.527 422.756,1037.026 427.862,1046.231 408.932,1056.732
+niveau : 0 | 6.4 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365102772
+adresse : 17 | Rue Abou El Kacem Chebbi | Khereddine
+nature : MaisonItalienne | Italien | logement | 1899 | -
+forme : maison | Suppose
+etat : 52.276 | 60 | 0 | 0 | 482.639 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 433.945,1068.499 431.426,1064.85 424.457,1069.662 419.222,1062.079 433.622,1052.136 441.377,1063.368
+niveau : 0 | 7.59 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365841065
+adresse : 24 | Rue Abou El Kacem Chebbi | Khereddine
+nature : ImmeubleModerne | Moderne | logement | 1952 | -
+forme : immeuble | Suppose
+etat : 57.998 | 60 | 0 | 0 | 435.288 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 500.348,1101.299 485.935,1109.123 477.625,1093.814 481.856,1091.517 476.162,1081.027 486.511,1075.409 495.521,1092.006 492.32,1093.743 495.02,1098.716 498.052,1097.07
+niveau : 0 | 6.57 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365841067
+adresse : 19 | Rue Abou El Kacem Chebbi | Khereddine
+nature : MaisonEtapes | Etapes | logement | 1967 | -
+forme : maison | Suppose
+etat : 66.514 | 60 | 0 | 0 | 478.08 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 436.088,1089.526 446.108,1085.115 450.684,1095.511 446.763,1097.237 447.901,1099.822 441.802,1102.506
+niveau : 0 | 6.21 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365841068
+adresse : 0 | - | Khereddine
+nature : MaisonEtapes | Etapes | logement | 1974 | -
+forme : maison | Suppose
+etat : 45.95 | 60 | 0 | 0 | 489.365 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 423.223,1079.289 433.049,1075.086 436.325,1082.745 426.498,1086.948
+niveau : 0 | 6.2 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365841072
+adresse : 6 | Rue de la Gare | Khereddine
+nature : Villa | ArtDeco | logement | 1925 | -
+forme : villa | Suppose
+etat : 49.594 | 60 | 0 | 0 | 512.445 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 398.866,1086.496 402.098,1084.601 400.312,1081.555 410.353,1075.668 415.325,1084.147 402.052,1091.929
+niveau : 0 | 7.96 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365841416
+adresse : 5 | Rue Abou Tammam | Khereddine
+nature : Public | Moderne | public | 1976 | école
+forme : maison | Suppose
+lieu : école | Terrain | w101012071
+etat : 85.276 | 60 | 0 | 0 | 419.184 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 479.699,1018.706 474.264,1021.322 470.258,1013 475.694,1010.384
+niveau : 0 | 6.28 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

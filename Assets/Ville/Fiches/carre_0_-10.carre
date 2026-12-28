@@ -1,0 +1,63 @@
+# Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
+# Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
+carre 0 -10
+== 26207512
+adresse : 0 | - | Le Bac et bord du port
+nature : Atelier | Moderne | logement | 1960 | -
+forme : entrepôt | Suppose
+etat : 50.88 | 60 | 0 | 0 | 290.432 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 8.757,-938.172 41.889,-963.56 51.977,-950.395 18.845,-925.007
+niveau : 0 | 4.642 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226682773
+adresse : 0 | - | Le Bac et bord du port
+nature : MaisonEtapes | Etapes | logement | 1991 | -
+forme : maison | Suppose
+etat : 5 | 60 | 0 | 0 | 337.604 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 41.473,-990.367 33.448,-984.112 27.131,-992.216 35.156,-998.471
+niveau : 0 | 3.1 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365851634
+adresse : 0 | - | Le Bac et bord du port
+nature : Ruine | Ruine | logement | 1920 | -
+forme : maison | Suppose
+etat : 5 | 60 | 0 | 0 | 330.534 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 13.95,-992.824 17.014,-989.778 2.624,-978.11 -0.081,-981.447
+niveau : 0 | 4 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365851635
+adresse : 0 | - | Le Bac et bord du port
+nature : ImmeubleModerne | Moderne | logement | 1981 | -
+forme : maison | Suppose
+etat : 24.904 | 60 | 0 | 0 | 325.173 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 15.141,-985.627 22.502,-992.119 37.349,-972.643 29.747,-967.116
+niveau : 0 | 6.4 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

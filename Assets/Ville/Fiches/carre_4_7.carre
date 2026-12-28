@@ -1,0 +1,215 @@
+# Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
+# Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
+carre 4 7
+== 1226683602
+adresse : 5 | Ferid El Atrach | Khereddine
+nature : ImmeubleModerne | Moderne | logement | 1974 | -
+forme : immeuble | Suppose
+etat : 75.704 | 60 | 0 | 0 | 231.32 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 460.32,705.236 468.249,716.472 469.383,715.672 473.753,721.866 457.331,733.455 456.7,732.561 449.02,737.98 437.222,721.262 451.245,711.365 451.375,711.548
+niveau : 0 | 6.4 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226683614
+adresse : 1 | زنقة الرمادة | Khereddine
+nature : Villa | Recent | logement | 1999 | -
+forme : villa | Suppose
+etat : 75.948 | 60 | 0 | 0 | 296.406 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 425.474,778.415 427.377,782.071 418.423,786.732 414.121,778.466 410.719,780.237 408.719,776.394 421.513,769.734 425.912,778.187
+niveau : 0 | 6.09 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226683615
+adresse : 4 | زنقة الرمادة | Khereddine
+nature : Villa | ArtDeco | logement | 1932 | -
+forme : villa | Suppose
+etat : 64.067 | 60 | 0 | 0 | 282.748 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 458.72,788.914 446.57,795.75 444.374,791.847 447.085,790.322 444.184,785.166 437.351,789.01 435.157,785.111 446.874,778.519 448.407,781.242 452.962,778.68
+niveau : 0 | 7.61 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226683616
+adresse : 2 | Rue Ali Belhouane | Khereddine
+nature : ImmeubleModerne | Moderne | logement | 1958 | -
+forme : immeuble | Suppose
+etat : 47.193 | 60 | 0 | 0 | 238.17 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 463.041,732.05 468.858,744.805 477.159,741.019 478.275,743.391 486.798,739.505 491.748,750.36 484.036,753.877 485.199,756.427 470.231,763.253 465.226,752.279 467.308,751.329 465.551,747.477 457.419,751.185 451.163,737.467
+niveau : 0 | 9.6 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226683617
+adresse : 4 | Rue Ali Belhouane | Khereddine
+nature : ImmeubleAncien | ArtDeco | logement et commerce | 1942 | -
+forme : immeuble | Suppose
+lieu : pharmacie | Suppose | -
+etat : 55.901 | 60 | 0 | 0 | 241.772 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 485.378,754.864 494.933,750.083 497.127,754.467 494.363,755.851 498.937,764.989 476.495,776.22 471.587,766.411 487.237,758.579
+niveau : 0 | 8.29 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226683620
+adresse : 8 | Rue Ali Belhouane | Khereddine
+nature : Villa | Recent | logement | 2016 | -
+forme : villa | Suppose
+etat : 70.726 | 60 | 0 | 0 | 264.34 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 496.632,788.683 503.691,802.167 494.695,806.877 491.55,800.871 484.699,804.458 480.783,796.98
+niveau : 0 | 6.2 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226683621
+adresse : 6 | Rue Ali Belhouane | Khereddine
+nature : Villa | Recent | logement | 2006 | -
+forme : villa | Suppose
+etat : 58.608 | 60 | 0 | 0 | 248.916 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 508.444,779.628 488.157,790.648 483.657,782.365 503.945,771.344
+niveau : 0 | 6.2 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226683625
+adresse : 7 | Ferid El Atrach | Khereddine
+nature : MaisonEtapes | Etapes | logement | 1979 | -
+forme : immeuble | Suppose
+etat : 41.648 | 60 | 0 | 0 | 204.755 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 461.568,703.333 473.419,697.087 471.95,694.301 478.918,690.629 486.055,704.149 467.228,714.071
+niveau : 0 | 6.06 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226683913
+adresse : 0 | - | Khereddine
+nature : Villa | ArtDeco | logement | 1942 | -
+forme : villa | Suppose
+etat : 56.548 | 60 | 0 | 0 | 201.175 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 493.007,710.257 483.318,716.523 480.491,712.152 490.181,705.886
+niveau : 0 | 7.8 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226683916
+adresse : 0 | - | Khereddine
+nature : MaisonEtapes | Etapes | logement | 2002 | -
+forme : maison | Suppose
+etat : 58.343 | 60 | 0 | 0 | 223.964 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 481.295,733.429 483.651,732.317 486.778,738.942 478.107,743.034 472.186,730.448 478.485,727.475
+niveau : 0 | 6.14 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226683918
+adresse : 3 | زنقة الرمادة | Khereddine
+nature : MaisonEtapes | Etapes | logement et commerce | 1961 | -
+forme : maison | Suppose
+lieu : vêtements | Suppose | -
+etat : 52.826 | 60 | 0 | 0 | 298.092 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 427.971,782.286 432.915,790.533 426.514,794.371 421.569,786.124
+niveau : 0 | 6.9 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226683919
+adresse : 5 | زنقة الرمادة | Khereddine
+nature : MaisonItalienne | ArtDeco | logement | 1937 | -
+forme : maison | Suppose
+etat : 49.691 | 60 | 0 | 0 | 301.699 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 435.189,791.822 438.407,800.521 429.784,803.712 426.565,795.013
+niveau : 0 | 7.8 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365841077
+adresse : 2 | زنقة الرمادة | Khereddine
+nature : Villa | ArtDeco | logement | 1933 | -
+forme : villa | Suppose
+etat : 67.409 | 60 | 0 | 0 | 276.66 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 432.799,774.191 447.978,765.044 452.503,772.553 437.324,781.7
+niveau : 0 | 7.8 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365841078
+adresse : 1 | Rue Ali Belhouane | Khereddine
+nature : Villa | Recent | logement | 1998 | -
+forme : villa | Suppose
+etat : 64.106 | 60 | 0 | 0 | 264.199 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 427.449,743.308 424.059,745.542 418.031,736.394 424.274,731.399 427.793,736.738 430.577,734.348 438.198,745.912 431.9,750.063
+niveau : 0 | 6.2 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

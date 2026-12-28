@@ -1,0 +1,111 @@
+# Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
+# Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
+carre -1 -11
+== 26207533
+adresse : 0 | - | Le Bac et bord du port
+nature : Atelier | Moderne | atelier | 1964 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164946
+etat : 22.034 | 60 | 0 | 0 | 415.619 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -90.035,-1053.856 -46.441,-1087.554 -37.652,-1076.184 -81.246,-1042.486
+niveau : 0 | 4.506 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 26207534
+adresse : 0 | - | Le Bac et bord du port
+nature : Atelier | Moderne | logement | 1968 | -
+forme : entrepôt | Suppose
+etat : 38.483 | 60 | 0 | 0 | 384.216 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -50.193,-1044.919 -32.906,-1058.028 -11.884,-1030.306 -29.17,-1017.197
+niveau : 0 | 5.99 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 26207547
+adresse : 0 | - | Le Bac et bord du port
+nature : Atelier | Moderne | atelier | 1973 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164946
+etat : 26.753 | 60 | 0 | 0 | 439.766 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -104.338,-1082.644 -83.01,-1099.557 -73.086,-1087.042 -94.415,-1070.129
+niveau : 0 | 5.127 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226682764
+adresse : 0 | - | Le Bac et bord du port
+nature : MaisonEtapes | Etapes | restaurant | 1982 | restaurant
+forme : immeuble | Suppose
+lieu : restaurant | Proche | n6177475004
+etat : 20.438 | 60 | 0 | 0 | 391.043 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -22.06,-1050.645 -12.746,-1058.264 1.423,-1040.943 -7.892,-1033.324
+niveau : 0 | 3.8 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226682765
+adresse : 0 | - | Le Bac et bord du port
+nature : ImmeubleModerne | Moderne | logement | 1975 | -
+forme : maison | Suppose
+etat : 36.884 | 60 | 0 | 0 | 405.186 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -13.105,-1059.161 -21.575,-1051.171 -29.561,-1059.638 -21.092,-1067.628
+niveau : 0 | 6.4 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226682769
+adresse : 0 | - | Le Bac et bord du port
+nature : ImmeubleModerne | Moderne | logement | 1958 | -
+forme : immeuble | Suppose
+etat : 24.714 | 60 | 0 | 0 | 364.093 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -56.65,-1019.72 -45.82,-1028.199 -34.119,-1013.252 -47.009,-1003.16 -54.433,-1012.643 -52.372,-1014.256
+niveau : 0 | 6.4 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365851640
+adresse : 0 | - | Le Bac et bord du port
+nature : MaisonEtapes | Etapes | logement | 1962 | -
+forme : maison | Suppose
+etat : 5 | 60 | 0 | 0 | 383.064 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -51.495,-1032.015 -57.006,-1029.735 -59.115,-1034.831 -53.603,-1037.112
+niveau : 0 | 3.1 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

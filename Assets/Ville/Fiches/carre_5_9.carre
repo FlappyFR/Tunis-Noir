@@ -1,0 +1,185 @@
+# Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
+# Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
+carre 5 9
+== 1365102752
+adresse : 7 | Rue Ali Belhouane | Khereddine
+nature : MaisonEtapes | Etapes | logement | 1988 | -
+forme : immeuble | Suppose
+etat : 41.109 | 60 | 0 | 0 | 306.005 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 531.624,910.263 517.137,918.471 505.325,897.621 521.066,888.703 526.135,897.651 524.881,898.361
+niveau : 0 | 6.09 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365102775
+adresse : 9 | Rue Ali Belhouane | Khereddine
+nature : ImmeubleAncien | ArtDeco | logement | 1936 | -
+forme : immeuble | Suppose
+etat : 69.479 | 60 | 0 | 0 | 315.073 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 519.584,935.771 516.509,929.84 520.084,927.987 517.659,923.308 535.571,914.021 547.42,936.874 535.674,942.963 529.326,930.72
+niveau : 0 | 7.87 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365102776
+adresse : 10 | Rue Abou Tammam | Khereddine
+nature : Villa | Moderne | logement | 1979 | -
+forme : villa | Suppose
+etat : 52.864 | 60 | 0 | 0 | 325.534 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 546.187,948.005 540.941,953.59 536.374,949.301 541.62,943.716
+niveau : 0 | 6.4 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365102777
+adresse : 8 | Rue Abou Tammam | Khereddine
+nature : Villa | Moderne | logement | 1979 | -
+forme : villa | Suppose
+etat : 57.544 | 60 | 0 | 0 | 334.98 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 522.721,952.123 533.8,946.658 535.785,950.682 524.706,956.147
+niveau : 0 | 6.4 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365102778
+adresse : 18 | Rue Ali Belhouane | Khereddine
+nature : Villa | Moderne | logement | 1952 | -
+forme : villa | Suppose
+etat : 72.565 | 60 | 0 | 0 | 282.995 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 560.637,899.015 568.136,910.216 556.748,917.84 549.249,906.639
+niveau : 0 | 6.4 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365839896
+adresse : 12 | Rue Abou Tammam | Khereddine
+nature : ImmeubleModerne | Moderne | logement et commerce | 1977 | -
+forme : immeuble | Suppose
+lieu : pâtisserie | Suppose | -
+etat : 54.867 | 60 | 0 | 0 | 276.861 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 567.37,916.97 577.585,912.07 575.398,907.511 583.255,903.741 589.768,917.319 593.794,915.387 595.926,919.832 577.461,928.69 574.065,921.612 570.433,923.354
+niveau : 0 | 10.42 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365839934
+adresse : 2 | Impasse Abou Tammam | Khereddine
+nature : Villa | Moderne | logement | 1954 | -
+forme : villa | Suppose
+etat : 44.961 | 60 | 0 | 0 | 360.789 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 550.692,1005.194 542.647,992.033 550.705,987.107 552.072,989.344 549.398,990.979 556.075,1001.904
+niveau : 0 | 6.4 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365839935
+adresse : 11 | Rue Ali Belhouane | Khereddine
+nature : MaisonPatio | Italien | logement | 1899 | -
+forme : maison | Suppose
+etat : 53.422 | 60 | 0 | 0 | 345.888 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 551.123,983.597 558.799,979.007 559.676,980.473 565.963,976.713 567.961,980.054 565.734,981.385 566.381,982.467 565.113,983.225 567.003,987.225 564.728,989 564.119,988.384 555.541,993.513 552.016,987.618 553.129,986.952
+niveau : 0 | 7.8 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365841027
+adresse : 72 | Avenue Habib Bourguiba | Khereddine
+nature : ImmeubleAncien | ArtDeco | logement et commerce | 1930 | -
+forme : immeuble | Suppose
+lieu : pâtisserie | Suppose | -
+etat : 57.04 | 60 | 0 | 0 | 379.774 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 502.78,1004.764 501.002,1001.849 499.821,1002.569 493.928,992.905 495.266,992.089 493.228,988.746 503.278,982.618 504.538,984.683 508.795,982.088 512.221,987.705 522.008,981.737 527.032,989.976
+niveau : 0 | 12.1 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365841044
+adresse : 7 | Rue Abou Tammam | Khereddine
+nature : MaisonEtapes | Etapes | logement | 1967 | -
+forme : maison | Suppose
+etat : 43.813 | 60 | 0 | 0 | 292.698 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 602.104,945.631 592.413,951.701 586.04,941.23 595.807,935.285
+niveau : 0 | 6.33 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365841045
+adresse : 20 | Rue Ali Belhouane | Khereddine
+nature : ImmeubleModerne | Moderne | logement | 1971 | -
+forme : maison | Suppose
+etat : 53.748 | 60 | 0 | 0 | 309.604 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 593.434,951.061 598.645,959.149 584.07,968.54 578.739,960.265
+niveau : 0 | 6.4 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365841047
+adresse : 22 | Rue Ali Belhouane | Khereddine
+nature : ImmeubleModerne | Moderne | logement | 1980 | -
+forme : maison | Suppose
+etat : 47.002 | 60 | 0 | 0 | 318.064 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 603.758,976.71 592.757,981.845 587.547,970.684 598.549,965.549
+niveau : 0 | 6.4 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

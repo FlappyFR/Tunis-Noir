@@ -1,0 +1,201 @@
+# Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
+# Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
+carre 6 8
+== 586409260
+adresse : 20 | Rue Habib Thameur | Khereddine
+nature : Villa | ArtDeco | logement | 1937 | -
+forme : villa | Suppose
+etat : 62.009 | 60 | 0 | 0 | 201.263 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 612.65,858.362 602.862,844.901 616.147,837.243 624.543,851.282
+niveau : 0 | 7.8 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 586409261
+adresse : 19 | Rue Mohamed Ali | Khereddine
+nature : ImmeubleAncien | Italien | logement et commerce | 1921 | -
+forme : immeuble | Suppose
+lieu : banque | Suppose | -
+etat : 40.188 | 60 | 0 | 0 | 191.082 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 669.351,871.146 656.11,879.036 633.867,846.388 647.17,838.675
+niveau : 0 | 8.3 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365102782
+adresse : 15 | Rue Mohamed Ali | Khereddine
+nature : MaisonItalienne | ArtDeco | logement et commerce | 1945 | -
+forme : maison | Suppose
+lieu : entrepôt | Suppose | -
+etat : 72.344 | 60 | 0 | 0 | 170.917 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 613.662,812.128 624.892,805.994 633.02,820.877 621.79,827.01
+niveau : 0 | 8.3 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365102783
+adresse : 17 | Rue Mohamed Ali | Khereddine
+nature : MaisonEtapes | Etapes | logement | 1983 | -
+forme : maison | Suppose
+etat : 61.126 | 60 | 0 | 0 | 176.425 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 624.347,828.122 636.223,821.741 640.892,830.43 625.136,838.896 623.09,835.089 626.97,833.004
+niveau : 0 | 6.2 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365102784
+adresse : 16 | Rue Habib Thameur | Khereddine
+nature : ImmeubleModerne | Moderne | logement | 1974 | -
+forme : immeuble | Suppose
+etat : 44.231 | 60 | 0 | 0 | 189.019 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 588.448,806.717 597.979,801.668 615.36,834.476 611.253,836.652 609.762,833.837 602.662,837.598 598.014,828.826 595.771,830.014 593.008,824.799 596.928,822.723
+niveau : 0 | 9.46 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365102785
+adresse : 18 | Rue Habib Thameur | Khereddine
+nature : MaisonEtapes | Etapes | logement | 1981 | -
+forme : maison | Suppose
+etat : 37.941 | 60 | 0 | 0 | 199.802 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 601.77,840.815 608.498,835.938 610.588,838.821 603.859,843.698
+niveau : 0 | 6.22 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365102786
+adresse : 22 | Rue Habib Thameur | Khereddine
+nature : ImmeubleModerne | Moderne | logement | 1967 | -
+forme : immeuble | Suppose
+etat : 48.348 | 60 | 0 | 0 | 214.948 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 620.459,869.439 624.536,867.125 622.805,864.075 630.844,859.511 644.937,884.335 632.819,891.214
+niveau : 0 | 9.6 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365637997
+adresse : 15 | Rue du Général Khaireddine | Khereddine
+nature : ImmeubleRecent | Recent | logement | 2022 | -
+forme : immeuble | Suppose
+etat : 64.275 | 60 | 0 | 0 | 146.12 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 671.856,817.644 685.786,809.536 690.872,818.273 689.998,818.781 696.108,829.279 681.284,837.908 673.645,824.783 675.412,823.755
+niveau : 0 | 9.29 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365637999
+adresse : 18 | Rue Mohamed Ali | Khereddine
+nature : MaisonItalienne | ArtDeco | logement | 1948 | -
+forme : maison | Suppose
+etat : 86.754 | 60 | 0 | 0 | 178.864 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 680.102,847.869 691.38,862.704 683.801,868.466 672.523,853.631
+niveau : 0 | 7.93 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365638001
+adresse : 14 | Rue Mohamed Ali | Khereddine
+nature : ImmeubleRecent | Recent | logement et commerce | 2005 | -
+forme : immeuble | Suppose
+lieu : salle de sport | Suppose | -
+etat : 78.545 | 60 | 0 | 0 | 139.212 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 641.177,802.161 655.386,794.908 658.574,801.153 673.564,793.502 675.79,797.864 678.271,796.598 681.643,803.204 654.349,817.136 651.45,811.457 647.065,813.696
+niveau : 0 | 16.2 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365638002
+adresse : 19 | Rue Habib Thameur | Khereddine
+nature : ImmeubleRecent | Recent | logement | 2018 | -
+forme : immeuble | Suppose
+etat : 87.606 | 60 | 0 | 0 | 238.237 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 598.18,853.254 626.627,898.304 610.404,908.548 607.146,903.387 593.971,911.706 584.599,896.864 599.123,887.693 601.292,891.128 604.543,889.075 599.762,881.503 602.724,879.632 599.274,874.169 594.933,876.91 597.342,880.725 592.209,883.966 583.972,870.922 586.183,869.525 582.258,863.308
+niveau : 0 | 9.2 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365839897
+adresse : 14 | Rue Abou Tammam | Khereddine
+nature : Villa | Moderne | logement | 1953 | -
+forme : villa | Suppose
+etat : 39.328 | 60 | 0 | 0 | 169.101 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 688.535,849.787 695.229,846.689 698.267,853.253 691.573,856.352
+niveau : 0 | 6.4 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365839898
+adresse : 16 | Rue Mohamed Ali | Khereddine
+nature : Annexe | Etapes | logement | 1988 | -
+forme : annexe | Suppose
+etat : 60.109 | 60 | 0 | 0 | 158.41 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 670.668,832.539 675.375,829.67 677.92,833.847 673.213,836.716
+niveau : 0 | 2.868 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

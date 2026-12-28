@@ -151,3 +151,24 @@ crashlytics-build.properties
 /[Aa]ssets/TerrainSampleAssets/
 /[Aa]ssets/TerrainSampleAssets.meta
 __pycache__/
+
+# Ville : detail des facades (130 Mo), mis de cote pendant la phase en blocs gris. Reste sur le PC, voir docs/VILLE.md
+/[Aa]ssets/Ville/Pieces/
+/[Aa]ssets/Ville/Pieces.meta
+/[Aa]ssets/Ville/Matieres/Facade*
+/[Aa]ssets/Ville/Matieres/Vitre*
+/[Aa]ssets/Ville/Matieres/facades.matieres*
+/[Aa]ssets/Ville/Textures~/*
+!/[Aa]ssets/Ville/Textures~/asphalt_02_*
+!/[Aa]ssets/Ville/Textures~/worn_asphalt_*
+!/[Aa]ssets/Ville/Textures~/square_concrete_pavers_*
+!/[Aa]ssets/Ville/Textures~/brick_pavement_02_*
+!/[Aa]ssets/Ville/Textures~/concrete_tiles_02_*
+!/[Aa]ssets/Ville/Textures~/coast_sand_03_*
+!/[Aa]ssets/Ville/Textures~/sparse_grass_*
+!/[Aa]ssets/Ville/Textures~/mud_cracked_dry_03_*
+!/[Aa]ssets/Ville/Textures~/concrete_floor_worn_001_*
+!/[Aa]ssets/Ville/Textures~/gravel_stones_*
+!/[Aa]ssets/Ville/Textures~/rock_boulder_dry_*
+!/[Aa]ssets/Ville/Textures~/concrete_wall_008_*
+!/[Aa]ssets/Ville/Textures~/damp_sand_*

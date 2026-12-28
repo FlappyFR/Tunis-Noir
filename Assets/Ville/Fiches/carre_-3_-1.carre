@@ -1,0 +1,142 @@
+# Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
+# Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
+carre -3 -1
+== -14410820
+adresse : 7 | Rue des Écoles | Petite Sicile
+nature : Public | ArtDeco | public | 1940 | école
+forme : maison | Carte
+lieu : collège | Terrain | w101011885
+etat : 37.517 | 60 | 0 | 0 | 274.759 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -290.299,-94.653 -258.078,-122.305 -225.366,-84.188 -257.586,-56.536
+cour : -255.57,-73.554 -274.147,-94.272 -258.541,-107.223 -241.081,-86.504
+niveau : 0 | 7.65 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 101011879
+adresse : 4 | Rue de Damas | La Goulette Neuve
+nature : Public | Moderne | public | 1957 | école
+forme : maison | Carte
+lieu : collège | Terrain | w101011885
+etat : 43.96 | 60 | 0 | 0 | 284.186 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -222.897,-76.261 -216.544,-69.27 -240.59,-48.074 -222.495,-26.068 -198.013,-45.866 -192.088,-38.253 -224.548,-10.842 -256.231,-47.797
+niveau : 0 | 6.4 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1217313128
+adresse : 8 | Rue des Écoles | Centre, avenue Habib-Bourguiba
+nature : ImmeubleModerne | Moderne | logement | 1974 | -
+forme : immeuble | Suppose
+etat : 65.675 | 60 | 0 | 0 | 242.674 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -230.097,-108.044 -214.162,-96.98 -219.06,-89.989 -232.479,-101.885
+niveau : 0 | 12.8 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1217313134
+adresse : 0 | - | La Goulette Neuve
+nature : Villa | Recent | logement | 2022 | -
+forme : villa | Suppose
+etat : 74.122 | 60 | 0 | 0 | 349.676 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -287.282,-18.536 -278.655,-8.958 -288.873,0.246 -292.862,-4.182 -290.957,-5.897 -294.853,-10.222 -290.182,-14.429 -291.377,-15.755
+niveau : 0 | 6.2 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1217313135
+adresse : 1 | Avenue du 2 Mars 1934 | La Goulette Neuve
+nature : Villa | Recent | logement | 2007 | -
+forme : villa | Suppose
+etat : 55.183 | 60 | 0 | 0 | 330.091 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -269.207,-10.265 -261.592,-17.415 -254.398,-9.755 -262.013,-2.604
+niveau : 0 | 6.19 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1217313138
+adresse : 0 | - | La Goulette Neuve
+nature : Villa | Moderne | logement | 1981 | -
+forme : villa | Suppose
+etat : 49.422 | 60 | 0 | 0 | 330.165 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -279.886,-22.956 -272.695,-29.535 -265.146,-21.284 -272.337,-14.705
+niveau : 0 | 6.4 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1217313139
+adresse : 10 | Rue des Écoles | Centre, avenue Habib-Bourguiba
+nature : MaisonItalienne | Italien | logement | 1925 | -
+forme : immeuble | Suppose
+etat : 47.776 | 60 | 0 | 0 | 243.105 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -192.557,-71.275 -199.793,-64.393 -216.151,-81.592 -208.915,-88.474
+niveau : 0 | 11.6 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1217313141
+adresse : 9 | Rue des Écoles | Centre, avenue Habib-Bourguiba
+nature : Annexe | Moderne | public | 1951 | école
+forme : annexe | Suppose
+lieu : collège | Terrain | w101011885
+etat : 42.422 | 60 | 0 | 0 | 260.563 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -214.534,-57.763 -212.46,-59.227 -216.283,-64.642 -215.161,-65.433 -209.421,-57.302 -212.616,-55.046
+niveau : 0 | 2.54 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365842718
+adresse : 5 | Rue de Damas | La Goulette Neuve
+nature : MaisonEtapes | Etapes | logement | 1979 | -
+forme : immeuble | Suppose
+etat : 33.628 | 60 | 0 | 0 | 293.644 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -217.053,-2.097 -201.064,-16.058 -192.142,-4.827 -208.318,8.068
+niveau : 0 | 6.24 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

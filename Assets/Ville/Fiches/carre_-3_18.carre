@@ -1,0 +1,19 @@
+# Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
+# Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
+carre -3 18
+== 90999871
+adresse : 1 | Rue des Usines | Khereddine
+nature : Atelier | ArtDeco | atelier | 1931 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 61.112 | 60 | 0 | 0 | 1356.644 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -257.039,1899.333 -252.697,1895.922 -272.47,1870.758 -267.154,1866.581 -261.009,1874.4 -235.055,1854.007 -211.229,1884.329 -246.841,1912.311
+niveau : 0 | 7.763 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

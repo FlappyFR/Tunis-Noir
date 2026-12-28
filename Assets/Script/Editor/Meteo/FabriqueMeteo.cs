@@ -51,7 +51,7 @@ public static partial class FabriqueMeteo
     public static void Mesurer(CarteFlaques c)
     {
         int l = c.cases.x, n = c.cases.y;
-        var h = new float[l * n]; var eau = new float[l * n];
+        var h = new float[l * n];
         var scene = c.gameObject.scene.GetPhysicsScene();
         for (int j = 0; j < n; j++)
             for (int i = 0; i < l; i++)
@@ -59,6 +59,14 @@ public static partial class FabriqueMeteo
                 var o = c.transform.position + new Vector3((i + 0.5f) * CarteFlaques.Case, 20f, (j + 0.5f) * CarteFlaques.Case);
                 h[j * l + i] = scene.Raycast(o, Vector3.down, out var t, 40f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore) ? t.point.y : float.NaN;
             }
+        c.creux = Creux(h, l, n, out _);
+        c.Redessiner();
+    }
+
+    /// <summary>Les creux, en mm, d'une grille de hauteurs en mètres. NaN : pas de sol, l'eau s'en va par là. Sert aussi à la ville, à l'import.</summary>
+    public static float[] Creux(float[] h, int l, int n, out float[] niveaux)
+    {
+        var eau = new float[l * n]; niveaux = new float[l * n];
         // L'eau part du plus haut et descend tant qu'elle trouve une sortie : ce qui reste est la flaque
         for (int k = 0; k < h.Length; k++) { int i = k % l, j = k / l; eau[k] = float.IsNaN(h[k]) ? float.NegativeInfinity : i == 0 || j == 0 || i == l - 1 || j == n - 1 ? h[k] : 1000f; }
         for (bool bouge = true; bouge;)
@@ -75,7 +83,7 @@ public static partial class FabriqueMeteo
                     if (v < eau[k] - 1e-6f) { eau[k] = v; bouge = true; }
                 }
         }
-        c.creux = new float[l * n];
+        var creux = new float[l * n];
         // Sous 1 mm, c'est le grain de la route. Une étendue de plus de 60 mm est une cuvette : elle appartient aux ZoneInondable, pas aux flaques
         var vu = new bool[l * n]; var file = new System.Collections.Generic.List<int>();
         bool Mouillee(int k) => !float.IsNaN(h[k]) && eau[k] - h[k] >= 0.001f;
@@ -91,9 +99,14 @@ public static partial class FabriqueMeteo
                 void Voir(int v, bool oui) { if (oui && !vu[v] && Mouillee(v)) { vu[v] = true; file.Add(v); } }
                 Voir(k - 1, i > 0); Voir(k + 1, i < l - 1); Voir(k - l, k >= l); Voir(k + l, k + l < h.Length);
             }
-            if (fond <= 0.0605f) foreach (int k in file) c.creux[k] = (eau[k] - h[k]) * 1000f;
+            if (fond <= 0.0605f) foreach (int k in file)
+                {
+                    creux[k] = (eau[k] - h[k]) * 1000f;
+                    // La hauteur de l'eau est aussi donnée aux cases voisines : l'image la lisse sans la faire tomber
+                    for (int y = Mathf.Max(0, k / l - 1); y <= Mathf.Min(n - 1, k / l + 1); y++) for (int x = Mathf.Max(0, k % l - 1); x <= Mathf.Min(l - 1, k % l + 1); x++) niveaux[y * l + x] = y * l + x == k ? eau[k] : Mathf.Max(niveaux[y * l + x], eau[k]);
+                }
         }
-        c.Redessiner();
+        return creux;
     }
 
     [MenuItem("Tunis Noir/Météo/Créer les fiches qui manquent", priority = 80)]

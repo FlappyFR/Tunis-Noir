@@ -1,0 +1,108 @@
+# Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
+# Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
+carre 7 8
+== 586409262
+adresse : 20 | Rue Mohamed Ali | Khereddine
+nature : ImmeubleRecent | Recent | logement | 2009 | -
+forme : immeuble | Suppose
+etat : 65.198 | 60 | 0 | 0 | 193.62 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 702.042,888.38 695.163,875.618 706.941,870.28 714.168,882.698
+niveau : 0 | 9.33 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365637994
+adresse : 14 | Rue du Général Khaireddine | Khereddine
+nature : ImmeubleModerne | Moderne | logement | 1979 | -
+forme : immeuble | Suppose
+etat : 80.233 | 60 | 0 | 0 | 121.035 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 702.986,803.557 718.111,794.292 727.988,810.417 710.344,821.226 708,817.399 710.52,815.856
+niveau : 0 | 9.6 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365637995
+adresse : 13 | Rue Abou Tammam | Khereddine
+nature : ImmeubleModerne | Moderne | logement | 1982 | -
+forme : immeuble | Suppose
+etat : 62.958 | 60 | 0 | 0 | 130.143 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 795.839,818.518 790.263,821.915 788.978,819.806 784.957,822.256 774.038,804.33 783.636,798.484
+niveau : 0 | 9.6 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365637998
+adresse : 17 | Rue du Général Khaireddine | Khereddine
+nature : ImmeubleRecent | Recent | logement | 1998 | -
+forme : immeuble | Suppose
+etat : 90.6 | 60 | 0 | 0 | 158.46 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 712.408,847.949 703.257,854.172 696.477,844.202 692.706,846.766 687.874,839.661 700.795,830.873
+niveau : 0 | 9.19 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365839890
+adresse : 11 | Rue Abou Tammam | Khereddine
+nature : ImmeubleAncien | ArtDeco | logement | 1931 | -
+forme : immeuble | Suppose
+etat : 69.272 | 60 | 0 | 0 | 155.58 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 754.485,837.394 770.008,829.811 778.344,846.876 762.821,854.459
+niveau : 0 | 7.8 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365839904
+adresse : 18 | Rue du Général Khaireddine | Khereddine
+nature : Villa | Moderne | logement | 1965 | -
+forme : villa | Suppose
+etat : 58.8 | 60 | 0 | 0 | 192.326 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 743.821,876.891 747.891,874.399 766.225,904.347 762.155,906.839
+niveau : 0 | 6.4 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365839905
+adresse : 16 | Rue du Général Khaireddine | Khereddine
+nature : Villa | ArtDeco | logement | 1932 | -
+forme : villa | Suppose
+etat : 70.723 | 60 | 0 | 0 | 172.261 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 729.646,853.572 733.704,850.953 745.13,868.662 741.072,871.28
+niveau : 0 | 7.8 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

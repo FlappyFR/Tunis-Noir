@@ -1,0 +1,99 @@
+# Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
+# Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
+carre -4 -6
+== 26207084
+adresse : 0 | - | Le Bac et bord du port
+nature : Atelier | Moderne | technique | 1976 | port
+forme : entrepôt | Suppose
+lieu : bâtiment du port | Terrain | w93164784
+etat : 21.735 | 60 | 0 | 0 | 229.894 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -416.413,-595.477 -382.177,-620.936 -361.634,-593.312 -396.022,-567.738
+niveau : 0 | 4.852 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 685007437
+adresse : 0 | - | Le Bac et bord du port
+nature : Atelier | Moderne | atelier | 1960 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164946
+etat : 47.565 | 60 | 0 | 0 | 207.143 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -386.438,-487.707 -400.903,-500.778 -395.723,-506.511 -398.013,-508.581 -385.439,-522.496 -368.685,-507.357 -376.653,-498.54 -379.529,-501.138 -381.024,-499.483 -378.147,-496.882
+niveau : 0 | 5.639 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 685007438
+adresse : 0 | - | Le Bac et bord du port
+nature : Atelier | Etapes | atelier | 1981 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164946
+etat : 21.632 | 60 | 0 | 0 | 174.068 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -364.571,-527.614 -348.466,-540.37 -335.704,-524.258 -351.81,-511.502
+niveau : 0 | 5.731 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 685007439
+adresse : 0 | - | Le Bac et bord du port
+nature : Atelier | Etapes | atelier | 1979 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164946
+etat : 17.687 | 60 | 0 | 0 | 144.237 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -306.149,-563.653 -311.481,-570.558 -308.722,-572.688 -303.391,-565.782
+niveau : 0 | 4.555 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 685007440
+adresse : 0 | - | Le Bac et bord du port
+nature : Atelier | Etapes | atelier | 1983 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164946
+etat : 12.777 | 60 | 0 | 0 | 160.891 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -319.172,-578.984 -324.865,-586.507 -317.867,-591.803 -312.174,-584.28
+niveau : 0 | 5.643 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365851625
+adresse : 0 | - | Le Bac et bord du port
+nature : Annexe | Recent | atelier | 2006 | usine
+forme : annexe | Suppose
+lieu : usine | Terrain | w93164946
+etat : 58.36 | 60 | 0 | 0 | 153.723 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -331.287,-531.41 -327.633,-533.212 -325.778,-529.451 -329.432,-527.649
+niveau : 0 | 2.796 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

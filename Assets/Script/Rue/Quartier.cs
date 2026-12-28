@@ -22,6 +22,10 @@ public class Quartier : MonoBehaviour
     public static int Cote(string quartier, Vector3 p) { foreach (var q in tous) if (q != null && q.nom == quartier && q.deuxCotes) return Vector3.Dot(p - q.transform.position, q.transform.right) < 0f ? -1 : 1; return 0; }
 
     public string Nom => nom;
+    /// <summary>Pour la nuit de la ville : chaque quartier de la scène, sa boîte, et l'avenue qui le coupe en deux.</summary>
+    public static IReadOnlyList<Quartier> Tous => tous;
+    public Bounds Boite => new Bounds(transform.position, taille);
+    public bool DeuxCotes => deuxCotes;
     /// <summary>Tous les quartiers de la scène, chacun une fois.</summary>
     public static IEnumerable<string> Noms { get { var vus = new HashSet<string>(); foreach (var q in tous) if (q != null && vus.Add(q.nom)) yield return q.nom; } }
     /// <summary>L'état des égouts posé dans la scène. Ailleurs : celui du centre.</summary>

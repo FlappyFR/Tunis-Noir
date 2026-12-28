@@ -1,0 +1,49 @@
+# Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
+# Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
+carre 6 11
+== 1365841420
+adresse : 23 | Rue Ali Belhouane | Khereddine
+nature : LogementCollectif | Moderne | logement | 1982 | -
+forme : immeuble | Suppose
+etat : 50.223 | 60 | 0 | 0 | 304.034 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 622.073,1092.85 625.928,1101.978 635.348,1097.999 635.723,1098.888 645.053,1094.947 651.39,1109.947 641.936,1113.941 638.4,1105.571 631.764,1108.374 635.994,1118.389 632.724,1119.77 631.878,1117.767 617.25,1123.946 613.651,1115.423 627.314,1109.652 624.224,1102.337 607.037,1109.597 603.311,1100.775
+niveau : 0 | 9.6 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365841423
+adresse : 32 | Rue Ali Belhouane | Khereddine
+nature : ImmeubleAncien | Italien | logement | 1887 | -
+forme : immeuble | Suppose
+etat : 58.145 | 60 | 0 | 0 | 245.797 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 701.818,1103.594 677.42,1117.631 674.118,1111.891 677.337,1110.04 675.588,1107.001 689.215,1099.161 687.983,1097.02 695.536,1092.675
+niveau : 0 | 11.51 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365841424
+adresse : 2 | Rue Ibrahim Ibn El Aghleb | Khereddine
+nature : Hotel | Moderne | hôtel | 1982 | hôtel
+forme : immeuble | Suppose
+lieu : maison d'hôtes | Proche | n4539937489
+etat : 63.072 | 60 | 0 | 0 | 244.249 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 678.72,1122.674 688.775,1115.347 700.824,1131.879 690.769,1139.207
+niveau : 0 | 10.4 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

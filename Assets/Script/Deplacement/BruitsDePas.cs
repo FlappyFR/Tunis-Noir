@@ -1,7 +1,7 @@
 using UnityEngine;
 
 /// <summary>
-/// Le bruit des pas, au moment où chaque pied se pose (docs/DEPLACEMENT.md, partie 13). Un seul type de sol pour l'instant.
+/// Le bruit des pas, au moment où chaque pied se pose (docs/DEPLACEMENT.md, partie 13). Dans la ville, le sol change le son (TypeSol).
 /// Plus il va vite, plus on l'entend ; accroupi, presque plus. Un PNJ peut écouter « Entendu ».
 /// </summary>
 [RequireComponent(typeof(AnimationCorps), typeof(MoteurDeplacement), typeof(Squelette))]
@@ -42,10 +42,12 @@ public class BruitsDePas : MonoBehaviour
         Vector3 p = squelette.Jambes[pied].bas.position;
         // Dans la neige, il craque et il laisse sa trace
         if (NuitDeNeige.Neige > 0f && EmpreintesNeige.Marcher(moteur, p, squelette.Jambes[pied].pointe.position - p)) son = SonsDeMeteo.ParDefaut.pasDansLaNeige;
+        var sol = son == SonsDeMeteo.ParDefaut.pasDansLaNeige ? null : TypeSol.Sous(p); if (sol != null && sol.son.fichiers != null && sol.son.fichiers.Length > 0) son = sol.son;
         DernierVolume = moteur.EstAccroupi ? Selon(volumes, 0f) * Mathf.Lerp(0.7f, 1.6f, v / 2f) : Selon(volumes, Rang(v));
         var l = moteur.Reglages;
         float bruit = moteur.EstAccroupi ? Mathf.Lerp(l.accroupi.bruit, l.accroupiRapide.bruit, Mathf.InverseLerp(l.accroupi.vitesse, l.accroupiRapide.vitesse, v)) : Selon(new Vector4(0f, l.marche.bruit, l.trot.bruit, l.sprint.bruit), Rang(v));
-        SonsDuJeu.Jouer(son, p, 1.2f, bruit + 8f, DernierVolume); // la caméra est à quelques mètres derrière lui
+        if (sol != null) DernierVolume *= sol.volume;
+        SonsDuJeu.Jouer(son, p, 1.2f, bruit + 8f, DernierVolume, hauteur: sol != null ? sol.hauteur : 1f); // la caméra est à quelques mètres derrière lui
         Nombre++;
         Entendu?.Invoke(p, bruit);
     }

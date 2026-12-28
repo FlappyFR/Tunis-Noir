@@ -1,0 +1,231 @@
+# Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
+# Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
+carre 4 8
+== 586409249
+adresse : 6 | Rue El Mamoun | Khereddine
+nature : ImmeubleModerne | Moderne | logement et commerce | 1978 | -
+forme : maison | Suppose
+lieu : épicerie | Suppose | -
+etat : 56.501 | 60 | 0 | 0 | 310.722 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 459.888,827.849 450.539,833.623 442.7,820.931 452.079,815.206
+niveau : 0 | 7.2 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 586409250
+adresse : 9 | زنقة الرمادة | Khereddine
+nature : MaisonEtapes | Etapes | logement | 1978 | -
+forme : maison | Suppose
+etat : 53.103 | 60 | 0 | 0 | 305.452 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 442.584,821.002 434.364,808.856 445.49,802.697 453.092,814.66 452.118,815.183
+niveau : 0 | 6.2 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 586409255
+adresse : 5 | Rue El Mamoun | Khereddine
+nature : Villa | Moderne | logement | 1961 | -
+forme : villa | Suppose
+etat : 65.876 | 60 | 0 | 0 | 295.833 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 476.924,846.177 471.552,837.698 483.526,831.129 485.552,832.139 489.308,838.198
+niveau : 0 | 6.42 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226683611
+adresse : 64 | Avenue Habib Bourguiba | Khereddine
+nature : LogementCollectif | Moderne | restaurant | 1975 | restaurant
+forme : immeuble | Suppose
+lieu : restauration rapide | Carte | n6512178022
+etat : 65.971 | 60 | 0 | 0 | 332.747 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 448.591,837.884 431.135,847.014 433.518,851.569 422.629,857.265 421.007,854.164 418.094,855.687 407.362,835.168 406.964,835.376 400.551,823.114 403.549,821.546 404.442,823.254 419.725,815.261 415.822,807.799 428.217,801.316 432.875,810.222 429.996,811.728 436.36,823.897 437.879,823.103 442.681,832.285 445.023,831.061
+niveau : 0 | 13.35 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226683612
+adresse : 62 | Avenue Habib Bourguiba | Khereddine
+nature : ImmeubleRecent | Recent | logement | 2021 | -
+forme : immeuble | Suppose
+etat : 95 | 60 | 0 | 0 | 326.467 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 409.628,798.815 414.928,796.902 418.379,806.461 415.822,807.799 416.336,808.782 404.427,813.08 406.176,817.924 400.664,819.913 395.865,806.619 391.07,808.35 389.171,803.09 408.635,796.064
+niveau : 0 | 15.2 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226683613
+adresse : 3 | Rue Ali Belhouane | Khereddine
+nature : ImmeubleAncien | ArtDeco | logement | 1938 | -
+forme : immeuble | Suppose
+etat : 63.843 | 60 | 0 | 0 | 287.309 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 479.892,820.772 469.17,826.81 451.463,795.369 465.337,787.555 480.76,814.939 477.607,816.715
+niveau : 0 | 11.86 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1226683920
+adresse : 7 | زنقة الرمادة | Khereddine
+nature : Annexe | Etapes | logement | 1995 | -
+forme : annexe | Suppose
+etat : 57.442 | 60 | 0 | 0 | 306.167 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 439.002,806.289 434.932,808.542 433.038,809.18 431.597,804.899 437.827,802.801
+niveau : 0 | 2.659 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365102748
+adresse : 2 | Bain | Khereddine
+nature : MaisonEtapes | Etapes | logement | 1986 | -
+forme : maison | Suppose
+etat : 38.019 | 60 | 0 | 0 | 296 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 494.697,845.175 499.106,853.257 484.74,861.095 480.331,853.013
+niveau : 0 | 6.24 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365102749
+adresse : 4 | Bain | Khereddine
+nature : ImmeubleRecent | Recent | logement | 2011 | -
+forme : immeuble | Suppose
+etat : 75.058 | 60 | 0 | 0 | 297.845 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 511.776,871.72 491.52,879.749 486.21,866.355 506.466,858.326
+niveau : 0 | 9.2 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365841029
+adresse : 66 | Avenue Habib Bourguiba | Khereddine
+nature : ImmeubleModerne | Moderne | logement | 1981 | -
+forme : immeuble | Suppose
+etat : 80.091 | 60 | 0 | 0 | 350.591 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 458.086,883.579 465.039,896.367 446.805,906.282 439.852,893.494
+niveau : 0 | 9.6 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365841030
+adresse : 1 | Impasse Ahmed Kheireddine | Khereddine
+nature : Villa | Recent | logement | 2015 | -
+forme : villa | Suppose
+etat : 69.341 | 60 | 0 | 0 | 328.572 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 491.079,898.355 479.703,905.683 473.948,896.749 485.324,889.421
+niveau : 0 | 6.2 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365841032
+adresse : 5 | Bain | Khereddine
+nature : Villa | Moderne | logement | 1965 | -
+forme : villa | Suppose
+etat : 58.943 | 60 | 0 | 0 | 325.222 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 484.018,882.4 474.951,891.915 466.814,884.161 475.881,874.647
+niveau : 0 | 6.4 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365841033
+adresse : 3 | Bain | Khereddine
+nature : MaisonItalienne | Italien | logement | 1892 | -
+forme : maison | Suppose
+etat : 80.265 | 60 | 0 | 0 | 322.772 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 478.427,869.734 468.333,879.148 456.898,866.888 466.992,857.473
+niveau : 0 | 7.8 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365841034
+adresse : 3 | Rue El Mamoun | Khereddine
+nature : MaisonItalienne | ArtDeco | logement et commerce | 1942 | -
+forme : maison | Suppose
+lieu : restauration rapide | Suppose | -
+etat : 71.95 | 60 | 0 | 0 | 323.012 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 462.644,857.042 463.9,858.714 457.629,863.422 450.067,853.351 460.149,845.781 466.456,854.181
+niveau : 0 | 8.3 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365841035
+adresse : 1 | Bain | Khereddine
+nature : MaisonItalienne | ArtDeco | logement | 1948 | -
+forme : maison | Suppose
+etat : 66.965 | 60 | 0 | 0 | 314.073 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 466.41,847.185 462.585,848.843 459.885,842.616 463.71,840.958
+niveau : 0 | 7.8 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

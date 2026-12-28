@@ -1,0 +1,139 @@
+# Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
+# Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
+carre -4 -3
+== 1004357558
+adresse : 1 | Rue de Palestine | Petite Sicile
+nature : ImmeubleAncien | Italien | logement | 1898 | -
+forme : immeuble | Suppose
+etat : 38.634 | 60 | 0 | 0 | 313.78 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -399.291,-195.336 -411.809,-211.039 -391.974,-224.323 -381.143,-209.086
+niveau : 0 | 7.94 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1004357559
+adresse : 7 | Rue Hannibal | Petite Sicile
+nature : ImmeubleAncien | ArtDeco | logement | 1933 | -
+forme : immeuble | Suppose
+etat : 44.123 | 60 | 0 | 0 | 249.179 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -341.483,-234.133 -359.149,-250.246 -350.825,-259.546 -354.813,-262.043 -345.748,-272.963 -343.58,-270.666 -344.66,-268.513 -342.09,-266.892 -343.036,-265.006 -333.159,-259.746 -334.916,-256.106 -332.07,-254.63 -334.238,-250.579 -333.293,-249.636 -335.594,-247.073 -334.783,-245.463 -337.896,-242.223 -335.728,-240.336
+niveau : 0 | 7.8 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1004357560
+adresse : 5 | Rue Hannibal | Petite Sicile
+nature : MaisonItalienne | Italien | logement | 1895 | -
+forme : maison | Suppose
+etat : 30.884 | 60 | 0 | 0 | 237.543 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -334.212,-245.019 -334.822,-246.765 -332.847,-249.238 -333.405,-250.106 -331.92,-251.965 -332.45,-253.014 -331.059,-254.755 -325.278,-250.136 -330.047,-244.165
+niveau : 0 | 7.8 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1004748631
+adresse : 5 | Rue Hammadi Ben Ammar | Petite Sicile
+nature : ImmeubleAncien | Italien | logement et commerce | 1906 | -
+forme : immeuble | Suppose
+lieu : coiffeur | Suppose | -
+etat : 39.084 | 60 | 0 | 0 | 263.851 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -380.064,-270.444 -390.891,-282.981 -369.757,-301.233 -358.93,-288.696
+niveau : 0 | 8.3 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1004748648
+adresse : 0 | - | Petite Sicile
+nature : Villa | ArtDeco | logement | 1948 | -
+forme : immeuble | Suppose
+etat : 55.211 | 60 | 0 | 0 | 211.981 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -324.138,-275.082 -329.501,-280.62 -326.146,-282.906 -331.124,-288.998 -316.965,-301.106 -306.526,-289.953
+niveau : 0 | 7.8 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1004748649
+adresse : 0 | - | Petite Sicile
+nature : Ruine | Ruine | logement | 1920 | -
+forme : maison | Suppose
+etat : 5 | 60 | 0 | 0 | 230.594 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -340.279,-268.357 -338.744,-272.841 -341.305,-276.015 -338.173,-279.066 -339.592,-281.907 -332.873,-288.199 -328.037,-282.984 -332.195,-279.976 -332.65,-277.091 -326.788,-271.198 -328.025,-269.176 -327.538,-268.791 -329.92,-263.264
+niveau : 0 | 7.8 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1004748651
+adresse : 3 | Rue Hannibal | Petite Sicile
+nature : Villa | Moderne | logement | 1974 | -
+forme : villa | Suppose
+etat : 47.026 | 60 | 0 | 0 | 218.735 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -316.121,-257.568 -322.784,-263.902 -316.42,-270.596 -310.385,-264.858
+niveau : 0 | 6.4 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365637971
+adresse : 0 | - | Petite Sicile
+nature : MaisonEtapes | Etapes | logement | 1992 | -
+forme : maison | Suppose
+etat : 20.002 | 60 | 0 | 0 | 293.532 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -381.884,-231.832 -375.698,-223.992 -380.83,-219.943 -387.016,-227.783
+niveau : 0 | 6.2 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365637972
+adresse : 4 | Rue Scipion | Petite Sicile
+nature : Annexe | Italien | logement | 1921 | -
+forme : annexe | Suppose
+etat : 30.28 | 60 | 0 | 0 | 304.209 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -379.261,-203.583 -383.284,-200.956 -385.795,-204.801 -381.772,-207.429
+niveau : 0 | 2.632 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

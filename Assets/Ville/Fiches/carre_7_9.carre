@@ -1,0 +1,108 @@
+# Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
+# Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
+carre 7 9
+== 1365839907
+adresse : 0 | - | Khereddine
+nature : Villa | Moderne | logement | 1963 | -
+forme : villa | Suppose
+etat : 58.482 | 60 | 0 | 0 | 161.702 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 782.253,911.329 774.785,916.354 770.413,909.857 785.043,900.014 789.683,906.91 782.522,911.729
+niveau : 0 | 6.4 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365839908
+adresse : 20 | Rue du Général Khaireddine | Khereddine
+nature : Villa | Moderne | logement | 1978 | -
+forme : villa | Suppose
+etat : 48.224 | 60 | 0 | 0 | 166.678 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 773.897,919.318 769.459,921.643 764.593,912.358 769.031,910.032
+niveau : 0 | 6.4 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365839909
+adresse : 22 | Rue du Général Khaireddine | Khereddine
+nature : Villa | Moderne | logement | 1977 | -
+forme : villa | Suppose
+etat : 58.593 | 60 | 0 | 0 | 140.329 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 792.605,926.75 798.151,934.88 784.14,944.438 778.593,936.309
+niveau : 0 | 6.36 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365839910
+adresse : 24 | Rue du Général Khaireddine | Khereddine
+nature : MaisonEtapes | Etapes | logement | 1991 | -
+forme : maison | Suppose
+etat : 43.49 | 60 | 0 | 0 | 132.978 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 798.722,945.953 789.397,952.623 784.389,945.621 793.713,938.951
+niveau : 0 | 6.2 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365839922
+adresse : 34 | Rue Habib Thameur | Khereddine
+nature : Villa | ArtDeco | logement | 1929 | -
+forme : immeuble | Suppose
+etat : 44.175 | 60 | 0 | 0 | 208.937 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 715.657,996.482 699.237,1003.989 691.929,988.004 700.226,984.211 700.379,984.545 708.502,980.831
+niveau : 0 | 7.8 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365839923
+adresse : 23 | Rue Mohamed Ali | Khereddine
+nature : ImmeubleRecent | Recent | logement | 2007 | -
+forme : immeuble | Suppose
+etat : 77.368 | 60 | 0 | 0 | 193.738 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 711.755,978.255 718.046,974.87 716.852,972.65 709.672,976.513 702.311,962.832 715.035,955.986 721.77,968.503 726.607,965.9 729.535,971.342 726.761,972.835 728.212,975.533 732.861,973.031 739.065,984.561 720.518,994.541
+niveau : 0 | 9.2 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 1365841443
+adresse : 22 | Rue Mohamed Ali | Khereddine
+nature : MaisonEtapes | Etapes | logement | 1966 | -
+forme : maison | Suppose
+etat : 51.91 | 60 | 0 | 0 | 143.817 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 775.684,997.362 767.056,1001.409 762.102,990.848 770.729,986.801
+niveau : 0 | 6.2 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

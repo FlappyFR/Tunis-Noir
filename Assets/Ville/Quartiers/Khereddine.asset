@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3734dd344bf795048ae32a349429cec4, type: 3}
+  m_Name: Khereddine
+  m_EditorClassIdentifier: Assembly-CSharp::FicheQuartierArchi
+  ordre: 7
+  donnees:
+    nom: Khereddine
+    styles:
+    - 10
+    - 25
+    - 25
+    - 25
+    - 15
+    - 0
+    niveaux: 2
+    etat: 60
+    standing: 60
+    ecartMax: 1
+    teintes:
+    - blanc
+    - creme
+    - sable
+    - bleu
+    - rose
+    poidsTeintes:
+    - 5
+    - 3
+    - 1
+    - 1
+    - 1
+    menuiseries:
+    - 4
+    - 2
+    - 2
+    - 1
+    - 1
+    linge: 0.6
+    paraboles: 0.7
+    enseignes: 0.4
+    arbres: 0.6
+    contour:
+    - 160
+    - 930
+    - 640
+    - 505
+    - 950
+    - 560
+    - 1400
+    - 1300
+    - 700
+    - 1600
+    - 300
+    - 1300
+    rues: []
+    demiLargeur: 0

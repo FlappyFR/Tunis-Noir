@@ -1,0 +1,18 @@
+# Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
+# Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
+carre -3 -6
+== 685007434
+adresse : 0 | - | Front de mer
+nature : ImmeubleRecent | Recent | logement | 2009 | -
+forme : immeuble | Suppose
+etat : 61.046 | 60 | 0 | 0 | 56.772 | 0
+reel : non | 0
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -242.309,-506.421 -245.595,-514.1 -240.08,-516.46 -242.142,-521.278 -233.009,-525.187 -234.402,-528.441 -228.562,-530.941 -226.477,-526.069 -221.684,-528.12 -217.848,-519.156 -222.509,-517.161 -221.689,-515.245
+niveau : 0 | 9.2 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
