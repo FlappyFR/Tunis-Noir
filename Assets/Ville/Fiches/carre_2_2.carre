@@ -98,7 +98,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1367987505
-adresse : 9 | Rue Ibn Rochd | Avenue Franklin-Roosevelt
+adresse : 7 | Rue Ibn Rochd | Avenue Franklin-Roosevelt
 nature : MaisonItalienne | Italien | logement | 1892 | -
 forme : immeuble | Suppose
 etat : 88.704 | 60 | 0 | 0 | 22.992 | 0
@@ -129,11 +129,12 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1369404584
-adresse : 20 | Rue Cheikh Abdelaziz Thaalbi | Avenue Franklin-Roosevelt
+adresse : 0 | - | Avenue Franklin-Roosevelt
 nature : MaisonItalienne | ArtDeco | logement | 1935 | -
 forme : immeuble | Suppose
 etat : 67.66 | 60 | 0 | 0 | 83.017 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 204.749,292.095 206.027,291.115 210.666,296.358 215.136,301.41 206.796,308.464 196.241,295.984 202.761,290.341
@@ -149,11 +150,12 @@ nature : ImmeubleModerne | Moderne | logement et commerce | 1952 | -
 forme : immeuble | Suppose
 lieu : téléphonie | Suppose | -
 etat : 88.143 | 60 | 0 | 0 | 68.053 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 220.575,276.842 209.267,286.613 205.665,282.275 200.889,285.854 199.361,283.926 197.236,285.539 194.487,282.083 203.106,274.861 200.815,272.16 210.19,264.36
-niveau : 0 | 13.6 | 31 | lisse | -
+niveau : 0 | 10.4 | 31 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -164,11 +166,12 @@ adresse : 37 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
 nature : MaisonEtapes | Etapes | logement | 1977 | -
 forme : immeuble | Suppose
 etat : 72.203 | 60 | 0 | 0 | 67.443 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 231.829,290.92 217.401,303.458 215.259,301.55 206.027,291.115 210.29,287.845 209.267,286.613 214.879,281.764 220.483,276.921
-niveau : 0 | 12.4 | 31 | lisse | -
+niveau : 0 | 9.3 | 31 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

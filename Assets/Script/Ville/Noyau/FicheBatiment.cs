@@ -38,6 +38,10 @@ namespace TunisNoir.Ville
     {
         public long id; public string rue = "", quartier = ""; public int numero; public TypeBatiment type; public StyleArchi style; public string destination = "logement";
         public int annee; public bool niveauxReels; public double hauteurReelle;
+        /// <summary>D'où viennent le contour et la hauteur quand ce n'est ni la carte ni l'équipe. Vides sinon.</summary>
+        public string contourSource = "", hauteurSource = "";
+        /// <summary>réel : le contour et la hauteur viennent d'une donnée. déduit : la hauteur suit la règle du quartier. Aucun contour n'est inventé.</summary>
+        public string Statut => niveauxReels ? "réel" : "déduit";
         public double standing, etat, usure, sel, distanceMer; public long groupe; public string lieu = "";
         /// <summary>Ce que c'est : maison, immeuble… puis ce qu'on y trouve : banque, café… (Usages.Genres).</summary>
         public string forme = "maison"; public OrigineLieu formeOrigine = OrigineLieu.Suppose; public List<UsageLieu> usages = new List<UsageLieu>();
@@ -65,7 +69,7 @@ namespace TunisNoir.Ville
         public List<(P2 a, P2 b, bool cour)> Murs()
         {
             var l = new List<(P2, P2, bool)>(); for (int i = 0; i < contour.Count; i++) l.Add((contour[i], contour[(i + 1) % contour.Count], false));
-            foreach (var c in cours) for (int i = 0; i < c.Count; i++) l.Add((c[i], c[(i + 1) % c.Count], true));
+            foreach (var c in cours) for (int i = c.Count - 1; i >= 0; i--) l.Add((c[i], c[(i + c.Count - 1) % c.Count], true)); // à l'envers : le dehors d'une cour est dedans
             return l;
         }
 
@@ -82,7 +86,7 @@ namespace TunisNoir.Ville
         {
             void L(string cle, params object[] v) { s.Append(cle).Append(" : ").Append(string.Join(" | ", v.Select(x => x is double d ? N(d) : x is bool b ? b ? "oui" : "non" : x is string t ? T(t) : Convert.ToString(x, I)))).Append('\n'); }
             s.Append("== ").Append(id.ToString(I)).Append('\n');
-            L("adresse", numero, rue, quartier); L("nature", type, style, destination, annee, lieu); L("forme", forme, formeOrigine); foreach (var u in usages) L("lieu", u.genre, u.origine, u.source); L("etat", standing, etat, usure, sel, distanceMer, groupe); L("reel", niveauxReels, hauteurReelle);
+            L("adresse", numero, rue, quartier); L("nature", type, style, destination, annee, lieu); L("forme", forme, formeOrigine); foreach (var u in usages) L("lieu", u.genre, u.origine, u.source); L("etat", standing, etat, usure, sel, distanceMer, groupe); L("reel", niveauxReels, hauteurReelle); if (contourSource != "" || hauteurSource != "") L("source", contourSource, hauteurSource);
             L("jeu", verrou, faitMain, modele, ouvertureJeu, etatJeu); if (bloc) s.Append("bloc : oui\n"); if (coins.Count > 0) s.Append("coins : ").Append(string.Join(" ", coins)).Append('\n');
             s.Append("contour : ").Append(Points(contour)).Append('\n'); foreach (var c in cours) s.Append("cour : ").Append(Points(c)).Append('\n');
             foreach (var n in niveaux) { L("niveau", n.bas, n.hauteur, n.teinte, n.enduit, n.epoque); if (n.contour != null) s.Append("retrait : ").Append(Points(n.contour)).Append('\n'); }
@@ -114,6 +118,7 @@ namespace TunisNoir.Ville
                     case "lieu": f.usages.Add(new UsageLieu { genre = U(v[0]), origine = (OrigineLieu)Enum.Parse(typeof(OrigineLieu), v[1]), source = U(v[2]) }); break;
                     case "etat": f.standing = D(v[0]); f.etat = D(v[1]); f.usure = D(v[2]); f.sel = D(v[3]); f.distanceMer = D(v[4]); f.groupe = long.Parse(v[5], I); break;
                     case "reel": f.niveauxReels = B(0); f.hauteurReelle = D(v[1]); break;
+                    case "source": f.contourSource = U(v[0]); f.hauteurSource = U(v[1]); break;
                     case "jeu": f.verrou = B(0); f.faitMain = B(1); f.modele = U(v[2]); f.ouvertureJeu = U(v[3]); f.etatJeu = U(v[4]); break;
                     case "bloc": f.bloc = true; break;
                     case "coins": f.coins = reste.Split(' ').Select(E).ToList(); break;

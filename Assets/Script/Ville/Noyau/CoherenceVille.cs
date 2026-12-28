@@ -86,7 +86,7 @@ namespace TunisNoir.Ville
             foreach (var f in fiches)
             {
                 var b = plan.Batiment(f.id); var p = parcelles[f.id]; var w = parts[f.id]; var d = De(f); P2 c = b.Centre; corrections.TryGetValue(f.id, out var corr);
-                f.quartier = quartiers.Dominant(w).nom; f.rue = p.rue?.voie.RueOuDesservie ?? ""; f.distanceMer = Distance(eaux, c); f.niveauxReels = b.niveauxReels > 0; f.hauteurReelle = b.hauteurReelle; f.notes.AddRange(b.notes);
+                f.quartier = quartiers.Dominant(w).nom; f.rue = p.rue?.voie.RueOuDesservie ?? ""; f.distanceMer = Distance(eaux, c); f.niveauxReels = b.niveauxReels > 0; f.hauteurReelle = b.hauteurReelle; f.contourSource = b.source; f.notes.AddRange(b.notes);
                 foreach (var l in plan.lieux.Where(l => !l.ecarte && l.batiment != f.id).Select(l => (l, d: P2.Distance(l.p, c))).Where(x => x.d < x.l.rayon).OrderBy(x => x.d).ThenBy(x => x.l.source, StringComparer.Ordinal).Take(6)) f.lieuxProches.Add($"{l.l.type} à {l.d:0} m");
                 var lieu = LieuxSpeciaux.De(plan, f.id); f.lieu = lieu?.type ?? ""; string t = f.lieu;
                 f.destination = t switch { "" => "logement", "café" or "restaurant" or "banque" or "commerce" or "poste" or "station-service" or "marché" or "bureau" => t, "hôtel" => "hôtel", "école" or "santé" or "administration" or "spectacle et culture" or "sport" => "public", "usine" or "entrepôt" or "atelier" or "centrale électrique" or "port" or "douane" or "zone fermée" => lieu.batiment == f.id || t is "zone fermée" or "centrale électrique" or "port" ? "technique" : "atelier", _ => "logement" };
@@ -102,7 +102,7 @@ namespace TunisNoir.Ville
                 f.standing = Geo.Borne(f.standing, 5, 95);
 
                 bool cour = b.cours.Count > 0, libre = p.mitoyens.Count == 0; double prof = aire / Math.Max(4, p.principal?.Longueur ?? 8);
-                f.type = b.illisible || lieu != null && lieu.reserve && lieu.batiment == f.id ? TypeBatiment.Reserve : aire < 8 ? TypeBatiment.Abri : aire < 28 && !f.niveauxReels ? TypeBatiment.Annexe : f.destination == "hôtel" ? TypeBatiment.Hotel : f.destination == "public" ? TypeBatiment.Public
+                f.type = b.illisible || lieu != null && lieu.reserve && lieu.batiment == f.id ? TypeBatiment.Reserve : aire < 8 ? TypeBatiment.Abri : aire < (b.source == "" ? 28 : 40) && !f.niveauxReels ? TypeBatiment.Annexe : f.destination == "hôtel" ? TypeBatiment.Hotel : f.destination == "public" ? TypeBatiment.Public
                     : f.destination is "technique" or "atelier" || quartiers.Dominant(w).nom.StartsWith("Le Bac") && aire > 420 ? TypeBatiment.Atelier : f.style == StyleArchi.Ruine ? TypeBatiment.Ruine
                     : f.style == StyleArchi.Etapes ? TypeBatiment.MaisonEtapes : f.style == StyleArchi.Italien && (cour && aire < 320 || !avenue && prof > 11 && aire < 260 && d.Chance("patio", 0.35)) ? TypeBatiment.MaisonPatio
                     : f.style is StyleArchi.Italien or StyleArchi.ArtDeco ? (libre && f.style == StyleArchi.ArtDeco && aire < 320 && !avenue ? TypeBatiment.Villa : niveauxQ > 2.6 && avenue || aire > 260 ? TypeBatiment.ImmeubleAncien : TypeBatiment.MaisonItalienne)
@@ -158,7 +158,7 @@ namespace TunisNoir.Ville
             // Une exception tous les trois îlots au maximum, toujours justifiée
             foreach (var trio in ilots.GroupBy(i => i.numero / 3))
             {
-                var c = trio.SelectMany(i => i.batiments).Where(f => !f.niveauxReels && f.groupe == f.id && f.type is TypeBatiment.Hotel or TypeBatiment.ImmeubleRecent && plan.Batiment(f.id).Aire > 110 && !parcelles[f.id].enCoeurDIlot).OrderByDescending(f => De(f).T("exception")).FirstOrDefault(); if (c == null || !De(c).Chance("exception/oui", 0.6)) continue;
+                var c = trio.SelectMany(i => i.batiments).Where(f => !f.niveauxReels && f.groupe == f.id && f.type is TypeBatiment.Hotel or TypeBatiment.ImmeubleRecent && plan.Batiment(f.id).source == "" && plan.Batiment(f.id).Aire > 110 && !parcelles[f.id].enCoeurDIlot).OrderByDescending(f => De(f).T("exception")).FirstOrDefault(); if (c == null || !De(c).Chance("exception/oui", 0.6)) continue;
                 exceptions.Add(c.id); ilotDe[c.id].exception = true; nombre[c.id] = Math.Min(nombre[c.id] + De(c).Entier("exception/plus", 1, 2), 8); c.notes.Add("plus haut que ses voisins, exprès : " + (c.type == TypeBatiment.Hotel ? "hôtel" : "immeuble récent"));
             }
             // Majorité de logements en rez-de-chaussée, d'architecture simple (PGES 2017, p. 21 et 26). Seulement les maisons inventées, et jamais celle qui ferait baisser un immeuble collé à elle
@@ -168,10 +168,15 @@ namespace TunisNoir.Ville
                 if (!voisins[f.id].Any(v => !Petit(parId[v]) && nombre[v] > 1 + EcartMax(parId[v], f))) nombre[f.id] = 1;
             }
             // La règle des voisins, jusqu'à ce que rien ne change. On ne baisse que les hauteurs inventées.
+            RegleDesVoisins(fiches); Mesures();
+            foreach (long x in exceptions) foreach (long v in voisins[x]) if (nombre[v] + EcartMax(parId[v], parId[x]) < nombre[x]) parId[v].notes.Add($"voisin d'un immeuble trop haut ({x}) : façade à l'ombre");
+        }
+        private void RegleDesVoisins(ICollection<FicheBatiment> qui)
+        {
             for (bool encore = true; encore;)
             {
                 encore = false;
-                foreach (var f in fiches)
+                foreach (var f in qui)
                 {
                     if (f.niveauxReels || exceptions.Contains(f.id)) continue; int n = nombre[f.id];
                     foreach (long v in voisins[f.id]) if (!Petit(parId[v])) n = Math.Min(n, nombre[v] + EcartMax(f, parId[v]));
@@ -179,7 +184,25 @@ namespace TunisNoir.Ville
                     if (n < nombre[f.id]) { nombre[f.id] = Math.Max(1, n); encore = true; }
                 }
             }
-            foreach (long x in exceptions) foreach (long v in voisins[x]) if (nombre[v] + EcartMax(parId[v], parId[x]) < nombre[x]) parId[v].notes.Add($"voisin d'un immeuble trop haut ({x}) : façade à l'ombre");
+        }
+        /// <summary>Les hauteurs mesurées par satellite, dans les zones validées. En dernier : le reste de la ville a déjà tout décidé et ne bouge pas.</summary>
+        private void Mesures()
+        {
+            var ici = fiches.Where(f => plan.complements.Dans(plan.Batiment(f.id).Centre)).ToList(); if (ici.Count == 0) return;
+            foreach (var f in ici)
+            {
+                var b = plan.Batiment(f.id); int n = plan.complements.Niveaux(f.id, b.Centre); if (n == 0 || f.niveauxReels || b.illisible) continue;
+                nombre[f.id] = n; f.niveauxReels = true; f.hauteurSource = "satellite"; f.notes.RemoveAll(x => x.StartsWith("plus haut que ses voisins")); exceptions.Remove(f.id); f.type = TypeSelonNiveaux(f.type, n, parcelles[f.id].mitoyens.Count == 0);
+            }
+            RegleDesVoisins(ici);
+        }
+        /// <summary>Une hauteur mesurée a raison contre un type inventé : une villa de quatre étages est un immeuble.</summary>
+        public static TypeBatiment TypeSelonNiveaux(TypeBatiment t, int n, bool libre)
+        {
+            if (t is TypeBatiment.Reserve or TypeBatiment.Atelier or TypeBatiment.Abri or TypeBatiment.Annexe or TypeBatiment.Public or TypeBatiment.Hotel or TypeBatiment.Ruine or TypeBatiment.Chantier) return t;
+            (int bas, int haut) = Bornes(t); if (n >= bas && n <= haut) return t;
+            if (n < bas) return t == TypeBatiment.LogementCollectif && n >= 2 ? TypeBatiment.ImmeubleModerne : t == TypeBatiment.ImmeubleRecent && n == 2 ? TypeBatiment.ImmeubleModerne : libre ? TypeBatiment.Villa : TypeBatiment.MaisonItalienne;
+            return n <= 5 && t is TypeBatiment.MaisonItalienne or TypeBatiment.MaisonPatio ? n == 3 ? TypeBatiment.MaisonItalienne : TypeBatiment.ImmeubleAncien : TypeBatiment.ImmeubleModerne;
         }
         /// <summary>Un abri ou une annexe ne force pas tout l'îlot à rester bas.</summary>
         public static bool Petit(FicheBatiment f) => f.type is TypeBatiment.Abri or TypeBatiment.Annexe or TypeBatiment.Reserve or TypeBatiment.Atelier or TypeBatiment.Ruine;

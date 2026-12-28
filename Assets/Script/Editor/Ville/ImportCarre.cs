@@ -12,7 +12,7 @@ using UnityEngine;
 /// <summary>
 /// D'un fichier de fiches (.carre, du texte suivi par Git) aux maillages. Rien n'est tiré au sort ici : effacer le résultat et le refaire donne la même chose.
 /// </summary>
-[ScriptedImporter(17, "carre")]
+[ScriptedImporter(18, "carre")]
 public class ImportCarre : ScriptedImporter
 {
     public override void OnImportAsset(AssetImportContext ctx)
@@ -77,7 +77,7 @@ public class ImportCarre : ScriptedImporter
 }
 
 /// <summary>La ville entière vue de loin : une silhouette et un sol grossier par carré (fichier .loin).</summary>
-[ScriptedImporter(5, "loin")]
+[ScriptedImporter(6, "loin")]
 public class ImportLoin : ScriptedImporter
 {
     public override void OnImportAsset(AssetImportContext ctx)

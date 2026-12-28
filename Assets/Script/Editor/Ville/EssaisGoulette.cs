@@ -176,6 +176,29 @@ public static class EssaisGoulette
         await b.Placer(b.Pos + new Vector3(0f, 0.5f, -400f)); await b.Attendre(0.6f); b.Vrai("loin du joueur, elles sont rangées", v.Affichees < 80, $"{v.Affichees} affichées");
     }
 
+    /// <summary>Les îlots complétés par les données satellite : chaque bâtiment est là, à la bonne hauteur, hors des rues. Et les cours se voient de l'intérieur.</summary>
+    [Essai("GouletteIlots", 934)]
+    public static async Awaitable GouletteIlotsCompletes(Banc b)
+    {
+        await Ouvrir(b); var plan = VilleCalculee.Plan(); var sol = VilleCalculee.Sol(); var r = LieuxVille.Actif; var fiches = VilleCalculee.Sauvees(); var ici = plan.batiments.Where(x => plan.complements.Dans(x.Centre)).ToList(); var valides = plan.complements.Valides.ToList();
+        b.Vrai("des zones sont validées", plan.complements.zones.Count > 0 && plan.complements.fautes.Count == 0, $"{plan.complements.zones.Count} zones, {ici.Count} bâtiments, {string.Join(" ; ", plan.complements.fautes)}");
+        var absents = valides.Where(m => plan.Batiment(m.id) == null || r.blocs.All(x => x.id != m.id)).Select(m => m.id).ToList(); b.Vrai("chaque bâtiment manquant est dans la ville", absents.Count == 0, $"{valides.Count} à ajouter, absents : {string.Join(", ", absents)}");
+        var faux = ici.Where(x => plan.complements.Niveaux(x.id, x.Centre) is int n && n > 0 && fiches[x.id].hauteurSource == "satellite" && r.blocs.First(y => y.id == x.id).niveaux != n).Select(x => x.id).ToList(); int mesures = ici.Count(x => fiches[x.id].hauteurSource == "satellite"); b.Vrai("les hauteurs mesurées sont appliquées", faux.Count == 0 && mesures > 0, $"{mesures} mesurées sur {ici.Count}, fausses : {string.Join(", ", faux)}");
+        var rue = ici.Where(x => x.source != "" && plan.troncons.Any(t => !t.voie.pont && x.contour.Any(p => Geo.ALigne(t.ligne, p) < t.chaussee * 0.5 - 0.05))).Select(x => x.id).ToList(); b.Vrai("aucun bâtiment ajouté ne mord sur une chaussée", rue.Count == 0, string.Join(", ", rue));
+        // Dans le jeu : un rayon tombe sur chaque toit, à la hauteur de la fiche
+        int vus = 0; var mal = new List<string>(); foreach (var z in plan.complements.zones)
+        {
+            P2 c = Geo.Centre(z.contour); await b.Placer(new Vector3((float)c.x, (float)sol.Hauteur(c) + 25f, (float)c.z)); await Prete(b);
+            foreach (var x in ici.Where(x => Geo.Dedans(z.contour, x.Centre))) { var f = fiches[x.id]; P2 q = x.contour.SelectMany(p => new[] { 0.15, 0.3, 0.5 }.Select(k => p + (x.Centre - p) * k)).Append(x.Centre).First(p => Geo.Dedans(x.contour, p) && Geo.AuContour(x.contour, p) > 0.2 && !x.cours.Any(k => Geo.Dedans(k, p))); float toit = (float)(sol.Seuil(f) + f.Haut); if (!Physics.RaycastAll(new Vector3((float)q.x, 60f, (float)q.z), Vector3.down, 80f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore).Any(h => h.collider.TryGetComponent(out Batiment t) && t.Id == x.id && Mathf.Abs(h.point.y - toit) < 0.4f)) mal.Add(x.id.ToString()); else vus++; }
+        }
+        b.Vrai("chaque toit est à sa place dans le jeu", mal.Count == 0 && vus == ici.Count, $"{vus} toits sur {ici.Count}, ratés : {string.Join(", ", mal.Take(8))}");
+        int murs = 0, percees = 0; foreach (var x in plan.batiments.Where(x => x.cours.Count > 0 && x.cours.Any(k => Geo.Aire(k) > 100)))
+        {
+            foreach (var k in x.cours.Where(k => Geo.Aire(k) > 100)) { P2 c = Geo.Centre(k); if (!Geo.Dedans(k, c) || sol.GenreEn(c) == null) continue; var p = new Vector3((float)c.x, (float)sol.Hauteur(c) + 1.6f, (float)c.z); await b.Placer(p); await Prete(b); for (int a = 0; a < 16; a++) if (Physics.RaycastAll(p, Quaternion.Euler(0f, a * 22.5f, 0f) * Vector3.forward, 90f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore).Any(h => h.collider.TryGetComponent(out Batiment t) && t.Id == x.id)) murs++; else percees++; }
+        }
+        b.Vrai("les murs des cours sont pleins, vus de la cour", murs > 40 && percees == 0, $"{murs} regards arrêtés, {percees} qui traversent");
+    }
+
     [Essai(Gm, 910)]
     public static async Awaitable GouletteEau(Banc b)
     {

@@ -2,7 +2,7 @@
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre 2 3
 == 1226680821
-adresse : 28 | Rue Cheikh Abdelaziz Thaalbi | Avenue Franklin-Roosevelt
+adresse : 34 | Rue Cheikh Abdelaziz Thaalbi | Avenue Franklin-Roosevelt
 nature : MaisonEtapes | Etapes | logement | 1973 | -
 forme : immeuble | Suppose
 etat : 51.364 | 60 | 0 | 0 | 97.314 | 0
@@ -19,21 +19,22 @@ commerce : - | - | non
 == 1226680836
 adresse : 41 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
 nature : ImmeubleAncien | Italien | logement et commerce | 1906 | -
-forme : immeuble | Suppose
+forme : maison | Suppose
 lieu : quincaillerie | Suppose | -
 etat : 93.173 | 60 | 0 | 0 | 82.231 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 245.901,324.775 252.162,319.064 258.584,326.104 252.323,331.815
-niveau : 0 | 12.1 | 28 | lisse | -
+niveau : 0 | 8.3 | 28 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1226680839
-adresse : 8 | Rue Chedly Khaznadar | Avenue Franklin-Roosevelt
+adresse : 5 | Rue Cheikh Abdelaziz Thaalbi | Avenue Franklin-Roosevelt
 nature : MaisonItalienne | Italien | logement | 1902 | -
 forme : immeuble | Suppose
 etat : 64.625 | 60 | 0 | 0 | 121.904 | 0
@@ -63,7 +64,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1226680841
-adresse : 5 | Rue Cheikh Abdelaziz Thaalbi | Avenue Franklin-Roosevelt
+adresse : 7 | Rue Cheikh Abdelaziz Thaalbi | Avenue Franklin-Roosevelt
 nature : MaisonEtapes | Etapes | logement | 1968 | -
 forme : immeuble | Suppose
 etat : 44.843 | 60 | 0 | 0 | 131.628 | 0
@@ -141,11 +142,12 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1369404583
-adresse : 10 | Rue Chedly Khaznadar | Avenue Franklin-Roosevelt
+adresse : 8 | Rue Chedly Khaznadar | Avenue Franklin-Roosevelt
 nature : ImmeubleModerne | Moderne | logement | 1979 | -
 forme : immeuble | Suppose
 etat : 76.894 | 60 | 0 | 0 | 98.944 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 224.163,343.695 244.092,326.78 249.816,333.524 229.888,350.439
@@ -171,7 +173,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1369407874
-adresse : 22 | Rue Cheikh Abdelaziz Thaalbi | Avenue Franklin-Roosevelt
+adresse : 28 | Rue Cheikh Abdelaziz Thaalbi | Avenue Franklin-Roosevelt
 nature : MaisonEtapes | Etapes | logement | 2002 | -
 forme : immeuble | Suppose
 etat : 42.791 | 60 | 0 | 0 | 114.253 | 0
@@ -186,7 +188,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1369407875
-adresse : 24 | Rue Cheikh Abdelaziz Thaalbi | Avenue Franklin-Roosevelt
+adresse : 30 | Rue Cheikh Abdelaziz Thaalbi | Avenue Franklin-Roosevelt
 nature : MaisonPatio | Italien | logement | 1912 | -
 forme : maison | Suppose
 etat : 69.093 | 60 | 0 | 0 | 119.587 | 0
@@ -216,7 +218,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1369407877
-adresse : 26 | Rue Cheikh Abdelaziz Thaalbi | Avenue Franklin-Roosevelt
+adresse : 32 | Rue Cheikh Abdelaziz Thaalbi | Avenue Franklin-Roosevelt
 nature : MaisonEtapes | Etapes | logement | 2001 | -
 forme : immeuble | Suppose
 etat : 39.419 | 60 | 0 | 0 | 113.159 | 0
@@ -241,6 +243,38 @@ jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 281.831,357.507 270.658,367.735 273.456,370.618 267.736,375.696 261.618,368.774 278.456,353.768
 niveau : 0 | 15.9 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000122
+adresse : 24 | Rue Cheikh Abdelaziz Thaalbi | Avenue Franklin-Roosevelt
+nature : MaisonItalienne | ArtDeco | logement | 1925 | -
+forme : maison | Suppose
+etat : 90.151 | 60 | 0 | 0 | 89.334 | 0
+reel : oui | 0
+source : satellite (Google) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 222.537,311.646 212.173,320.251 211.672,319.645 207.442,323.139 207.923,323.78 203.776,318.843 218.418,306.686
+niveau : 0 | 7.8 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000124
+adresse : 26 | Rue Cheikh Abdelaziz Thaalbi | Avenue Franklin-Roosevelt
+nature : MaisonItalienne | ArtDeco | logement | 1923 | -
+forme : immeuble | Suppose
+etat : 65.369 | 60 | 0 | 0 | 92.036 | 0
+reel : oui | 0
+source : satellite (Google) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 228.707,316.799 232.8,313.418 241.206,323.595 226.523,335.724 228.265,337.833 224.831,340.67 223.052,338.516 221.323,339.944 207.442,323.139 211.672,319.645 214.145,322.639 225.669,313.121
+niveau : 0 | 4 | 31 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

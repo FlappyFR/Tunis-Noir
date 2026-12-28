@@ -18,6 +18,9 @@ public static class ImagesGoulette
     /// <summary>Les plaques de rue provisoires, sur un mur et sur un poteau.</summary>
     [Essai("GouletteImagesPlaques", 932)]
     public static async Awaitable GouletteImagesDesPlaques(Banc b) => b.Egal("quatre images des plaques", await Photographier(b, Plaques), 4);
+    /// <summary>Les îlots pilotes du dossier d'urbanisme.</summary>
+    [Essai("GouletteImagesIlots", 933)]
+    public static async Awaitable GouletteImagesDesIlots(Banc b) => b.Egal("sept images des îlots pilotes", await Photographier(b, Ilots), 7);
 
     private static async Awaitable<int> Photographier(Banc b, System.Func<IEnumerable<Vue>> vues)
     {
@@ -34,6 +37,14 @@ public static class ImagesGoulette
         return prises;
     }
 
+    /// <summary>Les deux îlots pilotes, d'en haut et depuis la rue. Avant et après : le nom de l'image dit lequel.</summary>
+    private static IEnumerable<Vue> Ilots()
+    {
+        string quand = VilleCalculee.Plan().complements.zones.Count > 0 ? "apres" : "avant"; Vue Haut(string nom, float x, float z, float dx, float dz, float y) => new Vue { nom = $"ilot_{nom}_{quand}", heure = 10f, oeil = new Vector3(x + dx, y, z + dz), cible = new Vector3(x, 4f, z), champ = 50f };
+        Vue Rue(string nom, string rue, P2 pres, float devant, float cote) { SceneGoulette.Trottoir(rue, pres, 1.0, out var p, out var s); return new Vue { nom = $"ilot_{nom}_{quand}", heure = 10f, oeil = p + Vector3.up * 1.65f, cible = p + s * new Vector3(cote, 0f, devant) + Vector3.up * 4f, champ = 62f }; }
+        yield return Haut("roosevelt_1_ciel", 217f, 301f, 85f, -75f, 80f); yield return Rue("roosevelt_2_avenue", "Avenue Franklin Roosevelt", new P2(215, 265), 30f, 4f); yield return Rue("roosevelt_3_ibn_rochd", "Rue Ibn Rochd", new P2(245, 325), 25f, 0f);
+        yield return Haut("sicile_1_ciel", -357f, -265f, -100f, -85f, 95f); if (quand == "apres") yield return Haut("sicile_4_cours", -375f, -340f, -55f, -50f, 70f); yield return Rue("sicile_2_hannibal", "Rue Hannibal", new P2(-357, -265), 30f, 4f); yield return Rue("sicile_3_scipion", "Rue Scipion", new P2(-357, -265), 25f, 4f);
+    }
     private static IEnumerable<Vue> Plaques()
     {
         var r = LieuxVille.Actif; Vue De(string nom, string rue, SupportPanneau s, float recul, float cote) { var p = r.panneaux.Where(q => q.support == s).OrderBy(q => r.rues[q.rue].nom == rue ? 0 : 1).First(); Vector3 f = Quaternion.Euler(0f, p.angle, 0f) * Vector3.forward, d = Vector3.Cross(Vector3.up, f), c = p.place + (s == SupportPanneau.Mur ? Vector3.zero : Vector3.up * 2.4f); return new Vue { nom = nom, heure = 11f, oeil = new Vector3(c.x, c.y - 1.05f, c.z) + f * recul + d * cote, cible = c - Vector3.up * 0.15f, champ = 55f }; }

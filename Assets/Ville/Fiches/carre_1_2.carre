@@ -145,7 +145,8 @@ nature : ImmeubleModerne | Moderne | restaurant | 1967 | restaurant
 forme : immeuble | Suppose
 lieu : restaurant | Proche | n6361188286
 etat : 77.509 | 60 | 0 | 0 | 69.254 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 205.868,261.182 196.567,269.162 195.613,269.889 187.275,260.392 197.433,251.522
@@ -156,16 +157,16 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1369404589
-adresse : 5 | Rue Ibn Rochd | Avenue Franklin-Roosevelt
-nature : ImmeubleModerne | Moderne | logement et commerce | 1962 | -
+adresse : 18 | Rue Cheikh Abdelaziz Thaalbi | Avenue Franklin-Roosevelt
+nature : ImmeubleModerne | Moderne | logement | 1962 | -
 forme : immeuble | Suppose
-lieu : marchand de légumes | Suppose | -
 etat : 74.012 | 60 | 0 | 0 | 94.458 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 183.885,273.269 188.117,278.112 185.804,280.258 186.417,280.946 185.286,282.117 177.376,289.276 167.885,278.414 179.408,268.345
-niveau : 0 | 10.4 | 29 | lisse | -
+niveau : 0 | 9.6 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -188,26 +189,28 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1369407879
-adresse : 18 | Rue Cheikh Abdelaziz Thaalbi | Avenue Franklin-Roosevelt
-nature : MaisonItalienne | ArtDeco | logement | 1948 | -
+adresse : 20 | Rue Cheikh Abdelaziz Thaalbi | Avenue Franklin-Roosevelt
+nature : ImmeubleAncien | ArtDeco | logement | 1948 | -
 forme : immeuble | Suppose
 etat : 63.711 | 60 | 0 | 0 | 94.727 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 192.114,289.52 184.129,296.807 177.31,289.335 182.448,284.707 185.323,282.118
-niveau : 0 | 11.6 | 32 | lisse | -
+niveau : 0 | 15.4 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1369407880
-adresse : 7 | Rue Ibn Rochd | Avenue Franklin-Roosevelt
+adresse : 5 | Rue Ibn Rochd | Avenue Franklin-Roosevelt
 nature : ImmeubleAncien | Italien | logement | 1919 | -
 forme : immeuble | Suppose
 etat : 72.517 | 60 | 0 | 0 | 81.15 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 179.485,268.43 178.633,267.07 187.199,260.305 195.612,269.889 197.604,268.372 203.106,274.861 194.487,282.083 197.236,285.539 199.361,283.926 200.889,285.854 205.665,282.275 210.29,287.845 204.749,292.095 202.761,290.341 197.246,295.114 185.258,282.047 186.419,280.945 185.804,280.258 188.211,278.026
@@ -274,6 +277,22 @@ jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 131.196,257.192 119.965,264.881 112.939,254.618 107.618,258.261 97.894,244.059 105.803,238.643 115.202,252.371 114.236,253.032 116.687,256.612 120.106,254.271 117.667,250.709 123.857,246.472
 niveau : 0 | 15.29 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000131
+adresse : 22 | Rue Cheikh Abdelaziz Thaalbi | Avenue Franklin-Roosevelt
+nature : ImmeubleModerne | Moderne | logement | 1951 | -
+forme : maison | Suppose
+etat : 41.766 | 60 | 0 | 0 | 93.741 | 0
+reel : oui | 0
+source : satellite (Google) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 195.588,296.365 189.322,301.588 185.051,296.463 191.317,291.24
+niveau : 0 | 6.19 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

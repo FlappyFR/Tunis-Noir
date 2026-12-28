@@ -17,6 +17,8 @@ namespace TunisNoir.Ville
         public bool illisible, petit, coupe;
         /// <summary>0 si la carte ne le dit pas.</summary>
         public int niveauxReels; public double hauteurReelle;
+        /// <summary>Vide pour un bâtiment d'OpenStreetMap, sinon la base d'où vient son contour.</summary>
+        public string source = "";
         public readonly List<string> notes = new List<string>();
         public P2 Centre => Geo.Centre(contour);
         public double Aire => Geo.Aire(contour) - cours.Sum(Geo.Aire);
@@ -67,7 +69,7 @@ namespace TunisNoir.Ville
         /// <summary>La terre ferme et l'eau, en contours fermés. Les trous sont dans l'autre sens.</summary>
         public List<List<P2>> terre = new List<List<P2>>(), commune = new List<List<P2>>(), cote = new List<List<P2>>();
         public readonly List<string> rapport = new List<string>();
-        public RuesConnues rues = new RuesConnues();
+        public RuesConnues rues = new RuesConnues(); public Complements complements = new Complements();
         public int batimentsDansLaCarte, colles, coupes, redresses, simplifies;
         private Dictionary<long, BatimentCarte> parId;
         public BatimentCarte Batiment(long id) { if (parId == null) parId = batiments.ToDictionary(b => b.id); return parId.TryGetValue(id, out var v) ? v : null; }
@@ -75,9 +77,9 @@ namespace TunisNoir.Ville
         private static readonly CultureInfo I = CultureInfo.InvariantCulture;
         public static double Metres(string s) { if (s == null) return 0; s = s.Replace("m", "").Replace(',', '.').Trim(); return double.TryParse(s, NumberStyles.Float, I, out var v) ? v : 0; }
 
-        public static PlanVille Construire(CarteOsm osm, ReglagesImport r, RuesConnues rues = null)
+        public static PlanVille Construire(CarteOsm osm, ReglagesImport r, RuesConnues rues = null, Complements complements = null)
         {
-            var p = new PlanVille(); if (rues != null) p.rues = rues;
+            var p = new PlanVille(); if (rues != null) p.rues = rues; if (complements != null) p.complements = complements;
             Paths64 garde = new Paths64();
             if (osm.Relations.TryGetValue(r.limite, out var limite)) garde = Decoupe.Vers(osm.Anneaux(limite, "outer"));
             if (garde.Count == 0) { p.rapport.Add("limite communale introuvable : toute la boîte est gardée"); garde.Add(Boite(r.min, r.max)); }
@@ -85,8 +87,8 @@ namespace TunisNoir.Ville
             if (r.garder != null) garde = Decoupe.Et(garde, new Paths64 { Decoupe.Vers(r.garder) });
             p.commune = Decoupe.De(garde);
 
-            p.LireBatiments(osm);
             p.LireVoies(osm);
+            p.LireBatiments(osm);
             p.LireZones(osm);
             p.LireCote(osm, r);
             LieuxSpeciaux.Lire(p, osm);
@@ -114,6 +116,7 @@ namespace TunisNoir.Ville
                 if (!w.Ferme) { if (osm.Points(w).Any(DansLaCommune)) rapport.Add($"bâtiment {w.id} : contour ouvert, laissé de côté"); continue; }
                 Ajouter(w.id, w.tags, osm.Contour(w), new List<List<P2>>());
             }
+            LireManquants();
             batiments.Sort((a, b) => a.id.CompareTo(b.id));
             batimentsDansLaCarte = batiments.Count;
             Chevauchements(true);
@@ -121,6 +124,20 @@ namespace TunisNoir.Ville
             Chevauchements(false);
             foreach (var b in batiments) if (!b.coupe && !b.illisible && Contours.EcartALaCarte(b.contour, b.brut) > Contours.BougeMax) { b.contour = Contours.EcartALaCarte(b.carte, b.brut) <= Contours.BougeMax ? b.carte : b.brut; b.notes.Add("contour de la carte gardé tel quel : le nettoyage le déplaçait trop"); }
             foreach (var b in batiments) if (b.Aire < 8) { b.petit = true; b.notes.Add("moins de 8 m² : abri ou local technique"); }
+        }
+
+        /// <summary>Les bâtiments vus par satellite, dans les zones validées. Ce qui déborde sur une rue est recoupé : le tracé des rues est plus sûr.</summary>
+        private void LireManquants()
+        {
+            var l = complements.Valides.ToList(); if (l.Count == 0) return; var rues = new Paths64();
+            foreach (var v in voies.Where(v => !v.pont)) rues.AddRange(Decoupe.Ruban(new[] { v.ligne }, (v.mesure != null && v.mesure.chaussee > 0 ? v.mesure.chaussee : Math.Min(v.chaussee > 0 ? v.chaussee : 6, 7.5)) * 0.5 + (v.classe <= ClasseVoie.Habitation ? 1 : 0.3)));
+            rues = Decoupe.Union(rues);
+            foreach (var m in l)
+            {
+                var c = m.contour; double avant = Geo.Aire(c), dessus = Decoupe.Aire(Decoupe.Et(new Paths64 { Decoupe.Vers(c) }, rues));
+                if (dessus > 0.5) { c = Decoupe.De(Decoupe.Moins(new Paths64 { Decoupe.Vers(c) }, rues)).OrderByDescending(Geo.Aire).FirstOrDefault(); if (c == null || Geo.Aire(c) < 8 || Geo.Aire(c) < avant * 0.4) { rapport.Add($"bâtiment {m.id} : surtout sur une rue, laissé de côté"); continue; } }
+                int n = batiments.Count; Ajouter(m.id, new Dictionary<string, string> { ["building"] = "yes" }, c, new List<List<P2>>()); if (batiments.Count == n) continue; var b = batiments[n]; b.source = m.source; b.notes.Add("contour vu par satellite, absent d'OpenStreetMap"); if (dessus > 0.5) b.notes.Add($"débordait sur la rue de {dessus.ToString("0.0", I)} m², recoupé");
+            }
         }
 
         private void Ajouter(long id, Dictionary<string, string> tags, List<P2> brut, List<List<P2>> cours)
@@ -174,7 +191,7 @@ namespace TunisNoir.Ville
             }
             batiments.RemoveAll(enlever.Contains);
         }
-        private static double Precision(BatimentCarte b) => (b.niveauxReels > 0 ? 100 : 0) + (b.tags.Count > 2 ? 20 : 0) + b.carte.Count + b.Aire * 0.0001;
+        private static double Precision(BatimentCarte b) => (b.source != "" ? -1000 : 0) + (b.niveauxReels > 0 ? 100 : 0) + (b.tags.Count > 2 ? 20 : 0) + b.carte.Count + b.Aire * 0.0001;
 
         // ----- Rues et rails -----
         private static readonly Dictionary<string, ClasseVoie> Classes = new Dictionary<string, ClasseVoie>

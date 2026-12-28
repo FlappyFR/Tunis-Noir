@@ -74,8 +74,8 @@ public static class RegistreLieux
 
     private static string Csv(LieuxVille r)
     {
-        var s = new StringBuilder("batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longitude\n"); string N(double v, string f) => v.ToString(f, I);
-        foreach (var b in r.blocs) { CarteOsm.EnDegres(new P2(b.centre.x, b.centre.z), out double lon, out double lat); s.Append(string.Join(",", b.id.ToString(I), b.genre, b.forme, b.niveaux.ToString(I), LieuxSpeciaux.Champ(string.Join(" + ", Enumerable.Range(b.premierLieu, b.lieux).Select(i => r.lieux[i].genre))), LieuxSpeciaux.Champ(Usages.Dire(b.origine)), LieuxSpeciaux.Champ(b.adresse), LieuxSpeciaux.Champ(b.quartier), N(b.centre.x, "0.0"), N(b.centre.z, "0.0"), N(lat, "0.000000"), N(lon, "0.000000"))).Append('\n'); }
+        var s = new StringBuilder("batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longitude,statut,contour,hauteur\n"); string N(double v, string f) => v.ToString(f, I); var fiches = VilleCalculee.Sauvees();
+        foreach (var b in r.blocs) { fiches.TryGetValue(b.id, out var f); CarteOsm.EnDegres(new P2(b.centre.x, b.centre.z), out double lon, out double lat); s.Append(string.Join(",", b.id.ToString(I), b.genre, b.forme, b.niveaux.ToString(I), LieuxSpeciaux.Champ(string.Join(" + ", Enumerable.Range(b.premierLieu, b.lieux).Select(i => r.lieux[i].genre))), LieuxSpeciaux.Champ(Usages.Dire(b.origine)), LieuxSpeciaux.Champ(b.adresse), LieuxSpeciaux.Champ(b.quartier), N(b.centre.x, "0.0"), N(b.centre.z, "0.0"), N(lat, "0.000000"), N(lon, "0.000000"), f?.Statut ?? "", f == null || f.contourSource == "" ? "OpenStreetMap" : f.contourSource, f == null || !f.niveauxReels ? "règle du quartier" : f.hauteurSource == "" ? "carte ou équipe" : f.hauteurSource)).Append('\n'); }
         return s.ToString();
     }
 

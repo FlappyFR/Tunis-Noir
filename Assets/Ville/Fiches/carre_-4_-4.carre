@@ -49,3 +49,35 @@ bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
+== 9000000036
+adresse : 7 | Rue Hammadi Ben Ammar | Petite Sicile
+nature : MaisonItalienne | Italien | logement | 1899 | -
+forme : immeuble | Suppose
+etat : 52.254 | 60 | 0 | 0 | 240.118 | 0
+reel : oui | 0
+source : satellite (Google) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -350.707,-314.522 -347.204,-310.395 -358.034,-301.204 -352.754,-294.983 -356.685,-291.647 -365.467,-301.995
+niveau : 0 | 11.51 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000038
+adresse : 9 | Rue Hammadi Ben Ammar | Petite Sicile
+nature : ImmeubleModerne | Recent | logement | 2022 | -
+forme : immeuble | Suppose
+etat : 56.938 | 60 | 0 | 0 | 208.046 | 0
+reel : oui | 0
+source : satellite (Google) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -330.732,-331.476 -321.949,-321.125 -329.608,-314.626 -338.391,-324.977
+niveau : 0 | 9.2 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

@@ -2,7 +2,7 @@
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre 3 5
 == 1226680312
-adresse : 34 | Rue Cheikh Abdelaziz Thaalbi | Casino
+adresse : 40 | Rue Cheikh Abdelaziz Thaalbi | Casino
 nature : ImmeubleAncien | ArtDeco | logement | 1944 | -
 forme : immeuble | Suppose
 etat : 94.539 | 60 | 0 | 0 | 89.523 | 0
@@ -47,7 +47,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1226680320
-adresse : 11 | Rue Cheikh Abdelaziz Thaalbi | Casino
+adresse : 13 | Rue Cheikh Abdelaziz Thaalbi | Casino
 nature : MaisonEtapes | Etapes | logement | 1969 | -
 forme : immeuble | Suppose
 etat : 50.662 | 60 | 0 | 0 | 117.034 | 0
@@ -62,7 +62,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1226680321
-adresse : 13 | Rue Cheikh Abdelaziz Thaalbi | Casino
+adresse : 15 | Rue Cheikh Abdelaziz Thaalbi | Casino
 nature : ImmeubleRecent | Recent | logement | 2005 | -
 forme : immeuble | Suppose
 etat : 82.254 | 60 | 0 | 0 | 119.928 | 0
@@ -107,7 +107,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1226680609
-adresse : 15 | Rue Cheikh Abdelaziz Thaalbi | Casino
+adresse : 17 | Rue Cheikh Abdelaziz Thaalbi | Casino
 nature : ImmeubleRecent | Recent | logement | 2020 | -
 forme : immeuble | Suppose
 etat : 65.004 | 60 | 0 | 0 | 130.36 | 0

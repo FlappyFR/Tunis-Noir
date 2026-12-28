@@ -6,7 +6,8 @@ adresse : 1 | Rue Hannibal | Petite Sicile
 nature : Villa | Recent | logement | 1999 | -
 forme : villa | Suppose
 etat : 57.705 | 60 | 0 | 0 | 190.682 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -299.816,-275.282 -306.499,-283.461 -291.367,-297.81 -284.604,-289.953
