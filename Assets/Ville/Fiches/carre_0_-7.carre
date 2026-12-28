@@ -7,7 +7,8 @@ nature : Atelier | Etapes | technique | 1987 | zone fermée
 forme : entrepôt | Suppose
 lieu : zone militaire | Terrain | w93164882
 etat : 44.574 | 60 | 0 | 0 | 37.675 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -17.778,-690.699 -13.848,-704.7 -2.211,-701.433 -3.945,-695.254 5.491,-692.605 7.079,-698.261 18.696,-695 14.912,-681.521

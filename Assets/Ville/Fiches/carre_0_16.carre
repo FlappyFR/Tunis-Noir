@@ -7,11 +7,63 @@ nature : Atelier | Moderne | atelier | 1952 | usine
 forme : entrepôt | Suppose
 lieu : usine | Terrain | w93164427
 etat : 53.658 | 60 | 0 | 0 | 1028.655 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 31.579,1720.931 6.061,1688.166 32.105,1667.882 54.965,1697.234 48.657,1702.148 51.314,1705.56
 niveau : 0 | 5.991 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000560
+adresse : 31 | Rue des Usines | Khereddine
+nature : Atelier | Recent | atelier | 2002 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 51.808 | 60 | 0 | 0 | 977.055 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 84.859,1656.377 66.183,1669.719 50.037,1647.119 68.713,1633.777
+niveau : 0 | 4.776 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000570
+adresse : 14 | Rue des Usines | Khereddine
+nature : Atelier | Etapes | atelier | 1971 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 37.066 | 60 | 0 | 0 | 965.804 | 0
+reel : non | 0
+source : satellite (Google) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 65.136,1610.488 58.277,1615.782 55.107,1611.675 56.788,1610.377 54.819,1607.827 59.944,1603.762
+niveau : 0 | 5.062 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000572
+adresse : 0 | - | Khereddine
+nature : Atelier | ArtDeco | atelier | 1945 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 60.258 | 60 | 0 | 0 | 942.567 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 112.841,1632.945 95.476,1648.945 79.774,1631.904 97.139,1615.904
+niveau : 0 | 4.539 | 30 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

@@ -1,3 +1,105 @@
 # Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre -2 16
+== 9000000552
+adresse : 13 | Rue Ibn El Nafis | Khereddine
+nature : Atelier | Moderne | atelier | 1978 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 49.135 | 60 | 0 | 0 | 1148.87 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -115.937,1685.095 -102.626,1678.237 -95.053,1692.937 -108.364,1699.795
+niveau : 0 | 5.568 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000553
+adresse : 8 | Rue Ibn El Nafis | Khereddine
+nature : Atelier | Moderne | atelier | 1952 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 80.621 | 60 | 0 | 0 | 1220.422 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -185.548,1669.06 -181.328,1666.619 -179.151,1670.37 -181.836,1671.923 -170.826,1690.822 -172.798,1691.954 -167.614,1700.876 -171.371,1703.04 -172.513,1701.087 -178.607,1704.594 -182.274,1698.291 -185.561,1700.184 -196.088,1685.662 -207.22,1666.552 -192.088,1657.818
+niveau : 0 | 5.905 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000556
+adresse : 12 | Rue Ibn El Nafis | Khereddine
+nature : Atelier | ArtDeco | atelier | 1923 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 82.716 | 60 | 0 | 0 | 1192.345 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -166.806,1642.712 -147.048,1673.088 -161.717,1682.543 -182.789,1650.159 -173.426,1642.917 -169.866,1640.624 -168.928,1640.282
+niveau : 0 | 4.965 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000577
+adresse : 14 | Rue Ibn El Nafis | Khereddine
+nature : Atelier | ArtDeco | atelier | 1942 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 89.394 | 60 | 0 | 0 | 1163.102 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -143.345,1623.244 -141.299,1625.375 -139.588,1627.999 -123.074,1656.187 -137.983,1664.841 -140.214,1662.157 -141.425,1660.416 -157.72,1632.6 -152.373,1628.609 -144.372,1623.05
+niveau : 0 | 5.713 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000580
+adresse : 10 | Rue Ibn El Nafis | Khereddine
+nature : Atelier | Moderne | atelier | 1982 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 75.503 | 60 | 0 | 0 | 1204.657 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -212.956,1607.659 -198.15,1597.942 -176.025,1631.656 -190.831,1641.372
+niveau : 0 | 5.148 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000582
+adresse : 16 | Rue Ibn El Nafis | Khereddine
+nature : Atelier | Moderne | atelier | 1971 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 56.535 | 60 | 0 | 0 | 1119.526 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -113.35,1648.237 -134.933,1613.834 -94.468,1588.448 -72.885,1622.85
+niveau : 0 | 6.301 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

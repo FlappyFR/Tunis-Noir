@@ -1,3 +1,19 @@
 # Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre 2 14
+== 9000000416
+adresse : 2 | Rue Omar Khayyam | Khereddine
+nature : Annexe | Moderne | logement | 1967 | terrain vide
+forme : annexe | Suppose
+etat : 65.64 | 60 | 0 | 0 | 764.714 | 0
+reel : non | 0
+source : satellite (Microsoft) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 215.466,1469.576 219.888,1466.657 223.73,1472.478 219.307,1475.397
+niveau : 0 | 2.691 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

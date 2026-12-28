@@ -2,11 +2,12 @@
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre 1 -9
 == 26207501
-adresse : 9 | Quai des Pêcheurs | Le Bac et bord du port
+adresse : 11 | Quai des Pêcheurs | Le Bac et bord du port
 nature : Atelier | Etapes | logement | 1991 | -
 forme : entrepôt | Suppose
 etat : 14.782 | 60 | 0 | 0 | 242.354 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 148.185,-844.066 162.466,-855.496 189.14,-822.17 174.86,-810.74
@@ -17,11 +18,12 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 93164163
-adresse : 11 | Quai des Pêcheurs | Le Bac et bord du port
+adresse : 13 | Quai des Pêcheurs | Le Bac et bord du port
 nature : Atelier | Etapes | logement | 2000 | -
 forme : entrepôt | Suppose
 etat : 17.338 | 60 | 0 | 0 | 200.924 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 152.334,-802.901 146.915,-798.564 149.529,-795.299 130.699,-780.229 124.515,-787.955 135.439,-796.697 112.463,-825.404 125.798,-836.037
@@ -36,7 +38,8 @@ adresse : 6 | Rue des Chalutiers | Le Bac et bord du port
 nature : Atelier | Moderne | logement | 1964 | -
 forme : entrepôt | Suppose
 etat : 33.887 | 60 | 0 | 0 | 207.99 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 81.068,-847.253 87.617,-850.005 95.924,-851.515 103.972,-851.259 111.27,-848.507 118.568,-844.246 125.789,-836.03 112.447,-825.392 106.746,-832.46 94.915,-822.939 77.294,-844.49
@@ -47,15 +50,32 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1365839888
-adresse : 7 | Quai des Pêcheurs | Le Bac et bord du port
+adresse : 9 | Quai des Pêcheurs | Le Bac et bord du port
 nature : MaisonEtapes | Etapes | logement | 1976 | -
 forme : maison | Suppose
 etat : 15.773 | 60 | 0 | 0 | 259.723 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 205.369,-831.599 194.678,-822.958 189.532,-829.325 186.77,-827.092 181.175,-834.014 192.59,-843.24 197.086,-837.678 199.124,-839.325
-niveau : 0 | 3.1 | 30 | lisse | -
+niveau : 0 | 6.2 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000008
+adresse : 1 | Rue des Mareyeurs | Le Bac et bord du port
+nature : Annexe | Etapes | logement | 1961 | -
+forme : annexe | Suppose
+etat : 19.019 | 60 | 0 | 0 | 234.459 | 0
+reel : non | 0
+source : satellite (Google) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 111.261,-866.64 112.627,-864.432 108.683,-861.991 107.317,-864.199
+niveau : 0 | 2.559 | 28 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

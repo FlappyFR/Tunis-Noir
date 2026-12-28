@@ -37,11 +37,28 @@ adresse : 0 | - | Khereddine
 nature : Villa | Moderne | logement | 1961 | plage
 forme : villa | Suppose
 etat : 72.547 | 60 | 0 | 0 | 22.588 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 662.911,562.693 667.922,557.658 674.872,564.576 669.861,569.61
-niveau : 0 | 3.2 | 30 | lisse | -
+niveau : 0 | 6.4 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000121
+adresse : 0 | - | Khereddine
+nature : Annexe | Etapes | logement | 1970 | plage
+forme : annexe | Suppose
+etat : 53.674 | 60 | 0 | 0 | 10.22 | 0
+reel : non | 0
+source : satellite (Google) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 678.247,555.203 681.548,556.146 680.673,559.209 677.372,558.266
+niveau : 0 | 2.804 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

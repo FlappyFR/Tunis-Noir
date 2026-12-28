@@ -23,7 +23,8 @@ nature : Atelier | Moderne | technique | 1951 | centrale électrique
 forme : entrepôt | Suppose
 lieu : centrale électrique | Terrain | w93164455
 etat : 24.668 | 60 | 0 | 0 | 1281.079 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -1445.034,-274.397 -1430.618,-267.972 -1433.041,-262.534 -1447.457,-268.959

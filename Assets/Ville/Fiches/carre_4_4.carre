@@ -7,26 +7,28 @@ nature : ImmeubleAncien | ArtDeco | logement et commerce | 1938 | -
 forme : immeuble | Suppose
 lieu : restaurant | Suppose | -
 etat : 88.24 | 60 | 0 | 0 | 30.072 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 426.958,481.316 428.612,482.795 422.913,489.171 419.853,486.436 423.761,482.065 421.241,479.812 419.449,481.816 415.063,477.895 429.738,461.477 438.051,468.907
-niveau : 0 | 12.07 | 30 | lisse | -
+niveau : 0 | 15.87 | 30 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1226680310
-adresse : 84 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
+adresse : 86 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
 nature : ImmeubleModerne | Moderne | logement | 1977 | -
-forme : immeuble | Suppose
+forme : maison | Suppose
 etat : 79.445 | 60 | 0 | 0 | 42.406 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 444.278,486.774 448.115,490.578 444.788,493.933 446.467,495.597 439.389,502.738 433.873,497.27
-niveau : 0 | 12.8 | 30 | lisse | -
+niveau : 0 | 6.4 | 30 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -34,22 +36,23 @@ partage : -1 | 0 | -1
 commerce : - | - | non
 == 1365940015
 adresse : 78 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
-nature : ImmeubleAncien | ArtDeco | logement et commerce | 1929 | -
+nature : ImmeubleModerne | ArtDeco | logement et commerce | 1929 | -
 forme : immeuble | Suppose
 lieu : salle de sport | Suppose | -
 etat : 72.132 | 60 | 0 | 0 | 32.403 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 382.856,444.107 394.446,433.098 395.427,434.386 397.622,432.044 404.368,440.567 406.179,439.435 413.834,447.958 411.862,449.689 420.347,459.566 408.231,471.107 405.429,469.975 397.551,461.297 399.371,459.188 392.171,450.144 390.502,451.575
-niveau : 0 | 15.9 | 29 | lisse | -
+niveau : 0 | 23.5 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1365940016
-adresse : 57 | Avenue de la République | Avenue Franklin-Roosevelt
+adresse : 59 | Avenue de la République | Avenue Franklin-Roosevelt
 nature : ImmeubleRecent | Recent | restaurant | 2018 | restaurant
 forme : immeuble | Suppose
 lieu : bar | Carte | n13352808601
@@ -65,7 +68,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1365940017
-adresse : 82 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
+adresse : 84 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
 nature : Annexe | ArtDeco | logement | 1924 | -
 forme : annexe | Suppose
 etat : 82.765 | 60 | 0 | 0 | 42.494 | 0
@@ -80,30 +83,48 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1367357729
-adresse : 61 | Avenue de la République | Front de mer
+adresse : 63 | Avenue de la République | Front de mer
 nature : MaisonEtapes | Etapes | logement | 2000 | -
 forme : immeuble | Suppose
 etat : 71.646 | 60 | 0 | 0 | 27.763 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 476.799,483.303 492.707,489.695 486.961,495.033 475.032,505.42 465.53,495.077
-niveau : 0 | 9.3 | 31 | lisse | -
+niveau : 0 | 12.4 | 31 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1367357730
-adresse : 59 | Avenue de la République | Avenue Franklin-Roosevelt
+adresse : 61 | Avenue de la République | Avenue Franklin-Roosevelt
 nature : ImmeubleRecent | Recent | logement | 2019 | -
 forme : immeuble | Suppose
 etat : 87.946 | 60 | 0 | 0 | 24.123 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 447.462,482.803 444.759,484.945 441.252,481.328 448.328,473.914 450.478,475.157 451.79,475.157 455.537,471.329 471.074,479.947 465.23,487.516 463.036,486.239 457.882,492.915
-niveau : 0 | 9.2 | 29 | lisse | -
+niveau : 0 | 12.2 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000118
+adresse : 82 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
+nature : Annexe | Moderne | logement | 1977 | -
+forme : annexe | Suppose
+etat : 70.718 | 60 | 0 | 0 | 40.343 | 0
+reel : non | 0
+source : satellite (Google) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 432.946,485.143 427.417,491.279 425.169,489.253 430.698,483.117
+niveau : 0 | 2.803 | 31 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

@@ -1,3 +1,173 @@
 # Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre -1 15
+== 9000000428
+adresse : 2 | Rue du Travail | Khereddine
+nature : Annexe | Etapes | atelier | 1990 | usine
+forme : annexe | Suppose
+lieu : usine | Terrain | w93164427
+etat : 23.241 | 60 | 0 | 0 | 1022.712 | 0
+reel : non | 0
+source : satellite (Microsoft) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -37.389,1501.899 -43.421,1506.948 -46.164,1503.671 -40.132,1498.622
+niveau : 0 | 2.712 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000429
+adresse : 1 | Rue Pythagore | Khereddine
+nature : Atelier | Recent | atelier | 2018 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 63.259 | 60 | 0 | 0 | 1001.635 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -37.52,1508.58 -9.042,1487.485 5.567,1507.206 -5.738,1515.58 -5.274,1516.206 -25.97,1531.842 -40.065,1512.814 -36.397,1510.097
+niveau : 0 | 5.051 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000440
+adresse : 0 | - | Khereddine
+nature : Atelier | Etapes | atelier | 1996 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 51.786 | 60 | 0 | 0 | 998.186 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -17.038,1529.874 -0.965,1519.946 1.382,1523.745 -7.253,1529.078 -6.658,1530.041 -14.097,1534.635
+niveau : 0 | 5.846 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000441
+adresse : 4 | Rue du Travail | Khereddine
+nature : Atelier | Recent | atelier | 2022 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 72.874 | 60 | 0 | 0 | 1027.987 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -32.012,1535.2 -41.288,1537.873 -43.319,1530.823 -34.043,1528.15
+niveau : 0 | 5.965 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000442
+adresse : 0 | - | Khereddine
+nature : Annexe | Etapes | atelier | 1993 | usine
+forme : annexe | Suppose
+lieu : usine | Terrain | w93164427
+etat : 53.88 | 60 | 0 | 0 | 1015.778 | 0
+reel : non | 0
+source : satellite (Google) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -22.569,1529.273 -20.386,1532.107 -26.837,1537.077 -29.068,1534.182
+niveau : 0 | 2.631 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000443
+adresse : 8 | Rue du Travail | Khereddine
+nature : Atelier | Moderne | atelier | 1957 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 49.238 | 60 | 0 | 0 | 996.148 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -32.124,1549.076 -23.62,1542.978 -21.244,1546.292 15.913,1519.648 27.267,1535.481 -10.069,1562.254 -14.998,1555.38 -21.009,1559.691 -23.763,1555.85 -26.076,1557.509
+niveau : 0 | 5.753 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000444
+adresse : 0 | - | Khereddine
+nature : Atelier | Moderne | atelier | 1969 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 65.628 | 60 | 0 | 0 | 1025.574 | 0
+reel : oui | 0
+source : satellite (Google) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -28.987,1534.286 -26.839,1537.075 -36.859,1544.791 -38.936,1541.948
+niveau : 0 | 5.549 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000445
+adresse : 6 | Rue du Travail | Khereddine
+nature : Atelier | Moderne | atelier | 1975 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 87.418 | 60 | 0 | 0 | 1035.182 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -37.32,1544.16 -41.112,1546.786 -48.04,1536.784 -44.5,1534.333
+niveau : 0 | 5.106 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000585
+adresse : 0 | - | Khereddine
+nature : Atelier | Moderne | atelier | 1966 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 63.803 | 60 | 0 | 0 | 1071.432 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -77.091,1596.772 -53.7,1582.56 -43.012,1600.15 -66.403,1614.362
+niveau : 0 | 5.969 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000591
+adresse : 1 | Rue Ibn Zohr | Khereddine
+nature : Atelier | Moderne | atelier | 1978 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 48.84 | 60 | 0 | 0 | 1075.655 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -54.494,1568.781 -85.111,1587.195 -98.024,1565.724 -67.406,1547.31
+niveau : 0 | 4.765 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

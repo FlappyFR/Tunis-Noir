@@ -2,48 +2,51 @@
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre 1 4
 == 586298603
-adresse : 49 | Avenue Habib Bourguiba | Casino
+adresse : 55 | Avenue Habib Bourguiba | Casino
 nature : ImmeubleAncien | Italien | logement et commerce | 1902 | -
-forme : immeuble | Suppose
+forme : maison | Suppose
 lieu : restaurant | Suppose | -
 etat : 69.459 | 60 | 0 | 0 | 232.76 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 166.683,450.756 151.652,459.172 145.961,449.006 153.031,445.048 151.019,441.453 155.187,439.119 156.892,442.164 160.684,440.041
-niveau : 0 | 12.1 | 31 | lisse | -
+niveau : 0 | 8.3 | 31 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1226681278
-adresse : 12 | Rue de Marrakech | Centre, avenue Habib-Bourguiba
+adresse : 14 | Rue de Marrakech | Centre, avenue Habib-Bourguiba
 nature : MaisonEtapes | Etapes | logement | 1975 | -
 forme : immeuble | Suppose
 etat : 40.754 | 60 | 0 | 0 | 234.782 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 108.892,418.098 120.252,412.741 123.794,420.251 127.129,418.679 130.951,426.785 120.388,431.766 120.971,433.002 113.134,436.698 103.887,417.089 103.094,417.464 100.704,412.395 105.202,410.274
-niveau : 0 | 12.4 | 30 | lisse | -
+niveau : 0 | 9.3 | 30 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1226682013
-adresse : 51 | Avenue Habib Bourguiba | Casino
+adresse : 57 | Avenue Habib Bourguiba | Casino
 nature : ImmeubleAncien | ArtDeco | café | 1937 | café
 forme : immeuble | Suppose
 lieu : café | Carte | n6512178024
 lieu : restaurant | Proche | n8405105408
 etat : 79.985 | 60 | 0 | 0 | 232.202 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 190.537,492.49 183.533,496.297 181.261,492.12 169.62,498.449 160.701,482.045 162.351,481.148 159.544,475.984 154.091,478.948 150.585,472.499 153.808,470.747 151.605,466.696 148.096,468.604 146.554,465.768 153.107,462.205 154.42,464.621 163.743,459.552 162.15,456.623 168.151,453.361 169.996,456.754 166.129,458.857 175.844,476.724 180.569,474.155
-niveau : 0 | 12.1 | 30 | lisse | -
+niveau : 0 | 15.9 | 30 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -55,7 +58,8 @@ nature : ImmeubleModerne | Moderne | logement et commerce | 1950 | -
 forme : immeuble | Suppose
 lieu : vêtements | Suppose | -
 etat : 52.081 | 60 | 0 | 0 | 271.077 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 109.655,447.536 122.244,470.197 115.954,473.493 115.196,471.95 103.686,477.521 92.953,455.559
@@ -66,26 +70,28 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1226682017
-adresse : 18 | Rue de Marrakech | Casino
+adresse : 22 | Rue de Marrakech | Casino
 nature : MaisonPatio | Italien | logement | 1888 | -
 forme : maison | Suppose
 etat : 73.569 | 60 | 0 | 0 | 253.411 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 146.642,490.896 143.593,484.48 151.785,480.588 154.928,487.204 157.474,485.995 158.951,489.102 145.887,495.309 144.315,492.001
-niveau : 0 | 4 | 28 | lisse | -
+niveau : 0 | 7.8 | 28 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1365637988
-adresse : 16 | Rue de Marrakech | Casino
+adresse : 18 | Rue de Marrakech | Casino
 nature : MaisonItalienne | Italien | logement | 1892 | -
 forme : maison | Suppose
 etat : 42.414 | 60 | 0 | 0 | 250.169 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 139.609,460.111 138.426,457.551 128.761,462.017 125.584,455.141 138.393,449.222 142.754,458.658
@@ -96,11 +102,12 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1365637990
-adresse : 14 | Rue de Marrakech | Casino
+adresse : 16 | Rue de Marrakech | Casino
 nature : Villa | ArtDeco | logement | 1942 | -
 forme : villa | Suppose
 etat : 60.321 | 60 | 0 | 0 | 249.584 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 127.478,442.724 130.863,451.971 122.315,455.1 118.93,445.853
@@ -111,15 +118,50 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1369791462
-adresse : 46 | Avenue Habib Bourguiba | Centre, avenue Habib-Bourguiba
-nature : LogementCollectif | Moderne | logement | 1981 | -
+adresse : 44 | Avenue Habib Bourguiba | Centre, avenue Habib-Bourguiba
+nature : ImmeubleModerne | Moderne | logement et commerce | 1981 | -
 forme : immeuble | Suppose
+lieu : pharmacie | Suppose | -
 etat : 71.569 | 60 | 0 | 0 | 184.922 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 165.473,408.229 184.495,395.933 186.574,399.118 194.149,394.213 201.073,402.303 205.266,407.763 220.702,425.308 209.255,435.118 201.546,426.473 198.896,427.25 193.828,420.159 189.795,422.767 184.986,415.387 172.022,423.776 166.446,415.22 168.971,413.589
-niveau : 0 | 12.73 | 29 | lisse | -
+niveau : 0 | 10.33 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000114
+adresse : 53 | Avenue Habib Bourguiba | Casino
+nature : ImmeubleModerne | Recent | logement et commerce | 2020 | -
+forme : immeuble | Suppose
+lieu : poissonnerie | Suppose | -
+etat : 77.384 | 60 | 0 | 0 | 228.146 | 0
+reel : oui | 0
+source : satellite (Google) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 157.274,437.301 139.807,446.818 136.404,440.574 132.686,442.6 129.073,435.969 140.149,429.804 150.204,424.326
+niveau : 0 | 7.2 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000119
+adresse : 20 | Rue de Marrakech | Casino
+nature : Villa | ArtDeco | logement | 1922 | -
+forme : villa | Suppose
+etat : 40.6 | 60 | 0 | 0 | 252.717 | 0
+reel : oui | 0
+source : satellite (Google) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 153.045,478.509 142.766,484.023 140.731,480.229 151.009,474.714
+niveau : 0 | 4 | 31 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

@@ -1,3 +1,71 @@
 # Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre -4 17
+== 9000000496
+adresse : 0 | - | Khereddine
+nature : Atelier | Moderne | atelier | 1964 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 77.213 | 60 | 0 | 0 | 1446.394 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -402.368,1739.451 -380.125,1772.892 -395.049,1782.819 -417.292,1749.379
+niveau : 0 | 5.06 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000498
+adresse : 7 | Rue de Socrate | Khereddine
+nature : Atelier | Moderne | atelier | 1968 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 46.166 | 60 | 0 | 0 | 1385.441 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -318.874,1757.773 -333.114,1767.061 -334.878,1764.378 -334.841,1763.941 -334.952,1763.38 -335.213,1762.872 -344.901,1749.136 -366.778,1715.869 -352.547,1706.592
+niveau : 0 | 4.883 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000521
+adresse : 5 | Rue de Socrate | Khereddine
+nature : Atelier | ArtDeco | atelier | 1944 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 70.463 | 60 | 0 | 0 | 1406.557 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -342.048,1808.491 -362.422,1774.717 -346.285,1764.982 -325.911,1798.757
+niveau : 0 | 5.781 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000544
+adresse : 0 | - | Khereddine
+nature : Atelier | Etapes | atelier | 1995 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 54.64 | 60 | 0 | 0 | 1358.224 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -342.721,1698.499 -327.168,1688.667 -305.172,1723.462 -320.725,1733.294
+niveau : 0 | 5.88 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

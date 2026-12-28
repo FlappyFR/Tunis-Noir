@@ -1,3 +1,183 @@
 # Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre 5 13
+== 9000000372
+adresse : 41 | Rue Abou El Kacem Chebbi | Khereddine
+nature : ImmeubleModerne | Moderne | logement et commerce | 1963 | -
+forme : immeuble | Suppose
+lieu : restauration rapide | Suppose | -
+etat : 58.78 | 60 | 0 | 0 | 370.298 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 593.573,1310.088 587.583,1313.937 586.337,1311.999 574.323,1319.72 569.446,1312.132 587.45,1300.561
+niveau : 0 | 10.34 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000373
+adresse : 32 | Rue de la Gare | Khereddine
+nature : MaisonEtapes | Etapes | logement | 1967 | -
+forme : maison | Suppose
+etat : 41.419 | 60 | 0 | 0 | 400.07 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 563.648,1306.741 564.166,1308.528 560.276,1309.66 559.196,1308.084 555.244,1310.758 554.004,1311.124 550.283,1313.632 546.839,1314.642 538.773,1320.08 537.444,1320.474 532.039,1311.535 535.026,1309.515 535.847,1312.29 537.756,1315.097 538.327,1317.006 547.24,1314.409 545.973,1310.115 551.8,1306.175 554.191,1305.476 553.343,1302.613 558.482,1299.15
+niveau : 0 | 6.18 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000374
+adresse : 30 | Rue de la Gare | Khereddine
+nature : MaisonItalienne | ArtDeco | logement | 1927 | -
+forme : maison | Suppose
+etat : 68.577 | 60 | 0 | 0 | 405.681 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 546.756,1301.408 550.582,1299.388 553.727,1305.343 552.586,1305.945 551.8,1306.175 550.548,1307.021 538.513,1313.376 534.283,1305.365 545.67,1299.352
+niveau : 0 | 7.8 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000375
+adresse : 2 | Rue Imam El Ghazali | Khereddine
+nature : MaisonEtapes | Etapes | logement | 1984 | -
+forme : maison | Suppose
+etat : 32.614 | 60 | 0 | 0 | 391.337 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 568.82,1323.173 561.55,1326.938 556.291,1316.782 563.561,1313.017
+niveau : 0 | 3.1 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000377
+adresse : 3 | Rue Imam El Ghazali | Khereddine
+nature : MaisonEtapes | Etapes | logement | 1961 | -
+forme : maison | Suppose
+etat : 36.496 | 60 | 0 | 0 | 364.416 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 589.29,1327.211 594.905,1324.253 598.786,1331.621 593.171,1334.579
+niveau : 0 | 6.2 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000379
+adresse : 34 | Rue de la Gare | Khereddine
+nature : Villa | Recent | logement | 2017 | -
+forme : villa | Suppose
+etat : 71.396 | 60 | 0 | 0 | 405.75 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 558.941,1332.874 548.18,1339.399 543.177,1330.518 555.324,1324.996
+niveau : 0 | 6.2 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000380
+adresse : 0 | - | Khereddine
+nature : Annexe | Etapes | atelier | 1989 | usine
+forme : annexe | Suppose
+lieu : usine | Terrain | w124542388
+etat : 26.651 | 60 | 0 | 0 | 439.547 | 0
+reel : non | 0
+source : satellite (Microsoft) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 515.261,1340.125 519.038,1337.673 522.197,1342.539 518.421,1344.991
+niveau : 0 | 2.847 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000381
+adresse : 1 | Rue Imam El Ghazali | Khereddine
+nature : Villa | Moderne | logement | 1981 | -
+forme : villa | Suppose
+etat : 41.522 | 60 | 0 | 0 | 398.163 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 571.164,1339.675 575.888,1346.961 559.251,1357.748 554.527,1350.462
+niveau : 0 | 6.4 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000382
+adresse : 12 | Avenue Mohamed V | Khereddine
+nature : LogementCollectif | Moderne | logement | 1966 | -
+forme : immeuble | Suppose
+etat : 75.699 | 60 | 0 | 0 | 378.604 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 605.958,1340.854 610.16,1337.625 620.796,1351.375 587.774,1376.721 591.7,1381.804 580.592,1390.327 566.8,1372.511 563.026,1365.685 579.048,1353.394 582.064,1357.279 587.614,1353.017 582.867,1346.891 581.368,1348.034 575.23,1340.111 582.894,1334.24 587.748,1340.522 599.016,1331.877
+niveau : 0 | 12.8 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000383
+adresse : 0 | - | Khereddine
+nature : Atelier | Recent | atelier | 2021 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w124542388
+etat : 74.65 | 60 | 0 | 0 | 456.414 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 503.909,1365.109 500.417,1360.21 510.075,1353.327 513.566,1358.226
+niveau : 0 | 5.887 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000384
+adresse : 11 | Rue de la Gare | Khereddine
+nature : Atelier | Moderne | atelier | 1977 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w124542388
+etat : 44.533 | 60 | 0 | 0 | 431.162 | 0
+reel : oui | 0
+source : satellite (Google) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 537.392,1378.174 542.074,1375.512 554.359,1397.125 549.677,1399.786
+niveau : 0 | 4.869 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

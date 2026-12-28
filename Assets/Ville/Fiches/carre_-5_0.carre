@@ -7,7 +7,8 @@ nature : MaisonItalienne | Italien | logement | 1904 | -
 forme : maison | Suppose
 lieu : gare | Carte | -
 etat : 34.276 | 60 | 0 | 0 | 454.789 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -426.756,3.677 -422.911,-3.285 -399.066,9.884 -402.911,16.846

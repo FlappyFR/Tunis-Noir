@@ -2,7 +2,7 @@
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre -10 -4
 == 152181881
-adresse : 2 | Rue du Bac | Le Bac et bord du port
+adresse : 8 | Rue du Bac | Le Bac et bord du port
 nature : Annexe | Etapes | technique | 1999 | port
 forme : annexe | Suppose
 lieu : bâtiment du port | Terrain | w93164784
@@ -12,6 +12,22 @@ jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -995.316,-401.913 -992.302,-398.351 -995.334,-395.785 -998.348,-399.347
 niveau : 0 | 2.739 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000078
+adresse : 3 | Rue du Bac | Le Bac et bord du port
+nature : MaisonEtapes | Etapes | logement | 1994 | -
+forme : maison | Suppose
+etat : 5 | 60 | 0 | 0 | 818.043 | 0
+reel : non | 0
+source : satellite (Google) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -978.331,-307.298 -974.993,-309.916 -968.961,-302.226 -972.299,-299.608
+niveau : 0 | 3.1 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

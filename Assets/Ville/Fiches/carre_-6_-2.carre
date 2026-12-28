@@ -6,26 +6,28 @@ adresse : 5 | Rue de Palerme | Petite Sicile
 nature : ImmeubleAncien | Italien | logement | 1891 | -
 forme : immeuble | Suppose
 etat : 40.081 | 60 | 0 | 0 | 482.878 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -522.847,-98.367 -567.289,-130.727 -555.226,-143.467 -514.951,-110.597
-niveau : 0 | 7.8 | 30 | lisse | -
+niveau : 0 | 15.4 | 30 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1004748624
-adresse : 6 | Rue de Palerme | Petite Sicile
+adresse : 4 | Rue de Palerme | Petite Sicile
 nature : ImmeubleAncien | ArtDeco | logement | 1940 | -
 forme : immeuble | Suppose
 etat : 35.401 | 60 | 0 | 0 | 464.624 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -518.528,-126.288 -546.946,-147.207 -548.4,-152.9 -541.236,-161.634 -531.011,-153.854 -534.232,-149.604 -511.855,-134.856 -511.855,-133.979
-niveau : 0 | 11.51 | 30 | lisse | -
+niveau : 0 | 15.31 | 30 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -33,14 +35,15 @@ partage : -1 | 0 | -1
 commerce : - | - | non
 == 1004748626
 adresse : 1 | Rue de Byrsa | Petite Sicile
-nature : LogementCollectif | Moderne | logement | 1963 | -
+nature : ImmeubleModerne | Moderne | logement | 1963 | -
 forme : immeuble | Carte
 etat : 37.82 | 60 | 0 | 0 | 438.345 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -522.097,-154.764 -536.89,-166.095 -511.846,-195.004 -497.391,-181.62
-niveau : 0 | 12.8 | 29 | lisse | -
+niveau : 0 | 9.6 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -51,26 +54,28 @@ adresse : 3 | Rue de Palerme | Petite Sicile
 nature : ImmeubleRecent | Recent | logement | 2021 | -
 forme : immeuble | Suppose
 etat : 69.363 | 60 | 0 | 0 | 504.774 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -597.668,-164.358 -594.636,-168.279 -592.648,-167.481 -590.266,-170.562 -583.973,-166.572 -585.855,-164.7 -574.241,-155.716 -572.683,-157.276 -567.455,-153.232 -569.988,-149.958 -567.953,-148.384 -571.347,-143.997
-niveau : 0 | 9.2 | 32 | lisse | -
+niveau : 0 | 15.2 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1369791457
-adresse : 4 | Rue de Palerme | Petite Sicile
+adresse : 1 | Rue de Marsala | Petite Sicile
 nature : ImmeubleModerne | Moderne | logement | 1952 | -
 forme : immeuble | Suppose
 etat : 43.388 | 60 | 0 | 0 | 473.097 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -573.574,-174.521 -561.14,-188.792 -561.833,-189.396 -556.473,-195.547 -545.373,-185.875 -544.541,-186.829 -538.261,-181.357 -545.789,-172.717 -547.888,-174.546 -551.876,-169.97 -550.373,-168.661 -557.483,-160.501
-niveau : 0 | 9.6 | 31 | lisse | -
+niveau : 0 | 16 | 31 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

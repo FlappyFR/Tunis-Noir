@@ -2,11 +2,12 @@
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre 0 6
 == 1226681976
-adresse : 17 | Rue de l'Avenir | Casino
+adresse : 21 | Rue de l'Avenir | Casino
 nature : ImmeubleAncien | ArtDeco | logement | 1945 | -
 forme : immeuble | Suppose
 etat : 67.98 | 60 | 0 | 0 | 406.613 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 91.835,621.047 96.288,628.947 83.775,636 86.147,640.207 72.906,647.671 75.001,651.389 78.753,649.274 91.242,671.431 79.151,678.247 58.537,641.675 71.03,634.634 70.234,633.222
@@ -17,15 +18,16 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1226682005
-adresse : 19 | Rue de l'Avenir | Casino
-nature : Villa | ArtDeco | logement | 1925 | -
-forme : villa | Suppose
+adresse : 23 | Rue de l'Avenir | Casino
+nature : ImmeubleModerne | ArtDeco | logement | 1925 | -
+forme : immeuble | Suppose
 etat : 62.611 | 60 | 0 | 0 | 397.27 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 92.037,663.836 84.142,651.455 96.714,643.438 104.609,655.818
-niveau : 0 | 7.8 | 28 | lisse | -
+niveau : 0 | 11.6 | 28 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -71,6 +73,70 @@ jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 31.976,662.854 27.819,664.129 25.546,656.721 29.703,655.446
 niveau : 0 | 3.1 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000190
+adresse : 0 | - | Casino
+nature : MaisonItalienne | ArtDeco | logement | 1948 | -
+forme : maison | Suppose
+etat : 38.471 | 60 | 0 | 0 | 396.598 | 0
+reel : oui | 0
+source : satellite (Google) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 68.419,615.895 60.072,621.077 56.98,616.156 65.353,610.957
+niveau : 0 | 4 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000191
+adresse : 0 | - | Casino
+nature : MaisonItalienne | Recent | logement | 2020 | -
+forme : maison | Suppose
+etat : 68.882 | 60 | 0 | 0 | 405.844 | 0
+reel : oui | 0
+source : satellite (Google) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 43.643,610.453 48.506,607.398 54.649,617.175 56.779,615.836 60.128,621.165 53.134,625.559
+niveau : 0 | 3.35 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000192
+adresse : 19 | Rue de l'Avenir | Casino
+nature : Villa | Moderne | logement | 1957 | -
+forme : villa | Suppose
+etat : 58.898 | 60 | 0 | 0 | 387.322 | 0
+reel : oui | 0
+source : satellite (Google) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 87.358,611.315 91.829,618.433 70.71,631.699 66.238,624.581
+niveau : 0 | 3.2 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000193
+adresse : 0 | - | Casino
+nature : Annexe | Recent | logement | 2015 | -
+forme : annexe | Suppose
+etat : 76.659 | 60 | 0 | 0 | 401.813 | 0
+reel : non | 0
+source : satellite (Google) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 59.821,621.953 62.869,621 64.167,625.15 61.12,626.104
+niveau : 0 | 2.758 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

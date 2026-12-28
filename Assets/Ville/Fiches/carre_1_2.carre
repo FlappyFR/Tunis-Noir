@@ -2,16 +2,17 @@
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre 1 2
 == 684999386
-adresse : 46 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
+adresse : 48 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
 nature : ImmeubleRecent | Recent | logement et commerce | 2022 | -
 forme : immeuble | Suppose
 lieu : garage automobile | Suppose | -
 etat : 95 | 60 | 0 | 0 | 40.967 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 193.243,214.6 186.812,207.269 195.919,199.279 202.281,206.742
-niveau : 0 | 16.2 | 29 | lisse | -
+niveau : 0 | 10.2 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -22,11 +23,12 @@ adresse : 3 | Rue Ibn Rochd | Centre, avenue Habib-Bourguiba
 nature : ImmeubleAncien | Italien | logement | 1902 | -
 forme : immeuble | Suppose
 etat : 43.217 | 60 | 0 | 0 | 117.377 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 163.323,284.737 178.58,302.526 164.242,313.402 149.752,295.846
-niveau : 0 | 15.4 | 28 | lisse | -
+niveau : 0 | 7.8 | 28 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -37,7 +39,8 @@ adresse : 1 | Rue Cheikh Abdelaziz Thaalbi | Centre, avenue Habib-Bourguiba
 nature : Villa | ArtDeco | logement | 1943 | -
 forme : villa | Suppose
 etat : 60.892 | 60 | 0 | 0 | 125.211 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 143.801,268.613 132.273,277.868 125.778,270.055 138.483,260.855
@@ -52,7 +55,8 @@ adresse : 2 | Rue Ibn Rochd | Centre, avenue Habib-Bourguiba
 nature : Villa | ArtDeco | logement | 1940 | -
 forme : villa | Suppose
 etat : 67.104 | 60 | 0 | 0 | 122.245 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 135.18,277.306 145.227,269.054 155.018,280.976 144.971,289.228
@@ -65,36 +69,38 @@ commerce : - | - | non
 == 1226680848
 adresse : 3 | Rue Fattouma Bourguiba | Centre, avenue Habib-Bourguiba
 nature : ImmeubleModerne | Moderne | logement | 1973 | -
-forme : immeuble | Suppose
+forme : maison | Suppose
 etat : 40.571 | 60 | 0 | 0 | 125.646 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 123.061,240.492 114.046,248.155 105.613,238.233 114.628,230.57
-niveau : 0 | 12.8 | 31 | lisse | -
+niveau : 0 | 6.4 | 31 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1226680849
-adresse : 29 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
+adresse : 39 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
 nature : MaisonEtapes | Etapes | logement et commerce | 2004 | -
-forme : immeuble | Suppose
+forme : maison | Suppose
 lieu : boucherie | Suppose | -
 etat : 81.503 | 60 | 0 | 0 | 72.445 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 161.223,226.449 170.941,218.328 180.291,229.516 170.574,237.637
-niveau : 0 | 13.1 | 31 | lisse | -
+niveau : 0 | 3.8 | 31 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1226680852
-adresse : 16 | Rue Cheikh Abdelaziz Thaalbi | Avenue Franklin-Roosevelt
+adresse : 22 | Rue Cheikh Abdelaziz Thaalbi | Avenue Franklin-Roosevelt
 nature : Villa | Moderne | logement | 1975 | -
 forme : villa | Suppose
 etat : 72.76 | 60 | 0 | 0 | 92.786 | 0
@@ -113,7 +119,8 @@ adresse : 5 | Rue Fattouma Bourguiba | Avenue Franklin-Roosevelt
 nature : Villa | ArtDeco | logement | 1925 | -
 forme : villa | Suppose
 etat : 83.089 | 60 | 0 | 0 | 78.199 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 154.066,197.551 162.291,207.068 151.314,216.556 149.009,213.889 144.438,217.84 138.517,210.99
@@ -124,23 +131,24 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1226680857
-adresse : 14 | Rue Cheikh Abdelaziz Thaalbi | Avenue Franklin-Roosevelt
+adresse : 20 | Rue Cheikh Abdelaziz Thaalbi | Avenue Franklin-Roosevelt
 nature : ImmeubleAncien | ArtDeco | logement et commerce | 1943 | -
 forme : immeuble | Suppose
 lieu : bureau | Suppose | -
 etat : 70.61 | 60 | 0 | 0 | 102.188 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 134.548,205.368 119.782,218.352 104.328,199.664 113.081,192.784 119.157,199.165 122.708,196.191 125.724,199.742 128.249,197.634
-niveau : 0 | 12.08 | 32 | lisse | -
+niveau : 0 | 8.28 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1369404586
-adresse : 33 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
+adresse : 43 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
 nature : ImmeubleModerne | Moderne | restaurant | 1967 | restaurant
 forme : immeuble | Suppose
 lieu : restaurant | Proche | n6361188286
@@ -157,7 +165,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1369404589
-adresse : 18 | Rue Cheikh Abdelaziz Thaalbi | Avenue Franklin-Roosevelt
+adresse : 24 | Rue Cheikh Abdelaziz Thaalbi | Avenue Franklin-Roosevelt
 nature : ImmeubleModerne | Moderne | logement | 1962 | -
 forme : immeuble | Suppose
 etat : 74.012 | 60 | 0 | 0 | 94.458 | 0
@@ -173,23 +181,23 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1369404591
-adresse : 27 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
-nature : ImmeubleRecent | Recent | restaurant | 2022 | restaurant
-forme : immeuble | Suppose
-lieu : restaurant | Proche | n1453706539
+adresse : 37 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
+nature : Villa | Recent | logement | 2022 | -
+forme : villa | Suppose
 etat : 87.733 | 60 | 0 | 0 | 77.901 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 158.62,214.401 161.586,217.163 166.899,212.73 170.364,216.882 155.343,229.417 149.302,222.177
-niveau : 0 | 13.2 | 30 | lisse | -
+niveau : 0 | 3.2 | 30 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1369407879
-adresse : 20 | Rue Cheikh Abdelaziz Thaalbi | Avenue Franklin-Roosevelt
+adresse : 26 | Rue Cheikh Abdelaziz Thaalbi | Avenue Franklin-Roosevelt
 nature : ImmeubleAncien | ArtDeco | logement | 1948 | -
 forme : immeuble | Suppose
 etat : 63.711 | 60 | 0 | 0 | 94.727 | 0
@@ -221,16 +229,17 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1369407883
-adresse : 31 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
+adresse : 41 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
 nature : ImmeubleRecent | Recent | logement et commerce | 2004 | -
 forme : immeuble | Suppose
 lieu : coiffeur | Suppose | -
 etat : 68.795 | 60 | 0 | 0 | 71.628 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 167.32,244.352 182.849,231.15 194.173,244.471 183.549,253.503 181.167,250.701 179.833,251.548 176.807,247.989 178.545,246.511 176.472,244.073 171.022,248.707
-niveau : 0 | 13.21 | 31 | lisse | -
+niveau : 0 | 10.21 | 31 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -241,7 +250,8 @@ adresse : 0 | - | Centre, avenue Habib-Bourguiba
 nature : MaisonEtapes | Etapes | logement | 1996 | -
 forme : maison | Suppose
 etat : 27.529 | 60 | 0 | 0 | 140.365 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 118.747,285.913 113.6,279.392 125.076,270.333 132.549,279.801 123.878,286.646 121.552,283.699
@@ -252,16 +262,17 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1369791465
-adresse : 38 | Avenue Habib Bourguiba | Centre, avenue Habib-Bourguiba
+adresse : 36 | Avenue Habib Bourguiba | Centre, avenue Habib-Bourguiba
 nature : ImmeubleRecent | Recent | logement et commerce | 2021 | -
 forme : immeuble | Suppose
 lieu : restaurant | Suppose | -
 etat : 93.786 | 60 | 0 | 0 | 154.197 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 89.767,276.991 111.127,259.213 121.245,270.011 109.361,278.767 114.277,286.768 110.744,288.921 113.795,293.87 115.722,292.694 119.068,298.132 123.717,295.291 120.05,290.563 130.631,283.55 138.653,295.08 118.863,310.405 116.382,307.465 110.458,311.97
-niveau : 0 | 16.2 | 28 | lisse | -
+niveau : 0 | 10.2 | 28 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -272,18 +283,35 @@ adresse : 1 | Rue Fattouma Bourguiba | Centre, avenue Habib-Bourguiba
 nature : ImmeubleAncien | Italien | logement | 1915 | -
 forme : immeuble | Suppose
 etat : 33.766 | 60 | 0 | 0 | 132.66 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 131.196,257.192 119.965,264.881 112.939,254.618 107.618,258.261 97.894,244.059 105.803,238.643 115.202,252.371 114.236,253.032 116.687,256.612 120.106,254.271 117.667,250.709 123.857,246.472
-niveau : 0 | 15.29 | 32 | lisse | -
+niveau : 0 | 11.49 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000130
+adresse : 4 | Rue Ibn Rochd | Avenue Franklin-Roosevelt
+nature : Annexe | Moderne | logement | 1951 | -
+forme : annexe | Suppose
+etat : 63.51 | 60 | 0 | 0 | 84.876 | 0
+reel : non | 0
+source : satellite (Google) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 174.433,257.027 177.855,256.538 178.421,260.5 175,260.989
+niveau : 0 | 2.627 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 9000000131
-adresse : 22 | Rue Cheikh Abdelaziz Thaalbi | Avenue Franklin-Roosevelt
+adresse : 28 | Rue Cheikh Abdelaziz Thaalbi | Avenue Franklin-Roosevelt
 nature : ImmeubleModerne | Moderne | logement | 1951 | -
 forme : maison | Suppose
 etat : 41.766 | 60 | 0 | 0 | 93.741 | 0
@@ -293,6 +321,23 @@ jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 195.588,296.365 189.322,301.588 185.051,296.463 191.317,291.24
 niveau : 0 | 6.19 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000133
+adresse : 35 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
+nature : Villa | Moderne | restaurant | 1958 | restaurant
+forme : villa | Suppose
+lieu : restaurant | Carte | n1453706539
+etat : 85.816 | 60 | 0 | 0 | 64.645 | 0
+reel : oui | 0
+source : satellite (Google) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 164.785,202.54 173.315,212.878 170.104,215.527 161.575,205.189
+niveau : 0 | 4.05 | 30 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

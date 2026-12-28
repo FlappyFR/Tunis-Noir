@@ -2,11 +2,12 @@
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre -3 2
 == 1226682752
-adresse : 5 | Rue du Lac | La Goulette Neuve
+adresse : 7 | Rue du Lac | La Goulette Neuve
 nature : MaisonEtapes | Etapes | logement | 1991 | terrain vide
 forme : maison | Suppose
 etat : 32.724 | 60 | 0 | 0 | 411.547 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -207.322,202.242 -201.984,209.221 -210.211,215.514 -215.549,208.535
@@ -17,11 +18,12 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1369794854
-adresse : 7 | Rue du Lac | La Goulette Neuve
+adresse : 9 | Rue du Lac | La Goulette Neuve
 nature : Villa | Moderne | logement | 1957 | terrain vide
 forme : villa | Suppose
 etat : 56.546 | 60 | 0 | 0 | 406.436 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -200.211,211.299 -194.568,219.662 -202.778,225.201 -208.421,216.838
@@ -41,6 +43,22 @@ jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -221.527,206.557 -218.331,212.104 -226.399,216.753 -229.595,211.207
 niveau : 0 | 3.1 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000128
+adresse : 0 | - | La Goulette Neuve
+nature : MaisonItalienne | Italien | logement | 1913 | terrain vide
+forme : maison | Suppose
+etat : 34.314 | 60 | 0 | 0 | 413.357 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -202.565,254.196 -205.374,248.729 -199.131,245.52 -196.321,250.987
+niveau : 0 | 4 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

@@ -1,3 +1,54 @@
 # Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre -4 18
+== 9000000484
+adresse : 0 | - | Khereddine
+nature : Atelier | Moderne | atelier | 1952 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 65.061 | 60 | 0 | 0 | 1466.673 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -377.804,1832.507 -391.997,1841.089 -412.337,1807.452 -398.144,1798.869
+niveau : 0 | 4.641 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000522
+adresse : 0 | - | Khereddine
+nature : Atelier | ArtDeco | atelier | 1944 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 62.358 | 60 | 0 | 0 | 1439.975 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -351.906,1816.292 -370.74,1828.712 -390.898,1798.143 -387.412,1795.844 -390.681,1790.887 -375.333,1780.766
+niveau : 0 | 5.801 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000528
+adresse : 1 | Rue Ibn El Nafis | Khereddine
+nature : Atelier | Moderne | atelier | 1958 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 52.746 | 60 | 0 | 0 | 1407.668 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -339.403,1841.695 -312.293,1824.931 -313.25,1823.383 -288.693,1808.198 -278.995,1823.882 -356.13,1871.58 -363.964,1858.912 -338.496,1843.163
+niveau : 0 | 5.255 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

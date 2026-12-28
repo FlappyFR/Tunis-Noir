@@ -19,7 +19,7 @@ public static class VilleCalculee
     public static void Oublier() { plan = null; sol = null; ville = null; Declarer(); }
     private static string Empreinte()
     {
-        var s = new StringBuilder("sol 6;"); if (Directory.Exists(Osm)) foreach (var f in Directory.GetFiles(Osm, "*.osm").OrderBy(f => f, StringComparer.Ordinal)) s.Append(Path.GetFileName(f)).Append(Hash128.Compute(File.ReadAllText(f))); foreach (var f in new[] { Points, Garages, Noms, Mesures, Zones, File.Exists(Zones) ? Manquants : "" }) if (File.Exists(f)) s.Append(Hash128.Compute(File.ReadAllText(f).Replace("\r", ""))); return s.ToString();
+        var s = new StringBuilder("sol 8;"); if (Directory.Exists(Osm)) foreach (var f in Directory.GetFiles(Osm, "*.osm").OrderBy(f => f, StringComparer.Ordinal)) s.Append(Path.GetFileName(f)).Append(Hash128.Compute(File.ReadAllText(f))); foreach (var f in new[] { Points, Garages, Noms, Mesures, Zones, File.Exists(Zones) ? Manquants : "" }) if (File.Exists(f)) s.Append(Hash128.Compute(File.ReadAllText(f).Replace("\r", ""))); return s.ToString();
     }
     private static void Verifier() { var e = Empreinte(); if (e == empreinte) return; plan = null; sol = null; ville = null; empreinte = e; }
 

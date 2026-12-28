@@ -48,14 +48,15 @@ partage : -1 | 0 | -1
 commerce : - | - | non
 == 685007445
 adresse : 2 | Rue de Raguse | Petite Sicile
-nature : MaisonItalienne | Italien | logement | 1901 | -
+nature : ImmeubleAncien | Italien | logement | 1901 | -
 forme : immeuble | Carte
 etat : 50.26 | 60 | 0 | 0 | 331.02 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -460.423,-310.643 -462.631,-313.516 -465.867,-311.028 -471.573,-318.45 -462.417,-325.488 -460.108,-322.483 -457.646,-324.375 -452.043,-317.086
-niveau : 0 | 7.8 | 28 | lisse | -
+niveau : 0 | 19.2 | 28 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -66,11 +67,12 @@ adresse : 5 | Avenue du 1er Juin 1955 | Petite Sicile
 nature : ImmeubleRecent | Recent | logement | 2020 | -
 forme : immeuble | Carte
 etat : 45.752 | 60 | 0 | 0 | 329.742 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -465.365,-323.841 -467.704,-326.769 -470.639,-324.425 -476.774,-332.106 -467.36,-339.625 -464.919,-336.569 -461.965,-338.929 -455.976,-331.316 -462.193,-326.374
-niveau : 0 | 15.1 | 32 | lisse | -
+niveau : 0 | 9.1 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -81,7 +83,8 @@ adresse : 9 | Avenue du 1er Juin 1955 | Petite Sicile
 nature : Ruine | Ruine | logement | 1920 | -
 forme : immeuble | Carte
 etat : 5 | 60 | 0 | 0 | 315.34 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -453.48,-347.474 -450.746,-349.569 -445.246,-342.394 -454.226,-335.512 -456.65,-338.675 -459.841,-336.23 -465.997,-344.055 -456.462,-351.364
@@ -111,7 +114,8 @@ adresse : 1 | Rue de Raguse | Petite Sicile
 nature : ImmeubleRecent | Recent | logement | 1998 | -
 forme : immeuble | Carte
 etat : 49.688 | 60 | 0 | 0 | 369.561 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -519.16,-299.67 -495.725,-319.066 -487.775,-309.461 -485.233,-311.565 -474.458,-298.547 -484.616,-290.139 -487.856,-294.055 -489.857,-292.399 -493.556,-296.869 -492.392,-297.832 -494.184,-299.997 -493.195,-300.815 -495.436,-303.522 -499.187,-300.417 -496.831,-297.571 -509.052,-287.457
@@ -126,11 +130,12 @@ adresse : 1 | Rue El Edrissi | Petite Sicile
 nature : ImmeubleAncien | Italien | logement | 1901 | -
 forme : immeuble | Suppose
 etat : 13.613 | 60 | 0 | 0 | 315.956 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -452.271,-308.996 -440.869,-317.973 -428.847,-302.827 -439.325,-294.769
-niveau : 0 | 15.4 | 28 | lisse | -
+niveau : 0 | 11.6 | 28 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -142,11 +147,12 @@ nature : ImmeubleModerne | Moderne | logement et commerce | 1978 | tourisme
 forme : immeuble | Suppose
 lieu : site à voir | Carte | n283684315
 etat : 31.202 | 60 | 0 | 0 | 338.484 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -501.43,-387.992 -496.756,-391.337 -482.511,-371.433 -487.561,-367.818 -483.393,-361.995 -488.697,-358.199 -494.811,-366.741 -497.507,-364.812 -502.82,-372.236 -500.61,-373.818 -507.044,-382.808 -500.878,-387.221
-niveau : 0 | 10.4 | 32 | lisse | -
+niveau : 0 | 7.2 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -157,11 +163,12 @@ adresse : 3 | Rue El Edrissi | Petite Sicile
 nature : ImmeubleAncien | Italien | logement | 1901 | -
 forme : immeuble | Suppose
 etat : 33.552 | 60 | 0 | 0 | 301.253 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -424.279,-297.073 -438.933,-315.535 -428.162,-324.007 -413.59,-305.479
-niveau : 0 | 15.4 | 30 | lisse | -
+niveau : 0 | 11.6 | 30 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

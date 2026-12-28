@@ -1,3 +1,37 @@
 # Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre 6 13
+== 9000000371
+adresse : 111 | Avenue Habib Bourguiba | Khereddine
+nature : ImmeubleModerne | Moderne | restaurant | 1978 | restaurant
+forme : immeuble | Suppose
+lieu : restauration rapide | Carte | n6343893967
+etat : 74.157 | 60 | 0 | 0 | 314.715 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 630.006,1315.126 624.629,1305.496 645.94,1293.596 651.318,1303.225
+niveau : 0 | 10.36 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000376
+adresse : 14 | Avenue Mohamed V | Khereddine
+nature : ImmeubleAncien | ArtDeco | logement et commerce | 1948 | -
+forme : immeuble | Suppose
+lieu : banque | Suppose | -
+etat : 75.725 | 60 | 0 | 0 | 327.017 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 627.104,1317.905 630.833,1322.344 639.809,1314.875 648.294,1311.069 645.787,1313.144 652.283,1310.214 653.442,1309.26 655.236,1313.233 652.738,1315.319 654.54,1319.303 645.564,1326.772 644.69,1325.729 626.341,1340.997 625.298,1339.853 618.712,1332.01 616.581,1329.199 618.574,1327.538 615.933,1324.397 611.008,1313.544 622.732,1308.272
+niveau : 0 | 12.1 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

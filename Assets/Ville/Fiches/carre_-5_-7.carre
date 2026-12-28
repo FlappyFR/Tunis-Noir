@@ -7,7 +7,8 @@ nature : Atelier | Moderne | technique | 1979 | port
 forme : entrepôt | Suppose
 lieu : bâtiment du port | Terrain | w93164784
 etat : 28.717 | 60 | 0 | 0 | 287.656 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -438.826,-692.82 -378.333,-699.984 -375.647,-677.299 -436.139,-670.135

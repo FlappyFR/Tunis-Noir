@@ -1,3 +1,51 @@
 # Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre 9 10
+== 9000000304
+adresse : 7 | Impasse de la Plage | Khereddine
+nature : Villa | ArtDeco | logement | 1940 | -
+forme : villa | Suppose
+etat : 53.945 | 60 | 0 | 0 | 2.367 | 0
+reel : non | 0
+source : satellite (Microsoft) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 939.364,1087.549 939.818,1096.097 939.786,1097.333 936.288,1097.233 936.208,1100.418 931.667,1100.307 931.479,1107.354 925.26,1107.199 925.724,1090.142 933.362,1090.342 933.442,1087.39
+niveau : 0 | 4 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000305
+adresse : 11 | Impasse de la Plage | Khereddine
+nature : Annexe | Moderne | logement | 1953 | -
+forme : annexe | Suppose
+etat : 51.433 | 60 | 0 | 0 | 6.224 | 0
+reel : non | 0
+source : satellite (Google) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 926.737,1080.649 927.528,1080.943 928.333,1081.049 929.073,1081.017 929.848,1080.824 930.634,1080.433 930.876,1080.41 930.298,1084.804 925.505,1084.173 926.028,1080.2
+niveau : 0 | 2.553 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000307
+adresse : 11 | Rue du 13 Août | Khereddine
+nature : MaisonEtapes | Etapes | logement | 1979 | -
+forme : maison | Suppose
+etat : 50.562 | 60 | 0 | 0 | 18.534 | 0
+reel : oui | 0
+source : satellite (Google) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 918.169,1070.336 920.869,1075.879 913.976,1079.236 911.277,1073.693
+niveau : 0 | 6.23 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

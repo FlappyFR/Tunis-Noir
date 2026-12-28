@@ -7,7 +7,8 @@ nature : Atelier | Moderne | technique | 1959 | douane
 forme : entrepôt | Suppose
 lieu : douane | Carte | w93164370
 etat : 16.892 | 60 | 0 | 0 | 388.302 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -423.408,-846.232 -390.922,-804.473 -471.32,-740.996 -504.735,-781.324

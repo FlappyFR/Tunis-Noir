@@ -2,15 +2,16 @@
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre 0 -2
 == 703381185
-adresse : 24 | Rue Hassen Bakkouch | Front de mer
+adresse : 26 | Rue Hassen Bakkouch | Front de mer
 nature : ImmeubleAncien | ArtDeco | logement | 1929 | -
 forme : immeuble | Suppose
 etat : 80.912 | 60 | 0 | 0 | 94.066 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -10.06,-118.984 -0.342,-127.243 14.858,-109.407 5.132,-101.118
-niveau : 0 | 15.4 | 32 | lisse | -
+niveau : 0 | 11.6 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -22,11 +23,12 @@ nature : MaisonEtapes | Etapes | café | 1999 | café
 forme : immeuble | Suppose
 lieu : café | Proche | n6301144053
 etat : 58.253 | 60 | 0 | 0 | 70.093 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -5.159,-154.721 -2.176,-157.179 -2.805,-157.942 6.611,-165.702 13.951,-156.796 1.552,-146.578
-niveau : 0 | 13.1 | 30 | lisse | -
+niveau : 0 | 10 | 30 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -68,7 +70,8 @@ adresse : 6 | Rue de Soliman | Front de mer
 nature : MaisonEtapes | Etapes | logement | 1968 | -
 forme : immeuble | Suppose
 etat : 59.927 | 60 | 0 | 0 | 88.971 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 5.159,-128.603 15.227,-137.231 21.738,-129.633 11.669,-121.006
@@ -79,7 +82,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1367987496
-adresse : 26 | Rue Hassen Bakkouch | Front de mer
+adresse : 28 | Rue Hassen Bakkouch | Front de mer
 nature : MaisonEtapes | Etapes | logement et commerce | 1979 | -
 forme : immeuble | Suppose
 lieu : pâtisserie | Suppose | -

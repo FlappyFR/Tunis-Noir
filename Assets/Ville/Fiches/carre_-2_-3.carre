@@ -2,18 +2,19 @@
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre -2 -3
 == 101011801
-adresse : 1 | Rue de la Mosquée | Petite Sicile
-nature : ImmeubleRecent | Recent | banque | 2011 | banque
+adresse : 3 | Rue de la Mosquée | Petite Sicile
+nature : ImmeubleModerne | Recent | banque | 2011 | banque
 forme : immeuble | Suppose
 lieu : banque | Carte | n3164506631
 lieu : agence de voyages | Carte | n14338068949
 lieu : café | Proche | n4929315821
 etat : 54.096 | 60 | 0 | 0 | 89.843 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -216.972,-283.461 -212.966,-293.349 -213.68,-294.447 -220.095,-301.483 -210.861,-309.085 -205.052,-302.781 -185.298,-307.542 -179.829,-318.362 -170.095,-313.823 -173.342,-305.811 -172.602,-301.871 -158.014,-283.494 -155.186,-282.928 -144.274,-285.148 -142.266,-273.995 -154.4,-272.641 -160.717,-250.124 -157.586,-243.677 -166.222,-238.206 -169.167,-242.645 -183.184,-241.624 -185.12,-251.478 -172.611,-252.71 -172.12,-255.895 -164.679,-277.479 -179.963,-294.991 -183.175,-296.212 -201.189,-292.161 -204.151,-290.308 -207.336,-280.209
-niveau : 0 | 10.19 | 32 | lisse | -
+niveau : 0 | 28.19 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -25,11 +26,12 @@ nature : ImmeubleModerne | Moderne | café | 1977 | café
 forme : immeuble | Suppose
 lieu : café | Carte | n6605487368
 etat : 66.985 | 60 | 0 | 0 | 36.922 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -97.995,-287.183 -117.235,-270.709 -122.591,-276.964 -115.451,-283.078 -115.313,-282.924 -109.205,-288.426 -103.477,-293.585
-niveau : 0 | 13.6 | 29 | lisse | -
+niveau : 0 | 10.4 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -41,11 +43,12 @@ nature : ImmeubleRecent | Recent | logement et commerce | 2021 | -
 forme : immeuble | Suppose
 lieu : vêtements | Suppose | -
 etat : 94.265 | 60 | 0 | 0 | 32.716 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -103.829,-293.268 -115.313,-282.924 -126.936,-295.829 -115.383,-306.095
-niveau : 0 | 19.2 | 30 | lisse | -
+niveau : 0 | 10.2 | 30 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -56,7 +59,8 @@ adresse : 0 | - | Front de mer
 nature : ImmeubleRecent | Recent | logement | 2011 | -
 forme : immeuble | Suppose
 etat : 92.896 | 60 | 0 | 0 | 44.963 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -126.904,-295.793 -121.174,-289.432 -115.451,-283.078 -122.497,-277.045 -133.563,-289.939 -126.814,-295.937
@@ -69,13 +73,14 @@ commerce : - | - | non
 == 703382508
 adresse : 0 | - | Front de mer
 nature : MaisonEtapes | Etapes | logement | 1964 | -
-forme : maison | Suppose
+forme : immeuble | Suppose
 etat : 72.034 | 60 | 0 | 0 | 43.972 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -132.795,-305.782 -125.157,-297.41 -133.459,-290.032 -142.578,-300.434 -134.431,-307.576
-niveau : 0 | 6.2 | 28 | lisse | -
+niveau : 0 | 9.3 | 28 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -86,53 +91,57 @@ adresse : 3 | Rue Ali Bacha | Front de mer
 nature : ImmeubleModerne | Moderne | logement | 1953 | -
 forme : immeuble | Suppose
 etat : 78.312 | 60 | 0 | 0 | 63.169 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -93.666,-251.563 -123.066,-227.674 -129.548,-235.643 -100.159,-259.524
-niveau : 0 | 12.8 | 31 | lisse | -
+niveau : 0 | 9.6 | 31 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 703399747
-adresse : 4 | Rue de Bagdad | Avenue Franklin-Roosevelt
+adresse : 6 | Rue de Bagdad | Avenue Franklin-Roosevelt
 nature : MaisonEtapes | Etapes | logement | 1965 | -
-forme : immeuble | Suppose
+forme : maison | Suppose
 etat : 35.594 | 60 | 0 | 0 | 76.68 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -116.479,-220.378 -108.027,-227.607 -97.799,-215.616 -106.236,-208.401
-niveau : 0 | 9.3 | 31 | lisse | -
+niveau : 0 | 3.1 | 31 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 703399749
-adresse : 2 | Rue de Bagdad | Avenue Franklin-Roosevelt
-nature : ImmeubleRecent | Recent | logement | 1998 | -
+adresse : 4 | Rue de Bagdad | Avenue Franklin-Roosevelt
+nature : ImmeubleModerne | Recent | logement | 1998 | -
 forme : immeuble | Suppose
 etat : 95 | 60 | 0 | 0 | 94.403 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -108.442,-205.657 -122.066,-194.715 -133.121,-207.233 -130.165,-210.729 -119.726,-219.102
-niveau : 0 | 9.3 | 29 | lisse | -
+niveau : 0 | 6.3 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 703399750
-adresse : 6 | Avenue Habib Bourguiba | Avenue Franklin-Roosevelt
+adresse : 2 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
 nature : ImmeubleRecent | Recent | restaurant | 2000 | restaurant
 forme : immeuble | Suppose
 lieu : restaurant | Carte | n6274661892
 etat : 95 | 60 | 0 | 0 | 111.809 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -142.039,-218.306 -133.121,-207.233 -136.804,-203.894 -147.432,-195.337 -156.14,-205.635 -153.392,-216.366 -145.598,-222.614
@@ -147,11 +156,12 @@ adresse : 1 | Rue Ali Bacha | Avenue Franklin-Roosevelt
 nature : ImmeubleModerne | Moderne | logement | 1965 | -
 forme : immeuble | Suppose
 etat : 94.863 | 60 | 0 | 0 | 92.442 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -145.591,-222.605 -129.56,-235.657 -126.383,-231.751 -128.636,-229.917 -119.789,-219.051 -130.04,-210.83 -133.33,-214.87 -134.857,-213.627 -140.013,-219.96 -142.048,-218.302
-niveau : 0 | 9.47 | 31 | lisse | -
+niveau : 0 | 6.27 | 31 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -167,6 +177,22 @@ jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -112.134,-231.601 -109.875,-228.17 -117.611,-223.076 -119.87,-226.508
 niveau : 0 | 6.4 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000098
+adresse : 2 | Rue de Bagdad | Avenue Franklin-Roosevelt
+nature : Annexe | Recent | logement | 2016 | -
+forme : annexe | Suppose
+etat : 82.55 | 60 | 0 | 0 | 106.641 | 0
+reel : non | 0
+source : satellite (Microsoft) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -134.895,-201.586 -131.948,-203.922 -128.115,-199.086 -131.036,-196.771
+niveau : 0 | 2.72 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

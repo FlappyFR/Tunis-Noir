@@ -7,7 +7,8 @@ nature : Atelier | Etapes | technique | 2001 | port
 forme : entrepôt | Suppose
 lieu : bâtiment du port | Terrain | w93164784
 etat : 25.038 | 60 | 0 | 0 | 229.207 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -391.699,-639.162 -349.662,-671.79 -334.701,-652.514 -376.738,-619.886
@@ -23,11 +24,29 @@ nature : Atelier | Moderne | technique | 1979 | port
 forme : entrepôt | Suppose
 lieu : bâtiment du port | Terrain | w93164784
 etat : 29.117 | 60 | 0 | 0 | 193.093 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -318.232,-630.87 -327.492,-623.544 -337.486,-636.176 -328.225,-643.502
 niveau : 0 | 4.751 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000041
+adresse : 0 | - | Le Bac et bord du port
+nature : Annexe | Etapes | technique | 1968 | port
+forme : annexe | Suppose
+lieu : bâtiment du port | Terrain | w93164784
+etat : 25.348 | 60 | 0 | 0 | 241.24 | 0
+reel : non | 0
+source : satellite (Google) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -365.421,-664.943 -363.603,-661.397 -367.813,-659.237 -369.632,-662.784
+niveau : 0 | 2.508 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

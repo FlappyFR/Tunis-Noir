@@ -7,7 +7,8 @@ nature : MaisonEtapes | Etapes | café | 1959 | café
 forme : immeuble | Suppose
 lieu : café | Carte | n6301144035
 etat : 69.319 | 60 | 0 | 0 | 82.972 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 302.084,318.181 314.155,332.097 303.329,341.487 297.022,334.215 295.085,335.895 289.361,329.295
@@ -18,16 +19,17 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1369404580
-adresse : 51 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
-nature : LogementCollectif | Moderne | restaurant | 1950 | restaurant
+adresse : 61 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
+nature : ImmeubleModerne | Moderne | restaurant | 1950 | restaurant
 forme : immeuble | Suppose
 lieu : restaurant | Carte | n4031264295
 etat : 86.254 | 60 | 0 | 0 | 75.579 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 283.115,382.957 288.164,378.816 285.018,374.98 295.593,366.307 303.043,375.391 306.996,372.149 317.121,384.496 312.854,387.996 320.153,396.896 304.655,409.606 301.187,405.376 304.821,402.396 298.445,394.622 294.999,397.448
-niveau : 0 | 13.59 | 31 | lisse | -
+niveau : 0 | 7.19 | 31 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -39,7 +41,8 @@ nature : ImmeubleAncien | ArtDeco | logement et commerce | 1943 | -
 forme : immeuble | Suppose
 lieu : épicerie | Suppose | -
 etat : 86.075 | 60 | 0 | 0 | 37.435 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 342.359,379.041 337.87,382.885 339.446,384.725 341.04,383.359 342.023,384.506 344.914,382.03 347.683,385.264 341.17,390.842 333.375,381.74 339.971,376.28
@@ -50,15 +53,16 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1369407868
-adresse : 53 | Avenue de la République | Avenue Franklin-Roosevelt
+adresse : 55 | Avenue de la République | Avenue Franklin-Roosevelt
 nature : MaisonEtapes | Etapes | logement | 1988 | -
-forme : immeuble | Suppose
+forme : maison | Suppose
 etat : 62.461 | 60 | 0 | 0 | 24.427 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 352.127,366.88 361.755,376.002 359.096,378.532 357.026,376.823 349.71,382.938 342.857,375.236
-niveau : 0 | 9.3 | 31 | lisse | -
+niveau : 0 | 6.2 | 31 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -70,22 +74,24 @@ nature : ImmeubleRecent | Recent | restaurant | 2003 | restaurant
 forme : immeuble | Suppose
 lieu : restaurant | Carte | n1453706536
 etat : 95 | 60 | 0 | 0 | 59.915 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 305.062,349.535 311.852,343.831 312.388,344.308 316.108,341.478 317.045,342.488 322.72,338.193 332.641,346.894 330.214,349.124 332.873,352.132 318.41,364.949
-niveau : 0 | 16.23 | 30 | lisse | -
+niveau : 0 | 10.23 | 30 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1369407870
-adresse : 51 | Avenue de la République | Avenue Franklin-Roosevelt
+adresse : 53 | Avenue de la République | Avenue Franklin-Roosevelt
 nature : MaisonEtapes | Etapes | logement | 1972 | -
 forme : immeuble | Suppose
 etat : 55.623 | 60 | 0 | 0 | 42.208 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 324.428,359.616 332.873,352.132 331.776,350.889 332.641,350.301 334.113,349.124 349.942,364.538 347.051,367.823 339.137,360.066 334.943,363.529 337.78,367.468 334.001,370.817
@@ -101,11 +107,12 @@ nature : ImmeubleAncien | Italien | logement et commerce | 1909 | -
 forme : immeuble | Suppose
 lieu : pharmacie | Suppose | -
 etat : 77.376 | 60 | 0 | 0 | 48.346 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 334.708,371.644 333.35,373.027 332.002,374.402 321.555,362.162 324.428,359.616
-niveau : 0 | 15.68 | 29 | lisse | -
+niveau : 0 | 11.88 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -117,11 +124,12 @@ nature : ImmeubleAncien | Italien | logement et commerce | 1916 | -
 forme : immeuble | Suppose
 lieu : café | Suppose | -
 etat : 50.893 | 60 | 0 | 0 | 40.92 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 349.942,364.538 352.127,366.88 339.958,376.291 333.409,381.651 331.294,383.582 319.775,371.064 324.838,366.008 332.002,374.403 334.708,371.644 334.001,370.817 337.78,367.468 334.943,363.529 339.137,360.066 347.051,367.823
-niveau : 0 | 12.15 | 29 | lisse | -
+niveau : 0 | 8.35 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -133,11 +141,12 @@ nature : ImmeubleModerne | Moderne | café | 1971 | café
 forme : immeuble | Suppose
 lieu : café | Proche | n7159231285
 etat : 62.339 | 60 | 0 | 0 | 27.326 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 341.135,395.178 363.031,376.934 366.475,379.875 364.387,382.572 370.043,388.442 350.852,405.222
-niveau : 0 | 13.6 | 30 | lisse | -
+niveau : 0 | 20 | 30 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

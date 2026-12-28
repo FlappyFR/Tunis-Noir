@@ -6,11 +6,60 @@ adresse : 47 | Avenue de la République | Avenue Franklin-Roosevelt
 nature : ImmeubleModerne | Moderne | logement | 1979 | -
 forme : immeuble | Suppose
 etat : 86.631 | 60 | 0 | 0 | 25.331 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 216.183,195.43 210.708,199.965 205.172,204.389 202.358,200.992 199.44,203.409 195.861,199.211 209.757,187.672
-niveau : 0 | 12.8 | 29 | lisse | -
+niveau : 0 | 9.6 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000141
+adresse : 4 | Avenue de la République | Front de mer
+nature : Annexe | Moderne | logement | 1972 | -
+forme : annexe | Suppose
+etat : 67.918 | 60 | 0 | 0 | 4.818 | 0
+reel : non | 0
+source : satellite (Google) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 204.321,154.365 209.459,161.588 207.23,163.177 202.09,155.952
+niveau : 0 | 2.702 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000142
+adresse : 6 | Avenue de la République | Front de mer
+nature : Annexe | ArtDeco | logement | 1931 | -
+forme : annexe | Suppose
+etat : 70.326 | 60 | 0 | 0 | 4.617 | 0
+reel : non | 0
+source : satellite (Google) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 209.461,161.588 212.592,165.976 210.361,167.568 207.228,163.178
+niveau : 0 | 2.723 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000152
+adresse : 8 | Avenue de la République | Front de mer
+nature : Annexe | ArtDeco | logement | 1932 | -
+forme : annexe | Suppose
+etat : 95 | 60 | 0 | 0 | 5.349 | 0
+reel : non | 0
+source : satellite (Google) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 212.601,167.613 215.778,172.08 213.573,173.648 210.396,169.182
+niveau : 0 | 2.782 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

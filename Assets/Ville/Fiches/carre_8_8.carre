@@ -3,14 +3,15 @@
 carre 8 8
 == 1365839889
 adresse : 4 | Impasse de la Plage | Khereddine
-nature : Villa | ArtDeco | logement | 1944 | -
-forme : villa | Suppose
+nature : ImmeubleModerne | ArtDeco | logement | 1944 | -
+forme : immeuble | Suppose
 etat : 74.251 | 60 | 0 | 0 | 160.453 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 804.257,827.972 818.495,821.567 824.081,833.986 809.842,840.39
-niveau : 0 | 7.8 | 30 | lisse | -
+niveau : 0 | 11.6 | 30 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -33,10 +34,11 @@ partage : -1 | 0 | -1
 commerce : - | - | non
 == 1365839893
 adresse : 2 | Impasse de la Plage | Khereddine
-nature : LogementCollectif | Moderne | logement | 1959 | -
+nature : ImmeubleModerne | Moderne | logement | 1959 | -
 forme : immeuble | Suppose
 etat : 56.956 | 60 | 0 | 0 | 160.465 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 811.915,852.112 824.105,846.103 828.846,855.722 836.869,851.767 847.151,872.625 839.344,876.473 838.607,874.978 826.2,881.093
@@ -62,15 +64,32 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1365839906
-adresse : 3 | Impasse de la Plage | Khereddine
-nature : Villa | ArtDeco | logement | 1947 | -
-forme : villa | Suppose
-etat : 60.506 | 60 | 0 | 0 | 154.135 | 0
-reel : non | 0
+adresse : 9 | Impasse de la Plage | Khereddine
+nature : MaisonItalienne | ArtDeco | logement | 1947 | -
+forme : maison | Suppose
+etat : 60.506 | 60 | 0 | 0 | 154.144 | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
-contour : 803.189,889.076 807.27,895.574 796.994,902.028 792.913,895.53
+contour : 803.189,889.076 807.27,895.574 796.825,902.134 792.865,895.56
 niveau : 0 | 4 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000320
+adresse : 0 | - | Khereddine
+nature : ImmeubleRecent | Recent | logement | 2000 | -
+forme : immeuble | Suppose
+etat : 82.562 | 60 | 0 | 0 | 131.541 | 0
+reel : oui | 0
+source : satellite (Google) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 821.609,885.928 829.473,881.377 844.118,906.679 836.254,911.231
+niveau : 0 | 15.2 | 28 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

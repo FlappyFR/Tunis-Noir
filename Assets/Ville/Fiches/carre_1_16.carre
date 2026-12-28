@@ -1,3 +1,207 @@
 # Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre 1 16
+== 9000000534
+adresse : 20 | Rue du Travail | Khereddine
+nature : Atelier | Etapes | atelier | 1960 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 37.207 | 60 | 0 | 0 | 905.164 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 164.344,1699.565 161.376,1696.331 175.604,1683.272 178.573,1686.506
+niveau : 0 | 5.194 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000562
+adresse : 0 | - | Khereddine
+nature : Atelier | Etapes | atelier | 1998 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 45.226 | 60 | 0 | 0 | 913.62 | 0
+reel : oui | 0
+source : satellite (Google) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 154.284,1671.091 147.897,1676.074 142.865,1669.762 149.27,1664.72
+niveau : 0 | 5.965 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000563
+adresse : 12 | Rue du Travail | Khereddine
+nature : Annexe | Italien | atelier | 1897 | usine
+forme : annexe | Suppose
+lieu : usine | Terrain | w93164427
+etat : 62.811 | 60 | 0 | 0 | 911.899 | 0
+reel : non | 0
+source : satellite (Microsoft) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 149.592,1679.167 157.028,1673.302 159.575,1676.531 152.139,1682.396
+niveau : 0 | 2.789 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000564
+adresse : 0 | - | Khereddine
+nature : Atelier | Italien | atelier | 1923 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 46.277 | 60 | 0 | 0 | 925.119 | 0
+reel : oui | 0
+source : satellite (Google) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 142.845,1669.738 147.89,1676.065 136.03,1685.597 130.96,1679.289
+niveau : 0 | 4.886 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000565
+adresse : 0 | - | Khereddine
+nature : Annexe | Moderne | atelier | 1976 | usine
+forme : annexe | Suppose
+lieu : usine | Terrain | w93164427
+etat : 63.551 | 60 | 0 | 0 | 936.194 | 0
+reel : non | 0
+source : satellite (Google) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 127.882,1680.923 130.124,1679.525 134.5,1686.546 130.068,1689.309 127.371,1684.983 129.561,1683.618
+niveau : 0 | 2.708 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000567
+adresse : 14 | Rue du Travail | Khereddine
+nature : Atelier | Moderne | atelier | 1977 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 53.586 | 60 | 0 | 0 | 889.808 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 161.306,1661.257 168.481,1654.704 188.484,1676.608 181.309,1683.161
+niveau : 0 | 4.851 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000568
+adresse : 0 | - | Khereddine
+nature : Annexe | ArtDeco | atelier | 1939 | usine
+forme : annexe | Suppose
+lieu : usine | Terrain | w93164427
+etat : 72.199 | 60 | 0 | 0 | 859.922 | 0
+reel : non | 0
+source : satellite (Google) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 183.077,1615.899 186.1,1621.199 182.274,1623.382 179.25,1618.082
+niveau : 0 | 2.636 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000569
+adresse : 33 | Rue des Usines | Khereddine
+nature : Annexe | Moderne | atelier | 1978 | usine
+forme : annexe | Suppose
+lieu : usine | Terrain | w93164427
+etat : 58.844 | 60 | 0 | 0 | 926.384 | 0
+reel : non | 0
+source : satellite (Microsoft) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 101.441,1610.878 106.4,1609.653 107.511,1614.149 102.551,1615.374
+niveau : 0 | 2.595 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000571
+adresse : 0 | - | Khereddine
+nature : Annexe | Etapes | atelier | 1986 | usine
+forme : annexe | Suppose
+lieu : usine | Terrain | w93164427
+etat : 34.663 | 60 | 0 | 0 | 891.159 | 0
+reel : non | 0
+source : satellite (Microsoft) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 149.983,1619.145 152.104,1623.846 147.928,1625.731 145.423,1620.179 149.406,1618.382
+niveau : 0 | 2.795 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000573
+adresse : 0 | - | Khereddine
+nature : Atelier | ArtDeco | atelier | 1941 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 65.143 | 60 | 0 | 0 | 908.583 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 139.777,1651.46 138.613,1652.356 109.935,1615.098 124.956,1603.536 143.329,1627.405 139.342,1630.473 137.865,1628.628 146.927,1640.402 151.722,1636.712 159.212,1646.443 144.583,1657.704
+niveau : 0 | 5.793 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000575
+adresse : 0 | - | Khereddine
+nature : Annexe | ArtDeco | atelier | 1922 | usine
+forme : annexe | Suppose
+lieu : usine | Terrain | w93164427
+etat : 53.812 | 60 | 0 | 0 | 866.095 | 0
+reel : non | 0
+source : satellite (Microsoft) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 188.906,1634.438 182.128,1640.479 179.282,1637.286 186.059,1631.245
+niveau : 0 | 2.513 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000602
+adresse : 37 | Rue des Usines | Khereddine
+nature : Atelier | Moderne | atelier | 1977 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 72.119 | 60 | 0 | 0 | 878.172 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 180.686,1622.731 162.882,1636.198 133.47,1597.315 136.285,1595.081 128.287,1584.507 146.468,1570.754 163.729,1593.573 160.486,1596.026
+niveau : 0 | 5.939 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

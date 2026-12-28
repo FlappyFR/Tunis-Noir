@@ -6,56 +6,60 @@ adresse : 0 | - | Khereddine
 nature : Villa | ArtDeco | logement | 1937 | -
 forme : villa | Suppose
 etat : 70.845 | 60 | 0 | 0 | 225.608 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 702.305,1097.114 697.078,1089.055 707.847,1082.071 713.073,1090.13
-niveau : 0 | 4 | 32 | lisse | -
+niveau : 0 | 7.8 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1365841426
-adresse : 29 | Rue Habib Thameur | Khereddine
-nature : Villa | ArtDeco | logement | 1941 | -
-forme : villa | Suppose
+adresse : 33 | Rue Habib Thameur | Khereddine
+nature : ImmeubleModerne | ArtDeco | logement | 1941 | -
+forme : immeuble | Suppose
 etat : 49.888 | 60 | 0 | 0 | 212.769 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 721.146,1073.121 706.853,1079.318 701.318,1066.552 715.611,1060.355
-niveau : 0 | 4 | 29 | lisse | -
+niveau : 0 | 11.6 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1365841428
-adresse : 31 | Rue Habib Thameur | Khereddine
+adresse : 35 | Rue Habib Thameur | Khereddine
 nature : Villa | Moderne | logement | 1976 | -
 forme : villa | Suppose
 etat : 66.506 | 60 | 0 | 0 | 208.136 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 713.387,1080.589 722.969,1074.67 728.09,1082.96 718.509,1088.879
-niveau : 0 | 3.2 | 29 | lisse | -
+niveau : 0 | 6.4 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1365841441
-adresse : 24 | Rue Mohamed Ali | Khereddine
-nature : ImmeubleRecent | Recent | logement | 2019 | -
-forme : immeuble | Suppose
+adresse : 34 | Rue Mohamed Ali | Khereddine
+nature : ImmeubleModerne | Recent | logement | 2019 | -
+forme : maison | Suppose
 etat : 88.239 | 60 | 0 | 0 | 132.999 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 788.008,1018.282 785.33,1014.369 776.961,1020.097 770.512,1010.674 781.48,1003.168 790.606,1016.504
-niveau : 0 | 9.13 | 32 | lisse | -
+niveau : 0 | 6.13 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -67,41 +71,44 @@ nature : MaisonItalienne | ArtDeco | logement et commerce | 1926 | -
 forme : maison | Suppose
 lieu : café | Suppose | -
 etat : 66.193 | 60 | 0 | 0 | 156.312 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 766.834,1041.422 773.313,1050.765 761.534,1058.933 755.055,1049.59
-niveau : 0 | 4.38 | 28 | lisse | -
+niveau : 0 | 8.18 | 28 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1365841452
-adresse : 38 | Rue Habib Thameur | Khereddine
-nature : ImmeubleRecent | Recent | logement | 2017 | -
-forme : immeuble | Suppose
+adresse : 40 | Rue Habib Thameur | Khereddine
+nature : ImmeubleModerne | Recent | logement | 2017 | -
+forme : maison | Suppose
 etat : 67.584 | 60 | 0 | 0 | 177.659 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 742.222,1071.126 735.045,1055.126 747.914,1049.354 755.091,1065.354
-niveau : 0 | 9.2 | 30 | lisse | -
+niveau : 0 | 6.2 | 30 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1365841453
-adresse : 36 | Rue Habib Thameur | Khereddine
+adresse : 38 | Rue Habib Thameur | Khereddine
 nature : ImmeubleModerne | Moderne | logement | 1979 | -
 forme : immeuble | Suppose
 etat : 68.824 | 60 | 0 | 0 | 176.939 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 739.577,1042.483 741.456,1047.208 728.16,1052.495 723.251,1040.148 756.352,1026.988 759.382,1034.609
-niveau : 0 | 9.6 | 28 | lisse | -
+niveau : 0 | 6.4 | 28 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -112,11 +119,12 @@ adresse : 9 | Rue du Docteur Skolly | Khereddine
 nature : ImmeubleAncien | ArtDeco | logement | 1926 | -
 forme : immeuble | Suppose
 etat : 83.358 | 60 | 0 | 0 | 193.234 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 716.026,1036.252 706.455,1018.224 721.073,1010.463 730.919,1029.008 736.349,1026.126 738.752,1030.652 719.545,1040.849 716.867,1035.805
-niveau : 0 | 7.8 | 28 | lisse | -
+niveau : 0 | 11.6 | 28 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -125,13 +133,14 @@ commerce : - | - | non
 == 1365841455
 adresse : 11 | Rue du Docteur Skolly | Khereddine
 nature : ImmeubleModerne | Moderne | logement | 1960 | -
-forme : immeuble | Suppose
+forme : maison | Suppose
 etat : 35.583 | 60 | 0 | 0 | 175.466 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 749.5,1018.354 736.765,1026.611 726.626,1010.975 734.866,1005.632 739.889,1013.378 744.383,1010.464
-niveau : 0 | 9.6 | 28 | lisse | -
+niveau : 0 | 6.4 | 28 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -169,15 +178,82 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1365841459
-adresse : 1 | Rue Ibrahim Ibn El Aghleb | Khereddine
+adresse : 9 | Rue Ibrahim Ibn El Aghleb | Khereddine
 nature : MaisonEtapes | Etapes | logement | 1971 | -
-forme : maison | Suppose
+forme : immeuble | Suppose
 etat : 45.155 | 60 | 0 | 0 | 143.822 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 780.403,1094.482 795.672,1086.579 800.146,1095.224 784.878,1103.127
-niveau : 0 | 6.2 | 28 | lisse | -
+niveau : 0 | 9.3 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000276
+adresse : 0 | - | Khereddine
+nature : MaisonEtapes | Etapes | logement | 1983 | -
+forme : maison | Suppose
+etat : 63.929 | 60 | 0 | 0 | 156.011 | 0
+reel : oui | 0
+source : satellite (Google) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 773.242,1057.485 775.393,1060.953 765.061,1067.362 762.91,1063.894
+niveau : 0 | 3.1 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000278
+adresse : 31 | Rue Mohamed Ali | Khereddine
+nature : ImmeubleModerne | Moderne | logement et commerce | 1962 | -
+forme : immeuble | Suppose
+lieu : téléphonie | Suppose | -
+etat : 63.065 | 60 | 0 | 0 | 165.628 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 792.046,1079.849 786.735,1082.811 776.606,1086.569 777.196,1088.131 768.848,1092.788 754.684,1098.043 748.884,1082.574 752.792,1081.12 750.196,1074.217 758.19,1071.254 761.01,1078.778 757.316,1080.154 758.574,1083.506 763.526,1081.664 761.724,1076.847 770.342,1073.651 771.511,1076.792 788.544,1070.466
+niveau : 0 | 7.2 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000309
+adresse : 29 | Rue Mohamed Ali | Khereddine
+nature : MaisonEtapes | Etapes | logement et commerce | 1990 | -
+forme : maison | Suppose
+lieu : garage automobile | Suppose | -
+etat : 47.047 | 60 | 0 | 0 | 146.328 | 0
+reel : oui | 0
+source : satellite (Google) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 778.501,1051.065 781.749,1057.37 775.322,1060.681 772.074,1054.376
+niveau : 0 | 3.8 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000312
+adresse : 36 | Rue Mohamed Ali | Khereddine
+nature : Annexe | Moderne | logement | 1981 | -
+forme : annexe | Suppose
+etat : 65.327 | 60 | 0 | 0 | 128.601 | 0
+reel : non | 0
+source : satellite (Microsoft) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 784.59,1020.435 782.572,1016.768 785.511,1015.15 787.53,1018.816
+niveau : 0 | 2.734 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

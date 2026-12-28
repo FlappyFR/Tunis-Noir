@@ -2,12 +2,13 @@
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre 1 -13
 == 26207523
-adresse : 18 | Quai du Môle | Le Bac et bord du port
+adresse : 20 | Quai du Môle | Le Bac et bord du port
 nature : Atelier | Moderne | atelier | 1979 | usine
 forme : entrepôt | Suppose
 lieu : usine | Terrain | w93164946
 etat : 13.069 | 60 | 0 | 0 | 595.053 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 165.196,-1228.416 183.55,-1241.056 202.982,-1215.853 185.825,-1203.213
@@ -23,7 +24,8 @@ nature : Atelier | Etapes | atelier | 1976 | usine
 forme : entrepôt | Suppose
 lieu : usine | Terrain | w93164946
 etat : 15.788 | 60 | 0 | 0 | 556.117 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 99.084,-1194.808 123.127,-1212.749 128.368,-1205.726 104.324,-1187.785
@@ -34,12 +36,13 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1226683942
-adresse : 5 | Quai du Large | Le Bac et bord du port
+adresse : 7 | Quai du Large | Le Bac et bord du port
 nature : Atelier | Recent | atelier | 2006 | usine
 forme : entrepôt | Suppose
 lieu : usine | Terrain | w93164946
 etat : 50.028 | 60 | 0 | 0 | 583.446 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 143.773,-1230.384 147.869,-1223.178 133.737,-1215.145 129.641,-1222.35
@@ -50,12 +53,13 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1365638005
-adresse : 7 | Quai du Large | Le Bac et bord du port
+adresse : 9 | Quai du Large | Le Bac et bord du port
 nature : Atelier | Etapes | atelier | 1983 | usine
 forme : entrepôt | Suppose
 lieu : usine | Terrain | w93164946
 etat : 14.495 | 60 | 0 | 0 | 613.445 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 190.507,-1248.401 197.904,-1253.679 205.681,-1242.778 192.932,-1233.682 185.422,-1244.207 175.84,-1237.371 174.768,-1238.874 157.421,-1226.498 153.594,-1231.861 185.875,-1254.892
@@ -66,16 +70,50 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1365638006
-adresse : 20 | Quai du Môle | Le Bac et bord du port
+adresse : 22 | Quai du Môle | Le Bac et bord du port
 nature : Atelier | Moderne | atelier | 1977 | usine
 forme : entrepôt | Suppose
 lieu : usine | Terrain | w93164946
 etat : 15.515 | 60 | 0 | 0 | 580.541 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 198.685,-1210.979 202.011,-1206.573 188.788,-1196.591 185.462,-1200.997
 niveau : 0 | 4.63 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000001
+adresse : 11 | Quai du Large | Le Bac et bord du port
+nature : Annexe | Italien | logement | 1923 | -
+forme : annexe | Suppose
+etat : 13.544 | 60 | 0 | 0 | 627.543 | 0
+reel : non | 0
+source : satellite (Google) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 186.906,-1256.037 191.934,-1258.411 194.795,-1252.352 189.766,-1249.979
+niveau : 0 | 2.73 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000003
+adresse : 18 | Quai du Môle | Le Bac et bord du port
+nature : Annexe | Etapes | atelier | 1958 | usine
+forme : annexe | Suppose
+lieu : usine | Terrain | w93164946
+etat : 21.249 | 60 | 0 | 0 | 583.365 | 0
+reel : non | 0
+source : satellite (Google) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 171.187,-1215.71 176.455,-1214.054 175.36,-1210.569 173.11,-1211.276 170.778,-1214.407
+niveau : 0 | 2.608 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

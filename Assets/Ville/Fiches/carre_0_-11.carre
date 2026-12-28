@@ -2,7 +2,7 @@
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre 0 -11
 == 1226682770
-adresse : 4 | Rue des Marins | Le Bac et bord du port
+adresse : 11 | Rue des Voiliers | Le Bac et bord du port
 nature : MaisonEtapes | Etapes | logement et commerce | 1998 | -
 forme : maison | Suppose
 lieu : café | Suppose | -
@@ -12,6 +12,71 @@ jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 29.975,-1012.605 17.615,-1002.425 13.111,-1007.893 25.471,-1018.073
 niveau : 0 | 3.8 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000026
+adresse : 9 | Rue des Voiliers | Le Bac et bord du port
+nature : Ruine | Ruine | logement | 1909 | -
+forme : maison | Suppose
+etat : 5 | 60 | 0 | 0 | 362.129 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 10.376,-1006.853 7.669,-1010.36 11.551,-1013.356 5.947,-1020.617 13.588,-1026.515 21.899,-1015.748
+niveau : 0 | 4 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000027
+adresse : 7 | Rue des Voiliers | Le Bac et bord du port
+nature : MaisonItalienne | Moderne | restaurant | 1965 | restaurant
+forme : maison | Suppose
+lieu : restaurant | Carte | n6177475004
+etat : 50.691 | 60 | 0 | 0 | 372.752 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -0.427,-1021.031 -4.276,-1025.831 -0.354,-1028.975 -3.61,-1033.035 -0.409,-1035.602 2.979,-1031.377 6.914,-1034.532 13.088,-1026.834 5.331,-1020.613 2.873,-1023.678
+niveau : 0 | 4 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000028
+adresse : 3 | Rue des Voiliers | Le Bac et bord du port
+nature : MaisonEtapes | Etapes | logement | 1959 | -
+forme : maison | Suppose
+etat : 30.069 | 60 | 0 | 0 | 384.818 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 13.002,-1042.549 16.538,-1038.158 11.246,-1033.896 5.216,-1041.384 10.586,-1045.708
+niveau : 0 | 3.1 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000029
+adresse : 5 | Rue des Voiliers | Le Bac et bord du port
+nature : Annexe | Moderne | logement | 1980 | -
+forme : annexe | Suppose
+etat : 6.335 | 60 | 0 | 0 | 381.51 | 0
+reel : non | 0
+source : satellite (Microsoft) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -1.502,-1037.993 2.543,-1040.898 6.73,-1035.068 2.686,-1032.163
+niveau : 0 | 2.633 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

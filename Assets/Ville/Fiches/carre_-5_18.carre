@@ -7,11 +7,46 @@ nature : ImmeubleRecent | Recent | commerce | 2020 | commerce
 forme : immeuble | Suppose
 lieu : vente de voitures | Carte | w674296542
 etat : 91.683 | 60 | 0 | 0 | 1499.502 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -453.396,1817.543 -440.699,1809.797 -443.501,1806.257 -438.674,1803.228 -435.872,1807.023 -429.011,1801.452 -397.497,1849.027 -415.03,1861.678 -423.925,1860.157
-niveau : 0 | 10.43 | 28 | lisse | -
+niveau : 0 | 16.43 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000480
+adresse : 4 | Rue Ibn El Nafis | Khereddine
+nature : Annexe | Etapes | atelier | 1971 | usine
+forme : annexe | Suppose
+lieu : usine | Terrain | w93164427
+etat : 72.161 | 60 | 0 | 0 | 1495.361 | 0
+reel : non | 0
+source : satellite (Google) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -404.436,1861.071 -402.816,1864.653 -407.466,1866.757 -409.087,1863.175
+niveau : 0 | 2.819 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000481
+adresse : 2 | Rue Ibn El Nafis | Khereddine
+nature : Annexe | Etapes | atelier | 1984 | usine
+forme : annexe | Suppose
+lieu : usine | Terrain | w93164427
+etat : 60.536 | 60 | 0 | 0 | 1500.268 | 0
+reel : non | 0
+source : satellite (Google) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -409.085,1863.176 -407.466,1866.76 -411.762,1868.702 -413.382,1865.118
+niveau : 0 | 2.677 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

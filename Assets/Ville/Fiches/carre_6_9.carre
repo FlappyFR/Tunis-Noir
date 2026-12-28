@@ -2,41 +2,45 @@
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre 6 9
 == 1365839915
-adresse : 32 | Rue Habib Thameur | Khereddine
-nature : Villa | ArtDeco | logement | 1944 | -
+adresse : 34 | Rue Habib Thameur | Khereddine
+nature : ImmeubleModerne | ArtDeco | logement | 1944 | -
 forme : immeuble | Suppose
 etat : 68.983 | 60 | 0 | 0 | 223.814 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 678.944,973.659 692.408,966.033 701.001,981.204 687.537,988.83
-niveau : 0 | 7.8 | 31 | lisse | -
+niveau : 0 | 15.4 | 31 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1365839916
-adresse : 30 | Rue Habib Thameur | Khereddine
-nature : Villa | Moderne | logement | 1968 | -
-forme : villa | Suppose
+adresse : 32 | Rue Habib Thameur | Khereddine
+nature : ImmeubleModerne | Moderne | logement et commerce | 1968 | -
+forme : immeuble | Suppose
+lieu : pharmacie | Suppose | -
 etat : 51.024 | 60 | 0 | 0 | 231.636 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 678.293,957.9 679.735,960.565 692.325,953.755 696.772,961.975 677.657,972.316 671.768,961.43
-niveau : 0 | 3.07 | 28 | lisse | -
+niveau : 0 | 13.47 | 28 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1365839917
-adresse : 28 | Rue Habib Thameur | Khereddine
+adresse : 30 | Rue Habib Thameur | Khereddine
 nature : Villa | Moderne | logement | 1965 | -
 forme : villa | Suppose
 etat : 55.288 | 60 | 0 | 0 | 246.854 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 663.883,945.129 669.67,941.635 678.013,955.456 672.226,958.95
@@ -47,42 +51,45 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1365839918
-adresse : 26 | Rue Habib Thameur | Khereddine
+adresse : 28 | Rue Habib Thameur | Khereddine
 nature : Villa | Moderne | logement | 1980 | -
 forme : villa | Suppose
 etat : 52.26 | 60 | 0 | 0 | 252.218 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 673.973,927.586 677.778,933.464 665.332,941.52 663.048,937.992 661.187,939.197 659.665,936.847
-niveau : 0 | 3.23 | 29 | lisse | -
+niveau : 0 | 6.43 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1365839919
-adresse : 24 | Rue Habib Thameur | Khereddine
+adresse : 26 | Rue Habib Thameur | Khereddine
 nature : Villa | Recent | logement | 2000 | -
 forme : villa | Suppose
 etat : 76.066 | 60 | 0 | 0 | 245.905 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 654.001,922.641 672.84,915.345 676.082,923.716 657.242,931.012
-niveau : 0 | 3.2 | 29 | lisse | -
+niveau : 0 | 6.2 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1365839920
-adresse : 23 | Rue Habib Thameur | Khereddine
+adresse : 25 | Rue Habib Thameur | Khereddine
 nature : ImmeubleModerne | Moderne | logement et commerce | 1959 | -
 forme : immeuble | Suppose
 lieu : café | Suppose | -
 etat : 61.142 | 60 | 0 | 0 | 259.013 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 643.927,966.914 658.516,959.919 666.33,976.216 659.548,979.468 656.216,973.178 648.666,976.797
@@ -108,23 +115,24 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1365839925
-adresse : 9 | Rue Abou Tammam | Khereddine
+adresse : 21 | Rue Habib Thameur | Khereddine
 nature : Public | Moderne | public | 1979 | sport
 forme : immeuble | Suppose
 lieu : stade | Terrain | w101011803
 etat : 52.564 | 60 | 0 | 0 | 267.186 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 600.978,928.076 630.599,910.81 641.251,929.085 611.63,946.351
-niveau : 0 | 6.4 | 30 | lisse | -
+niveau : 0 | 12.8 | 30 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1365839926
-adresse : 21 | Rue Habib Thameur | Khereddine
+adresse : 23 | Rue Habib Thameur | Khereddine
 nature : MaisonEtapes | Etapes | logement | 1984 | -
 forme : maison | Suppose
 etat : 40.168 | 60 | 0 | 0 | 263.232 | 0
@@ -141,13 +149,14 @@ commerce : - | - | non
 == 1365839927
 adresse : 4 | Impasse El Bayrouni | Khereddine
 nature : MaisonEtapes | Etapes | logement | 1959 | -
-forme : maison | Suppose
+forme : immeuble | Suppose
 etat : 68.013 | 60 | 0 | 0 | 287.677 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 629.709,985.105 629.709,990.82 620.617,990.82 620.617,985.105
-niveau : 0 | 6.14 | 28 | lisse | -
+niveau : 0 | 9.24 | 28 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -169,15 +178,16 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1365839929
-adresse : 3 | Impasse El Bayrouni | Khereddine
+adresse : 5 | Impasse El Bayrouni | Khereddine
 nature : Villa | Recent | logement | 2003 | -
 forme : villa | Suppose
 etat : 58.951 | 60 | 0 | 0 | 265.998 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 651.532,987.697 655.49,994.523 641.693,1002.522 637.735,995.696
-niveau : 0 | 3.2 | 32 | lisse | -
+niveau : 0 | 6.2 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -188,7 +198,8 @@ adresse : 2 | Impasse El Bayrouni | Khereddine
 nature : MaisonEtapes | Etapes | logement | 2003 | -
 forme : maison | Suppose
 etat : 32.475 | 60 | 0 | 0 | 300.461 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 602.417,996.023 615.896,987.498 621.82,996.865 608.342,1005.39
@@ -203,7 +214,8 @@ adresse : 0 | - | Khereddine
 nature : Villa | ArtDeco | logement | 1939 | -
 forme : villa | Suppose
 etat : 79.477 | 60 | 0 | 0 | 301.011 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 599.1,949.107 602.917,947.437 610.45,964.658 604.23,967.378 601.249,960.562 603.652,959.511
@@ -214,15 +226,16 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1365841048
-adresse : 24 | Rue Ali Belhouane | Khereddine
-nature : ImmeubleRecent | Recent | logement | 2003 | -
-forme : immeuble | Suppose
+adresse : 26 | Rue Ali Belhouane | Khereddine
+nature : ImmeubleModerne | Recent | logement | 2003 | -
+forme : maison | Suppose
 etat : 92.628 | 60 | 0 | 0 | 310.695 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 610.254,986.554 597.559,992.219 593.038,982.088 609.501,974.741 611.101,978.326 607.527,979.921 609.832,985.085 609.637,985.172
-niveau : 0 | 9.2 | 30 | lisse | -
+niveau : 0 | 6.2 | 30 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -230,15 +243,64 @@ partage : -1 | 0 | -1
 commerce : - | - | non
 == 1365841079
 adresse : 21 | Rue Mohamed Ali | Khereddine
-nature : LogementCollectif | Moderne | logement et commerce | 1956 | -
+nature : ImmeubleModerne | Moderne | logement et commerce | 1956 | -
 forme : immeuble | Suppose
 lieu : épicerie | Suppose | -
 etat : 46.881 | 60 | 0 | 0 | 233.016 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 716.13,951.066 714.077,952.137 712.301,948.733 695.56,957.466 691.148,949.009 699.989,944.397 694.806,934.462 692.165,935.839 687.856,927.58 684.278,929.447 678.548,918.462 685.128,915.029 683.072,911.088 677.609,913.938 666.248,892.161 660.154,895.34 657.132,889.547 678.281,878.514
 niveau : 0 | 10.4 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000315
+adresse : 27 | Rue Habib Thameur | Khereddine
+nature : Villa | ArtDeco | logement | 1924 | -
+forme : villa | Suppose
+etat : 44.527 | 60 | 0 | 0 | 248.161 | 0
+reel : oui | 0
+source : satellite (Google) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 667.073,977.337 671.798,985.904 662.844,990.842 658.12,982.275
+niveau : 0 | 7.88 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000323
+adresse : 24 | Rue Habib Thameur | Khereddine
+nature : MaisonItalienne | Italien | logement | 1925 | -
+forme : maison | Suppose
+etat : 37.359 | 60 | 0 | 0 | 242.049 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 646.983,911.307 650.034,910.353 652.22,917.3 647.716,918.706 642.151,908.89 641.433,906.613 645.136,905.459
+niveau : 0 | 7.8 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000327
+adresse : 11 | Rue Abou Tammam | Khereddine
+nature : Annexe | Italien | logement | 1892 | -
+forme : annexe | Suppose
+etat : 70.265 | 60 | 0 | 0 | 283.508 | 0
+reel : non | 0
+source : satellite (Google) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 600.643,936.587 603.939,934.456 607.691,940.26 604.394,942.391
+niveau : 0 | 2.538 | 31 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

@@ -7,7 +7,8 @@ nature : Atelier | Moderne | commerce | 1975 | commerce
 forme : entrepôt | Suppose
 lieu : agence de voyages | Carte | w26013761
 etat : 23.605 | 60 | 0 | 0 | 197.02 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -337.013,-668.729 -333.89,-670.738 -278.991,-713.174 -264.439,-723.184 -240.111,-741.689 -214.769,-708.569 -311.495,-635.171

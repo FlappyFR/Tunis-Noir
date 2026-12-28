@@ -7,37 +7,40 @@ nature : ImmeubleAncien | ArtDeco | logement et commerce | 1932 | -
 forme : immeuble | Suppose
 lieu : coiffeur | Suppose | -
 etat : 47.283 | 60 | 0 | 0 | 310.676 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -76.357,234.666 -81.139,240.636 -86.412,243.277 -98.672,233.545 -97.432,231.991 -108.495,223.202 -111.288,224.6 -113.206,220.805 -119.032,216.177 -120.701,212.881 -116.623,210.84 -114.714,208.454 -121.548,211.872 -126.732,201.606 -118.247,197.356 -111.252,202.905 -108.79,201.673 -104.73,204.902 -101.696,210.906 -106.8,217.265 -101.563,214.646
-niveau : 0 | 8.3 | 30 | lisse | -
+niveau : 0 | 12.1 | 30 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1226681309
-adresse : 4 | Rue Abou El Ala El Maari | La Goulette Neuve
+adresse : 6 | Rue Abou El Ala El Maari | La Goulette Neuve
 nature : MaisonEtapes | Etapes | logement | 1997 | -
 forme : maison | Suppose
 etat : 17.451 | 60 | 0 | 0 | 369.075 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -162.627,211.306 -158.487,209.341 -156.515,214.147 -166.472,220.561 -171.317,211.294 -165.187,206.9
-niveau : 0 | 3.26 | 31 | lisse | -
+niveau : 0 | 6.36 | 31 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1226682744
-adresse : 9 | Rue du Lac | La Goulette Neuve
+adresse : 13 | Rue du Lac | La Goulette Neuve
 nature : Villa | Moderne | logement | 1965 | terrain vide
 forme : villa | Suppose
 etat : 45.025 | 60 | 0 | 0 | 393.776 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -182.702,266.132 -170.837,260.454 -166.29,269.955 -178.154,275.634
@@ -52,7 +55,8 @@ adresse : 0 | - | La Goulette Neuve
 nature : Villa | ArtDeco | logement | 1930 | terrain vide
 forme : villa | Suppose
 etat : 59.554 | 60 | 0 | 0 | 404.154 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -184.935,258.797 -190.807,261.307 -198.566,243.16 -190.878,239.874 -184.667,254.402 -186.482,255.179
@@ -93,7 +97,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1418625640
-adresse : 0 | - | La Goulette Neuve
+adresse : 4 | Rue Abou El Ala El Maari | La Goulette Neuve
 nature : Annexe | Etapes | logement | 1994 | -
 forme : annexe | Suppose
 etat : 24.067 | 60 | 0 | 0 | 378.87 | 0
@@ -123,7 +127,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1418625642
-adresse : 0 | - | La Goulette Neuve
+adresse : 11 | Rue Ibn Hani | La Goulette Neuve
 nature : Abri | Moderne | logement | 1969 | -
 forme : abri | Suppose
 etat : 50.203 | 60 | 0 | 0 | 380.973 | 0
@@ -153,22 +157,23 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1418625645
-adresse : 11 | Rue Ibn Hani | La Goulette Neuve
+adresse : 13 | Rue Ibn Hani | La Goulette Neuve
 nature : MaisonEtapes | Etapes | logement | 1968 | -
 forme : maison | Suppose
 etat : 5 | 60 | 0 | 0 | 372.618 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -174.958,199.304 -171.062,196.238 -167.075,201.304 -169.053,202.862 -166.895,205.604 -168.812,207.113
-niveau : 0 | 6.2 | 30 | lisse | -
+niveau : 0 | 3.1 | 30 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1418625646
-adresse : 13 | Rue Ibn Hani | La Goulette Neuve
+adresse : 15 | Rue Ibn Hani | La Goulette Neuve
 nature : Annexe | ArtDeco | logement | 1942 | -
 forme : annexe | Suppose
 etat : 40.767 | 60 | 0 | 0 | 368.411 | 0
@@ -207,6 +212,22 @@ jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -191.79,200.765 -188.69,198.551 -183.91,205.244 -187.011,207.459
 niveau : 0 | 6.02 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000135
+adresse : 11 | Rue du Lac | La Goulette Neuve
+nature : MaisonEtapes | Etapes | logement | 1995 | terrain vide
+forme : maison | Suppose
+etat : 52.682 | 60 | 0 | 0 | 395.011 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -190.634,238.743 -182.941,234.711 -177.313,245.448 -185.005,249.48
+niveau : 0 | 3.1 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

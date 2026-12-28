@@ -6,41 +6,44 @@ adresse : 4 | Rue de Marrakech | Centre, avenue Habib-Bourguiba
 nature : ImmeubleModerne | Moderne | logement | 1972 | -
 forme : immeuble | Suppose
 etat : 72.376 | 60 | 0 | 0 | 211.573 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 44.576,304.679 46.262,303.081 42.185,296.6 44.326,295.579 41.087,291.129 53.114,280.753 59.083,291.64 54.239,295.257 59.083,302.826 67.363,317.486 60.591,320.504 59.583,318.285 53.9,321.592
-niveau : 0 | 12.8 | 29 | lisse | -
+niveau : 0 | 6.4 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1226681281
-adresse : 1 | Rue Ibn Rochd | Centre, avenue Habib-Bourguiba
+adresse : 8 | Rue de Marrakech | Centre, avenue Habib-Bourguiba
 nature : ImmeubleModerne | Moderne | logement | 1965 | -
 forme : immeuble | Suppose
 etat : 60.737 | 60 | 0 | 0 | 219.234 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 68.79,351.419 81.881,344.512 91.915,363.527 89.616,364.74 92.198,369.633 82.471,374.765 76.592,363.623 77.267,363.267 74.833,358.654 73.092,359.573
-niveau : 0 | 12.8 | 31 | lisse | -
+niveau : 0 | 9.6 | 31 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1226681282
-adresse : 45 | Avenue Habib Bourguiba | Centre, avenue Habib-Bourguiba
+adresse : 49 | Avenue Habib Bourguiba | Centre, avenue Habib-Bourguiba
 nature : ImmeubleModerne | Moderne | logement | 1969 | -
 forme : immeuble | Suppose
 etat : 51.407 | 60 | 0 | 0 | 196.666 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 88.178,339.485 102.773,334.922 105.079,342.301 90.484,346.863
-niveau : 0 | 16.13 | 32 | lisse | -
+niveau : 0 | 9.73 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -48,14 +51,15 @@ partage : -1 | 0 | -1
 commerce : - | - | non
 == 1226681283
 adresse : 15 | Rue de Marrakech | La Goulette Neuve
-nature : LogementCollectif | Moderne | logement | 1955 | -
+nature : ImmeubleModerne | Moderne | logement | 1955 | -
 forme : immeuble | Suppose
 etat : 45.826 | 60 | 0 | 0 | 247.362 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 91.525,412.424 75.563,420.747 68.987,406.198 71.682,404.989 68.14,397.143 64.954,398.574 63.304,394.923 62.911,395.101 58.2,384.68 74.216,377.511 78.507,387.022 78.115,387.199
-niveau : 0 | 12.79 | 30 | lisse | -
+niveau : 0 | 9.59 | 30 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -66,26 +70,28 @@ adresse : 6 | Rue de Marrakech | Centre, avenue Habib-Bourguiba
 nature : ImmeubleRecent | Recent | logement | 2002 | -
 forme : immeuble | Suppose
 etat : 68.553 | 60 | 0 | 0 | 215.581 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 55.896,322.789 69.639,317.192 73.725,327.225 70.652,328.477 72.154,332.163 76.058,330.573 78.356,336.214 73.347,338.254 74.925,342.128 69.065,344.515 66.43,338.044 62.724,339.554
-niveau : 0 | 18.2 | 31 | lisse | -
+niveau : 0 | 12.2 | 31 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1226681288
-adresse : 43 | Avenue Habib Bourguiba | Centre, avenue Habib-Bourguiba
+adresse : 45 | Avenue Habib Bourguiba | Centre, avenue Habib-Bourguiba
 nature : ImmeubleAncien | ArtDeco | logement | 1947 | -
-forme : immeuble | Suppose
+forme : maison | Suppose
 etat : 51.487 | 60 | 0 | 0 | 195.79 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 64.959,303.21 75.15,297.714 77.863,302.775 81.593,300.777 86.057,309.108 72.121,316.576
-niveau : 0 | 15.4 | 30 | lisse | -
+niveau : 0 | 7.8 | 30 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -96,7 +102,8 @@ adresse : 9 | Rue de Marrakech | La Goulette Neuve
 nature : ImmeubleModerne | Moderne | logement | 1982 | -
 forme : immeuble | Suppose
 etat : 27.136 | 60 | 0 | 0 | 232.76 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 31.565,294.653 46.971,322.721 36.861,328.27 24.566,305.869 22.537,306.983 17.101,297.079 20.227,295.363 22.552,299.6
@@ -111,7 +118,8 @@ adresse : 11 | Rue de Marrakech | La Goulette Neuve
 nature : Villa | Moderne | logement | 1978 | -
 forme : villa | Suppose
 etat : 28.641 | 60 | 0 | 0 | 238.502 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 44.181,327.594 51.805,343.934 44.342,347.416 36.718,331.077
@@ -126,11 +134,12 @@ adresse : 0 | - | La Goulette Neuve
 nature : MaisonEtapes | Etapes | logement | 1970 | -
 forme : immeuble | Suppose
 etat : 23.926 | 60 | 0 | 0 | 271.676 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -8.79,337.403 0.568,332.322 -1.613,328.305 7.741,323.226 20.075,345.946 15.757,348.29 14.744,346.426 8.949,349.572 8.061,347.935 -0.538,352.603
-niveau : 0 | 6.06 | 28 | lisse | -
+niveau : 0 | 9.16 | 28 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -142,11 +151,12 @@ nature : ImmeubleModerne | Moderne | logement et commerce | 1961 | -
 forme : immeuble | Suppose
 lieu : tabac | Suppose | -
 etat : 49.225 | 60 | 0 | 0 | 292.901 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 6.924,358.559 14.637,370.509 -4.756,383.025 -12.469,371.074
-niveau : 0 | 7.2 | 31 | lisse | -
+niveau : 0 | 10.4 | 31 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -157,7 +167,8 @@ adresse : 13 | Rue de Marrakech | La Goulette Neuve
 nature : MaisonEtapes | Etapes | logement | 1962 | -
 forme : immeuble | Suppose
 etat : 28.868 | 60 | 0 | 0 | 239.865 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 51.358,359.927 61.66,354.458 68.839,367.979 58.537,373.449
@@ -172,7 +183,8 @@ adresse : 1 | Rue El Moutanabbi | La Goulette Neuve
 nature : Villa | Moderne | logement | 1973 | -
 forme : villa | Suppose
 etat : 32.718 | 60 | 0 | 0 | 268.162 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 20.15,352.091 10.095,356.996 7.743,352.173 14.309,348.97 14.974,350.333 22.33,346.745 30.696,363.894 23.556,367.376 22.803,365.832 26.075,364.236
@@ -183,7 +195,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1369794850
-adresse : 8 | Rue de Marrakech | Centre, avenue Habib-Bourguiba
+adresse : 10 | Rue de Marrakech | Centre, avenue Habib-Bourguiba
 nature : Villa | Recent | logement | 2012 | -
 forme : villa | Suppose
 etat : 74.089 | 60 | 0 | 0 | 226.786 | 0
@@ -191,7 +203,23 @@ reel : non | 0
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 84.781,380.734 89.562,378.59 92.322,384.742 87.541,386.887
-niveau : 0 | 3.04 | 29 | lisse | -
+niveau : 0 | 6.04 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000123
+adresse : 47 | Avenue Habib Bourguiba | Centre, avenue Habib-Bourguiba
+nature : ImmeubleModerne | Moderne | logement | 1977 | -
+forme : maison | Suppose
+etat : 64.051 | 60 | 0 | 0 | 195.404 | 0
+reel : oui | 0
+source : satellite (Google) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 87.742,309.148 91.533,316.046 76.642,324.23 72.851,317.333
+niveau : 0 | 6.5 | 30 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

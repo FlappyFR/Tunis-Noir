@@ -7,7 +7,8 @@ nature : Atelier | Moderne | technique | 1952 | port
 forme : abri | Carte
 lieu : bâtiment du port | Terrain | w93164784
 etat : 18.859 | 60 | 0 | 0 | 458.126 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -382.321,-960.158 -301.645,-1021.704 -278.251,-991.698 -351.042,-936.115 -357.481,-927.876

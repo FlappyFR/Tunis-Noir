@@ -7,7 +7,8 @@ nature : Atelier | Etapes | technique | 1959 | port
 forme : entrepôt | Suppose
 lieu : bâtiment du port | Terrain | w93164784
 etat : 5 | 60 | 0 | 0 | 755.66 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -985.067,-391.938 -897.842,-459.255 -872.815,-428.238 -960.628,-360.122

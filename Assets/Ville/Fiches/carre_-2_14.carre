@@ -1,3 +1,71 @@
 # Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre -2 14
+== 9000000399
+adresse : 2 | Rue Ibn Zohr | Khereddine
+nature : Atelier | Moderne | atelier | 1957 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 61.627 | 60 | 0 | 0 | 1076.648 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -138.037,1399.85 -117.363,1385.366 -105.818,1401.844 -126.493,1416.328
+niveau : 0 | 5.865 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000403
+adresse : 2 | Impasse Euclide | Khereddine
+nature : Atelier | Italien | atelier | 1919 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 60.869 | 60 | 0 | 0 | 1063.097 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -107.399,1446.698 -119.944,1426.89 -97.341,1412.574 -84.796,1432.383
+niveau : 0 | 5.985 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000407
+adresse : 0 | - | Khereddine
+nature : Atelier | Italien | atelier | 1889 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 56.714 | 60 | 0 | 0 | 1159.796 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -175.805,1475.347 -190.754,1484.709 -212.342,1450.238 -197.393,1440.876
+niveau : 0 | 4.879 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000432
+adresse : 0 | - | Khereddine
+nature : Atelier | ArtDeco | atelier | 1948 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 56.32 | 60 | 0 | 0 | 1109.224 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -120.826,1488.443 -126.827,1492.545 -122.394,1499.031 -138.043,1509.728 -149.263,1493.312 -127.613,1478.514
+niveau : 0 | 4.532 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

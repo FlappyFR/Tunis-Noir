@@ -2,16 +2,17 @@
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre -5 -1
 == 1004746580
-adresse : 9 | Rue de Palestine | Petite Sicile
+adresse : 11 | Rue de Palestine | Petite Sicile
 nature : MaisonEtapes | Etapes | logement et commerce | 1988 | -
-forme : maison | Suppose
+forme : immeuble | Suppose
 lieu : épicerie | Suppose | -
 etat : 23.664 | 60 | 0 | 0 | 448.585 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -480.002,-89.323 -469.857,-81.3 -473.114,-76.772 -483.499,-83.952
-niveau : 0 | 6.9 | 32 | lisse | -
+niveau : 0 | 13.1 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -20,13 +21,14 @@ commerce : - | - | non
 == 1004748637
 adresse : 0 | - | Petite Sicile
 nature : Ruine | Ruine | logement | 1890 | -
-forme : maison | Suppose
+forme : immeuble | Suppose
 etat : 5 | 60 | 0 | 0 | 410.618 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -434.385,-85.988 -440.043,-89.892 -438.173,-92.602 -444.151,-96.726 -441.628,-99.7 -434.977,-95.112 -434.552,-93.607 -434.426,-92.225 -431.945,-90.513
-niveau : 0 | 7.8 | 30 | lisse | -
+niveau : 0 | 11.6 | 30 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -37,11 +39,12 @@ adresse : 12 | Rue de Palestine | Petite Sicile
 nature : Villa | Moderne | logement | 1952 | -
 forme : villa | Suppose
 etat : 57.446 | 60 | 0 | 0 | 437.189 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -472.864,-85.849 -465.86,-94.128 -465.235,-93.962 -464.896,-92.486 -465.405,-88.346 -464.78,-88.058 -463.183,-89.079 -462.621,-87.725 -464.156,-86.648 -465.575,-86.926 -466.03,-83.075 -462.898,-81.832 -459.713,-87.614 -455.671,-84.096 -460.685,-77.404
-niveau : 0 | 2.96 | 28 | lisse | -
+niveau : 0 | 6.16 | 28 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -52,7 +55,8 @@ adresse : 3 | Rue d'Utique | Petite Sicile
 nature : Villa | Moderne | logement | 1977 | -
 forme : villa | Suppose
 etat : 16.861 | 60 | 0 | 0 | 425.414 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -464.17,-95.055 -458.821,-102.444 -450.821,-96.652 -456.169,-89.264
@@ -67,57 +71,62 @@ adresse : 0 | - | Petite Sicile
 nature : ImmeubleAncien | ArtDeco | logement | 1928 | -
 forme : immeuble | Suppose
 etat : 44 | 60 | 0 | 0 | 426.545 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -458.133,-74.53 -450.085,-82.498 -454.145,-84.862 -448.997,-93.018 -436.952,-85.805 -435.729,-84.995 -438.237,-81.155 -437.086,-79.946 -442.769,-71.245 -442.296,-70.369 -449.006,-60.514 -452.602,-63.322 -449.586,-68.804 -451.21,-70.235
-niveau : 0 | 7.8 | 32 | lisse | -
+niveau : 0 | 11.6 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1217313125
-adresse : 5 | Rue Hédi Chaker | Petite Sicile
+adresse : 7 | Rue Hédi Chaker | Petite Sicile
 nature : MaisonEtapes | Etapes | logement | 1958 | -
-forme : maison | Suppose
+forme : immeuble | Suppose
 etat : 19.753 | 60 | 0 | 0 | 389.694 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -404.088,-93.553 -410.046,-86.257 -422.456,-96.39 -416.498,-103.686
-niveau : 0 | 2.97 | 29 | lisse | -
+niveau : 0 | 9.17 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1217313126
-adresse : 7 | Rue Hédi Chaker | Petite Sicile
-nature : Villa | Recent | logement | 2015 | -
-forme : villa | Suppose
+adresse : 9 | Rue Hédi Chaker | Petite Sicile
+nature : ImmeubleModerne | Recent | logement et commerce | 2015 | -
+forme : immeuble | Suppose
+lieu : agence immobilière | Suppose | -
 etat : 73.434 | 60 | 0 | 0 | 405.102 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -432.249,-81.161 -429.683,-85.288 -427.436,-83.891 -424.763,-88.191 -426.995,-89.578 -424.536,-93.536 -417.811,-89.355 -421.008,-84.212 -413.271,-79.402 -419.474,-69.423 -423.27,-71.783 -421.567,-74.522
-niveau : 0 | 6.2 | 30 | lisse | -
+niveau : 0 | 13.2 | 30 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1226682751
-adresse : 1 | Rue de Sicile | Petite Sicile
-nature : ImmeubleRecent | Recent | café | 2013 | café
+adresse : 5 | Rue de Sicile | Petite Sicile
+nature : Villa | Recent | café | 2013 | café
 forme : immeuble | Suppose
 lieu : café | Proche | n6314863753
 etat : 54.36 | 60 | 0 | 0 | 436.238 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -427.5,-19.814 -422.872,-28.567 -406.623,-19.975 -408.59,-16.257 -391.857,-7.409 -390.674,-9.646 -380.413,-4.221 -384.258,3.05
-niveau : 0 | 16.2 | 29 | lisse | -
+niveau : 0 | 4.2 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -133,6 +142,56 @@ jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -430.179,-6.583 -433.69,-0.88 -452.91,-12.715 -449.399,-18.418
 niveau : 0 | 6.2 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000110
+adresse : 3 | Rue de Sicile | Petite Sicile
+nature : MaisonEtapes | Etapes | logement et commerce | 1987 | -
+forme : maison | Suppose
+lieu : restaurant | Suppose | -
+etat : 11.553 | 60 | 0 | 0 | 453.01 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -431.059,-15.306 -438.459,-20.097 -435.788,-24.223 -428.387,-19.432
+niveau : 0 | 3.8 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000111
+adresse : 1 | Rue de Sicile | Petite Sicile
+nature : Annexe | Ruine | logement | 1901 | -
+forme : annexe | Suppose
+etat : 5 | 60 | 0 | 0 | 442.804 | 0
+reel : non | 0
+source : satellite (Google) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -430.37,-33.074 -425.914,-31.314 -427.487,-27.334 -431.943,-29.095
+niveau : 0 | 2.673 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000112
+adresse : 2 | Rue de Sicile | Petite Sicile
+nature : ImmeubleModerne | Moderne | logement et commerce | 1970 | -
+forme : immeuble | Suppose
+lieu : coiffeur | Suppose | -
+etat : 30.481 | 60 | 0 | 0 | 441.559 | 0
+reel : oui | 0
+source : satellite (Google) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -449.65,-60.759 -442.207,-55.898 -439.315,-60.327 -431.832,-55.44 -441.674,-40.369 -447.345,-44.072 -448.521,-42.271 -457.776,-48.315
+niveau : 0 | 10.4 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

@@ -7,7 +7,8 @@ nature : Atelier | Italien | technique | 1896 | port
 forme : entrepôt | Suppose
 lieu : bâtiment du port | Terrain | w93164784
 etat : 29.746 | 60 | 0 | 0 | 341.573 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -289.378,-855.686 -303.188,-845.177 -307.624,-851.006 -293.832,-861.5
@@ -23,7 +24,8 @@ nature : Atelier | Moderne | atelier | 1982 | usine
 forme : entrepôt | Suppose
 lieu : usine | Terrain | w93164946
 etat : 28.317 | 60 | 0 | 0 | 318.488 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -216.916,-870.234 -221.924,-876.337 -226.552,-872.539 -228.155,-874.492 -233.985,-869.707 -236.281,-872.505 -241.855,-867.93 -236.506,-861.413 -240.476,-858.155 -251.949,-872.134 -241.873,-880.404 -239.222,-877.174 -222.054,-891.264 -209.673,-876.179
@@ -39,7 +41,8 @@ nature : Atelier | Moderne | atelier | 1974 | usine
 forme : abri | Carte
 lieu : usine | Terrain | w93164946
 etat : 25.993 | 60 | 0 | 0 | 260.914 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -247.344,-773.755 -251.252,-781.09 -253.786,-789.103 -255.044,-819.576 -248.95,-819.576 -249.182,-825.303 -241.821,-825.303 -241.821,-828.965 -234.692,-828.965 -234.692,-835.379 -227.563,-835.612 -227.563,-841.793 -220.657,-842.248 -220.889,-847.286 -213.528,-847.065 -213.528,-850.949 -206.168,-851.182 -205.249,-832.627 -212.378,-832.172 -211.914,-823.238 -219.051,-822.783 -217.9,-793.686 -206.855,-780.169 -235.147,-758.874
@@ -60,6 +63,23 @@ jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -262.182,-865.808 -247.183,-844.856 -272.808,-823.494 -288.226,-844.035
 niveau : 0 | 5.794 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000006
+adresse : 2 | Rue de la Boussole | Le Bac et bord du port
+nature : Annexe | Etapes | atelier | 1976 | usine
+forme : annexe | Suppose
+lieu : usine | Terrain | w93164946
+etat : 35.279 | 60 | 0 | 0 | 310.995 | 0
+reel : non | 0
+source : satellite (Google) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -248.988,-859.041 -246.967,-860.645 -240.735,-852.794 -242.756,-851.19
+niveau : 0 | 2.597 | 28 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

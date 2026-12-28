@@ -1,3 +1,186 @@
 # Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre 5 11
+== 9000000228
+adresse : 95 | Avenue Habib Bourguiba | Khereddine
+nature : ImmeubleModerne | Recent | logement | 1999 | -
+forme : immeuble | Suppose
+etat : 85.205 | 60 | 0 | 0 | 386.924 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 552.442,1166.988 548.351,1159.723 541.429,1163.621 532.046,1146.957 535.475,1145.026 534.256,1142.861 538.797,1140.304 539.929,1142.314 554.272,1134.237 558.356,1141.489 550.557,1145.881 549.223,1143.512 545.605,1145.55 552.238,1157.33 561.691,1152.007 565.87,1159.426
+niveau : 0 | 6.2 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000231
+adresse : 30 | Rue Abou El Kacem Chebbi | Khereddine
+nature : ImmeubleModerne | Recent | logement et commerce | 2007 | -
+forme : maison | Suppose
+lieu : épicerie | Suppose | -
+etat : 74.707 | 60 | 0 | 0 | 403.725 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 520.891,1168.393 537.607,1158.193 542.914,1166.889 531.879,1173.623 534.732,1178.299 529.051,1181.766
+niveau : 0 | 7.2 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000235
+adresse : 99 | Avenue Habib Bourguiba | Khereddine
+nature : MaisonItalienne | ArtDeco | logement | 1936 | -
+forme : maison | Suppose
+etat : 60.438 | 60 | 0 | 0 | 351.94 | 0
+reel : non | 0
+source : satellite (Microsoft) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 589.192,1185.022 582.484,1188.563 578.726,1181.954 585.645,1178.301
+niveau : 0 | 4 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000236
+adresse : 32 | Rue Abou El Kacem Chebbi | Khereddine
+nature : MaisonItalienne | ArtDeco | logement et commerce | 1923 | -
+forme : maison | Suppose
+lieu : pharmacie | Suppose | -
+etat : 41.404 | 60 | 0 | 0 | 396.841 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 532.252,1182.131 543.092,1177.978 545.914,1185.344 535.074,1189.497
+niveau : 0 | 8.3 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000237
+adresse : 97 | Avenue Habib Bourguiba | Khereddine
+nature : MaisonItalienne | Italien | banque | 1903 | banque
+forme : maison | Suppose
+lieu : banque | Carte | n6343893964
+etat : 60.605 | 60 | 0 | 0 | 367.319 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 563.884,1184.406 558.906,1175.859 572.821,1167.755 577.799,1176.302
+niveau : 0 | 8.24 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000239
+adresse : 34 | Rue Abou El Kacem Chebbi | Khereddine
+nature : ImmeubleModerne | Recent | logement et commerce | 2010 | -
+forme : maison | Suppose
+lieu : marchand de légumes | Suppose | -
+etat : 51.607 | 60 | 0 | 0 | 391.298 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 541.544,1201.096 536.734,1189.495 548.364,1184.673 553.174,1196.274
+niveau : 0 | 7.2 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000240
+adresse : 101 | Avenue Habib Bourguiba | Khereddine
+nature : MaisonItalienne | ArtDeco | logement et commerce | 1929 | -
+forme : maison | Suppose
+lieu : coiffeur | Suppose | -
+etat : 83.79 | 60 | 0 | 0 | 358.998 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 568.593,1190.411 579.684,1183.638 585.781,1194.363 575.019,1200.935
+niveau : 0 | 4.5 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000284
+adresse : 2 | Rue du Docteur Skolly | Khereddine
+nature : MaisonItalienne | Italien | logement | 1918 | -
+forme : maison | Suppose
+etat : 58.706 | 60 | 0 | 0 | 423.309 | 0
+reel : oui | 0
+source : satellite (Google) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 504.87,1102.737 510.666,1112.57 506.994,1114.734 508.105,1116.62 503.397,1119.395 496.49,1107.676
+niveau : 0 | 7.8 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000285
+adresse : 4 | Rue du Docteur Skolly | Khereddine
+nature : Villa | Moderne | logement | 1957 | -
+forme : villa | Suppose
+etat : 75.052 | 60 | 0 | 0 | 412.946 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 507.469,1104.08 512.939,1101.012 520.378,1114.277 517.46,1115.914 514.6,1110.813 512.047,1112.244
+niveau : 0 | 3.2 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000287
+adresse : 93 | Avenue Habib Bourguiba | Khereddine
+nature : MaisonEtapes | Etapes | logement et commerce | 1967 | -
+forme : immeuble | Suppose
+lieu : coiffeur | Suppose | -
+etat : 43.025 | 60 | 0 | 0 | 390.138 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 555.325,1131.109 544.848,1139.084 530.166,1119.795 541.587,1113.061
+niveau : 0 | 10 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000288
+adresse : 28 | Rue Abou El Kacem Chebbi | Khereddine
+nature : ImmeubleRecent | Recent | logement et commerce | 2004 | -
+forme : immeuble | Suppose
+lieu : agence immobilière | Suppose | -
+etat : 81.806 | 60 | 0 | 0 | 414.769 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 537.45,1136.106 505.937,1149.761 501.591,1139.732 533.105,1126.078
+niveau : 0 | 13.2 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

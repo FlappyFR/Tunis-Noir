@@ -6,11 +6,12 @@ adresse : 1 | Rue El Karaka | Front de mer
 nature : ImmeubleRecent | Recent | logement | 2005 | -
 forme : immeuble | Suppose
 etat : 72.764 | 60 | 0 | 0 | 43.919 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -224.996,-484.245 -232.748,-502.533 -226.397,-505.225 -225.159,-502.305 -217.183,-505.686 -212.207,-493.946 -213.995,-493.188 -213.5,-492.02 -220.938,-488.867 -219.896,-486.407
-niveau : 0 | 12.2 | 32 | lisse | -
+niveau : 0 | 9.2 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -21,11 +22,12 @@ adresse : 2 | Rue El Karaka | Front de mer
 nature : ImmeubleRecent | Recent | logement | 2017 | -
 forme : immeuble | Suppose
 etat : 95 | 60 | 0 | 0 | 37.283 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -211.005,-456.36 -216.1,-467.908 -210.375,-470.434 -211.71,-473.461 -202.852,-477.369 -195.406,-460.489 -202.637,-457.324 -203.644,-459.607
-niveau : 0 | 12.2 | 31 | lisse | -
+niveau : 0 | 9.2 | 31 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -36,7 +38,8 @@ adresse : 6 | Rue El Karaka | Petite Sicile
 nature : Villa | Recent | logement | 2000 | -
 forme : villa | Suppose
 etat : 62.986 | 60 | 0 | 0 | 82.32 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -259.22,-455.038 -253.224,-457.857 -251.885,-455.038 -242.383,-458.689 -238.547,-448.723 -256.052,-447.07
@@ -51,11 +54,12 @@ adresse : 4 | Rue El Karaka | Petite Sicile
 nature : ImmeubleRecent | Recent | logement | 2005 | -
 forme : immeuble | Suppose
 etat : 64.522 | 60 | 0 | 0 | 61.664 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -240.466,-463.224 -226.72,-469.23 -218.791,-451.081 -228.817,-446.701 -233.479,-457.373 -237.2,-455.747
-niveau : 0 | 15.27 | 32 | lisse | -
+niveau : 0 | 9.27 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

@@ -23,7 +23,8 @@ nature : Atelier | Etapes | technique | 1975 | port
 forme : entrepôt | Suppose
 lieu : bâtiment du port | Terrain | w93164784
 etat : 23.238 | 60 | 0 | 0 | 557.628 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -738.175,-570.809 -729.163,-577.472 -724.252,-570.831 -733.265,-564.167

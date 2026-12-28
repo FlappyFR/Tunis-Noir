@@ -6,11 +6,12 @@ adresse : 9 | Rue El Farabi | Avenue Franklin-Roosevelt
 nature : LogementCollectif | Moderne | logement | 1954 | -
 forme : immeuble | Suppose
 etat : 74.812 | 60 | 0 | 0 | 56.493 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 521.299,562.621 494.57,530.303 507.554,519.565 534.283,551.882
-niveau : 0 | 12.8 | 29 | lisse | -
+niveau : 0 | 16 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -47,31 +48,33 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1369407170
-adresse : 65 | Avenue de la République | Front de mer
-nature : MaisonEtapes | Etapes | restaurant | 1976 | restaurant
+adresse : 67 | Avenue de la République | Front de mer
+nature : ImmeubleModerne | Etapes | restaurant | 1976 | restaurant
 forme : immeuble | Suppose
 lieu : restaurant | Carte | n1453706529
 etat : 60.885 | 60 | 0 | 0 | 28.483 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 555.583,546.181 545.652,535.194 562.756,521.833 568.734,525.307 572.865,521.367 582.894,526.96 576.996,532.154 575.355,530.8
-niveau : 0 | 13.15 | 29 | lisse | -
+niveau : 0 | 16.25 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1369407171
-adresse : 63 | Avenue de la République | Front de mer
+adresse : 65 | Avenue de la République | Front de mer
 nature : ImmeubleModerne | Moderne | logement | 1972 | -
 forme : immeuble | Suppose
 etat : 82.467 | 60 | 0 | 0 | 32.641 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 544.938,517.228 546.687,515.94 555.333,526.006 536.757,541.93 527.558,532.598 530.573,529.606 533.339,532.89 540.83,526.525 537.537,522.665 534.192,518.744 540.62,513.11
-niveau : 0 | 12.8 | 32 | lisse | -
+niveau : 0 | 16 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -83,11 +86,12 @@ nature : ImmeubleAncien | ArtDeco | restaurant | 1931 | restaurant
 forme : immeuble | Suppose
 lieu : restaurant | Proche | n6343893949
 etat : 84.751 | 60 | 0 | 0 | 31.73 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 530.571,529.604 525.236,523.35 521.851,526.239 519.176,523.103 520.667,521.237 512.027,511.11 518.906,505.24 527.988,515.884 530.347,513.871 534.19,518.742 540.83,526.525 533.339,532.89
-niveau : 0 | 12.08 | 31 | lisse | -
+niveau : 0 | 15.88 | 31 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

@@ -2,15 +2,16 @@
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre 3 5
 == 1226680312
-adresse : 40 | Rue Cheikh Abdelaziz Thaalbi | Casino
+adresse : 48 | Rue Cheikh Abdelaziz Thaalbi | Casino
 nature : ImmeubleAncien | ArtDeco | logement | 1944 | -
 forme : immeuble | Suppose
 etat : 94.539 | 60 | 0 | 0 | 89.523 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 392.195,514.099 377.817,527.062 359.473,506.717 378.169,489.861 385.459,497.89 382.806,500.282 383.806,501.391 379.86,504.949 386.274,512.063 388.528,510.031
-niveau : 0 | 11.6 | 29 | lisse | -
+niveau : 0 | 15.4 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -32,56 +33,60 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1226680318
-adresse : 65 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
+adresse : 75 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
 nature : ImmeubleAncien | ArtDeco | logement | 1928 | -
-forme : immeuble | Suppose
+forme : maison | Suppose
 etat : 79.418 | 60 | 0 | 0 | 69.669 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 392.768,507.157 404.219,497.499 407.178,501.063 395.654,510.633
-niveau : 0 | 15.4 | 32 | lisse | -
+niveau : 0 | 7.8 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1226680320
-adresse : 13 | Rue Cheikh Abdelaziz Thaalbi | Casino
+adresse : 11 | Rue Cheikh Abdelaziz Thaalbi | Casino
 nature : MaisonEtapes | Etapes | logement | 1969 | -
 forme : immeuble | Suppose
 etat : 50.662 | 60 | 0 | 0 | 117.034 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 355.153,528.814 354.405,527.971 347.64,533.974 338.717,523.971 353.943,510.462 363.587,521.33
-niveau : 0 | 9.3 | 32 | lisse | -
+niveau : 0 | 6.2 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1226680321
-adresse : 15 | Rue Cheikh Abdelaziz Thaalbi | Casino
+adresse : 13 | Rue Cheikh Abdelaziz Thaalbi | Casino
 nature : ImmeubleRecent | Recent | logement | 2005 | -
 forme : immeuble | Suppose
 etat : 82.254 | 60 | 0 | 0 | 119.928 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 356.682,539.228 353.376,542.031 347.809,535.478 356.019,528.517 361.278,534.72 369.178,529.3 389.65,553.446 377.483,563.762
-niveau : 0 | 12.2 | 32 | lisse | -
+niveau : 0 | 9.2 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1226680326
-adresse : 14 | Rue Ibn Khaldoun | Casino
+adresse : 12 | Rue Ibn Khaldoun | Casino
 nature : Villa | ArtDeco | logement | 1935 | -
 forme : immeuble | Suppose
 etat : 65.956 | 60 | 0 | 0 | 140.419 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 309.604,503.877 318.499,514.498 310.567,521.09 297.3,506.252 314.163,492.725 317.429,497.108
@@ -96,22 +101,24 @@ adresse : 4 | Avenue Pasteur | Casino
 nature : Villa | Moderne | logement | 1954 | -
 forme : villa | Suppose
 etat : 63.333 | 60 | 0 | 0 | 131.239 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 327.891,509.469 321.71,514.796 311.584,503.046 317.764,497.72
-niveau : 0 | 3.19 | 29 | lisse | -
+niveau : 0 | 6.39 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1226680609
-adresse : 17 | Rue Cheikh Abdelaziz Thaalbi | Casino
+adresse : 15 | Rue Cheikh Abdelaziz Thaalbi | Casino
 nature : ImmeubleRecent | Recent | logement | 2020 | -
 forme : immeuble | Suppose
 etat : 65.004 | 60 | 0 | 0 | 130.36 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 388.736,554.713 396.944,563.807 398.938,562.007 406.106,569.949 394.732,580.095 390.567,575.481 385.807,579.777 374.655,567.422
@@ -126,11 +133,12 @@ adresse : 9 | Rue Ibn Khaldoun | Casino
 nature : MaisonEtapes | Etapes | logement | 1962 | -
 forme : immeuble | Suppose
 etat : 38.505 | 60 | 0 | 0 | 166.121 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 300.949,553.849 314.011,544.261 315.76,546.48 318.874,544.05 331.107,557.755 324.87,562.971 326.69,565.057 317.152,572.803
-niveau : 0 | 9.3 | 28 | lisse | -
+niveau : 0 | 6.2 | 28 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -139,39 +147,42 @@ commerce : - | - | non
 == 1226680637
 adresse : 11 | Rue Ibn Khaldoun | Casino
 nature : ImmeubleModerne | Moderne | logement | 1973 | -
-forme : immeuble | Suppose
+forme : maison | Suppose
 etat : 39.211 | 60 | 0 | 0 | 166.755 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 337.288,569.28 325.244,579.772 321.1,575.098 329.573,567.585 327.979,565.788 331.457,562.704
-niveau : 0 | 9.8 | 29 | lisse | -
+niveau : 0 | 6.6 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1226680650
-adresse : 16 | Rue Ibn Khaldoun | Casino
+adresse : 14 | Rue Ibn Khaldoun | Casino
 nature : MaisonEtapes | Etapes | logement | 1961 | -
 forme : immeuble | Suppose
 etat : 54.423 | 60 | 0 | 0 | 138.153 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 338.641,523.887 344.654,530.627 339.208,535.261 342.456,539.4 347.688,535.336 353.444,542.111 338.744,554.493 323.085,536.204
-niveau : 0 | 9.3 | 32 | lisse | -
+niveau : 0 | 6.2 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1369407174
-adresse : 24 | Rue Ibn Khaldoun | Casino
+adresse : 22 | Rue Ibn Khaldoun | Casino
 nature : Villa | ArtDeco | logement | 1936 | -
 forme : villa | Suppose
 etat : 62.027 | 60 | 0 | 0 | 158.989 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 378.748,595.965 376.3,592.975 385.312,585.599 389.063,590.181 387.579,591.396 394.588,599.958 383.64,608.92 375.327,598.765
@@ -182,11 +193,12 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1369407175
-adresse : 20 | Rue Ibn Khaldoun | Casino
+adresse : 18 | Rue Ibn Khaldoun | Casino
 nature : MaisonEtapes | Etapes | logement | 1974 | -
 forme : immeuble | Suppose
 etat : 57.943 | 60 | 0 | 0 | 146.529 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 372.152,571.904 361.99,581.102 353.47,571.628 363.662,562.463
@@ -197,15 +209,16 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1369407176
-adresse : 18 | Rue Ibn Khaldoun | Casino
+adresse : 16 | Rue Ibn Khaldoun | Casino
 nature : Villa | Moderne | logement | 1951 | -
 forme : villa | Suppose
 etat : 44.957 | 60 | 0 | 0 | 139.668 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 347.919,559.561 358.184,550.585 364.665,557.997 354.4,566.973
-niveau : 0 | 6.16 | 30 | lisse | -
+niveau : 0 | 2.96 | 30 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -216,7 +229,8 @@ adresse : 4 | Rue de Paris | Casino
 nature : MaisonEtapes | Etapes | logement | 1995 | -
 forme : immeuble | Suppose
 etat : 48.484 | 60 | 0 | 0 | 186.249 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 307.452,577.439 306.109,575.859 310.863,571.856 323.316,586.504 314.736,593.798 303.607,580.707
@@ -231,7 +245,8 @@ adresse : 15 | Rue Ibn Khaldoun | Casino
 nature : ImmeubleModerne | Moderne | logement | 1952 | -
 forme : immeuble | Suppose
 etat : 62.01 | 60 | 0 | 0 | 173.07 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 364.625,597.061 349.953,609.839 335.521,593.231 350.352,580.441
@@ -246,26 +261,60 @@ adresse : 13 | Rue Ibn Khaldoun | Casino
 nature : ImmeubleModerne | Moderne | logement | 1952 | -
 forme : immeuble | Suppose
 etat : 60.611 | 60 | 0 | 0 | 168.346 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 350.6,580.227 335.22,593.491 324.232,580.654 339.546,567.313
-niveau : 0 | 9.6 | 32 | lisse | -
+niveau : 0 | 6.4 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1369407190
-adresse : 22 | Rue Ibn Khaldoun | Casino
+adresse : 20 | Rue Ibn Khaldoun | Casino
 nature : MaisonEtapes | Etapes | logement | 1974 | -
 forme : immeuble | Suppose
 etat : 45.195 | 60 | 0 | 0 | 150.14 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 362.049,581.049 372.176,571.882 382.097,581.859 375.932,587.163 374.746,586.154 369.776,590.182
-niveau : 0 | 9.3 | 28 | lisse | -
+niveau : 0 | 12.4 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000195
+adresse : 6 | Rue de Paris | Casino
+nature : Villa | Moderne | logement | 1978 | -
+forme : villa | Suppose
+etat : 57.795 | 60 | 0 | 0 | 189.188 | 0
+reel : oui | 0
+source : satellite (Google) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 324.799,587.842 332.051,596.782 322.603,604.446 315.351,595.506
+niveau : 0 | 3.2 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000196
+adresse : 0 | - | Casino
+nature : Annexe | Etapes | logement | 1991 | -
+forme : annexe | Suppose
+etat : 47.646 | 60 | 0 | 0 | 136.804 | 0
+reel : non | 0
+source : satellite (Google) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 372.577,563.171 375.079,566.126 371.668,569.014 369.166,566.059
+niveau : 0 | 2.511 | 28 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

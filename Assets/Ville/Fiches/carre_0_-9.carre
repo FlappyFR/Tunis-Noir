@@ -2,11 +2,12 @@
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre 0 -9
 == 26207503
-adresse : 2 | Rue des Mareyeurs | Le Bac et bord du port
+adresse : 4 | Rue des Mareyeurs | Le Bac et bord du port
 nature : ImmeubleModerne | Moderne | logement | 1973 | -
 forme : immeuble | Suppose
 etat : 20.563 | 60 | 0 | 0 | 243.312 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 79.913,-882.287 95.289,-894.009 104.952,-881.334 89.576,-869.612
@@ -72,6 +73,22 @@ jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 78.552,-861.128 84.846,-854.157 78.659,-848.571 72.365,-855.541
 niveau : 0 | 3.19 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000007
+adresse : 2 | Rue des Mareyeurs | Le Bac et bord du port
+nature : Villa | Moderne | logement | 1982 | -
+forme : villa | Suppose
+etat : 43.159 | 60 | 0 | 0 | 249.574 | 0
+reel : oui | 0
+source : satellite (Google) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 90.588,-900.312 94.666,-895.214 78.579,-882.346 74.501,-887.445
+niveau : 0 | 3.2 | 31 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

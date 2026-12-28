@@ -17,16 +17,17 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1226681989
-adresse : 53 | Avenue Habib Bourguiba | Casino
+adresse : 59 | Avenue Habib Bourguiba | Casino
 nature : ImmeubleModerne | Moderne | logement et commerce | 1956 | -
 forme : immeuble | Suppose
 lieu : café | Suppose | -
 etat : 70.395 | 60 | 0 | 0 | 246.863 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 196.422,510.207 203.649,526.116 194.341,530.345 192.095,525.401 194.564,524.279 191.957,518.54 181.354,523.357 184.223,529.672 181.758,530.792 185.934,539.986 174.727,545.077 165.307,524.342
-niveau : 0 | 13.67 | 29 | lisse | -
+niveau : 0 | 7.27 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -34,14 +35,15 @@ partage : -1 | 0 | -1
 commerce : - | - | non
 == 1226681990
 adresse : 21 | Rue de Marrakech | Casino
-nature : LogementCollectif | Moderne | logement | 1961 | -
+nature : ImmeubleModerne | Moderne | logement | 1961 | -
 forme : immeuble | Suppose
 etat : 40.792 | 60 | 0 | 0 | 281.281 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 108.799,489.351 104.498,479.563 115.874,474.458 121.977,485.334 128.633,482.315 132.907,490.405 139.866,501.891 143.051,507.606 149.618,520.524 145.96,526.916 142.552,529.257 130.622,535.982
-niveau : 0 | 12.8 | 31 | lisse | -
+niveau : 0 | 9.6 | 31 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -52,11 +54,12 @@ adresse : 1 | Impasse Ziryab | Casino
 nature : ImmeubleModerne | Moderne | logement | 1961 | -
 forme : immeuble | Suppose
 etat : 53.844 | 60 | 0 | 0 | 341.516 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 116.21,583.866 99.706,591.148 95.468,581.543 91.047,583.494 86.732,573.713 88.623,572.879 87.254,569.776 94.862,566.419 94.481,565.556 105.907,560.515
-niveau : 0 | 9.6 | 29 | lisse | -
+niveau : 0 | 6.4 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -67,11 +70,12 @@ adresse : 3 | Impasse Ziryab | Casino
 nature : ImmeubleRecent | Recent | logement | 2004 | -
 forme : immeuble | Suppose
 etat : 53.582 | 60 | 0 | 0 | 320.254 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 111.398,563.031 108.946,557.736 119.988,552.623 130.76,575.888 122.093,579.901 113.773,561.931
-niveau : 0 | 18.2 | 29 | lisse | -
+niveau : 0 | 9.2 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -82,7 +86,8 @@ adresse : 27 | Rue de Marrakech | Casino
 nature : ImmeubleAncien | Italien | logement | 1908 | -
 forme : immeuble | Suppose
 etat : 53.285 | 60 | 0 | 0 | 296.948 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 164.957,593.072 179.976,583.42 189.325,597.967 174.307,607.62
@@ -97,7 +102,8 @@ adresse : 25 | Rue de Marrakech | Casino
 nature : ImmeubleModerne | Moderne | logement | 1963 | -
 forme : immeuble | Suppose
 etat : 40.779 | 60 | 0 | 0 | 288.346 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 169.666,554.717 175.34,565.362 173.424,566.383 179.34,577.481 166.251,584.458 163.151,578.642 166.154,577.041 164.251,573.47 158.234,576.677 154.977,570.565 149.825,573.311 146.523,567.118 151.85,564.278 154.396,569.054 167.096,562.284 164.524,557.458
@@ -112,7 +118,8 @@ adresse : 23 | Rue de Marrakech | Casino
 nature : Villa | ArtDeco | logement | 1935 | -
 forme : villa | Suppose
 etat : 50.66 | 60 | 0 | 0 | 285.569 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 156.578,541.15 161.717,553.566 147.838,559.312 142.698,546.896
@@ -123,15 +130,16 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1226682016
-adresse : 2 | Rue Ibn Sina | Casino
+adresse : 24 | Rue de Marrakech | Casino
 nature : Villa | Recent | logement | 2013 | -
 forme : villa | Suppose
 etat : 67.241 | 60 | 0 | 0 | 254.416 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 168.062,515.066 155.161,514.551 155.683,501.469 159.031,501.603 158.888,505.174 168.442,505.555
-niveau : 0 | 3.2 | 30 | lisse | -
+niveau : 0 | 6.2 | 30 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

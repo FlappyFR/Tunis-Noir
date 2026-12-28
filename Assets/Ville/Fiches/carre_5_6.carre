@@ -3,14 +3,16 @@
 carre 5 6
 == 586409241
 adresse : 1 | Rue du Général Khaireddine | Khereddine
-nature : Villa | Recent | logement | 2007 | -
-forme : villa | Suppose
+nature : ImmeubleModerne | Recent | logement et commerce | 2007 | -
+forme : immeuble | Suppose
+lieu : épicerie | Suppose | -
 etat : 71.925 | 60 | 0 | 0 | 83.701 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 572.83,641.463 564.166,627.036 573.534,621.321 582.983,635.826
-niveau : 0 | 3.2 | 28 | lisse | -
+niveau : 0 | 10.2 | 28 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -20,13 +22,14 @@ commerce : - | - | non
 adresse : 2 | Rue Mohamed Ali | Avenue Franklin-Roosevelt
 nature : ImmeubleModerne | Moderne | logement et commerce | 1981 | -
 forme : immeuble | Suppose
-lieu : épicerie | Suppose | -
+lieu : boulangerie | Suppose | -
 etat : 75.18 | 60 | 0 | 0 | 101.106 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 556.42,651.114 547.695,638.197 559.242,630.397 567.967,643.314
-niveau : 0 | 13.6 | 32 | lisse | -
+niveau : 0 | 10.4 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -35,13 +38,14 @@ commerce : - | - | non
 == 586409243
 adresse : 4 | Rue Mohamed Ali | Khereddine
 nature : ImmeubleModerne | Moderne | logement | 1950 | -
-forme : immeuble | Suppose
+forme : maison | Suppose
 etat : 58.093 | 60 | 0 | 0 | 104.772 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 572.74,669.784 564.612,657.554 577.683,649.908 585.811,662.038
-niveau : 0 | 9.6 | 30 | lisse | -
+niveau : 0 | 6.4 | 30 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -49,14 +53,15 @@ partage : -1 | 0 | -1
 commerce : - | - | non
 == 1226683601
 adresse : 4 | Rue Habib Thameur | Khereddine
-nature : ImmeubleRecent | Recent | logement | 1999 | -
+nature : ImmeubleModerne | Recent | logement | 1999 | -
 forme : immeuble | Suppose
 etat : 76 | 60 | 0 | 0 | 160.072 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 539.425,689.938 526.598,696.556 527.314,697.944 518.053,702.722 511.304,689.641 522.05,684.096 522.544,685.053 533.885,679.201
-niveau : 0 | 9.2 | 31 | lisse | -
+niveau : 0 | 6.2 | 31 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -67,11 +72,12 @@ adresse : 5 | Rue du Général Khaireddine | Khereddine
 nature : Villa | ArtDeco | logement | 1925 | -
 forme : villa | Suppose
 etat : 66.473 | 60 | 0 | 0 | 101.951 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 600.59,664.16 604.452,672.504 603.572,672.912 606.162,678.509 593.359,684.435 591.396,680.193 594.534,678.741 590.045,669.041
-niveau : 0 | 3.98 | 31 | lisse | -
+niveau : 0 | 7.78 | 31 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -79,15 +85,16 @@ partage : -1 | 0 | -1
 commerce : - | - | non
 == 1226683627
 adresse : 6 | Rue Mohamed Ali | Khereddine
-nature : ImmeubleRecent | Recent | logement et commerce | 1998 | -
-forme : immeuble | Suppose
+nature : MaisonItalienne | Recent | logement et commerce | 1998 | -
+forme : maison | Suppose
 lieu : restaurant | Suppose | -
 etat : 81.277 | 60 | 0 | 0 | 117.691 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 577.889,674.547 583.185,672.631 586.924,682.97 586,683.395 575.833,687.073 571.223,674.326 577.048,672.219
-niveau : 0 | 10.2 | 30 | lisse | -
+niveau : 0 | 4.2 | 30 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -96,13 +103,14 @@ commerce : - | - | non
 == 1226683910
 adresse : 2 | Rue Habib Thameur | Khereddine
 nature : MaisonEtapes | Etapes | logement | 1978 | -
-forme : immeuble | Suppose
+forme : maison | Suppose
 etat : 49.22 | 60 | 0 | 0 | 161.069 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 510.737,683.376 507.254,684.814 503.389,675.449 514.131,671.015 517.586,679.384 515.14,680.393 516.688,684.143 511.874,686.13
-niveau : 0 | 9.3 | 32 | lisse | -
+niveau : 0 | 6.2 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -111,21 +119,22 @@ commerce : - | - | non
 == 1226683914
 adresse : 1 | Rue Mohamed Ali | Avenue Franklin-Roosevelt
 nature : ImmeubleAncien | ArtDeco | logement et commerce | 1923 | -
-forme : immeuble | Suppose
+forme : maison | Suppose
 lieu : café | Suppose | -
 etat : 78.827 | 60 | 0 | 0 | 126.729 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 530.896,654.639 527.471,650.741 533.942,645.055 540.567,652.595 531.817,660.285 528.616,656.643
-niveau : 0 | 12.1 | 31 | lisse | -
+niveau : 0 | 8.3 | 31 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1226683915
-adresse : 9 | Rue Ferid El Atrach | Avenue Franklin-Roosevelt
+adresse : 11 | Rue Ferid El Atrach | Avenue Franklin-Roosevelt
 nature : Villa | ArtDeco | logement | 1933 | -
 forme : villa | Suppose
 etat : 84.551 | 60 | 0 | 0 | 142.101 | 0
@@ -157,14 +166,15 @@ commerce : - | - | non
 == 1418622762
 adresse : 3 | Rue Mohamed Ali | Khereddine
 nature : ImmeubleModerne | Moderne | logement et commerce | 1961 | -
-forme : immeuble | Suppose
+forme : maison | Suppose
 lieu : coiffeur | Suppose | -
 etat : 45.942 | 60 | 0 | 0 | 133.809 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 536.43,671.295 546.712,664.964 551.783,673.2 541.501,679.53
-niveau : 0 | 10.5 | 31 | lisse | -
+niveau : 0 | 7.3 | 31 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -172,14 +182,15 @@ partage : -1 | 0 | -1
 commerce : - | - | non
 == 1418622763
 adresse : 5 | Rue Mohamed Ali | Khereddine
-nature : ImmeubleRecent | Recent | logement | 1998 | -
-forme : immeuble | Suppose
+nature : ImmeubleModerne | Recent | logement | 1998 | -
+forme : maison | Suppose
 etat : 72.193 | 60 | 0 | 0 | 137.879 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 542.708,681.257 546.561,678.725 547.929,680.807 551.941,678.17 550.508,675.991 552.877,674.434 559.072,683.86 548.838,690.586
-niveau : 0 | 9.03 | 31 | lisse | -
+niveau : 0 | 6.03 | 31 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

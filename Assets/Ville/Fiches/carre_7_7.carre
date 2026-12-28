@@ -2,12 +2,13 @@
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre 7 7
 == 1365102740
-adresse : 4 | Rue Haroun Errachid | Khereddine
+adresse : 6 | Rue Haroun Errachid | Khereddine
 nature : MaisonEtapes | Etapes | commerce | 2003 | commerce
 forme : immeuble | Suppose
 lieu : vêtements | Carte | n6343893957
 etat : 57.426 | 60 | 0 | 0 | 21.502 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 717.486,700.234 737.214,689.048 751.538,714.31 728.228,727.527 726.109,723.788 720.309,727.076 716.009,719.493 725.39,714.174
@@ -18,11 +19,12 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1365102741
-adresse : 9 | Rue Haroun Errachid | Khereddine
+adresse : 11 | Rue Haroun Errachid | Khereddine
 nature : Villa | ArtDeco | logement | 1936 | -
 forme : immeuble | Suppose
 etat : 76.468 | 60 | 0 | 0 | 61.613 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 715.249,739.763 696.214,750.705 689.21,738.522 708.246,727.579
@@ -35,13 +37,14 @@ commerce : - | - | non
 == 1365102744
 adresse : 12 | Rue du Général Khaireddine | Khereddine
 nature : ImmeubleModerne | Moderne | logement | 1968 | -
-forme : maison | Suppose
+forme : immeuble | Suppose
 etat : 57.703 | 60 | 0 | 0 | 108.708 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 701.804,779.059 711.549,793.646 699.577,801.644 689.832,787.057
-niveau : 0 | 6.4 | 30 | lisse | -
+niveau : 0 | 9.6 | 30 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -52,7 +55,8 @@ adresse : 8 | Impasse de la Plage | Khereddine
 nature : ImmeubleRecent | Recent | logement | 2001 | -
 forme : immeuble | Suppose
 etat : 85.501 | 60 | 0 | 0 | 48.006 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 739.784,729.896 757.975,720.038 768.468,739.4 750.278,749.258
@@ -63,11 +67,12 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1365637993
-adresse : 10 | Rue Haroun Errachid | Khereddine
+adresse : 14 | Rue Haroun Errachid | Khereddine
 nature : ImmeubleAncien | Italien | logement | 1901 | -
 forme : immeuble | Suppose
 etat : 65.104 | 60 | 0 | 0 | 85.545 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 755.603,769.274 759.648,767.071 753.045,754.95 763.386,749.317 780.925,781.517 766.54,789.353
@@ -78,7 +83,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1365839891
-adresse : 8 | Rue Haroun Errachid | Khereddine
+adresse : 12 | Rue Haroun Errachid | Khereddine
 nature : Villa | Moderne | logement | 1977 | -
 forme : villa | Suppose
 etat : 73.107 | 60 | 0 | 0 | 69.286 | 0
@@ -93,7 +98,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1365839899
-adresse : 14 | Rue Haroun Errachid | Khereddine
+adresse : 18 | Rue Haroun Errachid | Khereddine
 nature : MaisonEtapes | Etapes | logement | 1984 | -
 forme : maison | Suppose
 etat : 63.802 | 60 | 0 | 0 | 110.98 | 0
@@ -108,7 +113,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1365839900
-adresse : 12 | Rue Haroun Errachid | Khereddine
+adresse : 16 | Rue Haroun Errachid | Khereddine
 nature : Annexe | Etapes | logement | 1984 | -
 forme : annexe | Suppose
 etat : 45.058 | 60 | 0 | 0 | 90.636 | 0
@@ -123,7 +128,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1365839901
-adresse : 6 | Rue Haroun Errachid | Khereddine
+adresse : 8 | Rue Haroun Errachid | Khereddine
 nature : Villa | ArtDeco | logement | 1948 | -
 forme : villa | Suppose
 etat : 83.946 | 60 | 0 | 0 | 54.062 | 0
@@ -138,7 +143,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1365839902
-adresse : 11 | Rue Haroun Errachid | Khereddine
+adresse : 13 | Rue Haroun Errachid | Khereddine
 nature : MaisonItalienne | Italien | logement | 1914 | -
 forme : maison | Suppose
 etat : 83.052 | 60 | 0 | 0 | 64.279 | 0
@@ -147,6 +152,150 @@ jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 721.88,747.378 712.368,753.62 709.85,749.783 719.363,743.542
 niveau : 0 | 3.86 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000169
+adresse : 19 | Rue Haroun Errachid | Khereddine
+nature : MaisonItalienne | ArtDeco | logement | 1938 | -
+forme : immeuble | Suppose
+etat : 67.113 | 60 | 0 | 0 | 103.288 | 0
+reel : oui | 0
+source : satellite (Google) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 744.796,784.576 746.431,787.557 743.646,789.084 747.208,795.582 740.076,799.492 734.879,790.011
+niveau : 0 | 11.6 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000170
+adresse : 0 | - | Khereddine
+nature : Annexe | Italien | logement | 1912 | -
+forme : annexe | Suppose
+etat : 60.694 | 60 | 0 | 0 | 101.799 | 0
+reel : non | 0
+source : satellite (Google) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 722.821,785.67 724.018,787.717 725.998,786.56 728.534,790.902 723.963,793.574 720.229,787.186
+niveau : 0 | 2.694 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000172
+adresse : 15 | Rue Haroun Errachid | Khereddine
+nature : MaisonEtapes | Etapes | logement | 1972 | -
+forme : maison | Suppose
+etat : 59.443 | 60 | 0 | 0 | 87.709 | 0
+reel : oui | 0
+source : satellite (Google) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 725.195,765.29 728.168,770.713 725.191,772.344 728.348,778.104 717.649,783.968 714.496,778.216 717.53,776.554 714.553,771.123
+niveau : 0 | 6.2 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000173
+adresse : 0 | - | Khereddine
+nature : MaisonItalienne | ArtDeco | logement | 1923 | -
+forme : maison | Suppose
+etat : 61.731 | 60 | 0 | 0 | 96.934 | 0
+reel : oui | 0
+source : satellite (Google) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 704.619,776.573 711.521,772.789 717.648,783.966 714.897,785.474 716.953,789.224 712.803,791.499
+niveau : 0 | 4 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000174
+adresse : 0 | - | Khereddine
+nature : MaisonItalienne | Moderne | logement | 1973 | -
+forme : maison | Suppose
+etat : 75.499 | 60 | 0 | 0 | 97.814 | 0
+reel : oui | 0
+source : satellite (Google) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 730.175,781.378 733.902,787.771 728.533,790.902 724.802,784.51
+niveau : 0 | 3.2 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000175
+adresse : 17 | Rue Haroun Errachid | Khereddine
+nature : ImmeubleModerne | Moderne | logement | 1977 | -
+forme : maison | Suppose
+etat : 76.068 | 60 | 0 | 0 | 93.03 | 0
+reel : oui | 0
+source : satellite (Google) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 739.114,776.761 744.235,783.942 739.891,787.04 734.77,779.859
+niveau : 0 | 6.32 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000176
+adresse : 12 | Impasse de la Plage | Khereddine
+nature : Annexe | Recent | logement | 2007 | -
+forme : annexe | Suppose
+etat : 85.566 | 60 | 0 | 0 | 102.959 | 0
+reel : non | 0
+source : satellite (Google) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 789.081,775.219 793.368,780.125 791.259,781.968 786.972,777.062
+niveau : 0 | 2.864 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000177
+adresse : 10 | Impasse de la Plage | Khereddine
+nature : MaisonEtapes | Etapes | logement | 1961 | -
+forme : maison | Suppose
+etat : 51.97 | 60 | 0 | 0 | 72.159 | 0
+reel : non | 0
+source : satellite (Google) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 764.572,751.139 768.547,748.83 773.994,758.208 770.019,760.516
+niveau : 0 | 6.2 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000178
+adresse : 10 | Rue Haroun Errachid | Khereddine
+nature : Annexe | Moderne | logement | 1954 | -
+forme : annexe | Suppose
+etat : 43.238 | 60 | 0 | 0 | 64.133 | 0
+reel : oui | 0
+source : satellite (Google) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 742.629,754.869 738.178,757.513 734.38,751.119 738.831,748.475
+niveau : 0 | 2.838 | 28 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

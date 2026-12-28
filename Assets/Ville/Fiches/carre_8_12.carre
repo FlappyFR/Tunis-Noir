@@ -2,16 +2,102 @@
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre 8 12
 == 101011768
-adresse : 2 | Rue Aziza Othmana | Khereddine
+adresse : 6 | Rue Aziza Othmana | Khereddine
 nature : Public | ArtDeco | public | 1945 | santé
 forme : immeuble | Suppose
 lieu : hôpital | Terrain | w101011882
 etat : 83.654 | 60 | 0 | 0 | 125.091 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 846.105,1226.711 847.28,1228.702 826.479,1240.97 825.054,1238.555 822.679,1239.956 825.323,1244.44 816.415,1249.695 814.973,1247.25 798.368,1257.044 796.762,1254.322 780.513,1263.906 774.391,1253.527 780.827,1249.731 777.702,1244.433 814.718,1222.6 817.461,1227.252 814.439,1229.034 818.549,1236.001 823.866,1232.865 816.617,1220.575 830.538,1212.364 837.637,1224.401 842.03,1221.809 834.685,1209.356 845.829,1202.783 856.371,1220.657
-niveau : 0 | 7.84 | 29 | lisse | -
+niveau : 0 | 4.04 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000250
+adresse : 56 | Rue Mohamed Ali | Khereddine
+nature : ImmeubleRecent | Recent | logement et commerce | 2000 | -
+forme : immeuble | Suppose
+lieu : boulangerie | Suppose | -
+etat : 76.521 | 60 | 0 | 0 | 45.011 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 896.946,1208.393 888.328,1209.82 886.791,1200.542 895.409,1199.114
+niveau : 0 | 10.2 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000251
+adresse : 47 | Rue Mohamed Ali | Khereddine
+nature : ImmeubleModerne | Moderne | logement et commerce | 1966 | -
+forme : immeuble | Suppose
+lieu : restaurant | Suppose | -
+etat : 76.355 | 60 | 0 | 0 | 75.866 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 868.458,1210.131 858.27,1214.257 853.676,1202.916 863.863,1198.789
+niveau : 0 | 10.4 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000255
+adresse : 49 | Rue Mohamed Ali | Khereddine
+nature : Annexe | Moderne | public | 1970 | santé
+forme : annexe | Suppose
+lieu : hôpital | Terrain | w101011882
+etat : 75.123 | 60 | 0 | 0 | 64.316 | 0
+reel : non | 0
+source : satellite (Google) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 874.413,1210.659 875.125,1213.922 871.556,1214.7 870.844,1211.437
+niveau : 0 | 2.545 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000256
+adresse : 58 | Rue Mohamed Ali | Khereddine
+nature : MaisonEtapes | Etapes | logement et commerce | 1986 | -
+forme : immeuble | Suppose
+lieu : coiffeur | Suppose | -
+etat : 59.034 | 60 | 0 | 0 | 41.823 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 903.016,1217.134 897.486,1219.238 896.994,1217.942 892.057,1219.82 889.853,1215.937 888.568,1212.56 899.67,1208.337
+niveau : 0 | 10 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000257
+adresse : 51 | Rue Mohamed Ali | Khereddine
+nature : Public | Etapes | public | 1980 | santé
+forme : maison | Suppose
+lieu : hôpital | Terrain | w101011882
+etat : 52.376 | 60 | 0 | 0 | 66.564 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 883.586,1224.843 878.873,1227.492 876.931,1224.038 872.577,1226.486 874.201,1229.375 867.828,1232.958 862.333,1223.183 877.773,1214.503
+niveau : 0 | 6.9 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

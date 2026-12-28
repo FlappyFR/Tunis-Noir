@@ -1,3 +1,122 @@
 # Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre -5 16
+== 9000000461
+adresse : 0 | - | Khereddine
+nature : Atelier | Etapes | atelier | 1976 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 53.247 | 60 | 0 | 0 | 1422.695 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -418.317,1623.181 -414.615,1621.066 -405.993,1636.159 -421.328,1644.92 -437.058,1617.385 -425.425,1610.739
+niveau : 0 | 4.64 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000462
+adresse : 0 | - | Khereddine
+nature : Annexe | Moderne | atelier | 1964 | usine
+forme : annexe | Suppose
+lieu : usine | Terrain | w93164427
+etat : 78.493 | 60 | 0 | 0 | 1437.433 | 0
+reel : non | 0
+source : satellite (Microsoft) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -431.465,1631.173 -437.899,1636.366 -440.177,1633.544 -433.743,1628.351
+niveau : 0 | 2.586 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000463
+adresse : 0 | - | Khereddine
+nature : Atelier | ArtDeco | atelier | 1939 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 73.072 | 60 | 0 | 0 | 1450.176 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -456.908,1631.428 -446.348,1624.698 -429.087,1651.782 -443.894,1661.218 -465.176,1627.823 -460.93,1625.117
+niveau : 0 | 5.432 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000466
+adresse : 0 | - | Khereddine
+nature : Atelier | Moderne | atelier | 1967 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 67.653 | 60 | 0 | 0 | 1481.668 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -457.428,1666.748 -472.198,1676.191 -492.186,1644.927 -477.416,1635.484
+niveau : 0 | 5.484 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000467
+adresse : 0 | - | Khereddine
+nature : Atelier | Moderne | atelier | 1962 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 59.845 | 60 | 0 | 0 | 1507.939 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -480.296,1682.648 -494.595,1691.752 -514.282,1660.832 -499.983,1651.728
+niveau : 0 | 5.714 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000468
+adresse : 0 | - | Khereddine
+nature : Atelier | Recent | atelier | 2012 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 51.27 | 60 | 0 | 0 | 1436.808 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -438.204,1668.492 -421.621,1658.315 -399.961,1693.61 -416.545,1703.787
+niveau : 0 | 5.678 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000472
+adresse : 0 | - | Khereddine
+nature : Atelier | Moderne | atelier | 1951 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 45.513 | 60 | 0 | 0 | 1462.923 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -421.256,1707.768 -440.396,1719.285 -462.118,1683.187 -442.979,1671.67
+niveau : 0 | 5.276 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

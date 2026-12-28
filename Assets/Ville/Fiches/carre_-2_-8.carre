@@ -2,12 +2,13 @@
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre -2 -8
 == 26207096
-adresse : 7 | Avenue des Croisières | Le Bac et bord du port
+adresse : 11 | Avenue des Croisières | Le Bac et bord du port
 nature : Atelier | Moderne | atelier | 1976 | usine
 forme : entrepôt | Suppose
 lieu : bureau | Carte | -
 etat : 27.937 | 60 | 0 | 0 | 198.804 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -194.874,-730.958 -208.422,-720.447 -230.46,-748.852 -217.152,-759.178 -205.939,-744.725 -200.118,-749.241 -211.145,-763.454 -200.027,-772.08 -188.824,-757.641 -183.003,-762.157 -194.03,-776.369 -184.508,-783.757 -162.466,-755.347 -171.749,-748.145 -177.215,-755.191 -183.033,-750.677 -177.745,-743.861 -188.868,-735.231 -194.332,-742.273 -200.151,-737.759
@@ -23,7 +24,8 @@ nature : Atelier | Etapes | atelier | 1983 | usine
 forme : entrepôt | Suppose
 lieu : usine | Terrain | w93164946
 etat : 9.372 | 60 | 0 | 0 | 125.536 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -124.709,-723.257 -120.515,-726.934 -110.916,-715.987 -115.11,-712.31

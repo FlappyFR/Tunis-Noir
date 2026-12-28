@@ -3,15 +3,16 @@
 carre 0 -1
 == 703381153
 adresse : 5 | Rue d'El Qods | Avenue Franklin-Roosevelt
-nature : ImmeubleRecent | Recent | restaurant | 2005 | restaurant
+nature : ImmeubleModerne | Recent | restaurant | 2005 | restaurant
 forme : immeuble | Suppose
 lieu : glacier | Carte | n6301144047
 etat : 95 | 60 | 0 | 0 | 61.702 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 84.544,-4.475 78.45,0.497 82.333,5.255 73.602,12.435 61.966,-1.782 76.839,-13.918
-niveau : 0 | 13.19 | 32 | lisse | -
+niveau : 0 | 7.19 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

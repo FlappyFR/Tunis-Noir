@@ -2,16 +2,17 @@
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre -4 -4
 == -95044040
-adresse : 8 | Rue Hammadi Ben Ammar | Petite Sicile
-nature : ImmeubleAncien | Italien | logement | 1895 | -
+adresse : 6 | Rue Hammadi Ben Ammar | Petite Sicile
+nature : MaisonItalienne | Italien | logement | 1895 | -
 forme : immeuble | Suppose
 etat : 52.643 | 60 | 0 | 0 | 267.318 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -397.146,-293.716 -422.082,-324.73 -391.368,-349.425 -388.24,-345.533 -386.259,-347.126 -369.219,-325.932 -376.779,-319.853 -372.012,-313.925
 cour : -408.097,-323.867 -391.332,-337.405 -378.796,-322.002 -395.561,-308.474
-niveau : 0 | 7.8 | 28 | lisse | -
+niveau : 0 | 4 | 28 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -23,12 +24,13 @@ nature : Reserve | Recent | logement | 2007 | lieu de culte
 forme : bâtiment | Suppose
 lieu : mosquée | Carte | r2721634
 etat : 79.133 | 60 | 0 | 0 | 208.892 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -374.746,-363.185 -347.836,-384.225 -341.251,-384.536 -318.044,-355.228 -350.307,-331.135
 cour : -344.767,-364.905 -357.57,-355.217 -363.218,-362.608 -350.423,-372.307
-niveau : 0 | 8 | 32 | lisse | -
+niveau : 0 | 12 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

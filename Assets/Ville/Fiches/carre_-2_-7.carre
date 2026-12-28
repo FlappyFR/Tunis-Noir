@@ -18,12 +18,13 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1226682758
-adresse : 3 | Rue du Bastion | Le Bac et bord du port
+adresse : 5 | Rue du Bastion | Le Bac et bord du port
 nature : Atelier | Etapes | atelier | 1969 | usine
 forme : entrepôt | Suppose
 lieu : usine | Terrain | w93164946
 etat : 13.628 | 60 | 0 | 0 | 77.743 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -166.56,-619.988 -165.974,-635.458 -159.28,-635.205 -160.049,-614.885 -170.329,-615.273 -170.146,-620.124
@@ -39,7 +40,8 @@ nature : Atelier | Moderne | atelier | 1979 | usine
 forme : entrepôt | Suppose
 lieu : usine | Terrain | w93164946
 etat : 52.558 | 60 | 0 | 0 | 97.322 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -163.185,-659.607 -162.809,-665.288 -145.046,-664.114 -144.848,-667.109 -139.977,-666.787 -140.175,-663.789 -130.992,-663.182 -131.344,-657.866
@@ -55,7 +57,8 @@ nature : Atelier | Moderne | atelier | 1962 | usine
 forme : entrepôt | Suppose
 lieu : usine | Terrain | w93164946
 etat : 49.875 | 60 | 0 | 0 | 123.305 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -150.262,-686.596 -151.098,-681.091 -168.068,-683.667 -167.232,-689.171

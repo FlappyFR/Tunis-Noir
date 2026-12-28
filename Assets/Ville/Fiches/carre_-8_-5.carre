@@ -7,7 +7,8 @@ nature : Atelier | Moderne | atelier | 1972 | usine
 forme : entrepôt | Suppose
 lieu : usine | Terrain | w93164946
 etat : 36.565 | 60 | 0 | 0 | 525.119 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -720.59,-495.787 -725.323,-501.811 -707.608,-515.727 -681.886,-482.984 -699.516,-469.134
@@ -23,11 +24,63 @@ nature : Atelier | Etapes | atelier | 1962 | usine
 forme : entrepôt | Suppose
 lieu : usine | Terrain | w93164946
 etat : 5 | 60 | 0 | 0 | 539.295 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -709.253,-481.449 -714.794,-477.073 -726.13,-491.429 -720.598,-495.797
 niveau : 0 | 5.47 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000044
+adresse : 1 | Rue des Entrepôts | Le Bac et bord du port
+nature : Annexe | Etapes | technique | 1999 | port
+forme : annexe | Suppose
+lieu : bâtiment du port | Terrain | w93164784
+etat : 5 | 60 | 0 | 0 | 565.049 | 0
+reel : non | 0
+source : satellite (Google) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -742.128,-502.804 -740.179,-500.257 -744.956,-496.6 -746.906,-499.147
+niveau : 0 | 2.55 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000045
+adresse : 1 | Impasse des Charpentiers | Le Bac et bord du port
+nature : Atelier | Moderne | atelier | 1977 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164946
+etat : 11.05 | 60 | 0 | 0 | 560.334 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -743.492,-475.88 -749.491,-483.64 -733.952,-495.653 -727.953,-487.893
+niveau : 0 | 4.566 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000076
+adresse : 3 | Impasse des Charpentiers | Le Bac et bord du port
+nature : Atelier | Etapes | atelier | 1971 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164946
+etat : 5 | 60 | 0 | 0 | 536.768 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -703.065,-437.845 -709.291,-432.816 -722.086,-448.66 -715.859,-453.688
+niveau : 0 | 4.906 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

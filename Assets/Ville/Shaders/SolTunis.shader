@@ -65,6 +65,16 @@ Shader "TunisNoir/SolTunis"
                     couleur *= 1 + (usure - 0.35) * 0.22; // le vieux bitume est gris clair
                     [branch] if (trou > 0.001) { float pres = smoothstep(18, 6, loin), sable = Nuages(i.w.xz * 5.3 + 11), caillou = lerp(0.6, smoothstep(0.03, 0.3, Ecailles(i.w.xz * 21)), pres), bordTrou = smoothstep(0.02, 0.16, trou) * smoothstep(0.55, 0.2, trou); float3 fond = lerp(float3(0.108, 0.095, 0.080), float3(0.200, 0.182, 0.157), saturate(sable * 1.5 - 0.35)) * (0.82 + 0.28 * caillou) * (0.8 + 0.4 * Bruit(i.w.xz * 57)); couleur = lerp(couleur, fond, smoothstep(0.2, 0.5, trou + (sable - 0.5) * 0.3) * 0.92) * (1 - bordTrou * 0.5); rugueux = lerp(rugueux, 1, trou); }
                     couleur = lerp(couleur, couleur * 1.12 + float3(0.05, 0.04, 0.02), smoothstep(0.12, 0.0, i.c.b) * 0.9); // le sable s'amasse au bord
+                    // Le caniveau : 25 cm de béton clair contre la bordure
+                    couleur = lerp(couleur, dot(couleur, 0.3333) * float3(1.28, 1.25, 1.17) + 0.035, (1 - smoothstep(0.058, 0.066, i.c.b)) * 0.6 * smoothstep(60, 25, loin));
+                    // Ce qui est posé sur la rue : 1, la peinture, de très nette à presque disparue ; 2, un rail ; 3, le plancher d'un passage à niveau ; 4, un ralentisseur fait maison, en bitume rapporté
+                    [branch] if (i.m.y > 0 && i.m.y < 10)
+                    {
+                        if (i.m.y == 1) { float use = i.c.a, seuil = lerp(0.08, 0.86, use), grain = Bruit(i.w.xz * 23) * 0.42 + Bruit(i.w.xz * 61 + 5) * 0.2 + Nuages(i.w.xz * 1.7 + 31) * 0.38, reste = lerp(smoothstep(seuil - 0.1, seuil + 0.1, grain), saturate(1.05 - use), smoothstep(20, 60, loin)) * lerp(1, 0.6, use); couleur = lerp(couleur, float3(0.70, 0.69, 0.64) * (0.82 + 0.28 * moyen), reste); t *= 1 - reste * 0.5; rugueux = lerp(rugueux, 0.72, reste); }
+                        else if (i.m.y == 2) { couleur = float3(0.33, 0.315, 0.30) * (0.85 + 0.3 * moyen); rugueux = 0.3; t = 0; }
+                        else if (i.m.y == 4) { float vieux = i.c.a; couleur = lerp(float3(0.060, 0.058, 0.057), couleur * 0.80, saturate(vieux * 0.75 + (Nuages(i.w.xz * 1.9) - 0.5) * 0.7)) * (0.86 + 0.28 * Bruit(i.w.xz * 47)); rugueux = 0.92; t *= 0.5; }
+                        else { couleur = lerp(float3(0.085, 0.08, 0.076), float3(0.17, 0.155, 0.135), Nuages(i.w.xz * 2.9)) * (0.85 + 0.3 * Bruit(i.w.xz * 31)); rugueux = 0.9; t *= 0.4; }
+                    }
                 }
                 else if (tranche == 12 && i.c.r > 0.5)
                 {

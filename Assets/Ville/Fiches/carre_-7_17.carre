@@ -1,3 +1,105 @@
 # Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre -7 17
+== 9000000470
+adresse : 0 | - | Khereddine
+nature : Atelier | Etapes | atelier | 1999 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 56.395 | 60 | 0 | 0 | 1663.461 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -639.43,1693.639 -643.057,1695.931 -637.035,1705.463 -657.869,1718.625 -665.079,1707.211 -644.965,1694.503 -649.264,1687.698 -644.918,1684.953
+niveau : 0 | 5.57 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000488
+adresse : 3 | Rue Platon | Khereddine
+nature : Atelier | Moderne | atelier | 1957 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 65.631 | 60 | 0 | 0 | 1670.853 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -633.939,1784.856 -616.603,1787.325 -615.438,1787.67 -617.771,1802.606 -639.131,1799.31 -636.838,1784.577
+niveau : 0 | 5.156 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000489
+adresse : 0 | - | Khereddine
+nature : Atelier | Etapes | atelier | 1958 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 49.6 | 60 | 0 | 0 | 1717.72 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -668.771,1773.106 -672.156,1794.982 -693.651,1791.656 -690.266,1769.78
+niveau : 0 | 5.643 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000492
+adresse : 13 | Rue Platon | Khereddine
+nature : Atelier | Moderne | atelier | 1973 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 42.171 | 60 | 0 | 0 | 1632.595 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -619.734,1752.59 -625.603,1751.531 -630.963,1743.177 -613.317,1731.854 -617.315,1725.624 -613.15,1726.373 -609.79,1724.217 -610.562,1728.424 -597.12,1719.799 -593.554,1725.357 -592.094,1725.62 -589.12,1730.255 -589.144,1730.412 -584.468,1737.7 -592.875,1743.095 -593.467,1746.342 -596.207,1745.854 -604.475,1751.159 -618.993,1748.551
+niveau : 0 | 5.631 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000493
+adresse : 0 | - | Khereddine
+nature : Atelier | Etapes | atelier | 2001 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 46.746 | 60 | 0 | 0 | 1695.548 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -664.797,1746.265 -667.037,1759.226 -683.536,1756.375 -681.36,1743.779 -676.472,1744.624 -672.792,1723.327 -661.637,1725.255 -665.253,1746.186
+niveau : 0 | 5.308 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000494
+adresse : 7 | Rue Platon | Khereddine
+nature : Atelier | ArtDeco | atelier | 1922 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 51.362 | 60 | 0 | 0 | 1658.213 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -612.692,1772.806 -613.321,1777.973 -633.968,1775.46 -632.195,1760.9 -612.479,1763.3 -613.08,1768.237 -610.255,1768.581 -610.798,1773.036
+niveau : 0 | 5.774 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

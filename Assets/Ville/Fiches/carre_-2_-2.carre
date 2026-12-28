@@ -2,14 +2,15 @@
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre -2 -2
 == 703399748
-adresse : 2 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
+adresse : 4 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
 nature : MaisonEtapes | Etapes | logement | 1990 | -
 forme : immeuble | Suppose
 etat : 44.433 | 60 | 0 | 0 | 115.396 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
-contour : -127.377,-191.984 -137.698,-183.62 -147.287,-195.453 -136.939,-203.785
+contour : -127.377,-191.984 -137.698,-183.62 -147.278,-195.443 -136.939,-203.785
 niveau : 0 | 9.3 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
@@ -17,16 +18,17 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 703399752
-adresse : 4 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
-nature : ImmeubleAncien | ArtDeco | restaurant | 1947 | restaurant
+adresse : 6 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
+nature : ImmeubleModerne | ArtDeco | restaurant | 1947 | restaurant
 forme : immeuble | Suppose
 lieu : restaurant | Carte | n6274661893
 etat : 63.572 | 60 | 0 | 0 | 116.305 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -133.165,-176.726 -122.28,-186.769 -102.722,-165.118 -114.473,-156.052 -126.036,-165.773
-niveau : 0 | 15.9 | 28 | lisse | -
+niveau : 0 | 23.5 | 28 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -34,16 +36,17 @@ partage : -1 | 0 | -1
 commerce : - | - | non
 == 1217313113
 adresse : 11 | Avenue Habib Bourguiba | Centre, avenue Habib-Bourguiba
-nature : LogementCollectif | Moderne | café | 1957 | café
+nature : ImmeubleModerne | Moderne | café | 1957 | café
 forme : immeuble | Suppose
 lieu : café | Carte | n6300053862
 lieu : café | Proche | n6301144056
 etat : 41.959 | 60 | 0 | 0 | 189.132 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -178.099,-160.328 -146.831,-98.849 -149.822,-97.327 -143.887,-85.657 -153.971,-80.529 -153.41,-79.426 -161.46,-75.331 -180.146,-112.072 -175.118,-114.63 -168.774,-102.158 -164.143,-104.513 -189.565,-154.496
-niveau : 0 | 13.6 | 31 | lisse | -
+niveau : 0 | 10.4 | 31 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -54,7 +57,8 @@ adresse : 4 | Rue El Jazzar | Centre, avenue Habib-Bourguiba
 nature : Villa | Recent | logement | 2001 | -
 forme : villa | Suppose
 etat : 84.074 | 60 | 0 | 0 | 198.843 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -181.073,-123.292 -188.789,-117.911 -194.387,-125.939 -186.67,-131.32
@@ -66,15 +70,16 @@ partage : -1 | 0 | -1
 commerce : - | - | non
 == 1365637977
 adresse : 9 | Avenue Habib Bourguiba | Centre, avenue Habib-Bourguiba
-nature : ImmeubleModerne | Moderne | restaurant | 1963 | restaurant
-forme : immeuble | Suppose
+nature : MaisonItalienne | Moderne | restaurant | 1963 | restaurant
+forme : maison | Suppose
 lieu : restaurant | Carte | n6274661891
 etat : 87.843 | 60 | 0 | 0 | 177.28 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -192.478,-165.476 -190.242,-167.37 -183.367,-159.254 -188.112,-155.235 -189.565,-154.496 -189.39,-154.152 -189.916,-153.706 -200.642,-166.369 -196.33,-170.022
-niveau : 0 | 13.6 | 30 | lisse | -
+niveau : 0 | 4 | 30 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

@@ -1,3 +1,20 @@
 # Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre 1 13
+== 9000000385
+adresse : 1 | Rue Hippocrate | Khereddine
+nature : Atelier | Etapes | atelier | 1978 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 44.644 | 60 | 0 | 0 | 839.204 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 133.519,1396.708 130.686,1408.157 114.897,1404.25 115.816,1400.538 112.443,1399.703 113.578,1395.118 108.173,1393.78 109.396,1388.843 103.995,1387.506 105.664,1380.763 125.267,1385.615 123.156,1394.143
+niveau : 0 | 5.635 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

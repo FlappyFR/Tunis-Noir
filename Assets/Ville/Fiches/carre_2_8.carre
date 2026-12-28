@@ -21,7 +21,8 @@ adresse : 2 | Rue du Canal | Khereddine
 nature : Villa | ArtDeco | logement | 1948 | -
 forme : villa | Suppose
 etat : 56.093 | 60 | 0 | 0 | 424.084 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 295.187,849.288 288.427,852.337 283.42,841.234 290.179,838.186

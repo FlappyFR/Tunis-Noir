@@ -6,11 +6,12 @@ adresse : 1 | Impasse des Bateliers | Le Bac et bord du port
 nature : Villa | Moderne | logement | 1977 | -
 forme : villa | Suppose
 etat : 8.066 | 60 | 0 | 0 | 909.54 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -1078.581,-449.067 -1073.422,-442.617 -1093.642,-426.445 -1098.801,-432.896
-niveau : 0 | 3.2 | 32 | lisse | -
+niveau : 0 | 6.4 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -21,10 +22,27 @@ adresse : 1 | Rue du Bac | Le Bac et bord du port
 nature : MaisonEtapes | Etapes | logement | 1958 | -
 forme : maison | Suppose
 etat : 9.706 | 60 | 0 | 0 | 895.522 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -1071.382,-426.02 -1064.399,-417.61 -1069.952,-412.999 -1076.936,-421.409
+niveau : 0 | 3.1 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000072
+adresse : 0 | - | Le Bac et bord du port
+nature : MaisonEtapes | Etapes | logement | 1981 | -
+forme : maison | Suppose
+etat : 15.747 | 60 | 0 | 0 | 836.309 | 0
+reel : non | 0
+source : satellite (Google) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -1006.133,-457.489 -1004.408,-450.752 -1016.302,-447.705 -1015.708,-445.386 -1020.54,-444.148 -1021.899,-449.455 -1019.771,-450 -1020.732,-453.75
 niveau : 0 | 3.1 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0

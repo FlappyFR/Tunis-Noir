@@ -6,11 +6,12 @@ adresse : 7 | Rue de Damas | La Goulette Neuve
 nature : MaisonEtapes | Etapes | logement | 1968 | -
 forme : immeuble | Suppose
 etat : 33.971 | 60 | 0 | 0 | 272.273 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -175.213,-13.913 -185.319,-5.291 -186.027,-9.851 -187.437,-11.503 -187.57,-13.068 -188.153,-12.57 -188.153,-11.774 -190.503,-9.77 -189.61,-8.723 -192.353,-6.383 -199.362,-14.597 -195.211,-19.143 -196.44,-20.25 -195.776,-20.817 -196.585,-21.766 -194.233,-23.772 -194.761,-24.391 -186.997,-31.014 -182.015,-25.175 -182.605,-24.547 -179.937,-21.419 -180.909,-20.59
-niveau : 0 | 6.2 | 29 | lisse | -
+niveau : 0 | 12.4 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -21,11 +22,12 @@ adresse : 1 | Rue El Jazzar | Centre, avenue Habib-Bourguiba
 nature : ImmeubleModerne | Moderne | logement | 1963 | -
 forme : immeuble | Suppose
 etat : 60.066 | 60 | 0 | 0 | 225.08 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -202.222,-93.22 -191.309,-101.661 -183.558,-91.641 -187.227,-88.802 -180.26,-79.796 -187.503,-74.193
-niveau : 0 | 12.8 | 28 | lisse | -
+niveau : 0 | 9.6 | 28 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -37,11 +39,12 @@ nature : Public | ArtDeco | public | 1928 | santé
 forme : immeuble | Suppose
 lieu : pharmacie | Carte | n6301144050
 etat : 53.947 | 60 | 0 | 0 | 211.86 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -152.58,-72.799 -135.842,-82.043 -128.508,-68.249 -120.148,-55.432 -118.836,-55.432 -114.223,-44.889 -108.852,-34.713 -121.343,-27.921 -116.311,-18.843 -125.233,-13.672 -134.896,-33.792 -140.223,-45.111 -138.554,-47.097 -146.308,-59.338
-niveau : 0 | 15.9 | 29 | lisse | -
+niveau : 0 | 12.1 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -52,7 +55,8 @@ adresse : 12 | Rue des Écoles | Centre, avenue Habib-Bourguiba
 nature : Villa | Moderne | logement | 1982 | -
 forme : villa | Suppose
 etat : 46.386 | 60 | 0 | 0 | 241.437 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -192.805,-59.294 -187.981,-63.562 -185.244,-60.468 -182.691,-62.726 -177.127,-56.436 -184.505,-49.911
@@ -67,7 +71,8 @@ adresse : 9 | Rue de Rabat | Centre, avenue Habib-Bourguiba
 nature : Villa | Recent | logement | 2004 | -
 forme : villa | Suppose
 etat : 88.081 | 60 | 0 | 0 | 224.381 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -165.387,-68.918 -172.99,-61.761 -182.364,-71.719 -174.761,-78.877
@@ -83,26 +88,28 @@ nature : ImmeubleModerne | Moderne | café | 1967 | café
 forme : immeuble | Suppose
 lieu : café | Proche | n6301144057
 etat : 53.31 | 60 | 0 | 0 | 213.47 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -108.04,-32.859 -95.656,-10.764 -106.871,-1.809 -119.978,-25.457
-niveau : 0 | 16.8 | 30 | lisse | -
+niveau : 0 | 10.4 | 30 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1365842721
-adresse : 11 | Rue des Écoles | La Goulette Neuve
+adresse : 13 | Rue des Écoles | La Goulette Neuve
 nature : Villa | ArtDeco | logement | 1939 | -
 forme : villa | Suppose
 etat : 39.913 | 60 | 0 | 0 | 271.599 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -180.623,-8.165 -172.221,-15.553 -158.777,-0.263 -167.179,7.125
-niveau : 0 | 3.95 | 28 | lisse | -
+niveau : 0 | 7.75 | 28 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -113,11 +120,12 @@ adresse : 11 | Rue de Rabat | Centre, avenue Habib-Bourguiba
 nature : MaisonEtapes | Etapes | logement | 1995 | -
 forme : immeuble | Suppose
 etat : 55.563 | 60 | 0 | 0 | 239.428 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -177.233,-36.81 -154.597,-54.455 -147.218,-35.345 -150.787,-31.916 -154.847,-36.943 -162.841,-30.318 -159.763,-26.401 -164.438,-22.239
-niveau : 0 | 12.4 | 32 | lisse | -
+niveau : 0 | 6.2 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -128,7 +136,8 @@ adresse : 13 | Rue de Rabat | Centre, avenue Habib-Bourguiba
 nature : MaisonItalienne | ArtDeco | logement | 1929 | -
 forme : immeuble | Suppose
 etat : 72.189 | 60 | 0 | 0 | 246.451 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -159.085,-21.405 -149.516,-29.681 -143.216,-22.397 -152.785,-14.12
@@ -141,14 +150,15 @@ commerce : - | - | non
 == 1369794875
 adresse : 15 | Rue de Rabat | Centre, avenue Habib-Bourguiba
 nature : ImmeubleModerne | Moderne | logement et commerce | 1978 | -
-forme : immeuble | Suppose
+forme : maison | Suppose
 lieu : café | Suppose | -
 etat : 80.023 | 60 | 0 | 0 | 249.379 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -140.473,-17.473 -150.475,-9.909 -153.165,-13.466 -143.162,-21.03
-niveau : 0 | 10.4 | 30 | lisse | -
+niveau : 0 | 7.2 | 30 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -156,31 +166,34 @@ partage : -1 | 0 | -1
 commerce : - | - | non
 == 1369794876
 adresse : 14 | Rue des Écoles | Centre, avenue Habib-Bourguiba
-nature : Villa | Moderne | logement | 1955 | -
-forme : villa | Suppose
+nature : ImmeubleModerne | Moderne | logement et commerce | 1955 | -
+forme : immeuble | Suppose
+lieu : café | Suppose | -
 etat : 55.337 | 60 | 0 | 0 | 250.402 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -148.94,-3.862 -141.436,-10.487 -134.548,-1.287 -139.34,2.996 -140.205,1.398 -142.302,3.729
-niveau : 0 | 6.24 | 31 | lisse | -
+niveau : 0 | 10.24 | 31 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1369794877
-adresse : 8 | Avenue Habib Bourguiba | Avenue Franklin-Roosevelt
-nature : ImmeubleRecent | Recent | restaurant | 2014 | restaurant
+adresse : 6 | Avenue Habib Bourguiba | Avenue Franklin-Roosevelt
+nature : ImmeubleModerne | Recent | restaurant | 2014 | restaurant
 forme : immeuble | Suppose
 lieu : restaurant | Carte | n567484227
 lieu : bar | Carte | n7222250728
 etat : 78.979 | 60 | 0 | 0 | 160.64 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -120.014,-95.038 -103.026,-111.007 -91.596,-94.916 -111.154,-79.724
-niveau : 0 | 13.2 | 28 | lisse | -
+niveau : 0 | 7.2 | 28 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

@@ -17,3 +17,20 @@ bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
+== 9000000011
+adresse : 1 | Rue du Bastion | Le Bac et bord du port
+nature : Annexe | Etapes | atelier | 1999 | usine
+forme : annexe | Suppose
+lieu : usine | Terrain | w93164946
+etat : 16.922 | 60 | 0 | 0 | 148.617 | 0
+reel : non | 0
+source : satellite (Microsoft) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -100.469,-765.009 -98.153,-767.226 -94.568,-763.481 -96.884,-761.263
+niveau : 0 | 2.743 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

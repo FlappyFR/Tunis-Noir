@@ -2,7 +2,7 @@
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre -1 -2
 == -97742970
-adresse : 6 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
+adresse : 8 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
 nature : ImmeubleRecent | Recent | logement et commerce | 2007 | -
 forme : immeuble | Carte
 lieu : entrepôt | Suppose | -
@@ -21,29 +21,31 @@ commerce : - | - | non
 == 703381182
 adresse : 1 | Passage des Andalous | Avenue Franklin-Roosevelt
 nature : MaisonItalienne | ArtDeco | logement | 1948 | -
-forme : immeuble | Suppose
+forme : maison | Suppose
 etat : 65.334 | 60 | 0 | 0 | 116.743 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -35.257,-112.423 -30.33,-116.591 -23.569,-108.597 -18.777,-112.651 -10.523,-102.883 -20.243,-94.671
-niveau : 0 | 11.6 | 31 | lisse | -
+niveau : 0 | 7.8 | 31 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 703381184
-adresse : 22 | Rue Hassen Bakkouch | Front de mer
+adresse : 24 | Rue Hassen Bakkouch | Front de mer
 nature : ImmeubleModerne | Moderne | logement et commerce | 1965 | -
-forme : immeuble | Suppose
+forme : maison | Suppose
 lieu : marchand de légumes | Suppose | -
 etat : 82.821 | 60 | 0 | 0 | 99.099 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 5.1,-101.156 -3.164,-94.177 -14.626,-107.739 -6.403,-114.683
-niveau : 0 | 10.4 | 32 | lisse | -
+niveau : 0 | 7.2 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -54,27 +56,29 @@ adresse : 3 | Passage des Andalous | Front de mer
 nature : ImmeubleModerne | Moderne | logement | 1973 | -
 forme : immeuble | Suppose
 etat : 78.441 | 60 | 0 | 0 | 99.798 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -0.379,-127.211 -17.618,-112.561 -25.948,-122.404 -8.679,-137.018
-niveau : 0 | 12.76 | 32 | lisse | -
+niveau : 0 | 9.56 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 703381189
-adresse : 10 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
-nature : LogementCollectif | Moderne | restaurant | 1975 | restaurant
+adresse : 12 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
+nature : ImmeubleModerne | Moderne | restaurant | 1975 | restaurant
 forme : immeuble | Suppose
 lieu : restaurant | Carte | n6301144055
 etat : 65.401 | 60 | 0 | 0 | 119.142 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -84.531,-121.021 -62.101,-139.769 -41.063,-114.6 -58.224,-100.256 -55.879,-97.45 -61.178,-93.081
-niveau : 0 | 13.6 | 32 | lisse | -
+niveau : 0 | 7.2 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -114,13 +118,14 @@ commerce : - | - | non
 == 703381192
 adresse : 1 | Rue de Soliman | Front de mer
 nature : ImmeubleModerne | Moderne | logement | 1954 | -
-forme : immeuble | Suppose
+forme : maison | Suppose
 etat : 93.218 | 60 | 0 | 0 | 82.369 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -10.87,-139.892 -19.565,-132.823 -29.965,-145.583 -21.268,-152.68
-niveau : 0 | 9.6 | 28 | lisse | -
+niveau : 0 | 6.4 | 28 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -144,13 +149,14 @@ commerce : - | - | non
 == 703381194
 adresse : 2 | Passage des Andalous | Avenue Franklin-Roosevelt
 nature : MaisonEtapes | Etapes | logement | 1992 | -
-forme : immeuble | Suppose
+forme : maison | Suppose
 etat : 73.88 | 60 | 0 | 0 | 101.533 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -43.883,-128.625 -41.425,-130.725 -39.878,-128.914 -35.431,-132.714 -33.443,-130.4 -29.04,-125.166 -35.911,-119.295
-niveau : 0 | 9.3 | 30 | lisse | -
+niveau : 0 | 3.1 | 30 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -159,13 +165,14 @@ commerce : - | - | non
 == 703381195
 adresse : 4 | Passage des Andalous | Front de mer
 nature : MaisonEtapes | Etapes | logement | 1992 | -
-forme : immeuble | Suppose
+forme : maison | Suppose
 etat : 76.419 | 60 | 0 | 0 | 94.21 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -19.584,-132.847 -29.031,-125.155 -33.44,-130.396 -23.936,-138.186
-niveau : 0 | 9.3 | 28 | lisse | -
+niveau : 0 | 6.2 | 28 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -190,13 +197,14 @@ commerce : - | - | non
 == 703394324
 adresse : 8 | Rue Ali Trad | Front de mer
 nature : MaisonEtapes | Etapes | logement | 2004 | -
-forme : immeuble | Suppose
+forme : maison | Suppose
 etat : 68.414 | 60 | 0 | 0 | 54.015 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -36.813,-184.966 -38.169,-183.872 -36.027,-181.252 -45.508,-173.405 -51.391,-180.628 -40.456,-189.44
-niveau : 0 | 9.3 | 28 | lisse | -
+niveau : 0 | 6.2 | 28 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -220,13 +228,14 @@ commerce : - | - | non
 == 703394326
 adresse : 6 | Rue Ali Trad | Front de mer
 nature : MaisonItalienne | ArtDeco | logement | 1924 | -
-forme : immeuble | Suppose
+forme : maison | Suppose
 etat : 95 | 60 | 0 | 0 | 53.815 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -42.731,-187.607 -51.33,-180.676 -54.603,-184.835 -46.047,-191.748
-niveau : 0 | 11.6 | 28 | lisse | -
+niveau : 0 | 7.8 | 28 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -237,7 +246,8 @@ adresse : 0 | - | Front de mer
 nature : MaisonItalienne | ArtDeco | logement | 1927 | -
 forme : maison | Suppose
 etat : 77.693 | 60 | 0 | 0 | 38.539 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -25.403,-194.195 -32.83,-188.179 -36.427,-192.687 -42.731,-187.607 -45.926,-191.597 -40.249,-195.852 -32.234,-202.552
@@ -249,21 +259,22 @@ partage : -1 | 0 | -1
 commerce : - | - | non
 == 703399742
 adresse : 4 | Rue Ali Trad | Front de mer
-nature : ImmeubleRecent | Recent | logement | 2014 | -
-forme : immeuble | Suppose
+nature : ImmeubleModerne | Recent | logement | 2014 | -
+forme : maison | Suppose
 etat : 95 | 60 | 0 | 0 | 53.348 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -54.589,-184.847 -62.387,-194.468 -53.941,-201.314 -46.132,-191.68
-niveau : 0 | 15.2 | 31 | lisse | -
+niveau : 0 | 6.2 | 31 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 703399753
-adresse : 8 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
+adresse : 10 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
 nature : ImmeubleAncien | ArtDeco | café | 1922 | café
 forme : immeuble | Carte
 lieu : café | Carte | n1453706516
@@ -283,11 +294,12 @@ adresse : 4 | Rue El Kehna | Avenue Franklin-Roosevelt
 nature : ImmeubleModerne | Moderne | logement | 1961 | -
 forme : immeuble | Suppose
 etat : 71.269 | 60 | 0 | 0 | 94.149 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -82.852,-175.458 -75.79,-167.284 -87.436,-157.207 -99.362,-171.135 -87.553,-181.148
-niveau : 0 | 12.8 | 28 | lisse | -
+niveau : 0 | 9.6 | 28 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -299,7 +311,8 @@ nature : ImmeubleRecent | Recent | logement et commerce | 2001 | -
 forme : immeuble | Suppose
 lieu : restauration rapide | Suppose | -
 etat : 82.954 | 60 | 0 | 0 | 98.52 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -65.76,-145.22 -72.121,-139.639 -87.493,-157.157 -81.148,-162.648
@@ -311,14 +324,15 @@ partage : -1 | 0 | -1
 commerce : - | - | non
 == 703399757
 adresse : 4 | Rue El Emir Abdelkader | Avenue Franklin-Roosevelt
-nature : ImmeubleRecent | Recent | logement | 2001 | -
-forme : immeuble | Suppose
+nature : ImmeubleModerne | Recent | logement | 2001 | -
+forme : maison | Suppose
 etat : 82.584 | 60 | 0 | 0 | 90.135 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -77.99,-159.07 -73.527,-163.011 -69.797,-158.787 -66.496,-161.702 -63.549,-158.399 -58.112,-152.052 -65.8,-145.264
-niveau : 0 | 9.42 | 32 | lisse | -
+niveau : 0 | 6.42 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -330,7 +344,8 @@ nature : ImmeubleRecent | Recent | logement et commerce | 2004 | -
 forme : immeuble | Suppose
 lieu : épicerie | Suppose | -
 etat : 65.461 | 60 | 0 | 0 | 79.771 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -48.975,-159.375 -58.096,-152.034 -63.482,-158.321 -54.447,-165.857
@@ -345,7 +360,8 @@ adresse : 5 | Rue Ali Trad | Front de mer
 nature : MaisonEtapes | Etapes | logement | 1962 | -
 forme : immeuble | Suppose
 etat : 64.063 | 60 | 0 | 0 | 71.046 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -48.953,-159.349 -54.447,-165.857 -60.178,-161.077 -68.233,-170.506 -61.813,-175.99 -65.081,-179.815 -60.447,-183.774 -43.536,-163.976
@@ -357,15 +373,16 @@ partage : -1 | 0 | -1
 commerce : - | - | non
 == 703399760
 adresse : 3 | Rue Ali Trad | Avenue Franklin-Roosevelt
-nature : ImmeubleModerne | Moderne | logement et commerce | 1966 | -
+nature : MaisonItalienne | Moderne | logement et commerce | 1966 | -
 forme : immeuble | Suppose
 lieu : agence immobilière | Suppose | -
 etat : 95 | 60 | 0 | 0 | 75.823 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -64.675,-185.487 -78.71,-174.14 -80.992,-176.962 -82.86,-175.452 -89.824,-183.903 -73.987,-197.006
-niveau : 0 | 10.4 | 31 | lisse | -
+niveau : 0 | 4 | 31 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -373,14 +390,15 @@ partage : -1 | 0 | -1
 commerce : - | - | non
 == 703399761
 adresse : 2 | Rue El Kehna | Avenue Franklin-Roosevelt
-nature : ImmeubleModerne | Moderne | logement | 1961 | -
+nature : MaisonItalienne | Moderne | logement | 1961 | -
 forme : immeuble | Suppose
 etat : 47.495 | 60 | 0 | 0 | 92.667 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -87.586,-185.754 -89.824,-183.903 -87.553,-181.148 -99.409,-171.095 -110.145,-183.797 -96.015,-195.727
-niveau : 0 | 12.8 | 30 | lisse | -
+niveau : 0 | 3.2 | 30 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -391,11 +409,12 @@ adresse : 1 | Rue de Bagdad | Avenue Franklin-Roosevelt
 nature : MaisonEtapes | Etapes | logement | 1958 | -
 forme : immeuble | Suppose
 etat : 60.36 | 60 | 0 | 0 | 81.404 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -116.417,-191.157 -87.942,-215.191 -79.348,-205.009 -89.9,-196.202 -92.211,-198.94 -110.18,-183.767
-niveau : 0 | 9.34 | 31 | lisse | -
+niveau : 0 | 6.24 | 31 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -421,7 +440,8 @@ adresse : 2 | Rue de Soliman | Front de mer
 nature : Villa | Recent | logement | 2020 | -
 forme : villa | Suppose
 etat : 95 | 60 | 0 | 0 | 66.974 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -19.04,-158.615 -11.626,-164.83 -6.852,-159.547 -5.46,-156.041 -12.509,-150.259
@@ -433,14 +453,15 @@ partage : -1 | 0 | -1
 commerce : - | - | non
 == 1367987490
 adresse : 4 | Rue de Soliman | Front de mer
-nature : Villa | Recent | logement | 1998 | -
-forme : villa | Suppose
+nature : ImmeubleModerne | Recent | logement | 1998 | -
+forme : immeuble | Suppose
 etat : 95 | 60 | 0 | 0 | 79.373 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -13.958,-147.057 -7.99,-152.237 -0.412,-143.507 -6.379,-138.326
-niveau : 0 | 6.2 | 28 | lisse | -
+niveau : 0 | 9.2 | 28 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -451,11 +472,12 @@ adresse : 23 | Avenue de la République | Front de mer
 nature : MaisonEtapes | Etapes | logement | 1999 | -
 forme : immeuble | Suppose
 etat : 95 | 60 | 0 | 0 | 58.781 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 6.614,-166.238 -3.229,-158.141 -10.207,-166.642 -5.287,-170.839 -0.518,-174.906
-niveau : 0 | 12.4 | 28 | lisse | -
+niveau : 0 | 9.3 | 28 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -467,7 +489,8 @@ nature : MaisonEtapes | Etapes | café | 1966 | café
 forme : immeuble | Suppose
 lieu : café | Carte | n6512178034
 etat : 55.834 | 60 | 0 | 0 | 53.864 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -27.088,-165.729 -7.45,-183.362 -0.375,-175.028 -10.198,-166.65 -20.236,-158.493

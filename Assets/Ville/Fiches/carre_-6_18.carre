@@ -1,3 +1,71 @@
 # Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre -6 18
+== 9000000477
+adresse : 1 | Rue de Socrate | Khereddine
+nature : Annexe | Italien | atelier | 1915 | usine
+forme : annexe | Suppose
+lieu : usine | Terrain | w93164427
+etat : 64.228 | 60 | 0 | 0 | 1662.438 | 0
+reel : non | 0
+source : satellite (Google) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -588.943,1859.338 -587.427,1862.396 -592.254,1864.788 -593.769,1861.73
+niveau : 0 | 2.782 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000479
+adresse : 0 | - | Khereddine
+nature : Atelier | Moderne | atelier | 1977 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 60.536 | 60 | 0 | 0 | 1621.06 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -541.789,1856.262 -543.716,1868.192 -515.04,1872.808 -517.752,1889.521 -522.891,1888.689 -523.614,1893.105 -542.074,1890.131 -542.574,1889.343 -547.508,1888.544 -546.643,1883.207 -560.642,1880.954 -559.981,1876.892 -563.854,1876.271 -560.222,1853.887 -562.408,1850.314 -541.307,1837.496 -533.054,1850.958
+niveau : 0 | 5.765 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000482
+adresse : 3 | Rue de Socrate | Khereddine
+nature : Annexe | Etapes | atelier | 1973 | usine
+forme : annexe | Suppose
+lieu : usine | Terrain | w93164427
+etat : 47.027 | 60 | 0 | 0 | 1611.945 | 0
+reel : non | 0
+source : satellite (Microsoft) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -543.581,1838.275 -547.393,1839.94 -548.531,1837.334 -544.719,1835.669
+niveau : 0 | 2.795 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000490
+adresse : 5 | Rue Platon | Khereddine
+nature : Atelier | Recent | atelier | 2021 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 84.98 | 60 | 0 | 0 | 1644.994 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -599.277,1791.205 -590.131,1792.782 -578.386,1811.457 -579.483,1817.829 -590.043,1824.471 -596.234,1823.41 -602.771,1815.26 -609.083,1805.223 -609.004,1802.266 -607.788,1795.343 -600.908,1791.016
+niveau : 0 | 5.541 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

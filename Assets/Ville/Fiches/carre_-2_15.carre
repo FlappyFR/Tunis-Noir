@@ -1,3 +1,122 @@
 # Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre -2 15
+== 9000000435
+adresse : 16 | Rue de Socrate | Khereddine
+nature : Atelier | Etapes | atelier | 1981 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 61.286 | 60 | 0 | 0 | 1141.198 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -156.854,1494.42 -159.201,1495.852 -146.772,1515.971 -161.621,1525.064 -169.624,1514.034 -183.666,1491.302 -165.607,1480.238
+niveau : 0 | 5.022 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000436
+adresse : 14 | Rue de Socrate | Khereddine
+nature : Atelier | Moderne | atelier | 1971 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 37.061 | 60 | 0 | 0 | 1169.265 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -181.988,1506.86 -183.09,1507.547 -183.594,1507.444 -184.163,1507.489 -184.698,1507.69 -185.157,1508.03 -185.505,1508.483 -185.722,1509.104 -186.03,1509.38 -185.709,1509.891 -185.406,1510.656 -183.5,1513.413 -170.764,1533.716 -185.756,1543.04 -194.809,1530.692 -208.693,1508.547 -193.373,1499.015 -195.131,1496.207 -190.482,1493.322
+niveau : 0 | 5.353 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000446
+adresse : 19 | Rue de Socrate | Khereddine
+nature : Atelier | Moderne | atelier | 1968 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 50.831 | 60 | 0 | 0 | 1090.235 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -82.156,1543.702 -105.351,1557.919 -115.496,1541.366 -111.871,1539.145 -116.398,1531.76 -112.233,1529.207 -110.634,1531.815 -105.247,1528.513 -103.33,1531.639 -99.153,1529.079 -96.702,1533.078 -90.862,1529.499
+niveau : 0 | 5.186 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000584
+adresse : 15 | Rue de Socrate | Khereddine
+nature : Atelier | Moderne | atelier | 1950 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 55.472 | 60 | 0 | 0 | 1145.863 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -151.376,1570.227 -146.308,1566.798 -125.242,1597.67 -139.821,1607.525 -140.664,1606.289 -140.744,1605.897 -141.008,1605.39 -147.074,1596.895 -157.327,1581.868 -157.649,1582.084 -161.509,1576.678 -156.479,1573.278 -161.859,1565.388 -156.943,1562.07
+niveau : 0 | 5.981 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000587
+adresse : 11 | Rue de Socrate | Khereddine
+nature : Atelier | Recent | atelier | 2013 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 88.529 | 60 | 0 | 0 | 1179.562 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -180.722,1602.298 -187.552,1592.527 -175.686,1584.231 -171.717,1589.908 -168.813,1587.878 -165.951,1591.971
+niveau : 0 | 4.716 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000588
+adresse : 13 | Rue de Socrate | Khereddine
+nature : Annexe | Moderne | atelier | 1966 | usine
+forme : annexe | Suppose
+lieu : usine | Terrain | w93164427
+etat : 85.72 | 60 | 0 | 0 | 1172.804 | 0
+reel : non | 0
+source : satellite (Microsoft) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -170.384,1587.902 -172.433,1588.884 -172.814,1588.339 -174.856,1584.079 -172.709,1583.05
+niveau : 0 | 2.55 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000590
+adresse : 17 | Rue de Socrate | Khereddine
+nature : Atelier | Moderne | atelier | 1982 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 45.671 | 60 | 0 | 0 | 1117.73 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -123.863,1547.254 -121.612,1550.239 -102.223,1581.002 -115.978,1589.592 -121.621,1581.808 -135.673,1561.349 -138.855,1556.304 -136.271,1554.389 -124.361,1546.947
+niveau : 0 | 5.498 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

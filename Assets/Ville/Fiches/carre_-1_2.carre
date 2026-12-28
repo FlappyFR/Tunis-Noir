@@ -7,11 +7,12 @@ nature : ImmeubleModerne | Moderne | logement et commerce | 1963 | -
 forme : immeuble | Suppose
 lieu : café | Suppose | -
 etat : 36.566 | 60 | 0 | 0 | 223.958 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 4.937,239.244 -7.235,244.943 -20.89,215.778 -8.718,210.079
-niveau : 0 | 10.45 | 29 | lisse | -
+niveau : 0 | 7.25 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -22,7 +23,8 @@ adresse : 15 | Rue de Tripoli | La Goulette Neuve
 nature : ImmeubleAncien | ArtDeco | logement | 1934 | -
 forme : immeuble | Suppose
 etat : 63.706 | 60 | 0 | 0 | 240.732 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -11.255,241.478 -25.236,248.208 -35.248,227.41 -21.267,220.68
@@ -37,11 +39,12 @@ adresse : 0 | - | La Goulette Neuve
 nature : MaisonEtapes | Etapes | logement | 1959 | -
 forme : maison | Suppose
 etat : 24.504 | 60 | 0 | 0 | 239.461 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -13.56,265.201 -19.173,255.476 -7.158,248.542 -1.545,258.267
-niveau : 0 | 3.04 | 28 | lisse | -
+niveau : 0 | 6.14 | 28 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -53,11 +56,12 @@ nature : ImmeubleAncien | Italien | logement et commerce | 1900 | -
 forme : immeuble | Suppose
 lieu : vêtements | Suppose | -
 etat : 51.845 | 60 | 0 | 0 | 283.508 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -33.791,284.549 -51.794,293.147 -60.419,275.086 -45.437,267.931 -41.409,276.365 -38.388,274.923
-niveau : 0 | 8.3 | 29 | lisse | -
+niveau : 0 | 15.9 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -68,7 +72,8 @@ adresse : 13 | Rue de Tripoli | La Goulette Neuve
 nature : ImmeubleModerne | Moderne | logement | 1960 | -
 forme : immeuble | Suppose
 etat : 35.43 | 60 | 0 | 0 | 259.303 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -61.357,187.232 -33.744,220.024 -39.758,225.088 -42.53,221.796 -47.07,225.619 -61.911,207.995 -58.558,205.172 -62.989,199.909 -66.352,202.741 -71.92,196.128
@@ -83,11 +88,12 @@ adresse : 2 | Rue de l'Avenir | La Goulette Neuve
 nature : ImmeubleModerne | Moderne | logement | 1969 | -
 forme : immeuble | Suppose
 etat : 26.369 | 60 | 0 | 0 | 289.333 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -53.994,265.013 -65.674,271.019 -77.705,247.622 -83.442,250.572 -85.376,246.81 -67.959,237.854
-niveau : 0 | 9.6 | 28 | lisse | -
+niveau : 0 | 6.4 | 28 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -98,11 +104,12 @@ adresse : 1 | Rue de l'Avenir | La Goulette Neuve
 nature : ImmeubleModerne | Moderne | logement | 1950 | -
 forme : immeuble | Suppose
 etat : 53.278 | 60 | 0 | 0 | 318.908 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -101.27,279.95 -80.445,268.599 -72.925,282.396 -81.938,287.309 -80.742,289.502 -92.555,295.94
-niveau : 0 | 6.29 | 29 | lisse | -
+niveau : 0 | 9.49 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -110,14 +117,15 @@ partage : -1 | 0 | -1
 commerce : - | - | non
 == 1226681302
 adresse : 0 | - | La Goulette Neuve
-nature : ImmeubleModerne | Moderne | logement | 1981 | -
-forme : maison | Suppose
+nature : Villa | Moderne | logement | 1981 | -
+forme : villa | Suppose
 etat : 59.117 | 60 | 0 | 0 | 287.937 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -94.578,213.974 -90.915,209.812 -59.689,237.291 -63.351,241.453
-niveau : 0 | 6.4 | 30 | lisse | -
+niveau : 0 | 3.2 | 30 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -143,11 +151,12 @@ adresse : 0 | - | La Goulette Neuve
 nature : Villa | ArtDeco | logement | 1938 | -
 forme : villa | Suppose
 etat : 35.799 | 60 | 0 | 0 | 267.522 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -31.4,280.087 -35.961,271.558 -31.868,269.369 -25.261,281.723 -31.474,285.046 -33.52,281.22
-niveau : 0 | 4 | 32 | lisse | -
+niveau : 0 | 7.8 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -178,6 +187,55 @@ jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -28.76,285.045 -23.418,281.728 -21.669,284.546 -27.01,287.863
 niveau : 0 | 2.51 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000127
+adresse : 3 | Rue de l'Avenir | La Goulette Neuve
+nature : MaisonItalienne | Italien | logement et commerce | 1899 | -
+forme : immeuble | Suppose
+lieu : garage automobile | Suppose | -
+etat : 46.368 | 60 | 0 | 0 | 315.704 | 0
+reel : oui | 0
+source : satellite (Google) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -74.646,287.335 -70.26,295.868 -79.348,300.539 -83.734,292.006
+niveau : 0 | 12.1 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000129
+adresse : 0 | - | La Goulette Neuve
+nature : MaisonEtapes | Etapes | logement | 1977 | -
+forme : maison | Suppose
+etat : 7.386 | 60 | 0 | 0 | 269.935 | 0
+reel : oui | 0
+source : satellite (Google) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -41.324,262.267 -34.731,268.998 -37.808,272.012 -44.401,265.281
+niveau : 0 | 6.2 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000137
+adresse : 0 | - | La Goulette Neuve
+nature : MaisonItalienne | Italien | logement | 1911 | -
+forme : maison | Suppose
+etat : 39.538 | 60 | 0 | 0 | 278.139 | 0
+reel : oui | 0
+source : satellite (Google) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -72.761,201.343 -64.49,208.651 -71.102,216.135 -79.373,208.828
+niveau : 0 | 4.05 | 31 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

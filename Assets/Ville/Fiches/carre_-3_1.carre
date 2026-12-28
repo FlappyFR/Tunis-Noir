@@ -6,7 +6,8 @@ adresse : 6 | Rue du Lac | La Goulette Neuve
 nature : MaisonEtapes | Etapes | logement | 1997 | -
 forme : immeuble | Suppose
 etat : 27.347 | 60 | 0 | 0 | 388.278 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -194.097,171.633 -206.724,177.793 -207.259,176.697 -213.252,179.62 -216.298,173.377 -215.27,172.875 -219.459,164.289 -211.152,160.236 -207.484,167.755 -208.33,168.167 -208.234,168.363 -204.103,166.347 -206.486,161.462 -205.529,160.995 -207.97,155.991 -201.013,152.598 -195.747,163.393 -197.661,164.327
@@ -34,14 +35,15 @@ commerce : - | - | non
 == 1226681314
 adresse : 4 | Rue du Lac | La Goulette Neuve
 nature : MaisonItalienne | ArtDeco | logement et commerce | 1944 | -
-forme : maison | Suppose
+forme : immeuble | Suppose
 lieu : vêtements | Suppose | -
 etat : 39.791 | 60 | 0 | 0 | 395.502 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -212.792,159.098 -218.498,163.82 -219.459,164.289 -219.345,164.521 -219.684,164.802 -227.193,155.73 -220.301,150.026
-niveau : 0 | 8.5 | 28 | lisse | -
+niveau : 0 | 12.3 | 28 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -87,6 +89,70 @@ jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -255.01,108.601 -249.075,112.918 -253.392,118.851 -259.326,114.535
 niveau : 0 | 3.2 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000105
+adresse : 0 | - | La Goulette Neuve
+nature : MaisonEtapes | Etapes | logement | 1997 | -
+forme : maison | Suppose
+etat : 38.484 | 60 | 0 | 0 | 357.964 | 0
+reel : oui | 0
+source : satellite (Google) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -205.266,106.092 -196.807,111.762 -200.288,116.955 -208.747,111.285
+niveau : 0 | 6.2 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000106
+adresse : 0 | - | La Goulette Neuve
+nature : MaisonEtapes | Etapes | logement | 2000 | -
+forme : maison | Suppose
+etat : 19.36 | 60 | 0 | 0 | 364.431 | 0
+reel : oui | 0
+source : satellite (Google) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -225.001,101.209 -221.997,96.391 -206.169,106.257 -209.173,111.075
+niveau : 0 | 3.1 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000107
+adresse : 0 | - | La Goulette Neuve
+nature : MaisonEtapes | Etapes | logement | 1984 | -
+forme : maison | Suppose
+etat : 29.904 | 60 | 0 | 0 | 398.868 | 0
+reel : oui | 0
+source : satellite (Google) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -241.592,118.289 -237.017,122.093 -244.535,131.136 -249.11,127.332
+niveau : 0 | 3.1 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000138
+adresse : 5 | Rue du Lac | La Goulette Neuve
+nature : Annexe | Etapes | logement | 2002 | terrain vide
+forme : annexe | Suppose
+etat : 25.437 | 60 | 0 | 0 | 412.456 | 0
+reel : non | 0
+source : satellite (Microsoft) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -214.571,193.793 -220.125,197.119 -222.648,192.907 -217.094,189.581
+niveau : 0 | 2.552 | 31 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

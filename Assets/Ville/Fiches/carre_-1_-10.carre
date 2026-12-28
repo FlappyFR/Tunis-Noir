@@ -2,12 +2,13 @@
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre -1 -10
 == 26207447
-adresse : 3 | Avenue des Croisières | Le Bac et bord du port
+adresse : 7 | Avenue des Croisières | Le Bac et bord du port
 nature : Atelier | Moderne | restaurant | 1972 | restaurant
 forme : entrepôt | Suppose
 lieu : restaurant | Carte | w26207447
 etat : 39.736 | 60 | 0 | 0 | 270.435 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -23.705,-890.343 -12.195,-899.164 -43.979,-940.643 -67.533,-922.594 -74.912,-932.223 -51.545,-950.129 -63.47,-965.691 -52.548,-974.061 11.65,-890.281 -10.596,-873.235
@@ -22,11 +23,12 @@ adresse : 2 | Rue des Marins | Le Bac et bord du port
 nature : MaisonEtapes | Etapes | logement | 1964 | -
 forme : maison | Suppose
 etat : 17.574 | 60 | 0 | 0 | 327.685 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -26.92,-979.573 -10.521,-992.801 -3.951,-984.656 -20.35,-971.428
-niveau : 0 | 3.1 | 32 | lisse | -
+niveau : 0 | 6.2 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -37,11 +39,62 @@ adresse : 1 | Rue des Marins | Le Bac et bord du port
 nature : Atelier | Etapes | logement | 1981 | -
 forme : entrepôt | Suppose
 etat : 24.602 | 60 | 0 | 0 | 311.854 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -20.101,-966.814 -1.577,-981.55 11.924,-964.58 7.288,-960.892 5.424,-963.235 -8.464,-952.186
 niveau : 0 | 4.976 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000019
+adresse : 2 | Impasse du Compas | Le Bac et bord du port
+nature : Annexe | Etapes | atelier | 1961 | usine
+forme : annexe | Suppose
+lieu : usine | Terrain | w93164946
+etat : 5 | 60 | 0 | 0 | 268.77 | 0
+reel : non | 0
+source : satellite (Google) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -63.622,-917.789 -59.418,-920.705 -55.116,-914.503 -59.32,-911.587
+niveau : 0 | 2.865 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000021
+adresse : 6 | Rue des Chaînes | Le Bac et bord du port
+nature : Atelier | Etapes | atelier | 1969 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164946
+etat : 22 | 60 | 0 | 0 | 348.089 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -101.64,-991.805 -97.222,-994.978 -90.051,-984.991 -94.469,-981.818
+niveau : 0 | 5.219 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000022
+adresse : 4 | Rue des Marins | Le Bac et bord du port
+nature : Ruine | Ruine | logement | 1891 | -
+forme : immeuble | Suppose
+etat : 5 | 60 | 0 | 0 | 339.217 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 3.026,-995.624 3.428,-993.71 4.103,-993.852 4.762,-992.768 -3.392,-986.725 -9.083,-996.103 -0.428,-1001.307
+niveau : 0 | 11.6 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

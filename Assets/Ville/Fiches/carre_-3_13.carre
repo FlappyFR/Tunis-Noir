@@ -1,3 +1,20 @@
 # Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre -3 13
+== 9000000398
+adresse : 0 | - | Khereddine
+nature : Atelier | ArtDeco | atelier | 1946 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 61.573 | 60 | 0 | 0 | 1162.006 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -211.85,1408.531 -227.041,1418.157 -248.63,1384.085 -233.439,1374.46
+niveau : 0 | 4.559 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

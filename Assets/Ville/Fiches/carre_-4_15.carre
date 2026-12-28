@@ -1,3 +1,88 @@
 # Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre -4 15
+== 9000000438
+adresse : 12 | Rue Platon | Khereddine
+nature : Atelier | Etapes | atelier | 1973 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 60.534 | 60 | 0 | 0 | 1339.318 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -368.165,1525.834 -371.284,1520.499 -361.759,1514.932 -358.641,1520.266
+niveau : 0 | 5.89 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000450
+adresse : 0 | - | Khereddine
+nature : Atelier | Etapes | atelier | 1982 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 53.706 | 60 | 0 | 0 | 1307.17 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -331.188,1558.827 -342.156,1542.208 -320.684,1528.037 -309.716,1544.656
+niveau : 0 | 5.042 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000452
+adresse : 10 | Rue Platon | Khereddine
+nature : Atelier | Etapes | atelier | 2001 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 42.783 | 60 | 0 | 0 | 1360.879 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -379.419,1539.206 -386.797,1543.221 -388.502,1540.088 -386.297,1538.888 -388.695,1534.481 -379.388,1529.416 -377.083,1533.652 -381.218,1535.902
+niveau : 0 | 5.84 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000453
+adresse : 1 | Impasse Diogène | Khereddine
+nature : Atelier | ArtDeco | atelier | 1942 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 80.445 | 60 | 0 | 0 | 1346.693 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -381.763,1526.865 -398.041,1536.424 -418.093,1502.274 -403.09,1493.465 -398.907,1500.589 -395.349,1498.5 -400.285,1490.094 -377.703,1476.834 -373.938,1483.246 -376.864,1484.964 -375.143,1487.896 -377.882,1489.504 -363.518,1513.967 -378.448,1522.733 -385.292,1511.077 -389.561,1513.584
+niveau : 0 | 5.859 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000456
+adresse : 0 | - | Khereddine
+nature : Atelier | Italien | atelier | 1902 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 62.957 | 60 | 0 | 0 | 1365.766 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -394.413,1577.677 -371.273,1562.136 -359.682,1579.394 -382.822,1594.936
+niveau : 0 | 4.837 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

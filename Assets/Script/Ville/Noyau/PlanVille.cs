@@ -31,7 +31,11 @@ namespace TunisNoir.Ville
     public class VoieCarte
     {
         public long id; public string nom; public string genre; public ClasseVoie classe; public List<long> noeuds; public List<P2> ligne;
-        public bool sensUnique, pont;
+        public bool sensUnique, pont, rondPoint, sansMarquage;
+        /// <summary>Le genre d'accès (« driveway », « parking_aisle »…), ou null. trottoirsCarte : ce que la carte dit des trottoirs, ou null.</summary>
+        public string service, trottoirsCarte;
+        /// <summary>D'où vient la largeur typique : « document », « carte », « voies » (leur nombre est sur la carte) ou « règle ».</summary>
+        public string largeurDe = "règle";
         /// <summary>Le nom en arabe, pour les plaques. nom est en français, ou null : un accès, qui sert alors une rue.</summary>
         public string arabe, sert; public OrigineNom origine; public bool panneau;
         /// <summary>Le revêtement écrit sur la carte, ou null. mesure : ce qu'un document en dit, ou null.</summary>
@@ -66,6 +70,7 @@ namespace TunisNoir.Ville
         public readonly List<RailCarte> rails = new List<RailCarte>();
         public readonly List<ZoneCarte> zones = new List<ZoneCarte>();
         public readonly List<LieuSpecial> lieux = new List<LieuSpecial>();
+        public readonly List<PointCarte> points = new List<PointCarte>();
         /// <summary>La terre ferme et l'eau, en contours fermés. Les trous sont dans l'autre sens.</summary>
         public List<List<P2>> terre = new List<List<P2>>(), commune = new List<List<P2>>(), cote = new List<List<P2>>();
         public readonly List<string> rapport = new List<string>();
@@ -92,6 +97,7 @@ namespace TunisNoir.Ville
             p.LireZones(osm);
             p.LireCote(osm, r);
             LieuxSpeciaux.Lire(p, osm);
+            foreach (var n in osm.Noeuds.Values) { string g = n["highway"] == "crossing" ? "passage piéton" : n["railway"] == "level_crossing" ? "passage à niveau" : n["highway"] == "bus_stop" ? "arrêt de bus" : null; if (g != null) p.points.Add(new PointCarte { genre = g, p = n.p, tags = n.tags }); }
             p.troncons = Rues.Decouper(p);
             return p;
         }
@@ -202,8 +208,9 @@ namespace TunisNoir.Ville
         };
         public static double LargeurTypique(ClasseVoie c, string genre, bool sensUnique, double voiesDites)
         {
-            if (voiesDites > 0) return voiesDites * 3.2;
-            switch (c) { case ClasseVoie.Avenue: return sensUnique ? 7.5 : 12; case ClasseVoie.Importante: return sensUnique ? 6 : 9; case ClasseVoie.Habitation: return 6; case ClasseVoie.Ruelle: return 3.5; default: return 2.5; }
+            // LA_GOULETTE_ROUTES.md, partie 3 : voies de 3,50 m sur les grands axes, de 3 m ailleurs comme dans les rues mesurées
+            if (voiesDites > 0) return Math.Max(3.5, voiesDites * (c == ClasseVoie.Avenue ? 3.5 : 3));
+            switch (c) { case ClasseVoie.Avenue: return 7; case ClasseVoie.Importante: return sensUnique ? 6 : 6.5; case ClasseVoie.Habitation: return 6; case ClasseVoie.Ruelle: return 3.5; default: return 2.5; }
         }
 
         private void LireVoies(CarteOsm osm)
@@ -218,7 +225,8 @@ namespace TunisNoir.Ville
                 if (rail) { rails.Add(new RailCarte { id = w.id, genre = w["railway"], ligne = l, pont = pont }); continue; }
                 if (w["tunnel"] == "yes" || w["area"] == "yes" || !Classes.TryGetValue(w["highway"], out var c)) { if (w["highway"] is "construction" or "proposed") rapport.Add($"voie {w.id} : {w["highway"]}, laissée de côté"); continue; }
                 rues.noms.TryGetValue(w.id, out var dit); string nom = dit == null ? w["name:fr"] ?? w["name"] : dit.nom == "" ? null : dit.nom; MesureDeRue mesure = null; if (nom != null) rues.mesures.TryGetValue(nom, out mesure);
-                voies.Add(new VoieCarte { id = w.id, nom = nom, arabe = dit != null ? dit.arabe : w["name:ar"] ?? w["name"], sert = dit?.sert, origine = dit?.origine ?? OrigineNom.Carte, panneau = dit?.panneau ?? nom != null, revetement = w["surface"], mesure = mesure, genre = w["highway"], classe = c, noeuds = w.noeuds.Where(osm.Noeuds.ContainsKey).ToList(), ligne = l, sensUnique = w["oneway"] == "yes" || w["junction"] == "roundabout", pont = pont, chaussee = LargeurTypique(c, w["highway"], w["oneway"] == "yes", Metres(w["lanes"])) });
+                double vraie = Metres(w["width"]), voiesDites = Metres(w["lanes"]);
+                voies.Add(new VoieCarte { id = w.id, nom = nom, rondPoint = w["junction"] == "roundabout", sansMarquage = w["lane_markings"] == "no", service = w["service"], trottoirsCarte = w["sidewalk"], largeurDe = mesure is { chaussee: > 0 } ? "document" : vraie >= 1 ? "carte" : voiesDites > 0 ? "voies" : "règle", arabe = dit != null ? dit.arabe : w["name:ar"] ?? w["name"], sert = dit?.sert, origine = dit?.origine ?? OrigineNom.Carte, panneau = dit?.panneau ?? nom != null, revetement = w["surface"], mesure = mesure, genre = w["highway"], classe = c, noeuds = w.noeuds.Where(osm.Noeuds.ContainsKey).ToList(), ligne = l, sensUnique = w["oneway"] == "yes" || w["junction"] == "roundabout", pont = pont, chaussee = vraie >= 1 ? vraie : LargeurTypique(c, w["highway"], w["oneway"] == "yes", voiesDites) });
             }
         }
 

@@ -11,7 +11,7 @@ using UnityEngine;
 /// <summary>Le registre des lieux (docs/BATIMENTS.md, partie 5) : l'objet lu par le jeu, deux tableaux à relire et une carte en couleur. Tout vient des fiches et de la carte.</summary>
 public static class RegistreLieux
 {
-    public const string Objet = "Assets/Ville/LieuxVille.asset", Speciaux = VilleCalculee.Carte + "LIEUX_SPECIAUX.csv", Batiments = VilleCalculee.Carte + "LIEUX_PAR_BATIMENT.csv", Dessin = VilleCalculee.Carte + "LIEUX.svg", Rues = VilleCalculee.Carte + "RUES.csv";
+    public const string Objet = "Assets/Ville/LieuxVille.asset", Speciaux = VilleCalculee.Carte + "LIEUX_SPECIAUX.csv", Batiments = VilleCalculee.Carte + "LIEUX_PAR_BATIMENT.csv", Dessin = VilleCalculee.Carte + "LIEUX.svg", Rues = VilleCalculee.Carte + "RUES.csv", Panneaux = VilleCalculee.Carte + "SIGNALISATION.csv";
     private static readonly CultureInfo I = CultureInfo.InvariantCulture;
     private static Vector2 V(P2 p) => new Vector2((float)Math.Round(p.x, 2), (float)Math.Round(p.z, 2));
     private static Vector3 V(P2 p, double y) => new Vector3((float)Math.Round(p.x, 2), (float)Math.Round(y, 2), (float)Math.Round(p.z, 2));
@@ -19,7 +19,7 @@ public static class RegistreLieux
     [MenuItem("Tunis Noir/Ville/Registre des lieux")]
     public static void Ecrire()
     {
-        var r = Remplir(); var plan = VilleCalculee.Plan(); GenerateurVille.Ecrire(Speciaux, LieuxSpeciaux.Csv(plan)); GenerateurVille.Ecrire(Batiments, Csv(r)); GenerateurVille.Ecrire(Dessin, Svg(r, plan)); GenerateurVille.Ecrire(Rues, CsvDesRues(r, plan));
+        var r = Remplir(); var plan = VilleCalculee.Plan(); GenerateurVille.Ecrire(Speciaux, LieuxSpeciaux.Csv(plan)); GenerateurVille.Ecrire(Batiments, Csv(r)); GenerateurVille.Ecrire(Dessin, Svg(r, plan)); GenerateurVille.Ecrire(Rues, CsvDesRues(r, plan)); GenerateurVille.Ecrire(Panneaux, VilleCalculee.Sol().marquages.Csv());
         Debug.Log($"Registre des lieux : {r.blocs.Length} bâtiments, {r.lieux.Length} lieux dont {r.lieux.Count(l => l.origine == OrigineLieu.Suppose)} supposés, {r.rues.Length} rues dont {r.rues.Count(x => x.origine == OrigineNom.Invente)} au nom inventé, {r.coins.Length} coins, {r.panneaux.Length} plaques posées. Carte : {Dessin}");
     }
 
@@ -62,15 +62,18 @@ public static class RegistreLieux
     private static string Dire(OrigineNom o) => o switch { OrigineNom.Document => "document", OrigineNom.Prolongement => "prolongement de la rue", OrigineNom.Invente => "inventé", _ => "carte" };
     private static string CsvDesRues(LieuxVille r, PlanVille plan)
     {
-        var s = new StringBuilder("nom,nom_arabe,origine_du_nom,quartier,longueur,chaussee,trottoirs,revetement,etat,coins,panneaux,x,z,latitude,longitude,source\n"); string N(double v, string f) => v.ToString(f, I);
+        var s = new StringBuilder("nom,nom_arabe,origine_du_nom,quartier,longueur,chaussee,trottoirs,revetement,etat,coins,panneaux,x,z,latitude,longitude,source,type,sens,statut_trace,statut_largeur,caniveau_central\n"); string N(double v, string f) => v.ToString(f, I);
         for (int k = 0; k < r.rues.Length; k++)
         {
             var x = r.rues[k]; var t = plan.troncons.Where(q => q.voie.nom == x.nom).ToList(); var m = t.Select(q => q.voie.mesure).FirstOrDefault(q => q != null); var tr = t.Where(q => q.voie.classe != ClasseVoie.Pietonne).ToList(); double large = tr.Count == 0 ? 0 : tr.Sum(q => (q.trottoirGauche + q.trottoirDroite) * 0.5 * q.Longueur) / Math.Max(1, tr.Sum(q => q.Longueur)); var c = x.traits[0].points[x.traits[0].points.Length / 2]; CarteOsm.EnDegres(new P2(c.x, c.y), out double lon, out double lat);
             string sol = m != null && m.sol != "" ? m.sol : t.Select(q => q.voie.revetement).FirstOrDefault(q => q != null) switch { null => "", "asphalt" => "bitume", "paving_stones" or "sett" => "pavés", "concrete" => "béton", "dirt" or "ground" or "unpaved" => "terre", var autre => autre };
-            s.Append(string.Join(",", x.nom, x.nomArabe, Dire(x.origine), LieuxSpeciaux.Champ(x.quartier), N(x.longueur, "0"), N(x.chaussee, "0.0"), N(large, "0.0"), sol, m?.etat ?? "", r.coins.Count(q => q.rue == k).ToString(I), r.panneaux.Count(q => q.rue == k).ToString(I), N(c.x, "0"), N(c.y, "0"), N(lat, "0.000000"), N(lon, "0.000000"), LieuxSpeciaux.Champ(m?.source ?? ""))).Append('\n');
+            s.Append(string.Join(",", x.nom, x.nomArabe, Dire(x.origine), LieuxSpeciaux.Champ(x.quartier), N(x.longueur, "0"), N(x.chaussee, "0.0"), N(large, "0.0"), sol, m?.etat ?? "", r.coins.Count(q => q.rue == k).ToString(I), r.panneaux.Count(q => q.rue == k).ToString(I), N(c.x, "0"), N(c.y, "0"), N(lat, "0.000000"), N(lon, "0.000000"), LieuxSpeciaux.Champ(m?.source ?? ""), Type(t), t.Count == 0 ? "" : t.All(q => q.voie.sensUnique) ? "sens unique" : t.Any(q => q.voie.sensUnique) ? "en partie à sens unique" : "double sens", "réel", tr.Count == 0 ? "" : tr.Sum(q => q.Statut == "réel" ? q.Longueur : 0) > tr.Sum(q => q.Longueur) * 0.5 ? "réel" : "déduit", tr.Any(q => q.centre) ? "oui" : "")).Append('\n');
         }
         return s.ToString();
     }
+
+    /// <summary>Le type de la rue, comme dans LA_GOULETTE_ROUTES.md : celui de son plus long morceau.</summary>
+    private static string Type(List<Troncon> t) => t.Count == 0 ? "" : t.GroupBy(q => q.voie.classe).OrderByDescending(g => g.Sum(q => q.Longueur)).First().Key switch { ClasseVoie.Avenue => "grand axe", ClasseVoie.Importante => "rue importante", ClasseVoie.Habitation => "rue d'habitation", ClasseVoie.Ruelle => "ruelle", _ => "piétonne" };
 
     private static string Csv(LieuxVille r)
     {

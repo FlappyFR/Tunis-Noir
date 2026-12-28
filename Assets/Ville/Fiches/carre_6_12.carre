@@ -1,3 +1,233 @@
 # Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre 6 12
+== 9000000245
+adresse : 92 | Avenue Habib Bourguiba | Khereddine
+nature : ImmeubleModerne | Moderne | logement et commerce | 1971 | -
+forme : immeuble | Suppose
+lieu : coiffeur | Suppose | -
+etat : 75.974 | 60 | 0 | 0 | 300.481 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 646.519,1211.212 638.351,1216.23 625.894,1195.953 634.062,1190.935
+niveau : 0 | 10.4 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000253
+adresse : 35 | Rue Ali Belhouane | Khereddine
+nature : ImmeubleRecent | Recent | logement | 2007 | -
+forme : immeuble | Suppose
+etat : 82.803 | 60 | 0 | 0 | 247.998 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 694.702,1209.504 685.676,1214.539 676.605,1198.275 688.821,1191.461 695.064,1202.654 698.071,1200.977 702.29,1208.54 696.093,1211.997
+niveau : 0 | 9.26 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000260
+adresse : 94 | Avenue Habib Bourguiba | Khereddine
+nature : ImmeubleAncien | ArtDeco | logement et commerce | 1934 | -
+forme : immeuble | Suppose
+lieu : restauration rapide | Suppose | -
+etat : 54.17 | 60 | 0 | 0 | 284.595 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 643.576,1231.075 639.6,1223.173 657.543,1214.146 666.12,1231.195 649.528,1239.543 644.926,1230.396
+niveau : 0 | 12.1 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000262
+adresse : 0 | - | Khereddine
+nature : ImmeubleModerne | Recent | logement | 2001 | -
+forme : maison | Suppose
+etat : 56.86 | 60 | 0 | 0 | 267.786 | 0
+reel : oui | 0
+source : satellite (Google) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 673.493,1215.12 679.228,1224.757 672.957,1228.357 659.47,1204.865 665.373,1201.475
+niveau : 0 | 6.2 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000263
+adresse : 0 | - | Khereddine
+nature : ImmeubleModerne | Recent | logement | 2001 | -
+forme : maison | Suppose
+etat : 73.876 | 60 | 0 | 0 | 261.189 | 0
+reel : oui | 0
+source : satellite (Google) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 672.409,1196.555 686.475,1219.371 678.828,1224.085 665.119,1201.049
+niveau : 0 | 6.2 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000344
+adresse : 105 | Avenue Habib Bourguiba | Khereddine
+nature : MaisonEtapes | Etapes | logement et commerce | 1958 | -
+forme : maison | Suppose
+lieu : vêtements | Suppose | -
+etat : 64.479 | 60 | 0 | 0 | 330.985 | 0
+reel : non | 0
+source : satellite (Google) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 608.958,1228.735 613.048,1235.907 608.476,1238.514 607.358,1236.553 604.04,1238.445 601.068,1233.234
+niveau : 0 | 3.8 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000346
+adresse : 0 | - | Khereddine
+nature : MaisonEtapes | Etapes | logement | 1973 | -
+forme : maison | Suppose
+etat : 54.77 | 60 | 0 | 0 | 260.669 | 0
+reel : oui | 0
+source : satellite (Google) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 681.452,1232.254 685.05,1238.091 681.638,1240.194 683.439,1243.116 678.571,1246.117 676.772,1243.199 674.595,1244.541 670.995,1238.701
+niveau : 0 | 6.2 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000352
+adresse : 96 | Avenue Habib Bourguiba | Khereddine
+nature : ImmeubleModerne | Moderne | commerce | 1968 | commerce
+forme : immeuble | Suppose
+lieu : coiffeur | Proche | n1080016517
+etat : 70.398 | 60 | 0 | 0 | 277.981 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 675.103,1262.341 664.063,1269.198 651.871,1249.566 662.91,1242.71
+niveau : 0 | 10.47 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000353
+adresse : 107 | Avenue Habib Bourguiba | Khereddine
+nature : ImmeubleModerne | Moderne | restaurant | 1972 | restaurant
+forme : immeuble | Suppose
+lieu : restaurant | Carte | n6343893966
+etat : 65.977 | 60 | 0 | 0 | 326.299 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 600.793,1254.953 597.173,1245.25 616.818,1237.922 619.71,1245.675 620.142,1245.514 623.378,1254.189 625.904,1253.246 629.649,1263.285 624.09,1265.359 625.413,1268.904 613.233,1273.447 610.812,1266.956 615.84,1265.08 613.731,1259.428 607.843,1261.625 604.797,1253.459
+niveau : 0 | 7.25 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000354
+adresse : 6 | Rue Imam El Ghazali | Khereddine
+nature : MaisonItalienne | Italien | logement | 1885 | -
+forme : maison | Suppose
+etat : 58.847 | 60 | 0 | 0 | 256.054 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 693.297,1252.466 682.086,1258.682 676.187,1248.042 687.399,1241.826
+niveau : 0 | 7.82 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000359
+adresse : 8 | Rue Imam El Ghazali | Khereddine
+nature : MaisonEtapes | Etapes | logement | 1978 | -
+forme : immeuble | Suppose
+etat : 51.659 | 60 | 0 | 0 | 244.896 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 693.562,1245.183 682.23,1224.886 693.972,1218.33 701.091,1231.081 699.825,1231.788 704.038,1239.334
+niveau : 0 | 9.19 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000362
+adresse : 0 | - | Khereddine
+nature : MaisonEtapes | Etapes | logement | 1973 | -
+forme : maison | Suppose
+etat : 62.006 | 60 | 0 | 0 | 253.096 | 0
+reel : non | 0
+source : satellite (Google) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 698.313,1279.685 701.872,1286.077 694.574,1290.14 691.015,1283.747
+niveau : 0 | 3.11 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000363
+adresse : 4 | Rue Imam El Ghazali | Khereddine
+nature : Villa | ArtDeco | logement | 1943 | -
+forme : immeuble | Suppose
+etat : 63.034 | 60 | 0 | 0 | 341.539 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 618.926,1292.783 602.794,1302.083 598.144,1294.018 594.897,1295.89 591.811,1290.536 611.189,1279.364
+niveau : 0 | 7.8 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000365
+adresse : 109 | Avenue Habib Bourguiba | Khereddine
+nature : MaisonItalienne | Italien | logement et commerce | 1923 | -
+forme : immeuble | Suppose
+lieu : restaurant | Suppose | -
+etat : 49.886 | 60 | 0 | 0 | 317.132 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 625.569,1287.308 617.502,1275.328 630.164,1266.803 638.231,1278.783
+niveau : 0 | 12.1 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

@@ -1,3 +1,71 @@
 # Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre -3 16
+== 9000000554
+adresse : 4 | Rue Aristote | Khereddine
+nature : Atelier | Moderne | atelier | 1966 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 68.181 | 60 | 0 | 0 | 1259.195 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -252.777,1670.452 -225.828,1654.405 -207.99,1684.362 -217.235,1689.867 -216.52,1691.068 -237.52,1703.573 -239.418,1700.387 -235.284,1697.925 -247.764,1676.967 -253.358,1680.297 -255.243,1677.131 -250.487,1674.298
+niveau : 0 | 4.881 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000555
+adresse : 1 | Rue Aristote | Khereddine
+nature : Annexe | Moderne | atelier | 1961 | usine
+forme : annexe | Suppose
+lieu : usine | Terrain | w93164427
+etat : 50.89 | 60 | 0 | 0 | 1303.953 | 0
+reel : non | 0
+source : satellite (Google) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -283.581,1672.531 -281.2,1670.805 -275.508,1678.656 -277.889,1680.383
+niveau : 0 | 2.702 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000558
+adresse : 2 | Rue Aristote | Khereddine
+nature : Atelier | Italien | atelier | 1922 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 58.225 | 60 | 0 | 0 | 1268.108 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -266.059,1651.413 -260.358,1647.805 -263.407,1642.987 -246.841,1632.504 -235.916,1649.769 -258.183,1663.859
+niveau : 0 | 4.865 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000579
+adresse : 9 | Rue de Socrate | Khereddine
+nature : Atelier | Moderne | atelier | 1965 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 53.618 | 60 | 0 | 0 | 1233.605 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -197.777,1646.487 -216.75,1658.005 -235.729,1626.74 -242.214,1630.676 -247.457,1622.04 -231.201,1612.172 -231.535,1611.622 -222.332,1606.035
+niveau : 0 | 5.986 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

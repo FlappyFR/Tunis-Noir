@@ -1,3 +1,19 @@
 # Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre 4 15
+== 9000000423
+adresse : 0 | - | Khereddine
+nature : Villa | Moderne | logement | 1981 | terrain vide
+forme : villa | Suppose
+etat : 67.63 | 60 | 0 | 0 | 618.441 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 409.591,1516.08 416.094,1522.089 409.554,1529.166 406.901,1526.715 401.471,1532.591 394.387,1526.045 400.696,1519.219 403.929,1522.207
+niveau : 0 | 6.4 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

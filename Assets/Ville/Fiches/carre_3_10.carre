@@ -2,15 +2,16 @@
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre 3 10
 == 1365102761
-adresse : 15 | Rue Abou El Kacem Chebbi | Khereddine
+adresse : 17 | Rue Abou El Kacem Chebbi | Khereddine
 nature : MaisonEtapes | Etapes | logement | 1999 | -
 forme : maison | Suppose
 etat : 47.15 | 60 | 0 | 0 | 464.699 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 382.796,1002.87 396.44,994.746 400.22,1001.095 405.115,998.18 408.778,1004.333 394.491,1012.839 392.913,1010.188 388.661,1012.72
-niveau : 0 | 3.1 | 32 | lisse | -
+niveau : 0 | 6.2 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -21,11 +22,12 @@ adresse : 4 | Rue de la Gare | Khereddine
 nature : MaisonEtapes | Etapes | logement | 1967 | -
 forme : maison | Suppose
 etat : 38.844 | 60 | 0 | 0 | 509.985 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 406.058,1072.449 396.002,1077.66 391.23,1068.45 401.285,1063.239
-niveau : 0 | 3.1 | 30 | lisse | -
+niveau : 0 | 6.2 | 30 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

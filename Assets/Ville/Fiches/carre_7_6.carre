@@ -4,13 +4,14 @@ carre 7 6
 == 586409245
 adresse : 0 | - | Khereddine
 nature : ImmeubleModerne | Moderne | logement | 1950 | -
-forme : maison | Suppose
+forme : immeuble | Suppose
 etat : 54.919 | 60 | 0 | 0 | 11.829 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 702.457,672.043 695.157,659.685 709.176,651.405 716.475,663.763
-niveau : 0 | 6.4 | 31 | lisse | -
+niveau : 0 | 9.6 | 31 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

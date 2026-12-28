@@ -1,3 +1,54 @@
 # Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre -6 16
+== 9000000457
+adresse : 4 | Rue Platon | Khereddine
+nature : Atelier | Recent | atelier | 2014 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 75.626 | 60 | 0 | 0 | 1505.134 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -544.611,1589.578 -527.636,1578.724 -504.388,1615.085 -521.363,1625.938
+niveau : 0 | 5.561 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000460
+adresse : 0 | - | Khereddine
+nature : Atelier | ArtDeco | atelier | 1923 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 73.998 | 60 | 0 | 0 | 1553.809 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -554.189,1649.76 -579.555,1665.33 -598.393,1634.638 -582.887,1625.121 -584.47,1622.542 -582.813,1621.525 -581,1624.48 -574.907,1620.741 -569.047,1630.288 -560.722,1625.179 -571.123,1608.233 -550.99,1595.875 -547.836,1601.013 -549.888,1602.272 -530.918,1633.179 -547.743,1643.506 -554.566,1632.389 -562.037,1636.974
+niveau : 0 | 7.672 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000471
+adresse : 0 | - | Khereddine
+nature : Atelier | Etapes | atelier | 1988 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 34.777 | 60 | 0 | 0 | 1540.083 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -516.219,1690.07 -514.498,1692.792 -512.094,1691.272 -498.416,1712.907 -519.441,1726.2 -546.501,1683.397 -524.812,1669.685 -513.151,1688.13
+niveau : 0 | 5.894 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

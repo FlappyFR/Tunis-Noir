@@ -1,3 +1,37 @@
 # Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre -1 14
+== 9000000402
+adresse : 0 | - | Khereddine
+nature : Atelier | ArtDeco | atelier | 1929 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 70.636 | 60 | 0 | 0 | 995.6 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -33.007,1436.647 -54.943,1402.497 -40.04,1392.924 -18.104,1427.074
+niveau : 0 | 5.32 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000409
+adresse : 1 | Impasse Euclide | Khereddine
+nature : Atelier | Italien | atelier | 1907 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 71.112 | 60 | 0 | 0 | 1048.56 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -65.561,1458.986 -81.826,1469.662 -83.914,1466.499 -87.421,1468.808 -89.839,1465.145 -92.676,1467.01 -97.342,1459.96 -75.443,1444.063
+niveau : 0 | 4.531 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

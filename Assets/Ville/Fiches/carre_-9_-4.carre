@@ -2,12 +2,13 @@
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre -9 -4
 == 26206992
-adresse : 4 | Rue du Bac | Le Bac et bord du port
+adresse : 10 | Rue du Bac | Le Bac et bord du port
 nature : Atelier | Moderne | technique | 1962 | port
 forme : entrepôt | Suppose
 lieu : bâtiment du port | Terrain | w93164784
 etat : 5.373 | 60 | 0 | 0 | 732.238 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -938.635,-331.757 -867.007,-388.986 -853.944,-371.896 -926.759,-315.066

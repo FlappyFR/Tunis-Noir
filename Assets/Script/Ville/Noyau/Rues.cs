@@ -9,6 +9,10 @@ namespace TunisNoir.Ville
     {
         public VoieCarte voie; public int numero; public List<P2> ligne; public long debut, fin;
         public double chaussee, trottoirGauche, trottoirDroite, espace;
+        /// <summary>Une ruelle sans trottoir : l'eau descend au milieu, dans un caniveau de 50 cm. decale : il n'est pas toujours bien au milieu.</summary>
+        public bool centre; public double decale;
+        /// <summary>« réel » si la largeur est mesurée ou écrite sur la carte et que les murs lui laissent la place, sinon « déduit ».</summary>
+        public string Statut => voie.largeurDe is "document" or "carte" && Math.Abs(chaussee - (voie.mesure is { chaussee: > 0 } m ? m.chaussee : voie.chaussee)) < 0.05 ? "réel" : "déduit";
         /// <summary>Un nombre qui ne dépend que de la carte, pour les tirages.</summary>
         public long Id => voie.id * 100 + numero;
         public double Longueur { get { double l = 0; for (int i = 1; i < ligne.Count; i++) l += P2.Distance(ligne[i - 1], ligne[i]); return l; } }
@@ -34,6 +38,18 @@ namespace TunisNoir.Ville
             }
         }
 
+        /// <summary>Un rond-point est rond : la courbe passe par chaque point de la carte, sans coin entre eux (Catmull-Rom).</summary>
+        private static P2 Courbe(VoieCarte v, int i, double t)
+        {
+            var l = v.ligne; int n = l.Count; bool ferme = v.noeuds[0] == v.noeuds[n - 1]; P2 b = l[i - 1], c = l[i], a = i > 1 ? l[i - 2] : ferme ? l[n - 2] : b, d = i < n - 1 ? l[i + 1] : ferme ? l[1] : c;
+            return (b * 2 + (c - a) * t + (a * 2 - b * 5 + c * 4 - d) * (t * t) + (b * 3 - a - c * 3 + d) * (t * t * t)) * 0.5;
+        }
+        /// <summary>Un petit rond-point garde son îlot : la chaussée n'y prend pas plus de 38 % de la largeur de l'anneau.</summary>
+        private static double PlaceDansLAnneau(VoieCarte v)
+        {
+            if (!v.rondPoint || v.noeuds[0] != v.noeuds[v.noeuds.Count - 1]) return double.MaxValue; Geo.Boite(v.ligne, out var a, out var b); return Math.Max(4, Math.Min(b.x - a.x, b.z - a.z) * 0.38);
+        }
+
         public static List<Troncon> Decouper(PlanVille plan)
         {
             var murs = new Murs(plan.batiments);
@@ -47,8 +63,8 @@ namespace TunisNoir.Ville
                 int num = 0; var pts = new List<P2> { v.ligne[0] }; var ids = new List<long> { v.noeuds[0] };
                 for (int i = 1; i < v.ligne.Count; i++)
                 {
-                    P2 a = v.ligne[i - 1], b = v.ligne[i]; double d = P2.Distance(a, b); int n = Math.Max(1, (int)Math.Ceiling(d / 6));
-                    for (int k = 1; k < n; k++) { pts.Add(a + (b - a) * ((double)k / n)); ids.Add(fil--); }
+                    P2 a = v.ligne[i - 1], b = v.ligne[i]; double d = P2.Distance(a, b); int n = Math.Max(1, (int)Math.Ceiling(d / (v.rondPoint ? 1.5 : 6)));
+                    for (int k = 1; k < n; k++) { double q = (double)k / n; pts.Add(v.rondPoint ? Courbe(v, i, q) : a + (b - a) * q); ids.Add(fil--); }
                     pts.Add(b); ids.Add(v.noeuds[i]);
                     if (i == v.ligne.Count - 1 || compte[v.noeuds[i]] > 2)
                     {
@@ -95,7 +111,11 @@ namespace TunisNoir.Ville
             }
 
             // 3. chaussée = minimum(largeur typique, espace entre façades − 2 × trottoir)
-            foreach (var t in l) Largeur(t, murs);
+            foreach (var t in l)
+            {
+                Largeur(t, murs); var v = t.voie; t.chaussee = Math.Min(t.chaussee, PlaceDansLAnneau(v)); t.centre = !v.pont && v.classe is ClasseVoie.Ruelle or ClasseVoie.Habitation && !v.rondPoint && t.trottoirGauche + t.trottoirDroite <= 0 && t.chaussee <= 4.6 && t.espace <= 10 && v.service is not ("driveway" or "parking_aisle") && v.trottoirsCarte is null or "no" && t.Longueur >= 12;
+                if (t.centre && HasardStable.Chance(v.id, "caniveau/décalé", 0.25)) t.decale = Math.Min(0.6, t.chaussee * 0.5 - 0.7) * (HasardStable.Chance(v.id, "caniveau/gauche", 0.5) ? -1 : 1);
+            }
             return l;
         }
 
@@ -118,9 +138,10 @@ namespace TunisNoir.Ville
             }
             if (v.classe == ClasseVoie.Pietonne) { t.chaussee = Geo.Borne(libre - 0.2, 1.0, voulu); return; }
             if (v.classe == ClasseVoie.Ruelle) { t.chaussee = Geo.Borne(libre - 0.2, 2.4, voulu); return; }
-            double ideal = v.classe == ClasseVoie.Avenue ? 2.5 : v.classe == ClasseVoie.Importante ? 1.8 : 1.2, minimum = v.classe == ClasseVoie.Habitation ? 3.2 : 5.5;
-            double trottoir = Math.Min(ideal, (libre - minimum) * 0.5);
-            if (trottoir < 0.6) { t.chaussee = Geo.Borne(libre, 2.4, voulu); return; } // 60 cm au minimum, sinon il n'y en a pas
+            double ideal = v.classe == ClasseVoie.Avenue ? 2.5 : v.classe == ClasseVoie.Importante ? 2 : 1.6, minimum = v.classe == ClasseVoie.Habitation ? 3.2 : 5.5;
+            // S'il manque de la place, le trottoir cède d'abord, jusqu'à 60 cm. Ensuite la chaussée. Trop étroit pour les deux : pas de trottoir
+            double trottoir = v.trottoirsCarte == "no" ? 0 : Math.Min(ideal, Math.Max(0.6, (libre - voulu) * 0.5));
+            if (trottoir <= 0 || libre - 2 * trottoir < minimum) { t.chaussee = Geo.Borne(libre, 2.4, voulu); return; }
             t.chaussee = Math.Min(voulu, libre - 2 * trottoir);
             double demi = t.chaussee * 0.5;
             t.trottoirGauche = Geo.Borne(g - demi, trottoir, ideal + 1.5); t.trottoirDroite = Geo.Borne(dr - demi, trottoir, ideal + 1.5);

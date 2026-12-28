@@ -1,3 +1,35 @@
 # Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre -4 0
+== 9000000101
+adresse : 0 | - | La Goulette Neuve
+nature : Villa | ArtDeco | logement | 1944 | -
+forme : villa | Suppose
+etat : 23.452 | 60 | 0 | 0 | 427.137 | 0
+reel : non | 0
+source : satellite (Microsoft) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -356.028,21.751 -358.473,27.197 -369.614,22.194 -367.168,16.749
+niveau : 0 | 4.01 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000108
+adresse : 0 | - | Petite Sicile
+nature : MaisonItalienne | Italien | logement | 1903 | -
+forme : maison | Suppose
+etat : 52.542 | 60 | 0 | 0 | 447.506 | 0
+reel : non | 0
+source : satellite (Google) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -397.399,10.723 -386.434,17.054 -390.467,24.04 -401.432,17.709
+niveau : 0 | 7.68 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

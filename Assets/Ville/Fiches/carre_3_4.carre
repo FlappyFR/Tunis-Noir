@@ -2,26 +2,28 @@
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre 3 4
 == 1226680316
-adresse : 61 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
+adresse : 71 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
 nature : ImmeubleAncien | ArtDeco | logement | 1931 | -
-forme : immeuble | Suppose
+forme : maison | Suppose
 etat : 95 | 60 | 0 | 0 | 65.62 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 399.693,484.809 385.461,497.891 378.975,490.749 393.082,477.676
-niveau : 0 | 11.58 | 28 | lisse | -
+niveau : 0 | 7.78 | 28 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1226680319
-adresse : 63 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
+adresse : 73 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
 nature : ImmeubleAncien | ArtDeco | logement | 1931 | -
 forme : immeuble | Suppose
 etat : 70.252 | 60 | 0 | 0 | 67.683 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 404.901,496.925 392.761,507.163 385.443,497.907 396.941,487.339
@@ -32,28 +34,30 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1226680322
-adresse : 59 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
+adresse : 69 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
 nature : ImmeubleAncien | ArtDeco | café | 1942 | café
 forme : immeuble | Suppose
 lieu : café | Carte | n6301144034
 etat : 80.134 | 60 | 0 | 0 | 68.814 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 365.704,467.686 360.866,462.176 369.374,454.706 382.506,469.662 367.272,483.038 358.978,473.592
-niveau : 0 | 12.1 | 29 | lisse | -
+niveau : 0 | 15.9 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1226680323
-adresse : 57 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
+adresse : 67 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
 nature : ImmeubleAncien | ArtDeco | logement et commerce | 1946 | -
 forme : immeuble | Suppose
 lieu : coiffeur | Suppose | -
 etat : 83.747 | 60 | 0 | 0 | 64.212 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 360.967,435.88 368.413,444.886 364.733,447.929 368.353,452.308 358.838,460.175 348.389,447.537 345.673,449.783 340.398,443.402 344.511,440.001 345.227,440.866 352.327,434.996 356.27,439.764
@@ -64,26 +68,28 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1226680324
-adresse : 38 | Rue Cheikh Abdelaziz Thaalbi | Casino
+adresse : 46 | Rue Cheikh Abdelaziz Thaalbi | Casino
 nature : ImmeubleModerne | Moderne | logement | 1969 | -
 forme : immeuble | Suppose
 etat : 51.861 | 60 | 0 | 0 | 89.258 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 352.386,463.261 335.47,477.366 319.169,459.643 336.21,445.028
-niveau : 0 | 12.8 | 31 | lisse | -
+niveau : 0 | 9.6 | 31 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1226680325
-adresse : 11 | Rue Cheikh Abdelaziz Thaalbi | Casino
-nature : LogementCollectif | Moderne | logement | 1981 | -
+adresse : 9 | Rue Cheikh Abdelaziz Thaalbi | Casino
+nature : ImmeubleModerne | Moderne | logement | 1981 | -
 forme : immeuble | Suppose
 etat : 39.848 | 60 | 0 | 0 | 114.63 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 345.885,500.909 335.842,509.327 329.235,501.446 329.723,501.037 320.18,489.653 316.808,492.48 290.206,460.746 294.137,457.451 290.864,453.546 299.86,446.004
@@ -94,26 +100,28 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1226680330
-adresse : 36 | Rue Cheikh Abdelaziz Thaalbi | Avenue Franklin-Roosevelt
+adresse : 44 | Rue Cheikh Abdelaziz Thaalbi | Avenue Franklin-Roosevelt
 nature : ImmeubleModerne | Moderne | logement | 1974 | -
 forme : immeuble | Suppose
 etat : 64.997 | 60 | 0 | 0 | 87.369 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 313.663,415.453 320.534,423.699 313.244,430.08 314.743,432.122 318.937,428.626 324.201,435.251 310.068,446.149 297.264,430.046
-niveau : 0 | 9.6 | 29 | lisse | -
+niveau : 0 | 6.4 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1226680823
-adresse : 55 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
+adresse : 65 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
 nature : ImmeubleAncien | ArtDeco | logement | 1946 | -
 forme : immeuble | Suppose
 etat : 74.162 | 60 | 0 | 0 | 68.451 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 350.736,432.168 336.05,444.67 320.892,426.865 324.62,423.69 328.232,427.933 339.189,418.605
@@ -124,15 +132,16 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1365637984
-adresse : 55 | Avenue de la République | Avenue Franklin-Roosevelt
+adresse : 57 | Avenue de la République | Avenue Franklin-Roosevelt
 nature : ImmeubleModerne | Moderne | logement | 1979 | -
 forme : immeuble | Suppose
 etat : 76.636 | 60 | 0 | 0 | 18.571 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 379.26,394.535 394.285,410.615 384.997,419.149 369.062,403.224
-niveau : 0 | 12.8 | 30 | lisse | -
+niveau : 0 | 9.6 | 30 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -143,7 +152,8 @@ adresse : 1 | Rue des Dauphins | Avenue Franklin-Roosevelt
 nature : MaisonItalienne | Italien | logement | 1894 | -
 forme : immeuble | Suppose
 etat : 73.376 | 60 | 0 | 0 | 26.533 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 367.602,396.324 375.112,389.933 378.76,394.219 358.145,411.765 353.418,406.212 366.524,395.057
@@ -155,15 +165,16 @@ partage : -1 | 0 | -1
 commerce : - | - | non
 == 1365637987
 adresse : 74 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
-nature : ImmeubleRecent | Recent | banque | 2012 | banque
+nature : ImmeubleModerne | Recent | banque | 2012 | banque
 forme : immeuble | Suppose
 lieu : banque | Carte | n6300054990
 etat : 84.553 | 60 | 0 | 0 | 33.099 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 383.855,419.681 373.184,429.547 358.596,412.335 368.197,404.201
-niveau : 0 | 13.25 | 32 | lisse | -
+niveau : 0 | 7.25 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -174,18 +185,19 @@ adresse : 76 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
 nature : ImmeubleRecent | Recent | logement | 2020 | -
 forme : immeuble | Suppose
 etat : 75.907 | 60 | 0 | 0 | 26.059 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 373.773,430.313 396.114,409.649 399.897,413.8 397.167,415.908 403.226,425.03 389.824,436.039 386.041,432.876 384.899,433.853 388.004,436.794 383.614,441.244
-niveau : 0 | 12.19 | 32 | lisse | -
+niveau : 0 | 9.19 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1369791460
-adresse : 53 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
+adresse : 63 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
 nature : ImmeubleAncien | ArtDeco | logement et commerce | 1922 | -
 forme : immeuble | Suppose
 lieu : café | Suppose | -
@@ -205,7 +217,8 @@ adresse : 5 | Rue Ibn Sina | Avenue Franklin-Roosevelt
 nature : Villa | Moderne | logement | 1961 | -
 forme : villa | Suppose
 etat : 74.341 | 60 | 0 | 0 | 65.968 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 313.728,411.704 324.015,402.915 332.621,412.988 322.334,421.777

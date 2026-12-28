@@ -6,11 +6,93 @@ adresse : 0 | - | Le Bac et bord du port
 nature : MaisonEtapes | Etapes | logement | 1988 | -
 forme : maison | Suppose
 etat : 14.862 | 60 | 0 | 0 | 925.896 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -1105.534,-601.475 -1092.882,-602.049 -1092.439,-592.3 -1105.091,-591.726
 niveau : 0 | 6.2 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000048
+adresse : 0 | - | Le Bac et bord du port
+nature : Annexe | Moderne | logement | 1963 | -
+forme : annexe | Suppose
+etat : 33.632 | 60 | 0 | 0 | 856.558 | 0
+reel : non | 0
+source : satellite (Google) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -1037.073,-510.795 -1032.523,-510.433 -1032.892,-505.794 -1037.442,-506.155
+niveau : 0 | 2.616 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000049
+adresse : 6 | Rue du Bac | Le Bac et bord du port
+nature : Atelier | Moderne | logement | 1962 | -
+forme : entrepôt | Suppose
+etat : 35.167 | 60 | 0 | 0 | 900.254 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -1098.362,-542.197 -1098.853,-539.078 -1092.313,-538.057 -1087.976,-535.594 -1091.956,-528.647 -1086.674,-525.65 -1054.179,-520.557 -1051.743,-519.181 -1053.304,-509.249 -1028.973,-495.454 -1031.097,-491.737 -1047.451,-501.014 -1049.61,-497.241 -1058.461,-502.257 -1059.8,-499.916 -1060.076,-498.173 -1046.978,-490.738 -1052.234,-481.572 -1076.083,-495.099 -1075.262,-496.531 -1084.381,-501.714 -1078.76,-511.546 -1108.301,-528.303 -1109.372,-526.427 -1112.986,-526.993 -1119.579,-530.732 -1119.461,-531.014 -1119.405,-531.507 -1119.508,-531.993 -1119.759,-532.421 -1120.133,-532.748 -1120.591,-532.939 -1121.086,-532.977 -1121.567,-532.856 -1121.986,-532.588 -1122.258,-532.252 -1125.646,-534.173 -1120.364,-543.395 -1115.288,-542.596 -1114.547,-547.29 -1112.78,-550.376
+niveau : 0 | 4.876 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000050
+adresse : 0 | - | Le Bac et bord du port
+nature : ImmeubleModerne | Moderne | restaurant | 1979 | restaurant
+forme : immeuble | Suppose
+lieu : restaurant | Proche | n6177475003
+etat : 38.6 | 60 | 0 | 0 | 876.32 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -1064.716,-530.844 -1066.411,-545.182 -1062.789,-545.604 -1050.886,-550.464 -1048.317,-544.194 -1045.747,-544.494 -1045.158,-539.422 -1040.474,-528.014 -1040.376,-527.249 -1043.659,-526.86 -1044.48,-526.527 -1064.127,-524.241 -1050.208,-529.912 -1049.789,-529.967 -1050.529,-536.315 -1046.764,-536.748 -1047.032,-539.078 -1051.029,-537.447 -1056.757,-536.781 -1060.924,-535.083 -1060.478,-531.344
+niveau : 0 | 7.4 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000051
+adresse : 0 | - | Le Bac et bord du port
+nature : MaisonEtapes | Etapes | logement | 1985 | -
+forme : maison | Suppose
+etat : 19.763 | 60 | 0 | 0 | 914.53 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -1096.067,-549.465 -1091.447,-553.815 -1086.997,-549.089 -1091.617,-544.739
+niveau : 0 | 6.2 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000053
+adresse : 0 | - | Le Bac et bord du port
+nature : Annexe | Etapes | logement | 2000 | -
+forme : annexe | Suppose
+etat : 5 | 60 | 0 | 0 | 879.088 | 0
+reel : non | 0
+source : satellite (Microsoft) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -1059.16,-553.101 -1054.48,-555.322 -1052.543,-551.24 -1057.224,-549.019
+niveau : 0 | 2.717 | 28 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

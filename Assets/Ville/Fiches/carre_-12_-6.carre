@@ -7,7 +7,8 @@ nature : Villa | Moderne | café | 1958 | café
 forme : villa | Suppose
 lieu : café | Proche | n6177475002
 etat : 7.78 | 60 | 0 | 0 | 938.724 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -1116.588,-590.989 -1116.155,-601.937 -1107.318,-601.587 -1107.75,-590.64
@@ -27,6 +28,103 @@ jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -1105.795,-585.356 -1106.803,-581.321 -1110.75,-582.307 -1109.742,-586.342
 niveau : 0 | 2.668 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000052
+adresse : 0 | - | Le Bac et bord du port
+nature : ImmeubleModerne | Moderne | logement | 1981 | -
+forme : maison | Suppose
+etat : 27.776 | 60 | 0 | 0 | 926.865 | 0
+reel : non | 0
+source : satellite (Microsoft) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -1102.21,-557.063 -1101.965,-557.326 -1096.729,-552.454 -1100.772,-548.109 -1096.561,-544.191 -1098.349,-542.27 -1111.836,-554.819 -1106.25,-560.822
+niveau : 0 | 6.16 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000054
+adresse : 4 | Rue du Bac | Le Bac et bord du port
+nature : Atelier | Moderne | commerce | 1981 | commerce
+forme : entrepôt | Suppose
+lieu : magasin | Carte | n6177475001
+etat : 41.441 | 60 | 0 | 0 | 970.559 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -1147.22,-590.615 -1148.577,-588.884 -1126.137,-589.849 -1125.646,-578.43 -1122.06,-578.585 -1121.524,-566.089 -1127.217,-570.54 -1126.904,-563.293 -1120.864,-558.577 -1117.848,-562.416 -1114.44,-559.753 -1117.581,-555.769 -1114.761,-553.572 -1120.302,-546.547 -1135.916,-558.754 -1136.157,-564.014 -1154.421,-563.226 -1154.617,-567.743 -1159.783,-567.521 -1162.736,-569.829 -1163.049,-577.065 -1176.28,-576.499 -1177.378,-575.112 -1182.339,-574.901 -1182.562,-580.216 -1180.768,-582.491 -1182.847,-584.112 -1183.061,-589.072
+niveau : 0 | 5.026 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000065
+adresse : 0 | - | Le Bac et bord du port
+nature : Annexe | Etapes | logement | 1962 | -
+forme : annexe | Suppose
+etat : 24.766 | 60 | 0 | 0 | 995.211 | 0
+reel : non | 0
+source : satellite (Google) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -1170.543,-597.864 -1167.046,-597.914 -1166.992,-594.169 -1170.49,-594.119
+niveau : 0 | 2.806 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000066
+adresse : 0 | - | Le Bac et bord du port
+nature : Annexe | Etapes | logement | 1960 | -
+forme : annexe | Suppose
+etat : 11.744 | 60 | 0 | 0 | 1006.179 | 0
+reel : non | 0
+source : satellite (Google) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -1182.668,-597.764 -1176.994,-597.648 -1177.102,-592.338 -1182.776,-592.454
+niveau : 0 | 2.702 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000067
+adresse : 0 | - | Le Bac et bord du port
+nature : Villa | Moderne | logement | 1967 | -
+forme : villa | Suppose
+etat : 16.639 | 60 | 0 | 0 | 966.575 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -1147.731,-591.125 -1147.451,-596.351 -1132.782,-595.565 -1133.063,-590.338
+niveau : 0 | 6.4 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000068
+adresse : 0 | - | Le Bac et bord du port
+nature : MaisonEtapes | Etapes | logement | 1975 | -
+forme : maison | Suppose
+etat : 5 | 60 | 0 | 0 | 954.385 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -1124.15,-596.606 -1124.51,-589.149 -1126.11,-589.226 -1126.137,-589.849 -1131.906,-589.601 -1131.552,-596.963
+niveau : 0 | 6.2 | 28 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

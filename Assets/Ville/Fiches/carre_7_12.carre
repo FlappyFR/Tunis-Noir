@@ -1,3 +1,167 @@
 # Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre 7 12
+== 9000000252
+adresse : 10 | Rue Imam El Ghazali | Khereddine
+nature : MaisonItalienne | Italien | logement | 1905 | -
+forme : immeuble | Suppose
+etat : 53.96 | 60 | 0 | 0 | 185.588 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 760.382,1208.814 750.058,1212.922 745.58,1201.665 741.563,1203.263 739.767,1198.75 754.108,1193.044
+niveau : 0 | 11.6 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000254
+adresse : 40 | Rue Ali Belhouane | Khereddine
+nature : MaisonEtapes | Etapes | logement | 2003 | -
+forme : maison | Suppose
+etat : 35.589 | 60 | 0 | 0 | 199.607 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 734.524,1221.192 728.867,1206.043 740.323,1201.765 745.981,1216.913
+niveau : 0 | 6.2 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000258
+adresse : 9 | Rue Imam El Ghazali | Khereddine
+nature : Annexe | Moderne | logement | 1951 | -
+forme : annexe | Suppose
+etat : 67.738 | 60 | 0 | 0 | 158.571 | 0
+reel : non | 0
+source : satellite (Google) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 781.388,1213.78 782.853,1216.242 779.891,1218.004 781.564,1220.814 777.947,1222.967 774.81,1217.695
+niveau : 0 | 2.704 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000259
+adresse : 37 | Rue Ali Belhouane | Khereddine
+nature : ImmeubleModerne | ArtDeco | logement | 1945 | -
+forme : immeuble | Suppose
+etat : 58.46 | 60 | 0 | 0 | 225.494 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 715.92,1215.784 722.203,1228.068 708.673,1234.988 702.389,1222.704
+niveau : 0 | 11.6 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000355
+adresse : 42 | Rue Ali Belhouane | Khereddine
+nature : Public | Etapes | public | 1974 | santé
+forme : maison | Suppose
+lieu : hôpital | Terrain | w101011882
+etat : 69.856 | 60 | 0 | 0 | 188.639 | 0
+reel : oui | 0
+source : satellite (Google) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 759.466,1257.488 754.775,1260.142 749.738,1251.243 754.41,1248.598
+niveau : 0 | 3.8 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000356
+adresse : 4 | Rue Aziza Othmana | Khereddine
+nature : Public | Etapes | public | 1982 | santé
+forme : immeuble | Suppose
+lieu : hôpital | Terrain | w101011882
+etat : 47.515 | 60 | 0 | 0 | 178.772 | 0
+reel : oui | 0
+source : satellite (Google) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 749.962,1240.78 758.511,1235.917 762.528,1242.978 766.283,1240.841 778.274,1261.921 768.369,1267.555 766.98,1265.114 764.58,1266.479
+niveau : 0 | 3.8 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000357
+adresse : 5 | Rue Imam El Ghazali | Khereddine
+nature : Annexe | Moderne | café | 1952 | café
+forme : annexe | Suppose
+lieu : café | Proche | n6343893958
+etat : 63.24 | 60 | 0 | 0 | 240.873 | 0
+reel : non | 0
+source : satellite (Microsoft) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 700.862,1269.984 701.716,1265.378 707.608,1266.471 706.754,1271.077
+niveau : 0 | 2.634 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000358
+adresse : 0 | - | Khereddine
+nature : Public | Etapes | public | 1963 | santé
+forme : maison | Suppose
+lieu : hôpital | Terrain | w101011882
+etat : 56.658 | 60 | 0 | 0 | 161.458 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 785.202,1237.581 774.863,1244.369 772.721,1241.107 783.06,1234.318
+niveau : 0 | 6.08 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000360
+adresse : 7 | Rue Imam El Ghazali | Khereddine
+nature : ImmeubleRecent | Recent | logement | 2006 | -
+forme : immeuble | Suppose
+etat : 67.256 | 60 | 0 | 0 | 174.109 | 0
+reel : oui | 0
+source : satellite (Google) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 776.328,1238.544 767.801,1243.509 766.283,1240.842 763.125,1242.638 753.2,1225.591 764.842,1218.814
+niveau : 0 | 9.2 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000361
+adresse : 2 | Rue Aziza Othmana | Khereddine
+nature : Villa | Recent | logement | 2006 | -
+forme : villa | Suppose
+etat : 75.342 | 60 | 0 | 0 | 247.743 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 712.079,1295.119 707.957,1300.968 706.183,1301.724 700.381,1297.635 705.448,1290.446
+niveau : 0 | 3.1 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

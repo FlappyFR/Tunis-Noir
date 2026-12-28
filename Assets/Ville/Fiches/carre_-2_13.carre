@@ -1,3 +1,54 @@
 # Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre -2 13
+== 9000000339
+adresse : 0 | - | Khereddine
+nature : Atelier | ArtDeco | atelier | 1928 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 75.869 | 60 | 0 | 0 | 1021.779 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -125.642,1298.677 -110.151,1288.455 -87.976,1322.057 -103.467,1332.279
+niveau : 0 | 5.864 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000388
+adresse : 0 | - | Khereddine
+nature : Atelier | Moderne | atelier | 1968 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 45.55 | 60 | 0 | 0 | 1077.795 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -160.267,1354.116 -167.197,1358.304 -182.572,1332.862 -162.718,1320.863 -163.013,1320.375 -157.824,1317.239 -146.871,1335.362 -149.746,1337.099 -135.464,1360.731 -150.704,1369.941
+niveau : 0 | 5.425 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000390
+adresse : 0 | - | Khereddine
+nature : Atelier | ArtDeco | atelier | 1932 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 51.317 | 60 | 0 | 0 | 1105.931 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -157.795,1376.677 -177.723,1389.159 -203.174,1348.523 -183.246,1336.041
+niveau : 0 | 5.885 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

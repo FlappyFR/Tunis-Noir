@@ -7,7 +7,8 @@ nature : Atelier | Moderne | technique | 1953 | douane
 forme : entrepôt | Suppose
 lieu : douane | Proche | n6210561204
 etat : 28.56 | 60 | 0 | 0 | 457.173 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -505.71,-867.704 -423.269,-929.965 -397.397,-895.707 -479.837,-833.445

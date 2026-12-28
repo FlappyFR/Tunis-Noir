@@ -32,15 +32,64 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1226683941
-adresse : 4 | Quai des Pêcheurs | Le Bac et bord du port
+adresse : 8 | Quai des Pêcheurs | Le Bac et bord du port
 nature : Ruine | Ruine | logement | 1900 | -
 forme : maison | Suppose
 etat : 7.434 | 60 | 0 | 0 | 425.174 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 330.688,-946.559 336.14,-939.387 316.777,-924.668 311.325,-931.84
-niveau : 0 | 4 | 30 | lisse | -
+niveau : 0 | 7.8 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000017
+adresse : 10 | Quai des Pêcheurs | Le Bac et bord du port
+nature : MaisonEtapes | Etapes | logement | 1981 | -
+forme : maison | Suppose
+etat : 21.879 | 60 | 0 | 0 | 395.389 | 0
+reel : non | 0
+source : satellite (Microsoft) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 311.25,-912.948 302.9,-905.745 297.947,-911.486 306.297,-918.689
+niveau : 0 | 3.1 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000023
+adresse : 4 | Quai des Pêcheurs | Le Bac et bord du port
+nature : Annexe | Etapes | logement | 1963 | -
+forme : annexe | Suppose
+etat : 17.816 | 60 | 0 | 0 | 470.255 | 0
+reel : non | 0
+source : satellite (Google) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 355.776,-966.23 353.459,-966.171 353.437,-967.078 353.058,-970.234 355.627,-972.147
+niveau : 0 | 2.797 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000024
+adresse : 6 | Quai des Pêcheurs | Le Bac et bord du port
+nature : MaisonEtapes | Etapes | logement | 1959 | -
+forme : maison | Suppose
+etat : 5 | 60 | 0 | 0 | 448.102 | 0
+reel : non | 0
+source : satellite (Microsoft) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 348.344,-953.156 338.53,-944.134 335.985,-946.869 346.628,-954.996
+niveau : 0 | 3.1 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

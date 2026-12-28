@@ -6,26 +6,28 @@ adresse : 2 | Rue de Catane | Petite Sicile
 nature : ImmeubleRecent | Recent | logement | 2009 | -
 forme : immeuble | Carte
 etat : 70.751 | 60 | 0 | 0 | 419.814 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -544.519,-267.026 -553.04,-276.913 -537.265,-288.976 -529.994,-280.087
-niveau : 0 | 9.2 | 31 | lisse | -
+niveau : 0 | 12.2 | 31 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1004746581
-adresse : 2 | Rue Hammadi Ben Ammar | Petite Sicile
+adresse : 1 | Rue de Catane | Petite Sicile
 nature : ImmeubleRecent | Recent | logement | 2013 | -
 forme : immeuble | Carte
 etat : 43.941 | 60 | 0 | 0 | 399.456 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -504.654,-221.56 -523.034,-238.05 -500.024,-260.489 -484.169,-243.188
-niveau : 0 | 15.2 | 28 | lisse | -
+niveau : 0 | 9.2 | 28 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -37,11 +39,12 @@ nature : ImmeubleAncien | Italien | logement et commerce | 1885 | -
 forme : immeuble | Carte
 lieu : pharmacie | Suppose | -
 etat : 35.523 | 60 | 0 | 0 | 423.33 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -515.665,-209.561 -525.855,-218.502 -527.346,-216.802 -533.675,-222.356 -524.414,-232.91 -507.895,-218.417
-niveau : 0 | 8.15 | 30 | lisse | -
+niveau : 0 | 11.95 | 30 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -53,7 +56,8 @@ nature : LogementCollectif | Moderne | café | 1974 | café
 forme : immeuble | Suppose
 lieu : café | Carte | n6552077247
 etat : 26.502 | 60 | 0 | 0 | 459.919 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -598.57,-231.569 -599.9,-239.97 -599.561,-248.216 -572.428,-269.245 -569.029,-270.31 -566.905,-270.233 -564.246,-268.646 -557.403,-261.299 -558.768,-260.323 -551.327,-252.144 -549.962,-252.832 -533.777,-236.108 -535.516,-234.899 -531.796,-231.336 -539.924,-223.846 -552.085,-234.821 -565.915,-220.516 -571.919,-220.516 -580.503,-222.714 -585.142,-223.779 -590.647,-226.265 -595.242,-228.773
@@ -68,11 +72,12 @@ adresse : 4 | Rue de Catane | Petite Sicile
 nature : ImmeubleAncien | Italien | logement | 1918 | -
 forme : immeuble | Suppose
 etat : 41.198 | 60 | 0 | 0 | 415.475 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -535.249,-275.36 -527.62,-267.015 -521.883,-271.487 -516.146,-264.651 -529.744,-251.112 -544.519,-267.026
-niveau : 0 | 7.8 | 30 | lisse | -
+niveau : 0 | 11.6 | 30 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

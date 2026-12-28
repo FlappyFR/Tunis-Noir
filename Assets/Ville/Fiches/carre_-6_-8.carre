@@ -7,7 +7,8 @@ nature : Atelier | Recent | technique | 2012 | port
 forme : entrepôt | Suppose
 lieu : bâtiment du port | Terrain | w93164784
 etat : 37.059 | 60 | 0 | 0 | 481.036 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -624.791,-771.679 -544.445,-833.903 -519.316,-801.456 -599.662,-739.231

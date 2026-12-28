@@ -1,3 +1,37 @@
 # Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre -6 17
+== 9000000485
+adresse : 9 | Rue Platon | Khereddine
+nature : Atelier | Etapes | atelier | 1979 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 58.085 | 60 | 0 | 0 | 1615.018 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -560.897,1798.387 -557.512,1796.52 -554.441,1802.091 -566.186,1808.566 -575.719,1791.271 -567.359,1786.664
+niveau : 0 | 5.432 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000495
+adresse : 11 | Rue Platon | Khereddine
+nature : Atelier | ArtDeco | atelier | 1925 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 58.67 | 60 | 0 | 0 | 1620.493 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -601.826,1769.525 -597.394,1766.223 -599.441,1763.475 -577.928,1747.451 -570.268,1757.735 -572.854,1759.662 -565.779,1769.16 -585.124,1783.569 -589.704,1777.42 -593.718,1780.41
+niveau : 0 | 4.74 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

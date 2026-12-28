@@ -17,3 +17,37 @@ bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
+== 9000000079
+adresse : 5 | Route du Pont de Radès | Le Bac et bord du port
+nature : Atelier | Etapes | technique | 2001 | centrale électrique
+forme : entrepôt | Suppose
+lieu : centrale électrique | Terrain | w93164455
+etat : 19.643 | 60 | 0 | 0 | 1252.067 | 0
+reel : non | 0
+source : satellite (Google) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -1432.267,-380.777 -1412.803,-379.258 -1413.968,-364.331 -1419.876,-358.509 -1430.089,-359.306 -1429.891,-361.836 -1435.895,-362.304 -1435.032,-373.367 -1432.859,-373.198
+niveau : 0 | 4.507 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000080
+adresse : 3 | Route du Pont de Radès | Le Bac et bord du port
+nature : Atelier | Moderne | technique | 1961 | centrale électrique
+forme : entrepôt | Suppose
+lieu : centrale électrique | Terrain | w93164455
+etat : 38.608 | 60 | 0 | 0 | 1299.18 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -1462.357,-344.557 -1467.5,-340.792 -1475.975,-352.371 -1470.832,-356.135
+niveau : 0 | 5.381 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

@@ -2,32 +2,34 @@
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre 2 2
 == 684999387
-adresse : 50 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
-nature : ImmeubleAncien | ArtDeco | restaurant | 1932 | restaurant
+adresse : 6 | Rue Ibn Rochd | Avenue Franklin-Roosevelt
+nature : ImmeubleModerne | Moderne | restaurant | 1963 | restaurant
 forme : immeuble | Suppose
 lieu : restaurant | Carte | n6301144036
-etat : 66.949 | 60 | 0 | 0 | 28.441 | 0
-reel : non | 0
+etat : 55.949 | 60 | 0 | 0 | 28.441 | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 202.108,224.912 211.341,217.097 216.011,222.692 221.101,218.444 214.277,210.268 222.668,203.264 232.292,214.793 209.524,233.797
-niveau : 0 | 16.02 | 30 | lisse | -
+niveau : 0 | 10.52 | 30 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 684999388
-adresse : 48 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
+adresse : 50 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
 nature : MaisonEtapes | Etapes | restaurant | 1999 | restaurant
 forme : immeuble | Suppose
 lieu : restaurant | Carte | n6361188187
 etat : 47.48 | 60 | 0 | 0 | 39.125 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 206.59,208.055 205.163,209.28 209.281,214.453 211.467,216.99 202.062,224.951 193.142,214.688 204.125,205.139
-niveau : 0 | 13.1 | 30 | lisse | -
+niveau : 0 | 10 | 30 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -39,11 +41,12 @@ nature : ImmeubleModerne | Moderne | logement et commerce | 1979 | -
 forme : immeuble | Suppose
 lieu : coiffeur | Suppose | -
 etat : 87.174 | 60 | 0 | 0 | 24.471 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 222.549,203.36 209.33,214.41 205.163,209.28 206.59,208.055 204.058,205.06 205.168,204.392 216.25,195.536
-niveau : 0 | 13.6 | 29 | lisse | -
+niveau : 0 | 10.4 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -55,7 +58,8 @@ nature : ImmeubleRecent | Recent | logement et commerce | 2022 | -
 forme : immeuble | Suppose
 lieu : restaurant | Suppose | -
 etat : 88.695 | 60 | 0 | 0 | 53.8 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 287.816,300.484 273.872,311.851 271.559,308.741 272.478,308.075 263.075,297.569 277.121,284.828
@@ -71,7 +75,8 @@ nature : ImmeubleRecent | Recent | restaurant | 2002 | restaurant
 forme : immeuble | Suppose
 lieu : restaurant | Carte | n6361188188
 etat : 95 | 60 | 0 | 0 | 36.83 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 240.797,257.311 231.571,264.878 215.472,245.424 211.929,241.104 222.792,232.194 230.519,241.692 229.311,242.477 228.718,242.963 229.409,243.805 232.069,241.623 233.339,243.171 233.802,242.792 240.112,250.486 237.175,252.895
@@ -87,11 +92,12 @@ nature : ImmeubleModerne | Moderne | restaurant | 1965 | restaurant
 forme : immeuble | Suppose
 lieu : restaurant | Proche | n4942000526
 etat : 60.274 | 60 | 0 | 0 | 25.053 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 238.524,236.783 252.065,252.853 253.369,253.021 261.802,263.031 260.008,264.543 261.77,267.193 258.451,269.989 254.522,266.361 245.519,273.947 241.339,268.986 239.708,270.36 236.014,265.976 246.502,257.14 233.159,241.304
-niveau : 0 | 13.6 | 29 | lisse | -
+niveau : 0 | 16.8 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -100,13 +106,14 @@ commerce : - | - | non
 == 1367987505
 adresse : 7 | Rue Ibn Rochd | Avenue Franklin-Roosevelt
 nature : MaisonItalienne | Italien | logement | 1892 | -
-forme : immeuble | Suppose
+forme : maison | Suppose
 etat : 88.704 | 60 | 0 | 0 | 22.992 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 243.49,232.346 230.516,241.688 222.742,232.132 235.201,222.336
-niveau : 0 | 11.6 | 28 | lisse | -
+niveau : 0 | 7.8 | 28 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -114,22 +121,23 @@ partage : -1 | 0 | -1
 commerce : - | - | non
 == 1367987506
 adresse : 56 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
-nature : ImmeubleAncien | ArtDeco | logement et commerce | 1934 | -
+nature : ImmeubleModerne | ArtDeco | logement et commerce | 1934 | -
 forme : immeuble | Suppose
 lieu : restauration rapide | Suppose | -
 etat : 82.828 | 60 | 0 | 0 | 41.004 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 252.718,270.919 255.214,273.7 252.397,276.229 254.245,277.894 257.29,275.159 266.522,285.439 263.116,288.498 265.309,291.469 268.231,288.845 270.234,291.076 263.127,297.522 255.192,288.686 253.802,289.719 249.955,285.435 251.612,283.947 250.497,282.705 251.026,281.597 246.473,276.527
-niveau : 0 | 15.9 | 28 | lisse | -
+niveau : 0 | 27.3 | 28 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1369404584
-adresse : 0 | - | Avenue Franklin-Roosevelt
+adresse : 30 | Rue Cheikh Abdelaziz Thaalbi | Avenue Franklin-Roosevelt
 nature : MaisonItalienne | ArtDeco | logement | 1935 | -
 forme : immeuble | Suppose
 etat : 67.66 | 60 | 0 | 0 | 83.017 | 0
@@ -145,7 +153,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1369404585
-adresse : 35 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
+adresse : 45 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
 nature : ImmeubleModerne | Moderne | logement et commerce | 1952 | -
 forme : immeuble | Suppose
 lieu : téléphonie | Suppose | -
@@ -162,7 +170,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1369407881
-adresse : 37 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
+adresse : 47 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
 nature : MaisonEtapes | Etapes | logement | 1977 | -
 forme : immeuble | Suppose
 etat : 72.203 | 60 | 0 | 0 | 67.443 | 0
@@ -178,7 +186,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1369407882
-adresse : 39 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
+adresse : 49 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
 nature : ImmeubleRecent | Recent | restaurant | 2012 | restaurant
 forme : immeuble | Suppose
 lieu : restaurant | Carte | n2127281550
@@ -188,6 +196,22 @@ jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 240.672,289.908 234.904,294.715 223.196,280.268 228.768,275.625
 niveau : 0 | 13.2 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000132
+adresse : 51 | Avenue de la République | Avenue Franklin-Roosevelt
+nature : Annexe | Etapes | logement | 1972 | -
+forme : annexe | Suppose
+etat : 68.265 | 60 | 0 | 0 | 27.039 | 0
+reel : non | 0
+source : satellite (Google) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 266.868,266.659 272.672,275.315 269.973,277.125 264.169,268.469
+niveau : 0 | 2.659 | 30 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

@@ -23,11 +23,12 @@ nature : ImmeubleRecent | Recent | banque | 2016 | banque
 forme : immeuble | Suppose
 lieu : banque | Proche | n3164506611
 etat : 58.126 | 60 | 0 | 0 | 179.475 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -276.655,-219.217 -251.031,-235.336 -243.381,-223.176 -252.788,-217.258 -243.639,-202.715 -230.543,-210.953 -238.814,-224.1 -236.165,-225.766 -244.371,-238.81 -230.137,-247.765 -206.964,-210.929 -219.193,-203.236 -210.173,-188.898 -219.501,-183.03 -232.961,-204.427 -237.94,-201.295 -232.401,-192.491 -247.747,-182.837 -254.603,-193.736 -254.86,-193.574 -261.643,-204.356 -265.7,-201.804
-niveau : 0 | 19.2 | 32 | lisse | -
+niveau : 0 | 10.2 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -40,11 +41,12 @@ forme : immeuble | Suppose
 lieu : poste | Carte | n3164506630
 lieu : café | Carte | n6274661890
 etat : 41.945 | 60 | 0 | 0 | 209.484 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -243.365,-259.823 -272.014,-237.373 -283.14,-254.042 -289.091,-249.714 -277.662,-232.712 -340.056,-179.689 -349.817,-189.954 -330.759,-207.288 -340.323,-216.055 -324.085,-235.809 -316.652,-228.085 -320.373,-224.889 -317.75,-222.103 -311.602,-227.696 -309.845,-225.577 -306.213,-229.184 -318.883,-242.9 -314.698,-247.738 -306.793,-239.748 -304.741,-241.246 -312.584,-249.47 -305.018,-258.625 -292.071,-245.474 -288.61,-248.049 -303.269,-265.405 -286.468,-278.567 -261.95,-267.658 -252.885,-274.761 -258.247,-281.541 -270.372,-277.368 -278.456,-287.6 -274.477,-290.719 -266.357,-287.112 -269.632,-296.523 -265.84,-299.497 -242.776,-270.31
-niveau : 0 | 8.3 | 28 | lisse | -
+niveau : 0 | 12.1 | 28 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -55,11 +57,44 @@ adresse : 0 | - | Petite Sicile
 nature : MaisonEtapes | Etapes | logement | 1980 | -
 forme : maison | Suppose
 etat : 30.057 | 60 | 0 | 0 | 180.316 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -242.86,-221.094 -233.829,-210.113 -238.168,-206.544 -247.199,-217.525
-niveau : 0 | 6.1 | 28 | lisse | -
+niveau : 0 | 3 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000035
+adresse : 1 | Rue de la Mosquée | Petite Sicile
+nature : Annexe | Recent | logement | 2013 | -
+forme : annexe | Suppose
+etat : 61.892 | 60 | 0 | 0 | 124.467 | 0
+reel : non | 0
+source : satellite (Google) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -225.844,-294.561 -223.058,-291.185 -225.308,-289.329 -228.094,-292.704
+niveau : 0 | 2.571 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000095
+adresse : 1 | Rue Hédi Chaker | Petite Sicile
+nature : Annexe | ArtDeco | logement | 1928 | -
+forme : annexe | Suppose
+etat : 52.175 | 60 | 0 | 0 | 195.946 | 0
+reel : oui | 0
+source : satellite (Google) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -279.198,-247.098 -275.34,-241.507 -280.186,-238.164 -284.043,-243.754
+niveau : 0 | 2.617 | 28 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

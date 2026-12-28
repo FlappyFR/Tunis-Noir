@@ -4,14 +4,15 @@ carre -7 -3
 == 1365851641
 adresse : 1 | Avenue du 1er Juin 1955 | Le Bac et bord du port
 nature : ImmeubleModerne | Moderne | station-service | 1951 | station-service
-forme : immeuble | Suppose
+forme : maison | Suppose
 lieu : station-service | Terrain | w152182002
 etat : 52.965 | 60 | 0 | 0 | 555.149 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -655.097,-213.4 -645.588,-201.29 -657.413,-192.005 -666.922,-204.114
-niveau : 0 | 10.4 | 28 | lisse | -
+niveau : 0 | 7.2 | 28 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -22,11 +23,12 @@ adresse : 2 | Rue de Palerme | Petite Sicile
 nature : ImmeubleRecent | Recent | logement | 2021 | -
 forme : immeuble | Suppose
 etat : 69.053 | 60 | 0 | 0 | 508.119 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -621.713,-202.093 -620.194,-204.083 -619.556,-203.595 -617.583,-206.178 -620.321,-208.269 -616.585,-213.163 -615.153,-212.069 -613.364,-213.98 -615.006,-214.979 -611.016,-220.205 -608.341,-217.55 -605.96,-220.668 -600.119,-216.208 -606.889,-207.343 -600.489,-202.455 -599.555,-203.679 -598.335,-202.748 -597.107,-204.092 -595.965,-204.592 -594.707,-204.026 -594.261,-202.705 -594.904,-201.296 -592.982,-199.828 -594.134,-197.981 -592.054,-196.256 -586.244,-191.819 -589.72,-187.268 -587.237,-185.372 -590.29,-181.374 -593.214,-183.606 -594.062,-182.495 -600.367,-187.31 -599.209,-188.826 -604.85,-193.134 -606.247,-191.305 -612.299,-195.927 -611.075,-197.531 -613.04,-199.031 -614.757,-196.782
-niveau : 0 | 15.2 | 31 | lisse | -
+niveau : 0 | 12.2 | 31 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -38,7 +40,8 @@ nature : MaisonItalienne | Italien | station-service | 1918 | station-service
 forme : maison | Suppose
 lieu : station-service | Terrain | w152182002
 etat : 23.48 | 60 | 0 | 0 | 523.286 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -626.19,-224.387 -622.191,-219.662 -630.534,-212.601 -634.533,-217.325

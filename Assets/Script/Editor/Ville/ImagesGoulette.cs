@@ -45,6 +45,19 @@ public static class ImagesGoulette
         yield return Haut("roosevelt_1_ciel", 217f, 301f, 85f, -75f, 80f); yield return Rue("roosevelt_2_avenue", "Avenue Franklin Roosevelt", new P2(215, 265), 30f, 4f); yield return Rue("roosevelt_3_ibn_rochd", "Rue Ibn Rochd", new P2(245, 325), 25f, 0f);
         yield return Haut("sicile_1_ciel", -357f, -265f, -100f, -85f, 95f); if (quand == "apres") yield return Haut("sicile_4_cours", -375f, -340f, -55f, -50f, 70f); yield return Rue("sicile_2_hannibal", "Rue Hannibal", new P2(-357, -265), 30f, 4f); yield return Rue("sicile_3_scipion", "Rue Scipion", new P2(-357, -265), 25f, 4f);
     }
+    /// <summary>Les rues de LA_GOULETTE_ROUTES.md : rond-point, avenue, ruelle en V, passage du TGM, ralentisseur, carrefours. Les endroits sortent des données.</summary>
+    [Essai("GouletteImagesRoutes", 943)]
+    public static async Awaitable GouletteImagesDesRoutes(Banc b) => b.Egal("huit images des rues", await Photographier(b, Routes), 8);
+    private static IEnumerable<Vue> Routes()
+    {
+        var plan = VilleCalculee.Plan(); var sol = VilleCalculee.Sol(); var m = sol.marquages; Vector3 V(P2 p, double h) => new Vector3((float)p.x, (float)(sol.Hauteur(p) + h), (float)p.z); Vue De(string nom, P2 oeil, double h, P2 cible, double hc, float champ = 60f) => new Vue { nom = "routes_" + nom, heure = 10f, oeil = V(oeil, h), cible = V(cible, hc), champ = champ };
+        var rond = plan.troncons.Where(t => t.voie.rondPoint && t.ligne.All(plan.DansLaCommune)).GroupBy(t => t.voie.nom).OrderByDescending(g => g.Key.Contains("Karraka") ? 1e6 : g.Sum(t => t.Longueur)).First().SelectMany(t => t.ligne).ToList(); P2 c = new P2(rond.Average(p => p.x), rond.Average(p => p.z)); yield return De("1_rond_point_ciel", c + new P2(38, -42), 46, c, 0, 55f); yield return De("2_rond_point", c + new P2(24, -24), 1.65, c, 0.5);
+        SceneGoulette.Trottoir("Avenue Franklin Roosevelt", new P2(215, 265), 0.8, out var a, out var sa); yield return new Vue { nom = "routes_3_roosevelt", heure = 10f, oeil = a + Vector3.up * 1.65f, cible = a + sa * new Vector3(-5f, 0f, 18f), champ = 62f };
+        var v = plan.troncons.Where(t => t.centre && t.decale == 0 && t.ligne.All(plan.DansLaCommune)).OrderByDescending(t => t.Longueur).First(); int i = v.ligne.Count / 2; P2 u = (v.ligne[i] - v.ligne[i - 1]).Unite; yield return De("4_ruelle_caniveau", v.ligne[i] - u * 4 + u.Droite * 0.7, 1.65, v.ligne[i] + u * 5, 0);
+        var tgm = m.signaux.Where(x => x.genre == "passage à niveau").OrderByDescending(x => x.p.z).First(); yield return De("5_passage_tgm", tgm.p - tgm.vers * 11 + tgm.vers.Droite * 2.5, 1.65, tgm.p, 0);
+        var d = m.dos.OrderBy(x => P2.Distance(x.c, new P2(0, 0))).First(); yield return De("6_ralentisseur", d.c - d.u * 5 + d.u.Droite * 1.2, 1.3, d.c, 0);
+        var pieton = m.signaux.Where(x => x.genre == "passage piéton" && x.statut == "réel").OrderBy(x => P2.Distance(x.p, new P2(200, 200))).First(); yield return De("7_passage_pieton", pieton.p + new P2(10, -10), 6, pieton.p, 0); var stop = m.signaux.Where(x => x.genre == "stop").OrderBy(x => P2.Distance(x.p, new P2(100, 100))).First(); yield return De("8_carrefour_stop", stop.p + new P2(16, -16), 18, stop.p, 0);
+    }
     private static IEnumerable<Vue> Plaques()
     {
         var r = LieuxVille.Actif; Vue De(string nom, string rue, SupportPanneau s, float recul, float cote) { var p = r.panneaux.Where(q => q.support == s).OrderBy(q => r.rues[q.rue].nom == rue ? 0 : 1).First(); Vector3 f = Quaternion.Euler(0f, p.angle, 0f) * Vector3.forward, d = Vector3.Cross(Vector3.up, f), c = p.place + (s == SupportPanneau.Mur ? Vector3.zero : Vector3.up * 2.4f); return new Vue { nom = nom, heure = 11f, oeil = new Vector3(c.x, c.y - 1.05f, c.z) + f * recul + d * cote, cible = c - Vector3.up * 0.15f, champ = 55f }; }

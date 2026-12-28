@@ -1,3 +1,105 @@
 # Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre -3 17
+== 9000000500
+adresse : 0 | - | Khereddine
+nature : Atelier | Moderne | atelier | 1978 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 45.738 | 60 | 0 | 0 | 1314.21 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -269.1,1757.08 -280.325,1739.408 -257.185,1724.709 -248.971,1737.64 -251.155,1739.028 -248.144,1743.768
+niveau : 0 | 5.557 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000502
+adresse : 0 | - | Khereddine
+nature : Atelier | ArtDeco | atelier | 1948 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 52.675 | 60 | 0 | 0 | 1347.765 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -276.896,1765.178 -292.628,1774.528 -313.327,1739.702 -297.596,1730.352
+niveau : 0 | 4.824 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000520
+adresse : 3 | Rue Ibn El Nafis | Khereddine
+nature : Atelier | Recent | atelier | 2018 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 68.995 | 60 | 0 | 0 | 1278.32 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -225.353,1766.376 -208.99,1755.541 -189.801,1784.52 -206.165,1795.355
+niveau : 0 | 5.976 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000545
+adresse : 0 | - | Khereddine
+nature : Atelier | ArtDeco | atelier | 1923 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 56.41 | 60 | 0 | 0 | 1321.164 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -265.856,1715.919 -287.959,1729.807 -300.318,1710.137 -278.215,1696.249
+niveau : 0 | 5.308 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000546
+adresse : 6 | Rue Ibn El Nafis | Khereddine
+nature : Atelier | Italien | atelier | 1921 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 59.521 | 60 | 0 | 0 | 1254.141 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -209.965,1687.842 -194.325,1712.128 -205.051,1719.036 -208.696,1713.376 -220.377,1720.898 -232.54,1702.01 -215.219,1690.855 -215.051,1691.117
+niveau : 0 | 5.175 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000547
+adresse : 3 | Rue Aristote | Khereddine
+nature : Annexe | Recent | atelier | 2015 | usine
+forme : annexe | Suppose
+lieu : usine | Terrain | w93164427
+etat : 83.983 | 60 | 0 | 0 | 1299.967 | 0
+reel : non | 0
+source : satellite (Google) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -264.598,1697.048 -261.291,1703.307 -265.427,1705.492 -268.734,1699.234
+niveau : 0 | 2.805 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

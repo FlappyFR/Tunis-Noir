@@ -1,3 +1,71 @@
 # Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre 0 18
+== 9000000523
+adresse : 2 | Avenue Mohamed V | Khereddine
+nature : Atelier | Etapes | atelier | 1977 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 25.388 | 60 | 0 | 0 | 1116.408 | 0
+reel : non | 0
+source : satellite (Microsoft) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -12.719,1830.297 -7.918,1826.622 -10.21,1823.626 10.115,1808.071 17.59,1817.838 -7.537,1837.069
+niveau : 0 | 5.145 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000530
+adresse : 4 | Avenue Mohamed V | Khereddine
+nature : MaisonItalienne | ArtDeco | logement et commerce | 1933 | -
+forme : maison | Suppose
+lieu : poissonnerie | Suppose | -
+etat : 73.957 | 60 | 0 | 0 | 1097.992 | 0
+reel : non | 0
+source : satellite (Microsoft) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 52.431,1871.482 57.341,1867.568 62.163,1873.619 57.252,1877.532
+niveau : 0 | 4.55 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000531
+adresse : 6 | Avenue Mohamed V | Khereddine
+nature : Atelier | Etapes | atelier | 1972 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 49.161 | 60 | 0 | 0 | 1083.976 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 31.201,1842.42 59.366,1820.271 70.834,1834.854 42.669,1857.003
+niveau : 0 | 4.629 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000532
+adresse : 8 | Avenue Mohamed V | Khereddine
+nature : Atelier | Italien | atelier | 1924 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 36.298 | 60 | 0 | 0 | 1050.289 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 77.367,1839.623 70.715,1830.466 79.604,1824.009 75.983,1819.023 85.595,1812.041 95.868,1826.184
+niveau : 0 | 5.939 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

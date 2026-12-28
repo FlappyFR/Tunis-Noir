@@ -3,14 +3,15 @@
 carre -1 1
 == 1226680288
 adresse : 1 | Rue de Marrakech | Centre, avenue Habib-Bourguiba
-nature : LogementCollectif | Moderne | logement | 1979 | -
+nature : ImmeubleModerne | Moderne | logement | 1979 | -
 forme : immeuble | Suppose
 etat : 31.792 | 60 | 0 | 0 | 231.279 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -12.043,205.027 -19.596,207.852 -21.088,203.864 -27.177,206.142 -31.797,193.792 -29.908,193.085 -31.317,189.318 -34.897,190.657 -47.103,158.025 -36.395,154.02 -27.939,176.626 -30.877,177.725 -29.31,181.916 -23.009,179.559 -19.954,187.727 -18.69,187.255
-niveau : 0 | 12.8 | 28 | lisse | -
+niveau : 0 | 9.6 | 28 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -18,25 +19,27 @@ partage : -1 | 0 | -1
 commerce : - | - | non
 == 1226680290
 adresse : 6 | Rue Abderrahman Mami | Centre, avenue Habib-Bourguiba
-nature : ImmeubleRecent | Recent | logement | 2014 | -
+nature : ImmeubleModerne | Recent | logement | 2014 | -
 forme : immeuble | Suppose
 etat : 77.982 | 60 | 0 | 0 | 239.305 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -32.281,144.2 -49.992,154.376 -59.092,135.044 -64.455,122.992 -65.079,123.237 -69.915,111.351 -70.665,112.028 -72.672,107.845 -56.88,99.222 -54.926,103.394 -60.85,106.491 -58.878,109.742 -53.739,107.023 -48.627,116.057 -46.931,115.258
-niveau : 0 | 12.31 | 32 | lisse | -
+niveau : 0 | 6.31 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1226680863
-adresse : 29 | Avenue Habib Bourguiba | Centre, avenue Habib-Bourguiba
+adresse : 33 | Avenue Habib Bourguiba | Centre, avenue Habib-Bourguiba
 nature : ImmeubleAncien | Italien | logement | 1891 | -
 forme : immeuble | Suppose
 etat : 36.863 | 60 | 0 | 0 | 200.195 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -14.765,164.618 -11.219,162.841 -12.988,159.311 1.057,152.273 12.585,175.278 3.033,180.065 0.729,175.468 -7.309,179.496
@@ -47,27 +50,29 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1226680864
-adresse : 27 | Avenue Habib Bourguiba | Centre, avenue Habib-Bourguiba
+adresse : 31 | Avenue Habib Bourguiba | Centre, avenue Habib-Bourguiba
 nature : ImmeubleModerne | Moderne | logement | 1979 | -
 forme : immeuble | Suppose
 etat : 61.852 | 60 | 0 | 0 | 211.793 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -30.898,149.105 -20.182,144.277 -20.842,142.746 -10.751,137.308 -1.776,152.445 -13.553,158.604 -15.766,153.455 -21.431,155.863 -15.998,167.748 -20.923,170.423
-niveau : 0 | 12.8 | 29 | lisse | -
+niveau : 0 | 9.6 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1226681301
-adresse : 1 | Rue Abderrahman Mami | La Goulette Neuve
+adresse : 3 | Rue Abderrahman Mami | La Goulette Neuve
 nature : MaisonEtapes | Etapes | logement et commerce | 1994 | -
 forme : maison | Suppose
 lieu : épicerie | Suppose | -
 etat : 20.308 | 60 | 0 | 0 | 289.857 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -87.752,202.315 -98.299,192.678 -93.189,187.085 -89.53,190.428 -84.289,184.691 -77.4,190.985
@@ -97,11 +102,12 @@ adresse : 9 | Rue de Tripoli | La Goulette Neuve
 nature : ImmeubleModerne | Moderne | logement | 1952 | -
 forme : immeuble | Suppose
 etat : 39.083 | 60 | 0 | 0 | 269.649 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -59.414,157.838 -74.956,165.817 -94.282,142.868 -79.462,130.894 -72.583,144.255 -67.069,141.703
-niveau : 0 | 6.4 | 30 | lisse | -
+niveau : 0 | 12.8 | 30 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -109,15 +115,16 @@ partage : -1 | 0 | -1
 commerce : - | - | non
 == 1369794844
 adresse : 7 | Rue de Tripoli | La Goulette Neuve
-nature : ImmeubleRecent | Recent | logement et commerce | 2005 | -
+nature : ImmeubleModerne | Recent | logement et commerce | 2005 | -
 forme : immeuble | Suppose
 lieu : poissonnerie | Suppose | -
 etat : 58.375 | 60 | 0 | 0 | 268.482 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -103.954,131.049 -93.532,124.824 -90.722,127.731 -91.873,129.285 -90.312,130.838 -88.117,128.863 -99.787,112.583 -89.687,106.568 -80.515,127.209 -95.415,141.103
-niveau : 0 | 10.2 | 29 | lisse | -
+niveau : 0 | 7.2 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -125,45 +132,48 @@ partage : -1 | 0 | -1
 commerce : - | - | non
 == 1369794845
 adresse : 11 | Rue Del Jazaier | La Goulette Neuve
-nature : MaisonItalienne | Italien | logement | 1923 | -
-forme : maison | Suppose
+nature : ImmeubleAncien | Italien | logement | 1923 | -
+forme : immeuble | Suppose
 etat : 65.424 | 60 | 0 | 0 | 263.16 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -96.579,109.611 -98.191,106.558 -99.116,106.827 -100.454,104.293 -106.161,107.306 -108.215,103.414 -95.817,96.868 -90.722,106.518
-niveau : 0 | 4.14 | 30 | lisse | -
+niveau : 0 | 15.54 | 30 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1369794846
-adresse : 25 | Avenue Habib Bourguiba | Centre, avenue Habib-Bourguiba
+adresse : 29 | Avenue Habib Bourguiba | Centre, avenue Habib-Bourguiba
 nature : ImmeubleModerne | Moderne | logement et commerce | 1956 | -
 forme : immeuble | Suppose
 lieu : téléphonie | Suppose | -
 etat : 53.825 | 60 | 0 | 0 | 212.348 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -33.646,132.191 -25.434,127.652 -24.49,129.359 -23.433,128.525 -27.718,120.771 -19.675,116.326 -10.499,132.93 -27.917,142.557
-niveau : 0 | 13.6 | 32 | lisse | -
+niveau : 0 | 7.2 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1369794847
-adresse : 23 | Avenue Habib Bourguiba | Centre, avenue Habib-Bourguiba
+adresse : 27 | Avenue Habib Bourguiba | Centre, avenue Habib-Bourguiba
 nature : ImmeubleAncien | Italien | logement | 1895 | -
-forme : immeuble | Suppose
+forme : maison | Suppose
 etat : 47.756 | 60 | 0 | 0 | 218.371 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -42.458,120.085 -26.138,110.975 -23.71,115.324 -40.029,124.435
-niveau : 0 | 15.4 | 32 | lisse | -
+niveau : 0 | 7.8 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -174,7 +184,8 @@ adresse : 2 | Passage de Cordoue | Centre, avenue Habib-Bourguiba
 nature : MaisonEtapes | Etapes | logement | 1974 | -
 forme : immeuble | Suppose
 etat : 16.387 | 60 | 0 | 0 | 223.059 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -39.222,125.9 -32.575,121.805 -28.319,126.865 -34.681,130.949
@@ -190,7 +201,8 @@ nature : ImmeubleModerne | Moderne | logement et commerce | 1961 | -
 forme : immeuble | Suppose
 lieu : quincaillerie | Suppose | -
 etat : 36.797 | 60 | 0 | 0 | 296.031 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -89.901,176.393 -99.689,181.154 -105.979,174.229 -97.142,166.955

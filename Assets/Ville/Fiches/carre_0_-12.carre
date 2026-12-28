@@ -7,7 +7,8 @@ nature : Atelier | Moderne | atelier | 1966 | usine
 forme : entrepôt | Suppose
 lieu : usine | Terrain | w93164946
 etat : 19.946 | 60 | 0 | 0 | 520.709 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 58.198,-1163.084 87.877,-1185.945 93.624,-1178.484 63.945,-1155.623
@@ -23,7 +24,8 @@ nature : ImmeubleModerne | Moderne | station-service | 1975 | station-service
 forme : immeuble | Suppose
 lieu : station-service | Terrain | w665875168
 etat : 44.039 | 60 | 0 | 0 | 455.174 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 49.132,-1121.483 61.25,-1105.043 46.725,-1094.337 41.502,-1101.424 46.021,-1104.755 39.127,-1114.108
@@ -39,7 +41,8 @@ nature : Atelier | Etapes | atelier | 1987 | usine
 forme : entrepôt | Suppose
 lieu : usine | Terrain | w93164946
 etat : 25.211 | 60 | 0 | 0 | 475.318 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 5.773,-1126.148 27.175,-1143.269 34.587,-1134.004 13.185,-1116.882
@@ -55,7 +58,8 @@ nature : Atelier | Recent | atelier | 2006 | usine
 forme : entrepôt | Suppose
 lieu : usine | Terrain | w93164946
 etat : 51.619 | 60 | 0 | 0 | 497.263 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 34.916,-1150.2 46.874,-1159.746 53.74,-1151.145 41.782,-1141.599
@@ -76,6 +80,23 @@ jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 32.26,-1137.738 39.377,-1143.031 41.827,-1139.737 34.709,-1134.444
 niveau : 0 | 5.281 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000005
+adresse : 5 | Quai du Large | Le Bac et bord du port
+nature : Atelier | Etapes | atelier | 1960 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164946
+etat : 5 | 60 | 0 | 0 | 498.321 | 0
+reel : oui | 0
+source : satellite (Google) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 46.671,-1177.158 50.03,-1172.016 2.447,-1140.935 9.812,-1129.659 4.621,-1126.268 -6.103,-1142.686
+niveau : 0 | 4.602 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

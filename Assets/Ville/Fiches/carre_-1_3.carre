@@ -6,7 +6,8 @@ adresse : 6 | Rue de l'Avenir | La Goulette Neuve
 nature : ImmeubleAncien | ArtDeco | logement | 1948 | -
 forme : immeuble | Suppose
 etat : 31.624 | 60 | 0 | 0 | 282.717 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -15.884,301.159 -22.627,304.682 -20.931,307.929 -27.506,311.364 -28.589,309.292 -35.909,313.116 -34.15,316.482 -41.373,320.256 -45.033,313.251 -39.524,310.372 -46.274,297.452 -38.961,293.631 -37.091,297.21 -22.052,289.353
@@ -17,16 +18,17 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1226682740
-adresse : 3 | Rue de l'Avenir | La Goulette Neuve
+adresse : 5 | Rue de l'Avenir | La Goulette Neuve
 nature : MaisonEtapes | Etapes | logement et commerce | 1960 | -
 forme : immeuble | Suppose
 lieu : café | Suppose | -
 etat : 13.409 | 60 | 0 | 0 | 321.352 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -72.726,333.821 -76.321,327.118 -77.999,327.617 -80.738,321.98 -82.433,322.502 -84.842,318.107 -71.905,312.447 -73.538,309.285 -62.563,303.913 -59.289,309.207 -52.517,322.424
-niveau : 0 | 6.9 | 29 | lisse | -
+niveau : 0 | 10 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -37,11 +39,12 @@ adresse : 8 | Rue de l'Avenir | La Goulette Neuve
 nature : MaisonEtapes | Etapes | logement | 1982 | -
 forme : immeuble | Suppose
 etat : 39.554 | 60 | 0 | 0 | 295.127 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -28.382,346.394 -17.782,341.067 -18.371,339.891 -11.189,336.296 -3.007,352.465 -10.386,356.16 -8.699,359.489 -20.53,362.463
-niveau : 0 | 6.2 | 28 | lisse | -
+niveau : 0 | 9.3 | 28 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -52,26 +55,28 @@ adresse : 18 | Rue du Lac | La Goulette Neuve
 nature : Villa | Recent | logement | 2014 | -
 forme : villa | Suppose
 etat : 82.426 | 60 | 0 | 0 | 331.922 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -74.163,338.927 -60.979,330.832 -59.486,333.262 -62.597,335.173 -57.5,343.473 -68.681,350.338 -72.83,343.581 -71.723,342.901
-niveau : 0 | 3.2 | 31 | lisse | -
+niveau : 0 | 6.2 | 31 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1226682743
-adresse : 5 | Rue de l'Avenir | La Goulette Neuve
+adresse : 7 | Rue de l'Avenir | La Goulette Neuve
 nature : Villa | ArtDeco | logement | 1940 | -
 forme : villa | Suppose
 etat : 46.171 | 60 | 0 | 0 | 316.83 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -60.61,329.798 -49.655,324.509 -43.716,336.812 -56.124,342.801 -60.049,334.67 -58.596,333.969
-niveau : 0 | 4 | 29 | lisse | -
+niveau : 0 | 7.8 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -102,6 +107,38 @@ jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -39.846,348.226 -45.731,351.65 -47.53,348.558 -41.645,345.134
 niveau : 0 | 2.664 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000125
+adresse : 0 | - | La Goulette Neuve
+nature : Annexe | Moderne | logement | 1969 | -
+forme : annexe | Suppose
+etat : 45.345 | 60 | 0 | 0 | 328.06 | 0
+reel : non | 0
+source : satellite (Google) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -82.764,303.37 -81.469,306.721 -85.832,308.407 -87.127,305.056
+niveau : 0 | 2.677 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000126
+adresse : 0 | - | La Goulette Neuve
+nature : Annexe | Moderne | logement | 1968 | -
+forme : annexe | Suppose
+etat : 33.531 | 60 | 0 | 0 | 269.201 | 0
+reel : non | 0
+source : satellite (Google) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -2.942,318.403 0.479,322.848 -3.192,325.673 -6.613,321.228
+niveau : 0 | 2.769 | 28 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

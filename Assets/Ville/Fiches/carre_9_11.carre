@@ -2,15 +2,80 @@
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre 9 11
 == 209316897
-adresse : 2 | Rue Imam El Ghazali | Khereddine
+adresse : 20 | Rue Imam El Ghazali | Khereddine
 nature : Villa | Moderne | logement | 1976 | -
 forme : villa | Suppose
 etat : 65.681 | 60 | 0 | 0 | 19.151 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 909.004,1100.396 920.612,1100.607 920.344,1115.256 908.737,1115.044
-niveau : 0 | 3.47 | 28 | lisse | -
+niveau : 0 | 6.67 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000200
+adresse : 0 | - | Khereddine
+nature : ImmeubleModerne | Moderne | logement | 1979 | -
+forme : maison | Suppose
+etat : 75.635 | 60 | 0 | 0 | 30.518 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 904.297,1200.48 900.575,1192.722 907.765,1189.273 911.486,1197.031
+niveau : 0 | 6.45 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000201
+adresse : 32 | Rue du Général Khaireddine | Khereddine
+nature : MaisonEtapes | Etapes | logement | 1979 | -
+forme : maison | Suppose
+etat : 71.068 | 60 | 0 | 0 | 19.899 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 919.776,1151.955 912.186,1154.387 910.384,1148.763 917.974,1146.331
+niveau : 0 | 3.1 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000202
+adresse : 34 | Rue du Général Khaireddine | Khereddine
+nature : ImmeubleModerne | Moderne | logement | 1960 | -
+forme : immeuble | Suppose
+etat : 73.968 | 60 | 0 | 0 | 18.842 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 922.923,1179.82 928.901,1191.106 929.017,1192.249 924.636,1194.546 918.158,1195.223 911.154,1181.984 906.693,1182.45 906.06,1176.413 910.369,1174.16 909.976,1170.432 915.954,1169.81 914.384,1166.814 910.628,1168.778 908.397,1164.572 908.254,1163.118 913.376,1160.422 911.609,1157.07 914.286,1156.793 914.616,1160.089 918.497,1159.689 921.897,1166.115 919.273,1167.491 922.209,1173.04
+niveau : 0 | 9.6 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000303
+adresse : 17 | Rue Imam El Ghazali | Khereddine
+nature : ImmeubleModerne | ArtDeco | logement | 1937 | -
+forme : immeuble | Suppose
+etat : 81.708 | 60 | 0 | 0 | 18.426 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 926.483,1133.033 929.838,1131.391 931.684,1135.109 907.969,1146.705 902.866,1136.396 917.449,1128.299 918.658,1130.758 924.056,1128.117
+niveau : 0 | 11.6 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

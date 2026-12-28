@@ -3,14 +3,15 @@
 carre 1 7
 == 1226680614
 adresse : 1 | Rue Eddakhla | Casino
-nature : LogementCollectif | Moderne | logement | 1980 | -
+nature : Villa | Moderne | logement | 1980 | -
 forme : immeuble | Suppose
 etat : 65.658 | 60 | 0 | 0 | 423.463 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 179.713,756.798 189.965,776.163 181.462,781.246 180.213,778.605 171.817,783.565 174.904,789.092 169.595,793.941 150.6,771.802
-niveau : 0 | 12.8 | 29 | lisse | -
+niveau : 0 | 3.2 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -21,11 +22,12 @@ adresse : 4 | Rue Eddakhla | Casino
 nature : MaisonEtapes | Etapes | logement | 1958 | -
 forme : immeuble | Suppose
 etat : 54.669 | 60 | 0 | 0 | 418.435 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 143.342,738.331 152.19,732.43 159.272,743.048 161.592,741.501 167.668,750.611 163.699,753.258 160.148,747.934 146.767,756.859 150.693,762.744 146.012,765.866 137.474,753.066 140.114,751.305 135.405,744.245 141.499,740.181 146.105,747.085 148.234,745.665
-niveau : 0 | 9.3 | 29 | lisse | -
+niveau : 0 | 3.1 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -33,15 +35,15 @@ partage : -1 | 0 | -1
 commerce : - | - | non
 == 1226681984
 adresse : 1 | Rue du Bahreïn | Casino
-nature : ImmeubleRecent | Recent | logement et commerce | 2001 | -
+nature : Villa | Recent | logement | 2001 | -
 forme : immeuble | Suppose
-lieu : épicerie | Suppose | -
 etat : 73.393 | 60 | 0 | 0 | 435.822 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 114.582,740.523 111.366,742.778 98.081,723.831 107.865,716.97 119.148,733.062 116.358,735.018 125.22,747.657 121.442,750.306
-niveau : 0 | 10.2 | 29 | lisse | -
+niveau : 0 | 3.2 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -52,7 +54,8 @@ adresse : 3 | Rue Bechir Sfar | Casino
 nature : Villa | ArtDeco | logement | 1933 | -
 forme : villa | Suppose
 etat : 53.269 | 60 | 0 | 0 | 381.415 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 177.028,723.675 167.51,729.022 161.553,718.416 178.658,708.809 184.304,718.86 179.187,721.734 180.357,723.818 177.888,725.205
@@ -64,14 +67,15 @@ partage : -1 | 0 | -1
 commerce : - | - | non
 == 1226681997
 adresse : 3 | Rue Eddakhla | Casino
-nature : ImmeubleModerne | Moderne | logement | 1964 | -
+nature : Villa | Moderne | logement | 1964 | -
 forme : immeuble | Suppose
 etat : 48.479 | 60 | 0 | 0 | 393.944 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 184.451,750.073 198.593,741.295 203.437,750.595 200.796,751.96 204.847,759.75 200.698,761.892 203.687,767.618 195.844,771.669
-niveau : 0 | 9.6 | 32 | lisse | -
+niveau : 0 | 3.2 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -82,7 +86,8 @@ adresse : 6 | Rue Eddakhla | Casino
 nature : MaisonPatio | Italien | logement | 1897 | -
 forme : maison | Suppose
 etat : 46.799 | 60 | 0 | 0 | 400.612 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 156.153,730.661 162.291,726.967 165.206,731.811 166.974,730.747 176.88,747.209 168.974,751.967
@@ -112,11 +117,12 @@ adresse : 5 | Rue Bechir Sfar | Casino
 nature : Villa | Recent | logement | 2017 | -
 forme : villa | Suppose
 etat : 72.687 | 60 | 0 | 0 | 385.134 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 178.207,726.284 178.024,725.909 186.742,721.663 191.354,731.132 181.673,735.847 182.624,737.798 175.29,741.37 169.911,730.325
-niveau : 0 | 3.2 | 31 | lisse | -
+niveau : 0 | 6.2 | 31 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -127,11 +133,12 @@ adresse : 3 | Rue du Bahreïn | Casino
 nature : Villa | Recent | logement | 2019 | -
 forme : villa | Suppose
 etat : 49.478 | 60 | 0 | 0 | 422.389 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 109.826,714.322 116.541,709.869 127.32,726.127 120.605,730.579
-niveau : 0 | 6.4 | 31 | lisse | -
+niveau : 0 | 3.4 | 31 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -142,11 +149,12 @@ adresse : 0 | - | Casino
 nature : MaisonItalienne | Italien | logement | 1908 | -
 forme : maison | Suppose
 etat : 79.702 | 60 | 0 | 0 | 422.303 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 129.221,725.634 138.33,740.414 133.375,743.467 124.267,728.687
-niveau : 0 | 3.84 | 28 | lisse | -
+niveau : 0 | 7.64 | 28 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

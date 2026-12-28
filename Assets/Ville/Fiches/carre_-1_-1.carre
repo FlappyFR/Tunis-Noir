@@ -2,45 +2,48 @@
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre -1 -1
 == -97741160
-adresse : 12 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
-nature : LogementCollectif | Moderne | restaurant | 1968 | restaurant
+adresse : 14 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
+nature : ImmeubleModerne | Moderne | restaurant | 1968 | restaurant
 forme : immeuble | Suppose
 lieu : restaurant | Carte | n4838974622
 lieu : restaurant | Carte | n6512178033
 etat : 81.369 | 60 | 0 | 0 | 132.045 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -38.765,-65.394 -61.246,-93.024 -38.916,-111.44 -16.314,-83.662
 cour : -47.476,-90.577 -39.106,-97.757 -29.265,-85.528 -37.813,-78.525
-niveau : 0 | 13.6 | 31 | lisse | -
+niveau : 0 | 7.2 | 31 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 672757913
-adresse : 10 | Avenue Habib Bourguiba | Avenue Franklin-Roosevelt
+adresse : 8 | Avenue Habib Bourguiba | Avenue Franklin-Roosevelt
 nature : ImmeubleAncien | ArtDeco | marché | 1942 | marché
 forme : immeuble | Suppose
 lieu : marché | Carte | w672757913
 etat : 52.907 | 60 | 0 | 0 | 177.094 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -87.715,-95.371 -52.775,-53.001 -80.952,-30.396 -85.601,-32.293 -109.075,-78.703
-niveau : 0 | 15.9 | 28 | lisse | -
+niveau : 0 | 8.3 | 28 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 703381183
-adresse : 20 | Rue Hassen Bakkouch | Avenue Franklin-Roosevelt
+adresse : 22 | Rue Hassen Bakkouch | Avenue Franklin-Roosevelt
 nature : MaisonEtapes | Etapes | logement | 2002 | -
 forme : immeuble | Suppose
 etat : 77.928 | 60 | 0 | 0 | 105.037 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -3.102,-94.104 -12.926,-85.82 -20.264,-94.653 -10.523,-102.883
@@ -51,17 +54,18 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 703381196
-adresse : 12 | Avenue Habib Bourguiba | Avenue Franklin-Roosevelt
+adresse : 10 | Avenue Habib Bourguiba | Avenue Franklin-Roosevelt
 nature : ImmeubleAncien | ArtDeco | restaurant | 1943 | restaurant
 forme : immeuble | Suppose
 lieu : restaurant | Carte | n6300053860
 lieu : administration | Proche | n4796341722
 etat : 61.726 | 60 | 0 | 0 | 162.483 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -77.892,-21.018 -45.129,-48.362 -34.503,-36.189 -70.629,-6.037
-niveau : 0 | 12.1 | 32 | lisse | -
+niveau : 0 | 8.3 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -74,7 +78,8 @@ forme : immeuble | Suppose
 lieu : restaurant | Carte | n1874365021
 lieu : téléphonie | Carte | n6361188385
 etat : 59.699 | 60 | 0 | 0 | 141.782 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -21.267,1.035 -43.204,-25.539 -34.34,-32.866 -12.41,-6.339
@@ -89,11 +94,12 @@ adresse : 1 | Rue Hamza Ouali | Avenue Franklin-Roosevelt
 nature : ImmeubleModerne | Moderne | logement | 1973 | -
 forme : maison | Carte
 etat : 41.211 | 60 | 0 | 0 | 158.896 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -39.801,-21.416 -53.726,-9.967 -56.815,-13.932 -57.031,-13.986 -43.113,-25.429
-niveau : 0 | 9.6 | 31 | lisse | -
+niveau : 0 | 6.4 | 31 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -104,7 +110,8 @@ adresse : 0 | - | Avenue Franklin-Roosevelt
 nature : MaisonEtapes | Etapes | logement | 1979 | -
 forme : maison | Suppose
 etat : 31.385 | 60 | 0 | 0 | 154.19 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -43.504,-10.672 -38.977,-14.791 -35.124,-10.556 -36.032,-9.73 -32.472,-5.817 -36.092,-2.524

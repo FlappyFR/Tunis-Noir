@@ -22,11 +22,28 @@ adresse : 1 | Rue de Palerme | Petite Sicile
 nature : ImmeubleAncien | Italien | logement | 1918 | -
 forme : immeuble | Suppose
 etat : 33.158 | 60 | 0 | 0 | 530.001 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -638.221,-185.77 -631.859,-195.414 -597.214,-167.97 -603.736,-159.78
-niveau : 0 | 7.66 | 28 | lisse | -
+niveau : 0 | 11.46 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000081
+adresse : 0 | - | Petite Sicile
+nature : Villa | Recent | logement | 2021 | terrain vide
+forme : villa | Suppose
+etat : 38.647 | 60 | 0 | 0 | 578.187 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -635.923,-98.501 -647.15,-103.431 -642.937,-113.026 -631.71,-108.096
+niveau : 0 | 3.2 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

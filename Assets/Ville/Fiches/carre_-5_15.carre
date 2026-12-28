@@ -1,3 +1,54 @@
 # Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre -5 15
+== 9000000451
+adresse : 8 | Rue Platon | Khereddine
+nature : Atelier | Italien | atelier | 1885 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 61.527 | 60 | 0 | 0 | 1390.597 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -445.094,1521.889 -430.548,1512.528 -408.605,1546.626 -423.151,1555.987
+niveau : 0 | 5.888 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000454
+adresse : 0 | - | Khereddine
+nature : Annexe | Etapes | atelier | 1987 | usine
+forme : annexe | Suppose
+lieu : usine | Terrain | w93164427
+etat : 45.84 | 60 | 0 | 0 | 1369.006 | 0
+reel : non | 0
+source : satellite (Microsoft) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -420.046,1510.577 -423.295,1512.525 -425.293,1509.192 -422.044,1507.244
+niveau : 0 | 2.859 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000455
+adresse : 6 | Rue Platon | Khereddine
+nature : Atelier | Etapes | atelier | 1995 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 32.681 | 60 | 0 | 0 | 1447.903 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -454.391,1531.649 -432.91,1564.167 -496.403,1605.754 -503.475,1596.248 -517.598,1574.876 -517.396,1574.474 -500.842,1562.643 -483.501,1550.855 -467.574,1539.878 -460.47,1534.808 -455.54,1531.58 -454.718,1531.431
+niveau : 0 | 7.207 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

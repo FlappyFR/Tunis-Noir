@@ -2,12 +2,13 @@
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre -1 -11
 == 26207533
-adresse : 1 | Avenue des Croisières | Le Bac et bord du port
+adresse : 3 | Avenue des Croisières | Le Bac et bord du port
 nature : Atelier | Moderne | atelier | 1964 | usine
 forme : entrepôt | Suppose
 lieu : usine | Terrain | w93164946
 etat : 22.034 | 60 | 0 | 0 | 415.619 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -90.035,-1053.856 -46.441,-1087.554 -37.652,-1076.184 -81.246,-1042.486
@@ -22,7 +23,8 @@ adresse : 4 | Avenue des Croisières | Le Bac et bord du port
 nature : Atelier | Moderne | logement | 1968 | -
 forme : entrepôt | Suppose
 etat : 38.483 | 60 | 0 | 0 | 384.216 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -50.193,-1044.919 -32.906,-1058.028 -11.884,-1030.306 -29.17,-1017.197
@@ -38,7 +40,8 @@ nature : Atelier | Moderne | atelier | 1973 | usine
 forme : entrepôt | Suppose
 lieu : usine | Terrain | w93164946
 etat : 26.753 | 60 | 0 | 0 | 439.766 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -104.338,-1082.644 -83.01,-1099.557 -73.086,-1087.042 -94.415,-1070.129
@@ -50,15 +53,15 @@ partage : -1 | 0 | -1
 commerce : - | - | non
 == 1226682764
 adresse : 1 | Rue des Voiliers | Le Bac et bord du port
-nature : MaisonEtapes | Etapes | restaurant | 1982 | restaurant
+nature : MaisonEtapes | Etapes | logement | 1982 | -
 forme : immeuble | Suppose
-lieu : restaurant | Proche | n6177475004
 etat : 20.438 | 60 | 0 | 0 | 391.043 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -22.06,-1050.645 -12.746,-1058.264 1.423,-1040.943 -7.892,-1033.324
-niveau : 0 | 3.8 | 32 | lisse | -
+niveau : 0 | 12.4 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -69,7 +72,8 @@ adresse : 2 | Avenue des Croisières | Le Bac et bord du port
 nature : ImmeubleModerne | Moderne | logement | 1975 | -
 forme : maison | Suppose
 etat : 36.884 | 60 | 0 | 0 | 405.186 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -13.105,-1059.161 -21.575,-1051.171 -29.561,-1059.638 -21.092,-1067.628
@@ -104,6 +108,40 @@ jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -51.495,-1032.015 -57.006,-1029.735 -59.115,-1034.831 -53.603,-1037.112
 niveau : 0 | 3.1 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000030
+adresse : 5 | Avenue des Croisières | Le Bac et bord du port
+nature : Atelier | Moderne | atelier | 1962 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164946
+etat : 39.396 | 60 | 0 | 0 | 415.443 | 0
+reel : oui | 0
+source : satellite (Google) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -84.387,-1065.114 -82.092,-1062.078 -91.279,-1055.133 -93.574,-1058.169
+niveau : 0 | 5.861 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000031
+adresse : 1 | Avenue des Croisières | Le Bac et bord du port
+nature : Annexe | Etapes | atelier | 1973 | usine
+forme : annexe | Suppose
+lieu : usine | Terrain | w93164946
+etat : 17.656 | 60 | 0 | 0 | 426.834 | 0
+reel : non | 0
+source : satellite (Google) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -28.615,-1081.967 -25.928,-1083.524 -23.643,-1079.579 -26.33,-1078.022
+niveau : 0 | 2.522 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

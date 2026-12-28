@@ -1,3 +1,88 @@
 # Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre 1 14
+== 9000000410
+adresse : 2 | Rue Hippocrate | Khereddine
+nature : Atelier | Moderne | atelier | 1962 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 61.582 | 60 | 0 | 0 | 816.421 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 172.959,1458.842 179.758,1464.346 183.46,1470.261 168.917,1479.283 162.814,1474.345 142.828,1442.451 136.52,1437.335 135.128,1435.127 133.192,1433.562 131.479,1430.821 146.602,1421.433 151.572,1425.461 153.383,1428.357 157.273,1431.498 160.129,1436.07 165.473,1440.387 167.338,1443.372 165.036,1446.191
+niveau : 0 | 4.708 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000411
+adresse : 4 | Rue Hippocrate | Khereddine
+nature : Atelier | Italien | atelier | 1886 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 65.706 | 60 | 0 | 0 | 842.758 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 130.541,1434.292 146.885,1464.121 131.989,1472.284 115.644,1442.454
+niveau : 0 | 5.922 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000414
+adresse : 6 | Rue Hippocrate | Khereddine
+nature : Atelier | Moderne | atelier | 1972 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 60.245 | 60 | 0 | 0 | 874.354 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 85.696,1464.361 106.647,1452.335 122.35,1479.69 101.399,1491.717
+niveau : 0 | 4.676 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000415
+adresse : 0 | - | Khereddine
+nature : Atelier | Recent | atelier | 2010 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 81.09 | 60 | 0 | 0 | 824.423 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 163.201,1477.415 157.995,1480.832 151.611,1471.9 157.182,1468.244
+niveau : 0 | 4.865 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000425
+adresse : 0 | - | Khereddine
+nature : Atelier | ArtDeco | atelier | 1924 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 53.823 | 60 | 0 | 0 | 831.139 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 139.888,1480.606 151.791,1472.152 172.289,1500.828 160.298,1509.344
+niveau : 0 | 4.836 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

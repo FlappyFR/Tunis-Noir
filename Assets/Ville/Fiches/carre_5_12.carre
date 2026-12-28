@@ -1,3 +1,326 @@
 # Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre 5 12
+== 9000000243
+adresse : 29 | Rue Abou El Kacem Chebbi | Khereddine
+nature : Villa | ArtDeco | logement | 1939 | -
+forme : villa | Suppose
+etat : 59.691 | 60 | 0 | 0 | 421.192 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 505.707,1202.385 520.277,1195.64 525.184,1206.239 510.614,1212.984
+niveau : 0 | 3.86 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000244
+adresse : 6 | Rue Ibrahim Ibn El Aghleb | Khereddine
+nature : Villa | Moderne | logement | 1977 | -
+forme : villa | Suppose
+etat : 47.161 | 60 | 0 | 0 | 376.968 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 551.214,1205.798 563.729,1198.964 568.343,1207.415 555.828,1214.249
+niveau : 0 | 6.4 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000261
+adresse : 103 | Avenue Habib Bourguiba | Khereddine
+nature : ImmeubleAncien | ArtDeco | café | 1923 | café
+forme : immeuble | Suppose
+lieu : café | Carte | n6343893965
+etat : 68.024 | 60 | 0 | 0 | 342.502 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 580.065,1216.781 598.389,1205.839 609.474,1224.403 591.149,1235.345
+niveau : 0 | 12.1 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000264
+adresse : 0 | - | Khereddine
+nature : Annexe | Etapes | logement | 2002 | -
+forme : annexe | Suppose
+etat : 48.471 | 60 | 0 | 0 | 421.17 | 0
+reel : non | 0
+source : satellite (Google) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 517.714,1212.737 518.469,1215.666 513.962,1216.827 513.208,1213.899
+niveau : 0 | 2.59 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000266
+adresse : 4 | Rue Ibrahim Ibn El Aghleb | Khereddine
+nature : MaisonEtapes | Etapes | logement et commerce | 1973 | -
+forme : maison | Suppose
+lieu : café | Suppose | -
+etat : 45.89 | 60 | 0 | 0 | 408.428 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 519.464,1216.074 527.216,1210.874 538.203,1227.252 530.451,1232.452
+niveau : 0 | 6.9 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000267
+adresse : 3 | Rue Ibrahim Ibn El Aghleb | Khereddine
+nature : Villa | Moderne | logement | 1982 | -
+forme : villa | Suppose
+etat : 55.441 | 60 | 0 | 0 | 361.406 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 569.445,1225.356 579.222,1220.857 582.892,1228.834 573.116,1233.333
+niveau : 0 | 6.41 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000341
+adresse : 2 | Rue Ibrahim Ibn El Aghleb | Khereddine
+nature : ImmeubleAncien | ArtDeco | logement et commerce | 1931 | -
+forme : immeuble | Suppose
+lieu : boucherie | Suppose | -
+etat : 51.86 | 60 | 0 | 0 | 423.999 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 516.322,1217.667 523.607,1238.215 510.979,1242.693 503.693,1222.145
+niveau : 0 | 8.3 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000343
+adresse : 36 | Rue Abou El Kacem Chebbi | Khereddine
+nature : ImmeubleAncien | ArtDeco | logement | 1924 | -
+forme : immeuble | Suppose
+etat : 57.815 | 60 | 0 | 0 | 370.248 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 556.786,1230.832 568.612,1225.524 574.322,1238.247 579.508,1235.919 581.91,1241.272 573.944,1244.847 573.669,1244.234 564.623,1248.294
+niveau : 0 | 11.6 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000345
+adresse : 0 | - | Khereddine
+nature : MaisonEtapes | Etapes | logement | 1960 | -
+forme : maison | Suppose
+etat : 40.557 | 60 | 0 | 0 | 342.845 | 0
+reel : non | 0
+source : satellite (Microsoft) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 599.901,1238.201 593.615,1240.986 591.019,1235.126 591.149,1235.344 593.842,1233.737 597.253,1232.225
+niveau : 0 | 3.1 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000347
+adresse : 31 | Rue Abou El Kacem Chebbi | Khereddine
+nature : MaisonPatio | Italien | logement | 1919 | -
+forme : maison | Suppose
+etat : 49.258 | 60 | 0 | 0 | 394.734 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 540.322,1256.746 535.34,1244.747 548.596,1239.243 553.578,1251.241
+niveau : 0 | 7.84 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000348
+adresse : 38 | Rue Abou El Kacem Chebbi | Khereddine
+nature : ImmeubleModerne | Recent | logement | 2015 | -
+forme : maison | Suppose
+etat : 65.357 | 60 | 0 | 0 | 361.734 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 571.725,1255.977 572.442,1255.5 568.708,1249.891 579.565,1242.662 585.293,1251.266 587.956,1249.493 589.54,1251.872 575.302,1261.351
+niveau : 0 | 6.2 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000349
+adresse : 1 | Rue Ibrahim Ibn El Aghleb | Khereddine
+nature : MaisonItalienne | ArtDeco | logement | 1922 | -
+forme : immeuble | Suppose
+etat : 63.75 | 60 | 0 | 0 | 410.019 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 536.646,1261.274 528.634,1263.652 526.539,1260.34 523.058,1248.613 526.049,1246.771 531.832,1245.055
+niveau : 0 | 11.6 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000350
+adresse : 33 | Rue Abou El Kacem Chebbi | Khereddine
+nature : ImmeubleModerne | Moderne | logement | 1975 | -
+forme : immeuble | Suppose
+etat : 73.466 | 60 | 0 | 0 | 390.313 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 543.635,1268.45 547.619,1266.017 545.715,1262.898 554.518,1257.523 558.336,1263.774 545.548,1271.583
+niveau : 0 | 9.6 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000351
+adresse : 40 | Rue Abou El Kacem Chebbi | Khereddine
+nature : Villa | Moderne | logement | 1966 | -
+forme : villa | Suppose
+etat : 69.763 | 60 | 0 | 0 | 359.502 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 580.109,1268.14 577.287,1261.921 584.032,1258.86 586.855,1265.079
+niveau : 0 | 3.2 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000364
+adresse : 42 | Rue Abou El Kacem Chebbi | Khereddine
+nature : ImmeubleRecent | Recent | logement | 2012 | -
+forme : immeuble | Suppose
+etat : 63.225 | 60 | 0 | 0 | 348.338 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 601.161,1278.965 593.729,1284.454 583.009,1269.941 595.076,1261.028 607.98,1278.499 603.346,1281.922
+niveau : 0 | 9.04 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000366
+adresse : 35 | Rue Abou El Kacem Chebbi | Khereddine
+nature : ImmeubleModerne | Recent | logement | 2006 | -
+forme : immeuble | Suppose
+etat : 68.949 | 60 | 0 | 0 | 384.662 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 566.247,1276.511 555.38,1282.117 550.718,1273.078 561.585,1267.472
+niveau : 0 | 9.2 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000367
+adresse : 26 | Rue de la Gare | Khereddine
+nature : ImmeubleModerne | Moderne | logement | 1965 | -
+forme : immeuble | Suppose
+etat : 66.523 | 60 | 0 | 0 | 418.201 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 531.278,1267.834 536.346,1264.66 545.884,1279.763 534.401,1286.954 531.698,1282.693 519.466,1290.354 512.015,1277.703 503.053,1261.929 505.68,1260.287 507.518,1263.184 522.427,1253.84
+niveau : 0 | 9.6 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000368
+adresse : 37 | Rue Abou El Kacem Chebbi | Khereddine
+nature : ImmeubleModerne | ArtDeco | logement | 1930 | -
+forme : immeuble | Suppose
+etat : 80.288 | 60 | 0 | 0 | 378.138 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 575.712,1288.171 564.787,1294.995 559.646,1286.764 570.571,1279.941
+niveau : 0 | 11.6 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000369
+adresse : 39 | Rue Abou El Kacem Chebbi | Khereddine
+nature : MaisonItalienne | Italien | logement | 1921 | -
+forme : immeuble | Suppose
+etat : 57.573 | 60 | 0 | 0 | 377.23 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 566.129,1304.694 562.033,1296.951 575.667,1289.739 579.763,1297.483
+niveau : 0 | 11.6 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000370
+adresse : 28 | Rue de la Gare | Khereddine
+nature : MaisonItalienne | Recent | logement | 2016 | -
+forme : maison | Suppose
+etat : 84.083 | 60 | 0 | 0 | 409.798 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 533.479,1305.39 528.691,1297.215 531.525,1295.555 529.715,1292.465 539.868,1286.518 546.466,1297.783
+niveau : 0 | 3.2 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

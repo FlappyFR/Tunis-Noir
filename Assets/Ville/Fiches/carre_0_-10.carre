@@ -6,7 +6,8 @@ adresse : 10 | Avenue des Croisières | Le Bac et bord du port
 nature : Atelier | Moderne | logement | 1960 | -
 forme : entrepôt | Suppose
 etat : 50.88 | 60 | 0 | 0 | 290.432 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 8.757,-938.172 41.889,-963.56 51.977,-950.395 18.845,-925.007
@@ -17,11 +18,12 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1226682773
-adresse : 3 | Rue des Voiliers | Le Bac et bord du port
+adresse : 13 | Rue des Voiliers | Le Bac et bord du port
 nature : MaisonEtapes | Etapes | logement | 1991 | -
 forme : maison | Suppose
 etat : 5 | 60 | 0 | 0 | 337.604 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 41.473,-990.367 33.448,-984.112 27.131,-992.216 35.156,-998.471
@@ -48,14 +50,47 @@ partage : -1 | 0 | -1
 commerce : - | - | non
 == 1365851635
 adresse : 5 | Rue des Marins | Le Bac et bord du port
-nature : ImmeubleModerne | Moderne | logement | 1981 | -
-forme : maison | Suppose
+nature : Villa | Moderne | logement | 1981 | -
+forme : villa | Suppose
 etat : 24.904 | 60 | 0 | 0 | 325.173 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 15.141,-985.627 22.502,-992.119 37.349,-972.643 29.747,-967.116
-niveau : 0 | 6.4 | 29 | lisse | -
+niveau : 0 | 3.2 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000020
+adresse : 12 | Avenue des Croisières | Le Bac et bord du port
+nature : Villa | Moderne | logement | 1979 | -
+forme : villa | Suppose
+etat : 15.657 | 60 | 0 | 0 | 287.865 | 0
+reel : non | 0
+source : satellite (Microsoft) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 11.505,-943.938 4.731,-937.794 -1.617,-944.792 1.53,-947.646 5.931,-942.794 9.558,-946.084
+niveau : 0 | 3.2 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000025
+adresse : 6 | Rue des Marins | Le Bac et bord du port
+nature : MaisonEtapes | Etapes | logement | 1996 | -
+forme : maison | Suppose
+etat : 29.721 | 60 | 0 | 0 | 344.47 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 14.638,-998.526 13.674,-998.586 12.786,-998.4 12.232,-998.205 11.546,-997.796 7.062,-994.473 3.428,-993.71 1.69,-1001.987 13.395,-1004.444
+niveau : 0 | 6.2 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

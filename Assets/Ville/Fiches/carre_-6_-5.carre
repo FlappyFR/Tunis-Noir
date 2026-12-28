@@ -1,3 +1,36 @@
 # Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre -6 -5
+== 9000000074
+adresse : 0 | - | Le Bac et bord du port
+nature : Atelier | Etapes | atelier | 1999 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164946
+etat : 5 | 60 | 0 | 0 | 371.586 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -554.982,-463.185 -557.386,-467.25 -543.148,-475.671 -540.744,-471.607
+niveau : 0 | 5.507 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000075
+adresse : 3 | Rue de Syracuse | Le Bac et bord du port
+nature : Villa | Moderne | logement | 1978 | -
+forme : villa | Suppose
+etat : 22.814 | 60 | 0 | 0 | 362.821 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -529.657,-427.296 -534.072,-422.753 -539.658,-428.181 -535.244,-432.724
+niveau : 0 | 3 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

@@ -7,7 +7,8 @@ nature : Atelier | ArtDeco | atelier | 1936 | usine
 forme : entrepôt | Suppose
 lieu : usine | Terrain | w93164427
 etat : 64.071 | 60 | 0 | 0 | 1208.244 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -136.972,1798.99 -114.79,1781.296 -88.192,1814.64 -110.373,1832.334
@@ -18,16 +19,51 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1158955770
-adresse : 3 | Rue des Usines | Khereddine
+adresse : 7 | Rue des Usines | Khereddine
 nature : Atelier | ArtDeco | atelier | 1935 | usine
 forme : entrepôt | Suppose
 lieu : usine | Terrain | w93164427
 etat : 45.193 | 60 | 0 | 0 | 1273.932 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -151.135,1828.667 -135.79,1848.011 -151.894,1860.787 -139.804,1876.028 -158.044,1890.497 -185.48,1855.912
 niveau : 0 | 7.209 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000525
+adresse : 11 | Rue des Usines | Khereddine
+nature : Atelier | ArtDeco | atelier | 1935 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 67.999 | 60 | 0 | 0 | 1228.605 | 0
+reel : non | 0
+source : satellite (Google) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -132.638,1814.513 -113.883,1838.189 -116.562,1840.311 -135.317,1816.635
+niveau : 0 | 5.18 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000526
+adresse : 9 | Rue des Usines | Khereddine
+nature : Annexe | Moderne | atelier | 1967 | usine
+forme : annexe | Suppose
+lieu : usine | Terrain | w93164427
+etat : 52.388 | 60 | 0 | 0 | 1256.186 | 0
+reel : non | 0
+source : satellite (Microsoft) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -143.307,1859.064 -145.041,1856.848 -138.089,1851.407 -136.355,1853.623
+niveau : 0 | 2.746 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

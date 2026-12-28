@@ -7,7 +7,8 @@ nature : Atelier | ArtDeco | technique | 1928 | zone fermée
 forme : entrepôt | Suppose
 lieu : police | Terrain | w128946357
 etat : 64.931 | 60 | 0 | 0 | 534.304 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 101.422,862.404 115.101,862.187 115.157,865.709 118.113,865.663 118.186,870.259 101.551,870.523

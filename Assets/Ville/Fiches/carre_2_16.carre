@@ -2,16 +2,68 @@
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre 2 16
 == 674296536
-adresse : 3 | Rue Omar Khayyam | Khereddine
+adresse : 5 | Rue Omar Khayyam | Khereddine
 nature : MaisonEtapes | Etapes | commerce | 1958 | commerce
 forme : immeuble | Suppose
 lieu : supermarché | Carte | w674296536
 etat : 34.51 | 60 | 0 | 0 | 773.491 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 275.886,1646.854 243.713,1600.7 275.886,1578.084 309.952,1622.839
-niveau : 0 | 7.04 | 29 | lisse | -
+niveau : 0 | 10.14 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000561
+adresse : 0 | - | Khereddine
+nature : Atelier | Italien | atelier | 1899 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 81.26 | 60 | 0 | 0 | 822.13 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 267.298,1657.482 241.265,1679.774 226.754,1662.828 241.882,1649.874 237.893,1645.217 248.798,1635.878
+niveau : 0 | 5.341 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000566
+adresse : 0 | - | Khereddine
+nature : Atelier | Etapes | atelier | 2000 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 30.052 | 60 | 0 | 0 | 859.27 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 214.749,1684.237 211.846,1680.642 221.631,1672.741 232.824,1686.605 216.92,1699.446 208.63,1689.178
+niveau : 0 | 5.774 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000574
+adresse : 0 | - | Khereddine
+nature : Atelier | Recent | atelier | 2017 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 77.479 | 60 | 0 | 0 | 844.679 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 208.452,1642.611 201.813,1633.975 208.121,1629.125 214.761,1637.76
+niveau : 0 | 5.337 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

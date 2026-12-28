@@ -1,3 +1,52 @@
 # Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre 4 12
+== 9000000242
+adresse : 20 | Rue de la Gare | Khereddine
+nature : MaisonItalienne | Italien | logement | 1924 | -
+forme : maison | Suppose
+etat : 65.365 | 60 | 0 | 0 | 455.482 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 489.976,1208.283 477.754,1214.069 472.376,1202.708 484.599,1196.922
+niveau : 0 | 4.18 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000265
+adresse : 22 | Rue de la Gare | Khereddine
+nature : Villa | Moderne | logement | 1954 | -
+forme : villa | Suppose
+etat : 52.516 | 60 | 0 | 0 | 446.287 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 502.21,1219.147 484.712,1227.145 482.572,1222.755 479.373,1215.757 496.982,1207.709
+niveau : 0 | 3.2 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000342
+adresse : 24 | Rue de la Gare | Khereddine
+nature : ImmeubleModerne | Moderne | logement et commerce | 1971 | -
+forme : immeuble | Suppose
+lieu : café | Suppose | -
+etat : 37.107 | 60 | 0 | 0 | 438.589 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 510.769,1242.689 496.165,1249.752 488.32,1233.533 502.924,1226.469
+niveau : 0 | 10.4 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

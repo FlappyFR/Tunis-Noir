@@ -7,7 +7,8 @@ nature : Atelier | Etapes | commerce | 1973 | commerce
 forme : entrepôt | Suppose
 lieu : centre commercial | Carte | w26207072
 etat : 13.257 | 60 | 0 | 0 | 299.53 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -332.464,-811.995 -311.95,-827.747 -275.645,-780.467 -278.404,-778.122 -296.054,-764.578
@@ -60,6 +61,57 @@ jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -366.283,-794.06 -358.587,-799.948 -351.329,-790.46 -359.025,-784.573
 niveau : 0 | 4.791 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000012
+adresse : 3 | Rue du Sextant | Le Bac et bord du port
+nature : Atelier | Italien | technique | 1907 | port
+forme : entrepôt | Suppose
+lieu : bâtiment du port | Terrain | w93164784
+etat : 49.912 | 60 | 0 | 0 | 286.979 | 0
+reel : non | 0
+source : satellite (Google) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -330.951,-762.687 -328.094,-758.988 -338.07,-751.281 -340.927,-754.981
+niveau : 0 | 4.971 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000013
+adresse : 5 | Rue du Sextant | Le Bac et bord du port
+nature : Atelier | Etapes | technique | 1984 | port
+forme : entrepôt | Suppose
+lieu : bâtiment du port | Terrain | w93164784
+etat : 13.222 | 60 | 0 | 0 | 269.945 | 0
+reel : non | 0
+source : satellite (Microsoft) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -316.828,-743.443 -322.034,-740.997 -325.39,-748.142 -320.184,-750.588
+niveau : 0 | 5.953 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000014
+adresse : 7 | Rue du Sextant | Le Bac et bord du port
+nature : Annexe | Etapes | technique | 1959 | port
+forme : annexe | Suppose
+lieu : bâtiment du port | Terrain | w93164784
+etat : 12.869 | 60 | 0 | 0 | 236.555 | 0
+reel : non | 0
+source : satellite (Google) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -309.462,-720.447 -307.587,-721.959 -299.779,-712.277 -301.655,-710.765
+niveau : 0 | 2.693 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

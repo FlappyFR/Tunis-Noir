@@ -2,30 +2,32 @@
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre 5 8
 == 586409256
-adresse : 7 | Rue El Mamoun | Khereddine
+adresse : 9 | Rue El Mamoun | Khereddine
 nature : MaisonEtapes | Etapes | logement | 1986 | -
 forme : immeuble | Suppose
 etat : 38.256 | 60 | 0 | 0 | 258.168 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 504.699,832.316 498.097,821.596 521.714,807.053 528.315,817.773
-niveau : 0 | 6.29 | 30 | lisse | -
+niveau : 0 | 9.39 | 30 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 586409257
-adresse : 9 | Rue El Mamoun | Khereddine
-nature : Villa | ArtDeco | logement | 1928 | -
-forme : villa | Suppose
+adresse : 11 | Rue El Mamoun | Khereddine
+nature : ImmeubleModerne | ArtDeco | logement | 1928 | -
+forme : immeuble | Suppose
 etat : 47.486 | 60 | 0 | 0 | 231.089 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 540.852,821.33 526.951,802.642 535.989,796.272 549.89,815.97
-niveau : 0 | 4 | 29 | lisse | -
+niveau : 0 | 11.6 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -36,11 +38,12 @@ adresse : 15 | Rue Habib Thameur | Khereddine
 nature : MaisonEtapes | Etapes | logement | 1962 | -
 forme : maison | Suppose
 etat : 38.963 | 60 | 0 | 0 | 222.035 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 558.036,834.058 550.881,823.494 564.567,816.68 570.956,826.934
-niveau : 0 | 3.1 | 31 | lisse | -
+niveau : 0 | 6.2 | 31 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -48,14 +51,15 @@ partage : -1 | 0 | -1
 commerce : - | - | non
 == 586409259
 adresse : 0 | - | Khereddine
-nature : MaisonItalienne | Italien | logement | 1917 | -
-forme : maison | Suppose
+nature : ImmeubleAncien | Italien | logement | 1917 | -
+forme : immeuble | Suppose
 etat : 43.744 | 60 | 0 | 0 | 242.378 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 573.204,863.213 564.816,868.651 563.803,867.089 564.404,866.749 560.148,859.229 567.522,854.448
-niveau : 0 | 7.8 | 31 | lisse | -
+niveau : 0 | 15.4 | 31 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -64,24 +68,26 @@ commerce : - | - | non
 == 1365102750
 adresse : 0 | - | Khereddine
 nature : MaisonEtapes | Etapes | logement | 1998 | -
-forme : maison | Suppose
+forme : immeuble | Suppose
 etat : 59.479 | 60 | 0 | 0 | 253.981 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 545.152,844.674 531.168,852.725 529.513,849.849 528.419,850.479 523.373,841.715 538.451,833.035
-niveau : 0 | 6.22 | 31 | lisse | -
+niveau : 0 | 9.32 | 31 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1365102751
-adresse : 12 | Rue Ali Belhouane | Khereddine
+adresse : 14 | Rue Ali Belhouane | Khereddine
 nature : ImmeubleRecent | Recent | logement | 2003 | -
 forme : immeuble | Suppose
 etat : 85.516 | 60 | 0 | 0 | 259.595 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 548.108,860.629 549.933,863.854 559.652,858.353 564.404,866.749 554.908,872.123 553.057,868.852 536.593,878.169 533.612,872.901 536.409,871.318 534.665,868.237
@@ -92,15 +98,16 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1365102774
-adresse : 5 | Rue Ali Belhouane | Khereddine
-nature : Villa | ArtDeco | logement | 1939 | -
-forme : villa | Suppose
+adresse : 7 | Rue Ali Belhouane | Khereddine
+nature : ImmeubleModerne | ArtDeco | logement | 1939 | -
+forme : immeuble | Suppose
 etat : 56.056 | 60 | 0 | 0 | 297.745 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 506.736,891.804 500.326,879.529 513.288,872.76 519.698,885.035
-niveau : 0 | 3.9 | 32 | lisse | -
+niveau : 0 | 11.5 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -111,11 +118,12 @@ adresse : 17 | Rue Habib Thameur | Khereddine
 nature : Villa | Moderne | logement | 1962 | -
 forme : villa | Suppose
 etat : 73.141 | 60 | 0 | 0 | 222.447 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 585.058,841.836 570.344,851.1 563.354,839.997 578.067,830.733
-niveau : 0 | 3.21 | 32 | lisse | -
+niveau : 0 | 6.41 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -126,7 +134,8 @@ adresse : 0 | - | Khereddine
 nature : MaisonEtapes | Etapes | logement | 2000 | -
 forme : maison | Suppose
 etat : 35.415 | 60 | 0 | 0 | 238.155 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 567.394,852.397 558.386,856.367 554.162,846.782 563.169,842.812
@@ -137,31 +146,33 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1365839894
-adresse : 14 | Rue Ali Belhouane | Khereddine
+adresse : 16 | Rue Ali Belhouane | Khereddine
 nature : MaisonEtapes | Etapes | logement | 1985 | -
-forme : maison | Suppose
+forme : immeuble | Suppose
 etat : 40.863 | 60 | 0 | 0 | 268.93 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 553.136,876.031 556.741,874.726 559.026,881.043 540.41,887.777 536.876,878.009 537.641,877.576 551.837,872.441
-niveau : 0 | 6.03 | 29 | lisse | -
+niveau : 0 | 9.13 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1365839895
-adresse : 16 | Rue Ali Belhouane | Khereddine
+adresse : 18 | Rue Ali Belhouane | Khereddine
 nature : MaisonEtapes | Etapes | logement et commerce | 1999 | -
 forme : maison | Suppose
 lieu : restauration rapide | Suppose | -
 etat : 60.538 | 60 | 0 | 0 | 269.257 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 543.938,894.335 568.192,879.157 572.537,886.099 548.282,901.277
-niveau : 0 | 3.8 | 28 | lisse | -
+niveau : 0 | 6.9 | 28 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -183,7 +194,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1365841037
-adresse : 10 | Rue Ali Belhouane | Khereddine
+adresse : 12 | Rue Ali Belhouane | Khereddine
 nature : Annexe | Moderne | logement | 1961 | -
 forme : annexe | Suppose
 etat : 56.692 | 60 | 0 | 0 | 273.647 | 0
@@ -192,6 +203,38 @@ jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 527.494,869.482 533.564,866.891 535.067,870.413 528.998,873.004
 niveau : 0 | 2.558 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000167
+adresse : 10 | Rue Ali Belhouane | Khereddine
+nature : Annexe | ArtDeco | logement | 1943 | -
+forme : annexe | Suppose
+etat : 87.895 | 60 | 0 | 0 | 261.771 | 0
+reel : non | 0
+source : satellite (Google) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 517.222,827.527 518.828,831.326 514.173,833.293 512.568,829.494
+niveau : 0 | 2.669 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000168
+adresse : 0 | - | Khereddine
+nature : MaisonEtapes | Etapes | logement | 1977 | -
+forme : maison | Suppose
+etat : 37.301 | 60 | 0 | 0 | 246.334 | 0
+reel : oui | 0
+source : satellite (Google) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 551.844,845.555 557.073,854.944 551.532,858.029 546.304,848.64
+niveau : 0 | 3.1 | 30 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

@@ -2,10 +2,10 @@
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre 5 10
 == 1365841026
-adresse : 1 | Impasse Abou Tammam | Khereddine
+adresse : 3 | Impasse Abou Tammam | Khereddine
 nature : MaisonEtapes | Etapes | logement et commerce | 1959 | -
 forme : maison | Suppose
-lieu : pâtisserie | Suppose | -
+lieu : coiffeur | Suppose | -
 etat : 39.568 | 60 | 0 | 0 | 370.238 | 0
 reel : non | 0
 jeu : non | non | - | ferme | habite
@@ -18,30 +18,32 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1365841049
-adresse : 13 | Rue Ali Belhouane | Khereddine
+adresse : 17 | Rue Ali Belhouane | Khereddine
 nature : MaisonItalienne | Italien | logement | 1903 | -
-forme : maison | Suppose
+forme : immeuble | Suppose
 etat : 62.904 | 60 | 0 | 0 | 340.169 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 581.173,992.507 585.252,1000.078 563.585,1011.75 559.506,1004.179
-niveau : 0 | 3.98 | 29 | lisse | -
+niveau : 0 | 11.58 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1365841050
-adresse : 15 | Rue Ali Belhouane | Khereddine
+adresse : 19 | Rue Ali Belhouane | Khereddine
 nature : MaisonEtapes | Etapes | logement | 1968 | -
-forme : maison | Suppose
+forme : immeuble | Suppose
 etat : 55.698 | 60 | 0 | 0 | 327.913 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 575.46,1011.585 588.365,1005.503 590.625,1010.299 591.886,1009.704 594.731,1015.741 580.565,1022.417
-niveau : 0 | 3.1 | 29 | lisse | -
+niveau : 0 | 12.4 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -52,7 +54,8 @@ adresse : 6 | Impasse Abou Tammam | Khereddine
 nature : Villa | Moderne | logement | 1953 | -
 forme : villa | Suppose
 etat : 49.259 | 60 | 0 | 0 | 347.176 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 571.34,1029.846 565.127,1032.844 561.435,1025.193 567.648,1022.195
@@ -65,61 +68,65 @@ commerce : - | - | non
 == 1365841053
 adresse : 0 | - | Khereddine
 nature : ImmeubleModerne | Moderne | logement | 1964 | -
-forme : maison | Suppose
+forme : immeuble | Suppose
 etat : 45.214 | 60 | 0 | 0 | 334.746 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 570.988,1049.763 583.567,1041.814 592.775,1056.385 580.196,1064.334
-niveau : 0 | 6.21 | 32 | lisse | -
+niveau : 0 | 9.41 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1365841054
-adresse : 2 | Rue du Docteur Skolly | Khereddine
+adresse : 6 | Rue du Docteur Skolly | Khereddine
 nature : MaisonEtapes | Etapes | logement et commerce | 2000 | -
 forme : maison | Suppose
-lieu : tabac | Suppose | -
+lieu : agence immobilière | Suppose | -
 etat : 42.1 | 60 | 0 | 0 | 347.734 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 562.005,1059.168 569.33,1054.772 581.97,1075.836 572.894,1081.283 562.142,1063.366 563.894,1062.315
-niveau : 0 | 3.8 | 29 | lisse | -
+niveau : 0 | 6.9 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1365841055
-adresse : 76 | Avenue Habib Bourguiba | Khereddine
+adresse : 82 | Avenue Habib Bourguiba | Khereddine
 nature : ImmeubleModerne | Moderne | logement et commerce | 1976 | -
-forme : maison | Suppose
-lieu : coiffeur | Suppose | -
+forme : immeuble | Suppose
+lieu : quincaillerie | Suppose | -
 etat : 73.964 | 60 | 0 | 0 | 380.13 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 538.016,1013.951 539.179,1016.368 543.779,1014.154 546.622,1020.062 524.299,1030.804 520.293,1022.48
-niveau : 0 | 7.2 | 32 | lisse | -
+niveau : 0 | 10.4 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1365841056
-adresse : 74 | Avenue Habib Bourguiba | Khereddine
+adresse : 80 | Avenue Habib Bourguiba | Khereddine
 nature : MaisonItalienne | ArtDeco | logement et commerce | 1931 | -
-forme : maison | Suppose
-lieu : épicerie | Suppose | -
+forme : immeuble | Suppose
+lieu : restauration rapide | Suppose | -
 etat : 89.476 | 60 | 0 | 0 | 388.141 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 530.384,1009.685 521.566,1013.963 523.619,1018.193 516.447,1021.672 509.519,1007.395 525.508,999.637
-niveau : 0 | 4.41 | 31 | lisse | -
+niveau : 0 | 12.01 | 31 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -141,44 +148,47 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1365841058
-adresse : 78 | Avenue Habib Bourguiba | Khereddine
+adresse : 84 | Avenue Habib Bourguiba | Khereddine
 nature : MaisonItalienne | ArtDeco | logement et commerce | 1941 | -
 forme : maison | Suppose
-lieu : boulangerie | Suppose | -
+lieu : pâtisserie | Suppose | -
 etat : 66.031 | 60 | 0 | 0 | 375.067 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 532.455,1037.966 544.446,1033.524 547.595,1042.024 533.508,1047.243 532.031,1043.256 534.127,1042.479
-niveau : 0 | 4.5 | 29 | lisse | -
+niveau : 0 | 8.3 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1365841059
-adresse : 80 | Avenue Habib Bourguiba | Khereddine
+adresse : 86 | Avenue Habib Bourguiba | Khereddine
 nature : ImmeubleModerne | Moderne | restaurant | 1961 | restaurant
-forme : immeuble | Suppose
+forme : maison | Suppose
 lieu : restauration rapide | Carte | n10289713509
 etat : 46.386 | 60 | 0 | 0 | 371.563 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 556.52,1063.305 542.664,1071.651 535.342,1059.495 549.198,1051.149
-niveau : 0 | 10.44 | 31 | lisse | -
+niveau : 0 | 7.24 | 31 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1365841060
-adresse : 82 | Avenue Habib Bourguiba | Khereddine
+adresse : 88 | Avenue Habib Bourguiba | Khereddine
 nature : ImmeubleModerne | Moderne | logement et commerce | 1962 | -
 forme : immeuble | Suppose
-lieu : banque | Suppose | -
+lieu : tabac | Suppose | -
 etat : 83.269 | 60 | 0 | 0 | 361.656 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 547.91,1076.982 560.625,1069.087 571.704,1086.931 564.008,1091.71 560.624,1086.26 555.606,1089.376
@@ -189,12 +199,13 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1365841063
-adresse : 79 | Avenue Habib Bourguiba | Khereddine
+adresse : 89 | Avenue Habib Bourguiba | Khereddine
 nature : MaisonEtapes | Etapes | logement et commerce | 1974 | -
 forme : maison | Suppose
-lieu : restauration rapide | Suppose | -
+lieu : restaurant | Suppose | -
 etat : 50.102 | 60 | 0 | 0 | 409.482 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 500.769,1056.327 508.653,1050.047 512.72,1055.153 504.836,1061.433
@@ -209,7 +220,8 @@ adresse : 0 | - | Khereddine
 nature : MaisonEtapes | Etapes | logement | 1987 | -
 forme : immeuble | Suppose
 etat : 48.793 | 60 | 0 | 0 | 417.973 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 489.861,1066.182 501.05,1059.926 511.623,1078.835 500.433,1085.091
@@ -235,7 +247,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1365841418
-adresse : 4 | Rue du Docteur Skolly | Khereddine
+adresse : 8 | Rue du Docteur Skolly | Khereddine
 nature : ImmeubleAncien | Italien | logement | 1922 | -
 forme : immeuble | Suppose
 etat : 46.992 | 60 | 0 | 0 | 329.255 | 0
@@ -244,6 +256,38 @@ jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 601.622,1068.393 585.927,1078.145 578.442,1066.098 594.136,1056.346
 niveau : 0 | 7.99 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000282
+adresse : 0 | - | Khereddine
+nature : Annexe | Etapes | logement | 1962 | -
+forme : annexe | Suppose
+etat : 47.89 | 60 | 0 | 0 | 419.987 | 0
+reel : non | 0
+source : satellite (Microsoft) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 500.839,1098.573 499.238,1093.87 505.664,1091.682 507.265,1096.385
+niveau : 0 | 2.706 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000283
+adresse : 91 | Avenue Habib Bourguiba | Khereddine
+nature : ImmeubleAncien | ArtDeco | logement | 1933 | -
+forme : immeuble | Suppose
+etat : 72.636 | 60 | 0 | 0 | 399.479 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 516.836,1104.892 521.006,1102.939 513.957,1087.885 508.054,1090.649 506.591,1087.526 522.09,1080.268 528.229,1093.379 534.142,1090.611 540.274,1103.705 520.596,1112.92
+niveau : 0 | 11.6 | 28 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

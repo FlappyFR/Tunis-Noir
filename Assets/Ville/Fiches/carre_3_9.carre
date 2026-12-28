@@ -2,11 +2,12 @@
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre 3 9
 == 1365102753
-adresse : 10 | Rue Abou El Kacem Chebbi | Khereddine
+adresse : 3 | Rue El Mamoun | Khereddine
 nature : ImmeubleAncien | ArtDeco | logement | 1944 | -
 forme : immeuble | Suppose
 etat : 64.586 | 60 | 0 | 0 | 422.336 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 364.223,903.535 375.393,896.952 383.113,910.051 377.992,913.07 380.5,917.325 393.99,909.374 395.965,912.725 373.971,925.689 370.001,918.954 372.457,917.506
@@ -18,29 +19,31 @@ partage : -1 | 0 | -1
 commerce : - | - | non
 == 1365102754
 adresse : 12 | Rue Abou El Kacem Chebbi | Khereddine
-nature : Villa | ArtDeco | logement | 1929 | -
+nature : ImmeubleModerne | ArtDeco | logement | 1929 | -
 forme : immeuble | Suppose
 etat : 60.356 | 60 | 0 | 0 | 421.993 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 381.727,933.791 377.414,924.935 392.801,917.441 396.468,924.97 395.324,925.527 400.763,936.695 388.783,942.528 383.991,932.688
-niveau : 0 | 7.8 | 28 | lisse | -
+niveau : 0 | 11.6 | 28 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1365102763
-adresse : 11 | Rue Abou El Kacem Chebbi | Khereddine
+adresse : 13 | Rue Abou El Kacem Chebbi | Khereddine
 nature : Villa | Recent | logement | 2015 | -
 forme : villa | Suppose
 etat : 80.488 | 60 | 0 | 0 | 456.304 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 379.67,974.799 371.491,978.28 366.854,967.386 381.703,961.067 386.171,971.565 379.501,974.403
-niveau : 0 | 3.2 | 30 | lisse | -
+niveau : 0 | 6.2 | 30 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -51,11 +54,12 @@ adresse : 1 | Rue El Mamoun | Khereddine
 nature : ImmeubleAncien | Italien | logement | 1900 | -
 forme : immeuble | Suppose
 etat : 47.036 | 60 | 0 | 0 | 466.208 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 337.873,925.449 347.145,942.585 333.467,949.986 331.264,945.914 334.387,944.225 323.412,923.94 335.605,917.343 336.715,919.395 342.453,916.291 344.055,919.252 349.607,916.248 350.801,918.454
-niveau : 0 | 7.8 | 29 | lisse | -
+niveau : 0 | 11.6 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -63,55 +67,59 @@ partage : -1 | 0 | -1
 commerce : - | - | non
 == 1365102765
 adresse : 7 | Rue Abou El Kacem Chebbi | Khereddine
-nature : MaisonPatio | Italien | logement | 1917 | -
-forme : maison | Suppose
+nature : MaisonItalienne | Italien | logement | 1917 | -
+forme : immeuble | Suppose
 etat : 61.335 | 60 | 0 | 0 | 452.249 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 357.176,923.95 361.795,933.211 349.624,939.281 347.668,935.359 350.457,933.969 347.794,928.629
-niveau : 0 | 4 | 28 | lisse | -
+niveau : 0 | 11.6 | 28 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1365102766
-adresse : 10 | Rue du Canal | Khereddine
-nature : Villa | ArtDeco | logement | 1937 | -
-forme : villa | Suppose
+adresse : 14 | Rue du Canal | Khereddine
+nature : ImmeubleModerne | ArtDeco | logement | 1937 | -
+forme : immeuble | Suppose
 etat : 61.273 | 60 | 0 | 0 | 479.244 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 350.632,980.893 362.444,975.683 366.325,984.484 363.73,985.628 365.22,989.007 356.003,993.072
-niveau : 0 | 4 | 32 | lisse | -
+niveau : 0 | 11.6 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1365102767
-adresse : 8 | Rue du Canal | Khereddine
+adresse : 12 | Rue du Canal | Khereddine
 nature : Villa | ArtDeco | logement | 1923 | -
 forme : villa | Suppose
 etat : 60.984 | 60 | 0 | 0 | 473.848 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 339.228,954.208 349.72,949.69 358.3,969.615 347.808,974.133
-niveau : 0 | 4 | 29 | lisse | -
+niveau : 0 | 7.8 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1365102768
-adresse : 13 | Rue Abou El Kacem Chebbi | Khereddine
+adresse : 15 | Rue Abou El Kacem Chebbi | Khereddine
 nature : MaisonEtapes | Etapes | logement | 2002 | -
 forme : immeuble | Suppose
 etat : 36.579 | 60 | 0 | 0 | 460.64 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 374.32,993.277 369.809,984.689 392.235,972.909 394.882,977.948 390.222,980.397 393.362,986.374 378.953,993.944 377.676,991.514
@@ -126,7 +134,8 @@ adresse : 9 | Rue Abou El Kacem Chebbi | Khereddine
 nature : Villa | Recent | logement | 2020 | -
 forme : villa | Suppose
 etat : 63.007 | 60 | 0 | 0 | 449.555 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 365.718,936.151 371.092,945.448 364.278,949.386 358.904,940.089
@@ -146,6 +155,39 @@ jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 363.735,950.613 359.565,952.404 357.62,947.875 361.789,946.084
 niveau : 0 | 2.686 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000335
+adresse : 11 | Rue Abou El Kacem Chebbi | Khereddine
+nature : Villa | Recent | logement | 2022 | -
+forme : villa | Suppose
+etat : 62.267 | 60 | 0 | 0 | 451.825 | 0
+reel : oui | 0
+source : satellite (Google) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 373.619,951.089 378.816,959.551 371.924,963.784 366.727,955.322
+niveau : 0 | 3.2 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000337
+adresse : 2 | Rue El Mamoun | Khereddine
+nature : MaisonItalienne | Italien | logement et commerce | 1922 | -
+forme : immeuble | Suppose
+lieu : coiffeur | Suppose | -
+etat : 51.714 | 60 | 0 | 0 | 453.561 | 0
+reel : oui | 0
+source : satellite (Google) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 333.828,907.721 323.806,913.421 319.929,906.605 329.951,900.905
+niveau : 0 | 12.1 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

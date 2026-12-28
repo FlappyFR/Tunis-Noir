@@ -6,7 +6,8 @@ adresse : 0 | - | Front de mer
 nature : Villa | Moderne | logement | 1971 | -
 forme : villa | Suppose
 etat : 79.822 | 60 | 0 | 0 | 38.179 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 95.739,-2.328 102.481,-8.035 109.581,0.353 102.839,6.06
@@ -19,14 +20,15 @@ commerce : - | - | non
 == 1367987497
 adresse : 7 | Rue d'El Qods | Front de mer
 nature : MaisonEtapes | Etapes | café | 1985 | café
-forme : immeuble | Suppose
+forme : maison | Suppose
 lieu : café | Carte | n6301144048
 etat : 65.544 | 60 | 0 | 0 | 25.694 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 104.248,-38.242 111.931,-28.308 98.51,-18.046 91.641,-28.498
-niveau : 0 | 13.13 | 29 | lisse | -
+niveau : 0 | 6.93 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -37,7 +39,8 @@ adresse : 33 | Avenue de la République | Front de mer
 nature : MaisonItalienne | ArtDeco | logement | 1932 | -
 forme : immeuble | Suppose
 etat : 95 | 60 | 0 | 0 | 25.002 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 106.72,-9 107.255,-9.599 116.597,-16.546 123.386,-5.748 119.461,-2.109 115.535,1.01 111.921,-3.818 110.681,-3.207
@@ -52,7 +55,8 @@ adresse : 31 | Avenue de la République | Front de mer
 nature : MaisonItalienne | ArtDeco | logement | 1932 | -
 forme : immeuble | Suppose
 etat : 68.009 | 60 | 0 | 0 | 23.645 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 108.97,-26.044 116.597,-16.546 107.255,-9.599 99.35,-18.688

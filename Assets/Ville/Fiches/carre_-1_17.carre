@@ -7,11 +7,148 @@ nature : Atelier | Recent | atelier | 2007 | usine
 forme : entrepôt | Suppose
 lieu : usine | Terrain | w93164427
 etat : 62.936 | 60 | 0 | 0 | 1159.014 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -104.542,1768.748 -75.443,1748.996 -26.083,1821.714 -40.981,1831.826 -65.273,1796.039 -79.474,1805.678
 niveau : 0 | 7.821 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000504
+adresse : 13 | Rue des Usines | Khereddine
+nature : Annexe | Moderne | atelier | 1952 | usine
+forme : annexe | Suppose
+lieu : usine | Terrain | w93164427
+etat : 61.599 | 60 | 0 | 0 | 1166.037 | 0
+reel : non | 0
+source : satellite (Microsoft) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -95.704,1752.44 -91.407,1750.562 -89.273,1755.442 -93.57,1757.321
+niveau : 0 | 2.899 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000508
+adresse : 21 | Rue des Usines | Khereddine
+nature : Atelier | Etapes | atelier | 1988 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 50.614 | 60 | 0 | 0 | 1091.837 | 0
+reel : oui | 0
+source : satellite (Google) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -20.649,1731.704 -5.611,1752.678 -8.415,1754.689 -23.454,1733.714
+niveau : 0 | 5.347 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000509
+adresse : 17 | Rue des Usines | Khereddine
+nature : Atelier | Moderne | atelier | 1976 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 55.673 | 60 | 0 | 0 | 1120.079 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -48.064,1730.928 -42.069,1727.166 -33.102,1741.293 -29.676,1739.14 -26.312,1744.445 -28.212,1747.474 -25.821,1751.247 -19.744,1747.42 -9.484,1760.973 -15.668,1764.864 -16.649,1766.44 -26.232,1772.466 -28.926,1768.215 -45.004,1778.325 -65.793,1745.588 -63.607,1742.103 -65.864,1740.705 -71.958,1744.545 -78.338,1734.501 -70.914,1729.829 -63.054,1742.203 -58.994,1744.722 -52.731,1740.783 -51.58,1738.94 -60.912,1724.247 -59.922,1723.626 -56.344,1717.9
+niveau : 0 | 6.517 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000511
+adresse : 15 | Rue des Usines | Khereddine
+nature : Annexe | ArtDeco | atelier | 1941 | usine
+forme : annexe | Suppose
+lieu : usine | Terrain | w93164427
+etat : 54.915 | 60 | 0 | 0 | 1156.393 | 0
+reel : non | 0
+source : satellite (Microsoft) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -91.685,1744.857 -83.907,1739.943 -81.649,1743.516 -89.427,1748.431
+niveau : 0 | 2.539 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000538
+adresse : 25 | Rue des Usines | Khereddine
+nature : Annexe | Etapes | atelier | 1982 | usine
+forme : annexe | Suppose
+lieu : usine | Terrain | w93164427
+etat : 43.409 | 60 | 0 | 0 | 1094.541 | 0
+reel : non | 0
+source : satellite (Google) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -30.158,1724.371 -27.354,1722.359 -20.65,1731.704 -23.454,1733.715
+niveau : 0 | 2.893 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000540
+adresse : 23 | Rue des Usines | Khereddine
+nature : Annexe | Etapes | atelier | 1994 | usine
+forme : annexe | Suppose
+lieu : usine | Terrain | w93164427
+etat : 43.399 | 60 | 0 | 0 | 1097.945 | 0
+reel : non | 0
+source : satellite (Google) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -38.267,1708.025 -33.715,1714.216 -36.564,1716.311 -41.116,1710.119
+niveau : 0 | 2.553 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000541
+adresse : 19 | Rue des Usines | Khereddine
+nature : Annexe | Etapes | atelier | 1967 | usine
+forme : annexe | Suppose
+lieu : usine | Terrain | w93164427
+etat : 44.498 | 60 | 0 | 0 | 1108.998 | 0
+reel : non | 0
+source : satellite (Microsoft) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -47.151,1721.415 -51.679,1715.099 -47.733,1712.27 -43.205,1718.586
+niveau : 0 | 2.649 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000549
+adresse : 27 | Rue des Usines | Khereddine
+nature : Annexe | Moderne | atelier | 1961 | usine
+forme : annexe | Suppose
+lieu : usine | Terrain | w93164427
+etat : 49.426 | 60 | 0 | 0 | 1098.443 | 0
+reel : non | 0
+source : satellite (Google) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -40.037,1704.251 -38.443,1707.691 -41.553,1709.132 -43.147,1705.692
+niveau : 0 | 2.891 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

@@ -29,6 +29,11 @@ namespace TunisNoir.Ville
             double ux = p[b * 3] - p[a * 3], uy = p[b * 3 + 1] - p[a * 3 + 1], uz = p[b * 3 + 2] - p[a * 3 + 2], vx = p[c * 3] - p[a * 3], vy = p[c * 3 + 1] - p[a * 3 + 1], vz = p[c * 3 + 2] - p[a * 3 + 2];
             double k = (uy * vz - uz * vy) * nx + (uz * vx - ux * vz) * ny + (ux * vy - uy * vx) * nz; if (k >= 0) T(a, b, c); else T(a, c, b);
         }
+        /// <summary>Un sommet entre a et b, posé exactement là où est le sommet k.</summary>
+        public int Entre(int a, int b, double s, int k)
+        {
+            for (int i = 0; i < 3; i++) { p.Add(p[k * 3 + i]); n.Add((float)(n[a * 3 + i] * (1 - s) + n[b * 3 + i] * s)); } for (int i = 0; i < 2; i++) { uv.Add((float)(uv[a * 2 + i] * (1 - s) + uv[b * 2 + i] * s)); matiere.Add(matiere[a * 2 + i]); } for (int i = 0; i < 4; i++) couleur.Add((byte)Math.Round(couleur[a * 4 + i] * (1 - s) + couleur[b * 4 + i] * s)); return Sommets - 1;
+        }
         public void Ajouter(Maille m) { int d = Sommets; p.AddRange(m.p); n.AddRange(m.n); uv.AddRange(m.uv); matiere.AddRange(m.matiere); couleur.AddRange(m.couleur); foreach (int i in m.tri) tri.Add(i + d); }
     }
 

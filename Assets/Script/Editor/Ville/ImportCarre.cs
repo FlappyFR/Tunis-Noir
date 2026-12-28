@@ -12,7 +12,7 @@ using UnityEngine;
 /// <summary>
 /// D'un fichier de fiches (.carre, du texte suivi par Git) aux maillages. Rien n'est tiré au sort ici : effacer le résultat et le refaire donne la même chose.
 /// </summary>
-[ScriptedImporter(18, "carre")]
+[ScriptedImporter(20, "carre")]
 public class ImportCarre : ScriptedImporter
 {
     public override void OnImportAsset(AssetImportContext ctx)
@@ -21,8 +21,8 @@ public class ImportCarre : ScriptedImporter
         P2 origine = new P2(carre.x * SolVille.Carre, carre.y * SolVille.Carre);
 
         var s = sol.Mailler(carre.x, carre.y); var tout = new Maille(); var sols = new List<SolDuCarre>();
-        foreach (var kv in s.mailles.OrderBy(x => x.Key)) { tout.Ajouter(kv.Value); var c = Collision(kv.Key.ToString(), kv.Value); ctx.AddObjectToAsset("sol/" + kv.Key, c); sols.Add(new SolDuCarre { genre = kv.Key.ToString(), collision = c }); }
-        r.sol = Garder(ctx, "sol", MaillagesVille.De("sol", tout)); r.sols = sols.ToArray(); (r.creux, r.niveaux) = Creux(tout);
+        foreach (var kv in s.mailles.OrderBy(x => x.Key)) { tout.Ajouter(kv.Value); var dur = kv.Value; if (kv.Key == SolVille.Genre.Trottoir && s.rampes.Triangles > 0) { dur = new Maille(); dur.Ajouter(kv.Value); dur.Ajouter(s.rampes); } var c = Collision(kv.Key.ToString(), dur); ctx.AddObjectToAsset("sol/" + kv.Key, c); sols.Add(new SolDuCarre { genre = kv.Key.ToString(), collision = c }); }
+        (r.creux, r.niveaux) = Creux(tout); tout.Ajouter(s.marques); r.sol = Garder(ctx, "sol", MaillagesVille.De("sol", tout)); r.sols = sols.ToArray();
 
         var modeles = new List<string>(); var rang = new Dictionary<string, int>(); var pieces = new List<PiecePosee>(); var batiments = new List<BatimentDuCarre>();
         foreach (var f in FicheBatiment.Lire(lignes))
@@ -77,7 +77,7 @@ public class ImportCarre : ScriptedImporter
 }
 
 /// <summary>La ville entière vue de loin : une silhouette et un sol grossier par carré (fichier .loin).</summary>
-[ScriptedImporter(6, "loin")]
+[ScriptedImporter(8, "loin")]
 public class ImportLoin : ScriptedImporter
 {
     public override void OnImportAsset(AssetImportContext ctx)

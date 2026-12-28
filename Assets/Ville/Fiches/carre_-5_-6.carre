@@ -17,3 +17,156 @@ bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
+== 9000000056
+adresse : 3 | Rue de l'Ancre | Le Bac et bord du port
+nature : Atelier | Etapes | technique | 1990 | port
+forme : entrepôt | Suppose
+lieu : bâtiment du port | Terrain | w93164784
+etat : 13.248 | 60 | 0 | 0 | 262.142 | 0
+reel : non | 0
+source : satellite (Google) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -426.62,-558.688 -428.781,-556.479 -438.306,-565.801 -436.211,-568.015
+niveau : 0 | 4.58 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000057
+adresse : 1 | Rue de l'Ancre | Le Bac et bord du port
+nature : Atelier | Moderne | technique | 1957 | port
+forme : entrepôt | Suppose
+lieu : bâtiment du port | Terrain | w93164784
+etat : 25.021 | 60 | 0 | 0 | 259.689 | 0
+reel : non | 0
+source : satellite (Google) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -434.4,-569.921 -433.281,-568.832 -431.558,-570.604 -422.874,-562.159 -426.43,-558.502 -436.274,-568.076
+niveau : 0 | 5.032 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000058
+adresse : 0 | - | Le Bac et bord du port
+nature : Atelier | Etapes | technique | 1998 | port
+forme : entrepôt | Suppose
+lieu : bâtiment du port | Terrain | w93164784
+etat : 14.681 | 60 | 0 | 0 | 282.427 | 0
+reel : oui | 0
+source : satellite (Google) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -455.827,-573.791 -445.923,-564.103 -448.181,-561.795 -458.084,-571.483
+niveau : 0 | 5.782 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000059
+adresse : 0 | - | Le Bac et bord du port
+nature : Atelier | Etapes | technique | 1966 | port
+forme : entrepôt | Suppose
+lieu : bâtiment du port | Terrain | w93164784
+etat : 29.159 | 60 | 0 | 0 | 284.2 | 0
+reel : oui | 0
+source : satellite (Google) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -460.587,-568.929 -458.088,-571.485 -448.18,-561.796 -450.68,-559.24
+niveau : 0 | 5.11 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000060
+adresse : 0 | - | Le Bac et bord du port
+nature : Atelier | Etapes | technique | 1990 | port
+forme : entrepôt | Suppose
+lieu : bâtiment du port | Terrain | w93164784
+etat : 9.888 | 60 | 0 | 0 | 295.844 | 0
+reel : non | 0
+source : satellite (Google) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -467.677,-580.859 -458.09,-571.482 -460.585,-568.931 -470.173,-578.308
+niveau : 0 | 4.921 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000061
+adresse : 0 | - | Le Bac et bord du port
+nature : Atelier | Etapes | technique | 1959 | port
+forme : entrepôt | Suppose
+lieu : bâtiment du port | Terrain | w93164784
+etat : 32.992 | 60 | 0 | 0 | 273.418 | 0
+reel : non | 0
+source : satellite (Google) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -435.768,-568.574 -438.306,-565.801 -447.875,-575.167 -445.247,-577.852
+niveau : 0 | 5.742 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000062
+adresse : 0 | - | Le Bac et bord du port
+nature : Atelier | Etapes | technique | 1977 | port
+forme : entrepôt | Suppose
+lieu : bâtiment du port | Terrain | w93164784
+etat : 27.337 | 60 | 0 | 0 | 271.714 | 0
+reel : non | 0
+source : satellite (Google) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -433.602,-570.707 -435.768,-568.573 -445.247,-577.854 -443.12,-580.026
+niveau : 0 | 5.991 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000063
+adresse : 0 | - | Le Bac et bord du port
+nature : Annexe | Etapes | technique | 1964 | port
+forme : annexe | Suppose
+lieu : bâtiment du port | Terrain | w93164784
+etat : 35.856 | 60 | 0 | 0 | 277.817 | 0
+reel : non | 0
+source : satellite (Google) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -444.223,-586.009 -440.413,-582.414 -442.537,-580.162 -446.348,-583.757
+niveau : 0 | 2.886 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000064
+adresse : 0 | - | Le Bac et bord du port
+nature : Annexe | Etapes | technique | 1981 | port
+forme : annexe | Suppose
+lieu : bâtiment du port | Terrain | w93164784
+etat : 5 | 60 | 0 | 0 | 283.44 | 0
+reel : non | 0
+source : satellite (Google) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -449.603,-591.09 -444.222,-586.009 -446.348,-583.758 -451.729,-588.84
+niveau : 0 | 2.816 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

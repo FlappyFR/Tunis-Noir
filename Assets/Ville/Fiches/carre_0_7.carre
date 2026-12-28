@@ -6,7 +6,8 @@ adresse : 2 | Rue du Bahreïn | Casino
 nature : MaisonEtapes | Etapes | logement | 1995 | -
 forme : maison | Suppose
 etat : 37.435 | 60 | 0 | 0 | 438.203 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 94.049,710.365 87.161,714.348 81.783,705.047 88.671,701.064
@@ -21,7 +22,8 @@ adresse : 0 | - | Casino
 nature : MaisonEtapes | Etapes | logement | 1987 | -
 forme : maison | Suppose
 etat : 34.284 | 60 | 0 | 0 | 440.282 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 73.639,699.173 79.639,695.042 84.879,702.651 78.879,706.782

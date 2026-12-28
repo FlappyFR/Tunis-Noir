@@ -2,11 +2,12 @@
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre 7 9
 == 1365839907
-adresse : 1 | Impasse de la Plage | Khereddine
+adresse : 3 | Impasse de la Plage | Khereddine
 nature : Villa | Moderne | logement | 1963 | -
 forme : villa | Suppose
 etat : 58.482 | 60 | 0 | 0 | 161.702 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 782.253,911.329 774.785,916.354 770.413,909.857 785.043,900.014 789.683,906.91 782.522,911.729
@@ -17,11 +18,12 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1365839908
-adresse : 20 | Rue du Général Khaireddine | Khereddine
+adresse : 1 | Impasse de la Plage | Khereddine
 nature : Villa | Moderne | logement | 1978 | -
 forme : villa | Suppose
 etat : 48.224 | 60 | 0 | 0 | 166.678 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 773.897,919.318 769.459,921.643 764.593,912.358 769.031,910.032
@@ -32,11 +34,12 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1365839909
-adresse : 22 | Rue du Général Khaireddine | Khereddine
+adresse : 20 | Rue du Général Khaireddine | Khereddine
 nature : Villa | Moderne | logement | 1977 | -
 forme : villa | Suppose
 etat : 58.593 | 60 | 0 | 0 | 140.329 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 792.605,926.75 798.151,934.88 784.14,944.438 778.593,936.309
@@ -47,11 +50,12 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1365839910
-adresse : 24 | Rue du Général Khaireddine | Khereddine
+adresse : 22 | Rue du Général Khaireddine | Khereddine
 nature : MaisonEtapes | Etapes | logement | 1991 | -
 forme : maison | Suppose
 etat : 43.49 | 60 | 0 | 0 | 132.978 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 798.722,945.953 789.397,952.623 784.389,945.621 793.713,938.951
@@ -62,15 +66,16 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1365839922
-adresse : 34 | Rue Habib Thameur | Khereddine
-nature : Villa | ArtDeco | logement | 1929 | -
+adresse : 36 | Rue Habib Thameur | Khereddine
+nature : ImmeubleModerne | ArtDeco | logement | 1929 | -
 forme : immeuble | Suppose
 etat : 44.175 | 60 | 0 | 0 | 208.937 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 715.657,996.482 699.237,1003.989 691.929,988.004 700.226,984.211 700.379,984.545 708.502,980.831
-niveau : 0 | 7.8 | 28 | lisse | -
+niveau : 0 | 15.4 | 28 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -81,7 +86,8 @@ adresse : 23 | Rue Mohamed Ali | Khereddine
 nature : ImmeubleRecent | Recent | logement | 2007 | -
 forme : immeuble | Suppose
 etat : 77.368 | 60 | 0 | 0 | 193.738 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 711.755,978.255 718.046,974.87 716.852,972.65 709.672,976.513 702.311,962.832 715.035,955.986 721.77,968.503 726.607,965.9 729.535,971.342 726.761,972.835 728.212,975.533 732.861,973.031 739.065,984.561 720.518,994.541
@@ -92,15 +98,145 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1365841443
-adresse : 22 | Rue Mohamed Ali | Khereddine
+adresse : 32 | Rue Mohamed Ali | Khereddine
 nature : MaisonEtapes | Etapes | logement | 1966 | -
 forme : maison | Suppose
 etat : 51.91 | 60 | 0 | 0 | 143.817 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 775.684,997.362 767.056,1001.409 762.102,990.848 770.729,986.801
-niveau : 0 | 6.2 | 31 | lisse | -
+niveau : 0 | 3.1 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000316
+adresse : 23 | Rue du Général Khaireddine | Khereddine
+nature : MaisonEtapes | Etapes | logement | 1961 | -
+forme : immeuble | Suppose
+etat : 54.825 | 60 | 0 | 0 | 130.752 | 0
+reel : oui | 0
+source : satellite (Google) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 786.5,971.456 795.201,986.992 779.39,995.846 770.69,980.311
+niveau : 0 | 12.4 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000318
+adresse : 19 | Rue du Général Khaireddine | Khereddine
+nature : MaisonEtapes | Etapes | logement | 1991 | -
+forme : maison | Suppose
+etat : 43.487 | 60 | 0 | 0 | 179.348 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 757.267,930.021 743.213,941.422 736.866,933.599 750.919,922.197
+niveau : 0 | 6.04 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000319
+adresse : 26 | Rue Mohamed Ali | Khereddine
+nature : MaisonItalienne | Italien | logement | 1888 | -
+forme : immeuble | Suppose
+etat : 78.433 | 60 | 0 | 0 | 197.298 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 737.642,937.22 729.889,941.204 727.596,936.798 724.645,938.321 717.791,927.068 729.309,921.151
+niveau : 0 | 11.6 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000322
+adresse : 24 | Rue Mohamed Ali | Khereddine
+nature : ImmeubleRecent | Recent | logement | 2020 | -
+forme : immeuble | Suppose
+etat : 60.8 | 60 | 0 | 0 | 207.469 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 752.504,915.775 741.208,922.997 734.152,911.962 719.713,921.194 714.397,912.879 713.984,913.142 710.048,906.986 717.673,902.111 715.55,898.79 706.039,904.871 703.83,901.416 716.042,893.608 715.348,892.523 732.727,881.411 738.37,890.236 736.812,891.232
+niveau : 0 | 9.2 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000328
+adresse : 28 | Rue Mohamed Ali | Khereddine
+nature : Annexe | Moderne | logement | 1967 | -
+forme : annexe | Suppose
+etat : 56.85 | 60 | 0 | 0 | 187.06 | 0
+reel : non | 0
+source : satellite (Microsoft) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 731.036,941.671 739.154,936.847 740.242,938.678 732.124,943.502
+niveau : 0 | 2.688 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000329
+adresse : 21 | Rue du Général Khaireddine | Khereddine
+nature : Villa | Moderne | logement | 1982 | -
+forme : villa | Suppose
+etat : 54.485 | 60 | 0 | 0 | 157.904 | 0
+reel : oui | 0
+source : satellite (Google) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 764.355,942.869 770.897,954.166 760.876,959.968 754.335,948.672
+niveau : 0 | 6.4 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000330
+adresse : 12 | Rue du Docteur Skolly | Khereddine
+nature : Annexe | Moderne | logement | 1960 | -
+forme : annexe | Suppose
+etat : 49.975 | 60 | 0 | 0 | 156.725 | 0
+reel : non | 0
+source : satellite (Google) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 759.992,962.191 763.438,968.038 759.413,970.41 755.967,964.563
+niveau : 0 | 2.586 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000331
+adresse : 30 | Rue Mohamed Ali | Khereddine
+nature : MaisonEtapes | Etapes | logement et commerce | 1980 | -
+forme : immeuble | Suppose
+lieu : marchand de légumes | Suppose | -
+etat : 45.844 | 60 | 0 | 0 | 171.712 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 752.114,956.74 749.25,958.183 756.593,972.576 748.511,976.659 743.626,968.647 746.056,967.416 743.174,961.734 745.654,960.48 743.192,955.675 737.388,958.6 733.342,950.736 745.824,944.422
+niveau : 0 | 6.9 | 30 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

@@ -1,3 +1,20 @@
 # Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre -12 -3
+== 9000000088
+adresse : 7 | Route du Pont de Radès | Le Bac et bord du port
+nature : Annexe | Recent | atelier | 2021 | usine
+forme : annexe | Suppose
+lieu : usine | Terrain | w93164977
+etat : 41.541 | 60 | 0 | 0 | 1042.91 | 0
+reel : non | 0
+source : satellite (Google) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -1183.799,-228.919 -1186.333,-226.511 -1186.746,-226.945 -1186.516,-227.465 -1186.437,-228.031 -1186.517,-228.597 -1186.771,-229.165 -1187.234,-229.445 -1189.783,-232.128 -1188.241,-233.594
+niveau : 0 | 2.616 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

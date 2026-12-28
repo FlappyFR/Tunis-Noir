@@ -7,7 +7,8 @@ nature : Atelier | Moderne | technique | 1970 | port
 forme : abri | Carte
 lieu : bâtiment du port | Terrain | w93164784
 etat : 30.16 | 60 | 0 | 0 | 369.654 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -116.113,-989.178 -184.905,-935.604 -216.827,-976.594 -148.117,-1030.096
@@ -23,7 +24,8 @@ nature : Atelier | Moderne | atelier | 1965 | usine
 forme : entrepôt | Suppose
 lieu : usine | Terrain | w93164946
 etat : 28.195 | 60 | 0 | 0 | 312.803 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -187.681,-915.06 -179.517,-915.024 -179.605,-895.093 -187.769,-895.129

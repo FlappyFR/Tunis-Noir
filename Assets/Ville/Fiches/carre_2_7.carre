@@ -6,11 +6,12 @@ adresse : 0 | - | Casino
 nature : ImmeubleAncien | Italien | logement | 1892 | -
 forme : immeuble | Suppose
 etat : 77.845 | 60 | 0 | 0 | 411.071 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 232.474,785.206 221.212,794.509 225.538,799.746 217.73,806.196 210.932,797.966 206.663,801.492 206.24,800.98 192.891,812.007 185.866,803.503 199.463,792.272 195.492,787.465 205.837,778.919 203.74,776.381 220.061,762.898 225.689,769.71 222.113,772.664
-niveau : 0 | 7.8 | 30 | lisse | -
+niveau : 0 | 11.6 | 30 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -21,11 +22,12 @@ adresse : 1 | Rue El Khansa | Casino
 nature : ImmeubleAncien | ArtDeco | logement | 1928 | -
 forme : immeuble | Suppose
 etat : 70.436 | 60 | 0 | 0 | 344.017 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 223.932,727.568 247.728,715.161 246.452,712.742 252.26,710.067 256.079,707.47 258.952,709.701 261.682,715.427 253.045,719.922 253.688,722.296 262.833,717.047 265.456,721.553 252.965,728.167 255.329,732.983 259.728,730.642 268.079,725.859 276.591,740.585 242.981,759.85 234.353,744.935 249.414,736.29 248.879,735.369 245.131,737.511 242.49,732.928 246.532,730.62 244.043,726.325 237.119,730.298 234.532,730.564 238.011,735.869 229.972,740.74
-niveau : 0 | 11.6 | 28 | lisse | -
+niveau : 0 | 15.4 | 28 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -37,11 +39,12 @@ nature : ImmeubleModerne | Moderne | logement et commerce | 1963 | -
 forme : immeuble | Suppose
 lieu : épicerie | Suppose | -
 etat : 51.066 | 60 | 0 | 0 | 310.781 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 288.883,718.886 276.829,725.16 266.908,706.096 272.066,703.411 276.42,711.778 278.598,710.644 276.553,706.715 284.274,702.696 290.289,714.252 287.285,715.816
-niveau : 0 | 13.63 | 31 | lisse | -
+niveau : 0 | 10.43 | 31 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -52,7 +55,8 @@ adresse : 2 | Rue El Farabi | Casino
 nature : MaisonEtapes | Etapes | logement | 1995 | -
 forme : immeuble | Suppose
 etat : 34.77 | 60 | 0 | 0 | 340.587 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 236.4,714.665 221.08,722.059 214.542,708.514 222.674,704.589 222.397,704.016 229.585,700.546
@@ -83,7 +87,8 @@ adresse : 8 | Rue Bechir Sfar | Casino
 nature : Villa | ArtDeco | logement | 1928 | -
 forme : villa | Suppose
 etat : 58.766 | 60 | 0 | 0 | 382.344 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 219.978,762.549 211.711,765.832 203.363,744.811 211.63,741.528
@@ -118,6 +123,22 @@ jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 265.682,771.207 268.367,777.437 261.911,780.22 259.226,773.991
 niveau : 0 | 4.07 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000186
+adresse : 4 | Rue El Farabi | Casino
+nature : Annexe | Etapes | logement | 1978 | -
+forme : annexe | Suppose
+etat : 31.34 | 60 | 0 | 0 | 322.944 | 0
+reel : oui | 0
+source : satellite (Google) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 251.846,703.124 240.429,709.064 239.003,706.324 250.42,700.384
+niveau : 0 | 2.812 | 30 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

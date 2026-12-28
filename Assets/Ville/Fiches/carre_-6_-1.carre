@@ -6,7 +6,8 @@ adresse : 7 | Rue de Palerme | Petite Sicile
 nature : MaisonPatio | Italien | logement | 1889 | -
 forme : maison | Suppose
 etat : 30.568 | 60 | 0 | 0 | 468.503 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -503.955,-103.575 -504.73,-102.455 -502.995,-101.254 -510.808,-89.968 -521.051,-97.059 -512.463,-109.465

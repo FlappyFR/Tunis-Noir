@@ -1,3 +1,88 @@
 # Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre 0 13
+== 9000000386
+adresse : 3 | Rue Omar Khayyam | Khereddine
+nature : Annexe | Etapes | atelier | 1958 | usine
+forme : annexe | Suppose
+lieu : usine | Terrain | w93164427
+etat : 52.495 | 60 | 0 | 0 | 866.047 | 0
+reel : non | 0
+source : satellite (Google) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 74.852,1311.99 78.373,1312.9 80.559,1316.485 80.042,1318.46 76.801,1317.628
+niveau : 0 | 2.893 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000387
+adresse : 0 | - | Khereddine
+nature : Atelier | ArtDeco | atelier | 1933 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 50.84 | 60 | 0 | 0 | 893.223 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 69.572,1324.871 45.806,1340.502 33.325,1321.526 57.09,1305.895
+niveau : 0 | 5.575 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000392
+adresse : 0 | - | Khereddine
+nature : Atelier | ArtDeco | atelier | 1936 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 75.042 | 60 | 0 | 0 | 911.367 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 56.156,1376.235 39.686,1385.792 19.277,1350.621 33.672,1342.267 36.628,1347.363 40.831,1344.924 39.655,1342.896 41.81,1341.646 55.839,1365.822 51.556,1368.307
+niveau : 0 | 5.654 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000393
+adresse : 0 | - | Khereddine
+nature : Annexe | Etapes | atelier | 1998 | usine
+forme : annexe | Suppose
+lieu : usine | Terrain | w93164427
+etat : 21.768 | 60 | 0 | 0 | 925.446 | 0
+reel : non | 0
+source : satellite (Microsoft) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 23.566,1367.746 26.053,1366.619 28.799,1372.679 26.312,1373.806
+niveau : 0 | 2.844 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000395
+adresse : 20 | Rue de Socrate | Khereddine
+nature : Atelier | Moderne | atelier | 1968 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 64.443 | 60 | 0 | 0 | 939.072 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 15.93,1403.798 -5.892,1367.929 10.519,1357.945 35.433,1398.894 20.776,1407.811 17.685,1402.731
+niveau : 0 | 4.848 | 32 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

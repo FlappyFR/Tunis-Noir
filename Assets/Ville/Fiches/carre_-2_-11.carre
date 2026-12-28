@@ -11,7 +11,8 @@ lieu : point d'information | Carte | n1367084925
 lieu : épicerie | Carte | n1367084924
 lieu : agence de voyages | Carte | n4491361794
 etat : 13.865 | 60 | 0 | 0 | 471.862 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -126.609,-1106.574 -160.17,-1080.485 -163.797,-1077.715 -236.333,-1021.287 -264.974,-1058.096 -155.292,-1143.438
@@ -27,7 +28,8 @@ nature : Atelier | Moderne | technique | 1958 | port
 forme : abri | Carte
 lieu : bâtiment du port | Terrain | w93164784
 etat : 5 | 60 | 0 | 0 | 420.798 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -163.79,-1077.706 -160.166,-1080.479 -144.175,-1092.914 -139.153,-1086.461 -172.084,-1060.831 -148.141,-1030.069 -216.959,-976.507 -245.974,-1013.787
@@ -59,7 +61,8 @@ nature : Atelier | Moderne | atelier | 1956 | usine
 forme : entrepôt | Suppose
 lieu : usine | Terrain | w93164946
 etat : 32.269 | 60 | 0 | 0 | 457.338 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -96.664,-1092.262 -107.353,-1084.471 -113.367,-1093.172 -106.853,-1099.286 -109.477,-1105.168 -99.555,-1115.089 -92.524,-1105.523 -101.563,-1098.931

@@ -1,3 +1,19 @@
 # Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre -14 -6
+== 9000000069
+adresse : 2 | Rue du Bac | Le Bac et bord du port
+nature : Villa | Moderne | logement | 1976 | -
+forme : villa | Suppose
+etat : 18.841 | 60 | 0 | 0 | 1135.241 | 0
+reel : non | 0
+source : satellite (Microsoft) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -1318.005,-591.171 -1302.213,-591.446 -1302.109,-585.487 -1317.901,-585.211
+niveau : 0 | 3.2 | 28 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

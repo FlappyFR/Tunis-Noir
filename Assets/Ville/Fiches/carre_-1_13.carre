@@ -1,3 +1,71 @@
 # Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre -1 13
+== 9000000389
+adresse : 19 | Rue Platon | Khereddine
+nature : Atelier | ArtDeco | atelier | 1924 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 79.318 | 60 | 0 | 0 | 962.715 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 3.013,1350.848 -13.363,1361.507 -36.182,1326.45 -19.806,1315.791
+niveau : 0 | 5.787 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000391
+adresse : 17 | Rue Platon | Khereddine
+nature : Atelier | Italien | atelier | 1917 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 63.496 | 60 | 0 | 0 | 989.977 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -59.545,1342.926 -44.35,1333.597 -24.017,1366.715 -39.212,1376.044
+niveau : 0 | 5.101 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000394
+adresse : 15 | Rue Platon | Khereddine
+nature : Atelier | Moderne | atelier | 1973 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 50.232 | 60 | 0 | 0 | 1018.275 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : -54.61,1363.269 -59.386,1366.283 -47.983,1384.352 -63.213,1393.964 -82.197,1363.883 -87.349,1367.135 -92.942,1358.273 -79.088,1349.53 -75.404,1355.368 -64.099,1348.233
+niveau : 0 | 4.799 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000400
+adresse : 0 | - | Khereddine
+nature : Atelier | Recent | atelier | 2022 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 63.485 | 60 | 0 | 0 | 967.211 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 7.456,1408.918 -8.919,1419.115 -29.806,1385.574 -13.432,1375.377
+niveau : 0 | 4.574 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

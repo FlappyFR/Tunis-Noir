@@ -1,3 +1,35 @@
 # Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre 9 12
+== 9000000197
+adresse : 0 | - | Khereddine
+nature : Annexe | Moderne | logement | 1961 | -
+forme : annexe | Suppose
+etat : 65.51 | 60 | 0 | 0 | 36.369 | 0
+reel : non | 0
+source : satellite (Microsoft) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 897.311,1201.481 901.657,1199.248 903.561,1202.954 899.216,1205.187
+niveau : 0 | 2.743 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000198
+adresse : 8 | Rue Aziza Othmana | Khereddine
+nature : MaisonItalienne | ArtDeco | logement | 1937 | -
+forme : immeuble | Suppose
+etat : 77.154 | 60 | 0 | 0 | 14.818 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 931.821,1206.311 925.236,1208.145 924.415,1208.069 923.711,1208.146 922.958,1208.355 920.382,1209.47 914.492,1211.11 911.781,1201.376 917.998,1199.645 917.179,1196.704 928.285,1193.611
+niveau : 0 | 11.76 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

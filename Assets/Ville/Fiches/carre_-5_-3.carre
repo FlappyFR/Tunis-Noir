@@ -2,15 +2,16 @@
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre -5 -3
 == 586089601
-adresse : 4 | Rue Hammadi Ben Ammar | Petite Sicile
+adresse : 2 | Rue Hammadi Ben Ammar | Petite Sicile
 nature : ImmeubleAncien | Italien | logement | 1901 | -
 forme : immeuble | Suppose
 etat : 33.458 | 60 | 0 | 0 | 322.143 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -419.696,-277.047 -436.247,-263.974 -449.042,-279.599 -435.729,-290.13 -430.956,-283.849 -427.717,-285.714
-niveau : 0 | 7.8 | 31 | lisse | -
+niveau : 0 | 15.4 | 31 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -21,11 +22,12 @@ adresse : 4 | Rue de Raguse | Petite Sicile
 nature : ImmeubleRecent | Recent | logement | 2011 | -
 forme : immeuble | Suppose
 etat : 44.906 | 60 | 0 | 0 | 331.798 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -464.622,-301.106 -464.174,-303.01 -456.181,-309.512 -442.201,-292.327 -451.396,-284.848
-niveau : 0 | 9.2 | 30 | lisse | -
+niveau : 0 | 12.2 | 30 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -48,7 +50,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 1226683940
-adresse : 6 | Rue Hammadi Ben Ammar | Petite Sicile
+adresse : 4 | Rue Hammadi Ben Ammar | Petite Sicile
 nature : MaisonItalienne | Italien | logement | 1909 | -
 forme : maison | Suppose
 etat : 41.081 | 60 | 0 | 0 | 285.659 | 0
@@ -64,15 +66,16 @@ partage : -1 | 0 | -1
 commerce : - | - | non
 == 1365637967
 adresse : 3 | Rue de Palestine | Petite Sicile
-nature : LogementCollectif | Moderne | logement | 1964 | lieu de culte
+nature : ImmeubleModerne | Moderne | logement | 1964 | lieu de culte
 forme : immeuble | Suppose
 lieu : église | Terrain | w93164266
 etat : 31.702 | 60 | 0 | 0 | 345.792 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -440.797,-237.089 -400.527,-189.601 -404.14,-186.538 -407.978,-191.064 -412.791,-186.982 -416.758,-191.66 -416.123,-192.198 -425.978,-203.819 -433.999,-197.017 -445.99,-211.158 -448.556,-208.982 -456.276,-218.085 -454.049,-219.973 -457.921,-224.539 -447.345,-233.506 -446.374,-232.361
-niveau : 0 | 9.79 | 28 | lisse | -
+niveau : 0 | 6.59 | 28 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -84,11 +87,12 @@ nature : MaisonItalienne | Italien | logement | 1920 | lieu de culte
 forme : maison | Suppose
 lieu : église | Terrain | w93164266
 etat : 47.311 | 60 | 0 | 0 | 359.466 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -445.849,-210.535 -439.643,-202.952 -442.937,-200.257 -449.143,-207.84
-niveau : 0 | 7.82 | 28 | lisse | -
+niveau : 0 | 4.02 | 28 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -97,13 +101,14 @@ commerce : - | - | non
 == 1369778924
 adresse : 2 | Rue de Phénicie | Petite Sicile
 nature : MaisonEtapes | Etapes | logement | 1979 | -
-forme : maison | Suppose
+forme : immeuble | Suppose
 etat : 33.312 | 60 | 0 | 0 | 406.212 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -482.125,-200.247 -491.206,-190.42 -505.435,-203.571 -496.354,-213.397
-niveau : 0 | 3.21 | 29 | lisse | -
+niveau : 0 | 12.51 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -114,11 +119,12 @@ adresse : 1 | Rue Hammadi Ben Ammar | Petite Sicile
 nature : Villa | Moderne | logement | 1960 | -
 forme : villa | Suppose
 etat : 23.572 | 60 | 0 | 0 | 392.794 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -485.32,-221.313 -476.978,-212.349 -483.325,-206.442 -491.667,-215.405
-niveau : 0 | 3.2 | 31 | lisse | -
+niveau : 0 | 6.4 | 31 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -141,15 +147,16 @@ partage : -1 | 0 | -1
 commerce : - | - | non
 == 1369778927
 adresse : 0 | - | Petite Sicile
-nature : ImmeubleModerne | Moderne | logement | 1951 | lieu de culte
+nature : MaisonItalienne | Moderne | logement | 1951 | lieu de culte
 forme : maison | Suppose
 lieu : église | Terrain | w93164266
 etat : 32.816 | 60 | 0 | 0 | 368.973 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -460.197,-219.764 -448.53,-206.994 -454.004,-201.993 -465.671,-214.762
-niveau : 0 | 6.4 | 31 | lisse | -
+niveau : 0 | 3.2 | 31 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

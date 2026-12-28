@@ -1,3 +1,88 @@
 # Un carré de 100 m de La Goulette. Fiches écrites par l'outil « Tunis Noir → Ville → Bâtiments ».
 # Contours : © les contributeurs d'OpenStreetMap, licence ODbL.
 carre 2 15
+== 9000000420
+adresse : 1 | Rue Galien | Khereddine
+nature : LogementCollectif | Moderne | bureau | 1978 | bureau
+forme : immeuble | Suppose
+lieu : bureau | Carte | n6356387686
+etat : 59.901 | 60 | 0 | 0 | 791.687 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 190.115,1520.207 206.876,1507.393 250,1563.8 233.238,1576.614
+niveau : 0 | 16.8 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000597
+adresse : 0 | - | Khereddine
+nature : Atelier | Moderne | atelier | 1957 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 74.74 | 60 | 0 | 0 | 818.093 | 0
+reel : oui | 0
+source : satellite (Microsoft) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 227.987,1585.525 212.373,1597.947 191.61,1570.767 189.93,1572.051 183.558,1563.711 201.09,1550.317
+niveau : 0 | 4.544 | 29 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000598
+adresse : 0 | - | Khereddine
+nature : Atelier | Recent | atelier | 2008 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 87.132 | 60 | 0 | 0 | 785.748 | 0
+reel : oui | 0
+source : satellite (Google) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 255.373,1569.436 262.886,1578.506 239.694,1597.717 232.181,1588.647
+niveau : 0 | 5.667 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000603
+adresse : 0 | - | Khereddine
+nature : Atelier | Moderne | atelier | 1968 | usine
+forme : entrepôt | Suppose
+lieu : usine | Terrain | w93164427
+etat : 62.858 | 60 | 0 | 0 | 820.134 | 0
+reel : oui | 0
+source : satellite (Google) | satellite
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 219.89,1591.967 223.261,1596.036 213.058,1604.487 209.521,1600.217
+niveau : 0 | 5.312 | 30 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non
+== 9000000604
+adresse : 0 | - | Khereddine
+nature : Annexe | Italien | atelier | 1919 | usine
+forme : annexe | Suppose
+lieu : usine | Terrain | w93164427
+etat : 52.104 | 60 | 0 | 0 | 808.274 | 0
+reel : non | 0
+source : satellite (Google) | -
+jeu : non | non | - | ferme | habite
+bloc : oui
+contour : 227.286,1586.985 230.009,1591.145 224.584,1594.695 221.861,1590.535
+niveau : 0 | 2.538 | 31 | lisse | -
+toit : Low | 0 | 0.25 | - | - | - | gris
+bas : 0 | 0 | peint | 0
+familles : 0 | 0 | - | - | - | - | -
+partage : -1 | 0 | -1
+commerce : - | - | non

@@ -7,7 +7,8 @@ nature : Atelier | Moderne | technique | 1977 | douane
 forme : abri | Carte
 lieu : douane | Proche | n6210561211
 etat : 29.935 | 60 | 0 | 0 | 415.132 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -249.025,-953.585 -321.729,-898.013 -350.923,-936.207 -278.221,-991.72
@@ -39,11 +40,12 @@ nature : Public | Moderne | public | 1979 | administration
 forme : immeuble | Suppose
 lieu : bâtiment public | Carte | n1367084923
 etat : 30.841 | 60 | 0 | 0 | 363.524 | 0
-reel : non | 0
+reel : oui | 0
+source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : -319.974,-895.626 -247.986,-952.412 -243.98,-946.752 -221.193,-917.145 -226.02,-913.46 -221.434,-907.49 -289.366,-855.671
-niveau : 0 | 3.29 | 32 | lisse | -
+niveau : 0 | 6.49 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
