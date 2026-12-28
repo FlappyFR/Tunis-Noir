@@ -53,6 +53,35 @@ public partial class Reconnaissance
     private void Parler(string phrase) { DernierePhrase = RepliquesDeRue.Dire(phrase, NomDuJoueur); SousTitres.Dire(nom, DernierePhrase, 0f, transform); }
 
     // ------------------------------------------------------------------
+    // À la vitre de la voiture
+    // ------------------------------------------------------------------
+
+    private ParlerParLaVitre alaVitre;
+
+    // Un proche va jusqu'à la voiture arrêtée. Elle ne s'arrête pas : tant pis
+    private void AllerALaVitre(in JoueurDansLaRue j)
+    {
+        if (j.vitesse > 1f || !j.vehicule.TryGetComponent<EnterableVehicle>(out var v)) { TenirLePoste(Vector3.ProjectOnPlane(j.tete - transform.position, Vector3.up)); if (Time.time - debut > 6f) Actuelle = Phase.Tranquille; return; }
+        if (alaVitre == null) alaVitre = ParlerParLaVitre.De(gameObject);
+        float depuis = Time.time;
+        bool va = alaVitre.Commencer(v, nom, () => Time.time - depuis < R.retient ? ProchainePhrase() : null, () => { depuis = Time.time; Familiarite.Parler(Lien); }, QuitterLaVitre);
+        Actuelle = va ? Phase.Discute : Phase.Tranquille;
+    }
+
+    private string ProchainePhrase()
+    {
+        var j = JoueurDansLaRue.Lire();
+        return Prevenir(j) || Garder(j) || Dire("discute", j) ? DernierePhrase : null;
+    }
+
+    private void QuitterLaVitre(ParlerParLaVitre.Fin f)
+    {
+        Actuelle = Phase.Tranquille;
+        if (f == ParlerParLaVitre.Fin.Vexe) Familiarite.Ignorer(Lien);
+        if (corps != null && corps.Debout) Geste(f == ParlerParLaVitre.Fin.Ecoute ? GesteDeRue.MainLevee : GesteDeRue.HausserLesEpaules);
+    }
+
+    // ------------------------------------------------------------------
     // Lui parler, lui acheter quelque chose (touche E)
     // ------------------------------------------------------------------
 

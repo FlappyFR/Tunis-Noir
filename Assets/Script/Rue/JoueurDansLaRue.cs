@@ -52,6 +52,8 @@ public struct JoueurDansLaRue
         lu.voiture = "v" + IdentiteVehicule.De(v).Numero;
         if (v.TryGetComponent<Rigidbody>(out var r)) lu.vitesse = r.linearVelocity.magnitude;
         if (v.TryGetComponent<EquipementVoiture>(out var e)) lu.vitre = Mathf.Max(e.VitreOuverte(-1), e.VitreOuverte(1));
+        // Une vitre cassée ou une portière ouverte comptent aussi
+        if (v.TryGetComponent<SonHabitacle>(out var son)) lu.vitre = Mathf.Max(lu.vitre, son.Ouverture >= 0.5f ? 1f : 0f);
         var p = PassagerVoiture.De(v);
         lu.passagerInconnu = p != null && p.Assis && !p.TryGetComponent<Reconnaissance>(out _);
     }

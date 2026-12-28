@@ -125,6 +125,7 @@ public class ThirdPersonController : MonoBehaviour
         Composant<PanneauBlessures>();
         Composant<PanneauTelephone>();
         Composant<SalutDuJoueur>();
+        Composant<VitreEtVille>();
         Composant<PanneauRue>();
 
         if (animator == null) animator = GetComponentInChildren<Animator>();

@@ -23,11 +23,14 @@ public class SousTitres : MonoBehaviour
         if (string.IsNullOrEmpty(phrase)) return;
         if (source != null && Telephone.DuJoueur != null && (source.position - Telephone.DuJoueur.transform.position).sqrMagnitude > portee * portee) return;
         if (instance == null) Creer();
-        if (duree <= 0f) duree = Mathf.Clamp(1.2f + phrase.Length * 0.055f, 1.8f, 7f);
+        if (duree <= 0f) duree = Duree(phrase);
         instance.texte.text = string.IsNullOrEmpty(qui) ? phrase : $"<color=#F2C66D>{qui} :</color> {phrase}";
         instance.fin = Time.time + duree;
         Actuel = phrase;
     }
+
+    /// <summary>Le temps de lire cette phrase, en secondes.</summary>
+    public static float Duree(string phrase) => Mathf.Clamp(1.2f + phrase.Length * 0.055f, 1.8f, 7f);
 
     public static void Effacer() { if (instance != null) instance.fin = 0f; Actuel = ""; }
 

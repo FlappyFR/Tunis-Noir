@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 
 /// <summary>Les gestes de la rue. Le corps continue de marcher ou d'attendre dessous.</summary>
-public enum GesteDeRue { Aucun, SigneDeTete, MainLevee, MainSurLeCoeur, Appeler, DetournerLaTete, BaisserLesYeux, HausserLesEpaules }
+public enum GesteDeRue { Aucun, SigneDeTete, MainLevee, MainSurLeCoeur, Appeler, DetournerLaTete, BaisserLesYeux, HausserLesEpaules, Toquer }
 
 /// <summary>
 /// Joue un geste court envers quelqu'un, sur n'importe quel corps debout (joueur ou PNJ), avec le regard et les mains de l'IK.
@@ -32,7 +32,7 @@ public class GesteSocial : MonoBehaviour
 
     public static float DureeDe(GesteDeRue g) => g switch
     {
-        GesteDeRue.SigneDeTete => 0.8f, GesteDeRue.MainLevee => 1.5f, GesteDeRue.MainSurLeCoeur => 1.7f, GesteDeRue.Appeler => 2.2f, GesteDeRue.DetournerLaTete => 2.5f, GesteDeRue.BaisserLesYeux => 1.6f, _ => 1.1f,
+        GesteDeRue.SigneDeTete => 0.8f, GesteDeRue.MainLevee => 1.5f, GesteDeRue.MainSurLeCoeur => 1.7f, GesteDeRue.Appeler => 2.2f, GesteDeRue.DetournerLaTete => 2.5f, GesteDeRue.BaisserLesYeux => 1.6f, GesteDeRue.Toquer => 1.1f, _ => 1.1f,
     };
 
     /// <summary>vers : où sont les yeux de l'autre. duree : 0 = celle du geste. Sans main libre, un geste de la main devient un signe de tête.</summary>
@@ -40,15 +40,33 @@ public class GesteSocial : MonoBehaviour
     {
         if (corps == null || !corps.Valide || mains == null || regard == null) return;
         Main = !mains.EstReservee(1) ? 1 : !mains.EstReservee(0) ? 0 : -1;
-        if (Main < 0 && g is (GesteDeRue.MainLevee or GesteDeRue.MainSurLeCoeur or GesteDeRue.Appeler)) g = GesteDeRue.SigneDeTete;
+        if (Main < 0 && g is (GesteDeRue.MainLevee or GesteDeRue.MainSurLeCoeur or GesteDeRue.Appeler or GesteDeRue.Toquer)) g = GesteDeRue.SigneDeTete;
         (Actuel, this.vers, debut, this.duree) = (g, vers, Time.time, duree > 0f ? duree : DureeDe(g));
         if (g != GesteDeRue.Aucun) Commence?.Invoke(g);
+    }
+
+    /// <summary>Toque sur cette surface. normale : vers lui.</summary>
+    public void Toquer(Func<Vector3> ou, Func<Vector3> normale) { surface = normale; Jouer(GesteDeRue.Toquer, ou); }
+    private Func<Vector3> surface;
+
+    /// <summary>Penché en avant, en degrés, tant qu'on ne remet pas 0 (à la vitre d'une voiture).</summary>
+    public float Penche { get; set; }
+    private float penche;
+
+    // Le dos s'arrondit, vertèbre par vertèbre
+    private void Courber()
+    {
+        penche = Mathf.MoveTowards(penche, Penche, 70f * Time.deltaTime);
+        if (penche < 0.1f || corps == null || !corps.Valide || !corps.Animator.enabled) return;
+        Vector3 axe = transform.right;
+        foreach (var v in corps.Colonne) v.rotation = Quaternion.AngleAxis(penche / corps.Colonne.Length, axe) * v.rotation;
     }
 
     public void Arreter() => Actuel = GesteDeRue.Aucun;
 
     private void LateUpdate()
     {
+        Courber();
         if (Actuel == GesteDeRue.Aucun) return;
         float t = Time.time - debut;
         if (t >= duree || !corps.Valide || !corps.Animator.enabled || vers == null) { Actuel = GesteDeRue.Aucun; return; }
@@ -92,6 +110,15 @@ public class GesteSocial : MonoBehaviour
             case GesteDeRue.BaisserLesYeux:
                 regard.Attirer(1, t < 0.35f ? but : tete + d * 1.4f - Vector3.up * 1.3f, 0.2f);
                 break;
+            case GesteDeRue.Toquer:
+            {
+                // Trois petits coups, du dos des doigts pliés
+                Vector3 n = surface != null ? surface() : -d;
+                float recul = t < 0.75f ? 0.05f * (0.5f + 0.5f * Mathf.Cos(t * Mathf.PI * 8f)) : 0.05f + (t - 0.75f) * 0.3f;
+                Vector3 doigts = (Vector3.up * 0.55f - n).normalized;
+                mains.PoserLePoignet(Main, but + n * (0.085f + recul) - Vector3.up * 0.05f, Quaternion.LookRotation(doigts, Vector3.Cross(n, doigts) * cote), 1f, 0.2f, Doigts.Pommeau, new Vector3(0.5f * cote, -0.9f, 0f));
+                break;
+            }
             case GesteDeRue.HausserLesEpaules:
             {
                 regard.Attirer(1, but, 0.2f);

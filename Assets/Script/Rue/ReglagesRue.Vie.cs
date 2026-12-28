@@ -37,6 +37,16 @@ public partial class ReglagesRue
     public float certitudeConnu = 55f;
     [Tooltip("À partir de cette familiarité.")] public float familiariteDuTemoin = 40f;
 
+    [Header("La vitre et la ville (partie 1)")]
+    [Tooltip("Ce qui entre vitre fermée.")] [Range(0f, 1f)] public float villeFermee = 0.12f;
+    [Tooltip("Le vent commence à couvrir la ville, puis la couvre toute, en km/h.")] public Vector2 vitesseVille = new Vector2(20f, 60f);
+    [Tooltip("Vitre fermée plus longtemps que ça : l'ouvrir donne un sursaut, en secondes.")] public float bulle = 60f;
+    [Tooltip("De combien la ville paraît plus forte pendant ce sursaut.")] public float sursaut = 0.35f;
+    [Tooltip("Sources de ville entendues en même temps.")] public int sourcesMaximum = 8;
+
+    [Tooltip("Il toque à la vitre au plus tant de fois, à tant de secondes d'écart.")] public int toquesMaximum = 4;
+    public float entreDeuxToques = 2.5f;
+
     /// <summary>0 quand x vaut a ou moins, 1 quand il vaut b ou plus, avec un passage doux entre les deux.</summary>
     public static float Passage(float a, float b, float x) => Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(a, b, x));
 }

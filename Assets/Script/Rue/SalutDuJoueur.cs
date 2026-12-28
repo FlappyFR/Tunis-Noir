@@ -16,6 +16,7 @@ public class SalutDuJoueur : MonoBehaviour
     private PlayerVehicleInteraction voiture;
     private AuDistributeur billets;
     private GesteSocial gestes;
+    private GestesHabitacle habitacle;
     private float prochain, prochaineRecherche;
 
     /// <summary>L'habitant à qui on peut parler maintenant, ou null.</summary>
@@ -57,6 +58,13 @@ public class SalutDuJoueur : MonoBehaviour
 
     private void Update()
     {
+        if (voiture != null && voiture.IsInVehicle)
+        {
+            // Au volant, la flèche de la manette est à la radio : deux coups de klaxon courts saluent aussi (LangageKlaxon)
+            APortee = null;
+            if (saluer.WasPressedThisFrame() && saluer.activeControl?.device is Keyboard && Time.time >= prochain && (habitacle != null || TryGetComponent(out habitacle))) habitacle.SaluerLaRue(() => Saluer());
+            return;
+        }
         if (!APied) { APortee = null; return; }
         if (Time.time >= prochaineRecherche) { prochaineRecherche = Time.time + 0.15f; APortee = QuelquUnATable(); }
         if (saluer.WasPressedThisFrame() && !CommandesTelephone.Garde(saluer) && Time.time >= prochain) Saluer();

@@ -139,6 +139,7 @@ public partial class Reconnaissance : MonoBehaviour
         var j = JoueurDansLaRue.Lire();
         if (!j.existe || !Disponible) { if (Actuelle != Phase.Tranquille) Arreter(); return; }
         if (Time.time >= prochainRegard) { prochainRegard = Time.time + 0.1f; Regarder(j); if (Actuelle == Phase.Tranquille) SaluerUnAutre(); }
+        if (alaVitre != null && alaVitre.EnCours) return;
         switch (Actuelle)
         {
             case Phase.Hesite: Hesiter(j); break;
@@ -156,14 +157,16 @@ public partial class Reconnaissance : MonoBehaviour
         float portee = Portee(j);
         voit = loin < Mathf.Max(portee, R.voitPasser) + 6f && Voit(j);
         // Il est sorti de sa vue quelques secondes, ou le temps a sauté : c'est un nouveau passage
-        if (passage && Depuis(perduDepuis) > 3d) passage = false;
+        if (Depuis(perduDepuis) > 3d) { passage = false; if (voitureVue != "") { Familiarite.VoirLaVoiture(Lien, voitureVue); voitureVue = ""; } }
         if (!voit || loin > Mathf.Max(portee, R.voitPasser) + 4f) return;
         perduDepuis = RepliquesDeRue.Horloge;
         if (ApparenceDuJoueur.VisageCache) return;
-        if (loin < Mathf.Max(portee, FaitNuit ? R.voitPasser * 0.5f : R.voitPasser)) Familiarite.Voir(Lien);
+        if (loin < Mathf.Max(portee, FaitNuit ? R.voitPasser * 0.5f : R.voitPasser)) { Familiarite.Voir(Lien); if (j.enVoiture) voitureVue = j.voiture; }
         if (passage || Actuelle != Phase.Tranquille || loin > portee) return;
         Reconnaitre(j);
     }
+
+    private string voitureVue = ""; // retenue quand elle est passée : avant cela, elle est encore nouvelle
 
     private float Portee(in JoueurDansLaRue j) =>
         ApparenceDuJoueur.VisageCache ? 0f : Familiarite.Distance(Lien.valeur, j.enVoiture && Familiarite.ConnaitLaVoiture(Lien, j.voiture), FaitNuit);
@@ -297,7 +300,7 @@ public partial class Reconnaissance : MonoBehaviour
         }
         Actuelle = Phase.Tranquille;
         // Un proche ne laisse pas passer comme ça : il vient parler, une fois par jour
-        if (Niveau == NiveauDeLien.Proche && avis.x > R.respectBas && avis.y < R.peurHaute && Lien.retenu != HeureJeu.Jour && !j.enVoiture) { Lien.retenu = HeureJeu.Jour; (Actuelle, debut) = (Phase.Rejoint, Time.time); }
+        if (Niveau == NiveauDeLien.Proche && avis.x > R.respectBas && avis.y < R.peurHaute && Lien.retenu != HeureJeu.Jour && j.vitesse < 5f) { Lien.retenu = HeureJeu.Jour; (Actuelle, debut) = (Phase.Rejoint, Time.time); }
         return true;
     }
 
@@ -347,7 +350,8 @@ public partial class Reconnaissance : MonoBehaviour
         Vector3 vers = Vector3.ProjectOnPlane(j.tete - transform.position, Vector3.up);
         corps.Regard.Attirer(1, j.tete, 0.2f);
         // Le joueur s'en va, monte en voiture ou se bat : tant pis
-        if (!j.Tranquille || j.enVoiture || Time.time - debut > 25f || vers.magnitude > 30f) { Actuelle = Phase.Tranquille; return; }
+        if (j.enVoiture && j.Tranquille) { AllerALaVitre(j); return; }
+        if (!j.Tranquille || Time.time - debut > 25f || vers.magnitude > 30f) { Actuelle = Phase.Tranquille; return; }
         // Il ne traverse pas devant une voiture qui arrive
         if (VoitureQuiArrive(vers.normalized)) { PrendreLesJambes(); corps.Avancer(Vector3.zero, 0f, vers); return; }
         if (!Aller(j.tete, 1.7f, vers.magnitude > 6f ? 2f : 1.5f, vers)) return;
@@ -403,6 +407,7 @@ public partial class Reconnaissance : MonoBehaviour
     public void Arreter()
     {
         Actuelle = Phase.Tranquille;
+        if (alaVitre != null) alaVitre.Arreter();
         if (gestes != null) gestes.Arreter();
     }
 }
