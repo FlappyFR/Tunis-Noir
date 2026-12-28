@@ -11,7 +11,7 @@ Scène : `Assets/Scenes/LaGoulette.unity`. Mode d'emploi : `docs/VILLE.md`.
 
 ### Pas fait, ou à savoir
 
-- **161 usages sont inventés**, d'après la rue et la taille du bâtiment. Ils sont marqués « Suppose », en pâle sur la carte.
+- **Seulement 235 blocs sur 1169 viennent de la carte.** Pour les 934 autres, c'est supposé d'après la rue et la taille : 773 logements ou annexes, et 161 commerces ou autres lieux inventés. Ils sont marqués « supposé », en pâle sur la carte.
 - **15 hauteurs seulement** viennent de la carte. Les autres sont estimées.
 - **La nuit est presque noire** : les blocs n'ont pas de fenêtres et il n'y a pas de lampadaires.
 - À 130 km/h : aucun bâtiment en retard, mais quelques images à 40 ms.
