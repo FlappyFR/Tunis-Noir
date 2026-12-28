@@ -1,0 +1,44 @@
+﻿matiere;source;lien;taille_reelle_m;pixels;cartes;licence;provisoire
+M_Aluminium;Bibliothèque de l'équipe (proc:painted_metal);;1;2048;couleur, normale, rugosité, occlusion;faite par l'équipe;non
+M_Aluminium_Dark;Bibliothèque de l'équipe (proc:brushed_metal);;0.5;2048;couleur, normale, rugosité, occlusion;faite par l'équipe;non
+M_Metal_Dark;Bibliothèque de l'équipe (polyhaven:rusty_painted_metal);https://polyhaven.com/a/rusty_painted_metal;1.2;2048;couleur, normale, rugosité, occlusion;CC0;non
+M_Metal_Galvanized;Bibliothèque de l'équipe (proc:galvanized);;1;2048;couleur, normale, rugosité, occlusion;faite par l'équipe;non
+M_Metal_Painted;Bibliothèque de l'équipe (polyhaven:painted_metal_shutter);https://polyhaven.com/a/painted_metal_shutter;1.5;2048;couleur, normale, rugosité, occlusion;CC0;non
+M_PVC_Shutter;Bibliothèque de l'équipe (proc:plastic);;0.5;2048;couleur, normale, rugosité, occlusion;faite par l'équipe;non
+M_Plastic;Bibliothèque de l'équipe (proc:plastic);;0.5;2048;couleur, normale, rugosité, occlusion;faite par l'équipe;non
+M_Plastic_Dark;Bibliothèque de l'équipe (proc:plastic);;0.5;2048;couleur, normale, rugosité, occlusion;faite par l'équipe;non
+M_Plastic_Tank;Bibliothèque de l'équipe (proc:plastic);;0.5;2048;couleur, normale, rugosité, occlusion;faite par l'équipe;non
+M_Solar_Panel;Bibliothèque de l'équipe (proc:solar_cells);;1;2048;couleur, normale, rugosité, occlusion;faite par l'équipe;non
+M_Tile_Deco;Bibliothèque de l'équipe (proc:tile_deco);;0.6;2048;couleur, normale, rugosité, occlusion;faite par l'équipe;non
+asphalt_02;Poly Haven;https://polyhaven.com/a/asphalt_02;3.00;2048;couleur, normale, occlusion + rugosité + métal;CC0;non
+bamboo_wall_02;Poly Haven;https://polyhaven.com/a/bamboo_wall_02;1.70;2048;couleur, normale, occlusion + rugosité + métal, hauteur;CC0;non
+bitumen;Poly Haven;https://polyhaven.com/a/bitumen;20.00;2048;couleur, normale, occlusion + rugosité + métal;CC0;non
+blue_painted_planks;Poly Haven;https://polyhaven.com/a/blue_painted_planks;1.00;2048;couleur, normale, occlusion + rugosité + métal, hauteur;CC0;non
+brick_pavement_02;Poly Haven;https://polyhaven.com/a/brick_pavement_02;2.00;2048;couleur, normale, occlusion + rugosité + métal, hauteur;CC0;non
+clay_roof_tiles_02;Poly Haven;https://polyhaven.com/a/clay_roof_tiles_02;2.50;2048;couleur, normale, occlusion + rugosité + métal, hauteur;CC0;non
+coast_sand_03;Poly Haven;https://polyhaven.com/a/coast_sand_03;3.00;2048;couleur, normale, occlusion + rugosité + métal;CC0;non
+concrete_floor_painted;Poly Haven;https://polyhaven.com/a/concrete_floor_painted;2.00;2048;couleur, normale, occlusion + rugosité + métal;CC0;non
+concrete_floor_worn_001;Poly Haven;https://polyhaven.com/a/concrete_floor_worn_001;3.00;2048;couleur, normale, occlusion + rugosité + métal;CC0;non
+concrete_tiles_02;Poly Haven;https://polyhaven.com/a/concrete_tiles_02;1.83;2048;couleur, normale, occlusion + rugosité + métal, hauteur;CC0;non
+concrete_wall_008;Poly Haven;https://polyhaven.com/a/concrete_wall_008;2.71;2048;couleur, normale, occlusion + rugosité + métal;CC0;non
+damp_sand;Poly Haven;https://polyhaven.com/a/damp_sand;2.04;2048;couleur, normale, occlusion + rugosité + métal;CC0;non
+dark_wood;Poly Haven;https://polyhaven.com/a/dark_wood;2.00;2048;couleur, normale, occlusion + rugosité + métal;CC0;non
+dry_ground_01;Poly Haven;https://polyhaven.com/a/dry_ground_01;4.00;2048;couleur, normale, occlusion + rugosité + métal;CC0;non
+gravel_stones;Poly Haven;https://polyhaven.com/a/gravel_stones;2.00;2048;couleur, normale, occlusion + rugosité + métal, hauteur;CC0;non
+mud_cracked_dry_03;Poly Haven;https://polyhaven.com/a/mud_cracked_dry_03;1.50;2048;couleur, normale, occlusion + rugosité + métal, hauteur;CC0;non
+painted_plaster_wall;Poly Haven;https://polyhaven.com/a/painted_plaster_wall;2.00;2048;couleur, normale, occlusion + rugosité + métal;CC0;non
+plaster_grey_04;Poly Haven;https://polyhaven.com/a/plaster_grey_04;1.50;2048;couleur, normale, occlusion + rugosité + métal;CC0;non
+plastered_stone_wall;Poly Haven;https://polyhaven.com/a/plastered_stone_wall;2.50;2048;couleur, normale, occlusion + rugosité + métal, hauteur;CC0;non
+plastered_wall_05;Poly Haven;https://polyhaven.com/a/plastered_wall_05;2.00;2048;couleur, normale, occlusion + rugosité + métal;CC0;non
+red_brick_03;Poly Haven;https://polyhaven.com/a/red_brick_03;1.00;2048;couleur, normale, occlusion + rugosité + métal, hauteur;CC0;non
+rock_boulder_dry;Poly Haven;https://polyhaven.com/a/rock_boulder_dry;1.80;2048;couleur, normale, occlusion + rugosité + métal, hauteur;CC0;non
+sandstone_blocks_08;Poly Haven;https://polyhaven.com/a/sandstone_blocks_08;3.00;2048;couleur, normale, occlusion + rugosité + métal, hauteur;CC0;non
+sparse_grass;Poly Haven;https://polyhaven.com/a/sparse_grass;2.00;2048;couleur, normale, occlusion + rugosité + métal;CC0;non
+square_concrete_pavers;Poly Haven;https://polyhaven.com/a/square_concrete_pavers;1.80;2048;couleur, normale, occlusion + rugosité + métal, hauteur;CC0;non
+stained_pine;Poly Haven;https://polyhaven.com/a/stained_pine;0.90;2048;couleur, normale, occlusion + rugosité + métal;CC0;non
+terrazzo_tiles;Poly Haven;https://polyhaven.com/a/terrazzo_tiles;2.00;2048;couleur, normale, occlusion + rugosité + métal;CC0;non
+white_planks_clean;Poly Haven;https://polyhaven.com/a/white_planks_clean;1.80;2048;couleur, normale, occlusion + rugosité + métal, hauteur;CC0;non
+white_plaster_02;Poly Haven;https://polyhaven.com/a/white_plaster_02;1.00;2048;couleur, normale, occlusion + rugosité + métal;CC0;non
+white_rough_plaster;Poly Haven;https://polyhaven.com/a/white_rough_plaster;1.00;2048;couleur, normale, occlusion + rugosité + métal;CC0;non
+white_stucco_02;Poly Haven;https://polyhaven.com/a/white_stucco_02;1.80;2048;couleur, normale, occlusion + rugosité + métal;CC0;non
+worn_asphalt;Poly Haven;https://polyhaven.com/a/worn_asphalt;2.00;2048;couleur, normale, occlusion + rugosité + métal;CC0;non
