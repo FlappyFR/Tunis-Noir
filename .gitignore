@@ -172,3 +172,5 @@ __pycache__/
 !/[Aa]ssets/Ville/Textures~/rock_boulder_dry_*
 !/[Aa]ssets/Ville/Textures~/concrete_wall_008_*
 !/[Aa]ssets/Ville/Textures~/damp_sand_*
+# Planches de contrôle de ces mêmes pièces (13 Mo) : avec elles, sur le PC
+/docs/Planches/
