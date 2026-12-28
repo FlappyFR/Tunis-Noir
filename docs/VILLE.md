@@ -86,6 +86,23 @@ Source : « PGES du projet de voirie et de drainage, commune de La Goulette », 
 
 Pour changer une largeur ou un état : `docs/Cartes/mesures_rues.csv`. Le sol se refait tout seul.
 
+## La carte à valider
+
+Suite au dossier `LA_GOULETTE_URBANISME.md`. Ouvre `docs/Cartes/CARTE_A_VALIDER.html` dans un navigateur. **Rien n'est encore dans le jeu** : le dossier demande de valider la carte 2D avant toute 3D.
+
+| Statut | Bâtiments |
+| --- | --- |
+| Déjà là, hauteur connue ou mesurée par satellite | 973 |
+| Déjà là, hauteur déduite du quartier : trop petit ou mal vu | 196 |
+| Manquant, à ajouter. Surtout à Khereddine, dans la zone industrielle et au bord du port | 605 |
+| Contour inventé | 0 |
+
+- **Hauteurs** : 28 % seulement de celles que j'avais estimées étaient justes. La mesure est bonne à un étage près.
+- **Endroits à vérifier** : 56, numérotés sur la carte. Un vide reste vide tant que personne ne l'a confirmé.
+- **Canal de Khereddine** : 34 m au plus étroit, 42 m le plus souvent, mesurés sur la carte. Les 28 m cités dans le dossier ne lui correspondent pas.
+- **Cité Taïeb Mhiri** : la carte n'a que le secteur administratif de ce nom, à l'ouest et au nord-ouest de la commune, et qui en sort en partie. **Cité Essalama** : introuvable. À montrer par quelqu'un.
+- Données et licences : `docs/Cartes/complements/`.
+
 ## Où est la vérité
 
 | Ce que tu veux changer | Le fichier | Ensuite |

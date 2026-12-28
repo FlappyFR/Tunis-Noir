@@ -1,0 +1,1775 @@
+batiment,niveaux_actuels,niveaux_proposes,hauteur_mesuree_m,origine,presence_satellite,aire_m2,quartier,adresse
+-188010520,2,4,12.6,satellite,0.73,325,La Goulette Neuve,"7, Rue de Damas"
+-97742970,4,4,14.6,carte,0.67,236,Avenue Franklin-Roosevelt,"6, Avenue Franklin Roosevelt"
+-97741160,4,2,9.0,satellite,0.66,1034,Avenue Franklin-Roosevelt,"12, Avenue Franklin Roosevelt"
+-95044040,2,1,5.6,satellite,0.54,1583,Petite Sicile,"8, Rue Hammadi Ben Ammar"
+-27216340,1,3,11.5,satellite,0.73,1615,Petite Sicile,"1, Avenue Habib Bourguiba"
+-14410820,2,3,10.5,satellite,0.70,2132,Petite Sicile,"7, Rue des Écoles"
+-13547980,1,1,,règle du quartier,0.15,11492,Petite Sicile,"4, Avenue Habib Bourguiba"
+26013761,1,2,7.6,satellite,0.58,5101,Le Bac et bord du port,"8, Boulevard du Port"
+26013781,1,2,7.5,satellite,0.74,13147,Le Bac et bord du port,"5, Avenue des Croisières"
+26206978,1,2,8.9,satellite,0.61,4595,Le Bac et bord du port,"2, Rue de Syracuse"
+26206985,1,2,9.0,satellite,0.93,2169,Le Bac et bord du port,
+26206992,1,2,8.5,satellite,0.88,1931,Le Bac et bord du port,"4, Rue du Bac"
+26206997,1,3,9.6,satellite,0.90,4424,Le Bac et bord du port,"1, Rue des Conteneurs"
+26207000,1,3,10.9,satellite,0.74,4139,Le Bac et bord du port,"2, Rue des Grues"
+26207013,1,2,8.3,satellite,0.73,936,Le Bac et bord du port,"1, Rue de Trapani"
+26207029,1,1,5.1,satellite,0.49,4043,Le Bac et bord du port,"1, Quai Nord"
+26207036,1,3,9.5,satellite,0.90,4081,Le Bac et bord du port,"3, Quai Nord"
+26207042,1,3,10.1,satellite,0.89,4170,Le Bac et bord du port,"5, Quai Nord"
+26207049,1,3,9.9,satellite,0.61,4434,Le Bac et bord du port,"7, Quai Nord"
+26207051,1,3,10.0,satellite,0.74,3881,Le Bac et bord du port,"1, Rue des Pilotes"
+26207057,1,2,9.0,satellite,0.83,4396,Le Bac et bord du port,"3, Rue des Pilotes"
+26207059,1,2,8.5,satellite,0.81,1735,Le Bac et bord du port,"1, Rue de la Grande Porte"
+26207072,1,2,8.5,satellite,0.81,1546,Le Bac et bord du port,"3, Rue de la Grande Porte"
+26207084,1,2,9.0,satellite,0.87,1472,Le Bac et bord du port,"4, Boulevard du Port"
+26207094,1,3,10.6,satellite,0.90,1298,Le Bac et bord du port,"1, Rue du Gouvernail"
+26207096,1,4,13.6,satellite,0.66,1678,Le Bac et bord du port,"7, Avenue des Croisières"
+26207402,1,2,7.0,satellite,0.84,4527,Le Bac et bord du port,"3, Rue des Chaînes"
+26207407,1,4,15.1,satellite,0.72,6485,Le Bac et bord du port,"9, Quai Nord"
+26207447,1,2,7.0,satellite,0.63,2104,Le Bac et bord du port,"3, Avenue des Croisières"
+26207488,1,1,,règle du quartier,0.40,1595,Le Bac et bord du port,"1, Quai des Pêcheurs"
+26207497,1,1,,règle du quartier,0.43,272,Le Bac et bord du port,"3, Quai des Pêcheurs"
+26207498,1,2,8.0,satellite,0.86,963,Le Bac et bord du port,"5, Quai des Pêcheurs"
+26207501,1,2,6.0,satellite,0.81,781,Le Bac et bord du port,"9, Quai des Pêcheurs"
+26207503,2,2,7.9,satellite,0.88,308,Le Bac et bord du port,"2, Rue des Mareyeurs"
+26207512,1,2,8.4,satellite,0.82,692,Le Bac et bord du port,"10, Avenue des Croisières"
+26207516,1,3,11.4,satellite,0.75,1802,Le Bac et bord du port,"16, Quai du Môle"
+26207523,1,2,9.0,satellite,0.81,701,Le Bac et bord du port,"18, Quai du Môle"
+26207533,1,2,6.6,satellite,0.64,792,Le Bac et bord du port,"1, Avenue des Croisières"
+26207534,1,2,7.5,satellite,0.65,755,Le Bac et bord du port,"4, Avenue des Croisières"
+26207537,1,2,8.3,satellite,0.74,712,Le Bac et bord du port,"2, Quai du Môle"
+26207540,1,2,6.5,satellite,0.68,353,Le Bac et bord du port,"10, Quai du Môle"
+26207547,1,2,6.5,satellite,0.58,435,Le Bac et bord du port,"1, Quai du Large"
+26207795,1,5,18.1,satellite,0.85,2201,Le Bac et bord du port,"1, Impasse des Hameçons"
+90999827,1,2,8.1,satellite,0.86,1337,Zone industrielle de Khereddine,"1, Rue du Travail"
+90999856,1,2,8.0,satellite,0.85,2349,Zone industrielle de Khereddine,
+90999871,1,2,7.0,satellite,0.84,1692,Zone industrielle de Khereddine,"1, Rue des Usines"
+90999899,1,2,6.5,satellite,0.79,1210,Zone industrielle de Khereddine,
+93164132,1,4,14.8,satellite,0.86,1392,Le Bac et bord du port,
+93164162,1,2,7.5,satellite,0.80,217,Le Bac et bord du port,"2, Rue de la Bascule"
+93164163,1,3,9.6,satellite,0.87,905,Le Bac et bord du port,"11, Quai des Pêcheurs"
+93164192,1,2,8.3,satellite,0.77,132,Le Bac et bord du port,"2, Rue des Amarres"
+93164244,1,1,,règle du quartier,0.21,688,Le Bac et bord du port,"6, Rue du Sextant"
+93164370,1,3,10.0,satellite,0.88,5434,Le Bac et bord du port,"1, Rue des Grues"
+93164395,1,2,6.0,satellite,0.62,163,Le Bac et bord du port,"2, Rue de la Vigie"
+93164456,1,1,,règle du quartier,0.29,60,Le Bac et bord du port,"1, Rue des Treuils"
+93164495,1,2,6.0,satellite,0.79,127,Le Bac et bord du port,"3, Rue des Grues"
+93164504,1,1,4.3,satellite,0.50,486,Le Bac et bord du port,"7, Rue des Pilotes"
+93164507,1,1,,règle du quartier,0.17,65,Le Bac et bord du port,
+93164550,1,1,,règle du quartier,0.41,110,Le Bac et bord du port,"1, Rue de la Rade"
+93164563,1,1,4.9,satellite,0.79,254,Le Bac et bord du port,"1, Impasse du Compas"
+93164565,1,1,4.5,satellite,0.71,263,Le Bac et bord du port,"12, Quai du Môle"
+93164616,1,1,,règle du quartier,0.07,131,Le Bac et bord du port,"5, Rue de Trapani"
+93164684,1,1,,règle du quartier,0.27,123,Le Bac et bord du port,"4, Rue des Chaînes"
+93164714,1,1,4.6,satellite,0.68,2678,Le Bac et bord du port,"1, Rue de la Vigie"
+93164822,1,2,7.4,satellite,0.80,328,Le Bac et bord du port,"6, Rue de la Vigie"
+93164824,1,1,,règle du quartier,0.44,131,Le Bac et bord du port,"2, Rue des Chalutiers"
+93164850,1,2,6.5,satellite,0.61,129,Le Bac et bord du port,"2, Impasse des Charpentiers"
+93164880,1,3,11.1,satellite,0.67,1000,Le Bac et bord du port,"1, Rue de Syracuse"
+93164937,1,1,,règle du quartier,0.12,306,Le Bac et bord du port,"4, Rue de la Bascule"
+93164938,1,2,6.4,satellite,0.53,823,Le Bac et bord du port,"6, Rue des Chalutiers"
+93164964,1,1,,règle du quartier,0.08,124,Le Bac et bord du port,"6, Rue de la Bascule"
+94512483,5,2,8.4,satellite,0.75,224,"Centre, avenue Habib-Bourguiba","42, Avenue Habib Bourguiba"
+94512509,3,3,,règle du quartier,0.04,55,Le Bac et bord du port,"2, Avenue du 1er Juin 1955"
+94512625,4,4,14.4,satellite,0.59,184,"Centre, avenue Habib-Bourguiba","40, Avenue Habib Bourguiba"
+101011768,2,1,5.5,satellite,0.70,1668,Khereddine,"2, Rue Aziza Othmana"
+101011801,3,9,31.1,satellite,0.67,1694,Petite Sicile,"1, Rue de la Mosquée"
+101011879,2,3,10.6,satellite,0.81,1194,La Goulette Neuve,"4, Rue de Damas"
+101012139,2,2,6.5,satellite,0.72,590,Khereddine,"22, Rue Abou El Kacem Chebbi"
+101012226,2,1,5.3,satellite,0.71,217,Khereddine,
+122303238,1,2,8.9,satellite,0.85,4627,Le Bac et bord du port,"5, Rue des Pilotes"
+122303239,1,2,6.5,satellite,0.74,4461,Le Bac et bord du port,"1, Rue des Chaînes"
+122303295,3,3,,règle du quartier,0.02,313,Petite Sicile,"11, Avenue du 1er Juin 1955"
+122303300,1,1,,règle du quartier,0.15,293,Le Bac et bord du port,"2, Rue des Chaînes"
+124542410,1,1,,règle du quartier,0.12,61,Khereddine,
+128946411,1,1,5.0,satellite,0.51,125,Casino,"3, Digue du Lac"
+142843368,1,1,5.4,satellite,0.60,541,Front de mer,"5, Rue de la Mosquée"
+142843370,6,6,19.3,satellite,0.74,833,Front de mer,"10, Rue de Bagdad"
+142843371,4,3,11.8,satellite,0.80,230,Front de mer,"5, Rue de Bagdad"
+142843382,4,7,23.9,satellite,0.69,463,Front de mer,"7, Avenue de la République"
+152181855,1,3,9.4,satellite,0.65,1508,Le Bac et bord du port,"1, Impasse des Aigrettes"
+152181866,1,1,,règle du quartier,0.16,40,Le Bac et bord du port,
+152181873,1,1,,règle du quartier,0.36,65,Le Bac et bord du port,"3, Rue de la Bascule"
+152181876,1,1,5.5,satellite,0.53,94,Le Bac et bord du port,
+152181879,1,1,,règle du quartier,0.15,66,Le Bac et bord du port,
+152181880,1,1,,règle du quartier,0.25,183,Le Bac et bord du port,"1, Route du Pont de Radès"
+152181881,1,1,,règle du quartier,0.04,19,Le Bac et bord du port,"2, Rue du Bac"
+152181887,1,1,,règle du quartier,0.01,34,Le Bac et bord du port,"3, Rue du Bac"
+202786282,2,4,13.8,satellite,0.80,997,Petite Sicile,"2, Rue Hassen Bakkouch"
+204804227,1,2,8.1,satellite,0.77,214,Le Bac et bord du port,"1, Impasse des Bateliers"
+204804228,1,1,4.5,satellite,0.68,79,Le Bac et bord du port,"1, Rue du Bac"
+204804530,1,2,6.7,satellite,0.61,93,Le Bac et bord du port,"1, Rue de la Bascule"
+208872980,1,1,,règle du quartier,0.30,42,Le Bac et bord du port,"2, Boulevard du Port"
+209309822,1,2,6.4,satellite,0.83,237,Khereddine,"25, Rue Abou El Kacem Chebbi"
+209309823,1,1,5.2,satellite,0.61,62,Khereddine,"1, Rue de la Gare"
+209309824,1,1,,règle du quartier,0.76,38,Khereddine,
+209316897,1,2,9.0,satellite,0.66,170,Khereddine,"2, Rue Imam El Ghazali"
+586089599,2,2,,règle du quartier,0.31,102,"Centre, avenue Habib-Bourguiba","2, Rue de Rabat"
+586089601,2,4,14.4,satellite,0.71,387,Petite Sicile,"4, Rue Hammadi Ben Ammar"
+586296262,4,5,16.5,satellite,0.80,707,Avenue Franklin-Roosevelt,"9, Rue El Farabi"
+586298590,3,2,9.0,satellite,0.88,216,Casino,"1, Rue Ibn Zeidoun"
+586298592,3,2,6.9,satellite,0.55,90,Casino,"10, Rue de l'Avenir"
+586298595,3,4,12.6,satellite,0.74,339,Casino,"3, Rue Ibn Zeidoun"
+586298598,2,3,10.3,satellite,0.66,260,Casino,
+586298600,1,1,,règle du quartier,0.31,35,Casino,
+586298603,3,2,9.0,satellite,0.77,223,Casino,"49, Avenue Habib Bourguiba"
+586298606,3,2,6.4,satellite,0.77,270,Casino,"9, Rue de l'Avenir"
+586409241,1,3,9.6,satellite,0.82,192,Khereddine,"1, Rue du Général Khaireddine"
+586409242,4,3,10.4,satellite,0.77,217,Avenue Franklin-Roosevelt,"2, Rue Mohamed Ali"
+586409243,3,2,9.2,satellite,0.65,222,Khereddine,"4, Rue Mohamed Ali"
+586409244,1,2,8.0,satellite,0.70,123,Khereddine,"4, Rue du Général Khaireddine"
+586409245,2,3,9.5,satellite,0.67,234,Khereddine,
+586409246,1,3,9.7,satellite,0.75,214,Khereddine,
+586409247,2,2,9.1,satellite,0.68,178,Khereddine,"2, Rue du Général Khaireddine"
+586409248,2,2,6.4,satellite,0.74,166,Khereddine,"3, Rue Habib Thameur"
+586409249,2,2,7.9,satellite,0.82,164,Khereddine,"6, Rue El Mamoun"
+586409250,1,1,4.5,satellite,0.73,179,Khereddine,"9, Impasse Remada"
+586409251,1,2,8.5,satellite,0.64,142,Khereddine,"1, Rue Abou El Kacem Chebbi"
+586409252,1,3,10.4,satellite,0.47,105,Khereddine,"3, Rue Abou El Kacem Chebbi"
+586409253,1,3,9.5,satellite,0.52,151,Khereddine,"6, Rue du Canal"
+586409254,1,3,9.9,satellite,0.60,74,Khereddine,"5, Rue Abou El Kacem Chebbi"
+586409255,2,1,5.0,satellite,0.61,140,Khereddine,"5, Rue El Mamoun"
+586409256,2,3,12.5,satellite,0.77,349,Khereddine,"7, Rue El Mamoun"
+586409257,1,3,12.5,satellite,0.70,255,Khereddine,"9, Rue El Mamoun"
+586409258,1,2,8.5,satellite,0.73,186,Khereddine,"15, Rue Habib Thameur"
+586409259,2,4,14.0,satellite,0.57,96,Khereddine,
+586409260,2,2,9.0,satellite,0.63,240,Khereddine,"20, Rue Habib Thameur"
+586409261,2,3,10.9,satellite,0.76,605,Khereddine,"19, Rue Mohamed Ali"
+586409262,3,5,16.0,satellite,0.86,189,Khereddine,"20, Rue Mohamed Ali"
+665875169,1,1,,règle du quartier,0.07,864,Le Bac et bord du port,"9, Rue des Pilotes"
+672757913,4,2,8.0,satellite,0.79,1828,Avenue Franklin-Roosevelt,"10, Avenue Habib Bourguiba"
+674296536,2,3,9.4,satellite,0.51,2278,Zone industrielle de Khereddine,"3, Rue Omar Khayyam"
+674296540,3,4,15.3,satellite,0.45,1021,Zone industrielle de Khereddine,"1, Rue Omar Khayyam"
+674296541,2,3,12.4,satellite,0.51,769,Zone industrielle de Khereddine,
+674296542,3,5,16.9,satellite,0.86,1645,Zone industrielle de Khereddine,
+684999382,3,2,9.0,satellite,0.68,256,Avenue Franklin-Roosevelt,"45, Avenue de la République"
+684999384,4,4,14.0,satellite,0.61,226,Avenue Franklin-Roosevelt,"44, Avenue Franklin Roosevelt"
+684999385,4,3,11.4,satellite,0.57,164,Avenue Franklin-Roosevelt,"47, Avenue de la République"
+684999386,5,3,11.5,satellite,0.62,118,Avenue Franklin-Roosevelt,"46, Avenue Franklin Roosevelt"
+684999387,4,3,11.8,satellite,0.75,334,Avenue Franklin-Roosevelt,"50, Avenue Franklin Roosevelt"
+684999388,4,3,12.1,satellite,0.74,178,Avenue Franklin-Roosevelt,"48, Avenue Franklin Roosevelt"
+684999389,4,3,11.6,satellite,0.61,170,Avenue Franklin-Roosevelt,"49, Avenue de la République"
+684999391,4,2,9.0,satellite,0.64,357,Avenue Franklin-Roosevelt,"40, Avenue Franklin Roosevelt"
+684999392,4,2,8.3,satellite,0.65,350,Avenue Franklin-Roosevelt,"38, Avenue Franklin Roosevelt"
+684999393,3,2,6.6,satellite,0.49,214,Avenue Franklin-Roosevelt,"3, Rue de Djerba"
+684999394,3,3,10.0,satellite,0.60,308,Avenue Franklin-Roosevelt,"36, Avenue Franklin Roosevelt"
+684999395,4,2,8.8,satellite,0.66,138,Avenue Franklin-Roosevelt,"32, Avenue Franklin Roosevelt"
+684999396,4,2,9.0,satellite,0.72,67,Avenue Franklin-Roosevelt,"34, Avenue Franklin Roosevelt"
+684999397,4,2,9.0,satellite,0.62,63,Avenue Franklin-Roosevelt,"1, Rue de Djerba"
+684999398,3,3,11.0,satellite,0.74,399,Avenue Franklin-Roosevelt,"30, Avenue Franklin Roosevelt"
+684999402,3,3,,règle du quartier,0.38,152,Front de mer,"4, Rue de Djerba"
+684999403,4,4,,règle du quartier,0.38,114,Front de mer,"39, Avenue de la République"
+684999407,3,3,10.7,satellite,0.81,190,Avenue Franklin-Roosevelt,"1, Rue de Nefta"
+684999408,3,3,10.8,satellite,0.80,96,Front de mer,"2, Impasse de Douz"
+684999409,3,3,10.0,satellite,0.81,52,Front de mer,"4, Impasse de Douz"
+684999410,4,3,9.5,satellite,0.80,67,Front de mer,"6, Impasse de Douz"
+684999415,4,3,9.5,satellite,0.75,221,Avenue Franklin-Roosevelt,"28, Avenue Franklin Roosevelt"
+685007434,3,1,4.9,satellite,0.78,345,Front de mer,
+685007435,4,3,9.5,satellite,0.66,252,Front de mer,"1, Rue El Karaka"
+685007437,1,2,7.6,satellite,0.60,565,Le Bac et bord du port,
+685007438,1,3,12.3,satellite,0.77,422,Le Bac et bord du port,
+685007439,1,1,,règle du quartier,0.31,30,Le Bac et bord du port,"1, Boulevard du Port"
+685007440,1,1,,règle du quartier,0.31,83,Le Bac et bord du port,"3, Boulevard du Port"
+685007441,5,5,16.1,carte,0.83,208,Petite Sicile,"6, Rue El Edrissi"
+685007442,5,5,17.8,carte,0.81,163,Petite Sicile,"4, Rue El Edrissi"
+685007443,4,4,13.7,carte,0.73,186,Petite Sicile,"13, Avenue du 1er Juin 1955"
+685007444,3,3,10.0,carte,0.79,181,Petite Sicile,"15, Avenue du 1er Juin 1955"
+685007445,2,5,16.3,satellite,0.80,164,Petite Sicile,"2, Rue de Raguse"
+685007446,5,3,12.5,satellite,0.79,186,Petite Sicile,"5, Avenue du 1er Juin 1955"
+685007447,3,3,10.4,satellite,0.80,181,Petite Sicile,"9, Avenue du 1er Juin 1955"
+685007448,5,5,15.9,carte,0.78,208,Petite Sicile,"2, Rue El Edrissi"
+685007449,5,5,16.4,satellite,0.73,672,Petite Sicile,"1, Rue de Raguse"
+685007452,4,3,11.1,satellite,0.59,267,Petite Sicile,"1, Rue El Edrissi"
+685007455,3,4,14.8,satellite,0.78,262,Petite Sicile,"4, Rue de Raguse"
+703381151,4,3,10.0,satellite,0.54,292,Front de mer,"12, Rue Abderrahman Mami"
+703381153,4,2,7.0,satellite,0.55,304,Avenue Franklin-Roosevelt,"5, Rue d'El Qods"
+703381154,3,2,8.8,satellite,0.53,193,Avenue Franklin-Roosevelt,"3, Rue d'El Qods"
+703381155,3,3,10.0,satellite,0.57,266,Avenue Franklin-Roosevelt,"1, Rue d'El Qods"
+703381156,4,3,10.1,satellite,0.57,248,Avenue Franklin-Roosevelt,"16, Avenue Franklin Roosevelt"
+703381157,3,3,12.4,carte,0.57,129,Avenue Franklin-Roosevelt,"18, Avenue Franklin Roosevelt"
+703381158,4,4,14.1,carte,0.63,121,Avenue Franklin-Roosevelt,"20, Avenue Franklin Roosevelt"
+703381159,3,2,8.0,satellite,0.51,370,Avenue Franklin-Roosevelt,"10, Rue Abderrahman Mami"
+703381160,2,2,8.4,satellite,0.48,192,Avenue Franklin-Roosevelt,
+703381161,2,3,9.7,satellite,0.63,134,Avenue Franklin-Roosevelt,
+703381162,3,3,,règle du quartier,0.43,172,Avenue Franklin-Roosevelt,"14, Avenue Franklin Roosevelt"
+703381163,2,2,9.0,satellite,0.59,141,Avenue Franklin-Roosevelt,
+703381164,2,2,,règle du quartier,0.44,162,Front de mer,
+703381165,2,2,10.4,carte,0.70,133,Avenue Franklin-Roosevelt,"22, Avenue Franklin Roosevelt"
+703381166,3,3,9.5,satellite,0.68,152,Avenue Franklin-Roosevelt,"2, Rue de Nefta"
+703381182,3,2,8.0,satellite,0.55,230,Avenue Franklin-Roosevelt,"1, Passage des Andalous"
+703381183,3,3,11.0,satellite,0.70,147,Avenue Franklin-Roosevelt,"20, Rue Hassen Bakkouch"
+703381184,3,2,9.0,satellite,0.60,192,Front de mer,"22, Rue Hassen Bakkouch"
+703381185,4,3,9.5,satellite,0.62,299,Front de mer,"24, Rue Hassen Bakkouch"
+703381186,4,3,9.9,satellite,0.54,291,Front de mer,"3, Passage des Andalous"
+703381189,4,2,6.0,satellite,0.62,984,Avenue Franklin-Roosevelt,"10, Avenue Franklin Roosevelt"
+703381190,3,3,13.9,carte,0.67,255,Avenue Franklin-Roosevelt,"1, Rue El Emir Abdelkader"
+703381191,1,1,9.6,carte,0.67,236,Front de mer,"3, Rue El Emir Abdelkader"
+703381192,3,2,6.3,satellite,0.56,185,Front de mer,"1, Rue de Soliman"
+703381193,1,1,8.7,carte,0.72,188,Front de mer,"5, Rue El Emir Abdelkader"
+703381194,3,1,5.5,satellite,0.50,97,Avenue Franklin-Roosevelt,"2, Passage des Andalous"
+703381195,3,2,6.0,satellite,0.69,84,Front de mer,"4, Passage des Andalous"
+703381196,3,2,6.8,satellite,0.67,725,Avenue Franklin-Roosevelt,"12, Avenue Habib Bourguiba"
+703381197,4,4,13.6,satellite,0.71,397,Avenue Franklin-Roosevelt,"1, Avenue Franklin Roosevelt"
+703381198,2,2,6.8,satellite,0.58,234,Avenue Franklin-Roosevelt,
+703381199,4,2,8.6,satellite,0.71,535,"Centre, avenue Habib-Bourguiba","14, Avenue Habib Bourguiba"
+703381200,3,2,6.7,satellite,0.49,93,Avenue Franklin-Roosevelt,"1, Rue Hamza Ouali"
+703381204,3,3,,règle du quartier,0.36,367,"Centre, avenue Habib-Bourguiba","16, Avenue Habib Bourguiba"
+703381205,4,3,9.7,satellite,0.59,137,Avenue Franklin-Roosevelt,"3, Avenue Franklin Roosevelt"
+703381206,4,3,10.3,satellite,0.80,325,Avenue Franklin-Roosevelt,"5, Avenue Franklin Roosevelt"
+703381207,4,2,8.0,satellite,0.77,648,Avenue Franklin-Roosevelt,"7, Avenue Franklin Roosevelt"
+703381208,4,4,14.1,satellite,0.70,305,Avenue Franklin-Roosevelt,"13, Avenue Franklin Roosevelt"
+703381209,4,3,9.3,satellite,0.72,221,Avenue Franklin-Roosevelt,"9, Avenue Franklin Roosevelt"
+703381210,4,2,8.6,satellite,0.66,152,Avenue Franklin-Roosevelt,"11, Avenue Franklin Roosevelt"
+703381211,4,4,,règle du quartier,0.35,360,Avenue Franklin-Roosevelt,"1, Impasse El Hana"
+703381212,4,2,6.6,satellite,0.85,154,"Centre, avenue Habib-Bourguiba","22, Avenue Habib Bourguiba"
+703381213,4,2,8.0,satellite,0.76,115,"Centre, avenue Habib-Bourguiba","24, Avenue Habib Bourguiba"
+703381214,4,1,5.6,satellite,0.71,101,"Centre, avenue Habib-Bourguiba","20, Avenue Habib Bourguiba"
+703381215,4,4,,règle du quartier,0.43,106,"Centre, avenue Habib-Bourguiba","18, Avenue Habib Bourguiba"
+703381216,3,2,7.0,satellite,0.52,113,Avenue Franklin-Roosevelt,
+703381217,2,2,6.5,satellite,0.63,144,Avenue Franklin-Roosevelt,
+703381218,2,1,5.0,satellite,0.45,133,"Centre, avenue Habib-Bourguiba",
+703381219,2,2,6.0,satellite,0.48,97,"Centre, avenue Habib-Bourguiba",
+703381220,2,2,6.4,satellite,0.62,180,"Centre, avenue Habib-Bourguiba",
+703381221,3,2,7.3,satellite,0.65,109,"Centre, avenue Habib-Bourguiba","2, Impasse El Hana"
+703381222,4,3,10.5,satellite,0.75,379,"Centre, avenue Habib-Bourguiba","28, Avenue Habib Bourguiba"
+703381223,3,1,5.1,satellite,0.49,205,"Centre, avenue Habib-Bourguiba","2, Rue Cheikh Abdelaziz Thaalbi"
+703381224,5,2,8.5,satellite,0.69,112,"Centre, avenue Habib-Bourguiba","26, Avenue Habib Bourguiba"
+703381225,3,2,8.0,satellite,0.64,220,Avenue Franklin-Roosevelt,"8, Rue Abderrahman Mami"
+703381226,3,2,6.0,satellite,0.65,213,Avenue Franklin-Roosevelt,"4, Rue Cheikh Abdelaziz Thaalbi"
+703382496,4,3,12.4,satellite,0.72,253,Front de mer,"2, Rue El Karaka"
+703382497,5,4,14.3,satellite,0.69,441,Front de mer,"3, Avenue de la République"
+703382498,2,2,8.7,satellite,0.57,160,Petite Sicile,"6, Rue El Karaka"
+703382499,5,3,10.4,satellite,0.57,250,Petite Sicile,"4, Rue El Karaka"
+703382500,3,3,,règle du quartier,0.07,113,Front de mer,"1, Avenue de la République"
+703382501,3,3,12.5,satellite,0.84,251,Front de mer,"1, Rue de la Caserne"
+703382502,4,3,10.0,satellite,0.75,256,Front de mer,"5, Avenue de la République"
+703382503,4,3,11.9,satellite,0.53,237,Front de mer,"9, Avenue de la République"
+703382504,4,2,9.1,satellite,0.62,167,Front de mer,"11, Avenue de la République"
+703382505,4,3,11.0,satellite,0.62,208,Front de mer,"2, Rue Ali Bacha"
+703382506,6,3,10.1,satellite,0.74,268,Front de mer,"15, Avenue de la République"
+703382507,3,3,11.1,satellite,0.74,155,Front de mer,
+703382508,2,3,12.2,satellite,0.67,151,Front de mer,
+703382509,4,3,10.3,satellite,0.61,166,Front de mer,"13, Avenue de la République"
+703394319,4,3,11.4,satellite,0.83,192,Front de mer,"3, Rue de Bagdad"
+703394320,4,5,17.0,satellite,0.63,189,Front de mer,"17, Avenue de la République"
+703394321,4,3,10.4,satellite,0.88,325,Front de mer,"19, Avenue de la République"
+703394322,3,2,9.1,satellite,0.71,64,Front de mer,"21, Avenue de la République"
+703394323,1,1,9.0,carte,0.78,270,Front de mer,"10, Rue El Emir Abdelkader"
+703394324,3,2,7.5,satellite,0.76,124,Front de mer,"8, Rue Ali Trad"
+703394325,1,1,8.1,carte,0.81,106,Front de mer,"8, Rue El Emir Abdelkader"
+703394326,3,2,6.6,satellite,0.71,58,Front de mer,"6, Rue Ali Trad"
+703394327,2,2,7.0,satellite,0.59,142,Front de mer,
+703399742,5,2,6.0,satellite,0.51,135,Front de mer,"4, Rue Ali Trad"
+703399743,4,2,7.0,satellite,0.66,185,Front de mer,"2, Rue Ali Trad"
+703399744,4,3,10.8,satellite,0.68,389,Front de mer,"3, Rue Ali Bacha"
+703399745,4,4,13.1,satellite,0.66,358,Front de mer,"8, Rue de Bagdad"
+703399746,4,2,8.0,satellite,0.61,190,Front de mer,"6, Rue de Bagdad"
+703399747,3,1,5.6,satellite,0.51,175,Avenue Franklin-Roosevelt,"4, Rue de Bagdad"
+703399748,3,3,11.5,satellite,0.76,202,Avenue Franklin-Roosevelt,"2, Avenue Franklin Roosevelt"
+703399749,3,2,8.0,satellite,0.68,309,Avenue Franklin-Roosevelt,"2, Rue de Bagdad"
+703399750,3,3,11.0,satellite,0.66,348,Avenue Franklin-Roosevelt,"6, Avenue Habib Bourguiba"
+703399751,3,2,9.0,satellite,0.72,306,Avenue Franklin-Roosevelt,"1, Rue Ali Bacha"
+703399752,4,6,19.6,satellite,0.79,451,Avenue Franklin-Roosevelt,"4, Avenue Franklin Roosevelt"
+703399753,5,5,16.9,carte,0.74,303,Avenue Franklin-Roosevelt,"8, Avenue Franklin Roosevelt"
+703399755,4,3,11.4,satellite,0.73,281,Avenue Franklin-Roosevelt,"4, Rue El Kehna"
+703399756,3,3,11.9,satellite,0.73,196,Avenue Franklin-Roosevelt,"2, Rue El Emir Abdelkader"
+703399757,3,2,9.1,satellite,0.59,166,Avenue Franklin-Roosevelt,"4, Rue El Emir Abdelkader"
+703399758,3,3,9.5,satellite,0.71,98,Avenue Franklin-Roosevelt,"6, Rue El Emir Abdelkader"
+703399759,3,3,10.5,satellite,0.56,272,Front de mer,"5, Rue Ali Trad"
+703399760,3,1,5.6,satellite,0.50,292,Avenue Franklin-Roosevelt,"3, Rue Ali Trad"
+703399761,4,1,5.8,satellite,0.68,297,Avenue Franklin-Roosevelt,"2, Rue El Kehna"
+703399762,3,2,8.5,satellite,0.82,410,Avenue Franklin-Roosevelt,"1, Rue de Bagdad"
+703399763,3,3,,règle du quartier,0.14,41,Avenue Franklin-Roosevelt,"1, Rue Ali Trad"
+823009311,1,1,4.4,satellite,0.60,217,Petite Sicile,
+826240218,1,2,8.0,satellite,0.84,193,Zone industrielle de Khereddine,
+1004357557,4,3,9.5,satellite,0.68,1081,Petite Sicile,"2, Rue Scipion"
+1004357558,2,2,8.3,satellite,0.69,452,Petite Sicile,"1, Rue de Palestine"
+1004357559,2,4,13.3,satellite,0.75,543,Petite Sicile,"7, Rue Hannibal"
+1004357560,1,2,7.9,satellite,0.79,55,Petite Sicile,"5, Rue Hannibal"
+1004746563,3,4,14.1,satellite,0.76,241,Petite Sicile,"2, Rue de Catane"
+1004746567,1,1,,règle du quartier,0.11,41,Petite Sicile,"2, Avenue du 2 Mars 1934"
+1004746568,2,2,8.9,satellite,0.65,1504,Petite Sicile,"2, Impasse Amilcar"
+1004746576,2,3,11.6,satellite,0.85,480,Petite Sicile,"1, Rue de Palerme"
+1004746577,2,4,15.6,satellite,0.73,854,Petite Sicile,"5, Rue de Palerme"
+1004746578,2,2,6.4,satellite,0.55,185,Petite Sicile,"7, Rue de Palerme"
+1004746580,2,4,13.1,satellite,0.65,76,Petite Sicile,"9, Rue de Palestine"
+1004746581,5,3,11.8,satellite,0.85,745,Petite Sicile,"2, Rue Hammadi Ben Ammar"
+1004746582,2,3,10.5,satellite,0.73,278,Petite Sicile,"2, Rue d'Agrigente"
+1004748620,1,2,8.5,satellite,0.65,146,Petite Sicile,"5, Rue de Palestine"
+1004748621,1,3,9.4,satellite,0.70,92,Petite Sicile,"2, Rue de Kerkouane"
+1004748624,3,4,13.9,satellite,0.77,461,Petite Sicile,"6, Rue de Palerme"
+1004748625,3,3,12.4,satellite,0.77,329,Petite Sicile,"8, Rue de Palerme"
+1004748626,4,3,9.5,satellite,0.76,715,Petite Sicile,"1, Rue de Byrsa"
+1004748631,2,3,10.4,satellite,0.71,463,Petite Sicile,"5, Rue Hammadi Ben Ammar"
+1004748632,1,3,11.9,satellite,0.64,149,Petite Sicile,"1, Rue d'Utique"
+1004748633,2,3,9.3,satellite,0.65,64,Petite Sicile,"6, Rue de Palestine"
+1004748634,2,2,8.3,satellite,0.67,110,Petite Sicile,"4, Rue de Palestine"
+1004748635,1,3,10.5,satellite,0.67,71,Petite Sicile,
+1004748636,2,2,9.0,satellite,0.63,70,Petite Sicile,"10, Rue de Palestine"
+1004748637,2,3,9.5,satellite,0.79,66,Petite Sicile,
+1004748638,1,2,7.2,satellite,0.59,101,Petite Sicile,"12, Rue de Palestine"
+1004748639,2,2,8.4,satellite,0.48,90,Petite Sicile,"3, Rue d'Utique"
+1004748641,1,2,7.0,satellite,0.69,88,Petite Sicile,"8, Rue de Palestine"
+1004748642,1,1,5.0,satellite,0.70,71,Petite Sicile,
+1004748643,1,1,5.6,satellite,0.50,121,Petite Sicile,
+1004748645,2,3,10.0,satellite,0.58,343,Petite Sicile,
+1004748647,1,3,9.3,satellite,0.50,206,Petite Sicile,"7, Rue de Palestine"
+1004748648,2,3,11.5,satellite,0.61,319,Petite Sicile,"1, Impasse des Éléphants"
+1004748649,2,3,9.3,satellite,0.63,200,Petite Sicile,"3, Impasse des Éléphants"
+1004748651,1,1,,règle du quartier,0.37,81,Petite Sicile,"3, Rue Hannibal"
+1004748652,2,2,7.0,satellite,0.63,219,Petite Sicile,"1, Rue Hannibal"
+1004748653,1,3,11.9,satellite,0.61,198,Petite Sicile,"3, Avenue Habib Bourguiba"
+1158955770,1,2,9.0,satellite,0.94,1535,Zone industrielle de Khereddine,"3, Rue des Usines"
+1217130286,4,2,8.6,satellite,0.73,1026,"Centre, avenue Habib-Bourguiba","30, Avenue Habib Bourguiba"
+1217313105,3,4,14.3,satellite,0.74,1141,Petite Sicile,"2, Rue des Écoles"
+1217313106,6,3,12.0,satellite,0.66,2078,"Centre, avenue Habib-Bourguiba","7, Avenue Habib Bourguiba"
+1217313107,2,2,8.5,satellite,0.69,326,Petite Sicile,"1, Rue de Rabat"
+1217313108,3,3,10.6,satellite,0.68,951,Petite Sicile,"1, Rue des Écoles"
+1217313109,4,4,13.4,satellite,0.86,282,Petite Sicile,"2, Avenue Ali Bach Hamba"
+1217313110,1,2,8.0,satellite,0.70,136,Petite Sicile,
+1217313111,2,2,6.5,satellite,0.83,251,Petite Sicile,"5, Rue des Écoles"
+1217313112,2,2,6.1,satellite,0.75,151,Petite Sicile,"3, Rue des Écoles"
+1217313113,4,3,12.5,satellite,0.72,1383,"Centre, avenue Habib-Bourguiba","11, Avenue Habib Bourguiba"
+1217313114,4,2,7.0,satellite,0.72,433,"Centre, avenue Habib-Bourguiba","4, Rue de Rabat"
+1217313115,2,2,7.8,satellite,0.74,215,"Centre, avenue Habib-Bourguiba","4, Rue des Écoles"
+1217313116,2,2,8.5,satellite,0.81,160,"Centre, avenue Habib-Bourguiba","5, Rue de Rabat"
+1217313117,4,3,9.6,satellite,0.75,279,"Centre, avenue Habib-Bourguiba","1, Rue El Jazzar"
+1217313118,2,1,5.5,satellite,0.71,93,"Centre, avenue Habib-Bourguiba","7, Rue de Rabat"
+1217313119,2,3,11.6,satellite,0.80,200,"Centre, avenue Habib-Bourguiba","2, Rue El Jazzar"
+1217313120,2,3,10.3,satellite,0.76,186,Petite Sicile,"3, Rue de Rabat"
+1217313121,2,3,10.3,satellite,0.66,3691,Petite Sicile,"5, Avenue Habib Bourguiba"
+1217313122,2,3,10.4,satellite,0.79,313,Petite Sicile,"2, Rue Hannibal"
+1217313123,3,3,10.5,satellite,0.49,776,Petite Sicile,"1, Rue Hédi Chaker"
+1217313124,2,3,10.0,satellite,0.62,246,Petite Sicile,"3, Rue Hédi Chaker"
+1217313125,1,3,12.5,satellite,0.75,151,Petite Sicile,"5, Rue Hédi Chaker"
+1217313126,2,4,13.4,satellite,0.55,194,Petite Sicile,"7, Rue Hédi Chaker"
+1217313127,4,2,6.5,satellite,0.79,138,"Centre, avenue Habib-Bourguiba","6, Rue des Écoles"
+1217313128,4,3,10.9,satellite,0.83,138,"Centre, avenue Habib-Bourguiba","8, Rue des Écoles"
+1217313129,4,3,11.0,satellite,0.76,1274,"Centre, avenue Habib-Bourguiba","13, Avenue Habib Bourguiba"
+1217313131,1,2,6.5,satellite,0.73,196,La Goulette Neuve,"3, Rue de Damas"
+1217313132,3,3,11.1,satellite,0.74,636,La Goulette Neuve,"18, Rue Hassen Bakkouch"
+1217313134,2,2,7.6,satellite,0.79,154,La Goulette Neuve,"6, Rue Hassen Bakkouch"
+1217313135,1,2,8.0,satellite,0.87,110,La Goulette Neuve,"1, Avenue du 2 Mars 1934"
+1217313136,1,1,5.8,satellite,0.90,96,La Goulette Neuve,"2, Rue de Damas"
+1217313137,3,2,7.1,satellite,0.67,238,La Goulette Neuve,"8, Rue Hassen Bakkouch"
+1217313138,1,2,7.5,satellite,0.82,109,La Goulette Neuve,"1, Rue de Zaghouan"
+1217313139,3,2,8.5,satellite,0.70,237,"Centre, avenue Habib-Bourguiba","10, Rue des Écoles"
+1217313140,2,2,6.0,satellite,0.78,109,"Centre, avenue Habib-Bourguiba","12, Rue des Écoles"
+1217313141,1,1,,règle du quartier,0.26,22,"Centre, avenue Habib-Bourguiba","9, Rue des Écoles"
+1217313142,2,2,8.5,satellite,0.73,143,"Centre, avenue Habib-Bourguiba","9, Rue de Rabat"
+1217313145,2,3,10.5,satellite,0.75,302,La Goulette Neuve,"13, Rue des Écoles"
+1217313147,2,3,10.5,satellite,0.75,397,La Goulette Neuve,"15, Rue Hassen Bakkouch"
+1217313148,2,3,11.2,satellite,0.56,477,La Goulette Neuve,"2, Rue Del Jazaier"
+1217313149,1,2,8.5,satellite,0.59,154,La Goulette Neuve,
+1217313150,2,3,10.0,satellite,0.66,339,La Goulette Neuve,"13, Rue Hassen Bakkouch"
+1217313151,1,3,10.0,satellite,0.68,181,La Goulette Neuve,"4, Rue Del Jazaier"
+1217313152,2,2,,règle du quartier,0.40,71,La Goulette Neuve,
+1217313153,3,3,,règle du quartier,0.40,826,Casino,"21, Rue Ibn Khaldoun"
+1217313154,3,2,6.0,satellite,0.75,237,Casino,"58, Avenue Habib Bourguiba"
+1226680286,4,2,7.0,satellite,0.77,1138,"Centre, avenue Habib-Bourguiba","34, Avenue Habib Bourguiba"
+1226680287,4,3,11.4,satellite,0.76,470,"Centre, avenue Habib-Bourguiba","2, Rue de Marrakech"
+1226680288,4,3,12.5,satellite,0.72,680,"Centre, avenue Habib-Bourguiba","1, Rue de Marrakech"
+1226680290,4,2,8.5,satellite,0.68,953,"Centre, avenue Habib-Bourguiba","6, Rue Abderrahman Mami"
+1226680292,4,3,12.3,satellite,0.75,692,"Centre, avenue Habib-Bourguiba","21, Avenue Habib Bourguiba"
+1226680293,3,2,9.0,satellite,0.76,433,La Goulette Neuve,"3, Rue de Marrakech"
+1226680294,2,2,7.0,satellite,0.77,358,La Goulette Neuve,"15, Rue de Tripoli"
+1226680295,3,3,11.6,satellite,0.77,427,La Goulette Neuve,"5, Rue de Marrakech"
+1226680296,4,4,13.3,satellite,0.76,991,"Centre, avenue Habib-Bourguiba","37, Avenue Habib Bourguiba"
+1226680297,4,3,9.4,satellite,0.71,370,"Centre, avenue Habib-Bourguiba","33, Avenue Habib Bourguiba"
+1226680298,4,2,8.8,satellite,0.70,504,"Centre, avenue Habib-Bourguiba","4, Rue de Marrakech"
+1226680300,4,3,10.1,satellite,0.71,1456,"Centre, avenue Habib-Bourguiba","4, Rue Ibn Khaldoun"
+1226680301,3,3,,règle du quartier,0.31,193,Casino,"6, Rue Franklin Roosevelt"
+1226680303,4,3,10.8,satellite,0.65,846,Avenue Franklin-Roosevelt,"67, Avenue Franklin Roosevelt"
+1226680304,4,5,17.7,satellite,0.68,472,Avenue Franklin-Roosevelt,"88, Avenue Franklin Roosevelt"
+1226680307,3,4,12.9,satellite,0.51,261,Avenue Franklin-Roosevelt,"80, Avenue Franklin Roosevelt"
+1226680310,4,2,7.3,satellite,0.76,104,Avenue Franklin-Roosevelt,"84, Avenue Franklin Roosevelt"
+1226680312,3,4,12.8,satellite,0.63,568,Casino,"34, Rue Cheikh Abdelaziz Thaalbi"
+1226680313,4,3,9.3,satellite,0.66,789,Casino,"36, Rue Cheikh Abdelaziz Thaalbi"
+1226680314,4,3,10.5,satellite,0.65,204,Casino,"38, Rue Cheikh Abdelaziz Thaalbi"
+1226680315,2,2,7.3,satellite,0.73,219,Avenue Franklin-Roosevelt,"6, Rue El Farabi"
+1226680316,3,2,9.0,satellite,0.66,187,Avenue Franklin-Roosevelt,"61, Avenue Franklin Roosevelt"
+1226680317,1,1,,règle du quartier,0.51,27,Avenue Franklin-Roosevelt,
+1226680318,4,2,7.4,satellite,0.65,68,Avenue Franklin-Roosevelt,"65, Avenue Franklin Roosevelt"
+1226680319,3,3,10.5,satellite,0.72,191,Avenue Franklin-Roosevelt,"63, Avenue Franklin Roosevelt"
+1226680320,3,2,7.1,satellite,0.69,285,Casino,"11, Rue Cheikh Abdelaziz Thaalbi"
+1226680321,4,3,10.0,satellite,0.72,605,Casino,"13, Rue Cheikh Abdelaziz Thaalbi"
+1226680322,3,4,14.1,satellite,0.78,338,Avenue Franklin-Roosevelt,"59, Avenue Franklin Roosevelt"
+1226680323,3,3,10.3,satellite,0.66,370,Avenue Franklin-Roosevelt,"57, Avenue Franklin Roosevelt"
+1226680324,4,3,10.9,satellite,0.75,539,Casino,"32, Rue Cheikh Abdelaziz Thaalbi"
+1226680325,3,3,11.0,satellite,0.77,1079,Casino,"9, Rue Cheikh Abdelaziz Thaalbi"
+1226680326,2,2,6.0,satellite,0.66,270,Casino,"14, Rue Ibn Khaldoun"
+1226680327,1,2,9.0,satellite,0.77,127,Casino,"4, Avenue Pasteur"
+1226680328,3,3,12.3,satellite,0.62,287,Casino,"12, Rue Ibn Khaldoun"
+1226680329,2,3,10.5,satellite,0.65,187,Casino,"10, Rue Ibn Khaldoun"
+1226680330,3,2,6.0,satellite,0.69,409,Avenue Franklin-Roosevelt,"30, Rue Cheikh Abdelaziz Thaalbi"
+1226680609,3,3,9.5,satellite,0.72,423,Casino,"15, Rue Cheikh Abdelaziz Thaalbi"
+1226680610,3,3,11.5,satellite,0.73,339,Casino,"4, Rue El Farabi"
+1226680611,3,2,6.5,satellite,0.61,419,Casino,"17, Rue Cheikh Abdelaziz Thaalbi"
+1226680612,3,3,11.1,satellite,0.67,433,Casino,"28, Rue Ibn Khaldoun"
+1226680613,2,3,10.3,satellite,0.61,992,Casino,
+1226680614,4,1,5.9,satellite,0.72,690,Casino,"1, Rue Eddakhla"
+1226680615,3,4,12.6,satellite,0.71,1232,Casino,"1, Rue El Khansa"
+1226680616,4,3,10.5,satellite,0.67,286,Casino,"2, Rue El Khansa"
+1226680617,3,3,12.5,satellite,0.72,474,Casino,"61, Avenue Habib Bourguiba"
+1226680618,3,2,7.0,satellite,0.77,160,Casino,"19, Rue Ibn Khaldoun"
+1226680619,3,3,,règle du quartier,0.35,177,Casino,"5, Rue El Farabi"
+1226680620,3,3,,règle du quartier,0.45,174,Casino,"3, Rue El Farabi"
+1226680621,3,3,,règle du quartier,0.22,197,Casino,"1, Rue El Farabi"
+1226680622,3,3,11.9,satellite,0.70,336,Avenue Franklin-Roosevelt,"1, Rue Franklin Roosevelt"
+1226680624,1,1,,règle du quartier,0.61,33,Avenue Franklin-Roosevelt,
+1226680625,1,1,5.0,satellite,0.54,129,Casino,"40, Rue Cheikh Abdelaziz Thaalbi"
+1226680628,2,1,5.8,satellite,0.70,178,Casino,"26, Rue Ibn Khaldoun"
+1226680630,4,3,11.1,satellite,0.73,310,Casino,"7, Rue de Paris"
+1226680633,3,2,8.6,satellite,0.70,460,Casino,"9, Rue Ibn Khaldoun"
+1226680637,3,2,6.6,satellite,0.69,112,Casino,"11, Rue Ibn Khaldoun"
+1226680639,4,3,11.9,satellite,0.72,1722,Casino,"57, Avenue Habib Bourguiba"
+1226680640,3,4,15.5,satellite,0.74,644,Casino,"22, Rue de Marrakech"
+1226680641,4,2,9.1,satellite,0.73,464,Casino,"59, Avenue Habib Bourguiba"
+1226680642,4,3,11.8,satellite,0.72,1115,Casino,"52, Avenue Habib Bourguiba"
+1226680644,3,3,10.1,satellite,0.79,314,Casino,"7, Rue Ibn Khaldoun"
+1226680645,3,3,10.0,satellite,0.86,173,Casino,"5, Rue Ibn Khaldoun"
+1226680647,3,2,7.5,satellite,0.69,328,Casino,"50, Avenue Habib Bourguiba"
+1226680648,3,2,8.5,satellite,0.70,366,Casino,"1, Rue Ibn Sina"
+1226680649,3,2,7.8,satellite,0.71,470,Casino,"3, Rue Ibn Khaldoun"
+1226680650,3,2,8.5,satellite,0.73,428,Casino,"16, Rue Ibn Khaldoun"
+1226680652,1,3,9.6,satellite,0.69,2275,Casino,"6, Rue Ibn Khaldoun"
+1226680653,1,2,8.7,satellite,0.79,220,Casino,"8, Rue Ibn Khaldoun"
+1226680654,1,2,8.5,satellite,0.76,121,Casino,"3, Rue Ibn Sina"
+1226680655,2,3,10.0,satellite,0.81,150,Casino,"7, Rue Cheikh Abdelaziz Thaalbi"
+1226680657,3,2,8.5,satellite,0.70,489,Casino,"4, Rue Ibn Sina"
+1226680819,4,4,12.6,satellite,0.70,424,"Centre, avenue Habib-Bourguiba","4, Rue Chedly Khaznadar"
+1226680821,3,3,11.4,satellite,0.71,332,Avenue Franklin-Roosevelt,"28, Rue Cheikh Abdelaziz Thaalbi"
+1226680823,3,3,10.8,satellite,0.68,371,Avenue Franklin-Roosevelt,"55, Avenue Franklin Roosevelt"
+1226680836,3,2,7.0,satellite,0.57,81,Avenue Franklin-Roosevelt,"41, Avenue Franklin Roosevelt"
+1226680838,5,3,10.5,satellite,0.71,449,"Centre, avenue Habib-Bourguiba","3, Rue Cheikh Abdelaziz Thaalbi"
+1226680839,3,3,9.8,satellite,0.89,72,Avenue Franklin-Roosevelt,"8, Rue Chedly Khaznadar"
+1226680840,2,3,10.6,satellite,0.84,65,"Centre, avenue Habib-Bourguiba","6, Rue Chedly Khaznadar"
+1226680841,3,3,12.0,satellite,0.80,139,Avenue Franklin-Roosevelt,"5, Rue Cheikh Abdelaziz Thaalbi"
+1226680842,4,2,8.3,satellite,0.78,410,"Centre, avenue Habib-Bourguiba","3, Rue Ibn Rochd"
+1226680843,3,1,5.1,satellite,0.67,135,"Centre, avenue Habib-Bourguiba","2, Rue Ibn Khaldoun"
+1226680844,2,2,6.1,satellite,0.81,149,"Centre, avenue Habib-Bourguiba","1, Rue Cheikh Abdelaziz Thaalbi"
+1226680845,2,2,7.5,satellite,0.72,201,"Centre, avenue Habib-Bourguiba","2, Rue Ibn Rochd"
+1226680848,4,2,6.2,satellite,0.67,154,"Centre, avenue Habib-Bourguiba","3, Rue Fattouma Bourguiba"
+1226680849,4,1,5.0,satellite,0.59,185,Avenue Franklin-Roosevelt,"29, Avenue Franklin Roosevelt"
+1226680852,2,2,,règle du quartier,0.41,85,Avenue Franklin-Roosevelt,"16, Rue Cheikh Abdelaziz Thaalbi"
+1226680853,2,2,6.0,satellite,0.65,237,Avenue Franklin-Roosevelt,"5, Rue Fattouma Bourguiba"
+1226680856,4,1,5.0,satellite,0.65,100,Avenue Franklin-Roosevelt,"25, Avenue Franklin Roosevelt"
+1226680857,3,2,6.4,satellite,0.71,380,Avenue Franklin-Roosevelt,"14, Rue Cheikh Abdelaziz Thaalbi"
+1226680859,1,2,8.1,satellite,0.70,197,Avenue Franklin-Roosevelt,"10, Rue Cheikh Abdelaziz Thaalbi"
+1226680862,4,3,12.4,satellite,0.74,307,"Centre, avenue Habib-Bourguiba","31, Avenue Habib Bourguiba"
+1226680863,4,4,15.3,satellite,0.74,445,"Centre, avenue Habib-Bourguiba","29, Avenue Habib Bourguiba"
+1226680864,4,3,9.9,satellite,0.69,410,"Centre, avenue Habib-Bourguiba","27, Avenue Habib Bourguiba"
+1226681278,4,3,9.8,satellite,0.65,373,"Centre, avenue Habib-Bourguiba","12, Rue de Marrakech"
+1226681279,4,4,12.6,satellite,0.74,1245,"Centre, avenue Habib-Bourguiba","47, Avenue Habib Bourguiba"
+1226681280,2,3,10.5,satellite,0.79,267,"Centre, avenue Habib-Bourguiba","10, Rue de Marrakech"
+1226681281,4,3,10.6,satellite,0.64,360,"Centre, avenue Habib-Bourguiba","1, Rue Ibn Rochd"
+1226681282,5,3,9.5,satellite,0.65,118,"Centre, avenue Habib-Bourguiba","45, Avenue Habib Bourguiba"
+1226681283,4,3,12.4,satellite,0.72,657,La Goulette Neuve,"15, Rue de Marrakech"
+1226681284,3,3,10.6,satellite,0.74,170,Casino,"19, Rue de Marrakech"
+1226681285,1,1,,règle du quartier,0.56,30,La Goulette Neuve,
+1226681286,1,1,,règle du quartier,0.82,27,La Goulette Neuve,"17, Rue de Marrakech"
+1226681287,6,4,13.5,satellite,0.73,318,"Centre, avenue Habib-Bourguiba","6, Rue de Marrakech"
+1226681288,4,2,8.6,satellite,0.72,216,"Centre, avenue Habib-Bourguiba","43, Avenue Habib Bourguiba"
+1226681289,3,3,12.0,satellite,0.76,401,La Goulette Neuve,"9, Rue de Marrakech"
+1226681290,2,2,7.3,satellite,0.81,148,La Goulette Neuve,"11, Rue de Marrakech"
+1226681291,2,3,10.3,satellite,0.71,449,La Goulette Neuve,
+1226681292,4,3,10.9,satellite,0.77,164,"Centre, avenue Habib-Bourguiba","39, Avenue Habib Bourguiba"
+1226681293,1,2,7.0,satellite,0.68,156,La Goulette Neuve,
+1226681294,2,2,8.4,satellite,0.75,466,La Goulette Neuve,"6, Rue de l'Avenir"
+1226681295,2,4,12.6,satellite,0.79,368,La Goulette Neuve,"4, Rue de l'Avenir"
+1226681296,2,2,,règle du quartier,0.76,31,La Goulette Neuve,"7, Rue de Marrakech"
+1226681297,2,2,6.0,satellite,0.68,536,La Goulette Neuve,"13, Rue de Tripoli"
+1226681298,2,3,9.8,satellite,0.67,744,La Goulette Neuve,"3, Rue Abou El Ala El Maari"
+1226681299,3,2,8.5,satellite,0.65,428,La Goulette Neuve,"2, Rue de l'Avenir"
+1226681300,2,3,12.1,satellite,0.71,406,La Goulette Neuve,"1, Rue de l'Avenir"
+1226681301,1,1,4.0,satellite,0.47,181,La Goulette Neuve,"1, Rue Abderrahman Mami"
+1226681302,2,1,5.0,satellite,0.50,230,La Goulette Neuve,
+1226681303,1,1,,règle du quartier,0.31,89,La Goulette Neuve,"11, Rue de Tripoli"
+1226681305,2,2,,règle du quartier,0.67,35,La Goulette Neuve,"3, Rue Ibn Hani"
+1226681306,2,2,7.0,satellite,0.54,352,La Goulette Neuve,"6, Rue du Lac"
+1226681307,1,1,,règle du quartier,0.64,25,La Goulette Neuve,"12, Rue du Lac"
+1226681308,2,3,9.5,satellite,0.69,319,La Goulette Neuve,"6, Rue Abou El Ala El Maari"
+1226681309,1,2,8.0,satellite,0.66,105,La Goulette Neuve,"4, Rue Abou El Ala El Maari"
+1226681310,1,2,7.5,satellite,0.77,111,La Goulette Neuve,"4, Rue Ibn Hani"
+1226681311,1,2,8.5,satellite,0.80,115,La Goulette Neuve,"6, Rue Ibn Hani"
+1226681312,1,2,7.5,satellite,0.57,158,La Goulette Neuve,"2, Rue Ibn Hani"
+1226681313,3,3,,règle du quartier,0.44,491,La Goulette Neuve,"2, Rue du Lac"
+1226681314,2,3,10.0,satellite,0.67,105,La Goulette Neuve,"4, Rue du Lac"
+1226681315,1,1,,règle du quartier,0.44,69,La Goulette Neuve,"1, Rue du Lac"
+1226681316,1,1,,règle du quartier,0.21,44,La Goulette Neuve,"3, Rue du Lac"
+1226681317,1,1,,règle du quartier,0.75,27,La Goulette Neuve,
+1226681318,1,2,8.5,satellite,0.67,158,La Goulette Neuve,"3, Rue Hassen Bakkouch"
+1226681319,1,3,10.5,satellite,0.78,228,La Goulette Neuve,"1, Rue de Damas"
+1226681322,1,4,13.6,satellite,0.84,76,La Goulette Neuve,"11, Rue Hassen Bakkouch"
+1226681323,1,1,,règle du quartier,0.15,54,La Goulette Neuve,
+1226681324,2,2,8.5,satellite,0.76,367,La Goulette Neuve,"6, Rue Del Jazaier"
+1226681325,2,2,9.0,satellite,0.70,141,La Goulette Neuve,
+1226681326,1,1,4.5,satellite,0.51,48,La Goulette Neuve,"8, Rue Del Jazaier"
+1226681327,1,3,11.6,satellite,0.77,177,La Goulette Neuve,"5, Rue de Tripoli"
+1226681968,4,3,12.0,satellite,0.72,402,"Centre, avenue Habib-Bourguiba","17, Avenue Habib Bourguiba"
+1226681969,1,2,7.6,satellite,0.79,151,La Goulette Neuve,"3, Rue de Tripoli"
+1226681970,2,1,5.6,satellite,0.66,251,"Centre, avenue Habib-Bourguiba","2, Rue de Tripoli"
+1226681971,4,5,16.0,satellite,0.64,231,"Centre, avenue Habib-Bourguiba","19, Avenue Habib Bourguiba"
+1226681972,1,2,8.5,satellite,0.72,188,"Centre, avenue Habib-Bourguiba","13, Rue Del Jazaier"
+1226681975,5,3,11.1,satellite,0.83,369,"Centre, avenue Habib-Bourguiba","15, Avenue Habib Bourguiba"
+1226681976,3,3,9.8,satellite,0.68,845,Casino,"17, Rue de l'Avenir"
+1226681977,3,3,12.5,satellite,0.88,526,Casino,"15, Rue de l'Avenir"
+1226681978,4,2,8.0,satellite,0.67,1079,Casino,"16, Rue de l'Avenir"
+1226681979,3,5,16.6,satellite,0.73,543,Casino,"8, Rue du Bahreïn"
+1226681980,3,2,6.4,satellite,0.66,492,Casino,"21, Rue de l'Avenir"
+1226681981,3,4,13.6,satellite,0.68,520,Casino,"29, Rue de Marrakech"
+1226681982,3,2,7.3,satellite,0.64,975,Casino,"1, Rue Bechir Sfar"
+1226681983,3,1,5.5,satellite,0.66,438,Casino,"4, Rue Eddakhla"
+1226681984,3,1,4.6,satellite,0.70,320,Casino,"1, Rue du Bahreïn"
+1226681985,2,2,6.5,satellite,0.59,240,Casino,"3, Rue Bechir Sfar"
+1226681986,2,3,11.0,satellite,0.69,376,Casino,
+1226681987,4,4,12.9,satellite,0.68,1108,Casino,"20, Rue de Marrakech"
+1226681988,3,4,13.8,satellite,0.83,875,Casino,"55, Avenue Habib Bourguiba"
+1226681989,4,2,9.0,satellite,0.71,527,Casino,"53, Avenue Habib Bourguiba"
+1226681990,4,3,10.5,satellite,0.58,1251,Casino,"21, Rue de Marrakech"
+1226681991,3,2,8.3,satellite,0.76,516,Casino,"1, Impasse Ziryab"
+1226681992,3,3,10.5,satellite,0.66,1164,Casino,"8, Rue El Moutanabbi"
+1226681993,3,2,9.2,satellite,0.69,332,Casino,"13, Rue de l'Avenir"
+1226681994,6,3,10.5,satellite,0.70,260,Casino,"3, Impasse Ziryab"
+1226681995,4,2,9.0,satellite,0.62,276,Casino,"12, Rue de l'Avenir"
+1226681996,3,2,7.3,satellite,0.59,416,Casino,"37, Rue de Marrakech"
+1226681997,3,1,4.1,satellite,0.62,339,Casino,"3, Rue Eddakhla"
+1226681998,2,2,7.0,satellite,0.66,218,Casino,"6, Rue Eddakhla"
+1226681999,2,2,,règle du quartier,0.34,272,Casino,"2, Rue Eddakhla"
+1226682000,3,3,12.4,satellite,0.62,261,Casino,"2, Rue El Farabi"
+1226682001,6,6,,règle du quartier,0.41,256,Casino,"6, Rue Bechir Sfar"
+1226682002,2,2,6.5,satellite,0.71,201,Casino,"8, Rue Bechir Sfar"
+1226682003,3,3,,règle du quartier,0.43,213,Casino,"4, Rue Bechir Sfar"
+1226682004,1,2,7.2,satellite,0.64,213,Casino,"5, Rue Bechir Sfar"
+1226682005,2,3,10.5,satellite,0.91,219,Casino,"19, Rue de l'Avenir"
+1226682006,2,1,5.4,satellite,0.64,157,Casino,"3, Rue du Bahreïn"
+1226682007,3,1,5.1,satellite,0.48,251,Casino,"1, Avenue Pasteur"
+1226682008,3,3,11.1,satellite,0.76,309,Casino,"27, Rue de Marrakech"
+1226682009,3,3,10.1,satellite,0.62,388,Casino,"25, Rue de Marrakech"
+1226682010,2,2,8.8,satellite,0.83,202,Casino,"23, Rue de Marrakech"
+1226682011,3,3,11.6,satellite,0.71,402,Casino,"4, Rue El Moutanabbi"
+1226682012,4,3,11.4,satellite,0.73,523,Casino,"11, Rue de l'Avenir"
+1226682013,3,4,12.6,satellite,0.72,782,Casino,"51, Avenue Habib Bourguiba"
+1226682014,3,3,11.9,satellite,0.71,479,Casino,"1, Rue Chedly Khaznadar"
+1226682015,3,2,7.0,satellite,0.72,184,Casino,"35, Rue de Marrakech"
+1226682016,1,2,6.0,satellite,0.66,135,Casino,"2, Rue Ibn Sina"
+1226682017,1,2,8.1,satellite,0.72,117,Casino,"18, Rue de Marrakech"
+1226682724,1,1,4.0,satellite,0.57,86,Casino,"2, Rue du Bahreïn"
+1226682725,1,1,4.4,satellite,0.79,67,Casino,
+1226682726,1,2,7.0,satellite,0.63,101,Casino,
+1226682727,1,1,,règle du quartier,0.38,56,Casino,
+1226682728,2,2,,règle du quartier,0.21,34,Casino,
+1226682729,1,1,,règle du quartier,0.53,27,Casino,
+1226682731,1,1,,règle du quartier,0.50,36,Casino,"8, Rue Eddakhla"
+1226682732,1,1,4.9,satellite,0.63,54,Casino,"5, Rue du Bahreïn"
+1226682734,2,3,11.8,satellite,0.69,136,Casino,
+1226682735,2,1,3.8,satellite,0.51,56,Casino,
+1226682736,1,1,,règle du quartier,0.30,48,Casino,"4, Rue du Bahreïn"
+1226682737,3,1,4.5,satellite,0.55,50,Casino,"2, Rue Bechir Sfar"
+1226682738,1,1,,règle du quartier,0.23,158,Casino,
+1226682739,2,3,11.8,satellite,0.81,328,La Goulette Neuve,"3, Rue El Moutanabbi"
+1226682740,2,3,10.9,satellite,0.72,497,La Goulette Neuve,"3, Rue de l'Avenir"
+1226682741,2,3,11.1,satellite,0.75,375,La Goulette Neuve,"8, Rue de l'Avenir"
+1226682742,1,2,7.3,satellite,0.61,170,La Goulette Neuve,"18, Rue du Lac"
+1226682743,1,2,9.0,satellite,0.74,181,La Goulette Neuve,"5, Rue de l'Avenir"
+1226682744,1,1,3.0,satellite,0.56,139,La Goulette Neuve,"9, Rue du Lac"
+1226682745,1,1,4.0,satellite,0.66,181,La Goulette Neuve,
+1226682746,1,1,4.0,satellite,0.65,157,La Goulette Neuve,
+1226682747,2,3,11.4,satellite,0.76,160,Casino,"6, Rue El Moutanabbi"
+1226682748,3,3,10.5,satellite,0.81,179,La Goulette Neuve,"13, Rue de Marrakech"
+1226682749,1,1,5.1,satellite,0.52,143,La Goulette Neuve,"1, Rue El Moutanabbi"
+1226682750,2,3,9.5,satellite,0.73,434,La Goulette Neuve,"1, Rue Hassen Bakkouch"
+1226682751,5,1,4.5,satellite,0.63,385,Petite Sicile,"1, Rue de Sicile"
+1226682752,1,1,3.0,satellite,0.46,91,La Goulette Neuve,"5, Rue du Lac"
+1226682753,2,2,,règle du quartier,0.18,151,Petite Sicile,
+1226682754,3,2,6.9,satellite,0.59,389,Petite Sicile,"7, Avenue du 1er Juin 1955"
+1226682755,1,1,,règle du quartier,0.19,933,Le Bac et bord du port,
+1226682756,1,2,9.1,satellite,0.73,424,Le Bac et bord du port,"6, Rue du Bastion"
+1226682757,1,1,,règle du quartier,0.45,217,Le Bac et bord du port,
+1226682758,1,1,5.9,satellite,0.55,154,Le Bac et bord du port,"3, Rue du Bastion"
+1226682759,1,1,2.5,satellite,0.56,190,Le Bac et bord du port,"1, Rue des Filets"
+1226682760,1,1,1.6,satellite,0.51,96,Le Bac et bord du port,
+1226682764,1,4,12.9,satellite,0.74,269,Le Bac et bord du port,"1, Rue des Voiliers"
+1226682765,2,2,6.5,satellite,0.60,135,Le Bac et bord du port,"2, Avenue des Croisières"
+1226682766,1,2,7.8,satellite,0.70,293,Le Bac et bord du port,"2, Quai du Large"
+1226682767,2,2,6.0,satellite,0.62,303,Le Bac et bord du port,"14, Quai du Môle"
+1226682769,2,2,,règle du quartier,0.37,293,Le Bac et bord du port,"8, Avenue des Croisières"
+1226682770,1,1,,règle du quartier,0.40,113,Le Bac et bord du port,"4, Rue des Marins"
+1226682773,1,1,5.0,satellite,0.72,105,Le Bac et bord du port,"3, Rue des Voiliers"
+1226683580,1,1,,règle du quartier,0.28,320,Le Bac et bord du port,"2, Quai des Pêcheurs"
+1226683584,1,1,,règle du quartier,0.13,242,Le Bac et bord du port,"2, Rue du Sextant"
+1226683585,1,1,,règle du quartier,0.07,149,Le Bac et bord du port,"4, Rue du Sextant"
+1226683586,1,1,,règle du quartier,0.30,116,Le Bac et bord du port,"1, Rue du Sextant"
+1226683587,1,1,,règle du quartier,0.03,200,Le Bac et bord du port,"3, Rue de Trapani"
+1226683588,5,2,8.3,satellite,0.59,984,Khereddine,"2, Rue Haroun Errachid"
+1226683589,2,1,4.6,satellite,0.66,320,Khereddine,"14, Rue El Mamoun"
+1226683590,2,1,5.0,satellite,0.70,316,Khereddine,"5, Rue Haroun Errachid"
+1226683591,2,2,7.8,satellite,0.66,120,Khereddine,"3, Rue Haroun Errachid"
+1226683592,3,3,9.9,satellite,0.61,324,Khereddine,"1, Rue Haroun Errachid"
+1226683593,2,2,7.8,satellite,0.67,207,Khereddine,
+1226683594,2,2,8.0,satellite,0.70,469,Khereddine,"6, Rue du Général Khaireddine"
+1226683595,2,1,5.0,satellite,0.66,411,Khereddine,"7, Rue du Général Khaireddine"
+1226683596,4,3,10.0,satellite,0.72,685,Khereddine,"7, Rue Mohamed Ali"
+1226683597,1,2,7.4,satellite,0.74,101,Khereddine,
+1226683598,2,3,11.3,satellite,0.78,302,Khereddine,"10, Rue Habib Thameur"
+1226683599,3,2,7.0,satellite,0.64,233,Khereddine,"12, Rue Habib Thameur"
+1226683600,2,3,11.8,satellite,0.69,795,Khereddine,"8, Rue Mohamed Ali"
+1226683601,3,2,8.0,satellite,0.76,330,Khereddine,"4, Rue Habib Thameur"
+1226683602,2,2,8.0,satellite,0.73,604,Khereddine,"5, Rue Ferid El Atrach"
+1226683605,1,1,3.8,satellite,0.46,134,Khereddine,"1, Rue Ferid El Atrach"
+1226683606,2,4,14.2,satellite,0.69,413,Khereddine,"63, Avenue Habib Bourguiba"
+1226683607,2,3,11.0,satellite,0.69,306,Khereddine,"4, Rue Abou El Kacem Chebbi"
+1226683608,1,3,12.4,satellite,0.70,189,Khereddine,"2, Rue Abou El Kacem Chebbi"
+1226683609,1,3,9.3,satellite,0.72,243,Khereddine,"4, Rue du Canal"
+1226683610,2,3,11.3,satellite,0.70,454,Khereddine,"67, Avenue Habib Bourguiba"
+1226683611,4,5,17.9,satellite,0.61,1288,Khereddine,"64, Avenue Habib Bourguiba"
+1226683612,5,3,11.9,satellite,0.64,348,Khereddine,"62, Avenue Habib Bourguiba"
+1226683613,3,3,12.0,satellite,0.73,558,Khereddine,"3, Rue Ali Belhouane"
+1226683614,1,1,5.0,satellite,0.63,159,Khereddine,"1, Impasse Remada"
+1226683615,1,1,5.6,satellite,0.68,194,Khereddine,"4, Impasse Remada"
+1226683616,3,3,10.0,satellite,0.73,565,Khereddine,"2, Rue Ali Belhouane"
+1226683617,2,3,10.1,satellite,0.74,322,Khereddine,"4, Rue Ali Belhouane"
+1226683618,2,3,11.4,satellite,0.76,411,Khereddine,"10, Rue El Mamoun"
+1226683619,3,3,9.5,satellite,0.69,258,Khereddine,"8, Rue El Mamoun"
+1226683620,1,1,4.5,satellite,0.51,220,Khereddine,"8, Rue Ali Belhouane"
+1226683621,1,3,10.5,satellite,0.87,218,Khereddine,"6, Rue Ali Belhouane"
+1226683622,4,3,11.8,satellite,0.85,254,Khereddine,"11, Rue Habib Thameur"
+1226683623,2,2,8.0,satellite,0.63,331,Khereddine,"7, Rue Habib Thameur"
+1226683624,3,2,9.1,satellite,0.60,301,Khereddine,"1, Rue Habib Thameur"
+1226683625,2,3,9.4,satellite,0.71,283,Khereddine,"7, Rue Ferid El Atrach"
+1226683626,1,2,7.7,satellite,0.65,189,Khereddine,"5, Rue du Général Khaireddine"
+1226683627,3,1,5.6,satellite,0.63,146,Khereddine,"6, Rue Mohamed Ali"
+1226683628,1,3,10.5,satellite,0.70,146,Khereddine,"8, Rue Habib Thameur"
+1226683629,1,1,,règle du quartier,0.44,127,Khereddine,"12, Rue El Mamoun"
+1226683910,3,2,6.0,satellite,0.67,130,Khereddine,"2, Rue Habib Thameur"
+1226683911,2,1,3.8,satellite,0.60,107,Khereddine,"6, Rue Habib Thameur"
+1226683912,1,2,6.1,satellite,0.71,126,Khereddine,"9, Rue du Général Khaireddine"
+1226683913,2,1,4.0,satellite,0.62,60,Khereddine,
+1226683914,3,2,8.5,satellite,0.70,101,Avenue Franklin-Roosevelt,"1, Rue Mohamed Ali"
+1226683915,2,2,,règle du quartier,0.12,37,Avenue Franklin-Roosevelt,"9, Rue Ferid El Atrach"
+1226683916,2,1,2.6,satellite,0.53,116,Khereddine,
+1226683917,2,2,,règle du quartier,0.38,50,Khereddine,"9, Rue Habib Thameur"
+1226683918,1,1,5.5,satellite,0.75,72,Khereddine,"3, Impasse Remada"
+1226683919,2,1,3.0,satellite,0.61,85,Khereddine,"5, Impasse Remada"
+1226683920,1,1,,règle du quartier,0.43,28,Khereddine,"7, Impasse Remada"
+1226683921,3,2,7.5,satellite,0.57,72,Khereddine,"65, Avenue Habib Bourguiba"
+1226683922,3,3,11.8,satellite,0.63,114,Khereddine,
+1226683923,2,2,,règle du quartier,0.45,62,Khereddine,
+1226683924,2,1,5.5,satellite,0.82,127,Khereddine,"8, Rue Abou El Kacem Chebbi"
+1226683925,1,2,6.1,satellite,0.82,113,Khereddine,"2, Rue El Mamoun"
+1226683926,1,2,8.0,satellite,0.75,203,Khereddine,"4, Rue El Mamoun"
+1226683927,1,1,,règle du quartier,0.30,44,Khereddine,"3, Rue Ferid El Atrach"
+1226683928,3,3,,règle du quartier,0.09,32,Khereddine,"6, Rue Abou El Kacem Chebbi"
+1226683929,1,1,4.1,satellite,0.60,90,Khereddine,"2, Rue du Canal"
+1226683930,1,1,,règle du quartier,0.13,16,Khereddine,"5, Rue Habib Thameur"
+1226683931,1,1,,règle du quartier,0.15,17,Khereddine,"3, Rue du Général Khaireddine"
+1226683932,1,1,,règle du quartier,0.17,130,Khereddine,
+1226683933,1,1,,règle du quartier,0.33,107,Khereddine,
+1226683934,1,2,6.0,satellite,0.55,70,Khereddine,
+1226683938,3,3,,règle du quartier,0.06,55,Avenue Franklin-Roosevelt,"4, Rue Franklin Roosevelt"
+1226683939,3,4,14.8,satellite,0.87,376,Petite Sicile,
+1226683940,2,2,,règle du quartier,0.16,36,Petite Sicile,"6, Rue Hammadi Ben Ammar"
+1226683941,1,2,8.3,satellite,0.60,219,Le Bac et bord du port,"4, Quai des Pêcheurs"
+1226683942,1,3,10.8,satellite,0.60,135,Le Bac et bord du port,"5, Quai du Large"
+1365102740,2,2,8.0,satellite,0.57,770,Khereddine,"4, Rue Haroun Errachid"
+1365102741,2,2,8.1,satellite,0.62,309,Khereddine,"9, Rue Haroun Errachid"
+1365102742,3,3,10.1,satellite,0.69,500,Khereddine,"8, Rue du Général Khaireddine"
+1365102743,2,2,8.8,satellite,0.67,390,Khereddine,"10, Rue du Général Khaireddine"
+1365102744,2,3,11.0,satellite,0.63,253,Khereddine,"12, Rue du Général Khaireddine"
+1365102745,2,3,10.9,satellite,0.63,599,Khereddine,"14, Rue Habib Thameur"
+1365102746,2,3,11.9,satellite,0.72,337,Khereddine,"13, Rue Mohamed Ali"
+1365102747,2,4,13.0,satellite,0.68,424,Khereddine,"13, Rue Habib Thameur"
+1365102748,2,4,12.6,satellite,0.81,151,Khereddine,"2, Impasse du Bain"
+1365102749,3,3,9.5,satellite,0.62,314,Khereddine,"4, Impasse du Bain"
+1365102750,2,3,11.0,satellite,0.71,230,Khereddine,
+1365102751,3,3,10.5,satellite,0.62,274,Khereddine,"12, Rue Ali Belhouane"
+1365102752,2,3,12.1,satellite,0.84,414,Khereddine,"7, Rue Ali Belhouane"
+1365102753,2,2,7.9,satellite,0.74,342,Khereddine,"10, Rue Abou El Kacem Chebbi"
+1365102754,2,3,11.8,satellite,0.74,313,Khereddine,"12, Rue Abou El Kacem Chebbi"
+1365102755,2,3,10.9,satellite,0.71,224,Khereddine,"14, Rue Abou El Kacem Chebbi"
+1365102756,3,3,10.4,satellite,0.75,531,Khereddine,"77, Avenue Habib Bourguiba"
+1365102757,1,2,8.9,satellite,0.62,238,Khereddine,"4, Rue Abou Tammam"
+1365102758,1,3,9.8,satellite,0.68,150,Khereddine,"20, Rue Abou El Kacem Chebbi"
+1365102759,1,1,,règle du quartier,0.09,34,Khereddine,"6, Rue Abou Tammam"
+1365102760,1,1,,règle du quartier,0.30,31,Khereddine,
+1365102761,1,2,7.0,satellite,0.68,257,Khereddine,"15, Rue Abou El Kacem Chebbi"
+1365102762,1,1,5.1,satellite,0.75,192,Khereddine,"2, Rue Abou Tammam"
+1365102763,1,2,8.6,satellite,0.79,188,Khereddine,"11, Rue Abou El Kacem Chebbi"
+1365102764,2,3,9.5,satellite,0.77,418,Khereddine,"1, Rue El Mamoun"
+1365102765,1,3,9.8,satellite,0.57,122,Khereddine,"7, Rue Abou El Kacem Chebbi"
+1365102766,1,3,9.6,satellite,0.77,161,Khereddine,"10, Rue du Canal"
+1365102767,1,2,8.8,satellite,0.71,248,Khereddine,"8, Rue du Canal"
+1365102768,2,2,7.3,satellite,0.65,269,Khereddine,"13, Rue Abou El Kacem Chebbi"
+1365102769,1,1,4.1,satellite,0.58,85,Khereddine,"9, Rue Abou El Kacem Chebbi"
+1365102770,1,1,,règle du quartier,0.50,22,Khereddine,
+1365102771,1,3,12.3,satellite,0.78,228,Khereddine,"3, Rue Abou Tammam"
+1365102772,1,2,7.8,satellite,0.66,201,Khereddine,"17, Rue Abou El Kacem Chebbi"
+1365102773,1,2,8.4,satellite,0.72,118,Khereddine,"4, Rue de la Gare"
+1365102774,1,3,10.4,satellite,0.64,202,Khereddine,"5, Rue Ali Belhouane"
+1365102775,2,4,13.0,satellite,0.73,450,Khereddine,"9, Rue Ali Belhouane"
+1365102776,1,1,,règle du quartier,0.18,48,Khereddine,"10, Rue Abou Tammam"
+1365102777,1,2,8.9,satellite,0.71,55,Khereddine,"8, Rue Abou Tammam"
+1365102778,2,2,7.9,satellite,0.77,185,Khereddine,"18, Rue Ali Belhouane"
+1365102779,1,2,9.0,satellite,0.83,228,Khereddine,"17, Rue Habib Thameur"
+1365102780,1,1,3.5,satellite,0.51,103,Khereddine,
+1365102781,3,3,12.1,satellite,0.74,327,Khereddine,"11, Rue Mohamed Ali"
+1365102782,1,3,12.0,satellite,0.82,217,Khereddine,"15, Rue Mohamed Ali"
+1365102783,1,2,8.8,satellite,0.77,152,Khereddine,"17, Rue Mohamed Ali"
+1365102784,3,3,9.5,satellite,0.78,426,Khereddine,"16, Rue Habib Thameur"
+1365102785,2,2,,règle du quartier,0.42,30,Khereddine,"18, Rue Habib Thameur"
+1365102786,3,3,12.1,satellite,0.86,381,Khereddine,"22, Rue Habib Thameur"
+1365102787,2,4,14.5,satellite,0.70,337,Khereddine,"12, Rue Mohamed Ali"
+1365102788,1,1,4.5,satellite,0.62,92,Khereddine,"7, Rue Haroun Errachid"
+1365102789,3,3,11.9,satellite,0.68,456,Khereddine,"8, Impasse de la Plage"
+1365637967,3,2,8.9,satellite,0.65,1039,Petite Sicile,"3, Rue de Palestine"
+1365637969,2,1,4.7,satellite,0.53,42,Petite Sicile,"2, Impasse Apolon"
+1365637970,1,1,4.4,satellite,0.53,218,Petite Sicile,"4, Impasse Apolon"
+1365637971,2,1,4.3,satellite,0.74,65,Petite Sicile,"2, Rue Justinien"
+1365637972,1,1,,règle du quartier,0.17,22,Petite Sicile,"4, Rue Scipion"
+1365637973,1,1,,règle du quartier,0.00,163,Le Bac et bord du port,
+1365637974,1,1,,règle du quartier,0.08,150,Petite Sicile,"2, Avenue Habib Bourguiba"
+1365637976,2,2,7.5,satellite,0.87,92,"Centre, avenue Habib-Bourguiba","4, Rue El Jazzar"
+1365637977,4,1,5.8,satellite,0.63,125,"Centre, avenue Habib-Bourguiba","9, Avenue Habib Bourguiba"
+1365637978,2,2,7.8,satellite,0.74,79,Petite Sicile,"2, Rue de Palestine"
+1365637980,1,1,,règle du quartier,0.17,105,La Goulette Neuve,
+1365637981,1,2,8.3,satellite,0.66,75,La Goulette Neuve,
+1365637982,1,1,,règle du quartier,0.41,55,La Goulette Neuve,
+1365637983,3,3,9.5,satellite,0.75,465,La Goulette Neuve,"2, Rue El Moutanabbi"
+1365637984,4,3,12.5,satellite,0.64,289,Avenue Franklin-Roosevelt,"55, Avenue de la République"
+1365637986,3,3,11.1,satellite,0.55,181,Avenue Franklin-Roosevelt,"1, Rue des Dauphins"
+1365637987,4,2,9.0,satellite,0.59,302,Avenue Franklin-Roosevelt,"74, Avenue Franklin Roosevelt"
+1365637988,1,1,5.5,satellite,0.84,117,Casino,"16, Rue de Marrakech"
+1365637989,2,4,12.6,satellite,0.60,113,Casino,"2, Rue Chedly Khaznadar"
+1365637990,2,2,6.5,satellite,0.68,90,Casino,"14, Rue de Marrakech"
+1365637991,2,2,,règle du quartier,0.65,32,Casino,"3, Rue de Paris"
+1365637992,1,2,9.1,satellite,0.70,244,Khereddine,"10, Rue Mohamed Ali"
+1365637993,3,3,9.4,satellite,0.66,537,Khereddine,"10, Rue Haroun Errachid"
+1365637994,3,3,9.3,satellite,0.68,349,Khereddine,"14, Rue du Général Khaireddine"
+1365637995,3,1,5.0,satellite,0.64,252,Khereddine,"13, Rue Abou Tammam"
+1365637996,1,3,10.8,satellite,0.64,179,Khereddine,"11, Rue du Général Khaireddine"
+1365637997,3,3,9.5,satellite,0.76,377,Khereddine,"15, Rue du Général Khaireddine"
+1365637998,3,3,9.3,satellite,0.64,268,Khereddine,"17, Rue du Général Khaireddine"
+1365637999,1,2,8.9,satellite,0.62,177,Khereddine,"18, Rue Mohamed Ali"
+1365638000,2,4,12.8,satellite,0.74,310,Khereddine,"13, Rue du Général Khaireddine"
+1365638001,5,3,11.3,satellite,0.65,505,Khereddine,"14, Rue Mohamed Ali"
+1365638002,3,3,10.1,satellite,0.71,1246,Khereddine,"19, Rue Habib Thameur"
+1365638003,3,2,9.1,satellite,0.74,256,Khereddine,"16, Rue Abou El Kacem Chebbi"
+1365638004,3,4,13.3,satellite,0.61,552,Khereddine,"75, Avenue Habib Bourguiba"
+1365638005,1,2,8.8,satellite,0.72,502,Le Bac et bord du port,"7, Quai du Large"
+1365638006,1,2,6.0,satellite,0.68,92,Le Bac et bord du port,"20, Quai du Môle"
+1365638007,1,1,,règle du quartier,0.32,45,Le Bac et bord du port,"3, Quai du Large"
+1365638008,1,1,,règle du quartier,0.43,32,Le Bac et bord du port,"1, Quai du Môle"
+1365638009,1,1,,règle du quartier,0.36,110,Le Bac et bord du port,"2, Impasse du Compas"
+1365638010,1,1,4.8,satellite,0.59,67,Le Bac et bord du port,"4, Rue de la Vigie"
+1365638013,1,1,5.5,satellite,0.56,190,Le Bac et bord du port,"6, Boulevard du Port"
+1365839885,1,2,9.1,satellite,0.90,3957,Le Bac et bord du port,"2, Impasse des Aigrettes"
+1365839887,1,3,10.5,satellite,0.91,1230,Le Bac et bord du port,"4, Impasse des Aigrettes"
+1365839888,1,2,6.0,satellite,0.53,248,Le Bac et bord du port,"7, Quai des Pêcheurs"
+1365839889,2,3,9.9,satellite,0.74,213,Khereddine,"4, Impasse de la Plage"
+1365839890,2,1,5.0,satellite,0.70,328,Khereddine,"11, Rue Abou Tammam"
+1365839891,2,2,,règle du quartier,0.22,83,Khereddine,"8, Rue Haroun Errachid"
+1365839892,1,1,,règle du quartier,0.23,153,Khereddine,
+1365839893,3,3,11.4,satellite,0.65,647,Khereddine,"2, Impasse de la Plage"
+1365839894,2,3,11.5,satellite,0.69,194,Khereddine,"14, Rue Ali Belhouane"
+1365839895,1,2,7.5,satellite,0.81,234,Khereddine,"16, Rue Ali Belhouane"
+1365839896,3,2,8.3,satellite,0.58,334,Khereddine,"12, Rue Abou Tammam"
+1365839897,1,1,,règle du quartier,0.31,53,Khereddine,"14, Rue Abou Tammam"
+1365839898,1,1,,règle du quartier,0.48,27,Khereddine,"16, Rue Mohamed Ali"
+1365839899,2,2,,règle du quartier,0.07,34,Khereddine,"14, Rue Haroun Errachid"
+1365839900,1,1,,règle du quartier,0.17,21,Khereddine,"12, Rue Haroun Errachid"
+1365839901,1,1,,règle du quartier,0.54,35,Khereddine,"6, Rue Haroun Errachid"
+1365839902,1,1,,règle du quartier,0.11,52,Khereddine,"11, Rue Haroun Errachid"
+1365839903,2,2,,règle du quartier,0.13,32,Khereddine,"6, Impasse de la Plage"
+1365839904,1,1,5.0,satellite,0.82,168,Khereddine,"18, Rue du Général Khaireddine"
+1365839905,1,1,4.4,satellite,0.81,102,Khereddine,"16, Rue du Général Khaireddine"
+1365839906,1,1,4.9,satellite,0.50,93,Khereddine,"3, Impasse de la Plage"
+1365839907,1,1,5.0,satellite,0.66,142,Khereddine,"1, Impasse de la Plage"
+1365839908,1,1,5.3,satellite,0.58,53,Khereddine,"20, Rue du Général Khaireddine"
+1365839909,1,1,5.5,satellite,0.51,167,Khereddine,"22, Rue du Général Khaireddine"
+1365839910,1,1,5.6,satellite,0.52,99,Khereddine,"24, Rue du Général Khaireddine"
+1365839911,2,1,3.5,satellite,0.57,56,Khereddine,
+1365839912,2,5,19.0,satellite,0.72,403,Khereddine,
+1365839913,2,4,13.1,satellite,0.65,390,Khereddine,"5, Impasse de la Plage"
+1365839914,1,1,,règle du quartier,0.04,31,Khereddine,"7, Impasse de la Plage"
+1365839915,2,4,13.6,satellite,0.63,270,Khereddine,"32, Rue Habib Thameur"
+1365839916,1,4,13.7,satellite,0.63,226,Khereddine,"30, Rue Habib Thameur"
+1365839917,1,1,5.5,satellite,0.56,109,Khereddine,"28, Rue Habib Thameur"
+1365839918,1,2,7.6,satellite,0.80,110,Khereddine,"26, Rue Habib Thameur"
+1365839919,1,2,8.4,satellite,0.73,181,Khereddine,"24, Rue Habib Thameur"
+1365839920,3,3,11.5,satellite,0.67,232,Khereddine,"23, Rue Habib Thameur"
+1365839921,1,2,9.0,satellite,0.75,256,Khereddine,"25, Rue Habib Thameur"
+1365839922,2,4,12.8,satellite,0.72,314,Khereddine,"34, Rue Habib Thameur"
+1365839923,3,3,10.6,satellite,0.74,630,Khereddine,"23, Rue Mohamed Ali"
+1365839924,2,2,,règle du quartier,0.41,37,Khereddine,
+1365839925,2,4,13.3,satellite,0.71,725,Khereddine,"9, Rue Abou Tammam"
+1365839926,2,2,,règle du quartier,0.28,44,Khereddine,"21, Rue Habib Thameur"
+1365839927,2,3,10.2,satellite,0.81,52,Khereddine,"4, Impasse El Bayrouni"
+1365839928,2,2,,règle du quartier,0.33,69,Khereddine,"6, Impasse El Bayrouni"
+1365839929,1,2,6.6,satellite,0.84,126,Khereddine,"3, Impasse El Bayrouni"
+1365839930,1,3,9.4,satellite,0.80,195,Khereddine,"1, Impasse El Bayrouni"
+1365839931,1,3,10.0,satellite,0.87,101,Khereddine,"6, Rue du Docteur Skolly"
+1365839932,3,3,9.6,satellite,0.84,285,Khereddine,"26, Rue Ali Belhouane"
+1365839933,1,1,4.9,satellite,0.61,177,Khereddine,"2, Impasse El Bayrouni"
+1365839934,1,3,9.4,satellite,0.86,106,Khereddine,"2, Impasse Abou Tammam"
+1365839935,1,4,12.7,satellite,0.67,154,Khereddine,"11, Rue Ali Belhouane"
+1365841026,1,1,,règle du quartier,0.43,66,Khereddine,"1, Impasse Abou Tammam"
+1365841027,3,5,17.0,satellite,0.67,429,Khereddine,"72, Avenue Habib Bourguiba"
+1365841028,3,2,8.9,satellite,0.74,204,Khereddine,"68, Avenue Habib Bourguiba"
+1365841029,3,4,14.4,satellite,0.55,302,Khereddine,"66, Avenue Habib Bourguiba"
+1365841030,1,2,8.5,satellite,0.76,144,Khereddine,"1, Impasse Ahmed Kheireddine"
+1365841031,1,2,8.0,satellite,0.57,146,Khereddine,"3, Impasse Ahmed Kheireddine"
+1365841032,2,3,9.5,satellite,0.79,148,Khereddine,"5, Impasse du Bain"
+1365841033,1,3,10.6,satellite,0.58,231,Khereddine,"3, Impasse du Bain"
+1365841034,1,2,7.9,satellite,0.77,149,Khereddine,"3, Rue El Mamoun"
+1365841035,1,1,,règle du quartier,0.11,28,Khereddine,"1, Impasse du Bain"
+1365841036,1,1,,règle du quartier,0.23,41,Khereddine,
+1365841037,1,1,,règle du quartier,0.15,25,Khereddine,"10, Rue Ali Belhouane"
+1365841038,1,1,,règle du quartier,0.49,36,Khereddine,"2, Impasse Ahmed Kheireddine"
+1365841039,2,5,16.5,satellite,0.73,308,Khereddine,"69, Avenue Habib Bourguiba"
+1365841040,2,4,13.6,satellite,0.65,304,Khereddine,"71, Avenue Habib Bourguiba"
+1365841041,1,2,7.3,satellite,0.68,126,Khereddine,
+1365841042,1,2,8.0,satellite,0.84,108,Khereddine,"73, Avenue Habib Bourguiba"
+1365841043,1,2,9.0,satellite,0.66,114,Khereddine,"70, Avenue Habib Bourguiba"
+1365841044,1,2,6.4,satellite,0.81,139,Khereddine,"7, Rue Abou Tammam"
+1365841045,2,3,11.9,satellite,0.73,169,Khereddine,"20, Rue Ali Belhouane"
+1365841046,1,1,4.9,satellite,0.53,98,Khereddine,
+1365841047,2,3,11.1,satellite,0.64,150,Khereddine,"22, Rue Ali Belhouane"
+1365841048,3,2,9.1,satellite,0.64,172,Khereddine,"24, Rue Ali Belhouane"
+1365841049,1,3,9.3,satellite,0.76,212,Khereddine,"13, Rue Ali Belhouane"
+1365841050,1,4,12.8,satellite,0.72,180,Khereddine,"15, Rue Ali Belhouane"
+1365841051,1,1,5.0,satellite,0.65,59,Khereddine,"6, Impasse Abou Tammam"
+1365841052,2,2,8.8,satellite,0.79,282,Khereddine,"17, Rue Ali Belhouane"
+1365841053,2,3,9.9,satellite,0.74,256,Khereddine,
+1365841054,1,2,8.9,satellite,0.56,253,Khereddine,"2, Rue du Docteur Skolly"
+1365841055,2,3,11.6,satellite,0.81,215,Khereddine,"76, Avenue Habib Bourguiba"
+1365841056,1,3,11.6,satellite,0.71,236,Khereddine,"74, Avenue Habib Bourguiba"
+1365841057,1,1,,règle du quartier,0.38,28,Khereddine,
+1365841058,1,2,9.0,satellite,0.90,125,Khereddine,"78, Avenue Habib Bourguiba"
+1365841059,3,2,8.0,satellite,0.71,230,Khereddine,"80, Avenue Habib Bourguiba"
+1365841060,2,2,8.6,satellite,0.59,276,Khereddine,"82, Avenue Habib Bourguiba"
+1365841061,2,2,7.4,satellite,0.75,139,Khereddine,"19, Rue Ali Belhouane"
+1365841062,1,2,8.5,satellite,0.85,169,Khereddine,"28, Rue Ali Belhouane"
+1365841063,1,1,2.2,satellite,0.49,66,Khereddine,"79, Avenue Habib Bourguiba"
+1365841064,2,2,6.0,satellite,0.60,278,Khereddine,
+1365841065,2,2,8.5,satellite,0.75,408,Khereddine,"24, Rue Abou El Kacem Chebbi"
+1365841066,1,2,7.6,satellite,0.73,140,Khereddine,"21, Rue Abou El Kacem Chebbi"
+1365841067,1,2,7.0,satellite,0.72,143,Khereddine,"19, Rue Abou El Kacem Chebbi"
+1365841068,1,3,9.5,satellite,0.78,89,Khereddine,
+1365841069,2,2,7.6,satellite,0.66,514,Khereddine,"8, Rue de la Gare"
+1365841070,1,2,8.5,satellite,0.68,260,Khereddine,"10, Rue de la Gare"
+1365841071,1,2,8.1,satellite,0.75,213,Khereddine,"23, Rue Abou El Kacem Chebbi"
+1365841072,2,3,10.9,satellite,0.60,138,Khereddine,"6, Rue de la Gare"
+1365841073,1,1,,règle du quartier,0.13,21,Khereddine,"1, Rue Abou Tammam"
+1365841074,1,1,,règle du quartier,0.12,35,Khereddine,"2, Rue de la Gare"
+1365841075,2,3,10.9,satellite,0.65,181,Khereddine,"18, Rue Abou El Kacem Chebbi"
+1365841076,2,6,20.8,satellite,0.77,518,Khereddine,"60, Avenue Habib Bourguiba"
+1365841077,1,2,7.5,satellite,0.75,155,Khereddine,"2, Impasse Remada"
+1365841078,1,3,9.6,satellite,0.76,171,Khereddine,"1, Rue Ali Belhouane"
+1365841079,3,3,12.1,satellite,0.69,1316,Khereddine,"21, Rue Mohamed Ali"
+1365841080,2,2,,règle du quartier,0.28,32,Khereddine,"9, Rue Mohamed Ali"
+1365841416,2,1,5.3,satellite,0.45,56,Khereddine,"5, Rue Abou Tammam"
+1365841417,1,1,,règle du quartier,0.19,20,Khereddine,"4, Impasse Abou Tammam"
+1365841418,2,2,,règle du quartier,0.44,262,Khereddine,"4, Rue du Docteur Skolly"
+1365841419,1,2,7.0,satellite,0.79,186,Khereddine,"1, Rue du Docteur Skolly"
+1365841420,3,3,10.0,satellite,0.66,644,Khereddine,"23, Rue Ali Belhouane"
+1365841421,2,3,10.9,satellite,0.67,255,Khereddine,"21, Rue Ali Belhouane"
+1365841422,3,3,10.6,satellite,0.67,276,Khereddine,"30, Rue Ali Belhouane"
+1365841423,3,2,7.9,satellite,0.65,294,Khereddine,"32, Rue Ali Belhouane"
+1365841424,3,2,8.6,satellite,0.76,254,Khereddine,"2, Rue Ibrahim Ibn El Aghleb"
+1365841425,1,2,8.5,satellite,0.71,123,Khereddine,
+1365841426,1,3,9.5,satellite,0.78,217,Khereddine,"29, Rue Habib Thameur"
+1365841427,1,2,7.3,satellite,0.61,111,Khereddine,
+1365841428,1,2,7.0,satellite,0.76,110,Khereddine,"31, Rue Habib Thameur"
+1365841429,2,3,9.4,satellite,0.70,207,Khereddine,"7, Rue du Docteur Skolly"
+1365841430,3,2,7.9,satellite,0.71,45,Khereddine,"5, Rue du Docteur Skolly"
+1365841431,1,1,,règle du quartier,0.34,25,Khereddine,
+1365841432,2,3,12.5,satellite,0.80,225,Khereddine,"27, Rue Habib Thameur"
+1365841433,2,3,10.4,satellite,0.60,273,Khereddine,"4, Rue du 13 Août"
+1365841434,3,2,9.0,satellite,0.67,531,Khereddine,"2, Rue du 13 Août"
+1365841435,1,3,10.4,satellite,0.69,153,Khereddine,"3, Rue du 13 Août"
+1365841436,2,2,8.9,satellite,0.65,377,Khereddine,"1, Rue du 13 Août"
+1365841437,1,3,12.1,satellite,0.74,86,Khereddine,"5, Rue du 13 Août"
+1365841438,1,3,11.9,satellite,0.80,145,Khereddine,"7, Rue du 13 Août"
+1365841439,1,1,5.0,satellite,0.61,214,Khereddine,"6, Rue Ibrahim Ibn El Aghleb"
+1365841440,1,1,,règle du quartier,0.51,23,Khereddine,
+1365841441,3,2,7.4,satellite,0.72,167,Khereddine,"24, Rue Mohamed Ali"
+1365841442,2,1,4.8,satellite,0.69,197,Khereddine,"26, Rue Mohamed Ali"
+1365841443,2,1,5.5,satellite,0.77,111,Khereddine,"22, Rue Mohamed Ali"
+1365841444,3,2,9.1,satellite,0.83,297,Khereddine,"9, Rue du 13 Août"
+1365841445,1,4,12.6,satellite,0.71,258,Khereddine,"3, Rue Ibrahim Ibn El Aghleb"
+1365841446,1,3,9.4,satellite,0.81,186,Khereddine,"30, Rue Mohamed Ali"
+1365841447,1,2,9.0,satellite,0.79,111,Khereddine,"21, Rue du Général Khaireddine"
+1365841448,1,3,9.4,satellite,0.73,101,Khereddine,"19, Rue du Général Khaireddine"
+1365841449,3,1,3.0,satellite,0.53,85,Khereddine,"28, Rue Mohamed Ali"
+1365841450,1,1,,règle du quartier,0.34,19,Khereddine,"4, Rue Ibrahim Ibn El Aghleb"
+1365841451,1,2,7.0,satellite,0.78,163,Khereddine,"27, Rue Mohamed Ali"
+1365841452,3,2,8.4,satellite,0.80,247,Khereddine,"38, Rue Habib Thameur"
+1365841453,3,2,7.0,satellite,0.68,365,Khereddine,"36, Rue Habib Thameur"
+1365841454,2,3,10.5,satellite,0.71,458,Khereddine,"9, Rue du Docteur Skolly"
+1365841455,3,2,6.8,satellite,0.77,233,Khereddine,"11, Rue du Docteur Skolly"
+1365841456,3,3,,règle du quartier,0.09,36,Khereddine,"25, Rue Mohamed Ali"
+1365841457,1,1,,règle du quartier,0.11,22,Khereddine,
+1365841458,3,3,10.1,satellite,0.64,397,Khereddine,"3, Rue du Docteur Skolly"
+1365841459,2,3,11.6,satellite,0.63,167,Khereddine,"1, Rue Ibrahim Ibn El Aghleb"
+1365841460,2,3,11.3,satellite,0.77,162,Khereddine,"29, Rue Mohamed Ali"
+1365841461,3,1,3.0,satellite,0.47,73,Khereddine,"31, Rue Mohamed Ali"
+1365841462,1,4,13.6,satellite,0.71,178,Khereddine,"35, Rue Mohamed Ali"
+1365841463,1,2,8.5,satellite,0.77,156,Khereddine,"40, Rue Habib Thameur"
+1365841464,3,2,8.7,satellite,0.81,319,Khereddine,"33, Rue Habib Thameur"
+1365841465,2,4,13.4,satellite,0.76,188,Khereddine,"33, Rue Mohamed Ali"
+1365842707,2,2,,règle du quartier,0.38,50,Casino,
+1365842708,1,1,,règle du quartier,0.23,48,Casino,
+1365842709,1,1,2.4,satellite,0.46,42,Casino,"1, Digue du Lac"
+1365842710,1,1,,règle du quartier,0.25,34,Casino,
+1365842711,2,1,3.5,satellite,0.46,58,La Goulette Neuve,"7, Rue de l'Avenir"
+1365842712,1,1,,règle du quartier,0.11,61,Casino,"14, Rue de l'Avenir"
+1365842713,1,1,,règle du quartier,0.29,53,Casino,
+1365842716,1,3,11.0,satellite,0.73,142,La Goulette Neuve,"1, Rue de Korbous"
+1365842717,1,1,5.1,satellite,0.50,61,Avenue Franklin-Roosevelt,
+1365842718,2,1,4.5,satellite,0.54,291,La Goulette Neuve,"5, Rue de Damas"
+1365842721,1,2,8.9,satellite,0.75,228,La Goulette Neuve,"11, Rue des Écoles"
+1365842722,1,2,8.5,satellite,0.83,135,La Goulette Neuve,
+1365842723,1,3,9.3,satellite,0.71,90,La Goulette Neuve,"4, Avenue du 2 Mars 1934"
+1365842724,1,3,9.4,satellite,0.67,158,La Goulette Neuve,"6, Avenue du 2 Mars 1934"
+1365842725,3,2,9.0,satellite,0.66,236,La Goulette Neuve,"4, Rue de Korbous"
+1365842726,2,3,11.2,satellite,0.74,113,La Goulette Neuve,"2, Rue de Korbous"
+1365842727,2,3,9.5,satellite,0.74,171,La Goulette Neuve,
+1365842728,2,1,5.0,satellite,0.65,99,La Goulette Neuve,"8, Avenue du 2 Mars 1934"
+1365842729,3,3,12.0,satellite,0.76,72,La Goulette Neuve,"10, Avenue du 2 Mars 1934"
+1365842730,3,2,8.6,satellite,0.63,139,La Goulette Neuve,"12, Avenue du 2 Mars 1934"
+1365842731,1,3,9.7,satellite,0.65,71,La Goulette Neuve,"3, Rue de Korbous"
+1365842732,1,2,6.5,satellite,0.74,137,La Goulette Neuve,"7, Rue de Korbous"
+1365842733,1,2,8.0,satellite,0.83,138,La Goulette Neuve,"5, Rue de Korbous"
+1365842734,1,2,7.0,satellite,0.69,76,La Goulette Neuve,
+1365842735,2,2,7.0,satellite,0.68,68,La Goulette Neuve,
+1365842736,1,1,,règle du quartier,0.64,18,La Goulette Neuve,
+1365842737,1,1,,règle du quartier,0.50,11,La Goulette Neuve,
+1365842738,1,2,8.3,satellite,0.68,128,La Goulette Neuve,"1, Rue de Tripoli"
+1365842739,1,1,,règle du quartier,0.34,21,La Goulette Neuve,
+1365842740,1,1,,règle du quartier,0.55,24,La Goulette Neuve,
+1365842741,4,1,5.7,satellite,0.51,88,"Centre, avenue Habib-Bourguiba","35, Avenue Habib Bourguiba"
+1365851620,2,2,,règle du quartier,0.41,38,Avenue Franklin-Roosevelt,
+1365851621,2,1,2.9,satellite,0.48,80,Petite Sicile,
+1365851622,1,1,,règle du quartier,0.07,17,Petite Sicile,"3, Rue de la Mosquée"
+1365851624,1,1,4.0,satellite,0.66,108,Le Bac et bord du port,"1, Rue du Bastion"
+1365851625,1,1,,règle du quartier,0.32,17,Le Bac et bord du port,
+1365851626,1,1,3.0,satellite,0.47,81,Le Bac et bord du port,"2, Rue des Filets"
+1365851627,1,1,,règle du quartier,0.16,78,Le Bac et bord du port,"3, Rue du Sextant"
+1365851628,1,1,,règle du quartier,0.22,33,Le Bac et bord du port,"2, Rue des Entrepôts"
+1365851629,1,1,,règle du quartier,0.35,78,Le Bac et bord du port,"4, Rue des Chalutiers"
+1365851630,1,2,9.1,satellite,0.74,2363,Le Bac et bord du port,"4, Rue du Bastion"
+1365851631,1,1,,règle du quartier,0.44,81,Le Bac et bord du port,"2, Rue du Bastion"
+1365851632,1,2,7.0,satellite,0.64,220,Le Bac et bord du port,"2, Rue des Marins"
+1365851633,1,4,13.4,satellite,0.76,460,Le Bac et bord du port,"1, Rue des Marins"
+1365851634,1,1,,règle du quartier,0.15,79,Le Bac et bord du port,"3, Rue des Marins"
+1365851635,2,1,4.5,satellite,0.50,231,Le Bac et bord du port,"5, Rue des Marins"
+1365851637,1,2,8.5,satellite,0.80,325,Le Bac et bord du port,"4, Quai du Môle"
+1365851638,1,3,9.9,satellite,0.73,168,Le Bac et bord du port,"6, Quai du Môle"
+1365851639,1,1,,règle du quartier,0.79,36,Le Bac et bord du port,"8, Quai du Môle"
+1365851640,1,1,,règle du quartier,0.64,33,Le Bac et bord du port,"6, Avenue des Croisières"
+1365851641,3,2,7.0,satellite,0.85,231,Le Bac et bord du port,"1, Avenue du 1er Juin 1955"
+1365851642,2,2,7.4,satellite,0.78,124,Le Bac et bord du port,
+1365851643,1,1,5.5,satellite,0.49,97,Le Bac et bord du port,
+1365851644,1,1,,règle du quartier,0.15,17,Le Bac et bord du port,
+1365851645,1,1,,règle du quartier,0.20,24,Le Bac et bord du port,
+1365939224,4,3,12.4,satellite,0.72,204,Avenue Franklin-Roosevelt,"62, Avenue Franklin Roosevelt"
+1365939225,4,4,12.6,satellite,0.74,223,Avenue Franklin-Roosevelt,"60, Avenue Franklin Roosevelt"
+1365939226,4,4,14.9,satellite,0.67,331,Avenue Franklin-Roosevelt,"58, Avenue Franklin Roosevelt"
+1365939227,5,5,18.9,satellite,0.64,438,Avenue Franklin-Roosevelt,"52, Avenue Franklin Roosevelt"
+1365939228,4,5,17.3,satellite,0.78,426,Avenue Franklin-Roosevelt,"54, Avenue Franklin Roosevelt"
+1365940014,4,3,11.9,satellite,0.66,417,Avenue Franklin-Roosevelt,"76, Avenue Franklin Roosevelt"
+1365940015,4,6,19.8,satellite,0.70,668,Avenue Franklin-Roosevelt,"78, Avenue Franklin Roosevelt"
+1365940016,4,4,,règle du quartier,0.39,335,Avenue Franklin-Roosevelt,"57, Avenue de la République"
+1365940017,1,1,,règle du quartier,0.09,27,Avenue Franklin-Roosevelt,"82, Avenue Franklin Roosevelt"
+1367354588,1,1,,règle du quartier,0.69,37,La Goulette Neuve,"7, Rue Hassen Bakkouch"
+1367354589,1,1,,règle du quartier,0.33,57,La Goulette Neuve,
+1367357724,3,2,6.0,satellite,0.55,143,Front de mer,"4, Rue de Nefta"
+1367357725,2,2,6.4,satellite,0.61,97,Front de mer,
+1367357727,2,3,12.3,satellite,0.70,170,Front de mer,"10, Rue El Farabi"
+1367357728,3,4,13.5,satellite,0.63,195,Avenue Franklin-Roosevelt,"8, Rue El Farabi"
+1367357729,3,4,15.3,satellite,0.72,298,Front de mer,"61, Avenue de la République"
+1367357730,3,4,14.0,satellite,0.55,318,Avenue Franklin-Roosevelt,"59, Avenue de la République"
+1367987489,2,2,9.0,satellite,0.57,105,Front de mer,"2, Rue de Soliman"
+1367987490,2,3,10.4,satellite,0.78,91,Front de mer,"4, Rue de Soliman"
+1367987491,4,3,11.8,satellite,0.74,182,Front de mer,"25, Avenue de la République"
+1367987492,4,3,11.0,satellite,0.69,142,Front de mer,"23, Avenue de la République"
+1367987493,4,4,,règle du quartier,0.42,297,Front de mer,"27, Avenue de la République"
+1367987494,4,4,,règle du quartier,0.44,271,Front de mer,"29, Avenue de la République"
+1367987495,3,3,10.3,satellite,0.65,133,Front de mer,"6, Rue de Soliman"
+1367987496,4,4,,règle du quartier,0.24,355,Front de mer,"26, Rue Hassen Bakkouch"
+1367987497,4,2,7.1,satellite,0.50,205,Front de mer,"7, Rue d'El Qods"
+1367987498,3,3,11.5,satellite,0.73,152,Front de mer,"33, Avenue de la République"
+1367987499,3,3,9.5,satellite,0.69,144,Front de mer,"31, Avenue de la République"
+1367987500,3,3,10.3,satellite,0.57,187,Front de mer,"35, Avenue de la République"
+1367987501,2,2,7.0,satellite,0.61,210,Front de mer,"37, Avenue de la République"
+1367987502,4,4,15.3,satellite,0.57,488,Front de mer,"2, Rue de Djerba"
+1367987504,3,2,7.5,satellite,0.54,266,Avenue Franklin-Roosevelt,"7, Rue Fattouma Bourguiba"
+1367987505,3,2,8.0,satellite,0.59,201,Avenue Franklin-Roosevelt,"9, Rue Ibn Rochd"
+1367987506,4,7,23.0,satellite,0.65,248,Avenue Franklin-Roosevelt,"56, Avenue Franklin Roosevelt"
+1367987507,3,3,9.4,satellite,0.75,286,Avenue Franklin-Roosevelt,"2, Rue des Mouettes"
+1369404577,4,3,12.5,satellite,0.72,209,Avenue Franklin-Roosevelt,"43, Avenue Franklin Roosevelt"
+1369404578,4,3,11.0,satellite,0.71,158,Avenue Franklin-Roosevelt,"45, Avenue Franklin Roosevelt"
+1369404580,4,2,8.3,satellite,0.68,794,Avenue Franklin-Roosevelt,"51, Avenue Franklin Roosevelt"
+1369404583,3,3,9.6,satellite,0.78,231,Avenue Franklin-Roosevelt,"10, Rue Chedly Khaznadar"
+1369404584,3,3,11.1,satellite,0.74,171,Avenue Franklin-Roosevelt,"20, Rue Cheikh Abdelaziz Thaalbi"
+1369404585,4,3,10.5,satellite,0.71,289,Avenue Franklin-Roosevelt,"35, Avenue Franklin Roosevelt"
+1369404586,4,4,13.6,satellite,0.61,172,Avenue Franklin-Roosevelt,"33, Avenue Franklin Roosevelt"
+1369404589,3,3,10.8,satellite,0.61,217,Avenue Franklin-Roosevelt,"5, Rue Ibn Rochd"
+1369404591,4,1,5.1,satellite,0.67,156,Avenue Franklin-Roosevelt,"27, Avenue Franklin Roosevelt"
+1369404597,2,3,11.8,satellite,0.69,161,Avenue Franklin-Roosevelt,"12, Rue Cheikh Abdelaziz Thaalbi"
+1369404601,4,3,9.8,satellite,0.73,184,Avenue Franklin-Roosevelt,"23, Avenue Franklin Roosevelt"
+1369407156,4,2,6.0,satellite,0.59,205,Avenue Franklin-Roosevelt,"21, Avenue Franklin Roosevelt"
+1369407157,3,3,10.5,satellite,0.76,197,Avenue Franklin-Roosevelt,"19, Avenue Franklin Roosevelt"
+1369407158,4,2,8.4,satellite,0.66,195,Avenue Franklin-Roosevelt,"17, Avenue Franklin Roosevelt"
+1369407159,4,2,7.4,satellite,0.65,182,Avenue Franklin-Roosevelt,"15, Avenue Franklin Roosevelt"
+1369407160,4,3,10.1,satellite,0.69,206,Avenue Franklin-Roosevelt,"6, Rue Cheikh Abdelaziz Thaalbi"
+1369407161,2,2,7.3,satellite,0.66,216,Avenue Franklin-Roosevelt,"8, Rue Cheikh Abdelaziz Thaalbi"
+1369407162,2,1,5.6,satellite,0.64,76,Avenue Franklin-Roosevelt,"3, Rue Abderrahman Mami"
+1369407163,3,2,7.0,satellite,0.58,115,Avenue Franklin-Roosevelt,"5, Rue Abderrahman Mami"
+1369407164,3,3,11.0,satellite,0.81,200,Avenue Franklin-Roosevelt,"24, Avenue Franklin Roosevelt"
+1369407165,4,3,9.4,satellite,0.56,232,Avenue Franklin-Roosevelt,"26, Avenue Franklin Roosevelt"
+1369407166,3,2,8.5,satellite,0.74,102,Avenue Franklin-Roosevelt,"2, Rue Fattouma Bourguiba"
+1369407167,4,1,5.1,satellite,0.63,112,Avenue Franklin-Roosevelt,"42, Avenue Franklin Roosevelt"
+1369407168,4,3,10.4,satellite,0.64,369,Front de mer,"43, Avenue de la République"
+1369407169,4,3,9.6,satellite,0.70,528,Front de mer,"41, Avenue de la République"
+1369407170,4,5,18.8,satellite,0.52,424,Front de mer,"65, Avenue de la République"
+1369407171,4,5,18.4,satellite,0.68,343,Front de mer,"63, Avenue de la République"
+1369407172,3,4,15.1,satellite,0.73,307,Front de mer,"11, Rue El Farabi"
+1369407173,5,3,10.6,satellite,0.70,381,Avenue Franklin-Roosevelt,"2, Rue Franklin Roosevelt"
+1369407174,2,2,8.9,satellite,0.71,235,Casino,"24, Rue Ibn Khaldoun"
+1369407175,3,3,11.5,satellite,0.69,174,Casino,"20, Rue Ibn Khaldoun"
+1369407176,2,1,5.2,satellite,0.52,134,Casino,"18, Rue Ibn Khaldoun"
+1369407178,1,1,,règle du quartier,0.54,33,Casino,"7, Rue El Farabi"
+1369407179,3,3,11.1,satellite,0.72,569,Casino,"6, Rue de Paris"
+1369407180,3,3,9.8,satellite,0.72,238,Casino,"5, Rue de Paris"
+1369407181,4,4,14.0,satellite,0.68,708,Casino,"56, Avenue Habib Bourguiba"
+1369407182,3,2,9.0,satellite,0.67,160,Casino,"54, Avenue Habib Bourguiba"
+1369407183,1,1,5.5,satellite,0.67,176,Casino,"1, Rue de Paris"
+1369407184,3,3,11.0,satellite,0.73,465,Casino,"2, Avenue Pasteur"
+1369407185,3,2,9.1,satellite,0.81,177,Casino,"2, Rue de Paris"
+1369407186,3,3,9.9,satellite,0.71,206,Casino,"4, Rue de Paris"
+1369407187,3,3,10.7,satellite,0.60,429,Casino,"15, Rue Ibn Khaldoun"
+1369407188,3,2,7.5,satellite,0.73,190,Casino,"17, Rue Ibn Khaldoun"
+1369407189,3,2,7.4,satellite,0.67,344,Casino,"13, Rue Ibn Khaldoun"
+1369407190,3,4,12.6,satellite,0.75,187,Casino,"22, Rue Ibn Khaldoun"
+1369407867,3,3,10.2,satellite,0.72,82,Avenue Franklin-Roosevelt,"70, Avenue Franklin Roosevelt"
+1369407868,3,2,8.5,satellite,0.68,146,Avenue Franklin-Roosevelt,"53, Avenue de la République"
+1369407869,5,3,11.0,satellite,0.77,402,Avenue Franklin-Roosevelt,"64, Avenue Franklin Roosevelt"
+1369407870,3,3,11.3,satellite,0.66,224,Avenue Franklin-Roosevelt,"51, Avenue de la République"
+1369407871,4,3,9.8,satellite,0.69,61,Avenue Franklin-Roosevelt,"66, Avenue Franklin Roosevelt"
+1369407872,3,2,7.8,satellite,0.52,281,Avenue Franklin-Roosevelt,"68, Avenue Franklin Roosevelt"
+1369407873,5,3,10.5,satellite,0.79,258,Avenue Franklin-Roosevelt,"49, Avenue Franklin Roosevelt"
+1369407874,3,3,11.0,satellite,0.75,327,Avenue Franklin-Roosevelt,"22, Rue Cheikh Abdelaziz Thaalbi"
+1369407875,2,3,11.0,satellite,0.67,109,Avenue Franklin-Roosevelt,"24, Rue Cheikh Abdelaziz Thaalbi"
+1369407876,2,2,9.0,satellite,0.56,67,Avenue Franklin-Roosevelt,
+1369407877,3,3,,règle du quartier,0.37,65,Avenue Franklin-Roosevelt,"26, Rue Cheikh Abdelaziz Thaalbi"
+1369407878,4,2,7.6,satellite,0.46,147,Avenue Franklin-Roosevelt,"47, Avenue Franklin Roosevelt"
+1369407879,3,4,13.5,satellite,0.70,109,Avenue Franklin-Roosevelt,"18, Rue Cheikh Abdelaziz Thaalbi"
+1369407880,3,3,12.5,satellite,0.56,431,Avenue Franklin-Roosevelt,"7, Rue Ibn Rochd"
+1369407881,4,3,10.1,satellite,0.71,350,Avenue Franklin-Roosevelt,"37, Avenue Franklin Roosevelt"
+1369407882,4,4,,règle du quartier,0.40,137,Avenue Franklin-Roosevelt,"39, Avenue Franklin Roosevelt"
+1369407883,4,3,12.4,satellite,0.80,286,Avenue Franklin-Roosevelt,"31, Avenue Franklin Roosevelt"
+1369407884,2,2,8.1,satellite,0.62,163,"Centre, avenue Habib-Bourguiba",
+1369778920,3,5,16.1,satellite,0.85,271,Petite Sicile,"3, Rue de Palerme"
+1369778921,5,4,14.5,satellite,0.80,571,Petite Sicile,"2, Rue de Palerme"
+1369778923,4,4,14.1,satellite,0.68,2020,Petite Sicile,"3, Avenue du 1er Juin 1955"
+1369778924,1,4,15.4,satellite,0.74,259,Petite Sicile,"2, Rue de Phénicie"
+1369778925,1,2,7.4,satellite,0.72,106,Petite Sicile,"1, Rue Hammadi Ben Ammar"
+1369778926,2,2,,règle du quartier,0.70,38,Petite Sicile,"3, Rue Hammadi Ben Ammar"
+1369778927,2,1,4.5,satellite,0.59,128,Petite Sicile,
+1369778929,2,3,12.1,satellite,0.73,331,Petite Sicile,"4, Rue de Catane"
+1369778931,4,3,12.5,satellite,0.60,322,Petite Sicile,"3, Rue El Edrissi"
+1369791457,3,5,16.5,satellite,0.88,592,Petite Sicile,"4, Rue de Palerme"
+1369791458,1,1,4.0,satellite,0.72,68,Petite Sicile,"4, Avenue du 1er Juin 1955"
+1369791459,2,2,7.0,satellite,0.84,132,Avenue Franklin-Roosevelt,"6, Rue Ibn Sina"
+1369791460,3,3,,règle du quartier,0.40,46,Avenue Franklin-Roosevelt,"53, Avenue Franklin Roosevelt"
+1369791461,2,2,8.7,satellite,0.81,179,Avenue Franklin-Roosevelt,"5, Rue Ibn Sina"
+1369791462,4,3,10.6,satellite,0.66,1044,"Centre, avenue Habib-Bourguiba","46, Avenue Habib Bourguiba"
+1369791463,3,2,9.0,satellite,0.70,312,Casino,"1, Rue Ibn Khaldoun"
+1369791464,3,4,14.5,satellite,0.65,1780,Casino,"48, Avenue Habib Bourguiba"
+1369791465,5,3,10.5,satellite,0.73,1063,"Centre, avenue Habib-Bourguiba","38, Avenue Habib Bourguiba"
+1369791466,6,2,9.0,satellite,0.72,266,"Centre, avenue Habib-Bourguiba","36, Avenue Habib Bourguiba"
+1369791467,4,3,11.1,satellite,0.74,322,"Centre, avenue Habib-Bourguiba","1, Rue Fattouma Bourguiba"
+1369791468,5,3,10.0,satellite,0.76,1195,"Centre, avenue Habib-Bourguiba","32, Avenue Habib Bourguiba"
+1369791469,4,2,6.0,satellite,0.72,206,Avenue Franklin-Roosevelt,"86, Avenue Franklin Roosevelt"
+1369791470,2,3,11.6,satellite,0.75,197,Casino,"23, Rue Cheikh Abdelaziz Thaalbi"
+1369791471,2,3,10.0,satellite,0.66,157,Casino,"21, Rue Cheikh Abdelaziz Thaalbi"
+1369791472,3,3,10.4,satellite,0.75,46,Casino,"19, Rue Cheikh Abdelaziz Thaalbi"
+1369791473,4,4,12.9,satellite,0.65,893,"Centre, avenue Habib-Bourguiba","44, Avenue Habib Bourguiba"
+1369791474,4,6,19.3,satellite,0.62,363,Avenue Franklin-Roosevelt,"72, Avenue Franklin Roosevelt"
+1369794838,2,3,11.3,satellite,0.67,544,La Goulette Neuve,"10, Rue Hassen Bakkouch"
+1369794839,2,2,7.7,satellite,0.78,163,La Goulette Neuve,"12, Rue Hassen Bakkouch"
+1369794840,2,2,7.8,satellite,0.68,95,La Goulette Neuve,"14, Rue Hassen Bakkouch"
+1369794841,2,1,5.8,satellite,0.70,141,La Goulette Neuve,"16, Rue Hassen Bakkouch"
+1369794842,2,4,13.9,satellite,0.78,588,La Goulette Neuve,"9, Rue de Tripoli"
+1369794843,1,3,10.3,satellite,0.73,151,La Goulette Neuve,"9, Rue Del Jazaier"
+1369794844,3,2,9.1,satellite,0.65,363,La Goulette Neuve,"7, Rue de Tripoli"
+1369794845,1,4,12.9,satellite,0.81,108,La Goulette Neuve,"11, Rue Del Jazaier"
+1369794846,4,2,8.5,satellite,0.65,299,"Centre, avenue Habib-Bourguiba","25, Avenue Habib Bourguiba"
+1369794847,4,2,9.0,satellite,0.74,93,"Centre, avenue Habib-Bourguiba","23, Avenue Habib Bourguiba"
+1369794848,3,3,9.4,satellite,0.75,51,"Centre, avenue Habib-Bourguiba","2, Passage de Cordoue"
+1369794849,5,3,9.5,satellite,0.63,232,"Centre, avenue Habib-Bourguiba","41, Avenue Habib Bourguiba"
+1369794850,1,1,,règle du quartier,0.15,35,"Centre, avenue Habib-Bourguiba","8, Rue de Marrakech"
+1369794851,1,1,,règle du quartier,0.32,36,La Goulette Neuve,"11, Rue du Lac"
+1369794852,1,1,,règle du quartier,0.16,24,La Goulette Neuve,"20, Rue du Lac"
+1369794853,1,1,,règle du quartier,0.22,23,La Goulette Neuve,"1, Rue Abou El Ala El Maari"
+1369794854,1,1,5.3,satellite,0.68,100,La Goulette Neuve,"7, Rue du Lac"
+1369794855,1,1,,règle du quartier,0.31,60,La Goulette Neuve,
+1369794856,3,3,9.7,satellite,0.68,117,La Goulette Neuve,"4, Rue Abderrahman Mami"
+1369794857,3,3,10.4,satellite,0.70,95,La Goulette Neuve,"2, Rue Abderrahman Mami"
+1369794858,3,3,10.2,satellite,0.55,222,La Goulette Neuve,"3, Avenue du 2 Mars 1934"
+1369794859,2,3,11.1,satellite,0.71,100,La Goulette Neuve,"9, Avenue du 2 Mars 1934"
+1369794860,3,6,20.4,satellite,0.55,93,La Goulette Neuve,"1, Rue Del Jazaier"
+1369794861,2,6,20.5,satellite,0.77,130,La Goulette Neuve,"3, Rue Del Jazaier"
+1369794862,2,4,14.2,satellite,0.64,65,La Goulette Neuve,"5, Rue Del Jazaier"
+1369794863,3,3,12.1,satellite,0.76,232,La Goulette Neuve,"7, Rue Del Jazaier"
+1369794864,2,4,15.0,satellite,0.72,142,La Goulette Neuve,"5, Avenue du 2 Mars 1934"
+1369794865,2,4,13.3,satellite,0.83,72,La Goulette Neuve,"7, Avenue du 2 Mars 1934"
+1369794866,2,5,16.1,satellite,0.74,59,La Goulette Neuve,
+1369794867,2,4,13.7,satellite,0.70,42,La Goulette Neuve,
+1369794868,2,2,,règle du quartier,0.35,146,La Goulette Neuve,
+1369794869,2,2,9.0,satellite,0.77,120,La Goulette Neuve,"9, Rue Hassen Bakkouch"
+1369794870,1,3,10.5,satellite,0.68,192,La Goulette Neuve,"5, Rue Hassen Bakkouch"
+1369794871,1,1,,règle du quartier,0.69,25,La Goulette Neuve,"2, Passage du Moulin à Vent"
+1369794872,1,1,,règle du quartier,0.64,33,La Goulette Neuve,"4, Rue Hassen Bakkouch"
+1369794873,4,2,6.5,satellite,0.75,431,"Centre, avenue Habib-Bourguiba","11, Rue de Rabat"
+1369794874,3,3,10.4,satellite,0.83,122,"Centre, avenue Habib-Bourguiba","13, Rue de Rabat"
+1369794875,3,2,7.8,satellite,0.69,56,"Centre, avenue Habib-Bourguiba","15, Rue de Rabat"
+1369794876,2,3,9.8,satellite,0.79,105,"Centre, avenue Habib-Bourguiba","14, Rue des Écoles"
+1369794877,4,2,8.5,satellite,0.85,445,Avenue Franklin-Roosevelt,"8, Avenue Habib Bourguiba"
+1369794878,3,3,9.4,satellite,0.69,275,Front de mer,"7, Rue El Emir Abdelkader"
+1418622762,3,2,7.5,satellite,0.86,117,Khereddine,"3, Rue Mohamed Ali"
+1418622763,3,2,6.0,satellite,0.69,125,Khereddine,"5, Rue Mohamed Ali"
+1418623070,1,3,10.9,satellite,0.77,156,Casino,"31, Rue de Marrakech"
+1418623071,2,2,,règle du quartier,0.43,34,Casino,"33, Rue de Marrakech"
+1418623072,1,1,,règle du quartier,0.55,38,Casino,
+1418624277,3,4,14.1,satellite,0.75,63,Casino,"18, Rue de l'Avenir"
+1418624278,3,3,11.8,satellite,0.61,65,Casino,"22, Rue de l'Avenir"
+1418624279,1,1,,règle du quartier,0.33,9,Casino,"20, Rue de l'Avenir"
+1418624280,1,1,,règle du quartier,0.70,19,Casino,"24, Rue de l'Avenir"
+1418624281,2,3,9.8,satellite,0.54,51,Casino,"6, Rue du Bahreïn"
+1418625639,1,1,,règle du quartier,0.62,20,La Goulette Neuve,
+1418625640,1,1,,règle du quartier,0.60,20,La Goulette Neuve,
+1418625641,1,1,,règle du quartier,0.45,11,La Goulette Neuve,
+1418625642,1,1,,règle du quartier,0.60,6,La Goulette Neuve,
+1418625643,1,1,,règle du quartier,0.44,48,La Goulette Neuve,"16, Rue du Lac"
+1418625644,2,1,5.0,satellite,0.59,70,La Goulette Neuve,"9, Rue Ibn Hani"
+1418625645,2,1,5.4,satellite,0.58,40,La Goulette Neuve,"11, Rue Ibn Hani"
+1418625646,1,1,,règle du quartier,0.55,12,La Goulette Neuve,"13, Rue Ibn Hani"
+1418625647,1,1,,règle du quartier,0.67,19,La Goulette Neuve,"2, Rue Abou El Ala El Maari"
+1418625648,2,2,,règle du quartier,0.56,31,La Goulette Neuve,"14, Rue du Lac"
+1418625649,1,1,,règle du quartier,0.40,22,La Goulette Neuve,"10, Rue du Lac"
+1418625650,1,1,,règle du quartier,0.70,23,La Goulette Neuve,
+1418625651,3,1,4.9,satellite,0.60,46,La Goulette Neuve,"7, Rue Ibn Hani"
+1418625652,1,1,,règle du quartier,0.61,13,La Goulette Neuve,
+1418625653,1,1,,règle du quartier,0.60,38,La Goulette Neuve,
+1418625654,2,2,,règle du quartier,0.64,31,La Goulette Neuve,"5, Rue Ibn Hani"
+1418625655,3,1,4.0,satellite,0.47,132,La Goulette Neuve,"8, Rue du Lac"
+1418625656,1,1,,règle du quartier,0.51,28,La Goulette Neuve,
+1418625657,1,1,,règle du quartier,0.70,23,La Goulette Neuve,"1, Rue Ibn Hani"
+S001,,1,,règle du quartier,0.75,37,Le Bac et bord du port,
+S002,,1,4.0,satellite,0.53,45,Le Bac et bord du port,
+S003,,1,,règle du quartier,0.51,17,Le Bac et bord du port,
+S004,,1,5.0,satellite,0.41,112,Le Bac et bord du port,
+S005,,1,5.5,satellite,0.44,471,Le Bac et bord du port,
+S006,,1,,règle du quartier,0.35,26,Le Bac et bord du port,
+S007,,1,4.9,satellite,0.66,135,Le Bac et bord du port,
+S008,,1,,règle du quartier,0.63,12,Le Bac et bord du port,
+S009,,1,3.0,satellite,0.44,72,Le Bac et bord du port,
+S010,,1,,règle du quartier,0.29,49,Le Bac et bord du port,
+S011,,1,,règle du quartier,0.34,17,Le Bac et bord du port,
+S012,,1,,règle du quartier,0.36,59,Le Bac et bord du port,
+S013,,1,,règle du quartier,0.27,45,Le Bac et bord du port,
+S014,,1,,règle du quartier,0.26,30,Le Bac et bord du port,
+S015,,1,2.4,satellite,0.48,64,Le Bac et bord du port,
+S016,,1,,règle du quartier,0.32,24,Le Bac et bord du port,
+S017,,1,,règle du quartier,0.27,84,Le Bac et bord du port,
+S018,,1,5.1,satellite,0.86,82,Le Bac et bord du port,
+S019,,1,,règle du quartier,0.28,39,Le Bac et bord du port,
+S020,,1,,règle du quartier,0.38,54,Le Bac et bord du port,
+S021,,1,4.5,satellite,0.79,67,Le Bac et bord du port,
+S022,,3,10.6,satellite,0.51,116,Le Bac et bord du port,
+S023,,1,,règle du quartier,0.32,16,Le Bac et bord du port,
+S024,,1,,règle du quartier,0.33,63,Le Bac et bord du port,
+S025,,2,7.3,satellite,0.45,103,Le Bac et bord du port,
+S026,,1,5.4,satellite,0.69,153,Le Bac et bord du port,
+S027,,1,5.5,satellite,0.67,147,Le Bac et bord du port,
+S028,,1,4.0,satellite,0.42,67,Le Bac et bord du port,
+S029,,1,,règle du quartier,0.68,36,Le Bac et bord du port,
+S030,,1,2.8,satellite,0.46,44,Le Bac et bord du port,
+S031,,1,,règle du quartier,0.55,14,Le Bac et bord du port,
+S032,,3,11.0,satellite,0.65,52,Petite Sicile,
+S033,,1,,règle du quartier,0.55,29,Petite Sicile,
+S034,,1,,règle du quartier,0.53,18,Petite Sicile,
+S035,,1,,règle du quartier,0.29,13,Petite Sicile,
+S036,,3,10.5,satellite,0.82,147,Petite Sicile,
+S037,,1,,règle du quartier,0.29,43,Front de mer,
+S038,,3,10.8,satellite,0.77,136,Petite Sicile,
+S039,,3,11.0,satellite,0.67,207,Front de mer,
+S040,,1,,règle du quartier,0.31,86,Front de mer,
+S041,,1,,règle du quartier,0.45,19,Le Bac et bord du port,
+S042,,1,4.5,satellite,0.82,81,Le Bac et bord du port,
+S043,,1,,règle du quartier,0.27,17,Front de mer,
+S044,,1,,règle du quartier,0.42,19,Le Bac et bord du port,
+S045,,2,7.0,satellite,0.86,193,Le Bac et bord du port,
+S046,,1,,règle du quartier,0.35,33,Le Bac et bord du port,
+S047,,1,,règle du quartier,0.32,33,Le Bac et bord du port,
+S048,,1,,règle du quartier,0.47,21,Le Bac et bord du port,
+S049,,2,7.1,satellite,0.51,1746,Le Bac et bord du port,
+S050,,2,7.0,satellite,0.50,343,Le Bac et bord du port,
+S051,,2,6.3,satellite,0.43,41,Le Bac et bord du port,
+S052,,1,,règle du quartier,0.35,122,Le Bac et bord du port,
+S053,,1,,règle du quartier,0.48,23,Le Bac et bord du port,
+S054,,2,7.5,satellite,0.58,1430,Le Bac et bord du port,
+S055,,1,,règle du quartier,0.71,36,Le Bac et bord du port,
+S056,,1,,règle du quartier,0.28,50,Le Bac et bord du port,
+S057,,1,,règle du quartier,0.35,66,Le Bac et bord du port,
+S058,,1,4.3,satellite,0.51,45,Le Bac et bord du port,
+S059,,1,5.4,satellite,0.58,50,Le Bac et bord du port,
+S060,,1,,règle du quartier,0.39,48,Le Bac et bord du port,
+S061,,1,,règle du quartier,0.25,50,Le Bac et bord du port,
+S062,,1,,règle du quartier,0.36,41,Le Bac et bord du port,
+S063,,1,,règle du quartier,0.29,16,Le Bac et bord du port,
+S064,,1,,règle du quartier,0.43,23,Le Bac et bord du port,
+S065,,1,,règle du quartier,0.31,13,Le Bac et bord du port,
+S066,,1,,règle du quartier,0.59,30,Le Bac et bord du port,
+S067,,2,6.5,satellite,0.56,77,Le Bac et bord du port,
+S068,,2,6.5,satellite,0.47,55,Le Bac et bord du port,
+S069,,1,,règle du quartier,0.26,94,Le Bac et bord du port,
+S070,,1,3.0,satellite,0.56,53,Le Bac et bord du port,
+S071,,3,9.9,satellite,0.81,161,Le Bac et bord du port,
+S072,,1,,règle du quartier,0.27,124,Le Bac et bord du port,
+S073,,1,,règle du quartier,0.34,24,Le Bac et bord du port,
+S074,,1,3.0,satellite,0.80,78,Le Bac et bord du port,
+S075,,1,5.0,satellite,0.59,49,Le Bac et bord du port,
+S076,,1,5.9,satellite,0.84,163,Le Bac et bord du port,
+S077,,1,3.0,satellite,0.57,122,Le Bac et bord du port,
+S078,,1,,règle du quartier,0.35,42,Le Bac et bord du port,
+S079,,1,,règle du quartier,0.37,412,Le Bac et bord du port,
+S080,,2,7.7,satellite,0.62,91,Le Bac et bord du port,
+S081,,1,5.0,satellite,0.76,129,Le Bac et bord du port,
+S082,,1,5.6,satellite,0.70,163,Le Bac et bord du port,
+S083,,1,,règle du quartier,0.49,33,Petite Sicile,
+S084,,1,,règle du quartier,0.31,18,Petite Sicile,
+S085,,2,8.9,satellite,0.60,102,Petite Sicile,
+S086,,3,9.5,satellite,0.77,86,Petite Sicile,
+S087,,1,5.5,satellite,0.60,85,Petite Sicile,
+S088,,1,,règle du quartier,0.26,22,Le Bac et bord du port,
+S089,,1,,règle du quartier,0.37,192,Petite Sicile,
+S090,,3,11.3,satellite,0.71,49,Petite Sicile,
+S091,,1,,règle du quartier,0.69,36,Petite Sicile,
+S092,,1,,règle du quartier,0.28,24,Petite Sicile,
+S093,,1,,règle du quartier,0.40,27,Petite Sicile,
+S094,,1,,règle du quartier,0.26,16,Front de mer,
+S095,,2,7.8,satellite,0.47,40,Petite Sicile,
+S096,,1,,règle du quartier,0.60,16,Petite Sicile,
+S097,,1,,règle du quartier,0.34,21,Petite Sicile,
+S098,,1,,règle du quartier,0.34,22,Avenue Franklin-Roosevelt,
+S099,,2,6.0,satellite,0.42,62,"Centre, avenue Habib-Bourguiba",
+S100,,1,,règle du quartier,0.80,33,La Goulette Neuve,
+S101,,1,,règle du quartier,0.36,73,La Goulette Neuve,
+S102,,2,7.9,satellite,0.47,163,"Centre, avenue Habib-Bourguiba",
+S103,,2,6.9,satellite,0.75,692,"Centre, avenue Habib-Bourguiba",
+S104,,2,8.5,satellite,0.74,123,Avenue Franklin-Roosevelt,
+S105,,2,6.5,satellite,0.68,64,La Goulette Neuve,
+S106,,1,4.4,satellite,0.51,106,La Goulette Neuve,
+S107,,1,3.0,satellite,0.43,70,La Goulette Neuve,
+S108,,1,,règle du quartier,0.33,102,Petite Sicile,
+S109,,1,,règle du quartier,0.25,44,Petite Sicile,
+S110,,1,3.9,satellite,0.42,43,Petite Sicile,
+S111,,1,,règle du quartier,0.33,21,Petite Sicile,
+S112,,3,10.9,satellite,0.59,298,Petite Sicile,
+S113,,2,8.0,satellite,0.66,138,Le Bac et bord du port,
+S114,,2,7.1,satellite,0.76,327,Casino,
+S115,,1,,règle du quartier,0.43,14,La Goulette Neuve,
+S116,,1,,règle du quartier,0.33,23,Casino,
+S117,,1,4.0,satellite,0.59,93,Casino,
+S118,,1,,règle du quartier,0.28,25,Avenue Franklin-Roosevelt,
+S119,,1,4.8,satellite,0.67,50,Casino,
+S120,,1,,règle du quartier,0.27,34,Front de mer,
+S121,,1,,règle du quartier,0.25,11,Khereddine,
+S122,,2,7.0,satellite,0.67,135,Avenue Franklin-Roosevelt,
+S123,,2,7.0,satellite,0.77,134,"Centre, avenue Habib-Bourguiba",
+S124,,1,5.9,satellite,0.63,489,Avenue Franklin-Roosevelt,
+S125,,1,,règle du quartier,0.85,17,La Goulette Neuve,
+S126,,1,,règle du quartier,0.26,26,La Goulette Neuve,
+S127,,3,10.1,satellite,0.65,98,La Goulette Neuve,
+S128,,1,4.0,satellite,0.76,43,La Goulette Neuve,
+S129,,2,7.9,satellite,0.63,41,La Goulette Neuve,
+S130,,1,,règle du quartier,0.32,14,Avenue Franklin-Roosevelt,
+S131,,2,8.4,satellite,0.46,68,Avenue Franklin-Roosevelt,
+S132,,1,,règle du quartier,0.28,34,Avenue Franklin-Roosevelt,
+S133,,1,4.9,satellite,0.62,56,Avenue Franklin-Roosevelt,
+S134,,1,,règle du quartier,0.62,28,Avenue Franklin-Roosevelt,
+S135,,1,4.0,satellite,0.58,105,La Goulette Neuve,
+S136,,1,,règle du quartier,0.29,42,La Goulette Neuve,
+S137,,1,5.0,satellite,0.73,110,La Goulette Neuve,
+S138,,1,,règle du quartier,0.51,32,La Goulette Neuve,
+S139,,2,8.0,satellite,0.61,92,Avenue Franklin-Roosevelt,
+S140,,3,12.0,satellite,0.75,216,Avenue Franklin-Roosevelt,
+S141,,1,,règle du quartier,0.28,24,Avenue Franklin-Roosevelt,
+S142,,1,,règle du quartier,0.35,15,Avenue Franklin-Roosevelt,
+S143,,3,9.3,satellite,0.74,130,Avenue Franklin-Roosevelt,
+S144,,1,,règle du quartier,0.61,39,Avenue Franklin-Roosevelt,
+S145,,2,9.1,satellite,0.78,97,Avenue Franklin-Roosevelt,
+S146,,1,,règle du quartier,0.55,34,Avenue Franklin-Roosevelt,
+S147,,1,5.5,satellite,0.60,89,Avenue Franklin-Roosevelt,
+S148,,2,6.8,satellite,0.67,86,Avenue Franklin-Roosevelt,
+S149,,3,11.5,satellite,0.77,92,Avenue Franklin-Roosevelt,
+S150,,2,8.0,satellite,0.54,111,Avenue Franklin-Roosevelt,
+S151,,1,,règle du quartier,0.67,31,Avenue Franklin-Roosevelt,
+S152,,1,,règle du quartier,0.33,15,Avenue Franklin-Roosevelt,
+S153,,1,,règle du quartier,0.31,17,Khereddine,
+S154,,2,8.6,satellite,0.68,229,Khereddine,
+S155,,2,9.1,satellite,0.69,179,Khereddine,
+S156,,2,8.5,satellite,0.82,175,Khereddine,
+S157,,1,5.6,satellite,0.62,49,Khereddine,
+S158,,3,10.0,satellite,0.71,263,Khereddine,
+S159,,1,,règle du quartier,0.36,37,Casino,
+S160,,1,,règle du quartier,0.33,30,Khereddine,
+S161,,2,7.6,satellite,0.45,87,Khereddine,
+S162,,3,10.8,satellite,0.71,461,Khereddine,
+S163,,1,,règle du quartier,0.50,12,Khereddine,
+S164,,4,13.5,satellite,0.80,785,Khereddine,
+S165,,1,3.0,satellite,0.45,111,Khereddine,
+S166,,1,,règle du quartier,0.55,12,Khereddine,
+S167,,1,,règle du quartier,0.61,21,Khereddine,
+S168,,1,4.0,satellite,0.63,68,Khereddine,
+S169,,3,10.4,satellite,0.74,99,Khereddine,
+S170,,1,,règle du quartier,0.37,34,Khereddine,
+S171,,3,11.7,satellite,0.65,58,Khereddine,
+S172,,2,6.3,satellite,0.64,155,Khereddine,
+S173,,1,3.4,satellite,0.51,121,Khereddine,
+S174,,1,3.8,satellite,0.48,46,Khereddine,
+S175,,2,7.5,satellite,0.50,47,Khereddine,
+S176,,1,,règle du quartier,0.48,18,Khereddine,
+S177,,1,,règle du quartier,0.32,50,Khereddine,
+S178,,1,2.5,satellite,0.43,49,Khereddine,
+S179,,2,9.0,satellite,0.70,307,Khereddine,
+S180,,2,6.8,satellite,0.65,133,Khereddine,
+S181,,1,3.5,satellite,0.48,92,Khereddine,
+S182,,1,,règle du quartier,0.27,21,Khereddine,
+S183,,1,,règle du quartier,0.44,36,Khereddine,
+S184,,1,,règle du quartier,0.46,13,Khereddine,
+S185,,1,,règle du quartier,0.33,21,Casino,
+S186,,2,7.0,satellite,0.47,66,Casino,
+S187,,1,,règle du quartier,0.29,15,Casino,
+S188,,1,3.8,satellite,0.57,42,Casino,
+S189,,1,4.1,satellite,0.41,126,Casino,
+S190,,1,5.0,satellite,0.60,63,Casino,
+S191,,1,4.0,satellite,0.50,118,Casino,
+S192,,1,5.5,satellite,0.68,210,Casino,
+S193,,1,,règle du quartier,0.31,14,Casino,
+S194,,1,,règle du quartier,0.62,21,Casino,
+S195,,1,5.4,satellite,0.60,140,Casino,
+S196,,1,,règle du quartier,0.55,17,Casino,
+S197,,1,,règle du quartier,0.36,20,Khereddine,
+S198,,3,10.8,satellite,0.63,217,Khereddine,
+S199,,1,,règle du quartier,0.33,34,Khereddine,
+S200,,2,9.1,satellite,0.68,69,Khereddine,
+S201,,1,4.0,satellite,0.48,47,Khereddine,
+S202,,3,10.1,satellite,0.68,429,Khereddine,
+S203,,2,7.0,satellite,0.80,148,Khereddine,
+S204,,1,4.5,satellite,0.57,90,Khereddine,
+S205,,3,9.9,satellite,0.72,241,Khereddine,
+S206,,1,2.8,satellite,0.54,74,Khereddine,
+S207,,3,11.0,satellite,0.77,204,Khereddine,
+S208,,3,10.6,satellite,0.76,209,Khereddine,
+S209,,2,8.1,satellite,0.72,262,Khereddine,
+S210,,1,5.3,satellite,0.65,86,Khereddine,
+S211,,1,,règle du quartier,0.70,22,Khereddine,
+S212,,2,7.5,satellite,0.88,75,Khereddine,
+S213,,1,,règle du quartier,0.41,18,Khereddine,
+S214,,2,6.5,satellite,0.63,104,Khereddine,
+S215,,2,8.5,satellite,0.75,60,Khereddine,
+S216,,2,7.0,satellite,0.71,50,Khereddine,
+S217,,3,9.8,satellite,0.60,226,Khereddine,
+S218,,3,10.0,satellite,0.83,157,Khereddine,
+S219,,1,,règle du quartier,0.83,18,Khereddine,
+S220,,3,12.0,satellite,0.83,283,Khereddine,
+S221,,2,6.1,satellite,0.78,187,Khereddine,
+S222,,1,,règle du quartier,0.40,47,Khereddine,
+S223,,1,,règle du quartier,0.27,19,Khereddine,
+S224,,2,7.0,satellite,0.71,174,Khereddine,
+S225,,5,16.8,satellite,0.61,785,Khereddine,
+S226,,1,,règle du quartier,0.39,161,Khereddine,
+S227,,2,6.0,satellite,0.78,176,Khereddine,
+S228,,2,6.0,satellite,0.59,481,Khereddine,
+S229,,2,6.9,satellite,0.77,163,Khereddine,
+S230,,1,5.8,satellite,0.88,67,Khereddine,
+S231,,2,9.1,satellite,0.65,236,Khereddine,
+S232,,1,,règle du quartier,0.45,30,Khereddine,
+S233,,3,11.8,satellite,0.58,356,Khereddine,
+S234,,2,8.5,satellite,0.69,235,Khereddine,
+S235,,1,,règle du quartier,0.27,58,Khereddine,
+S236,,2,8.5,satellite,0.76,92,Khereddine,
+S237,,2,6.5,satellite,0.73,159,Khereddine,
+S238,,1,,règle du quartier,0.49,29,Khereddine,
+S239,,2,8.5,satellite,0.77,158,Khereddine,
+S240,,1,5.0,satellite,0.70,158,Khereddine,
+S241,,1,5.0,satellite,0.71,127,Khereddine,
+S242,,1,5.0,satellite,0.67,188,Khereddine,
+S243,,1,5.0,satellite,0.76,188,Khereddine,
+S244,,2,6.0,satellite,0.91,137,Khereddine,
+S245,,3,10.5,satellite,0.62,228,Khereddine,
+S246,,1,5.0,satellite,0.55,138,Khereddine,
+S247,,3,9.3,satellite,0.75,203,Khereddine,
+S248,,1,4.9,satellite,0.67,91,Khereddine,
+S249,,1,4.0,satellite,0.59,88,Khereddine,
+S250,,3,11.4,satellite,0.76,82,Khereddine,
+S251,,3,10.0,satellite,0.77,135,Khereddine,
+S252,,3,10.0,satellite,0.85,210,Khereddine,
+S253,,3,10.6,satellite,0.67,301,Khereddine,
+S254,,2,9.0,satellite,0.82,198,Khereddine,
+S255,,1,,règle du quartier,0.35,12,Khereddine,
+S256,,3,11.9,satellite,0.69,112,Khereddine,
+S257,,2,6.5,satellite,0.64,186,Khereddine,
+S258,,1,,règle du quartier,0.54,36,Khereddine,
+S259,,3,9.5,satellite,0.62,210,Khereddine,
+S260,,3,12.1,satellite,0.74,368,Khereddine,
+S261,,3,11.0,satellite,0.70,461,Khereddine,
+S262,,2,6.1,satellite,0.56,191,Khereddine,
+S263,,2,6.5,satellite,0.76,236,Khereddine,
+S264,,1,,règle du quartier,0.31,14,Khereddine,
+S265,,1,2.3,satellite,0.40,244,Khereddine,
+S266,,2,7.1,satellite,0.85,184,Khereddine,
+S267,,2,7.3,satellite,0.80,95,Khereddine,
+S268,,1,,règle du quartier,0.38,22,Khereddine,
+S269,,1,,règle du quartier,0.62,18,Khereddine,
+S270,,1,,règle du quartier,0.51,13,Khereddine,
+S271,,1,,règle du quartier,0.30,17,Khereddine,
+S272,,1,5.5,satellite,0.75,49,Khereddine,
+S273,,1,,règle du quartier,0.51,36,Khereddine,
+S274,,3,9.6,satellite,0.71,437,Khereddine,
+S275,,1,,règle du quartier,0.32,62,Khereddine,
+S276,,1,1.5,satellite,0.47,50,Khereddine,
+S277,,2,8.5,satellite,0.61,504,Khereddine,
+S278,,2,9.0,satellite,0.62,638,Khereddine,
+S279,,1,3.5,satellite,0.43,50,Khereddine,
+S280,,2,8.0,satellite,0.80,152,Khereddine,
+S281,,3,9.5,satellite,0.65,581,Khereddine,
+S282,,1,,règle du quartier,0.25,34,Khereddine,
+S283,,3,9.6,satellite,0.69,464,Khereddine,
+S284,,2,7.8,satellite,0.69,123,Khereddine,
+S285,,1,4.6,satellite,0.70,78,Khereddine,
+S286,,2,8.0,satellite,0.71,133,Khereddine,
+S287,,3,10.1,satellite,0.53,324,Khereddine,
+S288,,4,13.8,satellite,0.72,375,Khereddine,
+S289,,3,9.4,satellite,0.77,171,Khereddine,
+S290,,2,7.1,satellite,0.81,161,Khereddine,
+S291,,3,12.5,satellite,0.80,186,Khereddine,
+S292,,2,8.5,satellite,0.87,231,Khereddine,
+S293,,2,8.0,satellite,0.73,62,Khereddine,
+S294,,2,8.5,satellite,0.60,194,Khereddine,
+S295,,3,11.0,satellite,0.69,217,Khereddine,
+S296,,3,10.0,satellite,0.64,96,Khereddine,
+S297,,3,11.5,satellite,0.68,254,Khereddine,
+S298,,2,6.6,satellite,0.76,150,Khereddine,
+S299,,1,5.1,satellite,0.50,370,Khereddine,
+S300,,4,15.1,satellite,0.68,350,Khereddine,
+S301,,2,6.1,satellite,0.81,102,Khereddine,
+S302,,1,,règle du quartier,0.85,20,Khereddine,
+S303,,3,9.5,satellite,0.76,284,Khereddine,
+S304,,1,,règle du quartier,0.34,195,Khereddine,
+S305,,1,,règle du quartier,0.32,22,Khereddine,
+S306,,1,,règle du quartier,0.46,23,Khereddine,
+S307,,2,7.7,satellite,0.46,47,Khereddine,
+S308,,2,9.0,satellite,0.70,146,Khereddine,
+S309,,1,1.5,satellite,0.49,51,Khereddine,
+S310,,1,,règle du quartier,0.41,35,Khereddine,
+S311,,1,,règle du quartier,0.68,25,Khereddine,
+S312,,1,,règle du quartier,0.30,14,Khereddine,
+S313,,2,6.0,satellite,0.50,107,Khereddine,
+S314,,2,6.6,satellite,0.40,79,Khereddine,
+S315,,2,8.9,satellite,0.63,100,Khereddine,
+S316,,4,12.6,satellite,0.81,323,Khereddine,
+S317,,3,10.0,satellite,0.64,286,Khereddine,
+S318,,2,8.0,satellite,0.74,182,Khereddine,
+S319,,3,10.8,satellite,0.73,219,Khereddine,
+S320,,5,16.6,satellite,0.70,266,Khereddine,
+S321,,1,4.5,satellite,0.66,58,Khereddine,
+S322,,3,10.6,satellite,0.71,971,Khereddine,
+S323,,2,8.5,satellite,0.68,75,Khereddine,
+S324,,1,2.9,satellite,0.45,70,Khereddine,
+S325,,1,,règle du quartier,0.26,50,Khereddine,
+S326,,2,9.0,satellite,0.86,113,Khereddine,
+S327,,1,,règle du quartier,0.65,27,Khereddine,
+S328,,1,,règle du quartier,0.58,20,Khereddine,
+S329,,2,6.9,satellite,0.60,151,Khereddine,
+S330,,1,,règle du quartier,0.33,32,Khereddine,
+S331,,2,8.5,satellite,0.57,301,Khereddine,
+S332,,1,5.0,satellite,0.57,108,Khereddine,
+S333,,2,6.3,satellite,0.64,80,Khereddine,
+S334,,1,,règle du quartier,0.29,26,Khereddine,
+S335,,1,3.0,satellite,0.43,80,Khereddine,
+S336,,2,8.0,satellite,0.71,128,Khereddine,
+S337,,3,11.1,satellite,0.68,102,Khereddine,
+S338,,4,15.8,satellite,0.88,690,Zone industrielle de Khereddine,
+S339,,4,15.1,satellite,0.82,747,Zone industrielle de Khereddine,
+S340,,3,11.3,satellite,0.84,739,Zone industrielle de Khereddine,
+S341,,2,7.8,satellite,0.56,292,Khereddine,
+S342,,3,9.6,satellite,0.51,316,Khereddine,
+S343,,3,11.1,satellite,0.62,284,Khereddine,
+S344,,1,,règle du quartier,0.32,66,Khereddine,
+S345,,1,,règle du quartier,0.30,45,Khereddine,
+S346,,2,6.0,satellite,0.70,104,Khereddine,
+S347,,2,7.5,satellite,0.66,187,Khereddine,
+S348,,2,7.0,satellite,0.69,187,Khereddine,
+S349,,3,11.3,satellite,0.72,159,Khereddine,
+S350,,3,10.0,satellite,0.72,93,Khereddine,
+S351,,1,4.8,satellite,0.45,51,Khereddine,
+S352,,3,10.0,satellite,0.65,300,Khereddine,
+S353,,2,9.0,satellite,0.65,562,Khereddine,
+S354,,2,8.1,satellite,0.67,168,Khereddine,
+S355,,1,3.8,satellite,0.43,62,Khereddine,
+S356,,1,5.4,satellite,0.73,416,Khereddine,
+S357,,1,,règle du quartier,0.55,28,Khereddine,
+S358,,2,6.3,satellite,0.48,48,Khereddine,
+S359,,3,10.0,satellite,0.83,300,Khereddine,
+S360,,3,11.0,satellite,0.82,316,Khereddine,
+S361,,1,4.0,satellite,0.48,71,Khereddine,
+S362,,1,,règle du quartier,0.39,61,Khereddine,
+S363,,2,9.0,satellite,0.70,312,Khereddine,
+S364,,3,12.5,satellite,0.75,292,Khereddine,
+S365,,3,10.0,satellite,0.75,220,Khereddine,
+S366,,3,10.4,satellite,0.74,124,Khereddine,
+S367,,3,9.9,satellite,0.60,864,Khereddine,
+S368,,3,9.5,satellite,0.74,125,Khereddine,
+S369,,3,11.1,satellite,0.62,135,Khereddine,
+S370,,1,5.5,satellite,0.74,185,Khereddine,
+S371,,3,11.1,satellite,0.70,269,Khereddine,
+S372,,3,10.5,satellite,0.77,211,Khereddine,
+S373,,2,6.5,satellite,0.58,175,Khereddine,
+S374,,2,7.9,satellite,0.70,146,Khereddine,
+S375,,1,5.0,satellite,0.63,94,Khereddine,
+S376,,3,11.4,satellite,0.64,730,Khereddine,
+S377,,2,7.5,satellite,0.76,53,Khereddine,
+S378,,1,4.0,satellite,0.55,187,Khereddine,
+S379,,2,8.6,satellite,0.68,178,Khereddine,
+S380,,1,,règle du quartier,0.31,26,Khereddine,
+S381,,2,6.1,satellite,0.79,172,Khereddine,
+S382,,4,13.4,satellite,0.75,1535,Khereddine,
+S383,,1,4.0,satellite,0.54,71,Khereddine,
+S384,,1,3.5,satellite,0.47,134,Khereddine,
+S385,,4,15.0,satellite,0.74,405,Zone industrielle de Khereddine,
+S386,,1,,règle du quartier,0.39,20,Zone industrielle de Khereddine,
+S387,,5,16.3,satellite,0.87,646,Zone industrielle de Khereddine,
+S388,,4,14.1,satellite,0.80,1172,Zone industrielle de Khereddine,
+S389,,4,14.5,satellite,0.88,818,Zone industrielle de Khereddine,
+S390,,5,17.1,satellite,0.67,1128,Zone industrielle de Khereddine,
+S391,,4,15.5,satellite,0.88,693,Zone industrielle de Khereddine,
+S392,,3,9.6,satellite,0.75,893,Zone industrielle de Khereddine,
+S393,,1,,règle du quartier,0.30,18,Zone industrielle de Khereddine,
+S394,,4,13.6,satellite,0.71,940,Zone industrielle de Khereddine,
+S395,,4,12.9,satellite,0.81,909,Zone industrielle de Khereddine,
+S396,,5,16.5,satellite,0.86,605,Zone industrielle de Khereddine,
+S397,,1,,règle du quartier,0.47,11,Zone industrielle de Khereddine,
+S398,,4,15.3,satellite,0.88,725,Zone industrielle de Khereddine,
+S399,,4,13.3,satellite,0.85,508,Zone industrielle de Khereddine,
+S400,,6,19.3,satellite,0.75,762,Zone industrielle de Khereddine,
+S401,,1,,règle du quartier,0.34,52,Zone industrielle de Khereddine,
+S402,,5,16.1,satellite,0.87,719,Zone industrielle de Khereddine,
+S403,,2,9.0,satellite,0.83,627,Zone industrielle de Khereddine,
+S404,,4,15.5,satellite,0.90,641,Zone industrielle de Khereddine,
+S405,,5,17.5,satellite,0.83,673,Zone industrielle de Khereddine,
+S406,,5,18.3,satellite,0.85,728,Zone industrielle de Khereddine,
+S407,,4,14.5,satellite,0.80,717,Zone industrielle de Khereddine,
+S408,,3,11.0,satellite,0.90,883,Zone industrielle de Khereddine,
+S409,,4,15.3,satellite,0.87,511,Zone industrielle de Khereddine,
+S410,,5,17.5,satellite,0.67,1110,Zone industrielle de Khereddine,
+S411,,5,17.8,satellite,0.69,578,Zone industrielle de Khereddine,
+S412,,1,,règle du quartier,0.26,16,Zone industrielle de Khereddine,
+S413,,1,,règle du quartier,0.29,42,Zone industrielle de Khereddine,
+S414,,4,15.6,satellite,0.78,762,Zone industrielle de Khereddine,
+S415,,2,7.6,satellite,0.68,73,Zone industrielle de Khereddine,
+S416,,1,,règle du quartier,0.34,37,Zone industrielle de Khereddine,
+S417,,5,16.8,satellite,0.82,822,Zone industrielle de Khereddine,
+S418,,4,13.6,satellite,0.74,569,Zone industrielle de Khereddine,
+S419,,1,3.9,satellite,0.54,46,Khereddine,
+S420,,5,16.3,satellite,0.84,1498,Zone industrielle de Khereddine,
+S421,,3,10.4,satellite,0.87,692,Zone industrielle de Khereddine,
+S422,,2,8.6,satellite,0.86,903,Zone industrielle de Khereddine,
+S423,,2,7.3,satellite,0.74,168,Khereddine,
+S424,,3,10.2,satellite,0.78,166,Zone industrielle de Khereddine,
+S425,,4,14.6,satellite,0.73,516,Zone industrielle de Khereddine,
+S426,,4,15.6,satellite,0.81,747,Zone industrielle de Khereddine,
+S427,,2,6.6,satellite,0.72,171,Zone industrielle de Khereddine,
+S428,,1,,règle du quartier,0.64,34,Zone industrielle de Khereddine,
+S429,,2,7.1,satellite,0.83,997,Zone industrielle de Khereddine,
+S430,,1,5.8,satellite,0.69,173,Zone industrielle de Khereddine,
+S431,,3,12.0,satellite,0.86,1415,Zone industrielle de Khereddine,
+S432,,4,14.1,satellite,0.82,464,Zone industrielle de Khereddine,
+S433,,5,16.0,satellite,0.86,731,Zone industrielle de Khereddine,
+S434,,5,15.9,satellite,0.84,685,Zone industrielle de Khereddine,
+S435,,4,14.3,satellite,0.78,789,Zone industrielle de Khereddine,
+S436,,5,16.3,satellite,0.82,855,Zone industrielle de Khereddine,
+S437,,4,13.4,satellite,0.89,656,Zone industrielle de Khereddine,
+S438,,1,5.0,satellite,0.51,68,Zone industrielle de Khereddine,
+S439,,2,8.3,satellite,0.75,915,Zone industrielle de Khereddine,
+S440,,1,3.5,satellite,0.40,94,Zone industrielle de Khereddine,
+S441,,2,6.0,satellite,0.79,71,Zone industrielle de Khereddine,
+S442,,1,,règle du quartier,0.32,29,Zone industrielle de Khereddine,
+S443,,2,7.3,satellite,0.89,1037,Zone industrielle de Khereddine,
+S444,,1,4.9,satellite,0.49,44,Zone industrielle de Khereddine,
+S445,,1,3.0,satellite,0.44,55,Zone industrielle de Khereddine,
+S446,,4,13.5,satellite,0.77,597,Zone industrielle de Khereddine,
+S447,,1,4.6,satellite,0.78,54,Zone industrielle de Khereddine,
+S448,,1,,règle du quartier,0.29,138,Zone industrielle de Khereddine,
+S449,,4,13.4,satellite,0.90,683,Zone industrielle de Khereddine,
+S450,,3,11.3,satellite,0.85,512,Zone industrielle de Khereddine,
+S451,,3,11.8,satellite,0.90,702,Zone industrielle de Khereddine,
+S452,,1,5.3,satellite,0.61,82,Zone industrielle de Khereddine,
+S453,,4,15.4,satellite,0.80,1575,Zone industrielle de Khereddine,
+S454,,1,,règle du quartier,0.40,15,Zone industrielle de Khereddine,
+S455,,3,11.8,satellite,0.92,3037,Zone industrielle de Khereddine,
+S456,,5,16.5,satellite,0.87,580,Zone industrielle de Khereddine,
+S457,,4,14.1,satellite,0.87,870,Zone industrielle de Khereddine,
+S458,,4,15.5,satellite,0.83,775,Zone industrielle de Khereddine,
+S459,,1,,règle du quartier,0.36,50,Zone industrielle de Khereddine,
+S460,,6,20.8,satellite,0.80,2007,Zone industrielle de Khereddine,
+S461,,5,17.5,satellite,0.83,499,Zone industrielle de Khereddine,
+S462,,1,,règle du quartier,0.32,30,Zone industrielle de Khereddine,
+S463,,5,16.8,satellite,0.74,601,Zone industrielle de Khereddine,
+S464,,1,,règle du quartier,0.36,16,Zone industrielle de Khereddine,
+S465,,1,,règle du quartier,0.33,12,Zone industrielle de Khereddine,
+S466,,5,16.6,satellite,0.79,651,Zone industrielle de Khereddine,
+S467,,4,14.3,satellite,0.81,621,Zone industrielle de Khereddine,
+S468,,4,14.8,satellite,0.87,806,Zone industrielle de Khereddine,
+S469,,5,18.1,satellite,0.85,529,Zone industrielle de Khereddine,
+S470,,5,16.4,satellite,0.67,384,Zone industrielle de Khereddine,
+S471,,3,10.1,satellite,0.88,1268,Zone industrielle de Khereddine,
+S472,,4,15.5,satellite,0.78,941,Zone industrielle de Khereddine,
+S473,,4,15.3,satellite,0.89,630,Zone industrielle de Khereddine,
+S474,,1,3.0,satellite,0.62,46,Zone industrielle de Khereddine,
+S475,,1,,règle du quartier,0.28,28,Zone industrielle de Khereddine,
+S476,,5,16.8,satellite,0.77,1798,Zone industrielle de Khereddine,
+S477,,1,,règle du quartier,0.48,18,Zone industrielle de Khereddine,
+S478,,10,33.3,satellite,0.57,580,Zone industrielle de Khereddine,
+S479,,4,14.8,satellite,0.75,1391,Zone industrielle de Khereddine,
+S480,,1,,règle du quartier,0.74,20,Zone industrielle de Khereddine,
+S481,,1,,règle du quartier,0.64,19,Zone industrielle de Khereddine,
+S482,,1,,règle du quartier,0.39,12,Zone industrielle de Khereddine,
+S483,,2,7.9,satellite,0.85,262,Zone industrielle de Khereddine,
+S484,,6,20.0,satellite,0.88,652,Zone industrielle de Khereddine,
+S485,,2,9.0,satellite,0.82,213,Zone industrielle de Khereddine,
+S486,,5,16.6,satellite,0.80,547,Zone industrielle de Khereddine,
+S487,,5,17.3,satellite,0.83,662,Zone industrielle de Khereddine,
+S488,,3,12.4,satellite,0.79,356,Zone industrielle de Khereddine,
+S489,,4,12.8,satellite,0.82,482,Zone industrielle de Khereddine,
+S490,,5,17.0,satellite,0.87,696,Zone industrielle de Khereddine,
+S491,,4,15.6,satellite,0.82,578,Zone industrielle de Khereddine,
+S492,,4,15.5,satellite,0.71,811,Zone industrielle de Khereddine,
+S493,,5,15.9,satellite,0.70,459,Zone industrielle de Khereddine,
+S494,,4,14.6,satellite,0.74,309,Zone industrielle de Khereddine,
+S495,,5,16.8,satellite,0.79,703,Zone industrielle de Khereddine,
+S496,,5,18.4,satellite,0.80,720,Zone industrielle de Khereddine,
+S497,,4,15.0,satellite,0.85,586,Zone industrielle de Khereddine,
+S498,,4,14.5,satellite,0.86,1041,Zone industrielle de Khereddine,
+S499,,3,12.5,satellite,0.82,259,Zone industrielle de Khereddine,
+S500,,4,13.1,satellite,0.86,559,Zone industrielle de Khereddine,
+S501,,4,12.9,satellite,0.83,330,Zone industrielle de Khereddine,
+S502,,2,8.0,satellite,0.90,742,Zone industrielle de Khereddine,
+S503,,4,14.9,satellite,0.81,246,Zone industrielle de Khereddine,
+S504,,1,,règle du quartier,0.30,25,Zone industrielle de Khereddine,
+S505,,1,4.5,satellite,0.50,496,Zone industrielle de Khereddine,
+S506,,4,14.4,satellite,0.75,1907,Zone industrielle de Khereddine,
+S507,,1,4.5,satellite,0.81,127,Zone industrielle de Khereddine,
+S508,,1,4.5,satellite,0.63,89,Zone industrielle de Khereddine,
+S509,,2,7.0,satellite,0.77,1634,Zone industrielle de Khereddine,
+S510,,4,13.8,satellite,0.86,206,Zone industrielle de Khereddine,
+S511,,1,,règle du quartier,0.57,39,Zone industrielle de Khereddine,
+S512,,3,12.3,satellite,0.86,171,Zone industrielle de Khereddine,
+S513,,4,13.6,satellite,0.68,1332,Zone industrielle de Khereddine,
+S514,,1,,règle du quartier,0.25,29,Zone industrielle de Khereddine,
+S515,,1,5.1,satellite,0.71,147,Zone industrielle de Khereddine,
+S516,,1,,règle du quartier,0.31,142,Zone industrielle de Khereddine,
+S517,,2,6.0,satellite,0.79,79,Zone industrielle de Khereddine,
+S518,,1,5.4,satellite,0.65,78,Zone industrielle de Khereddine,
+S519,,1,,règle du quartier,0.33,56,Zone industrielle de Khereddine,
+S520,,3,11.8,satellite,0.84,682,Zone industrielle de Khereddine,
+S521,,5,15.9,satellite,0.87,743,Zone industrielle de Khereddine,
+S522,,7,23.1,satellite,0.86,935,Zone industrielle de Khereddine,
+S523,,1,,règle du quartier,0.33,366,Zone industrielle de Khereddine,
+S524,,2,6.0,satellite,0.89,500,Zone industrielle de Khereddine,
+S525,,1,,règle du quartier,0.26,103,Zone industrielle de Khereddine,
+S526,,1,,règle du quartier,0.48,25,Zone industrielle de Khereddine,
+S527,,1,,règle du quartier,0.45,24,Zone industrielle de Khereddine,
+S528,,3,12.4,satellite,0.80,1508,Zone industrielle de Khereddine,
+S529,,1,3.4,satellite,0.55,180,Zone industrielle de Khereddine,
+S530,,1,,règle du quartier,0.39,49,Zone industrielle de Khereddine,
+S531,,2,7.9,satellite,0.86,665,Zone industrielle de Khereddine,
+S532,,1,5.4,satellite,0.55,332,Zone industrielle de Khereddine,
+S533,,3,10.8,satellite,0.80,1003,Zone industrielle de Khereddine,
+S534,,1,2.5,satellite,0.55,85,Zone industrielle de Khereddine,
+S535,,2,7.7,satellite,0.84,501,Zone industrielle de Khereddine,
+S536,,1,,règle du quartier,0.30,29,Zone industrielle de Khereddine,
+S537,,1,,règle du quartier,0.34,32,Zone industrielle de Khereddine,
+S538,,1,,règle du quartier,0.71,40,Zone industrielle de Khereddine,
+S539,,1,5.9,satellite,0.79,952,Zone industrielle de Khereddine,
+S540,,1,,règle du quartier,0.71,27,Zone industrielle de Khereddine,
+S541,,1,,règle du quartier,0.84,38,Zone industrielle de Khereddine,
+S542,,5,16.8,satellite,0.62,731,Zone industrielle de Khereddine,
+S543,,3,11.6,satellite,0.84,233,Zone industrielle de Khereddine,
+S544,,3,10.6,satellite,0.86,757,Zone industrielle de Khereddine,
+S545,,2,8.5,satellite,0.86,606,Zone industrielle de Khereddine,
+S546,,6,20.8,satellite,0.82,683,Zone industrielle de Khereddine,
+S547,,1,,règle du quartier,0.28,33,Zone industrielle de Khereddine,
+S548,,3,11.2,satellite,0.74,266,Zone industrielle de Khereddine,
+S549,,1,,règle du quartier,0.45,13,Zone industrielle de Khereddine,
+S550,,4,13.4,satellite,0.79,280,Zone industrielle de Khereddine,
+S551,,5,16.4,satellite,0.77,294,Zone industrielle de Khereddine,
+S552,,4,15.1,satellite,0.84,248,Zone industrielle de Khereddine,
+S553,,3,10.5,satellite,0.76,850,Zone industrielle de Khereddine,
+S554,,5,18.0,satellite,0.64,1133,Zone industrielle de Khereddine,
+S555,,1,,règle du quartier,0.57,29,Zone industrielle de Khereddine,
+S556,,4,14.0,satellite,0.88,692,Zone industrielle de Khereddine,
+S557,,4,15.1,satellite,0.79,743,Zone industrielle de Khereddine,
+S558,,4,14.4,satellite,0.86,500,Zone industrielle de Khereddine,
+S559,,4,14.6,satellite,0.79,264,Zone industrielle de Khereddine,
+S560,,2,9.0,satellite,0.86,638,Zone industrielle de Khereddine,
+S561,,3,11.0,satellite,0.92,853,Zone industrielle de Khereddine,
+S562,,1,2.5,satellite,0.42,66,Zone industrielle de Khereddine,
+S563,,1,,règle du quartier,0.45,39,Zone industrielle de Khereddine,
+S564,,1,2.0,satellite,0.41,123,Zone industrielle de Khereddine,
+S565,,1,,règle du quartier,0.31,35,Zone industrielle de Khereddine,
+S566,,3,9.4,satellite,0.93,328,Zone industrielle de Khereddine,
+S567,,2,8.0,satellite,0.90,288,Zone industrielle de Khereddine,
+S568,,1,,règle du quartier,0.27,27,Zone industrielle de Khereddine,
+S569,,1,,règle du quartier,0.27,24,Zone industrielle de Khereddine,
+S570,,1,,règle du quartier,0.33,67,Zone industrielle de Khereddine,
+S571,,1,,règle du quartier,0.30,28,Zone industrielle de Khereddine,
+S572,,2,7.0,satellite,0.85,547,Zone industrielle de Khereddine,
+S573,,3,9.5,satellite,0.93,977,Zone industrielle de Khereddine,
+S574,,4,13.4,satellite,0.71,87,Zone industrielle de Khereddine,
+S575,,1,,règle du quartier,0.41,39,Zone industrielle de Khereddine,
+S576,,4,15.3,satellite,0.77,1105,Zone industrielle de Khereddine,
+S577,,4,14.5,satellite,0.87,715,Zone industrielle de Khereddine,
+S578,,4,14.5,satellite,0.85,543,Zone industrielle de Khereddine,
+S579,,5,17.1,satellite,0.67,1119,Zone industrielle de Khereddine,
+S580,,4,15.0,satellite,0.84,714,Zone industrielle de Khereddine,
+S581,,4,15.0,satellite,0.72,751,Zone industrielle de Khereddine,
+S582,,4,15.5,satellite,0.85,1940,Zone industrielle de Khereddine,
+S583,,3,10.0,satellite,0.82,1201,Zone industrielle de Khereddine,
+S584,,4,13.5,satellite,0.73,730,Zone industrielle de Khereddine,
+S585,,4,15.3,satellite,0.84,563,Zone industrielle de Khereddine,
+S586,,1,,règle du quartier,0.41,35,Zone industrielle de Khereddine,
+S587,,2,6.0,satellite,0.82,190,Zone industrielle de Khereddine,
+S588,,1,,règle du quartier,0.51,13,Zone industrielle de Khereddine,
+S589,,3,12.1,satellite,0.81,724,Zone industrielle de Khereddine,
+S590,,4,13.5,satellite,0.89,724,Zone industrielle de Khereddine,
+S591,,4,14.3,satellite,0.67,895,Zone industrielle de Khereddine,
+S592,,2,7.6,satellite,0.79,777,Zone industrielle de Khereddine,
+S593,,1,,règle du quartier,0.30,92,Zone industrielle de Khereddine,
+S594,,2,7.9,satellite,0.80,260,Zone industrielle de Khereddine,
+S595,,2,8.5,satellite,0.80,179,Zone industrielle de Khereddine,
+S596,,1,5.8,satellite,0.56,65,Zone industrielle de Khereddine,
+S597,,2,7.4,satellite,0.83,910,Zone industrielle de Khereddine,
+S598,,2,6.7,satellite,0.78,355,Zone industrielle de Khereddine,
+S599,,1,4.4,satellite,0.60,63,Zone industrielle de Khereddine,
+S600,,1,4.1,satellite,0.45,47,Zone industrielle de Khereddine,
+S601,,1,,règle du quartier,0.35,21,Zone industrielle de Khereddine,
+S602,,2,8.9,satellite,0.88,1454,Zone industrielle de Khereddine,
+S603,,1,4.0,satellite,0.53,70,Zone industrielle de Khereddine,
+S604,,1,,règle du quartier,0.39,32,Zone industrielle de Khereddine,
+S605,,2,8.0,satellite,0.92,1032,Zone industrielle de Khereddine,
