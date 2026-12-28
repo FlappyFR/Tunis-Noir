@@ -129,7 +129,7 @@ namespace TunisNoir.Ville
                 fait += m;
             }
             var v = t.voie; double g = Centile(gauche, 0.12), dr = Centile(droite, 0.12), libre = 2 * Math.Min(g, dr), voulu = v.chaussee; t.espace = g + dr;
-            t.trottoirGauche = t.trottoirDroite = 0;
+            t.trottoirGauche = t.trottoirDroite = 0; if (v.pont) { t.chaussee = voulu; if (v.classe <= ClasseVoie.Importante) t.trottoirGauche = t.trottoirDroite = 1.5; return; }
             if (v.mesure is { chaussee: > 0 } vrai)
             {
                 // La largeur du document. Les murs de la carte gardent le dernier mot : le trottoir cède d'abord, la chaussée ensuite

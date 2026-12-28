@@ -78,6 +78,9 @@ public class TrafficCar : MonoBehaviour
         public float requestTime = -1f;
         public float distanceToEntry = float.MaxValue;
         public bool granted;
+        /// <summary>Elle a marqué l'arrêt au stop.</summary>
+        public bool stopped;
+        public bool Yields => inLane.RuleAtEnd != RegleCarrefour.Priorite;
     }
 
     /// <summary>Vrai si la voiture est bloquée depuis longtemps ou a perdu sa route (le spawner peut la retirer).</summary>
@@ -605,9 +608,18 @@ public class TrafficCar : MonoBehaviour
     {
         foreach (var q in p.node.inside)
             if (q != p && !Compatible(p, q)) return;
-        // Premier arrivé, premier servi : une voiture déjà arrêtée à la ligne avant nous passe d'abord
+        // Un stop se marque, même si la rue est vide
+        if (p.inLane.RuleAtEnd == RegleCarrefour.Stop && !p.stopped)
+        {
+            if (p.distanceToEntry < 6f && Mathf.Abs(car.SpeedKmh) < 2f) p.stopped = true;
+            return;
+        }
+        // Celle qui a un stop ou un cédez le passage laisse passer l'autre rue. Sinon, premier arrivé, premier servi : une voiture déjà arrêtée à la ligne avant nous passe d'abord
         foreach (var q in p.node.waiting)
-            if (q != p && q.requestTime < p.requestTime && q.distanceToEntry < 10f && !Compatible(p, q)) return;
+        {
+            if (q == p || Compatible(p, q)) continue;
+            if (p.Yields != q.Yields ? p.Yields && q.distanceToEntry < 25f : q.requestTime < p.requestTime && q.distanceToEntry < 10f) return;
+        }
         p.granted = true;
         p.node.waiting.Remove(p);
         p.node.inside.Add(p);
@@ -681,6 +693,7 @@ public class TrafficCar : MonoBehaviour
         {
             var node = lastLane.EndNode;
             var next = ChooseNextLane(node, lastLane);
+            if (next == null) return; // au bout d'un sens unique sans issue
             Vector3 inDir = RouteEndDirection();
             float entryS = routeS[routeS.Count - 1];
             float exitS = AppendLane(next, 0f);
@@ -730,6 +743,7 @@ public class TrafficCar : MonoBehaviour
 
         void AddOption(RoadNetwork.Lane lane)
         {
+            if (lane == null) return; // sens interdit
             Vector3 start = lane.PointAt(0f);
             Vector3 outDir = lane.PointAt(Mathf.Min(8f, lane.Length * 0.5f)) - start;
             outDir.y = 0f;
@@ -745,7 +759,7 @@ public class TrafficCar : MonoBehaviour
         if (options.Count == 0)
         {
             foreach (var e in node.edges)
-                if (e != arriving.edge) return e.GetLane(e.a == node);
+                if (e != arriving.edge && e.GetLane(e.a == node) is { } sortie) return sortie;
             return arriving.Opposite;
         }
 

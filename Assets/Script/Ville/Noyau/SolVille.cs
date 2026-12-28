@@ -36,19 +36,19 @@ namespace TunisNoir.Ville
             var route = new Paths64(); var pieton = new Paths64(); var bande = new Paths64();
             foreach (var t in plan.troncons)
             {
-                if (t.voie.pont) continue; if (t.voie.classe == ClasseVoie.Pietonne) { pieton.AddRange(Decoupe.Ruban(new[] { t.ligne }, t.chaussee * 0.5)); continue; }
+                if (t.voie.classe == ClasseVoie.Pietonne) { pieton.AddRange(Decoupe.Ruban(new[] { t.ligne }, t.chaussee * 0.5)); continue; }
                 route.AddRange(Decoupe.Ruban(new[] { t.ligne }, t.chaussee * 0.5)); if (t.trottoirGauche + t.trottoirDroite > 0) { bande.AddRange(DeCote(t.ligne, t.chaussee * 0.5 + t.trottoirDroite, true)); bande.AddRange(DeCote(t.ligne, t.chaussee * 0.5 + t.trottoirGauche, false)); }
             }
             Paths64 Zone(params string[] g) { var l = new Paths64(); foreach (var z in plan.zones.Where(z => g.Contains(z.genre) && z.contour.Count > 2)) { l.Add(Decoupe.Vers(z.contour)); foreach (var t in z.trous) { var q = Decoupe.Vers(t); if (Clipper.Area(q) > 0) q.Reverse(); l.Add(q); } } return Decoupe.Union(l); }
-            var eau = Zone("eau"); var sol = Decoupe.Moins(Decoupe.Union(terre, Zone("digue")), eau); solide = Decoupe.Union(sol); var libre = Decoupe.Moins(sol, bati);
+            var eau = Zone("eau"); var sol = Decoupe.Moins(Decoupe.Union(terre, Zone("digue")), eau); solide = Decoupe.Union(sol); ponts = Tabliers(); var libre = Decoupe.Moins(Decoupe.Union(sol, ponts), bati);
             // Les coins de rue sont arrondis comme les fait un vrai trottoir : on ferme les angles rentrants
             var r = Decoupe.Et(Decoupe.Union(route), libre); r = Arrondir(r, Coin, 22); r = SansLambeaux(Decoupe.Et(r, libre), 0.4); zones[Genre.Route] = Propre(Decoupe.Et(r, libre)); libre = Decoupe.Moins(libre, zones[Genre.Route]);
-            var rails = Decoupe.Ruban(plan.rails.Where(x => !x.pont).Select(x => (IList<P2>)x.ligne), 1.9, EndType.Butt); zones[Genre.Rail] = Propre(Decoupe.Et(Decoupe.Union(rails), libre)); libre = Decoupe.Moins(libre, zones[Genre.Rail]);
+            var rails = Decoupe.Ruban(plan.rails.Select(x => (IList<P2>)x.ligne), 1.9, EndType.Butt); zones[Genre.Rail] = Propre(Decoupe.Et(Decoupe.Union(rails), libre)); libre = Decoupe.Moins(libre, zones[Genre.Rail]);
             // Même opération pour les trottoirs, avec la rue qu'ils longent : ils tournent au coin au lieu de s'arrêter net
-            foreach (var t in plan.troncons) if (!t.voie.pont && t.voie.classe != ClasseVoie.Pietonne && t.trottoirGauche + t.trottoirDroite > 0) bande.AddRange(Decoupe.Ruban(new[] { t.ligne }, t.chaussee * 0.5));
+            foreach (var t in plan.troncons) if (t.voie.classe != ClasseVoie.Pietonne && t.trottoirGauche + t.trottoirDroite > 0) bande.AddRange(Decoupe.Ruban(new[] { t.ligne }, t.chaussee * 0.5));
             var bord = Decoupe.Moins(Decoupe.Et(Arrondir(Decoupe.Union(bande), Coin, 30), libre), zones[Genre.Route]);
             // Entre le trottoir et une façade à moins de 1,2 m, il n'y a pas de terre : le trottoir va jusqu'au mur
-            var comble = Decoupe.Gonfler(Decoupe.Gonfler(Decoupe.Union(bord, bati), 0.6), -0.6); bord = Decoupe.Et(Decoupe.Union(bord, Decoupe.Et(comble, Decoupe.Gonfler(bord, 1.3))), libre); bord = SansLambeaux(bord, 0.15); zones[Genre.Trottoir] = Propre(Decoupe.Et(bord, libre)); libre = Decoupe.Moins(libre, zones[Genre.Trottoir]);
+            var comble = Decoupe.Gonfler(Decoupe.Gonfler(Decoupe.Union(bord, bati), 0.6), -0.6); bord = Decoupe.Et(Decoupe.Union(bord, Decoupe.Et(comble, Decoupe.Gonfler(bord, 1.3))), libre); bord = SansLambeaux(bord, 0.15); zones[Genre.Trottoir] = Propre(Decoupe.Et(bord, libre)); libre = Decoupe.Et(Decoupe.Moins(libre, zones[Genre.Trottoir]), sol);
             void Prendre(Genre g, Paths64 z) { zones[g] = Propre(Decoupe.Et(z, libre)); libre = Decoupe.Moins(libre, zones[g]); }
             Prendre(Genre.Pietonne, Decoupe.Union(pieton)); Prendre(Genre.Plage, Zone("plage")); Prendre(Genre.Digue, Zone("digue")); Prendre(Genre.Parking, Zone("parking")); Prendre(Genre.Place, Zone("place", "quai de gare")); Prendre(Genre.Parc, Zone("parc", "herbe")); Prendre(Genre.Marais, Zone("marais"));
             Prendre(Genre.Cour, Decoupe.Gonfler(bati, 5, JoinType.Round)); zones[Genre.Terrain] = Propre(libre);
@@ -56,7 +56,41 @@ namespace TunisNoir.Ville
             bordRoute = new Bords(zones[Genre.Route], 8); bordMer = new Bords(Decoupe.Union(terre), 25); bordPlage = new Bords(zones[Genre.Plage], 25); bordTrottoir = new Bords(zones[Genre.Trottoir], 8);
             Revetir(); Milieux(); Trancher();
             // On ne garde que La Goulette. Coupé en dernier : hauteurs et caniveaux sont ceux de la vraie rue, pas de la coupe
-            dehors = Propre(Decoupe.Moins(solide, plan.Ville)); foreach (var g in zones.Keys.ToList()) zones[g] = Propre(Decoupe.Et(zones[g], plan.Ville)); routeCoeur = Decoupe.Et(routeCoeur, plan.Ville); Trouer();
+            var ville = ponts.Count == 0 ? plan.Ville : Decoupe.Union(plan.Ville, ponts); dehors = Propre(Decoupe.Moins(solide, ville)); foreach (var g in zones.Keys.ToList()) zones[g] = Propre(Decoupe.Et(zones[g], ville)); routeCoeur = Decoupe.Et(routeCoeur, ville); Culees(); Trouer();
+        }
+
+        // ----- Les ponts du canal de Khereddine -----
+        /// <summary>Les tabliers, posés d'une rive à l'autre. À part de « solide » : dessous, le canal reste ouvert. Le tracé est réel ; l'épaisseur et les parapets sont provisoires.</summary>
+        public readonly Paths64 ponts; /// <summary>L'épaisseur du tablier, moins grande quand le pont est bas : il ne trempe pas.</summary>
+        private double Tablier(P2 p) => Math.Max(0.3, Math.Min(0.75, Base(p) - 0.25)); private const double Parapet = 0.95, LargeurParapet = 0.3; private readonly List<(P2 a, P2 b, P2 n)> culees = new List<(P2 a, P2 b, P2 n)>(), parapets = new List<(P2 a, P2 b, P2 n)>(); private readonly List<(P2 p, P2 n, P2 vers)> bouts = new List<(P2 p, P2 n, P2 vers)>();
+        private static List<P2> Allonger(List<P2> l, double m) { var r = new List<P2>(l); int n = r.Count - 1; r[0] = l[0] - (l[1] - l[0]).Unite * m; r[n] = l[n] + (l[n] - l[n - 1]).Unite * m; return r; }
+        private Paths64 Tabliers()
+        {
+            var z = new Paths64(); foreach (var t in plan.troncons.Where(t => t.voie.pont && t.voie.classe != ClasseVoie.Pietonne)) { var l = Allonger(t.ligne, 3); z.AddRange(DeCote(l, t.chaussee * 0.5 + t.trottoirDroite + LargeurParapet, true)); z.AddRange(DeCote(l, t.chaussee * 0.5 + t.trottoirGauche + LargeurParapet, false)); }
+            z.AddRange(Decoupe.Ruban(plan.rails.Where(x => x.pont).Select(x => (IList<P2>)Allonger(x.ligne, 3)), 1.9 + LargeurParapet, EndType.Butt)); return Decoupe.Union(z);
+        }
+        /// <summary>Le mur de la rive sous chaque pont, et les parapets au-dessus de l'eau.</summary>
+        private void Culees()
+        {
+            if (ponts.Count == 0) return; var b = Clipper.GetBounds(ponts); bool Dessus(P2 p) { var q = new Point64(L(p.x), L(p.z)); return ponts.Count(c => Clipper.PointInPolygon(q, c) == PointInPolygonResult.IsInside) % 2 == 1; }
+            List<P2> Pas(Path64 c) { var r = new List<P2>(); for (int i = 0; i < c.Count; i++) { P2 p = P(c[i]), q = P(c[(i + 1) % c.Count]); int n = Math.Max(1, (int)Math.Ceiling(P2.Distance(p, q))); for (int k = 0; k < n; k++) r.Add(p + (q - p) * ((double)k / n)); } return r; }
+            foreach (var c in solide) { for (int i = 0; i < c.Count; i++) { var p0 = c[i]; var q0 = c[(i + 1) % c.Count]; if (Math.Max(p0.X, q0.X) < b.left || Math.Min(p0.X, q0.X) > b.right || Math.Max(p0.Y, q0.Y) < b.top || Math.Min(p0.Y, q0.Y) > b.bottom) continue; P2 p = P(p0), q = P(q0), u = (q - p).Unite; int n = Math.Max(1, (int)Math.Ceiling(P2.Distance(p, q))); for (int k = 0; k < n; k++) { P2 x = p + (q - p) * ((double)k / n), y = p + (q - p) * ((k + 1.0) / n); if (Dessus((x + y) * 0.5)) culees.Add((x, y, u.Droite)); } } }
+            foreach (var c in ponts) { var l = Pas(c); int n = l.Count; var eau = new bool[n]; for (int i = 0; i < n; i++) { P2 m = (l[i] + l[(i + 1) % n]) * 0.5; eau[i] = !Solide(m); } for (int i = 0; i < n; i++) { if (!eau[i]) continue; P2 x = l[i], y = l[(i + 1) % n], u = (y - x).Unite; parapets.Add((x, y, u.Droite)); if (!eau[(i + n - 1) % n]) bouts.Add((x, u.Droite, u * -1)); if (!eau[(i + 1) % n]) bouts.Add((y, u.Droite, u)); } }
+        }
+        private void Ponter(CarreSol c, double x0, double z0)
+        {
+            bool Ici(P2 p) => p.x >= x0 && p.x < x0 + Carre && p.z >= z0 && p.z < z0 + Carre; if (ponts.Count == 0) return; var boite = new Rect64(L(x0), L(z0), L(x0 + Carre), L(z0 + Carre)); var sous = Clipper.RectClip(boite, ponts); if (sous.Count == 0) return;
+            if (!c.mailles.TryGetValue(Genre.Trottoir, out var m)) m = new Maille(); const int mat = Matieres.Bordure; int S(P2 p, double h, P2 n, double y, double u) => m.S(p.x - x0, h, p.z - z0, n.x, y, n.z, u, h, mat, 255); P2 nul = new P2(0, 0);
+            void Mur(P2 p, P2 q, double hp, double hq, double bp, double bq, P2 n) { double l = P2.Distance(p, q); int a = S(p, hp, n, 0, 0), b = S(q, hq, n, 0, l), d = S(q, bq, n, 0, l), e = S(p, bp, n, 0, 0); m.TVers(a, b, d, n.x, 0, n.z); m.TVers(a, d, e, n.x, 0, n.z); }
+            sous = Decoupe.Moins(sous, solide); for (double x = x0; x < x0 + Carre - 0.01; x += Maille2) for (double z = z0; z < z0 + Carre - 0.01; z += Maille2) { var k = sous.Count == 0 ? sous : Clipper.RectClip(new Rect64(L(x), L(z), L(x + Maille2), L(z + Maille2)), sous); if (k.Count == 0) continue; foreach (var t in Triangles(k)) { int V(Point64 q) { P2 p = P(q); return m.S(p.x - x0, Base(p) - Tablier(p), p.z - z0, 0, -1, 0, p.x, p.z, mat, 255); } m.TVers(V(t[0]), V(t[1]), V(t[2]), 0, -1, 0); } }
+            foreach (var (a, b, n) in culees) if (Ici((a + b) * 0.5)) Mur(a, b, Base(a) - 0.1, Base(b) - 0.1, Base(a) - 3.2, Base(b) - 3.2, n);
+            foreach (var (a, b, n) in parapets)
+            {
+                if (!Ici((a + b) * 0.5)) continue; P2 a1 = a - n * LargeurParapet, b1 = b - n * LargeurParapet; double ha = Base(a), hb = Base(b); Mur(a, b, ha + Parapet, hb + Parapet, ha - Tablier(a), hb - Tablier(b), n); Mur(a1, b1, ha + Parapet, hb + Parapet, ha - 0.2, hb - 0.2, n * -1);
+                int s0 = S(a, ha + Parapet, nul, 1, 0), s1 = S(b, hb + Parapet, nul, 1, 1), s2 = S(b1, hb + Parapet, nul, 1, 1), s3 = S(a1, ha + Parapet, nul, 1, 0); m.TVers(s0, s1, s2, 0, 1, 0); m.TVers(s0, s2, s3, 0, 1, 0);
+            }
+            foreach (var (p, n, vers) in bouts) if (Ici(p)) Mur(p, p - n * LargeurParapet, Base(p) + Parapet, Base(p) + Parapet, Base(p) - 0.2, Base(p) - 0.2, vers);
+            if (m.Triangles > 0) c.mailles[Genre.Trottoir] = m;
         }
 
         // ----- Les carrefours, les ruelles et les ralentisseurs (LA_GOULETTE_ROUTES.md, parties 4, 5 et 9) -----
@@ -263,10 +297,10 @@ namespace TunisNoir.Ville
                 var m = new Maille(); double pas = gros > 0 ? gros : kv.Key is Genre.Route or Genre.Trottoir or Genre.Pietonne ? Maille1 : Maille2;
                 if (kv.Key == Genre.Route && gros <= 0) { var dedans = Clipper.RectClip(boite, routeCoeur); var tout = Clipper.RectClip(boite, kv.Value); foreach (var zone in new[] { dedans, Decoupe.Moins(tout, dedans) }) foreach (var (part, mat, _) in Morceaux(kv.Key, zone, false)) Remplir(m, kv.Key, part, pas, x0, z0, mat); }
                 else { var z = Clipper.RectClip(boite, kv.Value); if (z.Count > 0) foreach (var (part, mat, peint) in Morceaux(kv.Key, z, gros > 0)) Remplir(m, kv.Key, part, pas, x0, z0, mat, peint); }
-                if (gros <= 0) Coudre(m); if (kv.Key != Genre.Route && gros <= 0) Jupe(m, kv.Key, kv.Value, x0, z0, c.rampes);
+                if (gros <= 0) Coudre(m); if (gros <= 0) Jupe(m, kv.Key, kv.Value, x0, z0, c.rampes);
                 if (m.Triangles > 0) c.mailles[kv.Key] = m;
             }
-            if (gros <= 0 && c.mailles.TryGetValue(Genre.Route, out var chaussee)) c.marques = Peindre(chaussee, x0, z0);
+            if (gros <= 0) Ponter(c, x0, z0); if (gros <= 0 && c.mailles.TryGetValue(Genre.Route, out var chaussee)) c.marques = Peindre(chaussee, x0, z0);
             return c;
         }
         /// <summary>Les marques, découpées sur les triangles de la chaussée : elles en suivent chaque pli, 4 mm au-dessus. Ni collision, ni flaque, ni texture qui clignote.</summary>
@@ -319,7 +353,7 @@ namespace TunisNoir.Ville
                 Chercher(a, b); if (sur.Count == 0) { Couper(a, b, c, reste & 6); return; }
                 var points = sur.ToArray(); int p = a; for (int i = 0; i <= points.Length; i++) { bool fin = i == points.Length; int n = fin ? b : m.Entre(a, b, points[i].s, points[i].k); Couper(p, n, c, (i == 0 ? reste & 4 : 0) | (fin ? reste & 2 : 0)); p = n; }
             }
-            for (int t = 0; t < avant.Length; t += 3) Couper(avant[t], avant[t + 1], avant[t + 2], 7);
+            int plafond = m.Sommets * 8 + 5000; for (int t = 0; t < avant.Length; t += 3) { Couper(avant[t], avant[t + 1], avant[t + 2], 7); if (m.Sommets > plafond) throw new InvalidOperationException("La couture du sol ajoute trop de sommets."); }
         }
         private void Remplir(Maille m, Genre g, Paths64 zone, double pas, double x0, double z0, int sol = -1, bool peint = false)
         {
@@ -371,7 +405,7 @@ namespace TunisNoir.Ville
         /// <summary>Le côté vertical d'une zone plus haute que sa voisine : bordure de trottoir, bord de quai.</summary>
         private void Jupe(Maille m, Genre g, Paths64 zone, double x0, double z0, Maille rampes)
         {
-            double fond = g is Genre.Trottoir or Genre.Place or Genre.Parc ? 0.32 : 0.25; int mat = g == Genre.Trottoir || g == Genre.Place || g == Genre.Parc ? Matieres.Bordure : Matiere(g); double pas = g is Genre.Trottoir or Genre.Pietonne ? Maille1 : Maille2; bool peut = g == Genre.Trottoir && peintes.Count > 0;
+            double fond = g is Genre.Trottoir or Genre.Place or Genre.Parc ? 0.32 : 0.25; int mat = g == Genre.Trottoir || g == Genre.Place || g == Genre.Parc ? Matieres.Bordure : Matiere(g); double pas = g is Genre.Route or Genre.Trottoir or Genre.Pietonne ? Maille1 : Maille2; bool peut = g == Genre.Trottoir && peintes.Count > 0;
             foreach (var c in zone) for (int i = 0; i < c.Count; i++)
                 {
                     P2 a = P(c[i]), b = P(c[(i + 1) % c.Count]); if (Math.Max(a.x, b.x) < x0 || Math.Min(a.x, b.x) > x0 + Carre || Math.Max(a.z, b.z) < z0 || Math.Min(a.z, b.z) > z0 + Carre) continue;
@@ -379,7 +413,8 @@ namespace TunisNoir.Ville
                     for (int k = 1; k < t.Count; k++)
                     {
                         if (t[k] - t[k - 1] < 1e-7) continue; P2 p = a + (b - a) * t[k - 1], q = a + (b - a) * t[k], w = (p + q) * 0.5; if (w.x < x0 || w.x >= x0 + Carre || w.z < z0 || w.z >= z0 + Carre) continue; double hp = Hauteur(g, p), hq = Hauteur(g, q), bas = fond;
-                        if (bordMer.A(w, 0.5) < 0.05) bas = Math.Max(fond, 3.2 + Math.Max(hp, hq)); avant = t[k - 1] * l; double apres = t[k] * l, rouge = 0; if (peut && bordRoute.A(w, 0.5) < 0.05 && Peinte(p, out double c0) && Peinte(q, out double c1)) { rouge = 1; avant = c0; apres = c1; }
+                        double rive = bordMer.A(w, 7); if (g == Genre.Route && rive >= 6.5) continue; if (rive < 6.5) bas = 0.95; if (rive < 0.05) bas = Math.Max(fond, 3.2 + Math.Max(hp, hq)); // la terre descend vers l'eau : sans ce bord plus haut, on voyait la mer au travers
+                        avant = t[k - 1] * l; double apres = t[k] * l, rouge = 0; if (peut && bordRoute.A(w, 0.5) < 0.05 && Peinte(p, out double c0) && Peinte(q, out double c1)) { rouge = 1; avant = c0; apres = c1; }
                         int s0 = m.S(p.x - x0, hp, p.z - z0, n.x, 0, n.z, avant, 0, mat, 255, rouge), s1 = m.S(q.x - x0, hq, q.z - z0, n.x, 0, n.z, apres, 0, mat, 255, rouge), s2 = m.S(q.x - x0, hq - bas, q.z - z0, n.x, 0, n.z, apres, -bas, mat, 255, rouge), s3 = m.S(p.x - x0, hp - bas, p.z - z0, n.x, 0, n.z, avant, -bas, mat, 255, rouge);
                         m.TVers(s0, s1, s2, n.x, 0, n.z); m.TVers(s0, s2, s3, n.x, 0, n.z);
                         if (g == Genre.Trottoir && bordRoute.A(w, 0.5) < 0.05) { P2 p2 = p + n * 0.05, q2 = q + n * 0.05; int r0 = rampes.S(p.x - x0, hp, p.z - z0, n.x, 1, n.z, 0, 0, 0, 255), r1 = rampes.S(q.x - x0, hq, q.z - z0, n.x, 1, n.z, 0, 0, 0, 255), r2 = rampes.S(q2.x - x0, Math.Min(hq, Hauteur(Genre.Route, q2)), q2.z - z0, n.x, 1, n.z, 0, 0, 0, 255), r3 = rampes.S(p2.x - x0, Math.Min(hp, Hauteur(Genre.Route, p2)), p2.z - z0, n.x, 1, n.z, 0, 0, 0, 255); rampes.TVers(r0, r1, r2, n.x, 1, n.z); rampes.TVers(r0, r2, r3, n.x, 1, n.z); }

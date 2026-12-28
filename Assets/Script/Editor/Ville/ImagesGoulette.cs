@@ -47,7 +47,7 @@ public static class ImagesGoulette
     }
     /// <summary>Les rues de LA_GOULETTE_ROUTES.md : rond-point, avenue, ruelle en V, passage du TGM, ralentisseur, carrefours. Les endroits sortent des données.</summary>
     [Essai("GouletteImagesRoutes", 943)]
-    public static async Awaitable GouletteImagesDesRoutes(Banc b) => b.Egal("huit images des rues", await Photographier(b, Routes), 8);
+    public static async Awaitable GouletteImagesDesRoutes(Banc b) => b.Egal("dix images des rues", await Photographier(b, Routes), 10);
     private static IEnumerable<Vue> Routes()
     {
         var plan = VilleCalculee.Plan(); var sol = VilleCalculee.Sol(); var m = sol.marquages; Vector3 V(P2 p, double h) => new Vector3((float)p.x, (float)(sol.Hauteur(p) + h), (float)p.z); Vue De(string nom, P2 oeil, double h, P2 cible, double hc, float champ = 60f) => new Vue { nom = "routes_" + nom, heure = 10f, oeil = V(oeil, h), cible = V(cible, hc), champ = champ };
@@ -57,6 +57,7 @@ public static class ImagesGoulette
         var tgm = m.signaux.Where(x => x.genre == "passage à niveau").OrderByDescending(x => x.p.z).First(); yield return De("5_passage_tgm", tgm.p - tgm.vers * 11 + tgm.vers.Droite * 2.5, 1.65, tgm.p, 0);
         var d = m.dos.OrderBy(x => P2.Distance(x.c, new P2(0, 0))).First(); yield return De("6_ralentisseur", d.c - d.u * 5 + d.u.Droite * 1.2, 1.3, d.c, 0);
         var pieton = m.signaux.Where(x => x.genre == "passage piéton" && x.statut == "réel").OrderBy(x => P2.Distance(x.p, new P2(200, 200))).First(); yield return De("7_passage_pieton", pieton.p + new P2(10, -10), 6, pieton.p, 0); var stop = m.signaux.Where(x => x.genre == "stop").OrderBy(x => P2.Distance(x.p, new P2(100, 100))).First(); yield return De("8_carrefour_stop", stop.p + new P2(16, -16), 18, stop.p, 0);
+        var pont = plan.troncons.Where(t => t.voie.pont && t.voie.nom == "Avenue Franklin Roosevelt").First(); P2 pa = pont.ligne[0], pb = pont.ligne[pont.ligne.Count - 1], pu = (pb - pa).Unite, pm = (pa + pb) * 0.5; yield return De("9_pont_roosevelt", pa - pu * 9 + pu.Droite * 1.5, 1.65, pb, 0); yield return new Vue { nom = "routes_10_canal_et_ponts", heure = 10f, oeil = V(pm, 0) + new Vector3((float)(pu.Droite.x * 70 - pu.x * 30), 22f, (float)(pu.Droite.z * 70 - pu.z * 30)), cible = V(pm, 0), champ = 60f };
     }
     private static IEnumerable<Vue> Plaques()
     {

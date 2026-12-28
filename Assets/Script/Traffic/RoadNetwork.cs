@@ -15,10 +15,17 @@ using UnityEngine;
 /// Les voitures de TrafficCar suivent ces voies. Le TrafficSpawner ajoute ce composant tout seul s'il manque.
 /// Astuce : menu ⋮ du composant → "Analyser les routes (aperçu)" pour voir le résultat dans la vue Scene sans lancer le jeu
 /// (jaune = axe des routes, rouge = carrefours, bleu = culs-de-sac, cyan = voies quand l'objet est sélectionné).
+///
+/// Dans la ville, « Donnees » remplace tout cela : le réseau vient alors de la carte, avec les sens uniques et les priorités.
 /// </summary>
 [DefaultExecutionOrder(-100)]
 public class RoadNetwork : MonoBehaviour
 {
+    [Header("Ville")]
+    [Tooltip("Le réseau écrit par l'outil de la ville. Vide = les routes sont lues sur le Terrain.")]
+    [SerializeField] private ReseauVille donnees = null;
+    public ReseauVille Donnees { get => donnees; set => donnees = value; }
+
     [Header("Terrain")]
     [Tooltip("Terrain où sont peintes les routes. Vide = le Terrain actif de la scène.")]
     [SerializeField] private Terrain terrain = null;
@@ -84,6 +91,9 @@ public class RoadNetwork : MonoBehaviour
         public List<float> halfWidths = new List<float>();
         public float length;
         public Lane forwardLane, backwardLane;
+        /// <summary>Sens unique, de a vers b : il n'y a pas de voie de retour.</summary>
+        public bool oneWay;
+        public RegleCarrefour ruleAtA, ruleAtB;
 
         public Node StartNode(bool forward) => forward ? a : b;
         public Node EndNode(bool forward) => forward ? b : a;
@@ -103,6 +113,8 @@ public class RoadNetwork : MonoBehaviour
         public Node StartNode => edge.StartNode(forward);
         public Node EndNode => edge.EndNode(forward);
         public Lane Opposite => edge.GetLane(!forward);
+        /// <summary>Stop, cédez le passage ou priorité au bout de cette voie.</summary>
+        public RegleCarrefour RuleAtEnd => forward ? edge.ruleAtB : edge.ruleAtA;
 
         public Vector3 PointAt(float d)
         {
@@ -259,6 +271,7 @@ public class RoadNetwork : MonoBehaviour
         edges.Clear();
         spawnSamples.Clear();
 
+        if (donnees != null) { BuildFromData(); return; }
         if (terrain == null) terrain = Terrain.activeTerrain;
         if (terrain == null || terrain.terrainData == null)
         {
@@ -287,6 +300,24 @@ public class RoadNetwork : MonoBehaviour
                   $"(analyse en {watch.ElapsedMilliseconds} ms).", this);
         if (!IsBuilt)
             Debug.LogWarning("RoadNetwork : aucune route trouvée. Vérifie « Road Layers » et baisse « Road Threshold ».", this);
+    }
+
+    // Le réseau de la ville : tout est déjà mesuré, il reste à lisser et à poser les voies
+    private void BuildFromData()
+    {
+        terrain = null;
+        foreach (var p in donnees.noeuds) nodes.Add(new Node { id = nodes.Count, position = p });
+        foreach (var r in donnees.rues)
+        {
+            var e = new Edge { id = edges.Count, a = nodes[r.a], b = nodes[r.b], oneWay = r.sensUnique, ruleAtA = r.versA, ruleAtB = r.versB };
+            e.points.AddRange(r.points);
+            for (int i = 0; i < r.points.Length; i++) e.halfWidths.Add(r.largeur * 0.5f);
+            edges.Add(e);
+            e.a.edges.Add(e);
+            e.b.edges.Add(e);
+        }
+        FinalizeGeometry();
+        IsBuilt = edges.Count > 0;
     }
 
     // Lit la peinture du Terrain, case par case
@@ -833,18 +864,21 @@ public class RoadNetwork : MonoBehaviour
                 if (e.b == node) r = Mathf.Max(r, e.halfWidths[e.halfWidths.Count - 1]);
             }
             node.radius = Mathf.Clamp(r + 1.5f, 4f, 12f);
+            // En ville, deux carrefours peuvent être tout proches : chacun laisse un bout de rue à l'autre
+            if (donnees != null) foreach (var e in node.edges) node.radius = Mathf.Min(node.radius, e.length * 0.42f);
         }
 
         foreach (var e in edges)
         {
             e.forwardLane = BuildLane(e, true);
-            e.backwardLane = BuildLane(e, false);
+            e.backwardLane = e.oneWay ? null : BuildLane(e, false);
         }
 
         // Points d'apparition tous les 6 m, loin des carrefours et des culs-de-sac
         foreach (var e in edges)
             foreach (var lane in new[] { e.forwardLane, e.backwardLane })
             {
+                if (lane == null) continue;
                 float from = lane.StartNode.radius + 8f;
                 float to = lane.Length - lane.EndNode.radius - 8f;
                 if (lane.EndNode.IsDeadEnd) to -= 10f;
@@ -868,6 +902,8 @@ public class RoadNetwork : MonoBehaviour
             t = t.sqrMagnitude > 1e-6f ? t.normalized : Vector3.forward;
             Vector3 right = new Vector3(t.z, 0f, -t.x);
             float offset = Mathf.Clamp(e.halfWidths[idx] * laneOffsetRatio, minLaneOffset, maxLaneOffset);
+            // Une rue étroite à sens unique se prend au milieu ; ailleurs, la voiture reste entre les bordures
+            if (donnees != null) offset = e.oneWay && e.halfWidths[idx] < 2.7f ? 0f : Mathf.Min(offset, e.halfWidths[idx] - 1.05f);
             Vector3 p = e.points[idx] + right * (offset * side);
             p.y = HeightAt(p);
             if (lane.points.Count > 0) total += Vector3.Distance(lane.points[lane.points.Count - 1], p);

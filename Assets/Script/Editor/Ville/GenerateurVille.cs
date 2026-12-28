@@ -85,7 +85,7 @@ public static class GenerateurVille
     {
         var r = Asset<ReglagesVille>(Reglages); bool detail = VilleCalculee.Sauvees().Values.Any(f => !f.bloc && !f.faitMain); r.catalogue = detail ? RelierLesPieces() : null; r.lieux = RegistreLieux.Remplir();
         r.loin = AssetDatabase.LoadAssetAtPath<LoinVille>(Loin); r.carres = Directory.GetFiles(VilleCalculee.Fiches, "*.carre").Select(f => Path.GetFileNameWithoutExtension(f).Split('_')).Select(c => new Vector2Int(int.Parse(c[1], CultureInfo.InvariantCulture), int.Parse(c[2], CultureInfo.InvariantCulture))).OrderBy(c => c.x).ThenBy(c => c.y).ToArray();
-        MatieresDeVille.Relier(r, detail); r.Appliquer(); EditorUtility.SetDirty(r); AdressesVille.Mettre(r); AssetDatabase.SaveAssets();
+        MatieresDeVille.Relier(r, detail); FabriqueReseau.Ecrire(); r.Appliquer(); EditorUtility.SetDirty(r); AdressesVille.Mettre(r); AssetDatabase.SaveAssets();
     }
     /// <summary>Les pièces ne servent qu'aux bâtiments détaillés : en blocs gris, le jeu ne les charge pas.</summary>
     private static CataloguePieces RelierLesPieces()

@@ -48,7 +48,7 @@ namespace TunisNoir.Ville
         /// <summary>La même rue continue tout droit après le carrefour.</summary>
         private static bool Continue(Troncon t, bool d, Troncon o, bool d2) => P2.Produit(Depart(t, d), Depart(o, d2)) < -0.9 && (o.voie.id == t.voie.id || o.voie.nom != null && o.voie.nom == t.voie.nom || o.voie.classe == t.voie.classe);
         private static bool Petite(Troncon t) => t.voie.classe == ClasseVoie.Ruelle;
-        private IEnumerable<(Troncon t, bool debut)> Autres(Troncon t, bool debut) => carrefours[debut ? t.debut : t.fin].Where(x => !(x.t == t && x.debut == debut));
+        private IEnumerable<(Troncon t, bool debut)> Autres(Troncon t, bool debut) => carrefours.TryGetValue(debut ? t.debut : t.fin, out var l) ? l.Where(x => !(x.t == t && x.debut == debut)) : Enumerable.Empty<(Troncon t, bool debut)>();
         /// <summary>De combien reculer du milieu du carrefour pour être hors de la rue qui coupe. 0 : rien ne coupe.</summary>
         private double Recul(Troncon t, bool debut)
         {
@@ -95,9 +95,9 @@ namespace TunisNoir.Ville
         // ----- Axes, voies et rives -----
         private void Lignes()
         {
-            foreach (var t in rues.Where(t => t.voie.classe <= ClasseVoie.Importante && !t.voie.sansMarquage && !t.voie.rondPoint && t.chaussee >= 5.5))
+            foreach (var t in rues.Concat(plan.troncons.Where(t => t.voie.pont)).Where(t => t.voie.classe <= ClasseVoie.Importante && !t.voie.sansMarquage && !t.voie.rondPoint && t.chaussee >= 5.5))
             {
-                double l = t.Longueur, r0 = Recul(t, true), r1 = Recul(t, false), a = r0 > 0 ? r0 + 1.5 : 0, b = l - (r1 > 0 ? r1 + 1.5 : 0); if (b - a < 8) continue; passages.TryGetValue(t, out var pp); bool Libre(double s0, double s1) => (pp == null || !pp.Any(x => s1 > x.s - x.demi - 1 && s0 < x.s + x.demi + 1)) && plan.DansLaCommune(Sur(t, s0, out _)) && !SurUneAutre(t, Sur(t, (s0 + s1) * 0.5, out _)) && !SurUneAutre(t, Sur(t, s0, out _)) && !SurUneAutre(t, Sur(t, s1, out _));
+                double l = t.Longueur, r0 = Recul(t, true), r1 = Recul(t, false), a = r0 > 0 ? r0 + 1.5 : 0, b = l - (r1 > 0 ? r1 + 1.5 : 0); if (b - a < 8) continue; passages.TryGetValue(t, out var pp); bool Libre(double s0, double s1) => (pp == null || !pp.Any(x => s1 > x.s - x.demi - 1 && s0 < x.s + x.demi + 1)) && (t.voie.pont || plan.DansLaCommune(Sur(t, s0, out _))) && !SurUneAutre(t, Sur(t, (s0 + s1) * 0.5, out _)) && !SurUneAutre(t, Sur(t, s0, out _)) && !SurUneAutre(t, Sur(t, s1, out _));
                 void Pointilles(double cote, double demi, double trait, double vide, double de, double vers, string quoi) { int k = 0; for (double s = de; s + trait <= vers + 0.01; s += trait + vide, k++) if (Libre(s, s + trait)) Bande(t, s, s + trait, cote - demi, cote + demi, quoi + "/" + k); }
                 // L'axe d'une rue à double sens, ou la limite des deux voies d'un sens unique. Il se resserre avant un carrefour
                 bool double4 = !t.voie.sensUnique && t.chaussee >= 12; double annonce = Math.Min(20, (b - a) * 0.3), c0 = a + (r0 > 0 && !t.voie.sensUnique ? annonce : 0), c1 = b - (r1 > 0 ? annonce : 0);
@@ -112,6 +112,8 @@ namespace TunisNoir.Ville
         }
 
         // ----- Stop et cédez le passage -----
+        /// <summary>Les bouts de rue qui doivent s'arrêter (vrai) ou céder le passage (faux), pour la circulation.</summary>
+        public readonly Dictionary<(Troncon t, bool debut), bool> arrets = new Dictionary<(Troncon t, bool debut), bool>();
         private void Arrets()
         {
             foreach (var n in carrefours.OrderBy(x => x.Key).Where(x => x.Value.Count > 1)) foreach (var (t, debut) in n.Value)
@@ -119,7 +121,7 @@ namespace TunisNoir.Ville
                     if (Petite(t) || t.voie.rondPoint || t.Longueur < 14 || t.voie.sensUnique && debut) continue; var autres = Autres(t, debut).Where(x => !Petite(x.t) && !Continue(t, debut, x.t, x.debut)).ToList(); if (autres.Count == 0) continue;
                     bool rond = autres.Any(x => x.t.voie.rondPoint); var forte = autres.Min(x => x.t.voie.classe); if (!rond && forte >= t.voie.classe) continue; bool stop = !rond && forte == ClasseVoie.Avenue; double l = t.Longueur, r = Recul(t, debut) + 1; if (r + 1 > l * 0.6) continue;
                     if (passages.TryGetValue(t, out var pp)) foreach (var x in pp) { double s = debut ? x.s : l - x.s; if (Math.Abs(s - r) < 6) r = Math.Max(r, s + x.demi + 1); } P2 c = Sur(t, debut ? r : l - r, out var u); if (debut) u = u * -1; if (!plan.DansLaCommune(c)) continue;
-                    signaux.Add(new Signalisation { genre = stop ? "stop" : "cédez le passage", rue = t.voie.RueOuDesservie, p = c + u.Droite * (t.chaussee * 0.5 + 0.4), vers = u, statut = "déduit", remarque = rond ? "entrée de rond-point" : "débouche sur " + (autres.OrderBy(x => x.t.voie.classe).First().t.voie.nom ?? "une rue plus importante") });
+                    signaux.Add(new Signalisation { genre = stop ? "stop" : "cédez le passage", rue = t.voie.RueOuDesservie, p = c + u.Droite * (t.chaussee * 0.5 + 0.4), vers = u, statut = "déduit", remarque = rond ? "entrée de rond-point" : "débouche sur " + (autres.OrderBy(x => x.t.voie.classe).First().t.voie.nom ?? "une rue plus importante") }); arrets[(t, debut)] = stop;
                     if (t.chaussee < 4.5 || t.voie.mesure?.sol == "béton" || !HasardStable.Chance(t.Id, "arret/peint/" + debut, t.voie.classe == ClasseVoie.Habitation ? 0.45 : 0.85)) continue;
                     double g = t.voie.sensUnique ? -t.chaussee * 0.5 + 0.4 : 0.15, d = t.chaussee * 0.5 - 0.4, w = Usure(t, "arret/" + debut); void Un(double x0, double x1) => marques.Add(new Marque { a = c + u.Droite * x0, b = c + u.Droite * x1, c = c + u.Droite * x1 - u * 0.5, d = c + u.Droite * x0 - u * 0.5, genre = GenreMarque.Peinture, usure = w });
                     if (stop) Un(g, d); else for (double x = g; x + 0.5 <= d + 0.01; x += 1) Un(x, x + 0.5);
