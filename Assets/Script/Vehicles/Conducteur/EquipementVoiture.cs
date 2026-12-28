@@ -16,6 +16,7 @@ public class EquipementVoiture : MonoBehaviour
 
     [Header("Essuie-glaces")]
     [Tooltip("Durée d'un aller-retour : lent, puis rapide.")] [SerializeField] private Vector2 balayage = new Vector2(1.35f, 0.85f);
+    [Tooltip("Durée d'un aller-retour à la première vitesse, pour la pluie fine.")] [SerializeField] private float balayageLent = 1.7f;
 
     private enum Voyant { Gauche, Droite, Phares, Ceinture, Frein, Batterie, Huile, Moteur }
 
@@ -41,7 +42,7 @@ public class EquipementVoiture : MonoBehaviour
     public int Clignotant { get; private set; }
     /// <summary>Les lampes des clignotants sont allumées en ce moment.</summary>
     public bool LampesOranges => allumee;
-    /// <summary>0 = arrêt, 1 = lent, 2 = rapide.</summary>
+    /// <summary>0 = arrêt, 1 = lent, 2 = moyen, 3 = rapide.</summary>
     public int EssuieGlaces { get; private set; }
     public bool Klaxonne { get; private set; }
     /// <summary>Ceinture du conducteur pas mise (voyant).</summary>
@@ -154,7 +155,32 @@ public class EquipementVoiture : MonoBehaviour
         (PharesAllumes, Clignotant, Detresse) = (phares, detresse ? 0 : clignotant, detresse);
     }
 
-    public void ReglerLesEssuieGlaces() { EssuieGlaces = (EssuieGlaces + 1) % 3; Son(sons.manette, ContactVehicule.CommodoDroit); }
+    /// <summary>Un appui : la vitesse suivante. Sous la pluie, ce choix est gardé jusqu'à ce qu'elle s'arrête.</summary>
+    public void ReglerLesEssuieGlaces() { choisi = depuisPluie > 0f; misParLaPluie = false; MettreLesEssuieGlaces((EssuieGlaces + 1) % 4); }
+    private void MettreLesEssuieGlaces(int vitesse) { EssuieGlaces = vitesse; Son(sons.manette, ContactVehicule.CommodoDroit); }
+
+    /// <summary>La vitesse qu'il faut sous cette pluie, en mm/h.</summary>
+    public static int VitesseDesBalais(float pluie) => pluie <= 0.1f ? 0 : pluie <= 5f ? 1 : pluie <= 30f ? 2 : 3;
+    /// <summary>Le conducteur veut changer la vitesse des balais : le geste de la main s'en charge (GestesHabitacle), sinon elle change toute seule. -1 : rien.</summary>
+    public int BalaisVoulus { get; private set; } = -1;
+    public void ObeirAuxBalais() { if (BalaisVoulus < 0) return; int v = BalaisVoulus; BalaisVoulus = -1; misParLaPluie = v > 0; MettreLesEssuieGlaces(v); }
+    private bool choisi, misParLaPluie;
+    private float depuisPluie, depuisFin = 99f, attenteBalais;
+    private PareBriseMouille vitre;
+
+    // Trois secondes de pluie : il les met. Cinq secondes après la fin : il les coupe
+    private void Balais(float dt)
+    {
+        if (!Meteo.Actif || !c.Conduite || !Contact || !(vitre != null || TryGetComponent(out vitre))) { depuisPluie = 0f; BalaisVoulus = -1; return; }
+        if (vitre.Pluie > 0f) { depuisPluie += dt; depuisFin = 0f; } else { depuisFin += dt; if (depuisFin > 5f) { depuisPluie = 0f; choisi = false; } }
+        int but = EssuieGlaces;
+        if (depuisPluie > 3f && !choisi && vitre.Pluie > 0f) but = VitesseDesBalais(vitre.Pluie);
+        else if (depuisFin > 5f && misParLaPluie) but = 0;
+        if (but == EssuieGlaces) { BalaisVoulus = -1; return; }
+        attenteBalais = BalaisVoulus == but ? attenteBalais + dt : 0f;
+        BalaisVoulus = but;
+        if (attenteBalais > (c.Voiture.HasDriver ? 2.5f : 0.2f)) ObeirAuxBalais();
+    }
 
     /// <summary>À appeler à chaque image tant que le doigt reste sur le bouton. sens : 1 = descendre, -1 = remonter.</summary>
     public void BougerLaVitre(int cote, int sens)
@@ -190,6 +216,7 @@ public class EquipementVoiture : MonoBehaviour
 
         Pieces(dt);
         Clignoter(dt);
+        Balais(dt);
         Balayer(dt);
         Voyants();
         Boucles(dt);
@@ -201,7 +228,7 @@ public class EquipementVoiture : MonoBehaviour
         h.Tourner(PieceVehicule.Clef, clef);
         commodo = Mathf.MoveTowards(commodo, -Clignotant * h.Course(PieceVehicule.CommodoGauche), 110f * dt);
         h.Tourner(PieceVehicule.CommodoGauche, commodo);
-        commodoDroit = Mathf.MoveTowards(commodoDroit, EssuieGlaces * 0.5f * h.Course(PieceVehicule.CommodoDroit), 110f * dt);
+        commodoDroit = Mathf.MoveTowards(commodoDroit, EssuieGlaces / 3f * h.Course(PieceVehicule.CommodoDroit), 110f * dt);
         h.Tourner(PieceVehicule.CommodoDroit, commodoDroit);
         // Le levier claque de cran en cran ; la main le rattrape
         if (Mathf.Abs(c.Vitesse) > 0.8f || (c.MoteurAllume && c.Accelerateur > 0.05f)) FreinDeParking = false;
@@ -242,7 +269,7 @@ public class EquipementVoiture : MonoBehaviour
 
     private void Balayer(float dt)
     {
-        float duree = EssuieGlaces == 2 ? balayage.y : balayage.x;
+        float duree = EssuieGlaces == 3 ? balayage.y : EssuieGlaces == 1 ? balayageLent : balayage.x;
         // Le balai finit toujours sa course avant de s'arrêter
         if ((EssuieGlaces > 0 && Contact) || (essuie > 0f && Contact))
         {
@@ -341,7 +368,7 @@ public class EquipementVoiture : MonoBehaviour
         float regime = c.Regime / Mathf.Max(1f, h.Fiche.ralenti);
         Tourner(ref moteur, sons.ralenti, new Vector3(0f, 0.6f, 1.3f), 2.2f, 60f, ancien && c.MoteurAllume ? sons.volumeDuMoteur * Mathf.Clamp(0.55f + 0.12f * (regime - 1f) + 0.35f * c.Accelerateur, 0f, 1f) : 0f,
                 Mathf.Clamp(Mathf.Pow(Mathf.Max(0.5f, regime), 0.6f), 0.7f, 2.9f), dt / 0.25f, "Moteur");
-        float vite = Mathf.InverseLerp(8f, 120f, Mathf.Abs(c.VitesseKmh)) * Mathf.Clamp01(c.RouesAuSol / 2f);
+        float vite = Mathf.InverseLerp(8f, 120f, Mathf.Abs(c.VitesseKmh)) * Mathf.Clamp01(c.RouesAuSol / 2f) * (1f - c.Flotte); // l'aquaplaning coupe le bruit de la route
         Tourner(ref roulement, sons.route, new Vector3(0f, 0.4f, 0f), 2f, 35f, sons.volumeDeLaRoute * Mathf.Sqrt(vite) * (1f + 0.8f * Mathf.Max(VitreOuverte(-1), VitreOuverte(1))), Mathf.Lerp(0.72f, 1.2f, vite), dt / 0.3f, "Roulement");
     }
 

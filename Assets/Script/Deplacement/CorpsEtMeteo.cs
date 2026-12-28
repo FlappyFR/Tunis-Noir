@@ -65,7 +65,7 @@ public class CorpsEtMeteo : MonoBehaviour
     private void Update()
     {
         if (!corps.Valide) return;
-        if (Time.time >= prochainAbri) { prochainAbri = Time.time + 0.5f; Abrite = moteur.Rayon(transform.position + Vector3.up * 1.9f, Vector3.up, 25f, out _); }
+        if (Time.time >= prochainAbri) { prochainAbri = Time.time + 0.5f; Abrite = Meteo.Actif && Meteo.Etat.pluie > 0.1f ? CarteAbri.Abrite(transform.position + Vector3.up * 1.75f) : moteur.Rayon(transform.position + Vector3.up * 1.9f, Vector3.up, 25f, out _); }
         if (EnCours != Reaction.Aucune)
         {
             if (!Libre || Time.time - debut > (EnCours == Reaction.Visiere ? durees.x : durees.y)) Finir();

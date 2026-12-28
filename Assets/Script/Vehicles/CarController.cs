@@ -43,7 +43,7 @@ public class CarController : MonoBehaviour
         [System.NonSerialized] public float appliedSprungMass = -1f;
         [System.NonSerialized] public float appliedSidewaysStiffness = -1f;
         // Dégâts de la roue (VehicleWheelDamage)
-        [System.NonSerialized] public float baseForwardStiffness = 1f, grip = 1f, appliedGrip = 1f;
+        [System.NonSerialized] public float baseForwardStiffness = 1f, grip = 1f, appliedGrip = 1f, adherence = 1f;
         [System.NonSerialized] public float steerOffset, appliedSteerOffset, visualTilt, drag;
     }
 
@@ -231,6 +231,9 @@ public class CarController : MonoBehaviour
         w.grip = grip;
         w.drag = drag;
     }
+
+    /// <summary>Adhérence donnée par la météo à une roue : 1 par temps sec. Seul EffetsMeteoConduite l'appelle.</summary>
+    public void SetWheelAdherence(int i, float adherence) { if (wheels[i] != null) wheels[i].adherence = adherence; }
 
     /// <summary>Angle de braquage maximal (degrés) à la vitesse actuelle : steer = 1 donne cet angle.</summary>
     public float CurrentMaxSteerAngle =>
@@ -447,11 +450,12 @@ public class CarController : MonoBehaviour
             if (w.steer || wheelAngle != w.collider.steerAngle)
                 w.collider.steerAngle = wheelAngle;
 
+            float grip = w.grip * w.adherence; // la météo, une seule fois, à partir des valeurs d'origine
             if (w.motor)
                 // Pneu crevé ou roue tordue : elle transmet moins de couple, sinon elle patinerait dans le vide
-                w.collider.motorTorque = braking ? 0f : throttle * wheelTorque * powerFactor * w.grip;
+                w.collider.motorTorque = braking ? 0f : throttle * wheelTorque * powerFactor * grip;
 
-            float stiffness = w.baseSidewaysStiffness * w.grip * (w.steer ? 1f : rearGrip);
+            float stiffness = w.baseSidewaysStiffness * grip * (w.steer ? 1f : rearGrip);
             if (Mathf.Abs(stiffness - w.appliedSidewaysStiffness) > 1e-4f)
             {
                 WheelFrictionCurve friction = w.collider.sidewaysFriction;
@@ -459,12 +463,12 @@ public class CarController : MonoBehaviour
                 w.collider.sidewaysFriction = friction;
                 w.appliedSidewaysStiffness = stiffness;
             }
-            if (Mathf.Abs(w.grip - w.appliedGrip) > 1e-4f)
+            if (Mathf.Abs(grip - w.appliedGrip) > 1e-4f)
             {
                 WheelFrictionCurve friction = w.collider.forwardFriction;
-                friction.stiffness = w.baseForwardStiffness * w.grip;
+                friction.stiffness = w.baseForwardStiffness * grip;
                 w.collider.forwardFriction = friction;
-                w.appliedGrip = w.grip;
+                w.appliedGrip = grip;
             }
 
             float brake = braking ? brakeTorque * Mathf.Abs(throttle) : 0f;

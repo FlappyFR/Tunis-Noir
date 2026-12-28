@@ -59,6 +59,7 @@ public class EnterableVehicle : MonoBehaviour
         Car = GetComponent<CarController>();
         box = GetComponent<BoxCollider>();
         // Ce qui fait vivre n'importe quel véhicule sans toucher à sa conduite
+        if (!TryGetComponent<EffetsMeteoConduite>(out _) && TryGetComponent<CarController>(out _)) gameObject.AddComponent<EffetsMeteoConduite>();
         if (!TryGetComponent<LectureConduite>(out _)) gameObject.AddComponent<LectureConduite>();
         if (!TryGetComponent<VecteursVehicule>(out _)) gameObject.AddComponent<VecteursVehicule>();
         if (!TryGetComponent<AffichageFluide>(out _)) gameObject.AddComponent<AffichageFluide>();
@@ -69,6 +70,8 @@ public class EnterableVehicle : MonoBehaviour
         if (!TryGetComponent<SonPassage>(out _) && TryGetComponent<CarController>(out _)) gameObject.AddComponent<SonPassage>();
         if (!TryGetComponent<SillageVehicule>(out _) && TryGetComponent<CarController>(out _)) gameObject.AddComponent<SillageVehicule>();
         if (!TryGetComponent<PareBriseSale>(out _) && TryGetComponent<CarController>(out _)) gameObject.AddComponent<PareBriseSale>();
+        if (!TryGetComponent<PareBriseMouille>(out _) && TryGetComponent<PareBriseSale>(out _)) gameObject.AddComponent<PareBriseMouille>();
+        if (!TryGetComponent<EauDesRoues>(out _) && TryGetComponent<CarController>(out _)) gameObject.AddComponent<EauDesRoues>();
         if (!TryGetComponent<DefautVehicule>(out _) && TryGetComponent<CarController>(out _)) gameObject.AddComponent<DefautVehicule>();
     }
 

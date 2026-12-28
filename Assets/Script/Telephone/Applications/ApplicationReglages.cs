@@ -30,7 +30,19 @@ public sealed class ApplicationReglages : ApplicationTelephone
         p.Curseur("Volume", J.volume, 0, 10, 1, v => { J.volume = v; Changer(); Telephone.HautParleur.Jouer(R.recu); });
         p.Ligne("Sonnerie", null, NomDeLaSonnerie(J.sonnerie), () => Aller(Sonneries), "e405", ThemeTelephone.Hexa(0x5A4A93), fleche: true);
         p.Section("Conduite");
+        p.Ligne("Météo à l'écran", "Éclairs, pluie, volume", valider: () => Aller(TempsQuIlFait), icone: "e2bd", couleur: ThemeTelephone.Hexa(0x3E5A7A), fleche: true);
         p.Ligne("En voiture", "Flou, vibration, volumes", valider: () => Aller(EnVoiture), icone: "e531", couleur: ThemeTelephone.Hexa(0x2F6B5E), fleche: true);
+    }
+
+    private void TempsQuIlFait(PageTelephone p)
+    {
+        var o = OptionsDuJoueur.Actuelles;
+        p.Titre("Météo à l'écran");
+        p.Section("Image");
+        p.Choix("Éclairs", new[] { "Normaux", "Réduits" }, o.eclairsReduits ? 1 : 0, v => { o.eclairsReduits = v == 1; Changer(); });
+        p.Curseur("Pluie et sable", o.densiteMeteo, 30, 100, 10, v => { o.densiteMeteo = v; Changer(); }, " %");
+        p.Section("Volume");
+        p.Curseur("Météo", o.volumeMeteo, 0, 10, 1, v => { o.volumeMeteo = v; Changer(); });
     }
 
     // Certaines personnes ne supportent pas ces effets : chacun se coupe

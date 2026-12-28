@@ -11,7 +11,8 @@ public enum Temps { Doux, Soleil, Canicule, Pluie }
 public static class Meteo
 {
     /// <summary>Faux : un beau temps neutre pour tout le monde, comme avant la météo. Les essais des autres systèmes le coupent.</summary>
-    public static bool Actif { get; set; } = true;
+    public static bool Actif { get => actif; set { if (value == actif) return; actif = value; if (!value) { Etat = Neutre; coupee = true; Actuel = Temps.Doux; } } }
+    private static bool actif = true;
     public static EtatMeteo Etat { get; private set; } = Neutre;
     /// <summary>Le temps change de nom. Les gros systèmes lisent plutôt Etat à chaque instant.</summary>
     public static event Action<EtatMeteo> MeteoChangee;
@@ -29,7 +30,7 @@ public static class Meteo
     private static EtatMeteo FicheNeutre() => new EtatMeteo { ciel = Ciel.GrandSoleil, nuages = 5f, vent = 10f, direction = 90f, temperature = 24f, humidite = 50f, visibilite = 10000f, lumiere = 1f, pietons = 1f, voitures = 1f, vue = 1f, ouie = 1f };
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    private static void Vider() { actuel = Temps.Doux; Change = null; MeteoChangee = null; Actif = true; Etat = Neutre; verrou = new Verrou(); coupee = false; }
+    private static void Vider() { actuel = Temps.Doux; Change = null; MeteoChangee = null; actif = true; Etat = Neutre; verrou = new Verrou(); coupee = false; }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterAssembliesLoaded)]
     private static void Brancher()

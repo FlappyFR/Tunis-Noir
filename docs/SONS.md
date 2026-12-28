@@ -18,6 +18,9 @@
 | Ventilateur du radiateur | `Assets/Audio/Moteur` | chungus43A, [Large cooling fan sound](https://freesound.org/s/783837/) | CC0 1.0 |
 | Pneus : frottement léger, frottement fort, glissade (retravaillés pour enlever les notes) | `Assets/Audio/Pneus` | johnnydekk, [Freesound 614627](https://freesound.org/s/614627/) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | Vent (n° 1714) et objets frôlés (n° 2987) | `Assets/Audio/Vent` | Joseph SARDIN, [BigSoundBank.com](https://bigsoundbank.com) | [CC0 1.0](https://bigsoundbank.com/licenses.html) |
+| Météo : pluie (air, sol, tôle, bâche, eau, toit, vitre), tonnerre proche et lointain, sable. **Provisoires** : tirés de deux enregistrements, puis filtrés | `Assets/Audio/Meteo` | stephan (PDSounds.org), Wikimedia Commons : [orage 01](https://commons.wikimedia.org/wiki/File:Thunderstorm_after_hot_summer_day_17_minutes_01_of_04.ogg), [orage 03](https://commons.wikimedia.org/wiki/File:Thunderstorm_after_hot_summer_day_17_minutes_03_of_04.ogg) | domaine public |
+| Météo : grêle, pas dans la neige, cigales, pneus sur l'eau, gerbes. **Provisoires** | `Assets/Audio/Meteo` | calculés pour le jeu | – |
+| Météo : vent dans la ville. **Provisoire** | `Assets/Audio/Meteo` (`Vent_ville`) | tiré du vent n° 1714 ci-dessus | CC0 1.0 |
 | Envol des pigeons (n° 0476) | `Assets/Audio/Vent` (`Envol_…`) | Joseph SARDIN, [BigSoundBank.com](https://bigsoundbank.com/flight-of-a-pigeon-s0476.html) | [CC0 1.0](https://bigsoundbank.com/licenses.html) |
 | Glock : tir, rechargement | `Assets/Weapons/Glock17` | mp3 fourni par l'équipe | inconnue, à vérifier avant la sortie |
 

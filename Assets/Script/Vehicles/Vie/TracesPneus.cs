@@ -107,7 +107,8 @@ public class TracesPneus : MonoBehaviour
 
     private void Roue(LectureConduite c, LectureConduite.EtatRoue e, Ruban b, ReglagesVieVoiture r, float dt)
     {
-        b.attente = e.auSol && e.glissement > r.glissementDeLaFumee ? b.attente + dt : 0f;
+        bool sec = e.mouille < 0.3f && e.eau < 0.5f; // sur l'eau, ni fumée ni trace noire
+        b.attente = sec && e.auSol && e.glissement > r.glissementDeLaFumee ? b.attente + dt : 0f;
         Vector3 sol = Vector3.ProjectOnPlane(e.vitesse, e.normale);
         float v = sol.magnitude;
         if (Fumee && b.attente > r.attenteDeLaFumee && (v > 2f || e.patine))
@@ -116,7 +117,7 @@ public class TracesPneus : MonoBehaviour
             b.reste += r.bouffeesParRoue / r.dureeDeLaFumee * dt;
             for (; b.reste >= 1f; b.reste -= 1f) VehicleFx.TyreSmoke(e.point + e.normale * 0.06f, c.Corps.linearVelocity, Vector3.ProjectOnPlane(-c.transform.forward, e.normale), Mathf.InverseLerp(1.3f, 1.8f, e.glissement), r.dureeDeLaFumee);
         }
-        bool marque = Actif && e.auSol && e.glissement >= 1f && v > 0.5f;
+        bool marque = Actif && sec && e.auSol && e.glissement >= 1f && v > 0.5f;
         if (!marque) { Fermer(b); return; }
         Vector3 p = e.point + e.normale * 0.01f, sens = sol / v;
         if (b.ouvert && (p - b.dernier).sqrMagnitude > 9f) Fermer(b); // voiture déplacée d'un coup

@@ -18,6 +18,12 @@ public class OptionsDuJoueur
     public int moteur = 10, pneus = 10;
     public bool eblouissementReduit;
     public bool airChaud = true;
+    /// <summary>Une lueur douce à la place des éclairs.</summary>
+    public bool eclairsReduits;
+    /// <summary>Gouttes et sable montrés, de 30 à 100 %. L'image seulement.</summary>
+    public int densiteMeteo = 100;
+    /// <summary>De 0 à 10.</summary>
+    public int volumeMeteo = 10;
 
     private const string Cle = "conduite";
     public static OptionsDuJoueur Actuelles { get; private set; } = new OptionsDuJoueur();

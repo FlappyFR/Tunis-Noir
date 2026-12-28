@@ -19,6 +19,16 @@ public class PareBriseSale : MonoBehaviour
     /// <summary>Part essuyée sous chaque balai (tests).</summary>
     public float Essuye(int i) => propre[i].x;
 
+    // Pour la pluie (PareBriseMouille) : la même vitre, les mêmes arcs
+    internal MeshFilter Source => source;
+    internal MaterialPropertyBlock Bloc => bloc;
+    internal Matrix4x4 VersPlan { get; private set; }
+    internal Vector4[] Axes => axes;
+    internal Vector4[] Angles => angles;
+    internal bool Montree => original != null && original.enabled && (verres == null || verres.GetState(Nom) != VehicleGlassState.Broken);
+    /// <summary>Où en est ce balai, de 0 à 1.</summary>
+    internal float Balai(int i) { float course = h != null ? h.Course(Balais[i]) : 0f; return course > 0f ? h.Valeur(Balais[i]) / course : 0f; }
+
     private static readonly PieceVehicule[] Balais = { PieceVehicule.BalaiGauche, PieceVehicule.BalaiDroit };
     private const string Nom = "Glass_Windshield";
     private Habitacle h;
@@ -74,7 +84,7 @@ public class PareBriseSale : MonoBehaviour
             angles[i] = new Vector4(Angle(loin * 0.24f, loin * 0.4f), Angle(loin * 0.9f, loin), h.Course(Balais[i]) * Mathf.Deg2Rad, 0f);
         }
         bloc = new MaterialPropertyBlock();
-        bloc.SetMatrix("_VersPlan", vers * voiture);
+        bloc.SetMatrix("_VersPlan", VersPlan = vers * voiture);
         bloc.SetVectorArray("_Balai", axes);
         bloc.SetVector("_Bords", new Vector4((min.x + max.x) * 0.5f, (min.y + max.y) * 0.5f, (max.x - min.x) * 0.5f, (max.y - min.y) * 0.5f));
     }

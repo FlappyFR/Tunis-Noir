@@ -174,7 +174,8 @@ public class FeuxVehicule : MonoBehaviour
         }
 
         // Chacun allume ses phares à son heure
-        if (JourEtNuit.FaitNuit != nuitVue && (retardNuit -= dt) <= 0f) { nuitVue = JourEtNuit.FaitNuit; retardNuit = Random.Range(0f, 25f); }
+        bool sombre = JourEtNuit.FaitNuit || Meteo.Actif && Meteo.Etat.lumiere < 0.6f; // un gros orage aussi
+        if (sombre != nuitVue && (retardNuit -= dt) <= 0f) { nuitVue = sombre; retardNuit = Random.Range(0f, 25f); }
         int vire = ia && circulation != null ? circulation.CoteDuVirage(r.clignoteAvant) : 0;
         if (equipement != null)
         {

@@ -53,7 +53,7 @@ public class SonPneus : MonoBehaviour
         for (int i = 0; i < roues.Length; i++)
         {
             var e = c.Roue(i);
-            float g = entendu && e.auSol ? e.glissement : 0f;
+            float g = entendu && e.auSol ? e.glissement * (1f - e.flottement) : 0f; // le pneu flotte : le silence
             // Une roue qui patine crisse même à l'arrêt
             float but = g <= 0f ? 0f : ReglagesVitesse.Passage(r.glissementDuSon.x, r.glissementDuSon.y, g) * (e.patine ? 1f : ReglagesVitesse.Passage(r.vitesseDesPneus.x, r.vitesseDesPneus.y, kmh));
             var w = roues[i];
@@ -66,6 +66,8 @@ public class SonPneus : MonoBehaviour
             float hurle = Mathf.Clamp01((w.hurle - r.attenteDeLaFumee) / 0.3f);
             // Murmure jusqu'à 0,8, chant jusqu'à 1, crissement au-delà : chacun se fond dans le suivant
             float chante = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.72f, 0.88f, g)), crisse = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.92f, 1.1f, g));
+            // Sur l'eau, il ne crisse pas : il murmure, et chuinte (EauDesRoues)
+            float sec = 1f - Mathf.Max(e.mouille, Mathf.Clamp01(e.eau)); (chante, crisse) = (chante * sec, crisse * sec);
             // Le murmure ne suit pas la même pente : c'est un avertissement, il doit s'entendre tout de suite
             float fort = Mathf.Max(w.volume, 0.30f * Mathf.InverseLerp(0f, 0.06f, w.volume)) * r.volumeDesPneus * (1f + 0.3f * hurle);
             // Une vraie voiture se couche sur ses roues extérieures ; la conduite du jeu, très peu. On le rend au son seulement

@@ -159,7 +159,7 @@ public class AideDesTouches : MonoBehaviour
                 L("Choisir", "Flèches", "croix"); L("Valider", "Entrée / e", "A"); L("Retour", "Retour arrière", "B"); L("Partir", "w a s d", "stick G");
                 break;
         }
-        s.Append("\n<color=#FFFFFF80>F1 armes · F2 déplacement · F3 voiture\nF4 blessures · F5 téléphone\nF6 cacher cette liste · F7 vitesse · F8 rue</color>");
+        s.Append("\n<color=#FFFFFF80>F1 armes · F2 déplacement · F3 voiture\nF4 blessures · F5 téléphone\nF6 cacher cette liste · F7 vitesse · F8 rue · F9 météo</color>");
         return s.ToString();
     }
 }

@@ -50,6 +50,9 @@ public class PassantFrole : MonoBehaviour
         Reagit?.Invoke(this, Actuelle);
     }
 
+    /// <summary>Trempé par une flaque : même le plus calme fait un geste.</summary>
+    public void Eclabousser(SillageVehicule s) { if (EnCours && Actuelle != FaceALaVoiture.Rien) return; repos = 0f; Froler(s); if (EnCours && Actuelle == FaceALaVoiture.Rien) Actuelle = FaceALaVoiture.Geste; }
+
     private bool Libre(Vector3 vers)
     {
         foreach (var h in Physics.SphereCastAll(transform.position + Vector3.up * 0.9f, 0.2f, vers, 1.1f, ~0, QueryTriggerInteraction.Ignore))

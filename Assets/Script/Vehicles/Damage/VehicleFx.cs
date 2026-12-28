@@ -87,6 +87,44 @@ public static class VehicleFx
         };
         road.Emit(p, 1);
     }
+    private static ParticleSystem water;
+    public static int WaterDrops => water != null ? water.particleCount : 0;
+    /// <summary>Un paquet d'eau projeté par une roue. amount : 0 à 1, size en mètres.</summary>
+    public static void Eau(Vector3 position, Vector3 velocity, float amount, float size)
+    {
+        if (water == null) water = CreateWater();
+        float clair = CielMeteo.Actif && JourEtNuit.Actif ? Mathf.Lerp(0.16f, 0.82f, CielMeteo.Clarte) : 0.8f;
+        var p = new ParticleSystem.EmitParams
+        {
+            position = position + Random.insideUnitSphere * 0.08f,
+            velocity = velocity + Random.insideUnitSphere * 0.5f,
+            startLifetime = Random.Range(0.45f, 0.8f),
+            startSize = size * Random.Range(0.6f, 1.15f),
+            rotation = Random.Range(0f, 360f),
+            startColor = new Color(clair * 0.94f, clair * 0.98f, clair, Random.Range(0.55f, 0.85f) * amount),
+        };
+        water.Emit(p, 1);
+    }
+    private static ParticleSystem CreateWater()
+    {
+        var ps = Create("Eau de la route", "Dust", 420, out var r);
+        // La même bouffée, plus claire : de l'eau, pas de la poussière
+        r.sharedMaterial = new Material(r.sharedMaterial) { hideFlags = HideFlags.DontSave };
+        r.sharedMaterial.SetColor("_BaseColor", new Color(2.3f, 2.4f, 2.5f, 1f));
+        r.renderMode = ParticleSystemRenderMode.Stretch; r.velocityScale = 0.035f; r.lengthScale = 1f;
+        var main = ps.main;
+        main.gravityModifier = 1f;
+        UsePuffs(ps);
+        var color = ps.colorOverLifetime;
+        color.enabled = true;
+        color.color = MakeGradient(new[] { (Color.white, 0f), (Color.white, 1f) }, new[] { (0.6f, 0f), (1f, 0.15f), (0.5f, 0.6f), (0f, 1f) });
+        var size = ps.sizeOverLifetime;
+        size.enabled = true;
+        size.size = new ParticleSystem.MinMaxCurve(1f, new AnimationCurve(new Keyframe(0f, 0.35f, 0f, 2.4f), new Keyframe(1f, 1.7f, 0.4f, 0f)));
+        ps.Play();
+        return ps;
+    }
+
     public static int RoadPuffs => road != null ? road.particleCount : 0;
 
     private static ParticleSystem CreateRoadDust()

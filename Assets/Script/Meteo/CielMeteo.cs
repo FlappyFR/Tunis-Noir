@@ -221,7 +221,7 @@ public class CielMeteo : MonoBehaviour
         float halo = (1f - clair) * Mathf.Clamp01(e.brume + e.poussiere * 0.6f + e.neige * 0.8f + EtatMeteo.Passage(2f, 40f, e.pluie) * 0.4f);
         bool oui = nappeForce > 0.001f || halo > 0.02f;
         var cam = OeilDuJoueur.Camera;
-        if (!oui || cam == null || EffetsEau.CameraDansLEau) { if (nappe != null) nappe.enabled = false; return; }
+        if (!oui || cam == null || EffetsEau.CameraDansLEau) { if (nappe != null && nappe.enabled) { nappe.enabled = false; Shader.SetGlobalInt("_LampesMeteoNombre", 0); } return; }
         if (nappe == null)
         {
             air = new Material(Resources.Load<Shader>("Meteo/Air")) { hideFlags = HideFlags.HideAndDontSave };
@@ -246,6 +246,7 @@ public class CielMeteo : MonoBehaviour
             lampes[i] = new Vector4(p.x, p.y, p.z, l.range);
             teintes[i] = l.color.linear * (l.useColorTemperature ? Mathf.CorrelatedColorTemperatureToRGB(l.colorTemperature) : Color.white) * (0.05f * Mathf.Min(1.5f, Mathf.Sqrt(Mathf.Max(0f, l.intensity)) * 0.4f));
         }
+        Shader.SetGlobalVectorArray("_LampesMeteo", lampes); Shader.SetGlobalVectorArray("_LampesMeteoCouleur", teintes); Shader.SetGlobalInt("_LampesMeteoNombre", n);
         // Elle se déchire d'abord en hauteur : la nappe reste quand le haut s'éclaircit
         bloc.SetVector("_NappeCouleur", new Vector4(horizon.r, horizon.g, horizon.b, nappeForce));
         bloc.SetVector("_Nappe", new Vector4(Sol(cam.transform.position), e.poussiere > e.brume ? 6f : 1.8f, halo, 0f));

@@ -25,7 +25,7 @@ public static partial class SceneEssai
             new Maconnerie().Bloc(c - 6f, c - 1.2f, 0f, 4.6f, 7f, 7.3f).Bloc(c + 1.2f, c + 6f, 0f, 4.6f, 7f, 7.3f).Bloc(c - 1.2f, c + 1.2f, 2.5f, 4.6f, 7f, 7.3f)
                 .Bloc(c - 6f, c - 5.8f, 0f, 4.6f, 7.3f, 13f).Bloc(c + 5.8f, c + 6f, 0f, 4.6f, 7.3f, 13f).Bloc(c - 5.8f, c + 5.8f, 0f, 4.6f, 12.8f, 13f).Bloc(c - 6f, c + 6f, 4.6f, 4.8f, 7f, 13f).Finir("Boutique " + (i + 1), g, murs[i]);
             new Maconnerie().Bloc(c - 5.8f, c + 5.8f, 0f, 0.14f, 7f, 12.8f).Finir("Sol " + (i + 1), g, trottoir);
-            new Maconnerie().Bloc(c - 2.4f, c + 2.4f, 2.62f, 2.7f, 5.7f, 7f, false).Finir("Auvent " + (i + 1), g, volet);
+            new Maconnerie().Bloc(c - 2.4f, c + 2.4f, 2.62f, 2.7f, 5.7f, 7f).Finir("Auvent " + (i + 1), g, volet);
         }
         // L'épicerie : des cageots pleins
         Color[] fruits = { new Color(0.75f, 0.2f, 0.1f), new Color(0.85f, 0.5f, 0.08f), new Color(0.3f, 0.45f, 0.12f) };

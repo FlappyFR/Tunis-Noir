@@ -50,11 +50,16 @@ public class LectureConduite : MonoBehaviour
         /// <summary>Part du poids de la voiture sur cette roue : 1 = sa part normale.</summary>
         public float charge;
         public bool auSol, bloquee, patine;
+        /// <summary>Météo : eau sous le pneu en mm, sol mouillé de 0 à 1, part de flottement (EffetsMeteoConduite).</summary>
+        public float eau, mouille, flottement;
         /// <summary>Le point de contact, et la vitesse de la roue par rapport au sol.</summary>
         public Vector3 point, normale, vitesse;
     }
     private EtatRoue[] etats = new EtatRoue[0];
     private float freinAFond, coince;
+    private EffetsMeteoConduite meteo;
+    /// <summary>Part des roues qui flottent sur l'eau : le volant est léger, le moteur monte dans les tours.</summary>
+    public float Flotte => meteo != null || TryGetComponent(out meteo) ? meteo.Flotte : 0f;
     public int NombreDeRoues => etats.Length;
     public EtatRoue Roue(int i) => i >= 0 && i < etats.Length ? etats[i] : default;
 
@@ -173,6 +178,8 @@ public class LectureConduite : MonoBehaviour
             bool directrice = Voiture.IsSteerWheel(i), motrice = Mathf.Abs(w.motorTorque) > 1f;
             e.auSol = w.GetGroundHit(out var sol);
             (e.bloquee, e.patine) = (false, false);
+            float adherence = 1f; e.eau = e.mouille = e.flottement = 0f;
+            if ((meteo != null || TryGetComponent(out meteo)) && meteo.Agit) (adherence, e.eau, e.mouille, e.flottement) = (Mathf.Max(0.2f, meteo.AdherenceDe(i)), meteo.ProfondeurDe(i), meteo.MouilleDe(i), meteo.FlottementDe(i));
             if (!e.auSol)
             {
                 // En l'air : elle continue sur sa lancée
@@ -198,6 +205,8 @@ public class LectureConduite : MonoBehaviour
                 long_ = Mathf.Clamp01(Mathf.Abs(AccelerationAvant) / 6f) * Accelerateur;
                 if (coince > 0.35f) { long_ = Mathf.Min(1.6f, 1f + coince - 0.35f); e.patine = true; }
             }
+            // Sur un sol glissant, la même poussée arrive plus vite à la limite : le murmure prévient plus tôt
+            if (!e.bloquee && !e.patine) long_ = Mathf.Min(1.6f, long_ / adherence);
             e.glissement = Mathf.Sqrt(travers * travers + long_ * long_);
             float but = e.bloquee ? 0f : e.patine ? Mathf.Sign(w.motorTorque) * 2200f * Mathf.Min(1f, (coince - 0.35f) * 2f) : roule;
             // Une roue lancée ne s'arrête pas dans l'instant
@@ -232,6 +241,7 @@ public class LectureConduite : MonoBehaviour
         }
 
         float cible = !MoteurAllume ? 0f : Rapport == 0 ? fiche.ralenti + Accelerateur * 3500f : Mathf.Max(RegimeA(Rapport, v, vmax), fiche.ralenti + Accelerateur * 1100f * Mathf.InverseLerp(5f, 0f, v));
+        if (MoteurAllume) cible += Flotte * Accelerateur * 1800f; // les roues flottent : plus rien ne le retient
         Regime = Mathf.MoveTowards(Regime, Mathf.Min(cible, fiche.regimeMaximum), 9000f * dt);
     }
 

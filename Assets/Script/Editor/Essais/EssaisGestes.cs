@@ -191,7 +191,7 @@ public static class EssaisGestes
         float angle = 0f;
         for (float t = Time.time; Time.time - t < 1f;) { await b.Image(); angle = Mathf.Max(angle, h.Valeur(PieceVehicule.BalaiGauche)); }
         b.Vrai("les balais balaient tout le pare-brise", angle > 80f, angle);
-        await b.Taper(Key.O); await b.Attendre(0.8f); await b.Taper(Key.O);
+        for (int i = 0; i < 3; i++) { await b.Taper(Key.O); await b.Attendre(0.8f); } // moyen, rapide, arrêt
         await b.Attendre(2f);
         b.Vrai("puis reviennent a leur place", e.EssuieGlaces == 0 && h.Valeur(PieceVehicule.BalaiGauche) < 0.5f, h.Valeur(PieceVehicule.BalaiGauche));
         // Les deux clignotants : détresse

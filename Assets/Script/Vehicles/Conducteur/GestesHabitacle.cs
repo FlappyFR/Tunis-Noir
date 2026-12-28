@@ -663,6 +663,8 @@ public partial class GestesHabitacle : MonoBehaviour
         if (!corps.Assis || !corps.Conduit) { if (h is not null) { foreach (var m in mains) { m.file.Clear(); m.geste = null; } h = null; e = null; klaxon = vitre = contactAFaire = false; FinirDeVerifier(); if (poids != null) poids.Ceinture = false; } return; }
         Connaitre();
         if (corps.Libre.HasValue || e == null) return;
+        // La pluie : il met ou coupe les balais tout seul, avec le même geste
+        if (e.BalaisVoulus >= 0 && Possible && !Faire("essuie-glaces")) Demander(Manette(1, "essuie-glaces", new Vector3(0f, -0.012f, 0f), () => e.ObeirAuxBalais()));
         float dt = Time.deltaTime;
         if (dt <= 0f) return;
         var c = h.Conduite;

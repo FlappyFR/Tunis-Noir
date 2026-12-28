@@ -150,7 +150,7 @@ public static class EssaisSoleil
         s.Mettre(9f, 0f); await b.Attendre(0.8f); await b.FinImage(); Dedans(); Dehors();
         var e = h.GetComponent<EquipementVoiture>();
         e.ReglerLesEssuieGlaces(); await b.Attendre(5f);
-        e.ReglerLesEssuieGlaces(); e.ReglerLesEssuieGlaces(); await b.Attendre(2f); await b.FinImage(); Dedans(); Dehors();
+        for (int i = 0; i < 3; i++) e.ReglerLesEssuieGlaces(); await b.Attendre(2f); await b.FinImage(); Dedans(); Dehors();
         b.FermerPlanche("parebrise");
         b.Vrai("les balais essuient leur arc", sale.Essuye(0) > 0.7f && sale.Essuye(1) > 0.7f, $"{sale.Essuye(0):P0} et {sale.Essuye(1):P0}");
         LumiereConduite.Reflexes = AmbianceConducteur.Active = true;

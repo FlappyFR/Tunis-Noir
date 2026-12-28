@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f06986fa5ab0574fb11c8e25ac1960c, type: 3}
+  m_Name: SonsDeMeteo
+  m_EditorClassIdentifier: Assembly-CSharp::SonsDeMeteo
+  Pluie_air: {fileID: 8300000, guid: 67129c3605bc86849b8a75129c877516, type: 3}
+  Pluie_sol: {fileID: 8300000, guid: c4caa085860407443bc29d6a5e6c6d14, type: 3}
+  Pluie_tole: {fileID: 8300000, guid: 97db035ae512ea84e9fff1db775f3bbc, type: 3}
+  Pluie_bache: {fileID: 8300000, guid: 5e3011c759b392540839fb2d3ce4ff5e, type: 3}
+  Pluie_eau: {fileID: 8300000, guid: 3601bc0c8efbbca40b097bfdc14b852b, type: 3}
+  Pluie_toit: {fileID: 8300000, guid: 34a09d2c9131b1241a4d82e263a9cfc2, type: 3}
+  Pluie_vitre: {fileID: 8300000, guid: 5538c6e041ecd5740a0be554a8d42eb0, type: 3}
+  Grele: {fileID: 8300000, guid: 600cf238524d2e14b9ec44ad5f5bf4d8, type: 3}
+  Pneu_eau: {fileID: 8300000, guid: 38deb1e48b595e549b308efbc57406cd, type: 3}
+  gerbe:
+    fichiers:
+    - {fileID: 8300000, guid: f3dcc6a4bbbe97d40987dc7e52f55609, type: 3}
+    - {fileID: 8300000, guid: 553e543d0b9da89479dfd9d09a252521, type: 3}
+    - {fileID: 8300000, guid: cab04ec511a191f458ec71fbe187462d, type: 3}
+    volume: 1
+    hauteur: 1
+    variation: 0.12
+  Vent_ville: {fileID: 8300000, guid: f15823a0925d3bd4a921d73ff0017f12, type: 3}
+  Sable: {fileID: 8300000, guid: b4cbcd06c26d46542821c23ead8ec158, type: 3}
+  Cigales: {fileID: 8300000, guid: d6dfc94b6a079d74abaf9c582b108521, type: 3}
+  tonnerreProche:
+    fichiers:
+    - {fileID: 8300000, guid: 359ab70fdb14d644cb01d51b7ed99929, type: 3}
+    - {fileID: 8300000, guid: ff843063261cb744da3cc8b1a2274339, type: 3}
+    - {fileID: 8300000, guid: c9f42a16533203345a5a69556b23c4ad, type: 3}
+    volume: 1
+    hauteur: 1
+    variation: 0.08
+  tonnerreLoin:
+    fichiers:
+    - {fileID: 8300000, guid: 332cc801f1060784bae1937b7973c38d, type: 3}
+    - {fileID: 8300000, guid: f0cc27a9de8e51d408d0fb8a10a97239, type: 3}
+    - {fileID: 8300000, guid: 0b7114ae3d1f981448f8913e9835bfed, type: 3}
+    volume: 1
+    hauteur: 1
+    variation: 0.1
+  pasDansLaNeige:
+    fichiers:
+    - {fileID: 8300000, guid: af0adc46c78cfbd4798044c4c92ee647, type: 3}
+    - {fileID: 8300000, guid: 2daa0e32ff7fcc646882e03cdb6d45f6, type: 3}
+    - {fileID: 8300000, guid: 4b3a1166380afea4ea932a0debe30b3b, type: 3}
+    volume: 1
+    hauteur: 1
+    variation: 0.12

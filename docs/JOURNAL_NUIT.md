@@ -190,6 +190,8 @@ Point de départ : étiquette Git `avant-nuit`.
 | OUTIL | Carte à essayer soi-même : `Assets/Scenes/TerrainDeTest.unity` | faite | lancée sans erreur ; tous les éléments près du départ, avec panneaux, et une rue de 420 m |
 | METEO | 1. Calendrier, état du temps, fiches | faite | 28 réussies : 400 sacs de dix jours, températures du document au dixième, alertes trois heures avant, attente et sauvegarde ; une fiche par temps dans `Assets/Resources/Meteo/Fiches` |
 | METEO | 2. Le ciel | faite | 6 réussies : distance de vue de chaque temps, passages sans saut, une personne visible à 15 m de nuit dans le sable, le brouillard, l'orage. Photo `ciel_temps` regardée. Relancés : soleil, tunnels, pare-brise, sons de la ville |
+| METEO | 3. La pluie | faite | 26 réussies, 1 non atteinte (coût, voir « Problèmes notés ») : trempé en 60 s, sec en 4 ou 10 min, attendre 10 h = même sol, après 50 averses exactement sec, aucune goutte dans la maison, silence d'un coup sous le pont. Photo `pluie` regardée |
+| METEO | 4. La route | faite | 28 réussies : **à sec, conduite identique au chiffre près**, mouillé × 1,43, flaque de 8 mm rien à 65 km/h et tout à 85, deux roues dans l'eau : elle tire vers l'eau, chaque creux de 3 mm se voit, gerbes, balais automatiques. Photos `route_mouillee` et `gerbe` regardées |
 
 Anciens tests (armes, vie, chute) relancés après la dernière étape : 169 réussis, 0 échec. Le jeu compile aussi en dehors de l'éditeur.
 
@@ -523,11 +525,22 @@ Menu **Tunis Noir > Essais > Lancer tous les essais**. Le jeu démarre dans la s
 - Flou laissé en qualité moyenne : la qualité basse ne gagne que 0,05 à 0,2 ms.
 
 - **Météo, ciel** : `JourEtNuit` place le soleil et la lune, `CielMeteo` ajoute nuages, brouillard et couleurs. Coupé, il rend exactement la lumière de la scène.
+- **Météo, faux quartier** : la rue d'essai est à (300, 0, -80), au-delà du terrain : 260 m, trois flaques de 8, 15 et 40 mm, un arrêt de bus, un auvent en toile, un appentis en tôle, une pièce, un pont au-dessus d'un point bas de 1,2 m. Panneau de test : F9.
+- **Météo, sol mouillé** : un seul dessin sur toute l'image, après le décor, plutôt que de modifier chaque matière. Le bitume et le trottoir n'ont donc pas de texture « mouillée » à trouver. Les valeurs sont aussi données à tous les shaders (`_HumiditeSol`, `_SableSol`, `_NeigeSol`).
+- **Météo, conduite** : `CarController` ne reçoit qu'une multiplication, `w.grip * w.adherence`. L'eau et le vent poussent la voiture depuis `EffetsMeteoConduite`.
+- **Météo, balais** : quatre positions au lieu de trois (arrêt, lente, moyenne, rapide), toujours avec la touche O. Deux essais existants ont été adaptés à ce changement.
+- **Météo, flaques** : une cuvette de plus de 60 mm n'est pas une flaque, elle appartiendra aux inondations. Dans une vraie rue : poser un `CarteFlaques`, puis « Tunis Noir → Météo → Mesurer les creux de la route ».
 - **Nuits couvertes** : le ciel renvoie un peu de lumière sur le sol, sinon la rue était noire sous un ciel clair.
 
 ## Problèmes notés
 
 - **Corrigé, météo** : l'ombre des nuages se dessinait par-dessus toute l'image et la rendait blanche. Unity dessine toutes les passes d'une matière de ciel : cette passe a maintenant son propre fichier.
+- **Corrigé, météo** : couper la météo remettait « Doux » une image plus tard, et effaçait un temps choisi juste après. La coupure est immédiate.
+- **Météo, conduite existante** : lever le pied bloque les roues avant (elles tombent à 0 tour/min). Je n'y ai pas touché, mais dans une flaque la roue restée au sec freinait plus que l'eau : la résistance de l'eau a été réglée en conséquence.
+- Météo : le confort du passager et la crispation du conducteur n'existent pas encore dans le jeu. L'aquaplaning est donné par `LectureConduite.Flotte` pour le jour où ils existeront.
+- Météo : la réplique du chauffeur de taxi sur la première pluie n'est pas écrite, il n'y a pas encore de taxi qui parle.
+- Météo : gouttes et sol mouillé coûtent 1,3 à 1,7 ms en 1920 × 1080 sur la puce intégrée de ce PC, pour une limite de 1,5. À reprendre dans la mesure finale.
+- Météo : les sons ont été mesurés, pas écoutés.
 - **Images du ciel** (`Assets/Resources/Meteo/Ciel`, quatre photos) : provisoires, origine et licence non notées quand elles ont été ajoutées. À vérifier ou à remplacer avant toute sortie.
 - L'essai « le café baisse d'autant » mesurait avant la fin du fondu de 1,5 s : il attend maintenant.
 

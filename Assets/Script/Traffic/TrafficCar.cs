@@ -257,7 +257,9 @@ public class TrafficCar : MonoBehaviour
         float steer = ComputeSteering(v, out float headingError);
 
         // --- Vitesse voulue (modèle IDM) ---
-        float v0 = speedLimit;
+        // Le temps qu'il fait : un conducteur sur dix ne ralentit pas
+        bool imprudent = noiseSeed > 900f && EffetsMeteoConduite.Imprudents(transform.position);
+        float v0 = speedLimit * (RoadRage || imprudent ? 1f : EffetsMeteoConduite.AllureDesGens), ecart = RoadRage || imprudent ? headway : headway * EffetsMeteoConduite.EcartDesGens;
         if (headingError > 40f) v0 = Mathf.Min(v0, 3f);   // mal orientée (après un choc) : on se remet doucement
         float a = RoadRage ? car.MaxAccelerationAt(0f) : comfortableAcceleration;
         float b = RoadRage ? rageBraking : comfortableBraking;
@@ -266,7 +268,7 @@ public class TrafficCar : MonoBehaviour
         if (obstacleGap < float.MaxValue)
         {
             float gap = Mathf.Max(obstacleGap, 0.05f);
-            float sStar = minGap + Mathf.Max(0f, v * headway + v * (v - obstacleSpeed) / (2f * Mathf.Sqrt(a * b)));
+            float sStar = minGap + Mathf.Max(0f, v * ecart + v * (v - obstacleSpeed) / (2f * Mathf.Sqrt(a * b)));
             acc -= a * (sStar / gap) * (sStar / gap);
             if (obstacleGap < 0.5f) acc = -car.MaxBrakeDeceleration;
         }
