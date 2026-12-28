@@ -9,7 +9,7 @@ public static class EssaisPluie
 
     /// <summary>Ce temps, installé, sur un sol sec.</summary>
     internal static async Awaitable Temps(Banc b, Ciel c, float heure = 14f) { EssaisCiel.Mettre(c, heure); SolMouille.Secher(); await b.Image(3); }
-    internal static void Rendre() { SolMouille.Secher(); EssaisCiel.Rendre(); }
+    internal static void Rendre() { SolMouille.Secher(); Inondation.Vider(); EssaisCiel.Rendre(); }
 
     [Essai(G, 540)]
     public static async Awaitable LeSolSeMouilleEtSeche(Banc b)

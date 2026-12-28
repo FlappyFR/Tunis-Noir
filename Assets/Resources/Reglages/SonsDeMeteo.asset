@@ -29,6 +29,47 @@ MonoBehaviour:
     volume: 1
     hauteur: 1
     variation: 0.12
+  Sifflement: {fileID: 8300000, guid: f87a5c5097a456f448b76db63e09f0d1, type: 3}
+  volet:
+    fichiers:
+    - {fileID: 8300000, guid: 00df961ebad717047a90f8fe7ac88398, type: 3}
+    - {fileID: 8300000, guid: ca045c8f590f5de45954d60c17fa055d, type: 3}
+    - {fileID: 8300000, guid: 916985fd7625ebf4baf079f69925fccf, type: 3}
+    volume: 1
+    hauteur: 1
+    variation: 0.12
+  grincement:
+    fichiers:
+    - {fileID: 8300000, guid: 9f95f152d6daa204f91d26f62ea5b955, type: 3}
+    - {fileID: 8300000, guid: 011b854e5e57c1c48b43c3c0838acbab, type: 3}
+    - {fileID: 8300000, guid: 8382422c024046148950e518d6dd0f2b, type: 3}
+    volume: 1
+    hauteur: 1
+    variation: 0.1
+  poubelle:
+    fichiers:
+    - {fileID: 8300000, guid: 415ef724cf867564789c54d6b2ea00c4, type: 3}
+    - {fileID: 8300000, guid: e35a4f5c4967e9747831750b58efcc38, type: 3}
+    - {fileID: 8300000, guid: 63168fcd3087f544aa210d05a47e2a27, type: 3}
+    volume: 1
+    hauteur: 1
+    variation: 0.1
+  balaiSec:
+    fichiers:
+    - {fileID: 8300000, guid: 69b8f05a30fc98840852ab01e1fcd8a2, type: 3}
+    - {fileID: 8300000, guid: 718d7e49a51f38d498ae7e2ca25eb637, type: 3}
+    - {fileID: 8300000, guid: 58a9f730a6cc81b4cbe025e341fdf407, type: 3}
+    volume: 1
+    hauteur: 1
+    variation: 0.1
+  rideau:
+    fichiers:
+    - {fileID: 8300000, guid: c20c9fd7e66c9c049be228b7dea972bd, type: 3}
+    - {fileID: 8300000, guid: 9d755e30a7148894f8d037f2cff19d10, type: 3}
+    - {fileID: 8300000, guid: 3eb661b32ed50c14d825442ce361febe, type: 3}
+    volume: 1
+    hauteur: 1
+    variation: 0.06
   Vent_ville: {fileID: 8300000, guid: f15823a0925d3bd4a921d73ff0017f12, type: 3}
   Sable: {fileID: 8300000, guid: b4cbcd06c26d46542821c23ead8ec158, type: 3}
   Cigales: {fileID: 8300000, guid: d6dfc94b6a079d74abaf9c582b108521, type: 3}

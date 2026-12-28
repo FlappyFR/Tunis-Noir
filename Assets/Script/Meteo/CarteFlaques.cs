@@ -21,6 +21,7 @@ public class CarteFlaques : MonoBehaviour
 
     private static readonly int CarteId = Shader.PropertyToID("_CarteFlaques"), InfoId = Shader.PropertyToID("_CarteFlaquesInfo"), NiveauId = Shader.PropertyToID("_NiveauFlaques");
     private Texture2D image;
+    internal static void Vides() => Shader.SetGlobalVector(NiveauId, Vector4.zero);
 
     private void OnEnable() => toutes.Add(this);
     private void OnDisable() { toutes.Remove(this); if (toutes.Count == 0) Shader.SetGlobalVector(InfoId, Vector4.zero); }

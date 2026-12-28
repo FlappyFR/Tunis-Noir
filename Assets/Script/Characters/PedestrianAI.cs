@@ -1128,7 +1128,9 @@ public class PedestrianAI : MonoBehaviour, ICibleVivante, IGuetteur
 
         // Bord du terrain ou trou devant : on n'y va pas
         Vector3 ahead = transform.position + direction * 0.9f + Vector3.up * 0.5f;
-        if (!FindGroundBelow(ahead, 2f, out _)) return false;
+        if (!FindGroundBelow(ahead, 2f, out float solDevant)) return false;
+        // Plus de 20 cm d'eau : il n'entre pas
+        if (Inondation.Refuse(transform, new Vector3(ahead.x, solDevant, ahead.z))) return false;
 
         // Zone de marche : on n'en sort pas (et si on est déjà dehors, on ne peut qu'y revenir)
         return DistanceOutsideArea(ahead) <= DistanceOutsideArea(transform.position) + 0.001f;

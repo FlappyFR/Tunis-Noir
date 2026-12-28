@@ -68,8 +68,10 @@ public static partial class SceneEssai
         FabriqueMeteo.Mesurer(carte);
         GensDuQuartier(g, metal, toile);
         EauDuQuartier(g);
+        VentDuQuartier(g);
     }
     static partial void EauDuQuartier(Transform g);
+    static partial void VentDuQuartier(Transform g);
 
     private static void Son(GameObject o, SurfacePluie.Genre genre) => o.AddComponent<SurfacePluie>().genre = genre;
 

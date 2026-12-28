@@ -119,6 +119,7 @@ public class ThirdPersonController : MonoBehaviour
         Composant<EffetsEau>();
         Composant<Ramasser>();
         Composant<SoignerBlesse>();
+        Composant<DeboucherEgout>();
         Composant<Telephone>();
         Composant<CorpsVivant>();
         Composant<PanneauDeplacement>();

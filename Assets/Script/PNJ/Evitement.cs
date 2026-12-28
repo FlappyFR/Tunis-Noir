@@ -34,7 +34,7 @@ public static class Evitement
             if (c.attachedRigidbody != null && !c.attachedRigidbody.isKinematic && c.attachedRigidbody.mass < 15f) continue; // un petit objet se pousse
             return false;
         }
-        // Pas de saut dans le vide
-        return Physics.Raycast(p + direction * Mathf.Min(distance, 0.9f) + Vector3.up * 0.6f, Vector3.down, 1.6f, ~0, QueryTriggerInteraction.Ignore);
+        // Pas de saut dans le vide, ni dans une rue inondée
+        return Physics.Raycast(p + direction * Mathf.Min(distance, 0.9f) + Vector3.up * 0.6f, Vector3.down, out var sol, 1.6f, ~0, QueryTriggerInteraction.Ignore) && !Inondation.Refuse(qui, sol.point);
     }
 }

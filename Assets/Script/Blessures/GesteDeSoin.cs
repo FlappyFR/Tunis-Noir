@@ -1,7 +1,7 @@
 using UnityEngine;
 
 /// <summary>Ce que fait celui qui aide un blessé.</summary>
-public enum GesteDAide { Aucun, Soigner, Tirer, SeCacher }
+public enum GesteDAide { Aucun, Soigner, Tirer, SeCacher, Fouiller }
 
 /// <summary>
 /// Le corps de celui qui aide : il se penche juste assez, ses mains vont à la plaie, ou sous les bras du blessé pour le tirer
@@ -17,7 +17,7 @@ public class GesteDeSoin : MonoBehaviour
     public GesteDAide Quoi { get; private set; }
     public EtatBlesse Blesse { get; private set; }
     /// <summary>Ses mains touchent le blessé : distance entre la paume la plus proche et sa place, en mètres, une fois l'image finie (essais).</summary>
-    public float Ecart => Quoi is GesteDAide.Aucun or GesteDAide.SeCacher ? 1f : Mathf.Min(Vector3.Distance(mains.PaumeReelle(0), mains.Mains[0].Point), Vector3.Distance(mains.PaumeReelle(1), mains.Mains[1].Point));
+    public float Ecart => Quoi is GesteDAide.Aucun or GesteDAide.SeCacher or GesteDAide.Fouiller ? 1f : Mathf.Min(Vector3.Distance(mains.PaumeReelle(0), mains.Mains[0].Point), Vector3.Distance(mains.PaumeReelle(1), mains.Mains[1].Point));
 
     /// <summary>Il a un genou à terre et soigne. Devient faux tout seul si autre chose l'interrompt (une balle, un choc).</summary>
     public bool AGenou => aGenou != null && aGenou.EnCours;
@@ -60,6 +60,32 @@ public class GesteDeSoin : MonoBehaviour
         animations.Jouer(Geste.Soigner, 0.35f);
         (Quoi, Blesse, depuis) = (GesteDAide.SeCacher, null, Time.time);
         return true;
+    }
+
+    /// <summary>Un genou à terre, les deux mains dans quelque chose au sol (une bouche d'égout), jusqu'à Arreter. Faux : son corps est déjà pris.</summary>
+    public bool Fouiller(Vector3 ou)
+    {
+        if (AGenou || !etats.Demander(aGenou)) return false;
+        moteur.Arreter();
+        animations.Jouer(Geste.Soigner, 0.45f);
+        (Quoi, Blesse, depuis, fouille) = (GesteDAide.Fouiller, null, Time.time, ou);
+        return true;
+    }
+    private Vector3 fouille;
+
+    // Une main racle pendant que l'autre tire
+    private float Fouiller()
+    {
+        float t = Time.time - depuis;
+        if (regard != null) regard.Attirer(1, fouille, 0.3f);
+        for (int c = 0; c < 2; c++)
+        {
+            float a = t * 4.2f + c * Mathf.PI;
+            Vector3 p = fouille + transform.right * ((c == 0 ? -0.12f : 0.12f) + 0.03f * Mathf.Cos(a)) + transform.forward * (0.09f * Mathf.Sin(a)) + Vector3.up * (0.06f + 0.05f * Mathf.Max(0f, Mathf.Cos(a)));
+            mains.Poser(c, p, Vector3.up, transform.forward, 1f, 0.3f, Doigts.Detendus);
+            mains.Reserver(c);
+        }
+        return Mathf.Max(Manque(0, fouille), Manque(1, fouille));
     }
 
     private void SeRedresser()
@@ -114,6 +140,7 @@ public class GesteDeSoin : MonoBehaviour
         float manque = -1f;
         if (Quoi != GesteDAide.Aucun && Blesse != null && Blesse.Corps.Squelette.Valide)
             manque = Quoi == GesteDAide.Tirer ? Attraper() : Soigner();
+        else if (Quoi == GesteDAide.Fouiller) manque = Fouiller();
         penche = Quoi == GesteDAide.Aucun ? Mathf.MoveTowards(penche, 0f, 90f * Time.deltaTime) : Quoi == GesteDAide.SeCacher ? Mathf.MoveTowards(penche, 34f, 100f * Time.deltaTime) : Mathf.Clamp(penche + Mathf.Clamp(manque * 500f, -40f, 110f) * Time.deltaTime, 0f, pencheMaximum);
     }
 

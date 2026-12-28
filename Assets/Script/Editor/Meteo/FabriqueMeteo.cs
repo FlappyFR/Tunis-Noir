@@ -15,7 +15,29 @@ public static partial class FabriqueMeteo
             if (f.FieldType == typeof(AudioClip) && (AudioClip)f.GetValue(s) == null) f.SetValue(s, AssetDatabase.LoadAssetAtPath<AudioClip>($"Assets/Audio/Meteo/{f.Name}.ogg"));
         void Remplir(SonVarie v, string nom) { if (v.fichiers == null || v.fichiers.Length == 0) v.fichiers = System.Array.ConvertAll(new[] { 1, 2, 3 }, i => AssetDatabase.LoadAssetAtPath<AudioClip>($"Assets/Audio/Meteo/{nom}_{i}.ogg")); }
         Remplir(s.tonnerreProche, "Tonnerre_proche"); Remplir(s.tonnerreLoin, "Tonnerre_loin"); Remplir(s.pasDansLaNeige, "Pas_neige"); Remplir(s.gerbe, "Gerbe");
+        Remplir(s.volet, "Volet"); Remplir(s.grincement, "Grincement"); Remplir(s.poubelle, "Poubelle"); Remplir(s.balaiSec, "Balai_sec"); Remplir(s.rideau, "Rideau");
         EditorUtility.SetDirty(s);
+    }
+
+    /// <summary>Pose un point noir : l'eau du quartier s'y accumule. place : le sol au plus bas.</summary>
+    public static ZoneInondable ZoneInondable(Transform parent, Vector3 place, Vector2 taille)
+    {
+        var z = new GameObject("Zone inondable").AddComponent<ZoneInondable>(); // ajoute ZoneEau
+        z.transform.SetParent(parent, false);
+        z.transform.localPosition = place;
+        z.GetComponent<ZoneEau>().taille = taille;
+        return z;
+    }
+    [MenuItem("Tunis Noir/Météo/Poser une zone inondable ici", priority = 82)]
+    public static void PoserUneZone()
+    {
+        // Au point le plus bas, à 20 m autour du milieu de la vue
+        var vue = SceneView.lastActiveSceneView; if (vue == null) return;
+        Vector3 o = vue.pivot, bas = o; bool trouve = false;
+        for (int x = -20; x <= 20; x += 2) for (int y = -20; y <= 20; y += 2) if (Physics.Raycast(o + new Vector3(x, 30f, y), Vector3.down, out var h, 80f, ~0, QueryTriggerInteraction.Ignore) && (!trouve || h.point.y < bas.y)) (bas, trouve) = (h.point, true);
+        if (!trouve) { Debug.LogWarning("Aucun sol sous la vue."); return; }
+        var z = ZoneInondable(null, bas, new Vector2(24f, 24f));
+        Undo.RegisterCreatedObjectUndo(z.gameObject, "Zone inondable"); Selection.activeGameObject = z.gameObject;
     }
 
     /// <summary>Mesure les creux de chaque CarteFlaques de la scène : hauteur de la route moins celle d'une règle posée dessus. Ne dessine rien.</summary>

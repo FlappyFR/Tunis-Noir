@@ -7,8 +7,9 @@ using UnityEngine;
 /// </summary>
 public static class ApparenceDuJoueur
 {
-    /// <summary>Cagoule, casque intégral : personne ne le reconnaît.</summary>
-    public static bool VisageCache { get; set; }
+    /// <summary>Cagoule, casque intégral, ou un tissu dans le vent de sable comme tout le monde : personne ne le reconnaît.</summary>
+    public static bool VisageCache { get => cagoule || VentMeteo.VisagesCouverts; set => cagoule = value; }
+    private static bool cagoule;
     /// <summary>À changer quand il passe chez le coiffeur.</summary>
     public static string Coupe { get; set; } = "";
     /// <summary>Vide : d'après le modèle affiché.</summary>
@@ -19,7 +20,7 @@ public static class ApparenceDuJoueur
     private static float prochaine;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    public static void Oublier() => (VisageCache, Coupe, TenueImposee, joueur, tenue, prochaine) = (false, "", "", null, "", 0f);
+    public static void Oublier() => (cagoule, Coupe, TenueImposee, joueur, tenue, prochaine) = (false, "", "", null, "", 0f);
 
     public static string Tenue
     {

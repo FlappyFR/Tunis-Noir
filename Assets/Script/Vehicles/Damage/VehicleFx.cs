@@ -62,7 +62,7 @@ public static class VehicleFx
         {
             position = position + Random.insideUnitSphere * 0.05f,
             // Entraînée par l'air que la voiture déplace, puis freinée
-            velocity = carried * Random.Range(0.45f, 0.8f) + back * Random.Range(0.3f, 1.2f) + Vector3.up * Random.Range(0.15f, 0.5f) + Vector3.right * wind + Random.insideUnitSphere * 0.35f,
+            velocity = carried * Random.Range(0.45f, 0.8f) + back * Random.Range(0.3f, 1.2f) + Vector3.up * Random.Range(0.15f, 0.5f) + Meteo.Etat.VersOu * wind + Random.insideUnitSphere * 0.35f,
             startLifetime = life * Random.Range(0.8f, 1f),
             startSize = Random.Range(0.55f, 0.85f) * (1f + 0.4f * amount),
             rotation = Random.Range(0f, 360f),
@@ -79,7 +79,7 @@ public static class VehicleFx
         var p = new ParticleSystem.EmitParams
         {
             position = position + new Vector3(Random.Range(-0.25f, 0.25f), Random.Range(0.02f, 0.12f), Random.Range(-0.25f, 0.25f)),
-            velocity = carried * Random.Range(0.12f, 0.3f) + Vector3.up * Random.Range(0.35f, 0.8f) + Vector3.right * (Climat.Maintenant.vent / 3.6f * 0.12f) + Random.insideUnitSphere * 0.5f,
+            velocity = carried * Random.Range(0.12f, 0.3f) + Vector3.up * Random.Range(0.35f, 0.8f) + Meteo.Etat.VersOu * (Climat.Maintenant.vent / 3.6f * 0.12f) + Random.insideUnitSphere * 0.5f,
             startLifetime = life * Random.Range(0.75f, 1f),
             startSize = Random.Range(0.5f, 0.9f),
             rotation = Random.Range(0f, 360f),

@@ -37,6 +37,21 @@ public class EffetsMeteoConduite : MonoBehaviour
     /// <summary>Ralentissement donné par l'eau, en m/s², pour toute la voiture.</summary>
     public static float Resistance(float profondeur, float kmh) => profondeur <= 1f ? 0f : 5.2f * Mathf.Pow((Mathf.Min(profondeur, 15f) - 1f) / 14f, 1.3f) * (kmh / 80f) * (kmh / 80f);
 
+    // --- Dans une rue inondée (partie 5) : profondeurs en mètres ---
+    public const float GrandesGerbes = 0.10f, Hesite = 0.25f, Noie = 0.40f, VitesseDansLEau = 15f;
+    /// <summary>Ralentissement dans l'eau d'une inondation, en m/s². puissance : ce que le moteur peut donner à cette vitesse. Au-delà de 25 cm, 15 km/h au maximum.</summary>
+    public static float ResistanceCrue(float metres, float kmh, float puissance)
+    {
+        if (metres <= 0.001f) return 0f;
+        float bas = Resistance(metres * 1000f, kmh);
+        if (metres <= GrandesGerbes) return bas;
+        // À 25 cm, elle ne dépasse plus 25 km/h ; au-delà, 15
+        float limite = metres <= Hesite ? Mathf.Lerp(60f, 25f, (metres - GrandesGerbes) / (Hesite - GrandesGerbes)) : Mathf.Lerp(25f, VitesseDansLEau, (metres - Hesite) / 0.04f);
+        return Mathf.Max(bas, Mathf.Min(9f, puissance * Mathf.Pow(kmh / limite, 4f)));
+    }
+    /// <summary>Le moteur se noie : plus de 40 cm pendant 5 s. Il redémarre 60 s après être sorti de l'eau.</summary>
+    public const float AvantDeCaler = 5f, AvantDeRedemarrer = 60f;
+
     // ------------------------------------------------------------------
     // Ce que font les conducteurs du quartier
     // ------------------------------------------------------------------
@@ -60,7 +75,7 @@ public class EffetsMeteoConduite : MonoBehaviour
     public static event System.Action<CorpsPNJ> Eclabousse;
     internal static void Annoncer(CorpsPNJ p) => Eclabousse?.Invoke(p);
 
-    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] private static void Vider() { accrochages.Clear(); imageAllure = -1; Eclabousse = null; }
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] private static void Vider() { accrochages.Clear(); imageAllure = -1; Eclabousse = null; Vagues = null; jourDesCris = -1; }
 
     // ------------------------------------------------------------------
     // Une voiture
@@ -83,6 +98,12 @@ public class EffetsMeteoConduite : MonoBehaviour
     public float Flotte { get; private set; }
     /// <summary>Poussée du vent en ce moment, en m/s², vers la droite de la voiture.</summary>
     public float PousseeVent { get; private set; }
+    /// <summary>Eau d'une inondation autour des roues, en mètres (moyenne).</summary>
+    public float EauAuxRoues { get; private set; }
+    /// <summary>Secondes avant de pouvoir redémarrer, une fois sortie de l'eau. Zéro : le moteur n'a rien.</summary>
+    public float Redemarrage { get; private set; }
+    private float noye, prochaineVague;
+    private ZoneInondable zone;
     /// <summary>Quelque chose change la conduite en ce moment.</summary>
     public bool Agit => touche;
 
@@ -93,7 +114,7 @@ public class EffetsMeteoConduite : MonoBehaviour
     {
         if (!touche) return;
         for (int i = 0; i < adherences.Length; i++) { adherences[i] = 1f; profondeurs[i] = flottements[i] = mouilles[i] = 0f; c.SetWheelAdherence(i, 1f); }
-        Flotte = PousseeVent = 0f;
+        Flotte = PousseeVent = EauAuxRoues = noye = 0f;
         touche = false;
     }
 
@@ -101,11 +122,13 @@ public class EffetsMeteoConduite : MonoBehaviour
     {
         int n = c.WheelCount;
         if (adherences.Length != n) { adherences = new float[n]; profondeurs = new float[n]; flottements = new float[n]; mouilles = new float[n]; for (int i = 0; i < n; i++) adherences[i] = 1f; }
-        bool sol = Meteo.Actif && (SolMouille.Humidite > 0f || SolMouille.Sable > 0f || SolMouille.Grele > 0f || CarteFlaques.Eau || NuitDeNeige.Adherence < 1f), vent = Meteo.Actif && Meteo.Etat.vent >= 50f;
+        bool sol = Meteo.Actif && (SolMouille.Humidite > 0f || SolMouille.Sable > 0f || SolMouille.Grele > 0f || CarteFlaques.Eau || Inondation.Active || NuitDeNeige.Adherence < 1f), vent = Meteo.Actif && Meteo.Etat.vent >= 50f;
+        if (c.EngineStalled) Secher(Time.fixedDeltaTime);
         if (!sol && !vent) { Neutre(); return; }
         touche = true;
         float kmh = corps.linearVelocity.magnitude * 3.6f, dt = Time.fixedDeltaTime;
         Flotte = 0f;
+        float crues = 0f, puissance = Inondation.Active ? c.MaxAccelerationAt(corps.linearVelocity.magnitude) : 0f; ZoneInondable ou = null;
         for (int i = 0; i < n; i++)
         {
             var w = c.GetWheelCollider(i);
@@ -115,10 +138,12 @@ public class EffetsMeteoConduite : MonoBehaviour
                 bool abri = CarteAbri.Abrite(h.point + Vector3.up * 0.3f);
                 mouilles[i] = abri ? 0f : SolMouille.Humidite;
                 profondeurs[i] = abri ? 0f : CarteFlaques.Profondeur(h.point);
+                float crue = 0f;
+                if (Inondation.Active && (crue = ZoneInondable.A(h.point, out var z)) > 0f) { crues += crue / n; ou = z; mouilles[i] = 1f; profondeurs[i] = Mathf.Max(profondeurs[i], crue * 1000f); }
                 flottements[i] = Flottement(profondeurs[i], kmh);
                 but = AvecFlottement(abri ? 1f : Adherence(Mathf.Max(mouilles[i], Mathf.Clamp01(profondeurs[i])), SolMouille.Sable, SolMouille.Savonneux, SolMouille.Grele, NuitDeNeige.Adherence), flottements[i]);
                 Flotte += flottements[i] / n;
-                float r = Resistance(profondeurs[i], kmh);
+                float r = crue > 0f ? ResistanceCrue(crue, kmh, puissance) : Resistance(profondeurs[i], kmh);
                 // Au contact de la roue : deux roues dans l'eau, et la voiture tire de ce côté
                 if (r > 0f) corps.AddForceAtPosition(-Vector3.ProjectOnPlane(corps.linearVelocity, h.normal).normalized * (r * corps.mass / n), h.point + Vector3.up * 0.15f);
             }
@@ -126,7 +151,50 @@ public class EffetsMeteoConduite : MonoBehaviour
             adherences[i] = Mathf.MoveTowards(adherences[i], but, 9f * dt);
             c.SetWheelAdherence(i, adherences[i]);
         }
+        DansLEau(crues, ou, kmh, dt);
         Vent(vent, kmh, dt);
+    }
+
+    private void DansLEau(float crue, ZoneInondable ou, float kmh, float dt)
+    {
+        // Ressortie sans caler : ceux qui attendaient osent
+        if (zone != null && ou == null && !c.EngineStalled) zone.DernierPassage = Time.time;
+        zone = ou; EauAuxRoues = crue;
+        if (crue <= 0f) { noye = 0f; return; }
+        // Le moteur hésite, puis se noie
+        noye = crue > Noie ? noye + dt : 0f;
+        if (noye > AvantDeCaler && !c.EngineStalled) { c.EngineStalled = true; Redemarrage = AvantDeRedemarrer; if (!TryGetComponent<VoitureCalee>(out _)) gameObject.AddComponent<VoitureCalee>(); }
+        if (kmh < 4f || Time.time < prochaineVague) return;
+        prochaineVague = Time.time + 0.3f;
+        float force = Mathf.Clamp01(crue / 0.25f) * Mathf.InverseLerp(4f, 40f, kmh);
+        ZoneInondable.Onde(transform.position + transform.forward * 1.8f, 0.25f + 0.75f * force);
+        // Des vagues contre les vitrines : les riverains hurlent, une fois par jour
+        if (crue > GrandesGerbes && kmh > 18f && c.HasDriver) Riverains();
+    }
+
+    private static int jourDesCris = -1;
+    /// <summary>Quelqu'un crie après cette voiture qui fait des vagues.</summary>
+    public static event System.Action<CorpsPNJ> Vagues;
+    private void Riverains()
+    {
+        foreach (var p in CorpsPNJ.Tous)
+        {
+            if (p == null || !p.Debout || (p.transform.position - transform.position).sqrMagnitude > 14f * 14f) continue;
+            p.Regard.Attirer(2, transform.position + Vector3.up, 1.5f);
+            if (jourDesCris == HeureJeu.Jour) continue;
+            jourDesCris = HeureJeu.Jour;
+            LaRue.Ajouter(Quartier.De(p.transform.position), -2f, 0f);
+            SousTitres.Dire("Un riverain", "Doucement ! Tu mets l'eau dans les maisons !", 0f, p.transform);
+            Vagues?.Invoke(p);
+        }
+    }
+
+    private void Secher(float dt)
+    {
+        if (EauAuxRoues > 0.1f) { Redemarrage = AvantDeRedemarrer; return; }
+        if ((Redemarrage -= dt) > 0f) return;
+        Redemarrage = 0f; c.EngineStalled = false;
+        if (TryGetComponent<VoitureCalee>(out var v)) Destroy(v);
     }
 
     private void Vent(bool souffle, float kmh, float dt)
@@ -135,9 +203,9 @@ public class EffetsMeteoConduite : MonoBehaviour
         var e = Meteo.Etat;
         Vector3 vers = e.VersOu;
         // Un immeuble coupe le vent ; il revient d'un coup au bout de la rue
-        if (Time.time >= prochainVent) { prochainVent = Time.time + 0.15f; abriVoulu = Physics.Raycast(transform.position + Vector3.up * 1.4f, -vers, 16f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore) ? 0f : 1f; }
+        if (Time.time >= prochainVent) { prochainVent = Time.time + 0.15f; abriVoulu = VentMeteo.Coupe(transform.position + Vector3.up * 1.4f) ? 0f : 1f; }
         abriVent = Mathf.MoveTowards(abriVent, abriVoulu, dt / 0.35f);
-        PousseeVent = Poussee(e.vent, kmh, Vector3.SignedAngle(transform.forward, vers, Vector3.up)) * abriVent * SonMeteo.VentDuMoment;
+        PousseeVent = Poussee(e.vent, kmh, Vector3.SignedAngle(transform.forward, vers, Vector3.up)) * abriVent * VentMeteo.Moment;
         corps.AddForce(Vector3.ProjectOnPlane(transform.right, Vector3.up).normalized * PousseeVent, ForceMode.Acceleration);
     }
 

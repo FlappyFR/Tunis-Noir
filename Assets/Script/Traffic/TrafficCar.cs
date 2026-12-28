@@ -404,6 +404,8 @@ public class TrafficCar : MonoBehaviour
         else if (PlayerRagdoll.Instance != null && PlayerRagdoll.Instance.IsDown)
             ConsiderPerson(PlayerRagdoll.Instance.BodyPosition, lookAhead, front);
 
+        Crue(lookAhead);
+
         // Carrefours : on demande le passage, et sans autorisation on s'arrête avant
         speedLimit = SpeedLimitAhead(v);
         foreach (var p in passages)
@@ -426,6 +428,32 @@ public class TrafficCar : MonoBehaviour
                 break;
             }
         }
+    }
+
+    // Une rue inondée devant : il s'arrête et regarde. Quelqu'un est ressorti de l'autre côté : il ose. Sinon, au bout d'un moment, demi-tour
+    private float attendEau;
+    /// <summary>Arrêté devant l'eau, et nombre de demi-tours faits (essais).</summary>
+    public bool DevantLEau { get; private set; }
+    public int DemiTours { get; private set; }
+    private void Crue(float lookAhead)
+    {
+        DevantLEau = false;
+        if (!Inondation.Active) { attendEau = 0f; return; }
+        ZoneInondable zone = null; float loin = 0f, pire = 0f;
+        for (float d = halfLength; d < lookAhead + 30f; d += 2f)
+        {
+            float eau = ZoneInondable.A(PointAt(s + d), out var z);
+            if (eau > Inondation.Refus && zone == null) { if (d > lookAhead) break; (zone, loin) = (z, d - halfLength); }
+            pire = Mathf.Max(pire, eau);
+        }
+        if (zone == null || ZoneInondable.A(transform.position, out _) > 0.1f) { attendEau = 0f; return; }
+        if (pire < 0.35f && Time.time - zone.DernierPassage < 25f) return;
+        Consider(Mathf.Max(0f, loin - 1.5f), 0f);
+        if (loin > 9f || car.SpeedKmh > 2f) return;
+        DevantLEau = true;
+        if ((attendEau += 0.1f) < 6f + noiseSeed * 0.006f || reverseTime > 0f) return;
+        attendEau = 0f; DemiTours++;
+        Reroute(true);
     }
 
     private void ConsiderPerson(Vector3 p, float lookAhead, float front)
@@ -526,9 +554,9 @@ public class TrafficCar : MonoBehaviour
     }
 
     // Reconstruit l'itinéraire depuis la voie la plus proche, dans le sens où la voiture roule
-    private void Reroute()
+    private void Reroute(bool demiTour = false)
     {
-        Vector3 heading = rb.linearVelocity.sqrMagnitude > 4f ? rb.linearVelocity : transform.forward;
+        Vector3 heading = demiTour ? -transform.forward : rb.linearVelocity.sqrMagnitude > 4f ? rb.linearVelocity : transform.forward;
         if (!network.TryFindNearestLane(transform.position, heading, 25f, out var lane, out float d)) return;
         route.Clear();
         routeS.Clear();

@@ -106,7 +106,7 @@ public class CorpsPNJ : MonoBehaviour
     {
         direction.y = 0f;
         if (Allonge) { rampeVers = direction.sqrMagnitude > 0.0001f && vitesse > 0.02f ? direction.normalized : Vector3.zero; return; }
-        vitesse = Mathf.Min(vitesse, VitesseMaximum);
+        vitesse = Mathf.Min(vitesse, VitesseMaximum) * Inondation.Allure(transform.position);
         bool bouge = direction.sqrMagnitude > 0.0001f && vitesse > 0.02f;
         var r = Moteur.Reglages;
         var allure = vitesse < 2.1f ? Allure.Marche : vitesse < r.trot.vitesse + 0.6f || Moteur.SprintInterdit || VitesseMaximum < r.sprint.vitesse ? Allure.Trot : Allure.Sprint;

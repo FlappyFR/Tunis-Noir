@@ -21,6 +21,8 @@
 | Météo : pluie (air, sol, tôle, bâche, eau, toit, vitre), tonnerre proche et lointain, sable. **Provisoires** : tirés de deux enregistrements, puis filtrés | `Assets/Audio/Meteo` | stephan (PDSounds.org), Wikimedia Commons : [orage 01](https://commons.wikimedia.org/wiki/File:Thunderstorm_after_hot_summer_day_17_minutes_01_of_04.ogg), [orage 03](https://commons.wikimedia.org/wiki/File:Thunderstorm_after_hot_summer_day_17_minutes_03_of_04.ogg) | domaine public |
 | Météo : grêle, pas dans la neige, cigales, pneus sur l'eau, gerbes. **Provisoires** | `Assets/Audio/Meteo` | calculés pour le jeu | – |
 | Météo : vent dans la ville. **Provisoire** | `Assets/Audio/Meteo` (`Vent_ville`) | tiré du vent n° 1714 ci-dessus | CC0 1.0 |
+| Météo : volet, grincement, poubelle qui roule, balais à sec, rideau de fer. **Provisoires** : découpés, ralentis et filtrés | `Assets/Audio/Meteo` | Wikimedia Commons : [Metal cabinet door jarring](https://commons.wikimedia.org/wiki/File:Metal_cabinet_door_jarring.ogg), [Rusty metal door clasp](https://commons.wikimedia.org/wiki/File:Rusty_metal_door_clasp.ogg), [Door handle creaking](https://commons.wikimedia.org/wiki/File:Door_handle_creaking.ogg) | domaine public |
+| Météo : sifflement dans une ruelle. **Provisoire** | `Assets/Audio/Meteo` (`Sifflement`) | calculé pour le jeu | – |
 | Envol des pigeons (n° 0476) | `Assets/Audio/Vent` (`Envol_…`) | Joseph SARDIN, [BigSoundBank.com](https://bigsoundbank.com/flight-of-a-pigeon-s0476.html) | [CC0 1.0](https://bigsoundbank.com/licenses.html) |
 | Glock : tir, rechargement | `Assets/Weapons/Glock17` | mp3 fourni par l'équipe | inconnue, à vérifier avant la sortie |
 

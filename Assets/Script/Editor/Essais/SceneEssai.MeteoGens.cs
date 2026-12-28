@@ -46,7 +46,7 @@ public static partial class SceneEssai
             for (int k = 0; k < 2; k++) verres[i * 2 + k] = Mobile(Rond("Verre", g, p + new Vector3(k == 0 ? -0.18f : 0.2f, 0.82f, k == 0 ? 0.12f : -0.1f), 0.07f, 0.1f, Vector3.up, verre));
         }
         var serveur = DuQuartier("Nizar", g, new Vector3(-6.7f, 0.14f, 35.6f), 90f, RoleDeRue.Serveur, new Vector3(-6.5f, 0.14f, 32.4f), Vector3.right, BoutDeLaRuelle);
-        if (serveur != null) (serveur.aRanger, serveur.verres) = (nappes, verres);
+        if (serveur != null) (serveur.aRanger, serveur.verres, serveur.parasols) = (nappes, verres, Parasols(g, metal));
 
         // Le pêcheur et ses filets
         var filets = new Transform[2];

@@ -14,6 +14,30 @@ public class PareBriseSale : MonoBehaviour
 
     /// <summary>De 0 (propre) à 1.</summary>
     public float Salete { get; set; }
+    /// <summary>Sable du chéhili sur cette vitre, de 0 à 1.</summary>
+    public float Sable { get; private set; }
+    /// <summary>Ce qu'un enfant y a écrit du doigt : LAVE-MOI. De 0 à 1.</summary>
+    public float Mot { get; private set; }
+    /// <summary>Passages de balai à sec (essais).</summary>
+    public int Grincements { get; private set; }
+    private PareBriseMouille eau;
+    private float prochainSable, dernierGrincement;
+    private int numero;
+    // Il se dépose dehors, comme sur le sol ; à l'abri, il reste ce qu'il y avait. La pluie le lave
+    private void Ensabler()
+    {
+        if (Time.time < prochainSable) return;
+        prochainSable = Time.time + 1f;
+        float s = SolMouille.Sable;
+        if (s <= 0f && Sable <= 0f) return;
+        bool dessous = CarteAbri.Abrite(transform.position + Vector3.up * 1.6f);
+        if (s < Sable || !dessous) { if (s > Sable + 0.02f) for (int i = 0; i < 2; i++) { propre[i].x = Mathf.Min(propre[i].x, 1f - s); propre[i].y = Mathf.Min(propre[i].y, 1f - s); } Sable = s; }
+        // Après la tempête, une voiture garée sur trois
+        bool ecrit = Sable > 0.45f && Meteo.Etat.poussiere < 0.05f && (conduite == null || conduite.VitesseKmh < 0.5f) && numero % 3 == 0 && propre[0].x < 0.2f && propre[1].x < 0.2f;
+        if (Mot > 0f && (Sable < 0.2f || propre[0].x > 0.2f || propre[1].x > 0.2f)) Mot = 0f;
+        else if (ecrit && Mot <= 0f && !OeilDuJoueur.Pres(transform.position, 12f)) Mot = 1f; // jamais sous les yeux du joueur
+    }
+
     /// <summary>Ce qu'on en voit : saleté × (0,15 + 0,85 × contre-jour).</summary>
     public float Visible { get; private set; }
     /// <summary>Part essuyée sous chaque balai (tests).</summary>
@@ -44,6 +68,7 @@ public class PareBriseSale : MonoBehaviour
     private void Start()
     {
         TryGetComponent(out h); TryGetComponent(out conduite); TryGetComponent(out verres);
+        numero = IdentiteVehicule.De(this).Numero / 7; TryGetComponent(out eau);
         // Même numéro, même saleté : d'à peine poussiéreux à très sale
         Salete = Mathf.Lerp(0.25f, 0.75f, (IdentiteVehicule.De(this).Numero / 7 % 1000) / 999f);
         var t = VehicleDamageManager.FindDeep(transform, Nom);
@@ -92,11 +117,14 @@ public class PareBriseSale : MonoBehaviour
     private void LateUpdate()
     {
         float dt = Time.deltaTime;
+        Ensabler();
+        bool sec = Sable > 0.12f && (eau == null || eau.Eau < 0.08f);
         for (int i = 0; i < 2; i++)
         {
             float course = h != null ? h.Course(Balais[i]) : 0f, u = course > 0f ? h.Valeur(Balais[i]) / course : 0f;
             // Ce passage enlève un peu plus de la moitié de ce qui reste ; en haut, tout l'arc est fait
-            if (u > avant[i] && u > 0.01f) propre[i].y = Mathf.Min(0.93f, propre[i].x + (1f - propre[i].x) * 0.55f);
+            if (u > avant[i] && u > 0.01f) propre[i].y = Mathf.Min(0.93f, propre[i].x + (1f - propre[i].x) * (sec ? 0.18f : 0.55f)); // à sec, ils étalent plus qu'ils n'enlèvent
+            if (sec && i == 0 && (avant[i] <= 0.01f && u > 0.01f || avant[i] >= 0.98f && u < 0.98f) && Time.time - dernierGrincement > 0.35f) { dernierGrincement = Time.time; Grincements++; SonsDuJeu.Jouer(SonsDeMeteo.ParDefaut.balaiSec, source.transform.position, 0.8f, 9f, 0.35f + 0.4f * Sable, transform, 1f, RangSon.Defauts); }
             if (u < avant[i] && propre[i].y > propre[i].x && u < 0.98f) propre[i].x = propre[i].y;
             avant[i] = u;
             angles[i].w = propre[i].y > propre[i].x ? u * angles[i].z : 0f;
@@ -104,16 +132,16 @@ public class PareBriseSale : MonoBehaviour
             if (conduite != null && conduite.VitesseKmh > 5f && u <= 0f) { float x = dt / 900f; propre[i].x = Mathf.Max(0f, propre[i].x - x); propre[i].y = propre[i].x; }
         }
         var cam = OeilDuJoueur.Camera;
-        bool oui = Actif && Salete > 0f && original != null && original.enabled && cam != null && (cam.transform.position - transform.position).sqrMagnitude < 625f
+        bool oui = Actif && (Salete > 0f || Sable > 0f) && original != null && original.enabled && cam != null && (cam.transform.position - transform.position).sqrMagnitude < 625f
                    && (verres == null || verres.GetState(Nom) != VehicleGlassState.Broken);
-        Visible = oui ? Salete * (0.15f + 0.85f * LumiereConduite.ContreJourDe(conduite)) : 0f;
+        Visible = oui ? Mathf.Max(Salete * (0.15f + 0.85f * LumiereConduite.ContreJourDe(conduite)), Sable * 0.7f) : 0f; // sous le sable, un voile (voir _Sable)
         if (rendu == null) { if (!oui) return; Poser(); }
         if (rendu.enabled != oui) rendu.enabled = oui;
         if (!oui) return;
         if (copie.sharedMesh != source.sharedMesh) copie.sharedMesh = source.sharedMesh;
         bloc.SetVectorArray("_Angle", angles);
         bloc.SetVectorArray("_Propre", propre);
-        bloc.SetFloat("_Visible", Visible);
+        bloc.SetFloat("_Visible", Visible); bloc.SetFloat("_Mot", Mot); bloc.SetFloat("_Sable", Sable);
         rendu.SetPropertyBlock(bloc);
     }
 

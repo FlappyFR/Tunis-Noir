@@ -32,10 +32,10 @@ public class LectureConduite : MonoBehaviour
     public int RouesAuSol { get; private set; }
     public bool Conduite => Voiture.HasDriver || Voiture.AIControlled;
     /// <summary>Contact mis. Suit la présence d'un conducteur tant que personne ne tourne la clé (voir PrendreLeContact).</summary>
-    public bool MoteurAllume => !Voiture.EngineBroken && (contactManuel ?? Conduite);
+    public bool MoteurAllume => !Voiture.EngineBroken && !Voiture.EngineStalled && (contactManuel ?? Conduite);
 
     /// <summary>Quelqu'un est parti en laissant tourner le moteur.</summary>
-    public bool ContactLaisse => contactManuel == true && !Voiture.EngineBroken;
+    public bool ContactLaisse => contactManuel == true && !Voiture.EngineBroken && !Voiture.EngineStalled;
 
     /// <summary>
     /// Ce que fait une roue, tel qu'on doit le voir et l'entendre. La conduite fait patiner les roues motrices dès qu'on accélère et bloque les quatre au moindre

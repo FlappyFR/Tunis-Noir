@@ -20,6 +20,7 @@ public class HabitantMeteo : MonoBehaviour
     [Tooltip("Chez lui, hors de vue.")] public Transform dedans;
     [Tooltip("La chaise du vieux monsieur.")] public Transform chaise;
     [Tooltip("Ce qu'il range sous la pluie ou dans le sable : nappes, filets, étal.")] public Transform[] aRanger = new Transform[0];
+    [Tooltip("Les parasols que le serveur ferme quand le vent se lève.")] public Parasol[] parasols = new Parasol[0];
     [Tooltip("Les verres que le serveur retourne contre le sable.")] public Transform[] verres = new Transform[0];
 
     public Famille Actuelle { get; private set; }
@@ -94,6 +95,8 @@ public class HabitantMeteo : MonoBehaviour
         if (Time.time < prochain) return;
         prochain = Time.time + 1f;
         var f = Meteo.Actif ? De(Meteo.Etat) : Famille.Beau;
+        // Ceux qui tiennent boutique n'attendent pas qu'il soit là
+        if (Meteo.Actif && role is RoleDeRue.VendeurDePoisson or RoleDeRue.Serveur && VentMeteo.SableArrive) f = Famille.Sable;
         if (f != Actuelle) (Actuelle, depuis, parler, parle) = (f, Time.time, Time.time + 1f + 3f * fiche.Hasard(42), false);
         if (!parle && Time.time > parler && Parler()) parle = true;
         Placer();
@@ -152,6 +155,13 @@ public class HabitantMeteo : MonoBehaviour
             if (o == null || o.gameObject.activeSelf != range) continue;
             if (!Atteindre(o.position)) return true;
             o.gameObject.SetActive(!range);
+        }
+        bool vent = Meteo.Actif && (Meteo.Etat.vent > Parasol.VentMaximum || Actuelle == Famille.Sable);
+        foreach (var p in parasols)
+        {
+            if (p == null || p.Ferme == vent) continue;
+            if (!Atteindre(p.transform.position)) return true;
+            p.Ferme = vent;
         }
         for (int i = 0; i < verres.Length; i++)
         {

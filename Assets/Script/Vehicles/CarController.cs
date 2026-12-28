@@ -196,6 +196,9 @@ public class CarController : MonoBehaviour
     /// <summary>Moteur cassé (voiture détruite) : plus aucune puissance, seuls les freins et le volant répondent.</summary>
     public bool EngineBroken { get; set; }
 
+    /// <summary>Moteur calé dans l'eau d'une inondation (voir EffetsMeteoConduite) : plus de puissance, mais la voiture n'est pas cassée et on peut y monter.</summary>
+    public bool EngineStalled { get; set; }
+
     private float aiThrottle, aiSteer;
     private bool aiHandbrake;
 
@@ -402,8 +405,8 @@ public class CarController : MonoBehaviour
         float throttle = HasDriver ? ReadKeys(throttleAction, Key.S, Key.W) : aiDriving ? aiThrottle : 0f;
         float steer = HasDriver ? ReadKeys(steerAction, Key.A, Key.D) : aiDriving ? aiSteer : 0f;
         bool handbrake = HasDriver ? handbrakeAction.IsPressed() && !CommandesTelephone.Garde(handbrakeAction) : aiDriving && aiHandbrake;
-        if (EngineBroken && throttle > 0f && ForwardSpeed > -0.5f) throttle = 0f;           // plus de moteur : pas d'accélération
-        if (EngineBroken && throttle < 0f && ForwardSpeed < 0.5f) throttle = 0f;             // ni de marche arrière
+        if ((EngineBroken || EngineStalled) && throttle > 0f && ForwardSpeed > -0.5f) throttle = 0f;           // plus de moteur : pas d'accélération
+        if ((EngineBroken || EngineStalled) && throttle < 0f && ForwardSpeed < 0.5f) throttle = 0f;             // ni de marche arrière
         ThrottleInput = throttle;
         SteerInput = steer;
 

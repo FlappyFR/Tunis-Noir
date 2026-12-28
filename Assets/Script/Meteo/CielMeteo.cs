@@ -96,7 +96,7 @@ public class CielMeteo : MonoBehaviour
         Color horizon = Color.Lerp(new Color(0.011f, 0.017f, 0.033f), new Color(0.50f, 0.64f, 0.80f), clair);
         horizon = Color.Lerp(horizon, new Color(0.62f, 0.38f, 0.28f), soir * 0.6f);
         horizon = Color.Lerp(horizon, Color.Lerp(new Color(0.036f, 0.041f, 0.053f), new Color(0.60f, 0.64f, 0.68f), clair) * Mathf.Lerp(1f, 0.55f + e.lumiere, clair), Mathf.Max(couvert, e.brume));
-        horizon = Color.Lerp(horizon, Color.Lerp(new Color(0.060f, 0.036f, 0.018f), new Color(0.74f, 0.47f, 0.22f), clair) * (0.55f + e.lumiere), e.poussiere);
+        horizon = Color.Lerp(horizon, Color.Lerp(new Color(0.060f, 0.036f, 0.018f), new Color(0.74f, 0.47f, 0.22f), clair) * (0.55f + e.lumiere), Mathf.Clamp01(e.poussiere * 2f)); // dès que le mur est là, l'air est ocre
         if (e.neige > 0f) horizon = Color.Lerp(horizon, Color.Lerp(new Color(0.075f, 0.085f, 0.115f), new Color(0.75f, 0.79f, 0.85f), clair), e.neige);
         horizon = Color.Lerp(horizon, new Color(0.88f, 0.87f, 0.83f), EtatMeteo.Passage(36f, 42f, e.temperature) * clair * 0.6f * (1f - e.poussiere));
         horizon += new Color(0.5f, 0.55f, 0.7f) * (Eclair * 0.22f);

@@ -59,6 +59,32 @@ public class ReagitAuSillage : MonoBehaviour
         }
     }
 
+    /// <summary>Le vent du jour (voir VentMeteo), une fois par image. Le linge et les auvents d'abord, puis ce qui traîne : jamais plus de la moitié des places pour les papiers.</summary>
+    public static void Souffler(Vector3 vent)
+    {
+        float force = vent.magnitude, portee = ReglagesVitesse.ParDefaut.porteeDuSillage;
+        for (int tour = 0; tour < 2; tour++)
+            for (int i = 0; i < tous.Count; i++)
+            {
+                var o = tous[i];
+                if (o.genre == Genre.Pigeon || (o.genre == Genre.Etoffe) != (tour == 0)) continue;
+                Vector3 p = o.Milieu;
+                if (!OeilDuJoueur.Pres(p, portee)) { o.Rentrer(p); continue; }
+                if (Time.time >= o.prochainRegard) { o.prochainRegard = Time.time + 1.2f + o.graine * 0.01f; o.expose = VentMeteo.Coupe(p + Vector3.up * 0.4f) ? 0.4f : 1f; }
+                // Chacun prend la rafale à son heure
+                float f = force * o.expose * (0.55f + 0.9f * Mathf.PerlinNoise(Time.time * 0.8f, o.graine));
+                if (tour == 0) { if (f > 4f && o.Partir()) { o.air = vent * o.expose; o.souffle = Mathf.Max(o.souffle, f / 20f); } continue; }
+                bool part = !o.Bouge;
+                if (f < (part ? 13f : 8f) || part && (Time.time < o.prochainVol || EnMouvement >= ReglagesVitesse.ParDefaut.objetsEnMouvement / 2) || !o.Partir()) continue;
+                if (part) { o.prochainVol = Time.time + 9f + o.graine * 0.15f; o.vitesse = Vector3.up * 1.5f; }
+                o.air = vent * (0.32f * o.expose) + Vector3.up * (o.depuis < 1.2f ? 2.6f : 0.9f * Mathf.Sin(o.depuis * 2.3f + o.graine)); o.souffle = Mathf.Max(o.souffle, 0.3f);
+            }
+    }
+    // Emporté trop loin : il revient à sa place, hors de vue
+    private void Rentrer(Vector3 p) { if (genre != Genre.Etoffe && !Bouge && (p - maison).sqrMagnitude > 400f && !OeilDuJoueur.Pres(maison, ReglagesVitesse.ParDefaut.porteeDuSillage)) transform.position = maison; }
+    private Vector3 maison;
+    private float expose = 1f, prochainRegard, prochainVol;
+
     private Vector3 Milieu => genre == Genre.Etoffe ? transform.TransformPoint(0f, -etoffe.y * 0.5f, 0f) : transform.position;
 
     private Vector3 air, vitesse, tourne;
@@ -67,6 +93,7 @@ public class ReagitAuSillage : MonoBehaviour
     private void Awake()
     {
         graine = Random.value * 100f;
+        maison = transform.position;
         if (genre == Genre.Etoffe) Tisser();
         if (genre == Genre.Pigeon) Percher();
     }

@@ -20,7 +20,8 @@ Shader "Hidden/TunisNoir/SolMouille"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DeclareDepthTexture.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DeclareOpaqueTexture.hlsl"
             #include "Abri.hlsl"
-            float _HumiditeSol, _SableSol, _PluieSol; float4 _NeigeSol, _CielSol;
+            #include "Reflet.hlsl"
+            float _HumiditeSol, _SableSol, _PluieSol; float4 _NeigeSol, _CielSol, _RubanSol; // ruban : sens du vent, force, chemin fait
             TEXTURE2D(_CarteFlaques); SAMPLER(sampler_CarteFlaques);
             float4 _CarteFlaquesInfo, _NiveauFlaques;
             struct V { float4 p : SV_POSITION; };
@@ -39,30 +40,6 @@ Shader "Hidden/TunisNoir/SolMouille"
                     n += d / max(r, 1e-3) * sin(o * 48) * smoothstep(0.10, 0.0, abs(o)) * (1 - a) * smoothstep(0.5, 0.35, max(abs(f.x), abs(f.y)));
                 }
                 return n;
-            }
-            // Ce que l'eau reflète, pris dans l'image
-            float4 Reflet(float3 w, float3 r)
-            {
-                // Tout droit à l'écran aussi : un seul produit de matrice, puis des additions
-                float pas = 0.4;
-                float4 c = TransformWorldToHClip(w + r * 0.12), dc = mul(UNITY_MATRIX_VP, float4(r, 0));
-                for (int i = 0; i < 12; i++)
-                {
-                    c += dc * pas; pas *= 1.42;
-                    if (c.w <= 0) break;
-                    float2 uv = c.xy / c.w * 0.5 + 0.5;
-                    #if UNITY_UV_STARTS_AT_TOP
-                    uv.y = 1 - uv.y;
-                    #endif
-                    if (any(uv < 0) || any(uv > 1)) break;
-                    float z = LinearEyeDepth(SampleSceneDepth(uv), _ZBufferParams), e = c.w - z;
-                    if (e > 0 && e < pas * 1.3 + 0.15)
-                    {
-                        float2 b = smoothstep(0, 0.12, uv) * smoothstep(0, 0.12, 1 - uv);
-                        return float4(SampleSceneColor(uv), b.x * b.y);
-                    }
-                }
-                return 0;
             }
             float Eclat(float3 n, float3 v, float3 l, float rug)
             {
@@ -111,13 +88,21 @@ Shader "Hidden/TunisNoir/SolMouille"
                 mouille = max(mouille, flaque);
 
                 float neige = 0, gadoue = 0, grele = 0, sable = 0;
-                [branch] if (_NeigeSol.x + _NeigeSol.y + _NeigeSol.z + _SableSol > 0.003)
+                [branch] if (_NeigeSol.x + _NeigeSol.y + _NeigeSol.z + _SableSol + _RubanSol.z > 0.003)
                 {
                 neige = smoothstep(g * 0.9 - 0.05, g * 0.9 + 0.25, _NeigeSol.x * 1.25) * saturate(_NeigeSol.x * 6) * ciel;
                 gadoue = saturate(_NeigeSol.y * 1.6 - g * 0.6) * ciel; grele = step(0.72, H(floor(w.xz * 55))) * step(H(floor(w.xz * 55) + 9), _NeigeSol.z * 1.1) * ciel * (1 - smoothstep(9, 16, loin)) + _NeigeSol.z * 0.22 * smoothstep(9, 16, loin) * ciel;
                 grele *= step(0.003, _NeigeSol.z);
                 float ligne = Bruit(float2(w.x * 0.7 + w.z * 0.25, w.z * 2.6)); // le vent le dépose en rubans
                 sable = saturate(_SableSol * 1.5 - 0.55 * ligne - 0.2 * g) * ciel * (1 - mouille * 0.7) * 0.85;
+                [branch] if (_RubanSol.z > 0.003 && loin < 45)
+                {
+                    // Longs dans le sens du vent, étroits en travers, et qui ondulent
+                    float2 r = float2(dot(w.xz, _RubanSol.xy), dot(w.xz, float2(-_RubanSol.y, _RubanSol.x)));
+                    r.y += (Bruit(float2(r.x * 0.35 - _RubanSol.w * 0.25, r.y * 0.3)) - 0.5) * 1.6;
+                    float f = Bruit(float2(r.x * 0.28 - _RubanSol.w * 0.28, r.y * 1.9)) * 0.6 + Bruit(float2(r.x * 0.7 - _RubanSol.w * 0.8, r.y * 4.7)) * 0.4;
+                    sable = max(sable, smoothstep(0.52, 0.80, f) * _RubanSol.z * 0.75 * ciel * (1 - mouille) * smoothstep(45, 25, loin));
+                }
                 }
 
                 // Ce qui reste de l'image : le mouillé fonce

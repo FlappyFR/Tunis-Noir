@@ -17,6 +17,8 @@ public class SolAffiche : MonoBehaviour
     public static float Gadoue { get; set; }
 
     private static readonly int HumiditeId = Shader.PropertyToID("_HumiditeSol"), SableId = Shader.PropertyToID("_SableSol"), NeigeId = Shader.PropertyToID("_NeigeSol"), PluieId = Shader.PropertyToID("_PluieSol"), CielId = Shader.PropertyToID("_CielSol");
+    private static readonly int RubanId = Shader.PropertyToID("_RubanSol");
+    private float defile;
     private Material matiere;
     private MeshRenderer rendu;
     public static bool Visible { get; private set; }
@@ -27,7 +29,12 @@ public class SolAffiche : MonoBehaviour
     {
         float h = SolMouille.Humidite, s = SolMouille.Sable, n = Meteo.Actif ? Neige : 0f, g = Meteo.Actif ? Gadoue : 0f;
         Shader.SetGlobalFloat(HumiditeId, h); Shader.SetGlobalFloat(SableId, s); Shader.SetGlobalVector(NeigeId, new Vector4(n, g, SolMouille.Grele, 0f));
-        bool oui = Visible = Actif && (h > 0.003f || s > 0.003f || n > 0.003f || g > 0.003f || SolMouille.Grele > 0.003f || CarteFlaques.Eau) && CarteAbri.Prete && !EffetsEau.CameraDansLEau;
+        // Des rubans de sable courent au ras du sol
+        float ruban = Meteo.Actif && VentMeteo.Actif ? Mathf.Clamp01(Meteo.Etat.poussiere * 1.3f) * EtatMeteo.Passage(25f, 60f, VentMeteo.Force) : 0f;
+        if (ruban > 0.003f) defile = Mathf.Repeat(defile + VentMeteo.Force / 3.6f * 0.45f * Time.deltaTime, 4096f);
+        Vector3 vers = Meteo.Etat.VersOu;
+        Shader.SetGlobalVector(RubanId, new Vector4(vers.x, vers.z, ruban, defile));
+        bool oui = Visible = Actif && (h > 0.003f || s > 0.003f || ruban > 0.003f || n > 0.003f || g > 0.003f || SolMouille.Grele > 0.003f || CarteFlaques.Eau) && CarteAbri.Prete && !EffetsEau.CameraDansLEau;
         if (!oui) { if (rendu != null && rendu.enabled) rendu.enabled = false; return; }
         if (rendu == null)
         {
@@ -35,6 +42,7 @@ public class SolAffiche : MonoBehaviour
             rendu = CielMeteo.GrandEcran("Sol mouillé", transform, matiere);
         }
         rendu.enabled = true;
+        if (!CarteFlaques.Eau) CarteFlaques.Vides(); // sinon le sable montrerait les flaques d'hier
         Shader.SetGlobalFloat(PluieId, Mathf.Clamp01(Mathf.Sqrt(Meteo.Etat.pluie / 60f)));
         // Ce que l'eau reflète quand l'écran ne le montre pas
         Color ciel = CielMeteo.Actif && JourEtNuit.Actif ? CielMeteo.Brouillard * 1.05f : RenderSettings.ambientSkyColor.linear;

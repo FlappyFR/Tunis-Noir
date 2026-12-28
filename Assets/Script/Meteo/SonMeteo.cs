@@ -13,9 +13,9 @@ public class SonMeteo : MonoBehaviour
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] private static void Vider() { Actif = true; Instance = null; }
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)] private static void Creer() { Instance = new GameObject("Son de la météo").AddComponent<SonMeteo>(); DontDestroyOnLoad(Instance.gameObject); }
 
-    public enum Couche { Air, Sol, Tole, Bache, Eau, Toit, Vitre, Grele, Vent, Sable, Cigales }
-    private readonly AudioSource[] sources = new AudioSource[11];
-    private readonly float[] niveaux = new float[11];
+    public enum Couche { Air, Sol, Tole, Bache, Eau, Toit, Vitre, Grele, Vent, Sable, Cigales, Ruelle }
+    private readonly AudioSource[] sources = new AudioSource[12];
+    private readonly float[] niveaux = new float[12];
     private AudioLowPassFilter filtreAir;
     private float prochaineRecherche;
     private readonly Vector3[] places = new Vector3[3];
@@ -32,7 +32,7 @@ public class SonMeteo : MonoBehaviour
     private static AudioClip Fichier(Couche c)
     {
         var s = SonsDeMeteo.ParDefaut;
-        return c switch { Couche.Air => s.Pluie_air, Couche.Sol => s.Pluie_sol, Couche.Tole => s.Pluie_tole, Couche.Bache => s.Pluie_bache, Couche.Eau => s.Pluie_eau, Couche.Toit => s.Pluie_toit, Couche.Vitre => s.Pluie_vitre, Couche.Grele => s.Grele, Couche.Vent => s.Vent_ville, Couche.Sable => s.Sable, _ => s.Cigales };
+        return c switch { Couche.Ruelle => s.Sifflement, Couche.Air => s.Pluie_air, Couche.Sol => s.Pluie_sol, Couche.Tole => s.Pluie_tole, Couche.Bache => s.Pluie_bache, Couche.Eau => s.Pluie_eau, Couche.Toit => s.Pluie_toit, Couche.Vitre => s.Pluie_vitre, Couche.Grele => s.Grele, Couche.Vent => s.Vent_ville, Couche.Sable => s.Sable, _ => s.Cigales };
     }
 
     private void Update()
@@ -66,6 +66,7 @@ public class SonMeteo : MonoBehaviour
         Regler(Couche.Grele, Precipitations.Grele * (Abrite ? 0.45f : 0.9f), dt / 0.4f, o);
         float vent = EtatMeteo.Passage(30f, 80f, e.vent) * (Interieur ? 0.2f : Abrite ? 0.6f : 1f) * ouverte;
         Regler(Couche.Vent, 0.8f * vent * VentDuMoment, dt / 0.6f, o);
+        Regler(Couche.Ruelle, EnVoiture || Interieur ? 0f : 0.5f * EtatMeteo.Passage(40f, 85f, VentMeteo.Force) * ruelle, dt / 1.2f, o);
         Regler(Couche.Sable, 0.55f * e.poussiere * (Interieur ? 0.1f : 1f) * ouverte, dt / 0.6f, o);
         float jour = CielMeteo.Actif && JourEtNuit.Actif ? CielMeteo.Clarte : 1f;
         Regler(Couche.Cigales, 0.35f * EtatMeteo.Passage(34f, 38f, e.temperature) * EtatMeteo.Passage(0.4f, 0.8f, jour) * (1f - e.poussiere) * ouverte * (Interieur ? 0.3f : 1f), dt / 2f, o);
@@ -92,8 +93,21 @@ public class SonMeteo : MonoBehaviour
         int n = 0;
         if (CarteAbri.Abrite(o)) for (int k = 0; k < 4; k++) if (CarteAbri.Abrite(o + Quaternion.Euler(0f, k * 90f, 0f) * Vector3.forward * 2.5f)) n++;
         Interieur = n >= 4 && Entoure(o);
+        ruelle = VentMeteo.Force > 40f ? Ruelle(o) : 0f;
     }
     private void Garder(int genre, Vector3 p, Vector3 o) { float d = Vector3.Distance(p, o); if (d < distances[genre] && !CarteAbri.Abrite(p + Vector3.up * 0.6f)) (distances[genre], places[genre]) = (d, p); }
+    // Deux murs face à face, à moins de 5 m l'un de l'autre : le vent y siffle
+    private float ruelle;
+    private static float Ruelle(Vector3 o)
+    {
+        float mieux = 99f;
+        for (int k = 0; k < 4; k++)
+        {
+            Vector3 d = Quaternion.Euler(0f, k * 45f, 0f) * Vector3.forward;
+            if (Physics.Raycast(o, d, out var a, 5f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore) && Physics.Raycast(o, -d, out var b, 5f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore)) mieux = Mathf.Min(mieux, a.distance + b.distance);
+        }
+        return 1f - EtatMeteo.Passage(3.5f, 5f, mieux);
+    }
     // Des murs sur trois côtés : une pièce, pas un pont
     private static bool Entoure(Vector3 o) { int m = 0; for (int k = 0; k < 4; k++) if (Physics.Raycast(o, Quaternion.Euler(0f, 45f + k * 90f, 0f) * Vector3.forward, 14f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore)) m++; return m >= 3; }
 

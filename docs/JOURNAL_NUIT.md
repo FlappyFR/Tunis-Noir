@@ -194,6 +194,8 @@ Point de départ : étiquette Git `avant-nuit`.
 | METEO | 4. La route | faite | 28 réussies : **à sec, conduite identique au chiffre près**, mouillé × 1,43, flaque de 8 mm rien à 65 km/h et tout à 85, deux roues dans l'eau : elle tire vers l'eau, chaque creux de 3 mm se voit, gerbes, balais automatiques. Photos `route_mouillee` et `gerbe` regardées |
 | METEO | 5. La rue | faite | Groupe « RueMeteo » réussi : 41 personnes sur 100 dehors sous la pluie et toujours les mêmes, 10 passants abrités au sec, ceux qui rentrent ne disparaissent jamais sous les yeux du joueur, un tir s'entend à 150 / 75 / 22,5 m, pas mouillés effacés en 60 s, trois habitants. Photos `rue_abri` et `rue_pas_mouilles` regardées |
 | METEO | 6. L'orage | faite | Groupe « Orage » réussi : tonnerre 2,94 s après un éclair à 1 km, premier grondement 60 s avant la pluie, jamais plus de 3 flashs par seconde, jamais à moins de 30 m de quelqu'un, grêle une fois sur quatre, coupure 35 fois sur cent dans un seul quartier, sauvegarde en plein orage. Photos `orage_coupure`, `orage_eclair` et `orage_grele` regardées |
+| METEO | 7. Les inondations | faite | Groupe « Inondation » réussi : 75 cm en 5 min avec un drainage de 25, 20 cm avec 80, attendre = laisser passer, voiture limitée à 15 km/h dans 32 cm, moteur coupé en 5 s dans 50 cm et reparti 60 s après la sortie, deux voisins la poussent, le joueur aussi, un passant refuse plus de 20 cm, un conducteur fait demi-tour, égout débouché en 5 s. **Conduite à sec toujours identique au chiffre près.** Photos `inondation*` regardées |
+| METEO | 8. Le vent, le vent de sable | faite | Groupe « Vent » réussi : rafales de 0,6 à 1,3, linge, enseigne, palmier, volet et papiers, parasols fermés par le serveur, un chapeau rattrapé, une enseigne qui prévient 3 s avant et ne tombe jamais sur un passant, un mur de sable qui avance de 12 m/s, rideau baissé avant lui, visages couverts, balais qui grincent, « LAVE MOI » sur une voiture garée. Photos `vent_*` regardées |
 
 Anciens tests (armes, vie, chute) relancés après la dernière étape : 169 réussis, 0 échec. Le jeu compile aussi en dehors de l'éditeur.
 
@@ -538,6 +540,12 @@ Menu **Tunis Noir > Essais > Lancer tous les essais**. Le jeu démarre dans la s
 - **Météo, abris et sorties** : poser un `PointAbri` sous chaque porche et un `PointSortie` devant chaque porte où l'on peut rentrer.
 - **Météo, courant** : une seule question à poser, `Courant.Coupe(place)`. `LumiereDeNuit` y répond déjà ; cocher « autonome » pour une lampe sur batterie.
 - **Météo, foudre** : elle ne tombe que sur un `PointDeFoudre`, à poser au sommet d'un pylône, d'une antenne ou d'un arbre isolé.
+- **Météo, inondations** : poser 2 à 4 zones par quartier, aux points les plus bas, avec « Tunis Noir → Météo → Poser une zone inondable ici ». Le drainage du quartier se règle sur l'objet `Quartier`.
+- **Météo, égouts** : cinq `BoucheEgout` par quartier, numérotées de 0 à 4. E pour déboucher, 5 s à genoux. À partir de 15 de respect, jusqu'à deux voisins viennent aider.
+- **Météo, moteur noyé** : `CarController` a reçu un seul mot de plus, `EngineStalled`. Tant qu'il est faux, rien ne change.
+- **Météo, vent** : une seule rafale pour tout le jeu (`VentMeteo`). Papiers, linge et auvents étaient déjà faits pour le passage des voitures : le vent les pousse maintenant aussi, sans rien ajouter.
+- **Météo, chutes** : seul un `PointDeChute` peut tomber, une ou deux fois par quartier et par tempête. Le joueur resté dessous perd 15 points au plus, et n'en meurt pas.
+- **Météo, sable** : pendant la tempête, `ApparenceDuJoueur.VisageCache` est vrai pour tout le monde.
 - **Nuits couvertes** : le ciel renvoie un peu de lumière sur le sol, sinon la rue était noire sous un ciel clair.
 
 ## Problèmes notés
@@ -555,6 +563,9 @@ Menu **Tunis Noir > Essais > Lancer tous les essais**. Le jeu démarre dans la s
 - Météo : feux de circulation, caméras et rideaux électriques n'existent pas encore dans le jeu. La coupure n'éteint donc que lampadaires, enseignes et fenêtres.
 - Météo : les passants n'ont pas de voiture à eux, donc personne ne court vers la sienne. Pas encore de police : la recherche ralentie par la pluie n'est pas branchée.
 - Météo : les phrases des habitants sont provisoires, à relire.
+- Météo : pantalon relevé, chaussures à la main et ancien porté sur le dos demandent des animations que le jeu n'a pas.
+- Météo : pas de chiens qui se taisent, de cigarettes, de scooters garés ni de mer blanche : rien de tout cela n'existe encore dans le jeu.
+- Météo : l'alarme des commerces n'existe pas encore. Quand elle existera, elle devra ignorer la cagoule si `VentMeteo.VisagesCouverts` est vrai.
 - **Images du ciel** (`Assets/Resources/Meteo/Ciel`, quatre photos) : provisoires, origine et licence non notées quand elles ont été ajoutées. À vérifier ou à remplacer avant toute sortie.
 - L'essai « le café baisse d'autant » mesurait avant la fin du fondu de 1,5 s : il attend maintenant.
 

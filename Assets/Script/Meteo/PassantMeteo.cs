@@ -92,7 +92,7 @@ public class PassantMeteo : MonoBehaviour
 
     private void Update()
     {
-        if (Actuelle is Phase.Dehors or Phase.SEnVa || TryGetComponent<CartonPareBrise>(out _)) return;
+        if (Actuelle is Phase.Dehors or Phase.SEnVa || TryGetComponent<CartonPareBrise>(out _) || ChapeauEnvole.EnCours != null && ChapeauEnvole.EnCours.gameObject == gameObject) return; // il court après son chapeau
         float vitesse = Meteo.Etat.pluie > 5f || Meteo.Etat.poussiere > 0.3f ? 3.1f : 1.9f;
         switch (Actuelle)
         {
