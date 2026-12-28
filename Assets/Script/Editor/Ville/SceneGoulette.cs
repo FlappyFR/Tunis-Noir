@@ -47,11 +47,16 @@ public static class SceneGoulette
         place = new Vector3((float)ou.x, (float)sol.Hauteur(ou), (float)ou.z); sens = Quaternion.LookRotation(new Vector3((float)dir.x, 0f, (float)dir.z));
     }
 
+    /// <summary>La mer, la montagne et les échelles. Si le PC s'est coupé pendant leur préparation, Unity les met de côté sans rien dire : on les fait refaire.</summary>
+    private static AlentoursVille LesAlentours()
+    {
+        var a = AssetDatabase.LoadAssetAtPath<AlentoursVille>(Alentours); if (a == null) { AssetDatabase.ImportAsset(Alentours, ImportAssetOptions.ForceUpdate); a = AssetDatabase.LoadAssetAtPath<AlentoursVille>(Alentours); } if (a == null) Debug.LogError("La mer et l'horizon manquent : " + Alentours); return a;
+    }
     /// <summary>Ce que l'outil refait à chaque fois.</summary>
     private static void Remettre(Scene scene)
     {
         foreach (var o in scene.GetRootGameObjects()) if (o.name == Outil) Object.DestroyImmediate(o); var tout = new GameObject(Outil).transform; T Neuf<T>(string nom) where T : Component { var o = new GameObject(nom); o.transform.SetParent(tout, false); return typeof(T) == typeof(Transform) ? (T)(Component)o.transform : o.AddComponent<T>(); }
-        var r = AssetDatabase.LoadAssetAtPath<ReglagesVille>(GenerateurVille.Reglages); Neuf<AffichageVille>("Ville").Reglages = r; var h = Neuf<Horizon>("Horizon"); var vide = MatieresDeVille.Simple("Hors de la ville", "TunisNoir/BlocGris"); vide.SetColor("_Toit", new Color(0.30f, 0.30f, 0.31f)); h.Matieres(MatieresDeVille.Simple("Montagne", "TunisNoir/HorizonTunis"), MatieresDeVille.Simple("Mer", "TunisNoir/MerTunis"), MatieresDeVille.Simple("Nuage du sommet", "TunisNoir/NuageSommet"), r != null ? r.sol : null, vide); h.Alentours = AssetDatabase.LoadAssetAtPath<AlentoursVille>(Alentours);
+        var r = AssetDatabase.LoadAssetAtPath<ReglagesVille>(GenerateurVille.Reglages); Neuf<AffichageVille>("Ville").Reglages = r; var h = Neuf<Horizon>("Horizon"); var vide = MatieresDeVille.Simple("Hors de la ville", "TunisNoir/BlocGris"); vide.SetColor("_Toit", new Color(0.30f, 0.30f, 0.31f)); h.Matieres(MatieresDeVille.Simple("Montagne", "TunisNoir/HorizonTunis"), MatieresDeVille.Simple("Mer", "TunisNoir/MerTunis"), MatieresDeVille.Simple("Nuage du sommet", "TunisNoir/NuageSommet"), r != null ? r.sol : null, vide); h.Alentours = LesAlentours();
         // Toute l'eau au niveau zéro : on n'y est que si le sol est plus bas
         var mer = Neuf<ZoneEau>("Mer, lac et canal"); mer.taille = new Vector2(9000f, 9000f); mer.profondeurMaximum = 25f;
         var sol = VilleCalculee.Sol(); var bas = Neuf<Transform>("Points bas"); foreach (var p in Points().Where(p => p.bas)) { P2 q = new P2(p.x, p.z); var z = FabriqueMeteo.ZoneInondable(bas, new Vector3((float)p.x, (float)sol.Hauteur(q), (float)p.z), new Vector2(40f, 40f)); z.name = char.ToUpper(p.remarque[0]) + p.remarque.Substring(1); z.part = Mathf.Clamp(0.5f + (float)p.h * 2f, 0.4f, 1f); }

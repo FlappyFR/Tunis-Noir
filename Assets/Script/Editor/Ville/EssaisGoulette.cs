@@ -195,9 +195,9 @@ public static class EssaisGoulette
         string Dire((float total, float proc, float rendu, float carte) m) => $"{m.total:0.0} ms (processeur {m.proc:0.0}, envoi {m.rendu:0.0}, carte graphique {m.carte:0.0})";
         try
         {
-            foreach (var (nom, x, z, tourne) in new[] { ("avenue vers le nord", 0.0, 20.0, 0f), ("avenue vers le sud", 0.0, 20.0, 180f), ("façades de près", 60.0, 90.0, -70f) })
+            foreach (var (nom, rue, x, z, tourne) in new[] { ("avenue vers le nord", "Avenue Franklin Roosevelt", 0.0, 20.0, 0f), ("avenue vers le sud", "Avenue Franklin Roosevelt", 0.0, 20.0, 180f), ("façades de près", "Avenue Franklin Roosevelt", 60.0, 90.0, -70f), ("bitume en écailles et nids-de-poule", "Rue du Bahreïn", 133.0, 687.0, -20f) })
             {
-                SceneGoulette.Trottoir("Avenue Franklin Roosevelt", new P2(x, z), 1.0, out var p, out var s); await Poser(b, p, s.eulerAngles.y + tourne); b.Vue.Orienter(s.eulerAngles.y + tourne, 0f); await b.Attendre(0.5f); var m = await Mesurer(); b.Note($"{nom} : {Dire(m)}, {tri.LastValue / 1000} 000 triangles, {appels.LastValue} appels"); if (m.total > pireVue) { pireVue = m.total; laquelle = nom; }
+                SceneGoulette.Trottoir(rue, new P2(x, z), 1.0, out var p, out var s); await Poser(b, p, s.eulerAngles.y + tourne); b.Vue.Orienter(s.eulerAngles.y + tourne, rue == "Rue du Bahreïn" ? 25f : 0f); await b.Attendre(0.5f); var m = await Mesurer(); b.Note($"{nom} : {Dire(m)}, {tri.LastValue / 1000} 000 triangles, {appels.LastValue} appels"); if (m.total > pireVue) { pireVue = m.total; laquelle = nom; }
             }
             async Awaitable Sans(string quoi, System.Action<bool> regler) { regler(false); try { b.Note($"sans {quoi} : {Dire(await Mesurer())}"); } finally { regler(true); } }
             await Sans("la ville", v => { foreach (var r in a.GetComponentsInChildren<MeshRenderer>(true)) r.forceRenderingOff = !v; }); var rendus = a.GetComponentsInChildren<MeshRenderer>(true).Where(r => r.enabled).ToArray(); var ombres = rendus.Select(r => r.shadowCastingMode).ToArray(); await Sans("ombres des bâtiments", v => { for (int i = 0; i < rendus.Length; i++) if (rendus[i] != null) rendus[i].shadowCastingMode = v ? ombres[i] : UnityEngine.Rendering.ShadowCastingMode.Off; });

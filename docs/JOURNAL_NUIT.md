@@ -17,6 +17,9 @@ Source : PGES du projet de voirie et de drainage, commune de La Goulette, octobr
 - Le document cite les rues abîmées sans dire où sont les trous. Leur nombre et leur place sont choisis par moi. Dans les rues très étroites, il y en a moins : 1 rue de Marrakech, 2 rue Ali Trad.
 - **Corrigé, vieux défaut** : les fissures du bitume ne se voyaient plus nulle part, la moitié d'une ligne de la matière s'était retrouvée dans un commentaire.
 - **Corrigé** : la rue Ibn Khaldoun est en béton sur la carte, le jeu la mettait en bitume.
+- **Corrigé** : le PC s'est coupé pendant qu'Unity préparait la mer, la montagne et les échelles. Unity avait mis ce fichier de côté sans rien dire, et la scène n'avait plus de mer. L'outil le fait maintenant refaire tout seul, et prévient s'il n'y arrive pas.
+- **Mémoire** : Unity monte à 6 Go pendant les essais, sur 14 Go. Un paquet d'essais a été coupé par manque de mémoire, puis refait en petits morceaux.
+- **Essais** : tous ceux de La Goulette réussis. Rue abîmée vue de près : 5,1 ms par image. À 130 km/h : 16,6 ms en moyenne, 2 images de plus de 34 ms.
 
 ## Bilan : La Goulette en blocs gris
 
