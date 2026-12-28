@@ -13,7 +13,8 @@ using UnityEngine.SceneManagement;
 /// </summary>
 public static class LanceurEssais
 {
-    public const string Scene = "Assets/Scenes/Essai.unity";
+    /// <summary>La scène d'essai, où que son dossier soit rangé.</summary>
+    public static string Scene { get { string p = AssetDatabase.GUIDToAssetPath("ad0b43e81a804384f80656ec9a58d643"); return p != "" ? p : "Assets/Scenes/Essai.unity"; } }
     private const string CleFiltre = "TunisNoir.Essais.Filtre", CleQuitter = "TunisNoir.Essais.Quitter";
 
     [MenuItem("Tunis Noir/Essais/Lancer tous les essais", priority = 40)]

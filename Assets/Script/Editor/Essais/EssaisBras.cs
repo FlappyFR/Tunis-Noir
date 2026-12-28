@@ -177,11 +177,11 @@ public static class EssaisBras
         await b.Jusqua(() => c.Tirs > 0, 5f);
         b.Vrai("et il tire de nouveau", c.Tirs > 0 && c.Choix == Decision.Combat, c.Tirs);
 
-        c = await Desarmer(0.55f, 0.3f, GensDEssai.Colt);
+        c = await Desarmer(0.55f, 0.3f, GensDEssai.SecondGlock);
         a = c.GetComponent<ArmePNJ>();
         b.Vrai("Avec une deuxième arme : il la sort", c.Choix is Decision.DeuxiemeArme or Decision.Combat, c.Choix.ToString());
         await b.Jusqua(() => a.EstSortie, 3f);
-        b.Vrai("de l'autre main", a.EstSortie && a.MainGauche && a.EnMain.Fiche == GensDEssai.Colt);
+        b.Vrai("de l'autre main", a.EstSortie && a.MainGauche && a.EnMain.Fiche == GensDEssai.SecondGlock);
 
         c = await Desarmer(0.9f, 0.3f, loin: 6f);
         b.Vrai("Courage 0,9 : il attaque à mains nues", c.Choix == Decision.MainsNues, c.Choix.ToString());

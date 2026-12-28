@@ -12,7 +12,7 @@ using UnityEngine.SceneManagement;
 /// </summary>
 public static partial class SceneEssai
 {
-    public const string Terrain = "Assets/Scenes/TerrainDeTest.unity";
+    public static string Terrain => LanceurEssais.Scene.Replace("Essai.unity", "TerrainDeTest.unity");
 
     // Du plus proche au plus loin ; ce qui n'est pas nommé vient à la fin
     private static readonly string[] Ordre = { "Allures", "Portes", "Couverts", "Radio", "Ruelle droite", "Mur pour l'épaule", "Poteaux", "Murs à grimper", "Balcons", "Bâtiment à échelle", "Ruelles", "Sauts et chutes", "Bords à descendre", "Toits à sauter", "Bassin" };

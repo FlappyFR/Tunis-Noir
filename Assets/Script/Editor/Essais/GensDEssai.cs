@@ -15,7 +15,9 @@ public static class GensDEssai
     public static readonly Vector3 PlaceDuTireur = new Vector3(-20f, 0f, 0f);
 
     public static FicheArme Glock => AssetDatabase.LoadAssetAtPath<FicheArme>("Assets/Weapons/Glock17/FicheGlock17.asset");
-    public static FicheArme Colt => AssetDatabase.LoadAssetAtPath<FicheArme>("Assets/Weapons/Pistol1911/Fiche1911.asset");
+    // Une copie de la fiche : l'essai distingue ainsi la deuxième arme de celle qui est tombée
+    private static FicheArme second;
+    public static FicheArme SecondGlock { get { if (second == null) { second = Object.Instantiate(Glock); second.name = "Second Glock"; } return second; } }
 
     /// <summary>Fait partir tout le monde. oublier : la rue oublie aussi ce qui s'est passé.</summary>
     public static void Vider(bool oublier = true)

@@ -10,7 +10,7 @@ using UnityEngine.SceneManagement;
 /// </summary>
 public static partial class SceneEssai
 {
-    private const string Dossier = "Assets/Scenes/Essai";
+    private static string Dossier => LanceurEssais.Scene.Replace(".unity", "");
 
     [MenuItem("Tunis Noir/Essais/Reconstruire la scène d'essai", priority = 60)]
     public static void Reconstruire()
