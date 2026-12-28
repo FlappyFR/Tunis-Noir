@@ -15,6 +15,9 @@ public static class ImagesGoulette
     /// <summary>Ce que le document PGES a changé dans les rues.</summary>
     [Essai("GouletteImagesRues", 931)]
     public static async Awaitable GouletteImagesDesRues(Banc b) => b.Egal("six images des rues", await Photographier(b, Rues), 6);
+    /// <summary>Les plaques de rue provisoires, sur un mur et sur un poteau.</summary>
+    [Essai("GouletteImagesPlaques", 932)]
+    public static async Awaitable GouletteImagesDesPlaques(Banc b) => b.Egal("quatre images des plaques", await Photographier(b, Plaques), 4);
 
     private static async Awaitable<int> Photographier(Banc b, System.Func<IEnumerable<Vue>> vues)
     {
@@ -31,6 +34,11 @@ public static class ImagesGoulette
         return prises;
     }
 
+    private static IEnumerable<Vue> Plaques()
+    {
+        var r = LieuxVille.Actif; Vue De(string nom, string rue, SupportPanneau s, float recul, float cote) { var p = r.panneaux.Where(q => q.support == s).OrderBy(q => r.rues[q.rue].nom == rue ? 0 : 1).First(); Vector3 f = Quaternion.Euler(0f, p.angle, 0f) * Vector3.forward, d = Vector3.Cross(Vector3.up, f), c = p.place + (s == SupportPanneau.Mur ? Vector3.zero : Vector3.up * 2.4f); return new Vue { nom = nom, heure = 11f, oeil = new Vector3(c.x, c.y - 1.05f, c.z) + f * recul + d * cote, cible = c - Vector3.up * 0.15f, champ = 55f }; }
+        yield return De("plaques_1_mur_de_pres", "Avenue Habib Bourguiba", SupportPanneau.Mur, 2.2f, 0.6f); yield return De("plaques_2_mur_depuis_la_rue", "Rue Abderrahman Mami", SupportPanneau.Mur, 6.5f, 3f); yield return De("plaques_3_poteau", "Avenue de la République", SupportPanneau.Poteau, 3.5f, 1.2f); yield return De("plaques_4_deux_sur_un_poteau", "Avenue des Croisières", SupportPanneau.PoteauPartage, 3.5f, 1.8f);
+    }
     private static IEnumerable<Vue> Rues()
     {
         var sol = VilleCalculee.Sol(); Vector3 H(Vector3 p, float h) => p + Vector3.up * h; SceneGoulette.Trottoir("Avenue de la République", new P2(330, 200), 0.6, out var a, out var sa); yield return new Vue { nom = "rues_1_republique_bordures", heure = 10f, oeil = H(a, 1.65f), cible = H(a + sa * new Vector3(-6f, 0f, 16f), 0.2f), champ = 60f };

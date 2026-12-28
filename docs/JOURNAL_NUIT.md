@@ -5,7 +5,8 @@
 Source : PGES du projet de voirie et de drainage, commune de La Goulette, octobre 2017, 87 pages lues, photos comprises. Détail dans `docs/VILLE.md`.
 
 - **Chaque rue a un nom, en français et en arabe** : 212 rues. 90 viennent de la carte, 1 du document, **121 sont inventés** et marqués comme tels. Les 278 petits accès disent quelle rue ils desservent.
-- **1369 coins de rue** sont prêts pour poser les panneaux. Aucun panneau n'est encore posé.
+- **648 plaques de rue provisoires** : 384 sur des murs, 178 poteaux qui en portent une ou deux. En arabe et en français. Tout tient dans deux prefabs, à remplacer par le modèle Blender (mode d'emploi dans `docs/VILLE.md`).
+- **Nom à vérifier** : la carte écrit « Impasse Apolon » en français et « نهج مجردة » (Medjerda) en arabe pour la même rue. Je n'ai pas choisi à ta place.
 - **Largeurs du document retrouvées dans le jeu**, mesurées d'une bordure à l'autre : République, Mohamed Ali, Skolly et Travail 6 m, Bahreïn 8 m, à 5 cm près.
 - **État des rues** : bitume propre, usé ou en écailles, 36 nids-de-poule de 3 à 6 cm qui se remplissent quand il pleut, béton fissuré rue de Soliman, bordures rouges et blanches avenue de la République.
 - **Maisons de plain-pied** : c'était 0 dans les quartiers d'habitation, alors que le document dit « la majorité ». Maintenant 62 % à La Goulette Neuve, 67 % à Khereddine, 52 % à la Petite Sicile. Seulement 35 % au Casino, où les maisons sont collées à des immeubles.

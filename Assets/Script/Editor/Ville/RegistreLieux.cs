@@ -20,7 +20,7 @@ public static class RegistreLieux
     public static void Ecrire()
     {
         var r = Remplir(); var plan = VilleCalculee.Plan(); GenerateurVille.Ecrire(Speciaux, LieuxSpeciaux.Csv(plan)); GenerateurVille.Ecrire(Batiments, Csv(r)); GenerateurVille.Ecrire(Dessin, Svg(r, plan)); GenerateurVille.Ecrire(Rues, CsvDesRues(r, plan));
-        Debug.Log($"Registre des lieux : {r.blocs.Length} bâtiments, {r.lieux.Length} lieux dont {r.lieux.Count(l => l.origine == OrigineLieu.Suppose)} supposés, {r.rues.Length} rues dont {r.rues.Count(x => x.origine == OrigineNom.Invente)} au nom inventé, {r.coins.Length} coins. Carte : {Dessin}");
+        Debug.Log($"Registre des lieux : {r.blocs.Length} bâtiments, {r.lieux.Length} lieux dont {r.lieux.Count(l => l.origine == OrigineLieu.Suppose)} supposés, {r.rues.Length} rues dont {r.rues.Count(x => x.origine == OrigineNom.Invente)} au nom inventé, {r.coins.Length} coins, {r.panneaux.Length} plaques posées. Carte : {Dessin}");
     }
 
     /// <summary>Remplit l'objet lu par le jeu, à partir des fiches sauvegardées.</summary>
@@ -35,7 +35,7 @@ public static class RegistreLieux
         }
         // Ce qui n'est pas dans un bâtiment : plages, parcs, gares, digues…
         foreach (var l in plan.lieux.Where(l => !l.ecarte && l.batiment == 0)) lieux.Add(new LieuVille { genre = l.genre, famille = Usages.Famille(l.genre), origine = OrigineLieu.Carte, adresse = "", quartier = "", place = V(l.p, sol.Hauteur(l.p)), contour = l.contour == null ? new Vector2[0] : l.contour.Select(p => V(p)).ToArray() });
-        var a = GenerateurVille.Asset<LieuxVille>(Objet); a.blocs = blocs.ToArray(); a.lieux = lieux.ToArray(); (a.rues, a.coins) = LesRues(plan, ville, sol); EditorUtility.SetDirty(a); return a;
+        var a = GenerateurVille.Asset<LieuxVille>(Objet); a.blocs = blocs.ToArray(); a.lieux = lieux.ToArray(); (a.rues, a.coins) = LesRues(plan, ville, sol); a.panneaux = LesPanneaux(plan, sol, a.rues); FabriquePanneaux.Dessiner(a.rues); EditorUtility.SetDirty(a); return a;
     }
 
     /// <summary>Les rues, une par nom, et les coins où elles en croisent une autre.</summary>
@@ -54,15 +54,20 @@ public static class RegistreLieux
             }
         return (rues.ToArray(), coins.ToArray());
     }
+    private static PanneauDeRue[] LesPanneaux(PlanVille plan, SolVille sol, RueVille[] rues)
+    {
+        var rang = new Dictionary<string, int>(); for (int i = 0; i < rues.Length; i++) rang[rues[i].nom] = i;
+        return PanneauxDeRue.Placer(plan, sol, VilleCalculee.Sauvees().Values.OrderBy(f => f.id)).Where(p => rang.ContainsKey(p.rue)).Select(p => new PanneauDeRue { rue = rang[p.rue], place = V(p.p, p.y), angle = (float)Math.Round(Math.Atan2(p.face.x, p.face.z) * 180 / Math.PI, 2), support = p.support }).ToArray();
+    }
     private static string Dire(OrigineNom o) => o switch { OrigineNom.Document => "document", OrigineNom.Prolongement => "prolongement de la rue", OrigineNom.Invente => "inventé", _ => "carte" };
     private static string CsvDesRues(LieuxVille r, PlanVille plan)
     {
-        var s = new StringBuilder("nom,nom_arabe,origine_du_nom,quartier,longueur,chaussee,trottoirs,revetement,etat,coins,x,z,latitude,longitude,source\n"); string N(double v, string f) => v.ToString(f, I);
+        var s = new StringBuilder("nom,nom_arabe,origine_du_nom,quartier,longueur,chaussee,trottoirs,revetement,etat,coins,panneaux,x,z,latitude,longitude,source\n"); string N(double v, string f) => v.ToString(f, I);
         for (int k = 0; k < r.rues.Length; k++)
         {
             var x = r.rues[k]; var t = plan.troncons.Where(q => q.voie.nom == x.nom).ToList(); var m = t.Select(q => q.voie.mesure).FirstOrDefault(q => q != null); var tr = t.Where(q => q.voie.classe != ClasseVoie.Pietonne).ToList(); double large = tr.Count == 0 ? 0 : tr.Sum(q => (q.trottoirGauche + q.trottoirDroite) * 0.5 * q.Longueur) / Math.Max(1, tr.Sum(q => q.Longueur)); var c = x.traits[0].points[x.traits[0].points.Length / 2]; CarteOsm.EnDegres(new P2(c.x, c.y), out double lon, out double lat);
             string sol = m != null && m.sol != "" ? m.sol : t.Select(q => q.voie.revetement).FirstOrDefault(q => q != null) switch { null => "", "asphalt" => "bitume", "paving_stones" or "sett" => "pavés", "concrete" => "béton", "dirt" or "ground" or "unpaved" => "terre", var autre => autre };
-            s.Append(string.Join(",", x.nom, x.nomArabe, Dire(x.origine), LieuxSpeciaux.Champ(x.quartier), N(x.longueur, "0"), N(x.chaussee, "0.0"), N(large, "0.0"), sol, m?.etat ?? "", r.coins.Count(q => q.rue == k).ToString(I), N(c.x, "0"), N(c.y, "0"), N(lat, "0.000000"), N(lon, "0.000000"), LieuxSpeciaux.Champ(m?.source ?? ""))).Append('\n');
+            s.Append(string.Join(",", x.nom, x.nomArabe, Dire(x.origine), LieuxSpeciaux.Champ(x.quartier), N(x.longueur, "0"), N(x.chaussee, "0.0"), N(large, "0.0"), sol, m?.etat ?? "", r.coins.Count(q => q.rue == k).ToString(I), r.panneaux.Count(q => q.rue == k).ToString(I), N(c.x, "0"), N(c.y, "0"), N(lat, "0.000000"), N(lon, "0.000000"), LieuxSpeciaux.Champ(m?.source ?? ""))).Append('\n');
         }
         return s.ToString();
     }

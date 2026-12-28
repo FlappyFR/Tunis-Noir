@@ -62,7 +62,7 @@ public class AffichageVille : MonoBehaviour
     {
         if (reglages == null || reglages.bloc == null) return; if (reserve == null) Preparer();
         if (dt > 0f) { var v = (oeil - avant) / dt; vitesse = v.sqrMagnitude > 100f * 100f ? Vector3.zero : Vector3.Lerp(vitesse, v, 1f - Mathf.Exp(-dt * 3f)); } bool saut = (oeil - avant).sqrMagnitude > 60f * 60f; avant = oeil; if (saut) prochainsCarres = prochainsNiveaux = 0f;
-        if (toutDeSuite || temps >= prochainsCarres) { prochainsCarres = temps + 0.25f; using (MCarres.Auto()) ChoisirLesCarres(oeil, toutDeSuite); }
+        if (toutDeSuite || temps >= prochainsCarres) { prochainsCarres = temps + 0.25f; using (MCarres.Auto()) ChoisirLesCarres(oeil, toutDeSuite); if (PanneauxVille.Actif != null) PanneauxVille.Actif.Suivre(oeil, reglages.lieux); }
         if (toutDeSuite || temps >= prochainsNiveaux) { prochainsNiveaux = temps + 0.1f; using (MNiveaux.Auto()) ChoisirLesNiveaux(oeil); }
         using (MPoser.Auto()) Poser(toutDeSuite || !pretAuDepart ? int.MaxValue : reglages.piecesParImage); using (MHeurter.Auto()) Heurter(toutDeSuite || !pretAuDepart ? int.MaxValue : reglages.collisionsParImage); if (!pretAuDepart && carres.Count > 0 && !EnChargement) pretAuDepart = true;
     }

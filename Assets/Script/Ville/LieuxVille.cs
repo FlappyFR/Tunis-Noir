@@ -13,6 +13,7 @@ public class LieuxVille : ScriptableObject
     [Tooltip("Banques, cafés, écoles, plages, gares… Plusieurs peuvent être dans le même bâtiment.")] public LieuVille[] lieux = new LieuVille[0];
     [Tooltip("Toutes les rues, avec leur nom en français et en arabe.")] public RueVille[] rues = new RueVille[0];
     [Tooltip("Chaque coin où deux rues se croisent : la place des futures plaques.")] public CoinDeRue[] coins = new CoinDeRue[0];
+    [Tooltip("Les plaques de rue posées dans la ville.")] public PanneauDeRue[] panneaux = new PanneauDeRue[0];
     [NonSerialized] private Dictionary<long, int> parId;
 
     /// <summary>Le registre de la ville affichée, ou null.</summary>
@@ -62,6 +63,9 @@ public struct RueVille
 [Serializable] public struct TraitDeRue { public Vector2[] points; }
 /// <summary>Un coin où passe une rue nommée et où elle en croise une autre. rue : son rang dans LieuxVille.rues. vers : la direction où elle part.</summary>
 [Serializable] public struct CoinDeRue { public int rue; public Vector3 place; public Vector2 vers; }
+
+/// <summary>Une plaque de rue. rue : son rang dans LieuxVille.rues. place : le milieu de la plaque sur un mur, le pied du poteau sinon. angle : où elle regarde, en degrés.</summary>
+[Serializable] public struct PanneauDeRue { public int rue; public Vector3 place; public float angle; public SupportPanneau support; }
 
 /// <summary>Un lieu sur la carte. batiment vaut 0 pour une plage, un parc, une gare sans bâtiment.</summary>
 [Serializable]

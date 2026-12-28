@@ -152,6 +152,30 @@ public static class EssaisGoulette
         await b.Image(3);
     }
 
+    /// <summary>Les plaques de rue : une au moins par rue, le bon nom écrit dessus, posées contre un vrai mur ou sur un poteau hors de la chaussée, et lisibles.</summary>
+    [Essai("GoulettePanneaux", 909)]
+    public static async Awaitable GoulettePlaques(Banc b)
+    {
+        await Ouvrir(b); var r = LieuxVille.Actif; var v = PanneauxVille.Actif; b.Vrai("les plaques sont dans la ville", v != null && r.panneaux.Length > 200, $"{r.panneaux.Length} plaques, {r.panneaux.Count(p => p.support == SupportPanneau.Mur)} sur des murs, {r.panneaux.Count(p => p.support == SupportPanneau.Poteau)} poteaux"); if (v == null) return;
+        var plan = VilleCalculee.Plan(); double Dedans(string nom) => plan.voies.Where(x => x.nom == nom).Sum(x => { double l = 0; for (int k = 1; k < x.ligne.Count; k++) if (plan.DansLaCommune(x.ligne[k - 1]) && plan.DansLaCommune(x.ligne[k])) l += P2.Distance(x.ligne[k - 1], x.ligne[k]); return l; }); // une rue qui sort tout de suite de la ville n'en a pas besoin
+        var sans = Enumerable.Range(0, r.rues.Length).Except(r.panneaux.Select(p => p.rue)).Select(k => r.rues[k].nom).Where(n => Dedans(n) > 10).ToList(); b.Vrai("chaque rue a au moins une plaque", sans.Count == 0, $"{r.rues.Length} rues, sans plaque : {string.Join(", ", sans)}");
+        var loin = r.panneaux.Where(p => !r.rues[p.rue].traits.Any(t => { for (int k = 1; k < t.points.Length; k++) { Vector2 a = t.points[k - 1], d = t.points[k] - a, q = new Vector2(p.place.x, p.place.z); if ((a + d * Mathf.Clamp01(Vector2.Dot(q - a, d) / Mathf.Max(1e-4f, d.sqrMagnitude)) - q).magnitude < 22f) return true; } return false; })).ToList(); b.Vrai("chaque plaque est au bord de sa rue", loin.Count == 0, $"{loin.Count} trop loin {string.Join(" ; ", loin.Take(3).Select(p => r.rues[p.rue].nom))}");
+        // Dans le jeu, à quatre endroits de la ville : le mur est bien derrière, la vue est libre devant, le poteau est hors de la chaussée
+        int murs = 0, poteaux = 0, vues = 0; var mal = new List<string>(); var faites = new HashSet<int>();
+        foreach (var nom in new[] { "Rue Abderrahman Mami", "Rue du Bahreïn", "Rue Mohamed Ali", "Avenue des Croisières" })
+        {
+            int premier = System.Array.FindIndex(r.panneaux, p => r.rues[p.rue].nom == nom); if (premier < 0) { mal.Add("pas de plaque " + nom); continue; } var ici = r.panneaux[premier]; Vector3 devant = Quaternion.Euler(0f, ici.angle, 0f) * Vector3.forward; await b.Placer(new Vector3(ici.place.x, (float)VilleCalculee.Sol().Hauteur(new P2(ici.place.x + devant.x, ici.place.z + devant.z)) + 0.3f, ici.place.z) + devant); await Prete(b); await b.Attendre(0.5f);
+            for (int i = 0; i < r.panneaux.Length; i++)
+            {
+                var p = r.panneaux[i]; if (Vector3.Distance(p.place, b.Pos) > 70f || !faites.Add(i)) continue; var o = v.Posee(i); string qui = r.rues[p.rue].nom + $" ({p.place.x:0}, {p.place.z:0})"; if (o == null || !o.gameObject.activeInHierarchy || o.Rue != p.rue || o.Noms.Any(n => n.sharedMesh == null || n.sharedMesh.name != "Nom de rue " + p.rue)) { mal.Add("pas affichée ou mauvais nom : " + qui); continue; } vues++; Vector3 face = Quaternion.Euler(0f, p.angle, 0f) * Vector3.forward;
+                if (p.support == SupportPanneau.Mur) { murs++; if (!Physics.Raycast(p.place + face * 0.6f, -face, out var h, 0.75f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore) || !h.collider.TryGetComponent(out Batiment _)) mal.Add("pas de mur derrière : " + qui); if (Physics.Raycast(p.place + face * 0.05f, face, 1.5f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore)) mal.Add("bouchée : " + qui); }
+                else { poteaux++; Vector3 pied = p.place + (p.support == SupportPanneau.PoteauPartage ? Vector3.up * 0.36f : Vector3.zero); if (Physics.RaycastAll(pied + Vector3.up * 1f, Vector3.down, 3f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore).Any(h => h.collider.TryGetComponent(out SolDeVille s) && s.genre == nameof(SolVille.Genre.Route))) mal.Add("poteau sur la chaussée : " + qui); if (!Sol(pied + face * 0.3f, out var bas) || Mathf.Abs(bas.point.y - pied.y) > 0.25f) mal.Add($"poteau en l'air ou enterré : {qui} {bas.point.y - pied.y:0.00}"); }
+            }
+        }
+        b.Vrai("les plaques sont bien posées", vues > 20 && murs > 5 && poteaux > 3 && mal.Count == 0, $"{vues} vues de près, {murs} murs, {poteaux} poteaux, {mal.Count} mal posées : {string.Join(" ; ", mal.Take(6))}");
+        await b.Placer(b.Pos + new Vector3(0f, 0.5f, -400f)); await b.Attendre(0.6f); b.Vrai("loin du joueur, elles sont rangées", v.Affichees < 80, $"{v.Affichees} affichées");
+    }
+
     [Essai(Gm, 910)]
     public static async Awaitable GouletteEau(Banc b)
     {
@@ -201,6 +225,7 @@ public static class EssaisGoulette
             }
             async Awaitable Sans(string quoi, System.Action<bool> regler) { regler(false); try { b.Note($"sans {quoi} : {Dire(await Mesurer())}"); } finally { regler(true); } }
             await Sans("la ville", v => { foreach (var r in a.GetComponentsInChildren<MeshRenderer>(true)) r.forceRenderingOff = !v; }); var rendus = a.GetComponentsInChildren<MeshRenderer>(true).Where(r => r.enabled).ToArray(); var ombres = rendus.Select(r => r.shadowCastingMode).ToArray(); await Sans("ombres des bâtiments", v => { for (int i = 0; i < rendus.Length; i++) if (rendus[i] != null) rendus[i].shadowCastingMode = v ? ombres[i] : UnityEngine.Rendering.ShadowCastingMode.Off; });
+            await Sans("plaques de rue", v => { foreach (var r in PanneauxVille.Actif.GetComponentsInChildren<MeshRenderer>(true)) r.forceRenderingOff = !v; });
             await Sans("triangles fins (niveau le plus léger partout)", v => { foreach (var r in rendus) if (r != null) r.forceMeshLod = (short)(v ? -1 : 2); }); var urp = (UnityEngine.Rendering.Universal.UniversalRenderPipelineAsset)UnityEngine.Rendering.GraphicsSettings.currentRenderPipeline; float echelle = urp.renderScale; await Sans("trois pixels sur quatre", v => urp.renderScale = v ? echelle : 0.5f);
             await Sans("pièces ni vitres (murs seuls)", v => { foreach (var r in rendus) if (r != null && r.GetComponent<MeshFilter>().sharedMesh is Mesh q && q.lodCount > 1) r.forceRenderingOff = !v; });
             var parModele = rendus.Where(r => r != null && r.isVisible && r.GetComponent<MeshFilter>().sharedMesh != null).GroupBy(r => r.GetComponent<MeshFilter>().sharedMesh).Select(g => (nom: g.Key.name, n: g.Count(), tri: g.Count() * (long)(g.Key.lodCount > 1 ? g.Key.GetLod(0, 0).indexCount : g.Key.GetIndexCount(0)) / 3)).OrderByDescending(x => x.tri).ToList(); b.Note($"{parModele.Sum(x => x.tri) / 1000} 000 triangles au plus fin, {parModele.Sum(x => x.n)} objets vus ; " + string.Join(", ", parModele.Take(12).Select(x => $"{x.nom} ×{x.n} = {x.tri / 1000}k")));

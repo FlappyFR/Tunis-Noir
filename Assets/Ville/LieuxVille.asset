@@ -38269,3 +38269,2596 @@ MonoBehaviour:
   - rue: 9
     place: {x: -1239.55, y: 0.49, z: 204.07}
     vers: {x: 0.9284846, y: -0.3713708}
+  panneaux:
+  - rue: 9
+    place: {x: -449.65, y: 4.32, z: -389.79}
+    angle: 37.96
+    support: 0
+  - rue: 138
+    place: {x: -448.42, y: 4.32, z: -390.75}
+    angle: 37.96
+    support: 0
+  - rue: 8
+    place: {x: 11.08, y: 4.8, z: -891.04}
+    angle: 127.46
+    support: 0
+  - rue: 12
+    place: {x: -216.58, y: 4.73, z: -707.18}
+    angle: 37.19
+    support: 0
+  - rue: 161
+    place: {x: -215.2, y: 4.71, z: -709.15}
+    angle: 127.42
+    support: 0
+  - rue: 53
+    place: {x: 335.21, y: 4.76, z: -980.5}
+    angle: -142.01
+    support: 0
+  - rue: 157
+    place: {x: -768.33, y: 4.76, z: -657.3}
+    angle: -52
+    support: 0
+  - rue: 157
+    place: {x: -724.93, y: 4.72, z: -601.36}
+    angle: -51.46
+    support: 0
+  - rue: 178
+    place: {x: -344.13, y: 4.77, z: -822.5}
+    angle: 36.31
+    support: 0
+  - rue: 158
+    place: {x: -185.32, y: 4.79, z: -878.71}
+    angle: -142.63
+    support: 0
+  - rue: 164
+    place: {x: -156.07, y: 4.76, z: -759.59}
+    angle: -52.62
+    support: 0
+  - rue: 164
+    place: {x: -187.71, y: 4.77, z: -910.23}
+    angle: -90.25
+    support: 0
+  - rue: 3
+    place: {x: -155.73, y: 4.36, z: -205.13}
+    angle: -49.78
+    support: 0
+  - rue: 90
+    place: {x: -203.45, y: 4.3, z: -477.12}
+    angle: -156.19
+    support: 0
+  - rue: 7
+    place: {x: 45.24, y: 4.25, z: -129.68}
+    angle: 129.59
+    support: 0
+  - rue: 104
+    place: {x: 45.4, y: 4.24, z: -128.42}
+    angle: 39.58
+    support: 0
+  - rue: 7
+    place: {x: -98.38, y: 4.17, z: -287.65}
+    angle: 130.57
+    support: 0
+  - rue: 76
+    place: {x: -85.07, y: 4.2, z: -272.1}
+    angle: -140.2
+    support: 0
+  - rue: 125
+    place: {x: 103.55, y: 4.22, z: -37.72}
+    angle: -142.3
+    support: 0
+  - rue: 7
+    place: {x: 190.49, y: 4.16, z: 166.2}
+    angle: 143.29
+    support: 0
+  - rue: 95
+    place: {x: 194.35, y: 4.16, z: 166.35}
+    angle: -140.42
+    support: 0
+  - rue: 7
+    place: {x: 235.62, y: 4.17, z: 222.83}
+    angle: 129.63
+    support: 0
+  - rue: 110
+    place: {x: 231.72, y: 4.24, z: 215.29}
+    angle: 39.85
+    support: 0
+  - rue: 7
+    place: {x: 323.46, y: 4.28, z: 338.83}
+    angle: 138.75
+    support: 0
+  - rue: 185
+    place: {x: 321.96, y: 4.18, z: 338.75}
+    angle: -142.88
+    support: 0
+  - rue: 7
+    place: {x: 375.56, y: 4.27, z: 390.44}
+    angle: 130.4
+    support: 0
+  - rue: 176
+    place: {x: 374.22, y: 4.19, z: 390.68}
+    angle: -139.6
+    support: 0
+  - rue: 7
+    place: {x: 431.27, y: 4.27, z: 452.28}
+    angle: 132.76
+    support: 0
+  - rue: 182
+    place: {x: 431.34, y: 4.19, z: 453.58}
+    angle: 43.47
+    support: 0
+  - rue: 2
+    place: {x: 168.42, y: 4.2, z: 184.92}
+    angle: -50.05
+    support: 0
+  - rue: 95
+    place: {x: 168.53, y: 4.19, z: 183.53}
+    angle: -140.05
+    support: 0
+  - rue: 2
+    place: {x: 400.91, y: 4.19, z: 465.02}
+    angle: -47.77
+    support: 0
+  - rue: 5
+    place: {x: 392.48, y: 4.3, z: 478.22}
+    angle: -137.18
+    support: 0
+  - rue: 117
+    place: {x: 534.53, y: 4.26, z: 645.7}
+    angle: 131.3
+    support: 0
+  - rue: 93
+    place: {x: 605.64, y: 4.38, z: 743.59}
+    angle: 24.66
+    support: 0
+  - rue: 117
+    place: {x: 612.33, y: 4.26, z: 749.62}
+    angle: -66
+    support: 0
+  - rue: 97
+    place: {x: 503.9, y: 4.25, z: 581.72}
+    angle: -43.45
+    support: 0
+  - rue: 2
+    place: {x: -132.61, y: 4.37, z: -175.85}
+    angle: -56.94
+    support: 0
+  - rue: 127
+    place: {x: -132.42, y: 4.44, z: -177.43}
+    angle: -137.3
+    support: 0
+  - rue: 2
+    place: {x: -44.53, y: 4.37, z: -47.69}
+    angle: 131.12
+    support: 0
+  - rue: 104
+    place: {x: -45.81, y: 4.36, z: -47.81}
+    angle: -140.15
+    support: 0
+  - rue: 3
+    place: {x: 256.08, y: 4.39, z: 568.79}
+    angle: -57.95
+    support: 0
+  - rue: 5
+    place: {x: 257.39, y: 4.33, z: 569}
+    angle: 37.53
+    support: 0
+  - rue: 114
+    place: {x: 813.98, y: 4.27, z: 1079.88}
+    angle: -149
+    support: 0
+  - rue: 117
+    place: {x: 813.67, y: 4.27, z: 1081}
+    angle: -59
+    support: 0
+  - rue: 3
+    place: {x: -254.11, y: 4.53, z: -284.67}
+    angle: 128.32
+    support: 0
+  - rue: 162
+    place: {x: -243.97, y: 4.52, z: -301.28}
+    angle: 25.8
+    support: 0
+  - rue: 10
+    place: {x: -362.48, y: 4.05, z: -147.73}
+    angle: 145.73
+    support: 0
+  - rue: 106
+    place: {x: -361.57, y: 4.11, z: -146.36}
+    angle: 55.74
+    support: 0
+  - rue: 106
+    place: {x: -319.06, y: 4.15, z: -197.51}
+    angle: 40.36
+    support: 0
+  - rue: 195
+    place: {x: -306.86, y: 4.23, z: -188.52}
+    angle: -50.42
+    support: 0
+  - rue: 2
+    place: {x: -83.96, y: 4.27, z: -120.31}
+    angle: -50.11
+    support: 0
+  - rue: 87
+    place: {x: -90.46, y: 4.37, z: -124.39}
+    angle: 39.92
+    support: 0
+  - rue: 7
+    place: {x: -55.5, y: 4.18, z: -239.3}
+    angle: 129.85
+    support: 0
+  - rue: 127
+    place: {x: -59.55, y: 4.29, z: -247.95}
+    angle: 39.97
+    support: 0
+  - rue: 3
+    place: {x: -97.99, y: 4.39, z: -14.96}
+    angle: 119.27
+    support: 0
+  - rue: 104
+    place: {x: -77.1, y: 4.37, z: -21.7}
+    angle: -140.15
+    support: 0
+  - rue: 7
+    place: {x: -6.78, y: 4.14, z: -182.59}
+    angle: 130.33
+    support: 0
+  - rue: 87
+    place: {x: -8.06, y: 4.21, z: -182.83}
+    angle: -138.08
+    support: 0
+  - rue: 1
+    place: {x: -256.55, y: 4.31, z: -131.01}
+    angle: -142.7
+    support: 0
+  - rue: 195
+    place: {x: -256.91, y: 4.28, z: -129.92}
+    angle: -52.7
+    support: 0
+  - rue: 135
+    place: {x: -135.61, y: 4.13, z: 28.36}
+    angle: -141.58
+    support: 0
+  - rue: 152
+    place: {x: -134.32, y: 4.14, z: 28.81}
+    angle: 128.42
+    support: 0
+  - rue: 195
+    place: {x: -141.8, y: 4.25, z: 19.55}
+    angle: 131.24
+    support: 0
+  - rue: 10
+    place: {x: -216.64, y: 4.04, z: -1.6}
+    angle: -49.33
+    support: 0
+  - rue: 130
+    place: {x: -216.35, y: 4.04, z: -2.72}
+    angle: -138.87
+    support: 0
+  - rue: 130
+    place: {x: -176.64, y: 4.14, z: -37.28}
+    angle: -142.06
+    support: 0
+  - rue: 195
+    place: {x: -186.59, y: 4.17, z: -30.55}
+    angle: 130.47
+    support: 0
+  - rue: 130
+    place: {x: -155.08, y: 4.25, z: -54.09}
+    angle: -142.06
+    support: 0
+  - rue: 144
+    place: {x: -148.28, y: 4.33, z: -63.54}
+    angle: -65.02
+    support: 0
+  - rue: 89
+    place: {x: -197.98, y: 4.36, z: -108.48}
+    angle: 42.72
+    support: 0
+  - rue: 144
+    place: {x: -197.77, y: 4.39, z: -109.85}
+    angle: 132.72
+    support: 0
+  - rue: 1
+    place: {x: -232.9, y: 4.29, z: -145.72}
+    angle: -140.67
+    support: 0
+  - rue: 144
+    place: {x: -231.72, y: 4.38, z: -145.36}
+    angle: 129.33
+    support: 0
+  - rue: 10
+    place: {x: -168.12, y: 4.02, z: 56.82}
+    angle: -52.45
+    support: 0
+  - rue: 104
+    place: {x: -183.8, y: 3.95, z: 68.85}
+    angle: -142.38
+    support: 0
+  - rue: 135
+    place: {x: -172.1, y: 4.02, z: 50.9}
+    angle: 40.39
+    support: 0
+  - rue: 135
+    place: {x: -96.39, y: 4.37, z: -10.16}
+    angle: 38.61
+    support: 0
+  - rue: 10
+    place: {x: -75.58, y: 3.92, z: 165.1}
+    angle: -49.9
+    support: 0
+  - rue: 71
+    place: {x: -74.28, y: 3.92, z: 165.48}
+    angle: 27.18
+    support: 0
+  - rue: 2
+    place: {x: 17.77, y: 4.25, z: 32.79}
+    angle: 129.89
+    support: 0
+  - rue: 125
+    place: {x: 37.39, y: 4.3, z: 18.2}
+    angle: -140.96
+    support: 0
+  - rue: 72
+    place: {x: -165.57, y: 3.66, z: 220}
+    angle: 32.79
+    support: 0
+  - rue: 205
+    place: {x: -180.4, y: 3.6, z: 215.64}
+    angle: -52.14
+    support: 0
+  - rue: 152
+    place: {x: -46.44, y: 4.17, z: 159.84}
+    angle: -69.49
+    support: 0
+  - rue: 3
+    place: {x: 5.53, y: 4.33, z: 127.57}
+    angle: -53.85
+    support: 0
+  - rue: 71
+    place: {x: 4.41, y: 4.33, z: 124.94}
+    angle: -143.85
+    support: 0
+  - rue: 2
+    place: {x: 59.87, y: 4.17, z: 78.93}
+    angle: 129.9
+    support: 0
+  - rue: 71
+    place: {x: 55.72, y: 4.24, z: 73.57}
+    angle: 39.28
+    support: 0
+  - rue: 106
+    place: {x: -287.61, y: 4.41, z: -224.24}
+    angle: 40.36
+    support: 0
+  - rue: 144
+    place: {x: -276.18, y: 4.32, z: -218.44}
+    angle: -57.82
+    support: 0
+  - rue: 84
+    place: {x: -81.21, y: 4.26, z: 87.37}
+    angle: -152.18
+    support: 0
+  - rue: 152
+    place: {x: -81.75, y: 4.17, z: 88.48}
+    angle: -65.16
+    support: 0
+  - rue: 3
+    place: {x: -32.98, y: 4.41, z: 56.68}
+    angle: -60.08
+    support: 0
+  - rue: 84
+    place: {x: -50.57, y: 4.29, z: 68.4}
+    angle: -151.93
+    support: 0
+  - rue: 83
+    place: {x: 22.43, y: 4.39, z: 113.12}
+    angle: 126.15
+    support: 0
+  - rue: 5
+    place: {x: 345.34, y: 4.24, z: 501.38}
+    angle: 39.97
+    support: 0
+  - rue: 83
+    place: {x: 345.17, y: 4.31, z: 500.03}
+    angle: 129.97
+    support: 0
+  - rue: 7
+    place: {x: 143.17, y: 4.14, z: 31.47}
+    angle: 127.37
+    support: 0
+  - rue: 139
+    place: {x: 141.78, y: 4.14, z: 31.28}
+    angle: -142.64
+    support: 0
+  - rue: 139
+    place: {x: 81.85, y: 4.12, z: 80.48}
+    angle: -138.67
+    support: 0
+  - rue: 83
+    place: {x: 115.07, y: 4.31, z: 231.07}
+    angle: 130.36
+    support: 0
+  - rue: 95
+    place: {x: 120.36, y: 4.21, z: 217.86}
+    angle: 41.33
+    support: 0
+  - rue: 95
+    place: {x: 41.75, y: 4, z: 290.54}
+    angle: -139.21
+    support: 0
+  - rue: 136
+    place: {x: 31.89, y: 3.97, z: 295.22}
+    angle: 118.76
+    support: 0
+  - rue: 3
+    place: {x: 83.04, y: 4.19, z: 260.93}
+    angle: -54.5
+    support: 0
+  - rue: 95
+    place: {x: 83.42, y: 4.18, z: 259.6}
+    angle: -144.5
+    support: 0
+  - rue: 2
+    place: {x: 112.75, y: 4.32, z: 118.49}
+    angle: -48.8
+    support: 0
+  - rue: 150
+    place: {x: 114.27, y: 4.22, z: 118.62}
+    angle: 38.39
+    support: 0
+  - rue: 83
+    place: {x: 67.67, y: 4.34, z: 155.82}
+    angle: -50.12
+    support: 0
+  - rue: 150
+    place: {x: 68.32, y: 4.35, z: 157.81}
+    angle: -138.41
+    support: 0
+  - rue: 204
+    place: {x: 68.58, y: 4.27, z: 170.85}
+    angle: -143.33
+    support: 0
+  - rue: 3
+    place: {x: 43.23, y: 4.39, z: 192.66}
+    angle: -59.36
+    support: 0
+  - rue: 204
+    place: {x: 43.46, y: 4.29, z: 191.36}
+    angle: -145.46
+    support: 0
+  - rue: 83
+    place: {x: 90.12, y: 4.34, z: 194.86}
+    angle: 130.61
+    support: 0
+  - rue: 132
+    place: {x: 89.83, y: 4.34, z: 196.15}
+    angle: 36.57
+    support: 0
+  - rue: 3
+    place: {x: 62.4, y: 4.29, z: 230.66}
+    angle: -50.79
+    support: 0
+  - rue: 132
+    place: {x: 62.6, y: 4.28, z: 229.47}
+    angle: -140.79
+    support: 0
+  - rue: 206
+    place: {x: 16.25, y: 4.34, z: 187.78}
+    angle: 28.71
+    support: 0
+  - rue: 71
+    place: {x: -35.26, y: 4.28, z: 145.93}
+    angle: 29.88
+    support: 0
+  - rue: 136
+    place: {x: -30.45, y: 4.17, z: 150.1}
+    angle: -64.92
+    support: 0
+  - rue: 136
+    place: {x: -12.27, y: 4.2, z: 204.38}
+    angle: 110.51
+    support: 0
+  - rue: 2
+    place: {x: 212.45, y: 4.19, z: 241.76}
+    angle: -50.64
+    support: 0
+  - rue: 110
+    place: {x: 212.46, y: 4.26, z: 240.65}
+    angle: -140.64
+    support: 0
+  - rue: 3
+    place: {x: 117.57, y: 4.34, z: 328.61}
+    angle: -60.9
+    support: 0
+  - rue: 110
+    place: {x: 117.73, y: 4.27, z: 327.39}
+    angle: -150.89
+    support: 0
+  - rue: 82
+    place: {x: 114.07, y: 4.24, z: 436.27}
+    angle: 25.25
+    support: 0
+  - rue: 136
+    place: {x: 112.76, y: 4.12, z: 435.93}
+    angle: -64.75
+    support: 0
+  - rue: 110
+    place: {x: 69.43, y: 4.06, z: 351.07}
+    angle: -152.18
+    support: 0
+  - rue: 136
+    place: {x: 62, y: 4.09, z: 355.07}
+    angle: 117.97
+    support: 0
+  - rue: 2
+    place: {x: 276.41, y: 4.16, z: 316.49}
+    angle: -50.77
+    support: 0
+  - rue: 82
+    place: {x: 230.43, y: 4.24, z: 350}
+    angle: 40.32
+    support: 0
+  - rue: 83
+    place: {x: 228.56, y: 4.33, z: 362.21}
+    angle: 131.82
+    support: 0
+  - rue: 3
+    place: {x: 167.39, y: 4.32, z: 411.19}
+    angle: -56.87
+    support: 0
+  - rue: 82
+    place: {x: 167.02, y: 4.32, z: 414.83}
+    angle: -147.14
+    support: 0
+  - rue: 82
+    place: {x: 198.47, y: 4.39, z: 386.85}
+    angle: -141.31
+    support: 0
+  - rue: 109
+    place: {x: 198.1, y: 4.3, z: 388.07}
+    angle: -51.05
+    support: 0
+  - rue: 109
+    place: {x: 246.28, y: 4.29, z: 456.82}
+    angle: 127.47
+    support: 0
+  - rue: 111
+    place: {x: 252.66, y: 4.32, z: 464.55}
+    angle: -143.32
+    support: 0
+  - rue: 5
+    place: {x: 323.81, y: 4.29, z: 535.62}
+    angle: -141.63
+    support: 0
+  - rue: 109
+    place: {x: 307.03, y: 4.41, z: 528.66}
+    angle: 128.58
+    support: 0
+  - rue: 5
+    place: {x: 204.38, y: 4.14, z: 615.87}
+    angle: 37.15
+    support: 0
+  - rue: 136
+    place: {x: 216.88, y: 4.24, z: 620.1}
+    angle: -60.87
+    support: 0
+  - rue: 2
+    place: {x: 305.89, y: 4.18, z: 350.51}
+    angle: -49.11
+    support: 0
+  - rue: 2
+    place: {x: 337.13, y: 4.21, z: 386.14}
+    angle: -49.42
+    support: 0
+  - rue: 111
+    place: {x: 330.58, y: 4.19, z: 401.31}
+    angle: -139.05
+    support: 0
+  - rue: 83
+    place: {x: 290.24, y: 4.3, z: 422.21}
+    angle: -47.94
+    support: 0
+  - rue: 111
+    place: {x: 288.18, y: 4.3, z: 434.16}
+    angle: -141.3
+    support: 0
+  - rue: 3
+    place: {x: 216.65, y: 4.3, z: 498.34}
+    angle: -54.52
+    support: 0
+  - rue: 111
+    place: {x: 216.96, y: 4.29, z: 496.9}
+    angle: -140.64
+    support: 0
+  - rue: 111
+    place: {x: 166.05, y: 4.21, z: 523.99}
+    angle: -155.57
+    support: 0
+  - rue: 136
+    place: {x: 165.66, y: 4.22, z: 525.16}
+    angle: -65.57
+    support: 0
+  - rue: 88
+    place: {x: 255.17, y: 4.21, z: 708.08}
+    angle: -145.78
+    support: 0
+  - rue: 136
+    place: {x: 262.3, y: 4.34, z: 698.65}
+    angle: -64.03
+    support: 0
+  - rue: 182
+    place: {x: 420.48, y: 4.29, z: 485.72}
+    angle: -131.8
+    support: 0
+  - rue: 176
+    place: {x: 351.64, y: 4.08, z: 404.55}
+    angle: 41.17
+    support: 0
+  - rue: 88
+    place: {x: 518.13, y: 4.23, z: 505.89}
+    angle: -139.53
+    support: 0
+  - rue: 2
+    place: {x: 466.84, y: 4.27, z: 539.5}
+    angle: -50.41
+    support: 0
+  - rue: 88
+    place: {x: 468.24, y: 4.28, z: 539.3}
+    angle: 39.59
+    support: 0
+  - rue: 97
+    place: {x: 479.95, y: 4.3, z: 550.36}
+    angle: -52.18
+    support: 0
+  - rue: 3
+    place: {x: 298.07, y: 4.4, z: 683.1}
+    angle: 118.8
+    support: 0
+  - rue: 88
+    place: {x: 311.72, y: 4.42, z: 667.88}
+    angle: 32.64
+    support: 0
+  - rue: 72
+    place: {x: -138.46, y: 3.71, z: 202.01}
+    angle: 32.72
+    support: 0
+  - rue: 155
+    place: {x: -126.39, y: 3.63, z: 202.31}
+    angle: -63.21
+    support: 0
+  - rue: 155
+    place: {x: -27.82, y: 3.79, z: 347.57}
+    angle: -63.96
+    support: 0
+  - rue: 28
+    place: {x: 87.48, y: 3.58, z: 573.37}
+    angle: -156.2
+    support: 0
+  - rue: 155
+    place: {x: 75.53, y: 3.66, z: 579.44}
+    angle: 112.43
+    support: 0
+  - rue: 155
+    place: {x: 136.7, y: 3.5, z: 675.26}
+    angle: -52.09
+    support: 0
+  - rue: 198
+    place: {x: 138.76, y: 3.52, z: 690.84}
+    angle: -134.51
+    support: 0
+  - rue: 83
+    place: {x: 420.17, y: 4.33, z: 576.17}
+    angle: -49.1
+    support: 0
+  - rue: 88
+    place: {x: 421.6, y: 4.31, z: 575.78}
+    angle: 40.9
+    support: 0
+  - rue: 81
+    place: {x: 171.25, y: 3.79, z: 663.1}
+    angle: -66.43
+    support: 0
+  - rue: 198
+    place: {x: 162.33, y: 3.79, z: 653.82}
+    angle: 41.64
+    support: 0
+  - rue: 81
+    place: {x: 204.29, y: 3.98, z: 732.66}
+    angle: -66.38
+    support: 0
+  - rue: 85
+    place: {x: 197.92, y: 3.95, z: 741.7}
+    angle: -148.17
+    support: 0
+  - rue: 96
+    place: {x: 572.5, y: 4.23, z: 621.94}
+    angle: -148.61
+    support: 0
+  - rue: 203
+    place: {x: 573.99, y: 4.24, z: 622}
+    angle: 123.08
+    support: 0
+  - rue: 93
+    place: {x: 647.82, y: 4.26, z: 719.15}
+    angle: 22.38
+    support: 0
+  - rue: 203
+    place: {x: 646.51, y: 4.35, z: 718.78}
+    angle: -67.61
+    support: 0
+  - rue: 96
+    place: {x: 548.24, y: 4.28, z: 637.82}
+    angle: -145.96
+    support: 0
+  - rue: 73
+    place: {x: 305.61, y: 4.04, z: 829.21}
+    angle: 123.7
+    support: 0
+  - rue: 96
+    place: {x: 304.44, y: 4.04, z: 829.02}
+    angle: -146.29
+    support: 0
+  - rue: 3
+    place: {x: 371.41, y: 4.45, z: 777.09}
+    angle: -60.49
+    support: 0
+  - rue: 96
+    place: {x: 371.53, y: 4.43, z: 773.61}
+    angle: -145.55
+    support: 0
+  - rue: 3
+    place: {x: 403.52, y: 4.34, z: 874.15}
+    angle: 117.35
+    support: 0
+  - rue: 93
+    place: {x: 418.84, y: 4.32, z: 855.31}
+    angle: 27.6
+    support: 0
+  - rue: 200
+    place: {x: 289.21, y: 3.99, z: 838.61}
+    angle: -155.73
+    support: 0
+  - rue: 96
+    place: {x: 494.62, y: 4.21, z: 680.83}
+    angle: -152.13
+    support: 0
+  - rue: 99
+    place: {x: 495.75, y: 4.28, z: 681.43}
+    angle: 117.87
+    support: 0
+  - rue: 74
+    place: {x: 625.89, y: 4.35, z: 898.79}
+    angle: 32.27
+    support: 0
+  - rue: 99
+    place: {x: 631, y: 4.24, z: 911.47}
+    angle: 120.24
+    support: 0
+  - rue: 73
+    place: {x: 364.57, y: 4.35, z: 904.14}
+    angle: -59.49
+    support: 0
+  - rue: 93
+    place: {x: 365.16, y: 4.28, z: 902.97}
+    angle: -149.49
+    support: 0
+  - rue: 74
+    place: {x: 768.83, y: 4.26, z: 830.37}
+    angle: -153.96
+    support: 0
+  - rue: 93
+    place: {x: 564.53, y: 4.23, z: 777.82}
+    angle: -152.03
+    support: 0
+  - rue: 99
+    place: {x: 555.33, y: 4.29, z: 783.51}
+    angle: 121.07
+    support: 0
+  - rue: 3
+    place: {x: 493.66, y: 4.37, z: 989.48}
+    angle: -58.63
+    support: 0
+  - rue: 74
+    place: {x: 494.48, y: 4.36, z: 992.55}
+    angle: -148.62
+    support: 0
+  - rue: 77
+    place: {x: 437.68, y: 4.32, z: 721.93}
+    angle: -54.79
+    support: 0
+  - rue: 96
+    place: {x: 437.83, y: 4.32, z: 720.82}
+    angle: -144.79
+    support: 0
+  - rue: 77
+    place: {x: 479.51, y: 4.23, z: 820.08}
+    angle: 119.39
+    support: 0
+  - rue: 93
+    place: {x: 479.83, y: 4.23, z: 815.48}
+    angle: 29.39
+    support: 0
+  - rue: 74
+    place: {x: 545.53, y: 4.36, z: 948.72}
+    angle: 46.79
+    support: 0
+  - rue: 77
+    place: {x: 547.04, y: 4.25, z: 936.12}
+    angle: 117.41
+    support: 0
+  - rue: 77
+    place: {x: 631.56, y: 4.29, z: 1068.72}
+    angle: 112.07
+    support: 0
+  - rue: 201
+    place: {x: 624.08, y: 4.24, z: 1070.77}
+    angle: -157.93
+    support: 0
+  - rue: 73
+    place: {x: 429.45, y: 4.26, z: 1015.08}
+    angle: -61.08
+    support: 0
+  - rue: 74
+    place: {x: 430.77, y: 4.26, z: 1015.5}
+    angle: 28.92
+    support: 0
+  - rue: 74
+    place: {x: 711.55, y: 4.3, z: 848.55}
+    angle: 34.22
+    support: 0
+  - rue: 203
+    place: {x: 711.95, y: 4.39, z: 847.25}
+    angle: 124.22
+    support: 0
+  - rue: 74
+    place: {x: 677.58, y: 4.37, z: 878.87}
+    angle: -152.45
+    support: 0
+  - rue: 117
+    place: {x: 683.24, y: 4.35, z: 867.74}
+    angle: -52.76
+    support: 0
+  - rue: 73
+    place: {x: 479, y: 4.25, z: 1128.49}
+    angle: 122.38
+    support: 0
+  - rue: 160
+    place: {x: 478.75, y: 4.23, z: 1129.94}
+    angle: 32.38
+    support: 0
+  - rue: 196
+    place: {x: 826.29, y: 4.35, z: 1005.28}
+    angle: -155.61
+    support: 0
+  - rue: 203
+    place: {x: 825.82, y: 4.27, z: 1006.7}
+    angle: -65.61
+    support: 0
+  - rue: 203
+    place: {x: 789, y: 4.28, z: 952.09}
+    angle: -54.43
+    support: 0
+  - rue: 117
+    place: {x: 738.74, y: 4.27, z: 983.94}
+    angle: 118.28
+    support: 0
+  - rue: 201
+    place: {x: 738.08, y: 4.27, z: 985.1}
+    angle: 28.28
+    support: 0
+  - rue: 93
+    place: {x: 324.14, y: 4.22, z: 923.53}
+    angle: -151.58
+    support: 0
+  - rue: 200
+    place: {x: 323.84, y: 4.23, z: 924.75}
+    angle: -61.58
+    support: 0
+  - rue: 114
+    place: {x: 837.29, y: 4.36, z: 1062.13}
+    angle: -147.23
+    support: 0
+  - rue: 203
+    place: {x: 838.47, y: 4.27, z: 1062.48}
+    angle: 122.77
+    support: 0
+  - rue: 99
+    place: {x: 751.97, y: 4.33, z: 1120.74}
+    angle: 115.4
+    support: 0
+  - rue: 114
+    place: {x: 744.63, y: 4.21, z: 1123.05}
+    angle: -154.59
+    support: 0
+  - rue: 114
+    place: {x: 691.61, y: 4.27, z: 1138.61}
+    angle: 36.08
+    support: 0
+  - rue: 3
+    place: {x: 555.25, y: 4.33, z: 1088.82}
+    angle: -58.16
+    support: 0
+  - rue: 201
+    place: {x: 556.37, y: 4.32, z: 1088.91}
+    angle: 31.84
+    support: 0
+  - rue: 99
+    place: {x: 706.95, y: 4.38, z: 1019.18}
+    angle: -62.04
+    support: 0
+  - rue: 201
+    place: {x: 707.32, y: 4.25, z: 1017.75}
+    angle: -152.04
+    support: 0
+  - rue: 80
+    place: {x: 817.32, y: 4.22, z: 1249.17}
+    angle: 30.54
+    support: 0
+  - rue: 88
+    place: {x: 352.86, y: 4.34, z: 647.97}
+    angle: -139.64
+    support: 0
+  - rue: 142
+    place: {x: 343.48, y: 4.34, z: 634.32}
+    angle: -49.05
+    support: 0
+  - rue: 78
+    place: {x: -43.92, y: 4.26, z: -164.44}
+    angle: 130.5
+    support: 0
+  - rue: 87
+    place: {x: -38.55, y: 4.25, z: -160.22}
+    angle: -140.76
+    support: 0
+  - rue: 100
+    place: {x: -420.23, y: 4.31, z: -276.61}
+    angle: 38.3
+    support: 0
+  - rue: 131
+    place: {x: 136.25, y: 4.2, z: 99.87}
+    angle: -50.33
+    support: 0
+  - rue: 109
+    place: {x: 137.83, y: 4.28, z: 310.54}
+    angle: -51.42
+    support: 0
+  - rue: 78
+    place: {x: -83.77, y: 4.34, z: -219.03}
+    angle: -53.87
+    support: 0
+  - rue: 127
+    place: {x: -90.59, y: 4.33, z: -221.75}
+    angle: 40.67
+    support: 0
+  - rue: 142
+    place: {x: 281.64, y: 4.42, z: 574.15}
+    angle: 132.83
+    support: 0
+  - rue: 145
+    place: {x: -476.37, y: 4.33, z: -331.59}
+    angle: -51.38
+    support: 0
+  - rue: 9
+    place: {x: -598.72, y: 4, z: -232.44}
+    angle: -81
+    support: 0
+  - rue: 124
+    place: {x: -605.22, y: 3.99, z: -220.12}
+    angle: 142.64
+    support: 0
+  - rue: 104
+    place: {x: -262.1, y: 3.84, z: 34.34}
+    angle: -51.66
+    support: 0
+  - rue: 130
+    place: {x: -261.95, y: 3.97, z: 33.23}
+    angle: -138.91
+    support: 0
+  - rue: 100
+    place: {x: -514.88, y: 4.17, z: -210.44}
+    angle: 48.74
+    support: 0
+  - rue: 143
+    place: {x: -504.8, y: 4.18, z: -202.96}
+    angle: -42.75
+    support: 0
+  - rue: 89
+    place: {x: -215.54, y: 4.22, z: -82.19}
+    angle: -136.44
+    support: 0
+  - rue: 195
+    place: {x: -215.6, y: 4.06, z: -80.99}
+    angle: -46.44
+    support: 0
+  - rue: 102
+    place: {x: -267.55, y: 4.56, z: -305.19}
+    angle: 40.95
+    support: 0
+  - rue: 190
+    place: {x: -598.57, y: 4.38, z: -378.43}
+    angle: -52.19
+    support: 0
+  - rue: 52
+    place: {x: -423.83, y: 4.79, z: -929.55}
+    angle: -142.94
+    support: 0
+  - rue: 153
+    place: {x: -273.26, y: 4.07, z: -29.04}
+    angle: -137.54
+    support: 0
+  - rue: 100
+    place: {x: -484.84, y: 4.12, z: -242.47}
+    angle: 46.55
+    support: 0
+  - rue: 42
+    place: {x: -316.79, y: 4.2, z: -258.19}
+    angle: -43.55
+    support: 0
+  - rue: 102
+    place: {x: -315.4, y: 4.3, z: -246.94}
+    angle: -130.86
+    support: 0
+  - rue: 3
+    place: {x: -318.63, y: 4.47, z: -355.99}
+    angle: 128.37
+    support: 0
+  - rue: 100
+    place: {x: -318.67, y: 4.55, z: -354.75}
+    angle: 36.75
+    support: 0
+  - rue: 186
+    place: {x: -300.99, y: 4.69, z: -1020.88}
+    angle: 127.94
+    support: 0
+  - rue: 9
+    place: {x: -637.84, y: 3.94, z: -186.37}
+    angle: -123.41
+    support: 0
+  - rue: 146
+    place: {x: -665.71, y: 3.9, z: -188.36}
+    angle: -8.33
+    support: 0
+  - rue: 10
+    place: {x: -388.23, y: 4.15, z: -182.76}
+    angle: -46.94
+    support: 0
+  - rue: 141
+    place: {x: -402.12, y: 4.13, z: -188.23}
+    angle: 40.29
+    support: 0
+  - rue: 104
+    place: {x: -294.14, y: 3.93, z: -9.41}
+    angle: -47.99
+    support: 0
+  - rue: 153
+    place: {x: -294.23, y: 3.93, z: -10.8}
+    angle: -137.99
+    support: 0
+  - rue: 8
+    place: {x: -52.02, y: 4.79, z: -973.39}
+    angle: 127.46
+    support: 0
+  - rue: 126
+    place: {x: -462.99, y: 3.88, z: -103.48}
+    angle: 144.35
+    support: 0
+  - rue: 141
+    place: {x: -460.02, y: 3.97, z: -100.81}
+    angle: -125.9
+    support: 0
+  - rue: 9
+    place: {x: -374.81, y: 4.42, z: -378.67}
+    angle: 128.04
+    support: 0
+  - rue: 86
+    place: {x: -363.3, y: 4.48, z: -372.15}
+    angle: -141.98
+    support: 0
+  - rue: 121
+    place: {x: -401.22, y: 4.07, z: -190.43}
+    angle: 130.3
+    support: 0
+  - rue: 157
+    place: {x: -688.22, y: 4.61, z: -539.57}
+    angle: 128.59
+    support: 0
+  - rue: 100
+    place: {x: -548, y: 4.14, z: -153.41}
+    angle: -129.36
+    support: 0
+  - rue: 140
+    place: {x: -554.73, y: 4.09, z: -143.08}
+    angle: 140.78
+    support: 0
+  - rue: 9
+    place: {x: -552.39, y: 4.17, z: -277.42}
+    angle: -142.6
+    support: 0
+  - rue: 129
+    place: {x: -565.98, y: 4.13, z: -269.7}
+    angle: 149.17
+    support: 0
+  - rue: 102
+    place: {x: -365.89, y: 3.92, z: -176.03}
+    angle: -131.72
+    support: 0
+  - rue: 10
+    place: {x: -126.05, y: 4.02, z: 103.79}
+    angle: -51.15
+    support: 0
+  - rue: 84
+    place: {x: -119.97, y: 4.1, z: 111.89}
+    angle: -144.05
+    support: 0
+  - rue: 8
+    place: {x: -23.28, y: 4.81, z: -1065.58}
+    angle: -136.67
+    support: 0
+  - rue: 55
+    place: {x: -38.01, y: 4.8, z: -1076.67}
+    angle: 127.7
+    support: 0
+  - rue: 140
+    place: {x: -631.3, y: 4.02, z: -194.99}
+    angle: 141.62
+    support: 0
+  - rue: 173
+    place: {x: -166.37, y: 4.68, z: -1053.51}
+    angle: 127.89
+    support: 0
+  - rue: 100
+    place: {x: -435.06, y: 4.04, z: -248.54}
+    angle: -146.1
+    support: 0
+  - rue: 7
+    place: {x: -176, y: 4.34, z: -438.5}
+    angle: 114.79
+    support: 0
+  - rue: 159
+    place: {x: -176.66, y: 4.28, z: -437.25}
+    angle: 24.78
+    support: 0
+  - rue: 116
+    place: {x: -394.77, y: 4.11, z: -238.31}
+    angle: 30.58
+    support: 0
+  - rue: 141
+    place: {x: -437.76, y: 3.92, z: -133.42}
+    angle: -125.45
+    support: 0
+  - rue: 143
+    place: {x: -439.8, y: 3.93, z: -135.96}
+    angle: 134.55
+    support: 0
+  - rue: 2
+    place: {x: -13.59, y: 4.26, z: -7.78}
+    angle: 129.58
+    support: 0
+  - rue: 18
+    place: {x: -477.1, y: 4.09, z: -222.26}
+    angle: 130.67
+    support: 0
+  - rue: 137
+    place: {x: -557.03, y: 4.1, z: -194.92}
+    angle: -131.07
+    support: 0
+  - rue: 124
+    place: {x: -516.26, y: 4.13, z: -210.07}
+    angle: -41.26
+    support: 0
+  - rue: 143
+    place: {x: -472.07, y: 4.12, z: -163.95}
+    angle: 133.91
+    support: 0
+  - rue: 16
+    place: {x: 524.42, y: 4.3, z: 955.59}
+    angle: -63.74
+    support: 0
+  - rue: 6
+    place: {x: -301.62, y: 4.51, z: -487.99}
+    angle: -132.09
+    support: 0
+  - rue: 90
+    place: {x: -207.76, y: 4.55, z: -415.36}
+    angle: 97.76
+    support: 0
+  - rue: 159
+    place: {x: -195.82, y: 4.41, z: -429.08}
+    angle: 24.8
+    support: 0
+  - rue: 90
+    place: {x: -165.58, y: 4.21, z: -351.49}
+    angle: -65.52
+    support: 0
+  - rue: 162
+    place: {x: -164.84, y: 4.44, z: -338.26}
+    angle: -149.21
+    support: 0
+  - rue: 91
+    place: {x: -116.02, y: 4.33, z: -190.67}
+    angle: -49.84
+    support: 0
+  - rue: 148
+    place: {x: -31.31, y: 4.17, z: -164.98}
+    angle: 129.24
+    support: 0
+  - rue: 48
+    place: {x: -96.52, y: 4.3, z: -158.58}
+    angle: -139.38
+    support: 0
+  - rue: 91
+    place: {x: -95.45, y: 4.29, z: -166.55}
+    angle: -49.43
+    support: 0
+  - rue: 134
+    place: {x: -455.96, y: 3.96, z: -148.25}
+    angle: -130.82
+    support: 0
+  - rue: 2
+    place: {x: -107.96, y: 4.31, z: -147.8}
+    angle: -49.38
+    support: 0
+  - rue: 47
+    place: {x: -9.2, y: 4.17, z: -136.59}
+    angle: -139.76
+    support: 0
+  - rue: 148
+    place: {x: -8.08, y: 4.17, z: -140.27}
+    angle: -49.04
+    support: 0
+  - rue: 126
+    place: {x: -522.63, y: 4.09, z: -155.16}
+    angle: -37.45
+    support: 0
+  - rue: 128
+    place: {x: -517.01, y: 4.09, z: -150.84}
+    angle: -131.89
+    support: 0
+  - rue: 91
+    place: {x: -76.75, y: 4.27, z: -136.78}
+    angle: 129.93
+    support: 0
+  - rue: 134
+    place: {x: -484.33, y: 4.11, z: -123.55}
+    angle: 49.96
+    support: 0
+  - rue: 23
+    place: {x: -482.09, y: 4.08, z: -113.87}
+    angle: 53.19
+    support: 0
+  - rue: 104
+    place: {x: 14.04, y: 4.2, z: -108.69}
+    angle: 40.44
+    support: 0
+  - rue: 148
+    place: {x: 19.92, y: 4.17, z: -110.76}
+    angle: -50.42
+    support: 0
+  - rue: 140
+    place: {x: -490.83, y: 3.88, z: -103.48}
+    angle: -36.81
+    support: 0
+  - rue: 3
+    place: {x: -119.52, y: 4.29, z: -94.16}
+    angle: -59.95
+    support: 0
+  - rue: 133
+    place: {x: -136.46, y: 4.35, z: -81.72}
+    angle: -151.09
+    support: 0
+  - rue: 2
+    place: {x: -63.13, y: 4.26, z: -95.39}
+    angle: -50.11
+    support: 0
+  - rue: 101
+    place: {x: -35.24, y: 4.26, z: -35.55}
+    angle: 39.85
+    support: 0
+  - rue: 101
+    place: {x: -69.9, y: 4.3, z: -6.63}
+    angle: 39.85
+    support: 0
+  - rue: 71
+    place: {x: 126.17, y: 4.16, z: 14.21}
+    angle: 50.79
+    support: 0
+  - rue: 3
+    place: {x: -14.9, y: 4.42, z: 88.14}
+    angle: -61.19
+    support: 0
+  - rue: 21
+    place: {x: -17.35, y: 4.31, z: 83.43}
+    angle: 43.41
+    support: 0
+  - rue: 108
+    place: {x: -149.28, y: 3.69, z: 207.87}
+    angle: -57.28
+    support: 0
+  - rue: 31
+    place: {x: 161.77, y: 4.25, z: 358.44}
+    angle: -139.27
+    support: 0
+  - rue: 109
+    place: {x: 165.14, y: 4.34, z: 349.78}
+    angle: -52.61
+    support: 0
+  - rue: 112
+    place: {x: 32.97, y: 3.61, z: 494.73}
+    angle: -159.51
+    support: 0
+  - rue: 155
+    place: {x: 25.15, y: 3.62, z: 485.39}
+    angle: 107.01
+    support: 0
+  - rue: 94
+    place: {x: 2.99, y: 3.58, z: 509.8}
+    angle: -69.06
+    support: 0
+  - rue: 112
+    place: {x: 3.55, y: 3.68, z: 508.7}
+    angle: -159.06
+    support: 0
+  - rue: 12
+    place: {x: -395.39, y: 4.58, z: -568.19}
+    angle: 36.64
+    support: 0
+  - rue: 154
+    place: {x: -405.15, y: 4.58, z: -568.29}
+    angle: -54
+    support: 0
+  - rue: 43
+    place: {x: 464.06, y: 4.34, z: 841.72}
+    angle: 113.44
+    support: 0
+  - rue: 96
+    place: {x: 418.84, y: 4.34, z: 735.73}
+    angle: -141.34
+    support: 0
+  - rue: 29
+    place: {x: 109.84, y: 4.17, z: 68.72}
+    angle: 38.95
+    support: 0
+  - rue: 131
+    place: {x: 110.2, y: 4.07, z: 73.01}
+    angle: 130.09
+    support: 0
+  - rue: 131
+    place: {x: 175.03, y: 4.18, z: 151.66}
+    angle: 126.88
+    support: 0
+  - rue: 3
+    place: {x: -335.98, y: 4.46, z: -377.9}
+    angle: 128.37
+    support: 0
+  - rue: 86
+    place: {x: -463.36, y: 4.27, z: -303.68}
+    angle: -140.87
+    support: 0
+  - rue: 145
+    place: {x: -463.97, y: 4.25, z: -300.28}
+    angle: -50.87
+    support: 0
+  - rue: 137
+    place: {x: -589.66, y: 3.98, z: -182.18}
+    angle: 52.63
+    support: 0
+  - rue: 140
+    place: {x: -589.66, y: 4.04, z: -170.19}
+    angle: 147.62
+    support: 0
+  - rue: 36
+    place: {x: -685.32, y: 4.59, z: -460.4}
+    angle: 35.56
+    support: 0
+  - rue: 94
+    place: {x: -15.42, y: 3.62, z: 406.78}
+    angle: -157.08
+    support: 0
+  - rue: 155
+    place: {x: -14.16, y: 3.62, z: 407.17}
+    angle: 112.92
+    support: 0
+  - rue: 83
+    place: {x: 168.29, y: 4.3, z: 278.9}
+    angle: -48.85
+    support: 0
+  - rue: 110
+    place: {x: 168.68, y: 4.28, z: 277.7}
+    angle: -138.85
+    support: 0
+  - rue: 88
+    place: {x: 384.33, y: 4.25, z: 608.37}
+    angle: 39.3
+    support: 0
+  - rue: 109
+    place: {x: 378.13, y: 4.32, z: 612.62}
+    angle: 131.05
+    support: 0
+  - rue: 20
+    place: {x: 609.24, y: 4.28, z: 1004.84}
+    angle: 32.31
+    support: 0
+  - rue: 77
+    place: {x: 593.49, y: 4.2, z: 1013.08}
+    angle: 115.23
+    support: 0
+  - rue: 114
+    place: {x: 888.84, y: 4.28, z: 1036.79}
+    angle: -150.43
+    support: 0
+  - rue: 196
+    place: {x: 895.42, y: 4.28, z: 1040.87}
+    angle: 119.58
+    support: 0
+  - rue: 93
+    place: {x: 687.78, y: 4.34, z: 694.28}
+    angle: 28.91
+    support: 0
+  - rue: 103
+    place: {x: 687.77, y: 4.35, z: 692.92}
+    angle: 118.91
+    support: 0
+  - rue: 184
+    place: {x: -19.41, y: 4.66, z: -967.38}
+    angle: -141.5
+    support: 0
+  - rue: 86
+    place: {x: -348.47, y: 4.5, z: -383.75}
+    angle: -141.98
+    support: 0
+  - rue: 2
+    place: {x: -155.01, y: 4.36, z: -204.27}
+    angle: -49.78
+    support: 0
+  - rue: 38
+    place: {x: -57.7, y: 4.69, z: -690.8}
+    angle: 126.41
+    support: 0
+  - rue: 53
+    place: {x: 131.33, y: 4.79, z: -780.72}
+    angle: 38.67
+    support: 0
+  - rue: 172
+    place: {x: 130.12, y: 4.79, z: -780.93}
+    angle: -51.33
+    support: 0
+  - rue: 152
+    place: {x: -34.75, y: 3.96, z: 218.81}
+    angle: 130.1
+    support: 0
+  - rue: 206
+    place: {x: -20.15, y: 4.11, z: 215.42}
+    angle: -154.91
+    support: 0
+  - rue: 172
+    place: {x: 64.11, y: 4.88, z: -861.08}
+    angle: -52.26
+    support: 0
+  - rue: 45
+    place: {x: -28.44, y: 4.22, z: 141.64}
+    angle: -61.07
+    support: 0
+  - rue: 25
+    place: {x: -460.58, y: 4.03, z: -127.27}
+    angle: -42.8
+    support: 0
+  - rue: 17
+    place: {x: -502.52, y: 4.04, z: -129.17}
+    angle: -126.81
+    support: 0
+  - rue: 140
+    place: {x: -519.71, y: 4.04, z: -114.5}
+    angle: 140.78
+    support: 0
+  - rue: 128
+    place: {x: -498.03, y: 4.12, z: -180.91}
+    angle: 47.39
+    support: 0
+  - rue: 116
+    place: {x: -409.33, y: 3.99, z: -212.71}
+    angle: -146.19
+    support: 0
+  - rue: 49
+    place: {x: -206.02, y: 3.81, z: 77.06}
+    angle: 129.25
+    support: 0
+  - rue: 46
+    place: {x: -81.16, y: 4.09, z: 127.83}
+    angle: 43
+    support: 0
+  - rue: 152
+    place: {x: -66.51, y: 4.13, z: 119.74}
+    angle: -67.86
+    support: 0
+  - rue: 10
+    place: {x: -95.92, y: 3.98, z: 140.52}
+    angle: -49.66
+    support: 0
+  - rue: 5
+    place: {x: 180.8, y: 3.89, z: 633.74}
+    angle: 37.15
+    support: 0
+  - rue: 92
+    place: {x: 256.8, y: 4.28, z: 708.01}
+    angle: 142.17
+    support: 0
+  - rue: 22
+    place: {x: 596.93, y: 4.41, z: 1090.91}
+    angle: -57.5
+    support: 0
+  - rue: 41
+    place: {x: 158.82, y: 4.78, z: -852.59}
+    angle: -141.33
+    support: 0
+  - rue: 106
+    place: {x: -231.07, y: 4.38, z: -247.19}
+    angle: -147.82
+    support: 0
+  - rue: 32
+    place: {x: 765.51, y: 4.35, z: 911.87}
+    angle: -152.34
+    support: 0
+  - rue: 203
+    place: {x: 761.82, y: 4.35, z: 906.31}
+    angle: -58.53
+    support: 0
+  - rue: 138
+    place: {x: -469.06, y: 1.86, z: -457.81}
+    angle: 156.93
+    support: 1
+  - rue: 177
+    place: {x: -469.06, y: 1.5, z: -457.81}
+    angle: -25.59
+    support: 2
+  - rue: 9
+    place: {x: -714.76, y: 1.24, z: -207.27}
+    angle: 37.59
+    support: 1
+  - rue: 146
+    place: {x: -714.76, y: 0.88, z: -207.27}
+    angle: -1.39
+    support: 2
+  - rue: 151
+    place: {x: -679.61, y: 2.03, z: -511.63}
+    angle: 98.01
+    support: 1
+  - rue: 177
+    place: {x: -679.61, y: 1.67, z: -511.63}
+    angle: 177.9
+    support: 2
+  - rue: 146
+    place: {x: -820.9, y: 1.16, z: -219.44}
+    angle: 154.43
+    support: 1
+  - rue: 149
+    place: {x: -820.9, y: 0.8, z: -219.44}
+    angle: -142.03
+    support: 2
+  - rue: 197
+    place: {x: -821.95, y: 1.17, z: -226.65}
+    angle: -24.37
+    support: 1
+  - rue: 178
+    place: {x: -686.3, y: 1.98, z: -549.83}
+    angle: -140.63
+    support: 1
+  - rue: 173
+    place: {x: -62.93, y: 2.14, z: -993.89}
+    angle: -147.86
+    support: 1
+  - rue: 172
+    place: {x: 29.32, y: 2.15, z: -885.65}
+    angle: -22.09
+    support: 1
+  - rue: 149
+    place: {x: -656.18, y: 1.57, z: -356.04}
+    angle: 37.97
+    support: 1
+  - rue: 151
+    place: {x: -656.18, y: 1.21, z: -356.04}
+    angle: 106.02
+    support: 2
+  - rue: 12
+    place: {x: -495.54, y: 1.95, z: -481.51}
+    angle: 38.57
+    support: 1
+  - rue: 8
+    place: {x: -178.85, y: 2.06, z: -699.15}
+    angle: -108.97
+    support: 1
+  - rue: 65
+    place: {x: -178.85, y: 1.7, z: -699.15}
+    angle: -56.1
+    support: 2
+  - rue: 51
+    place: {x: 338.6, y: 2.13, z: -990.76}
+    angle: -143.88
+    support: 1
+  - rue: 55
+    place: {x: 8.27, y: 2.05, z: -1055.88}
+    angle: 75.38
+    support: 1
+  - rue: 194
+    place: {x: 8.27, y: 1.69, z: -1055.88}
+    angle: 126.47
+    support: 2
+  - rue: 52
+    place: {x: -137.56, y: 2.08, z: -1158.56}
+    angle: -126.37
+    support: 1
+  - rue: 170
+    place: {x: -137.56, y: 1.72, z: -1158.56}
+    angle: 124.18
+    support: 2
+  - rue: 52
+    place: {x: -650.99, y: 2.07, z: -762.15}
+    angle: 38.15
+    support: 1
+  - rue: 175
+    place: {x: -650.99, y: 1.71, z: -762.15}
+    angle: 127.45
+    support: 2
+  - rue: 52
+    place: {x: -889.76, y: 2.1, z: -576.05}
+    angle: 37.99
+    support: 1
+  - rue: 156
+    place: {x: -889.76, y: 1.74, z: -576.05}
+    angle: 127.83
+    support: 2
+  - rue: 192
+    place: {x: -675.5, y: 2.01, z: -564.88}
+    angle: 127.07
+    support: 1
+  - rue: 52
+    place: {x: -757.97, y: 2.08, z: -679.57}
+    angle: 37.66
+    support: 1
+  - rue: 192
+    place: {x: -757.97, y: 1.72, z: -679.57}
+    angle: 127.39
+    support: 2
+  - rue: 52
+    place: {x: -292.99, y: 2.07, z: -1042.13}
+    angle: 37.99
+    support: 1
+  - rue: 163
+    place: {x: -292.99, y: 1.71, z: -1042.13}
+    angle: 125.01
+    support: 2
+  - rue: 180
+    place: {x: -736.79, y: 2.05, z: -616.44}
+    angle: 38.33
+    support: 1
+  - rue: 192
+    place: {x: -715.86, y: 2.05, z: -626.35}
+    angle: -52.93
+    support: 1
+  - rue: 161
+    place: {x: -315.45, y: 2.07, z: -842.48}
+    angle: 127.63
+    support: 1
+  - rue: 181
+    place: {x: -889.54, y: 1.1, z: -283.24}
+    angle: 36.78
+    support: 1
+  - rue: 210
+    place: {x: -889.54, y: 0.74, z: -283.24}
+    angle: -32.69
+    support: 2
+  - rue: 181
+    place: {x: -744.26, y: 1.51, z: -385.24}
+    angle: -143.83
+    support: 1
+  - rue: 208
+    place: {x: -744.26, y: 1.15, z: -385.24}
+    angle: -51.87
+    support: 2
+  - rue: 207
+    place: {x: -356.98, y: 2.03, z: -807.01}
+    angle: 128.48
+    support: 1
+  - rue: 175
+    place: {x: -616.53, y: 2.09, z: -710.38}
+    angle: 127.45
+    support: 1
+  - rue: 180
+    place: {x: -616.53, y: 1.73, z: -710.38}
+    angle: 38
+    support: 2
+  - rue: 167
+    place: {x: -517.87, y: 2.03, z: -586.41}
+    angle: -141.38
+    support: 1
+  - rue: 175
+    place: {x: -517.87, y: 1.67, z: -586.41}
+    angle: -51.46
+    support: 2
+  - rue: 154
+    place: {x: -464.26, y: 1.88, z: -519.71}
+    angle: -143.07
+    support: 1
+  - rue: 175
+    place: {x: -464.26, y: 1.52, z: -519.71}
+    angle: -51.83
+    support: 2
+  - rue: 175
+    place: {x: -567.8, y: 2.06, z: -648.84}
+    angle: 128.41
+    support: 1
+  - rue: 178
+    place: {x: -567.8, y: 1.7, z: -648.84}
+    angle: -142.6
+    support: 2
+  - rue: 165
+    place: {x: -592.05, y: 2.04, z: -530.94}
+    angle: 156.42
+    support: 1
+  - rue: 167
+    place: {x: -592.05, y: 1.68, z: -530.94}
+    angle: -141.38
+    support: 2
+  - rue: 154
+    place: {x: -503.01, y: 2.05, z: -692.18}
+    angle: -51.85
+    support: 1
+  - rue: 178
+    place: {x: -503.01, y: 1.69, z: -692.18}
+    angle: -141.45
+    support: 2
+  - rue: 154
+    place: {x: -458.13, y: 2.01, z: -634.31}
+    angle: -52.21
+    support: 1
+  - rue: 167
+    place: {x: -458.13, y: 1.65, z: -634.31}
+    angle: 37.84
+    support: 2
+  - rue: 165
+    place: {x: -658.86, y: 2.03, z: -570.34}
+    angle: 125.69
+    support: 1
+  - rue: 165
+    place: {x: -497.15, y: 1.95, z: -496.23}
+    angle: -172.07
+    support: 1
+  - rue: 178
+    place: {x: -411.4, y: 2.06, z: -769.84}
+    angle: 38.88
+    support: 1
+  - rue: 202
+    place: {x: -411.4, y: 1.7, z: -769.84}
+    angle: 128.81
+    support: 2
+  - rue: 202
+    place: {x: -359.43, y: 2.07, z: -699.33}
+    angle: 128.81
+    support: 1
+  - rue: 207
+    place: {x: -359.43, y: 1.71, z: -699.33}
+    angle: -141.75
+    support: 2
+  - rue: 158
+    place: {x: -284.41, y: 2.04, z: -810.39}
+    angle: 37.25
+    support: 1
+  - rue: 161
+    place: {x: -284.41, y: 1.68, z: -810.39}
+    angle: 128.1
+    support: 2
+  - rue: 8
+    place: {x: -155.06, y: 2.09, z: -747.67}
+    angle: 40.72
+    support: 1
+  - rue: 163
+    place: {x: -196.54, y: 2.06, z: -908.8}
+    angle: 125.27
+    support: 1
+  - rue: 76
+    place: {x: -169.97, y: 1.75, z: -216.17}
+    angle: 39.87
+    support: 1
+  - rue: 7
+    place: {x: -188.69, y: 1.64, z: -488.43}
+    angle: -66.27
+    support: 1
+  - rue: 7
+    place: {x: 115.74, y: 1.5, z: -46.81}
+    angle: -58.12
+    support: 1
+  - rue: 4
+    place: {x: 667.57, y: 1.72, z: 1325.9}
+    angle: -151.13
+    support: 1
+  - rue: 58
+    place: {x: 667.57, y: 1.36, z: 1325.9}
+    angle: 118.49
+    support: 2
+  - rue: 3
+    place: {x: 661.61, y: 1.72, z: 1313.35}
+    angle: 105.64
+    support: 1
+  - rue: 80
+    place: {x: 693.89, y: 1.72, z: 1306.01}
+    angle: 17.14
+    support: 1
+  - rue: 80
+    place: {x: 892.35, y: 1.68, z: 1221.5}
+    angle: 23.41
+    support: 1
+  - rue: 117
+    place: {x: 892.35, y: 1.32, z: 1221.5}
+    angle: -60.42
+    support: 2
+  - rue: 4
+    place: {x: 159.25, y: 1.53, z: 1808.14}
+    angle: -139.6
+    support: 1
+  - rue: 209
+    place: {x: 159.25, y: 1.17, z: 1808.14}
+    angle: -51.26
+    support: 2
+  - rue: 1
+    place: {x: -304.35, y: 1.41, z: -92.54}
+    angle: -139.54
+    support: 1
+  - rue: 10
+    place: {x: -304.35, y: 1.05, z: -92.54}
+    angle: -48.3
+    support: 2
+  - rue: 144
+    place: {x: -124.67, y: 1.6, z: 11.27}
+    angle: 113.92
+    support: 1
+  - rue: 82
+    place: {x: 266.9, y: 1.56, z: 323.33}
+    angle: 40.27
+    support: 1
+  - rue: 7
+    place: {x: 529.33, y: 1.47, z: 490.81}
+    angle: -24.29
+    support: 1
+  - rue: 205
+    place: {x: -37.96, y: 0.99, z: 347.46}
+    angle: 30.31
+    support: 1
+  - rue: 103
+    place: {x: 771.8, y: 1.63, z: 814.17}
+    angle: -83.67
+    support: 1
+  - rue: 201
+    place: {x: 786.69, y: 1.63, z: 968.51}
+    angle: -148.47
+    support: 1
+  - rue: 115
+    place: {x: 551.84, y: 1.73, z: 1346.65}
+    angle: -148.77
+    support: 1
+  - rue: 160
+    place: {x: 551.84, y: 1.37, z: 1346.65}
+    angle: -60.6
+    support: 2
+  - rue: 4
+    place: {x: 580.53, y: 1.71, z: 1406.46}
+    angle: -138.52
+    support: 1
+  - rue: 160
+    place: {x: 580.53, y: 1.35, z: 1406.46}
+    angle: -60.05
+    support: 2
+  - rue: 74
+    place: {x: 381.89, y: 1.37, z: 1052.44}
+    angle: 165.85
+    support: 1
+  - rue: 200
+    place: {x: 381.89, y: 1.01, z: 1052.44}
+    angle: -63.32
+    support: 2
+  - rue: 77
+    place: {x: 675.92, y: 1.56, z: 1147.32}
+    angle: 120.37
+    support: 1
+  - rue: 3
+    place: {x: 597.93, y: 1.73, z: 1193.78}
+    angle: 120.91
+    support: 1
+  - rue: 114
+    place: {x: 597.93, y: 1.37, z: 1193.78}
+    angle: -149.06
+    support: 2
+  - rue: 73
+    place: {x: 542.16, y: 1.73, z: 1227.42}
+    angle: 121.27
+    support: 1
+  - rue: 114
+    place: {x: 542.16, y: 1.37, z: 1227.42}
+    angle: -148.5
+    support: 2
+  - rue: 114
+    place: {x: 502.38, y: 1.69, z: 1261.47}
+    angle: -148.37
+    support: 1
+  - rue: 160
+    place: {x: 502.38, y: 1.33, z: 1261.47}
+    angle: -61.95
+    support: 2
+  - rue: 115
+    place: {x: 893.66, y: 1.65, z: 1132.24}
+    angle: 29.04
+    support: 1
+  - rue: 203
+    place: {x: 893.66, y: 1.29, z: 1132.24}
+    angle: -59.83
+    support: 2
+  - rue: 99
+    place: {x: 796.73, y: 1.62, z: 1190.42}
+    angle: 120.9
+    support: 1
+  - rue: 115
+    place: {x: 796.73, y: 1.26, z: 1190.42}
+    angle: -148.33
+    support: 2
+  - rue: 115
+    place: {x: 853.12, y: 1.68, z: 1155.7}
+    angle: 30.13
+    support: 1
+  - rue: 117
+    place: {x: 853.12, y: 1.32, z: 1155.7}
+    angle: -56.53
+    support: 2
+  - rue: 77
+    place: {x: 731.08, y: 1.6, z: 1238.7}
+    angle: 122.45
+    support: 1
+  - rue: 115
+    place: {x: 731.08, y: 1.24, z: 1238.7}
+    angle: -148.7
+    support: 2
+  - rue: 73
+    place: {x: 600.85, y: 1.76, z: 1306.4}
+    angle: -57.12
+    support: 1
+  - rue: 115
+    place: {x: 600.85, y: 1.4, z: 1306.4}
+    angle: -149.05
+    support: 2
+  - rue: 77
+    place: {x: 765.23, y: 1.56, z: 1278.71}
+    angle: -57.55
+    support: 1
+  - rue: 80
+    place: {x: 765.23, y: 1.2, z: 1278.71}
+    angle: 18.08
+    support: 2
+  - rue: 73
+    place: {x: 625.63, y: 1.72, z: 1352.25}
+    angle: 132.33
+    support: 1
+  - rue: 11
+    place: {x: 228.63, y: 1.39, z: 1024.68}
+    angle: -165.94
+    support: 1
+  - rue: 68
+    place: {x: 228.63, y: 1.03, z: 1024.68}
+    angle: 168.45
+    support: 2
+  - rue: 63
+    place: {x: -1227.04, y: 0.55, z: 221.8}
+    angle: 100.47
+    support: 1
+  - rue: 69
+    place: {x: -1227.04, y: 0.19, z: 221.8}
+    angle: 143.2
+    support: 2
+  - rue: 9
+    place: {x: -1216.78, y: 0.56, z: 220.9}
+    angle: -132.4
+    support: 1
+  - rue: 69
+    place: {x: 212.17, y: 1.37, z: 994.09}
+    angle: 109.21
+    support: 1
+  - rue: 68
+    place: {x: 240.36, y: 1.37, z: 974.57}
+    angle: -9
+    support: 1
+  - rue: 27
+    place: {x: -407.65, y: 1.6, z: -273.7}
+    angle: -53.37
+    support: 1
+  - rue: 145
+    place: {x: -436.61, y: 1.52, z: -262.47}
+    angle: 128.59
+    support: 1
+  - rue: 9
+    place: {x: -495, y: 1.67, z: -337.38}
+    angle: 37.23
+    support: 1
+  - rue: 105
+    place: {x: 143.59, y: 1.51, z: 1558.73}
+    angle: -54.44
+    support: 1
+  - rue: 193
+    place: {x: 143.59, y: 1.15, z: 1558.73}
+    angle: -149.65
+    support: 2
+  - rue: 113
+    place: {x: 13.12, y: 1.47, z: 1652.59}
+    angle: 125.69
+    support: 1
+  - rue: 193
+    place: {x: 13.12, y: 1.11, z: 1652.59}
+    angle: 35.51
+    support: 2
+  - rue: 60
+    place: {x: -86.31, y: 1.37, z: 1516.39}
+    angle: -174.12
+    support: 1
+  - rue: 113
+    place: {x: -86.31, y: 1.01, z: 1516.39}
+    angle: 126.55
+    support: 2
+  - rue: 79
+    place: {x: -362.84, y: 1.29, z: 1539.49}
+    angle: -55.5
+    support: 1
+  - rue: 119
+    place: {x: -362.84, y: 0.93, z: 1539.49}
+    angle: 34.88
+    support: 2
+  - rue: 98
+    place: {x: 213.85, y: 1.5, z: 1496.79}
+    angle: -145.63
+    support: 1
+  - rue: 118
+    place: {x: 213.85, y: 1.14, z: 1496.79}
+    angle: 127.98
+    support: 2
+  - rue: 75
+    place: {x: -566.13, y: 1.26, z: 1685.6}
+    angle: -54.39
+    support: 1
+  - rue: 119
+    place: {x: -566.13, y: 0.9, z: 1685.6}
+    angle: 31.82
+    support: 2
+  - rue: 56
+    place: {x: -486.91, y: 1.31, z: 1796.71}
+    angle: -135.65
+    support: 1
+  - rue: 75
+    place: {x: -486.91, y: 0.95, z: 1796.71}
+    angle: 124.54
+    support: 2
+  - rue: 107
+    place: {x: -16.37, y: 1.44, z: 1611.01}
+    angle: -145.79
+    support: 1
+  - rue: 113
+    place: {x: -16.37, y: 1.08, z: 1611.01}
+    angle: 125.69
+    support: 2
+  - rue: 105
+    place: {x: 67.43, y: 1.42, z: 1471.13}
+    angle: 127.81
+    support: 1
+  - rue: 122
+    place: {x: 67.43, y: 1.06, z: 1471.13}
+    angle: -51.91
+    support: 2
+  - rue: 118
+    place: {x: 122.33, y: 1.43, z: 1355.39}
+    angle: -54.69
+    support: 1
+  - rue: 147
+    place: {x: 122.33, y: 1.07, z: 1355.39}
+    angle: 35.02
+    support: 2
+  - rue: 59
+    place: {x: -618.4, y: 1.28, z: 1865.26}
+    angle: -43.42
+    support: 1
+  - rue: 147
+    place: {x: -618.4, y: 0.92, z: 1865.26}
+    angle: -145.88
+    support: 2
+  - rue: 147
+    place: {x: -508.05, y: 1.32, z: 1797}
+    angle: -142.33
+    support: 1
+  - rue: 118
+    place: {x: 50.6, y: 1.34, z: 1252.54}
+    angle: -55.11
+    support: 1
+  - rue: 119
+    place: {x: 50.6, y: 0.98, z: 1252.54}
+    angle: 34.72
+    support: 2
+  - rue: 57
+    place: {x: -306.81, y: 1.31, z: 1648.29}
+    angle: 95.56
+    support: 1
+  - rue: 147
+    place: {x: -306.81, y: 0.95, z: 1648.29}
+    angle: 34.92
+    support: 2
+  - rue: 147
+    place: {x: -98.51, y: 1.34, z: 1510.91}
+    angle: -144.13
+    support: 1
+  - rue: 119
+    place: {x: -635.12, y: 1.31, z: 1864.22}
+    angle: -51.63
+    support: 1
+  - rue: 4
+    place: {x: 332.73, y: 1.6, z: 1644.32}
+    angle: -136.37
+    support: 1
+  - rue: 118
+    place: {x: 332.73, y: 1.24, z: 1644.32}
+    angle: -51.8
+    support: 2
+  - rue: 79
+    place: {x: -279.89, y: 1.31, z: 1652.44}
+    angle: -56.39
+    support: 1
+  - rue: 105
+    place: {x: 154.14, y: 1.49, z: 1412.31}
+    angle: -144.61
+    support: 1
+  - rue: 118
+    place: {x: 154.14, y: 1.13, z: 1412.31}
+    angle: 125.21
+    support: 2
+  - rue: 98
+    place: {x: 132.3, y: 1.49, z: 1542.66}
+    angle: 33.96
+    support: 1
+  - rue: 79
+    place: {x: -225.41, y: 1.34, z: 1745.7}
+    angle: 124.71
+    support: 1
+  - rue: 107
+    place: {x: -225.41, y: 0.98, z: 1745.7}
+    angle: 34.97
+    support: 2
+  - rue: 113
+    place: {x: -152.7, y: 1.27, z: 1395.97}
+    angle: -56.54
+    support: 1
+  - rue: 119
+    place: {x: -152.7, y: 0.91, z: 1395.97}
+    angle: 33.63
+    support: 2
+  - rue: 161
+    place: {x: -358.24, y: 2.08, z: -906.56}
+    angle: -53.01
+    support: 1
+  - rue: 180
+    place: {x: -358.24, y: 1.72, z: -906.56}
+    angle: 35.24
+    support: 2
+  - rue: 193
+    place: {x: 180.32, y: 1.53, z: 1519.42}
+    angle: -58.36
+    support: 1
+  - rue: 180
+    place: {x: -492.47, y: 2.07, z: -804.57}
+    angle: -141.98
+    support: 1
+  - rue: 188
+    place: {x: -492.47, y: 1.71, z: -804.57}
+    angle: -52.21
+    support: 2
+  - rue: 64
+    place: {x: 499.13, y: 1.7, z: 1438.75}
+    angle: 78.21
+    support: 1
+  - rue: 68
+    place: {x: 499.13, y: 1.34, z: 1438.75}
+    angle: -68.99
+    support: 2
+  - rue: 149
+    place: {x: -615.06, y: 1.8, z: -389.36}
+    angle: 39.06
+    support: 1
+  - rue: 169
+    place: {x: -417.98, y: 2.06, z: -938.52}
+    angle: -52.4
+    support: 1
+  - rue: 10
+    place: {x: -263.13, y: 1.37, z: -43.55}
+    angle: -47.62
+    support: 1
+  - rue: 129
+    place: {x: -474.18, y: 1.54, z: -249.05}
+    angle: -45
+    support: 1
+  - rue: 4
+    place: {x: 500.3, y: 1.71, z: 1453.26}
+    angle: 61.73
+    support: 1
+  - rue: 9
+    place: {x: -927.61, y: 0.57, z: -35.99}
+    angle: -154.15
+    support: 1
+  - rue: 66
+    place: {x: -927.61, y: 0.21, z: -35.99}
+    angle: -2.03
+    support: 2
+  - rue: 11
+    place: {x: -16.62, y: 1.2, z: 1159.31}
+    angle: 31.96
+    support: 1
+  - rue: 118
+    place: {x: -16.62, y: 0.84, z: 1159.31}
+    angle: 124.91
+    support: 2
+  - rue: 9
+    place: {x: -435.82, y: 1.78, z: -431.47}
+    angle: -156.87
+    support: 1
+  - rue: 169
+    place: {x: -387.98, y: 2.05, z: -890.87}
+    angle: 127.6
+    support: 1
+  - rue: 0
+    place: {x: 79.23, y: 1.46, z: -84.46}
+    angle: -140.99
+    support: 1
+  - rue: 7
+    place: {x: 79.23, y: 1.1, z: -84.46}
+    angle: 128.37
+    support: 2
+  - rue: 158
+    place: {x: -53.57, y: 2.14, z: -984.01}
+    angle: -142.75
+    support: 1
+  - rue: 70
+    place: {x: -959.75, y: 0.6, z: -37.51}
+    angle: 140.64
+    support: 1
+  - rue: 166
+    place: {x: -405.63, y: 2.08, z: -948.63}
+    angle: -55.59
+    support: 1
+  - rue: 106
+    place: {x: -427.74, y: 1.19, z: -46.79}
+    angle: 57.37
+    support: 1
+  - rue: 146
+    place: {x: -427.74, y: 0.83, z: -46.79}
+    angle: 30.31
+    support: 2
+  - rue: 187
+    place: {x: -478.11, y: 2.02, z: -718.08}
+    angle: 123.56
+    support: 1
+  - rue: 171
+    place: {x: -120.07, y: 1.8, z: -611.49}
+    angle: -93.02
+    support: 1
+  - rue: 199
+    place: {x: -120.07, y: 1.44, z: -611.49}
+    angle: 17.5
+    support: 2
+  - rue: 166
+    place: {x: -371.93, y: 2.09, z: -903.01}
+    angle: -52.48
+    support: 1
+  - rue: 163
+    place: {x: -256.36, y: 2.06, z: -987.5}
+    angle: 127.49
+    support: 1
+  - rue: 170
+    place: {x: -256.36, y: 1.7, z: -987.5}
+    angle: -142.19
+    support: 2
+  - rue: 189
+    place: {x: -122.99, y: 1.73, z: -563.25}
+    angle: 172.56
+    support: 1
+  - rue: 187
+    place: {x: -516.62, y: 2.04, z: -785.69}
+    angle: -56.44
+    support: 1
+  - rue: 170
+    place: {x: -162.48, y: 2.09, z: -1055.63}
+    angle: -142.2
+    support: 1
+  - rue: 121
+    place: {x: -446.54, y: 1.5, z: -251.83}
+    angle: 128.63
+    support: 1
+  - rue: 54
+    place: {x: -68.79, y: 2.07, z: -1119.77}
+    angle: 30.19
+    support: 1
+  - rue: 55
+    place: {x: -68.79, y: 1.71, z: -1119.77}
+    angle: 125.61
+    support: 2
+  - rue: 149
+    place: {x: -537.07, y: 1.98, z: -449.37}
+    angle: 37.97
+    support: 1
+  - rue: 190
+    place: {x: -537.07, y: 1.62, z: -449.37}
+    angle: 127.39
+    support: 2
+  - rue: 9
+    place: {x: -975.76, y: 0.55, z: -7.41}
+    angle: 64.51
+    support: 1
+  - rue: 66
+    place: {x: -975.76, y: 0.19, z: -7.41}
+    angle: 103.2
+    support: 2
+  - rue: 9
+    place: {x: -623.15, y: 1.44, z: -287.36}
+    angle: -134.41
+    support: 1
+  - rue: 151
+    place: {x: -623.15, y: 1.08, z: -287.36}
+    angle: 146.79
+    support: 2
+  - rue: 62
+    place: {x: -767.12, y: 1.26, z: 1861.54}
+    angle: 148.57
+    support: 1
+  - rue: 168
+    place: {x: -767.12, y: 0.9, z: 1861.54}
+    angle: 50.22
+    support: 2
+  - rue: 0
+    place: {x: -6.17, y: 1.63, z: -17.57}
+    angle: 41.18
+    support: 1
+  - rue: 18
+    place: {x: -469.48, y: 1.43, z: -171.04}
+    angle: 44.91
+    support: 1
+  - rue: 156
+    place: {x: -851.3, y: 2.03, z: -520.19}
+    angle: 134.81
+    support: 1
+  - rue: 180
+    place: {x: -851.3, y: 1.67, z: -520.19}
+    angle: -141.58
+    support: 2
+  - rue: 35
+    place: {x: -661.14, y: 2.08, z: -514.77}
+    angle: -81.09
+    support: 1
+  - rue: 174
+    place: {x: -839.75, y: 2.01, z: -509.84}
+    angle: -141.89
+    support: 1
+  - rue: 178
+    place: {x: -800.38, y: 1.81, z: -465.76}
+    angle: 38.15
+    support: 1
+  - rue: 208
+    place: {x: -800.38, y: 1.45, z: -465.76}
+    angle: 127.02
+    support: 2
+  - rue: 34
+    place: {x: -1077.15, y: 1.43, z: -458.84}
+    angle: -139.74
+    support: 1
+  - rue: 197
+    place: {x: -1077.15, y: 1.07, z: -458.84}
+    angle: -51.37
+    support: 2
+  - rue: 178
+    place: {x: -869.05, y: 1.58, z: -411.81}
+    angle: 38.15
+    support: 1
+  - rue: 191
+    place: {x: -869.05, y: 1.22, z: -411.81}
+    angle: 128.65
+    support: 2
+  - rue: 174
+    place: {x: -1010.5, y: 1.3, z: -382.8}
+    angle: 33.81
+    support: 1
+  - rue: 197
+    place: {x: -1010.5, y: 0.94, z: -382.8}
+    angle: -51.08
+    support: 2
+  - rue: 181
+    place: {x: -811.49, y: 1.3, z: -341.54}
+    angle: 36.17
+    support: 1
+  - rue: 191
+    place: {x: -811.49, y: 0.94, z: -341.54}
+    angle: -51.35
+    support: 2
+  - rue: 15
+    place: {x: 522.7, y: 1.67, z: 971.5}
+    angle: 119.5
+    support: 1
+  - rue: 6
+    place: {x: -180.18, y: 2.03, z: -694.56}
+    angle: -93.07
+    support: 1
+  - rue: 6
+    place: {x: -204.57, y: 1.91, z: -606.72}
+    angle: 70.08
+    support: 1
+  - rue: 67
+    place: {x: -204.57, y: 1.55, z: -606.72}
+    angle: 25.71
+    support: 2
+  - rue: 199
+    place: {x: -182.17, y: 1.78, z: -589.21}
+    angle: -151.88
+    support: 1
+  - rue: 7
+    place: {x: -192.73, y: 1.79, z: -574.48}
+    angle: -95.91
+    support: 1
+  - rue: 6
+    place: {x: -388.8, y: 1.78, z: -462.15}
+    angle: 47.11
+    support: 1
+  - rue: 61
+    place: {x: -388.8, y: 1.42, z: -462.15}
+    angle: -174.79
+    support: 2
+  - rue: 177
+    place: {x: -396.15, y: 1.77, z: -459.97}
+    angle: -17.17
+    support: 1
+  - rue: 3
+    place: {x: -365.31, y: 1.79, z: -429.98}
+    angle: 124.22
+    support: 1
+  - rue: 9
+    place: {x: -392.29, y: 1.77, z: -417.94}
+    angle: -158.64
+    support: 1
+  - rue: 211
+    place: {x: -731.55, y: 1.3, z: -155.31}
+    angle: 153.5
+    support: 1
+  - rue: 120
+    place: {x: -12.34, y: 1.42, z: 1470.26}
+    angle: -18.38
+    support: 1
+  - rue: 209
+    place: {x: -12.34, y: 1.06, z: 1470.26}
+    angle: 36.12
+    support: 2
+  - rue: 209
+    place: {x: 28.39, y: 1.45, z: 1650.9}
+    angle: 129.18
+    support: 1
+  - rue: 37
+    place: {x: -295.26, y: 1.9, z: -501.92}
+    angle: -62.63
+    support: 1
+  - rue: 30
+    place: {x: -326.92, y: 1.84, z: -337.57}
+    angle: -54.21
+    support: 1
+  - rue: 47
+    place: {x: -65.78, y: 1.62, z: -89.09}
+    angle: -138.22
+    support: 1
+  - rue: 201
+    place: {x: 500.9, y: 1.67, z: 1128.4}
+    angle: 30.52
+    support: 1
+  - rue: 52
+    place: {x: -533.25, y: 2.05, z: -849.01}
+    angle: -142.69
+    support: 1
+  - rue: 188
+    place: {x: -533.25, y: 1.69, z: -849.01}
+    angle: -51.94
+    support: 2
+  - rue: 26
+    place: {x: 409.05, y: 1.64, z: 740.8}
+    angle: -57.67
+    support: 1
+  - rue: 50
+    place: {x: -321.99, y: 1.87, z: -390.83}
+    angle: 41.84
+    support: 1
+  - rue: 151
+    place: {x: -665.05, y: 1.97, z: -457.96}
+    angle: -80.31
+    support: 1
+  - rue: 115
+    place: {x: 648.4, y: 1.72, z: 1278.62}
+    angle: 28.7
+    support: 1
+  - rue: 8
+    place: {x: -94.92, y: 2.13, z: -777.89}
+    angle: -141.75
+    support: 1
+  - rue: 199
+    place: {x: -94.92, y: 1.77, z: -777.89}
+    angle: 127.1
+    support: 2
+  - rue: 40
+    place: {x: 24.62, y: 2.19, z: -872.79}
+    angle: -28.19
+    support: 1
+  - rue: 44
+    place: {x: -15.13, y: 2.18, z: -857.36}
+    angle: 126
+    support: 1
+  - rue: 149
+    place: {x: -493.03, y: 1.93, z: -469.45}
+    angle: 166.44
+    support: 1
+  - rue: 189
+    place: {x: -61.3, y: 1.87, z: -615.3}
+    angle: -125.55
+    support: 1
+  - rue: 199
+    place: {x: -61.3, y: 1.51, z: -615.3}
+    angle: 18.99
+    support: 2
+  - rue: 179
+    place: {x: -48.23, y: 1.97, z: -686.41}
+    angle: -139.64
+    support: 1
+  - rue: 38
+    place: {x: -108.36, y: 2.12, z: -767.57}
+    angle: -49.93
+    support: 1
+  - rue: 104
+    place: {x: -395.84, y: 1.12, z: -30.81}
+    angle: -30.06
+    support: 1
+  - rue: 183
+    place: {x: 56.67, y: 2.15, z: -867.65}
+    angle: 37.71
+    support: 1
+  - rue: 24
+    place: {x: -106.41, y: 1.32, z: 1466.42}
+    angle: -144.02
+    support: 1
+  - rue: 113
+    place: {x: -106.41, y: 0.96, z: 1466.42}
+    angle: -56.54
+    support: 2
+  - rue: 183
+    place: {x: 156.69, y: 2.06, z: -861.77}
+    angle: -45.87
+    support: 1
+  - rue: 19
+    place: {x: -337.05, y: 1.25, z: 1512.28}
+    angle: -58.74
+    support: 1
+  - rue: 39
+    place: {x: 315.66, y: 1.59, z: 1660.95}
+    angle: -88.14
+    support: 1
+  - rue: 120
+    place: {x: 49.86, y: 1.39, z: 1448.8}
+    angle: -142.09
+    support: 1
+  - rue: 1
+    place: {x: -200.41, y: 1.77, z: -198.23}
+    angle: 59.03
+    support: 1
+  - rue: 179
+    place: {x: -99.81, y: 2.03, z: -749.92}
+    angle: -143.66
+    support: 1
+  - rue: 13
+    place: {x: -881.46, y: 0.35, z: 181}
+    angle: 152.72
+    support: 1
+  - rue: 14
+    place: {x: 46.6, y: 0.79, z: 930.89}
+    angle: -113.48
+    support: 1
+  - rue: 33
+    place: {x: -1457.06, y: 3.6, z: 50.97}
+    angle: 64.76
+    support: 0

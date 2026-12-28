@@ -51,7 +51,20 @@ Les petites allées, les parkings et les passages n'ont pas de nom à eux : ils 
 - **Voir :** `docs/Cartes/LIEUX.svg`. En vert, un vrai nom. En violet penché, un nom inventé.
 - **Relire en tableau :** `docs/Cartes/RUES.csv` : quartier, longueur, largeur, revêtement, état, nombre de coins.
 - **Corriger :** change la ligne dans `docs/Cartes/noms_rues.csv` (`voie` est le numéro OpenStreetMap), mets l'origine à `document`, puis menu **Tunis Noir → Ville → Registre des lieux**.
-- **Poser les panneaux plus tard :** `LieuxVille.Actif.coins` donne chaque coin où deux rues se croisent, avec la rue, la place et la direction. `RueEn(place, out rue)` donne la rue où l'on se trouve : utile aussi pour le téléphone et le GPS. Aucun panneau n'est encore posé dans la ville.
+- **Dans le code :** `LieuxVille.Actif.panneaux` donne chaque plaque posée, `coins` chaque croisement, et `RueEn(place, out rue)` la rue où l'on se trouve : utile aussi pour le téléphone et le GPS.
+
+### Les plaques de rue, et comment mettre la tienne
+
+648 plaques sont posées : au coin des rues, sur le premier mur qui regarde la rue, ou sur un poteau quand il n'y a pas de mur. Elles se montrent à moins de 90 m. **Elles sont provisoires** : une simple boîte bleue.
+
+Pour mettre ton modèle Blender :
+
+1. Dans Blender : la plaque debout, face vers **-Y**, origine au centre de la plaque, dos contre le mur. Taille actuelle : 80 × 32 cm, à changer si tu veux. Exporte en FBX dans `Assets/Ville/Panneaux/`.
+2. Dans Unity, ouvre `Plaque au mur` (et `Plaque sur poteau`, où l'origine est au pied du poteau, la plaque à 2,70 m).
+3. Mets ton modèle à la place de l'enfant **Modele**. Garde les enfants **Nom** : ce sont les rectangles transparents où le jeu écrit la rue. Cale-les juste devant ta plaque.
+4. C'est tout : les 648 plaques changent. L'outil ne refait jamais un prefab qui existe déjà.
+
+N'écris pas de nom sur ton modèle : le jeu écrit le bon. La couleur des lettres est dans la matière `Nom de rue`. Si un nom change dans `noms_rues.csv`, le menu **Tunis Noir → Ville → Redessiner les plaques de rue** refait tout.
 
 ## Ce que le document PGES a changé
 
