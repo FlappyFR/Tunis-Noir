@@ -276,12 +276,12 @@ commerce : - | - | non
 adresse : 3 | Impasse El Bayrouni | Khereddine
 nature : ImmeubleModerne | Moderne | logement | 1968 | -
 forme : maison | Suppose
-etat : 58.684 | 60 | 0 | 0 | 279.117 | 0
+etat : 58.684 | 60 | 0 | 0 | 279.095 | 0
 reel : oui | 0
 source : satellite (Google) | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
-contour : 639.626,1008.704 630.058,1014.273 628.014,1010.458 633.448,1007.547 628.755,999.485 632.867,997.092
+contour : 639.626,1008.704 630.058,1014.273 628.014,1010.458 633.448,1007.547 628.824,999.604 632.979,997.285
 niveau : 0 | 6.4 | 30 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0

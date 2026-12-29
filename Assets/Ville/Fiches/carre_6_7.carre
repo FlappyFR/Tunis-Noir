@@ -151,7 +151,7 @@ partage : -1 | 0 | -1
 commerce : - | - | non
 == 1365637996
 adresse : 13 | Rue du Général Khaireddine | Khereddine
-nature : MaisonItalienne | ArtDeco | logement | 1947 | -
+nature : MaisonEtapes | Etapes | logement | 1980 | -
 forme : immeuble | Suppose
 etat : 65.78 | 60 | 0 | 0 | 113.145 | 0
 reel : oui | 0
@@ -159,7 +159,7 @@ source : - | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 652.138,752.058 658.459,763.721 646.451,770.228 640.25,758.784
-niveau : 0 | 11.6 | 28 | lisse | -
+niveau : 0 | 9.3 | 28 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -200,12 +200,12 @@ commerce : - | - | non
 adresse : 11 | Rue du Général Khaireddine | Khereddine
 nature : MaisonEtapes | Etapes | logement | 1980 | -
 forme : immeuble | Suppose
-etat : 59.962 | 60 | 0 | 0 | 106.166 | 0
+etat : 59.959 | 60 | 0 | 0 | 106.202 | 0
 reel : oui | 0
 source : satellite (Google) | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
-contour : 656.152,749.787 646.476,755.261 643.829,750.775 641.568,752.11 632.67,737.032 644.504,730.049
+contour : 648.873,737.452 656.152,749.787 646.476,755.261 643.829,750.775 641.568,752.11 632.67,737.032 644.18,730.24
 niveau : 0 | 6.2 | 31 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0

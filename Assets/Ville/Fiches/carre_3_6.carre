@@ -184,12 +184,12 @@ commerce : - | - | non
 adresse : 24 | Rue Ibn Khaldoun | Casino
 nature : Annexe | Italien | logement | 1889 | -
 forme : annexe | Suppose
-etat : 49.672 | 60 | 0 | 0 | 172.659 | 0
+etat : 49.657 | 60 | 0 | 0 | 173.02 | 0
 reel : non | 0
 source : satellite (Google) | -
 jeu : non | non | - | ferme | habite
 bloc : oui
-contour : 393.83,617.537 392.359,618.107 389.318,614.404 389.173,614.03 392.037,612.92
+contour : 393.83,617.537 392.359,618.107 390.194,615.471 392.254,613.478
 niveau : 0 | 2.573 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0

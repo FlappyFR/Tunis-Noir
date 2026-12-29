@@ -6,12 +6,12 @@ adresse : 2 | Rue du Travail | Khereddine
 nature : Annexe | Etapes | atelier | 1990 | usine
 forme : annexe | Suppose
 lieu : usine | Terrain | w93164427
-etat : 23.241 | 60 | 0 | 0 | 1022.712 | 0
+etat : 23.241 | 60 | 0 | 0 | 1022.673 | 0
 reel : non | 0
 source : satellite (Microsoft) | -
 jeu : non | non | - | ferme | habite
 bloc : oui
-contour : -37.389,1501.899 -43.421,1506.948 -46.164,1503.671 -40.132,1498.622
+contour : -37.389,1501.899 -43.421,1506.948 -45.924,1503.862 -45.144,1502.818 -40.132,1498.622
 niveau : 0 | 2.712 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0

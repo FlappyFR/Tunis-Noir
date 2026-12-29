@@ -23,12 +23,12 @@ adresse : 3 | Rue Platon | Khereddine
 nature : Atelier | Moderne | atelier | 1957 | usine
 forme : entrepôt | Suppose
 lieu : usine | Terrain | w93164427
-etat : 65.631 | 60 | 0 | 0 | 1670.853 | 0
+etat : 65.631 | 60 | 0 | 0 | 1670.992 | 0
 reel : oui | 0
 source : satellite (Microsoft) | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
-contour : -633.939,1784.856 -616.603,1787.325 -615.438,1787.67 -617.771,1802.606 -639.131,1799.31 -636.838,1784.577
+contour : -633.939,1784.856 -618.299,1787.083 -617.004,1788.177 -615.789,1789.918 -617.486,1800.78 -618.751,1801.833 -619.805,1802.292 -639.131,1799.31 -636.838,1784.577
 niveau : 0 | 5.156 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0

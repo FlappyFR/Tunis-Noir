@@ -163,7 +163,7 @@ familles : 0 | 0 | - | - | - | - | -
 partage : -1 | 0 | -1
 commerce : - | - | non
 == 9000000241
-adresse : 18 | Rue de la Gare | Khereddine
+adresse : 16 | Rue de la Gare | Khereddine
 nature : MaisonEtapes | Etapes | logement | 1981 | -
 forme : maison | Suppose
 etat : 27.918 | 60 | 0 | 0 | 460.27 | 0
@@ -189,22 +189,6 @@ jeu : non | non | - | ferme | habite
 bloc : oui
 contour : 451.585,1188.746 454.386,1187.252 457.686,1193.439 454.886,1194.933
 niveau : 0 | 2.694 | 28 | lisse | -
-toit : Low | 0 | 0.25 | - | - | - | gris
-bas : 0 | 0 | peint | 0
-familles : 0 | 0 | - | - | - | - | -
-partage : -1 | 0 | -1
-commerce : - | - | non
-== 9000000269
-adresse : 16 | Rue de la Gare | Khereddine
-nature : Annexe | Etapes | logement | 1968 | -
-forme : annexe | Suppose
-etat : 30.462 | 60 | 0 | 0 | 471.27 | 0
-reel : non | 0
-source : satellite (Google) | -
-jeu : non | non | - | ferme | habite
-bloc : oui
-contour : 466.778,1188.602 464.939,1189.419 462.508,1185.133 464.788,1184.12
-niveau : 0 | 2.875 | 32 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -

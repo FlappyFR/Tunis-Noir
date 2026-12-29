@@ -149,15 +149,16 @@ partage : -1 | 0 | -1
 commerce : - | - | non
 == 9000000212
 adresse : 52 | Rue Mohamed Ali | Khereddine
-nature : ImmeubleModerne | Recent | logement | 2000 | -
+nature : ImmeubleModerne | Recent | logement et commerce | 2000 | -
 forme : maison | Suppose
-etat : 89.725 | 60 | 0 | 0 | 68.584 | 0
+lieu : café | Suppose | -
+etat : 89.725 | 60 | 0 | 0 | 68.568 | 0
 reel : oui | 0
 source : satellite (Microsoft) | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
-contour : 863.405,1167.014 860.716,1167.357 860.288,1163.994 871.354,1162.587 872.339,1170.326 863.962,1171.392
-niveau : 0 | 6.2 | 28 | lisse | -
+contour : 872.339,1170.326 864.104,1171.374 863.928,1171.121 863.405,1167.014 861.171,1167.299 860.616,1166.571 860.288,1163.994 871.354,1162.586
+niveau : 0 | 7.2 | 28 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0
 familles : 0 | 0 | - | - | - | - | -
@@ -215,7 +216,7 @@ commerce : - | - | non
 adresse : 50 | Rue Mohamed Ali | Khereddine
 nature : MaisonItalienne | Italien | logement et commerce | 1908 | -
 forme : immeuble | Suppose
-lieu : coiffeur | Suppose | -
+lieu : pharmacie | Suppose | -
 etat : 58.665 | 60 | 0 | 0 | 77.214 | 0
 reel : oui | 0
 source : satellite (Microsoft) | satellite

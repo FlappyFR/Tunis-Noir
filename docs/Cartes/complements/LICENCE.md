@@ -1,11 +1,12 @@
 # Compléments de la carte : d'où ça vient
 
-Rien de ce dossier n'est encore lu par le jeu. Carte à valider : `docs/Cartes/CARTE_A_VALIDER.html`.
+Le jeu lit ces fichiers dans les zones écrites dans `zones.csv` : toute La Goulette depuis le 28 décembre 2026. Carte : `docs/Cartes/CARTE_A_VALIDER.html`.
 
 | Fichier | Contenu |
 | --- | --- |
 | `batiments_manquants.geojson` | 605 contours absents d'OpenStreetMap |
 | `hauteurs.csv` | Pour chaque bâtiment : étages actuels, étages proposés, hauteur mesurée, origine |
+| `zones.csv` | Où les ajouts et les hauteurs s'appliquent |
 | `a_verifier.csv` | Les endroits à montrer à quelqu'un qui connaît |
 
 - **Contours** : Overture Maps, version 2026-12-16.0, d'après Microsoft ML Buildings et Google Open Buildings. Licence [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Seulement ceux qui ne recouvrent aucun bâtiment d'OpenStreetMap.

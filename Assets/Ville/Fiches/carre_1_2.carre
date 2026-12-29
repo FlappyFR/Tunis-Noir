@@ -298,12 +298,12 @@ commerce : - | - | non
 adresse : 4 | Rue Ibn Rochd | Avenue Franklin-Roosevelt
 nature : Annexe | Moderne | logement | 1951 | -
 forme : annexe | Suppose
-etat : 63.51 | 60 | 0 | 0 | 84.876 | 0
+etat : 63.509 | 60 | 0 | 0 | 84.904 | 0
 reel : non | 0
 source : satellite (Google) | -
 jeu : non | non | - | ferme | habite
 bloc : oui
-contour : 174.433,257.027 177.855,256.538 178.421,260.5 175,260.989
+contour : 178.246,259.276 176.614,260.758 175,260.989 174.434,257.027 177.855,256.538
 niveau : 0 | 2.627 | 29 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0

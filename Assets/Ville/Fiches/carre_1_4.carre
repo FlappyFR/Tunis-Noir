@@ -139,12 +139,12 @@ adresse : 53 | Avenue Habib Bourguiba | Casino
 nature : ImmeubleModerne | Recent | logement et commerce | 2020 | -
 forme : immeuble | Suppose
 lieu : poissonnerie | Suppose | -
-etat : 77.384 | 60 | 0 | 0 | 228.146 | 0
+etat : 77.385 | 60 | 0 | 0 | 228.128 | 0
 reel : oui | 0
 source : satellite (Google) | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
-contour : 157.274,437.301 139.807,446.818 136.404,440.574 132.686,442.6 129.073,435.969 140.149,429.804 150.204,424.326
+contour : 157.274,437.301 139.807,446.818 136.404,440.574 132.686,442.6 129.221,436.242 132.617,434.203 134.922,432.714 150.204,424.326
 niveau : 0 | 7.2 | 28 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0

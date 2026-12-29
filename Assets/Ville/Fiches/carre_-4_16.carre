@@ -57,12 +57,12 @@ adresse : 8 | Rue de Socrate | Khereddine
 nature : Atelier | Moderne | atelier | 1954 | usine
 forme : entrepôt | Suppose
 lieu : usine | Terrain | w93164427
-etat : 59.23 | 60 | 0 | 0 | 1344.74 | 0
+etat : 59.23 | 60 | 0 | 0 | 1344.948 | 0
 reel : oui | 0
 source : satellite (Microsoft) | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
-contour : -353.922,1634.262 -331.615,1620.101 -320.608,1637.44 -342.915,1651.601
+contour : -322.755,1634.058 -323.403,1637.301 -324.413,1639.856 -342.915,1651.601 -353.922,1634.262 -331.615,1620.101
 niveau : 0 | 5.81 | 31 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0

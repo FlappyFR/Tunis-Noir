@@ -40,12 +40,12 @@ adresse : 6 | Avenue Mohamed V | Khereddine
 nature : Atelier | Etapes | atelier | 1972 | usine
 forme : entrepôt | Suppose
 lieu : usine | Terrain | w93164427
-etat : 49.161 | 60 | 0 | 0 | 1083.976 | 0
+etat : 49.161 | 60 | 0 | 0 | 1083.806 | 0
 reel : oui | 0
 source : satellite (Microsoft) | satellite
 jeu : non | non | - | ferme | habite
 bloc : oui
-contour : 31.201,1842.42 59.366,1820.271 70.834,1834.854 42.669,1857.003
+contour : 70.834,1834.854 45.938,1854.432 43.404,1854.619 40.234,1853.906 31.201,1842.42 59.366,1820.271
 niveau : 0 | 4.629 | 31 | lisse | -
 toit : Low | 0 | 0.25 | - | - | - | gris
 bas : 0 | 0 | peint | 0

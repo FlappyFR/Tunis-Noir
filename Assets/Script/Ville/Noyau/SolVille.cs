@@ -120,10 +120,10 @@ namespace TunisNoir.Ville
             }
             if (milieuDroite.Count == 0) return; var autres = Decoupe.Union(plan.troncons.Where(t => !t.voie.pont && !t.centre && t.voie.classe != ClasseVoie.Pietonne).Select(t => Decoupe.Ruban(new[] { t.ligne }, t.chaussee * 0.5)).Aggregate(new Paths64(), (a, x) => { a.AddRange(x); return a; })); milieuDroite = Decoupe.Moins(Decoupe.Union(milieuDroite), autres); milieuGauche = Decoupe.Moins(Decoupe.Moins(Decoupe.Union(milieuGauche), autres), milieuDroite);
         }
-        /// <summary>Un ralentisseur a besoin de sommets rapprochés : la chaussée y est coupée en tranches, sans changer de matière.</summary>
+        /// <summary>Un ralentisseur a besoin de sommets rapprochés : la chaussée y est coupée en tranches, et le long de son axe, un mètre avant et après compris. Sans l'axe, le bombé de la rue s'affaissait autour de la bosse. Deux morceaux voisins ne sont jamais dans le même groupe.</summary>
         private void Trancher()
         {
-            const int n = 8; for (int k = 0; k < n; k++) { var z = new Paths64(); foreach (var d in marquages.dos) { double s0 = (k / (double)n - 0.5) * d.longueur, s1 = ((k + 1) / (double)n - 0.5) * d.longueur; P2 w = d.u.Droite * (d.demi + 0.5); z.Add(Oriente(Decoupe.Vers(new List<P2> { d.c + d.u * s0 - w, d.c + d.u * s1 - w, d.c + d.u * s1 + w, d.c + d.u * s0 + w }))); } if (z.Count > 0) tranches.Add(z); }
+            const int n = 8; for (int groupe = 0; groupe < 4; groupe++) { var z = new Paths64(); foreach (var d in marquages.dos) for (int k = groupe / 2 - 2; k < n + 2; k += 2) { double S(int i) => (Math.Min(n, Math.Max(0, i)) / (double)n - 0.5) * d.longueur + (i < 0 ? i * 0.5 : i > n ? (i - n) * 0.5 : 0); double s0 = S(k), s1 = S(k + 1); P2 w = d.u.Droite * ((d.demi + 0.5) * (groupe % 2 == 0 ? 1 : -1)); z.Add(Oriente(Decoupe.Vers(new List<P2> { d.c + d.u * s0, d.c + d.u * s1, d.c + d.u * s1 + w, d.c + d.u * s0 + w }))); } if (z.Count > 0) tranches.Add(z); }
         }
         private double Dos(P2 p) { double h = 0; foreach (var d in dos.Autour(p, 0.01)) { P2 q = p - d.c; double s = P2.Produit(q, d.u) / d.longueur + 0.5; if (s <= 0 || s >= 1 || Math.Abs(P2.Produit(q, d.u.Droite)) > d.demi + 0.5) continue; double k = Math.Sin(Math.PI * s); h = Math.Max(h, d.hauteur * k * k); } return h; }
 

@@ -98,7 +98,7 @@ namespace TunisNoir.Ville
             p.LireCote(osm, r);
             LieuxSpeciaux.Lire(p, osm);
             foreach (var n in osm.Noeuds.Values) { string g = n["highway"] == "crossing" ? "passage piéton" : n["railway"] == "level_crossing" ? "passage à niveau" : n["highway"] == "bus_stop" ? "arrêt de bus" : null; if (g != null) p.points.Add(new PointCarte { genre = g, p = n.p, tags = n.tags }); }
-            p.troncons = Rues.Decouper(p);
+            p.troncons = Rues.Decouper(p); p.Recouper();
             return p;
         }
         private static Path64 Boite(P2 a, P2 b) => Decoupe.Vers(new List<P2> { a, new P2(b.x, a.z), b, new P2(a.x, b.z) });
@@ -143,6 +143,20 @@ namespace TunisNoir.Ville
                 var c = m.contour; double avant = Geo.Aire(c), dessus = Decoupe.Aire(Decoupe.Et(new Paths64 { Decoupe.Vers(c) }, rues));
                 if (dessus > 0.5) { c = Decoupe.De(Decoupe.Moins(new Paths64 { Decoupe.Vers(c) }, rues)).OrderByDescending(Geo.Aire).FirstOrDefault(); if (c == null || Geo.Aire(c) < 8 || Geo.Aire(c) < avant * 0.4) { rapport.Add($"bâtiment {m.id} : surtout sur une rue, laissé de côté"); continue; } }
                 int n = batiments.Count; Ajouter(m.id, new Dictionary<string, string> { ["building"] = "yes" }, c, new List<List<P2>>()); if (batiments.Count == n) continue; var b = batiments[n]; b.source = m.source; b.notes.Add("contour vu par satellite, absent d'OpenStreetMap"); if (dessus > 0.5) b.notes.Add($"débordait sur la rue de {dessus.ToString("0.0", I)} m², recoupé");
+            }
+        }
+
+        /// <summary>Les rues se sont recentrées entre les murs : un contour vu par satellite, précis à deux mètres près, peut encore dépasser sur la chaussée. Il est recoupé, la rue garde sa largeur. Un contour de la carte n'est jamais touché.</summary>
+        private void Recouper()
+        {
+            var g = new Grille<Troncon>(25); foreach (var t in troncons.Where(t => !t.voie.pont)) { Geo.Boite(t.ligne, out var a, out var b); P2 e = new P2(t.chaussee, t.chaussee); g.Poser(a - e, b + e, t); }
+            foreach (var b in batiments.Where(b => b.source != "").ToList())
+            {
+                Geo.Boite(b.contour, out var a, out var z); var pres = g.Autour(a, z).Distinct().Where(t => b.contour.Any(p => Geo.ALigne(t.ligne, p) < t.chaussee * 0.5) || t.ligne.Any(p => Geo.Dedans(b.contour, p))).OrderBy(t => t.Id).ToList(); if (pres.Count == 0) continue;
+                var rue = new Paths64(); foreach (var t in pres) rue.AddRange(Decoupe.Ruban(new[] { t.ligne }, t.chaussee * 0.5 + 0.15)); double avant = b.Aire;
+                var c = Decoupe.De(Decoupe.Moins(new Paths64 { Decoupe.Vers(b.contour) }, Decoupe.Union(rue))).OrderByDescending(Geo.Aire).FirstOrDefault(); if (c != null) c = Contours.Simplifier(c);
+                if (c == null || c.Count < 3 || Geo.SeCoupe(c) || Geo.Aire(c) < 8 || Geo.Aire(c) < avant * 0.4) { batiments.Remove(b); parId = null; rapport.Add($"bâtiment {b.id} : surtout sur une rue, laissé de côté"); continue; }
+                if (Geo.AireSignee(c) < 0) c.Reverse(); b.contour = b.carte = c; b.coupe = true; b.notes.Add($"dépassait sur la chaussée, recoupé de {(avant - Geo.Aire(c)).ToString("0.0", I)} m²");
             }
         }
 

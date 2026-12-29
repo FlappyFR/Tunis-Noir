@@ -55,14 +55,14 @@ Les petites allées, les parkings et les passages n'ont pas de nom à eux : ils 
 
 ### Les plaques de rue, et comment mettre la tienne
 
-648 plaques sont posées : au coin des rues, sur le premier mur qui regarde la rue, ou sur un poteau quand il n'y a pas de mur. Elles se montrent à moins de 90 m. **Elles sont provisoires** : une simple boîte bleue.
+655 plaques sont posées : au coin des rues, sur le premier mur qui regarde la rue, ou sur un poteau quand il n'y a pas de mur. Elles se montrent à moins de 90 m. **Elles sont provisoires** : une simple boîte bleue.
 
 Pour mettre ton modèle Blender :
 
 1. Dans Blender : la plaque debout, face vers **-Y**, origine au centre de la plaque, dos contre le mur. Taille actuelle : 80 × 32 cm, à changer si tu veux. Exporte en FBX dans `Assets/Ville/Panneaux/`.
 2. Dans Unity, ouvre `Plaque au mur` (et `Plaque sur poteau`, où l'origine est au pied du poteau, la plaque à 2,70 m).
 3. Mets ton modèle à la place de l'enfant **Modele**. Garde les enfants **Nom** : ce sont les rectangles transparents où le jeu écrit la rue. Cale-les juste devant ta plaque.
-4. C'est tout : les 648 plaques changent. L'outil ne refait jamais un prefab qui existe déjà.
+4. C'est tout : les 655 plaques changent. L'outil ne refait jamais un prefab qui existe déjà.
 
 N'écris pas de nom sur ton modèle : le jeu écrit le bon. La couleur des lettres est dans la matière `Nom de rue`. Si un nom change dans `noms_rues.csv`, le menu **Tunis Noir → Ville → Redessiner les plaques de rue** refait tout.
 
@@ -86,22 +86,61 @@ Source : « PGES du projet de voirie et de drainage, commune de La Goulette », 
 
 Pour changer une largeur ou un état : `docs/Cartes/mesures_rues.csv`. Le sol se refait tout seul.
 
-## La carte à valider
+## Les bâtiments manquants et les hauteurs
 
-Suite au dossier `LA_GOULETTE_URBANISME.md`. Ouvre `docs/Cartes/CARTE_A_VALIDER.html` dans un navigateur. **Rien n'est encore dans le jeu** : le dossier demande de valider la carte 2D avant toute 3D.
+Suite au dossier `LA_GOULETTE_URBANISME.md`. Le 28 décembre 2026, l'équipe a demandé de tout faire d'un coup, sans valider zone par zone. La carte reste dans `docs/Cartes/CARTE_A_VALIDER.html`.
 
 | Statut | Bâtiments |
 | --- | --- |
-| Déjà là, hauteur connue ou mesurée par satellite | 973 |
-| Déjà là, hauteur déduite du quartier : trop petit ou mal vu | 196 |
-| Manquant, à ajouter. Surtout à Khereddine, dans la zone industrielle et au bord du port | 605 |
+| Hauteur connue ou mesurée par satellite | 973 |
+| Hauteur déduite du quartier : trop petit ou mal vu | 196 |
+| Ajoutés, contour vu par satellite. Surtout à Khereddine, dans la zone industrielle et au bord du port | 603 |
+| Écartés : contour surtout sur une rue (S084, S269) | 2 |
 | Contour inventé | 0 |
 
-- **Hauteurs** : 28 % seulement de celles que j'avais estimées étaient justes. La mesure est bonne à un étage près.
+- **Hauteurs** : la mesure est bonne à un étage près.
 - **Endroits à vérifier** : 56, numérotés sur la carte. Un vide reste vide tant que personne ne l'a confirmé.
 - **Canal de Khereddine** : 34 m au plus étroit, 42 m le plus souvent, mesurés sur la carte. Les 28 m cités dans le dossier ne lui correspondent pas.
 - **Cité Taïeb Mhiri** : la carte n'a que le secteur administratif de ce nom, à l'ouest et au nord-ouest de la commune, et qui en sort en partie. **Cité Essalama** : introuvable. À montrer par quelqu'un.
-- Données et licences : `docs/Cartes/complements/`.
+- Pour n'activer qu'une partie des ajouts : `docs/Cartes/complements/zones.csv`. Données et licences dans le même dossier.
+
+## Les rues
+
+Suite au dossier `LA_GOULETTE_ROUTES.md` et à l'export OpenStreetMap. L'export a été comparé rue par rue : les 804 rues de La Goulette y sont **identiques** à celles du jeu. Le reste de l'export est hors de la ville (Berges du Lac 2, chaussée vers Tunis) et n'a pas été pris. Le grand pont Radès-La Goulette n'est pas fait non plus : il sort de la ville.
+
+| Ce qui est fait | Règle |
+| --- | --- |
+| Carrefours | Une seule surface, coins arrondis à 4 m, îlots et terre-pleins gardés |
+| Largeurs | Celles de l'étude quand elle les donne, sinon celles du dossier. Jamais plus que la place entre les murs : le trottoir cède d'abord |
+| Bordures | Béton de 15 cm de large, 12 à 15 cm de haut, plus basses devant un garage ou un passage piéton, caniveau de 25 cm |
+| Ruelles sans trottoir | Elles descendent vers un caniveau de 50 cm au milieu |
+| Marquages | Usure différente par rue ; aucun dans les ruelles, presque rien dans les petites rues |
+| TGM | Deux voies de 1,435 m, route et rails à la même hauteur, plancher entre les rails |
+| Ponts du canal de Khereddine | Cinq pour les voitures, deux pour le TGM, à leur vraie place, canal ouvert dessous. Hauteur, épaisseur et parapets **provisoires** |
+| Ralentisseurs | De 4 à 10 cm de haut, sans panneau pour ceux « faits maison » |
+
+**Réel, déduit ou inventé ?** `docs/Cartes/RUES.csv` le dit pour chaque rue : `statut_trace` et `statut_largeur`. Aucune largeur n'est marquée « réelle » si elle ne vient pas d'un document ou de la carte.
+
+### Les panneaux de circulation à faire dans Blender
+
+`docs/Cartes/SIGNALISATION.csv` donne la place, l'angle et l'origine de chacun. Aucun n'est posé en 3D : il manque les modèles.
+
+| Panneau | Réel | Déduit | Inventé |
+| --- | --- | --- | --- |
+| Passage piéton | 23 | 43 | 0 |
+| Stop | 0 | 53 | 0 |
+| Cédez le passage | 0 | 74 | 0 |
+| Passage à niveau | 6 | 0 | 0 |
+| Arrêt de bus | 6 | 0 | 0 |
+| Ralentisseur | 0 | 0 | 24 |
+
+Les stops et les cédez le passage sont **déduits** : la petite rue laisse passer la grande. La carte n'en donne aucun.
+
+### La circulation
+
+`Assets/Ville/ReseauVille.asset` contient les mêmes rues pour les voitures : 650 rues, 528 carrefours, avec les sens uniques, les stops et les priorités. Il se refait avec le menu **Tunis Noir → Ville → Refaire le réseau de circulation**. 89 rues n'y sont pas : trop étroites pour deux voitures (parfois à cause d'un seul coin de mur), ou sans issue.
+
+La scène de La Goulette a ce réseau, mais **aucune voiture n'y roule d'office**. Pour en mettre : ajoute un `TrafficSpawner` dans la scène et donne-lui tes voitures.
 
 ## Où est la vérité
 

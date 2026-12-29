@@ -1188,7 +1188,7 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 9000000018,villa,villa,1,,supposé,"3, Quai des Pêcheurs",Le Bac et bord du port,254.2,-914.2,36.809762,10.309349,réel,satellite (Microsoft),satellite
 9000000019,usine,annexe,1,usine,"carte, terrain autour","2, Impasse du Compas",Le Bac et bord du port,-59.4,-916.2,36.809744,10.305835,déduit,satellite (Google),règle du quartier
 9000000020,villa,villa,1,,supposé,"12, Avenue des Croisières",Le Bac et bord du port,4.6,-942.9,36.809504,10.306551,déduit,satellite (Microsoft),règle du quartier
-9000000021,usine,entrepôt,1,usine,"carte, terrain autour","6, Rue des Chaînes",Le Bac et bord du port,-95.8,-988.4,36.809093,10.305426,réel,satellite (Microsoft),satellite
+9000000021,usine,entrepôt,1,usine,"carte, terrain autour","6, Rue des Chaînes",Le Bac et bord du port,-95.9,-988.7,36.809091,10.305425,réel,satellite (Microsoft),satellite
 9000000022,immeuble,immeuble,3,,supposé,"4, Rue des Marins",Le Bac et bord du port,-2.1,-994.2,36.809041,10.306476,réel,satellite (Microsoft),satellite
 9000000023,annexe,annexe,1,,supposé,"4, Quai des Pêcheurs",Le Bac et bord du port,354.6,-968.8,36.809270,10.310474,déduit,satellite (Google),règle du quartier
 9000000024,maison,maison,1,,supposé,"6, Quai des Pêcheurs",Le Bac et bord du port,342.0,-949.5,36.809444,10.310334,déduit,satellite (Microsoft),règle du quartier
@@ -1206,8 +1206,8 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 9000000036,immeuble,immeuble,3,,supposé,"7, Rue Hammadi Ben Ammar",Petite Sicile,-356.6,-303.4,36.815266,10.302503,réel,satellite (Google),satellite
 9000000037,villa,villa,2,,supposé,"7, Avenue de la République",Front de mer,-135.1,-338.2,36.814952,10.304986,déduit,satellite (Google),règle du quartier
 9000000038,immeuble,immeuble,3,,supposé,"9, Rue Hammadi Ben Ammar",Petite Sicile,-330.2,-323.0,36.815089,10.302799,réel,satellite (Google),satellite
-9000000039,immeuble,immeuble,3,,supposé,"10, Rue El Karaka",Front de mer,-174.1,-372.0,36.814648,10.304549,réel,satellite (Google),satellite
-9000000040,restaurant,immeuble,3,restaurant,"carte, bâtiment le plus proche","8, Rue El Karaka",Front de mer,-194.4,-391.9,36.814469,10.304321,déduit,satellite (Google),règle du quartier
+9000000039,immeuble,immeuble,3,,supposé,"10, Rue El Karaka",Front de mer,-174.1,-372.0,36.814647,10.304549,réel,satellite (Google),satellite
+9000000040,restaurant,immeuble,3,restaurant,"carte, bâtiment le plus proche","8, Rue El Karaka",Front de mer,-194.1,-391.9,36.814469,10.304325,déduit,satellite (Google),règle du quartier
 9000000041,bâtiment du port,annexe,1,bâtiment du port,"carte, terrain autour",sans adresse,Le Bac et bord du port,-366.6,-662.1,36.812034,10.302391,déduit,satellite (Google),règle du quartier
 9000000042,usine,entrepôt,1,usine,"carte, terrain autour","3, Boulevard du Port",Le Bac et bord du port,-366.3,-550.1,36.813043,10.302395,réel,satellite (Microsoft),satellite
 9000000043,annexe,annexe,1,,supposé,sans adresse,Front de mer,-177.5,-503.5,36.813463,10.304510,déduit,satellite (Google),règle du quartier
@@ -1216,7 +1216,7 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 9000000046,bâtiment du port,annexe,1,bâtiment du port,"carte, terrain autour","3, Rue des Conteneurs",Le Bac et bord du port,-868.0,-480.1,36.813673,10.296771,déduit,satellite (Google),règle du quartier
 9000000047,bâtiment du port,annexe,1,bâtiment du port,"carte, terrain autour","5, Rue des Conteneurs",Le Bac et bord du port,-863.0,-483.3,36.813645,10.296828,déduit,satellite (Google),règle du quartier
 9000000048,annexe,annexe,1,,supposé,sans adresse,Le Bac et bord du port,-1035.0,-508.3,36.813420,10.294900,déduit,satellite (Google),règle du quartier
-9000000049,entrepôt,entrepôt,2,,supposé,"6, Rue du Bac",Le Bac et bord du port,-1078.6,-515.8,36.813352,10.294412,réel,satellite (Microsoft),satellite
+9000000049,entrepôt,entrepôt,2,,supposé,"6, Rue du Bac",Le Bac et bord du port,-1078.6,-515.8,36.813353,10.294412,réel,satellite (Microsoft),satellite
 9000000050,restaurant,immeuble,2,restaurant,"carte, bâtiment le plus proche",sans adresse,Le Bac et bord du port,-1053.9,-537.6,36.813155,10.294688,réel,satellite (Microsoft),satellite
 9000000051,maison,maison,2,,supposé,sans adresse,Le Bac et bord du port,-1091.5,-549.3,36.813050,10.294266,réel,satellite (Microsoft),satellite
 9000000052,maison,maison,2,,supposé,sans adresse,Le Bac et bord du port,-1103.7,-552.5,36.813021,10.294130,déduit,satellite (Microsoft),règle du quartier
@@ -1280,7 +1280,7 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 9000000111,annexe,annexe,1,,supposé,"1, Rue de Sicile",Petite Sicile,-428.9,-30.2,36.817728,10.301693,déduit,satellite (Google),règle du quartier
 9000000112,coiffeur,immeuble,3,coiffeur,supposé,"2, Rue de Sicile",Petite Sicile,-444.8,-51.0,36.817540,10.301514,réel,satellite (Google),satellite
 9000000113,vente de voitures,villa,2,vente de voitures,"carte, terrain autour","3, Impasse des Aigrettes",Le Bac et bord du port,-1428.4,36.2,36.818326,10.290491,réel,satellite (Microsoft),satellite
-9000000114,poissonnerie,immeuble,2,poissonnerie,supposé,"53, Avenue Habib Bourguiba",Casino,143.8,435.8,36.821927,10.308112,réel,satellite (Google),satellite
+9000000114,poissonnerie,immeuble,2,poissonnerie,supposé,"53, Avenue Habib Bourguiba",Casino,143.9,435.9,36.821927,10.308112,réel,satellite (Google),satellite
 9000000115,annexe,annexe,1,,supposé,"4, Rue El Moutanabbi",Casino,-23.7,439.6,36.821961,10.306234,déduit,satellite (Microsoft),règle du quartier
 9000000116,annexe,annexe,1,,supposé,"14, Rue de l'Avenir",Casino,65.2,531.9,36.822793,10.307231,déduit,satellite (Google),règle du quartier
 9000000117,maison,maison,1,,supposé,"16, Rue de l'Avenir",Casino,74.4,532.7,36.822800,10.307334,réel,satellite (Google),satellite
@@ -1296,7 +1296,7 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 9000000127,garage automobile,immeuble,3,garage automobile,supposé,"3, Rue de l'Avenir",La Goulette Neuve,-77.0,293.9,36.820649,10.305637,réel,satellite (Google),satellite
 9000000128,maison,maison,1,,supposé,sans adresse,La Goulette Neuve,-200.9,249.9,36.820252,10.304249,réel,satellite (Microsoft),satellite
 9000000129,maison,maison,2,,supposé,sans adresse,La Goulette Neuve,-39.6,267.1,36.820407,10.306057,réel,satellite (Google),satellite
-9000000130,annexe,annexe,1,,supposé,"4, Rue Ibn Rochd",Avenue Franklin-Roosevelt,176.4,258.8,36.820332,10.308477,déduit,satellite (Google),règle du quartier
+9000000130,annexe,annexe,1,,supposé,"4, Rue Ibn Rochd",Avenue Franklin-Roosevelt,176.3,258.6,36.820331,10.308476,déduit,satellite (Google),règle du quartier
 9000000131,maison,maison,2,,supposé,"28, Rue Cheikh Abdelaziz Thaalbi",Avenue Franklin-Roosevelt,190.3,296.4,36.820671,10.308633,réel,satellite (Google),satellite
 9000000132,annexe,annexe,1,,supposé,"51, Avenue de la République",Avenue Franklin-Roosevelt,268.4,271.9,36.820450,10.309508,déduit,satellite (Google),règle du quartier
 9000000133,restaurant,villa,1,restaurant,carte,"35, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,167.4,209.0,36.819884,10.308377,réel,satellite (Google),satellite
@@ -1345,7 +1345,7 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 9000000176,annexe,annexe,1,,supposé,"12, Impasse de la Plage",Khereddine,790.2,778.6,36.825016,10.315356,déduit,satellite (Google),règle du quartier
 9000000177,maison,maison,2,,supposé,"10, Impasse de la Plage",Khereddine,769.3,754.7,36.824800,10.315122,déduit,satellite (Google),règle du quartier
 9000000178,annexe,annexe,1,,supposé,"10, Rue Haroun Errachid",Khereddine,738.5,753.0,36.824785,10.314777,réel,satellite (Google),satellite
-9000000179,immeuble,immeuble,2,,supposé,"11, Rue du Général Khaireddine",Khereddine,644.4,742.9,36.824694,10.313722,réel,satellite (Google),satellite
+9000000179,immeuble,immeuble,2,,supposé,"11, Rue du Général Khaireddine",Khereddine,644.4,742.9,36.824695,10.313722,réel,satellite (Google),satellite
 9000000180,maison,maison,2,,supposé,"13, Rue El Mamoun",Khereddine,630.6,744.2,36.824706,10.313568,réel,satellite (Google),satellite
 9000000181,villa,villa,1,,supposé,"15, Rue El Mamoun",Khereddine,686.1,728.7,36.824566,10.314190,réel,satellite (Google),satellite
 9000000182,annexe,annexe,1,,supposé,"5, Rue Haroun Errachid",Khereddine,663.3,658.2,36.823931,10.313935,déduit,satellite (Google),règle du quartier
@@ -1353,7 +1353,7 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 9000000184,annexe,annexe,1,,supposé,sans adresse,Khereddine,493.4,706.6,36.824367,10.312030,déduit,satellite (Google),règle du quartier
 9000000185,annexe,annexe,1,,supposé,sans adresse,Casino,204.7,687.3,36.824193,10.308794,déduit,satellite (Google),règle du quartier
 9000000186,annexe,annexe,2,,supposé,"4, Rue El Farabi",Casino,245.4,704.7,36.824350,10.309251,réel,satellite (Google),satellite
-9000000187,annexe,annexe,1,,supposé,"24, Rue Ibn Khaldoun",Casino,391.7,615.4,36.823546,10.310890,déduit,satellite (Google),règle du quartier
+9000000187,annexe,annexe,1,,supposé,"24, Rue Ibn Khaldoun",Casino,392.1,616.0,36.823551,10.310895,déduit,satellite (Google),règle du quartier
 9000000188,maison,maison,1,,supposé,sans adresse,Casino,417.0,611.1,36.823507,10.311174,réel,satellite (Google),satellite
 9000000189,maison,maison,1,,supposé,"54, Avenue Habib Bourguiba",Casino,283.3,600.5,36.823412,10.309675,réel,satellite (Google),satellite
 9000000190,maison,maison,1,,supposé,sans adresse,Casino,62.7,616.0,36.823551,10.307203,réel,satellite (Google),satellite
@@ -1378,13 +1378,13 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 9000000209,maison,maison,2,,supposé,"16, Rue Imam El Ghazali",Khereddine,809.2,1174.3,36.828582,10.315569,réel,satellite (Microsoft),satellite
 9000000210,café,maison,1,café,supposé,"43, Rue Mohamed Ali",Khereddine,851.2,1174.3,36.828582,10.316041,réel,satellite (Google),satellite
 9000000211,annexe,annexe,1,,supposé,"54, Rue Mohamed Ali",Khereddine,877.0,1173.8,36.828577,10.316329,déduit,satellite (Microsoft),règle du quartier
-9000000212,maison,maison,2,,supposé,"52, Rue Mohamed Ali",Khereddine,867.0,1166.8,36.828514,10.316217,réel,satellite (Microsoft),satellite
+9000000212,café,maison,2,café,supposé,"52, Rue Mohamed Ali",Khereddine,867.0,1166.8,36.828514,10.316217,réel,satellite (Microsoft),satellite
 9000000213,annexe,annexe,1,,supposé,"48, Rue Habib Thameur",Khereddine,795.3,1162.7,36.828477,10.315413,déduit,satellite (Microsoft),règle du quartier
 9000000214,villa,villa,2,,supposé,"18, Rue Imam El Ghazali",Khereddine,818.3,1160.2,36.828455,10.315672,réel,satellite (Microsoft),satellite
 9000000215,maison,maison,2,,supposé,"46, Rue Habib Thameur",Khereddine,797.2,1155.4,36.828411,10.315435,réel,satellite (Microsoft),satellite
 9000000216,villa,villa,2,,supposé,"13, Rue Imam El Ghazali",Khereddine,874.1,1159.2,36.828445,10.316296,réel,satellite (Google),satellite
 9000000217,immeuble,immeuble,3,,supposé,"15, Rue Imam El Ghazali",Khereddine,889.1,1158.3,36.828437,10.316465,réel,satellite (Microsoft),satellite
-9000000218,coiffeur,immeuble,3,coiffeur,supposé,"50, Rue Mohamed Ali",Khereddine,857.6,1147.0,36.828336,10.316112,réel,satellite (Microsoft),satellite
+9000000218,pharmacie,immeuble,3,pharmacie,supposé,"50, Rue Mohamed Ali",Khereddine,857.6,1147.0,36.828336,10.316112,réel,satellite (Microsoft),satellite
 9000000219,annexe,annexe,1,,supposé,sans adresse,Khereddine,811.9,1145.7,36.828324,10.315599,déduit,satellite (Microsoft),règle du quartier
 9000000220,coiffeur,immeuble,3,coiffeur,supposé,"41, Rue Mohamed Ali",Khereddine,831.6,1152.7,36.828387,10.315821,réel,satellite (Microsoft),satellite
 9000000221,téléphonie,maison,2,téléphonie,supposé,"43, Rue Habib Thameur",Khereddine,755.3,1155.7,36.828414,10.314966,réel,satellite (Microsoft),satellite
@@ -1407,8 +1407,8 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 9000000238,annexe,annexe,1,,supposé,sans adresse,Khereddine,488.5,1178.8,36.828622,10.311974,déduit,satellite (Google),règle du quartier
 9000000239,marchand de légumes,maison,2,marchand de légumes,supposé,"34, Rue Abou El Kacem Chebbi",Khereddine,545.0,1192.9,36.828749,10.312608,réel,satellite (Microsoft),satellite
 9000000240,coiffeur,maison,1,coiffeur,supposé,"101, Avenue Habib Bourguiba",Khereddine,577.3,1192.3,36.828744,10.312970,réel,satellite (Microsoft),satellite
-9000000241,maison,maison,1,,supposé,"18, Rue de la Gare",Khereddine,475.9,1192.2,36.828743,10.311834,réel,satellite (Google),satellite
-9000000242,maison,maison,1,,supposé,"20, Rue de la Gare",Khereddine,481.2,1205.5,36.828863,10.311893,réel,satellite (Microsoft),satellite
+9000000241,maison,maison,1,,supposé,"16, Rue de la Gare",Khereddine,475.9,1192.2,36.828743,10.311834,réel,satellite (Google),satellite
+9000000242,maison,maison,1,,supposé,"18, Rue de la Gare",Khereddine,481.2,1205.5,36.828863,10.311893,réel,satellite (Microsoft),satellite
 9000000243,villa,villa,1,,supposé,"29, Rue Abou El Kacem Chebbi",Khereddine,515.5,1204.3,36.828852,10.312277,réel,satellite (Microsoft),satellite
 9000000244,villa,villa,2,,supposé,"6, Rue Ibrahim Ibn El Aghleb",Khereddine,559.8,1206.6,36.828873,10.312774,réel,satellite (Microsoft),satellite
 9000000245,coiffeur,immeuble,3,coiffeur,supposé,"92, Avenue Habib Bourguiba",Khereddine,636.2,1203.6,36.828846,10.313631,réel,satellite (Microsoft),satellite
@@ -1431,11 +1431,10 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 9000000262,maison,maison,2,,supposé,sans adresse,Khereddine,669.3,1215.0,36.828948,10.314002,réel,satellite (Google),satellite
 9000000263,maison,maison,2,,supposé,sans adresse,Khereddine,675.8,1210.4,36.828907,10.314074,réel,satellite (Google),satellite
 9000000264,annexe,annexe,1,,supposé,sans adresse,Khereddine,515.8,1214.8,36.828947,10.312281,déduit,satellite (Google),règle du quartier
-9000000265,villa,villa,1,,supposé,"22, Rue de la Gare",Khereddine,490.8,1217.4,36.828970,10.312001,réel,satellite (Microsoft),satellite
+9000000265,villa,villa,1,,supposé,"20, Rue de la Gare",Khereddine,490.8,1217.4,36.828970,10.312001,réel,satellite (Microsoft),satellite
 9000000266,café,maison,2,café,supposé,"4, Rue Ibrahim Ibn El Aghleb",Khereddine,528.8,1221.7,36.829009,10.312427,réel,satellite (Microsoft),satellite
 9000000267,villa,villa,2,,supposé,"3, Rue Ibrahim Ibn El Aghleb",Khereddine,576.2,1227.1,36.829057,10.312958,réel,satellite (Microsoft),satellite
 9000000268,annexe,annexe,1,,supposé,"9, Rue de la Gare",Khereddine,454.6,1191.1,36.828733,10.311596,déduit,satellite (Google),règle du quartier
-9000000269,annexe,annexe,1,,supposé,"16, Rue de la Gare",Khereddine,464.7,1186.7,36.828694,10.311708,déduit,satellite (Google),règle du quartier
 9000000270,annexe,annexe,1,,supposé,"7, Rue de la Gare",Khereddine,445.3,1179.1,36.828625,10.311491,déduit,satellite (Google),règle du quartier
 9000000271,annexe,annexe,1,,supposé,"5, Rue de la Gare",Khereddine,449.2,1176.4,36.828601,10.311535,déduit,satellite (Google),règle du quartier
 9000000272,maison,maison,1,,supposé,sans adresse,Khereddine,425.7,1175.5,36.828593,10.311272,réel,satellite (Microsoft),satellite
@@ -1470,7 +1469,7 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 9000000301,maison,maison,2,,supposé,"39, Rue Habib Thameur",Khereddine,736.8,1105.3,36.827960,10.314758,réel,satellite (Microsoft),satellite
 9000000302,annexe,annexe,1,,supposé,"31, Rue du Général Khaireddine",Khereddine,859.5,1107.4,36.827979,10.316133,déduit,satellite (Microsoft),règle du quartier
 9000000303,immeuble,immeuble,3,,supposé,"17, Rue Imam El Ghazali",Khereddine,916.1,1136.6,36.828242,10.316767,réel,satellite (Microsoft),satellite
-9000000304,villa,villa,1,,supposé,"7, Impasse de la Plage",Khereddine,931.7,1096.5,36.827881,10.316943,déduit,satellite (Microsoft),règle du quartier
+9000000304,villa,villa,1,,supposé,"7, Impasse de la Plage",Khereddine,931.7,1096.5,36.827881,10.316942,déduit,satellite (Microsoft),règle du quartier
 9000000305,annexe,annexe,1,,supposé,"11, Impasse de la Plage",Khereddine,928.2,1082.6,36.827756,10.316903,déduit,satellite (Google),règle du quartier
 9000000306,annexe,annexe,1,,supposé,sans adresse,Khereddine,897.3,1080.4,36.827736,10.316557,déduit,satellite (Google),règle du quartier
 9000000307,maison,maison,2,,supposé,"11, Rue du 13 Août",Khereddine,916.1,1074.8,36.827685,10.316767,réel,satellite (Google),satellite
@@ -1508,7 +1507,7 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 9000000339,usine,entrepôt,4,usine,"carte, terrain autour",sans adresse,Khereddine,-106.8,1310.4,36.829808,10.305303,réel,satellite (Microsoft),satellite
 9000000340,usine,entrepôt,3,usine,"carte, terrain autour","21, Rue Platon",Khereddine,31.3,1293.8,36.829659,10.306851,réel,satellite (Microsoft),satellite
 9000000341,boucherie,immeuble,2,boucherie,supposé,"2, Rue Ibrahim Ibn El Aghleb",Khereddine,513.7,1230.2,36.829085,10.312257,réel,satellite (Microsoft),satellite
-9000000342,café,immeuble,3,café,supposé,"24, Rue de la Gare",Khereddine,499.5,1238.1,36.829157,10.312099,réel,satellite (Microsoft),satellite
+9000000342,café,immeuble,3,café,supposé,"22, Rue de la Gare",Khereddine,499.5,1238.1,36.829157,10.312099,réel,satellite (Microsoft),satellite
 9000000343,immeuble,immeuble,3,,supposé,"36, Rue Abou El Kacem Chebbi",Khereddine,568.0,1237.3,36.829149,10.312866,réel,satellite (Microsoft),satellite
 9000000344,vêtements,maison,1,vêtements,supposé,"105, Avenue Habib Bourguiba",Khereddine,607.2,1234.1,36.829120,10.313305,déduit,satellite (Google),règle du quartier
 9000000345,maison,maison,1,,supposé,sans adresse,Khereddine,595.5,1236.6,36.829143,10.313174,déduit,satellite (Microsoft),règle du quartier
@@ -1533,19 +1532,19 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 9000000364,immeuble,immeuble,3,,supposé,"42, Rue Abou El Kacem Chebbi",Khereddine,595.1,1273.2,36.829473,10.313170,réel,satellite (Microsoft),satellite
 9000000365,restaurant,immeuble,3,restaurant,supposé,"109, Avenue Habib Bourguiba",Khereddine,627.9,1277.1,36.829508,10.313537,réel,satellite (Microsoft),satellite
 9000000366,immeuble,immeuble,3,,supposé,"35, Rue Abou El Kacem Chebbi",Khereddine,558.5,1274.8,36.829487,10.312759,réel,satellite (Microsoft),satellite
-9000000367,immeuble,immeuble,3,,supposé,"26, Rue de la Gare",Khereddine,524.1,1272.7,36.829468,10.312374,réel,satellite (Microsoft),satellite
+9000000367,immeuble,immeuble,3,,supposé,"24, Rue de la Gare",Khereddine,524.1,1272.7,36.829468,10.312374,réel,satellite (Microsoft),satellite
 9000000368,immeuble,immeuble,3,,supposé,"37, Rue Abou El Kacem Chebbi",Khereddine,567.7,1287.5,36.829602,10.312862,réel,satellite (Microsoft),satellite
 9000000369,immeuble,immeuble,3,,supposé,"39, Rue Abou El Kacem Chebbi",Khereddine,570.9,1297.2,36.829689,10.312899,réel,satellite (Microsoft),satellite
-9000000370,maison,maison,1,,supposé,"28, Rue de la Gare",Khereddine,537.2,1296.0,36.829679,10.312520,réel,satellite (Microsoft),satellite
+9000000370,maison,maison,1,,supposé,"26, Rue de la Gare",Khereddine,537.2,1296.0,36.829679,10.312520,réel,satellite (Microsoft),satellite
 9000000371,restauration rapide,immeuble,3,restauration rapide,carte,"111, Avenue Habib Bourguiba",Khereddine,638.0,1304.4,36.829754,10.313650,réel,satellite (Microsoft),satellite
 9000000372,restauration rapide,immeuble,3,restauration rapide,supposé,"41, Rue Abou El Kacem Chebbi",Khereddine,581.6,1310.2,36.829806,10.313018,réel,satellite (Microsoft),satellite
-9000000373,maison,maison,2,,supposé,"32, Rue de la Gare",Khereddine,550.5,1309.5,36.829800,10.312670,réel,satellite (Microsoft),satellite
-9000000374,maison,maison,2,,supposé,"30, Rue de la Gare",Khereddine,543.7,1305.8,36.829766,10.312594,réel,satellite (Microsoft),satellite
+9000000373,maison,maison,2,,supposé,"30, Rue de la Gare",Khereddine,550.5,1309.5,36.829800,10.312670,réel,satellite (Microsoft),satellite
+9000000374,maison,maison,2,,supposé,"28, Rue de la Gare",Khereddine,543.7,1305.8,36.829766,10.312594,réel,satellite (Microsoft),satellite
 9000000375,maison,maison,1,,supposé,"2, Rue Imam El Ghazali",Khereddine,562.6,1320.0,36.829894,10.312805,réel,satellite (Microsoft),satellite
 9000000376,banque,immeuble,3,banque,supposé,"14, Avenue Mohamed V",Khereddine,631.5,1322.9,36.829921,10.313578,réel,satellite (Microsoft),satellite
 9000000377,maison,maison,2,,supposé,"3, Rue Imam El Ghazali",Khereddine,594.0,1329.4,36.829980,10.313158,réel,satellite (Microsoft),satellite
 9000000378,usine,entrepôt,1,usine,"carte, terrain autour",sans adresse,Khereddine,489.4,1334.1,36.830022,10.311985,réel,satellite (Google),satellite
-9000000379,villa,villa,2,,supposé,"34, Rue de la Gare",Khereddine,551.2,1332.0,36.830003,10.312678,réel,satellite (Microsoft),satellite
+9000000379,villa,villa,2,,supposé,"32, Rue de la Gare",Khereddine,551.2,1332.0,36.830003,10.312678,réel,satellite (Microsoft),satellite
 9000000380,usine,annexe,1,usine,"carte, terrain autour",sans adresse,Khereddine,518.7,1341.3,36.830087,10.312314,déduit,satellite (Microsoft),règle du quartier
 9000000381,villa,villa,2,,supposé,"1, Rue Imam El Ghazali",Khereddine,565.2,1348.7,36.830153,10.312835,réel,satellite (Microsoft),satellite
 9000000382,immeuble,immeuble,4,,supposé,"12, Avenue Mohamed V",Khereddine,590.5,1358.7,36.830243,10.313118,réel,satellite (Microsoft),satellite
@@ -1571,7 +1570,7 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 9000000402,usine,entrepôt,5,usine,"carte, terrain autour",sans adresse,Khereddine,-36.5,1414.8,36.830749,10.306091,réel,satellite (Microsoft),satellite
 9000000403,usine,entrepôt,2,usine,"carte, terrain autour","2, Impasse Euclide",Khereddine,-102.4,1429.6,36.830883,10.305353,réel,satellite (Microsoft),satellite
 9000000404,usine,entrepôt,4,usine,"carte, terrain autour","18, Rue Platon",Khereddine,-280.1,1429.2,36.830879,10.303360,réel,satellite (Microsoft),satellite
-9000000405,usine,entrepôt,5,usine,"carte, terrain autour","16, Rue Platon",Khereddine,-303.7,1448.3,36.831051,10.303097,réel,satellite (Microsoft),satellite
+9000000405,usine,entrepôt,5,usine,"carte, terrain autour","16, Rue Platon",Khereddine,-303.5,1448.6,36.831054,10.303099,réel,satellite (Microsoft),satellite
 9000000406,usine,entrepôt,5,usine,"carte, terrain autour","14, Rue Platon",Khereddine,-328.6,1465.3,36.831204,10.302817,réel,satellite (Microsoft),satellite
 9000000407,usine,entrepôt,4,usine,"carte, terrain autour",sans adresse,Khereddine,-194.1,1462.8,36.831181,10.304325,réel,satellite (Microsoft),satellite
 9000000408,usine,entrepôt,3,usine,"carte, terrain autour","2, Rue Pythagore",Khereddine,13.1,1457.5,36.831134,10.306647,réel,satellite (Microsoft),satellite
@@ -1594,7 +1593,7 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 9000000425,usine,entrepôt,4,usine,"carte, terrain autour",sans adresse,Khereddine,156.1,1490.8,36.831433,10.308249,réel,satellite (Microsoft),satellite
 9000000426,usine,entrepôt,4,usine,"carte, terrain autour","8, Rue Hippocrate",Khereddine,131.3,1508.3,36.831592,10.307972,réel,satellite (Microsoft),satellite
 9000000427,usine,entrepôt,2,usine,"carte, terrain autour",sans adresse,Khereddine,53.0,1517.1,36.831671,10.307094,réel,satellite (Google),satellite
-9000000428,usine,annexe,1,usine,"carte, terrain autour","2, Rue du Travail",Khereddine,-41.8,1502.8,36.831542,10.306032,déduit,satellite (Microsoft),règle du quartier
+9000000428,usine,annexe,1,usine,"carte, terrain autour","2, Rue du Travail",Khereddine,-41.7,1502.8,36.831542,10.306032,déduit,satellite (Microsoft),règle du quartier
 9000000429,usine,entrepôt,2,usine,"carte, terrain autour","1, Rue Pythagore",Khereddine,-17.6,1509.6,36.831603,10.306303,réel,satellite (Microsoft),satellite
 9000000430,usine,entrepôt,1,usine,"carte, terrain autour","3, Rue Pythagore",Khereddine,8.6,1501.1,36.831527,10.306597,réel,satellite (Microsoft),satellite
 9000000431,usine,entrepôt,3,usine,"carte, terrain autour","5, Rue Pythagore",Khereddine,31.6,1495.3,36.831474,10.306854,réel,satellite (Microsoft),satellite
@@ -1602,7 +1601,7 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 9000000433,usine,entrepôt,5,usine,"carte, terrain autour",sans adresse,Khereddine,-243.5,1497.0,36.831490,10.303771,réel,satellite (Microsoft),satellite
 9000000434,usine,entrepôt,5,usine,"carte, terrain autour","2, Impasse Diogène",Khereddine,-353.4,1480.8,36.831343,10.302539,réel,satellite (Microsoft),satellite
 9000000435,usine,entrepôt,4,usine,"carte, terrain autour","16, Rue de Socrate",Khereddine,-165.1,1502.6,36.831540,10.304650,réel,satellite (Microsoft),satellite
-9000000436,usine,entrepôt,5,usine,"carte, terrain autour","14, Rue de Socrate",Khereddine,-189.6,1519.1,36.831689,10.304375,réel,satellite (Microsoft),satellite
+9000000436,usine,entrepôt,5,usine,"carte, terrain autour","14, Rue de Socrate",Khereddine,-189.7,1519.4,36.831692,10.304374,réel,satellite (Microsoft),satellite
 9000000437,usine,entrepôt,4,usine,"carte, terrain autour",sans adresse,Khereddine,-268.3,1513.6,36.831639,10.303493,réel,satellite (Microsoft),satellite
 9000000438,usine,entrepôt,1,usine,"carte, terrain autour","12, Rue Platon",Khereddine,-365.0,1520.4,36.831700,10.302410,réel,satellite (Microsoft),satellite
 9000000439,usine,entrepôt,2,usine,"carte, terrain autour","12, Rue de Socrate",Khereddine,-217.2,1537.2,36.831852,10.304065,réel,satellite (Microsoft),satellite
@@ -1619,9 +1618,9 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 9000000450,usine,entrepôt,3,usine,"carte, terrain autour",sans adresse,Khereddine,-325.9,1543.4,36.831908,10.302847,réel,satellite (Microsoft),satellite
 9000000451,usine,entrepôt,3,usine,"carte, terrain autour","8, Rue Platon",Khereddine,-426.9,1534.3,36.831825,10.301716,réel,satellite (Microsoft),satellite
 9000000452,usine,entrepôt,1,usine,"carte, terrain autour","10, Rue Platon",Khereddine,-383.3,1536.2,36.831842,10.302204,réel,satellite (Microsoft),satellite
-9000000453,usine,entrepôt,4,usine,"carte, terrain autour","1, Impasse Diogène",Khereddine,-390.5,1507.1,36.831581,10.302124,réel,satellite (Microsoft),satellite
+9000000453,usine,entrepôt,4,usine,"carte, terrain autour","1, Impasse Diogène",Khereddine,-390.5,1507.2,36.831582,10.302123,réel,satellite (Microsoft),satellite
 9000000454,usine,annexe,1,usine,"carte, terrain autour",sans adresse,Khereddine,-422.7,1509.9,36.831606,10.301763,déduit,satellite (Microsoft),règle du quartier
-9000000455,usine,entrepôt,3,usine,"carte, terrain autour","6, Rue Platon",Khereddine,-475.3,1568.7,36.832136,10.301173,réel,satellite (Microsoft),satellite
+9000000455,usine,entrepôt,3,usine,"carte, terrain autour","6, Rue Platon",Khereddine,-475.3,1568.9,36.832137,10.301173,réel,satellite (Microsoft),satellite
 9000000456,usine,entrepôt,5,usine,"carte, terrain autour",sans adresse,Khereddine,-377.0,1578.5,36.832224,10.302274,réel,satellite (Microsoft),satellite
 9000000457,usine,entrepôt,4,usine,"carte, terrain autour","4, Rue Platon",Khereddine,-524.5,1602.3,36.832439,10.300621,réel,satellite (Microsoft),satellite
 9000000458,usine,entrepôt,4,usine,"carte, terrain autour",sans adresse,Khereddine,-397.5,1605.7,36.832470,10.302045,réel,satellite (Microsoft),satellite
@@ -1644,7 +1643,7 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 9000000475,usine,annexe,1,usine,"carte, terrain autour","2, Rue de Socrate",Khereddine,-442.4,1729.0,36.833580,10.301541,déduit,satellite (Google),règle du quartier
 9000000476,usine,entrepôt,5,usine,"carte, terrain autour",sans adresse,Khereddine,-691.4,1864.2,36.834799,10.298751,réel,satellite (Microsoft),satellite
 9000000477,usine,annexe,1,usine,"carte, terrain autour","1, Rue de Socrate",Khereddine,-590.6,1862.1,36.834779,10.299881,déduit,satellite (Google),règle du quartier
-9000000478,usine,entrepôt,10,usine,"carte, terrain autour","2, Rue des Berges",Khereddine,-766.1,1882.0,36.834959,10.297914,réel,satellite (Microsoft),satellite
+9000000478,usine,entrepôt,10,usine,"carte, terrain autour","2, Rue des Berges",Khereddine,-766.0,1882.0,36.834959,10.297914,réel,satellite (Microsoft),satellite
 9000000479,usine,entrepôt,4,usine,"carte, terrain autour",sans adresse,Khereddine,-542.3,1869.2,36.834844,10.300422,réel,satellite (Microsoft),satellite
 9000000480,usine,annexe,1,usine,"carte, terrain autour","4, Rue Ibn El Nafis",Khereddine,-406.0,1863.9,36.834796,10.301950,déduit,satellite (Google),règle du quartier
 9000000481,usine,annexe,1,usine,"carte, terrain autour","2, Rue Ibn El Nafis",Khereddine,-410.4,1865.9,36.834814,10.301900,déduit,satellite (Google),règle du quartier
@@ -1654,9 +1653,9 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 9000000485,usine,entrepôt,2,usine,"carte, terrain autour","9, Rue Platon",Khereddine,-565.7,1797.9,36.834201,10.300159,réel,satellite (Microsoft),satellite
 9000000486,usine,entrepôt,5,usine,"carte, terrain autour",sans adresse,Khereddine,-456.3,1790.5,36.834135,10.301386,réel,satellite (Microsoft),satellite
 9000000487,usine,entrepôt,5,usine,"carte, terrain autour",sans adresse,Khereddine,-422.9,1780.1,36.834041,10.301760,réel,satellite (Microsoft),satellite
-9000000488,usine,entrepôt,3,usine,"carte, terrain autour","3, Rue Platon",Khereddine,-627.3,1793.5,36.834161,10.299470,réel,satellite (Microsoft),satellite
+9000000488,usine,entrepôt,3,usine,"carte, terrain autour","3, Rue Platon",Khereddine,-627.4,1793.5,36.834161,10.299468,réel,satellite (Microsoft),satellite
 9000000489,usine,entrepôt,4,usine,"carte, terrain autour",sans adresse,Khereddine,-681.2,1782.4,36.834061,10.298865,réel,satellite (Microsoft),satellite
-9000000490,usine,entrepôt,5,usine,"carte, terrain autour","5, Rue Platon",Khereddine,-594.2,1807.5,36.834287,10.299841,réel,satellite (Microsoft),satellite
+9000000490,usine,entrepôt,5,usine,"carte, terrain autour","5, Rue Platon",Khereddine,-594.1,1807.5,36.834288,10.299841,réel,satellite (Microsoft),satellite
 9000000491,usine,entrepôt,4,usine,"carte, terrain autour",sans adresse,Khereddine,-688.7,1813.0,36.834338,10.298781,réel,satellite (Microsoft),satellite
 9000000492,usine,entrepôt,4,usine,"carte, terrain autour","13, Rue Platon",Khereddine,-606.6,1738.0,36.833661,10.299702,réel,satellite (Microsoft),satellite
 9000000493,usine,entrepôt,5,usine,"carte, terrain autour",sans adresse,Khereddine,-671.5,1742.7,36.833703,10.298974,réel,satellite (Microsoft),satellite
@@ -1679,7 +1678,7 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 9000000510,usine,entrepôt,4,usine,"carte, terrain autour","4, Rue des Usines",Khereddine,-153.3,1751.6,36.833784,10.304782,réel,satellite (Microsoft),satellite
 9000000511,usine,annexe,1,usine,"carte, terrain autour","15, Rue des Usines",Khereddine,-86.7,1744.2,36.833717,10.305529,déduit,satellite (Microsoft),règle du quartier
 9000000512,usine,entrepôt,3,usine,"carte, terrain autour","6, Rue des Usines",Khereddine,-132.5,1737.8,36.833660,10.305015,réel,satellite (Microsoft),satellite
-9000000513,station-service,immeuble,4,station-service,"carte, terrain autour","26, Rue du Travail",Khereddine,145.6,1737.6,36.833658,10.308131,réel,satellite (Microsoft),satellite
+9000000513,station-service,immeuble,4,station-service,"carte, terrain autour","26, Rue du Travail",Khereddine,145.5,1737.6,36.833658,10.308131,réel,satellite (Microsoft),satellite
 9000000514,usine,annexe,1,usine,"carte, terrain autour","3, Rue du Travail",Khereddine,88.0,1736.6,36.833648,10.307486,déduit,satellite (Google),règle du quartier
 9000000515,usine,entrepôt,1,usine,"carte, terrain autour","5, Rue du Travail",Khereddine,70.9,1762.2,36.833879,10.307295,réel,satellite (Google),satellite
 9000000516,usine,entrepôt,1,usine,"carte, terrain autour",sans adresse,Khereddine,55.6,1775.1,36.833995,10.307123,déduit,satellite (Microsoft),règle du quartier
@@ -1697,13 +1696,13 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 9000000528,usine,entrepôt,3,usine,"carte, terrain autour","1, Rue Ibn El Nafis",Khereddine,-320.2,1839.5,36.834576,10.302912,réel,satellite (Microsoft),satellite
 9000000529,usine,entrepôt,1,usine,"carte, terrain autour","5, Rue des Usines",Khereddine,-219.5,1860.1,36.834762,10.304039,réel,satellite (Microsoft),satellite
 9000000530,poissonnerie,maison,1,poissonnerie,supposé,"4, Avenue Mohamed V",Khereddine,57.3,1872.6,36.834874,10.307142,déduit,satellite (Microsoft),règle du quartier
-9000000531,usine,entrepôt,2,usine,"carte, terrain autour","6, Avenue Mohamed V",Khereddine,51.0,1838.6,36.834568,10.307072,réel,satellite (Microsoft),satellite
+9000000531,usine,entrepôt,2,usine,"carte, terrain autour","6, Avenue Mohamed V",Khereddine,51.1,1838.5,36.834567,10.307073,réel,satellite (Microsoft),satellite
 9000000532,usine,entrepôt,1,usine,"carte, terrain autour","8, Avenue Mohamed V",Khereddine,83.1,1826.1,36.834455,10.307432,réel,satellite (Microsoft),satellite
 9000000533,université,immeuble,3,université,"carte, terrain autour","24, Rue du Travail",Khereddine,180.5,1704.7,36.833362,10.308523,réel,satellite (Microsoft),satellite
 9000000534,usine,entrepôt,1,usine,"carte, terrain autour","20, Rue du Travail",Khereddine,170.0,1691.4,36.833242,10.308405,réel,satellite (Microsoft),satellite
 9000000535,administration,immeuble,2,administration,carte,"16, Rue du Travail",Khereddine,118.8,1700.4,36.833322,10.307831,réel,satellite (Google),satellite
 9000000536,usine,annexe,1,usine,"carte, terrain autour","18, Rue du Travail",Khereddine,104.9,1719.8,36.833497,10.307676,déduit,satellite (Google),règle du quartier
-9000000537,usine,annexe,1,usine,"carte, terrain autour","22, Rue du Travail",Khereddine,116.6,1723.1,36.833527,10.307807,déduit,satellite (Microsoft),règle du quartier
+9000000537,usine,annexe,1,usine,"carte, terrain autour","22, Rue du Travail",Khereddine,116.2,1722.6,36.833523,10.307803,déduit,satellite (Microsoft),règle du quartier
 9000000538,usine,annexe,1,usine,"carte, terrain autour","25, Rue des Usines",Khereddine,-25.4,1728.0,36.833572,10.306215,déduit,satellite (Google),règle du quartier
 9000000539,usine,entrepôt,1,usine,"carte, terrain autour",sans adresse,Khereddine,2.7,1713.9,36.833444,10.306530,réel,satellite (Microsoft),satellite
 9000000540,usine,annexe,1,usine,"carte, terrain autour","23, Rue des Usines",Khereddine,-37.4,1712.2,36.833429,10.306081,déduit,satellite (Google),règle du quartier
@@ -1722,7 +1721,7 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 9000000553,usine,entrepôt,3,usine,"carte, terrain autour","8, Rue Ibn El Nafis",Khereddine,-187.2,1681.2,36.833149,10.304402,réel,satellite (Microsoft),satellite
 9000000554,usine,entrepôt,5,usine,"carte, terrain autour","4, Rue Aristote",Khereddine,-230.5,1677.9,36.833120,10.303917,réel,satellite (Microsoft),satellite
 9000000555,usine,annexe,1,usine,"carte, terrain autour","1, Rue Aristote",Khereddine,-279.5,1675.6,36.833099,10.303367,déduit,satellite (Google),règle du quartier
-9000000556,usine,entrepôt,4,usine,"carte, terrain autour","12, Rue Ibn El Nafis",Khereddine,-165.1,1661.3,36.832971,10.304650,réel,satellite (Microsoft),satellite
+9000000556,usine,entrepôt,4,usine,"carte, terrain autour","12, Rue Ibn El Nafis",Khereddine,-165.0,1661.5,36.832972,10.304651,réel,satellite (Microsoft),satellite
 9000000557,usine,entrepôt,4,usine,"carte, terrain autour",sans adresse,Khereddine,-370.5,1647.5,36.832846,10.302348,réel,satellite (Microsoft),satellite
 9000000558,usine,entrepôt,4,usine,"carte, terrain autour","2, Rue Aristote",Khereddine,-251.6,1648.3,36.832853,10.303680,réel,satellite (Microsoft),satellite
 9000000559,usine,entrepôt,4,usine,"carte, terrain autour","17, Rue Ibn El Nafis",Khereddine,-63.2,1660.3,36.832961,10.305791,réel,satellite (Microsoft),satellite
@@ -1743,8 +1742,8 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 9000000574,usine,entrepôt,4,usine,"carte, terrain autour",sans adresse,Khereddine,208.3,1635.9,36.832741,10.308834,réel,satellite (Microsoft),satellite
 9000000575,usine,annexe,1,usine,"carte, terrain autour",sans adresse,Khereddine,184.1,1635.9,36.832741,10.308563,déduit,satellite (Microsoft),règle du quartier
 9000000576,usine,entrepôt,4,usine,"carte, terrain autour","19, Rue Ibn El Nafis",Khereddine,-27.4,1642.5,36.832800,10.306193,réel,satellite (Microsoft),satellite
-9000000577,usine,entrepôt,4,usine,"carte, terrain autour","14, Rue Ibn El Nafis",Khereddine,-140.6,1644.0,36.832814,10.304925,réel,satellite (Microsoft),satellite
-9000000578,usine,entrepôt,4,usine,"carte, terrain autour","8, Rue de Socrate",Khereddine,-337.3,1635.8,36.832741,10.302720,réel,satellite (Microsoft),satellite
+9000000577,usine,entrepôt,4,usine,"carte, terrain autour","14, Rue Ibn El Nafis",Khereddine,-140.5,1644.4,36.832818,10.304926,réel,satellite (Microsoft),satellite
+9000000578,usine,entrepôt,4,usine,"carte, terrain autour","8, Rue de Socrate",Khereddine,-337.5,1635.8,36.832741,10.302717,réel,satellite (Microsoft),satellite
 9000000579,usine,entrepôt,5,usine,"carte, terrain autour","9, Rue de Socrate",Khereddine,-220.9,1631.6,36.832703,10.304024,réel,satellite (Microsoft),satellite
 9000000580,usine,entrepôt,4,usine,"carte, terrain autour","10, Rue Ibn El Nafis",Khereddine,-194.5,1619.7,36.832595,10.304320,réel,satellite (Microsoft),satellite
 9000000581,usine,entrepôt,4,usine,"carte, terrain autour","6, Rue de Socrate",Khereddine,-358.6,1607.3,36.832484,10.302481,réel,satellite (Microsoft),satellite
@@ -1756,7 +1755,7 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 9000000587,usine,entrepôt,2,usine,"carte, terrain autour","11, Rue de Socrate",Khereddine,-177.3,1593.1,36.832355,10.304513,réel,satellite (Microsoft),satellite
 9000000588,usine,annexe,1,usine,"carte, terrain autour","13, Rue de Socrate",Khereddine,-172.6,1586.0,36.832291,10.304565,déduit,satellite (Microsoft),règle du quartier
 9000000589,usine,entrepôt,3,usine,"carte, terrain autour",sans adresse,Khereddine,-263.5,1572.4,36.832169,10.303546,réel,satellite (Microsoft),satellite
-9000000590,usine,entrepôt,4,usine,"carte, terrain autour","17, Rue de Socrate",Khereddine,-120.5,1568.1,36.832131,10.305149,réel,satellite (Microsoft),satellite
+9000000590,usine,entrepôt,4,usine,"carte, terrain autour","17, Rue de Socrate",Khereddine,-120.5,1568.1,36.832130,10.305149,réel,satellite (Microsoft),satellite
 9000000591,usine,entrepôt,4,usine,"carte, terrain autour","1, Rue Ibn Zohr",Khereddine,-76.3,1567.3,36.832123,10.305645,réel,satellite (Microsoft),satellite
 9000000592,usine,entrepôt,2,usine,"carte, terrain autour","10, Rue du Travail",Khereddine,7.7,1569.1,36.832139,10.306586,réel,satellite (Microsoft),satellite
 9000000593,usine,entrepôt,1,usine,"carte, terrain autour",sans adresse,Khereddine,43.4,1568.4,36.832133,10.306987,déduit,satellite (Google),règle du quartier

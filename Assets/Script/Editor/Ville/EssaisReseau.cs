@@ -27,8 +27,9 @@ public static class EssaisReseau
     {
         await EssaisGoulette.Ouvrir(b); var r = RoadNetwork.Instance; b.Vrai("la scène a son réseau", r != null && r.IsBuilt); if (r == null || !r.IsBuilt) return; Random.InitState(1234); var centre = new Vector3(120f, 0f, 120f);
         var stop = Voies(r).Where(l => l.RuleAtEnd == RegleCarrefour.Stop && l.Length > 45f && l.EndNode.IsJunction).OrderBy(l => (l.EndNode.position - centre).sqrMagnitude).First(); centre = stop.EndNode.position; Vector3 ici = centre + new Vector3(0f, 0.3f, 0f); await b.Placer(ici); await EssaisGoulette.Prete(b); b.Vue.enabled = true;
-        // Le joueur regarde du trottoir : il ne bloque personne
-        var sol = VilleCalculee.Sol(); for (float a = 0f; a < 360f; a += 15f) { Vector3 p = centre + Quaternion.Euler(0f, a, 0f) * Vector3.forward * (stop.EndNode.radius + 5f); if (sol.GenreEn(new P2(p.x, p.z)) != SolVille.Genre.Trottoir) continue; await b.Placer(new Vector3(p.x, (float)sol.Hauteur(new P2(p.x, p.z)) + 0.2f, p.z)); break; }
+        // Le joueur regarde du trottoir, à quatre mètres au moins de toute voie : une voiture qui tourne s'arrêterait pour lui, et elle aurait raison
+        var sol = VilleCalculee.Sol(); var pres = Voies(r).Where(l => (l.PointAt(l.Length * 0.5f) - centre).magnitude < l.Length * 0.5f + 40f).ToList(); bool Loin(Vector3 p) { foreach (var l in pres) for (float d = 0f; d <= l.Length; d += 1f) { Vector3 q = l.PointAt(d) - p; q.y = 0f; if (q.sqrMagnitude < 16f) return false; } return true; }
+        for (float k = 0f; k < 288f; k++) { Vector3 p = centre + Quaternion.Euler(0f, k % 24f * 15f, 0f) * Vector3.forward * (stop.EndNode.radius + 5f + Mathf.Floor(k / 24f) * 1.5f); if (sol.GenreEn(new P2(p.x, p.z)) is not (SolVille.Genre.Trottoir or SolVille.Genre.Cour) || !Loin(p)) continue; await b.Placer(new Vector3(p.x, (float)sol.Hauteur(new P2(p.x, p.z)) + 0.2f, p.z)); break; }
         var autos = new List<(TrafficCar t, Rigidbody c, float[] m)>(); void Mettre(RoadNetwork.Lane l, float d) { Vector3 f = l.DirectionAt(d); var o = EssaisVie.Voiture("Carthago406/Carthago406", l.PointAt(d) + Vector3.up * 0.15f); o.transform.rotation = Quaternion.LookRotation(f); Physics.SyncTransforms(); var t = o.AddComponent<TrafficCar>(); t.Init(r, l, d); autos.Add((t, o.GetComponent<Rigidbody>(), new float[2])); }
         try
         {
