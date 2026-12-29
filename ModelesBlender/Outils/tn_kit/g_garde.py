@@ -90,9 +90,10 @@ def r_coeur(S, I, L=SEG):
     rail_cap(S, 0, L, 0.0, RH - 0.05, RH, 0.05, D)
     for z in (0.05, 0.80):
         S.box((0, -0.01, z), (L, 0.01, z + 0.022), D)
-    _volutes(I, 0.0, 0.10, L, 0.80, 0.0, n=2)
-    for i in range(3):
-        fer(I, volute((i + 0.5) * L / 3, 0.88, 0.05, 1, 1.0, 0, 9), 0.010, D, d=0.012)
+    _volutes(I, 0.0, 0.072, L, 0.80, 0.0, n=1)
+    I.beam((0.004, 0, 0.072), (0.004, 0, 0.80), 0.014, 0.012, D)
+    for i in range(3):                                                    # ronds serrés entre les deux lisses
+        fer(I, cercle((i + 0.5) * L / 3, 0.906, 0.079, 14), 0.010, D, d=0.012)
 
 
 def r_ecailles(S, I, L=SEG):

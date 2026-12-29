@@ -1,0 +1,15 @@
+{
+ "ROOF_Parapet_MerlonsFrieze_Stepped_W100": ["18, 19, 21", ["créneaux à gradins blanchis à la chaux", "frise bleue en zigzag dont quelques carreaux sont ternis", "coulures noires sous les redans"], "gradins, bandeau, frise", "enduit écaillé, joints de la frise", "grain", "aucune"],
+ "RAIL_Hearts_Seg050": ["10, 11, 13, 32, 34", ["fer forgé noir en cœurs, rouille aux soudures", "main courante plus polie au milieu", "barreaux jamais parfaitement droits"], "barreaux, volutes, lisses", "aucune (moins de 3 mm)", "peinture épaisse, piqûres", "aucune"],
+ "STREET_Lamp_CastIron_3": ["1, 2, 3, 4, 5, 7, 8", ["fonte brun doré à trois lanternes", "base moulurée plus sale et rouillée en bas", "verres jaunis"], "fût mouluré, crosses, lanternes", "aucune", "peinture épaisse, piqûres", "aucune"],
+ "SIGN_LightBox_W260": ["24, 26, 30, 42", ["caisson de tôle à face de plastique jauni", "coulures sales sur les bords", "enseigne livrée vide"], "caisson, cadre, équerres", "aucune", "petites bosses, rayures", "coulures sous le caisson"],
+ "SHOP_Stall_Fruit": ["24, 26", ["cageots inclinés en gradins", "fruits jamais tous pareils", "bois brut taché"], "étal, cageots, fruits", "aucune", "peau des fruits, veines du bois", "aucune"],
+ "TERR_Set_StrawSky_4": ["11", ["bois peint bleu clair, usé là où l'on pose les mains et les pieds", "sièges de paille affaissés", "chaises jamais bien rangées"], "table, quatre chaises, paille", "écailles de peinture", "paille tressée, veines", "aucune"],
+ "FENCE_Gate_DoubleCircles_GD300x200": ["52, 54", ["cercles et croix de fer peints en blanc", "bas de tôle rouillé", "gonds et béquille noirs"], "cadre, cercles, croix, tôle basse", "aucune (moins de 3 mm)", "peinture épaisse, piqûres", "aucune"],
+ "PLANT_Palm_Date_H500": ["5, 6, 7, 12, 16", ["tronc en écailles, bases de palmes coupées", "palmes sèches qui pendent sous la couronne", "palmes jamais toutes à la même hauteur"], "tronc à écailles, nervures, palmes découpées", "écorce", "écorce, folioles", "aucune"],
+ "PORT_Gear_Anchor": ["6", ["fer rongé par le sel, rouille par plaques épaisses", "chaîne posée au sol", "jas de bois fendu"], "verge, bras, pattes, jas, anneau", "rouille épaisse", "piqûres", "aucune"],
+ "LAND_Monument_AnchorFountain": ["6", ["bassin rond à margelle claire", "carreaux bleus sur le tour", "eau sombre et sale"], "bassin, socle, ancre", "joints de carreaux, pierre", "grain, piqûres", "aucune"],
+ "LIFE_WashBasin": ["photos de cours intérieures, non montrées", ["bac de ciment usé, auge tachée", "robinet de laiton terni", "coulures de calcaire"], "bac, planche à laver, robinet", "ciment", "grain", "aucune"],
+ "SITE_ConcreteMixer": ["objet courant de chantier, sans photo de l'équipe", ["cuve couverte de ciment séché", "peinture orange écaillée", "roues poussiéreuses"], "cuve, châssis, roues, volant", "aucune", "peinture épaisse, piqûres", "aucune"],
+ "RUIN_CollapsedSlab": ["57, 58", ["dalle cassée en biais, fers tordus et rouillés", "gravats au pied", "béton brut, granulats visibles à la cassure"], "dalle, fers, tas", "béton, gravats", "grain", "aucune"]
+}

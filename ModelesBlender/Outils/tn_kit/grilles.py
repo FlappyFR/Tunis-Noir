@@ -69,8 +69,8 @@ def window_curved(S, I, w, h):
     n = max(3, round((x1 - x0) / 0.12))
     for i in range(n + 1):
         x = x0 + i * (x1 - x0) / n
-        for (ya, za), (yb, zb) in zip(prof, prof[1:]):
-            I.rod((x, ya, za), (x, yb, zb), ROD, ROD, M)
+        with I.at(x, 0, 0, rz=90):                           # un seul fer cintré : pas de marche aux raccords
+            I.ruban(prof, ROD, M, d=ROD, bouts=False)
     for k in (0, 2, 4, 5):                                   # lisses horizontales
         y, z = prof[k]
         mb.box((x0, y - 0.012, z - 0.015), (x1, y + 0.012, z + 0.015), M)

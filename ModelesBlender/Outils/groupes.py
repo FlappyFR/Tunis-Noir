@@ -180,7 +180,7 @@ def usure_piece():
     if g:
         return g
     g, a, z = _groupe("UsurePiece", [("Couleur", "Color", (0.5, 0.5, 0.5, 1)), ("Rugosite", "Float", 0.7), ("Hauteur", "Float", 0.5), ("Bruit", "Float", 0.5), ("Grain", "Float", 0.5), ("Dessous", "Color", (0.30, 0.24, 0.18, 1)), ("Dessous rugosite", "Float", 0.8),
-                                     ("Ecaille", "Float", 0.6), ("Halo", "Float", 0.0), ("Crasse", "Float", 0.6), ("Humide", "Float", 0.6), ("Poussiere", "Float", 0.2)], [("Couleur", "Color"), ("Rugosite", "Float"), ("Peinture", "Float")])
+                                     ("Ecaille", "Float", 0.6), ("Halo", "Float", 0.0), ("Crasse", "Float", 0.6), ("Humide", "Float", 0.6), ("Poussiere", "Float", 0.2)], [("Couleur", "Color"), ("Rugosite", "Float"), ("Peinture", "Float"), ("Epaisseur", "Float")])
     n, i = N(g), a.outputs
     vc = n._n("ShaderNodeVertexColor")
     vc.layer_name = COUCHE
@@ -214,6 +214,9 @@ def usure_piece():
     n._l(prev, z.inputs["Couleur"])
     n._l(rug, z.inputs["Rugosite"])
     n._l(n.math("SUBTRACT", 1.0, f), z.inputs["Peinture"])
+    # épaisseur de la peinture : elle se soulève un peu au bord de l'éclat, puis tombe sur la matière du dessous
+    e = n.math("SUBTRACT", n.math("ADD", 0.72, n.math("MULTIPLY", n.pas(x, 0.60, 0.715), 0.28)), n.pas(x, 0.715, 0.785))
+    n._l(n.math("MULTIPLY", e, n.pas(i["Ecaille"], 0.0, 0.15)), z.inputs["Epaisseur"])
     return g
 
 

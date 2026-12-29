@@ -37,10 +37,11 @@ def _rnd(*a):
 
 
 class Face:
-    __slots__ = ("p", "m", "uv", "n", "c", "lisse", "grand")
+    __slots__ = ("p", "m", "uv", "n", "c", "lisse", "grand", "dec")
 
     def __init__(self, p, m, c, uv=None, n=None, lisse=False):
         self.p, self.m, self.c, self.uv, self.n, self.lisse, self.grand = p, m, c, uv, n, lisse, False
+        self.dec = 0
 
 
 def _normale(P):
@@ -369,13 +370,44 @@ def _aire(P):
     return 0.5 * float(np.linalg.norm(sum(np.cross(P[i] - P[0], P[i + 1] - P[0]) for i in range(1, len(P) - 1))))
 
 
+def _decaler(F):
+    """Faces de même sens d'un même morceau mais séparées (lames d'une porte taillées ensemble) : chacune lit la planche ailleurs, un éclat ne se répète plus à la même hauteur."""
+    parc = {}
+    for f in F:
+        f.dec = 0
+        if f.c["forme"] not in ("nappes", "cards", "scan", "card") and not f.lisse and f.uv is None:
+            parc.setdefault((f.c["rang"], *np.round(_normale(f.p), 1) + 0.0), []).append(f)
+    for L in parc.values():
+        if len(L) < 2:
+            continue
+        lot, g = {}, list(range(len(L)))
+
+        def tete(i):
+            while g[i] != i:
+                i = g[i]
+            return i
+        for i, f in enumerate(L):
+            S = [tuple(np.round(p, 4) + 0.0) for p in f.p]
+            for a, b in zip(S, S[1:] + S[:1]):
+                k = (min(a, b), max(a, b))
+                if k in lot:
+                    g[tete(i)] = tete(lot[k])
+                lot[k] = i
+        no = {}
+        for i, f in enumerate(L):
+            f.dec = no.setdefault(tete(i), len(no))
+
+
 def _deplier(F):
     """UV de chaque face ; coupe celles qui dépassent le plein, et tous les 60 cm les grandes faces (pour les masques)."""
     out = []
+    _decaler(F)
     for f in F:
         i = mp.info(f.m)
         g = i["genre"]
         r = f.c["r"]
+        if f.dec:
+            r = dict(r, u=r["u"] + 1.37 * f.dec, v=(r["v"] + 0.37 * f.dec) % 1)
         P = f.p
         n = _normale(P)
         if f.uv is not None and not isinstance(f.uv, tuple):

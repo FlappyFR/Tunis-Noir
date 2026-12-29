@@ -141,6 +141,20 @@ def feuille(nom, faire, rayon_mm, sources, note, irregul=0.35, bord_mm=4.0, **o)
     f.finir(nom, sources, note, **o)
 
 
+def dechirer(m, graine, fort=5.0, fin=0.9):
+    """Casse le contour d'un masque : il est lu un peu à côté, d'un décalage qui change partout. Plus de bord carré ni de petit rectangle."""
+    H, W = m.shape
+    B = lambda taille, gr: bruit(max(H, 96), W, taille, graine + gr, 3, 0.65)[:H] - 0.5
+    y, x = np.mgrid[0:H, 0:W].astype(F)
+    dy, dx = B(22, 61) * 2.0 + B(7, 62) * 1.1, B(26, 63) * 2.4 + B(8, 64) * 1.3
+    yy, xx = np.clip(y + dy * fort, 0, H - 1.001), (x + dx * fort) % W
+    y0, x0 = yy.astype(np.int32), xx.astype(np.int32) % W
+    fy, fx, x1 = yy - y0, xx - np.floor(xx), (x0 + 1) % W
+    y1 = np.minimum(y0 + 1, H - 1)
+    q = (m[y0, x0] * (1 - fx) + m[y0, x1] * fx) * (1 - fy) + (m[y1, x0] * (1 - fx) + m[y1, x1] * fx) * fy
+    return lisser(q.astype(F), fin) if H > 12 else q.astype(F)
+
+
 def adoucir(n, f):
     n = n * np.array([f, f, 1], F)
     return n / np.linalg.norm(n, axis=-1, keepdims=True)
@@ -173,11 +187,17 @@ def bois_peint():
         zone, fil, fin = B(150, 3, 4, 0.6, 3.5), B(14, 4, 4, 0.7, 9.0), B(26, 5, 5, 0.7, 2.0)
         # la peinture part le long du fil, d'abord sur les arêtes ; plus des deux tiers de la surface restent calmes
         mas = np.clip(ecl * pas(0.46, 0.74, zone) * 1.2 + bord * (0.14 + 1.0 * pas(0.54, 0.84, zone)) * pas(0.36, 0.68, fil) + pas(0.86, 0.98, zone * 0.72 + fil * 0.28 + 0.10 * (fin - 0.5)), 0, 1)
+        mas = pas(0.22, 0.78, dechirer(mas, g + 40, 5.0, 1.6))
         k.h = k.h * 0.35 + w.h * 0.45                                     # la peinture suit le fil du bois
         k.n = joindre(adoucir(k.n, 0.8), adoucir(w.n, 0.45))
         k.r = np.clip(0.55 + 0.18 * (fin - 0.5) + 0.22 * (zone - 0.5) + 0.10 * bord, 0.36, 0.82)
         k.c = k.c * (0.92 + 0.16 * zone)[..., None]
-        s, _ = melanger(w, k, mas, 0.45, PX, nettete=0.35, ombre=0.25)
+        leve = np.clip(lisser(mas, 7) * 2.0, 0, 1) * (1 - mas)             # la peinture se soulève au bord de l'éclat
+        k.h = k.h + leve * 0.5
+        k.n = joindre(k.n, normale_de(np.pad(leve * 0.7, ((2, 2), (0, 0)), "edge"), PX, 1.0)[2:-2])
+        k.c = k.c * (1 - 0.16 * leve)[..., None]
+        s, _ = melanger(w, k, mas, 1.0, PX, nettete=0.35, ombre=0.34)
+        s.p = pas(0.04, 0.34, lisser(s.p, 1.6))                           # la teinte déborde d'un cheveu sur le bois : pas de liseré clair
         s.o = np.clip(s.o * occlusion(np.pad(s.h, ((30, 30), (0, 0)), "edge"), PX, 0.8)[30:-30], 0, 1)
         s.c = s.c * (0.72 + 0.28 * s.o)[..., None]
         return s
@@ -196,7 +216,8 @@ def bois_verni():
         w.r = np.clip(w.r * 0.4 + 0.52, 0.6, 0.95)
         v.r = np.clip(0.44 + 0.22 * (fin - 0.5) + 0.22 * (zone - 0.5), 0.26, 0.7)
         mas = np.clip(pas(0.50, 0.85, zone * 0.7 + fil * 0.3) + bord * 0.8 * pas(0.35, 0.65, fil), 0, 1)
-        s, _ = melanger(w, v, mas, 0.2, PX, nettete=0.9, ombre=0.1)
+        mas = np.clip(dechirer(mas, g + 40, 4.0, 1.2), 0, 1)
+        s, _ = melanger(w, v, mas, 0.3, PX, nettete=0.8, ombre=0.15)
         s.c = s.c * (0.86 + 0.28 * zone)[..., None]
         s.o = np.clip(s.o * occlusion(np.pad(s.h, ((30, 30), (0, 0)), "edge"), PX, 0.8)[30:-30], 0, 1)
         return s
@@ -233,10 +254,15 @@ def metal_peint():
         k.n = joindre(k.n, adoucir(normale_de(np.pad((pin - 0.5) * 0.40, ((2, 2), (0, 0)), "edge"), PX, 1.0)[2:-2], 1.0))
         k.r = np.clip(0.45 + 0.20 * (zone - 0.5) + 0.18 * (fin - 0.5) + 0.08 * bord, 0.3, 0.68)
         mas = np.clip(q.m * pas(0.84, 0.99, zone) * 0.9 + bord * (0.05 + 0.90 * pas(0.64, 0.90, zone)) * pas(0.46, 0.70, fin), 0, 1)                # le plein reste calme : la rouille vient des masques de la pièce
+        mas = pas(0.24, 0.76, dechirer(mas, g + 40, 3.6, 1.2))
+        leve = np.clip(lisser(mas, 6) * 2.0, 0, 1) * (1 - mas)             # cloque de rouille : la peinture gonfle au bord
+        k.h = k.h + leve * 0.45
+        k.n = joindre(k.n, normale_de(np.pad(leve * 0.6, ((2, 2), (0, 0)), "edge"), PX, 1.0)[2:-2])
         halo = np.clip(lisser(np.pad(mas, ((24, 24), (0, 0)), "edge"), 6)[24:-24] * 1.2, 0, 1) * 0.55     # la rouille tache la peinture autour
         k.c = k.c * (1 - halo[..., None] * (1 - np.array([0.80, 0.50, 0.30], F)))
         k.p = np.ones_like(k.h)                                           # la teinte reste sur toute la peinture : pas de liseré clair
-        s, _ = melanger(b, k, mas, 0.3, PX, nettete=0.30, ombre=0.3)
+        s, _ = melanger(b, k, mas, 0.8, PX, nettete=0.30, ombre=0.34)
+        s.p = pas(0.04, 0.34, lisser(s.p, 1.3))
         s.o = np.clip(s.o * occlusion(np.pad(s.h, ((30, 30), (0, 0)), "edge"), PX, 0.8)[30:-30], 0, 1)
         return s
     feuille("Trim_Metal_Peint", faire, 1.4, ["green_metal_rust", "rusty_metal_02", "rusty_metal_04", "rust_coarse_01"], "fer peint au pinceau en plusieurs couches, rouille aux arêtes ; teinte libre", bord_mm=2.5, metal=False)

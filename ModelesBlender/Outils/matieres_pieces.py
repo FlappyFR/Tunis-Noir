@@ -28,7 +28,7 @@ J.update({"Concrete": ("trim", "Trim_Beton", "mineral"), "Plaster_Patch": ("trim
           "Wood": ("trim", "Trim_Bois_Verni", "bois"), "Wood_Dark": ("trim", "Trim_Bois_Verni", "bois"), "Wood_Planks": ("trim", "Trim_Bois_Brut", "bois")})
 # réglages propres à une clé : base, teinte, rugosité ajoutée, force de salissure
 PLUS = {
-    "TN_Metal_Gold": dict(teinte=(0.60, 0.43, 0.16), rug=-0.04), "TN_Metal_Brass": dict(base="Trim_Metal_Nu", teinte=(0.66, 0.50, 0.27)), "TN_Fish": dict(base="Trim_Lisse", rug=-0.08),
+    "TN_Metal_Gold": dict(teinte=(0.345, 0.265, 0.175), rug=0.05), "TN_Metal_Brass": dict(base="Trim_Metal_Nu", teinte=(0.66, 0.50, 0.27)), "TN_Fish": dict(base="Trim_Lisse", rug=-0.08),
     "TN_Metal_Galva": dict(teinte=(0.80, 0.80, 0.79)), "TN_Alu_Frame": dict(teinte=(0.86, 0.86, 0.84), rug=0.02), "TN_Alu_Dark": dict(teinte=(0.20, 0.20, 0.205)), "TN_Metal_Dark": dict(teinte=(0.075, 0.075, 0.08)),
     "TN_Plaster_Patch": dict(gain=1.18), "TN_Concrete": dict(gain=1.05), "TN_Wood_Dark": dict(gain=0.62), "TN_Wood_Raw": dict(gain=1.25), "TN_Plastic_White": dict(teinte=(0.88, 0.86, 0.80)),
     "TN_Agave": dict(rug=0.12), "TN_Cactus": dict(rug=0.18),
@@ -75,6 +75,7 @@ USE = {
     "carreau": (None, 1.0, 0.85, 0.30, 0.0, 0.75, 0.10, 0.14), "tissu": (None, 1.0, 0.95, 0.0, 0.0, 0.50, 0.25, 0.14),
     "plante": (None, 1.0, 0.9, 0.0, 0.0, 0.70, 0.0, 0.05), "brut": (None, 1.0, 0.9, 0.0, 0.0, 0.65, 0.40, 0.18),
 }
+EPAISSEUR = {"metal": 0.0006, "bois": 0.0009, "mineral": 0.0020}            # mètres
 SANS_PEINTURE = {"Trim_Metal_Nu", "Trim_Rouille", "Trim_Bois_Brut", "Trim_Beton", "Trim_Pierre", "Trim_Marbre", "Trim_Bois_Verni"}
 
 
@@ -118,7 +119,7 @@ def _finir(n, b, L, i, c, fort=1.0, poussiere=None):
         n._l(n.mix(1.0, L("Couleur"), (0.215, 0.095, 0.050), "MULTIPLY"), u.inputs["Dessous"])
         eca *= 0.34
     else:                                                                # pas de peinture : l'usure éclaircit ou noircit un peu la matière elle-même
-        n._l(n.mix(1.0, c, (0.62, 0.58, 0.52) if s != "metal" else (0.55, 0.38, 0.26), "MULTIPLY"), u.inputs["Dessous"])
+        n._l(n.mix(1.0, c, (0.62, 0.58, 0.52) if s != "metal" or i["cle"] == "TN_Metal_Brass" else (0.55, 0.38, 0.26), "MULTIPLY"), u.inputs["Dessous"])
         eca *= 0.7
     for k, v in (("Dessous rugosite", dr), ("Ecaille", eca * fort), ("Halo", halo if i["base"] not in SANS_PEINTURE else 0.2), ("Crasse", cra), ("Humide", eau), ("Poussiere", pou if poussiere is None else poussiere)):
         u.inputs[k].default_value = v
@@ -126,6 +127,13 @@ def _finir(n, b, L, i, c, fort=1.0, poussiere=None):
     n._l(u.outputs["Rugosite"], b.inputs["Roughness"])
     x = n._n("ShaderNodeNormalMap")
     n._l(L("Normal"), x.inputs["Color"])
+    if EPAISSEUR.get(s) and eca > 0:                                      # l'écaille de peinture a une épaisseur : la lumière rasante accroche son bord
+        y = n._n("ShaderNodeBump")
+        y.inputs["Strength"].default_value = 1.0
+        y.inputs["Distance"].default_value = EPAISSEUR[s] * (1.0 if i["base"] not in SANS_PEINTURE else 0.35)
+        n._l(u.outputs["Epaisseur"], y.inputs["Height"])
+        n._l(x.outputs[0], y.inputs["Normal"])
+        x = y
     n._l(x.outputs[0], b.inputs["Normal"])
     if L("Metal"):
         n._l(n.math("MULTIPLY", L("Metal"), u.outputs["Peinture"]), b.inputs["Metallic"])
@@ -134,11 +142,11 @@ def _finir(n, b, L, i, c, fort=1.0, poussiere=None):
 def _teinter(n, L, i):
     c = L("Couleur")
     t = _lin(i["teinte"])
-    if L("Teinte"):                                                      # gris clair des trims : 0,64 en moyenne -> la teinte tombe juste
+    if i["cle"] == "TN_Metal_Brass":                                      # laiton terni : le scan de métal nu, jauni
+        c = n.mix(1.0, c, (0.62, 0.43, 0.18), "MULTIPLY")
+    elif L("Teinte"):                                                      # gris clair des trims : 0,64 en moyenne -> la teinte tombe juste
         k = 1.0 / 0.64 if i["genre"] != "tuile" else 1.0 / 0.62
         c = n.mix(L("Teinte"), c, n.mix(1.0, c, tuple(min(4.0, x * k) for x in t), "MULTIPLY"))
-    elif i["cle"] == "TN_Metal_Brass":                                    # laiton terni : le scan de métal nu, jauni
-        c = n.mix(1.0, c, (1.05, 0.70, 0.27), "MULTIPLY")
     elif i["gain"] != 1.0:
         c = n.mix(1.0, c, (i["gain"],) * 3, "MULTIPLY")
     return c
@@ -158,7 +166,7 @@ def materiau(cle):
         L = Lecture(n, "Verre", K2)
         sale = L("Salete")
         depoli = cle == "TN_Glass_Frosted"
-        n._l(n.mix(sale, (0.93, 0.96, 0.95) if not depoli else (0.86, 0.90, 0.89), (0.52, 0.48, 0.40)), b.inputs["Base Color"])
+        n._l(n.mix(sale, (0.93, 0.96, 0.95) if not depoli else (0.92, 0.89, 0.80), (0.52, 0.48, 0.40)), b.inputs["Base Color"])
         n._l(n.math("ADD", L("Rugosite"), 0.38 if depoli else 0.0, borne=True), b.inputs["Roughness"])
         n._l(n.math("SUBTRACT", 1.0, n.math("MULTIPLY", sale, 0.90)), b.inputs["Transmission Weight"])
         b.inputs["IOR"].default_value = 1.5

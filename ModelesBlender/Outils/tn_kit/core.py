@@ -796,7 +796,11 @@ class MB:
         d = w if d is None else d
         P = [Vector((p[0], p[1])) for p in pts]
         ferme = len(P) > 3 and (P[0] - P[-1]).length < 1e-5
-        P = _alleger(P, reglages.TOLERANCE * (1 + 3 * self.lod))
+        tol = reglages.TOLERANCE * (1 + 3 * self.lod)
+        if n_tours(P) > 0.45:                                              # volute, rond : douze côtés par tour au moins de près
+            demi = 0.5 * max(max(p.x for p in P) - min(p.x for p in P), max(p.y for p in P) - min(p.y for p in P))
+            tol = min(tol, reglages.ROND * (1 + 1.6 * self.lod) * demi)
+        P = _alleger(P, tol)
         if ferme:
             P = P[:-1]
         n = len(P)
@@ -999,6 +1003,16 @@ FINISH = True     # chanfreins + densification + données de déformation (désa
 # l'intérieur.
 NO_CULL_MATS = {"TN_Interior"} | DETOURES
 CULL_STATS = {"hidden": 0, "cofacing": 0, "cofacing_other_mat": 0}
+
+
+def n_tours(P):
+    """Tours faits par un tracé plan (somme des angles)."""
+    t = 0.0
+    for a, b, c in zip(P, P[1:], P[2:]):
+        u, v = b - a, c - b
+        if u.length > 1e-9 and v.length > 1e-9:
+            t += u.angle(v)
+    return t / (2 * math.pi)
 
 
 def _alleger(P, tol):

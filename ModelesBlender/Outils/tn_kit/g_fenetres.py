@@ -451,7 +451,7 @@ def g_panier(S, I, w, h):
 
 def g_coeurs(S, I, w, h):
     x0, z0, x1, z1, y = _cadre(S, w, h)
-    n = max(2, round((x1 - x0) / 0.42))
+    n = max(2, round((x1 - x0) / 0.55))
     _volutes(I, x0, z0 + (z1 - z0) * 0.28, x1, z1 - (z1 - z0) * 0.28, y, n=n)
     for z in (z0 + (z1 - z0) * 0.28, z1 - (z1 - z0) * 0.28):
         S.box((x0, y - 0.008, z - 0.01), (x1, y + 0.008, z + 0.01), D)

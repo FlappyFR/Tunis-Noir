@@ -289,27 +289,48 @@ def _lanterne(mb, x, y, z, mat=OCRE, s=1.0):
             c0, s0 = [(1, 1), (-1, 1), (-1, -1), (1, -1)][i], [(1, 1), (-1, 1), (-1, -1), (1, -1)][(i + 1) % 4]
             q = [(c0[0] * a, c0[1] * a, 0.0), (s0[0] * a, s0[1] * a, 0.0), (s0[0] * b, s0[1] * b, hl), (c0[0] * b, c0[1] * b, hl)]
             mb.quads([tuple(q)], "TN_Glass_Frosted")
-        mb.cyl((0, 0, 0.08 * s), (0, 0, 0.26 * s), 0.045 * s, "TN_Light_Emissive", seg=8)
+        mb.box((-a * 1.14, -a * 1.14, -0.018 * s), (a * 1.14, a * 1.14, 0.012 * s), mat)          # cadre du bas
+        mb.lathe([(0.018 * s, 0.012 * s), (0.018 * s, 0.10 * s)], mat, seg=6, cap1=False)
+        mb.lathe([(0.016 * s, 0.10 * s), (0.034 * s, 0.15 * s), (0.036 * s, 0.18 * s), (0.024 * s, 0.215 * s), (0.0, 0.225 * s)], "TN_Light_Emissive", seg=8, cap0=False)      # ampoule
         with mb.at(0, 0, hl, rz=45):
             mb.lathe([(b * 1.6, 0.0), (b * 1.6, 0.02 * s), (b * 0.85, 0.12 * s), (b * 0.75, 0.13 * s), (0.02, 0.22 * s)], mat, seg=4, smooth=False)
         mb.lathe([(0.025 * s, hl + 0.2 * s), (0.035 * s, hl + 0.24 * s), (0.0, hl + 0.32 * s)], mat, seg=8, cap0=False)
 
 
+def _lanterne_ronde(mb, x, y, z, mat=OCRE, s=1.0):
+    """Lanterne de l'avenue : coupe de verre évasée tenue par six côtes, couronne et toit à étages."""
+    k = lambda L: [(r * s, h * s * 1.12) for r, h in L]
+    with mb.at(x, y, z):
+        mb.lathe(k([(0.028, -0.12), (0.046, -0.095), (0.030, -0.065), (0.075, -0.015), (0.098, 0.0), (0.098, 0.022)]), mat, seg=12, cap0=False)
+        mb.lathe(k([(0.090, 0.022), (0.128, 0.15), (0.150, 0.30)]), "TN_Glass_Frosted", seg=12, cap0=False, cap1=False)
+        for i in range(6):                                                  # côtes de fonte devant le verre
+            a = 2 * PI * i / 6
+            c, d = math.cos(a), math.sin(a)
+            q = k([(0.094, 0.015), (0.132, 0.15), (0.154, 0.305)])
+            mb.sweep([(r * c, r * d, h) for r, h in q], 0.0075 * s, mat, seg=4)
+        mb.lathe(k([(0.146, 0.295), (0.186, 0.305), (0.190, 0.335), (0.158, 0.345), (0.150, 0.375), (0.158, 0.388), (0.105, 0.430), (0.084, 0.442), (0.088, 0.466), (0.044, 0.505), (0.026, 0.525), (0.038, 0.552), (0.014, 0.580), (0.0, 0.625)]), mat, seg=12)
+        mb.lathe(k([(0.014, 0.0), (0.014, 0.10)]), mat, seg=5, cap0=False)
+        mb.lathe(k([(0.014, 0.10), (0.032, 0.14), (0.034, 0.17), (0.022, 0.205), (0.0, 0.215)]), "TN_Light_Emissive", seg=8, cap0=False)      # ampoule
+
+
 def lampadaire_fonte(mb, bras=1, h=3.6, mat=OCRE):
-    """Lampadaire de fonte ocre de l'avenue (1, 2 ou 3 lanternes)."""
-    mb.lathe([(0.24, 0), (0.24, 0.10), (0.19, 0.14), (0.20, 0.36), (0.14, 0.46), (0.15, 0.52), (0.09, 0.62), (0.075, 0.95), (0.095, 0.99), (0.06, 1.06), (0.05, h - 0.45), (0.08, h - 0.42), (0.05, h - 0.36), (0.05, h - 0.1)], mat, seg=12, cap1=False)
-    for k in range(8):                                                          # cannelures du fût bas
-        a = 2 * PI * k / 8
-        mb.beam((0.205 * math.cos(a), 0.205 * math.sin(a), 0.15), (0.205 * math.cos(a), 0.205 * math.sin(a), 0.35), 0.03, 0.02, mat)
+    """Lampadaire de fonte de l'avenue (1, 2 ou 3 lanternes) : pied rond à étages, dé à panneaux, vase, fût bagué."""
+    mb.lathe([(0.265, 0), (0.265, 0.07), (0.235, 0.10), (0.235, 0.14), (0.175, 0.20), (0.185, 0.26), (0.135, 0.32), (0.120, 0.35), (0.112, 0.67), (0.150, 0.71), (0.150, 0.75), (0.085, 0.82), (0.075, 0.87),
+              (0.108, 0.96), (0.095, 1.03), (0.058, 1.11), (0.078, 1.14), (0.054, 1.18)], mat, seg=16, cap1=False)
+    mb.lathe([(0.054, 1.18), (0.047, 1.92), (0.064, 1.95), (0.064, 1.99), (0.044, 2.02), (0.040, h - 0.80), (0.066, h - 0.76), (0.066, h - 0.68), (0.040, h - 0.62), (0.034, h - 0.12)], mat, seg=10, cap0=False, cap1=False)
+    for i in range(8):                                                      # baguettes des panneaux, prises dans le dé
+        a = 2 * PI * (i + 0.5) / 8
+        c, d = math.cos(a), math.sin(a)
+        mb.sweep([(0.118 * c, 0.118 * d, 0.37), (0.111 * c, 0.111 * d, 0.655)], 0.011, mat, seg=5)
     if bras in (1, 3):
-        _lanterne(mb, 0, 0, h, mat, 1.1)
+        _lanterne_ronde(mb, 0, 0, h, mat, 1.1)
     if bras >= 2:
         for s in (-1, 1):
-            p = [(s * 0.04, 0, h - 0.62), (s * 0.22, 0, h - 0.72), (s * 0.42, 0, h - 0.62), (s * 0.52, 0, h - 0.42), (s * 0.52, 0, h - 0.30)]
-            mb.sweep(p, 0.022, mat, seg=6)
-            v = volute(s * 0.24, h - 0.50, 0.11, -s, 1.4, 270, 11)
-            fer(mb, v, 0.016, mat, d=0.016)
-            _lanterne(mb, s * 0.52, 0, h - 0.20, mat)
+            p = [(s * (0.285 + 0.235 * math.cos(math.radians(t))), 0, h - 0.46 + 0.27 * math.sin(math.radians(t))) for t in range(190, 361, 17)]
+            mb.sweep(p + [(s * 0.52, 0, h - 0.32)], 0.021, mat, seg=6)
+            fer(mb, volute(s * 0.235, h - 0.53, 0.135, -s, 1.4, 270, 22), 0.017, mat, d=0.017)
+            fer(mb, volute(s * 0.42, h - 0.80, 0.060, s, 1.1, 90, 14), 0.013, mat, d=0.013)
+            _lanterne_ronde(mb, s * 0.52, 0, h - 0.20, mat)
     return [ancre(f"Lampe{i}", "light", p) for i, p in enumerate({1: [(0, 0, h + 0.2)], 2: [(-0.52, 0, h), (0.52, 0, h)], 3: [(0, 0, h + 0.2), (-0.52, 0, h), (0.52, 0, h)]}[bras])]
 
 

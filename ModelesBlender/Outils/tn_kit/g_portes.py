@@ -48,12 +48,12 @@ def _volutes(mb, x0, z0, x1, z1, y, n=2, mat=D, bas=True, rond=True):
     for i in range(n):
         cx = x0 + (i + 0.5) * q
         for s in (1, -1):
-            fer(mb, volute(cx + s * (r + 0.01), z1 - r - 0.02, r, s, 1.25, 90, 9), 0.012, mat, y=y, d=0.012)
+            fer(mb, volute(cx + s * (r + 0.01), z1 - r - 0.004, r, s, 1.25, 90, 18), 0.012, mat, y=y, d=0.012)
             if bas:
-                fer(mb, volute(cx + s * (r + 0.01), z0 + r + 0.02, r, -s, 1.25, 270, 9), 0.012, mat, y=y, d=0.012)
+                fer(mb, volute(cx + s * (r + 0.01), z0 + r + 0.004, r, -s, 1.25, 270, 18), 0.012, mat, y=y, d=0.012)
         mb.beam((cx, y, z0), (cx, y, z1), 0.014, 0.012, mat)
         if n > 1 and rond:
-            fer(mb, cercle(cx, (z0 + z1) / 2, min(r * 0.55, 0.06), 10), 0.012, mat, y=y - 0.002, d=0.014)
+            fer(mb, cercle(cx, (z0 + z1) / 2, min(r * 0.55, 0.06), 14), 0.012, mat, y=y - 0.002, d=0.014)
 
 
 def _fleur(mb, cx, cz, r, y, mat=D, n=6):

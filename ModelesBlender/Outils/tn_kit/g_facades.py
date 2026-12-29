@@ -311,7 +311,7 @@ def pilastre(mb, kind, h=H, w=0.3):
         for i in range(int((h - 0.56) / 0.3)):
             if i % 2 == 0:
                 mb.box((-w / 2 - 0.025, -p - 0.02, 0.22 + i * 0.3), (w / 2 + 0.025, 0, 0.22 + i * 0.3 + 0.28), "TN_Stone_Cut")
-    chap = "TN_Metal_Gold" if kind == "Dore" else TRIM
+    chap = "TN_Metal_Brass" if kind == "Dore" else TRIM
     mb.box((-w / 2 - 0.02, -p - 0.02, h - 0.34), (w / 2 + 0.02, 0, h - 0.30), chap)
     corbeille = [(-w / 2 + 0.01, h - 0.30), (w / 2 - 0.01, h - 0.30), (w / 2 + 0.05, h - 0.07), (-w / 2 - 0.05, h - 0.07)]
     mb.slab(corbeille, -p - 0.02, 0.0, chap)

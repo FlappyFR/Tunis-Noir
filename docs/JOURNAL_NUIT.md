@@ -808,3 +808,7 @@ En plus : la couleur des photos était ramenée au gris puis teintée d'une coul
 - les coins au-dessus des portes en arc formaient un rectangle en creux ;
 - le rideau de fer avait des taches noires partout : c'est maintenant de la rouille, surtout en bas ;
 - le laiton était presque blanc.
+- les éclats de peinture étaient dessinés, sans épaisseur : le bois peint et le fer peint ont été refaits. La peinture se déchire, se soulève au bord et tombe d'un cran sur le bois ou la rouille. On le voit même en gris ;
+- deux planches voisines d'une porte montraient le même éclat à la même hauteur : chaque lame lit maintenant un autre endroit de l'image ;
+- les volutes de fer forgé avaient 7 côtés : 12 par tour maintenant. J'ai dû augmenter la limite de triangles de 14 pièces de fer forgé (portes à volutes 2 500, grilles à cœurs et à ronds 2 000 à 2 200, portail à volutes 3 200, lampadaires de l'avenue 1 800 à 3 000) ;
+- le lampadaire de l'avenue a été remodelé d'après les photos 1, 5, 8 et 10 : pied rond à étages, fût bagué, lanternes évasées, bronze brun.
