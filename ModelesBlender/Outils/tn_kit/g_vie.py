@@ -12,6 +12,12 @@ D, G, MUR, TRIM, B = "TN_Metal_Dark", "TN_Metal_Galva", "TN_WallPaint", "TN_Plas
 GRES, PIERRE = "TN_Stone_Cut", "TN_Stone_Rubble"
 
 
+def pneu(mb, rx=0, rz=0):
+    with mb.at(0, 0, 0, rx=rx):
+        with mb.at(0, 0, 0, ry=rz):
+            mb.scan("TN_Scan_pneu", (0.647, 0.176, 0.647), centre=True)
+
+
 def anneau(mb, c, R, r, mat, axe="Y", n=18, seg=6):
     f = {"Y": lambda a: (c[0] + R * math.cos(a), c[1], c[2] + R * math.sin(a)), "Z": lambda a: (c[0] + R * math.cos(a), c[1] + R * math.sin(a), c[2])}[axe]
     mb.sweep([f(2 * PI * i / n) for i in range(n)], r, mat, seg=seg, closed=True)
@@ -97,8 +103,7 @@ def objet(mb, kind):
     elif kind == "Cartons":
         for x, y, z, w, d, h, a in ((-0.3, 0, 0, 0.5, 0.4, 0.4, 5), (0.28, 0.05, 0, 0.45, 0.45, 0.32, -8), (-0.22, 0.02, 0.4, 0.40, 0.32, 0.28, 14)):
             with mb.at(x, y, z, rz=a):
-                mb.box((-w / 2, -d / 2, 0), (w / 2, d / 2, h), "TN_Cardboard")
-                mb.box((-w / 2 - 0.001, -0.025, h), (w / 2 + 0.001, 0.025, h + 0.002), "TN_Wood_Raw")
+                mb.scan("TN_Scan_carton", (w, d, h))
         for s in (-1, 1):
             with mb.at(0.75, s * 0.12, 0.01, rz=20, rx=s * 5):
                 mb.box((-0.25, -0.12, 0), (0.25, 0.12, 0.008), "TN_Cardboard")
@@ -121,16 +126,7 @@ def objet(mb, kind):
                 mb.rbox((-0.045, -0.13, 0), (0.045, 0.13, 0.022), m, r=0.03, seg=2, plane="XY")
                 mb.sweep([(-0.045, -0.04, 0.02), (-0.03, -0.045, 0.055), (0.03, -0.045, 0.055), (0.045, -0.04, 0.02)], 0.013, m, seg=5)
     elif kind == "Canape":                                                     # canapé abandonné
-        mb.rbox((-0.85, -0.38, 0.10), (0.85, 0.38, 0.42), "TN_Fabric_Beige", r=0.06, seg=2)
-        with mb.at(0, 0.30, 0.30, rx=-10):
-            mb.rbox((-0.85, -0.08, 0), (0.85, 0.12, 0.55), "TN_Fabric_Beige", r=0.07, seg=2)
-        for s in (-1, 1):
-            mb.rbox((s * 0.85 - 0.10, -0.40, 0.08), (s * 0.85 + 0.10, 0.40, 0.60), "TN_Fabric_Beige", r=0.07, seg=2)
-        with mb.at(0.36, -0.03, 0.42, ry=6, rz=8):
-            mb.rbox((-0.38, -0.33, 0), (0.38, 0.33, 0.13), "TN_Fabric_Beige", r=0.05, seg=2)
-        for x in (-0.75, 0.75):
-            for y in (-0.3, 0.3):
-                mb.box((x - 0.03, y - 0.03, 0), (x + 0.03, y + 0.03, 0.10), B)
+        mb.scan("TN_Scan_canape", (1.90, 0.9223, 0.8555))
     elif kind == "Lave":                                                       # lave-linge hors d'usage
         mb.rbox((-0.30, -0.30, 0.02), (0.30, 0.30, 0.86), "TN_Metal_White", r=0.02, seg=1)
         anneau(mb, (0, -0.305, 0.42), 0.18, 0.022, G)
@@ -139,17 +135,15 @@ def objet(mb, kind):
         for x in (0.10, 0.20):
             mb.cyl((x, -0.308, 0.78), (x, -0.335, 0.78), 0.022, "TN_Plastic_Black", seg=10)
     elif kind == "Tele":
-        mb.rbox((-0.32, -0.20, 0), (0.32, 0.12, 0.48), "TN_Plastic_Black", r=0.03, seg=2)
-        mb.rbox((-0.22, 0.12, 0.06), (0.22, 0.28, 0.40), "TN_Plastic_Black", r=0.05, seg=2)
-        mb.box((-0.27, -0.205, 0.06), (0.17, -0.20, 0.42), "TN_Screen_Off")
+        mb.scan("TN_Scan_tele", (0.64, 0.485, 0.49))
         for s in (-1, 1):
             mb.rod((0, 0, 0.48), (s * 0.28, 0.05, 0.95), 0.006, 0.006, G)
     elif kind == "Pneus":
         for i in range(4):
-            with mb.at(r.uniform(-0.04, 0.04), r.uniform(-0.04, 0.04), 0.09 + i * 0.18):
-                anneau(mb, (0, 0, 0), 0.235, 0.088, "TN_Rubber", "Z", 16, 8)
+            with mb.at(r.uniform(-0.04, 0.04), r.uniform(-0.04, 0.04), 0.09 + i * 0.176):
+                pneu(mb, rx=90, rz=i * 47)
         with mb.at(0.58, 0.0, 0.30, ry=0, rx=-12):
-            anneau(mb, (0, 0, 0), 0.235, 0.088, "TN_Rubber", "Y", 16, 8)
+            pneu(mb)
     elif kind == "Palette":
         for k in range(2):
             z = k * 0.145
@@ -200,6 +194,11 @@ def tas(mb, nom, R, h, mat, n=14, m=6, gros=0.0):
         rows.append([(R * (1 - t) * (1 + 0.10 * math.sin(3 * a + ph[0]) + 0.05 * math.sin(7 * a + ph[1])) * math.cos(a), R * 0.85 * (1 - t) * (1 + 0.09 * math.cos(4 * a + ph[2])) * math.sin(a),
                       h * t ** 0.85 + (0.05 * h * math.sin(5 * a + 3 * t + ph[3]) if 0 < i < m - 1 else 0)) for a in [2 * PI * j / n for j in range(n + 1)]])
     mb.grid(rows, mat)
+
+
+def sac_ciment(mb):
+    with mb.at(0, 0, 0, rz=90):
+        mb.scan("TN_Scan_ciment", (0.40, 0.54, 0.135))
 
 
 def chantier(mb, kind):
@@ -257,9 +256,9 @@ def chantier(mb, kind):
         for k in range(4):
             for i in range(2):
                 with mb.at((i - 0.5) * 0.55 + r.uniform(-0.03, 0.03), r.uniform(-0.03, 0.03), k * 0.13, rz=r.uniform(-5, 5)):
-                    mb.rbox((-0.26, -0.20, 0), (0.26, 0.20, 0.135), "TN_Fabric_Linen", r=0.05, seg=2)
+                    sac_ciment(mb)
         with mb.at(0.75, -0.1, 0, rz=30):
-            mb.rbox((-0.26, -0.20, 0), (0.26, 0.20, 0.135), "TN_Fabric_Linen", r=0.05, seg=2)
+            sac_ciment(mb)
     elif kind == "Fers":
         for i in range(16):
             y, z = (i % 6) * 0.035 - 0.09, 0.02 + (i // 6) * 0.03

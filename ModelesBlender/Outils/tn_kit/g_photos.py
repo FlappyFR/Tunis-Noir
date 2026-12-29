@@ -52,17 +52,9 @@ def mange_debout(mb):
 
 
 def pile_chaises(mb):
-    from .g_boutique import chaise
     for i in range(6):
         with mb.at(0, -0.035 * i, 0.095 * i):
-            chaise(mb, "Plastique") if i in (0, 5) else _coque(mb)
-
-
-def _coque(mb):
-    """Chaise prise dans la pile : on ne voit que son bord, ses accoudoirs et ses pieds."""
-    m = "TN_Plastic_White"
-    mb.box((-0.24, -0.24, 0.40), (0.24, 0.22, 0.425), m)
-    mb.sweep([(-0.27, -0.24, 0.40), (-0.28, -0.20, 0.62), (-0.27, 0.18, 0.66), (-0.20, 0.26, 0.84), (0.20, 0.26, 0.84), (0.27, 0.18, 0.66), (0.28, -0.20, 0.62), (0.27, -0.24, 0.40)], 0.018, m, seg=5)
+            mb.scan("TN_Scan_chaise_b", (0.5707, 0.5635, 0.8687), fin=int(i not in (0, 5)))
 
 
 def mannequin(mb):
@@ -218,14 +210,14 @@ def cypres(mb, h=6.0):
     r = rnd_de("cypres")
     tronc(mb, [(0, 0, -0.05), (0, 0, 1.2)], 0.11, 0.09, "TN_Bark", seg=7)
     p, d = [], []
-    for i in range(190):
-        t = (i + 0.5) / 190
+    for i in range(560):
+        t = (i + 0.5) / 560
         z = 0.7 + (h - 1.0) * t
         q = 0.62 * math.sin(PI * min(1, 0.12 + 0.88 * t) ** 0.8) ** 0.7 * (1 - 0.35 * t) + 0.03
         a = i * 2.4 + r.uniform(-0.2, 0.2)
         p.append((q * 0.8 * math.cos(a), q * 0.8 * math.sin(a), z))
         d.append((math.cos(a), math.sin(a), 0.5))
-    rameaux(mb, "TN_Leaf_Sprig", p, d, 0.62, r, 1.6, 0.25)
+    rameaux(mb, "TN_Ram_Cypres", p, d, 0.56, r, 1.6, 0.35, centre=(0, 0, 0.0))
     mb.lathe([(0.02, 0.8), (0.34, 1.6), (0.38, 2.6), (0.24, h - 1.6), (0.02, h - 0.5)], "TN_Leaf_Core", seg=8, cap0=False, cap1=False)
 
 
@@ -233,7 +225,7 @@ def araucaria(mb, h=9.0):
     """Araucaria : étages de branches bien horizontales, très reconnaissable sur le front de mer."""
     r = rnd_de("arau")
     tronc(mb, [(0, 0, -0.05), (0, 0, h * 0.35), (0, 0, h * 0.7), (0, 0, h)], 0.17, 0.02, "TN_Bark", seg=8)
-    p, d = [], []
+    p, d, v = [], [], []
     for e in range(9):
         z = h * (0.22 + 0.76 * e / 9)
         L = 2.1 * (1 - e / 9.5) ** 0.85 + 0.15
@@ -242,25 +234,31 @@ def araucaria(mb, h=9.0):
             a = 2 * PI * k / n + e * 0.5
             b = (L * math.cos(a), L * math.sin(a), z + 0.16 * L)
             mb.sweep([(0, 0, z), (b[0] * 0.5, b[1] * 0.5, z + 0.02), b], 0.028, "TN_Bark", seg=4, r_end=0.008)
-            for t in (0.35, 0.6, 0.85, 1.0):
-                p.append((b[0] * t, b[1] * t, z + 0.16 * L * t * t + 0.02))
-                d.append((0.15 * math.cos(a), 0.15 * math.sin(a), 1))
-    rameaux(mb, "TN_Leaf_Sprig", p, d, 0.62, r, 1.5, 0.22)
+            for t in (0.22, 0.40, 0.58, 0.74, 0.88, 1.0):                # la branche est un plumeau : cartes inclinées de part et d'autre
+                for s in (-1, 1):
+                    p.append((b[0] * t, b[1] * t, z + 0.16 * L * t * t + 0.02))
+                    d.append((-math.sin(a) * s * 0.85, math.cos(a) * s * 0.85, 0.8))
+                    v.append((math.cos(a), math.sin(a), 0.45))
+    rameaux(mb, "TN_Ram_Araucaria", p, d, 0.60, r, 1.5, 0.22, dresse=1.0, vers=v)
 
 
 def faux_poivrier(mb, h=5.0):
     """Faux-poivrier : houppe ronde et longues mèches qui pendent."""
     from .g_plantes import arbre
-    arbre(mb, "poivrier", h, (1.9, 1.9, 1.2), "TN_Leaf_Olive", 1.4, 200, 0.75, r0=0.17, branches=5, chaux=True)
+    arbre(mb, "poivrier", h, (1.9, 1.9, 1.2), "TN_Ram_Poivrier", 1.4, 420, 0.80, pend=1.2, r0=0.17, branches=5, chaux=True)
     r = rnd_de("meches")
     items = []
-    for i in range(70):
-        a, q = i * 2.4, 1.0 + 0.95 * r.random()
-        x, y, z = q * math.cos(a), q * math.sin(a), h - 1.0 - 0.5 * r.random()
-        w, L = 0.34, r.uniform(0.9, 1.7)
-        c, s = -math.sin(a), math.cos(a)
-        items.append(([(x - c * w / 2, y - s * w / 2, z - L), (x + c * w / 2, y + s * w / 2, z - L), (x + c * w / 2, y + s * w / 2, z), (x - c * w / 2, y - s * w / 2, z)], (0.0, 0.0, 0.5, 2.0)))
-    mb.cards(items, "TN_Leaf_Olive")
+    for i in range(170):                                                 # longues mèches : le rameau est posé la tête en bas
+        a, q = i * 2.4, 0.9 + 1.0 * r.random()
+        x, y, z = q * math.cos(a), q * math.sin(a), h - 0.9 - 0.6 * r.random()
+        w, L = r.uniform(0.40, 0.55), r.uniform(0.9, 1.7)
+        t = a + PI / 2 + r.uniform(-0.6, 0.6)
+        c, s = math.cos(t), math.sin(t)
+        R = [[(x + math.cos(a) * 0.10 * k - c * w / 2, y + math.sin(a) * 0.10 * k - s * w / 2, z - L * k), (x + math.cos(a) * 0.10 * k + c * w / 2, y + math.sin(a) * 0.10 * k + s * w / 2, z - L * k)] for k in (0.0, 0.5, 1.0)]
+        u, v = r.choice(((0.0, 0.0), (0.5, 0.0), (0.0, 0.5), (0.5, 0.5)))
+        n = (math.cos(a) * 0.9, math.sin(a) * 0.9, 0.3)
+        items.append((R, (u, v, u + 0.5, v + 0.5), [[n, n]] * 3, r.uniform(0.35, 0.95)))
+    mb.nappes(items, "TN_Ram_Poivrier")
 
 
 def pergola_beton(mb, W=4.0, P=2.6):

@@ -170,6 +170,53 @@ def usure():
     return g
 
 
+def usure_piece():
+    """Usure des pièces (le mur garde la sienne). Chaque effet a une cause et son réglage par sorte de matière.
+
+    R usure -> la peinture part net et montre la photo du dessous (rouille, bois gris, mortier), cernée d'une tache ; G creux -> crasse brune ;
+    B eau -> matière plus sombre, bord fondu ; ce qui regarde le ciel -> film de poussière presque uni, jamais en taches.
+    """
+    g = bpy.data.node_groups.get("UsurePiece")
+    if g:
+        return g
+    g, a, z = _groupe("UsurePiece", [("Couleur", "Color", (0.5, 0.5, 0.5, 1)), ("Rugosite", "Float", 0.7), ("Hauteur", "Float", 0.5), ("Bruit", "Float", 0.5), ("Grain", "Float", 0.5), ("Dessous", "Color", (0.30, 0.24, 0.18, 1)), ("Dessous rugosite", "Float", 0.8),
+                                     ("Ecaille", "Float", 0.6), ("Halo", "Float", 0.0), ("Crasse", "Float", 0.6), ("Humide", "Float", 0.6), ("Poussiere", "Float", 0.2)], [("Couleur", "Color"), ("Rugosite", "Float"), ("Peinture", "Float")])
+    n, i = N(g), a.outputs
+    vc = n._n("ShaderNodeVertexColor")
+    vc.layer_name = COUCHE
+    sep = n._n("ShaderNodeSeparateColor")
+    n._l(vc.outputs["Color"], sep.inputs[0])
+    prev, rug = i["Couleur"], i["Rugosite"]
+    br = n.mixf(0.45, i["Bruit"], i["Grain"])
+    # écailles : bord franc, tenu par le relief
+    x = n.math("ADD", n.math("ADD", n.math("MULTIPLY", sep.outputs[0], i["Ecaille"]), n.math("MULTIPLY", n.math("SUBTRACT", br, 0.5), 1.25)), n.math("MULTIPLY", n.math("SUBTRACT", 0.5, i["Hauteur"]), 0.30))
+    f = n.math("MULTIPLY", n.pas(x, 0.72, 0.765), n.pas(i["Ecaille"], 0.0, 0.15))
+    h = n.math("MULTIPLY", n.math("MULTIPLY", n.pas(x, 0.52, 0.74), i["Halo"]), n.math("SUBTRACT", 1.0, f))
+    prev = n.mix(h, prev, n.mix(1.0, prev, (0.80, 0.52, 0.32), "MULTIPLY"))
+    prev = n.mix(f, prev, i["Dessous"])
+    rug = n.mixf(f, rug, i["Dessous rugosite"])
+    # crasse des creux
+    m = n.math("MULTIPLY", sep.outputs[1], i["Crasse"])
+    c = n.math("MULTIPLY", n.pas(n.math("ADD", m, n.math("MULTIPLY", n.math("SUBTRACT", br, 0.5), 0.45)), 0.05, 0.95), n.pas(m, 0.02, 0.30))
+    prev = n.mix(c, prev, n.mix(1.0, prev, (0.36, 0.32, 0.26), "MULTIPLY"))
+    rug = n.math("ADD", rug, n.math("MULTIPLY", c, 0.14), borne=True)
+    # eau et éclaboussures en bas
+    m = n.math("MULTIPLY", sep.outputs[2], i["Humide"])
+    c = n.math("MULTIPLY", n.pas(n.math("ADD", m, n.math("MULTIPLY", n.math("SUBTRACT", br, 0.5), 0.9)), 0.12, 0.95), n.pas(m, 0.02, 0.30))
+    prev = n.mix(c, prev, n.mix(1.0, prev, (0.44, 0.40, 0.34), "MULTIPLY"))
+    # film de poussière
+    geo = n._n("ShaderNodeNewGeometry")
+    xyz = n._n("ShaderNodeSeparateXYZ")
+    n._l(geo.outputs["Normal"], xyz.inputs[0])
+    d = n.math("MULTIPLY", n.math("MULTIPLY", n.pas(xyz.outputs[2], 0.30, 0.95), n.mixf(i["Bruit"], 0.6, 1.0)), i["Poussiere"])
+    prev = n.mix(d, prev, (0.33, 0.285, 0.215))
+    rug = n.mixf(n.math("MULTIPLY", d, 1.8, borne=True), rug, 0.92)
+    n._l(prev, z.inputs["Couleur"])
+    n._l(rug, z.inputs["Rugosite"])
+    n._l(n.math("SUBTRACT", 1.0, f), z.inputs["Peinture"])
+    return g
+
+
 # --------------------------------------------------------------------------- #
 def fiche(nom, dossier="Matieres"):
     return json.load(open(os.path.join(RACINE, dossier, nom, "fiche.json"), encoding="utf-8"))

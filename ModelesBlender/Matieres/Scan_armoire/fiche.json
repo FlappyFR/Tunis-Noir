@@ -1,0 +1,30 @@
+{
+ "nom": "Scan_armoire",
+ "taille_m": [
+  1.0,
+  1.0
+ ],
+ "pixels": [
+  1024,
+  1024
+ ],
+ "profondeur_mm": 0.0,
+ "cartes": [
+  "Couleur",
+  "Normal",
+  "Rugosite",
+  "Occlusion",
+  "Metal"
+ ],
+ "sources": [
+  "https://polyhaven.com/a/utility_box_02 (CC0)"
+ ],
+ "triangles_source": 6268,
+ "triangles": 551,
+ "dims": [
+  0.92,
+  0.432,
+  1.12
+ ],
+ "note": "une image pour l'objet entier, recopiée depuis le modèle scanné"
+}

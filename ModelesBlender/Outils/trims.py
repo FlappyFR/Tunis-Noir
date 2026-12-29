@@ -227,7 +227,7 @@ def metal_peint():
         k.h = k.h + (pin - 0.5) * 0.40                                    # couches de peinture épaisses, au pinceau
         k.n = joindre(k.n, adoucir(normale_de(np.pad((pin - 0.5) * 0.40, ((2, 2), (0, 0)), "edge"), PX, 1.0)[2:-2], 1.0))
         k.r = np.clip(0.45 + 0.20 * (zone - 0.5) + 0.18 * (fin - 0.5) + 0.08 * bord, 0.3, 0.68)
-        mas = np.clip(q.m * pas(0.66, 0.92, zone) * 1.1 + bord * (0.06 + 0.95 * pas(0.60, 0.88, zone)) * pas(0.46, 0.70, fin) + pas(0.92, 1.0, zone * 0.8 + fin * 0.2), 0, 1)
+        mas = np.clip(q.m * pas(0.84, 0.99, zone) * 0.9 + bord * (0.05 + 0.90 * pas(0.64, 0.90, zone)) * pas(0.46, 0.70, fin), 0, 1)                # le plein reste calme : la rouille vient des masques de la pièce
         halo = np.clip(lisser(np.pad(mas, ((24, 24), (0, 0)), "edge"), 6)[24:-24] * 1.2, 0, 1) * 0.55     # la rouille tache la peinture autour
         k.c = k.c * (1 - halo[..., None] * (1 - np.array([0.80, 0.50, 0.30], F)))
         k.p = np.ones_like(k.h)                                           # la teinte reste sur toute la peinture : pas de liseré clair
@@ -273,15 +273,15 @@ def metal_nu():
     """Acier galvanisé, zinc, laiton : métal vrai (carte métal), voile blanc d'oxyde, piqûres de rouille aux arêtes. Teinte libre."""
     z, rou = Tuile("Anc_Metal_Galvanized", 3, 0.2), Tuile("rust_coarse_01", 2, 0.5)
     l = z.t.c @ LUM
-    z.t.c = np.repeat((np.clip(l / np.median(l), 0.55, 1.25) * 0.50)[..., None], 3, -1).astype(F)
+    z.t.c = np.repeat((np.clip(1 + 0.45 * (l / np.median(l) - 1), 0.78, 1.14) * 0.52)[..., None], 3, -1).astype(F)
     rou.t.moyenne((112, 72, 48))
 
     def faire(H, g, bord):
         B = _aid(H, g)
         k, b = z.prendre(H, g + 1), rou.prendre(H, g + 2)
         zone, fin, ray = B(200, 3, 4, 0.6, 1.5), B(16, 4, 5, 0.72), B(5, 5, 3, 0.7, 40.0)
-        ox = np.clip(pas(0.60, 0.85, zone * 0.7 + fin * 0.3), 0, 1)          # voile blanc mat
-        k.m, k.p = 1 - 0.75 * ox, np.ones_like(k.h) * (1 - 0.5 * ox)
+        ox = np.clip(0.30 + 0.70 * pas(0.35, 0.95, zone * 0.7 + fin * 0.3), 0, 1)          # voile mat d'oxyde : partout, plus ou moins épais
+        k.m, k.p = 1 - 0.70 * ox, np.ones_like(k.h) * (1 - 0.5 * ox)
         rayure = pas(0.72, 0.86, ray) * pas(0.4, 0.7, B(300, 6))
         k.c = k.c * (0.9 + 0.2 * zone)[..., None] * (1 + 0.09 * rayure[..., None])
         k.c = k.c * (1 - ox[..., None] * 0.6) + 0.42 * ox[..., None] * 0.6
@@ -302,7 +302,7 @@ def lisse():
     l = p.t.c @ LUM
     p.t.c = np.repeat((np.clip(l / np.median(l), 0.85, 1.1) * 0.70)[..., None], 3, -1).astype(F)
     q = d1.t.c @ LUM
-    sale = lisser(q / q.mean(), 1.0)
+    sale = lisser(q / q.mean(), 5.0)
     d1.t.m = np.clip((1.04 - sale) * 5, 0, 1).astype(F)
 
     def faire(H, g, bord):
@@ -310,11 +310,11 @@ def lisse():
         k, s = p.prendre(H, g + 1), d1.prendre(H, g + 2)
         zone, fin, ray, cou = B(260, 3, 4, 0.6), B(14, 4, 5, 0.72), B(4, 5, 3, 0.7, 60.0), B(9, 6, 4, 0.6, 0.12)
         rayure = pas(0.76, 0.88, ray) * pas(0.45, 0.75, B(340, 7))
-        crasse = np.clip(s.m * 0.5 * pas(0.35, 0.8, zone) + 0.8 * bord * pas(0.35, 0.7, B(120, 8)) * (0.4 + 0.6 * fin) + 0.35 * pas(0.62, 0.9, cou) * pas(0.5, 0.8, zone), 0, 1) * 0.6
+        crasse = np.clip(s.m * 0.16 * pas(0.35, 0.8, zone) + 0.8 * bord * pas(0.35, 0.7, B(120, 8)) * (0.4 + 0.6 * fin) + 0.35 * pas(0.62, 0.9, cou) * pas(0.5, 0.8, zone), 0, 1) * 0.6
         ton = np.array([0.42, 0.37, 0.30], F)
         k.c = k.c * (0.95 + 0.10 * zone)[..., None] * (1 - 0.10 * rayure[..., None])
         k.c = k.c * (1 - crasse[..., None]) + k.c * ton * 1.35 * crasse[..., None]
-        k.p, k.m = 1 - 0.7 * crasse, np.zeros_like(k.h)
+        k.p, k.m = 1 - 0.30 * crasse, np.zeros_like(k.h)
         k.n = joindre(k.n, adoucir(s.n, 0.25))
         k.r = np.clip(0.34 + 0.12 * (fin - 0.5) + 0.20 * (zone - 0.5) + 0.38 * crasse + 0.12 * rayure, 0.2, 0.85)
         return _oc(k, 0.5)

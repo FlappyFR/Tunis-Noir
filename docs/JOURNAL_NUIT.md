@@ -791,3 +791,8 @@ En plus : la couleur des photos était ramenée au gris puis teintée d'une coul
 **Premier palier reçu (29 décembre)** : le mur d'enduit cassé sur brique, noté par un agent séparé qui ne voit que les images. Notes des cinq essais : 10, 10, 11, 11, puis **13/16 sans aucun 0**. Ce qui a tout changé : une vraie photo de vieilles briques, des plaques d'enduit plus grandes, une tranche épaisse et irrégulière. Remarques qui restent : brique un peu molle, humidité au dessin trop net, trous encore peu profonds.
 
 **Atelier de finition écrit** : chaque pièce garde son nom et ses dimensions, mais reçoit des images photographiées, des arêtes cassées, un léger désordre, des masques d'usure et de saleté, des coulures, trois niveaux de détail et un budget de triangles.
+
+**Plantes refaites** : les arbres portent de vrais rameaux photographiés (16 planches : ficus, olivier, oranger, laurier, vigne, bougainvillier, cyprès, araucaria, faux-poivrier…), les palmiers de vraies palmes, avec des palmes sèches et un tronc en écailles. La lumière traverse les feuilles.
+
+**Objets remplacés par de vrais objets scannés** (Poly Haven, CC0) : climatiseurs, fût, cartons, sacs de ciment, canapé, télé, pneus, ardoise, armoires électrique et télécom, sacs poubelle, chaises en plastique, borne d'incendie. Le détail est recopié dans des images, le modèle reste léger (44 à 870 triangles). Les marques et les étiquettes en anglais les plus visibles ont été effacées ; « CEMENT » est devenu « CIMENT ». Deux scans ont été écartés : le jerrican (bidon américain) et la plaque d'égout (« WATER » en relief).
+- Corrigé en route : mon tri des faces cachées retirait des faces visibles, d'où des trous noirs. Il est maintenant plus prudent et compte les bords ouverts.

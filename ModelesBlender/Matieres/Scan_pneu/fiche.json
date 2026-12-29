@@ -1,0 +1,29 @@
+{
+ "nom": "Scan_pneu",
+ "taille_m": [
+  1.0,
+  1.0
+ ],
+ "pixels": [
+  1024,
+  1024
+ ],
+ "profondeur_mm": 0.0,
+ "cartes": [
+  "Couleur",
+  "Normal",
+  "Rugosite",
+  "Occlusion"
+ ],
+ "sources": [
+  "https://polyhaven.com/a/old_tyre (CC0)"
+ ],
+ "triangles_source": 2880,
+ "triangles": 172,
+ "dims": [
+  0.6,
+  0.165,
+  0.6
+ ],
+ "note": "une image pour l'objet entier, recopiée depuis le modèle scanné"
+}

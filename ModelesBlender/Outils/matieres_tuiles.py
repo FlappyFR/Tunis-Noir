@@ -29,7 +29,7 @@ T = {
     "Fabric_Canvas": ("Anc_Fabric_Canvas", 0.4, 0.6, 0.90, 1, {}), "Fabric_Stripes": ("Anc_Fabric_Stripes", 1.0, 0.6, 0.90, 0, {}), "Fabric_Check": ("Anc_Fabric_Check", 0.5, 0.6, 0.92, 0, {}), "Fabric_Check_Blue": ("Anc_Fabric_Check_Blue", 0.5, 0.6, 0.92, 0, {}),
     "Fabric_Linen": ("rough_linen", 0.5, 0.8, 0.92, 1, {}), "Fabric_Towel": ("Anc_Fabric_Towel", 0.5, 2.0, 0.95, 1, {}), "Rug": ("Anc_Rug", 0.6, 4, 0.95, 0, {}), "Rug_Pattern": ("Anc_Rug_Pattern", 0.8, 4, 0.95, 0, {}),
     "Wicker": ("Anc_Wicker", 0.35, 4, 0.70, 0, {}), "Reed": ("bamboo_wall", None, 12, 0.72, 0, {}), "Thatch": ("Anc_Thatch", 0.9, 15, 0.93, 1, {}), "Rope": ("Anc_Rope", 0.2, 4, 0.92, 0, {}), "Cardboard": ("Anc_Cardboard", 0.6, 0.3, 0.90, 0, {}),
-    "Palm_Bark": ("Anc_Palm_Bark", 1.5, 15, 0.92, 0, {}), "Palm_Trunk": ("Anc_Palm_Trunk", 1.3, 10, 0.92, 0, {}), "Bark": ("Anc_Bark", 1.0, 15, 0.92, 0, {}),
+    "Palm_Bark": ("Anc_Palm_Bark", 1.5, 15, 0.92, 0, {}), "Palm_Trunk": ("Anc_Palm_Trunk", 1.3, 10, 0.92, 0, {}), "Bark": ("bark_willow_02", 1.0, 18, 0.92, 0, dict(sat=0.75)),
     "Sand": ("park_sand", 2.0, 10, 0.94, 0, {}), "Rubble": ("Anc_Rubble", 2.0, 50, 0.93, 0, {}), "Interior_Floor": ("Anc_Interior_Floor", 2.0, 1, 0.35, 0, {}), "Interior": ("Anc_Interior", 2.0, 1, 0.88, 1, {}),
     **{k: ("Anc_" + k, 1.0, 0.5, 0.58, 0, {}) for k in ("Leaf_Oval", "Leaf_Small", "Leaf_Sprig", "Leaf_Vine", "Leaf_Blade", "Leaf_Dry", "Leaf_Grass", "Flower")},
 }

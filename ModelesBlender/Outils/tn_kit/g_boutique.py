@@ -28,15 +28,7 @@ def _pieds(mb, w, d, h, r, mat, ecart=0.03, rond=True):
 
 def chaise(mb, kind, mat=None):
     if kind == "Plastique":                                                    # monobloc blanche
-        m = mat or "TN_Plastic_White"
-        _pieds(mb, 0.40, 0.38, 0.42, 0.018, m, 0.04)
-        mb.rbox((-0.23, -0.22, 0.41), (0.23, 0.22, 0.435), m, r=0.04, seg=2, plane="XY")
-        for i in range(5):
-            x = -0.16 + i * 0.08
-            mb.beam((x, 0.21, 0.43), (x * 1.05, 0.29, 0.80), 0.045, 0.012, m)
-        mb.sweep([(-0.22, 0.21, 0.43), (-0.23, 0.27, 0.72), (-0.15, 0.295, 0.83), (0.0, 0.30, 0.85), (0.15, 0.295, 0.83), (0.23, 0.27, 0.72), (0.22, 0.21, 0.43)], 0.017, m, seg=6)
-        for s in (-1, 1):
-            mb.sweep([(s * 0.235, 0.26, 0.64), (s * 0.27, 0.05, 0.655), (s * 0.27, -0.17, 0.64), (s * 0.24, -0.20, 0.42)], 0.017, m, seg=6)
+        mb.scan(mat or "TN_Scan_chaise", (0.5707, 0.5635, 0.8687))
     elif kind == "Paille":                                                     # bois peint, assise de paille
         m = mat or "TN_Wood_Sky"
         for sx in (-1, 1):
@@ -218,7 +210,7 @@ def ensemble(mb, t, c, n=4, R=0.62, dessus="The", haut=0.72):
     for i in range(n):
         a = 2 * PI * i / n + PI / 4 * (n == 4 and t in ("Plastique", "Marbre"))
         with mb.at(R * math.sin(a), R * math.cos(a), 0, rz=-math.degrees(a) + r.uniform(-14, 14)):
-            chaise(mb, c)
+            chaise(mb, c, "TN_Scan_chaise_b" if c == "Plastique" else None)
     if dessus:
         with mb.at(0, 0, haut):
             service(mb, dessus)
@@ -557,7 +549,7 @@ def meuble(mb, kind):
 
 def build(kit):
     t = Atelier(kit, "Terrace", etages="rdc", placement="terrace", poids=2.0)
-    for k, en, col in (("Plastique", "Plastic", teintes("TN_Plastic_White", "TN_Plastic_Blue", "TN_Plastic_Green", "TN_Plastic_Red")), ("Paille", "Straw", teintes("TN_Wood_Sky", "TN_Wood_Brown", "TN_Wood_Green", "TN_Wood_White")),
+    for k, en, col in (("Plastique", "Plastic", teintes("TN_Scan_chaise", "TN_Scan_chaise_Bleu", "TN_Scan_chaise_Vert", "TN_Scan_chaise_Rouge")), ("Paille", "Straw", teintes("TN_Wood_Sky", "TN_Wood_Brown", "TN_Wood_Green", "TN_Wood_White")),
                        ("Bistrot", "Bistro", teintes(D, "TN_Metal_White", "TN_Metal_Green")), ("Rotin", "Wicker", None), ("Pliante", "Folding", teintes("TN_Metal_Painted", "TN_Metal_Green", "TN_Metal_Red")),
                        ("Tabouret", "Stool", teintes("TN_Wood_Planks", "TN_Wood_Sky")), ("TabouretBar", "BarStool", None), ("Banquette", "Sedari", None)):
         t(f"Seat_{en}", lambda mb, k=k: chaise(mb, k), ["seat", "ecrasable" if k != "Banquette" else "masonry"] + (["identity"] if k in ("Paille", "Banquette") else []), **(dict(couleurs=col) if col else {}))

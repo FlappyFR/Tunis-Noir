@@ -152,6 +152,13 @@ def add(self, family, variant, mb, tags=(), meta=None, anchors=(), subdir=None, 
         m = _replay(mb, 0)
         m.ops = mb.ops
         return m
+    if nom.startswith("PLANT_") or any(q[0] == "scan" for q in mb.ops):  # feuillage neuf, objets scannés : ramenés exactement aux dimensions de la liste
+        for _ in range(2):
+            lo, hi = rejouer().bounds()
+            q = T.tri[nom]
+            S = Matrix.Diagonal([float(q[c].replace(",", ".")) / max(1e-3, b - a) for c, a, b in zip(("Largeur_m", "Profondeur_m", "Hauteur_m"), lo, hi)] + [1.0])
+            mb.ops = [(n, x, k, S @ M) for n, x, k, M in mb.ops]
+        mb = rejouer()
     b = budget_de(nom, family)
     i, t = niveau_pour(nom, lambda: [(nom, rejouer())], b)
     o = _add(self, family, variant, rejouer(), tags, meta, anchors, subdir, lod_source)

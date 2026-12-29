@@ -18,43 +18,66 @@ def _lames(items, r, p, d, h, w):
     items.append((carte(p, _base(r, d), d, w, h), uv))
 
 
-def palme(mb, r, base, az, elev, L, courbe, mat="TN_Leaf_Blade", n=9, larg=0.42, brise=False):
-    """Palme pennée : nervure arquée et folioles de chaque côté."""
+def palme(mb, r, base, az, elev, L, courbe, mat="TN_Leaf_Blade", n=9, larg=0.42, brise=False, k=6):
+    """Palme pennée : une vraie palme photographiée sur une nappe arquée, pliée en V sur la nervure."""
+    sec = "Dry" in mat
     ch, sh = math.cos(az), math.sin(az)
-    pts, tan = [Vector(base)], []
-    k = 8
-    for i in range(k):
-        a = elev - courbe * (i + 0.5) / k * (1.0 if not brise or i < 3 else 1.9)
-        t = Vector((ch * math.cos(a), sh * math.cos(a), math.sin(a)))
-        tan.append(t)
-        pts.append(pts[-1] + t * L / k)
-    mb.sweep([tuple(p) for p in pts[::2]], 0.022, "TN_Leaf_Dry_Palm" if "Dry" in mat else "TN_Leaf_Blade", seg=3, r_end=0.006)
-    its = []
     lat = Vector((-sh, ch, 0))
-    m = round(n * 1.5)                                                          # folioles larges et serrées, de part et d'autre de la nervure
-    for i in range(m):
-        u = 0.13 + 0.86 * (i + 0.5) / m
-        q = min(k - 1, int(u * k))
-        p, t = pts[q].lerp(pts[q + 1], u * k - q), tan[q]
-        ll = larg * 1.35 * (0.40 + 0.60 * math.sin(PI * (0.12 + 0.72 * u)) ** 0.7) * L / 2.2
-        for s in (-1, 1):
-            d = (t * (0.60 + 0.8 * u ** 3) + lat * s * 0.85 + Vector((0, 0, r.uniform(-0.30, -0.08) if "Dry" not in mat else -0.7))).normalized()
-            dr = (t - d * t.dot(d)).normalized()
-            its.append((carte(p, dr, d, 0.058 * L, ll * r.uniform(0.92, 1.08)), r.choice(LAMES)))
-    its.append((carte(pts[-2], lat, tan[-1], 0.10 * L / 2.6, L * 0.2), r.choice(LAMES)))
-    mb.cards(its, mat)
+    W = L * 0.36 * (larg / 0.42) ** 0.5
+    p = Vector(base)
+    A, B, C = [], [], []
+    vrille = r.uniform(-0.5, 0.5)
+    for i in range(k + 1):
+        t = i / k
+        a = elev - courbe * t * (1.0 if not brise or i < 3 else 1.9)
+        d = Vector((ch * math.cos(a), sh * math.cos(a), math.sin(a)))
+        up = d.cross(lat) * -1.0
+        if up.z < 0 and abs(a) < 1.5:
+            up = -up
+        l = (lat * math.cos(vrille * t) + up * math.sin(vrille * t)).normalized()
+        u = d.cross(l)
+        u = u if u.dot(up) > 0 else -u
+        v = 0.30 if not sec else -0.25                                    # folioles relevées en V ; sèches : elles pendent
+        A.append(tuple(p - l * W / 2 + u * W * v * 0.5))
+        B.append(tuple(p))
+        C.append(tuple(p + l * W / 2 + u * W * v * 0.5))
+        p = p + d * L / k
+    q = 0 if sec else r.choice((1, 2))
+    mb.nappes([([A, B, C], (0.0, q / 3 + 0.004, 1.0, (q + 1) / 3 - 0.004), False, r.uniform(0.25, 0.75))], "TN_Ram_Palme")
 
 
-def palmier(mb, h=5.0, r0=0.21, n=20, L=2.6, nom="p", chaux=True, sec=5, ecorce="TN_Palm_Bark", penche=0.0, tete=True):
+def ecailles(mb, r, h0, h1, axe, rayon, ecorce="TN_Palm_Bark"):
+    """Restes de palmes coupées, en spirale : le tronc en « écailles » du palmier dattier."""
+    z, i = h0, 0
+    while z < h1:
+        t = z / max(0.01, h1)
+        a = i * 2.39996
+        cx, cy, R = axe(z)[0], axe(z)[1], rayon(z)
+        s = r.uniform(0.85, 1.15)
+        w, H, e = 0.115 * s, 0.15 * s, 0.045 * s + 0.035 * max(0.0, t - 0.75) * 4
+        c, q = math.cos(a), math.sin(a)
+        P = lambda x, y, zz: (cx + c * y - q * x, cy + q * y + c * x, z + zz)
+        v = [P(-w, R * 0.93, 0), P(w, R * 0.93, 0), P(-w * 0.45, R + e, H * 0.75), P(w * 0.45, R + e, H * 0.75), P(-w * 0.42, R + e * 0.2, H), P(w * 0.42, R + e * 0.2, H)]
+        mb.raw(v, [(0, 1, 3, 2), (2, 3, 5, 4), (1, 5, 3), (0, 2, 4)], [ecorce] * 4, lod_max=0)
+        z += 0.034 * (R / 0.2) ** -0.5 * 1.0
+        i += 1
+
+
+def palmier(mb, h=5.0, r0=0.21, n=44, L=2.6, nom="p", chaux=True, sec=9, ecorce="TN_Palm_Bark", penche=0.0, tete=True):
     r = rnd_de(nom)
-    k = 5
+    k = 6
     ax = [(penche * (i / k) ** 1.6 + 0.04 * math.sin(i * 2.1), 0.03 * math.sin(i * 1.3), h * i / k) for i in range(k + 1)]
     ax[0] = (0, 0, -0.05)
-    mb.sweep(ax, r0 * 1.12, ecorce, seg=10, r_end=r0 * 0.85)
+    mb.sweep(ax, r0 * 1.12, ecorce, seg=10, r_end=r0 * 0.92)
+    zc = min(1.3, h * 0.3) if chaux else 0.10
+
+    def axe(z):
+        q = max(0.0, min(k - 1e-6, z / h * k))
+        a, b = ax[int(q)], ax[int(q) + 1]
+        return tuple(a[j] + (b[j] - a[j]) * (q - int(q)) for j in range(3))
     if chaux:                                                                   # base peinte en blanc, comme sur l'avenue
-        x1 = ax[1][0]
-        zc = min(1.3, h * 0.3)
-        mb.sweep([(0, 0, 0), (x1 * zc / ax[1][2] * 0.5, 0, zc * 0.5), (x1 * zc / ax[1][2], 0.01, zc)], r0 * 1.17, "TN_Paint_White", seg=10, r_end=r0 * 1.12)
+        mb.sweep([(0, 0, 0), axe(zc * 0.5), axe(zc)], r0 * 1.17, "TN_Paint_White", seg=10, r_end=r0 * 1.14)
+    ecailles(mb, r, zc, h - 0.05, axe, lambda z: r0 * (1.12 - 0.20 * z / h), ecorce)
     c = ax[-1]
     if not tete:                                                                # palmier mort, étêté
         mb.lathe([(r0 * 0.84, h - 0.02), (r0 * 0.9, h + 0.05), (r0 * 0.4, h + 0.12), (0.0, h + 0.06)], ecorce, seg=10, cap0=False)
@@ -63,52 +86,58 @@ def palmier(mb, h=5.0, r0=0.21, n=20, L=2.6, nom="p", chaux=True, sec=5, ecorce=
             rr = r0 * 0.8
             mb.beam((c[0] + rr * math.cos(a), c[1] + rr * math.sin(a), h - 0.15), (c[0] + rr * 1.8 * math.cos(a), c[1] + rr * 1.8 * math.sin(a), h + 0.12), 0.07, 0.03, ecorce)
         return
-    mb.dome((c[0], c[1], h - 0.10), r0 * 1.25, ecorce, normal=(0, 0, 1), h=0.4, seg=10, steps=3)
+    mb.dome((c[0], c[1], h - 0.10), r0 * 1.3, ecorce, normal=(0, 0, 1), h=0.45, seg=10, steps=3)
     for i in range(n):
         t = i / max(1, n - 1)
-        az = i * 2.39996 + r.uniform(-0.1, 0.1)
-        elev = 1.35 - 1.35 * t
-        palme(mb, r, (c[0] + 0.1 * math.cos(az), c[1] + 0.1 * math.sin(az), h + 0.18 - 0.2 * t), az, elev, L * r.uniform(0.85, 1.05) * (0.75 + 0.25 * min(1, t * 2)), 1.35 + 0.5 * t)
-    for i in range(sec):
-        az = i * 2 * PI / max(1, sec) + r.uniform(-0.3, 0.3)
-        palme(mb, r, (c[0] + 0.15 * math.cos(az), c[1] + 0.15 * math.sin(az), h - 0.12), az, -0.75, L * 0.6, 0.75, "TN_Leaf_Dry_Palm", n=6)
+        az = i * 2.39996 + r.uniform(-0.15, 0.15)
+        elev = 1.42 - 1.55 * t ** 0.9 + r.uniform(-0.08, 0.08)
+        palme(mb, r, (c[0] + 0.10 * math.cos(az), c[1] + 0.10 * math.sin(az), h + 0.20 - 0.28 * t), az, elev, L * r.uniform(0.88, 1.06) * (0.72 + 0.28 * min(1, t * 2.5)), 0.95 + 0.55 * t)
+    for i in range(sec):                                                        # palmes sèches qui pendent sous la couronne
+        az = i * 2.39996 + r.uniform(-0.3, 0.3)
+        palme(mb, r, (c[0] + 0.15 * math.cos(az), c[1] + 0.15 * math.sin(az), h - 0.12), az, -0.55 - 0.3 * r.random(), L * r.uniform(0.55, 0.75), 0.80, "TN_Leaf_Dry_Palm")
 
 
 def eventail(mb, r, base, az, elev, q, L, mat="TN_Leaf_Blade", n=11):
-    """Feuille en éventail (washingtonia, palmier nain)."""
+    """Feuille en éventail (washingtonia, palmier nain) : une vraie feuille photographiée, pétiole compris, légèrement en cuvette."""
+    sec = "Dry" in mat
     d = Vector((math.cos(az) * math.cos(elev), math.sin(az) * math.cos(elev), math.sin(elev)))
-    b = Vector(base)
-    f = b + d * q
-    mb.sweep([tuple(b), tuple(b.lerp(f, 0.5) + Vector((0, 0, 0.03))), tuple(f)], 0.012, mat, seg=3, r_end=0.006)
     lat = Vector((-math.sin(az), math.cos(az), 0))
-    up = d.cross(lat).normalized()
-    its = []
-    for i in range(n):
-        a = (i / (n - 1) - 0.5) * 3.7
-        dd = (d * math.cos(a) + lat * math.sin(a) - Vector((0, 0, 0.12))).normalized()
-        dr = dd.cross(up).normalized()
-        its.append((carte(f, dr, dd, L * 0.24, L * (0.75 + 0.25 * math.cos(a * 0.6)) * r.uniform(0.9, 1.08)), r.choice(LAMES)))
-    mb.cards(its, mat)
+    up = lat.cross(d).normalized()
+    if up.z < 0:
+        up = -up
+    S = (q + L * 1.08)                                                          # la case contient le pétiole (36 %) et la feuille
+    tw = r.uniform(-0.5, 0.5)
+    l = (lat * math.cos(tw) + up * math.sin(tw)).normalized()
+    u = l.cross(d)
+    u = u if u.dot(up) > 0 else -u
+    R = []
+    b = Vector(base)
+    for t, creux, tombe in ((0.0, 0.0, 0.0), (0.34, 0.0, 0.0), (0.68, 0.10, 0.03), (1.0, 0.04, 0.16 if not sec else 0.35)):
+        m = b + d * S * t - Vector((0, 0, tombe * S))
+        W = S * 0.98
+        R.append([tuple(m - l * W / 2 + u * creux * S), tuple(m), tuple(m + l * W / 2 + u * creux * S)])
+    c = (0.0, 0.0) if sec else r.choice(((0.5, 0.0), (0.0, 0.5), (0.5, 0.5)))
+    mb.nappes([(R, (c[0], c[1], c[0] + 0.5, c[1] + 0.5), False, r.uniform(0.25, 0.75))], "TN_Ram_Eventail")
 
 
 def washingtonia(mb, h=7.0, nom="w", jupe=True):
     r = rnd_de(nom)
     mb.sweep([(0, 0, -0.05), (0.03, 0, h * 0.3), (0.0, 0.04, h * 0.65), (0.05, 0.02, h)], 0.24, "TN_Palm_Trunk", seg=10, r_end=0.13)
     mb.sweep([(0, 0, 0), (0.02, 0, 1.3)], 0.25, "TN_Paint_White", seg=10, r_end=0.215)
-    for i in range(24):
+    for i in range(38):
         az = i * 2.39996
-        eventail(mb, r, (0.05, 0.02, h), az, 1.25 - 1.6 * i / 23, 0.85, 1.0)
+        eventail(mb, r, (0.05, 0.02, h), az, 1.35 - 1.70 * i / 37, 1.05 * r.uniform(0.8, 1.1), 1.0)
     if jupe:
-        for i in range(12):
+        for i in range(30):
             az = i * 2.39996
-            eventail(mb, r, (0.05, 0.02, h - 0.1 - 0.06 * i), az, -0.9 - 0.02 * i, 0.55, 0.7, "TN_Leaf_Dry_Palm", n=7)
+            eventail(mb, r, (0.05, 0.02, h - 0.1 - 0.035 * i), az, -0.95 - 0.014 * i, 0.50, 0.75, "TN_Leaf_Dry_Palm", n=7)
 
 
 def palmier_nain(mb, nom="n"):
     r = rnd_de(nom)
-    for i in range(14):
+    for i in range(26):
         az = i * 2.39996
-        eventail(mb, r, (0.06 * math.cos(az), 0.06 * math.sin(az), 0.05), az, 1.3 - 0.95 * i / 13, r.uniform(0.35, 0.6), 0.42, n=9)
+        eventail(mb, r, (0.06 * math.cos(az), 0.06 * math.sin(az), 0.05), az, 1.35 - 1.05 * i / 25, r.uniform(0.35, 0.6), 0.42, n=9)
     for i in range(3):
         a = i * 2.1
         mb.sweep([(0, 0, 0), (0.12 * math.cos(a), 0.12 * math.sin(a), 0.22)], 0.07, "TN_Palm_Bark", seg=6, r_end=0.05)
@@ -117,8 +146,8 @@ def palmier_nain(mb, nom="n"):
 def cycas(mb, nom="cy"):
     r = rnd_de(nom)
     mb.lathe([(0.14, 0), (0.17, 0.12), (0.15, 0.32), (0.05, 0.40), (0.0, 0.41)], "TN_Palm_Bark", seg=9)
-    for i in range(15):
-        palme(mb, r, (0, 0, 0.36), i * 2.39996, 1.15 - 0.9 * i / 14, 0.95, 1.1, n=8, larg=0.55)
+    for i in range(34):
+        palme(mb, r, (0, 0, 0.36), i * 2.39996, 1.25 - 1.0 * i / 33, 0.95, 1.1, larg=0.55, k=4)
 
 
 def arbre(mb, nom, h, houppe, feuille, rep, n, taille, r0=0.13, branches=4, ecorce="TN_Bark", chaux=True, fleurs=None, pend=0.0, tordu=0.12):
@@ -136,17 +165,20 @@ def arbre(mb, nom, h, houppe, feuille, rep, n, taille, r0=0.13, branches=4, ecor
     bouts = []
     for i in range(branches):
         a = 2 * PI * i / branches + r.uniform(-0.4, 0.4)
-        b = (c[0] + rx * 0.62 * math.cos(a), c[1] + ry * 0.62 * math.sin(a), c[2] + r.uniform(-0.1, 0.35) * rz)
+        e = r.uniform(0.60, 0.74)
+        b = (c[0] + rx * e * math.cos(a), c[1] + ry * e * math.sin(a), c[2] + r.uniform(-0.62, 0.30) * rz)
         bouts.append(b)
+        a += PI / branches + r.uniform(-0.3, 0.3)                               # touffe haute, entre deux branches
+        bouts.append((c[0] + rx * 0.40 * math.cos(a), c[1] + ry * 0.40 * math.sin(a), c[2] + r.uniform(0.20, 0.55) * rz))
         m = tuple((tr[-1][j] + b[j]) / 2 + (0.0, 0.0, 0.12)[j] for j in range(3))
         tronc(mb, [tr[-1], m, b], r0 * 0.55, r0 * 0.15, ecorce, seg=5)
-    p, d = boule(r, (c[0], c[1], c[2] + 0.18 * rz), rx * 0.62, ry * 0.62, rz * 0.74, n // 3, 0.6)
+    p, d = boule(r, (c[0], c[1], c[2] + 0.18 * rz), rx * 0.45, ry * 0.45, rz * 0.55, n // 6, 0.6)
     for b in bouts:                                                             # une touffe par branche : houppe irrégulière
-        s = r.uniform(0.46, 0.60)
-        q, e = boule(r, b, rx * s, ry * s, rz * s * 1.05, (n - n // 3) // len(bouts), 0.6)
+        s = r.uniform(0.36, 0.54)
+        q, e = boule(r, b, rx * s, ry * s, rz * s * 1.05, (n - n // 6) // len(bouts), 0.8)
         p += q
         d += e
-    rameaux(mb, feuille, p, d, taille, r, rep)
+    rameaux(mb, feuille, p, d, taille, r, rep, centre=(c[0], c[1], c[2] - 0.35 * rz), pend=pend)
     if fleurs:
         k = r.sample(range(len(p)), fleurs[3])
         feuillage(mb, fleurs[0], [tuple(Vector(p[i]) + Vector(d[i]).normalized() * taille * 0.22) for i in k], fleurs[1], r, FEUILLES[fleurs[2]], [d[i] for i in k])
@@ -159,7 +191,7 @@ def taille_boule(mb, nom="ficus", h=2.6, R=0.75, carre=False):
     tronc(mb, [(0, 0, -0.03), (0.02, 0, z * 0.5), (0, 0, z)], 0.07, 0.05, "TN_Bark", seg=7)
     mb.sweep([(0, 0, 0), (0.01, 0, 0.8)], 0.078, "TN_Paint_White", seg=7, r_end=0.072)
     p, d = [], []
-    for i in range(150):
+    for i in range(420):
         if carre:
             f = r.randrange(6)
             q = [r.uniform(-1, 1), r.uniform(-1, 1), r.uniform(-1, 1)]
@@ -167,14 +199,14 @@ def taille_boule(mb, nom="ficus", h=2.6, R=0.75, carre=False):
             v = Vector((0, 0, 0))
             v[f // 2] = q[f // 2]
         else:
-            zz = 1 - 2 * (i + 0.5) / 150
+            zz = 1 - 2 * (i + 0.5) / 420
             a = i * 2.39996
             s = math.sqrt(1 - zz * zz)
             q = [s * math.cos(a), s * math.sin(a), zz]
             v = Vector(q)
         p.append((q[0] * R * 0.86, q[1] * R * 0.86, z + q[2] * R * 0.86))
         d.append(tuple(v))
-    rameaux(mb, "TN_Leaf_Sprig", p, d, 0.42, r, 1.5, 0.35)
+    rameaux(mb, "TN_Ram_Haie", p, d, 0.36, r, 1.5, 0.45, centre=(0, 0, z))
     if carre:
         mb.box((-R * 0.72, -R * 0.72, z - R * 0.72), (R * 0.72, R * 0.72, z + R * 0.72), "TN_Leaf_Core")
     else:
@@ -188,7 +220,7 @@ def bougainvillee(mb, nom, W=2.4, h=2.6, prof=0.45, fleur="TN_Petal_Pink", mur=T
     pts, d, pf, df = [], [], [], []
     k = 1.0 if h < 3.5 else 1.45
     if treille:                                                                 # nappe à poser sur la treille (pivot au centre)
-        for i in range(150):
+        for i in range(330):
             x, y = r.uniform(-W / 2, W / 2), r.uniform(-1.2, 1.2)
             z = 0.12 + 0.16 * math.sin(x * 2.1) * math.cos(y * 2.6) + r.uniform(-0.1, 0.08)
             (pts if i % 2 else pf).append((x, y, z))
@@ -202,21 +234,21 @@ def bougainvillee(mb, nom, W=2.4, h=2.6, prof=0.45, fleur="TN_Petal_Pink", mur=T
         for i in range(3):
             x = (i - 1) * 0.14
             tronc(mb, [(x * 0.3, -0.06, -0.03), (x, -0.09, h * 0.25), (x * 3.0, -0.08, h * 0.55), (x * 4.2, -0.08, h * 0.8)], 0.035, 0.012, "TN_Bark", seg=5)
-        for i in range(190):
+        for i in range(430):
             u, v = r.uniform(-1, 1), r.random() ** 0.6
             l = W / 2 * (0.35 + 0.65 * v) * (1 if v < 0.85 else 0.9)
             x, z = u * l, h * (0.22 + 0.78 * v)
             y = -r.uniform(0.05, prof) * (0.4 + 0.6 * math.cos(u * 1.4)) * (0.5 + 0.5 * v)
             (pts if i % 5 < 2 else pf).append((x, y, z))
             (d if i % 5 < 2 else df).append((u * 0.7 + r.uniform(-.4, .4), -0.9, r.uniform(-0.7, 0.6)))
-    rameaux(mb, "TN_Leaf_Small", pts, d, 0.50 * k, r, 1.5)
-    rameaux(mb, fleur, pf, df, 0.42 * k, r, 1.5)
+    rameaux(mb, "TN_Ram_Bougainville_Vert", pts, d, 0.52 * k, r, 1.5, 0.6)
+    rameaux(mb, {"TN_Petal_Pink": "TN_Ram_Bougainville"}.get(fleur, fleur), pf, df, 0.50 * k, r, 1.5, 0.6)
 
 
 def vigne(mb, nom="vigne", W=2.4, h=2.4, nappe=False):
     r = rnd_de(nom)
     pts, d = [], []
-    for i in range(150):
+    for i in range(290):
         if nappe:
             pts.append((r.uniform(-W / 2, W / 2), r.uniform(-1.2, 1.2), r.uniform(-0.05, 0.12)))
             d.append((r.uniform(-1, 1), r.uniform(-1, 1), 0.35))
@@ -227,7 +259,7 @@ def vigne(mb, nom="vigne", W=2.4, h=2.4, nappe=False):
     if not nappe:
         tronc(mb, [(0, -0.05, -0.03), (0.08, -0.06, h * 0.4), (-0.1, -0.05, h * 0.8)], 0.03, 0.012, "TN_Bark", seg=5)
         tronc(mb, [(0.05, -0.05, h * 0.3), (0.5, -0.06, h * 0.55), (0.9, -0.05, h * 0.85)], 0.018, 0.008, "TN_Bark", seg=4)
-    rameaux(mb, "TN_Leaf_Vine", pts, d, 0.44, r, 1.0)
+    rameaux(mb, "TN_Ram_Vigne", pts, d, 0.46, r, 1.0, 0.6, pend=0.6)
 
 
 def agave(mb, nom="agave", R=0.75, mat="TN_Agave", hampe=False, n=20):
@@ -310,20 +342,20 @@ def en_pot(mb, kind):
     r = rnd_de("pot" + kind)
     if kind == "Geranium":
         pot(mb, 0.16, 0.26)
-        touffe(mb, kind, "TN_Leaf_Vine", "Leaf_Vine", 22, 0.20, 0.14, 0.22, mat2="TN_Petal_Red", uv2="Leaf_Oval", t2=0.08, h=0.18)
+        touffe(mb, kind, "TN_Leaf_Vine", "Leaf_Vine", 64, 0.17, 0.15, 0.22, mat2="TN_Petal_Red", uv2="Leaf_Oval", t2=0.08, h=0.18)
     elif kind == "Basilic":
         mb.lathe([(0.11, 0), (0.115, 0.22), (0.12, 0.23), (0.105, 0.23), (0.10, 0.19)], "TN_Metal_Galva", seg=12, cap1=False)
         mb.lathe([(0.10, 0.19), (0.0, 0.20)], "TN_Soil", seg=10, cap0=False, cap1=False)
-        p, d = boule(r, (0, 0, 0.36), 0.17, 0.17, 0.15, 60, 0.5)
-        rameaux(mb, "TN_Leaf_Small", p, d, 0.15, r, 1.5)
+        p, d = boule(r, (0, 0, 0.36), 0.16, 0.16, 0.14, 130, 0.4)
+        rameaux(mb, "TN_Ram_Haie", p, d, 0.15, r, 1.5, centre=(0, 0, 0.30))
     elif kind == "Jasmin":
         pot(mb, 0.20, 0.32, "TN_Tile_Deco")
         for s in (-1, 1):
             mb.beam((s * 0.14, 0, 0.28), (s * 0.2, 0, 1.5), 0.018, 0.018, "TN_Wood")
         for z in (0.6, 0.95, 1.3):
             mb.beam((-0.2, 0, z), (0.2, 0, z), 0.012, 0.012, "TN_Wood")
-        p = [(r.uniform(-0.26, 0.26), r.uniform(-0.1, 0.1), r.uniform(0.35, 1.6)) for _ in range(75)]
-        rameaux(mb, "TN_Leaf_Sprig", p, [(q[0] * 2, 1 if q[1] > 0 else -1, 0.2) for q in p], 0.26, r, 1.5)
+        p = [(r.uniform(-0.26, 0.26), r.uniform(-0.1, 0.1), r.uniform(0.35, 1.6)) for _ in range(190)]
+        rameaux(mb, "TN_Ram_Haie", p, [(q[0] * 2, 1 if q[1] > 0 else -1, 0.2) for q in p], 0.26, r, 1.5)
         p = [(r.uniform(-0.28, 0.28), r.choice((-1, 1)) * r.uniform(0.08, 0.15), r.uniform(0.5, 1.6)) for _ in range(34)]
         feuillage(mb, "TN_Petal_White", p, 0.05, r, FEUILLES["Flower"])
     elif kind == "Cactus":
@@ -337,19 +369,19 @@ def en_pot(mb, kind):
             agave(mb, "aloes", 0.36, n=13)
     elif kind == "Palmier":
         pot(mb, 0.24, 0.36, "TN_Terracotta")
-        for i in range(10):
-            palme(mb, r, (0, 0, 0.33), i * 2.39996, 1.35 - 0.7 * i / 9, 1.15, 1.0, n=7, larg=0.6)
+        for i in range(20):
+            palme(mb, r, (0, 0, 0.33), i * 2.39996, 1.40 - 0.75 * i / 19, 1.15, 1.0, larg=0.6, k=4)
     elif kind == "Olivier":
         pot(mb, 0.26, 0.42, "TN_Terracotta")
         tronc(mb, [(0, 0, 0.36), (0.03, 0.01, 0.8), (0, 0, 1.15)], 0.035, 0.02, "TN_Bark", seg=6)
-        p, d = boule(r, (0, 0, 1.45), 0.38, 0.38, 0.36, 90, 0.5)
-        rameaux(mb, "TN_Leaf_Olive", p, d, 0.26, r, 1.5)
+        p, d = boule(r, (0, 0, 1.45), 0.36, 0.36, 0.34, 220, 0.4)
+        rameaux(mb, "TN_Ram_Olivier", p, d, 0.26, r, 1.5, centre=(0, 0, 1.35))
     elif kind == "Bidon":                                                       # bidon récupéré, bougainvillée jeune
         mb.box((-0.12, -0.12, 0), (0.12, 0.12, 0.34), "TN_Metal_Yellow")
         mb.box((-0.105, -0.105, 0.34), (0.105, 0.105, 0.345), "TN_Soil")
-        p, d = boule(r, (0, 0, 0.62), 0.3, 0.3, 0.3, 60, 0.3)
-        rameaux(mb, "TN_Leaf_Small", p[:26], d[:26], 0.30, r, 1.5)
-        rameaux(mb, "TN_Petal_Pink", p[26:], d[26:], 0.24, r, 1.5)
+        p, d = boule(r, (0, 0, 0.62), 0.29, 0.29, 0.29, 150, 0.3)
+        rameaux(mb, "TN_Ram_Bougainville_Vert", p[:60], d[:60], 0.28, r, 1.5, centre=(0, 0, 0.5))
+        rameaux(mb, "TN_Ram_Bougainville", p[60:], d[60:], 0.26, r, 1.5, centre=(0, 0, 0.5))
     elif kind == "Suspendu":
         with mb.at(0, 0, -0.55):
             pot(mb, 0.13, 0.17, "TN_Terracotta")
@@ -363,13 +395,13 @@ def en_pot(mb, kind):
         mb.box((-0.38, -0.085, 0.18), (0.38, 0.085, 0.183), "TN_Soil")
         for i in range(4):
             with mb.at(-0.3 + 0.2 * i, 0, 0.16):
-                touffe(mb, f"jard{i}", "TN_Leaf_Vine", "Leaf_Vine", 11, 0.18, 0.10, mat2=("TN_Petal_Red", "TN_Petal_Pink", "TN_Petal_White")[i % 3], uv2="Leaf_Oval" if i % 3 < 2 else "Flower", t2=0.07, h=0.16)
+                touffe(mb, f"jard{i}", "TN_Leaf_Vine", "Leaf_Vine", 34, 0.16, 0.10, mat2=("TN_Petal_Red", "TN_Petal_Pink", "TN_Petal_White")[i % 3], uv2="Leaf_Oval" if i % 3 < 2 else "Flower", t2=0.07, h=0.16)
 
 
-def haie(mb, nom, mat="TN_Leaf_Sprig", fleur=None, W=2.0, h=1.2, e=0.5):
+def haie(mb, nom, mat="TN_Ram_Haie", fleur=None, W=2.0, h=1.2, e=0.5):
     r = rnd_de(nom)
     p, d = [], []
-    for i in range(190):
+    for i in range(255):
         f = r.random()
         x = r.uniform(0.02, W - 0.02)
         if f < 0.36:
@@ -380,7 +412,7 @@ def haie(mb, nom, mat="TN_Leaf_Sprig", fleur=None, W=2.0, h=1.2, e=0.5):
             q, v = (x, r.uniform(-e / 2, e / 2), h * r.uniform(0.92, 1.0)), (0, 0, 1)
         p.append(q)
         d.append(tuple(c + r.uniform(-.5, .5) for c in v))
-    rameaux(mb, mat, p, d, 0.44, r, 1.5, 0.3)
+    rameaux(mb, mat, p, d, 0.42, r, 1.5, 0.45, centre=(W / 2, 0, h * 0.4))
     if fleur:
         k = [i for i in range(len(p)) if i % 4 == 0]
         feuillage(mb, fleur, [tuple(Vector(p[i]) + Vector(d[i]).normalized() * 0.08) for i in k], 0.16, r, FEUILLES["Leaf_Oval"], [d[i] for i in k])
@@ -392,27 +424,27 @@ def herbes(mb, kind):
     if kind == "Trottoir":
         for i in range(5):
             x = -0.45 + 0.22 * i
-            p = [(x + r.uniform(-0.05, 0.05), r.uniform(-0.02, 0.02), 0) for _ in range(6)]
+            p = [(x + r.uniform(-0.05, 0.05), r.uniform(-0.02, 0.02), 0) for _ in range(22)]
             feuillage(mb, "TN_Leaf_Grass", p, 0.20, r, FEUILLES["Leaf_Grass"], [(r.uniform(-.6, .6), r.uniform(-.6, .6), 1) for _ in p])
     elif kind == "Touffe":
-        p = [(r.uniform(-0.12, 0.12), r.uniform(-0.12, 0.12), 0) for _ in range(22)]
+        p = [(r.uniform(-0.12, 0.12), r.uniform(-0.12, 0.12), 0) for _ in range(90)]
         feuillage(mb, "TN_Leaf_Grass", p, 0.45, r, FEUILLES["Leaf_Grass"], [(q[0] * 4, q[1] * 4, 1) for q in p])
     elif kind == "Seche":
-        p = [(r.uniform(-0.2, 0.2), r.uniform(-0.2, 0.2), 0) for _ in range(20)]
+        p = [(r.uniform(-0.2, 0.2), r.uniform(-0.2, 0.2), 0) for _ in range(70)]
         feuillage(mb, "TN_Leaf_Dry", p, 0.40, r, FEUILLES["Leaf_Dry"], [(q[0] * 3, q[1] * 3, 0.8) for q in p])
     elif kind == "Roseaux":
-        for i in range(12):
-            x, y, h = r.uniform(-0.5, 0.5), r.uniform(-0.15, 0.15), r.uniform(1.6, 2.4)
+        for i in range(26):
+            x, y, h = r.uniform(-0.5, 0.5), r.uniform(-0.17, 0.17), r.uniform(1.3, 2.4)
             mb.sweep([(x, y, 0), (x + r.uniform(-.1, .1), y, h)], 0.010, "TN_Reed", seg=4, r_end=0.005)
-            p = [(x, y, h * k) for k in (0.35, 0.55, 0.72, 0.88)]
+            p = [(x, y, h * k) for k in (0.22, 0.36, 0.50, 0.62, 0.74, 0.86, 0.95)]
             feuillage(mb, "TN_Leaf_Blade", p, 0.55, r, LAMES, [(r.uniform(-1, 1), r.uniform(-.6, .6), 0.7) for _ in p], pend=0.15)
     elif kind == "Griffes":                                                     # griffes de sorcière, bord de plage
-        p = [(r.uniform(-0.7, 0.7), r.uniform(-0.5, 0.5), 0.05) for _ in range(60)]
-        rameaux(mb, "TN_Leaf_Small", p, [(0, 0, 1)] * len(p), 0.28, r, 1.5, 0.35)
+        p = [(r.uniform(-0.7, 0.7), r.uniform(-0.5, 0.5), 0.05) for _ in range(90)]
+        rameaux(mb, "TN_Ram_Araucaria", p, [(0, 0, 1)] * len(p), 0.30, r, 1.5, 0.30)
         feuillage(mb, "TN_Petal_Pink", [(q[0], q[1], 0.10) for q in p[:14]], 0.08, r, FEUILLES["Leaf_Oval"])
     elif kind == "Feuilles":                                                    # feuilles mortes au sol
         its = []
-        for i in range(26):
+        for i in range(90):
             a = r.uniform(0, 2 * PI)
             uv = r.choice(FEUILLES["Leaf_Oval"])
             c = (r.gauss(0, 0.35), r.gauss(0, 0.25), 0.006 + 0.012 * r.random())
@@ -432,16 +464,16 @@ def build(kit):
     p("Palm_Dwarf", palmier_nain, ["plante", "bush", "palm"], collision="none")
     p("Cycas", cycas, ["plante", "bush"], boites=t(0.18, 0.4))
     for en, a in {
-        "Ficus_H550": dict(h=5.5, houppe=(1.9, 1.9, 1.5), feuille="TN_Leaf_Sprig", rep=2.0, n=300, taille=1.0, r0=0.17),
-        "Olive_H380": dict(h=3.8, houppe=(1.4, 1.4, 1.0), feuille="TN_Leaf_Olive", rep=2.0, n=260, taille=0.70, r0=0.17, tordu=0.3, chaux=False),
-        "Mimosa_H420": dict(h=4.2, houppe=(1.5, 1.5, 1.1), feuille="TN_Leaf_Sprig", rep=2.0, n=210, taille=0.8, fleurs=("TN_Leaf_Mimosa", 0.20, "Flower", 90)),
-        "OrangeTree_H280": dict(h=2.8, houppe=(0.95, 0.95, 0.85), feuille="TN_Leaf_Oval", rep=1.5, n=210, taille=0.5, r0=0.08),
-        "Oleander_H260": dict(h=2.6, houppe=(0.9, 0.9, 1.0), feuille="TN_Leaf_Sprig", rep=1.5, n=190, taille=0.55, r0=0.05, branches=6, chaux=False, fleurs=("TN_Petal_Pink", 0.17, "Leaf_Oval", 70)),
-        "Hibiscus_H200": dict(h=2.0, houppe=(0.75, 0.75, 0.75), feuille="TN_Leaf_Oval", rep=1.0, n=170, taille=0.42, r0=0.045, branches=5, chaux=False, fleurs=("TN_Petal_Red", 0.17, "Leaf_Oval", 26)),
-        "Fig_H350": dict(h=3.5, houppe=(1.5, 1.4, 1.0), feuille="TN_Leaf_Vine", rep=1.0, n=220, taille=0.62, r0=0.11, tordu=0.3, chaux=False),
+        "Ficus_H550": dict(h=5.5, houppe=(1.9, 1.9, 1.5), feuille="TN_Ram_Ficus", rep=2.0, n=760, taille=0.80, r0=0.17),
+        "Olive_H380": dict(h=3.8, houppe=(1.4, 1.4, 1.0), feuille="TN_Ram_Olivier", rep=2.0, n=560, taille=0.62, r0=0.17, tordu=0.3, chaux=False),
+        "Mimosa_H420": dict(h=4.2, houppe=(1.5, 1.5, 1.1), feuille="TN_Ram_Mimosa", rep=2.0, n=560, taille=0.70),
+        "OrangeTree_H280": dict(h=2.8, houppe=(0.95, 0.95, 0.85), feuille="TN_Ram_Oranger", rep=1.5, n=420, taille=0.46, r0=0.08),
+        "Oleander_H260": dict(h=2.6, houppe=(0.9, 0.9, 1.0), feuille="TN_Ram_Laurier", rep=1.5, n=360, taille=0.55, r0=0.05, branches=6, chaux=False, fleurs=("TN_Petal_Pink", 0.17, "Leaf_Oval", 70)),
+        "Hibiscus_H200": dict(h=2.0, houppe=(0.75, 0.75, 0.75), feuille="TN_Ram_Hibiscus", rep=1.0, n=300, taille=0.42, r0=0.045, branches=5, chaux=False),
+        "Fig_H350": dict(h=3.5, houppe=(1.5, 1.4, 1.0), feuille="TN_Ram_Vigne", rep=1.0, n=420, taille=0.66, r0=0.11, tordu=0.3, chaux=False),
     }.items():
         p(f"Tree_{en}", lambda mb, a=a, en=en: arbre(mb, en, **a), ["plante", "tree"], boites=t(max(0.08, a.get("r0", 0.13) * 1.1), a["h"] * 0.5), height=a["h"])
-    p("Tree_BareWinter_H400", lambda mb: arbre(mb, "nu", 4.0, (1.2, 1.2, 1.0), "TN_Leaf_Dead", 1.0, 16, 0.35, branches=7), ["tree", "dead"], boites=t(0.14, 2.2), height=4.0, poids=0.4)
+    p("Tree_BareWinter_H400", lambda mb: arbre(mb, "nu", 4.0, (1.2, 1.2, 1.0), "TN_Ram_Sec", 1.0, 46, 0.55, branches=7), ["tree", "dead"], boites=t(0.14, 2.2), height=4.0, poids=0.4)
     p("Tree_FicusBall_H260", taille_boule, ["plante", "tree", "topiary", "identity"], boites=t(0.09, 2.0), height=2.6, poids=1.5)
     p("Tree_FicusCube_H280", lambda mb: taille_boule(mb, "cube", 2.8, 0.75, True), ["plante", "tree", "topiary"], boites=t(0.09, 2.0), height=2.8)
     m = Atelier(kit, "Plants", etages="rdc", placement="facade_foot", collision="none")
@@ -454,7 +486,7 @@ def build(kit):
     p("Agave_Flowering_H350", lambda mb: agave(mb, "ag3", 0.95, hampe=True), ["plante", "succulent"], boites=t(0.35, 0.6), poids=0.4)
     p("PricklyPear_H180", figuier, ["plante", "cactus", "identity"], boites=t(0.45, 1.5))
     p("PricklyPear_H120", lambda mb: figuier(mb, "fig2", 1.2, 12), ["plante", "cactus", "identity"], boites=t(0.3, 1.0))
-    for en, a in (("Green_W200", dict(nom="h1")), ("Oleander_W200", dict(nom="h2", fleur="TN_Petal_Pink", h=1.6)), ("Low_W200", dict(nom="h3", mat="TN_Leaf_Small", h=0.6, e=0.4))):
+    for en, a in (("Green_W200", dict(nom="h1")), ("Oleander_W200", dict(nom="h2", mat="TN_Ram_Laurier", fleur="TN_Petal_Pink", h=1.6)), ("Low_W200", dict(nom="h3", mat="TN_Ram_Haie", h=0.6, e=0.4))):
         p(f"Hedge_{en}", lambda mb, a=a: haie(mb, **a), ["plante", "hedge"], length=2.0, tileable=True)
     s = Atelier(kit, "Plants", etages="tous", placement="sill_or_step", collision="none")
     for k, en in (("Geranium", "Geranium"), ("Basilic", "Basil"), ("Cactus", "Cactus"), ("Aloes", "Aloe"), ("Bidon", "OilCan"), ("Jardiniere", "WindowBox")):

@@ -187,16 +187,39 @@ def rnd_de(nom):
     return random.Random("goulette-" + nom)
 
 
-def rameaux(mb, mat, points, normales, taille, rnd, rep=1.0, desordre=0.5):
-    """Feuillage dense : chaque carte porte une planche entière de feuilles (rep x rep fois), posée face à sa normale."""
+CASES = [(0.0, 0.0), (0.5, 0.0), (0.0, 0.5), (0.5, 0.5)]
+
+
+def rameaux(mb, mat, points, normales, taille, rnd, rep=1.0, desordre=0.5, centre=None, pend=0.0, cases=CASES, plie=0.22, rangs=3, dresse=0.3, vers=None):
+    """Feuillage : chaque carte porte un vrai rameau (une des 4 cases de la planche), qui pousse vers l'extérieur et vers le haut, un peu courbé.
+
+    La lumière voit la houppe comme un volume (normales vers l'extérieur) ; les rameaux du fond sont plus sombres."""
     items = []
-    for p, n in zip(points, normales):
+    lon = [Vector(q).length for q in points] if centre is None else [(Vector(q) - Vector(centre)).length for q in points]
+    lm = max(lon) if lon else 1.0
+    for no, (p, n, l) in enumerate(zip(points, normales, lon)):
         n = Vector(n)
         n = n.normalized() if n.length > 1e-6 else Vector((0, 0, 1))
-        n = (n + Vector((rnd.uniform(-1, 1), rnd.uniform(-1, 1), rnd.uniform(-1, 1))) * desordre).normalized()
-        h = _base(rnd, n)
-        d = h.cross(n).normalized()
+        al = Vector((rnd.uniform(-1, 1), rnd.uniform(-1, 1), rnd.uniform(-1, 1)))
+        cote = Vector((n.x, n.y, n.z * dresse))                          # dresse < 1 : même au sommet, les rameaux restent debout
+        cote = cote.normalized() if cote.length > 0.35 else Vector((rnd.uniform(-1, 1), rnd.uniform(-1, 1), 0.15)).normalized()
+        face = (cote + al * desordre).normalized()                       # la carte regarde dehors
+        h = Vector(vers[no]) * 1.6 if vers else Vector((0, 0, 1.0 - pend)) + n * 0.45 + Vector((rnd.uniform(-1, 1), rnd.uniform(-1, 1), rnd.uniform(-0.6, 0.6))) * 0.75
+        h = h - face * h.dot(face)
+        h = h.normalized() if h.length > 0.05 else face.orthogonal().normalized()
+        d = h.cross(face).normalized()
+        if d.cross(h).dot(n) < 0:
+            d = -d
         s = taille * rnd.uniform(0.8, 1.2)
-        u, v = rnd.choice((0.0, 0.33, 0.5)) if rep > 1 else 0.0, 0.0
-        items.append((carte(Vector(p) - h * s / 2, d, h, s, s), (u, v, u + rep, v + rep)))
-    mb.cards(items, mat)
+        c = Vector(p) - h * s * 0.45
+        R = []
+        for i in range(rangs):
+            t = i / (rangs - 1)
+            q = c + h * s * t - face * (plie * s * (t - 0.4) ** 2 * 2.0)
+            R.append([tuple(q - d * s / 2), tuple(q + d * s / 2)])
+        nn = (n * 0.60 + face * 0.30 + Vector((0, 0, 0.35))).normalized()
+        N = [[tuple((nn - d * 0.35).normalized()), tuple((nn + d * 0.35).normalized())]] * rangs
+        u, v = rnd.choice(cases)
+        uv = (u, v, u + 0.5, v + 0.5) if rnd.random() < 0.5 else (u + 0.5, v, u, v + 0.5)
+        items.append((R, uv, N, min(1.0, max(0.0, 0.10 + 0.75 * (l / lm) ** 1.5 + rnd.uniform(-0.18, 0.18)))))
+    mb.nappes(items, mat)

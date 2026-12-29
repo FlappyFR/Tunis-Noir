@@ -1,0 +1,29 @@
+{
+ "nom": "Scan_sac",
+ "taille_m": [
+  1.0,
+  1.0
+ ],
+ "pixels": [
+  1024,
+  1024
+ ],
+ "profondeur_mm": 0.0,
+ "cartes": [
+  "Couleur",
+  "Normal",
+  "Rugosite",
+  "Occlusion"
+ ],
+ "sources": [
+  "https://polyhaven.com/a/trashbag (CC0)"
+ ],
+ "triangles_source": 4482,
+ "triangles": 294,
+ "dims": [
+  0.528,
+  0.463,
+  0.575
+ ],
+ "note": "une image pour l'objet entier, recopiée depuis le modèle scanné"
+}

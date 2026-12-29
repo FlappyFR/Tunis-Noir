@@ -1,0 +1,30 @@
+{
+ "nom": "Scan_ardoise",
+ "taille_m": [
+  1.0,
+  1.0
+ ],
+ "pixels": [
+  1024,
+  1024
+ ],
+ "profondeur_mm": 0.0,
+ "cartes": [
+  "Couleur",
+  "Normal",
+  "Rugosite",
+  "Occlusion",
+  "Metal"
+ ],
+ "sources": [
+  "https://polyhaven.com/a/standing_chalkboard_01 (CC0)"
+ ],
+ "triangles_source": 2372,
+ "triangles": 238,
+ "dims": [
+  0.92,
+  0.759,
+  1.509
+ ],
+ "note": "une image pour l'objet entier, recopiée depuis le modèle scanné"
+}

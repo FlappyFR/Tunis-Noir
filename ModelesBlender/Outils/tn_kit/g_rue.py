@@ -126,10 +126,7 @@ def totem(mb, kind):
 
 def chevalet(mb):
     """Ardoise de trottoir pliante."""
-    for s in (-1, 1):
-        with mb.at(0, s * 0.02, 1.0, rx=s * 14):
-            cadre(mb, -0.3, -1.0, 0.3, 0.0, -0.012, 0.012, 0.045, "TN_Wood_Brown")
-            mb.box((-0.255, -0.006, -0.90), (0.255, 0.006, -0.045), "TN_Plastic_Black")
+    mb.scan("TN_Scan_ardoise", (0.60, 0.5471, 0.9761))
     return [_texte(0, -0.15, 0.55, 0.45, 0.7)]
 
 
@@ -478,22 +475,15 @@ def poubelle(mb, kind):
             mb.sweep([(r * math.cos(2 * PI * i / 14), r * math.sin(2 * PI * i / 14), z) for i in range(14)], 0.010, "TN_Metal_Green", seg=5, closed=True)
         mb.cyl((0, 0, 0.31), (0, 0, 0.325), 0.16, "TN_Metal_Green", seg=12)
     elif kind == "Fut":
-        mb.lathe([(0.285, 0), (0.29, 0.02), (0.285, 0.28), (0.30, 0.30), (0.285, 0.32), (0.285, 0.57), (0.30, 0.59), (0.285, 0.61), (0.285, 0.87), (0.295, 0.88), (0.27, 0.88), (0.265, 0.5)], "TN_Metal_Painted", seg=18, cap1=False)
-        mb.lathe([(0.265, 0.55), (0.0, 0.62)], "TN_Plastic_Black", seg=12, cap0=False, cap1=False)
+        mb.scan("TN_Scan_fut", (0.60, 0.5909, 0.88))
 
 
 def sac(mb, n=1):
     r = rnd_de(f"sacs{n}")
     for i in range(n):
-        s = r.uniform(0.8, 1.15)
-        with mb.at(r.uniform(-0.35, 0.35) * (n > 1), r.uniform(-0.25, 0.25) * (n > 1), 0.0 if i < 3 else 0.3, rz=r.uniform(0, 360)):
-            rows = []
-            for k in range(7):
-                t = k / 6
-                R = 0.22 * s * math.sin(PI * min(1, 0.18 + t * 0.80)) ** 0.7
-                rows.append([(R * (1 + 0.10 * math.sin(5 * a + k)) * math.cos(a), R * (1 + 0.10 * math.cos(4 * a - k)) * math.sin(a), 0.42 * s * t) for a in [2 * PI * j / 10 for j in range(11)]])
-            mb.grid(rows, "TN_Plastic_Black")
-            mb.lathe([(0.04 * s, 0.40 * s), (0.02 * s, 0.44 * s), (0.06 * s, 0.52 * s)], "TN_Plastic_Black", seg=7, cap1=False)
+        s = r.uniform(0.8, 1.15) if n > 1 else 0.93
+        with mb.at(r.uniform(-0.22, 0.22) * (n > 1), r.uniform(-0.22, 0.22) * (n > 1), 0.0 if i < 3 else 0.3, rz=r.uniform(0, 360) * (n > 1)):
+            mb.scan("TN_Scan_sac", (0.46 * s, 0.4613 * s, 0.5287 * s), fin=int(n > 1))
 
 
 def reseau(mb, kind):
@@ -538,24 +528,11 @@ def reseau(mb, kind):
         mb.box((-1.1, -0.05, 7.1), (1.1, 0.05, 7.2), G)
         return [ancre(f"Fil{i}", "wire", (x, 0, 7.3)) for i, x in enumerate((-0.8, 0.0, 0.8))]
     if kind == "Armoire":
-        mb.box((-0.5, -0.2, 0), (0.5, 0.2, 0.15), "TN_Concrete")
-        mb.box((-0.48, -0.19, 0.15), (0.48, 0.19, 1.3), "TN_Metal_Grey")
-        mb.box((-0.52, -0.23, 1.3), (0.52, 0.23, 1.36), "TN_Metal_Grey")
-        for x0, x1 in ((-0.46, -0.01), (0.01, 0.46)):
-            mb.box((x0, -0.2, 0.18), (x1, -0.19, 1.27), "TN_Metal_Grey")
-            for i in range(4):
-                mb.box((x0 + 0.08, -0.208, 0.25 + i * 0.05), (x1 - 0.08, -0.2, 0.27 + i * 0.05), D)
-        mb.box((-0.05, -0.215, 0.7), (-0.03, -0.2, 0.82), D)
+        mb.scan("TN_Scan_armoire", (1.04, 0.46, 1.36))
     elif kind == "Telecom":
-        mb.box((-0.35, -0.15, 0), (0.35, 0.15, 0.1), "TN_Concrete")
-        mb.rbox((-0.33, -0.14, 0.1), (0.33, 0.14, 1.05), "TN_Plastic_White", r=0.02, seg=1, plane="XY")
-        mb.box((-0.36, -0.17, 1.05), (0.36, 0.17, 1.10), "TN_Plastic_White")
+        mb.scan("TN_Scan_armoire_Creme", (0.72, 0.34, 1.10))
     elif kind == "Hydrant":
-        mb.lathe([(0.15, 0), (0.15, 0.05), (0.10, 0.07), (0.10, 0.55), (0.13, 0.57), (0.13, 0.62), (0.09, 0.72), (0.03, 0.76), (0.03, 0.82), (0.0, 0.82)], "TN_Metal_Red", seg=14)
-        for s in (-1, 1):
-            mb.cyl((s * 0.09, 0, 0.42), (s * 0.18, 0, 0.42), 0.055, "TN_Metal_Red", seg=10)
-            mb.cyl((s * 0.18, 0, 0.42), (s * 0.20, 0, 0.42), 0.035, G, seg=6)
-        mb.cyl((0, -0.09, 0.40), (0, -0.20, 0.40), 0.07, "TN_Metal_Red", seg=10)
+        mb.scan("TN_Scan_borne", (0.40, 0.3462, 0.82))
     elif kind == "Boite":                                                       # boîte aux lettres jaune, sans logo
         mb.tube((0, 0.0, 0), (0, 0.0, 0.8), 0.035, "TN_Metal_Dark", step=0.5)
         mb.rbox((-0.22, -0.18, 0.8), (0.22, 0.18, 1.45), "TN_Metal_Yellow", r=0.05, seg=2)

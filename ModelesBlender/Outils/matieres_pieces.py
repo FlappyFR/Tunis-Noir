@@ -11,8 +11,8 @@ import os
 import bpy
 
 import groupes
-from groupes import N, Lecture, bruit, grp, mat, usure
-from tn_kit.palette import MATIERES, JEUX, DETOURES
+from groupes import N, Lecture, bruit, grp, mat
+from tn_kit.palette import MATIERES, JEUX, DETOURES, SCANS
 
 K2 = True                                                                # images 2K dans les fichiers de pièces (les 4K restent à côté)
 
@@ -28,7 +28,7 @@ J.update({"Concrete": ("trim", "Trim_Beton", "mineral"), "Plaster_Patch": ("trim
           "Wood": ("trim", "Trim_Bois_Verni", "bois"), "Wood_Dark": ("trim", "Trim_Bois_Verni", "bois"), "Wood_Planks": ("trim", "Trim_Bois_Brut", "bois")})
 # réglages propres à une clé : base, teinte, rugosité ajoutée, force de salissure
 PLUS = {
-    "TN_Metal_Gold": dict(base="Trim_Metal_Nu"), "TN_Metal_Brass": dict(base="Trim_Metal_Nu", teinte=(0.66, 0.50, 0.27)), "TN_Fish": dict(base="Trim_Lisse", rug=-0.08),
+    "TN_Metal_Gold": dict(teinte=(0.60, 0.43, 0.16), rug=-0.04), "TN_Metal_Brass": dict(base="Trim_Metal_Nu", teinte=(0.66, 0.50, 0.27)), "TN_Fish": dict(base="Trim_Lisse", rug=-0.08),
     "TN_Metal_Galva": dict(teinte=(0.80, 0.80, 0.79)), "TN_Alu_Frame": dict(teinte=(0.86, 0.86, 0.84), rug=0.02), "TN_Alu_Dark": dict(teinte=(0.20, 0.20, 0.205)), "TN_Metal_Dark": dict(teinte=(0.075, 0.075, 0.08)),
     "TN_Plaster_Patch": dict(gain=1.18), "TN_Concrete": dict(gain=1.05), "TN_Wood_Dark": dict(gain=0.62), "TN_Wood_Raw": dict(gain=1.25), "TN_Plastic_White": dict(teinte=(0.88, 0.86, 0.80)),
     "TN_Agave": dict(rug=0.12), "TN_Cactus": dict(rug=0.18),
@@ -40,7 +40,9 @@ def info(cle):
     """dict(genre, base, classe, teinte, taille) d'une clé de palette."""
     m = MATIERES[cle]
     j, p = m["jeu"], PLUS.get(cle, {})
-    if cle in ("TN_Glass", "TN_Glass_Frosted", "TN_Glass_Edge"):
+    if cle.startswith("TN_Scan_"):
+        g, b, c = "scan", "Scan", "scan"
+    elif cle in ("TN_Glass", "TN_Glass_Frosted", "TN_Glass_Edge"):
         g, b, c = "verre", "Verre", "verre"
     elif cle == "TN_Light_Emissive":
         g, b, c = "lumiere", "Trim_Lisse", "lisse"
@@ -66,37 +68,64 @@ def _lin(c):
     return tuple((x / 12.92 if x <= 0.04045 else ((x + 0.055) / 1.055) ** 2.4) if x <= 1 else x for x in c)
 
 
-def _finir(n, b, L, i, c, force=0.55, poussiere=0.35):
-    """Salissure, occlusion et normale communes à toutes les pièces."""
+# sorte de matière -> (dessous : image, gain, rugosité ; écailles, halo, crasse, eau, poussière)
+USE = {
+    "metal": ("Trim_Rouille", 0.85, 0.88, 0.62, 0.55, 0.55, 0.25, 0.16), "bois": ("Trim_Bois_Brut", 0.80, 0.80, 0.62, 0.0, 0.60, 0.45, 0.16),
+    "mineral": ("Trim_Beton", 0.95, 0.90, 0.60, 0.0, 0.65, 0.85, 0.22), "lisse": (None, 1.0, 0.7, 0.0, 0.0, 0.60, 0.18, 0.18),
+    "carreau": (None, 1.0, 0.85, 0.30, 0.0, 0.75, 0.10, 0.14), "tissu": (None, 1.0, 0.95, 0.0, 0.0, 0.50, 0.25, 0.14),
+    "plante": (None, 1.0, 0.9, 0.0, 0.0, 0.70, 0.0, 0.05), "brut": (None, 1.0, 0.9, 0.0, 0.0, 0.65, 0.40, 0.18),
+}
+SANS_PEINTURE = {"Trim_Metal_Nu", "Trim_Rouille", "Trim_Bois_Brut", "Trim_Beton", "Trim_Pierre", "Trim_Marbre", "Trim_Bois_Verni"}
+
+
+def sorte(i):
+    b = i["base"]
+    if b.startswith(("Tile_", "Granite", "Marble", "Solar")):
+        return "carreau"
+    if b.startswith(("Fabric_", "Rug", "Thatch", "Rope", "Wicker", "Cardboard")):
+        return "tissu"
+    if "Leaf" in b or b.startswith("Ram_") or b == "Flower" or i["cle"] in ("TN_Agave", "TN_Cactus", "TN_Leaf_Core"):
+        return "plante"
+    return i["classe"] if i["classe"] in USE else "brut"
+
+
+def _finir(n, b, L, i, c, fort=1.0, poussiere=None):
+    """Usure, saleté, occlusion et normale communes à toutes les pièces."""
     vc = n._n("ShaderNodeVertexColor")
     vc.layer_name = groupes.COUCHE
-    ton = n.mixf(vc.outputs["Alpha"], 0.86, 1.14)                         # chaque morceau a sa propre nuance (alpha des points)
+    ton = n.mixf(vc.outputs["Alpha"], *((0.50, 1.22) if sorte(i) == "plante" else (0.88, 1.12)))                         # chaque morceau a sa propre nuance (alpha des points)
     c = n.mix(1.0, c, groupes.n_gris(n, ton), "MULTIPLY")
-    oc = n.mixf(0.45, 1.0, L("Occlusion")) if L("Occlusion") else None
-    if oc is not None:
+    if L("Occlusion"):
+        oc = n.mixf(0.45, 1.0, L("Occlusion"))
         c = n.mix(1.0, c, groupes.n_gris(n, oc), "MULTIPLY")
         f = n.math("MULTIPLY", oc, 1.0)
         f.node.label = "Occlusion finale"
-    u = grp(n, usure())
+    s = sorte(i)
+    des, gain, dr, eca, halo, cra, eau, pou = USE[s]
+    u = grp(n, groupes.usure_piece())
     n._l(c, u.inputs["Couleur"])
     r = L("Rugosite")
     n._l(n.math("ADD", r, i["rug"], borne=True) if i["rug"] else r, u.inputs["Rugosite"])
     if L("Hauteur"):
         n._l(L("Hauteur"), u.inputs["Hauteur"])
-    fil = 7.0 if i["classe"] == "bois" else 1.0                           # bois : écailles longues, dans le sens du fil
-    n._l(n.mixf(0.55, bruit(n, 0.9 * (1.6 if fil > 1 else 1), canal=0, fil=fil), bruit(n, 0.17 * (3 if fil > 1 else 1), canal=2, fil=fil)), u.inputs["Bruit"])
-    u.inputs["Force"].default_value, u.inputs["Poussiere"].default_value = force, poussiere
-    u.inputs["Sel"].default_value = 0.12 if i["classe"] == "mineral" else 0.0
-    nue = {"bois": (0.24, 0.20, 0.155), "metal": (0.13, 0.065, 0.035), "lisse": (0.30, 0.27, 0.22)}.get(i["classe"], (0.34, 0.30, 0.245))
-    u.inputs["Usure nue"].default_value = (*nue, 1)
-    u.inputs["Usure rugosite"].default_value = {"bois": 0.62, "metal": 0.80, "lisse": 0.62}.get(i["classe"], 0.85)
+    fil = 7.0 if s == "bois" else 1.0                                     # bois : écailles longues, dans le sens du fil
+    n._l(bruit(n, 0.9 * (1.6 if fil > 1 else 1), canal=0, fil=fil), u.inputs["Bruit"])
+    n._l(bruit(n, 0.17 * (3 if fil > 1 else 1), canal=2, fil=fil), u.inputs["Grain"])
+    if des and i["genre"] == "trim" and i["base"] not in SANS_PEINTURE:   # sous la peinture : la photo de la vraie matière, mêmes UV
+        D = Lecture(n, des, K2, dossier="Trims")
+        n._l(n.mix(1.0, D("Couleur"), (gain,) * 3, "MULTIPLY"), u.inputs["Dessous"])
+    else:                                                                # pas de peinture : l'usure éclaircit ou noircit un peu la matière elle-même
+        n._l(n.mix(1.0, c, (0.62, 0.58, 0.52) if s != "metal" else (0.55, 0.38, 0.26), "MULTIPLY"), u.inputs["Dessous"])
+        eca *= 0.7
+    for k, v in (("Dessous rugosite", dr), ("Ecaille", eca * fort), ("Halo", halo if i["base"] not in SANS_PEINTURE else 0.2), ("Crasse", cra), ("Humide", eau), ("Poussiere", pou if poussiere is None else poussiere)):
+        u.inputs[k].default_value = v
     n._l(u.outputs["Couleur"], b.inputs["Base Color"])
     n._l(u.outputs["Rugosite"], b.inputs["Roughness"])
     x = n._n("ShaderNodeNormalMap")
     n._l(L("Normal"), x.inputs["Color"])
     n._l(x.outputs[0], b.inputs["Normal"])
     if L("Metal"):
-        n._l(L("Metal"), b.inputs["Metallic"])
+        n._l(n.math("MULTIPLY", L("Metal"), u.outputs["Peinture"]), b.inputs["Metallic"])
 
 
 def _teinter(n, L, i):
@@ -113,6 +142,8 @@ def _teinter(n, L, i):
 def materiau(cle):
     if cle in FAIT:
         return FAIT[cle]
+    if cle.startswith("TN_Scan_"):
+        return scan(cle)
     i = info(cle)
     nom = i["slot"]
     g = i["genre"]
@@ -140,22 +171,23 @@ def materiau(cle):
         n._l(x.outputs[0], b.inputs["Normal"])
         b.inputs["IOR"].default_value = 1.33
     elif g == "carte":
-        plante = "Leaf" in i["base"] or i["base"] == "Flower"
+        plante = "Leaf" in i["base"] or i["base"].startswith("Ram_") or i["base"] == "Flower"
         L = Lecture(n, i["base"], K2, echelle=(i["taille"] or JEUX[i["jeu"]]["taille"]) / groupes.fiche(i["base"])["taille_m"][0])
         c = L("Couleur")
         if JEUX[i["jeu"]]["neutre"] or i["teinte"] != (1, 1, 1):
             c = n.mix(1.0, c, _lin(i["teinte"]) if not plante else tuple(min(4, x) for x in i["teinte"]), "MULTIPLY")
-        _finir(n, b, L, i, c, force=0.35, poussiere=0.25 if plante else 0.15)
+        _finir(n, b, L, i, c)
         n._l(n.math("GREATER_THAN", L("Opacite"), 0.42), b.inputs["Alpha"])
         if plante:                                                       # la lumière traverse un peu la feuille
             b.inputs["Transmission Weight"].default_value = 0.0
-            b.inputs["Subsurface Weight"].default_value = 0.12
-            b.inputs["Subsurface Radius"].default_value = (0.004, 0.008, 0.002)
+            b.inputs["Thin Wall"].default_value = True
+            b.inputs["Subsurface Weight"].default_value = 0.75
+            b.inputs["Subsurface Radius"].default_value = (0.8, 1.0, 0.4)
         m.use_backface_culling = False
     elif g == "lumiere":
         L = Lecture(n, i["base"], K2, dossier="Trims")
         c = n.mix(1.0, L("Couleur"), (1.25, 1.18, 1.02), "MULTIPLY")
-        _finir(n, b, L, i, c, force=0.4)
+        _finir(n, b, L, i, c)
         n._l(c, b.inputs["Emission Color"])
         b.inputs["Emission Strength"].default_value = 0.0                 # éteint le jour ; le jeu allume
         m["tn_emission"] = i["emit"]
@@ -169,7 +201,7 @@ def materiau(cle):
         c = _teinter(n, L, i)
         if g == "interieur":
             c = n.mix(1.0, c, (0.75, 0.72, 0.68), "MULTIPLY")
-        _finir(n, b, L, i, c, force={"lisse": 0.45, "mineral": 0.75}.get(i["classe"], 0.6), poussiere=0.0 if g == "interieur" else 0.4)
+        _finir(n, b, L, i, c, poussiere=0.0 if g == "interieur" else None)
     FAIT[cle] = m
     return m
 
@@ -183,3 +215,42 @@ def mur_facade(cle):
         FAIT[k] = groupes.mur(MATIERES[cle]["slot"] + "_Grand", "Enduit_Casse", "Brique_Restes", teinte=None if blanc else tuple(min(1.6, x * 1.5) for x in _lin(t)), k2=K2)
         FAIT[k]["tn_semantic"] = cle
     return FAIT[k]
+
+
+CLARTE_SCAN = {"chaise": 0.60, "chaise_b": 0.60, "canape": 0.0052, "armoire": 0.23}       # clarté moyenne de la surface d'origine
+
+
+def scan(cle):
+    """Matière d'un objet scanné : ses propres images, posées sur l'objet entier. Une couleur de remplacement garde le dessin (salissures, rayures) et change la teinte."""
+    if not cle.startswith("TN_Scan_"):
+        cle = "TN_Scan_" + cle
+    if cle in FAIT:
+        return FAIT[cle]
+    nom, teinte, vert = SCANS[cle]
+    m, n, b, o = mat("M" + cle[2:])
+    L = Lecture(n, "Scan_" + nom, K2)
+    c = L("Couleur")
+    if teinte:
+        bw = n._n("ShaderNodeRGBToBW")
+        n._l(c, bw.inputs[0])
+        gris = n.math("MINIMUM", n.math("DIVIDE", bw.outputs[0], CLARTE_SCAN[nom]), 1.45)
+        if nom == "canape":                                              # cuir uni : la poussière et les frottements viennent de l'image de bruit
+            gris = n.mixf(bruit(n, 0.55, canal=0), 0.55, 1.5)
+        d = n.mix(1.0, groupes.n_gris(n, gris), _lin(teinte), "MULTIPLY")
+        if vert:                                                         # seule la peinture verte change : autocollants et rouille restent
+            q = n._n("ShaderNodeSeparateColor")
+            n._l(c, q.inputs[0])
+            d = n.mix(n.math("MULTIPLY", n.math("SUBTRACT", q.outputs[1], q.outputs[0]), 14.0, borne=True), c, d)
+        c = d
+    oc = n.mixf(0.55, 1.0, L("Occlusion"))
+    c = n.mix(1.0, c, groupes.n_gris(n, oc), "MULTIPLY")
+    n._l(c, b.inputs["Base Color"])
+    n._l(L("Rugosite"), b.inputs["Roughness"])
+    if L("Metal"):
+        n._l(L("Metal"), b.inputs["Metallic"])
+    x = n._n("ShaderNodeNormalMap")
+    n._l(L("Normal"), x.inputs["Color"])
+    n._l(x.outputs[0], b.inputs["Normal"])
+    m["tn_semantic"] = cle
+    FAIT[cle] = m
+    return m

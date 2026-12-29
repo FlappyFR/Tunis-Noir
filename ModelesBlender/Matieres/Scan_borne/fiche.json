@@ -1,0 +1,30 @@
+{
+ "nom": "Scan_borne",
+ "taille_m": [
+  1.0,
+  1.0
+ ],
+ "pixels": [
+  1024,
+  1024
+ ],
+ "profondeur_mm": 0.0,
+ "cartes": [
+  "Couleur",
+  "Normal",
+  "Rugosite",
+  "Occlusion",
+  "Metal"
+ ],
+ "sources": [
+  "https://polyhaven.com/a/fire_hydrant (CC0)"
+ ],
+ "triangles_source": 43158,
+ "triangles": 788,
+ "dims": [
+  0.275,
+  0.318,
+  0.799
+ ],
+ "note": "une image pour l'objet entier, recopiée depuis le modèle scanné"
+}

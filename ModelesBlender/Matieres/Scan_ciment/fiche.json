@@ -1,0 +1,29 @@
+{
+ "nom": "Scan_ciment",
+ "taille_m": [
+  1.0,
+  1.0
+ ],
+ "pixels": [
+  1024,
+  1024
+ ],
+ "profondeur_mm": 0.0,
+ "cartes": [
+  "Couleur",
+  "Normal",
+  "Rugosite",
+  "Occlusion"
+ ],
+ "sources": [
+  "https://polyhaven.com/a/cement_bag (CC0)"
+ ],
+ "triangles_source": 844,
+ "triangles": 96,
+ "dims": [
+  0.462,
+  0.7,
+  0.18
+ ],
+ "note": "une image pour l'objet entier, recopiée depuis le modèle scanné"
+}

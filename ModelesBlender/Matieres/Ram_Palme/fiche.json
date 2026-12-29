@@ -1,0 +1,31 @@
+{
+ "nom": "Ram_Palme",
+ "taille_m": [
+  1.0,
+  1.0
+ ],
+ "pixels": [
+  2048,
+  2048
+ ],
+ "pixels_par_m_2k": 2048,
+ "profondeur_mm": 0.0,
+ "clarte": {
+  "moyenne": 97
+ },
+ "rugosite": {
+  "moyenne": 0.61
+ },
+ "cartes": [
+  "Couleur",
+  "Normal",
+  "Occlusion",
+  "Opacite",
+  "Rugosite"
+ ],
+ "sources": [
+  "ambientCG LeafSet001",
+  "ambientCG LeafSet022"
+ ],
+ "note": "rameaux montés à partir de feuilles photographiées ; pas de carte de hauteur : une feuille n'a pas 3 mm de relief"
+}

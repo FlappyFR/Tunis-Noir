@@ -220,7 +220,7 @@ def _faces(mb, nom):
         cle = mb.mats[mb.fm[f0]]
         inf = mp.info(cle)
         P0 = V[v0:v1]
-        P = _desordre(CTX["nom"] + CTX["piece"], rang, forme, P0, inf["classe"], lames, bbox)
+        P = P0 if forme in ("nappes", "cards", "scan") else _desordre(CTX["nom"] + CTX["piece"], rang, forme, P0, inf["classe"], lames, bbox)
         r = _rnd(CTX["nom"], CTX["piece"], rang, "uv")
         rr = dict(u=r.uniform(0, 4), v=r.random(), ton=0.5 + r.uniform(-1, 1) * (0.12 if inf["classe"] == "mineral" else 0.26), use=r.random())
         if rang in boites:
@@ -245,12 +245,20 @@ def _faces(mb, nom):
             d = P[len(P) // 2] - P[0]
             if np.linalg.norm(d) > max(0.12, 0.5 * float(np.linalg.norm(e))):
                 c["axe"] = d / np.linalg.norm(d)
+        nappes = {}
         for fi in range(f0, f1):
             idx = mb.f[fi]
             Q = P[[i - v0 for i in idx]]
+            if forme == "nappes":
+                k, ton = mb.fton[fi]
+                if k not in nappes:
+                    nappes[k] = dict(c, rang=rang * 100000 + k, r=dict(rr, ton=ton))
+                c = nappes[k]
             uv = mb.fuv.get(fi)
             f = Face(Q, mb.mats[mb.fm[fi]], c, uv=("brut", np.array(uv, float)) if uv is not None else None, lisse=mb.fs[fi])
             f.n = ("auto" if fi in auto else None)
+            if fi in mb.fnor:
+                f.n = np.array(mb.fnor[fi], float)
             F.append(f)
         if any(mb.fs[f0:f1]):
             lisses.add(rang)
@@ -304,7 +312,7 @@ def _cacher(F, vol):
     aire = np.array([_aire(f.p) for f in F])
     mort = aire < 1e-9
     genre = [f.c["inf"]["genre"] for f in F]
-    fixe = np.array([mp.info(f.m)["genre"] in ("verre", "carte", "interieur") for f in F])
+    fixe = np.array([mp.info(f.m)["genre"] in ("verre", "carte", "interieur", "scan") for f in F])
     rang = np.array([f.c["rang"] for f in F])
     e = 0.0011
     for _, rv, P in vol:
@@ -366,9 +374,9 @@ def _deplier(F):
         if f.uv is not None and not isinstance(f.uv, tuple):
             out.append(f)
             continue
-        if g == "carte" or (g in ("tuile", "interieur") and isinstance(f.uv, tuple)):
+        if g in ("carte", "scan") or (g in ("tuile", "interieur") and isinstance(f.uv, tuple)):
             if isinstance(f.uv, tuple):
-                f.uv = f.uv[1]
+                f.uv = f.uv[1] if f.m not in ("TN_Bark", "TN_Palm_Bark", "TN_Palm_Trunk") else f.uv[1][:, ::-1] * np.array([1, 1])      # écorce : le haut de la photo suit le tronc
             else:
                 a, b = _plan(n)
                 f.uv = np.stack([P @ a, P @ b], 1)

@@ -16,7 +16,7 @@ import math
 from contextlib import contextmanager
 from mathutils import Matrix, Vector
 
-from .palette import MATIERES, DETOURES, FIL_VERTICAL
+from .palette import MATIERES, DETOURES, FIL_VERTICAL, SCANS
 
 # --------------------------------------------------------------------------- #
 # Dimensions de référence
@@ -94,6 +94,24 @@ def _bbox_size(pts):
     return max(xs) - min(xs), max(ys) - min(ys), max(zs) - min(zs)
 
 
+_SCANS = {}
+
+
+def lire_scan(nom, lod):
+    """Points, faces, UV et normales d'un scan allégé, à un niveau donné."""
+    if (nom, lod) not in _SCANS:
+        import os
+        p = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "Scans", nom + ".blend")
+        with bpy.data.libraries.load(p) as (a, b):
+            b.meshes = [f"{nom}.{lod}"]
+        me = b.meshes[0]
+        uv, cn = me.uv_layers[0].data, me.corner_normals
+        _SCANS[nom, lod] = ([tuple(v.co) for v in me.vertices], [tuple(q.vertices) for q in me.polygons], [[tuple(uv[i].uv) for i in q.loop_indices] for q in me.polygons],
+                            [[tuple(cn[i].vector) for i in q.loop_indices] for q in me.polygons])
+        bpy.data.meshes.remove(me)
+    return _SCANS[nom, lod]
+
+
 def _prim(fn):
     """Enregistre l'appel de premier niveau et applique les règles de LOD / collision."""
     name = fn.__name__
@@ -128,6 +146,8 @@ class MB:
     def __init__(self, lod=0, mode="render", front_only=False, no_back=False):
         self.v, self.f, self.fm, self.fs, self.mats = [], [], [], [], []
         self.auto_faces = []          # faces dont l'orientation est recalculée (prismes)
+        self.fton = {}                # nappes : (numéro du rameau, nuance)
+        self.fnor = {}                # normales imposées par face (feuillages : houppe éclairée comme un volume)
         self.fuv = {}                 # UV1 imposés par face (surfaces de révolution lisses)
         self.stack = [Matrix.Identity(4)]
         self.morceaux, self.n_op = [], 0
@@ -214,6 +234,8 @@ class MB:
             return max(_bbox_size(a[0]))
         if name == "card":
             return max(_bbox_size(a[0]))
+        if name == "scan":
+            return 1e9
         if name == "raw":
             return max(_bbox_size(a[0]))
         return 1e9  # wall : toujours gardé
@@ -422,6 +444,59 @@ class MB:
             b = self._add(pts)
             self.face([b, b + 1, b + 2, b + 3], mat, smooth=True)
             self.fuv[len(self.f) - 1] = [(u0, v0), (u1, v0), (u1, v1), (u0, v1)]
+
+    @_prim
+    def nappes(self, items, mat):
+        """Rameaux et palmes : items = [(rangs de points, (u0, v0, u1, v1), normales ou None (False : palme), nuance 0-1)]. u suit un rang, v va d'un rang à l'autre.
+        LOD1 : une nappe sur deux, plus grande, moins de rangs ; LOD2 : une sur quatre, à plat."""
+        if self.mode == "collision":
+            return
+        k = {0: 1, 1: 2}.get(self.lod, 3 if items and items[0][2] is False else 4)
+        g = {0: 1.0, 1: 1.28}.get(self.lod, 1.65)
+        for no, (rows, (u0, v0, u1, v1), nor, ton) in enumerate(items[::k]):
+            n = len(rows)
+            I = list(range(n)) if self.lod == 0 else [0, n // 2, n - 1] if (self.lod == 1 and n > 2) else [0, n - 1]
+            if g != 1.0 and nor is not False:
+                P = [Vector(p) for r in rows for p in r]
+                c = sum(P, Vector()) / len(P)
+                rows = [[tuple(c + (Vector(p) - c) * g) for p in r] for r in rows]
+            m = len(rows[0])
+            b = self._add([p for i in I for p in rows[i]])
+            for a, (i, j) in enumerate(zip(I, I[1:])):
+                for q in range(m - 1):
+                    w = b + a * m + q
+                    F4 = [w, w + 1, w + m + 1, w + m]
+                    ordre = (0, 1, 2, 3)
+                    if nor:                                              # la face regarde du même côté que la houppe
+                        p0, p1, p3 = Vector(rows[i][q]), Vector(rows[i][q + 1]), Vector(rows[j][q])
+                        if (p1 - p0).cross(p3 - p0).dot(Vector(nor[i][q])) < 0:
+                            ordre = (1, 0, 3, 2)
+                    self.face([F4[x] for x in ordre], mat, smooth=True)
+                    fi = len(self.f) - 1
+                    U = lambda x: u0 + (u1 - u0) * x / (m - 1)
+                    V_ = lambda y: v0 + (v1 - v0) * y / (n - 1)
+                    c4 = [(U(q), V_(i)), (U(q + 1), V_(i)), (U(q + 1), V_(j)), (U(q), V_(j))]
+                    self.fuv[fi] = [c4[x] for x in ordre]
+                    self.fton[fi] = (no, ton)
+                    if nor:
+                        n4 = [nor[i][q], nor[i][q + 1], nor[j][q + 1], nor[j][q]]
+                        self.fnor[fi] = [n4[x] for x in ordre]
+
+    @_prim
+    def scan(self, cle, taille=None, fin=0, centre=False):
+        """Objet scanné et allégé (Scans/<nom>.blend), ramené à la taille voulue (largeur, profondeur, hauteur). fin=1 : prend le niveau plus léger. centre : l'origine est au milieu."""
+        if self.mode == "collision":
+            return
+        P, F, U, N = lire_scan(SCANS[cle][0], min(2, self.lod + fin))
+        lo, hi = [min(p[k] for p in P) for k in range(3)], [max(p[k] for p in P) for k in range(3)]
+        e = [(taille[k] / (hi[k] - lo[k]) if taille else 1.0) for k in range(3)]
+        c = [(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, (lo[2] + hi[2]) / 2 if centre else lo[2]]
+        b = self._add([tuple((p[k] - c[k]) * e[k] for k in range(3)) for p in P])
+        R = self.stack[-1].to_3x3()
+        for f, u, n in zip(F, U, N):
+            self.face([b + i for i in f], cle, smooth=True)
+            self.fuv[len(self.f) - 1] = u
+            self.fnor[len(self.f) - 1] = [tuple((R @ Vector([x[k] / e[k] for k in range(3)])).normalized()) for x in n]
 
     @_prim
     def grid(self, rows, mat, thick=0.0, smooth=True, closed=False):

@@ -1,0 +1,30 @@
+{
+ "nom": "Scan_tele",
+ "taille_m": [
+  1.0,
+  1.0
+ ],
+ "pixels": [
+  1024,
+  1024
+ ],
+ "profondeur_mm": 0.0,
+ "cartes": [
+  "Couleur",
+  "Normal",
+  "Rugosite",
+  "Occlusion",
+  "Metal"
+ ],
+ "sources": [
+  "https://polyhaven.com/a/Television_01 (CC0)"
+ ],
+ "triangles_source": 1918,
+ "triangles": 629,
+ "dims": [
+  0.6,
+  0.471,
+  0.457
+ ],
+ "note": "une image pour l'objet entier, recopiée depuis le modèle scanné"
+}

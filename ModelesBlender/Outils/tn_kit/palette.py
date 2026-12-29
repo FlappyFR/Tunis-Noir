@@ -230,11 +230,24 @@ MATIERES = {
     "TN_Dirt_Ice": _m("M_Ice", "Tile_White", (0.86, 0.92, 0.95), rug=0.2),
 }
 
+RAMEAUX = ("Ficus", "Olivier", "Oranger", "Laurier", "Bougainville", "Bougainville_Vert", "Haie", "Vigne", "Cypres", "Araucaria", "Poivrier", "Mimosa", "Hibiscus", "Sec", "Palme", "Eventail")
+for _r in RAMEAUX:                                                      # rameaux photographiés (rameaux_photo.py)
+    JEUX["Ram_" + _r] = _j(AC, "LeafSet022", 1.0, detoure=True, prof=0.05)
+    MATIERES["TN_Ram_" + _r] = _m("M_Ram_" + _r, "Ram_" + _r, rug=0.6)
+
+# objets scannés (cuire_scans.py) : clé -> (scan, couleur de remplacement, seulement la peinture verte)
+SCANS = {"TN_Scan_" + n: (n, None, False) for n in ("clim", "clim_rouille", "fut", "carton", "ciment", "tele", "pneu", "ardoise", "sac", "chaise", "chaise_b", "borne")}
+SCANS.update({"TN_Scan_canape": ("canape", (0.31, 0.19, 0.13), False), "TN_Scan_armoire": ("armoire", (0.60, 0.61, 0.58), True), "TN_Scan_armoire_Creme": ("armoire", (0.84, 0.82, 0.74), True)})
+for _n in ("chaise", "chaise_b"):
+    SCANS.update({f"TN_Scan_{_n}_{c}": (_n, t, False) for c, t in (("Bleu", (0.20, 0.38, 0.62)), ("Vert", (0.20, 0.42, 0.30)), ("Rouge", (0.62, 0.17, 0.13)))})
+for _k in SCANS:
+    MATIERES[_k] = _m("M" + _k[2:], rug=0.7)
+
 # souplesse, masse volumique, comportement, chanfrein, pas de densification (voir deform.py) par famille de slot
 PHYS_PAR_JEU = {
     "bend": ("Metal", "Rust", "Corrugated", "Shutter_Steel", "Shutter_Rusty", "Fence", "Grille_Curtain", "Aluminium"),
     "bend_break": ("Plastic", "Rubber"), "splinter": ("Paint_Door", "Wood"),
-    "cloth": ("Fabric", "Rug", "Rope", "Wicker", "Reed", "Thatch", "Cardboard"), "plant": ("Leaf", "Flower", "Palm", "Bark"),
+    "cloth": ("Fabric", "Rug", "Rope", "Wicker", "Reed", "Thatch", "Cardboard"), "plant": ("Leaf", "Ram_", "Flower", "Palm", "Bark"),
 }
 DETOURES = {k for k, m in MATIERES.items() if m["jeu"] and JEUX[m["jeu"]]["detoure"]}
 FIL_VERTICAL = {k for k, m in MATIERES.items() if m["jeu"] and (m["jeu"].startswith("Wood") or m["jeu"] == "Paint_Door")}

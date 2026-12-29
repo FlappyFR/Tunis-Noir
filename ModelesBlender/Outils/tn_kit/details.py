@@ -12,21 +12,11 @@ def build(kit):
     for name, (w, h, d) in (("AC_Split_Small", (0.78, 0.55, 0.28)), ("AC_Split_Large", (0.95, 0.7, 0.34))):
         mb = MB()
         y0 = -0.12
-        mb.rbox((-w / 2, y0 - d, 0.04), (w / 2, y0, 0.04 + h), "TN_Plastic_White", r=0.03, seg=4)
-        cx, cz = -w * 0.12, 0.04 + h / 2
-        r = h * 0.38
-        with mb.at(cx, y0 - d, cz, rx=90):
-            mb.lathe([(r, -0.006), (r, 0.0)], "TN_Plastic_Black", seg=20, smooth=False)
-        for k_ in (0.3, 0.55, 0.8, 1.0):                                  # grille de ventilateur : anneaux + rayons
-            ring = [(cx + r * k_ * math.cos(2 * math.pi * i / 16), y0 - d - 0.01, cz + r * k_ * math.sin(2 * math.pi * i / 16))
-                    for i in range(16)]
-            mb.sweep(ring, 0.003, "TN_Metal_Dark", seg=3, closed=True)
-        for a_ in range(4):
-            t_ = math.pi / 4 + a_ * math.pi / 2
-            mb.cyl((cx + r * 0.3 * math.cos(t_), y0 - d - 0.01, cz + r * 0.3 * math.sin(t_)),
-                   (cx + r * math.cos(t_), y0 - d - 0.01, cz + r * math.sin(t_)), 0.003, "TN_Metal_Dark", seg=4)
-        mb.dome((cx, y0 - d - 0.006, cz), r * 0.22, "TN_Plastic_Black", normal=(0, -1, 0), seg=14)
-        mb.rbox((w / 2 - 0.12, y0 - d - 0.005, 0.1), (w / 2 - 0.03, y0 - d, 0.2), "TN_Plastic_Black", r=0.01)
+        hc = min(h, w * 0.63 * 1.06)                                       # caisson scanné, à ses proportions ; il repose sur des patins
+        with mb.at(0, y0 - d / 2, 0.04 + h - hc):
+            mb.scan("TN_Scan_clim" if "Small" in name else "TN_Scan_clim_rouille", (w, d, hc))
+        for x in (-w / 2 + 0.10, w / 2 - 0.10):
+            mb.box((x - 0.03, y0 - d + 0.03, 0.04), (x + 0.03, y0 - 0.03, 0.04 + h - hc), "TN_Rubber")
         for x in (-w / 2 + 0.08, w / 2 - 0.08):
             mb.box((x - 0.02, y0, 0.0), (x + 0.02, 0.0, 0.04), "TN_Metal_Galva")
             mb.beam((x, -0.005, -0.25), (x, y0 - d + 0.02, 0.0), 0.03, 0.03, "TN_Metal_Galva")

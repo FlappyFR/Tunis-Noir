@@ -1,0 +1,29 @@
+{
+ "nom": "Scan_canape",
+ "taille_m": [
+  1.0,
+  1.0
+ ],
+ "pixels": [
+  2048,
+  2048
+ ],
+ "profondeur_mm": 0.0,
+ "cartes": [
+  "Couleur",
+  "Normal",
+  "Rugosite",
+  "Occlusion"
+ ],
+ "sources": [
+  "https://polyhaven.com/a/sofa_02 (CC0)"
+ ],
+ "triangles_source": 2728,
+ "triangles": 855,
+ "dims": [
+  1.807,
+  0.818,
+  0.709
+ ],
+ "note": "une image pour l'objet entier, recopiée depuis le modèle scanné"
+}

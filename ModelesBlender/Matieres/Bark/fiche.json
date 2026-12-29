@@ -9,13 +9,13 @@
   2048
  ],
  "pixels_par_m_2k": 2048,
- "profondeur_mm": 20.7,
+ "profondeur_mm": 23.4,
  "clarte": {
-  "moyenne": 155
+  "moyenne": 116
  },
  "rugosite": {
-  "moyenne": 0.92,
-  "p5": 0.83,
+  "moyenne": 0.96,
+  "p5": 0.89,
   "p95": 0.97
  },
  "cartes": [
@@ -26,7 +26,7 @@
   "Rugosite"
  ],
  "sources": [
-  "Anc_Bark"
+  "bark_willow_02"
  ],
  "note": ""
 }
