@@ -7,6 +7,7 @@ import math
 from mathutils import Vector
 
 from .aides import brut, cercle, fer, rnd_de, toile
+from . import g_refaits as ref
 from .neuf import Atelier, ancre, teintes
 
 PI = math.pi
@@ -104,33 +105,10 @@ def voilier(mb):
 
 
 def filet(mb, kind):
-    r = rnd_de("filet" + kind)
     if kind == "Tas":                                                          # filet en tas, flotteurs
-        n, m = 18, 8
-        rows = []
-        for i in range(m):
-            t = i / (m - 1)
-            rows.append([((1 - t) * (0.75 + 0.12 * math.sin(3 * a + i)) * math.cos(a), (1 - t) * (0.55 + 0.10 * math.cos(4 * a - i)) * math.sin(a), 0.40 * (1 - (1 - t) ** 2.2) + (0.045 * math.sin(4 * a + 2 * i) if 0 < i < m - 1 else 0)) for a in [2 * PI * j / n for j in range(n + 1)]])
-        mb.grid(rows, "TN_Net")
-        mb.grid([[(x * 0.93, y * 0.93, z * 0.93) for x, y, z in q] for q in rows], "TN_Net_Core")
-        for i in range(16):
-            a, q = i * 2.4, r.uniform(0.25, 0.72)
-            z = 0.40 * (1 - (q / 0.78) ** 2.2) + 0.02
-            mb.dome((q * math.cos(a), q * 0.72 * math.sin(a), z), 0.05, "TN_Plastic_Orange" if i % 3 else "TN_Plastic_White", normal=(0, 0, 1), h=0.06, seg=7, steps=2)
+        ref.filet_tas(mb)
     elif kind == "Pendu":                                                      # filet qui sèche sur perches
-        for x in (-1.5, 0.0, 1.5):
-            mb.beam((x, 0, 0), (x, 0, 1.9), 0.06, 0.06, B)
-        mb.cyl((-1.6, 0, 1.9), (1.6, 0, 1.9), 0.03, B, seg=7)
-        n = 14
-        rows = [[(-1.5 + 3.0 * j / n, -0.05 - 0.10 * t * (1 + math.sin(j * 1.9)), 1.9 - (1.45 + 0.18 * math.sin(j * 1.3)) * t) for j in range(n + 1)] for t in (1.0, 0.5, 0.0)]
-        mb.grid(rows, "TN_Net")
-        mb.grid([[(x, 0.05 + 0.6 * abs(y), 0.35 + 0.82 * z) for x, y, z in q] for q in rows], "TN_Net")
-        mb.sweep([(-1.5 + 3.0 * j / n, -0.02 + 0.03 * (j % 2), 1.90 - 0.02 * (j % 3)) for j in range(n + 1)], 0.085, "TN_Net_Core", seg=7)
-        for x, z in ((-0.95, 0.9), (0.55, 0.7), (1.15, 1.1)):
-            mb.sweep([(x - 0.10, -0.06, 1.88), (x, -0.10, 1.88 - z * 0.5), (x + 0.04, -0.08, 1.88 - z)], 0.05, "TN_Net_Core", seg=6, r_end=0.02)
-        mb.sweep([(x, y - 0.01, z) for x, y, z in rows[0]], 0.012, "TN_Rope", seg=5)
-        for j in range(0, n + 1, 2):
-            mb.dome(rows[0][j], 0.045, "TN_Plastic_Orange", normal=(0, -1, 0), h=0.05, seg=7, steps=2)
+        ref.filet_pendu(mb)
     else:                                                                       # nasse grillagée
         for z in (0.02, 0.34):
             mb.sweep([(-0.4, -0.25, z), (0.4, -0.25, z), (0.4, 0.25, z), (-0.4, 0.25, z)], 0.010, G, seg=5, closed=True)
@@ -143,15 +121,7 @@ def filet(mb, kind):
 
 def gargoulettes(mb):
     """Jarres de terre à poulpes, enfilées sur une corde et empilées (pêche tunisienne)."""
-    r = rnd_de("gargoulette")
-    k = 0
-    for rang, nb in enumerate((5, 4, 3)):
-        for i in range(nb):
-            x = (i - (nb - 1) / 2) * 0.23
-            with mb.at(x, -0.16 + 0.05 * rang, 0.115 + rang * 0.19, rz=r.uniform(-6, 6), rx=90):
-                mb.lathe([(0.05, -0.17), (0.10, -0.10), (0.112, 0.0), (0.09, 0.10), (0.055, 0.14), (0.07, 0.17), (0.058, 0.16), (0.045, 0.12), (0.0, 0.05)], "TN_Terracotta", seg=10, cap1=False)
-            k += 1
-    mb.sweep([(-0.62, -0.38, 0.02), (-0.3, -0.42, 0.10), (0.0, -0.40, 0.05), (0.3, -0.42, 0.10), (0.62, -0.38, 0.02), (0.8, -0.2, 0.015)], 0.012, "TN_Rope", seg=5)
+    ref.gargoulettes(mb)
 
 
 def quai(mb, kind):
@@ -169,8 +139,7 @@ def quai(mb, kind):
             mb.cyl((1.0, y, -2.2), (1.0, y, 0.55), 0.10, B, seg=9)
         return
     if kind == "Bitte":
-        mb.lathe([(0.24, 0), (0.24, 0.04), (0.13, 0.06), (0.12, 0.30), (0.20, 0.36), (0.20, 0.42), (0.10, 0.47), (0.0, 0.48)], D, seg=14)
-        mb.sweep([(0.145 * math.cos(2 * PI * i / 10), 0.145 * math.sin(2 * PI * i / 10), 0.12 + 0.006 * i) for i in range(21)], 0.018, "TN_Rope", seg=5)
+        ref.bitte(mb)
         return
     if kind == "Echelle":
         for x in (-0.2, 0.2):
@@ -179,35 +148,18 @@ def quai(mb, kind):
             mb.cyl((-0.2, -0.02, -0.28 - 0.27 * i), (0.2, -0.02, -0.28 - 0.27 * i), 0.014, G, seg=6)
         return
     if kind == "Pneu":                                                         # pneu de défense sur le quai
-        mb.sweep([(0.25 * math.cos(2 * PI * i / 16), -0.09, -0.55 + 0.25 * math.sin(2 * PI * i / 16)) for i in range(16)], 0.085, "TN_Rubber", seg=8, closed=True)
-        for s in (-1, 1):
-            mb.sweep([(s * 0.10, 0.10, 0.01), (s * 0.08, -0.05, -0.02), (s * 0.05, -0.09, -0.24)], 0.010, "TN_Rope", seg=5)
+        ref.pneu_quai(mb)
 
 
 def flotte(mb, kind):
     if kind == "Chenal":                                                       # bouée de chenal
-        mb.lathe([(0.0, -0.35), (0.45, -0.25), (0.55, 0.0), (0.55, 0.22), (0.42, 0.32)], "TN_Plastic_Red", seg=16, cap0=False)
-        for a in range(4):
-            c, s = math.cos(a * PI / 2 + PI / 4), math.sin(a * PI / 2 + PI / 4)
-            mb.rod((0.34 * c, 0.34 * s, 0.30), (0.13 * c, 0.13 * s, 1.45), 0.03, 0.03, "TN_Plastic_Red")
-        for z, q in ((0.75, 0.255), (1.15, 0.18)):
-            mb.sweep([(q * math.cos(2 * PI * i / 12), q * math.sin(2 * PI * i / 12), z) for i in range(12)], 0.012, "TN_Plastic_Red", seg=5, closed=True)
-        mb.cyl((0, 0, 1.45), (0, 0, 1.5), 0.17, "TN_Plastic_Red", seg=12)
-        mb.cyl((0, 0, 1.5), (0, 0, 1.66), 0.06, "TN_Light_Emissive", seg=9)
+        ref.bouee_chenal(mb)
         return [ancre("Feu", "light", (0, 0, 1.58))]
     if kind == "Bouees":                                                       # flotteurs de casier et drapeau
-        for i, (x, y, q, m) in enumerate(((0, 0, 0.16, "TN_Plastic_Orange"), (0.32, 0.08, 0.14, "TN_Plastic_White"), (0.12, -0.28, 0.12, "TN_Plastic_Orange"))):
-            for s in (-1, 1):
-                mb.dome((x, y, q), q, m, normal=(0, 0, s), h=q, seg=12, steps=4)
-        mb.sweep([(0, 0, 0.02), (0.2, -0.2, 0.012), (0.5, -0.1, 0.012), (0.55, 0.25, 0.012), (0.1, 0.35, 0.012)], 0.010, "TN_Rope", seg=5)
+        ref.flotteurs(mb)
         return
     if kind == "Sauvetage":                                                    # poste de bouée de sauvetage
-        mb.beam((0, 0.03, 0), (0, 0.03, 1.9), 0.08, 0.05, "TN_Wood_White")
-        mb.box((-0.42, 0.0, 0.95), (0.42, 0.03, 1.80), "TN_Paint_White")
-        for k in range(4):
-            a0 = k * PI / 2
-            p = [(0.27 * math.cos(a0 + PI / 2 * i / 5), -0.05, 1.38 + 0.27 * math.sin(a0 + PI / 2 * i / 5)) for i in range(6)]
-            mb.sweep(p, 0.055, "TN_Plastic_Red" if k % 2 else "TN_Plastic_White", seg=7)
+        ref.cale(mb, (0.84, 0.1586, 1.9), ref.poste_sauvetage, bas=(None, -0.1036, 0.0))
         return
     rows, m = [], 10                                                            # kayak de plage à coque ronde
     for i in range(13):
@@ -224,17 +176,9 @@ def flotte(mb, kind):
 
 def materiel(mb, kind):
     if kind == "Ancre":
-        fer(mb, [(0, 0.05), (0, 1.35)], 0.09, D, d=0.07)
-        fer(mb, [(-0.42, 1.12), (0.42, 1.12)], 0.06, "TN_Wood_Planks", d=0.06)
-        fer(mb, [(-0.50, 0.42), (-0.40, 0.20), (-0.20, 0.07), (0.0, 0.03), (0.20, 0.07), (0.40, 0.20), (0.50, 0.42)], 0.09, D, d=0.07)
-        for s in (-1, 1):
-            mb.slab([(s * 0.50, 0.56), (s * 0.60, 0.34), (s * 0.36, 0.40)][::s], -0.06, 0.06, D)
-        mb.sweep([(0.09 * math.cos(2 * PI * i / 12), 0, 1.44 + 0.09 * math.sin(2 * PI * i / 12)) for i in range(12)], 0.020, D, seg=6, closed=True)
+        ref.ancre_port(mb)
     elif kind == "Cordage":
-        for k in range(5):
-            q = 0.30 - 0.02 * (k % 2)
-            mb.sweep([(q * math.cos(2 * PI * i / 16), q * math.sin(2 * PI * i / 16), 0.03 + k * 0.05) for i in range(16)], 0.028, "TN_Rope", seg=6, closed=True)
-        mb.sweep([(0.30, 0, 0.23), (0.42, 0.10, 0.03), (0.62, 0.02, 0.028), (0.80, 0.15, 0.028)], 0.026, "TN_Rope", seg=6)
+        ref.cordage(mb)
     elif kind == "Caisses":                                                    # caisses de criée empilées
         from .g_boutique import _bac
         r = rnd_de("criee")
@@ -255,13 +199,7 @@ def materiel(mb, kind):
         mb.beam((-1.65, 0, 0.38), (-1.65, 0, 0.02), 0.05, 0.05, G)
         mb.cyl((-1.78, 0, 0.42), (-1.62, 0, 0.42), 0.045, D, seg=8)
     elif kind == "Potence":                                                    # petite grue de quai
-        mb.lathe([(0.30, 0), (0.30, 0.10), (0.14, 0.14), (0.12, 2.4), (0.10, 2.5)], "TN_Metal_Yellow", seg=12)
-        mb.beam((0, 0.2, 2.35), (0, -1.9, 2.95), 0.14, 0.12, "TN_Metal_Yellow")
-        mb.beam((0, -0.05, 1.5), (0, -1.0, 2.62), 0.08, 0.08, "TN_Metal_Yellow")
-        mb.tube((0, -1.85, 2.9), (0, -1.85, 1.35), 0.008, D, seg=5, step=1)
-        mb.box((-0.06, -1.91, 1.20), (0.06, -1.79, 1.38), "TN_Metal_Red")
-        fer(mb, [(0.0, 1.20), (0.0, 1.10), (0.05, 1.04), (0.01, 0.98), (-0.05, 1.02)], 0.022, D, y=-1.85)
-        mb.cyl((-0.16, 0.0, 1.0), (0.16, 0.0, 1.0), 0.16, D, seg=12)
+        ref.grue_quai(mb)
     elif kind == "Cannes":                                                     # cannes à pêche appuyées, seau
         for i, x in enumerate((-0.28, 0.0, 0.26)):
             mb.sweep([(x, 0.05, 0.0), (x + 0.05, -0.55, 1.3), (x + 0.10, -1.35, 2.5)], 0.016, ("TN_Plastic_Black", "TN_Wood_Raw", "TN_Plastic_Blue")[i], seg=5, r_end=0.004)
@@ -324,19 +262,7 @@ def plage(mb, kind):
         mb.rbox((-0.20, 0.62, 0.02), (0.22, 0.88, 0.30), "TN_Wicker", r=0.05, seg=2)
         mb.sweep([(-0.12, 0.75, 0.29), (-0.08, 0.75, 0.46), (0.10, 0.75, 0.46), (0.14, 0.75, 0.29)], 0.010, "TN_Rope", seg=5)
     elif kind == "Paillote":                                                   # buvette de plage en canisse
-        for x in (0.1, 3.4):
-            for y in (-2.4, -0.1):
-                mb.cyl((x, y, 0), (x, y, 2.3), 0.06, B, seg=7)
-        mb.sheet(0.0, 3.5, [(-0.08, 0.1), (-0.08, 1.2), (-0.08, 2.2)], "TN_Reed", stepx=0.8, thick=0.02)
-        for x in (0.1, 3.4):
-            brut(mb, [(x, -2.4, 0.1), (x, -0.1, 0.1), (x, -0.1, 2.25), (x, -2.4, 2.25), (x + 0.02, -2.4, 0.1), (x + 0.02, -0.1, 0.1), (x + 0.02, -0.1, 2.25), (x + 0.02, -2.4, 2.25)],
-                 [(0, 1, 2, 3), (7, 6, 5, 4), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)], "TN_Reed")
-        mb.box((0.2, -2.5, 0), (2.5, -2.2, 1.0), "TN_Wood_Sky")
-        mb.box((0.1, -2.65, 1.0), (2.6, -2.1, 1.05), B)
-        for s in (-1, 1):
-            y0, y1 = (-3.0, -1.25) if s < 0 else (0.5, -1.25)
-            brut(mb, [(-0.3, y0, 2.15), (3.8, y0, 2.15), (3.8, y1, 3.05), (-0.3, y1, 3.05), (-0.3, y0, 2.30), (3.8, y0, 2.30), (3.8, y1, 3.20), (-0.3, y1, 3.20)],
-                 [(0, 1, 2, 3), (7, 6, 5, 4), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)], "TN_Thatch")
+        ref.paillote(mb)
 
 
 def build(kit):

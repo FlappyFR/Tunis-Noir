@@ -1,0 +1,33 @@
+{
+ "nom": "Ice",
+ "taille_m": [
+  1.5,
+  1.5
+ ],
+ "pixels": [
+  2048,
+  2048
+ ],
+ "pixels_par_m_2k": 1365,
+ "profondeur_mm": 17.5,
+ "clarte": {
+  "moyenne": 199
+ },
+ "rugosite": {
+  "moyenne": 0.28,
+  "p5": 0.14,
+  "p95": 0.47
+ },
+ "cartes": [
+  "Couleur",
+  "Hauteur",
+  "Normal",
+  "Occlusion",
+  "Rugosite",
+  "Teinte"
+ ],
+ "sources": [
+  "gravel_stones"
+ ],
+ "note": ""
+}

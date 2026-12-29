@@ -1,0 +1,30 @@
+{
+ "nom": "Scan_canon",
+ "taille_m": [
+  1.0,
+  1.0
+ ],
+ "pixels": [
+  2048,
+  2048
+ ],
+ "profondeur_mm": 0.0,
+ "cartes": [
+  "Couleur",
+  "Normal",
+  "Rugosite",
+  "Occlusion",
+  "Metal"
+ ],
+ "sources": [
+  "https://polyhaven.com/a/cannon_01 (CC0)"
+ ],
+ "triangles_source": 41444,
+ "triangles": 2363,
+ "dims": [
+  1.233,
+  2.302,
+  0.787
+ ],
+ "note": "une image pour l'objet entier, recopiée depuis le modèle scanné"
+}

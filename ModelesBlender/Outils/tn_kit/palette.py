@@ -35,7 +35,7 @@ JEUX = {
     # carreaux
     "Tile_Deco": _j(AC, "Tiles099", 0.8, prof=0.15), "Tile_Deco_B": _j(AC, "Tiles100", 0.8, prof=0.15),
     "Tile_Deco_C": _j(AC, "Tiles103", 0.8, prof=0.15), "Tile_Deco_D": _j(AC, "Tiles101", 0.8, prof=0.15),
-    "Tile_Blue": _j(AC, "GlazedTerracotta002", 0.6, prof=0.2), "Tile_White": _j(AC, "GlazedTerracotta003", 0.6, True, prof=0.2),
+    "Glaze": _j(AC, "GlazedTerracotta003", 0.6, True, prof=0.1), "Tile_White": _j(AC, "GlazedTerracotta003", 0.8, True, prof=0.24),
     "Tile_Floor": _j(PH, "terrazzo_tiles", 2.0, prof=0.15), "Tile_Cement": _j(AC, "Tiles131", 1.5, prof=0.1),
     "Tile_Checker": _j(AC, "Tiles012", 1.6, prof=0.15), "Tile_Facade": _j(PH, "exterior_wall_cladding_02", 2.0, prof=0.4),
     "Tile_Sky": _j(AC, "Tiles132A", 1.0, prof=0.2), "Roof_Clay": _j(AC, "RoofingTiles014B", 2.9, prof=4.0),
@@ -72,8 +72,9 @@ JEUX = {
     "Leaf_Grass": _j(AC, "Foliage006", 1.0, detoure=True, prof=0.05), "Flower": _j(AC, "FlowerSet001", 1.0, detoure=True, prof=0.05),
     # pierres polies, sols, intérieur
     "Marble_White": _j(AC, "Marble001", 1.6, prof=0.02), "Marble_Dark": _j(AC, "Marble016", 1.6, prof=0.02), "Granite": _j(AC, "Granite001B", 1.0, prof=0.02),
-    "Sand": _j(PH, "sand_02", 2.0, prof=1.0), "Rubble": _j(PH, "concrete_debris", 2.0, prof=5.0),
-    "Interior_Floor": _j(AC, "Tiles139", 2.0, prof=0.1), "Interior": _j(AC, "PaintedPlaster017", 2.0, True, prof=0.2),
+    "Sand": _j(PH, "sand_02", 2.0, prof=1.0), "Rubble": _j(PH, "concrete_debris", 2.0, prof=5.0), "Gravel": _j(PH, "gravel_stones", 3.0, prof=2.0), "Ice": _j(PH, "gravel_stones", 1.5, True, prof=1.4), "Powder": _j(PH, "park_sand", 1.1, True, prof=0.5),
+    **{"Tas_" + k: _j(PH, "Tas_" + k, t, prof=p) for k, t, p in (("Orange", 0.50, 6), ("Citron", 0.48, 4.5), ("Tomate", 0.50, 5.5), ("Pomme", 0.50, 5.5), ("Piment", 0.45, 3.6), ("Figue", 0.45, 4), ("Oignon", 0.55, 6), ("Mais", 0.08, 0.4), ("Brique_Trous", 0.80, 3), ("Brique_Stries", 0.90, 0.6))},
+    "Croute": _j(PH, "Croute", 0.25, prof=0.2), "Interior_Floor": _j(AC, "Tiles139", 2.0, prof=0.1), "Interior": _j(AC, "PaintedPlaster017", 2.0, True, prof=0.2),
 }
 
 
@@ -138,12 +139,12 @@ MATIERES = {
     "TN_Marble_White": _m("M_Marble_White", "Marble_White", rug=0.25),
     "TN_Marble_Dark": _m("M_Marble_Dark", "Marble_Dark", rug=0.2),
     "TN_Granite": _m("M_Granite", "Granite", rug=0.3),
-    "TN_Sand": _m("M_Sand", "Sand", rug=0.95),
+    "TN_Sand": _m("M_Sand", "Sand", rug=0.95), "TN_Sable_Tas": _m("M_Sable_Tas", "Powder", (0.74, 0.60, 0.40), rug=0.95),
     "TN_Rubble": _m("M_Rubble", "Rubble", rug=0.95),
     "TN_Interior_Floor": _m("M_Interior_Floor", "Interior_Floor", rug=0.4),
     # --- carreaux --- #
     "TN_Tile_Deco_B": _m("M_Tile_Deco_B", "Tile_Deco_B", (0.86, 0.97, 1.0), rug=0.3), "TN_Tile_Deco_C": _m("M_Tile_Deco_C", "Tile_Deco_C", (0.86, 0.97, 1.0), rug=0.3),
-    "TN_Tile_Deco_D": _m("M_Tile_Deco_D", "Tile_Deco_D", (0.86, 0.97, 1.0), rug=0.3), "TN_Tile_Blue": _m("M_Tile_Blue", "Tile_Blue", rug=0.2),
+    "TN_Tile_Deco_D": _m("M_Tile_Deco_D", "Tile_Deco_D", (0.86, 0.97, 1.0), rug=0.3), "TN_Tile_Blue": _m("M_Tile_Blue", "Tile_White", (0.12, 0.36, 0.50), rug=0.2),
     "TN_Tile_White": _m("M_Tile_White", "Tile_White", (0.95, 0.95, 0.93), rug=0.2),
     "TN_Tile_Green": _m("M_Tile_Green", "Tile_White", (0.10, 0.42, 0.24), rug=0.2),
     "TN_Tile_Yellow": _m("M_Tile_Yellow", "Tile_White", (0.86, 0.62, 0.12), rug=0.2),
@@ -151,7 +152,8 @@ MATIERES = {
     "TN_Tile_Cement": _m("M_Tile_Cement", "Tile_Cement", rug=0.5), "TN_Tile_Checker": _m("M_Tile_Checker", "Tile_Checker", rug=0.3),
     "TN_Tile_Facade": _m("M_Tile_Facade", "Tile_Facade", rug=0.4), "TN_Tile_Sky": _m("M_Tile_Sky", "Tile_Sky", rug=0.2),
     "TN_Roof_Clay": _m("M_Roof_Clay", "Roof_Clay", rug=0.8), "TN_Terracotta": _m("M_Terracotta", "Terracotta", (0.72, 0.36, 0.22), rug=0.8),
-    "TN_Ceramic_White": _m("M_Ceramic_White", "Tile_White", (0.94, 0.93, 0.90), rug=0.25),
+    "TN_Ceramic_White": _m("M_Ceramic_White", "Glaze", (0.94, 0.93, 0.90), rug=0.25),
+    **{"TN_Glaze_" + k: _m("M_Glaze_" + k, "Glaze", t, rug=0.2) for k, t in (("Blue", (0.10, 0.27, 0.50)), ("Green", (0.10, 0.42, 0.24)), ("Yellow", (0.86, 0.62, 0.12)), ("Brown", (0.36, 0.17, 0.08)))},
     # --- métaux --- #
     "TN_Alu_Brown": _m("M_Aluminium_Brown", "Aluminium", (0.20, 0.115, 0.07), rug=0.4),
     "TN_Alu_Panel_Blue": _m("M_Panel_Blue", "Aluminium", (0.07, 0.24, 0.55), rug=0.35),
@@ -222,12 +224,15 @@ MATIERES = {
     "TN_Leaf_Dead": _m("M_Leaf_Dead", "Leaf_Oval", (1.05, 0.50, 0.55), rug=0.9),
     "TN_Petal_White": _m("M_Petal_White", "Flower", (1.15, 1.18, 1.25), rug=0.7),
     "TN_Agave": _m("M_Agave", "Plastic_Dark", (0.24, 0.36, 0.27), rug=0.55), "TN_Cactus": _m("M_Cactus", "Plastic_Dark", (0.20, 0.33, 0.14), rug=0.65),
-    "TN_Soil": _m("M_Soil", "Sand", (0.38, 0.27, 0.20), rug=0.95), "TN_Water": _m("M_Water", None, (0.12, 0.30, 0.32), rug=0.05, alpha=0.6),
+    "TN_Soil": _m("M_Soil", "Sand", (0.38, 0.27, 0.20), rug=0.95), "TN_Huile": _m("M_Huile", None, (0.62, 0.42, 0.10), rug=0.05, alpha=0.8), "TN_The": _m("M_The", None, (0.55, 0.38, 0.10), rug=0.05, alpha=0.8), "TN_Charbon": _m("M_Charbon", "Ice", (0.20, 0.19, 0.185), rug=0.9), "TN_Water": _m("M_Water", None, (0.12, 0.30, 0.32), rug=0.05, alpha=0.6),
     # --- nourriture (étals) : relief et grain d'une peau, couleur unie --- #
     "TN_Food_Orange": _m("M_Food_Orange", "Plastic_Dark", (0.90, 0.38, 0.05), rug=0.5), "TN_Food_Red": _m("M_Food_Red", "Plastic_Dark", (0.62, 0.06, 0.05), rug=0.35),
     "TN_Food_Green": _m("M_Food_Green", "Plastic_Dark", (0.20, 0.38, 0.08), rug=0.5), "TN_Food_Yellow": _m("M_Food_Yellow", "Plastic_Dark", (0.86, 0.66, 0.10), rug=0.5),
-    "TN_Food_Bread": _m("M_Food_Bread", "Terracotta", (0.80, 0.52, 0.24), rug=0.85), "TN_Fish": _m("M_Fish", "Metal_Dark", (0.60, 0.65, 0.70), metal=0.4, rug=0.3),
-    "TN_Dirt_Ice": _m("M_Ice", "Tile_White", (0.86, 0.92, 0.95), rug=0.2),
+    "TN_Food_Bread": _m("M_Food_Bread", "Terracotta", (0.80, 0.52, 0.24), rug=0.85), "TN_Croute": _m("M_Croute", "Croute", rug=0.6), "TN_Fish": _m("M_Fish", "Metal_Dark", (0.60, 0.65, 0.70), metal=0.4, rug=0.3),
+    "TN_Dirt_Ice": _m("M_Ice", "Ice", (0.86, 0.92, 0.95), rug=0.2), "TN_Gravel": _m("M_Gravel", "Gravel", rug=0.9),
+    **{"TN_Tas_" + k: _m("M_Tas_" + k, "Tas_" + k, rug=0.5) for k in ("Orange", "Citron", "Tomate", "Pomme", "Piment", "Figue", "Oignon")}, "TN_Mais": _m("M_Mais", "Tas_Mais", rug=0.45), "TN_Mais_Grille": _m("M_Mais_Grille", "Tas_Mais", (0.45, 0.30, 0.18), rug=0.6),
+    "TN_Brique_Trous": _m("M_Brique_Trous", "Tas_Brique_Trous", rug=0.8), "TN_Brique_Stries": _m("M_Brique_Stries", "Tas_Brique_Stries", rug=0.8),
+    **{"TN_Epice_" + k: _m("M_Epice_" + k, "Powder", t, rug=0.95) for k, t in (("Paprika", (0.68, 0.17, 0.07)), ("Curcuma", (0.86, 0.56, 0.08)), ("Cumin", (0.52, 0.37, 0.20)), ("Menthe", (0.33, 0.38, 0.16)), ("Harissa", (0.50, 0.09, 0.05)), ("Sel", (0.90, 0.88, 0.84)))},
 }
 
 RAMEAUX = ("Ficus", "Olivier", "Oranger", "Laurier", "Bougainville", "Bougainville_Vert", "Haie", "Vigne", "Cypres", "Araucaria", "Poivrier", "Mimosa", "Hibiscus", "Sec", "Palme", "Eventail")
@@ -236,8 +241,11 @@ for _r in RAMEAUX:                                                      # rameau
     MATIERES["TN_Ram_" + _r] = _m("M_Ram_" + _r, "Ram_" + _r, rug=0.6)
 
 # objets scannés (cuire_scans.py) : clé -> (scan, couleur de remplacement, seulement la peinture verte)
-SCANS = {"TN_Scan_" + n: (n, None, False) for n in ("clim", "clim_rouille", "fut", "carton", "ciment", "tele", "pneu", "ardoise", "sac", "chaise", "chaise_b", "borne")}
+SCANS = {"TN_Scan_" + n: (n, None, False) for n in ("clim", "clim_rouille", "fut", "carton", "ciment", "tele", "pneu", "ardoise", "sac", "chaise", "chaise_b", "borne", "citron", "pomme", "figue", "pasteque", "pain", "ballon", "pot_a", "pot_b", "pot_c", "pot_bleu", "jerrican", "balai", "canon", "panier", "panier_b", "pelle", "caillou", "caillou_b", "caisse_plastique", "etagere", "poissons", "journaux", "produits")}
 SCANS.update({"TN_Scan_canape": ("canape", (0.31, 0.19, 0.13), False), "TN_Scan_armoire": ("armoire", (0.60, 0.61, 0.58), True), "TN_Scan_armoire_Creme": ("armoire", (0.84, 0.82, 0.74), True)})
+SCANS.update({"TN_Scan_orange": ("citron", (0.98, 0.55, 0.08), False), "TN_Scan_melon": ("citron", (0.93, 0.76, 0.22), False), "TN_Scan_tomate": ("pomme", (0.78, 0.15, 0.09), False), "TN_Scan_figue_mure": ("figue", (0.84, 0.43, 0.16), False)})
+SCANS.update({f"TN_Scan_pot_{c}": (n, t, False) for c, n, t in (("vert", "pot_a", (0.16, 0.36, 0.24)), ("ocre", "pot_b", (0.80, 0.52, 0.20)), ("terre", "pot_c", (0.72, 0.38, 0.24)), ("ciel", "pot_a", (0.30, 0.55, 0.74)))})
+SCANS.update({f"TN_Scan_jerrican_{c}": ("jerrican", t, False) for c, t in (("Jaune", (0.86, 0.66, 0.12)), ("Bleu", (0.16, 0.34, 0.62)))})
 for _n in ("chaise", "chaise_b"):
     SCANS.update({f"TN_Scan_{_n}_{c}": (_n, t, False) for c, t in (("Bleu", (0.20, 0.38, 0.62)), ("Vert", (0.20, 0.42, 0.30)), ("Rouge", (0.62, 0.17, 0.13)))})
 for _k in SCANS:

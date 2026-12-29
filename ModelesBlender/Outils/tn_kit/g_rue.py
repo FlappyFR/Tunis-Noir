@@ -7,6 +7,7 @@ import math
 
 from .aides import brut, cadre, cercle, fer, pli, rnd_de, volute
 from .core import MB, arc_points
+from . import g_refaits as ref
 from .neuf import Atelier, ancre, teintes
 
 PI = math.pi
@@ -30,10 +31,7 @@ def bandeau(mb, W, h, fond, bord, e=0.10):
 
 def caisson(mb, W, h, e=0.18):
     """Caisson lumineux : façade translucide éclairée."""
-    mb.rbox((-W / 2, -e, 0), (W / 2, -0.02, h), "TN_Alu_Frame", r=0.03, seg=2)
-    mb.box((-W / 2 + 0.05, -e - 0.006, 0.05), (W / 2 - 0.05, -e, h - 0.05), "TN_Light_Emissive")
-    for x in (-W / 2 + 0.2, W / 2 - 0.2):
-        mb.box((x - 0.03, -0.02, h / 2 - 0.1), (x + 0.03, 0, h / 2 + 0.1), D)
+    ref.caisson_lumineux(mb, W, h, e)
     return [_texte(0, -e - 0.008, h / 2, W - 0.2, h - 0.15)]
 
 

@@ -288,6 +288,29 @@ def bruit(n, echelle=6.0, k2=True, canal=0, fil=1.0):
     return s.outputs[canal]
 
 
+def coulures(n):
+    """Traînées de pluie et salissures larges des grands panneaux lisses : image de bruit étirée vers le bas, prise dans le repère de l'objet (un panneau plat n'a pas de points où peindre un masque)."""
+    tc, sp = n._n("ShaderNodeTexCoord"), n._n("ShaderNodeSeparateXYZ")
+    n._l(tc.outputs["Object"], sp.inputs[0])
+    x = n.math("ADD", sp.outputs[0], n.math("MULTIPLY", sp.outputs[1], 0.83))
+    r = []
+    for e, fil, canal in ((0.50, 0.11, 1), (1.30, 0.55, 0)):
+        co = n._n("ShaderNodeCombineXYZ")
+        n._l(n.math("DIVIDE", x, e), co.inputs[0])
+        n._l(n.math("MULTIPLY", sp.outputs[2], fil / e), co.inputs[1])
+        t = n._n("ShaderNodeTexImage")
+        t.image = bpy.data.images.load(os.path.join(RACINE, "Matieres", "_Bruit", "Bruit.png"), check_existing=True)
+        t.image.colorspace_settings.name = "Non-Color"
+        n._l(co.outputs[0], t.inputs[0])
+        s = n._n("ShaderNodeSeparateColor")
+        n._l(t.outputs[0], s.inputs[0])
+        r.append(s.outputs[canal])
+    geo, nz = n._n("ShaderNodeNewGeometry"), n._n("ShaderNodeSeparateXYZ")
+    n._l(geo.outputs["Normal"], nz.inputs[0])
+    droit = n.math("SUBTRACT", 1.0, n.pas(n.math("ABSOLUTE", nz.outputs[2]), 0.25, 0.75))
+    return n.math("MULTIPLY", n.math("MULTIPLY", n.pas(r[0], 0.44, 0.78), n.mixf(n.pas(r[1], 0.35, 0.70), 0.35, 1.0)), droit)
+
+
 def mat(nom):
     m = bpy.data.materials.new(nom)
     m.use_nodes = True

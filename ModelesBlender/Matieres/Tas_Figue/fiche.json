@@ -1,0 +1,32 @@
+{
+ "nom": "Tas_Figue",
+ "taille_m": [
+  0.45,
+  0.45
+ ],
+ "pixels": [
+  2048,
+  2048
+ ],
+ "pixels_par_m_2k": 4551,
+ "profondeur_mm": 40.9,
+ "clarte": {
+  "moyenne": 66
+ },
+ "rugosite": {
+  "moyenne": 0.48,
+  "p5": 0.37,
+  "p95": 0.65
+ },
+ "cartes": [
+  "Couleur",
+  "Hauteur",
+  "Normal",
+  "Occlusion",
+  "Rugosite"
+ ],
+ "sources": [
+  "Tas_Figue"
+ ],
+ "note": ""
+}

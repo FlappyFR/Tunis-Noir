@@ -1,0 +1,32 @@
+{
+ "nom": "Tas_Brique_Trous",
+ "taille_m": [
+  0.8,
+  0.6
+ ],
+ "pixels": [
+  2048,
+  1536
+ ],
+ "pixels_par_m_2k": 2560,
+ "profondeur_mm": 30.5,
+ "clarte": {
+  "moyenne": 56
+ },
+ "rugosite": {
+  "moyenne": 0.75,
+  "p5": 0.52,
+  "p95": 0.93
+ },
+ "cartes": [
+  "Couleur",
+  "Hauteur",
+  "Normal",
+  "Occlusion",
+  "Rugosite"
+ ],
+ "sources": [
+  "Tas_Brique_Trous"
+ ],
+ "note": ""
+}

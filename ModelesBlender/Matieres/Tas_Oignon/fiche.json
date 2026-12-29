@@ -1,0 +1,32 @@
+{
+ "nom": "Tas_Oignon",
+ "taille_m": [
+  0.55,
+  0.55
+ ],
+ "pixels": [
+  2048,
+  2048
+ ],
+ "pixels_par_m_2k": 3724,
+ "profondeur_mm": 60.9,
+ "clarte": {
+  "moyenne": 76
+ },
+ "rugosite": {
+  "moyenne": 0.47,
+  "p5": 0.34,
+  "p95": 0.69
+ },
+ "cartes": [
+  "Couleur",
+  "Hauteur",
+  "Normal",
+  "Occlusion",
+  "Rugosite"
+ ],
+ "sources": [
+  "Tas_Oignon"
+ ],
+ "note": ""
+}

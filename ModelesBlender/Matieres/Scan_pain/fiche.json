@@ -1,0 +1,29 @@
+{
+ "nom": "Scan_pain",
+ "taille_m": [
+  1.0,
+  1.0
+ ],
+ "pixels": [
+  256,
+  256
+ ],
+ "profondeur_mm": 0.0,
+ "cartes": [
+  "Couleur",
+  "Normal",
+  "Rugosite",
+  "Occlusion"
+ ],
+ "sources": [
+  "https://polyhaven.com/a/hamburger_buns (CC0)"
+ ],
+ "triangles_source": 3950,
+ "triangles": 82,
+ "dims": [
+  0.111,
+  0.106,
+  0.058
+ ],
+ "note": "une image pour l'objet entier, recopiée depuis le modèle scanné"
+}

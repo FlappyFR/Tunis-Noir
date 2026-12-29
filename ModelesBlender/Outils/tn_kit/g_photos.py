@@ -6,6 +6,7 @@ import math
 from mathutils import Vector
 
 from .aides import boule, brut, cadre, cercle, esse, fer, pli, rameaux, rnd_de, toile, tronc
+from .g_refaits import hangar_ruine
 from .neuf import Atelier, ancre, teintes
 
 PI = math.pi
@@ -61,11 +62,17 @@ def mannequin(mb):
     m = "TN_Plastic_White"
     mb.lathe([(0.16, 0), (0.16, 0.015), (0.0, 0.02)], G, seg=16, cap0=True, cap1=False)
     mb.cyl((0, 0, 0.02), (0, 0, 0.82), 0.012, G, seg=7)
-    mb.lathe([(0.0, 0.80), (0.13, 0.82), (0.155, 0.90), (0.115, 1.08), (0.15, 1.28), (0.16, 1.36), (0.07, 1.44), (0.05, 1.47), (0.05, 1.52), (0.0, 1.53)], m, seg=14, cap0=False, cap1=False)
+    mb.lathe([(0.0, 0.80), (0.13, 0.82), (0.155, 0.90), (0.115, 1.08), (0.15, 1.28), (0.16, 1.36), (0.07, 1.44), (0.05, 1.47), (0.05, 1.52), (0.0, 1.53)][-6:], m, seg=14, cap0=False, cap1=False)
     for s in (-1, 1):
         mb.dome((s * 0.15, 0, 1.36), 0.055, m, normal=(s, 0, 0.3), h=0.05, seg=8, steps=3)
     pts = [(0.165, 0.60), (0.15, 0.85), (0.165, 0.92), (0.128, 1.08), (0.165, 1.28), (0.172, 1.38), (0.085, 1.445)]
-    mb.lathe([(0.30, 0.45), (0.25, 0.60)] + pts[1:], "TN_Fabric_Red", seg=16, cap0=False, cap1=False)
+    n = 24
+    rows = []
+    for i, (q, z) in enumerate([(0.300, 0.44), (0.262, 0.60), (0.205, 0.78)] + pts[2:]):       # robe : godets qui s'ouvrent vers le bas
+        a = (0.040, 0.026, 0.012, 0.004, 0.002, 0.0, 0.0, 0.0)[i]
+        e = 0.72 if i > 3 else 0.86                                                              # un corps est plus large que profond
+        rows.append([((q + a * math.sin(7 * 2 * PI * k / n + 0.5 * i)) * math.cos(2 * PI * k / n), e * (q + a * math.sin(7 * 2 * PI * k / n + 0.5 * i)) * math.sin(2 * PI * k / n), z + 0.012 * (i == 0) * math.sin(3 * 2 * PI * k / n)) for k in range(n + 1)])
+    mb.grid(rows, "TN_Fabric_Red")
 
 
 def oriflamme(mb):
@@ -333,25 +340,6 @@ def store_dechire(mb, W=3.0):
             rows.append([(a + 0.02 * math.sin(i * 2 + a * 5), -0.03 - 0.92 * k, 0.03 + (zb(a) - 0.03) * k - 0.10 * math.sin(PI * k) + (0.0 if t == 1.0 or i < 4 else -0.20 * (0.5 + 0.5 * math.sin(a * 40)))) for a in [x + (x1 - x) * j / 4 for j in range(5)]])
         mb.grid(rows, "TN_Fabric_Stripes", thick=0.003)
         x = x1 + (0.0 if r.random() < 0.55 else 0.05)
-
-
-def hangar_ruine(mb):
-    """Charpente nue d'un hangar en ruine : deux fermes et des pannes."""
-    for y in (0.0, 3.0):
-        for x in (0.0, 6.0):
-            mb.box((x - 0.12, y - 0.12, 0), (x + 0.12, y + 0.12, 3.2), "TN_Concrete")
-        for a, b in (((0, 3.25), (6, 3.25)), ((0, 3.25), (3, 4.7)), ((6, 3.25), (3, 4.7)), ((3, 3.25), (3, 4.7)), ((1.5, 3.98), (3, 3.25)), ((4.5, 3.98), (3, 3.25))):
-            mb.beam((a[0], y, a[1]), (b[0], y, b[1]), 0.10, 0.08, B)
-    for i, (x, z) in enumerate(((0.3, 3.45), (1.5, 4.03), (2.7, 4.62), (3.3, 4.62), (4.5, 4.03), (5.7, 3.45))):
-        if i == 4:
-            mb.beam((x, 0.0, z), (x + 0.4, 2.6, 0.1), 0.08, 0.08, B)            # panne tombée
-        else:
-            mb.beam((x, -0.4, z), (x, 3.4, z), 0.08, 0.08, B)
-    r = rnd_de("tuiles")
-    for i in range(24):
-        x = r.uniform(0.2, 2.6)
-        with mb.at(x, r.uniform(-0.3, 3.2), 3.40 + x * 0.483, ry=-25.8, rz=r.uniform(-8, 8)):
-            mb.box((-0.18, -0.11, 0.0), (0.18, 0.11, 0.02), "TN_Terracotta")
 
 
 def r_croix_cercles(mb, x0, z0, x1, z1, y):

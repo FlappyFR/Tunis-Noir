@@ -1,0 +1,32 @@
+{
+ "nom": "Tas_Piment",
+ "taille_m": [
+  0.45,
+  0.45
+ ],
+ "pixels": [
+  2048,
+  2048
+ ],
+ "pixels_par_m_2k": 4551,
+ "profondeur_mm": 37.9,
+ "clarte": {
+  "moyenne": 78
+ },
+ "rugosite": {
+  "moyenne": 0.27,
+  "p5": 0.2,
+  "p95": 0.86
+ },
+ "cartes": [
+  "Couleur",
+  "Hauteur",
+  "Normal",
+  "Occlusion",
+  "Rugosite"
+ ],
+ "sources": [
+  "Tas_Piment"
+ ],
+ "note": ""
+}

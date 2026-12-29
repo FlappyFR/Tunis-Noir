@@ -54,10 +54,11 @@ def _normale(P):
 
 
 def _axe(P):
-    """Direction de la plus longue arête."""
+    """Direction de la plus longue arête ; une arête droite (x, y ou z) passe avant une coupe en biais."""
     d = [P[i] - P[i - 1] for i in range(len(P))]
-    l = [float(x @ x) for x in d]
-    return d[int(np.argmax(l))] / math.sqrt(max(l) + 1e-18)
+    l = [float(x @ x) * (1.0 if np.abs(x).max() ** 2 > 0.995 * float(x @ x) else 0.25) for x in d]
+    k = int(np.argmax(l))
+    return d[k] / math.sqrt(float(d[k] @ d[k]) + 1e-18)
 
 
 def _uv_bande(P, n, axe, r, larg_uv=None):

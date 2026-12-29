@@ -1,0 +1,32 @@
+{
+ "nom": "Tas_Tomate",
+ "taille_m": [
+  0.5,
+  0.5
+ ],
+ "pixels": [
+  2048,
+  2048
+ ],
+ "pixels_par_m_2k": 4096,
+ "profondeur_mm": 56.5,
+ "clarte": {
+  "moyenne": 93
+ },
+ "rugosite": {
+  "moyenne": 0.24,
+  "p5": 0.2,
+  "p95": 0.32
+ },
+ "cartes": [
+  "Couleur",
+  "Hauteur",
+  "Normal",
+  "Occlusion",
+  "Rugosite"
+ ],
+ "sources": [
+  "Tas_Tomate"
+ ],
+ "note": ""
+}

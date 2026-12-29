@@ -1,0 +1,29 @@
+{
+ "nom": "Scan_caisse_plastique",
+ "taille_m": [
+  1.0,
+  1.0
+ ],
+ "pixels": [
+  1024,
+  1024
+ ],
+ "profondeur_mm": 0.0,
+ "cartes": [
+  "Couleur",
+  "Normal",
+  "Rugosite",
+  "Occlusion"
+ ],
+ "sources": [
+  "https://polyhaven.com/a/plastic_crate_02 (CC0)"
+ ],
+ "triangles_source": 5840,
+ "triangles": 550,
+ "dims": [
+  0.506,
+  0.406,
+  0.254
+ ],
+ "note": "une image pour l'objet entier, recopiée depuis le modèle scanné"
+}

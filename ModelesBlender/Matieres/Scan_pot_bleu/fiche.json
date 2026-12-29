@@ -1,0 +1,30 @@
+{
+ "nom": "Scan_pot_bleu",
+ "taille_m": [
+  1.0,
+  1.0
+ ],
+ "pixels": [
+  1024,
+  1024
+ ],
+ "profondeur_mm": 0.0,
+ "cartes": [
+  "Couleur",
+  "Normal",
+  "Rugosite",
+  "Occlusion",
+  "Metal"
+ ],
+ "sources": [
+  "https://polyhaven.com/a/antique_ceramic_vase_01 (CC0)"
+ ],
+ "triangles_source": 9408,
+ "triangles": 354,
+ "dims": [
+  0.255,
+  0.255,
+  0.44
+ ],
+ "note": "une image pour l'objet entier, recopiée depuis le modèle scanné"
+}

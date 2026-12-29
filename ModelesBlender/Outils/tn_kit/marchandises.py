@@ -1,0 +1,190 @@
+"""Marchandises des étals : poissons, tas de fruits, pains, vêtements, boîtes imprimées, journaux. Les images viennent de photos libres (voir cuire_tas.py, poissons.py, images_boutique.py)."""
+import json
+import math
+import os
+
+from .aides import rnd_de
+
+PI = math.pi
+_P = {}
+
+
+def _fiches():
+    if not _P:
+        p = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "Matieres", "Scan_poissons", "poissons.json")
+        _P.update(json.load(open(p, encoding="utf-8")))
+    return _P
+
+
+def poisson(mb, p, L, rz=0.0, espece=None, rx=0.0):
+    """Poisson couché : contour pris sur la photo, dos bombé, nageoires découpées par l'image. Tête en x = 0."""
+    F = _fiches()
+    r = rnd_de(f"{p[0]:.3f}{p[1]:.3f}{L:.3f}")
+    n = espece or r.choice(sorted(F))
+    f = F[n]
+    h = L * f["hauteur"] / f["longueur"]
+    u0, v0, u1, v1 = f["uv"]
+    e = h * 0.30
+    N = []
+    for pas in (1, 2, 4):
+        I = list(range(0, 13, pas))
+        V, Q, U = [], [], []
+        for i in I:
+            t = 0.004 + 0.992 * i / 12
+            a, b = f["contour"][i]
+            if i > 9:
+                a, b = min(a, 0.10), max(b, 0.90)                         # queue : tout le carré, l'image la découpe
+            a, b = max(0.0, a - 0.05), min(1.0, b + 0.05)
+            z = e * f["epais"][i] if i < 10 else 0.004
+            m = (a + b) / 2
+            for q, zz in ((a, 0.0), (m * 0.55 + a * 0.45, z * 0.86), (m, z), (m * 0.55 + b * 0.45, z * 0.80), (b, 0.0)):
+                V.append((t * L, (0.5 - q) * h, zz + 0.002))
+                U.append((u0 + (u1 - u0) * t, v1 - (v1 - v0) * q))
+        G = []
+        for k in range(len(I) - 1):
+            for j in range(4):
+                q = (k * 5 + j, k * 5 + j + 1, k * 5 + j + 6, k * 5 + j + 5)
+                Q.append(q)
+                G.append([U[x] for x in q])
+        N.append((V, Q, G))
+    with mb.at(p[0], p[1], p[2], rz=rz, rx=rx):
+        mb.image(N, "TN_Scan_poissons")
+
+
+# fruit -> (matière du tas, objet seul, sa taille)
+FRUITS = {"Orange": ("TN_Tas_Orange", "TN_Scan_orange", 0.074), "Tomato": ("TN_Tas_Tomate", "TN_Scan_tomate", 0.070), "Lemon": ("TN_Tas_Citron", "TN_Scan_citron", 0.060), "Pepper": ("TN_Tas_Piment", None, 0.05), "Apple": ("TN_Tas_Pomme", "TN_Scan_pomme", 0.072),
+          "Onion": ("TN_Tas_Oignon", None, 0.07), "Fig": ("TN_Tas_Figue", "TN_Scan_figue_mure", 0.055), "Melon": (None, "TN_Scan_melon", 0.155), "Watermelon": (None, "TN_Scan_pasteque", 0.21)}
+
+
+def tas(mb, r, x0, y0, x1, y1, z, fruit, bombe=0.04, nx=5, ny=4, libres=0):
+    """Tas de fruits : une nappe bosselée qui porte l'image d'un vrai tas, plus quelques fruits entiers posés dessus."""
+    m, seul, q = FRUITS[fruit]
+    P = []
+    for j in range(ny + 1):
+        l = []
+        for i in range(nx + 1):
+            a, b = i / nx, j / ny
+            d = (1 - (2 * a - 1) ** 4) * (1 - (2 * b - 1) ** 4)
+            bord = i in (0, nx) or j in (0, ny)
+            l.append((x0 + (x1 - x0) * a, y0 + (y1 - y0) * b, z + bombe * d + (r.uniform(-0.18, 0.22) * q if not bord else -0.012)))
+        P.append(l)
+    mb.grid(P, m)
+    if seul:
+        for _ in range(libres):
+            a, b = r.uniform(0.16, 0.84), r.uniform(0.18, 0.82)
+            d = (1 - (2 * a - 1) ** 4) * (1 - (2 * b - 1) ** 4)
+            with mb.at(x0 + (x1 - x0) * a, y0 + (y1 - y0) * b, z + bombe * d + q * 0.30, rz=r.uniform(0, 360), rx=r.uniform(20, 160)):
+                mb.scan(seul, (q, q, q * (1.25 if fruit in ("Lemon", "Fig") else 1.0 if fruit != "Orange" else 1.02)), centre=True)
+
+
+def gros_fruits(mb, r, x0, y0, x1, y1, z, fruit, rangs=2):
+    """Melons ou pastèques, un par un, calés dans la caisse."""
+    _, seul, q = FRUITS[fruit]
+    nx, ny = max(1, round((x1 - x0) / (q * 1.02))), max(1, round((y1 - y0) / (q * 0.98)))
+    for k in range(rangs):
+        for i in range(nx - k):
+            for j in range(max(1, ny - k)):
+                x = x0 + (i + 0.5 + 0.5 * k) * (x1 - x0) / nx
+                y = y0 + (j + 0.5 + 0.5 * k * (ny > 1)) * (y1 - y0) / ny
+                s = q * r.uniform(0.90, 1.04)
+                with mb.at(x, y, z + q * (0.46 + 0.68 * k), rz=r.uniform(0, 360), rx=90 + r.uniform(-25, 25)):
+                    mb.scan(seul, (s, s, s * (1.22 if fruit == "Melon" else 1.18)), centre=True)
+
+
+def pain_rond(mb, x, y, z, d, r):
+    with mb.at(x, y, z, rz=r.uniform(0, 360), rx=r.uniform(-5, 5)):
+        mb.scan("TN_Scan_pain", (d, d, d * 0.36))
+
+
+def baguette(mb, p, L, r, rz=0.0, rx=0.0):
+    with mb.at(p[0], p[1], p[2], rz=rz, rx=rx):
+        n, V = 7, []
+        S = [(-0.5, 0.25), (-0.44, 0.75), (-0.2, 1.0), (0.18, 1.02), (0.43, 0.8), (0.5, 0.25)]
+        for t, q in S:
+            V.append([(t * L, 0.034 * q * math.cos(2 * PI * a / n), 0.024 + 0.025 * q * math.sin(2 * PI * a / n)) for a in range(n + 1)])
+        mb.grid(V, "TN_Croute")
+
+
+def habit(mb, haut, m, r, sorte="chemise"):
+    """Vêtement sur cintre, vu de profil sur le portant : épaules, corps creux qui retombe en plis, manches."""
+    n = 12
+    larg = {"chemise": (0.20, 0.215, 0.225), "robe": (0.17, 0.19, 0.30), "pantalon": (0.18, 0.17, 0.16)}[sorte]
+    f, g = r.uniform(0, 6), r.uniform(0.8, 1.25)
+    rows = []
+    for t in (1.0, 0.72, 0.42, 0.12, 0.0):                                # du bas vers les épaules
+        w = larg[2] * t + larg[1] * (1 - t) if t > 0.2 else larg[0] * (0.35 if t == 0.0 else 1.0)
+        e = 0.012 + 0.030 * t
+        z = 1.44 - haut * t - (0.05 if t == 0.12 else 0.0) * 0
+        l = []
+        for k in range(n + 1):
+            a = 2 * PI * k / n
+            pl = 0.016 * t * g * math.sin(a * 4 + f)
+            l.append((e * math.sin(a) + pl * abs(math.cos(a)) * (1 if math.sin(a) >= 0 else -1), w * math.cos(a), z + 0.010 * t * math.sin(a * 3 + f) - (0.045 * abs(math.cos(a)) if t == 0.12 else 0)))
+        rows.append(l)
+    mb.grid(rows, m)
+    if sorte == "chemise":
+        for s in (-1, 1):
+            q = [(0.0, s * 0.19, 1.355), (0.004, s * 0.235, 1.23), (0.010 * g, s * 0.245, 1.11)]
+            V = []
+            for (x, y, z), e in zip(q, (0.052, 0.050, 0.046)):
+                V.append([(x + 0.016 * math.sin(2 * PI * k / 6), y + s * 0 + e * 0.75 * math.cos(2 * PI * k / 6), z) for k in range(7)])
+            mb.grid(list(reversed(V)), m)
+    mb.sweep([(0, 0, 1.425), (0, 0, 1.485), (0, 0.018, 1.512), (0, 0.004, 1.527)], 0.003, "TN_Metal_Galva", seg=4)
+
+
+def _case(k):
+    """Place de l'emballage k (0 à 15) dans l'image commune."""
+    x, y = (k % 4) / 4, 1 - (k // 4 + 1) / 4
+    return x + 0.004, y + 0.004, x + 0.246, y + 0.246
+
+
+def boite(mb, x, y, z, w, d, h, k, rz=0.0):
+    """Boîte ou paquet imprimé : la même image devant, derrière et sur les côtés."""
+    u0, v0, u1, v1 = _case(k)
+    V = [(-w / 2, -d / 2, 0), (w / 2, -d / 2, 0), (w / 2, d / 2, 0), (-w / 2, d / 2, 0), (-w / 2, -d / 2, h), (w / 2, -d / 2, h), (w / 2, d / 2, h), (-w / 2, d / 2, h)]
+    F = [(0, 1, 5, 4), (1, 2, 6, 5), (3, 0, 4, 7), (4, 5, 6, 7)]
+    c, t = min(1.0, d / w) * (u1 - u0) * 0.5, (u0 + u1) / 2
+    U = [[(u0, v0), (u1, v0), (u1, v1), (u0, v1)], [(t - c, v0), (t + c, v0), (t + c, v1), (t - c, v1)], [(t - c, v0), (t + c, v0), (t + c, v1), (t - c, v1)], [(u0, v0), (u1, v0), (u1, v0 + (v1 - v0) * 0.07), (u0, v0 + (v1 - v0) * 0.07)]]
+    with mb.at(x, y, z, rz=rz):
+        mb.image([(V, F, U)], "TN_Scan_produits", lisse=False)
+
+
+def conserve(mb, x, y, z, r, h, k, rz=0.0):
+    """Boîte de conserve : étiquette imprimée tout autour, couvercle et cerclages de métal."""
+    u0, v0, u1, v1 = _case(k)
+    N = []
+    for n in (12, 8, 6):
+        V = [(r * math.sin(2 * PI * a / n), -r * math.cos(2 * PI * a / n), zz) for zz in (0.004, h - 0.004) for a in range(n + 1)]
+        F = [(a, a + 1, n + 2 + a, n + 1 + a) for a in range(n)]
+        g = lambda a: u0 + (u1 - u0) * abs(((2 * a / n + 0.5) % 2.0) - 1.0)      # l'image fait deux fois le tour, en miroir
+        U = [[(g(a), v0), (g(a + 1), v0), (g(a + 1), v1), (g(a), v1)] for a in range(n)]
+        N.append((V, F, U))
+    with mb.at(x, y, z, rz=rz):
+        mb.image(N, "TN_Scan_produits")
+        mb.lathe([(r * 1.02, h - 0.004), (r * 1.02, h), (r * 0.94, h), (r * 0.92, h - 0.003), (0.0, h - 0.003)], "TN_Metal_Galva", seg=10, cap0=False, cap1=False)
+
+
+def journal(mb, x, y, z, k, r, pile=False):
+    """Journal plié : une vraie une, sans aucun mot. pile : posé à plat sur d'autres."""
+    u0, v0 = (k % 2) / 2 + 0.012, 0.5 * (1 - k // 2) + 0.012
+    u1, v1 = u0 + 0.476, v0 + 0.476
+    w, h = 0.145, 0.235
+    if pile:
+        e = r.uniform(0.03, 0.08)
+        mb.box((x - w - 0.004, y - h / 2 - 0.004, z), (x + w - 0.004, y + h / 2 + 0.004, z + e), "TN_Cardboard")
+        V = [(x - w, y - h / 2, z + e + 0.002), (x + w, y - h / 2, z + e + 0.004), (x + w, y + h / 2, z + e + 0.002), (x - w, y + h / 2, z + e + 0.005)]
+        mb.image([(V, [(0, 1, 2, 3)], [[(u0, v0 + 0.1), (u1, v0 + 0.1), (u1, v1), (u0, v1)]])], "TN_Scan_journaux", lisse=False)
+        return
+    n = 4                                                                 # feuille debout, un peu ventrue, coin du haut qui s'affaisse
+    V, F, U = [], [], []
+    for j, t in enumerate((0.0, 0.5, 1.0)):
+        for i in range(n + 1):
+            a = i / n
+            V.append((x + (a - 0.5) * w * 1.9, y - 0.018 * math.sin(PI * a) * (1 - 0.5 * t) - 0.012 * t * r.uniform(0.6, 1.2), z + h * 1.35 * t - (0.022 * a * a if t == 1.0 else 0)))
+    for j in range(2):
+        for i in range(n):
+            q = (j * (n + 1) + i, j * (n + 1) + i + 1, (j + 1) * (n + 1) + i + 1, (j + 1) * (n + 1) + i)
+            F.append(q)
+            U.append([(u0 + (u1 - u0) * a, v0 + (v1 - v0) * b) for a, b in ((i / n, j / 2), ((i + 1) / n, j / 2), ((i + 1) / n, (j + 1) / 2), (i / n, (j + 1) / 2))])
+    mb.image([(V, F, U)], "TN_Scan_journaux")
+    mb.box((x - w * 0.95, y - 0.006, z), (x + w * 0.95, y + 0.012, z + h * 1.30), "TN_Cardboard")

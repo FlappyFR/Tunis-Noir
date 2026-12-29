@@ -172,9 +172,14 @@ class MB:
         m.stack = [Matrix.Identity(4)]
         return m
 
-    def _seg(self, seg):
+    def _seg(self, seg, rayon=None):
         from . import reglages
-        seg = min(seg, reglages.COTES) if seg <= 14 else max(8, round(seg * reglages.RONDEUR))
+        if rayon and seg > 4:                                              # assez de côtés pour rester à 2 mm du vrai rond
+            vrai = math.pi / math.acos(max(0.2, 1 - reglages.FLECHE / max(rayon, 0.004)))
+            c = reglages.COUPE_ROND
+            seg = max(5, round(min(max(seg, vrai), 32) * c), min(round(vrai), 12 if rayon > 0.09 else 8 if rayon > 0.03 else 5))
+        else:
+            seg = min(seg, reglages.COTES) if seg <= 14 else max(8, round(seg * reglages.RONDEUR))
         r = LOD_RULES[self.lod]
         return min(seg, max(r["min_seg"], seg // r["seg_div"])) if self.lod else seg   # jamais plus qu'au LOD0
 
@@ -322,6 +327,7 @@ class MB:
         rosaces, plaques, boîtiers, climatiseurs. Plan XZ = coins arrondis vus de face (axe Y)."""
         if self.mode == "collision":
             return self.box(a, b, mat)
+        from . import reglages
         ax = {"XZ": (0, 2, 1), "XY": (0, 1, 2), "YZ": (1, 2, 0)}[plane]
         lo = [min(a[i], b[i]) for i in range(3)]
         hi = [max(a[i], b[i]) for i in range(3)]
@@ -329,7 +335,8 @@ class MB:
         r = min(r, (u1 - u0) / 2 * 0.999, (v1 - v0) / 2 * 0.999)
         if r <= 1e-4 or min(hi[i] - lo[i] for i in range(3)) < 1e-5:
             return self.box(a, b, mat)
-        sg = max(1, self._seg(seg) if self.lod else seg)
+        vrai = 0.25 * math.pi / math.acos(max(0.2, 1 - 0.0016 / max(r, 0.002)))      # coin arrondi : à 1,6 mm du vrai rond
+        sg = max(1, self._seg(seg) if self.lod else round(max(seg, min(vrai, 6)) * reglages.COUPE_ROND))
         if self.lod >= 2:
             sg = 1
         pts = []
@@ -359,7 +366,8 @@ class MB:
         if self.mode == "collision":
             return
         from . import reglages
-        seg = self._seg(seg)
+        seg = self._seg(seg, max(r, r_end or 0))
+        path = _arrondir([Vector(p) for p in path]) if not closed else path
         tol = reglages.TOLERANCE * (1 + 3 * self.lod)
         if closed:                                                         # un anneau reste rond : 12 côtés au moins de près
             c = sum((Vector(p) for p in path), Vector()) / len(path)
@@ -495,7 +503,7 @@ class MB:
         """Objet scanné et allégé (Scans/<nom>.blend), ramené à la taille voulue (largeur, profondeur, hauteur). fin=1 : prend le niveau plus léger. centre : l'origine est au milieu."""
         if self.mode == "collision":
             return
-        P, F, U, N = lire_scan(SCANS[cle][0], min(2, self.lod + fin))
+        P, F, U, N = min((lire_scan(SCANS[cle][0], k) for k in range(min(2, self.lod + fin) + 1)), key=lambda q: len(q[1]))
         lo, hi = [min(p[k] for p in P) for k in range(3)], [max(p[k] for p in P) for k in range(3)]
         e = [(taille[k] / (hi[k] - lo[k]) if taille else 1.0) for k in range(3)]
         c = [(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, (lo[2] + hi[2]) / 2 if centre else lo[2]]
@@ -505,6 +513,17 @@ class MB:
             self.face([b + i for i in f], cle, smooth=True)
             self.fuv[len(self.f) - 1] = u
             self.fnor[len(self.f) - 1] = [tuple((R @ Vector([x[k] / e[k] for k in range(3)])).normalized()) for x in n]
+
+    @_prim
+    def image(self, niveaux, cle, lisse=True):
+        """Forme libre avec ses propres coordonnées d'image : niveaux = [(points, faces, uv par face)], du plus détaillé au plus léger. Matière répétée : uv en mètres."""
+        if self.mode == "collision":
+            return
+        P, F, U = niveaux[min(self.lod, len(niveaux) - 1)]
+        b = self._add(P)
+        for f, u in zip(F, U):
+            self.face([b + i for i in f], cle, smooth=lisse)
+            self.fuv[len(self.f) - 1] = [tuple(q) for q in u]
 
     @_prim
     def grid(self, rows, mat, thick=0.0, smooth=True, closed=False):
@@ -637,7 +656,7 @@ class MB:
         m, L = self._frame_to(p0, p1)
         if L < 1e-5:
             return
-        seg = self._seg(seg)
+        seg = self._seg(seg, r)
         n = self._len_div(L, step)
         with self.xf(m):
             rings = [self._add([(r * math.cos(2 * math.pi * k / seg), r * math.sin(2 * math.pi * k / seg),
@@ -693,7 +712,7 @@ class MB:
     @_prim
     def lathe(self, profile, mat, seg=16, smooth=True, cap0=True, cap1=True):
         """Révolution d'un profil [(rayon, z), ...] autour de l'axe Z local."""
-        seg = self._seg(seg)
+        seg = self._seg(seg, max(p[0] for p in profile) if smooth else None) if smooth or seg > 4 else seg
         rings = []
         for r, z in profile:
             r = max(r, 1e-4)
@@ -796,6 +815,7 @@ class MB:
         d = w if d is None else d
         P = [Vector((p[0], p[1])) for p in pts]
         ferme = len(P) > 3 and (P[0] - P[-1]).length < 1e-5
+        P = P if ferme else _arrondir(P)
         tol = reglages.TOLERANCE * (1 + 3 * self.lod)
         if n_tours(P) > 0.45:                                              # volute, rond : douze côtés par tour au moins de près
             demi = 0.5 * max(max(p.x for p in P) - min(p.x for p in P), max(p.y for p in P) - min(p.y for p in P))
@@ -1003,6 +1023,30 @@ FINISH = True     # chanfreins + densification + données de déformation (désa
 # l'intérieur.
 NO_CULL_MATS = {"TN_Interior"} | DETOURES
 CULL_STATS = {"hidden": 0, "cofacing": 0, "cofacing_other_mat": 0}
+
+
+def _arrondir(P):
+    """Tracé cintré donné par quelques points : une vraie courbe passe par ces points. Les angles francs et les lignes droites ne bougent pas."""
+    n = len(P)
+    if n < 4:
+        return P
+    d = [P[i + 1] - P[i] for i in range(n - 1)]
+    l = [x.length for x in d]
+    if min(l) < 1e-6 or max(l) > 3.0 * min(l):
+        return P
+    a = [math.degrees(d[i].angle(d[i + 1])) for i in range(n - 2)]
+    if min(a) < 7 or max(a) > 52:
+        return P
+    out = []
+    for i in range(n - 1):
+        p0 = P[i - 1] if i else P[0] * 2 - P[1]
+        p3 = P[i + 2] if i + 2 < n else P[-1] * 2 - P[-2]
+        p1, p2 = P[i], P[i + 1]
+        k = max(1, math.ceil(max(a[max(0, i - 1)], a[min(n - 3, i)]) / 14))
+        for j in range(k):
+            t = j / k
+            out.append(0.5 * ((2 * p1) + (p2 - p0) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t + (3 * p1 - p0 - 3 * p2 + p3) * t ** 3))
+    return out + [P[-1]]
 
 
 def n_tours(P):

@@ -1,0 +1,29 @@
+{
+ "nom": "Scan_panier",
+ "taille_m": [
+  1.0,
+  1.0
+ ],
+ "pixels": [
+  1024,
+  1024
+ ],
+ "profondeur_mm": 0.0,
+ "cartes": [
+  "Couleur",
+  "Normal",
+  "Rugosite",
+  "Occlusion"
+ ],
+ "sources": [
+  "https://polyhaven.com/a/wicker_basket_01 (CC0)"
+ ],
+ "triangles_source": 22276,
+ "triangles": 452,
+ "dims": [
+  0.383,
+  0.295,
+  0.117
+ ],
+ "note": "une image pour l'objet entier, recopiée depuis le modèle scanné"
+}

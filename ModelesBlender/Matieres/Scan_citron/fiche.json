@@ -1,0 +1,29 @@
+{
+ "nom": "Scan_citron",
+ "taille_m": [
+  1.0,
+  1.0
+ ],
+ "pixels": [
+  256,
+  256
+ ],
+ "profondeur_mm": 0.0,
+ "cartes": [
+  "Couleur",
+  "Normal",
+  "Rugosite",
+  "Occlusion"
+ ],
+ "sources": [
+  "https://polyhaven.com/a/lemon (CC0)"
+ ],
+ "triangles_source": 4012,
+ "triangles": 74,
+ "dims": [
+  0.069,
+  0.068,
+  0.095
+ ],
+ "note": "une image pour l'objet entier, recopiée depuis le modèle scanné"
+}

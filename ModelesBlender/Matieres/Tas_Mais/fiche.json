@@ -1,0 +1,32 @@
+{
+ "nom": "Tas_Mais",
+ "taille_m": [
+  0.08,
+  0.08
+ ],
+ "pixels": [
+  2048,
+  2048
+ ],
+ "pixels_par_m_2k": 25600,
+ "profondeur_mm": 4.1,
+ "clarte": {
+  "moyenne": 139
+ },
+ "rugosite": {
+  "moyenne": 0.38,
+  "p5": 0.31,
+  "p95": 0.45
+ },
+ "cartes": [
+  "Couleur",
+  "Hauteur",
+  "Normal",
+  "Occlusion",
+  "Rugosite"
+ ],
+ "sources": [
+  "Tas_Mais"
+ ],
+ "note": ""
+}

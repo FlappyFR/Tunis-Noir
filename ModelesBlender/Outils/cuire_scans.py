@@ -26,19 +26,26 @@ CIMENT = [(526, 110, 611, 213, 715, 110), (1533, 88, 1623, 191, 1715, 88), (174,
           (1355, 853, 1467, 1106, 505, 1400), (1590, 1488, 1702, 1738, 505, 1400), (628, 1172, 656, 1797, 590, 1172), (288, 420, 312, 900, 140, 420), (1346, 1153, 1370, 1612, 1300, 1153), (1684, 978, 1706, 1437, 1712, 978)]
 # nom -> objets gardés (expression), triangles, pixels, réglages
 S = {
-    "clim": dict(src="exterior_aircon_unit", obj=r"^exterior_aircon_unit$", forme="boite", cage=0.06, tris=560, px=1024),
-    "clim_rouille": dict(src="exterior_aircon_unit", obj=r"rusted", forme="boite", cage=0.06, tris=560, px=1024),
+    "clim": dict(src="exterior_aircon_unit", obj=r"^exterior_aircon_unit$", forme="boite", cage=0.06, rayon=7.0, tris=560, px=1024),
+    "clim_rouille": dict(src="exterior_aircon_unit", obj=r"rusted", forme="boite", cage=0.06, rayon=7.0, tris=560, px=1024),
     "fut": dict(src="barrel_03", tris=640, px=1024),
     "carton": dict(src="cardboard_box_01", tris=280, px=1024),
     "ciment": dict(src="cement_bag", retouche=CIMENT, cage=0.04, tris=98, px=1024),
     "canape": dict(src="sofa_02", cage=0.03, tris=870, px=2048),
     "tele": dict(src="Television_01", effacer=[(.426, .386, .444, .461), (.848, .886, .866, .957), (.152, .288, .183, .352)], cage=0.03, tris=640, px=1024),
-    "pneu": dict(src="old_tyre", forme="tore", tris=176, px=1024),
+    "pneu": dict(src="old_tyre", forme="tore", tris=360, px=1024),
     "ardoise": dict(src="standing_chalkboard_01", tris=440, px=1024),
     "armoire": dict(src="utility_box_02", tris=560, px=1536),
     "sac": dict(src="trashbag", forme="voxel", grain=0.022, cage=0.035, tris=300, px=1024),
     "chaise": dict(src="plastic_monobloc_chair_01", tris=880, px=1024),
     "chaise_b": dict(src="plastic_monobloc_chair_01", tris=440, px=1024),
+    "citron": dict(src="lemon", tris=76, px=256), "pomme": dict(src="food_apple_01", tris=84, px=256), "figue": dict(src="food_avocado_01", obj=r"^food_avocado_01$", tris=76, px=256),
+    "pasteque": dict(src="food_lime_01", rayures=9, tris=140, px=512), "pain": dict(src="hamburger_buns", obj=r"_02$", tris=84, px=256),
+    "ballon": dict(src="dirty_football", tris=320, px=1024), "pot_a": dict(src="ceramic_vase_01", tris=240, px=512), "pot_b": dict(src="ceramic_vase_02", tris=240, px=512), "pot_c": dict(src="ceramic_vase_04", tris=240, px=512),
+    "pot_bleu": dict(src="antique_ceramic_vase_01", tris=360, px=1024), "jerrican": dict(src="plastic_jerrycan", tris=460, px=1024), "balai": dict(src="wooden_broom", obj=r"^wooden_broom(_handle)?$", forme="voxel", grain=0.0045, cage=0.012, miette=0.0, tris=420, px=1024),
+    "canon": dict(src="cannon_01", tris=2400, px=2048, miette=0.02), "panier": dict(src="wicker_basket_01", forme="voxel", grain=0.013, cage=0.020, miette=0.0, tris=460, px=1024), "panier_b": dict(src="wicker_basket_02", obj=r"_base$", tris=360, px=1024),
+    "pelle": dict(src="rusted_spade_01", tris=260, px=1024), "caillou": dict(src="rock_09", tris=60, px=512), "caillou_b": dict(src="stone_01", tris=60, px=512),
+    "caisse_plastique": dict(src="plastic_crate_02", tris=560, px=1024, miette=0.0), "etagere": dict(src="steel_frame_shelves_01", tris=640, px=1024, miette=0.0, cage=0.008),
     "borne": dict(src="fire_hydrant", obj=r"_aged$", forme="voxel", grain=0.010, cage=0.03, tris=800, px=1024),
 }
 
@@ -52,6 +59,9 @@ def gpu(sc):
         for d in p.devices:
             d.use = d.type == "HIP"
         sc.cycles.device = "GPU"
+
+
+RAYURES = 0
 
 
 def emission(m, quoi):
@@ -70,6 +80,39 @@ def emission(m, quoi):
             vers.default_value = tuple(v) if hasattr(v, "__len__") else ((v, v, v, 1) if vers.type == "RGBA" else v)
     s = b.inputs[quoi]
     brancher(s, e.inputs[0])
+    if quoi == "Base Color" and RAYURES:                                 # pastèque : bandes vert sombre aux bords déchirés, d'un pôle à l'autre
+        N, L = nt.nodes, nt.links
+        tc, sx, at, no = N.new("ShaderNodeTexCoord"), N.new("ShaderNodeSeparateXYZ"), N.new("ShaderNodeMath"), N.new("ShaderNodeTexNoise")
+        L.new(tc.outputs["Object"], sx.inputs[0])
+        at.operation = "ARCTAN2"
+        L.new(sx.outputs[0], at.inputs[0])
+        L.new(sx.outputs[1], at.inputs[1])
+        no.inputs["Scale"].default_value, no.inputs["Detail"].default_value = 60, 8
+        ad = N.new("ShaderNodeMath")
+        ad.operation = "MULTIPLY_ADD"
+        L.new(no.outputs[0], ad.inputs[0])
+        ad.inputs[1].default_value = 0.55
+        L.new(at.outputs[0], ad.inputs[2])
+        si, mu = N.new("ShaderNodeMath"), N.new("ShaderNodeMath")
+        mu.operation, mu.inputs[1].default_value = "MULTIPLY", RAYURES
+        si.operation = "SINE"
+        L.new(ad.outputs[0], mu.inputs[0])
+        L.new(mu.outputs[0], si.inputs[0])
+        ra = N.new("ShaderNodeMapRange")
+        ra.interpolation_type = "SMOOTHSTEP"
+        ra.inputs[1].default_value, ra.inputs[2].default_value = -0.25, 0.35
+        L.new(si.outputs[0], ra.inputs[0])
+        bw, xx = N.new("ShaderNodeRGBToBW"), N.new("ShaderNodeMix")
+        L.new(s.links[0].from_socket, bw.inputs[0])
+        xx.data_type = "RGBA"
+        q = [i for i in xx.inputs if i.identifier in ("A_Color", "B_Color")]
+        q[0].default_value, q[1].default_value = (0.62, 1.05, 0.22, 1), (0.10, 0.24, 0.055, 1)
+        L.new(ra.outputs[0], xx.inputs["Factor"])
+        vm = N.new("ShaderNodeVectorMath")
+        vm.operation = "MULTIPLY"
+        L.new(bw.outputs[0], vm.inputs[0])
+        L.new(next(o for o in xx.outputs if o.identifier == "Result_Color"), vm.inputs[1])
+        L.new(vm.outputs[0], e.inputs[0])
     if quoi == "Base Color" and b.inputs["Alpha"].is_linked:               # un trou de grille est noir
         x = nt.nodes.new("ShaderNodeMix")
         x.data_type, x.blend_type = "RGBA", "MIX"
@@ -157,7 +200,7 @@ def simple(forme, haut, nom):
         zc, e = r1, (P[:, 1].max() - P[:, 1].min()) / 2
         r0 = float(np.min(np.hypot(P[:, 0], P[:, 2] - zc)))
         prof = [(r0, -e * 0.55), (r0 + (r1 - r0) * 0.45, -e), (r1 * 0.965, -e * 0.86), (r1, -e * 0.35), (r1, e * 0.35), (r1 * 0.965, e * 0.86), (r0 + (r1 - r0) * 0.45, e), (r0, e * 0.55)]
-        n = 14
+        n = 24
         V = [(r * math.cos(2 * math.pi * i / n), y, zc + r * math.sin(2 * math.pi * i / n)) for i in range(n) for r, y in prof]
         m = len(prof)
         F = [(i * m + j, i * m + j + 1, ((i + 1) % n) * m + j + 1, ((i + 1) % n) * m + j) for i in range(n) for j in range(m - 1)]
@@ -217,6 +260,8 @@ def ecrire(p, a, q=94):
 def un(nom):
     t0 = time.time()
     c = S[nom]
+    global RAYURES
+    RAYURES = c.get("rayures", 0)
     bpy.ops.wm.read_factory_settings(use_empty=True)
     sc = bpy.context.scene
     p = os.path.join(R, "Sources", "Modeles", c["src"], c["src"] + ".blend")
@@ -325,7 +370,7 @@ def un(nom):
     m.node_tree.nodes.active = ti
     bas.data.materials.append(m)
     bk = sc.render.bake
-    bk.use_selected_to_active, bk.cage_extrusion, bk.max_ray_distance, bk.margin = True, diag * c.get("cage", 0.018), diag * c.get("cage", 0.018) * 2.6, 24
+    bk.use_selected_to_active, bk.cage_extrusion, bk.max_ray_distance, bk.margin = True, diag * c.get("cage", 0.018), diag * c.get("cage", 0.018) * c.get("rayon", 2.6), 24
     bk.margin_type = "EXTEND"
     orig = list(haut.data.materials)
     A = {}

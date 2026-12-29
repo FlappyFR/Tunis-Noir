@@ -1,0 +1,23 @@
+{
+ "nom": "Scan_poissons",
+ "taille_m": [
+  1.0,
+  1.0
+ ],
+ "pixels": [
+  1024,
+  1024
+ ],
+ "profondeur_mm": 0.0,
+ "cartes": [
+  "Couleur",
+  "Normal",
+  "Occlusion",
+  "Opacite",
+  "Rugosite"
+ ],
+ "sources": [
+  "Wikimedia Commons, photos FDA (domaine public)"
+ ],
+ "note": "cinq poissons détourés dans des photos"
+}

@@ -1,22 +1,22 @@
 {
  "nom": "Tile_White",
  "taille_m": [
-  0.6,
-  0.6
+  0.8,
+  0.8
  ],
  "pixels": [
   2048,
   2048
  ],
- "pixels_par_m_2k": 3413,
- "profondeur_mm": 2.8,
+ "pixels_par_m_2k": 2560,
+ "profondeur_mm": 4.2,
  "clarte": {
-  "moyenne": 206
+  "moyenne": 200
  },
  "rugosite": {
-  "moyenne": 0.17,
-  "p5": 0.1,
-  "p95": 0.24
+  "moyenne": 0.24,
+  "p5": 0.11,
+  "p95": 0.88
  },
  "cartes": [
   "Couleur",
@@ -27,6 +27,7 @@
   "Teinte"
  ],
  "sources": [
+  "Anc_Tile_Deco",
   "Anc_Tile_White"
  ],
  "note": ""

@@ -1,0 +1,29 @@
+{
+ "nom": "Scan_ballon",
+ "taille_m": [
+  1.0,
+  1.0
+ ],
+ "pixels": [
+  1024,
+  1024
+ ],
+ "profondeur_mm": 0.0,
+ "cartes": [
+  "Couleur",
+  "Normal",
+  "Rugosite",
+  "Occlusion"
+ ],
+ "sources": [
+  "https://polyhaven.com/a/dirty_football (CC0)"
+ ],
+ "triangles_source": 19998,
+ "triangles": 314,
+ "dims": [
+  0.221,
+  0.22,
+  0.22
+ ],
+ "note": "une image pour l'objet entier, recopiée depuis le modèle scanné"
+}

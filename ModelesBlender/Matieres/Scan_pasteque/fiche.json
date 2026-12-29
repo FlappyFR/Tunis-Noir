@@ -1,0 +1,29 @@
+{
+ "nom": "Scan_pasteque",
+ "taille_m": [
+  1.0,
+  1.0
+ ],
+ "pixels": [
+  512,
+  512
+ ],
+ "profondeur_mm": 0.0,
+ "cartes": [
+  "Couleur",
+  "Normal",
+  "Rugosite",
+  "Occlusion"
+ ],
+ "sources": [
+  "https://polyhaven.com/a/food_lime_01 (CC0)"
+ ],
+ "triangles_source": 8100,
+ "triangles": 136,
+ "dims": [
+  0.06,
+  0.061,
+  0.075
+ ],
+ "note": "une image pour l'objet entier, recopiée depuis le modèle scanné"
+}

@@ -5,6 +5,7 @@ Pivot : au sol, au centre (modules de mur : bas-gauche, longueur vers +X). Aucun
 import math
 
 from .aides import brut, cadre, cercle, fer, pli, rnd_de, toile, tole, volute
+from . import g_refaits as ref
 from .neuf import Atelier, ancre, arc, mur_arc, teintes
 
 PI = math.pi
@@ -71,14 +72,7 @@ def deux_roues(mb, kind):
 def objet(mb, kind):
     r = rnd_de(kind)
     if kind == "Ballon":
-        for s in (-1, 1):
-            mb.dome((0, 0, 0.11), 0.11, "TN_Plastic_White", normal=(0, 0, s), h=0.11, seg=14, steps=5)
-        for i in range(6):
-            a = i * 2.4
-            z = 0.8 - i * 0.32
-            s = math.sqrt(max(0, 1 - z * z))
-            n = (s * math.cos(a), s * math.sin(a), z)
-            mb.dome((n[0] * 0.108, n[1] * 0.108, 0.11 + n[2] * 0.108), 0.034, "TN_Plastic_Black", normal=n, h=0.007, seg=5, steps=1)
+        ref.ballon(mb)
     elif kind == "But":                                                        # but de foot bricolé
         for x in (-1.2, 1.2):
             mb.cyl((x, 0, 0), (x, 0, 1.6), 0.035, "TN_Metal_White", seg=8)
@@ -86,11 +80,7 @@ def objet(mb, kind):
         mb.cyl((-1.235, 0, 1.6), (1.235, 0, 1.6), 0.035, "TN_Metal_White", seg=8)
         mb.quads([((-1.2, 0.7, 0), (1.2, 0.7, 0), (1.2, 0.02, 1.58), (-1.2, 0.02, 1.58))], "TN_Net")
     elif kind == "Bassine":
-        mb.lathe([(0.26, 0), (0.36, 0.20), (0.38, 0.20), (0.35, 0.18), (0.25, 0.015), (0.0, 0.015)], "TN_Plastic_Blue", seg=18, cap1=False)
-        mb.lathe([(0.335, 0.15), (0.0, 0.15)], "TN_Water", seg=14, cap0=False, cap1=False)
-        with mb.at(0.55, 0.05, 0):
-            mb.rbox((-0.09, -0.06, 0), (0.09, 0.06, 0.24), "TN_Plastic_White", r=0.02, seg=2)
-            mb.cyl((0.04, 0, 0.24), (0.04, 0, 0.28), 0.025, "TN_Plastic_Red", seg=8)
+        ref.bassine(mb)
     elif kind == "Kanoun":                                                     # brasero de terre et théière
         mb.lathe([(0.12, 0), (0.10, 0.06), (0.17, 0.15), (0.19, 0.20), (0.16, 0.20), (0.12, 0.13), (0.0, 0.12)], "TN_Terracotta", seg=16, cap1=False)
         for i in range(9):
@@ -108,18 +98,9 @@ def objet(mb, kind):
             with mb.at(0.75, s * 0.12, 0.01, rz=20, rx=s * 5):
                 mb.box((-0.25, -0.12, 0), (0.25, 0.12, 0.008), "TN_Cardboard")
     elif kind == "Jerricans":
-        for i, m in enumerate(("TN_Plastic_Blue", "TN_Plastic_White", "TN_Plastic_Yellow")):
-            with mb.at(i * 0.30 - 0.3, r.uniform(-0.05, 0.05), 0, rz=r.uniform(-15, 15)):
-                mb.rbox((-0.12, -0.08, 0), (0.12, 0.08, 0.36), m, r=0.03, seg=2)
-                mb.sweep([(-0.09, 0, 0.35), (-0.06, 0, 0.43), (0.03, 0, 0.43), (0.05, 0, 0.35)], 0.014, m, seg=6)
-                mb.cyl((0.08, 0, 0.36), (0.08, 0, 0.40), 0.024, "TN_Plastic_Red", seg=9)
+        ref.jerricans(mb)
     elif kind == "Balai":
-        with mb.at(0, 0, 0, rx=-12):
-            mb.cyl((0, 0, 0.22), (0, 0, 1.35), 0.012, "TN_Wood_Raw", seg=6)
-            mb.box((-0.14, -0.025, 0.17), (0.14, 0.025, 0.22), "TN_Plastic_Red")
-            mb.box((-0.145, -0.03, 0.05), (0.145, 0.03, 0.17), "TN_Rope")
-        with mb.at(0.38, -0.05, 0):
-            mb.lathe([(0.11, 0), (0.145, 0.27), (0.155, 0.28), (0.135, 0.26), (0.10, 0.02), (0.0, 0.02)], "TN_Plastic_Red", seg=14, cap1=False)
+        ref.balai(mb)
     elif kind == "Chaussures":
         for i, (x, y, a, m) in enumerate(((-0.25, 0, 5, "TN_Plastic_Black"), (-0.13, 0.02, -4, "TN_Plastic_Black"), (0.08, 0, 12, "TN_Plastic_Blue"), (0.22, -0.05, -20, "TN_Plastic_Blue"), (0.42, 0.04, 40, "TN_Plastic_Brown"))):
             with mb.at(x, y, 0, rz=a):
@@ -185,17 +166,6 @@ def objet(mb, kind):
 # --------------------------------------------------------------------------- #
 # Chantier
 # --------------------------------------------------------------------------- #
-def tas(mb, nom, R, h, mat, n=14, m=6, gros=0.0):
-    r = rnd_de(nom)
-    ph = [r.uniform(0, 6) for _ in range(4)]
-    rows = []
-    for i in range(m):
-        t = i / (m - 1)
-        rows.append([(R * (1 - t) * (1 + 0.10 * math.sin(3 * a + ph[0]) + 0.05 * math.sin(7 * a + ph[1])) * math.cos(a), R * 0.85 * (1 - t) * (1 + 0.09 * math.cos(4 * a + ph[2])) * math.sin(a),
-                      h * t ** 0.85 + (0.05 * h * math.sin(5 * a + 3 * t + ph[3]) if 0 < i < m - 1 else 0)) for a in [2 * PI * j / n for j in range(n + 1)]])
-    mb.grid(rows, mat)
-
-
 def sac_ciment(mb):
     with mb.at(0, 0, 0, rz=90):
         mb.scan("TN_Scan_ciment", (0.40, 0.54, 0.135))
@@ -219,15 +189,7 @@ def chantier(mb, kind):
         mb.tube((0, -0.8, 0.2), (2.5, -0.8, 1.95), 0.018, G, step=1.5)
         mb.tube((2.5, -0.8, 2.1), (0, -0.8, 3.95), 0.018, G, step=1.5)
     elif kind == "Betonniere":
-        for s in (-1, 1):
-            mb.beam((-0.45, s * 0.30, 0.0), (0.0, s * 0.30, 0.85), 0.05, 0.05, "TN_Metal_Yellow")
-            mb.beam((0.45, s * 0.30, 0.0), (0.0, s * 0.30, 0.85), 0.05, 0.05, "TN_Metal_Yellow")
-        for x in (-0.45, 0.45):
-            mb.beam((x, -0.32, 0.05), (x, 0.32, 0.05), 0.05, 0.05, "TN_Metal_Yellow")
-        with mb.at(0, 0, 0.98, ry=-38):
-            mb.lathe([(0.14, -0.42), (0.34, -0.28), (0.38, 0.0), (0.36, 0.10), (0.21, 0.46), (0.23, 0.48), (0.19, 0.46), (0.30, 0.05), (0.0, -0.25)], "TN_Metal_Yellow", seg=18, cap1=False)
-            anneau(mb, (0, 0, 0.02), 0.385, 0.018, D, "Z", 20, 5)
-        mb.rbox((0.12, 0.33, 0.45), (0.50, 0.55, 0.80), "TN_Metal_Yellow", r=0.03, seg=1)
+        ref.betonniere(mb)
     elif kind == "Brouette":
         v = [(-0.32, -0.20, 0.30), (0.30, -0.16, 0.30), (0.30, 0.16, 0.30), (-0.32, 0.20, 0.30), (-0.42, -0.32, 0.60), (0.48, -0.28, 0.62), (0.48, 0.28, 0.62), (-0.42, 0.32, 0.60)]
         F = [(0, 3, 2, 1), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)]
@@ -237,21 +199,9 @@ def chantier(mb, kind):
             mb.beam((-0.30, s * 0.22, 0.29), (-0.42, s * 0.24, 0.0), 0.025, 0.025, D)
         mb.cyl((0.58, -0.045, 0.19), (0.58, 0.045, 0.19), 0.19, "TN_Rubber", seg=16)
     elif kind in ("Sable", "Gravier"):
-        tas(mb, kind, 1.3, 0.75, "TN_Sand" if kind == "Sable" else "TN_Rubble")
-        if kind == "Sable":
-            mb.cyl((0.25, -0.35, 0.40), (0.62, -0.95, 1.18), 0.016, "TN_Wood_Raw", seg=6)
-            mb.slab([(0.10, 0.12), (0.36, 0.12), (0.36, 0.42), (0.23, 0.50), (0.10, 0.42)], -0.30, -0.285, G)
+        (ref.tas_sable if kind == "Sable" else ref.tas_gravier)(mb)
     elif kind == "Briques":
-        objet(mb, "Palette")
-        for k in range(4):
-            for i in range(5):
-                for j in range(3):
-                    if k == 3 and (i > 2 or j == 2) or (k < 2 and j == 1 and 0 < i < 4):      # le cœur de la pile ne se voit pas
-                        continue
-                    mb.box((-0.58 + i * 0.235, -0.39 + j * 0.262, 0.268 + k * 0.2), (-0.35 + i * 0.235, -0.135 + j * 0.262, 0.466 + k * 0.2), "TN_Terracotta")
-                    if j == 0:
-                        for a in range(4):
-                            mb.box((-0.565 + i * 0.235 + (a % 2) * 0.105, -0.3925, 0.283 + k * 0.2 + (a // 2) * 0.09), (-0.47 + i * 0.235 + (a % 2) * 0.105, -0.39, 0.36 + k * 0.2 + (a // 2) * 0.09), "TN_Plastic_Black")
+        ref.palette_briques(mb, lambda m: objet(m, "Palette"))
     elif kind == "Ciment":
         for k in range(4):
             for i in range(2):
@@ -284,23 +234,9 @@ def chantier(mb, kind):
             q = lambda z: 0.135 - 0.115 * (z - 0.03) / 0.65
             mb.lathe([(q(z0), z0), (q(z1), z1)], m, seg=14, cap0=False, cap1=z1 > 0.6)
     elif kind == "Benne":
-        v = [(-1.5, -0.8, 0.15), (1.5, -0.8, 0.15), (1.5, 0.8, 0.15), (-1.5, 0.8, 0.15), (-2.0, -0.9, 1.3), (2.0, -0.9, 1.3), (2.0, 0.9, 1.3), (-2.0, 0.9, 1.3)]
-        F = [(0, 3, 2, 1), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)]
-        brut(mb, v + [(x * 0.97, y * 0.95, z + 0.03) for x, y, z in v], F + [tuple(reversed([i + 8 for i in f])) for f in F] + [(4, 5, 13, 12), (5, 6, 14, 13), (6, 7, 15, 14), (7, 4, 12, 15)], "TN_Metal_Yellow")
-        for x in (-1.0, 0.0, 1.0):
-            for s in (-1, 1):
-                mb.beam((x, s * 0.82, 0.15), (x * 1.2, s * 0.92, 1.28), 0.08, 0.04, "TN_Metal_Yellow")
-        for x in (-0.75, 0.7):
-            with mb.at(x, 0, 0.60):
-                tas(mb, "benne%s" % x, 0.88, 0.62, "TN_Rubble", 14, 5)
-        mb.box((-1.6, -0.80, 0.55), (1.6, 0.80, 0.66), "TN_Rubble")
+        ref.benne(mb)
     elif kind == "Palissade":                                                  # palissade de chantier
-        for i in range(8):
-            tole(mb, i * 0.25, i * 0.25 + 0.25, [(0.0, 0.05), (0.0, 1.0), (0.0, 2.0)], "TN_Corrugated" if i % 3 else "TN_Shutter_Steel_Blue")
-        for z in (0.4, 1.6):
-            mb.box((0, 0.01, z), (2.0, 0.06, z + 0.07), B)
-        for x in (0.05, 1.95):
-            mb.beam((x, 0.05, 0), (x, 0.05, 2.0), 0.07, 0.07, B)
+        ref.palissade(mb)
     elif kind == "Echelle":
         with mb.at(0, 0, 0, rx=-14):
             for x in (-0.2, 0.2):
@@ -350,35 +286,13 @@ def ruine(mb, kind):
         mb.box((0.84, -0.03, 0.86), (2.16, 0.31, 0.92), "TN_Concrete")
         mb.box((0.9, 0.08, 2.12), (2.1, 0.20, 2.2), B)
     elif kind in ("GravatsS", "GravatsL"):
-        R, h, n = (0.7, 0.35, 14) if kind == "GravatsS" else (1.7, 0.85, 34)
-        tas(mb, kind, R, h, "TN_Rubble", 14, 5)
-        for i in range(n):
-            a, q = r.uniform(0, 6.3), R * r.uniform(0.2, 1.0)
-            s = r.uniform(0.06, 0.16) * (1 if kind == "GravatsS" else 1.5)
-            with mb.at(q * math.cos(a), q * 0.85 * math.sin(a), h * (1 - q / R) ** 0.8, rz=r.uniform(0, 90), rx=r.uniform(-30, 30), ry=r.uniform(-30, 30)):
-                mb.box((-s, -s * 0.6, -s * 0.3), (s, s * 0.6, s * 0.5), r.choice(("TN_Concrete", "TN_Brick_Old", "TN_Terracotta", "TN_Wall_Damaged")))
+        ref.gravats(mb, kind == "GravatsL")
     elif kind == "Dalle":                                                      # dalle effondrée, fers tordus
-        with mb.at(0, 0, 0.0, ry=24):
-            mb.slab([(0, 0), (2.6, 0), (2.7, 0.18), (0, 0.18)], -1.1, 1.0, "TN_Concrete")
-            for i in range(7):
-                y = -0.95 + i * 0.3
-                mb.sweep([(2.55, y, 0.09), (2.9, y + 0.03, 0.12), (3.15, y + 0.08 * (-1) ** i, 0.3 + 0.12 * (i % 3))], 0.009, "TN_Rust", seg=5)
-        with mb.at(-0.1, 0.2, 0):
-            tas(mb, "dalle", 0.8, 0.35, "TN_Rubble", 12, 4)
+        ref.dalle_tombee(mb)
     elif kind == "Poteau":
-        mb.box((-0.15, -0.15, 0), (0.15, 0.15, 1.5), "TN_Concrete")
-        for i, (x, y) in enumerate(((-0.10, -0.10), (0.10, -0.10), (0.10, 0.10), (-0.10, 0.10))):
-            mb.sweep([(x, y, 1.45), (x * 1.1, y * 1.1, 1.9), (x * (1.5 + i), y * 2.2, 2.25 - 0.1 * i)], 0.010, "TN_Rust", seg=5)
-        for i in range(5):
-            with mb.at(r.uniform(-0.06, 0.06), r.uniform(-0.06, 0.06), 1.5 + r.uniform(0, 0.05), rz=r.uniform(0, 90)):
-                mb.box((-0.07, -0.06, -0.03), (0.07, 0.06, 0.05), "TN_Concrete")
+        ref.cale(mb, (0.8094, 0.4585, 2.2532), ref.poteau_casse)
     elif kind == "Charpente":                                                  # poutres et tuiles tombées
-        for i in range(7):
-            with mb.at(r.uniform(-0.5, 0.5), r.uniform(-0.4, 0.4), 0.10 + 0.09 * i, rz=r.uniform(-60, 60), ry=r.uniform(-9, 9)):
-                mb.box((-1.2, -0.05, -0.05), (1.2, 0.05, 0.05), B)
-        for i in range(16):
-            with mb.at(r.uniform(-1.0, 1.0), r.uniform(-0.8, 0.8), r.uniform(0.02, 0.22), rz=r.uniform(0, 180), rx=r.uniform(-15, 15)):
-                mb.box((-0.12, -0.18, 0), (0.12, 0.18, 0.018), "TN_Terracotta")
+        ref.charpente_tombee(mb)
     elif kind == "Arche":                                                      # arc de pierre isolé
         mur_arc(mb, 0.0, 2.6, 0.0, 3.0, 0.0, 0.45, 1.6, 1.7, "Plein", "TN_Stone_Rubble")
         for i in range(5):
@@ -421,13 +335,7 @@ def fort(mb, kind):
             with mb.at(0, 0, 0, rz=-60 + 60 * i):
                 mb.box((-0.07, -0.76, 0.9), (0.07, -0.68, 1.6), "TN_Plastic_Black")
     elif kind == "Canon":
-        for s in (-1, 1):
-            mb.slab([(-0.7, 0.12), (0.7, 0.12), (0.55, 0.62), (0.1, 0.70), (-0.1, 0.52), (-0.7, 0.42)], s * 0.24 - 0.04, s * 0.24 + 0.04, B)
-            for x in (-0.45, 0.45):
-                mb.cyl((x, s * 0.29, 0.17), (x, s * 0.37, 0.17), 0.17, B, seg=14)
-        with mb.at(0.0, 0, 0.72, ry=84):
-            mb.lathe([(0.0, -0.78), (0.05, -0.72), (0.04, -0.66), (0.17, -0.62), (0.17, -0.45), (0.15, -0.42), (0.125, 0.60), (0.155, 0.95), (0.15, 1.02), (0.075, 1.02), (0.07, 0.85), (0.0, 0.85)], D, seg=16, cap0=False, cap1=False)
-        mb.cyl((0.02, -0.3, 0.72), (0.02, 0.3, 0.72), 0.05, D, seg=10)
+        ref.canon(mb)
 
 
 def phare(mb):
@@ -454,14 +362,20 @@ def phare(mb):
 
 def monument(mb, kind):
     if kind == "Ancre":                                                        # ancre dans un bassin rond, rond-point
-        from .g_port import materiel
-        mb.lathe([(2.4, 0), (2.4, 0.5), (2.5, 0.52), (2.5, 0.62), (2.15, 0.62), (2.15, 0.2)], "TN_Marble_White", seg=28, cap1=False)
-        mb.lathe([(2.41, 0.06), (2.41, 0.46)], "TN_Tile_Blue", seg=28, cap0=False, cap1=False)
-        mb.lathe([(2.16, 0.42), (0.0, 0.42)], "TN_Water", seg=24, cap0=False, cap1=False)
-        mb.lathe([(0.9, 0.2), (0.75, 0.75), (0.7, 0.95), (0.0, 0.98)], "TN_Stone_Cut", seg=12, smooth=False)
+        mb.lathe([(2.46, 0), (2.46, 0.075), (2.42, 0.09)], "TN_Marble_White", seg=40, cap0=False, cap1=False)      # socle, parement de carreaux, margelle arrondie
+        mb.lathe([(2.41, 0.085), (2.41, 0.50)], "TN_Tile_Blue", seg=40, cap0=False, cap1=False)
+        mb.lathe([(2.41, 0.495), (2.485, 0.51), (2.50, 0.53), (2.50, 0.60), (2.485, 0.62), (2.17, 0.62), (2.15, 0.60), (2.15, 0.50)], "TN_Marble_White", seg=40, cap0=False, cap1=False)
+        mb.lathe([(2.155, 0.505), (2.155, 0.20)], "TN_Tile_Blue", seg=40, cap0=False, cap1=False)
+        mb.lathe([(2.16, 0.42), (0.0, 0.42)], "TN_Water", seg=32, cap0=False, cap1=False)
+        r = rnd_de("rocher ancre")                                             # rocaille : blocs posés les uns sur les autres
+        for i in range(17):
+            a, q = 2.39996 * i, (0.78, 0.50, 0.12)[(i > 7) + (i > 13)]
+            s = r.uniform(0.62, 0.80)
+            with mb.at(q * math.cos(a), q * math.sin(a), (0.20, 0.50, 0.74)[(i > 7) + (i > 13)], rz=r.uniform(0, 360), rx=r.uniform(-12, 12)):
+                ref.tesson(mb, r, s, s * 0.75, r.uniform(0.34, 0.44), "TN_Stone_Cut", 6, 0.70)
         import mathutils
         mb.stack.append(mb.stack[-1] @ mathutils.Matrix.Translation((0, 0, 0.85)) @ mathutils.Matrix.Rotation(math.radians(16), 4, "Y") @ mathutils.Matrix.Scale(1.9, 4))
-        materiel(mb, "Ancre")
+        ref.ancre_marine(mb, 0.135, "TN_Metal_Dark", "TN_Metal_Dark")
         mb.stack.pop()
     elif kind == "Kiosque":                                                    # kiosque à musique
         mb.lathe([(2.6, 0), (2.6, 0.75), (2.7, 0.78), (2.7, 0.88)], "TN_Stone_Cut", seg=8, smooth=False)
@@ -607,7 +521,7 @@ def minaret(mb, kind):
                 mb.box((-q - 0.05, -q - 0.06, 2.15), (q + 0.05, -q, 2.32), "TN_Tile_Green")
         mb.box((-q - 0.12, -q - 0.12, 2.4), (q + 0.12, q + 0.12, 2.52), TRIM)
         a = q + 0.05
-        brut(mb, [(-a, -a, 2.52), (a, -a, 2.52), (a, a, 2.52), (-a, a, 2.52), (0, 0, 4.1)], [(3, 2, 1, 0), (0, 1, 4), (1, 2, 4), (2, 3, 4), (3, 0, 4)], "TN_Tile_Green")
+        brut(mb, [(-a, -a, 2.52), (a, -a, 2.52), (a, a, 2.52), (-a, a, 2.52), (0, 0, 4.1)], [(3, 2, 1, 0), (0, 1, 4), (1, 2, 4), (2, 3, 4), (3, 0, 4)], "TN_Tile_Roof_Green")
         for z, w in ((4.15, 0.16), (4.42, 0.12), (4.62, 0.08)):
             mb.dome((0, 0, z), w, "TN_Metal_Brass", normal=(0, 0, 1), seg=10, steps=3)
             mb.dome((0, 0, z), w, "TN_Metal_Brass", normal=(0, 0, -1), seg=10, steps=3)

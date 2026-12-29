@@ -1,0 +1,29 @@
+{
+ "nom": "Scan_figue",
+ "taille_m": [
+  1.0,
+  1.0
+ ],
+ "pixels": [
+  256,
+  256
+ ],
+ "profondeur_mm": 0.0,
+ "cartes": [
+  "Couleur",
+  "Normal",
+  "Rugosite",
+  "Occlusion"
+ ],
+ "sources": [
+  "https://polyhaven.com/a/food_avocado_01 (CC0)"
+ ],
+ "triangles_source": 7743,
+ "triangles": 74,
+ "dims": [
+  0.095,
+  0.095,
+  0.143
+ ],
+ "note": "une image pour l'objet entier, recopiée depuis le modèle scanné"
+}

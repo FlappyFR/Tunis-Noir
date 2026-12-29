@@ -1,0 +1,32 @@
+{
+ "nom": "Croute",
+ "taille_m": [
+  0.25,
+  0.25
+ ],
+ "pixels": [
+  2048,
+  2048
+ ],
+ "pixels_par_m_2k": 8192,
+ "profondeur_mm": 2.3,
+ "clarte": {
+  "moyenne": 121
+ },
+ "rugosite": {
+  "moyenne": 0.61,
+  "p5": 0.55,
+  "p95": 0.68
+ },
+ "cartes": [
+  "Couleur",
+  "Hauteur",
+  "Normal",
+  "Occlusion",
+  "Rugosite"
+ ],
+ "sources": [
+  "Croute"
+ ],
+ "note": ""
+}

@@ -1,0 +1,29 @@
+{
+ "nom": "Scan_jerrican",
+ "taille_m": [
+  1.0,
+  1.0
+ ],
+ "pixels": [
+  1024,
+  1024
+ ],
+ "profondeur_mm": 0.0,
+ "cartes": [
+  "Couleur",
+  "Normal",
+  "Rugosite",
+  "Occlusion"
+ ],
+ "sources": [
+  "https://polyhaven.com/a/plastic_jerrycan (CC0)"
+ ],
+ "triangles_source": 7348,
+ "triangles": 453,
+ "dims": [
+  0.268,
+  0.341,
+  0.318
+ ],
+ "note": "une image pour l'objet entier, recopiée depuis le modèle scanné"
+}

@@ -1,0 +1,29 @@
+{
+ "nom": "Scan_pot_b",
+ "taille_m": [
+  1.0,
+  1.0
+ ],
+ "pixels": [
+  512,
+  512
+ ],
+ "profondeur_mm": 0.0,
+ "cartes": [
+  "Couleur",
+  "Normal",
+  "Rugosite",
+  "Occlusion"
+ ],
+ "sources": [
+  "https://polyhaven.com/a/ceramic_vase_02 (CC0)"
+ ],
+ "triangles_source": 11128,
+ "triangles": 236,
+ "dims": [
+  0.218,
+  0.218,
+  0.309
+ ],
+ "note": "une image pour l'objet entier, recopiée depuis le modèle scanné"
+}

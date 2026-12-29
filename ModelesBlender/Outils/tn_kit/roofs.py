@@ -371,7 +371,7 @@ def build_extras(kit):
                       (R * (1 - f) - 0.02, 0.05 + rise * f + 0.02)], "TN_Tile_Roof_Green", seg=4, smooth=False)
     with mb.at(W / 2, W / 2, 0.0):                                               # épi de faîtage
         mb.lathe([(0.08, 0.17 + rise - 0.04), (0.06, 0.17 + rise + 0.1), (0.0, 0.17 + rise + 0.2)],
-                 "TN_Tile_Green", seg=8)
+                 "TN_Glaze_Green", seg=8)
     kit.add("RoofStructures", "HipRoof_GreenTile_300", mb, tags=["roof", "tile", "green", "hip", "villa"],
             meta=dict(width=W, depth=W, overhang=ov, placement="on top of a 3x3 stair room (TopEquipment anchor)"))
 

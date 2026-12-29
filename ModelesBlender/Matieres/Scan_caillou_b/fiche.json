@@ -1,0 +1,29 @@
+{
+ "nom": "Scan_caillou_b",
+ "taille_m": [
+  1.0,
+  1.0
+ ],
+ "pixels": [
+  512,
+  512
+ ],
+ "profondeur_mm": 0.0,
+ "cartes": [
+  "Couleur",
+  "Normal",
+  "Rugosite",
+  "Occlusion"
+ ],
+ "sources": [
+  "https://polyhaven.com/a/stone_01 (CC0)"
+ ],
+ "triangles_source": 53520,
+ "triangles": 58,
+ "dims": [
+  0.147,
+  0.089,
+  0.072
+ ],
+ "note": "une image pour l'objet entier, recopiée depuis le modèle scanné"
+}

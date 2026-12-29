@@ -354,7 +354,7 @@ def lisse():
 
 def bois_brut():
     """Bois jamais repeint, grisé par le soleil et le sel : palettes, bancs, cageots, treilles."""
-    a, b = sans_joints(Tuile("weathered_planks", 2, 2.0)), Tuile("Wood086", 4, 1.6)
+    a, b = sans_joints(Tuile("weathered_planks", 2, 2.0, tourne=1)), Tuile("Wood086", 4, 1.6)
     a.t.moyenne((142, 126, 106))
     b.t.moyenne((134, 121, 104))
 

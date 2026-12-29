@@ -1,0 +1,30 @@
+{
+ "nom": "Scan_pelle",
+ "taille_m": [
+  1.0,
+  1.0
+ ],
+ "pixels": [
+  1024,
+  1024
+ ],
+ "profondeur_mm": 0.0,
+ "cartes": [
+  "Couleur",
+  "Normal",
+  "Rugosite",
+  "Occlusion",
+  "Metal"
+ ],
+ "sources": [
+  "https://polyhaven.com/a/rusted_spade_01 (CC0)"
+ ],
+ "triangles_source": 11436,
+ "triangles": 256,
+ "dims": [
+  0.168,
+  0.046,
+  1.101
+ ],
+ "note": "une image pour l'objet entier, recopiée depuis le modèle scanné"
+}

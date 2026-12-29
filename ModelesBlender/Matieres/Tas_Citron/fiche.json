@@ -1,0 +1,32 @@
+{
+ "nom": "Tas_Citron",
+ "taille_m": [
+  0.48,
+  0.48
+ ],
+ "pixels": [
+  2048,
+  2048
+ ],
+ "pixels_par_m_2k": 4267,
+ "profondeur_mm": 46.1,
+ "clarte": {
+  "moyenne": 138
+ },
+ "rugosite": {
+  "moyenne": 0.36,
+  "p5": 0.29,
+  "p95": 0.44
+ },
+ "cartes": [
+  "Couleur",
+  "Hauteur",
+  "Normal",
+  "Occlusion",
+  "Rugosite"
+ ],
+ "sources": [
+  "Tas_Citron"
+ ],
+ "note": ""
+}

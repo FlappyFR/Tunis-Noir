@@ -1,0 +1,23 @@
+{
+ "nom": "Scan_produits",
+ "taille_m": [
+  1.0,
+  1.0
+ ],
+ "pixels": [
+  1024,
+  1024
+ ],
+ "profondeur_mm": 0.0,
+ "cartes": [
+  "Couleur",
+  "Normal",
+  "Occlusion",
+  "Rugosite"
+ ],
+ "sources": [
+  "https://polyhaven.com (CC0)",
+  "photos FDA (domaine public)"
+ ],
+ "note": "16 emballages inventés, étiquettes vides, photos libres"
+}

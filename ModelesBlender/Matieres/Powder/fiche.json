@@ -1,0 +1,33 @@
+{
+ "nom": "Powder",
+ "taille_m": [
+  1.1,
+  1.1
+ ],
+ "pixels": [
+  2048,
+  2048
+ ],
+ "pixels_par_m_2k": 1862,
+ "profondeur_mm": 6.6,
+ "clarte": {
+  "moyenne": 205
+ },
+ "rugosite": {
+  "moyenne": 0.96,
+  "p5": 0.93,
+  "p95": 0.97
+ },
+ "cartes": [
+  "Couleur",
+  "Hauteur",
+  "Normal",
+  "Occlusion",
+  "Rugosite",
+  "Teinte"
+ ],
+ "sources": [
+  "park_sand"
+ ],
+ "note": ""
+}
