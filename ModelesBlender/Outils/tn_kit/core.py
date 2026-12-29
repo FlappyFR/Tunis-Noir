@@ -360,7 +360,11 @@ class MB:
             return
         from . import reglages
         seg = self._seg(seg)
-        P = _alleger([Vector(p) for p in path], reglages.TOLERANCE * (1 + 3 * self.lod))
+        tol = reglages.TOLERANCE * (1 + 3 * self.lod)
+        if closed:                                                         # un anneau reste rond : 12 côtés au moins de près
+            c = sum((Vector(p) for p in path), Vector()) / len(path)
+            tol = min(tol, 0.028 * (1 + self.lod) * max((Vector(p) - c).length for p in path))
+        P = _alleger([Vector(p) for p in path], tol)
         n = len(P)
         if n < 2:
             return

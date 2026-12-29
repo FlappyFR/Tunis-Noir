@@ -154,6 +154,13 @@ def studs(mb, pts, step=0.14, s=0.03, y=LY0, mat="TN_Metal_Dark"):
             mb.dome((x, y, z), s * 0.55, mat, normal=(0, -1, 0), h=0.014, seg=6, steps=1)  # clou à tête bombée
 
 
+def panneau(mb, x0, x1, z0, z1, y, e, mat, biais=0.016):
+    """Panneau en relief à plate-bande : la face avant est plus petite, les quatre bords descendent en pente et accrochent la lumière."""
+    b = min(biais, (x1 - x0) * 0.2, (z1 - z0) * 0.2)
+    mb.raw([(x0, y, z0), (x1, y, z0), (x1, y, z1), (x0, y, z1), (x0 + b, y - e, z0 + b), (x1 - b, y - e, z0 + b), (x1 - b, y - e, z1 - b), (x0 + b, y - e, z1 - b)],
+           [(4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)], [mat] * 5)
+
+
 def raised_panels(mb, x0, x1, z0, z1, cols, rows, mat, margin=0.1, gap=0.12, both=True):
     pw = (x1 - x0 - margin * (cols + 1)) / cols
     ph = (z1 - z0 - gap * (rows + 1)) / rows
@@ -161,7 +168,7 @@ def raised_panels(mb, x0, x1, z0, z1, cols, rows, mat, margin=0.1, gap=0.12, bot
         for r in range(rows):
             px = x0 + margin + c * (pw + margin)
             pz = z0 + gap + r * (ph + gap)
-            mb.box((px, LY0 - 0.012, pz), (px + pw, LY0, pz + ph), mat)
+            panneau(mb, px, px + pw, pz, pz + ph, LY0, 0.012, mat)
             if both:
                 mb.box((px, LY1, pz), (px + pw, LY1 + 0.01, pz + ph), mat)
 
@@ -488,7 +495,7 @@ def st_arched_wood(asm, w, h):
     spring = h - r
     frame(asm, w, h, fw, "TN_Wood_Dark", arch=(r, spring, r))
     inf = asm.part("Infill", collision=None)
-    arch_infill(inf, w, h, DY0 - 0.03, T, mat="TN_Plaster_Trim")
+    arch_infill(inf, w, h, 0.0, T, mat="TN_WallPaint")
     tr = asm.part("Trim", collision=None)
     pts = arc_points(r, spring, r + 0.1, 180, 0, 16)
     for a, b in zip(pts, pts[1:]):

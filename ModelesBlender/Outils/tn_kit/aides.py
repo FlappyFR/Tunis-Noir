@@ -81,20 +81,20 @@ def toile(mb, x0, x1, prof, mat, creux=0.0, vagues=0, n=8, thick=0.004, lambrequ
         r = []
         for j in range(n + 1):
             u = j / n
-            s = creux * math.sin(PI * u) * math.sin(PI * min(1.0, t * 1.0)) if creux else 0.0
+            s = creux * (1 + 0.30 * math.sin(5 * PI * u + 0.8) + 0.18 * math.sin(11 * PI * u)) * math.sin(PI * u) * math.sin(PI * min(1.0, t * 1.0)) if creux else 0.0
             w = 0.012 * vagues * math.sin(2 * PI * u * max(1, vagues)) * t if vagues else 0.0
             dz = decal(u, t) if decal else 0.0
             r.append((x0 + (x1 - x0) * u, y, z - s + w + dz))
         rows.append(r)
     if lambrequin:
         yb = P[-1][0]
-        nn = max(n, feston * 4) if feston else n
+        nn = max(n, feston * (6 if feston < 10 else 4)) if feston else n
         haut = [(x0 + (x1 - x0) * j / nn, yb, _interp(rows[-1], j / nn)) for j in range(nn + 1)]
         bas = []
         for j in range(nn + 1):
             u = j / nn
             d = lambrequin * (1.0 if not feston else 0.72 + 0.28 * abs(math.sin(PI * u * feston)))
-            bas.append((haut[j][0], yb - 0.01, haut[j][2] - d))
+            bas.append((haut[j][0], yb - 0.012 + 0.016 * math.sin(2 * PI * u * max(3, feston) * 0.62 + 1.1) + 0.007 * math.sin(2 * PI * u * max(3, feston) * 1.9), haut[j][2] - d))      # le bas flotte un peu
         mb.grid([bas, haut], mat, thick=thick, smooth=False)
     mb.grid(list(reversed(rows)), mat, thick=thick)
 

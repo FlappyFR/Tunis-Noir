@@ -221,6 +221,44 @@ def masques(me, f):
         d.color = f(v.co)
 
 
+def viser(objs, lo, hi, champ=0.514):
+    """Le meilleur endroit pour la vue de 50 cm : l'image pleine de la pièce, avec le plus de matières et de parties différentes. Rend (x, y le plus en avant, z)."""
+    from mathutils.bvhtree import BVHTree
+    A = []
+    for x in objs:
+        M = x.matrix_world
+        me = x.data
+        if not me.polygons:
+            continue
+        A.append((BVHTree.FromPolygons([M @ v.co for v in me.vertices], [tuple(p.vertices) for p in me.polygons]), [p.material_index for p in me.polygons], x.name, me))
+    pas = 0.05
+    nx, nz = max(1, math.ceil((hi.x - lo.x) / pas)), max(1, math.ceil((hi.z - lo.z) / pas))
+    G = {}
+    for i in range(nx + 1):
+        for k in range(nz + 1):
+            o = Vector((min(hi.x - 1e-3, lo.x + i * pas), lo.y - 1.0, min(hi.z - 1e-3, lo.z + k * pas)))
+            b = None
+            for arbre, mi, n, me in A:
+                h = arbre.ray_cast(o, Vector((0, 1, 0)), 1.0 + hi.y - lo.y + 0.01)
+                if h[0] is not None and (b is None or h[3] < b[0]):
+                    b = (h[3], n, me.materials[mi[h[2]]].name if me.materials else "")
+            if b:
+                G[i, k] = b
+    d = int(champ / 2 / pas)
+    best = None
+    for i in range(0, nx + 1, 2):
+        for k in range(0, nz + 1, 2):
+            V = [G[a, c] for a in range(i - d, i + d + 1) for c in range(k - d, k + d + 1) if (a, c) in G]
+            if not V:
+                continue
+            plein = len(V) / (2 * d + 1) ** 2
+            mats = {v[2] for v in V}
+            note = 3.0 * min(plein, 0.9) + 0.35 * min(4, len(mats)) + 0.15 * min(4, len({v[1] for v in V})) - 0.15 * k / max(1, nz)
+            if best is None or note > best[0]:
+                best = (note, lo.x + i * pas, lo.y - 1.0 + min(v[0] for v in V), lo.z + k * pas)
+    return best[1:] if best else None
+
+
 def photographier(sc, nom, objs, sortie, vues, mur=True, vise=None, dist=3.0, meta=None, depl=None, corps=None):
     """Toutes les images d'une pièce. depl : fonction qui prépare la copie avec déplacement et la rend à la fin."""
     lo, hi = boite(corps or objs)
@@ -232,6 +270,10 @@ def photographier(sc, nom, objs, sortie, vues, mur=True, vise=None, dist=3.0, me
     cadrer(cams["3m"], (cx, avant, max(0.6, cz)), d3)
     vx, vz = vise if vise else (lo.x + L * 0.28, lo.z + H * 0.22)
     cadrer(cams["50cm"], (vx, avant, vz), 0.5)
+    if not vise:
+        v = viser(corps or objs, lo, hi)
+        if v:
+            cadrer(cams["50cm"], v, 0.5)
     cadrer(cams["15m"], (cx, 0, 1.7 if hi.z < 4 else cz), 15.0)
     cadrer(cams["60m"], (cx, 0, 1.7 if hi.z < 4 else cz), 60.0)
     os.makedirs(sortie, exist_ok=True)
@@ -297,6 +339,21 @@ def murale(nom):
     return nom.split("_")[0] in ("WIN", "SHUT", "DOOR", "GARAGE", "BALC", "DET", "AWN", "FACADE") or nom.startswith(("RAIL_Grille", "SIGN_Wall", "SIGN_Shop"))
 
 
+FENETRES = {"WS60x60": "CasementSingle", "WN80x120": "WoodBlue", "WM120x130": "TallWhite", "WL160x130": "WoodBlue", "WT100x200": "TallWhite", "PF140x220": "FrenchCasement", "WXL240x130": "Sliding3"}
+
+
+def compagnon(nom, lieu):
+    """Derrière un volet ou une grille : la fenêtre du même trou, pour juger la pièce à sa vraie place (elle a ses propres photos)."""
+    t = nom.split("_")[-1]
+    if not nom.startswith(("SHUT_", "RAIL_Grille_Window")) or t not in FENETRES:
+        return
+    n = f"WIN_{FENETRES[t]}_{t}"
+    o = charger(os.path.join(RACINE, "Pieces", "WIN.blend"), [n]).get(n)
+    if o:
+        o.location = lieu
+        bpy.context.view_layer.update()
+
+
 def poser(o, nom, meta, fond_mur=True):
     """Met la pièce à sa vraie place devant un mur d'essai ; rend (objets, mur)."""
     lo, hi = None, None
@@ -308,9 +365,9 @@ def poser(o, nom, meta, fond_mur=True):
     cat = nom.split("_")[0]
     z = 0.0
     trou = None
-    ouvre = meta.get("w") and meta.get("h") and cat in ("WIN", "DOOR", "GARAGE", "SHUT")
+    ouvre = meta.get("w") and meta.get("h") and (cat in ("WIN", "DOOR", "GARAGE", "SHUT") or "Grille" in nom)
     if ouvre:
-        z = next((v for k, v in APPUI.items() if meta.get("opening") == k), 0.9 if cat in ("WIN", "SHUT") else 0.0)
+        z = next((v for k, v in APPUI.items() if meta.get("opening") == k), 0.9 if cat in ("WIN", "SHUT") or "Grille_Window" in nom else 0.0)
         if cat == "SHUT" and meta["h"] > 1.9:
             z = 0.3
         trou = (-meta["w"] / 2, meta["w"] / 2, z, z + meta["h"])
@@ -322,7 +379,7 @@ def poser(o, nom, meta, fond_mur=True):
     bpy.context.view_layer.update()
     mur = None
     if fond_mur and murale(nom):
-        mur = fond(trou, larg=max(7.0, hi.x - lo.x + 4), haut=max(4.2, o.location.z + hi.z + 0.8))
+        mur = fond(trou, larg=max(7.0, hi.x - lo.x + 4), haut=max(4.2, o.location.z + hi.z + 1.8))
     return membres(o), mur
 
 
@@ -336,6 +393,7 @@ def main():
         sc = ouvrir(int(o.get("px", 1000)), int(o.get("ech", 48)))
         R = charger(fichier, [nom])
         objs, mur = poser(R[nom], nom, F[nom]["meta"], o.get("mur") != "non")
+        compagnon(nom, R[nom].location.copy())
         corps = [x for x in objs if not x.name.endswith((".Traces", ".Interior"))]
         photographier(sc, nom, objs, os.path.join(sortie, nom), vues, vise=tuple(float(x) for x in o["vise"].split(",")) if "vise" in o else None, dist=float(o.get("dist", 3.0)), corps=corps)
 

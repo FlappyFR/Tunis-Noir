@@ -800,3 +800,11 @@ En plus : la couleur des photos était ramenée au gris puis teintée d'une coul
 **Contrôle automatique (`controle_modele.py`)** : il refuse une pièce si une image manque ou est mal branchée, si une forme est calculée, si la rugosité est constante, si le relief est trop faible, si le budget est dépassé, si des découpes sont inutiles, si une face est à l'envers, si l'image est étirée ou si la taille a changé de plus de 2 %. Premier passage : 495 reçues sur 590. Après corrections : **913 reçues sur 913** (les 84 murs ne sont pas des modèles, voir le document).
 - Vrais défauts trouvés et corrigés : le sommet des tas de sable et de filets était troué ; les grandes faces plates étiraient leur image ; les consoles d'auvent étaient à l'envers ; les grilles de fenêtre avaient perdu leurs pattes de fixation.
 - Limites relevées par moi, car le document ne les fixe pas : vitre cassée 550, pavés de verre 800, marches 400, panneau routier 400, claustra 1 000, grand portail à deux vantaux 2 000, grille de fenêtre 1 500, génoise 150 par mètre (le document dit 20 à 60 pour une corniche simple).
+
+**Premiers modèles de façade** : photographiés un par un dans la salle d'examen. Défauts vus à l'œil et corrigés pour toute la bibliothèque :
+- les bords usés des moulures étaient dessinés en créneaux, comme des dents carrées : les 11 planches ont été refaites avec des arêtes qui ondulent ;
+- les panneaux de porte et de volet étaient de simples boîtes : ils ont maintenant des bords en pente qui accrochent la lumière ;
+- les ferrures des persiennes passaient sur les lames, et un jour restait en haut du volet ;
+- les coins au-dessus des portes en arc formaient un rectangle en creux ;
+- le rideau de fer avait des taches noires partout : c'est maintenant de la rouille, surtout en bas ;
+- le laiton était presque blanc.

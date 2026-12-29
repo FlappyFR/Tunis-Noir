@@ -5,7 +5,7 @@ import math
 from . import doors
 from .aides import cercle, fer, volute
 from .core import MB, T, arc_points, arch_infill
-from .doors import DY0, DY1, LY0, LY1, LYM, Z0, arch_top, arched_planks, frame, glass_in, knocker, leaf, lever, metal_leaf, raised_panels, sash_rails, studs
+from .doors import DY0, DY1, LY0, LY1, LYM, Z0, arch_top, arched_planks, frame, glass_in, knocker, leaf, lever, metal_leaf, panneau, raised_panels, sash_rails, studs
 from .neuf import arc, bandeau_arc
 
 PI = math.pi
@@ -83,20 +83,20 @@ def st_arched_blue(asm, w, h):
     fw = 0.07
     r = w / 2
     zi = h - r
-    frame(asm, w, h, fw, "TN_Wood_Dark", arch=(r, zi, r))
-    arch_infill(asm.part("Infill", collision=None), w, h, DY0 - 0.04, T, mat="TN_WallPaint")
+    frame(asm, w, h, fw, "TN_Door_Paint", arch=(r, zi, r))
+    arch_infill(asm.part("Infill", collision=None), w, h, 0.0, T, mat="TN_WallPaint")
     tr = asm.part("Transom", collision=lambda: [((fw, DY0, zi - 0.06), (w - fw, DY1, h - 0.15))])
     tr.box((fw, DY0, zi - 0.06), (w - fw, DY1, zi), "TN_Door_Paint")
     _soleil(tr, fw + 0.03, zi, w - fw - 0.03, h, 0.09, 9)
     v = asm.part("Glass_T", pivot=(r, 0.12, zi), parent="Transom", collision=None)           # une seule vitre en demi-lune
     v.prism([(r + (r - fw + 0.004) * math.cos(math.pi * i / 12), zi + (r - fw + 0.004) * math.sin(math.pi * i / 12)) for i in range(13)], 0.118, 0.122, "TN_Glass")
-    bandeau_arc(asm.part("Surround", collision=None), r, zi, w, "Plein", 0.14, -0.04, 0.0, "TN_Paint_Blue", z0=0.0, n=16)
+    bandeau_arc(asm.part("Surround", collision=None), r, zi, w, "Plein", 0.14, -0.04, 0.0, "TN_Plaster_Trim", z0=0.0, n=16)
 
     def dessin(mb, side, a, b, nom):
         mb.box((a, LY0, Z0), (b, LY1, zi - 0.06), "TN_Door_Paint")
         zt = zi - 0.06
         for z0, z1 in ((0.14, 0.62), (0.74, zt - 0.14)):
-            mb.box((a + 0.10, LY0 - 0.014, z0), (b - 0.10, LY0, z1), "TN_Door_Paint")
+            panneau(mb, a + 0.10, b - 0.10, z0, z1, LY0, 0.014, "TN_Door_Paint")
             studs(mb, [(a + 0.05, z0), (a + 0.05, z1)], step=0.12)
             studs(mb, [(b - 0.05, z0), (b - 0.05, z1)], step=0.12)
         studs(mb, [(a + 0.05, 0.68), (b - 0.05, 0.68)], step=0.1)
@@ -137,7 +137,7 @@ def _fer_plein(asm, w, h, mat, motif, z0v=1.0, double=False, imposte=None):
         for p, q in (((a, Z0), (b, Z0 + c)), ((a, zt - c), (b, zt)), ((a, Z0 + c), (a + c, zt - c)), ((b - c, Z0 + c), (b, zt - c)), ((a + c, z0v - 0.03), (b - c, z0v + 0.03))):
             mb.box((p[0], LY0, p[1]), (q[0], LY1, q[1]), mat)
         mb.box((a + c, LY0 + 0.016, Z0 + c), (b - c, LY1 - 0.016, z0v - 0.03), mat)
-        mb.box((a + c + 0.06, LY0 + 0.004, Z0 + c + 0.06), (b - c - 0.06, LY0 + 0.016, z0v - 0.09), mat)
+        panneau(mb, a + c + 0.05, b - c - 0.05, Z0 + c + 0.05, z0v - 0.08, LY0 + 0.016, 0.012, mat)
         glass_in(asm, "Glass_" + side, a + c, z0v + 0.03, b - c, zt - c, nom)
         motif(mb, a + c, z0v + 0.03, b - c, zt - c, LY0 - 0.008)
     if double:

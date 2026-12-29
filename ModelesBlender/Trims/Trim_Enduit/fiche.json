@@ -10,10 +10,10 @@
  ],
  "pixels_par_m": 1024.0,
  "pixels_par_m_2k": 512.0,
- "profondeur_mm": 9.8,
+ "profondeur_mm": 11.5,
  "clarte": {
-  "moyenne": 211,
-  "p5": 178,
+  "moyenne": 210,
+  "p5": 177,
   "p95": 233
  },
  "rugosite": {

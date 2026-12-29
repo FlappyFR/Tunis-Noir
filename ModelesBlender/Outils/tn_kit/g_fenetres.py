@@ -5,6 +5,7 @@ from . import windows
 from .aides import cercle, fer, volute
 from .core import MB, T, arc_points
 from .garages import build_family
+from .doors import panneau
 from .g_portes import _fleur, _treillis, _volutes
 from .neuf import arc, bandeau_arc
 from .windows import FY0, FY1, add_frame, add_glass, add_handle, add_sash, add_sill, add_threshold, casement
@@ -226,7 +227,7 @@ def _persienne(mat, abattant=True):
                 mb.cyl((x - 0.02, y1 - 0.012, zb), (x + 0.02, y1 - 0.012, zb), 0.007, D, seg=6)
 
     def fn(asm, w, h, state=None):
-        poses, drop = _leaves(asm, w, h, state, remplir, mat)
+        poses, drop = _leaves(asm, w, h, state, remplir, mat, penture=0.056)            # ferrures sur le montant, jamais sur les lames
         return dict(leaves=2, projection=0.06), dict(poses=poses, drop=drop)
     return fn
 
@@ -240,7 +241,7 @@ def _pleine(mat):
         n = 2 if z1 - z0 < 1.6 else 3
         for i in range(n):
             za, zb = z0 + 0.09 + i * (z1 - z0 - 0.09) / n, z0 + (i + 1) * (z1 - z0 - 0.09) / n
-            mb.box((a + 0.08, y1 - 0.010, za), (b - 0.08, y1, zb), mat)
+            panneau(mb, a + 0.08, b - 0.08, za, zb, y1, 0.012, mat)
 
     def fn(asm, w, h, state=None):
         poses, drop = _leaves(asm, w, h, state, remplir, mat)

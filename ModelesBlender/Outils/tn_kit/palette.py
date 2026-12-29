@@ -57,7 +57,7 @@ JEUX = {
     "Plastic_Dark": _j(AC, "Plastic018A", 0.6, True, prof=0.03), "Plastic_Tank": _j(AC, "Plastic008", 0.8, True, prof=0.02),
     "Solar_Panel": _j(AC, "SolarPanel003", 1.3, prof=0.05), "Rubber": _j(AC, "Rubber004", 0.75, True, prof=0.05),
     # tissus, vannerie
-    "Fabric_Canvas": _j(AC, "Fabric061", 0.4, True, prof=0.05), "Fabric_Stripes": _j(AC, "Fabric076", 1.0, prof=0.05),
+    "Fabric_Canvas": _j(AC, "Fabric061", 0.2, True, prof=0.05), "Fabric_Stripes": _j(AC, "Fabric076", 1.0, prof=0.05),
     "Fabric_Check": _j(AC, "Fabric055", 0.5, prof=0.05), "Fabric_Check_Blue": _j(AC, "Fabric056", 0.5, prof=0.05),
     "Fabric_Linen": _j(PH, "rough_linen", 0.5, True, prof=0.05), "Fabric_Towel": _j(PH, "terry_cloth", 0.5, True, prof=0.2),
     "Rug": _j(AC, "Carpet015", 0.6, prof=0.4), "Rug_Pattern": _j(AC, "Carpet005", 0.8, prof=0.4),

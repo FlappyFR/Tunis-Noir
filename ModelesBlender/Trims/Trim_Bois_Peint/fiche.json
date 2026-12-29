@@ -10,7 +10,7 @@
  ],
  "pixels_par_m": 1024.0,
  "pixels_par_m_2k": 512.0,
- "profondeur_mm": 3.2,
+ "profondeur_mm": 3.6,
  "clarte": {
   "moyenne": 199,
   "p5": 114,

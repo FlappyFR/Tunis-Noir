@@ -70,17 +70,22 @@ def sans_joints(t, fondu=14, seuil=22):
 
 
 def profil(H, w_px, marge_px, rayon_px, graine, irregul=0.35):
-    """Distance au bord (px), hauteur (px, négative) de l'arrondi, avec un bord légèrement cabossé."""
+    """Distance au bord (px), hauteur (px, négative) de l'arrondi. L'arête ondule, s'use plus ou moins et garde de petits coups : jamais de créneaux."""
     y = np.arange(H, dtype=F)[:, None] - marge_px + 0.5
-    cote = []
+    cote, ray = [], []
     for s, d in ((0, y), (1, w_px - y)):
-        n = bruit(64, N, 60, graine + s, 5, 0.7)[32]
-        n2 = bruit(64, N, 420, graine + 7 + s, 2)[32]
-        d = d - np.clip((n - 0.62) * 9 * irregul * rayon_px * (0.5 + n2), 0, rayon_px * 1.8)[None, :]
+        L = lambda taille, gr, o=3, rug=0.5: bruit(64, N, taille, graine + gr + s, o, rug)[32]
+        large, moyen, fin, coup = L(520, 7, 2), L(90, 0, 4, 0.55), L(16, 21, 3, 0.6), L(46, 33, 4, 0.6)
+        e = 0.55 * large + 0.55 * moyen + 0.22 * (fin - 0.5)                    # ondulation continue
+        e = e + 1.5 * np.clip((coup - 0.66) / 0.34, 0, 1) ** 1.3 * (0.35 + large)   # quelques coups, bords fondus
+        d = d - np.maximum(e, 0)[None, :] * irregul * rayon_px * 1.25
+        r = rayon_px * (0.62 + 0.75 * L(240, 51, 3))                        # l'arrondi change de place en place
         cote.append(np.clip(d, 0, 1e4))
+        ray.append(np.broadcast_to(r[None, :], d.shape))
+    r = np.where(cote[0] < cote[1], ray[0], ray[1])
     d = np.minimum(*cote)
-    q = np.clip(rayon_px - d, 0, rayon_px)
-    return d, -(rayon_px - np.sqrt(np.maximum(rayon_px ** 2 - q ** 2, 0)))
+    q = np.clip(r - d, 0, r)
+    return d, -(r - np.sqrt(np.maximum(r ** 2 - q ** 2, 0)))
 
 
 def neutre(t, peint, cible=0.62):

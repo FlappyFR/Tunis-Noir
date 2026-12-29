@@ -114,6 +114,9 @@ def _finir(n, b, L, i, c, fort=1.0, poussiere=None):
     if des and i["genre"] == "trim" and i["base"] not in SANS_PEINTURE:   # sous la peinture : la photo de la vraie matière, mêmes UV
         D = Lecture(n, des, K2, dossier="Trims")
         n._l(n.mix(1.0, D("Couleur"), (gain,) * 3, "MULTIPLY"), u.inputs["Dessous"])
+    elif s == "metal" and i["genre"] == "tuile" and JEUX[i["jeu"]]["neutre"] and max(i["teinte"]) > 0:      # tôle peinte (rideau de fer) : de la rouille sous les éclats, et peu d'éclats
+        n._l(n.mix(1.0, L("Couleur"), (0.215, 0.095, 0.050), "MULTIPLY"), u.inputs["Dessous"])
+        eca *= 0.34
     else:                                                                # pas de peinture : l'usure éclaircit ou noircit un peu la matière elle-même
         n._l(n.mix(1.0, c, (0.62, 0.58, 0.52) if s != "metal" else (0.55, 0.38, 0.26), "MULTIPLY"), u.inputs["Dessous"])
         eca *= 0.7
@@ -134,6 +137,8 @@ def _teinter(n, L, i):
     if L("Teinte"):                                                      # gris clair des trims : 0,64 en moyenne -> la teinte tombe juste
         k = 1.0 / 0.64 if i["genre"] != "tuile" else 1.0 / 0.62
         c = n.mix(L("Teinte"), c, n.mix(1.0, c, tuple(min(4.0, x * k) for x in t), "MULTIPLY"))
+    elif i["cle"] == "TN_Metal_Brass":                                    # laiton terni : le scan de métal nu, jauni
+        c = n.mix(1.0, c, (1.05, 0.70, 0.27), "MULTIPLY")
     elif i["gain"] != 1.0:
         c = n.mix(1.0, c, (i["gain"],) * 3, "MULTIPLY")
     return c

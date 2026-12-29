@@ -42,7 +42,7 @@ def st_roller_alu(asm, w, h, state=None):
 # --------------------------------------------------------------------------- #
 # Volets battants
 # --------------------------------------------------------------------------- #
-def _leaves(asm, w, h, state, fill, mat):
+def _leaves(asm, w, h, state, fill, mat, penture=0.3):
     """Deux vantaux sur gonds aux bords de l'ouverture. fill(mb, a, b, z0, z1, y0, y1, side, damaged)
     dessine le remplissage d'un vantail."""
     y1, y0 = HY, HY + LT                      # le vantail occupe [HY, HY + LT] = [-0.04, -0.01]
@@ -60,7 +60,7 @@ def _leaves(asm, w, h, state, fill, mat):
         lf = asm.part(f"Leaf_{side}", pivot=(hx, HY, 0.0), motion=mo)
         fill(lf, a, b, 0.0, h, y1, y0, side, damaged)
         for z in gz:                                                                   # pentures
-            xa, xb = (a, a + min(0.3, (b - a) * 0.6)) if side == "L" else (b - min(0.3, (b - a) * 0.6), b)
+            xa, xb = (a, a + min(penture, (b - a) * 0.6)) if side == "L" else (b - min(penture, (b - a) * 0.6), b)
             lf.rbox((xa, HY - 0.006, z), (xb, HY, z + 0.03), DARK, r=0.012)
             lf.cyl((hx, HY, z), (hx, HY, z + 0.03), 0.009, DARK, seg=10)
             for k_ in (0.3, 0.7):                                                      # rivets
@@ -96,12 +96,12 @@ def louvers(mb, a, b, z0, z1, y1, y0, side, damaged, mat=WOOD):
         rails = [z0 + r, zm - r / 2, zm + r / 2, z1 - r]
     k = 0
     for lo, hi in zip(rails[::2], rails[1::2]):
-        z = lo + 0.01
-        while z + 0.045 < hi:
+        nl = max(2, round((hi - lo - 0.004) / 0.042))                      # les lames vont d'une traverse à l'autre, sans jour en haut
+        for i in range(nl):
+            z = lo + 0.002 + i * (hi - lo - 0.045) / (nl - 1)
             if not (damaged and k % 7 in (2, 3)):
                 mb.prism([(y1 + 0.003, z), (y0 - 0.003, z + 0.035), (y0 - 0.003, z + 0.043), (y1 + 0.003, z + 0.008)],
                          a + s, b - s, mat, plane="YZ", lod_max=1)
-            z += 0.042
             k += 1
         mb.box((a + s, y1 + 0.008, lo), (b - s, y0 - 0.008, hi), mat, lod_min=2)       # LOD2 : panneau plein
 
@@ -123,7 +123,7 @@ def boards(mb, a, b, z0, z1, y1, y0, side, damaged, mat=WOOD):
 
 
 def st_persiennes(asm, w, h, state=None):
-    poses, drop = _leaves(asm, w, h, state, louvers, WOOD)
+    poses, drop = _leaves(asm, w, h, state, louvers, WOOD, penture=0.056)
     return dict(leaves=2, projection=0.05), dict(poses=poses, drop=drop)
 
 
