@@ -1,0 +1,413 @@
+"""Toits-terrasses : dalles, acrotères, édicules (cage d'escalier, extensions) et équipements.
+
+Dalle de toit : pivot coin avant-gauche, s'étend sur +X / +Y, épaisseur sous z = 0
+                (z = 0 = dessus de la terrasse).
+Acrotère : segment de 0.5 m le long de +X, face extérieure en y = 0, épaisseur vers +Y.
+Édicule : pivot coin avant-gauche (façade avant en y = 0), posé sur z = 0.
+Équipement : pivot au centre de l'emprise au sol, posé sur z = 0.
+"""
+import math
+from mathutils import Matrix
+from .core import MB, T, SEG, OPENINGS, wall_with_openings, arc_points, cm
+from .windows import embed as embed_window
+from .doors import embed as embed_door
+
+RSLAB = 0.22
+
+
+def build_slabs(kit):
+    for W, D in ((3.0, 3.0), (3.0, 1.5), (1.5, 1.5), (3.0, 0.5), (1.5, 0.5), (0.5, 0.5), (3.0, 1.0), (1.0, 1.0)):
+        mb = MB()
+        mb.box((0, 0, -RSLAB), (W, D, -0.03), "TN_WallPaint")
+        mb.box((0, 0, -0.03), (W, D, 0.0), "TN_Roof_Membrane")
+        kit.add("RoofSlabs", f"Slab_{cm(W)}x{cm(D)}", mb, tags=["roof", "slab", "flat"],
+                meta=dict(width=W, depth=D, thickness=RSLAB))
+    # avaloir (évacuation EP) et dalle légèrement en pente avec forme
+    mb = MB()
+    mb.box((0, 0, -RSLAB), (1.0, 1.0, -0.03), "TN_WallPaint")
+    mb.box((0, 0, -0.03), (1.0, 1.0, 0.0), "TN_Roof_Membrane")
+    mb.box((0.4, 0.4, 0.0), (0.6, 0.6, 0.012), "TN_Metal_Dark")
+    kit.add("RoofSlabs", "Slab_100x100_Drain", mb, tags=["roof", "slab", "drain"],
+            meta=dict(width=1.0, depth=1.0, thickness=RSLAB))
+
+
+# --- acrotères --------------------------------------------------------------- #
+PT = 0.2
+
+
+def para_plain(h):
+    def fn(mb, L=SEG):
+        mb.box((0, 0, 0), (L, PT, h), "TN_WallPaint")
+        mb.box((0, -0.03, h), (L, PT + 0.02, h + 0.05), "TN_Plaster_Trim")
+    return fn
+
+
+def para_stepped(mb, L=SEG):
+    """Acrotère à redents (créneaux) : motif décoratif courant au sud et dans les villas."""
+    mb.box((0, 0, 0), (L, PT, 0.75), "TN_WallPaint")
+    mb.box((0, -0.03, 0.75), (L, PT + 0.02, 0.8), "TN_Plaster_Trim")
+    mb.box((0.1, 0.0, 0.8), (0.4, PT, 1.05), "TN_WallPaint")
+    mb.box((0.15, 0.0, 1.05), (0.35, PT, 1.2), "TN_WallPaint")
+
+
+def para_claustra(mb, L=SEG):
+    mb.box((0, 0, 0), (L, PT, 0.6), "TN_WallPaint")
+    holes = [(0.05, 0.08, 0.175, 0.24), (0.275, 0.08, 0.175, 0.24)]
+    wall_with_openings(mb, L, holes, mat="TN_Concrete", h=0.4, t=0.12, y0=0.04, z0=0.6)
+    mb.box((0, -0.02, 1.0), (L, PT + 0.02, 1.05), "TN_Plaster_Trim")
+
+
+def para_rail(mb, L=SEG):
+    mb.box((0, 0, 0), (L, PT, 0.45), "TN_WallPaint")
+    mb.box((0, -0.02, 0.45), (L, PT + 0.02, 0.5), "TN_Plaster_Trim")
+    mb.box((0, PT / 2 - 0.02, 0.5), (0.04, PT / 2 + 0.02, 1.0), "TN_Metal_Galva")
+    mb.cyl((0, PT / 2, 1.0), (L, PT / 2, 1.0), 0.022, "TN_Metal_Galva", seg=8)
+    mb.cyl((0, PT / 2, 0.75), (L, PT / 2, 0.75), 0.012, "TN_Metal_Galva", seg=8)
+
+
+def para_cornice(mb, L=SEG):
+    mb.box((0, 0, 0), (L, PT, 0.85), "TN_WallPaint")
+    mb.box((0, -0.06, -0.12), (L, 0, 0.0), "TN_Plaster_Trim")
+    mb.box((0, -0.1, -0.04), (L, 0, 0.0), "TN_Plaster_Trim")
+    mb.box((0, -0.04, 0.85), (L, PT + 0.02, 0.92), "TN_Plaster_Trim")
+
+
+def para_unfinished(mb, L=SEG):
+    mb.box((0, 0, 0), (L, PT, 0.6), "TN_Brick")
+
+
+def para_balustrade(mb, L=SEG):
+    """Balustrade d'acrotère (immeubles coloniaux) : socle, deux balustres tournés, tablette."""
+    mb.box((0, 0, 0), (L, PT, 0.2), "TN_WallPaint")
+    mb.box((0, -0.02, 0.2), (L, PT + 0.02, 0.25), "TN_Plaster_Trim")
+    prof = [(0.05, 0.0), (0.035, 0.04), (0.065, 0.18), (0.07, 0.24), (0.035, 0.4), (0.03, 0.44),
+            (0.05, 0.47), (0.05, 0.5)]
+    for x in (L / 4, 3 * L / 4):
+        with mb.at(x, PT / 2, 0.25):
+            mb.lathe(prof, "TN_Plaster_Trim", seg=10)
+    mb.box((0, -0.03, 0.75), (L, PT + 0.03, 0.85), "TN_Plaster_Trim")
+
+
+PARA_STYLES = [
+    ("Low", para_plain(0.5), ["low"], 0.55),
+    ("High", para_plain(1.1), ["high", "privacy"], 1.15),
+    ("Stepped", para_stepped, ["decorative", "crenel", "traditional"], 1.2),
+    ("Claustra", para_claustra, ["perforated", "claustra"], 1.05),
+    ("Rail", para_rail, ["metal", "railing"], 1.02),
+    ("Cornice", para_cornice, ["cornice", "decorative"], 0.92),
+    ("Unfinished", para_unfinished, ["unfinished", "brick"], 0.6),
+    ("Balustrade", para_balustrade, ["balustrade", "colonial", "decorative"], 0.85),
+]
+
+
+def build_parapets(kit):
+    for style, fn, tags, hh in PARA_STYLES:
+        mb = MB()
+        fn(mb)
+        kit.add("Parapets", f"{style}_Seg050", mb, tags=["parapet", "segment"] + tags,
+                meta=dict(style=style, length=SEG, height=hh, thickness=PT, tileable=True))
+        # pièce d'angle (pivot à l'angle extérieur, cf. convention des angles)
+        mb = MB()
+        hc = hh if style not in ("Stepped",) else 1.2
+        mat = "TN_Brick" if style == "Unfinished" else "TN_WallPaint"
+        mb.box((0, 0, 0), (PT, PT, hc), mat)
+        if style != "Unfinished":
+            mb.box((-0.04, -0.04, hc), (PT + 0.04, PT + 0.04, hc + 0.06), "TN_Plaster_Trim")
+        kit.add("Parapets", f"{style}_Corner", mb, tags=["parapet", "corner"] + tags,
+                meta=dict(style=style, height=hc))
+
+
+# --- édicules ---------------------------------------------------------------- #
+def room(mb, W, D, Hh, openings_front=(), openings_side=(), mat="TN_WallPaint"):
+    """Petit volume fermé (murs + dalle + acrotère bas). Ouvertures : (oid, x, sill_override)."""
+    def holes(lst):
+        out = []
+        for oid, x, *s in lst:
+            o = OPENINGS[oid]
+            out.append((x, s[0] if s else min(o["sill"], Hh - o["h"] - 0.2), o["w"], o["h"]))
+        return out
+    wall_with_openings(mb, W, holes(openings_front), mat=mat, h=Hh)
+    with mb.at(W, 0, 0, rz=90):
+        wall_with_openings(mb, D, holes(openings_side), mat=mat, h=Hh)
+    with mb.at(W, D, 0, rz=180):
+        wall_with_openings(mb, W, [], mat=mat, h=Hh)
+    with mb.at(0, D, 0, rz=270):
+        wall_with_openings(mb, D, [], mat=mat, h=Hh)
+    mb.box((-0.05, -0.05, Hh), (W + 0.05, D + 0.05, Hh + 0.18), "TN_WallPaint")
+    mb.box((-0.05, -0.05, Hh + 0.18), (W + 0.05, D + 0.05, Hh + 0.2), "TN_Roof_Membrane")
+    mb.box((-0.07, -0.07, Hh + 0.18), (W + 0.07, D + 0.07, Hh + 0.3), "TN_Plaster_Trim")
+    return holes(openings_front), holes(openings_side)
+
+
+def build_structures(kit):
+    # Cage d'escalier A : porte en façade
+    mb = MB()
+    W, D, Hh = 3.0, 3.0, 2.5
+    (hf,), _ = room(mb, W, D, Hh, [("D1", 1.7, 0.0)])
+    with mb.at(hf[0], 0, 0):
+        embed_door(mb, "MetalGrille", 1.0, 2.2)
+    kit.add("RoofStructures", "StairRoom_A", mb, tags=["roof", "stair_room", "access"],
+            meta=dict(width=W, depth=D, height=Hh + 0.3), anchors=[
+                dict(name="TopEquipment", type="roof_equipment", pos=(1.5, 1.5, Hh + 0.2))])
+
+    # Cage d'escalier B : porte latérale, petite fenêtre, auvent béton
+    mb = MB()
+    W, D, Hh = 2.5, 3.5, 2.5
+    hf, hs = room(mb, W, D, Hh, [("WS", 0.95, 1.5)], [("D1", 2.2, 0.0)])
+    with mb.at(W, 0, 0, rz=90):
+        with mb.at(hs[0][0], 0, 0):
+            embed_door(mb, "SheetMetal", 1.0, 2.2)
+        mb.box((hs[0][0] - 0.2, -0.6, 2.3), (hs[0][0] + 1.2, 0, 2.4), "TN_WallPaint")
+    with mb.at(hf[0][0], 0, hf[0][1]):
+        embed_window(mb, "Barred", 0.6, 0.6)
+    kit.add("RoofStructures", "StairRoom_B", mb, tags=["roof", "stair_room", "access", "awning"],
+            meta=dict(width=W, depth=D, height=Hh + 0.3), anchors=[
+                dict(name="TopEquipment", type="roof_equipment", pos=(1.25, 1.75, Hh + 0.2))])
+
+    # Extension habitable ajoutée sur le toit
+    mb = MB()
+    W, D, Hh = 4.5, 3.0, 2.8
+    hf, hs = room(mb, W, D, Hh, [("WM", 0.5), ("PF", 2.6, 0.0)], [("WN", 1.1)])
+    with mb.at(hf[0][0], 0, hf[0][1]):
+        embed_window(mb, "Sliding2", 1.2, 1.3)
+    with mb.at(hf[1][0], 0, 0):
+        embed_window(mb, "FrenchSliding", 1.4, 2.2)
+    with mb.at(W, 0, 0, rz=90):
+        with mb.at(hs[0][0], 0, hs[0][1]):
+            embed_window(mb, "CasementSingle", 0.8, 1.2)
+    kit.add("RoofStructures", "Extension_Room", mb, tags=["roof", "extension", "habitable"],
+            meta=dict(width=W, depth=D, height=Hh + 0.3))
+
+    # Extension non finie : poteaux béton, remplissage brique, fers en attente
+    mb = MB()
+    W, D, Hh = 4.5, 3.0, 2.8
+    wall_with_openings(mb, W, [(1.8, 0.9, 1.2, 1.3)], mat="TN_Brick", h=Hh)
+    with mb.at(W, 0, 0, rz=90):
+        wall_with_openings(mb, D, [], mat="TN_Brick", h=Hh)
+    with mb.at(0, D, 0, rz=270):
+        wall_with_openings(mb, D, [], mat="TN_Brick", h=Hh)
+    with mb.at(W, D, 0, rz=180):
+        wall_with_openings(mb, W, [], mat="TN_Brick", h=Hh)
+    for x, y in ((0, 0), (W - 0.25, 0), (0, D - 0.25), (W - 0.25, D - 0.25), (2.1, 0)):
+        mb.box((x - 0.01, y - 0.01, 0), (x + 0.26, y + 0.26, Hh + 0.2), "TN_Concrete")
+        for dx, dy in ((0.06, 0.06), (0.19, 0.06), (0.06, 0.19), (0.19, 0.19)):
+            mb.cyl((x + dx, y + dy, Hh + 0.2), (x + dx, y + dy, Hh + 0.9), 0.007, "TN_Metal_Dark", seg=6, smooth=False)
+    mb.box((-0.01, -0.01, Hh - 0.05), (W + 0.01, D + 0.01, Hh + 0.2), "TN_Concrete")
+    kit.add("RoofStructures", "Extension_Unfinished", mb, tags=["roof", "extension", "unfinished", "rebar"],
+            meta=dict(width=W, depth=D, height=Hh + 0.9, min_wear=0.5))
+
+    # Pergola métallique avec tôle ondulée (terrasse partiellement couverte)
+    mb = MB()
+    W, D, Hh = 3.0, 3.0, 2.3
+    for x, y in ((0.05, 0.05), (W - 0.05, 0.05), (0.05, D - 0.05), (W - 0.05, D - 0.05)):
+        mb.box((x - 0.04, y - 0.04, 0), (x + 0.04, y + 0.04, Hh), "TN_Metal_Dark")
+    for y in (0.05, D - 0.05):
+        mb.box((0, y - 0.03, Hh - 0.1), (W, y + 0.03, Hh), "TN_Metal_Dark")
+    with mb.xf(Matrix.Translation((0, 0, Hh)) @ Matrix.Rotation(math.radians(-4), 4, "X")):
+        mb.sheet(-0.1, W + 0.1, [(-0.1 + (D + 0.2) * i / 6, 0.012) for i in range(7)], "TN_Corrugated", stepx=0.55, thick=0.006)
+    kit.add("RoofStructures", "Pergola_Corrugated", mb, tags=["roof", "pergola", "cover", "partial"],
+            meta=dict(width=W, depth=D, height=Hh))
+
+    # Pergola légère (cannisse / bois)
+    mb = MB()
+    for x, y in ((0.05, 0.05), (W - 0.05, 0.05), (0.05, D - 0.05), (W - 0.05, D - 0.05)):
+        mb.box((x - 0.05, y - 0.05, 0), (x + 0.05, y + 0.05, Hh), "TN_Wood")
+    for y in (0.05, D - 0.05):
+        mb.box((-0.1, y - 0.04, Hh - 0.14), (W + 0.1, y + 0.04, Hh), "TN_Wood")
+    x = 0.0
+    while x <= W:
+        mb.box((x, -0.15, Hh), (x + 0.05, D + 0.15, Hh + 0.06), "TN_Wood")
+        x += 0.3
+    kit.add("RoofStructures", "Pergola_Wood", mb, tags=["roof", "pergola", "shade"],
+            meta=dict(width=W, depth=D, height=Hh + 0.06))
+
+
+# --- équipements ------------------------------------------------------------- #
+def build_equipment(kit):
+    add = lambda v, mb, tags, meta=None: kit.add("RoofEquipment", v, mb, tags=["roof_equipment"] + tags, meta=meta or {})
+
+    # Réservoir cylindrique horizontal sur support métallique
+    mb = MB()
+    for x in (-0.55, 0.55):
+        for y in (-0.35, 0.35):
+            mb.box((x - 0.02, y - 0.02, 0), (x + 0.02, y + 0.02, 0.45), "TN_Metal_Dark")
+        mb.box((x - 0.02, -0.4, 0.4), (x + 0.02, 0.4, 0.45), "TN_Metal_Dark")
+    mb.cyl((-0.8, 0, 0.9), (0.8, 0, 0.9), 0.45, "TN_Tank_Plastic", seg=18)
+    mb.cyl((-0.2, 0, 1.3), (-0.2, 0, 1.42), 0.1, "TN_Tank_Plastic", seg=12)
+    add("WaterTank_Horizontal", mb, ["water_tank"], dict(capacity_l=1000))
+
+    # Réservoir vertical polyéthylène nervuré
+    mb = MB()
+    prof = [(0.5, 0.0), (0.55, 0.05)]
+    for i in range(6):
+        z = 0.1 + i * 0.22
+        prof += [(0.55, z), (0.58, z + 0.06), (0.58, z + 0.14), (0.55, z + 0.2)]
+    prof += [(0.5, 1.45), (0.25, 1.55), (0.18, 1.58), (0.18, 1.66)]
+    mb.lathe(prof, "TN_Tank_Plastic", seg=20)
+    add("WaterTank_Vertical", mb, ["water_tank"], dict(capacity_l=1000))
+
+    # Deux petits réservoirs blancs sur socle maçonné
+    mb = MB()
+    mb.box((-0.75, -0.4, 0), (0.75, 0.4, 0.35), "TN_WallPaint")
+    for x in (-0.37, 0.37):
+        with mb.at(x, 0, 0.35):
+            mb.lathe([(0.33, 0), (0.36, 0.05), (0.36, 0.75), (0.3, 0.85), (0.12, 0.9), (0.12, 0.95)], "TN_Plastic_White", seg=16)
+    add("WaterTank_Pair", mb, ["water_tank", "pair"], dict(capacity_l=2 * 500))
+
+    # Chauffe-eau solaire (thermosiphon) : capteur incliné + ballon horizontal
+    mb = MB()
+    ang = 35
+    L = 2.0
+    for x in (-0.45, 0.45):
+        top = (x, 0.55, L * math.sin(math.radians(ang)) + 0.05)
+        mb.beam((x, -0.55, 0.0), (x, -0.55 + L * math.cos(math.radians(ang)), L * math.sin(math.radians(ang))), 0.04, 0.03, "TN_Metal_Galva")
+        mb.beam((x, -0.55 + L * math.cos(math.radians(ang)), 0.0), (x, -0.55 + L * math.cos(math.radians(ang)), L * math.sin(math.radians(ang)) + 0.15), 0.04, 0.04, "TN_Metal_Galva")
+    with mb.xf(Matrix.Translation((0, -0.55, 0.05)) @ Matrix.Rotation(math.radians(ang), 4, "X")):
+        mb.box((-0.5, 0.0, 0.0), (0.5, L, 0.07), "TN_Alu_Frame")
+        mb.box((-0.47, 0.03, 0.07), (0.47, L - 0.03, 0.075), "TN_Solar_Panel")
+        for i in range(1, 8):
+            x = -0.47 + i * 0.94 / 8
+            mb.box((x - 0.004, 0.03, 0.07), (x + 0.004, L - 0.03, 0.078), "TN_Alu_Frame")
+    yt = -0.55 + L * math.cos(math.radians(ang)) + 0.05
+    zt = L * math.sin(math.radians(ang)) + 0.38
+    mb.cyl((-0.75, yt, zt), (0.75, yt, zt), 0.24, "TN_Alu_Frame", seg=16)
+    mb.cyl((-0.4, yt, zt + 0.24), (-0.4, yt, zt + 0.33), 0.02, "TN_Metal_Galva", seg=6)
+    add("SolarWaterHeater", mb, ["solar", "water_heater", "typical"], dict(capacity_l=200))
+
+    # Panneaux photovoltaïques (2) sur châssis
+    mb = MB()
+    with mb.xf(Matrix.Translation((0, -0.5, 0.3)) @ Matrix.Rotation(math.radians(25), 4, "X")):
+        for x in (-1.05, 0.02):
+            mb.box((x, 0, 0), (x + 1.03, 1.7, 0.04), "TN_Alu_Frame")
+            mb.box((x + 0.02, 0.02, 0.04), (x + 1.01, 1.68, 0.045), "TN_Solar_Panel")
+    for x in (-1.0, 1.0):
+        mb.box((x - 0.02, -0.5, 0), (x + 0.02, -0.46, 0.3), "TN_Metal_Galva")
+        mb.box((x - 0.02, 1.0, 0), (x + 0.02, 1.04, 1.02), "TN_Metal_Galva")
+    add("PV_Panels", mb, ["solar", "pv", "modern"])
+
+    # Antenne TV râteau (yagi) sur mât
+    mb = MB()
+    mb.box((-0.15, -0.15, 0), (0.15, 0.15, 0.05), "TN_Concrete")
+    mb.cyl((0, 0, 0.05), (0, 0, 3.2), 0.02, "TN_Metal_Galva", seg=8)
+    for z, L in ((2.6, 1.6), (3.1, 1.2)):
+        mb.cyl((0, -L / 2, z), (0, L / 2, z), 0.009, "TN_Metal_Galva", seg=6)
+        for i in range(9):
+            y = -L / 2 + 0.05 + i * (L - 0.1) / 8
+            w = 0.45 - i * 0.025
+            mb.cyl((-w / 2, y, z), (w / 2, y, z), 0.004, "TN_Metal_Galva", seg=4, smooth=False)
+    for a in (0, 120, 240):
+        ca, sa = math.cos(math.radians(a)), math.sin(math.radians(a))
+        mb.cyl((0, 0, 1.6), (1.0 * ca, 1.0 * sa, 0.02), 0.003, "TN_Metal_Dark", seg=4, smooth=False)
+    add("TV_Antenna", mb, ["antenna", "tv"])
+
+    # Parabole sur pied (toit)
+    mb = MB()
+    mb.box((-0.3, -0.3, 0), (0.3, 0.3, 0.06), "TN_Metal_Galva")
+    mb.cyl((0, 0, 0.06), (0, 0, 0.9), 0.025, "TN_Metal_Galva", seg=8)
+    dish(mb, (0, -0.05, 1.0), 0.45)
+    add("Dish_Stand", mb, ["satellite", "dish"])
+
+    # Étendoir à linge
+    mb = MB()
+    for x in (-1.4, 1.4):
+        mb.box((x - 0.025, -0.025, 0), (x + 0.025, 0.025, 1.7), "TN_Metal_Galva")
+        mb.box((x - 0.02, -0.45, 1.65), (x + 0.02, 0.45, 1.7), "TN_Metal_Galva")
+    for y in (-0.4, -0.13, 0.13, 0.4):
+        mb.cyl((-1.4, y, 1.66), (1.4, y, 1.66), 0.003, "TN_Plastic_White", seg=4, smooth=False)
+    add("Clothesline", mb, ["laundry", "life"])
+
+    # Fers en attente sur poteau (construction à venir)
+    mb = MB()
+    mb.box((-0.125, -0.125, 0), (0.125, 0.125, 0.35), "TN_Concrete")
+    for dx, dy in ((-0.07, -0.07), (0.07, -0.07), (-0.07, 0.07), (0.07, 0.07)):
+        mb.cyl((dx, dy, 0.35), (dx * 1.3, dy * 1.3, 1.1), 0.007, "TN_Metal_Dark", seg=6, smooth=False)
+    add("RebarStub", mb, ["rebar", "unfinished", "typical"], dict(min_wear=0.3))
+
+    # Groupe de climatisation / extracteur de toit
+    mb = MB()
+    mb.box((-0.5, -0.4, 0), (0.5, 0.4, 0.1), "TN_Concrete")
+    mb.box((-0.45, -0.35, 0.1), (0.45, 0.35, 0.8), "TN_Plastic_White")
+    with mb.at(0, 0, 0.8):
+        mb.lathe([(0.28, 0), (0.28, 0.03)], "TN_Metal_Dark", seg=16)
+    add("RoofHVAC", mb, ["hvac", "commercial"])
+
+
+def dish(mb, center, r, facing_tilt=-20):
+    cx, cy, cz = center
+    with mb.xf(Matrix.Translation((cx, cy, cz)) @ Matrix.Rotation(math.radians(90 + facing_tilt), 4, "X")):
+        prof = [(0.02, 0.0), (r * 0.5, 0.03), (r * 0.85, 0.08), (r, 0.12), (r, 0.125), (r * 0.85, 0.09),
+                (r * 0.5, 0.04), (0.02, 0.01)]
+        mb.lathe(prof, "TN_Plastic_White", seg=18)
+        mb.cyl((0, -r * 0.6, 0.12), (0, 0, r * 0.8), 0.008, "TN_Metal_Galva", seg=6)
+        mb.box((-0.03, -0.03, r * 0.8), (0.03, 0.03, r * 0.8 + 0.08), "TN_Plastic_Black")
+
+
+def build_extras(kit):
+    """Ajouts v0.2 : coupole, toit en tuiles vertes, cheminée, lanterneau, trappe."""
+    # Coupole (koubba) sur tambour carré
+    mb = MB()
+    S, hd = 2.2, 0.6
+    mb.box((0, 0, 0), (S, S, hd), "TN_WallPaint")
+    mb.box((-0.06, -0.06, hd), (S + 0.06, S + 0.06, hd + 0.1), "TN_Plaster_Trim")
+    r = S / 2 - 0.12
+    prof = [(r * math.cos(math.radians(a)), r * math.sin(math.radians(a))) for a in range(0, 91, 10)]
+    with mb.at(S / 2, S / 2, hd + 0.1):
+        mb.lathe([(r + 0.04, 0.0), (r + 0.04, 0.08)] + [(x, z + 0.08) for x, z in prof], "TN_WallPaint",
+                 seg=24, cap0=True, cap1=False)
+        mb.lathe([(0.05, r + 0.06), (0.07, r + 0.12), (0.03, r + 0.3), (0.012, r + 0.45)], "TN_Metal_Galva", seg=8)
+    kit.add("RoofStructures", "Dome_Koubba_220", mb, tags=["roof", "dome", "koubba", "traditional", "white"],
+            meta=dict(width=S, depth=S, height=round(hd + 0.1 + r + 0.53, 3)))
+
+    # Toit pyramidal en tuiles vertes vernissées (couvre une cage d'escalier de 3 x 3 m)
+    mb = MB()
+    W, rise, ov = 3.0, 1.1, 0.3
+    mb.box((-ov, -ov, 0.0), (W + ov, W + ov, 0.12), "TN_Plaster_Trim")          # sous-face / génoise
+    R = (W / 2 + ov) * math.sqrt(2)                                              # pyramide à 4 pans
+    with mb.at(W / 2, W / 2, 0.12, rz=45):
+        mb.lathe([(R, 0.0), (R, 0.05), (0.0, 0.05 + rise)], "TN_Tile_Roof_Green", seg=4, smooth=False)
+        for k in (1, 2):                                                         # rangs de tuiles (ressauts)
+            f = k / 3
+            mb.lathe([(R * (1 - f) + 0.03, 0.05 + rise * f - 0.03), (R * (1 - f) + 0.03, 0.05 + rise * f),
+                      (R * (1 - f) - 0.02, 0.05 + rise * f + 0.02)], "TN_Tile_Roof_Green", seg=4, smooth=False)
+    with mb.at(W / 2, W / 2, 0.0):                                               # épi de faîtage
+        mb.lathe([(0.08, 0.17 + rise - 0.04), (0.06, 0.17 + rise + 0.1), (0.0, 0.17 + rise + 0.2)],
+                 "TN_Tile_Green", seg=8)
+    kit.add("RoofStructures", "HipRoof_GreenTile_300", mb, tags=["roof", "tile", "green", "hip", "villa"],
+            meta=dict(width=W, depth=W, overhang=ov, placement="on top of a 3x3 stair room (TopEquipment anchor)"))
+
+    add = lambda v, mb, tags, meta=None: kit.add("RoofEquipment", v, mb, tags=["roof_equipment"] + tags, meta=meta or {})
+    # Souche de ventilation maçonnée avec chapeau sur plots
+    mb = MB()
+    mb.box((-0.28, -0.28, 0), (0.28, 0.28, 1.1), "TN_WallPaint")
+    mb.box((-0.32, -0.32, 1.1), (0.32, 0.32, 1.15), "TN_Plaster_Trim")
+    for x in (-0.22, 0.14):
+        for y in (-0.22, 0.14):
+            mb.box((x, y, 1.15), (x + 0.08, y + 0.08, 1.35), "TN_Brick")
+    mb.box((-0.36, -0.36, 1.35), (0.36, 0.36, 1.42), "TN_Concrete")
+    add("VentStack_Masonry", mb, ["chimney", "vent", "masonry"], dict(footprint=0.56))
+    # Lanterneau (dôme en polycarbonate sur costière)
+    mb = MB()
+    mb.box((-0.6, -0.6, 0), (0.6, 0.6, 0.25), "TN_WallPaint")
+    mb.box((-0.64, -0.64, 0.25), (0.64, 0.64, 0.29), "TN_Alu_Frame")
+    mb.prism([(-0.6, -0.6), (0.6, -0.6), (0.6, 0.6), (-0.6, 0.6)], 0.29, 0.32, "TN_Glass_Frosted", plane="XY")
+    q = math.sqrt(2)
+    with mb.at(0, 0, 0.32, rz=45):
+        mb.lathe([(0.6 * q, 0.0), (0.5 * q, 0.12), (0.3 * q, 0.22), (0.0, 0.26)], "TN_Glass_Frosted",
+                 seg=4, smooth=False, cap0=False)
+    add("Skylight_Dome", mb, ["skylight", "lanterneau", "glass"], dict(footprint=1.28))
+    # Trappe d'accès (costière + couvercle métallique)
+    mb = MB()
+    mb.box((-0.45, -0.45, 0), (0.45, 0.45, 0.3), "TN_WallPaint")
+    mb.box((-0.5, -0.5, 0.3), (0.5, 0.5, 0.36), "TN_Metal_Painted")
+    for y in (-0.25, 0.0, 0.25):
+        mb.box((-0.45, y - 0.02, 0.36), (0.45, y + 0.02, 0.38), "TN_Metal_Painted")
+    mb.box((0.38, -0.08, 0.36), (0.42, 0.08, 0.42), "TN_Metal_Galva")
+    add("RoofHatch", mb, ["hatch", "access", "metal"], dict(footprint=1.0))
+
+
+def build(kit):
+    build_slabs(kit)
+    build_parapets(kit)
+    build_structures(kit)
+    build_equipment(kit)
+    build_extras(kit)

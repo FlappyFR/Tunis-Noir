@@ -770,3 +770,20 @@ Menu **Tunis Noir > Essais > Lancer tous les essais**. Le jeu démarre dans la s
 - Le PC a manqué de mémoire pendant la première série complète, arrêtée en route. Elle a été refaite par paquets.
 - Le document dit que l'option « Interpolate » d'Unity ne change pas la conduite. C'est faux ici : 18 cm et 0,7 km/h d'écart. D'où l'affichage fluide, qui ne touche pas à la physique.
 - **Corrigé : bruit de sirène dans les virages**. C'était le « chant » des pneus : presque une seule note, jouée par quatre roues à la fois. Les trois sons sont refaits à partir d'un vrai enregistrement, sans note. Mesuré en virage : la note passe de 22 % à 12-13 % du son.
+
+## Modèles réalistes (nuit du 28 au 29 décembre 2026)
+
+Demande : refaire tous les modèles de la bibliothèque de La Goulette avec `MODELES_REALISTES.md`, dans Blender seulement. Unity n'est pas touché.
+
+**Pourquoi la première bibliothèque était plate** (les cinq questions du document, dans l'ordre) :
+
+1. Les matières étaient bien posées et leurs images trouvées. Mais **43 textures sur 84 étaient calculées par ordinateur** (rubrique « procédural » d'ambientCG), dont l'enduit et la brique principaux. Aucune photo derrière, donc un aspect de dessin animé.
+2. La normal map passait par le bon nœud, en « Non-Color ». Son effet était correct mais trop faible.
+3. Les UV existaient, à la bonne échelle.
+4. **La hauteur était presque oubliée** : elle servait seulement de petit relief, à un tiers de sa force, et jamais pour mélanger deux matières.
+5. **La scène n'avait ni soleil, ni ciel, ni reflets** : le fichier s'ouvrait en vue « Solide », avec des images réduites. Impossible de juger.
+
+En plus : la couleur des photos était ramenée au gris puis teintée d'une couleur unie, la rugosité variait à peine, la saleté n'était que sur les murs, et les triangles partaient dans des détails invisibles (2 166 pour une fenêtre moyenne, contre 500 à 900 demandés).
+
+- Retiré à la demande : tous les véhicules (5 bateaux, kayak, remorque à bateau, vélo, mobylette). Il reste 997 modèles, classés dans `TRI_MODELES.csv`.
+- Gardés, car ce ne sont pas des véhicules : charrettes de marchand, chariot de marché, brouette, benne. À dire si vous les vouliez aussi supprimés.

@@ -1,0 +1,465 @@
+"""Toits et terrasses : édicules, coupoles, pergolas, lanterneaux, réservoirs, linge, cheminées ; auvents de toile."""
+import math
+
+from . import roofs
+from .aides import brut, cadre, fer, pli, rnd_de, toile, tole
+from .core import MB
+from .neuf import Atelier, ancre, teintes
+
+PI = math.pi
+D, G, TRIM, MUR = "TN_Metal_Dark", "TN_Metal_Galva", "TN_Plaster_Trim", "TN_WallPaint"
+
+
+def toit_pans(mb, W, D_, h, mat="TN_Roof_Clay", deb=0.3, pignon=False):
+    """Toit de tuiles mécaniques à deux ou quatre pans, posé à z = 0 sur W x D (pivot bas-gauche avant)."""
+    x0, x1, y0, y1 = -deb, W + deb, -deb, D_ + deb
+    ym = (y0 + y1) / 2
+    e = 0.06
+    f0 = (y1 - y0) / 2 if not pignon else 0.0
+    A, B = (x0 + f0, ym, h), (x1 - f0, ym, h)
+    v = [(x0, y0, 0), (x1, y0, 0), (x1, y1, 0), (x0, y1, 0), A, B]
+    for q in ((v[0], v[1], v[5], v[4]), (v[2], v[3], v[4], v[5])):
+        _pan(mb, q, e, mat)
+    if pignon:
+        for x in (0.0, W - 0.15):
+            mb.prism([(0, 0), (D_, 0), (D_ / 2, h * D_ / (y1 - y0))], x, x + 0.15, MUR, plane="YZ")
+    else:
+        _pan(mb, (v[1], v[2], v[5]), e, mat)
+        _pan(mb, (v[3], v[0], v[4]), e, mat)
+    t = "TN_Terracotta" if mat == "TN_Roof_Clay" else mat
+    mb.cyl((A[0], ym, h + 0.02), (B[0], ym, h + 0.02), 0.09, t, seg=8)                     # faîtage
+    if not pignon:
+        for c, s in ((v[0], A), (v[1], B), (v[2], B), (v[3], A)):
+            mb.cyl((c[0], c[1], 0.04), (s[0], s[1], h + 0.02), 0.075, t, seg=8)
+    mb.box((x0 + 0.05, y0 + 0.05, -0.10), (x1 - 0.05, y1 - 0.05, -0.0), "TN_Wood_Brown")
+
+
+def _pan(mb, q, e, mat):
+    """Pan incliné d'épaisseur e, UV réels grâce à la normale."""
+    n = len(q)
+    v = [tuple(p) for p in q] + [(p[0], p[1], p[2] + e) for p in q]
+    f = [tuple(range(n - 1, -1, -1)), tuple(range(n, 2 * n))] + [(i, (i + 1) % n, n + (i + 1) % n, n + i) for i in range(n)]
+    brut(mb, v, f, mat)
+
+
+def coupole(mb, r, h, base="Carre", mat=MUR, cotes=0):
+    """Coupole blanche ou verte sur tambour, croissant exclu : boule de laiton simple."""
+    s = r + 0.12
+    if base == "Carre":
+        mb.box((-s, -s, 0), (s, s, 0.6), MUR)
+        mb.box((-s - 0.05, -s - 0.05, 0.6), (s + 0.05, s + 0.05, 0.68), TRIM)
+    else:
+        mb.lathe([(s, 0), (s, 0.6)], MUR, seg=8, smooth=False)
+        mb.lathe([(s + 0.06, 0.6), (s + 0.06, 0.68)], TRIM, seg=8, smooth=False)
+    prof = [(r * math.cos(PI / 2 * i / 7), 0.68 + h * math.sin(PI / 2 * i / 7)) for i in range(8)]
+    mb.lathe(prof, mat, seg=20, cap0=False)
+    if cotes:
+        for k in range(cotes):
+            a = 2 * PI * k / cotes
+            mb.sweep([(x * 1.01 * math.cos(a), x * 1.01 * math.sin(a), z) for x, z in prof[:-1]] + [(0, 0, prof[-1][1])], 0.025, mat, seg=5)
+    z = 0.68 + h
+    for rr, dz in ((0.07, 0.05), (0.05, 0.16), (0.03, 0.24)):
+        mb.dome((0, 0, z + dz - rr), rr, "TN_Metal_Brass", normal=(0, 0, 1), h=rr * 2, seg=8, steps=3)
+
+
+def pergola(mb, W=3.0, D_=2.5, h=2.4, couverture=None, mat="TN_Wood_White"):
+    for x in (0.08, W - 0.08):
+        for y in (-D_ + 0.08, -0.08):
+            mb.box((x - 0.05, y - 0.05, 0), (x + 0.05, y + 0.05, h), mat)
+    for y in (-D_ + 0.08, -0.08):
+        mb.box((-0.2, y - 0.04, h), (W + 0.2, y + 0.04, h + 0.14), mat)
+    n = round(W / 0.45)
+    for i in range(n + 1):
+        x = 0.05 + (W - 0.10) * i / n
+        mb.box((x - 0.025, -D_ - 0.2, h + 0.14), (x + 0.025, 0.1, h + 0.24), mat)
+    if couverture == "Reed":
+        mb.sheet(-0.1, W + 0.1, [(-D_ - 0.1 + (D_ + 0.15) * i / 5, h + 0.25) for i in range(6)], "TN_Reed", stepx=0.5, thick=0.015)
+    elif couverture == "Toile":
+        toile(mb, 0.0, W, [(0.05, h + 0.27), (-D_ * 0.33, h + 0.25), (-D_ * 0.66, h + 0.25), (-D_ - 0.1, h + 0.27)], "TN_Fabric_White", creux=0.05, n=6)
+
+
+def treille(mb, W=3.0, D_=2.5, h=2.3):
+    """Treille : tubes d'acier et fils, prête pour la vigne ou la bougainvillée."""
+    for x in (0.03, W - 0.03):
+        for y in (-D_ + 0.03, -0.03):
+            mb.tube((x, y, 0), (x, y, h), 0.025, "TN_Metal_Green", step=0.6)
+    for y in (-D_ + 0.03, -0.03):
+        mb.tube((0, y, h), (W, y, h), 0.02, "TN_Metal_Green", step=0.6)
+    for i in range(7):
+        x = i * W / 6
+        mb.tube((x, -D_, h + 0.02), (x, 0, h + 0.02), 0.006, G, seg=4, step=0.8)
+    for i in range(1, 5):
+        y = -D_ * i / 5
+        mb.tube((0, y, h + 0.03), (W, y, h + 0.03), 0.004, G, seg=4, step=0.8)
+    return [ancre("Vigne", "plant", (W / 2, -D_ / 2, h))]
+
+
+def edicule(mb, W=2.4, D_=2.6, h=2.5, toit="Plat", porte="PlankOld"):
+    """Sortie d'escalier en terrasse, mur blanc, porte de 80 x 200."""
+    from . import doors
+    from .g_portes import STYLES
+    x = (W - 0.8) / 2
+    for a, b in (((0, 0), (x, h)), ((x + 0.8, 0), (W, h)), ((x, 2.0), (x + 0.8, h))):
+        mb.box((a[0], 0, a[1]), (b[0], 0.2, b[1]), MUR)
+    mb.box((0, 0.2, 0), (0.2, D_, h), MUR)
+    mb.box((W - 0.2, 0.2, 0), (W, D_, h), MUR)
+    mb.box((0.2, D_ - 0.2, 0), (W - 0.2, D_, h), MUR)
+    garde = doors.STYLES
+    doors.STYLES = STYLES
+    try:
+        with mb.at(x, 0, 0):
+            doors.embed(mb, porte, 0.8, 2.0)
+    finally:
+        doors.STYLES = garde
+    if toit == "Plat":
+        mb.box((-0.08, -0.08, h), (W + 0.08, D_ + 0.08, h + 0.12), "TN_Concrete")
+    elif toit == "Pente":
+        mb.prism([(0.0, h), (D_, h), (D_, h + 0.55)], 0, W, MUR, plane="YZ")
+        with mb.at(0, 0, h + 0.02, rx=math.degrees(math.atan2(0.55, D_))):
+            mb.box((-0.12, -0.2, 0), (W + 0.12, D_ * 1.03, 0.05), "TN_Roof_Clay")
+    else:
+        mb.box((-0.05, -0.05, h), (W + 0.05, D_ + 0.05, h + 0.08), TRIM)
+        with mb.at(W / 2, D_ / 2, h + 0.08):
+            mb.lathe([(W * 0.42 * math.cos(PI / 2 * i / 6), W * 0.42 * math.sin(PI / 2 * i / 6)) for i in range(7)], MUR, seg=18, cap0=False)
+
+
+def chateau_eau(mb, mat="TN_Tank_Plastic", n=1, pied=True):
+    """Réservoirs de terrasse sur support maçonné ou fer."""
+    for i in range(n):
+        x = i * 1.25
+        z = 0.0
+        if pied:
+            z = 0.9
+            for sx in (-0.42, 0.42):
+                for sy in (-0.42, 0.42):
+                    mb.box((x + sx - 0.025, sy - 0.025, 0), (x + sx + 0.025, sy + 0.025, z), D)
+            for a, b in (((x - 0.48, -0.46), (x + 0.48, -0.40)), ((x - 0.48, 0.40), (x + 0.48, 0.46)), ((x - 0.48, -0.03), (x + 0.48, 0.03))):
+                mb.box((a[0], a[1], z), (b[0], b[1], z + 0.05), D)
+            z += 0.05
+        with mb.at(x, 0, z):
+            mb.lathe([(0.50, 0), (0.52, 0.05), (0.52, 0.35), (0.50, 0.37), (0.52, 0.39), (0.52, 0.72), (0.50, 0.74), (0.52, 0.76), (0.50, 1.0), (0.30, 1.14), (0.22, 1.15), (0.22, 1.19), (0.0, 1.20)], mat, seg=18)
+        mb.tube((x + 0.5, 0, z + 0.08), (x + 0.66, 0, z + 0.08), 0.016, "TN_Plastic_White", seg=6)
+        mb.tube((x + 0.66, 0, z + 0.08), (x + 0.66, 0, 0), 0.016, "TN_Plastic_White", seg=6, step=0.5)
+
+
+def cuve_beton(mb):
+    mb.box((-0.9, -0.7, 0), (0.9, 0.7, 0.25), MUR)
+    mb.box((-0.8, -0.6, 0.25), (0.8, 0.6, 1.25), "TN_Wall_Roughcast")
+    mb.box((-0.86, -0.66, 1.25), (0.86, 0.66, 1.35), "TN_Concrete")
+    mb.box((-0.3, -0.3, 1.35), (0.3, 0.3, 1.41), "TN_Metal_Grey")
+    mb.tube((0.84, 0, 0.35), (0.84, 0, 0.0), 0.02, G, seg=6)
+
+
+def chauffe_eau_solaire(mb):
+    """Capteur plan et ballon horizontal, très courant sur les toits."""
+    a = math.radians(38)
+    with mb.at(0, 0, 0.12, rx=38):
+        mb.box((-0.95, 0, 0), (0.95, 1.9, 0.09), "TN_Alu_Frame")
+        mb.box((-0.91, 0.04, 0.09), (0.91, 1.86, 0.094), "TN_Solar_Panel")
+    zt = 0.12 + 1.9 * math.sin(a)
+    yt = 1.9 * math.cos(a)
+    mb.cyl((-0.85, yt + 0.12, zt + 0.22), (0.85, yt + 0.12, zt + 0.22), 0.27, "TN_Metal_White", seg=16)
+    for x in (-0.86, 0.80):
+        mb.cyl((x, yt + 0.12, zt + 0.22), (x + 0.06, yt + 0.12, zt + 0.22), 0.28, "TN_Metal_Grey", seg=16)
+    for x in (-0.7, 0.7):
+        mb.beam((x, yt + 0.12, zt - 0.05), (x, yt + 0.12, 0), 0.04, 0.04, G)
+        mb.beam((x, 0.02, 0.03), (x, yt + 0.12, 0.03), 0.04, 0.03, G)
+        mb.beam((x, yt + 0.12, 0.05), (x, yt * 0.6, zt * 0.62), 0.03, 0.03, G)
+    mb.sweep([(0.93, yt, zt), (1.0, yt + 0.05, zt + 0.1), (0.95, yt + 0.12, zt + 0.2)], 0.014, D, seg=6)
+
+
+def cheminee(mb, kind):
+    if kind == "Four":                                                          # conduit de four ou de restaurant
+        mb.cyl((0, 0, 0), (0, 0, 2.2), 0.16, G, seg=12)
+        for z in (0.7, 1.45):
+            mb.cyl((0, 0, z), (0, 0, z + 0.05), 0.172, G, seg=12)
+        mb.lathe([(0.17, 2.26), (0.30, 2.28), (0.02, 2.48)], G, seg=12)
+        for k in range(3):
+            a = 2 * PI * k / 3
+            mb.beam((0.14 * math.cos(a), 0.14 * math.sin(a), 2.18), (0.2 * math.cos(a), 0.2 * math.sin(a), 2.29), 0.015, 0.006, G)
+    elif kind == "Maconnee":
+        mb.box((-0.3, -0.25, 0), (0.3, 0.25, 1.0), MUR)
+        mb.box((-0.36, -0.31, 1.0), (0.36, 0.31, 1.08), TRIM)
+        for x in (-0.14, 0.14):
+            with mb.at(x, 0, 1.08):
+                mb.lathe([(0.10, 0), (0.09, 0.30), (0.11, 0.33), (0.09, 0.34)], "TN_Terracotta", seg=10)
+    else:                                                                       # Mitre à lames : ventilation de cage d'escalier
+        mb.box((-0.3, -0.3, 0), (0.3, 0.3, 0.7), MUR)
+        for i in range(4):
+            z = 0.75 + i * 0.09
+            mb.box((-0.33, -0.33, z), (0.33, 0.33, z + 0.025), "TN_Concrete")
+        for sx in (-0.26, 0.26):
+            for sy in (-0.26, 0.26):
+                mb.box((sx - 0.03, sy - 0.03, 0.7), (sx + 0.03, sy + 0.03, 1.1), "TN_Concrete")
+        mb.box((-0.38, -0.38, 1.1), (0.38, 0.38, 1.18), "TN_Concrete")
+
+
+def lanterneau(mb, W=1.6, D_=2.2):
+    mb.box((0, 0, 0), (W, 0.12, 0.35), MUR)
+    mb.box((0, D_ - 0.12, 0), (W, D_, 0.35), MUR)
+    mb.box((0, 0.12, 0), (0.12, D_ - 0.12, 0.35), MUR)
+    mb.box((W - 0.12, 0.12, 0), (W, D_ - 0.12, 0.35), MUR)
+    h = 0.55
+    for i in range(5):
+        y = 0.03 + (D_ - 0.06) * i / 4
+        for s in (0, 1):
+            a, b = ((0.02, y, 0.36), (W / 2, y, 0.36 + h)) if s == 0 else ((W - 0.02, y, 0.36), (W / 2, y, 0.36 + h))
+            mb.beam(a, b, 0.035, 0.035, "TN_Metal_White")
+    mb.box((W / 2 - 0.03, 0, 0.36 + h - 0.02), (W / 2 + 0.03, D_, 0.36 + h + 0.03), "TN_Metal_White")
+    for s in (0, 1):
+        x0, x1 = (0.0, W / 2) if s == 0 else (W, W / 2)
+        q = [(x0, 0, 0.375), (x0, D_, 0.375), (x1, D_, 0.375 + h), (x1, 0, 0.375 + h)]
+        brut(mb, q + [(a, b, c + 0.006) for a, b, c in q], [(3, 2, 1, 0), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)], "TN_Glass")
+
+
+def linge(mb, W=3.0, pieces=("Drap", "Chemise", "Serviette", "Drap"), h=1.75, poteaux=True):
+    """Linge qui sèche : drap, serviettes, maillots pendus à un fil."""
+    r = rnd_de("linge" + "".join(pieces))
+    if poteaux:
+        for x in (0.0, W):
+            mb.tube((x, 0, 0), (x, 0, h + 0.05), 0.02, G, step=0.6)
+            mb.beam((x, -0.25, h + 0.03), (x, 0.25, h + 0.03), 0.03, 0.03, G)
+    ys = (-0.2, 0.2) if poteaux else (0.0,)
+    for y in ys:
+        mb.sweep([(W * i / 6, y, h + 0.02 - 0.05 * math.sin(PI * i / 6)) for i in range(7)], 0.003, "TN_Plastic_White", seg=4)
+    x = 0.12
+    T = ("TN_Fabric_White", "TN_Fabric_Sky", "TN_Fabric_Stripes", "TN_Fabric_Pink", "TN_Towel", "TN_Fabric_Beige")
+    for i, p in enumerate(pieces):
+        y = ys[i % len(ys)]
+        w, hh = {"Drap": (0.85, 1.15), "Serviette": (0.45, 0.75), "Chemise": (0.5, 0.62), "Pantalon": (0.36, 0.85), "Maillot": (0.5, 0.6)}[p]
+        if x + w > W - 0.05:
+            break
+        zt = h - 0.04
+        m = r.choice(T)
+        if p in ("Chemise", "Maillot"):
+            pts = [(x + 0.12, zt - hh), (x + w - 0.12, zt - hh), (x + w - 0.12, zt - 0.22), (x + w - 0.03, zt - 0.30), (x + w, zt - 0.18), (x + w - 0.14, zt), (x + 0.14, zt), (x, zt - 0.18), (x + 0.03, zt - 0.30), (x + 0.12, zt - 0.22)]
+            mb.slab(pts, y - 0.006, y + 0.006, m)
+        elif p == "Pantalon":
+            mb.slab([(x, zt - hh), (x + 0.15, zt - hh), (x + 0.18, zt - 0.32), (x + 0.21, zt - hh), (x + 0.36, zt - hh), (x + 0.34, zt), (x + 0.02, zt)], y - 0.006, y + 0.006, "TN_Fabric_Blue")
+        else:
+            pli(mb, x, x + w, zt - hh, zt, y, m, n=5, amp=0.018, lignes=4)
+        for xx in (x + 0.08, x + w - 0.08):
+            mb.box((xx - 0.006, y - 0.012, zt - 0.03), (xx + 0.006, y + 0.012, zt + 0.05), "TN_Wood")
+        x += w + r.uniform(0.08, 0.2)
+
+
+def linge_fenetre(mb, w=1.6):
+    """Étendoir de fenêtre : deux bras et quatre fils, quelques pièces."""
+    for x in (0.0, w):
+        mb.beam((x, 0, 0), (x, -0.55, 0.0), 0.02, 0.02, G)
+        mb.beam((x, 0, -0.25), (x, -0.45, 0.0), 0.012, 0.012, G)
+    for i in range(4):
+        y = -0.14 - i * 0.13
+        mb.tube((0, y, 0), (w, y, 0), 0.003, "TN_Plastic_White", seg=4, step=0.8)
+    for x0, ww, hh, y, m in ((0.08, 0.5, 0.8, -0.53, "TN_Fabric_Sky"), (0.72, 0.42, 0.6, -0.40, "TN_Towel"), (1.18, 0.34, 0.55, -0.53, "TN_Fabric_Pink")):
+        pli(mb, x0, x0 + ww, -hh, 0.0, y, m, n=4, amp=0.014, lignes=3)
+
+
+def pigeonnier(mb):
+    mb.box((0, 0, 0.5), (1.6, 1.0, 1.7), "TN_Wood_Planks")
+    for x in (0.08, 1.52):
+        for y in (0.08, 0.92):
+            mb.box((x - 0.04, y - 0.04, 0), (x + 0.04, y + 0.04, 0.5), "TN_Wood_Planks")
+    for i in range(4):
+        for k in range(2):
+            x, z = 0.2 + i * 0.4, 0.8 + k * 0.45
+            mb.box((x - 0.08, -0.012, z), (x + 0.08, 0.0, z + 0.18), "TN_Plastic_Black")
+            mb.box((x - 0.11, -0.12, z - 0.03), (x + 0.11, 0.0, z - 0.01), "TN_Wood_Planks")
+    with mb.at(0, 0, 1.7, rx=8):
+        mb.box((-0.1, -0.15, 0), (1.7, 1.15, 0.03), "TN_Corrugated_Old")
+
+
+def antennes(mb):
+    """Mât d'antennes râteau et vieux câbles."""
+    mb.tube((0, 0, 0), (0, 0, 3.2), 0.02, G, step=0.8)
+    mb.lathe([(0.14, 0), (0.12, 0.03), (0.03, 0.05)], G, seg=8)
+    for z, L, rz in ((3.0, 1.3, 20), (2.3, 1.0, 140)):
+        with mb.at(0, 0, z, rz=rz):
+            mb.beam((-0.2, 0, 0), (L - 0.2, 0, 0), 0.02, 0.02, "TN_Alu_Frame")
+            n = 9
+            for i in range(n):
+                x = -0.15 + i * (L - 0.1) / n
+                q = 0.36 - 0.018 * i
+                mb.beam((x, -q, 0), (x, q, 0), 0.008, 0.008, "TN_Alu_Frame")
+    for k in range(3):
+        a = 2 * PI * k / 3
+        mb.tube((0, 0, 2.0), (0.9 * math.cos(a), 0.9 * math.sin(a), 0.02), 0.003, G, seg=4, step=2)
+
+
+def bassine_terrasse(mb, kind):
+    r = rnd_de(kind)
+    if kind == "Parpaings":
+        for i in range(9):
+            with mb.at((i % 3) * 0.42 + r.uniform(-0.02, 0.02), 0, (i // 3) * 0.2, rz=r.uniform(-4, 4)):
+                mb.box((0, 0, 0), (0.4, 0.2, 0.2), "TN_Concrete")
+                for x in (0.06, 0.23):
+                    mb.box((x, -0.002, 0.04), (x + 0.11, 0.0, 0.16), "TN_Plastic_Black")
+    elif kind == "Carreaux":
+        for i in range(4):
+            mb.box((i * 0.32, 0, 0), (i * 0.32 + 0.3, 0.3, 0.08 + 0.09 * r.random() * 3), "TN_Tile_Floor")
+    else:                                                                       # vieux matelas roulé, cageots
+        mb.cyl((0, 0.22, 0.22), (1.1, 0.22, 0.22), 0.22, "TN_Fabric_Stripes", seg=12)
+        mb.cyl((0.3, 0.22, 0.22), (0.34, 0.22, 0.22), 0.226, "TN_Rope", seg=12)
+        mb.cyl((0.75, 0.22, 0.22), (0.79, 0.22, 0.22), 0.226, "TN_Rope", seg=12)
+
+
+# --------------------------------------------------------------------------- #
+# Auvents de toile (rue commerçante) : pivot au milieu, contre le mur
+# --------------------------------------------------------------------------- #
+def store_banne(mb, W, av, mat, feston=True, coffre=True):
+    x0, x1 = -W / 2, W / 2
+    p = [(-0.06, 0.02), (-av * 0.35, -0.02 - av * 0.12), (-av * 0.7, -0.02 - av * 0.27), (-av, -0.02 - av * 0.42)]
+    toile(mb, x0, x1, p, mat, creux=0.03, n=max(6, round(W * 4)), lambrequin=0.22, feston=round(W * 3) if feston else 0)
+    zb = p[-1][1]
+    mb.tube((x0, -av, zb), (x1, -av, zb), 0.018, "TN_Metal_White", seg=6, step=0.8)
+    if coffre:
+        mb.cyl((x0 - 0.03, -0.07, 0.05), (x1 + 0.03, -0.07, 0.05), 0.06, "TN_Metal_White", seg=10)
+    for x in (x0 + 0.12, x1 - 0.12):                                            # bras articulés
+        s = 1 if x < 0 else -1
+        c = (x + s * 0.45, -av * 0.5, -0.30)
+        mb.beam((x, -0.04, -0.12), c, 0.03, 0.03, "TN_Metal_White")
+        mb.beam(c, (x, -av + 0.03, zb - 0.02), 0.026, 0.026, "TN_Metal_White")
+        mb.box((x - 0.04, -0.05, -0.2), (x + 0.04, 0, 0.06), "TN_Metal_White")
+
+
+def corbeille(mb, W, mat, av=0.8, h=0.7):
+    """Corbeille (capote en quart de sphère) au-dessus d'une vitrine ou d'une porte."""
+    n, m = 10, 7
+    rows = []
+    for i in range(m + 1):
+        a = PI / 2 * i / m
+        rows.append([(-W / 2 * math.cos(PI * j / n), -av * math.sin(PI * j / n) * math.cos(a) - 0.0, h * math.sin(a) * (0.25 + 0.75 * math.sin(PI * j / n)) if 0 < j < n else h * math.sin(a) * 0.25) for j in range(n + 1)])
+    mb.grid(rows, mat, thick=0.004)
+    nn = 24
+    haut = [(-W / 2 * math.cos(PI * j / nn), -av * math.sin(PI * j / nn), 0.0) for j in range(nn + 1)]
+    bas = [(x, y, -0.16 * (0.75 + 0.25 * abs(math.sin(j * PI / 3)))) for j, (x, y, z) in enumerate(haut)]
+    mb.grid([bas, haut], mat, thick=0.003, smooth=False)
+    mb.sweep(haut, 0.012, "TN_Metal_White", seg=6)
+
+
+def auvent_poteaux(mb, W, av, mat, h=2.6, pente=0.35, cotes=False):
+    """Grande toile de café sur poteaux, pivot au pied du mur (photos des terrasses)."""
+    n = max(6, round(W * 2.5))
+    p = [(0.0, h + pente), (-av * 0.33, h + pente * 0.66), (-av * 0.66, h + pente * 0.33), (-av, h)]
+    toile(mb, 0, W, p, mat, creux=0.06, n=n, lambrequin=0.28, feston=round(W * 2))
+    k = max(2, round(W / 2.2) + 1)
+    for i in range(k):
+        x = 0.05 + (W - 0.1) * i / (k - 1)
+        mb.tube((x, -av + 0.02, 0), (x, -av + 0.02, h), 0.025, "TN_Metal_White", step=0.6)
+        mb.box((x - 0.08, -av - 0.06, 0), (x + 0.08, -av + 0.1, 0.012), "TN_Metal_White")
+        mb.tube((x, -av + 0.02, h - 0.02), (x, 0, h + pente - 0.03), 0.016, "TN_Metal_White", step=0.9)
+    mb.tube((0, -av + 0.02, h), (W, -av + 0.02, h), 0.02, "TN_Metal_White", step=0.9)
+    mb.tube((0, -0.02, h + pente - 0.02), (W, -0.02, h + pente - 0.02), 0.02, "TN_Metal_White", step=0.9)
+    if cotes:                                                                   # bâche transparente d'hiver
+        for i in range(k - 1):
+            a, b = 0.05 + (W - 0.1) * i / (k - 1), 0.05 + (W - 0.1) * (i + 1) / (k - 1)
+            mb.sheet(a + 0.03, b - 0.03, [(-av + 0.02, 0.05), (-av + 0.0, h * 0.5), (-av + 0.02, h - 0.05)], "TN_Glass_Frosted", stepx=0.6, thick=0.003)
+    return [((x - 0.05, -av - 0.03, 0), (x + 0.05, -av + 0.07, h)) for x in [0.05 + (W - 0.1) * i / (k - 1) for i in range(k)]]
+
+
+def voile(mb, W=4.0, L=3.0, mat="TN_Fabric_White"):
+    """Voile d'ombrage tendue entre deux façades (ruelles)."""
+    n = 10
+    rows = []
+    for i in range(n + 1):
+        u = i / n
+        r = []
+        for j in range(n + 1):
+            v = j / n
+            inx = 0.12 * W * math.sin(PI * u) * (1 if v < 0.5 else -1) * abs(1 - 2 * v)
+            iny = 0.12 * L * math.sin(PI * v) * (1 if u < 0.5 else -1) * abs(1 - 2 * u)
+            r.append((W * v + inx, -L * (1 - u) + iny, 0.35 * ((2 * u - 1) * (2 * v - 1)) - 0.25 * math.sin(PI * u) * math.sin(PI * v)))
+        rows.append(r)
+    mb.grid(rows, mat, thick=0.003)
+    for x, y, z, dx, dy in ((0, 0, -0.35, -0.3, 0.2), (W, 0, 0.35, 0.3, 0.2), (0, -L, 0.35, -0.3, -0.2), (W, -L, -0.35, 0.3, -0.2)):
+        mb.tube((x, y, z), (x + dx, y + dy, z + 0.12), 0.004, G, seg=4, step=1)
+
+
+def auvent_natte(mb, W=2.4, av=1.3):
+    """Auvent de canisse sur perches."""
+    with mb.at(0, 0, 0, rx=14):
+        mb.sheet(-W / 2, W / 2, [(-av + av * i / 4, 0.02) for i in range(5)], "TN_Reed", stepx=0.4, thick=0.014)
+        for x in (-W / 2 + 0.1, 0, W / 2 - 0.1):
+            mb.cyl((x, -av - 0.05, 0), (x, 0, 0), 0.022, "TN_Wood_Planks", seg=6)
+        for y in (-av + 0.08, -av * 0.45):
+            mb.cyl((-W / 2 - 0.05, y, -0.03), (W / 2 + 0.05, y, -0.03), 0.02, "TN_Wood_Planks", seg=6)
+    for x in (-W / 2 + 0.1, W / 2 - 0.1):
+        mb.beam((x, -0.02, -0.85), (x, -av * 0.85, -0.26), 0.035, 0.035, "TN_Wood_Planks")
+
+
+def auvent_verre(mb, W=2.0, av=1.1):
+    """Marquise de fer et de verre (villas italiennes)."""
+    n = 4
+    for i in range(n + 1):
+        x = -W / 2 + W * i / n
+        mb.beam((x, 0, 0.30), (x, -av, 0.0), 0.03, 0.03, D)
+    for y, z in ((0.0, 0.30), (-av, 0.0), (-av * 0.5, 0.15)):
+        mb.box((-W / 2 - 0.015, y - 0.015, z - 0.015), (W / 2 + 0.015, y + 0.015, z + 0.015), D)
+    q = [(-W / 2, 0, 0.318), (-W / 2, -av, 0.018), (W / 2, -av, 0.018), (W / 2, 0, 0.318)]
+    brut(mb, q + [(a, b, c + 0.006) for a, b, c in q], [(3, 2, 1, 0), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)], "TN_Glass")
+    from .aides import volute
+    for s in (-1, 1):
+        x = s * (W / 2 - 0.05)
+        v = volute(0, 0, 0.16, 1, 1.4, 90, 12)
+        for (a, b), (c, d) in zip(v, v[1:]):
+            mb.beam((x, -0.30 + a, -0.06 + b), (x, -0.30 + c, -0.06 + d), 0.014, 0.014, D)
+        mb.beam((x, 0, -0.45), (x, -av * 0.75, 0.05), 0.02, 0.02, D)
+    for i in range(round(W / 0.12)):
+        x = -W / 2 + 0.06 + i * 0.12
+        mb.prism([(x - 0.05, -0.015), (x + 0.05, -0.015), (x, -0.10)], -av - 0.012, -av - 0.004, D)
+
+
+def tonnelle_tole(mb, W=3.0, av=1.6):
+    """Avancée de tôle sur cornières (garages, ateliers)."""
+    tole_y = [(-av + av * i / 4, 0.0 - 0.0 + 0.28 * i / 4) for i in range(5)]
+    tole(mb, 0, W, tole_y, "TN_Corrugated", thick=0.004)
+    for x in (0.05, W / 2, W - 0.05):
+        mb.beam((x, 0, 0.25), (x, -av + 0.05, -0.03), 0.04, 0.04, G)
+        mb.beam((x, 0, -0.55), (x, -av * 0.8, 0.0), 0.035, 0.035, G)
+
+
+def build(kit):
+    r = Atelier(kit, "RoofStructures", etages="toit")
+    for W, D_, h in ((4.0, 3.0, 1.1), (6.0, 4.0, 1.5), (8.0, 5.0, 1.9)):
+        r(f"HipRoof_Clay_W{int(W * 100)}", lambda mb, W=W, D_=D_, h=h: toit_pans(mb, W, D_, h), ["roof", "hip", "tiles", "italian", "identity"], width=W, depth=D_, height=h, couleurs=teintes("TN_Roof_Clay", "TN_Tile_Green"))
+        r(f"GableRoof_Clay_W{int(W * 100)}", lambda mb, W=W, D_=D_, h=h: toit_pans(mb, W, D_, h, pignon=True), ["roof", "gable", "tiles"], width=W, depth=D_, height=h, collision="bbox")
+    r("Dome_Drum_R110", lambda mb: coupole(mb, 1.1, 1.0, "Octo"), ["dome", "white"], radius=1.1)
+    r("Dome_Ribbed_Green_R140", lambda mb: coupole(mb, 1.4, 1.5, "Octo", "TN_Tile_Green", 16), ["dome", "green"], radius=1.4, poids=0.2)
+    r("Dome_Square_R160", lambda mb: coupole(mb, 1.6, 1.35, "Carre"), ["dome", "white"], radius=1.6)
+    r("Pergola_White_W300", pergola, ["pergola", "wood"], width=3.0, depth=2.5, collision="boxes")
+    r("Pergola_Reed_W300", lambda mb: pergola(mb, couverture="Reed", mat="TN_Wood_Brown"), ["pergola", "reed", "identity"], width=3.0, depth=2.5, collision="boxes")
+    r("Pergola_Canvas_W300", lambda mb: pergola(mb, couverture="Toile"), ["pergola", "canvas"], width=3.0, depth=2.5, collision="boxes")
+    r("Trellis_W300", treille, ["pergola", "trellis"], width=3.0, depth=2.5, collision="none")
+    for t, en, p in (("Plat", "Flat", "PlankOld"), ("Pente", "Tiled", "PlankOld"), ("Coupole", "Domed", "TechLouvre")):
+        r(f"StairHead_{en}", lambda mb, t=t, p=p: edicule(mb, toit=t, porte=p), ["stair_head", "roof_access"], width=2.4, depth=2.6, collision="boxes")
+    r("Skylight_Gabled_W160", lanterneau, ["skylight", "glass"], width=1.6, depth=2.2, collision="bbox")
+    e = Atelier(kit, "RoofEquipment", etages="toit")
+    e("Tank_Stand", lambda mb: chateau_eau(mb, "TN_Plastic_White"), ["tank", "water", "typical"], couleurs=teintes("TN_Plastic_White", "TN_Plastic_Blue", "TN_Plastic_Black"))
+    e("Tank_Pair", lambda mb: chateau_eau(mb, n=2, pied=False), ["tank", "water"])
+    e("Tank_Concrete", cuve_beton, ["tank", "water", "old"])
+    e("SolarHeater", chauffe_eau_solaire, ["solar", "water_heater", "typical"])
+    for k, en in (("Four", "Flue"), ("Maconnee", "Masonry"), ("Mitre", "Vent")):
+        e(f"Chimney_{en}", lambda mb, k=k: cheminee(mb, k), ["chimney"])
+    e("AerialMast", antennes, ["antenna", "mast"])
+    e("PigeonLoft", pigeonnier, ["pigeon", "loft", "identity"])
+    v = Atelier(kit, "RoofLife", etages="toit", collision="none")
+    v("Laundry_Sheets_W300", linge, ["laundry", "fabric", "identity"])
+    v("Laundry_Clothes_W300", lambda mb: linge(mb, pieces=("Chemise", "Pantalon", "Maillot", "Serviette", "Chemise")), ["laundry", "fabric", "identity"])
+    v("Laundry_Street_W400", lambda mb: linge(mb, 4.0, ("Serviette", "Drap", "Maillot", "Pantalon", "Drap", "Serviette"), h=0.0, poteaux=False), ["laundry", "fabric", "alley", "identity"])
+    v("Laundry_Window_W160", linge_fenetre, ["laundry", "window"], opening="WL")
+    for k, en in (("Parpaings", "BlockPile"), ("Carreaux", "TilePile"), ("Matelas", "Mattress")):
+        v(f"Clutter_{en}", lambda mb, k=k: bassine_terrasse(mb, k), ["clutter", "roof"])
+    a = Atelier(kit, "Awnings", etages="rdc", collision="none", placement="shop_top")
+    T = ("TN_Fabric_Red", "TN_Fabric_Blue", "TN_Fabric_Green", "TN_Fabric_Stripes", "TN_Fabric_Beige", "TN_Fabric_White")
+    for W in (2.4, 3.6):
+        a(f"Folding_W{int(W * 100)}", lambda mb, W=W: store_banne(mb, W, 1.3, T[0]), ["awning", "toile", "folding", "identity"], width=W, projection=1.3, couleurs=teintes(*T))
+    a("Basket_W160", lambda mb: corbeille(mb, 1.6, T[0]), ["awning", "basket", "toile"], width=1.6, projection=0.8, couleurs=teintes(*T))
+    for en, W, av, cot in (("W400", 4.0, 2.6, False), ("W600", 6.0, 3.0, False), ("Winter_W400", 4.0, 2.6, True)):
+        mb = MB()
+        b = auvent_poteaux(mb, W, av, T[5], cotes=cot)
+        kit.add("Awnings", f"Terrace_{en}", mb, tags=["awning", "terrace", "toile", "cafe", "identity"],
+                meta=dict(width=W, projection=av, collision_boxes=b, etages="rdc", placement="facade_foot", style="goulette", standing="moyen", poids=1.0, couleurs=teintes(T[5], *T[:5])))
+    a("ShadeSail_W400", voile, ["shade_sail", "toile", "alley"], width=4.0, placement="alley", couleurs=teintes(T[5], T[1], T[4]))
+    a("Reed_W240", auvent_natte, ["awning", "reed", "identity"], width=2.4, projection=1.3)
+    a("GlassMarquee_W200", auvent_verre, ["awning", "marquee", "glass", "wrought"], width=2.0, projection=1.1, style="italien")
+    a("SheetLeanTo_W300", tonnelle_tole, ["awning", "sheet", "workshop"], width=3.0, projection=1.6)

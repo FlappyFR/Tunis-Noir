@@ -1,0 +1,181 @@
+{
+ "nom": "Decals_Mur",
+ "taille_m": [
+  4,
+  4
+ ],
+ "pixels": [
+  4096,
+  4096
+ ],
+ "pixels_par_m": 1024.0,
+ "profondeur_mm": 6.1,
+ "cartes": [
+  "Couleur",
+  "Hauteur",
+  "Normal",
+  "Occlusion",
+  "Opacite",
+  "Rugosite"
+ ],
+ "zones_m": {
+  "coulures_a": [
+   0.0,
+   0.0,
+   1.3,
+   1.18
+  ],
+  "coulures_b": [
+   1.32,
+   0.0,
+   2.62,
+   1.18
+  ],
+  "fuite": [
+   2.64,
+   0.0,
+   2.94,
+   1.18
+  ],
+  "rouille_a": [
+   2.96,
+   0.0,
+   3.3,
+   1.18
+  ],
+  "rouille_b": [
+   3.32,
+   0.0,
+   3.64,
+   1.18
+  ],
+  "rouille_c": [
+   3.66,
+   0.0,
+   3.98,
+   1.18
+  ],
+  "ciment_a": [
+   0.0,
+   1.2,
+   1.12,
+   2.2
+  ],
+  "ciment_b": [
+   1.14,
+   1.2,
+   1.84,
+   1.72
+  ],
+  "ciment_saignee": [
+   1.86,
+   1.2,
+   2.12,
+   2.2
+  ],
+  "ciment_c": [
+   1.14,
+   1.74,
+   1.84,
+   2.2
+  ],
+  "fissure_a": [
+   2.14,
+   1.2,
+   3.04,
+   2.2
+  ],
+  "fissure_b": [
+   3.06,
+   1.2,
+   3.98,
+   2.2
+  ],
+  "eclaboussures": [
+   0.0,
+   2.24,
+   4.0,
+   2.74
+  ],
+  "sable": [
+   0.0,
+   2.78,
+   4.0,
+   3.28
+  ],
+  "oiseaux": [
+   0.0,
+   3.32,
+   0.8,
+   3.98
+  ],
+  "main": [
+   0.82,
+   3.32,
+   1.22,
+   3.98
+  ],
+  "sel": [
+   1.24,
+   3.32,
+   2.24,
+   3.98
+  ],
+  "halo_a": [
+   2.26,
+   3.32,
+   2.46,
+   3.64
+  ],
+  "halo_b": [
+   2.48,
+   3.32,
+   2.68,
+   3.64
+  ],
+  "halo_c": [
+   2.26,
+   3.66,
+   2.46,
+   3.98
+  ],
+  "halo_d": [
+   2.48,
+   3.66,
+   2.68,
+   3.98
+  ],
+  "coulure_fine": [
+   2.7,
+   3.32,
+   3.0,
+   3.98
+  ],
+  "ciment_scellement": [
+   3.02,
+   3.32,
+   3.34,
+   3.64
+  ],
+  "ciment_scellement_b": [
+   3.02,
+   3.66,
+   3.34,
+   3.98
+  ],
+  "coulure_large": [
+   3.36,
+   3.32,
+   3.98,
+   3.98
+  ]
+ },
+ "sources": [
+  "brushed_concrete",
+  "rust_coarse_01",
+  "white_rough_plaster",
+  "park_sand",
+  "Leaking006"
+ ],
+ "note": "décalcomanies de mur : couleurs scannées, contours calculés"
+}

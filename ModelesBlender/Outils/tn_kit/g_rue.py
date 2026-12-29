@@ -1,0 +1,780 @@
+"""Enseignes VIERGES (le jeu écrit les noms), panneaux routiers et mobilier de rue de La Goulette.
+
+Pivot : au pied, au centre, face vers -Y (la chaussée). Enseignes murales : milieu, contre le mur.
+Étiquettes utiles aux déformations : « poteau » (Plie, Penche), « cabossable » (Choc), « ecrasable » (Ecrase).
+"""
+import math
+
+from .aides import brut, cadre, cercle, fer, pli, rnd_de, volute
+from .core import MB, arc_points
+from .neuf import Atelier, ancre, teintes
+
+PI = math.pi
+D, G, TRIM, MUR = "TN_Metal_Dark", "TN_Metal_Galva", "TN_Plaster_Trim", "TN_WallPaint"
+FONTE, OCRE, BLANC = "TN_Metal_Dark", "TN_Metal_Gold", "TN_Paint_White"
+
+
+# --------------------------------------------------------------------------- #
+# Enseignes de commerce (surface d'écriture : ancre « Texte », largeur et hauteur utiles)
+# --------------------------------------------------------------------------- #
+def _texte(x, y, z, w, h, rz=0):
+    return ancre("Texte", "sign_text", (x, y, z), rot_z=rz, width=round(w, 3), height=round(h, 3))
+
+
+def bandeau(mb, W, h, fond, bord, e=0.10):
+    mb.box((-W / 2, -e, 0), (W / 2, 0, h), fond)
+    for a, b in (((-W / 2 - 0.02, 0 - 0.02), (W / 2 + 0.02, 0.02)), ((-W / 2 - 0.02, h - 0.02), (W / 2 + 0.02, h + 0.02)), ((-W / 2 - 0.02, 0.02), (-W / 2 + 0.02, h - 0.02)), ((W / 2 - 0.02, 0.02), (W / 2 + 0.02, h - 0.02))):
+        mb.box((a[0], -e - 0.015, a[1]), (b[0], 0, b[1]), bord)
+    return [_texte(0, -e - 0.002, h / 2, W - 0.2, h - 0.12)]
+
+
+def caisson(mb, W, h, e=0.18):
+    """Caisson lumineux : façade translucide éclairée."""
+    mb.rbox((-W / 2, -e, 0), (W / 2, -0.02, h), "TN_Alu_Frame", r=0.03, seg=2)
+    mb.box((-W / 2 + 0.05, -e - 0.006, 0.05), (W / 2 - 0.05, -e, h - 0.05), "TN_Light_Emissive")
+    for x in (-W / 2 + 0.2, W / 2 - 0.2):
+        mb.box((x - 0.03, -0.02, h / 2 - 0.1), (x + 0.03, 0, h / 2 + 0.1), D)
+    return [_texte(0, -e - 0.008, h / 2, W - 0.2, h - 0.15)]
+
+
+def bois_peint(mb, W, h):
+    n = 3
+    for i in range(n):
+        mb.box((-W / 2, -0.035, i * h / n + 0.004), (W / 2, -0.01, (i + 1) * h / n - 0.004), "TN_Wood_Sky")
+    for x in (-W / 2 + 0.15, W / 2 - 0.15):
+        mb.box((x - 0.03, -0.01, 0.02), (x + 0.03, 0, h - 0.02), "TN_Wood_Planks")
+    return [_texte(0, -0.037, h / 2, W - 0.2, h - 0.1)]
+
+
+def ceramique(mb, W, h):
+    mb.box((-W / 2, -0.02, 0), (W / 2, 0, h), "TN_Tile_White")
+    for a, b in (((-W / 2, 0), (W / 2, 0.09)), ((-W / 2, h - 0.09), (W / 2, h)), ((-W / 2, 0.09), (-W / 2 + 0.09, h - 0.09)), ((W / 2 - 0.09, 0.09), (W / 2, h - 0.09))):
+        mb.box((a[0], -0.028, a[1]), (b[0], -0.02, b[1]), "TN_Tile_Blue")
+    return [_texte(0, -0.022, h / 2, W - 0.3, h - 0.26)]
+
+
+def drapeau(mb, forme, fond="TN_Metal_White", d=0.7):
+    """Enseigne en drapeau sur potence de fer."""
+    mb.box((-0.03, -0.01, -0.12), (0.03, 0, 0.45), D)
+    mb.beam((0, 0, 0.36), (0, -d - 0.25, 0.36), 0.025, 0.025, D)
+    v = volute(0, 0, 0.13, 1, 1.4, 90, 12)
+    for (a, b), (c, e) in zip(v, v[1:]):
+        mb.beam((0, -0.18 + a, 0.21 + b), (0, -0.18 + c, 0.21 + e), 0.012, 0.012, D)
+    cy = -0.2 - d / 2
+    for y in (cy - d * 0.3, cy + d * 0.3):
+        mb.beam((0, y, 0.36), (0, y, 0.27), 0.008, 0.008, D)
+    if forme == "Rond":
+        mb.cyl((-0.03, cy, 0.27 - d / 2), (0.03, cy, 0.27 - d / 2), d / 2, fond, seg=20)
+    elif forme == "Ecu":
+        q = [(cy - d / 2, 0.27), (cy + d / 2, 0.27), (cy + d / 2, -0.1), (cy, -0.36), (cy - d / 2, -0.1)]
+        mb.prism(q, -0.025, 0.025, fond, plane="YZ")
+    elif forme == "Croix":                                                     # croix de pharmacie, lumineuse
+        q = d / 3
+        mb.box((-0.08, cy - d / 2, 0.27 - d / 2 - q / 2), (0.08, cy + d / 2, 0.27 - d / 2 + q / 2), "TN_Metal_Green")
+        mb.box((-0.08, cy - q / 2, 0.27 - d), (0.08, cy + q / 2, 0.27), "TN_Metal_Green")
+        for s in (-1, 1):
+            mb.box((s * 0.08, cy - d / 2 + 0.03, 0.27 - d / 2 - q / 2 + 0.03), (s * 0.086, cy + d / 2 - 0.03, 0.27 - d / 2 + q / 2 - 0.03), "TN_Light_Emissive")
+        return []
+    elif forme == "Barbier":                                                   # bloc cylindrique rayé
+        mb.cyl((0, cy, -0.45), (0, cy, 0.22), 0.09, "TN_Fabric_Stripes", seg=14)
+        for z in (-0.49, 0.22):
+            mb.cyl((0, cy, z), (0, cy, z + 0.05), 0.105, "TN_Metal_White", seg=14)
+        return []
+    else:
+        mb.box((-0.03, cy - d / 2, 0.27 - d * 0.7), (0.03, cy + d / 2, 0.27), fond)
+    return [_texte(-0.032, cy, 0.27 - d * 0.35, d * 0.75, d * 0.5, rz=-90), ]
+
+
+def poisson(mb, L=1.6):
+    """Grand poisson de tôle découpée (restaurants de poisson de l'avenue)."""
+    n = 18
+    haut = [(L * (i / n - 0.5) * 0.8 - 0.05, 0.24 * math.sin(PI * (i / n) ** 0.8) ** 0.9 + 0.35) for i in range(n + 1)]
+    bas = [(x, 0.70 - z) for x, z in haut]
+    corps = haut + bas[::-1][1:-1]
+    mb.slab(corps, -0.05, -0.02, "TN_Metal_White")
+    xq = haut[-1][0]
+    mb.slab([(xq - 0.06, 0.35), (xq + 0.26, 0.60), (xq + 0.18, 0.35), (xq + 0.26, 0.10)], -0.05, -0.02, "TN_Metal_Painted")
+    mb.slab([(-0.12, 0.57), (0.28, 0.52), (0.18, 0.72), (0.0, 0.74)], -0.048, -0.022, "TN_Metal_Painted")
+    mb.cyl((haut[0][0] + 0.17, -0.058, 0.41), (haut[0][0] + 0.17, -0.05, 0.41), 0.035, "TN_Plastic_Black", seg=10)
+    for k in range(3):
+        fer(mb, [(haut[0][0] + 0.36 + k * 0.22 + 0.05 * math.cos(a), 0.35 + 0.13 * math.sin(a)) for a in [-1.1 + 2.2 * j / 6 for j in range(7)]], 0.012, "TN_Metal_Painted", y=-0.054, d=0.006)
+    for x in (-0.35, 0.3):
+        mb.box((x - 0.02, -0.02, 0.3), (x + 0.02, 0, 0.4), D)
+
+
+def totem(mb, kind):
+    if kind == "Rond":
+        mb.cyl((0, 0, 0), (0, 0, 2.6), 0.05, G, seg=10)
+        mb.cyl((0, -0.08, 3.05), (0, 0.08, 3.05), 0.5, "TN_Metal_White", seg=22)
+        mb.cyl((0, -0.085, 3.05), (0, 0.085, 3.05), 0.44, "TN_Light_Emissive", seg=22)
+        z = 3.05
+    elif kind == "Colonne":
+        mb.box((-0.45, -0.12, 0), (0.45, 0.12, 0.15), "TN_Concrete")
+        mb.box((-0.4, -0.09, 0.15), (0.4, 0.09, 2.6), "TN_Alu_Panel_Blue")
+        mb.box((-0.33, -0.095, 1.2), (0.33, -0.09, 2.45), BLANC)
+        z = 1.82
+    else:                                                                       # Station-service : prix vierges
+        for x in (-0.6, 0.6):
+            mb.box((x - 0.06, -0.06, 0), (x + 0.06, 0.06, 4.6), G)
+        mb.box((-0.75, -0.14, 3.4), (0.75, 0.14, 4.6), "TN_Metal_White")
+        for i in range(4):
+            mb.box((-0.62, -0.13, 1.5 + i * 0.45), (0.62, 0.13, 1.88 + i * 0.45), "TN_Plastic_Black")
+            mb.box((0.05, -0.136, 1.56 + i * 0.45), (0.56, -0.13, 1.82 + i * 0.45), "TN_Light_Emissive")
+        z = 4.0
+    return [_texte(0, -0.15, z, 0.7, 0.5)]
+
+
+def chevalet(mb):
+    """Ardoise de trottoir pliante."""
+    for s in (-1, 1):
+        with mb.at(0, s * 0.02, 1.0, rx=s * 14):
+            cadre(mb, -0.3, -1.0, 0.3, 0.0, -0.012, 0.012, 0.045, "TN_Wood_Brown")
+            mb.box((-0.255, -0.006, -0.90), (0.255, 0.006, -0.045), "TN_Plastic_Black")
+    return [_texte(0, -0.15, 0.55, 0.45, 0.7)]
+
+
+def banderole(mb, W=5.0, h=0.7):
+    pts = [(-W / 2 + W * i / 10, 0.06 * math.sin(i * 1.3), -0.10 * math.sin(PI * i / 10)) for i in range(11)]
+    mb.grid([[(x, y, z - h) for x, y, z in pts], [(x, y * 1.5, z - h / 2) for x, y, z in pts], pts], "TN_Fabric_White", thick=0.003)
+    for s in (-1, 1):
+        for dz in (0.0, -h):
+            mb.tube((s * W / 2, 0, dz), (s * (W / 2 + 0.5), 0, dz + 0.1), 0.004, "TN_Rope", seg=4, step=1)
+    return [_texte(0, -0.1, -h / 2, W - 0.6, h - 0.15)]
+
+
+def plaque_rue(mb, kind="Emaillee"):
+    if kind == "Emaillee":
+        mb.rbox((-0.25, -0.012, 0), (0.25, -0.002, 0.30), "TN_Metal_White", r=0.02, seg=2)
+        mb.rbox((-0.235, -0.015, 0.015), (0.235, -0.012, 0.285), "TN_Metal_Painted", r=0.015, seg=2)
+    else:
+        mb.box((-0.30, -0.02, 0), (0.30, 0, 0.30), "TN_Tile_Blue")
+        mb.box((-0.26, -0.026, 0.04), (0.26, -0.02, 0.26), "TN_Tile_White")
+    return [_texte(0, -0.028, 0.15, 0.42, 0.2)]
+
+
+# --------------------------------------------------------------------------- #
+# Panneaux routiers (formes et couleurs officielles, aucun texte)
+# --------------------------------------------------------------------------- #
+def _mat(mb, h, r=0.03, mat=G):
+    mb.tube((0, 0.04, 0), (0, 0.04, h), r, mat, seg=8, step=0.35)
+
+
+def _disque(mb, z, r, mat, y, seg=24, a0=0.0):
+    mb.slab([(r * math.cos(2 * PI * i / seg + a0), z + r * math.sin(2 * PI * i / seg + a0)) for i in range(seg)], y - 0.004, y, mat)
+
+
+def panneau(mb, kind, h=2.2):
+    R, B, W, J, N = "TN_Plastic_Red", "TN_Plastic_Blue", "TN_Plastic_White", "TN_Plastic_Yellow", "TN_Plastic_Black"
+    z, r, y = h + 0.33, 0.33, 0.0
+    _mat(mb, z + (0.2 if kind != "Double" else 0.5))
+    mb.box((-0.12, -0.0, z - 0.05), (0.12, 0.04, z + 0.05), G)
+    dos = lambda pts: mb.slab(pts, y, y + 0.012, G)
+    cer = lambda q, seg=24, a0=0.0: [(q * math.cos(2 * PI * i / seg + a0), z + q * math.sin(2 * PI * i / seg + a0)) for i in range(seg)]
+    if kind == "Stop":
+        dos(cer(r, 8, PI / 8))
+        _disque(mb, z, r, W, y, 8, PI / 8)
+        _disque(mb, z, r * 0.92, R, y - 0.003, 8, PI / 8)
+        mb.box((-0.20, y - 0.010, z - 0.05), (0.20, y - 0.007, z + 0.05), W)
+    elif kind in ("Ceder", "Danger", "Ecole", "Virage"):
+        s = -1 if kind == "Ceder" else 1
+        t = lambda q: [(q * 0.95 * math.cos(a), z + s * q * math.sin(a)) for a in (PI / 2, PI / 2 + 2 * PI / 3, PI / 2 + 4 * PI / 3)]
+        dos(t(r * 1.15))
+        mb.slab(t(r * 1.15), y - 0.004, y, R)
+        mb.slab(t(r * 0.78), y - 0.007, y - 0.004, W)
+        if kind == "Danger":
+            mb.box((-0.022, y - 0.010, z - 0.03), (0.022, y - 0.007, z + 0.13), N)
+            _disque(mb, z - 0.085, 0.026, N, y - 0.006, 10)
+        elif kind == "Virage":
+            fer(mb, [(-0.05, z - 0.11), (-0.05, z - 0.02), (0.05, z + 0.03), (0.05, z + 0.12)], 0.03, N, y=y - 0.009, d=0.004)
+        elif kind == "Ecole":                                                  # deux silhouettes schématiques
+            for x, k in ((-0.06, 1.0), (0.05, 0.85)):
+                _disque_x(mb, x, z + 0.07 * k, 0.022, N, y - 0.006)
+                mb.slab([(x - 0.03, z - 0.11), (x + 0.03, z - 0.11), (x + 0.02, z + 0.045 * k), (x - 0.02, z + 0.045 * k)], y - 0.010, y - 0.006, N)
+    elif kind in ("SensInterdit", "Interdit", "Vitesse", "Stationnement", "Arret"):
+        dos(cer(r))
+        if kind == "SensInterdit":
+            _disque(mb, z, r, R, y)
+            mb.box((-0.22, y - 0.008, z - 0.045), (0.22, y - 0.004, z + 0.045), W)
+        elif kind in ("Interdit", "Vitesse"):
+            _disque(mb, z, r, R, y)
+            _disque(mb, z, r * 0.78, W, y - 0.003)
+        else:
+            _disque(mb, z, r, R, y)
+            _disque(mb, z, r * 0.84, B, y - 0.003)
+            for a in ((45,) if kind == "Stationnement" else (45, 135)):
+                c, s_ = math.cos(math.radians(a)), math.sin(math.radians(a))
+                q = r * 0.86
+                p = [(-q * c - 0.03 * s_, z + q * s_ - 0.03 * c), (-q * c + 0.03 * s_, z + q * s_ + 0.03 * c), (q * c + 0.03 * s_, z - q * s_ + 0.03 * c), (q * c - 0.03 * s_, z - q * s_ - 0.03 * c)]
+                mb.slab(p, y - 0.011, y - 0.007, R)
+    elif kind in ("Obligation", "Rondpoint"):
+        dos(cer(r))
+        _disque(mb, z, r, W, y)
+        _disque(mb, z, r * 0.94, B, y - 0.003)
+        if kind == "Obligation":
+            mb.slab([(-0.18, z - 0.03), (0.04, z - 0.03), (0.04, z - 0.10), (0.20, z), (0.04, z + 0.10), (0.04, z + 0.03), (-0.18, z + 0.03)], y - 0.011, y - 0.007, W)
+        else:
+            for k in range(3):
+                a0 = 2 * PI * k / 3
+                p = [(0.17 * math.cos(a0 + t), z + 0.17 * math.sin(a0 + t)) for t in [1.45 * j / 6 for j in range(7)]]
+                fer(mb, p, 0.045, W, y=y - 0.009, d=0.004)
+                a = a0 + 1.45
+                c = (0.17 * math.cos(a), z + 0.17 * math.sin(a))
+                tx, tz, nx, nz = -math.sin(a), math.cos(a), math.cos(a), math.sin(a)
+                mb.slab([(c[0] - nx * 0.05, c[1] - nz * 0.05), (c[0] + nx * 0.05, c[1] + nz * 0.05), (c[0] + tx * 0.07, c[1] + tz * 0.07)], y - 0.011, y - 0.007, W)
+    elif kind in ("Passage", "Parking", "Hopital", "Direction", "Plage"):
+        w, hh, m = (0.6, 0.6, B) if kind != "Direction" else (1.1, 0.34, W)
+        pts = [(-w / 2, z - hh / 2), (w / 2, z - hh / 2), (w / 2, z + hh / 2), (-w / 2, z + hh / 2)]
+        if kind == "Direction":
+            pts = [(-w / 2, z - hh / 2), (w / 2 - 0.15, z - hh / 2), (w / 2, z), (w / 2 - 0.15, z + hh / 2), (-w / 2, z + hh / 2)]
+        dos(pts)
+        mb.slab(pts, y - 0.004, y, B if kind == "Direction" else W)
+        k = 0.94
+        mb.slab([(x * k, z + (q - z) * (k if kind != "Direction" else 0.86)) for x, q in pts], y - 0.007, y - 0.004, W if kind == "Direction" else B)
+        if kind == "Passage":
+            mb.slab([(-0.2, z - 0.18), (0.2, z - 0.18), (0.0, z + 0.2)], y - 0.010, y - 0.007, W)
+            for i in range(3):
+                mb.box((-0.10 + i * 0.075, y - 0.013, z - 0.15), (-0.065 + i * 0.075, y - 0.010, z - 0.10), N)
+            _disque_x(mb, 0.0, z + 0.07, 0.022, N, y - 0.009)
+            mb.slab([(-0.03, z - 0.08), (0.03, z - 0.08), (0.02, z + 0.045), (-0.02, z + 0.045)], y - 0.013, y - 0.010, N)
+        elif kind == "Hopital":
+            mb.box((-0.04, y - 0.011, z - 0.17), (0.04, y - 0.007, z + 0.17), W)
+            mb.box((-0.17, y - 0.011, z - 0.04), (0.17, y - 0.007, z + 0.04), W)
+        elif kind == "Parking":
+            fer(mb, [(-0.08, z - 0.18), (-0.08, z + 0.18), (0.05, z + 0.18), (0.10, z + 0.13), (0.10, z + 0.06), (0.05, z + 0.01), (-0.08, z + 0.01)], 0.05, W, y=y - 0.009, d=0.004)
+        elif kind == "Plage":
+            for q in (-0.10, 0.0):
+                fer(mb, [(-0.2 + 0.4 * i / 10, z + q + 0.025 * math.sin(2 * PI * i / 5)) for i in range(11)], 0.03, W, y=y - 0.009, d=0.004)
+            mb.slab([(-0.12, z + 0.08)] + [(0.12 * -math.cos(PI * i / 6), z + 0.08 + 0.12 * math.sin(PI * i / 6)) for i in range(1, 6)] + [(0.12, z + 0.08)], y - 0.011, y - 0.007, J)
+    if kind in ("Ceder", "Danger", "Virage", "Direction"):
+        return [_texte(0, y - 0.012, z, 0.8 if kind == "Direction" else 0.3, 0.2)]
+    if kind == "Vitesse":
+        return [_texte(0, y - 0.012, z, 0.34, 0.26)]
+
+
+def _disque_x(mb, x, z, r, mat, y, seg=10):
+    mb.slab([(x + r * math.cos(2 * PI * i / seg), z + r * math.sin(2 * PI * i / seg)) for i in range(seg)], y - 0.004, y, mat)
+
+
+def feu(mb, potence=False):
+    """Feu tricolore : trois verres éteints séparés par des visières ; ancres pour allumer."""
+    J = "TN_Metal_Yellow"
+    mb.box((-0.18, -0.10, 0), (0.18, 0.26, 0.05), G)
+    mb.tube((0, 0.08, 0), (0, 0.08, 3.2 if not potence else 5.6), 0.055, "TN_Metal_Grey", seg=10, step=0.5)
+    anc = []
+    pos = [(0.0, -0.06, 2.3)]
+    if potence:
+        mb.sweep([(0, 0.08, 5.5), (0, -0.3, 5.75), (0, -1.6, 5.85), (0, -3.2, 5.85)], 0.045, "TN_Metal_Grey", seg=8)
+        pos.append((0.0, -3.2, 4.9))
+    for k, (x, y, z) in enumerate(pos):
+        mb.rbox((x - 0.14, y - 0.10, z), (x + 0.14, y + 0.06, z + 0.9), J, r=0.03, seg=2)
+        for i, m in enumerate(("TN_Plastic_Green", "TN_Plastic_Orange", "TN_Plastic_Red")):
+            c = z + 0.16 + i * 0.29
+            mb.cyl((x, y - 0.12, c), (x, y - 0.10, c), 0.10, "TN_Plastic_Black", seg=16)
+            mb.dome((x, y - 0.12, c), 0.085, m, h=0.02, seg=14, steps=2)
+            v = [(x - 0.10 * math.cos(PI * j / 6), y - 0.12, c + 0.10 * math.sin(PI * j / 6)) for j in range(7)]
+            mb.grid([v, [(a, b - 0.13, c_ - 0.01) for a, b, c_ in v]], "TN_Plastic_Black", thick=0.004)
+            anc.append(ancre(f"Feu{k}_{('Vert', 'Orange', 'Rouge')[i]}", "light", (x, y - 0.13, c)))
+    return anc
+
+
+# --------------------------------------------------------------------------- #
+# Éclairage
+# --------------------------------------------------------------------------- #
+def _lanterne(mb, x, y, z, mat=OCRE, s=1.0):
+    """Lanterne de fonte à quatre pans, verre dépoli, ampoule."""
+    with mb.at(x, y, z):
+        a, b = 0.10 * s, 0.17 * s
+        mb.lathe([(0.03 * s, -0.10 * s), (0.05 * s, -0.05 * s), (a * 1.15, 0.0)], mat, seg=8, cap1=False)
+        hl = 0.42 * s
+        for sx, sy in ((1, 1), (-1, 1), (-1, -1), (1, -1)):
+            mb.beam((sx * a, sy * a, 0), (sx * b, sy * b, hl), 0.018 * s, 0.018 * s, mat)
+        for i in range(4):
+            c0, s0 = [(1, 1), (-1, 1), (-1, -1), (1, -1)][i], [(1, 1), (-1, 1), (-1, -1), (1, -1)][(i + 1) % 4]
+            q = [(c0[0] * a, c0[1] * a, 0.0), (s0[0] * a, s0[1] * a, 0.0), (s0[0] * b, s0[1] * b, hl), (c0[0] * b, c0[1] * b, hl)]
+            mb.quads([tuple(q)], "TN_Glass_Frosted")
+        mb.cyl((0, 0, 0.08 * s), (0, 0, 0.26 * s), 0.045 * s, "TN_Light_Emissive", seg=8)
+        with mb.at(0, 0, hl, rz=45):
+            mb.lathe([(b * 1.6, 0.0), (b * 1.6, 0.02 * s), (b * 0.85, 0.12 * s), (b * 0.75, 0.13 * s), (0.02, 0.22 * s)], mat, seg=4, smooth=False)
+        mb.lathe([(0.025 * s, hl + 0.2 * s), (0.035 * s, hl + 0.24 * s), (0.0, hl + 0.32 * s)], mat, seg=8, cap0=False)
+
+
+def lampadaire_fonte(mb, bras=1, h=3.6, mat=OCRE):
+    """Lampadaire de fonte ocre de l'avenue (1, 2 ou 3 lanternes)."""
+    mb.lathe([(0.24, 0), (0.24, 0.10), (0.19, 0.14), (0.20, 0.36), (0.14, 0.46), (0.15, 0.52), (0.09, 0.62), (0.075, 0.95), (0.095, 0.99), (0.06, 1.06), (0.05, h - 0.45), (0.08, h - 0.42), (0.05, h - 0.36), (0.05, h - 0.1)], mat, seg=12, cap1=False)
+    for k in range(8):                                                          # cannelures du fût bas
+        a = 2 * PI * k / 8
+        mb.beam((0.205 * math.cos(a), 0.205 * math.sin(a), 0.15), (0.205 * math.cos(a), 0.205 * math.sin(a), 0.35), 0.03, 0.02, mat)
+    if bras in (1, 3):
+        _lanterne(mb, 0, 0, h, mat, 1.1)
+    if bras >= 2:
+        for s in (-1, 1):
+            p = [(s * 0.04, 0, h - 0.62), (s * 0.22, 0, h - 0.72), (s * 0.42, 0, h - 0.62), (s * 0.52, 0, h - 0.42), (s * 0.52, 0, h - 0.30)]
+            mb.sweep(p, 0.022, mat, seg=6)
+            v = volute(s * 0.24, h - 0.50, 0.11, -s, 1.4, 270, 11)
+            fer(mb, v, 0.016, mat, d=0.016)
+            _lanterne(mb, s * 0.52, 0, h - 0.20, mat)
+    return [ancre(f"Lampe{i}", "light", p) for i, p in enumerate({1: [(0, 0, h + 0.2)], 2: [(-0.52, 0, h), (0.52, 0, h)], 3: [(0, 0, h + 0.2), (-0.52, 0, h), (0.52, 0, h)]}[bras])]
+
+
+def candelabre(mb, h=7.0, double=False, mat=G):
+    """Candélabre routier à crosse."""
+    mb.box((-0.16, -0.16, 0), (0.16, 0.16, 0.03), mat)
+    mb.sweep([(0, 0, 0.0), (0, 0, h * 0.33), (0, 0, h * 0.66), (0, 0, h - 0.6)], 0.085, mat, seg=10, r_end=0.05)
+    mb.box((-0.07, -0.10, 0.5), (0.07, -0.05, 0.95), mat)
+    an = []
+    for s in ((-1, 1) if double else (-1,)):
+        mb.sweep([(0, 0, h - 0.65), (0, s * 0.12, h - 0.2), (0, s * 0.6, h), (0, s * 1.4, h + 0.08)], 0.04, mat, seg=8, r_end=0.03)
+        y = s * 1.7
+        mb.rbox((-0.13, y - 0.32, h + 0.02), (0.13, y + 0.32, h + 0.14), "TN_Metal_Grey", r=0.05, seg=2, plane="XY")
+        mb.box((-0.10, y - 0.26, h + 0.005), (0.10, y + 0.26, h + 0.02), "TN_Light_Emissive")
+        an.append(ancre(f"Lampe{len(an)}", "light", (0, y, h)))
+    return an
+
+
+def boule(mb, h=3.0):
+    mb.lathe([(0.12, 0), (0.12, 0.05), (0.05, 0.10)], "TN_Metal_White", seg=10)
+    mb.tube((0, 0, 0.1), (0, 0, h), 0.04, "TN_Metal_White", seg=8, step=0.4)
+    mb.lathe([(0.06, h), (0.09, h + 0.04)], "TN_Metal_White", seg=10, cap1=False)
+    mb.lathe([(0.08 + 0.0, h + 0.04)] + [(0.2 * math.cos(-PI * 0.38 + PI * 0.88 * i / 8), h + 0.23 + 0.2 * math.sin(-PI * 0.38 + PI * 0.88 * i / 8)) for i in range(9)], "TN_Light_Emissive", seg=16, cap0=False)
+    return [ancre("Lampe0", "light", (0, 0, h + 0.23))]
+
+
+def borne_lumineuse(mb):
+    mb.cyl((0, 0, 0), (0, 0, 0.75), 0.07, "TN_Metal_Dark", seg=12)
+    mb.cyl((0, 0, 0.75), (0, 0, 0.88), 0.065, "TN_Light_Emissive", seg=12)
+    mb.lathe([(0.075, 0.88), (0.075, 0.93), (0.0, 0.96)], "TN_Metal_Dark", seg=12)
+
+
+def applique(mb, mat=OCRE):
+    mb.rbox((-0.05, -0.02, -0.15), (0.05, 0, 0.15), mat, r=0.03, seg=2)
+    mb.sweep([(0, -0.02, 0.05), (0, -0.20, 0.16), (0, -0.40, 0.10), (0, -0.44, -0.02)], 0.016, mat, seg=6)
+    _lanterne(mb, 0, -0.44, -0.62, mat, 0.95)
+    return [ancre("Lampe0", "light", (0, -0.44, -0.4))]
+
+
+def guirlande(mb, W=5.0):
+    pts = [(W * i / 14, 0, -0.45 * math.sin(PI * i / 14)) for i in range(15)]
+    mb.sweep(pts, 0.005, "TN_Plastic_Black", seg=4)
+    for i in range(1, 14):
+        x, y, z = pts[i]
+        mb.cyl((x, 0, z - 0.05), (x, 0, z), 0.014, "TN_Plastic_Black", seg=6)
+        with mb.at(x, 0, z - 0.13):
+            mb.lathe([(0.0, 0.0), (0.024, 0.012), (0.03, 0.04), (0.012, 0.08)], "TN_Light_Emissive", seg=8, cap1=False)
+
+
+# --------------------------------------------------------------------------- #
+# Assises, bacs, bornes, poubelles, coffrets, réseaux
+# --------------------------------------------------------------------------- #
+def banc(mb, kind, L=1.8):
+    if kind == "Lattes":
+        for x in (-L / 2 + 0.2, L / 2 - 0.2):
+            for a, b in (((x, -0.24, 0), (x, -0.20, 0.42)), ((x, 0.20, 0), (x, 0.16, 0.42)), ((x, -0.24, 0.42), (x, 0.20, 0.40)), ((x, 0.18, 0.40), (x, 0.30, 0.86))):
+                mb.beam(a, b, 0.045, 0.03, FONTE)
+        for i in range(4):
+            mb.box((-L / 2, -0.25 + i * 0.115, 0.435), (L / 2, -0.155 + i * 0.115, 0.465), "TN_Wood_Green")
+        for i in range(3):
+            y = 0.205 + i * 0.03
+            z = 0.53 + i * 0.12
+            with mb.at(0, y, z, rx=-14):
+                mb.box((-L / 2, -0.028, 0), (L / 2, 0.0, 0.09), "TN_Wood_Green")
+    elif kind == "Zellige":
+        mb.box((-L / 2, -0.22, 0), (L / 2, 0.22, 0.38), MUR)
+        mb.box((-L / 2 + 0.04, -0.232, 0.05), (L / 2 - 0.04, -0.22, 0.33), "TN_Tile_Deco")
+        mb.box((-L / 2 - 0.04, -0.27, 0.38), (L / 2 + 0.04, 0.27, 0.45), "TN_Tile_Blue")
+    elif kind == "Pierre":
+        for x in (-L / 2 + 0.25, L / 2 - 0.25):
+            mb.box((x - 0.14, -0.2, 0), (x + 0.14, 0.2, 0.38), "TN_Stone_Cut")
+        mb.box((-L / 2, -0.26, 0.38), (L / 2, 0.26, 0.48), "TN_Marble_White")
+    elif kind == "Beton":
+        mb.box((-L / 2, -0.25, 0.32), (L / 2, 0.25, 0.44), "TN_Concrete")
+        for x in (-L / 2 + 0.2, L / 2 - 0.2):
+            mb.prism([(-0.18, 0), (0.18, 0), (0.24, 0.32), (-0.24, 0.32)], x - 0.06, x + 0.06, "TN_Concrete", plane="YZ")
+    else:                                                                       # Muret-banc arrondi de la promenade
+        rows = 14
+        R = 1.8
+        for i in range(rows):
+            a = -0.5 + i / rows
+            with mb.at(R * math.sin(a + 0.5 / rows), R - R * math.cos(a + 0.5 / rows), 0, rz=math.degrees(a + 0.5 / rows)):
+                mb.box((-0.068 * R / 1.8 - 0.002, -0.22, 0), (0.068 * R / 1.8 + 0.002, 0.22, 0.38), MUR)
+                mb.box((-0.075 * R / 1.8, -0.26, 0.38), (0.075 * R / 1.8, 0.26, 0.45), "TN_Paint_Blue")
+
+
+def bac(mb, kind):
+    if kind == "Rond":
+        mb.lathe([(0.32, 0), (0.42, 0.08), (0.46, 0.42), (0.50, 0.46), (0.50, 0.52), (0.42, 0.52), (0.40, 0.44)], "TN_Concrete", seg=20, cap1=False)
+        mb.lathe([(0.41, 0.44), (0.0, 0.46)], "TN_Soil", seg=16, cap0=False, cap1=False)
+    elif kind == "Carre":
+        mb.box((-0.4, -0.4, 0), (0.4, 0.4, 0.08), MUR)
+        for a, b in (((-0.45, -0.45), (0.45, -0.37)), ((-0.45, 0.37), (0.45, 0.45)), ((-0.45, -0.37), (-0.37, 0.37)), ((0.37, -0.37), (0.45, 0.37))):
+            mb.box((a[0], a[1], 0.08), (b[0], b[1], 0.55), MUR)
+            mb.box((a[0] - 0.01, a[1] - 0.01, 0.55), (b[0] + 0.01, b[1] + 0.01, 0.60), "TN_Paint_Blue")
+        mb.box((-0.37, -0.37, 0.08), (0.37, 0.37, 0.50), "TN_Soil")
+    elif kind == "Long":
+        for a, b in (((-1.0, -0.25), (1.0, -0.17)), ((-1.0, 0.17), (1.0, 0.25)), ((-1.0, -0.17), (-0.92, 0.17)), ((0.92, -0.17), (1.0, 0.17))):
+            mb.box((a[0], a[1], 0), (b[0], b[1], 0.5), "TN_Tile_Deco_B")
+            mb.box((a[0] - 0.01, a[1] - 0.01, 0.5), (b[0] + 0.01, b[1] + 0.01, 0.55), TRIM)
+        mb.box((-0.92, -0.17, 0), (0.92, 0.17, 0.46), "TN_Soil")
+    else:                                                                       # Tour d'arbre : bordure carrée au sol
+        for a, b in (((-0.6, -0.6), (0.6, -0.5)), ((-0.6, 0.5), (0.6, 0.6)), ((-0.6, -0.5), (-0.5, 0.5)), ((0.5, -0.5), (0.6, 0.5))):
+            mb.box((a[0], a[1], 0), (b[0], b[1], 0.14), "TN_Paint_White")
+        mb.box((-0.5, -0.5, 0), (0.5, 0.5, 0.06), "TN_Soil")
+    return [ancre("Plante", "plant", (0, 0, 0.45 if kind != "Arbre" else 0.05))]
+
+
+def borne(mb, kind):
+    if kind == "Fonte":
+        mb.lathe([(0.13, 0), (0.13, 0.08), (0.08, 0.14), (0.07, 0.62), (0.10, 0.66), (0.07, 0.72), (0.10, 0.80), (0.07, 0.90), (0.0, 0.93)], FONTE, seg=12)
+    elif kind == "Beton":
+        mb.lathe([(0.17, 0), (0.16, 0.42), (0.13, 0.52), (0.06, 0.58), (0.0, 0.59)], "TN_Concrete", seg=14)
+    elif kind == "Sphere":
+        mb.lathe([(0.16, 0), (0.16, 0.05), (0.10, 0.07)] + [(0.25 * math.cos(-1.15 + 2.7 * i / 8), 0.30 + 0.25 * math.sin(-1.15 + 2.7 * i / 8)) for i in range(9)], "TN_Paint_White", seg=16)
+    elif kind == "Chaine":
+        for x in (0.0, 1.5):
+            mb.lathe([(0.07, 0), (0.045, 0.06), (0.04, 0.85), (0.06, 0.88), (0.0, 0.95)], "TN_Metal_White", seg=10) if x == 0 else None
+        with mb.at(1.5, 0, 0):
+            mb.lathe([(0.07, 0), (0.045, 0.06), (0.04, 0.85), (0.06, 0.88), (0.0, 0.95)], "TN_Metal_White", seg=10)
+        mb.sweep([(1.5 * i / 8, 0, 0.80 - 0.22 * math.sin(PI * i / 8)) for i in range(9)], 0.014, "TN_Metal_White", seg=5)
+    else:                                                                       # Arceau à vélos ou anti-stationnement
+        mb.sweep([(-0.4, 0, 0), (-0.4, 0, 0.65), (-0.33, 0, 0.78), (-0.2, 0, 0.82), (0.2, 0, 0.82), (0.33, 0, 0.78), (0.4, 0, 0.65), (0.4, 0, 0)], 0.024, G, seg=8)
+
+
+def bordure(mb, a, b, L=2.0):
+    """Bordure de trottoir peinte, alternée tous les 50 cm (rouge et blanc, jaune et noir)."""
+    n = round(L / 0.5)
+    for i in range(n):
+        mb.prism([(0.0, 0.0), (0.0, 0.18), (-0.13, 0.18), (-0.15, 0.15), (-0.15, 0.0)], i * 0.5 + 0.002, (i + 1) * 0.5 - 0.002, a if i % 2 == 0 else b, plane="YZ")
+
+
+def poubelle(mb, kind):
+    if kind == "Conteneur":                                                     # grand bac vert à roues
+        v = [(-0.55, -0.42, 0.18), (0.55, -0.42, 0.18), (0.55, 0.38, 0.18), (-0.55, 0.38, 0.18), (-0.66, -0.52, 1.12), (0.66, -0.52, 1.12), (0.66, 0.46, 1.12), (-0.66, 0.46, 1.12)]
+        f = [(0, 3, 2, 1), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7), (4, 5, 6, 7)]
+        brut(mb, v, f, "TN_Metal_Green")
+        for x in (-0.3, 0.0, 0.3):
+            mb.beam((x, -0.435, 0.25), (x * 1.18, -0.525, 1.08), 0.05, 0.02, "TN_Metal_Green")
+        n = 8
+        rows = [[(-0.68 + 1.36 * j, 0.48 - 1.02 * i / n, 1.14 + 0.24 * math.sin(PI * min(1, i / n * 1.05)) ** 0.8) for j in (0, 0.5, 1)] for i in range(n + 1)]
+        mb.grid(rows[::-1], "TN_Metal_Green", thick=0.012)
+        for x in (-0.48, 0.48):
+            for y in (-0.32, 0.30):
+                mb.cyl((x - 0.03, y, 0.09), (x + 0.03, y, 0.09), 0.09, "TN_Rubber", seg=12)
+                mb.box((x - 0.045, y - 0.03, 0.09), (x + 0.045, y + 0.03, 0.19), G)
+        for s in (-1, 1):
+            mb.cyl((s * 0.66, -0.1, 1.0), (s * 0.78, -0.1, 1.0), 0.025, G, seg=8)
+    elif kind == "Bac":
+        brut(mb, [(-0.21, -0.25, 0.08), (0.21, -0.25, 0.08), (0.21, 0.2, 0.08), (-0.21, 0.2, 0.08), (-0.27, -0.32, 0.95), (0.27, -0.32, 0.95), (0.27, 0.28, 0.95), (-0.27, 0.28, 0.95)],
+             [(0, 3, 2, 1), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7), (4, 5, 6, 7)], "TN_Plastic_Green")
+        with mb.at(0, 0.28, 0.95, rx=6):
+            mb.rbox((-0.29, -0.62, 0.0), (0.29, 0.02, 0.05), "TN_Plastic_Green", r=0.04, seg=2, plane="XY")
+        for x in (-0.23, 0.23):
+            mb.cyl((x - 0.025, 0.22, 0.10), (x + 0.025, 0.22, 0.10), 0.10, "TN_Rubber", seg=12)
+        mb.tube((-0.22, 0.34, 0.93), (0.22, 0.34, 0.93), 0.016, "TN_Plastic_Green", seg=6)
+    elif kind == "Corbeille":
+        mb.tube((0, 0.18, 0), (0, 0.18, 1.0), 0.03, "TN_Metal_Dark", step=0.4)
+        for i in range(14):
+            a = 2 * PI * i / 14
+            mb.rod((0.16 * math.cos(a), 0.16 * math.sin(a), 0.32), (0.20 * math.cos(a), 0.20 * math.sin(a), 0.82), 0.018, 0.006, "TN_Metal_Green")
+        for z, r in ((0.32, 0.165), (0.57, 0.185), (0.82, 0.205)):
+            mb.sweep([(r * math.cos(2 * PI * i / 14), r * math.sin(2 * PI * i / 14), z) for i in range(14)], 0.010, "TN_Metal_Green", seg=5, closed=True)
+        mb.cyl((0, 0, 0.31), (0, 0, 0.325), 0.16, "TN_Metal_Green", seg=12)
+    elif kind == "Fut":
+        mb.lathe([(0.285, 0), (0.29, 0.02), (0.285, 0.28), (0.30, 0.30), (0.285, 0.32), (0.285, 0.57), (0.30, 0.59), (0.285, 0.61), (0.285, 0.87), (0.295, 0.88), (0.27, 0.88), (0.265, 0.5)], "TN_Metal_Painted", seg=18, cap1=False)
+        mb.lathe([(0.265, 0.55), (0.0, 0.62)], "TN_Plastic_Black", seg=12, cap0=False, cap1=False)
+
+
+def sac(mb, n=1):
+    r = rnd_de(f"sacs{n}")
+    for i in range(n):
+        s = r.uniform(0.8, 1.15)
+        with mb.at(r.uniform(-0.35, 0.35) * (n > 1), r.uniform(-0.25, 0.25) * (n > 1), 0.0 if i < 3 else 0.3, rz=r.uniform(0, 360)):
+            rows = []
+            for k in range(7):
+                t = k / 6
+                R = 0.22 * s * math.sin(PI * min(1, 0.18 + t * 0.80)) ** 0.7
+                rows.append([(R * (1 + 0.10 * math.sin(5 * a + k)) * math.cos(a), R * (1 + 0.10 * math.cos(4 * a - k)) * math.sin(a), 0.42 * s * t) for a in [2 * PI * j / 10 for j in range(11)]])
+            mb.grid(rows, "TN_Plastic_Black")
+            mb.lathe([(0.04 * s, 0.40 * s), (0.02 * s, 0.44 * s), (0.06 * s, 0.52 * s)], "TN_Plastic_Black", seg=7, cap1=False)
+
+
+def reseau(mb, kind):
+    r = rnd_de(kind)
+    if kind == "PoteauBeton":                                                   # poteau électrique en béton ajouré
+        h = 8.5
+        for s in (-1, 1):
+            brut(mb, [(s * 0.11 - 0.035, -0.12, 0), (s * 0.11 + 0.035, -0.12, 0), (s * 0.11 + 0.035, 0.12, 0), (s * 0.11 - 0.035, 0.12, 0), (s * 0.06 - 0.03, -0.08, h), (s * 0.06 + 0.03, -0.08, h), (s * 0.06 + 0.03, 0.08, h), (s * 0.06 - 0.03, 0.08, h)],
+                 [(0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)], "TN_Concrete")
+        for i in range(9):
+            z = 0.3 + i * 0.95
+            w = 0.11 - 0.05 * z / h
+            mb.box((-w, -0.08, z), (w, 0.08, z + 0.25), "TN_Concrete")
+        mb.box((-0.75, -0.05, h - 0.35), (0.75, 0.05, h - 0.25), G)
+        an = []
+        for i, x in enumerate((-0.65, -0.25, 0.25, 0.65)):
+            with mb.at(x, 0, h - 0.25):
+                mb.lathe([(0.012, 0), (0.012, 0.06), (0.045, 0.07), (0.03, 0.10), (0.045, 0.11), (0.03, 0.15), (0.0, 0.16)], "TN_Ceramic_White", seg=8)
+            an.append(ancre(f"Fil{i}", "wire", (x, 0, h - 0.12)))
+        return an
+    if kind == "PoteauBois":
+        mb.sweep([(0, 0, 0), (0.02, 0, 3.5), (0.0, 0.02, 7.0)], 0.13, "TN_Wood_Planks", seg=10, r_end=0.09)
+        mb.beam((-0.6, 0.08, 6.6), (0.6, 0.08, 6.6), 0.09, 0.07, "TN_Wood_Planks")
+        an = []
+        for i, x in enumerate((-0.5, 0.0, 0.5)):
+            with mb.at(x, 0.08, 6.65):
+                mb.lathe([(0.012, 0), (0.045, 0.05), (0.03, 0.09), (0.0, 0.13)], "TN_Glass_Frosted", seg=8)
+            an.append(ancre(f"Fil{i}", "wire", (x, 0.08, 6.76)))
+        mb.box((-0.10, -0.24, 5.2), (0.10, -0.10, 5.6), "TN_Metal_Grey")
+        return an
+    if kind == "Transfo":                                                       # cabine de transformateur sur poteau
+        for x in (-0.9, 0.9):
+            mb.box((x - 0.12, -0.12, 0), (x + 0.12, 0.12, 7.5), "TN_Concrete")
+        mb.box((-1.05, -0.2, 4.0), (1.05, 0.2, 4.15), G)
+        mb.rbox((-0.5, -0.38, 4.15), (0.5, 0.38, 5.2), "TN_Metal_Grey", r=0.06, seg=2, plane="XY")
+        for i in range(8):
+            for s in (-1, 1):
+                mb.box((-0.42 + i * 0.115, s * 0.38, 4.25), (-0.40 + i * 0.115, s * 0.50, 5.05), "TN_Metal_Grey")
+        for x in (-0.3, 0.0, 0.3):
+            with mb.at(x, 0, 5.2):
+                mb.lathe([(0.05, 0), (0.07, 0.05), (0.045, 0.09), (0.07, 0.14), (0.045, 0.18), (0.06, 0.23), (0.0, 0.3)], "TN_Terracotta", seg=8)
+        mb.box((-1.1, -0.05, 7.1), (1.1, 0.05, 7.2), G)
+        return [ancre(f"Fil{i}", "wire", (x, 0, 7.3)) for i, x in enumerate((-0.8, 0.0, 0.8))]
+    if kind == "Armoire":
+        mb.box((-0.5, -0.2, 0), (0.5, 0.2, 0.15), "TN_Concrete")
+        mb.box((-0.48, -0.19, 0.15), (0.48, 0.19, 1.3), "TN_Metal_Grey")
+        mb.box((-0.52, -0.23, 1.3), (0.52, 0.23, 1.36), "TN_Metal_Grey")
+        for x0, x1 in ((-0.46, -0.01), (0.01, 0.46)):
+            mb.box((x0, -0.2, 0.18), (x1, -0.19, 1.27), "TN_Metal_Grey")
+            for i in range(4):
+                mb.box((x0 + 0.08, -0.208, 0.25 + i * 0.05), (x1 - 0.08, -0.2, 0.27 + i * 0.05), D)
+        mb.box((-0.05, -0.215, 0.7), (-0.03, -0.2, 0.82), D)
+    elif kind == "Telecom":
+        mb.box((-0.35, -0.15, 0), (0.35, 0.15, 0.1), "TN_Concrete")
+        mb.rbox((-0.33, -0.14, 0.1), (0.33, 0.14, 1.05), "TN_Plastic_White", r=0.02, seg=1, plane="XY")
+        mb.box((-0.36, -0.17, 1.05), (0.36, 0.17, 1.10), "TN_Plastic_White")
+    elif kind == "Hydrant":
+        mb.lathe([(0.15, 0), (0.15, 0.05), (0.10, 0.07), (0.10, 0.55), (0.13, 0.57), (0.13, 0.62), (0.09, 0.72), (0.03, 0.76), (0.03, 0.82), (0.0, 0.82)], "TN_Metal_Red", seg=14)
+        for s in (-1, 1):
+            mb.cyl((s * 0.09, 0, 0.42), (s * 0.18, 0, 0.42), 0.055, "TN_Metal_Red", seg=10)
+            mb.cyl((s * 0.18, 0, 0.42), (s * 0.20, 0, 0.42), 0.035, G, seg=6)
+        mb.cyl((0, -0.09, 0.40), (0, -0.20, 0.40), 0.07, "TN_Metal_Red", seg=10)
+    elif kind == "Boite":                                                       # boîte aux lettres jaune, sans logo
+        mb.tube((0, 0.0, 0), (0, 0.0, 0.8), 0.035, "TN_Metal_Dark", step=0.5)
+        mb.rbox((-0.22, -0.18, 0.8), (0.22, 0.18, 1.45), "TN_Metal_Yellow", r=0.05, seg=2)
+        mb.box((-0.16, -0.19, 1.25), (0.16, -0.18, 1.29), D)
+        mb.box((-0.14, -0.186, 0.95), (0.14, -0.18, 1.15), "TN_Metal_White")
+    elif kind == "Cabine":                                                      # taxiphone hors service
+        cadre(mb, -0.45, 0, 0.45, 2.2, 0.38, 0.44, 0.06, "TN_Metal_Painted")
+        for x in (-0.42, 0.42):
+            for y in (-0.42, 0.41):
+                mb.box((x - 0.03, y - 0.03, 0), (x + 0.03, y + 0.03, 2.2), "TN_Metal_Painted")
+            mb.box((x - 0.004, -0.39, 0.3), (x + 0.004, 0.38, 2.1), "TN_Glass")
+            for z in (0.25, 1.2):
+                mb.box((x - 0.02, -0.39, z), (x + 0.02, 0.38, z + 0.05), "TN_Metal_Painted")
+        mb.rbox((-0.48, -0.48, 2.2), (0.48, 0.48, 2.38), "TN_Metal_Painted", r=0.06, seg=2, plane="XY")
+        mb.box((-0.16, 0.24, 1.0), (0.16, 0.38, 1.6), "TN_Metal_Grey")
+        mb.box((-0.12, 0.20, 1.32), (-0.05, 0.24, 1.56), "TN_Plastic_Black")
+        mb.sweep([(-0.085, 0.21, 1.32), (-0.10, 0.15, 1.05), (0.0, 0.18, 0.92), (0.08, 0.24, 1.02)], 0.008, D, seg=5)
+    elif kind == "Regard":
+        mb.cyl((0, 0, -0.02), (0, 0, 0.012), 0.35, "TN_Metal_Dark", seg=22)
+        for i in range(5):
+            mb.box((-0.22, -0.21 + i * 0.10, 0.012), (0.22, -0.18 + i * 0.10, 0.02), "TN_Metal_Dark")
+    elif kind == "Avaloir":
+        for a, b in (((-0.35, -0.22), (0.35, -0.17)), ((-0.35, 0.17), (0.35, 0.22)), ((-0.35, -0.17), (-0.30, 0.17)), ((0.30, -0.17), (0.35, 0.17))):
+            mb.box((a[0], a[1], -0.03), (b[0], b[1], 0.01), "TN_Metal_Dark")
+        for i in range(9):
+            x = -0.27 + i * 0.0675
+            mb.box((x - 0.012, -0.17, -0.02), (x + 0.012, 0.17, 0.006), "TN_Metal_Dark")
+
+
+def abribus(mb, kind="Verre", W=3.6):
+    m = "TN_Metal_Painted" if kind == "Verre" else MUR
+    if kind == "Verre":
+        for x in (0.1, W / 2, W - 0.1):
+            mb.box((x - 0.04, 1.16, 0), (x + 0.04, 1.24, 2.4), m)
+            mb.beam((x, 1.2, 2.35), (x, -0.1, 2.5), 0.06, 0.08, m)
+        rows = [[(W * j, 1.35 - 1.6 * i / 6, 2.40 + 0.18 * math.sin(PI * 0.5 * i / 6)) for j in (0, 0.25, 0.5, 0.75, 1)] for i in range(7)]
+        mb.grid(rows[::-1], "TN_Metal_White", thick=0.03)
+        for a, b in ((0.14, W / 2 - 0.04), (W / 2 + 0.04, W - 0.14)):
+            mb.box((a, 1.196, 0.35), (b, 1.204, 2.1), "TN_Glass")
+            for z in (0.30, 2.1):
+                mb.box((a, 1.17, z), (b, 1.23, z + 0.05), m)
+        mb.box((0.5, 0.72, 0.44), (W - 0.5, 1.08, 0.49), "TN_Metal_White")
+        for x in (0.8, W - 0.8):
+            mb.box((x - 0.03, 0.85, 0), (x + 0.03, 0.95, 0.44), m)
+        return [_texte(W / 2, -0.26, 2.5, W - 0.6, 0.16)]
+    mb.box((0, 1.2, 0), (W, 1.4, 2.4), MUR)
+    for x in (0, W - 0.2):
+        mb.box((x, 0.2, 0), (x + 0.2, 1.2, 2.4), MUR)
+    mb.box((-0.15, -0.2, 2.4), (W + 0.15, 1.55, 2.55), "TN_Concrete")
+    mb.box((-0.16, -0.21, 2.42), (W + 0.16, -0.20, 2.53), "TN_Paint_Blue")
+    mb.box((0.2, 0.8, 0.38), (W - 0.2, 1.2, 0.46), "TN_Tile_Blue")
+    mb.box((0.2, 0.85, 0), (W - 0.2, 1.2, 0.38), "TN_Tile_White")
+    return [_texte(W / 2, -0.22, 2.47, W - 0.6, 0.1)]
+
+
+def kiosque(mb, kind):
+    if kind == "Journaux":                                                      # kiosque hexagonal vert
+        R = 1.05
+        mb.lathe([(R, 0), (R, 0.95)], "TN_Metal_Green", seg=6, smooth=False)
+        for i in range(6):
+            a = 2 * PI * i / 6
+            mb.beam((R * math.cos(a), R * math.sin(a), 0.95), (R * math.cos(a), R * math.sin(a), 2.3), 0.07, 0.07, "TN_Metal_Green")
+        for i in range(6):
+            a, b = 2 * PI * i / 6, 2 * PI * (i + 1) / 6
+            if i == 4:
+                continue
+            q = [(R * 0.98 * math.cos(a), R * 0.98 * math.sin(a), 0.95), (R * 0.98 * math.cos(b), R * 0.98 * math.sin(b), 0.95), (R * 0.98 * math.cos(b), R * 0.98 * math.sin(b), 2.1), (R * 0.98 * math.cos(a), R * 0.98 * math.sin(a), 2.1)]
+            mb.quads([tuple(q)], "TN_Shutter_Steel_White")
+        mb.lathe([(R * 1.02, 2.1), (R * 1.02, 2.3), (R * 1.45, 2.34), (R * 1.45, 2.42), (R * 0.55, 2.85), (R * 0.5, 2.95), (0.12, 3.2), (0.05, 3.4), (0.0, 3.45)], "TN_Metal_Green", seg=6, smooth=False)
+        mb.box((-0.6, -R * 0.87 - 0.35, 0.95), (0.6, -R * 0.87 + 0.05, 1.0), "TN_Metal_White")
+    elif kind == "Glaces":
+        mb.box((-1.0, -0.7, 0.12), (1.0, 0.7, 1.05), "TN_Metal_White")
+        mb.box((-1.0, -0.705, 0.3), (1.0, -0.7, 0.85), "TN_Paint_Blue")
+        mb.box((-1.05, -0.85, 1.05), (1.05, 0.72, 1.10), "TN_Metal_White")
+        for x in (-0.95, 0.95):
+            for y in (-0.65, 0.65):
+                mb.box((x - 0.03, y - 0.03, 1.1), (x + 0.03, y + 0.03, 2.2), "TN_Metal_White")
+        mb.box((-1.0, 0.64, 1.1), (1.0, 0.68, 2.2), "TN_Metal_White")
+        from .aides import toile
+        for s in (1, -1):
+            toile(mb, -1.2, 1.2, [(0.0, 2.5), (-0.5 * s, 2.36), (-1.0 * s, 2.2)], "TN_Fabric_Stripes", n=8, lambrequin=0.18, feston=8) if s > 0 else mb.grid([[(-1.2 + 2.4 * j / 8, 0.95, 2.2) for j in range(9)][::-1], [(-1.2 + 2.4 * j / 8, 0.0, 2.5) for j in range(9)][::-1]], "TN_Fabric_Stripes", thick=0.004)
+        for x in (-0.8, 0.8):
+            mb.cyl((x - 0.03, -0.4, 0.16), (x + 0.03, -0.4, 0.16), 0.16, "TN_Rubber", seg=12)
+            mb.cyl((x - 0.03, 0.4, 0.16), (x + 0.03, 0.4, 0.16), 0.16, "TN_Rubber", seg=12)
+    return [_texte(0, -0.9, 2.2 if kind == "Journaux" else 0.6, 1.2, 0.25)]
+
+
+def barriere(mb, kind):
+    if kind == "Police":                                                        # barrière de foule
+        mb.sweep([(-1.1, 0, 0.12), (-1.1, 0, 0.95), (-1.0, 0, 1.05), (1.0, 0, 1.05), (1.1, 0, 0.95), (1.1, 0, 0.12)], 0.019, G, seg=8)
+        mb.tube((-1.1, 0, 0.22), (1.1, 0, 0.22), 0.014, G, step=0.6)
+        for i in range(17):
+            mb.rod((-1.0 + i * 0.125, 0, 0.22), (-1.0 + i * 0.125, 0, 1.04), 0.011, 0.011, G)
+        for x in (-0.85, 0.85):
+            mb.sweep([(x, -0.3, 0.0), (x, -0.05, 0.10), (x, 0.05, 0.10), (x, 0.3, 0.0)], 0.016, G, seg=6)
+    elif kind == "Levante":
+        mb.box((-0.18, -0.15, 0), (0.18, 0.15, 1.0), "TN_Metal_Yellow")
+        for i in range(8):
+            mb.box((0.18 + i * 0.45, -0.03, 0.85), (0.18 + (i + 1) * 0.45, 0.03, 0.95), "TN_Metal_Red" if i % 2 else "TN_Metal_White")
+        mb.box((-0.55, -0.06, 0.78), (-0.18, 0.06, 1.02), "TN_Metal_Dark")
+        mb.beam((3.72, 0, 0), (3.72, 0, 0.84), 0.05, 0.05, G)
+    elif kind == "Herse":
+        for i in range(12):
+            a = PI / 4 + (i % 2) * PI / 2
+            mb.beam((-1.0 + i * 0.18, 0.18 * math.cos(a), 0.5 - 0.28), (-1.0 + i * 0.18, -0.18 * math.cos(a), 0.5 + 0.28), 0.02, 0.02, D)
+        mb.tube((-1.1, 0, 0.5), (1.1, 0, 0.5), 0.04, D)
+        for x in (-1.05, 1.05):
+            for s in (-1, 1):
+                mb.beam((x, 0, 0.5), (x, s * 0.35, 0), 0.04, 0.04, D)
+
+
+def fontaine_place(mb):
+    """Fontaine de place : bassin octogonal en céramique, vasque de marbre."""
+    mb.lathe([(1.5, 0), (1.5, 0.48), (1.58, 0.50), (1.58, 0.58), (1.30, 0.58), (1.30, 0.30)], "TN_Tile_Deco", seg=8, smooth=False, cap1=False)
+    mb.lathe([(1.60, 0.50), (1.60, 0.59), (1.28, 0.59), (1.28, 0.50)], "TN_Marble_White", seg=8, smooth=False, cap0=False, cap1=False)
+    mb.lathe([(1.32, 0.42), (0.0, 0.42)], "TN_Water", seg=8, smooth=False, cap0=False, cap1=False)
+    mb.lathe([(0.22, 0.2), (0.22, 0.5), (0.12, 0.58), (0.11, 0.95), (0.20, 1.02), (0.58, 1.12), (0.62, 1.17), (0.55, 1.15), (0.10, 1.08), (0.07, 1.35), (0.13, 1.42), (0.26, 1.48), (0.24, 1.50), (0.04, 1.48), (0.03, 1.62), (0.0, 1.66)], "TN_Marble_White", seg=16, cap0=False)
+    mb.lathe([(0.52, 1.145), (0.0, 1.145)], "TN_Water", seg=14, cap0=False, cap1=False)
+
+
+def horloge(mb, h=3.4):
+    mb.lathe([(0.20, 0), (0.20, 0.10), (0.13, 0.18), (0.10, 0.7), (0.12, 0.75), (0.07, 0.85), (0.06, h - 0.3), (0.10, h - 0.22)], FONTE, seg=12)
+    mb.cyl((0, -0.12, h + 0.12), (0, 0.12, h + 0.12), 0.34, FONTE, seg=22)
+    for s in (-1, 1):
+        y = s * 0.12
+        mb.cyl((0, y, h + 0.12), (0, y + s * 0.012, h + 0.12), 0.29, "TN_Paint_White", seg=22)
+        for i in range(12):
+            a = 2 * PI * i / 12
+            mb.box((0.25 * math.sin(a) - 0.008, min(y + s * 0.012, y + s * 0.018), h + 0.12 + 0.25 * math.cos(a) - 0.02), (0.25 * math.sin(a) + 0.008, max(y + s * 0.012, y + s * 0.018), h + 0.12 + 0.25 * math.cos(a) + 0.02), "TN_Metal_Black")
+    return [ancre("Aiguilles_A", "clock", (0, -0.135, h + 0.12)), ancre("Aiguilles_B", "clock", (0, 0.135, h + 0.12), rot_z=180)]
+
+
+def pompe(mb, kind="Essence"):
+    if kind == "Essence":
+        mb.box((-0.45, -0.28, 0), (0.45, 0.28, 0.12), "TN_Concrete")
+        mb.rbox((-0.36, -0.22, 0.12), (0.36, 0.22, 1.75), "TN_Metal_White", r=0.04, seg=2)
+        mb.box((-0.36, -0.225, 1.42), (0.36, 0.225, 1.70), "TN_Metal_Red")
+        for s in (-1, 1):
+            mb.box((-0.24, s * 0.22, 1.05), (0.24, s * 0.23, 1.36), "TN_Plastic_Black")
+            mb.box((-0.20, s * 0.23, 1.10), (0.20, s * 0.233, 1.20), "TN_Light_Emissive")
+            x = s * 0.42
+            mb.box((x - 0.05, -0.05, 0.85), (x + 0.05, 0.05, 1.15), "TN_Plastic_Black")
+            mb.sweep([(x, 0, 0.90), (x + s * 0.08, 0, 0.55), (x + s * 0.04, 0, 0.25), (s * 0.34, 0, 0.35), (s * 0.36, 0, 1.30)], 0.014, "TN_Rubber", seg=6)
+            mb.beam((x, 0, 1.12), (x + s * 0.02, -0.14, 1.02), 0.035, 0.03, "TN_Metal_Green")
+    else:                                                                       # Auvent de station (module)
+        for x in (0.5, 5.5):
+            mb.box((x - 0.18, -0.18, 0), (x + 0.18, 0.18, 4.5), "TN_Alu_Panel_Blue")
+        mb.box((-0.6, -2.4, 4.5), (6.6, 2.4, 5.1), "TN_Metal_White")
+        mb.box((-0.62, -2.42, 4.62), (6.62, 2.42, 4.92), "TN_Alu_Panel_Blue")
+        for x in (1.0, 3.0, 5.0):
+            for y in (-1.2, 1.2):
+                mb.box((x - 0.3, y - 0.15, 4.485), (x + 0.3, y + 0.15, 4.5), "TN_Light_Emissive")
+
+
+def build_enseignes(kit):
+    s = Atelier(kit, "Signs", etages="rdc", collision="none", placement="shop_top", texte="vierge : le jeu écrit le nom")
+    f, b = "TN_Paint_Blue", "TN_Metal_White"
+    for W in (2.4, 3.6):
+        s(f"Fascia_W{int(W * 100)}", lambda mb, W=W: bandeau(mb, W, 0.6, f, b), ["sign", "fascia", "blank"], width=W,
+          couleurs=[{f: BLANC, b: "TN_Metal_Painted"}, {f: "TN_Paint_Red"}, {f: "TN_Paint_Black", b: "TN_Metal_Gold"}, {f: "TN_Metal_Green"}, {f: "TN_Paint_Ochre"}])
+    for W in (1.6, 2.6):
+        s(f"LightBox_W{int(W * 100)}", lambda mb, W=W: caisson(mb, W, 0.65), ["sign", "lightbox", "blank", "light"], width=W)
+    s("PaintedWood_W200", lambda mb: bois_peint(mb, 2.0, 0.5), ["sign", "wood", "blank", "old"], width=2.0)
+    s("Ceramic_W160", lambda mb: ceramique(mb, 1.6, 0.6), ["sign", "ceramic", "blank", "identity"], width=1.6)
+    for f, en in (("Rond", "Round"), ("Ecu", "Shield"), ("Rect", "Panel"), ("Croix", "PharmacyCross"), ("Barbier", "BarberPole")):
+        s(f"Projecting_{en}", lambda mb, f=f: drapeau(mb, f), ["sign", "projecting", "blank", "cabossable"], placement="facade")
+    s("Fish_W160", poisson, ["sign", "fish", "restaurant", "identity"], width=1.6)
+    g = Atelier(kit, "Signs", etages="rdc", placement="sidewalk")
+    for k, en in (("Rond", "RoundLit"), ("Colonne", "Column"), ("Prix", "FuelPrices")):
+        g(f"Totem_{en}", lambda mb, k=k: totem(mb, k), ["sign", "totem", "blank", "ground_prop"])
+    g("Chalkboard_ABoard", chevalet, ["sign", "chalkboard", "cafe", "ecrasable", "ground_prop"], poids=1.5)
+    s("Banner_W500", banderole, ["sign", "banner", "fabric"], placement="street", width=5.0)
+    s("StreetPlate_Enamel", plaque_rue, ["sign", "street_name", "blank"], placement="facade")
+    s("StreetPlate_Ceramic", lambda mb: plaque_rue(mb, "Ceramique"), ["sign", "street_name", "blank", "ceramic"], placement="facade")
+    t = Atelier(kit, "Signs", etages="rue", placement="sidewalk")
+    for k, en in (("Stop", "Stop"), ("Ceder", "GiveWay"), ("Danger", "Danger"), ("Ecole", "School"), ("Virage", "Bend"), ("SensInterdit", "NoEntry"), ("Vitesse", "SpeedLimit"),
+                  ("Stationnement", "NoParking"), ("Arret", "NoStopping"), ("Obligation", "MandatoryRight"), ("Rondpoint", "Roundabout"), ("Passage", "Crossing"), ("Parking", "Parking"), ("Hopital", "Hospital"), ("Direction", "Direction"), ("Plage", "Beach")):
+        t(f"Road_{en}", lambda mb, k=k: panneau(mb, k), ["sign", "road", "poteau", "ground_prop"], boites=[((-0.06, -0.02, 0), (0.06, 0.10, 2.7))])
+
+
+def build(kit):
+    build_enseignes(kit)
+    s = Atelier(kit, "StreetFurniture", etages="rue", placement="sidewalk")
+    fin = lambda h, r=0.12: [((-r, -r, 0), (r, r, h))]
+    for b in (1, 2, 3):
+        s(f"Lamp_CastIron_{b}", lambda mb, b=b: lampadaire_fonte(mb, b), ["lamp", "cast_iron", "light", "poteau", "identity"], boites=fin(3.6), poids=1.5, couleurs=teintes(OCRE, "TN_Metal_Dark", "TN_Metal_Green"))
+    s("Lamp_Road_H700", candelabre, ["lamp", "road", "light", "poteau"], boites=fin(7.0))
+    s("Lamp_RoadDouble_H800", lambda mb: candelabre(mb, 8.0, True), ["lamp", "road", "light", "poteau"], boites=fin(8.0))
+    s("Lamp_Globe_H300", boule, ["lamp", "globe", "light", "poteau"], boites=fin(3.2))
+    s("Lamp_Bollard", borne_lumineuse, ["lamp", "bollard", "light", "poteau"])
+    s("Lamp_Wall", applique, ["lamp", "wall", "light"], placement="facade", collision="none", couleurs=teintes(OCRE, "TN_Metal_Dark"))
+    s("Lamp_StringLights_W500", guirlande, ["lamp", "string", "light"], placement="terrace", collision="none")
+    s("TrafficLight", feu, ["traffic_light", "poteau"], boites=fin(3.2, 0.16))
+    s("TrafficLight_Mast", lambda mb: feu(mb, True), ["traffic_light", "poteau"], boites=fin(5.6, 0.16))
+    for k, en in (("Lattes", "Slats"), ("Zellige", "Zellige"), ("Pierre", "Stone"), ("Beton", "Concrete"), ("Courbe", "CurvedWall")):
+        s(f"Bench_{en}", lambda mb, k=k: banc(mb, k), ["bench"] + (["cabossable"] if k == "Lattes" else []) + (["identity"] if k in ("Zellige", "Courbe") else []))
+    for k, en in (("Rond", "Round"), ("Carre", "SquareWhiteBlue"), ("Long", "LongZellige"), ("Arbre", "TreeSurround")):
+        s(f"Planter_{en}", lambda mb, k=k: bac(mb, k), ["planter"])
+    for k, en in (("Fonte", "CastIron"), ("Beton", "Concrete"), ("Sphere", "Sphere"), ("Chaine", "Chain"), ("Arceau", "Hoop")):
+        s(f"Bollard_{en}", lambda mb, k=k: borne(mb, k), ["bollard"] + (["poteau"] if k in ("Fonte",) else ["cabossable"] if k in ("Chaine", "Arceau") else []))
+    r, w = "TN_Paint_Red", "TN_Paint_White"
+    s("Kerb_W200", lambda mb: bordure(mb, r, w), ["kerb", "road", "identity"], length=2.0, tileable=True,
+      couleurs=[{r: "TN_Paint_Yellow", w: "TN_Paint_Black"}, {r: "TN_Paint_Blue"}, {r: "TN_Concrete", w: "TN_Concrete"}])
+    for k, en in (("Conteneur", "Container"), ("Bac", "WheelieBin"), ("Corbeille", "Basket"), ("Fut", "Drum")):
+        s(f"Bin_{en}", lambda mb, k=k: poubelle(mb, k), ["bin", "cabossable" if k != "Bac" else "ecrasable"])
+    s("Trash_Bag", sac, ["trash", "ecrasable"], collision="none")
+    s("Trash_BagPile", lambda mb: sac(mb, 6), ["trash", "ecrasable"])
+    for k, en, tg in (("PoteauBeton", "Pole_Concrete", ["pole", "electric"]), ("PoteauBois", "Pole_Wood", ["pole", "electric", "poteau"]), ("Transfo", "Pole_Transformer", ["pole", "electric"]), ("Armoire", "Cabinet_Electric", ["cabinet", "electric", "cabossable"]),
+                      ("Telecom", "Cabinet_Telecom", ["cabinet", "telecom", "cabossable"]), ("Hydrant", "Hydrant", ["hydrant", "cabossable"]), ("Boite", "PostBox", ["postbox", "cabossable"]), ("Cabine", "PhoneBooth", ["phone", "glass", "cabossable"]),
+                      ("Regard", "Manhole", ["manhole", "flat"]), ("Avaloir", "Drain", ["drain", "flat"])):
+        kw = dict(collision="none") if k in ("Regard", "Avaloir") else dict(boites=fin(7.0, 0.16)) if k.startswith("Poteau") else dict(collision="boxes") if k == "Transfo" else {}
+        s(en, lambda mb, k=k: reseau(mb, k), tg, **kw)
+    s("BusShelter_Glass", abribus, ["bus_shelter", "glass"], collision="boxes")
+    s("BusShelter_Masonry", lambda mb: abribus(mb, "Mur"), ["bus_shelter", "masonry", "identity"], collision="boxes")
+    s("Kiosk_News", lambda mb: kiosque(mb, "Journaux"), ["kiosk", "news"])
+    s("Kiosk_IceCream", lambda mb: kiosque(mb, "Glaces"), ["kiosk", "ice_cream", "identity"])
+    for k, en in (("Police", "Crowd"), ("Levante", "Lifting"), ("Herse", "Chicane")):
+        s(f"Barrier_{en}", lambda mb, k=k: barriere(mb, k), ["barrier", "cabossable"])
+    s("Fountain_Octagon", fontaine_place, ["fountain", "ceramic", "square", "identity"], poids=0.2)
+    s("Clock_Post", horloge, ["clock", "poteau"], boites=fin(3.4), poids=0.2)
+    s("Fuel_Pump", pompe, ["fuel", "station", "cabossable"], poids=0.3)
+    s("Fuel_Canopy_W720", lambda mb: pompe(mb, "Auvent"), ["fuel", "station", "canopy"], collision="boxes", poids=0.2)

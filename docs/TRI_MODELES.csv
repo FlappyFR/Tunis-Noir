@@ -1,0 +1,998 @@
+﻿Modele;Famille;Classe;Largeur_m;Profondeur_m;Hauteur_m;Triangles_avant;Budget;Pourquoi
+AWN_Basket_W160;AWN;À refaire;1,6207;0,8111;0,8546;840;900;silhouette trop raide ou trop régulière
+AWN_Folding_W240;AWN;À refaire;2,46;1,318;0,8933;1344;900;silhouette trop raide ou trop régulière
+AWN_Folding_W360;AWN;À refaire;3,66;1,318;0,8933;1680;900;silhouette trop raide ou trop régulière
+AWN_GlassMarquee_W200;AWN;À refaire;2,045;1,13;0,7826;1152;900;silhouette trop raide ou trop régulière
+AWN_Reed_W240;AWN;À refaire;2,5;1,3205;0,8916;644;900;silhouette trop raide ou trop régulière
+AWN_ShadeSail_W400;AWN;À refaire;4,6044;3,4067;0,8276;624;900;silhouette trop raide ou trop régulière
+AWN_SheetLeanTo_W300;AWN;À refaire;3;1,6073;0,848;1520;900;silhouette trop raide ou trop régulière
+AWN_Terrace_W400;AWN;À refaire;4,06;2,6621;2,95;2066;900;silhouette trop raide ou trop régulière
+AWN_Terrace_W600;AWN;À refaire;6,06;3,0618;2,95;3544;900;silhouette trop raide ou trop régulière
+AWN_Terrace_Winter_W400;AWN;À refaire;4,06;2,6621;2,95;2258;900;silhouette trop raide ou trop régulière
+AWN_Torn_W300;AWN;À refaire;3,018;1,0066;1,0028;1688;900;silhouette trop raide ou trop régulière
+BALC_Balconette_W160_D050;BALC;À habiller;1,66;0,53;0,705;648;1500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+BALC_Balconette_W300_D060;BALC;À habiller;3,06;0,63;0,705;908;1500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+BALC_Chamfered_W300_D100;BALC;À habiller;3;1;0,165;71;1500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+BALC_Consoles_W180_D100;BALC;À habiller;1,84;1,03;0,635;270;1500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+BALC_Consoles_W300_D100;BALC;À habiller;3,04;1,03;0,635;270;1500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+BALC_Continuous_W600_D090;BALC;À habiller;6,04;0,92;0,615;194;1500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+BALC_Corbels_W300_D100;BALC;À habiller;3,04;1,02;0,765;152;1500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+BALC_Corner_L200_D100;BALC;À habiller;3,03;3,03;0,165;107;1500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+BALC_Deep_W300_D150;BALC;À habiller;3,04;1,52;0,185;98;1500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+BALC_EdgeBeam_W300_D100;BALC;À habiller;3;1;0,415;102;1500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+BALC_French_PF140x220;BALC;À habiller;1,44;0,266;0,96;1096;1500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+BALC_HalfMoon_W190;BALC;À simplifier;1,9974;0,8788;1,362;2826;1500;2826 triangles pour 1500 : relief fin à passer dans les images
+BALC_Loggia_W300_D120;BALC;À habiller;3;1,2;3,27;258;1500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+BALC_MuretClaustra_W300_D100;BALC;À habiller;3,04;1,03;1,23;498;1500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+BALC_MuretSolid_W300_D100;BALC;À habiller;3,04;1,03;1,23;102;1500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+BALC_Narrow_W150_D050;BALC;À habiller;1,54;0,52;0,185;98;1500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+BALC_Narrow_W300_D050;BALC;À habiller;3,04;0,52;0,185;98;1500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+BALC_Planter_W240_D100;BALC;À habiller;2,46;1,32;0,5;176;1500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+BALC_Prow_W300_D110;BALC;À habiller;3;1,1;0,215;92;1500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+BALC_Rounded_W300_D110;BALC;À simplifier;3,0449;1,1459;1,17;2326;1500;2326 triangles pour 1500 : relief fin à passer dans les images
+BALC_Rounded_W300_D120;BALC;À habiller;3;1,2;0,15;124;1500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+BALC_SideFinsCovered_W300_D100;BALC;À habiller;3;1,05;3,15;62;1500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+BALC_SideFins_W300_D100;BALC;À habiller;3;1;1,25;114;1500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+BALC_Simple_W150_D100;BALC;À habiller;1,54;1,02;0,185;98;1500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+BALC_Simple_W300_D100;BALC;À habiller;3,04;1,02;0,185;98;1500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+BALC_WoodBrackets_W240_D090;BALC;À habiller;2,392;0,904;0,6707;948;1500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+DET_AC_Split_Large;DET;À remplacer;0,95;0,5112;1,74;1935;800;"meilleure source : exterior_aircon_unit (Poly Haven, CC0) ; dimensions et nom gardés"
+DET_AC_Split_Small;DET;À remplacer;0,78;0,4443;1,59;1507;800;"meilleure source : exterior_aircon_unit (Poly Haven, CC0) ; dimensions et nom gardés"
+DET_AC_Window;DET;À remplacer;0,66;0,555;0,7814;752;800;"meilleure source : exterior_aircon_unit (Poly Haven, CC0) ; dimensions et nom gardés"
+DET_Awning_Concrete;DET;À refaire;1,54;0,62;0,14;88;600;silhouette trop raide ou trop régulière
+DET_Awning_Metal;DET;À refaire;1,8;0,7838;0,4728;632;600;silhouette trop raide ou trop régulière
+DET_Awning_ShopFabric;DET;À refaire;2,8002;1,014;0,7102;1200;600;silhouette trop raide ou trop régulière
+DET_Awning_Tiled;DET;À refaire;1,74;0,827;0,6136;784;600;silhouette trop raide ou trop régulière
+DET_Cable_Horizontal_3m;DET;À habiller;3;0,035;0,07;276;600;"bonne forme ; UV, matières, arêtes et usure à refaire"
+DET_Cable_Sagging_3m;DET;À simplifier;3,06;0,35;0,526;680;600;680 triangles pour 600 : relief fin à passer dans les images
+DET_Cable_Vertical_3m;DET;À habiller;0,085;0,035;3;276;600;"bonne forme ; UV, matières, arêtes et usure à refaire"
+DET_Conduit_3m;DET;À habiller;0,13;0,055;3;200;600;"bonne forme ; UV, matières, arêtes et usure à refaire"
+DET_Dish_Wall_Large;DET;À habiller;0,84;0,8512;0,7791;620;800;"bonne forme ; UV, matières, arêtes et usure à refaire"
+DET_Dish_Wall_Small;DET;À habiller;0,6;0,761;0,557;596;800;"bonne forme ; UV, matières, arêtes et usure à refaire"
+DET_DoorBell;DET;À habiller;0,06;0,018;0,09;76;600;"bonne forme ; UV, matières, arêtes et usure à refaire"
+DET_DoorCurtain;DET;À refaire;1,12;0,075;2,11;316;600;silhouette trop raide ou trop régulière
+DET_DoorCurtain_Strips;DET;À refaire;0,96;0,04;2,08;776;600;silhouette trop raide ou trop régulière
+DET_DoorMat;DET;À habiller;0,6;0,4;0,018;28;600;"bonne forme ; UV, matières, arêtes et usure à refaire"
+DET_DrainPipe_3m;DET;À habiller;0,12;0,13;3;308;600;"bonne forme ; UV, matières, arêtes et usure à refaire"
+DET_DrainPipe_Offset;DET;À habiller;0,1;0,43;0,8;228;600;"bonne forme ; UV, matières, arêtes et usure à refaire"
+DET_ElectricMeterBox;DET;À remplacer;0,5;0,214;0,6;735;600;"meilleure source : power_box_01 (Poly Haven, CC0) ; dimensions et nom gardés"
+DET_ExhaustDuct_Zinc_H400;DET;À simplifier;0,54;0,54;4,36;2684;600;2684 triangles pour 600 : relief fin à passer dans les images
+DET_ExhaustVent_Kitchen;DET;À habiller;0,34;0,09;0,34;192;600;"bonne forme ; UV, matières, arêtes et usure à refaire"
+DET_Gargoyle_Spout;DET;À habiller;0,0856;0,4619;0,1492;76;600;"bonne forme ; UV, matières, arêtes et usure à refaire"
+DET_GasBottle;DET;À remplacer;0,3;0,2925;0,66;408;600;"meilleure source : small_lpg_tank (Poly Haven, CC0) ; dimensions et nom gardés"
+DET_GasWaterHeater;DET;À simplifier;0,36;0,24;1,49;1030;600;1030 triangles pour 600 : relief fin à passer dans les images
+DET_HouseNumber_Plate;DET;À habiller;0,22;0,014;0,16;216;600;"bonne forme ; UV, matières, arêtes et usure à refaire"
+DET_Intercom_Panel;DET;À habiller;0,14;0,037;0,26;503;600;"bonne forme ; UV, matières, arêtes et usure à refaire"
+DET_Mailbox;DET;À habiller;0,38;0,12;0,32;338;600;"bonne forme ; UV, matières, arêtes et usure à refaire"
+DET_Planter_Box;DET;À remplacer;1,24;0,12;0,53;330;600;"meilleure source : planter_box_01..03 (Poly Haven, CC0) ; dimensions et nom gardés"
+DET_ShopSign_Board;DET;À simplifier;2,06;0,05;0,66;768;600;768 triangles pour 600 : relief fin à passer dans les images
+DET_StreetLamp_Wall;DET;À simplifier;0,28;1,25;0,4;952;600;952 triangles pour 600 : relief fin à passer dans les images
+DET_WallLight_Bar;DET;À remplacer;0,3;0,06;0,066;172;600;"meilleure source : industrial_wall_lamp / industrial_wall_sconce (Poly Haven, CC0) ; dimensions et nom gardés"
+DET_WallLight_Lantern;DET;À remplacer;0,2;0,3151;0,26;384;600;"meilleure source : industrial_wall_lamp / industrial_wall_sconce (Poly Haven, CC0) ; dimensions et nom gardés"
+DET_WaterMeterBox;DET;À habiller;0,4;0,163;0,3;300;600;"bonne forme ; UV, matières, arêtes et usure à refaire"
+DET_WaterPipe_Valve;DET;À habiller;0,616;0,0887;1,305;504;600;"bonne forme ; UV, matières, arêtes et usure à refaire"
+DET_WindowCage;DET;À habiller;1,43;0,15;1,5;580;600;"bonne forme ; UV, matières, arêtes et usure à refaire"
+DOOR_ArchedBlue_D2150x240;DOOR;À simplifier;1,78;0,33;2,56;4974;1500;4974 triangles pour 1500 : relief fin à passer dans les images
+DOOR_ArchedBlue_D3180x280;DOOR;À simplifier;2,08;0,33;2,96;5522;1500;5522 triangles pour 1500 : relief fin à passer dans les images
+DOOR_ArchedWood_D1100x220;DOOR;À simplifier;1,247;0,375;2,3435;3862;1500;3862 triangles pour 1500 : relief fin à passer dans les images
+DOOR_Armored_D1100x220;DOOR;À simplifier;1,1;0,2752;2,22;1568;1500;1568 triangles pour 1500 : relief fin à passer dans les images
+DOOR_DecoSurround_D1100x220;DOOR;À simplifier;1,76;0,3052;2,58;1616;1500;1616 triangles pour 1500 : relief fin à passer dans les images
+DOOR_DoubleWoodGlazed_D2150x240;DOOR;À simplifier;1,6;0,2752;2,42;2458;1500;2458 triangles pour 1500 : relief fin à passer dans les images
+DOOR_GlazedAlu_D1100x220;DOOR;À simplifier;1,1;0,2752;2,22;2378;1500;2378 triangles pour 1500 : relief fin à passer dans les images
+DOOR_HalfGlazed_D1100x220;DOOR;À simplifier;1,1;0,2752;2,22;1664;1500;1664 triangles pour 1500 : relief fin à passer dans les images
+DOOR_HallGlazed_D2150x240;DOOR;À simplifier;1,6;0,289;2,42;3558;1500;3558 triangles pour 1500 : relief fin à passer dans les images
+DOOR_HallGlazed_D3180x280;DOOR;À simplifier;1,9;0,289;2,82;2694;1500;2694 triangles pour 1500 : relief fin à passer dans les images
+DOOR_IronFlower_D1100x220;DOOR;À simplifier;1,1;0,2752;2,22;4120;1500;4120 triangles pour 1500 : relief fin à passer dans les images
+DOOR_Keyhole_D2150x240;DOOR;À simplifier;1,82;0,33;2,8933;3976;1500;3976 triangles pour 1500 : relief fin à passer dans les images
+DOOR_LouvredBlue_D1100x220;DOOR;À simplifier;1,1;0,2752;2,22;2778;1500;2778 triangles pour 1500 : relief fin à passer dans les images
+DOOR_LouvredBlue_D2150x240;DOOR;À simplifier;1,6;0,2752;2,42;2722;1500;2722 triangles pour 1500 : relief fin à passer dans les images
+DOOR_MetalDouble_D2150x240;DOOR;À simplifier;1,6;0,2752;2,42;4602;1500;4602 triangles pour 1500 : relief fin à passer dans les images
+DOOR_MetalGrille_D1100x220;DOOR;À simplifier;1,1;0,2752;2,22;2750;1500;2750 triangles pour 1500 : relief fin à passer dans les images
+DOOR_ModernFlush_D1100x220;DOOR;À habiller;1,1;0,2752;2,22;1332;1500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+DOOR_PanelFanlight_D2150x240;DOOR;À simplifier;1,6;0,2752;2,42;2668;1500;2668 triangles pour 1500 : relief fin à passer dans les images
+DOOR_PanelWood_D1100x220;DOOR;À habiller;1,1;0,2752;2,22;1482;1500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+DOOR_PlankOld_D1100x220;DOOR;À habiller;1,1;0,275;2,22;1242;1500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+DOOR_PlankOld_DR80x200;DOOR;À habiller;0,9;0,275;2,02;1070;1500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+DOOR_RoofSheet_DR80x200;DOOR;À simplifier;0,8008;0,1603;2;2010;1500;2010 triangles pour 1500 : relief fin à passer dans les images
+DOOR_ScrollDouble_D2150x240;DOOR;À simplifier;1,6;0,2752;2,42;5728;1500;5728 triangles pour 1500 : relief fin à passer dans les images
+DOOR_ScrollDouble_D3180x280;DOOR;À simplifier;1,9;0,2752;2,82;5816;1500;5816 triangles pour 1500 : relief fin à passer dans les images
+DOOR_SheetMetal_D1100x220;DOOR;À simplifier;1,0008;0,1611;2,2;2200;1500;2200 triangles pour 1500 : relief fin à passer dans les images
+DOOR_Step_Plain_N1_W120;DOOR;À habiller;1,23;0,32;0,165;42;150;"bonne forme ; UV, matières, arêtes et usure à refaire"
+DOOR_Step_Plain_N1_W200;DOOR;À habiller;2,03;0,32;0,165;42;150;"bonne forme ; UV, matières, arêtes et usure à refaire"
+DOOR_Step_Plain_N2_W120;DOOR;À habiller;1,23;0,62;0,33;84;150;"bonne forme ; UV, matières, arêtes et usure à refaire"
+DOOR_Step_Plain_N2_W200;DOOR;À habiller;2,03;0,62;0,33;84;150;"bonne forme ; UV, matières, arêtes et usure à refaire"
+DOOR_Step_Plain_N3_W120;DOOR;À habiller;1,23;0,92;0,495;126;150;"bonne forme ; UV, matières, arêtes et usure à refaire"
+DOOR_Step_Plain_N3_W200;DOOR;À habiller;2,03;0,92;0,495;126;150;"bonne forme ; UV, matières, arêtes et usure à refaire"
+DOOR_Step_Plain_N4_W120;DOOR;À simplifier;1,23;1,22;0,66;168;150;168 triangles pour 150 : relief fin à passer dans les images
+DOOR_Step_Plain_N4_W200;DOOR;À simplifier;2,03;1,22;0,66;168;150;168 triangles pour 150 : relief fin à passer dans les images
+DOOR_Step_Ramp_W120;DOOR;À simplifier;1,2;1,9365;1,242;820;150;820 triangles pour 150 : relief fin à passer dans les images
+DOOR_Step_Round_N2_R090;DOOR;À simplifier;2,4;1,2;0,33;216;150;216 triangles pour 150 : relief fin à passer dans les images
+DOOR_Step_Round_N3_R090;DOOR;À simplifier;3;1,5;0,495;300;150;300 triangles pour 150 : relief fin à passer dans les images
+DOOR_Step_Stair_Straight_H300;DOOR;À simplifier;4,63;1,01;3,9689;2000;150;2000 triangles pour 150 : relief fin à passer dans les images
+DOOR_Step_Terrazzo_N2_W120;DOOR;À habiller;1,83;0,62;0,33;70;150;"bonne forme ; UV, matières, arêtes et usure à refaire"
+DOOR_Step_Terrazzo_N2_W200;DOOR;À habiller;2,63;0,62;0,33;70;150;"bonne forme ; UV, matières, arêtes et usure à refaire"
+DOOR_Step_Terrazzo_N3_W120;DOOR;À habiller;2,43;0,92;0,495;98;150;"bonne forme ; UV, matières, arêtes et usure à refaire"
+DOOR_Step_Terrazzo_N3_W200;DOOR;À habiller;3,23;0,92;0,495;98;150;"bonne forme ; UV, matières, arêtes et usure à refaire"
+DOOR_Step_Zellige_N1_W120;DOOR;À habiller;1,23;0,32;0,165;52;150;"bonne forme ; UV, matières, arêtes et usure à refaire"
+DOOR_Step_Zellige_N1_W200;DOOR;À habiller;2,03;0,32;0,165;52;150;"bonne forme ; UV, matières, arêtes et usure à refaire"
+DOOR_Step_Zellige_N2_W120;DOOR;À habiller;1,23;0,62;0,33;104;150;"bonne forme ; UV, matières, arêtes et usure à refaire"
+DOOR_Step_Zellige_N2_W200;DOOR;À habiller;2,03;0,62;0,33;104;150;"bonne forme ; UV, matières, arêtes et usure à refaire"
+DOOR_Step_Zellige_N3_W120;DOOR;À simplifier;1,23;0,92;0,495;156;150;156 triangles pour 150 : relief fin à passer dans les images
+DOOR_Step_Zellige_N3_W200;DOOR;À simplifier;2,03;0,92;0,495;156;150;156 triangles pour 150 : relief fin à passer dans les images
+DOOR_StuddedKhoukha_D2150x240;DOOR;À simplifier;2,1;0,2752;2,72;4714;1500;4714 triangles pour 1500 : relief fin à passer dans les images
+DOOR_SunDouble_D2150x240;DOOR;À simplifier;1,6;0,2752;2,42;4978;1500;4978 triangles pour 1500 : relief fin à passer dans les images
+DOOR_TallScroll_D3180x280;DOOR;À simplifier;1,9;0,2752;2,82;3348;1500;3348 triangles pour 1500 : relief fin à passer dans les images
+DOOR_TechLouvre_DR80x200;DOOR;À habiller;0,8008;0,12;2;1392;1500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+DOOR_Traditional_D2150x240;DOOR;À simplifier;1,98;0,4;2,5689;6446;1500;6446 triangles pour 1500 : relief fin à passer dans les images
+DOOR_WhiteLattice_D1100x220;DOOR;À simplifier;1,1;0,2752;2,22;4366;1500;4366 triangles pour 1500 : relief fin à passer dans les images
+DOOR_WroughtIron_D1100x220;DOOR;À simplifier;1,1;0,2752;2,22;3478;1500;3478 triangles pour 1500 : relief fin à passer dans les images
+FACADE_Arcade_Horseshoe_Ceramic_W300;FACADE;À habiller;3,48;0,48;4;816;1200;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Arcade_Horseshoe_Columns_W300;FACADE;À habiller;3,48;0,48;4;806;1200;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Arcade_Horseshoe_Piers_W300;FACADE;À habiller;3;0,51;4;374;1200;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Arcade_Horseshoe_Voussoirs_W300;FACADE;À habiller;3;0,51;4;452;1200;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Arcade_Onion_Ceramic_W300;FACADE;À habiller;3,48;0,48;4;837;1200;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Arcade_Onion_Columns_W300;FACADE;À habiller;3,48;0,48;4;827;1200;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Arcade_Onion_Piers_W300;FACADE;À habiller;3;0,51;4;395;1200;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Arcade_Pointed_Ceramic_W300;FACADE;À habiller;3,48;0,48;4;816;1200;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Arcade_Pointed_Columns_W300;FACADE;À habiller;3,48;0,48;4;806;1200;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Arcade_Pointed_Piers_W300;FACADE;À habiller;3;0,51;4;374;1200;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Arcade_Pointed_Voussoirs_W300;FACADE;À habiller;3;0,51;4;444;1200;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Arcade_Round_Ceramic_W300;FACADE;À habiller;3,48;0,48;4;816;1200;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Arcade_Round_Columns_W300;FACADE;À habiller;3,48;0,48;4;806;1200;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Arcade_Round_Piers_W300;FACADE;À habiller;3;0,51;4;374;1200;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Arcade_Round_Voussoirs_W300;FACADE;À habiller;3;0,51;4;452;1200;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Arcade_Segmental_Ceramic_W300;FACADE;À habiller;3,48;0,48;4;817;1200;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Arcade_Segmental_Columns_W300;FACADE;À habiller;3,48;0,48;4;807;1200;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Arcade_Segmental_Piers_W300;FACADE;À habiller;3;0,51;4;360;1200;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Band_Cornice30_Corner;FACADE;À habiller;0,08;0,08;0,3;32;180;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Band_Cornice30_W050;FACADE;À habiller;0,5;0,33;0,3;110;180;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Band_Cornice30_W100;FACADE;À habiller;1;0,33;0,3;110;180;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Band_Cornice30_W150;FACADE;À habiller;1,5;0,33;0,3;110;180;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Band_Cornice30_W300;FACADE;À habiller;3;0,33;0,3;110;180;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Band_Cornice_Ceramic_W100;FACADE;À habiller;1;0,05;0,3;46;180;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Band_Cornice_Ceramic_W300;FACADE;À habiller;3;0,05;0,3;46;180;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Band_Cornice_Dentils_W100;FACADE;À simplifier;1;0,2;0,32;352;180;352 triangles pour 180 : relief fin à passer dans les images
+FACADE_Band_Cornice_Dentils_W300;FACADE;À simplifier;3;0,2;0,32;924;180;924 triangles pour 180 : relief fin à passer dans les images
+FACADE_Band_Cornice_Genoise_W100;FACADE;À simplifier;1,0203;0,2;0,232;808;180;808 triangles pour 180 : relief fin à passer dans les images
+FACADE_Band_Cornice_Genoise_W300;FACADE;À simplifier;3,0203;0,2;0,232;2248;180;2248 triangles pour 180 : relief fin à passer dans les images
+FACADE_Band_Cornice_GreenTiles_W100;FACADE;À habiller;1;0,33;0,36;164;180;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Band_Cornice_GreenTiles_W300;FACADE;À simplifier;3;0,33;0,36;364;180;364 triangles pour 180 : relief fin à passer dans les images
+FACADE_Band_Cornice_Modillions_W100;FACADE;À habiller;1;0,33;0,33;144;180;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Band_Cornice_Modillions_W300;FACADE;À simplifier;3;0,33;0,33;360;180;360 triangles pour 180 : relief fin à passer dans les images
+FACADE_Band_Cornice_Ogee_W100;FACADE;À habiller;1;0,22;0,27;44;180;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Band_Cornice_Ogee_W300;FACADE;À habiller;3;0,22;0,27;44;180;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Band_Cornice_Stepped_W100;FACADE;À habiller;1;0,16;0,26;92;180;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Band_Cornice_Stepped_W300;FACADE;À habiller;3;0,16;0,26;92;180;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Band_Double25_Corner;FACADE;À habiller;0,03;0,03;0,25;24;180;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Band_Double25_W050;FACADE;À habiller;0,5;0,28;0,25;140;180;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Band_Double25_W100;FACADE;À habiller;1;0,28;0,25;140;180;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Band_Double25_W150;FACADE;À habiller;1,5;0,28;0,25;140;180;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Band_Double25_W300;FACADE;À habiller;3;0,28;0,25;140;180;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Band_Flat20_Corner;FACADE;À habiller;0,02;0,02;0,2;12;180;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Band_Flat20_W050;FACADE;À habiller;0,5;0,27;0,2;62;180;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Band_Flat20_W100;FACADE;À habiller;1;0,27;0,2;62;180;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Band_Flat20_W150;FACADE;À habiller;1,5;0,27;0,2;62;180;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Band_Flat20_W300;FACADE;À habiller;3;0,27;0,2;62;180;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Band_Flush10_W050;FACADE;À habiller;0,5;0,25;0,1;44;180;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Band_Flush10_W100;FACADE;À habiller;1;0,25;0,1;44;180;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Band_Flush10_W150;FACADE;À habiller;1,5;0,25;0,1;44;180;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Band_Flush10_W300;FACADE;À habiller;3;0,25;0,1;44;180;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Band_Frieze_Diamonds_W100;FACADE;À habiller;1;0,035;0,3;112;180;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Band_Frieze_Diamonds_W300;FACADE;À simplifier;3;0,035;0,3;272;180;272 triangles pour 180 : relief fin à passer dans les images
+FACADE_Band_Frieze_Stars_W100;FACADE;À simplifier;1;0,035;0,3;304;180;304 triangles pour 180 : relief fin à passer dans les images
+FACADE_Band_Frieze_Stars_W300;FACADE;À simplifier;3;0,035;0,3;848;180;848 triangles pour 180 : relief fin à passer dans les images
+FACADE_Band_Frieze_Waves_W100;FACADE;À simplifier;1,0282;0,035;0,3;298;180;298 triangles pour 180 : relief fin à passer dans les images
+FACADE_Band_Frieze_Waves_W300;FACADE;À simplifier;3,0282;0,035;0,3;826;180;826 triangles pour 180 : relief fin à passer dans les images
+FACADE_Band_Moulded35_Corner;FACADE;À habiller;0,16;0,16;0,35;52;180;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Band_Moulded35_W050;FACADE;À habiller;0,5;0,41;0,35;168;180;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Band_Moulded35_W100;FACADE;À habiller;1;0,41;0,35;168;180;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Band_Moulded35_W150;FACADE;À habiller;1,5;0,41;0,35;168;180;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Band_Moulded35_W300;FACADE;À habiller;3;0,41;0,35;168;180;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Band_Tiled20_Corner;FACADE;À habiller;0,015;0,015;0,2;12;180;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Band_Tiled20_W050;FACADE;À habiller;0,5;0,265;0,2;62;180;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Band_Tiled20_W100;FACADE;À habiller;1;0,265;0,2;62;180;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Band_Tiled20_W150;FACADE;À habiller;1,5;0,265;0,2;62;180;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Band_Tiled20_W300;FACADE;À habiller;3;0,265;0,2;62;180;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Bay_Canted_W240;FACADE;À simplifier;2,5;0,722;3,1;1170;900;1170 triangles pour 900 : relief fin à passer dans les images
+FACADE_Bay_GlazedLoggia_W300;FACADE;À simplifier;3,06;1,03;3,05;2148;900;2148 triangles pour 900 : relief fin à passer dans les images
+FACADE_Bay_Oriental_W200;FACADE;À simplifier;2,16;0,855;3,57;4610;900;4610 triangles pour 900 : relief fin à passer dans les images
+FACADE_Bay_Projecting_W300;FACADE;À habiller;3,16;0,9;3,75;224;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Bay_Rounded_W200;FACADE;À simplifier;2,1;0,8322;3,13;2746;900;2746 triangles pour 900 : relief fin à passer dans les images
+FACADE_Blocked_Block_D1100x220;FACADE;À habiller;1;0,162;2,2;144;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Blocked_Block_SH280x270;FACADE;À habiller;2,8;0,162;2,7;164;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Blocked_Block_WL160x130;FACADE;À habiller;1,6;0,162;1,3;94;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Blocked_Block_WM120x130;FACADE;À habiller;1,2;0,162;1,3;94;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Blocked_Brick_D1100x220;FACADE;À habiller;1;0,1;2,1967;104;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Blocked_Brick_PF140x220;FACADE;À habiller;1,4;0,1;2,1982;122;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Blocked_Brick_WL160x130;FACADE;À habiller;1,6;0,1;1,2978;142;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Blocked_Brick_WM120x130;FACADE;À habiller;1,2;0,1;1,2966;114;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Blocked_Brick_WS60x60;FACADE;À habiller;0,6;0,1;0,5857;74;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Blocked_Planks_D1100x220;FACADE;À habiller;1,155;0,0579;2,2036;820;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Blocked_Planks_WL160x130;FACADE;À habiller;1,7563;0,0576;1,3104;432;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Blocked_Planks_WM120x130;FACADE;À habiller;1,354;0,058;1,3143;468;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Blocked_Planks_WN80x120;FACADE;À habiller;0,9624;0,0568;1,2034;384;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Blocked_Plaster_D1100x220;FACADE;À habiller;1;0,1;2,2;44;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Blocked_Plaster_WM120x130;FACADE;À habiller;1,2;0,1;1,3;44;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Blocked_Sheet_D1100x220;FACADE;À habiller;1,06;0,0137;2,2;440;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Blocked_Sheet_SH280x270;FACADE;À simplifier;2,86;0,0137;2,7;1036;900;1036 triangles pour 900 : relief fin à passer dans les images
+FACADE_Blocked_Sheet_WL160x130;FACADE;À habiller;1,66;0,0137;1,3;752;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Blocked_Sheet_WM120x130;FACADE;À habiller;1,26;0,0137;1,3;596;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_BriseSoleil_BlueFins_W300;FACADE;À simplifier;3;0,2916;2,89;1632;900;1632 triangles pour 900 : relief fin à passer dans les images
+FACADE_BriseSoleil_ConcreteGrid_W300;FACADE;À habiller;3;0,35;3;292;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_BriseSoleil_Horizontal_W100;FACADE;À habiller;1;0,4;3;192;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_BriseSoleil_Vertical_W100;FACADE;À habiller;1;0,4;3;168;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_BriseSoleil_WoodSlats_W300;FACADE;À simplifier;3;0,1945;3;2628;900;2628 triangles pour 900 : relief fin à passer dans les images
+FACADE_Ceramic_Lozenge_90;FACADE;À habiller;0,9;0,032;0,9;32;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Ceramic_Medallion_60;FACADE;À habiller;0,6;0,05;0,6;282;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Ceramic_Medallion_90;FACADE;À habiller;0,9;0,05;0,9;282;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Clad_Base_BluePaint_W100;FACADE;Mur : matière seulement;1;0,012;1;12;;"aucun mur n'est modélisé ; sa matière passe sur le panneau d'essai"
+FACADE_Clad_Base_BluePaint_W300;FACADE;Mur : matière seulement;3;0,012;1;12;;"aucun mur n'est modélisé ; sa matière passe sur le panneau d'essai"
+FACADE_Clad_Base_Cement_W100;FACADE;Mur : matière seulement;1;0,03;0,74;18;;"aucun mur n'est modélisé ; sa matière passe sur le panneau d'essai"
+FACADE_Clad_Base_Cement_W300;FACADE;Mur : matière seulement;3;0,03;0,74;18;;"aucun mur n'est modélisé ; sa matière passe sur le panneau d'essai"
+FACADE_Clad_Base_DryStone_W100;FACADE;Mur : matière seulement;1;0,07;0,8;44;;"aucun mur n'est modélisé ; sa matière passe sur le panneau d'essai"
+FACADE_Clad_Base_DryStone_W300;FACADE;Mur : matière seulement;3;0,07;0,8;44;;"aucun mur n'est modélisé ; sa matière passe sur le panneau d'essai"
+FACADE_Clad_Base_Marble_W100;FACADE;Mur : matière seulement;1;0,042;0,93;22;;"aucun mur n'est modélisé ; sa matière passe sur le panneau d'essai"
+FACADE_Clad_Base_Marble_W300;FACADE;Mur : matière seulement;3;0,042;0,93;22;;"aucun mur n'est modélisé ; sa matière passe sur le panneau d'essai"
+FACADE_Clad_Base_Stoneware_W100;FACADE;Mur : matière seulement;1;0,042;1,13;22;;"aucun mur n'est modélisé ; sa matière passe sur le panneau d'essai"
+FACADE_Clad_Base_Stoneware_W300;FACADE;Mur : matière seulement;3;0,042;1,13;22;;"aucun mur n'est modélisé ; sa matière passe sur le panneau d'essai"
+FACADE_Clad_Base_Zellige_W100;FACADE;Mur : matière seulement;1;0,042;1,26;32;;"aucun mur n'est modélisé ; sa matière passe sur le panneau d'essai"
+FACADE_Clad_Base_Zellige_W300;FACADE;Mur : matière seulement;3;0,042;1,26;32;;"aucun mur n'est modélisé ; sa matière passe sur le panneau d'essai"
+FACADE_Clad_BluePanels_W100;FACADE;Mur : matière seulement;1;0,055;3;348;;"aucun mur n'est modélisé ; sa matière passe sur le panneau d'essai"
+FACADE_Clad_BluePanels_W300;FACADE;Mur : matière seulement;3;0,055;3;892;;"aucun mur n'est modélisé ; sa matière passe sur le panneau d'essai"
+FACADE_Clad_CurtainWallBrown_W100;FACADE;Mur : matière seulement;1;0,09;3;372;;"aucun mur n'est modélisé ; sa matière passe sur le panneau d'essai"
+FACADE_Clad_CurtainWallBrown_W300;FACADE;Mur : matière seulement;3;0,09;3;700;;"aucun mur n'est modélisé ; sa matière passe sur le panneau d'essai"
+FACADE_Clad_CurtainWall_Curved_R400;FACADE;Mur : matière seulement;1,5654;0,4034;3;984;;"aucun mur n'est modélisé ; sa matière passe sur le panneau d'essai"
+FACADE_Clad_CurtainWall_W100;FACADE;Mur : matière seulement;1;0,09;3;428;;"aucun mur n'est modélisé ; sa matière passe sur le panneau d'essai"
+FACADE_Clad_CurtainWall_W300;FACADE;Mur : matière seulement;3;0,09;3;852;;"aucun mur n'est modélisé ; sa matière passe sur le panneau d'essai"
+FACADE_Clad_Slab_W100;FACADE;Mur : matière seulement;1;0,03;3;12;;"aucun mur n'est modélisé ; sa matière passe sur le panneau d'essai"
+FACADE_Clad_Slab_W300;FACADE;Mur : matière seulement;3;0,03;3;12;;"aucun mur n'est modélisé ; sa matière passe sur le panneau d'essai"
+FACADE_Clad_StoneRubble_W100;FACADE;Mur : matière seulement;1;0,08;3;44;;"aucun mur n'est modélisé ; sa matière passe sur le panneau d'essai"
+FACADE_Clad_StoneRubble_W300;FACADE;Mur : matière seulement;3;0,08;3;44;;"aucun mur n'est modélisé ; sa matière passe sur le panneau d'essai"
+FACADE_Clad_Tiles_W100;FACADE;Mur : matière seulement;1;0,02;3;12;;"aucun mur n'est modélisé ; sa matière passe sur le panneau d'essai"
+FACADE_Clad_Tiles_W300;FACADE;Mur : matière seulement;3;0,02;3;12;;"aucun mur n'est modélisé ; sa matière passe sur le panneau d'essai"
+FACADE_Claustra_Slots_W100;FACADE;À simplifier;1,04;0,18;3;2466;900;2466 triangles pour 900 : relief fin à passer dans les images
+FACADE_Claustra_Square_W100;FACADE;À simplifier;1,04;0,18;3;1924;900;1924 triangles pour 900 : relief fin à passer dans les images
+FACADE_Column_Concrete_H260;FACADE;À habiller;0,48;0,48;2,6;116;600;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Column_Concrete_H340;FACADE;À habiller;0,48;0,48;3,4;116;600;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Column_Doric_H300;FACADE;À habiller;0,42;0,42;3;376;600;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Column_Marble_H260;FACADE;À habiller;0,48;0,48;2,6;568;600;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Column_Marble_H340;FACADE;À habiller;0,48;0,48;3,4;568;600;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Column_Round_H270;FACADE;À habiller;0,42;0,42;2,7;304;600;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Column_Round_H300;FACADE;À habiller;0,42;0,42;3;304;600;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Column_Square_H300;FACADE;À habiller;0,34;0,34;3;88;600;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Column_TiledPillar_H260;FACADE;À habiller;0,48;0,48;2,6;178;600;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Column_TiledPillar_H340;FACADE;À habiller;0,48;0,48;3,4;178;600;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Column_Twin_H260;FACADE;À simplifier;0,8336;0,48;2,6;1048;600;1048 triangles pour 600 : relief fin à passer dans les images
+FACADE_Column_Twin_H340;FACADE;À simplifier;0,8336;0,48;3,4;1048;600;1048 triangles pour 600 : relief fin à passer dans les images
+FACADE_Column_Twisted_H260;FACADE;À simplifier;0,48;0,48;2,6;1188;600;1188 triangles pour 600 : relief fin à passer dans les images
+FACADE_Column_Twisted_H340;FACADE;À simplifier;0,48;0,48;3,4;1188;600;1188 triangles pour 600 : relief fin à passer dans les images
+FACADE_Console_Carved_L;FACADE;À habiller;0,22;0,43;0,66;274;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Console_Carved_S;FACADE;À habiller;0,22;0,28;0,46;212;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Corner_EdgeTrim;FACADE;À habiller;0,115;0,115;3;22;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Corner_Pilaster_Accent;FACADE;À habiller;0,34;0,34;3;22;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Corner_Pilaster_Tiled;FACADE;À habiller;0,27;0,27;3;22;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Corner_Quoins_Stone;FACADE;À habiller;0,43;0,43;2,98;176;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Eyebrow_Curved_WM120x130;FACADE;À habiller;1,5;0,22;1,62;220;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Eyebrow_Curved_WN80x120;FACADE;À habiller;1,1;0,22;1,52;220;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Hood_Arched_W160;FACADE;À habiller;1,7528;0,6;0,77;300;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Hood_Sloped_WL160x130;FACADE;À habiller;2;0,45;0,45;88;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Hood_Sloped_WM120x130;FACADE;À habiller;1,6;0,45;0,45;88;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Hood_Wave_W160;FACADE;À habiller;1,6291;0,7;0,2652;320;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Medallion_Ring_D060;FACADE;À habiller;0,6297;0,05;0,6297;288;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Medallion_Ring_D100;FACADE;À habiller;1,0297;0,07;1,0297;288;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Oculus_Vent_D040;FACADE;À habiller;0,4297;0,05;0,4297;436;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Panel_Tiles_W080;FACADE;À habiller;0,8;0,035;1,2;54;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Panel_TreeVase_Arched_W120;FACADE;À habiller;1,2;0,036;2;866;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Panel_TreeVase_W120;FACADE;À habiller;1,2;0,036;2;760;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Pediment_D1100x220;FACADE;À habiller;1,72;0,11;2,76;242;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Pediment_RoofRound_W200;FACADE;À habiller;2;0,32;0,93;490;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Pediment_RoofRound_W300;FACADE;À habiller;3;0,32;1,19;497;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Pediment_RoofScroll_W200;FACADE;À simplifier;2;0,34;1,12;966;900;966 triangles pour 900 : relief fin à passer dans les images
+FACADE_Pediment_RoofScroll_W300;FACADE;À simplifier;3;0,34;1,12;958;900;958 triangles pour 900 : relief fin à passer dans les images
+FACADE_Pediment_RoofSquare_W200;FACADE;À habiller;2;0,32;0,86;94;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Pediment_RoofSquare_W300;FACADE;À habiller;3;0,32;0,86;94;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Pediment_RoofTriangle_W200;FACADE;À habiller;2,0554;0,32;0,7332;142;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Pediment_RoofTriangle_W300;FACADE;À habiller;3,0554;0,32;0,9932;142;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Pilaster_Flat_H300;FACADE;À habiller;0,52;0,11;3;134;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Pilaster_Fluted_H300;FACADE;À habiller;0,42;0,13;3;220;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Pilaster_Fluted_H400;FACADE;À habiller;0,42;0,13;4;220;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Pilaster_Gilded_H300;FACADE;À habiller;0,42;0,13;3;394;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Pilaster_Gilded_H400;FACADE;À habiller;0,42;0,13;4;394;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Pilaster_Quoined_H300;FACADE;À habiller;0,42;0,13;3;302;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Pilaster_Quoined_H400;FACADE;À habiller;0,42;0,13;4;390;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Pilaster_Tiled_H300;FACADE;À habiller;0,42;0,13;3;140;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Pilaster_Tiled_H400;FACADE;À habiller;0,42;0,13;4;140;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Plinth_StoneRubble_W300;FACADE;À habiller;3;0,07;0,95;622;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Portico_Pier_H300;FACADE;À habiller;0,3;0,9;3;44;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Portico_Top_W300;FACADE;À habiller;3;0,92;0,34;56;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Rustication_W100;FACADE;À habiller;1;0,035;3;112;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Rustication_W300;FACADE;À habiller;3;0,035;3;112;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Screen_Circles_100x100;FACADE;À simplifier;1;0,12;1;984;900;984 triangles pour 900 : relief fin à passer dans les images
+FACADE_Screen_Crosses_100x100;FACADE;À habiller;1;0,12;1;360;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Screen_Diamonds_100x100;FACADE;À habiller;1;0,12;1;240;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Screen_Honeycomb_100x100;FACADE;À simplifier;1;0,12;1;910;900;910 triangles pour 900 : relief fin à passer dans les images
+FACADE_Screen_Scales_100x100;FACADE;À simplifier;1;0,12;1;1608;900;1608 triangles pour 900 : relief fin à passer dans les images
+FACADE_Screen_Stars_100x100;FACADE;À simplifier;1;0,12;1;1784;900;1784 triangles pour 900 : relief fin à passer dans les images
+FACADE_Surround_Arched_WM120x130;FACADE;À habiller;1,44;0,12;2,0974;288;500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Surround_Arched_WN80x120;FACADE;À habiller;1,04;0,12;1,7974;288;500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Surround_BluePaint_D1100x220;FACADE;À habiller;1,32;0,012;2,36;32;500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Surround_BluePaint_D2150x240;FACADE;À habiller;1,82;0,012;2,56;32;500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Surround_BluePaint_PF140x220;FACADE;À habiller;1,72;0,012;2,36;32;500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Surround_BluePaint_WL160x130;FACADE;À habiller;1,92;0,012;1,62;40;500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Surround_BluePaint_WM120x130;FACADE;À habiller;1,52;0,012;1,62;40;500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Surround_BluePaint_WN80x120;FACADE;À habiller;1,12;0,012;1,52;40;500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Surround_BluePaint_WS60x60;FACADE;À habiller;0,92;0,012;0,92;40;500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Surround_Box_WL160x130;FACADE;À habiller;1,84;0,25;1,58;120;500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Surround_Box_WM120x130;FACADE;À habiller;1,44;0,25;1,58;120;500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Surround_Box_WN80x120;FACADE;À habiller;1,04;0,25;1,48;120;500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Surround_Flat_PF140x220;FACADE;À habiller;1,7;0,03;2,35;32;500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Surround_Flat_WL160x130;FACADE;À habiller;1,9;0,03;1,49;32;500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Surround_Flat_WM120x130;FACADE;À habiller;1,5;0,03;1,49;32;500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Surround_Flat_WN80x120;FACADE;À habiller;1,1;0,03;1,39;32;500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Surround_Keystone_PF140x220;FACADE;À habiller;1,84;0,065;2,4;122;500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Surround_Keystone_WM120x130;FACADE;À habiller;1,64;0,065;1,54;122;500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Surround_Onion_D1100x220;FACADE;À habiller;1,2992;0,05;3,1638;388;500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Surround_Onion_D2150x240;FACADE;À habiller;1,8317;0,05;3,7588;388;500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Surround_Onion_WM120x130;FACADE;À habiller;1,5122;0,08;2,4818;404;500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Surround_Onion_WN80x120;FACADE;À habiller;1,0862;0,08;2,0658;404;500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Surround_StoneKey_D1100x220;FACADE;À habiller;1,56;0,12;2,46;102;500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Surround_StoneKey_D2150x240;FACADE;À habiller;2,06;0,12;2,66;102;500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Surround_StoneKey_PF140x220;FACADE;À habiller;1,96;0,12;2,46;102;500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Surround_StoneKey_WM120x130;FACADE;À habiller;1,76;0,12;1,63;142;500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Surround_StoneKey_WN80x120;FACADE;À habiller;1,36;0,12;1,53;142;500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Surround_Stone_D1100x220;FACADE;À simplifier;1,6;0,07;2,554;880;500;880 triangles pour 500 : relief fin à passer dans les images
+FACADE_Surround_Stone_WM120x130;FACADE;À simplifier;1,8;0,07;1,694;660;500;660 triangles pour 500 : relief fin à passer dans les images
+FACADE_Surround_Zellige_D1100x220;FACADE;À habiller;1,38;0,035;2,39;54;500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Surround_Zellige_D2150x240;FACADE;À habiller;1,88;0,035;2,59;54;500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Surround_Zellige_PF140x220;FACADE;À habiller;1,78;0,035;2,39;54;500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Surround_Zellige_WL160x130;FACADE;À habiller;1,98;0,07;1,54;58;500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Surround_Zellige_WM120x130;FACADE;À habiller;1,58;0,07;1,54;58;500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Surround_Zellige_WN80x120;FACADE;À habiller;1,18;0,07;1,44;58;500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_TileHood_Clay_W120;FACADE;À habiller;1,2;0,6036;0,641;732;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_TileHood_Clay_W180;FACADE;À simplifier;1,8;0,6036;0,641;936;900;936 triangles pour 900 : relief fin à passer dans les images
+FACADE_TileHood_Clay_W300;FACADE;À simplifier;3;0,6036;0,641;1516;900;1516 triangles pour 900 : relief fin à passer dans les images
+FACADE_TileHood_Green_W120;FACADE;À habiller;1,2;0,5355;0,58;504;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_TileHood_Green_W180;FACADE;À habiller;1,8;0,5355;0,58;708;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_TileHood_Green_W300;FACADE;À simplifier;3;0,5355;0,58;1210;900;1210 triangles pour 900 : relief fin à passer dans les images
+FACADE_TilePanel_D1100x220;FACADE;À habiller;1,68;0,04;2,54;70;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_TilePanel_D2150x240;FACADE;À habiller;2,18;0,04;2,74;70;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FACADE_Wall_Fountain;FACADE;Mur : matière seulement;1,38;0,46;2,2272;355;;"aucun mur n'est modélisé ; sa matière passe sur le panneau d'essai"
+FENCE_BarbedWire_W250;FENCE;À simplifier;2,5;0,2044;0,3516;1764;600;1764 triangles pour 600 : relief fin à passer dans les images
+FENCE_ChainLink_Panel_W250_H180;FENCE;À habiller;2,5;0,0098;1,72;600;600;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FENCE_ChainLink_PostCorner_H200;FENCE;À habiller;0,9418;0,9438;2,04;456;600;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FENCE_ChainLink_Post_H200;FENCE;À habiller;0,056;0,0566;2,03;240;600;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FENCE_CorrugatedOld_Panel_W200;FENCE;À simplifier;2;0,005;2;1212;600;1212 triangles pour 600 : relief fin à passer dans les images
+FENCE_Gate_DoubleBars_GD300x200;FENCE;À simplifier;3,032;0,1198;1,96;2948;1500;2948 triangles pour 1500 : relief fin à passer dans les images
+FENCE_Gate_DoubleCircles_GD300x200;FENCE;À simplifier;3,032;0,11;1,93;5240;1500;5240 triangles pour 1500 : relief fin à passer dans les images
+FENCE_Gate_DoubleGreenLattice_GD300x200;FENCE;À simplifier;3,032;0,11;1,93;5684;1500;5684 triangles pour 1500 : relief fin à passer dans les images
+FENCE_Gate_DoubleScroll_GD300x200;FENCE;À simplifier;3,032;0,11;1,93;3660;1500;3660 triangles pour 1500 : relief fin à passer dans les images
+FENCE_Gate_DoubleSheet_GD300x200;FENCE;À simplifier;3,032;0,1198;1,96;2620;1500;2620 triangles pour 1500 : relief fin à passer dans les images
+FENCE_Gate_DoubleWhiteWave_GD300x200;FENCE;À simplifier;3,032;0,11;1,93;2996;1500;2996 triangles pour 1500 : relief fin à passer dans les images
+FENCE_Gate_DoubleWoodBlue_GD300x200;FENCE;À simplifier;3,02;0,1;1,93;2136;1500;2136 triangles pour 1500 : relief fin à passer dans les images
+FENCE_Gate_PedestrianBars_GP100x200;FENCE;À habiller;1,006;0,1198;1,93;1164;1500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FENCE_Gate_PedestrianPattern_GP100x200;FENCE;À simplifier;1,006;0,1198;1,93;1728;1500;1728 triangles pour 1500 : relief fin à passer dans les images
+FENCE_Gate_PedestrianScroll_GP100x200;FENCE;À habiller;1,006;0,11;1,93;1196;1500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FENCE_Gate_PedestrianSun_GP100x200;FENCE;À habiller;1,006;0,11;1,93;1324;1500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FENCE_Gate_Sliding_GS350x180;FENCE;À simplifier;7,3;0,12;1,85;2420;1500;2420 triangles pour 1500 : relief fin à passer dans les images
+FENCE_PalmFronds_W200;FENCE;À habiller;2,4015;0,1173;1,8101;280;600;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FENCE_Reed_Panel_W200;FENCE;À habiller;2;0,034;1,77;320;600;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FENCE_Wall_BrickRaw_H180_W200;FENCE;Mur : matière seulement;2;0,26;1,85;148;;"aucun mur n'est modélisé ; sa matière passe sur le panneau d'essai"
+FENCE_Wall_Circles_H170_W200;FENCE;Mur : matière seulement;2,0011;0,24;1,68;1080;;"aucun mur n'est modélisé ; sa matière passe sur le panneau d'essai"
+FENCE_Wall_Collapsed_H160_W200;FENCE;Mur : matière seulement;2;1,275;1,6318;532;;"aucun mur n'est modélisé ; sa matière passe sur le panneau d'essai"
+FENCE_Wall_ConcretePanels_H200_W200;FENCE;Mur : matière seulement;2;0,12;2,05;124;;"aucun mur n'est modélisé ; sa matière passe sur le panneau d'essai"
+FENCE_Wall_LowWallRail_W200;FENCE;Mur : matière seulement;2;0,26;1,94;1178;;"aucun mur n'est modélisé ; sa matière passe sur le panneau d'essai"
+FENCE_Wall_Pillar_Lamp_H190;FENCE;Mur : matière seulement;0,5;0,5;2,42;118;;"aucun mur n'est modélisé ; sa matière passe sur le panneau d'essai"
+FENCE_Wall_Pillar_Plaster_H200;FENCE;Mur : matière seulement;0,5;0,5;2,18;82;;"aucun mur n'est modélisé ; sa matière passe sur le panneau d'essai"
+FENCE_Wall_Pillar_Stone_H140;FENCE;Mur : matière seulement;0,5;0,5;1,48;338;;"aucun mur n'est modélisé ; sa matière passe sur le panneau d'essai"
+FENCE_Wall_Pillar_TileCap_H210;FENCE;Mur : matière seulement;0,58;0,58;2,48;94;;"aucun mur n'est modélisé ; sa matière passe sur le panneau d'essai"
+FENCE_Wall_Plaster_H120_W200;FENCE;Mur : matière seulement;2;0,26;1,26;104;;"aucun mur n'est modélisé ; sa matière passe sur le panneau d'essai"
+FENCE_Wall_Plaster_H180_W200;FENCE;Mur : matière seulement;2;0,26;1,86;104;;"aucun mur n'est modélisé ; sa matière passe sur le panneau d'essai"
+FENCE_Wall_StarBlocks;FENCE;Mur : matière seulement;2;0,26;1,68;996;;"aucun mur n'est modélisé ; sa matière passe sur le panneau d'essai"
+FENCE_Wall_StonePortholes;FENCE;Mur : matière seulement;2;0,36;1,58;1106;;"aucun mur n'est modélisé ; sa matière passe sur le panneau d'essai"
+FENCE_Wall_Stone_H120_W200;FENCE;Mur : matière seulement;2;0,3;1,27;594;;"aucun mur n'est modélisé ; sa matière passe sur le panneau d'essai"
+FENCE_Wall_TileCoping_H200_W200;FENCE;Mur : matière seulement;2;0,4049;2,102;2290;;"aucun mur n'est modélisé ; sa matière passe sur le panneau d'essai"
+FENCE_Wall_WaveTop_H150_W200;FENCE;Mur : matière seulement;2;0,26;1,73;308;;"aucun mur n'est modélisé ; sa matière passe sur le panneau d'essai"
+FENCE_Wall_WhiteBlue_H160_W200;FENCE;Mur : matière seulement;2;0,24;1,68;118;;"aucun mur n'est modélisé ; sa matière passe sur le panneau d'essai"
+FENCE_Wall_Zellige_H150_W200;FENCE;Mur : matière seulement;2;0,26;1,56;84;;"aucun mur n'est modélisé ; sa matière passe sur le panneau d'essai"
+FENCE_WeldedMesh_Panel_W250_H150;FENCE;À simplifier;2,42;0,045;1,436;1616;600;1616 triangles pour 600 : relief fin à passer dans les images
+FENCE_WeldedMesh_Post_H160;FENCE;À habiller;0,2;0,2;1,6;170;600;"bonne forme ; UV, matières, arêtes et usure à refaire"
+FENCE_WhitePickets_W200;FENCE;À simplifier;2;0,08;1;1464;600;1464 triangles pour 600 : relief fin à passer dans les images
+FENCE_WoodPost_H210;FENCE;À habiller;0,09;0,09;2,1;92;600;"bonne forme ; UV, matières, arêtes et usure à refaire"
+GARAGE_Folding_G1260x240;GARAGE;À simplifier;2,6;0,133;2,4;1206;900;1206 triangles pour 900 : relief fin à passer dans les images
+GARAGE_Front_BlueShutter_SH280x270;GARAGE;À simplifier;2,802;0,325;2,7;3458;1500;3458 triangles pour 1500 : relief fin à passer dans les images
+GARAGE_Front_BlueShutter_SW360x270;GARAGE;À simplifier;3,602;0,325;2,7;3766;1500;3766 triangles pour 1500 : relief fin à passer dans les images
+GARAGE_Front_BrownGrille_SH280x270;GARAGE;À simplifier;2,802;0,22;2,7;3416;1500;3416 triangles pour 1500 : relief fin à passer dans les images
+GARAGE_Front_BrownGrille_SW360x270;GARAGE;À simplifier;3,602;0,22;2,7;3844;1500;3844 triangles pour 1500 : relief fin à passer dans les images
+GARAGE_Front_CafeFolding_SH280x270;GARAGE;À habiller;2,8;0,14;2,7;1142;1500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+GARAGE_Front_CafeFolding_SW360x270;GARAGE;À habiller;3,6;0,14;2,7;1206;1500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+GARAGE_Front_Hanout_SH280x270;GARAGE;À habiller;2,824;0,424;2,7;649;1500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+GARAGE_Front_OldWood_SH280x270;GARAGE;À simplifier;2,8;0,23;2,7;1662;1500;1662 triangles pour 1500 : relief fin à passer dans les images
+GARAGE_Front_RustyShutter_SH280x270;GARAGE;À simplifier;2,803;0,325;2,7;4242;1500;4242 triangles pour 1500 : relief fin à passer dans les images
+GARAGE_Front_StoneVault_SH280x270;GARAGE;À simplifier;2,8;0,25;2,7;2126;1500;2126 triangles pour 1500 : relief fin à passer dans les images
+GARAGE_Front_WhiteShutter_SH280x270;GARAGE;À simplifier;2,802;0,325;2,7;3312;1500;3312 triangles pour 1500 : relief fin à passer dans les images
+GARAGE_Front_WhiteShutter_SW360x270;GARAGE;À simplifier;3,602;0,325;2,7;3644;1500;3644 triangles pour 1500 : relief fin à passer dans les images
+GARAGE_RollUp_G1260x240;GARAGE;À simplifier;2,6;0,32;2,4;1580;900;1580 triangles pour 900 : relief fin à passer dans les images
+GARAGE_Sectional_G1260x240;GARAGE;À simplifier;2,6;2,6126;2,4;1310;900;1310 triangles pour 900 : relief fin à passer dans les images
+GARAGE_ShopGrille_SH280x270;GARAGE;À simplifier;2,8;0,21;2,7;3134;900;3134 triangles pour 900 : relief fin à passer dans les images
+GARAGE_ShopShutter_SH280x270;GARAGE;À remplacer;2,8;0,325;2,7;3144;900;"meilleure source : rollershutter_door (relief) (Poly Haven, CC0) ; dimensions et nom gardés"
+GARAGE_SwingWicket_G1260x240;GARAGE;À simplifier;2,6;0,1248;2,4;2238;900;2238 triangles pour 900 : relief fin à passer dans les images
+GARAGE_Swing_G1260x240;GARAGE;À simplifier;2,6;0,1248;2,4;3290;900;3290 triangles pour 900 : relief fin à passer dans les images
+GARAGE_Tilting_G1260x240;GARAGE;À simplifier;2,6;0,1186;2,4;2378;900;2378 triangles pour 900 : relief fin à passer dans les images
+LAND_BellGable_W300;LAND;À habiller;3,2;0,72;4,5;926;8000;"bonne forme ; UV, matières, arêtes et usure à refaire"
+LAND_Fort_Cannon;LAND;À habiller;1,8058;0,74;0,9758;1421;8000;"bonne forme ; UV, matières, arêtes et usure à refaire"
+LAND_Fort_Gate_W500;LAND;À habiller;5,1;1,32;6;380;8000;"bonne forme ; UV, matières, arêtes et usure à refaire"
+LAND_Fort_Tower_R340;LAND;À habiller;6,8;6,8;7,9;916;8000;"bonne forme ; UV, matières, arêtes et usure à refaire"
+LAND_Fort_Turret;LAND;À habiller;1,7;1,7;4,2;506;8000;"bonne forme ; UV, matières, arêtes et usure à refaire"
+LAND_Fort_Wall_W400;LAND;À habiller;4;1,75;7,1;178;8000;"bonne forme ; UV, matières, arêtes et usure à refaire"
+LAND_Lighthouse_H880;LAND;À habiller;3;3;8,85;3498;8000;"bonne forme ; UV, matières, arêtes et usure à refaire"
+LAND_Minaret_Balcony;LAND;À habiller;3,92;3,92;1,98;1018;8000;"bonne forme ; UV, matières, arêtes et usure à refaire"
+LAND_Minaret_Lantern;LAND;À habiller;2,14;2,14;5;1252;8000;"bonne forme ; UV, matières, arêtes et usure à refaire"
+LAND_Minaret_Shaft_H500;LAND;À habiller;3,3;3,3;5;1084;8000;"bonne forme ; UV, matières, arêtes et usure à refaire"
+LAND_Monument_AnchorFountain;LAND;À habiller;5;5;3,6828;1965;8000;"bonne forme ; UV, matières, arêtes et usure à refaire"
+LAND_Monument_Bandstand;LAND;À simplifier;5,5;6,7;5,45;10274;8000;10274 triangles pour 8000 : relief fin à passer dans les images
+LAND_Monument_FlagMast;LAND;À habiller;2,7;1,4;8,67;1526;8000;"bonne forme ; UV, matières, arêtes et usure à refaire"
+LAND_Monument_Obelisk;LAND;À habiller;2;2;5,05;114;8000;"bonne forme ; UV, matières, arêtes et usure à refaire"
+LAND_Monument_StoneStage;LAND;À habiller;8,2;6,16;3,72;298;8000;"bonne forme ; UV, matières, arêtes et usure à refaire"
+LAND_Station_CatenaryPole;LAND;À habiller;0,5;3,1521;7,0003;2344;8000;"bonne forme ; UV, matières, arêtes et usure à refaire"
+LAND_Station_LevelCrossing;LAND;À habiller;5,57;0,505;2,9;1702;8000;"bonne forme ; UV, matières, arêtes et usure à refaire"
+LAND_Station_Platform_W400;LAND;À habiller;4;3,08;0,953;108;8000;"bonne forme ; UV, matières, arêtes et usure à refaire"
+LAND_Station_Shelter_W600;LAND;À habiller;6;3,24;3,3;2902;8000;"bonne forme ; UV, matières, arêtes et usure à refaire"
+LAND_Station_Track_W300;LAND;À habiller;3;2,6;0,435;1384;8000;"bonne forme ; UV, matières, arêtes et usure à refaire"
+LIFE_BroomBucket;LIFE;À remplacer;0,68;0,492;1,3227;248;900;"meilleure source : wooden_broom / wooden_bucket_01 (Poly Haven, CC0) ; dimensions et nom gardés"
+LIFE_CableSpool;LIFE;À habiller;0,9;0,9;0,67;460;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+LIFE_CardGame;LIFE;À habiller;0,52;0,41;0,4425;232;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+LIFE_CardboardBoxes;LIFE;À remplacer;1,5925;0,6357;0,6825;160;900;"meilleure source : cardboard_box_01 (Poly Haven, CC0) ; dimensions et nom gardés"
+LIFE_DoorstepShoes;LIFE;À habiller;0,8292;0,3334;0,0655;476;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+LIFE_Football;LIFE;À habiller;0,22;0,2216;0,22;412;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+LIFE_Jerrycans;LIFE;À remplacer;0,8582;0,243;0,4416;516;900;"meilleure source : plastic_jerrycan (Poly Haven, CC0) ; dimensions et nom gardés"
+LIFE_KanounBrazier;LIFE;À habiller;0,38;0,38;0,33;577;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+LIFE_MarketTrolley;LIFE;À habiller;0,44;0,33;1,0156;248;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+LIFE_OldSofa;LIFE;À remplacer;1,9;0,9223;0,8555;1068;900;"meilleure source : sofa_02 (Poly Haven, CC0) ; dimensions et nom gardés"
+LIFE_OldTelevision;LIFE;À remplacer;0,64;0,485;0,9516;403;900;"meilleure source : Television_01 (Poly Haven, CC0) ; dimensions et nom gardés"
+LIFE_OldWashingMachine;LIFE;À simplifier;0,6;0,635;0,84;1024;900;1024 triangles pour 900 : relief fin à passer dans les images
+LIFE_Pallets;LIFE;À refaire;1,2536;0,8917;0,267;1616;900;silhouette trop raide ou trop régulière
+LIFE_StreetGoal;LIFE;À simplifier;2,47;0,7547;1,6436;1380;900;1380 triangles pour 900 : relief fin à passer dans les images
+LIFE_Tyres;LIFE;À remplacer;1,2516;0,684;0,7339;1400;900;"meilleure source : old_tyre (Poly Haven, CC0) ; dimensions et nom gardés"
+LIFE_WashBasin;LIFE;À habiller;1,02;0,7485;0,28;467;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+LIFE_WaterJar;LIFE;À habiller;0,4972;0,484;1,0726;666;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+PLANT_Agave;PLANT;À refaire;2,0657;1,9374;0,893;3152;1200;silhouette trop raide ou trop régulière
+PLANT_Agave_Flowering_H350;PLANT;À refaire;1,8049;1,6004;3,4272;2964;1200;silhouette trop raide ou trop régulière
+PLANT_Bougainvillea_Canopy_W300;PLANT;À refaire;3,7073;3,1876;1,3737;516;1200;silhouette trop raide ou trop régulière
+PLANT_Bougainvillea_W240;PLANT;À refaire;2,5191;0,8671;3,1422;488;1200;silhouette trop raide ou trop régulière
+PLANT_Bougainvillea_W360;PLANT;À refaire;3,8108;1,119;4,6855;488;1200;silhouette trop raide ou trop régulière
+PLANT_Cycas;PLANT;À refaire;2,1082;2,0848;0,9397;1216;1200;silhouette trop raide ou trop régulière
+PLANT_Hedge_Green_W200;PLANT;À remplacer;2,5509;1,0739;1,6625;776;1200;"meilleure source : shrub_02 (Poly Haven, CC0) ; dimensions et nom gardés"
+PLANT_Hedge_Low_W200;PLANT;À remplacer;2,5156;1,01;1,1705;696;1200;"meilleure source : shrub_02 (Poly Haven, CC0) ; dimensions et nom gardés"
+PLANT_Hedge_Oleander_W200;PLANT;À remplacer;2,5783;1,1139;2,1455;924;1200;"meilleure source : shrub_02 (Poly Haven, CC0) ; dimensions et nom gardés"
+PLANT_Palm_Date_H350;PLANT;À refaire;4,2959;4,0353;4,6399;2288;3000;silhouette trop raide ou trop régulière
+PLANT_Palm_Date_H500;PLANT;À refaire;4,7411;4,605;6,3036;2288;3000;silhouette trop raide ou trop régulière
+PLANT_Palm_Date_H700;PLANT;À refaire;5,5281;5,2057;8,3851;2288;3000;silhouette trop raide ou trop régulière
+PLANT_Palm_Date_Leaning_H550;PLANT;À refaire;5,0088;4,6499;6,8146;2288;3000;silhouette trop raide ou trop régulière
+PLANT_Palm_Date_Wild_H450;PLANT;À refaire;4,7641;4,6789;5,7743;2448;3000;silhouette trop raide ou trop régulière
+PLANT_Palm_Dwarf;PLANT;À refaire;1,8092;1,6611;0,9118;508;3000;silhouette trop raide ou trop régulière
+PLANT_Palm_Headless_H400;PLANT;À refaire;0,6362;0,612;4,1891;352;3000;silhouette trop raide ou trop régulière
+PLANT_Palm_Stump_H090;PLANT;À refaire;0,7563;0,7587;1,1337;258;3000;silhouette trop raide ou trop régulière
+PLANT_Palm_Washingtonia_H1000;PLANT;À refaire;3,5988;3,5435;11,8016;1352;3000;silhouette trop raide ou trop régulière
+PLANT_Palm_Washingtonia_H700;PLANT;À refaire;3,7009;3,7178;8,869;1352;3000;silhouette trop raide ou trop régulière
+PLANT_Potted_Aloe;PLANT;À remplacer;0,6773;0,6128;0,599;1386;1200;"meilleure source : potted_plant_01/02/04 + planter_pot_clay (Poly Haven, CC0) ; dimensions et nom gardés"
+PLANT_Potted_Basil;PLANT;À remplacer;0,4405;0,4119;0,5665;344;1200;"meilleure source : potted_plant_01/02/04 + planter_pot_clay (Poly Haven, CC0) ; dimensions et nom gardés"
+PLANT_Potted_Cactus;PLANT;À remplacer;0,318;0,31;0,73;495;1200;"meilleure source : potted_plant_01/02/04 + planter_pot_clay (Poly Haven, CC0) ; dimensions et nom gardés"
+PLANT_Potted_Geranium;PLANT;À remplacer;0,4932;0,493;0,4974;264;1200;"meilleure source : potted_plant_01/02/04 + planter_pot_clay (Poly Haven, CC0) ; dimensions et nom gardés"
+PLANT_Potted_Hanging;PLANT;À remplacer;0,6943;0,7302;0,823;318;1200;"meilleure source : potted_plant_01/02/04 + planter_pot_clay (Poly Haven, CC0) ; dimensions et nom gardés"
+PLANT_Potted_Jasmine;PLANT;À remplacer;0,8436;0,4806;1,7915;596;1200;"meilleure source : potted_plant_01/02/04 + planter_pot_clay (Poly Haven, CC0) ; dimensions et nom gardés"
+PLANT_Potted_OilCan;PLANT;À remplacer;0,7501;0,8196;0,998;230;1200;"meilleure source : potted_plant_01/02/04 + planter_pot_clay (Poly Haven, CC0) ; dimensions et nom gardés"
+PLANT_Potted_Olive;PLANT;À remplacer;0,8684;0,8835;1,8357;454;1200;"meilleure source : potted_plant_01/02/04 + planter_pot_clay (Poly Haven, CC0) ; dimensions et nom gardés"
+PLANT_Potted_Palm;PLANT;À remplacer;2,5695;2,4487;1,2412;878;1200;"meilleure source : potted_plant_01/02/04 + planter_pot_clay (Poly Haven, CC0) ; dimensions et nom gardés"
+PLANT_Potted_WindowBox;PLANT;À remplacer;0,9408;0,4384;0,4249;190;1200;"meilleure source : potted_plant_01/02/04 + planter_pot_clay (Poly Haven, CC0) ; dimensions et nom gardés"
+PLANT_PricklyPear_H120;PLANT;À refaire;0,6326;0,6771;0,4925;1018;1200;silhouette trop raide ou trop régulière
+PLANT_PricklyPear_H180;PLANT;À refaire;1,4744;1,0937;1,4086;3298;1200;silhouette trop raide ou trop régulière
+PLANT_Tree_Araucaria_H900;PLANT;À remplacer;5,3214;4,9445;9,05;1488;4000;"meilleure source : island_tree_02 / tree_small_02 (matières) (Poly Haven, CC0) ; dimensions et nom gardés"
+PLANT_Tree_BareWinter_H400;PLANT;À remplacer;1,6728;1,679;3,6884;326;4000;"meilleure source : island_tree_02 / tree_small_02 (matières) (Poly Haven, CC0) ; dimensions et nom gardés"
+PLANT_Tree_Cypress_H600;PLANT;À remplacer;1,5651;1,5745;6,1318;772;4000;"meilleure source : island_tree_02 / tree_small_02 (matières) (Poly Haven, CC0) ; dimensions et nom gardés"
+PLANT_Tree_FalsePepper_H500;PLANT;À remplacer;4,6615;4,6338;5,1052;782;4000;"meilleure source : island_tree_02 / tree_small_02 (matières) (Poly Haven, CC0) ; dimensions et nom gardés"
+PLANT_Tree_FicusBall_H260;PLANT;À remplacer;1,5844;1,6797;2,6888;708;4000;"meilleure source : island_tree_02 / tree_small_02 (matières) (Poly Haven, CC0) ; dimensions et nom gardés"
+PLANT_Tree_FicusCube_H280;PLANT;À remplacer;1,8527;1,9229;2,946;1038;4000;"meilleure source : island_tree_02 / tree_small_02 (matières) (Poly Haven, CC0) ; dimensions et nom gardés"
+PLANT_Tree_Ficus_H550;PLANT;À remplacer;4,8739;5,052;5,8698;824;4000;"meilleure source : island_tree_02 / tree_small_02 (matières) (Poly Haven, CC0) ; dimensions et nom gardés"
+PLANT_Tree_Fig_H350;PLANT;À remplacer;3,2662;3,4158;3,6431;598;4000;"meilleure source : island_tree_02 / tree_small_02 (matières) (Poly Haven, CC0) ; dimensions et nom gardés"
+PLANT_Tree_Hibiscus_H200;PLANT;À remplacer;1,8919;1,7544;2,1576;574;4000;"meilleure source : island_tree_02 / tree_small_02 (matières) (Poly Haven, CC0) ; dimensions et nom gardés"
+PLANT_Tree_Mimosa_H420;PLANT;À remplacer;4,0405;3,9793;4,4667;824;4000;"meilleure source : island_tree_02 / tree_small_02 (matières) (Poly Haven, CC0) ; dimensions et nom gardés"
+PLANT_Tree_Oleander_H260;PLANT;À remplacer;2,3454;2,4737;2,7275;734;4000;"meilleure source : island_tree_02 / tree_small_02 (matières) (Poly Haven, CC0) ; dimensions et nom gardés"
+PLANT_Tree_Olive_H380;PLANT;À remplacer;3,7096;3,5284;4,029;680;4000;"meilleure source : island_tree_02 / tree_small_02 (matières) (Poly Haven, CC0) ; dimensions et nom gardés"
+PLANT_Tree_OrangeTree_H280;PLANT;À remplacer;2,444;2,4433;2,9197;644;4000;"meilleure source : island_tree_02 / tree_small_02 (matières) (Poly Haven, CC0) ; dimensions et nom gardés"
+PLANT_Vine_Canopy_W300;PLANT;À refaire;3,4899;2,9304;0,8343;300;1200;silhouette trop raide ou trop régulière
+PLANT_Vine_Wall_W240;PLANT;À refaire;2,4618;0,7253;2,6351;346;1200;silhouette trop raide ou trop régulière
+PLANT_Weeds_DeadLeaves;PLANT;À remplacer;1,5086;1,1761;0,0285;52;1200;"meilleure source : weed_plant_02 / grass_medium_01 (Poly Haven, CC0) ; dimensions et nom gardés"
+PLANT_Weeds_Dry;PLANT;À remplacer;0,9285;0,8895;0,5321;40;1200;"meilleure source : weed_plant_02 / grass_medium_01 (Poly Haven, CC0) ; dimensions et nom gardés"
+PLANT_Weeds_IcePlant;PLANT;À remplacer;1,7424;1,3549;0,212;148;1200;"meilleure source : weed_plant_02 / grass_medium_01 (Poly Haven, CC0) ; dimensions et nom gardés"
+PLANT_Weeds_Pavement;PLANT;À remplacer;1,1619;0,2876;0,2873;60;1200;"meilleure source : weed_plant_02 / grass_medium_01 (Poly Haven, CC0) ; dimensions et nom gardés"
+PLANT_Weeds_Reeds;PLANT;À remplacer;1,5621;0,9026;2,5263;1032;1200;"meilleure source : weed_plant_02 / grass_medium_01 (Poly Haven, CC0) ; dimensions et nom gardés"
+PLANT_Weeds_Tuft;PLANT;À remplacer;0,8469;0,7064;0,6245;44;1200;"meilleure source : weed_plant_02 / grass_medium_01 (Poly Haven, CC0) ; dimensions et nom gardés"
+PORT_Beach_BathHut;PORT;À simplifier;1,44;1,44;2,66;2454;1500;2454 triangles pour 1500 : relief fin à passer dans les images
+PORT_Beach_Deckchair;PORT;À habiller;1,0779;0,6;0,819;340;1500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+PORT_Beach_LifeguardChair;PORT;À habiller;0,9304;1,1899;2,4598;1336;1500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+PORT_Beach_ReedBar;PORT;À simplifier;4,1;3,5;3,2;2670;1500;2670 triangles pour 1500 : relief fin à passer dans les images
+PORT_Beach_Shower;PORT;À habiller;1;1;2,3098;400;1500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+PORT_Beach_TowelBag;PORT;À habiller;0,9009;1,8001;0,4724;368;1500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+PORT_Float_ChannelBuoy;PORT;À habiller;1,1;1,1;2,01;1112;1500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+PORT_Float_Floats;PORT;À habiller;0,7171;0,7593;0,32;826;1500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+PORT_Float_LifeRing;PORT;À habiller;0,84;0,1586;1,9;1094;1500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+PORT_Gear_Anchor;PORT;À habiller;1,2;0,12;1,5659;812;1500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+PORT_Gear_FishBoxes;PORT;À habiller;1,2621;0,4446;0,635;1108;1500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+PORT_Gear_FishingRods;PORT;À habiller;1,08;1,4994;2,5086;598;1500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+PORT_Gear_QuayCrane;PORT;À habiller;0,6;2,2165;3,0077;1352;1500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+PORT_Gear_RopeCoil;PORT;À habiller;1,1395;0,6485;0,256;1168;1500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+PORT_Net_Drying;PORT;À refaire;3,2;0,4991;1,9849;1971;1500;silhouette trop raide ou trop régulière
+PORT_Net_Pile;PORT;À refaire;1,6049;1,2342;0,4435;1247;1500;silhouette trop raide ou trop régulière
+PORT_Net_Trap;PORT;À refaire;0,812;0,5161;0,3381;772;1500;silhouette trop raide ou trop régulière
+PORT_OctopusPots;PORT;À simplifier;1,4311;0,5454;0,5966;2070;1500;2070 triangles pour 1500 : relief fin à passer dans les images
+PORT_Pontoon_W200;PORT;À simplifier;2;1,557;2,75;2224;1500;2224 triangles pour 1500 : relief fin à passer dans les images
+PORT_Quay_Bollard;PORT;À habiller;0,48;0,468;0,48;614;1500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+PORT_Quay_Ladder;PORT;À habiller;0,4429;0,2942;2,0406;608;1500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+PORT_Quay_Stone_W200;PORT;À habiller;2;0,7;1,6;132;1500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+PORT_Quay_TyreFender;PORT;À habiller;0,67;0,2773;0,9048;456;1500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+RAIL_AtticVases_Seg050;RAIL;À habiller;0,5;0,23;1,41;610;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+RAIL_Balusters_Seg050;RAIL;À habiller;0,5;0,2;1;512;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+RAIL_BlueCircles_Seg050;RAIL;À habiller;0,5007;0,05;1;484;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+RAIL_Bombe_Seg050;RAIL;À habiller;0,5;0,165;1;600;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+RAIL_Claustra_Seg050;RAIL;À habiller;0,5;0,16;1;344;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+RAIL_Cover_Reed_W200;RAIL;À simplifier;2;0,0886;1;376;120;376 triangles pour 120 : relief fin à passer dans les images
+RAIL_Cover_Rug_W200;RAIL;À simplifier;1,801;0,1879;1,0001;588;120;588 triangles pour 120 : relief fin à passer dans les images
+RAIL_Cover_Tarp_W200;RAIL;À simplifier;2,005;0,074;0,97;496;120;496 triangles pour 120 : relief fin à passer dans les images
+RAIL_Decorative_Seg050;RAIL;À habiller;0,5075;0,05;1;508;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+RAIL_Diamond_Seg050;RAIL;À habiller;0,5069;0,04;1;256;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+RAIL_Glass_Seg050;RAIL;À habiller;0,5;0,06;0,9988;112;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+RAIL_Grille_Door_Double_D2150x240;RAIL;À simplifier;1,5;0,1098;2,38;1920;900;1920 triangles pour 900 : relief fin à passer dans les images
+RAIL_Grille_Door_Single_D1100x220;RAIL;À simplifier;1;0,1098;2,18;1272;900;1272 triangles pour 900 : relief fin à passer dans les images
+RAIL_Grille_Window_Basket_WL160x130;RAIL;À simplifier;1,78;0,277;1,49;1904;900;1904 triangles pour 900 : relief fin à passer dans les images
+RAIL_Grille_Window_Basket_WM120x130;RAIL;À simplifier;1,38;0,277;1,49;1484;900;1484 triangles pour 900 : relief fin à passer dans les images
+RAIL_Grille_Window_Basket_WN80x120;RAIL;À simplifier;0,98;0,277;1,39;1160;900;1160 triangles pour 900 : relief fin à passer dans les images
+RAIL_Grille_Window_Circles_WL160x130;RAIL;À simplifier;1,78;0,073;1,49;3012;900;3012 triangles pour 900 : relief fin à passer dans les images
+RAIL_Grille_Window_Circles_WM120x130;RAIL;À simplifier;1,38;0,073;1,49;2340;900;2340 triangles pour 900 : relief fin à passer dans les images
+RAIL_Grille_Window_Circles_WN80x120;RAIL;À simplifier;0,98;0,073;1,39;1748;900;1748 triangles pour 900 : relief fin à passer dans les images
+RAIL_Grille_Window_Curved_WM120x130;RAIL;À simplifier;1,41;0,294;1,5118;2008;900;2008 triangles pour 900 : relief fin à passer dans les images
+RAIL_Grille_Window_Curved_WN80x120;RAIL;À simplifier;1,01;0,2938;1,4118;1312;900;1312 triangles pour 900 : relief fin à passer dans les images
+RAIL_Grille_Window_Diamond_WL160x130;RAIL;À simplifier;1,78;0,0775;1,49;2876;900;2876 triangles pour 900 : relief fin à passer dans les images
+RAIL_Grille_Window_Diamond_WM120x130;RAIL;À simplifier;1,38;0,0775;1,49;2408;900;2408 triangles pour 900 : relief fin à passer dans les images
+RAIL_Grille_Window_Flat_WL160x130;RAIL;À simplifier;1,78;0,083;1,49;1328;900;1328 triangles pour 900 : relief fin à passer dans les images
+RAIL_Grille_Window_Flat_WM120x130;RAIL;À simplifier;1,38;0,083;1,49;1028;900;1028 triangles pour 900 : relief fin à passer dans les images
+RAIL_Grille_Window_Flat_WN80x120;RAIL;À habiller;0,98;0,083;1,39;700;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+RAIL_Grille_Window_Flowers_WL160x130;RAIL;À simplifier;1,78;0,079;1,49;2138;900;2138 triangles pour 900 : relief fin à passer dans les images
+RAIL_Grille_Window_Flowers_WM120x130;RAIL;À simplifier;1,38;0,079;1,49;2146;900;2146 triangles pour 900 : relief fin à passer dans les images
+RAIL_Grille_Window_Flowers_WN80x120;RAIL;À simplifier;0,98;0,079;1,39;1176;900;1176 triangles pour 900 : relief fin à passer dans les images
+RAIL_Grille_Window_Hearts_WM120x130;RAIL;À simplifier;1,38;0,074;1,49;2264;900;2264 triangles pour 900 : relief fin à passer dans les images
+RAIL_Grille_Window_Hearts_WT100x200;RAIL;À simplifier;1,18;0,074;2,19;2248;900;2248 triangles pour 900 : relief fin à passer dans les images
+RAIL_Grille_Window_Honeycomb_WM120x130;RAIL;À simplifier;1,38;0,072;1,49;3480;900;3480 triangles pour 900 : relief fin à passer dans les images
+RAIL_Grille_Window_Honeycomb_WN80x120;RAIL;À simplifier;0,98;0,072;1,39;2456;900;2456 triangles pour 900 : relief fin à passer dans les images
+RAIL_Grille_Window_MeshGreen_WL160x130;RAIL;À simplifier;1,78;0,071;1,49;4976;900;4976 triangles pour 900 : relief fin à passer dans les images
+RAIL_Grille_Window_MeshGreen_WM120x130;RAIL;À simplifier;1,38;0,071;1,49;3744;900;3744 triangles pour 900 : relief fin à passer dans les images
+RAIL_Grille_Window_Scrolls_WM120x130;RAIL;À simplifier;1,38;0,075;1,49;1788;900;1788 triangles pour 900 : relief fin à passer dans les images
+RAIL_Grille_Window_Sun_WL160x130;RAIL;À simplifier;1,78;0,071;1,49;2160;900;2160 triangles pour 900 : relief fin à passer dans les images
+RAIL_Grille_Window_Sun_WM120x130;RAIL;À simplifier;1,38;0,071;1,49;2004;900;2004 triangles pour 900 : relief fin à passer dans les images
+RAIL_Grille_Window_Sun_WN80x120;RAIL;À simplifier;0,98;0,071;1,39;1632;900;1632 triangles pour 900 : relief fin à passer dans les images
+RAIL_Grille_Window_Waves_WM120x130;RAIL;À simplifier;1,38;0,081;1,49;1776;900;1776 triangles pour 900 : relief fin à passer dans les images
+RAIL_Grille_Window_Waves_WN80x120;RAIL;À simplifier;0,98;0,081;1,39;1284;900;1284 triangles pour 900 : relief fin à passer dans les images
+RAIL_Hearts_Seg050;RAIL;À simplifier;0,5;0,05;0,95;1204;900;1204 triangles pour 900 : relief fin à passer dans les images
+RAIL_HorizontalTubes_Seg050;RAIL;À habiller;0,5;0,048;1,0028;304;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+RAIL_LowWallBars_Seg050;RAIL;À habiller;0,5;0,18;1;186;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+RAIL_Masonry_Seg050;RAIL;À habiller;0,5;0,2;1;74;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+RAIL_Post_04_H100;RAIL;À habiller;0,04;0,04;1;28;120;"bonne forme ; UV, matières, arêtes et usure à refaire"
+RAIL_Post_05_H100;RAIL;À habiller;0,05;0,05;1;76;120;"bonne forme ; UV, matières, arêtes et usure à refaire"
+RAIL_Post_05_H104;RAIL;À habiller;0,05;0,05;1,04;76;120;"bonne forme ; UV, matières, arêtes et usure à refaire"
+RAIL_Post_09_H105;RAIL;À habiller;0,09;0,09;1,05;92;120;"bonne forme ; UV, matières, arêtes et usure à refaire"
+RAIL_Post_20_H100;RAIL;À habiller;0,24;0,24;1,05;74;120;"bonne forme ; UV, matières, arêtes et usure à refaire"
+RAIL_Post_20_H105;RAIL;À habiller;0,24;0,24;1,1;74;120;"bonne forme ; UV, matières, arêtes et usure à refaire"
+RAIL_Post_20_H108;RAIL;À habiller;0,24;0,24;1,13;74;120;"bonne forme ; UV, matières, arêtes et usure à refaire"
+RAIL_Post_22_H108;RAIL;À habiller;0,26;0,26;1,13;74;120;"bonne forme ; UV, matières, arêtes et usure à refaire"
+RAIL_Post_24_H110;RAIL;À habiller;0,28;0,28;1,15;74;120;"bonne forme ; UV, matières, arêtes et usure à refaire"
+RAIL_Scrolls_Seg050;RAIL;À habiller;0,5;0,05;1;552;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+RAIL_Sun_Seg050;RAIL;À habiller;0,5125;0,04;0,94;336;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+RAIL_TileClaustra_Seg050;RAIL;À habiller;0,518;0,2;1;896;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+RAIL_VerticalBars_Seg050;RAIL;À habiller;0,5;0,04;1;224;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+RAIL_Wave_Seg050;RAIL;À habiller;0,5;0,18;0,955;224;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+RAIL_WhiteTubes_Seg050;RAIL;À habiller;0,5;0,044;1,002;212;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+RAIL_WoodCross_Seg050;RAIL;À habiller;0,5132;0,07;1;233;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+RAIL_Zellige_Seg050;RAIL;À habiller;0,5;0,2;1;114;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+ROOF_AerialMast;ROOF;À simplifier;1,6769;1,5636;3,2;1628;1000;1628 triangles pour 1000 : relief fin à passer dans les images
+ROOF_Chimney_Flue;ROOF;À habiller;0,6;0,6;2,48;644;1000;"bonne forme ; UV, matières, arêtes et usure à refaire"
+ROOF_Chimney_Masonry;ROOF;À habiller;0,72;0,62;1,42;210;1000;"bonne forme ; UV, matières, arêtes et usure à refaire"
+ROOF_Chimney_Vent;ROOF;À habiller;0,76;0,76;1,18;200;1000;"bonne forme ; UV, matières, arêtes et usure à refaire"
+ROOF_Clothesline;ROOF;À refaire;2,85;0,9;1,7;480;1000;silhouette trop raide ou trop régulière
+ROOF_Dish_Stand;ROOF;À habiller;0,9;0,7737;1,4592;782;1000;"bonne forme ; UV, matières, arêtes et usure à refaire"
+ROOF_Dome_Drum_R110;ROOF;À habiller;2,56;2,56;1,95;556;1000;"bonne forme ; UV, matières, arêtes et usure à refaire"
+ROOF_Dome_Koubba_220;ROOF;À habiller;2,32;2,32;2,13;658;1000;"bonne forme ; UV, matières, arêtes et usure à refaire"
+ROOF_Dome_Ribbed_Green_R140;ROOF;À simplifier;3,16;3,16;2,45;1772;1000;1772 triangles pour 1000 : relief fin à passer dans les images
+ROOF_Dome_Square_R160;ROOF;À habiller;3,54;3,54;2,3;532;1000;"bonne forme ; UV, matières, arêtes et usure à refaire"
+ROOF_Extension_Room;ROOF;À simplifier;4,64;3,14;3,12;5808;2000;5808 triangles pour 2000 : relief fin à passer dans les images
+ROOF_Extension_Unfinished;ROOF;À habiller;4,52;3,02;3,7;1034;2000;"bonne forme ; UV, matières, arêtes et usure à refaire"
+ROOF_FireWall_Gable_W600;ROOF;À habiller;6;0,35;1,98;110;1000;"bonne forme ; UV, matières, arêtes et usure à refaire"
+ROOF_GableRoof_Clay_W400;ROOF;À habiller;4,6;3,6;1,31;702;1000;"bonne forme ; UV, matières, arêtes et usure à refaire"
+ROOF_GableRoof_Clay_W600;ROOF;À simplifier;6,6;4,6;1,71;1006;1000;1006 triangles pour 1000 : relief fin à passer dans les images
+ROOF_GableRoof_Clay_W800;ROOF;À simplifier;8,6;5,6;2,11;1374;1000;1374 triangles pour 1000 : relief fin à passer dans les images
+ROOF_HipRoof_Clay_W400;ROOF;À habiller;4,7061;3,7061;1,31;894;1000;"bonne forme ; UV, matières, arêtes et usure à refaire"
+ROOF_HipRoof_Clay_W600;ROOF;À simplifier;6,7061;4,7061;1,71;1198;1000;1198 triangles pour 1000 : relief fin à passer dans les images
+ROOF_HipRoof_Clay_W800;ROOF;À simplifier;8,7072;5,7072;2,11;1566;1000;1566 triangles pour 1000 : relief fin à passer dans les images
+ROOF_HipRoof_GreenTile_300;ROOF;À habiller;3,6;3,6;1,47;162;1000;"bonne forme ; UV, matières, arêtes et usure à refaire"
+ROOF_Life_Clutter_BlockPile;ROOF;À habiller;1,2418;0,2512;0,6;576;1000;"bonne forme ; UV, matières, arêtes et usure à refaire"
+ROOF_Life_Clutter_Mattress;ROOF;À habiller;1,1;0,452;0,452;252;1000;"bonne forme ; UV, matières, arêtes et usure à refaire"
+ROOF_Life_Clutter_TilePile;ROOF;À habiller;1,26;0,3;0,346;176;1000;"bonne forme ; UV, matières, arêtes et usure à refaire"
+ROOF_Life_Laundry_Clothes_W300;ROOF;À habiller;3,04;0,5;1,8;640;1000;"bonne forme ; UV, matières, arêtes et usure à refaire"
+ROOF_Life_Laundry_Sheets_W300;ROOF;À habiller;3,04;0,5;1,8;612;1000;"bonne forme ; UV, matières, arêtes et usure à refaire"
+ROOF_Life_Laundry_Street_W400;ROOF;À habiller;4,0002;0,036;1,213;496;1000;"bonne forme ; UV, matières, arêtes et usure à refaire"
+ROOF_Life_Laundry_Window_W160;ROOF;À habiller;1,62;0,5529;0,81;528;1000;"bonne forme ; UV, matières, arêtes et usure à refaire"
+ROOF_PV_Panels;ROOF;À habiller;2,1;1,5576;1,0547;548;1000;"bonne forme ; UV, matières, arêtes et usure à refaire"
+ROOF_Parapet_Balustrade_Corner;ROOF;À habiller;0,28;0,28;0,91;74;600;"bonne forme ; UV, matières, arêtes et usure à refaire"
+ROOF_Parapet_Balustrade_Seg050;ROOF;À habiller;0,5;0,26;0,85;398;600;"bonne forme ; UV, matières, arêtes et usure à refaire"
+ROOF_Parapet_Claustra_Corner;ROOF;À habiller;0,28;0,28;1,11;74;600;"bonne forme ; UV, matières, arêtes et usure à refaire"
+ROOF_Parapet_Claustra_Seg050;ROOF;À habiller;0,5;0,24;1,05;176;600;"bonne forme ; UV, matières, arêtes et usure à refaire"
+ROOF_Parapet_Cornice_Corner;ROOF;À habiller;0,28;0,28;0,98;74;600;"bonne forme ; UV, matières, arêtes et usure à refaire"
+ROOF_Parapet_Cornice_Seg050;ROOF;À habiller;0,5;0,32;1,04;106;600;"bonne forme ; UV, matières, arêtes et usure à refaire"
+ROOF_Parapet_High_Corner;ROOF;À habiller;0,28;0,28;1,21;74;600;"bonne forme ; UV, matières, arêtes et usure à refaire"
+ROOF_Parapet_High_Seg050;ROOF;À habiller;0,5;0,25;1,15;74;600;"bonne forme ; UV, matières, arêtes et usure à refaire"
+ROOF_Parapet_Low_Corner;ROOF;À habiller;0,28;0,28;0,61;74;600;"bonne forme ; UV, matières, arêtes et usure à refaire"
+ROOF_Parapet_Low_Seg050;ROOF;À habiller;0,5;0,25;0,55;74;600;"bonne forme ; UV, matières, arêtes et usure à refaire"
+ROOF_Parapet_MerlonsFrieze_Fortress_W100;ROOF;À habiller;1;0,216;0,66;204;600;"bonne forme ; UV, matières, arêtes et usure à refaire"
+ROOF_Parapet_MerlonsFrieze_Pointed_W100;ROOF;À habiller;1;0,216;0,62;212;600;"bonne forme ; UV, matières, arêtes et usure à refaire"
+ROOF_Parapet_MerlonsFrieze_Rounded_W100;ROOF;À habiller;1;0,216;0,58;300;600;"bonne forme ; UV, matières, arêtes et usure à refaire"
+ROOF_Parapet_MerlonsFrieze_Stepped_W100;ROOF;À habiller;1;0,216;0,6;412;600;"bonne forme ; UV, matières, arêtes et usure à refaire"
+ROOF_Parapet_Merlons_Fortress_W100;ROOF;À habiller;0,84;0,16;0,42;88;600;"bonne forme ; UV, matières, arêtes et usure à refaire"
+ROOF_Parapet_Merlons_Pointed_W100;ROOF;À habiller;0,86;0,16;0,38;96;600;"bonne forme ; UV, matières, arêtes et usure à refaire"
+ROOF_Parapet_Merlons_Rounded_W100;ROOF;À habiller;0,86;0,16;0,34;184;600;"bonne forme ; UV, matières, arêtes et usure à refaire"
+ROOF_Parapet_Merlons_Stepped_W100;ROOF;À habiller;0,9;0,16;0,36;280;600;"bonne forme ; UV, matières, arêtes et usure à refaire"
+ROOF_Parapet_Rail_Corner;ROOF;À habiller;0,28;0,28;1,08;74;600;"bonne forme ; UV, matières, arêtes et usure à refaire"
+ROOF_Parapet_Rail_Seg050;ROOF;À habiller;0,5;0,24;1,022;134;600;"bonne forme ; UV, matières, arêtes et usure à refaire"
+ROOF_Parapet_Stepped_Corner;ROOF;À habiller;0,28;0,28;1,26;74;600;"bonne forme ; UV, matières, arêtes et usure à refaire"
+ROOF_Parapet_Stepped_Seg050;ROOF;À habiller;0,5;0,25;1,2;134;600;"bonne forme ; UV, matières, arêtes et usure à refaire"
+ROOF_Parapet_Unfinished_Corner;ROOF;À habiller;0,2;0,2;0,6;44;600;"bonne forme ; UV, matières, arêtes et usure à refaire"
+ROOF_Parapet_Unfinished_Seg050;ROOF;À habiller;0,5;0,2;0,6;44;600;"bonne forme ; UV, matières, arêtes et usure à refaire"
+ROOF_Pergola_Canvas_W300;ROOF;À simplifier;3,4;2,8;2,67;2916;1200;2916 triangles pour 1200 : relief fin à passer dans les images
+ROOF_Pergola_Concrete_W400;ROOF;À habiller;4,6;3,25;2,98;732;1200;"bonne forme ; UV, matières, arêtes et usure à refaire"
+ROOF_Pergola_Corrugated;ROOF;À simplifier;3,2;3,1926;2,3219;3040;1200;3040 triangles pour 1200 : relief fin à passer dans les images
+ROOF_Pergola_Reed_W300;ROOF;À simplifier;3,4;2,8;2,6575;2412;1200;2412 triangles pour 1200 : relief fin à passer dans les images
+ROOF_Pergola_White_W300;ROOF;À simplifier;3,4;2,8;2,64;2248;1200;2248 triangles pour 1200 : relief fin à passer dans les images
+ROOF_Pergola_Wood;ROOF;À simplifier;3,2;3,3;2,36;2636;1200;2636 triangles pour 1200 : relief fin à passer dans les images
+ROOF_PigeonLoft;ROOF;À simplifier;1,8;1,2915;1,8898;1404;1000;1404 triangles pour 1000 : relief fin à passer dans les images
+ROOF_RebarStub;ROOF;À habiller;0,25;0,25;1,1002;220;1000;"bonne forme ; UV, matières, arêtes et usure à refaire"
+ROOF_RoofHVAC;ROOF;À habiller;1;0,8;0,83;346;1000;"bonne forme ; UV, matières, arêtes et usure à refaire"
+ROOF_RoofHatch;ROOF;À habiller;1;1;0,42;502;1000;"bonne forme ; UV, matières, arêtes et usure à refaire"
+ROOF_Skylight_Dome;ROOF;À habiller;1,28;1,28;0,58;254;1000;"bonne forme ; UV, matières, arêtes et usure à refaire"
+ROOF_Skylight_Gabled_W160;ROOF;À simplifier;1,6;2,2;0,94;1226;1000;1226 triangles pour 1000 : relief fin à passer dans les images
+ROOF_Slab_050x050;ROOF;À habiller;0,5;0,5;0,22;62;100;"bonne forme ; UV, matières, arêtes et usure à refaire"
+ROOF_Slab_100x100;ROOF;À habiller;1;1;0,22;62;100;"bonne forme ; UV, matières, arêtes et usure à refaire"
+ROOF_Slab_100x100_Drain;ROOF;À habiller;1;1;0,232;72;100;"bonne forme ; UV, matières, arêtes et usure à refaire"
+ROOF_Slab_150x050;ROOF;À habiller;1,5;0,5;0,22;62;100;"bonne forme ; UV, matières, arêtes et usure à refaire"
+ROOF_Slab_150x150;ROOF;À habiller;1,5;1,5;0,22;62;100;"bonne forme ; UV, matières, arêtes et usure à refaire"
+ROOF_Slab_300x050;ROOF;À habiller;3;0,5;0,22;62;100;"bonne forme ; UV, matières, arêtes et usure à refaire"
+ROOF_Slab_300x100;ROOF;À habiller;3;1;0,22;62;100;"bonne forme ; UV, matières, arêtes et usure à refaire"
+ROOF_Slab_300x150;ROOF;À habiller;3;1,5;0,22;62;100;"bonne forme ; UV, matières, arêtes et usure à refaire"
+ROOF_Slab_300x300;ROOF;À habiller;3;3;0,22;62;100;"bonne forme ; UV, matières, arêtes et usure à refaire"
+ROOF_SolarHeater;ROOF;À simplifier;1,9636;1,9526;1,7898;1814;1000;1814 triangles pour 1000 : relief fin à passer dans les images
+ROOF_SolarWaterHeater;ROOF;À simplifier;1,5;1,9685;1,8694;1532;1000;1532 triangles pour 1000 : relief fin à passer dans les images
+ROOF_StairHead_Domed;ROOF;À simplifier;2,5;2,7;3,588;1596;1000;1596 triangles pour 1000 : relief fin à passer dans les images
+ROOF_StairHead_Flat;ROOF;À simplifier;2,56;2,76;2,64;1346;1000;1346 triangles pour 1000 : relief fin à passer dans les images
+ROOF_StairHead_Tiled;ROOF;À simplifier;2,64;2,826;3,1432;1386;1000;1386 triangles pour 1000 : relief fin à passer dans les images
+ROOF_StairRoom_A;ROOF;À simplifier;3,14;3,15;2,82;3136;1500;3136 triangles pour 1500 : relief fin à passer dans les images
+ROOF_StairRoom_B;ROOF;À simplifier;3,17;3,64;2,8;3170;1500;3170 triangles pour 1500 : relief fin à passer dans les images
+ROOF_TV_Antenna;ROOF;À habiller;1,5051;1,7364;3,2;974;1000;"bonne forme ; UV, matières, arêtes et usure à refaire"
+ROOF_Tank_Concrete;ROOF;À habiller;1,8;1,4;1,41;266;1000;"bonne forme ; UV, matières, arêtes et usure à refaire"
+ROOF_Tank_Pair;ROOF;À simplifier;2,446;1,0242;1,2;1532;1000;1532 triangles pour 1000 : relief fin à passer dans les images
+ROOF_Tank_Stand;ROOF;À simplifier;1,196;1,0242;2,15;1324;1000;1324 triangles pour 1000 : relief fin à passer dans les images
+ROOF_Trellis_W300;ROOF;À simplifier;3,012;2,5;2,334;1124;1000;1124 triangles pour 1000 : relief fin à passer dans les images
+ROOF_VentStack_Masonry;ROOF;À habiller;0,72;0,72;1,42;182;1000;"bonne forme ; UV, matières, arêtes et usure à refaire"
+ROOF_WaterTank_Horizontal;ROOF;À habiller;1,6;0,9;1,42;724;1000;"bonne forme ; UV, matières, arêtes et usure à refaire"
+ROOF_WaterTank_Pair;ROOF;À habiller;1,5;0,8;1,3;776;1000;"bonne forme ; UV, matières, arêtes et usure à refaire"
+ROOF_WaterTank_Vertical;ROOF;À simplifier;1,16;1,16;1,66;1276;1000;1276 triangles pour 1000 : relief fin à passer dans les images
+RUIN_BrokenColumn;RUIN;À habiller;0,8094;0,4585;2,2532;548;1200;"bonne forme ; UV, matières, arêtes et usure à refaire"
+RUIN_CollapsedSlab;RUIN;À refaire;3,9481;2,1;1,4274;536;1200;silhouette trop raide ou trop régulière
+RUIN_FallenBeams;RUIN;À refaire;2,9367;2,2111;0,8095;1484;1200;silhouette trop raide ou trop régulière
+RUIN_Rubble_Large;RUIN;À refaire;3,6067;3,0509;0,913;1606;1200;silhouette trop raide ou trop régulière
+RUIN_Rubble_Small;RUIN;À refaire;1,482;1,2537;0,4572;724;1200;silhouette trop raide ou trop régulière
+RUIN_ShedFrame_W600;RUIN;À simplifier;6,24;3,8117;4,736;4008;1200;4008 triangles pour 1200 : relief fin à passer dans les images
+RUIN_StoneArch_W260;RUIN;À habiller;2,6;0,45;3,2402;322;1200;"bonne forme ; UV, matières, arêtes et usure à refaire"
+RUIN_Wall_High_W300;RUIN;Mur : matière seulement;3;0,28;2,9407;680;;"aucun mur n'est modélisé ; sa matière passe sur le panneau d'essai"
+RUIN_Wall_Low_W300;RUIN;Mur : matière seulement;3;0,28;1,3903;700;;"aucun mur n'est modélisé ; sa matière passe sur le panneau d'essai"
+RUIN_Wall_Opening_W300;RUIN;Mur : matière seulement;3;0,34;3,1;132;;"aucun mur n'est modélisé ; sa matière passe sur le panneau d'essai"
+SHOP_Cart_Corn;SHOP;À simplifier;2,2051;1,08;2,1213;2766;2500;2766 triangles pour 2500 : relief fin à passer dans les images
+SHOP_Cart_Lemonade;SHOP;À simplifier;2,2051;1,08;2,1213;2820;2500;2820 triangles pour 2500 : relief fin à passer dans les images
+SHOP_Cart_PricklyPear;SHOP;À simplifier;2,2051;1,08;2,1213;5584;2500;5584 triangles pour 2500 : relief fin à passer dans les images
+SHOP_Crate_FishIce;SHOP;À remplacer;0,584;0,3942;0,14;996;900;"meilleure source : wooden_crate_01 / plastic_crate_01..03 (Poly Haven, CC0) ; dimensions et nom gardés"
+SHOP_Crate_Fruit;SHOP;À remplacer;0,506;0,336;0,1999;936;900;"meilleure source : wooden_crate_01 / plastic_crate_01..03 (Poly Haven, CC0) ; dimensions et nom gardés"
+SHOP_Crate_Melon;SHOP;À remplacer;0,506;0,336;0,2106;552;900;"meilleure source : wooden_crate_01 / plastic_crate_01..03 (Poly Haven, CC0) ; dimensions et nom gardés"
+SHOP_Crate_Watermelon;SHOP;À remplacer;0,506;0,336;0,2309;472;900;"meilleure source : wooden_crate_01 / plastic_crate_01..03 (Poly Haven, CC0) ; dimensions et nom gardés"
+SHOP_Crate_Wood_Empty;SHOP;À remplacer;0,506;0,336;0,19;300;900;"meilleure source : wooden_crate_01 / plastic_crate_01..03 (Poly Haven, CC0) ; dimensions et nom gardés"
+SHOP_Fixture_BirdCage;SHOP;À habiller;0,3085;0,3085;0,484;1020;1500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+SHOP_Fixture_CounterCafe;SHOP;À habiller;2,12;0,78;1,1;698;1500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+SHOP_Fixture_CounterWood;SHOP;À habiller;2,12;0,72;1;416;1500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+SHOP_Fixture_DrinksFridge;SHOP;À simplifier;0,66;0,66;1,95;5082;1500;5082 triangles pour 1500 : relief fin à passer dans les images
+SHOP_Fixture_FirewoodBundles;SHOP;À simplifier;1,184;0,9596;0,6272;2872;1500;2872 triangles pour 1500 : relief fin à passer dans les images
+SHOP_Fixture_GasBottles;SHOP;À simplifier;1,15;0,75;0,95;2968;1500;2968 triangles pour 1500 : relief fin à passer dans les images
+SHOP_Fixture_IceCreamFreezer;SHOP;À habiller;1,3;0,665;0,8709;950;1500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+SHOP_Fixture_Mannequin;SHOP;À habiller;0,6;0,6;1,53;827;1500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+SHOP_Fixture_PastryCase;SHOP;À simplifier;1,5;0,7;1,29;3512;1500;3512 triangles pour 1500 : relief fin à passer dans les images
+SHOP_Fixture_Scale;SHOP;À habiller;0,34;0,345;0,135;184;1500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+SHOP_Fixture_Shelves;SHOP;À simplifier;1,24;0,36;2;3052;1500;3052 triangles pour 1500 : relief fin à passer dans les images
+SHOP_Fixture_WaterPacks;SHOP;À simplifier;0,88;0,185;0,615;2780;1500;2780 triangles pour 1500 : relief fin à passer dans les images
+SHOP_Stall_Bambalouni;SHOP;À habiller;1,68;0,88;1,7;1375;3000;"bonne forme ; UV, matières, arêtes et usure à refaire"
+SHOP_Stall_Baskets;SHOP;À habiller;1,1817;1,1016;0,4708;1132;3000;"bonne forme ; UV, matières, arêtes et usure à refaire"
+SHOP_Stall_BeachToys;SHOP;À simplifier;0,7287;0,6843;2,1;4002;3000;4002 triangles pour 3000 : relief fin à passer dans les images
+SHOP_Stall_Bread;SHOP;À habiller;1,14;0,52;1,35;1316;3000;"bonne forme ; UV, matières, arêtes et usure à refaire"
+SHOP_Stall_Clothes;SHOP;À habiller;1,532;0,56;1,5169;1328;3000;"bonne forme ; UV, matières, arêtes et usure à refaire"
+SHOP_Stall_Fish;SHOP;À habiller;2,08;0,8983;0,8962;2506;3000;"bonne forme ; UV, matières, arêtes et usure à refaire"
+SHOP_Stall_Fruit;SHOP;À simplifier;1,99;1,1364;0,9955;8948;3000;8948 triangles pour 3000 : relief fin à passer dans les images
+SHOP_Stall_Newspapers;SHOP;À habiller;1,03;0,3493;1,5247;984;3000;"bonne forme ; UV, matières, arêtes et usure à refaire"
+SHOP_Stall_Pottery;SHOP;À habiller;1,6;0,86;1,06;1666;3000;"bonne forme ; UV, matières, arêtes et usure à refaire"
+SHOP_Stall_Rugs;SHOP;À habiller;2;0,6393;1,6387;724;3000;"bonne forme ; UV, matières, arêtes et usure à refaire"
+SHOP_Stall_Spices;SHOP;À habiller;1,26;0,84;0,52;892;3000;"bonne forme ; UV, matières, arêtes et usure à refaire"
+SHOP_Tray_JasmineSeller;SHOP;À simplifier;0,52;0,5121;0,15;1826;900;1826 triangles pour 900 : relief fin à passer dans les images
+SHUT_Board_WM120x130;SHUT;À simplifier;1,248;0,1;1,3;1936;600;1936 triangles pour 600 : relief fin à passer dans les images
+SHUT_Board_WN80x120;SHUT;À simplifier;0,848;0,1;1,2;1592;600;1592 triangles pour 600 : relief fin à passer dans les images
+SHUT_CanvasBlind_PF140x220;SHUT;À refaire;1,52;0,17;2,336;640;600;silhouette trop raide ou trop régulière
+SHUT_CanvasBlind_WL160x130;SHUT;À refaire;1,72;0,17;1,436;680;600;silhouette trop raide ou trop régulière
+SHUT_CanvasBlind_WM120x130;SHUT;À refaire;1,32;0,17;1,436;592;600;silhouette trop raide ou trop régulière
+SHUT_CanvasBlind_WXL240x130;SHUT;À refaire;2,52;0,17;1,436;764;600;silhouette trop raide ou trop régulière
+SHUT_FoldingSteel_PF140x220;SHUT;À simplifier;1,396;0,02;2,2;2608;600;2608 triangles pour 600 : relief fin à passer dans les images
+SHUT_FoldingSteel_WL160x130;SHUT;À simplifier;1,596;0,02;1,3;2576;600;2576 triangles pour 600 : relief fin à passer dans les images
+SHUT_FoldingSteel_WM120x130;SHUT;À simplifier;1,196;0,02;1,3;1968;600;1968 triangles pour 600 : relief fin à passer dans les images
+SHUT_Italian_PF140x220;SHUT;À simplifier;1,46;0,19;2,4;1048;600;1048 triangles pour 600 : relief fin à passer dans les images
+SHUT_Italian_WL160x130;SHUT;À simplifier;1,66;0,19;1,5;754;600;754 triangles pour 600 : relief fin à passer dans les images
+SHUT_Italian_WM120x130;SHUT;À simplifier;1,26;0,19;1,5;604;600;604 triangles pour 600 : relief fin à passer dans les images
+SHUT_Mashrabiya_WM120x130;SHUT;À simplifier;1,48;0,38;1,56;2636;600;2636 triangles pour 600 : relief fin à passer dans les images
+SHUT_PanelledBlue_WM120x130;SHUT;À simplifier;1,248;0,081;1,3;1040;600;1040 triangles pour 600 : relief fin à passer dans les images
+SHUT_PanelledBlue_WN80x120;SHUT;À simplifier;0,848;0,081;1,2;1024;600;1024 triangles pour 600 : relief fin à passer dans les images
+SHUT_PanelledBlue_WT100x200;SHUT;À simplifier;1,048;0,081;2;1432;600;1432 triangles pour 600 : relief fin à passer dans les images
+SHUT_PersienneBrown_WL160x130;SHUT;À simplifier;1,648;0,081;1,3;1672;600;1672 triangles pour 600 : relief fin à passer dans les images
+SHUT_PersienneBrown_WT100x200;SHUT;À simplifier;1,048;0,081;2;2298;600;2298 triangles pour 600 : relief fin à passer dans les images
+SHUT_PersienneFlap_PF140x220;SHUT;À simplifier;1,448;0,081;2,2;2598;600;2598 triangles pour 600 : relief fin à passer dans les images
+SHUT_PersienneFlap_WM120x130;SHUT;À simplifier;1,248;0,081;1,3;1808;600;1808 triangles pour 600 : relief fin à passer dans les images
+SHUT_PersienneFlap_WN80x120;SHUT;À simplifier;0,848;0,081;1,2;1840;600;1840 triangles pour 600 : relief fin à passer dans les images
+SHUT_PersienneFlap_WT100x200;SHUT;À simplifier;1,048;0,081;2;2586;600;2586 triangles pour 600 : relief fin à passer dans les images
+SHUT_Persiennes_PF140x220;SHUT;À simplifier;1,448;0,081;2,2;2310;600;2310 triangles pour 600 : relief fin à passer dans les images
+SHUT_Persiennes_WM120x130;SHUT;À simplifier;1,248;0,081;1,3;1632;600;1632 triangles pour 600 : relief fin à passer dans les images
+SHUT_Persiennes_WN80x120;SHUT;À simplifier;0,848;0,081;1,2;1568;600;1568 triangles pour 600 : relief fin à passer dans les images
+SHUT_ReedBlind_PF140x220;SHUT;À habiller;1,5;0,0552;2,22;520;600;"bonne forme ; UV, matières, arêtes et usure à refaire"
+SHUT_ReedBlind_WL160x130;SHUT;À habiller;1,7;0,0552;1,32;500;600;"bonne forme ; UV, matières, arêtes et usure à refaire"
+SHUT_ReedBlind_WM120x130;SHUT;À habiller;1,3;0,0552;1,32;408;600;"bonne forme ; UV, matières, arêtes et usure à refaire"
+SHUT_RollerAlu_WM120x130;SHUT;À simplifier;1,26;0,19;1,5;764;600;764 triangles pour 600 : relief fin à passer dans les images
+SHUT_RollerAlu_WXL240x130;SHUT;À simplifier;2,46;0,19;1,5;824;600;824 triangles pour 600 : relief fin à passer dans les images
+SHUT_RollerPVC_PF140x220;SHUT;À remplacer;1,46;0,19;2,4;668;600;"meilleure source : rollershutter_window_01..03 (relief) (Poly Haven, CC0) ; dimensions et nom gardés"
+SHUT_RollerPVC_WL160x130;SHUT;À remplacer;1,66;0,19;1,5;800;600;"meilleure source : rollershutter_window_01..03 (relief) (Poly Haven, CC0) ; dimensions et nom gardés"
+SHUT_RollerPVC_WM120x130;SHUT;À remplacer;1,26;0,19;1,5;644;600;"meilleure source : rollershutter_window_01..03 (relief) (Poly Haven, CC0) ; dimensions et nom gardés"
+SHUT_RollerPVC_WN80x120;SHUT;À remplacer;0,86;0,19;1,4;496;600;"meilleure source : rollershutter_window_01..03 (relief) (Poly Haven, CC0) ; dimensions et nom gardés"
+SIGN_Banner_W500;SIGN;À habiller;6,0016;0,1724;0,904;232;600;"bonne forme ; UV, matières, arêtes et usure à refaire"
+SIGN_Billboard_W400;SIGN;À simplifier;4,1;1,11;5,6653;2220;600;2220 triangles pour 600 : relief fin à passer dans les images
+SIGN_Ceramic_W160;SIGN;À habiller;1,6;0,028;0,6;44;600;"bonne forme ; UV, matières, arêtes et usure à refaire"
+SIGN_Chalkboard_ABoard;SIGN;À remplacer;0,6;0,5471;0,9761;244;600;"meilleure source : standing_chalkboard_01 (Poly Haven, CC0) ; dimensions et nom gardés"
+SIGN_Fascia_W240;SIGN;À habiller;2,44;0,115;0,64;276;600;"bonne forme ; UV, matières, arêtes et usure à refaire"
+SIGN_Fascia_W360;SIGN;À habiller;3,64;0,115;0,64;356;600;"bonne forme ; UV, matières, arêtes et usure à refaire"
+SIGN_FeatherFlag;SIGN;À simplifier;0,8407;0,429;3,2052;618;600;618 triangles pour 600 : relief fin à passer dans les images
+SIGN_Fish_W160;SIGN;À simplifier;1,54;0,058;0,64;1176;600;1176 triangles pour 600 : relief fin à passer dans les images
+SIGN_GiantCan;SIGN;À simplifier;0,604;0,604;1,39;783;600;783 triangles pour 600 : relief fin à passer dans les images
+SIGN_LightBox_W160;SIGN;À habiller;1,6;0,186;0,65;400;600;"bonne forme ; UV, matières, arêtes et usure à refaire"
+SIGN_LightBox_W260;SIGN;À habiller;2,6;0,186;0,65;392;600;"bonne forme ; UV, matières, arêtes et usure à refaire"
+SIGN_PaintedWood_W200;SIGN;À habiller;2;0,035;0,492;308;600;"bonne forme ; UV, matières, arêtes et usure à refaire"
+SIGN_Projecting_BarberPole;SIGN;À habiller;0,21;0,95;0,94;574;600;"bonne forme ; UV, matières, arêtes et usure à refaire"
+SIGN_Projecting_Panel;SIGN;À habiller;0,06;0,95;0,67;406;600;"bonne forme ; UV, matières, arêtes et usure à refaire"
+SIGN_Projecting_PharmacyCross;SIGN;À habiller;0,172;0,95;0,88;522;600;"bonne forme ; UV, matières, arêtes et usure à refaire"
+SIGN_Projecting_Round;SIGN;À habiller;0,06;0,95;0,88;362;600;"bonne forme ; UV, matières, arêtes et usure à refaire"
+SIGN_Projecting_Shield;SIGN;À habiller;0,06;0,95;0,81;442;600;"bonne forme ; UV, matières, arêtes et usure à refaire"
+SIGN_Road_Beach;SIGN;À simplifier;0,6;0,081;2,83;843;300;843 triangles pour 300 : relief fin à passer dans les images
+SIGN_Road_Bend;SIGN;À simplifier;0,6244;0,081;2,9095;576;300;576 triangles pour 300 : relief fin à passer dans les images
+SIGN_Road_Crossing;SIGN;À simplifier;0,6;0,083;2,83;780;300;780 triangles pour 300 : relief fin à passer dans les images
+SIGN_Road_Danger;SIGN;À simplifier;0,6244;0,08;2,9095;600;300;600 triangles pour 300 : relief fin à passer dans les images
+SIGN_Road_Direction;SIGN;À simplifier;1,1;0,077;2,73;698;300;698 triangles pour 300 : relief fin à passer dans les images
+SIGN_Road_GiveWay;SIGN;À simplifier;0,6244;0,077;2,73;542;300;542 triangles pour 300 : relief fin à passer dans les images
+SIGN_Road_Hospital;SIGN;À simplifier;0,6;0,081;2,83;752;300;752 triangles pour 300 : relief fin à passer dans les images
+SIGN_Road_MandatoryRight;SIGN;À simplifier;0,66;0,081;2,86;1241;300;1241 triangles pour 300 : relief fin à passer dans les images
+SIGN_Road_NoEntry;SIGN;À simplifier;0,66;0,078;2,86;1174;300;1174 triangles pour 300 : relief fin à passer dans les images
+SIGN_Road_NoParking;SIGN;À simplifier;0,66;0,081;2,86;1298;300;1298 triangles pour 300 : relief fin à passer dans les images
+SIGN_Road_NoStopping;SIGN;À simplifier;0,66;0,081;2,86;1310;300;1310 triangles pour 300 : relief fin à passer dans les images
+SIGN_Road_Parking;SIGN;À simplifier;0,6;0,081;2,83;740;300;740 triangles pour 300 : relief fin à passer dans les images
+SIGN_Road_Roundabout;SIGN;À simplifier;0,66;0,081;2,86;1486;300;1486 triangles pour 300 : relief fin à passer dans les images
+SIGN_Road_School;SIGN;À simplifier;0,6244;0,08;2,9095;650;300;650 triangles pour 300 : relief fin à passer dans les images
+SIGN_Road_SpeedLimit;SIGN;À simplifier;0,66;0,077;2,86;1238;300;1238 triangles pour 300 : relief fin à passer dans les images
+SIGN_Road_Stop;SIGN;À simplifier;0,6098;0,08;2,8349;654;300;654 triangles pour 300 : relief fin à passer dans les images
+SIGN_Roof_LetterFrame_W400;SIGN;À simplifier;4,2;1,075;1,362;1612;600;1612 triangles pour 600 : relief fin à passer dans les images
+SIGN_StreetPlate_Ceramic;SIGN;À habiller;0,6;0,026;0,3;22;600;"bonne forme ; UV, matières, arêtes et usure à refaire"
+SIGN_StreetPlate_Enamel;SIGN;À habiller;0,5;0,013;0,3;342;600;"bonne forme ; UV, matières, arêtes et usure à refaire"
+SIGN_Totem_Column;SIGN;À habiller;0,9;0,24;2,6;216;600;"bonne forme ; UV, matières, arêtes et usure à refaire"
+SIGN_Totem_FuelPrices;SIGN;À simplifier;1,5;0,28;4,6;2228;600;2228 triangles pour 600 : relief fin à passer dans les images
+SIGN_Totem_RoundLit;SIGN;À habiller;0,9898;0,17;3,55;564;600;"bonne forme ; UV, matières, arêtes et usure à refaire"
+SITE_BrickPallet;SITE;À simplifier;1,2536;0,8917;1,066;4628;900;4628 triangles pour 900 : relief fin à passer dans les images
+SITE_CementBags;SITE;À remplacer;1,6452;0,6375;0,525;576;900;"meilleure source : cement_bag (Poly Haven, CC0) ; dimensions et nom gardés"
+SITE_ConcreteMixer;SITE;À simplifier;0,9768;0,9521;1,5115;1712;900;1712 triangles pour 900 : relief fin à passer dans les images
+SITE_GravelPile;SITE;À refaire;2,616;2,3339;0,75;150;900;silhouette trop raide ou trop régulière
+SITE_Hoarding_W200;SITE;À simplifier;2;0,087;2;1804;900;1804 triangles pour 900 : relief fin à passer dans les images
+SITE_Ladder;SITE;À remplacer;0,46;0,7549;2,9181;380;900;"meilleure source : wooden_ladder (Poly Haven, CC0) ; dimensions et nom gardés"
+SITE_PlankStack;SITE;À habiller;2,5091;0,9009;0,13;528;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+SITE_Props;SITE;À simplifier;1,52;0,4603;2,6079;1750;900;1750 triangles pour 900 : relief fin à passer dans les images
+SITE_RebarBundle;SITE;À simplifier;3,1856;0,225;0,1109;1248;900;1248 triangles pour 900 : relief fin à passer dans les images
+SITE_RoofHoist;SITE;À simplifier;0,7661;2,0111;3,1999;1336;900;1336 triangles pour 900 : relief fin à passer dans les images
+SITE_SandPile;SITE;À refaire;2,6692;2,2069;1,1893;240;900;silhouette trop raide ou trop régulière
+SITE_Scaffold_W250;SITE;À simplifier;2,7;0,94;4,2;2304;1500;2304 triangles pour 1500 : relief fin à passer dans les images
+SITE_Skip;SITE;À simplifier;4;1,9291;1,1839;3085;900;3085 triangles pour 900 : relief fin à passer dans les images
+SITE_TrafficCone;SITE;À habiller;0,36;0,36;0,68;208;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+SITE_Wheelbarrow;SITE;À simplifier;1,7277;0,64;0,6398;940;900;940 triangles pour 900 : relief fin à passer dans les images
+STREET_ATM_Wall;STREET;À habiller;0,9;0,35;1,5;838;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+STREET_Barrier_Chicane;STREET;À remplacer;2,2;0,7328;0,7956;1196;900;"meilleure source : concrete_road_barrier (Poly Haven, CC0) ; dimensions et nom gardés"
+STREET_Barrier_Crowd;STREET;À remplacer;2,238;0,6119;1,0838;1132;900;"meilleure source : concrete_road_barrier (Poly Haven, CC0) ; dimensions et nom gardés"
+STREET_Barrier_Lifting;STREET;À remplacer;4,33;0,3;1,02;944;900;"meilleure source : concrete_road_barrier (Poly Haven, CC0) ; dimensions et nom gardés"
+STREET_Barrier_Waterfront_W200;STREET;À remplacer;2,08;0,1576;1,0315;328;900;"meilleure source : concrete_road_barrier (Poly Haven, CC0) ; dimensions et nom gardés"
+STREET_Bench_Concrete;STREET;À remplacer;1,8;0,5;0,44;112;900;"meilleure source : painted_wooden_bench / modular_street_seating (Poly Haven, CC0) ; dimensions et nom gardés"
+STREET_Bench_CurvedWall;STREET;À remplacer;1,979;0,718;0,45;1036;900;"meilleure source : painted_wooden_bench / modular_street_seating (Poly Haven, CC0) ; dimensions et nom gardés"
+STREET_Bench_Slats;STREET;À remplacer;1,8;0,5694;0,8655;844;900;"meilleure source : painted_wooden_bench / modular_street_seating (Poly Haven, CC0) ; dimensions et nom gardés"
+STREET_Bench_Stone;STREET;À remplacer;1,8;0,52;0,48;104;900;"meilleure source : painted_wooden_bench / modular_street_seating (Poly Haven, CC0) ; dimensions et nom gardés"
+STREET_Bench_Zellige;STREET;À remplacer;1,88;0,54;0,45;84;900;"meilleure source : painted_wooden_bench / modular_street_seating (Poly Haven, CC0) ; dimensions et nom gardés"
+STREET_Bin_Basket;STREET;À remplacer;0,429;0,4191;1;1328;900;"meilleure source : metal_trash_can (Poly Haven, CC0) ; dimensions et nom gardés"
+STREET_Bin_Container;STREET;À remplacer;1,56;1,0264;1,3794;2128;900;"meilleure source : metal_trash_can (Poly Haven, CC0) ; dimensions et nom gardés"
+STREET_Bin_Drum;STREET;À remplacer;0,6;0,5909;0,88;680;900;"meilleure source : metal_trash_can (Poly Haven, CC0) ; dimensions et nom gardés"
+STREET_Bin_WheelieBin;STREET;À remplacer;0,58;0,6978;1,0018;528;900;"meilleure source : metal_trash_can (Poly Haven, CC0) ; dimensions et nom gardés"
+STREET_Bollard_CastIron;STREET;À habiller;0,26;0,26;0,93;292;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+STREET_Bollard_Chain;STREET;À habiller;1,64;0,1331;0,95;518;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+STREET_Bollard_Concrete;STREET;À habiller;0,34;0,3315;0,59;144;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+STREET_Bollard_Hoop;STREET;À habiller;0,848;0,048;0,8439;284;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+STREET_Bollard_Sphere;STREET;À habiller;0,4953;0,4953;0,5499;412;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+STREET_Bollard_StoneHat;STREET;À habiller;0,48;0,48;0,78;326;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+STREET_Bunting_W500;STREET;À habiller;5,0025;0,0957;0,6927;252;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+STREET_BusShelter_Glass;STREET;À simplifier;3,6;1,6007;2,58;3304;1500;3304 triangles pour 1500 : relief fin à passer dans les images
+STREET_BusShelter_Masonry;STREET;À habiller;3,92;1,76;2,55;146;1500;"bonne forme ; UV, matières, arêtes et usure à refaire"
+STREET_Cabinet_Electric;STREET;À remplacer;1,04;0,46;1,36;1170;900;"meilleure source : utility_box_01 / utility_box_02 (Poly Haven, CC0) ; dimensions et nom gardés"
+STREET_Cabinet_Telecom;STREET;À remplacer;0,72;0,34;1,1;348;900;"meilleure source : utility_box_01 / utility_box_02 (Poly Haven, CC0) ; dimensions et nom gardés"
+STREET_Clock_Post;STREET;À simplifier;0,6731;0,4;3,86;1096;900;1096 triangles pour 900 : relief fin à passer dans les images
+STREET_Drain;STREET;À habiller;0,7;0,44;0,04;304;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+STREET_Fountain_Octagon;STREET;À habiller;3,2;3,2;1,66;812;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+STREET_Fuel_Canopy_W720;STREET;À simplifier;7,24;4,84;5,1;5616;900;5616 triangles pour 900 : relief fin à passer dans les images
+STREET_Fuel_Pump;STREET;À simplifier;1,0279;0,56;1,75;1870;900;1870 triangles pour 900 : relief fin à passer dans les images
+STREET_Hydrant;STREET;À remplacer;0,4;0,3462;0,82;508;900;"meilleure source : fire_hydrant (Poly Haven, CC0) ; dimensions et nom gardés"
+STREET_Kerb_W200;STREET;À habiller;1,996;0,15;0,18;224;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+STREET_Kiosk_IceCream;STREET;À simplifier;2,4001;1,96;2,5;3906;2500;3906 triangles pour 2500 : relief fin à passer dans les images
+STREET_Kiosk_News;STREET;À simplifier;3,045;2,637;3,45;4392;2500;4392 triangles pour 2500 : relief fin à passer dans les images
+STREET_Lamp_Bollard;STREET;À remplacer;0,15;0,15;0,96;240;900;"meilleure source : street_lamp_01 / street_lamp_02 (Poly Haven, CC0) ; dimensions et nom gardés"
+STREET_Lamp_CastIron_1;STREET;À remplacer;0,48;0,48;4,414;1206;900;"meilleure source : street_lamp_01 / street_lamp_02 (Poly Haven, CC0) ; dimensions et nom gardés"
+STREET_Lamp_CastIron_2;STREET;À remplacer;1,4247;0,48;4,14;2002;900;"meilleure source : street_lamp_01 / street_lamp_02 (Poly Haven, CC0) ; dimensions et nom gardés"
+STREET_Lamp_CastIron_3;STREET;À remplacer;1,4247;0,48;4,414;2458;900;"meilleure source : street_lamp_01 / street_lamp_02 (Poly Haven, CC0) ; dimensions et nom gardés"
+STREET_Lamp_Floodlights_H900;STREET;À remplacer;2,2;0,7;9,4248;1652;900;"meilleure source : street_lamp_01 / street_lamp_02 (Poly Haven, CC0) ; dimensions et nom gardés"
+STREET_Lamp_Globe_H300;STREET;À remplacer;0,3951;0,3951;3,43;706;900;"meilleure source : street_lamp_01 / street_lamp_02 (Poly Haven, CC0) ; dimensions et nom gardés"
+STREET_Lamp_RoadDouble_H800;STREET;À remplacer;0,32;4,04;8,14;1972;900;"meilleure source : street_lamp_01 / street_lamp_02 (Poly Haven, CC0) ; dimensions et nom gardés"
+STREET_Lamp_Road_H700;STREET;À remplacer;0,32;2,18;7,14;1368;900;"meilleure source : street_lamp_01 / street_lamp_02 (Poly Haven, CC0) ; dimensions et nom gardés"
+STREET_Lamp_Saucer_H360;STREET;À remplacer;0,94;0,9304;4;897;900;"meilleure source : street_lamp_01 / street_lamp_02 (Poly Haven, CC0) ; dimensions et nom gardés"
+STREET_Lamp_StringLights_W500;STREET;À remplacer;5,0027;0,06;0,5848;972;900;"meilleure source : street_lamp_01 / street_lamp_02 (Poly Haven, CC0) ; dimensions et nom gardés"
+STREET_Lamp_Wall;STREET;À remplacer;0,3654;0,6227;0,8909;542;900;"meilleure source : street_lamp_01 / street_lamp_02 (Poly Haven, CC0) ; dimensions et nom gardés"
+STREET_Manhole;STREET;À remplacer;0,7;0,6929;0,04;150;900;"meilleure source : water_manhole_cover (Poly Haven, CC0) ; dimensions et nom gardés"
+STREET_PhoneBooth;STREET;À simplifier;0,96;0,96;2,38;1348;900;1348 triangles pour 900 : relief fin à passer dans les images
+STREET_Planter_LongZellige;STREET;À habiller;2,02;0,52;0,55;252;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+STREET_Planter_Round;STREET;À habiller;1;1;0,52;359;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+STREET_Planter_SquareWhiteBlue;STREET;À habiller;0,92;0,92;0,6;298;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+STREET_Planter_TreeSurround;STREET;À habiller;1,2;1,2;0,14;44;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+STREET_Pole_Concrete;STREET;À remplacer;1,5;0,24;8,5;1160;900;"meilleure source : modular_electricity_poles (Poly Haven, CC0) ; dimensions et nom gardés"
+STREET_Pole_Transformer;STREET;À remplacer;2,2;1;7,5;2408;900;"meilleure source : modular_electricity_poles (Poly Haven, CC0) ; dimensions et nom gardés"
+STREET_Pole_Wood;STREET;À remplacer;1,2;0,365;7,0015;730;900;"meilleure source : modular_electricity_poles (Poly Haven, CC0) ; dimensions et nom gardés"
+STREET_PostBox;STREET;À habiller;0,44;0,37;1,45;574;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+STREET_TrafficLight;STREET;À simplifier;0,36;0,5703;3,2;1388;900;1388 triangles pour 900 : relief fin à passer dans les images
+STREET_TrafficLight_Mast;STREET;À simplifier;0,36;3,7103;5,895;2904;900;2904 triangles pour 900 : relief fin à passer dans les images
+STREET_Trash_Bag;STREET;À remplacer;0,4283;0,429;0,4917;195;900;"meilleure source : trashbag (Poly Haven, CC0) ; dimensions et nom gardés"
+STREET_Trash_BagPile;STREET;À remplacer;0,7562;0,7789;0,8493;1498;900;"meilleure source : trashbag (Poly Haven, CC0) ; dimensions et nom gardés"
+TERR_Chicha;TERR;À habiller;0,4592;0,3664;0,7621;778;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+TERR_Parasol_Beach;TERR;À simplifier;1,8103;1,8103;2,01;2278;900;2278 triangles pour 900 : relief fin à passer dans les images
+TERR_Parasol_Round;TERR;À simplifier;2,382;2,382;2,41;2538;900;2538 triangles pour 900 : relief fin à passer dans les images
+TERR_Parasol_Square;TERR;À simplifier;2,6871;2,6871;2,66;1446;900;1446 triangles pour 900 : relief fin à passer dans les images
+TERR_Parasol_Thatch_Beach;TERR;À habiller;2,781;2,7113;2,4;818;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+TERR_Seat_BarStool;TERR;À habiller;0,4;0,39;0,78;508;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+TERR_Seat_Bistro;TERR;À habiller;0,4;0,4;0,9093;448;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+TERR_Seat_Folding;TERR;À habiller;0,422;0,43;0,8564;464;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+TERR_Seat_Plastic;TERR;À remplacer;0,5707;0,5635;0,8687;896;900;"meilleure source : plastic_monobloc_chair_01 (Poly Haven, CC0) ; dimensions et nom gardés"
+TERR_Seat_PlasticStack;TERR;À remplacer;0,5928;0,7385;1,3437;3208;900;"meilleure source : plastic_monobloc_chair_01 (Poly Haven, CC0) ; dimensions et nom gardés"
+TERR_Seat_Sedari;TERR;À habiller;1,8;0,745;0,7862;492;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+TERR_Seat_Stool;TERR;À habiller;0,3451;0,3451;0,4566;148;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+TERR_Seat_Straw;TERR;À habiller;0,415;0,4601;0,9223;280;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+TERR_Seat_Wicker;TERR;À habiller;0,5493;0,5004;0,8414;424;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+TERR_Service_Coffee;TERR;À habiller;0,3;0,2165;0,06;478;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+TERR_Service_FishMeal;TERR;À habiller;0,515;0,2757;0,245;475;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+TERR_Service_TeaTray;TERR;À habiller;0,4;0,3939;0,148;531;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+TERR_Set_Bistro_2;TERR;À remplacer;0,64;1,5056;0,9093;1762;2500;"meilleure source : outdoor_table_chair_set_01 (Poly Haven, CC0) ; dimensions et nom gardés"
+TERR_Set_PlasticRound_4;TERR;À remplacer;1,67;1,6734;0,8707;4552;2500;"meilleure source : outdoor_table_chair_set_01 (Poly Haven, CC0) ; dimensions et nom gardés"
+TERR_Set_Restaurant_4;TERR;À remplacer;1,9053;1,8896;0,9812;2506;2500;"meilleure source : outdoor_table_chair_set_01 (Poly Haven, CC0) ; dimensions et nom gardés"
+TERR_Set_StrawSky_4;TERR;À remplacer;1,732;1,7258;0,9223;2218;2500;"meilleure source : outdoor_table_chair_set_01 (Poly Haven, CC0) ; dimensions et nom gardés"
+TERR_Table_BrassTray;TERR;À habiller;0,72;0,7127;0,4278;458;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+TERR_Table_High;TERR;À habiller;0,64;0,64;1,08;458;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+TERR_Table_LongWood;TERR;À habiller;1,9;0,756;0,7533;544;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+TERR_Table_MarbleBistro;TERR;À habiller;0,64;0,6335;0,715;348;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+TERR_Table_Picnic;TERR;À simplifier;1,8;1,6;0,7719;1064;900;1064 triangles pour 900 : relief fin à passer dans les images
+TERR_Table_PlasticRound;TERR;À habiller;0,9;0,8908;0,7227;388;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+TERR_Table_Tablecloth;TERR;À habiller;0,9219;0,92;0,735;460;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+TERR_Table_WoodSky;TERR;À habiller;0,7;0,7;0,74;206;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+WALL_D1100x220_Center_W300;WALL;Mur : matière seulement;3;0,25;3;108;;"aucun mur n'est modélisé ; sa matière passe sur le panneau d'essai"
+WALL_D1100x220_Plinth_W300;WALL;Mur : matière seulement;3;0,295;3;170;;"aucun mur n'est modélisé ; sa matière passe sur le panneau d'essai"
+WALL_D1100x220_Tiled_W300;WALL;Mur : matière seulement;3;0,28;3;146;;"aucun mur n'est modélisé ; sa matière passe sur le panneau d'essai"
+WALL_D1100x220_WN80x120_W300;WALL;Mur : matière seulement;3;0,25;3;176;;"aucun mur n'est modélisé ; sa matière passe sur le panneau d'essai"
+WALL_D2150x240_Center_W300;WALL;Mur : matière seulement;3;0,25;3;108;;"aucun mur n'est modélisé ; sa matière passe sur le panneau d'essai"
+WALL_D2150x240_Plinth_W300;WALL;Mur : matière seulement;3;0,295;3;170;;"aucun mur n'est modélisé ; sa matière passe sur le panneau d'essai"
+WALL_G1260x240_Center_W300;WALL;Mur : matière seulement;3;0,25;3;108;;"aucun mur n'est modélisé ; sa matière passe sur le panneau d'essai"
+WALL_G1260x240_Plinth_W300;WALL;Mur : matière seulement;3;0,295;3;170;;"aucun mur n'est modélisé ; sa matière passe sur le panneau d'essai"
+WALL_Loggia_PF140x220_W300;WALL;Mur : matière seulement;3;1,45;3,02;80;;"aucun mur n'est modélisé ; sa matière passe sur le panneau d'essai"
+WALL_Loggia_WM120x130_W300;WALL;Mur : matière seulement;3;1,45;3,02;92;;"aucun mur n'est modélisé ; sa matière passe sur le panneau d'essai"
+WALL_PF140x220_Center_W300;WALL;Mur : matière seulement;3;0,25;3;108;;"aucun mur n'est modélisé ; sa matière passe sur le panneau d'essai"
+WALL_PF140x220_Deco_W300;WALL;Mur : matière seulement;3;0,3;3;176;;"aucun mur n'est modélisé ; sa matière passe sur le panneau d'essai"
+WALL_PF140x220_Recessed_W300;WALL;Mur : matière seulement;3;0,25;3;76;;"aucun mur n'est modélisé ; sa matière passe sur le panneau d'essai"
+WALL_SH280x270_Center_W300;WALL;Mur : matière seulement;3;0,25;3;108;;"aucun mur n'est modélisé ; sa matière passe sur le panneau d'essai"
+WALL_SH280x270_Fascia_W300;WALL;Mur : matière seulement;3;0,34;3;486;;"aucun mur n'est modélisé ; sa matière passe sur le panneau d'essai"
+WALL_Solid_Brick_W300;WALL;Mur : matière seulement;3;0,26;3;60;;"aucun mur n'est modélisé ; sa matière passe sur le panneau d'essai"
+WALL_Solid_Plinth_W300;WALL;Mur : matière seulement;3;0,295;3;90;;"aucun mur n'est modélisé ; sa matière passe sur le panneau d'essai"
+WALL_Solid_W050;WALL;Mur : matière seulement;0,5;0,25;3;60;;"aucun mur n'est modélisé ; sa matière passe sur le panneau d'essai"
+WALL_Solid_W100;WALL;Mur : matière seulement;1;0,25;3;60;;"aucun mur n'est modélisé ; sa matière passe sur le panneau d'essai"
+WALL_Solid_W150;WALL;Mur : matière seulement;1,5;0,25;3;60;;"aucun mur n'est modélisé ; sa matière passe sur le panneau d'essai"
+WALL_Solid_W300;WALL;Mur : matière seulement;3;0,25;3;60;;"aucun mur n'est modélisé ; sa matière passe sur le panneau d'essai"
+WALL_WL160x130_Center_W300;WALL;Mur : matière seulement;3;0,25;3;128;;"aucun mur n'est modélisé ; sa matière passe sur le panneau d'essai"
+WALL_WM120x130_Center_W300;WALL;Mur : matière seulement;3;0,25;3;128;;"aucun mur n'est modélisé ; sa matière passe sur le panneau d'essai"
+WALL_WM120x130_Deco_W300;WALL;Mur : matière seulement;3;0,3;3;208;;"aucun mur n'est modélisé ; sa matière passe sur le panneau d'essai"
+WALL_WM120x130_OffsetR_W300;WALL;Mur : matière seulement;3;0,25;3;128;;"aucun mur n'est modélisé ; sa matière passe sur le panneau d'essai"
+WALL_WM120x130_Offset_W300;WALL;Mur : matière seulement;3;0,25;3;128;;"aucun mur n'est modélisé ; sa matière passe sur le panneau d'essai"
+WALL_WM120x130_Plinth_W300;WALL;Mur : matière seulement;3;0,295;3;146;;"aucun mur n'est modélisé ; sa matière passe sur le panneau d'essai"
+WALL_WM120x130_Recessed_W300;WALL;Mur : matière seulement;3;0,25;3;88;;"aucun mur n'est modélisé ; sa matière passe sur le panneau d'essai"
+WALL_WM120x130_Repaired_W300;WALL;Mur : matière seulement;3;0,256;3;192;;"aucun mur n'est modélisé ; sa matière passe sur le panneau d'essai"
+WALL_WN2_W300;WALL;Mur : matière seulement;3;0,25;3;196;;"aucun mur n'est modélisé ; sa matière passe sur le panneau d'essai"
+WALL_WN80x120_Brick_W300;WALL;Mur : matière seulement;3;0,26;3;136;;"aucun mur n'est modélisé ; sa matière passe sur le panneau d'essai"
+WALL_WN80x120_Center_W150;WALL;Mur : matière seulement;1,5;0,25;3;128;;"aucun mur n'est modélisé ; sa matière passe sur le panneau d'essai"
+WALL_WN80x120_Center_W300;WALL;Mur : matière seulement;3;0,25;3;128;;"aucun mur n'est modélisé ; sa matière passe sur le panneau d'essai"
+WALL_WS60x60_Center_W150;WALL;Mur : matière seulement;1,5;0,25;3;152;;"aucun mur n'est modélisé ; sa matière passe sur le panneau d'essai"
+WALL_WS60x60_Center_W300;WALL;Mur : matière seulement;3;0,25;3;152;;"aucun mur n'est modélisé ; sa matière passe sur le panneau d'essai"
+WALL_WS60x60_WN80x120_W300;WALL;Mur : matière seulement;3;0,25;3;228;;"aucun mur n'est modélisé ; sa matière passe sur le panneau d'essai"
+WALL_WXL240x130_Center_W300;WALL;Mur : matière seulement;3;0,25;3;128;;"aucun mur n'est modélisé ; sa matière passe sur le panneau d'essai"
+WIN_Arched_WM120x130;WIN;À simplifier;1,3597;0,2286;1,485;2686;900;2686 triangles pour 900 : relief fin à passer dans les images
+WIN_Arched_WN80x120;WIN;À simplifier;0,9597;0,2286;1,385;2390;900;2390 triangles pour 900 : relief fin à passer dans les images
+WIN_Barred_WL160x130;WIN;À simplifier;1,72;0,2086;1,345;3666;900;3666 triangles pour 900 : relief fin à passer dans les images
+WIN_Barred_WM120x130;WIN;À simplifier;1,32;0,2086;1,345;2722;900;2722 triangles pour 900 : relief fin à passer dans les images
+WIN_Barred_WN80x120;WIN;À simplifier;0,92;0,2086;1,245;1962;900;1962 triangles pour 900 : relief fin à passer dans les images
+WIN_Barred_WS60x60;WIN;À habiller;0,72;0,2086;0,645;836;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+WIN_BrownFrench_PF140x220;WIN;À simplifier;1,46;0,2036;2,22;2098;900;2098 triangles pour 900 : relief fin à passer dans les images
+WIN_BrownSliding_WL160x130;WIN;À simplifier;1,72;0,2136;1,345;2874;900;2874 triangles pour 900 : relief fin à passer dans les images
+WIN_BrownSliding_WM120x130;WIN;À simplifier;1,32;0,2136;1,345;2206;900;2206 triangles pour 900 : relief fin à passer dans les images
+WIN_BrownSliding_WXL240x130;WIN;À simplifier;2,52;0,2136;1,345;3484;900;3484 triangles pour 900 : relief fin à passer dans les images
+WIN_CasementDouble_WL160x130;WIN;À simplifier;1,72;0,2086;1,345;3102;900;3102 triangles pour 900 : relief fin à passer dans les images
+WIN_CasementDouble_WM120x130;WIN;À simplifier;1,32;0,2086;1,345;2290;900;2290 triangles pour 900 : relief fin à passer dans les images
+WIN_CasementSingle_WN80x120;WIN;À simplifier;0,92;0,2086;1,245;1698;900;1698 triangles pour 900 : relief fin à passer dans les images
+WIN_CasementSingle_WS60x60;WIN;À habiller;0,72;0,2086;0,645;752;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+WIN_FrenchCasement_PF140x220;WIN;À simplifier;1,46;0,1986;2,22;2134;900;2134 triangles pour 900 : relief fin à passer dans les images
+WIN_FrenchSliding_PF140x220;WIN;À simplifier;1,46;0,2036;2,22;2066;900;2066 triangles pour 900 : relief fin à passer dans les images
+WIN_GlassBlocks_WB100x50;WIN;À simplifier;1;0,08;0,5;226;200;226 triangles pour 200 : relief fin à passer dans les images
+WIN_GlassBlocks_WN80x120;WIN;À simplifier;0,8;0,08;1,2;414;200;414 triangles pour 200 : relief fin à passer dans les images
+WIN_GlassBlocks_WS60x60;WIN;À habiller;0,6;0,08;0,6;198;200;"bonne forme ; UV, matières, arêtes et usure à refaire"
+WIN_GlassBlocks_WT100x200;WIN;À simplifier;1;0,08;2;770;200;770 triangles pour 200 : relief fin à passer dans les images
+WIN_Jalousie_WN80x120;WIN;À simplifier;0,92;0,1921;1,245;946;900;946 triangles pour 900 : relief fin à passer dans les images
+WIN_Jalousie_WS60x60;WIN;À habiller;0,72;0,1921;0,645;410;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+WIN_Lattice_WL160x130;WIN;À simplifier;1,72;0,2136;1,3499;5358;900;5358 triangles pour 900 : relief fin à passer dans les images
+WIN_Lattice_WM120x130;WIN;À simplifier;1,32;0,2136;1,3499;4086;900;4086 triangles pour 900 : relief fin à passer dans les images
+WIN_LowBarred_WB100x50;WIN;À simplifier;1,12;0,18;0,545;1852;900;1852 triangles pour 900 : relief fin à passer dans les images
+WIN_Oculus_WS60x60;WIN;À habiller;0,68;0,15;0,68;502;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+WIN_Onion_WM120x130;WIN;À simplifier;1,32;0,2086;1,3995;2348;900;2348 triangles pour 900 : relief fin à passer dans les images
+WIN_PVCTiltTurn_WL160x130;WIN;À simplifier;1,68;0,2336;1,35;5044;900;5044 triangles pour 900 : relief fin à passer dans les images
+WIN_PVCTiltTurn_WM120x130;WIN;À simplifier;1,28;0,2336;1,35;3570;900;3570 triangles pour 900 : relief fin à passer dans les images
+WIN_PVCTiltTurn_WN80x120;WIN;À simplifier;0,88;0,2336;1,25;2070;900;2070 triangles pour 900 : relief fin à passer dans les images
+WIN_Pane_Square_BrokenA;WIN;À simplifier;0,7008;0,0314;0,7007;316;60;316 triangles pour 60 : relief fin à passer dans les images
+WIN_Pane_Square_BrokenB;WIN;À simplifier;0,7002;0,046;0,7002;424;60;424 triangles pour 60 : relief fin à passer dans les images
+WIN_Pane_Square_Cracked;WIN;À simplifier;0,6999;0,0045;0,6997;1328;60;1328 triangles pour 60 : relief fin à passer dans les images
+WIN_Pane_Tall_BrokenA;WIN;À simplifier;0,4506;0,0396;1,1999;436;60;436 triangles pour 60 : relief fin à passer dans les images
+WIN_Pane_Tall_BrokenB;WIN;À simplifier;0,4503;0,0285;1,1993;324;60;324 triangles pour 60 : relief fin à passer dans les images
+WIN_Pane_Tall_Cracked;WIN;À simplifier;0,4498;0,0045;1,1998;1084;60;1084 triangles pour 60 : relief fin à passer dans les images
+WIN_Pane_Wide_BrokenA;WIN;À simplifier;1,1994;0,0351;0,5999;460;60;460 triangles pour 60 : relief fin à passer dans les images
+WIN_Pane_Wide_BrokenB;WIN;À simplifier;1,1998;0,0408;0,5997;520;60;520 triangles pour 60 : relief fin à passer dans les images
+WIN_Pane_Wide_Cracked;WIN;À simplifier;1,1997;0,0045;0,5998;1200;60;1200 triangles pour 60 : relief fin à passer dans les images
+WIN_SegmentBarred_WL160x130;WIN;À simplifier;1,8;0,2086;1,381;3410;900;3410 triangles pour 900 : relief fin à passer dans les images
+WIN_SegmentBarred_WM120x130;WIN;À simplifier;1,4;0,2086;1,381;2826;900;2826 triangles pour 900 : relief fin à passer dans les images
+WIN_SegmentBarred_WN80x120;WIN;À simplifier;1;0,2086;1,281;1886;900;1886 triangles pour 900 : relief fin à passer dans les images
+WIN_Sliding2_WL160x130;WIN;À simplifier;1,72;0,2136;1,345;2710;900;2710 triangles pour 900 : relief fin à passer dans les images
+WIN_Sliding2_WM120x130;WIN;À simplifier;1,32;0,2136;1,345;2142;900;2142 triangles pour 900 : relief fin à passer dans les images
+WIN_Sliding3_WL160x130;WIN;À simplifier;1,72;0,2136;1,345;2890;900;2890 triangles pour 900 : relief fin à passer dans les images
+WIN_Sliding3_WXL240x130;WIN;À simplifier;2,52;0,2136;1,345;3564;900;3564 triangles pour 900 : relief fin à passer dans les images
+WIN_SunBarred_WL160x130;WIN;À simplifier;1,72;0,2136;1,345;4356;900;4356 triangles pour 900 : relief fin à passer dans les images
+WIN_SunBarred_WM120x130;WIN;À simplifier;1,32;0,2136;1,345;3480;900;3480 triangles pour 900 : relief fin à passer dans les images
+WIN_TallBlue_PF140x220;WIN;À simplifier;1,52;0,2086;2,245;2820;900;2820 triangles pour 900 : relief fin à passer dans les images
+WIN_TallBlue_WT100x200;WIN;À simplifier;1,12;0,2086;2,045;2848;900;2848 triangles pour 900 : relief fin à passer dans les images
+WIN_TallWhite_WM120x130;WIN;À simplifier;1,32;0,2086;1,345;2498;900;2498 triangles pour 900 : relief fin à passer dans les images
+WIN_TallWhite_WT100x200;WIN;À simplifier;1,12;0,2086;2,045;2440;900;2440 triangles pour 900 : relief fin à passer dans les images
+WIN_Transom_WL160x130;WIN;À simplifier;1,72;0,18;1,345;2166;900;2166 triangles pour 900 : relief fin à passer dans les images
+WIN_Transom_WXL240x130;WIN;À simplifier;2,52;0,18;1,345;2622;900;2622 triangles pour 900 : relief fin à passer dans les images
+WIN_WoodBlue_WL160x130;WIN;À simplifier;1,72;0,2086;1,345;2754;900;2754 triangles pour 900 : relief fin à passer dans les images
+WIN_WoodBlue_WM120x130;WIN;À simplifier;1,32;0,2086;1,345;2494;900;2494 triangles pour 900 : relief fin à passer dans les images
+WIN_WoodBlue_WN80x120;WIN;À simplifier;0,92;0,2086;1,245;1338;900;1338 triangles pour 900 : relief fin à passer dans les images
+WIN_WoodGreen_WM120x130;WIN;À simplifier;1,32;0,2086;1,345;2158;900;2158 triangles pour 900 : relief fin à passer dans les images
+WIN_WoodGreen_WN80x120;WIN;À simplifier;0,92;0,2086;1,245;1250;900;1250 triangles pour 900 : relief fin à passer dans les images
+WIN_WoodGreen_WT100x200;WIN;À simplifier;1,12;0,2086;2,045;2502;900;2502 triangles pour 900 : relief fin à passer dans les images

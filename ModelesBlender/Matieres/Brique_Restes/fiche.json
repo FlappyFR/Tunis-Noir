@@ -1,0 +1,36 @@
+{
+ "nom": "Brique_Restes",
+ "taille_m": [
+  3.0,
+  3.0
+ ],
+ "pixels": [
+  4096,
+  4096
+ ],
+ "pixels_par_m": 1365.3333333333333,
+ "pixels_par_m_2k": 682.6666666666666,
+ "profondeur_mm": 20.8,
+ "clarte": {
+  "moyenne": 141,
+  "p5": 82,
+  "p95": 190
+ },
+ "rugosite": {
+  "moyenne": 0.88,
+  "p5": 0.8,
+  "p95": 0.97
+ },
+ "cartes": [
+  "Couleur",
+  "Hauteur",
+  "Normal",
+  "Occlusion",
+  "Rugosite"
+ ],
+ "sources": [
+  "brick_wall_006",
+  "brushed_concrete"
+ ],
+ "note": "briques tachées de restes de mortier et de chaux, joints creusés"
+}

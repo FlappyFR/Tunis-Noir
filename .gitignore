@@ -174,3 +174,14 @@ __pycache__/
 !/[Aa]ssets/Ville/Textures~/damp_sand_*
 # Planches de contrôle de ces mêmes pièces (13 Mo) : avec elles, sur le PC
 /docs/Planches/
+
+# Modeles realistes : les gros fichiers restent sur le PC (choix de l'equipe). GitHub recoit les scripts, les fiches et les images de controle.
+/ModelesBlender/Sources/
+/ModelesBlender/Rebut/
+/ModelesBlender/**/*.blend
+/ModelesBlender/**/*.blend1
+/ModelesBlender/**/*.jpg
+/ModelesBlender/**/*.png
+/ModelesBlender/**/*.exr
+/ModelesBlender/**/*.hdr
+/ModelesBlender/Pieces/**/*.json

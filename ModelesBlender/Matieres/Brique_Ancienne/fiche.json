@@ -1,0 +1,35 @@
+{
+ "nom": "Brique_Ancienne",
+ "taille_m": [
+  3.0,
+  3.0
+ ],
+ "pixels": [
+  4096,
+  4096
+ ],
+ "pixels_par_m": 1365.3333333333333,
+ "pixels_par_m_2k": 682.6666666666666,
+ "profondeur_mm": 20.4,
+ "clarte": {
+  "moyenne": 107,
+  "p5": 65,
+  "p95": 156
+ },
+ "rugosite": {
+  "moyenne": 0.84,
+  "p5": 0.78,
+  "p95": 0.89
+ },
+ "cartes": [
+  "Couleur",
+  "Hauteur",
+  "Normal",
+  "Occlusion",
+  "Rugosite"
+ ],
+ "sources": [
+  "brick_wall_006"
+ ],
+ "note": "briques pleines, joints creusés de 8 à 12 mm"
+}

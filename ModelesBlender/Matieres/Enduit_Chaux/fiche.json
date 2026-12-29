@@ -1,0 +1,37 @@
+{
+ "nom": "Enduit_Chaux",
+ "taille_m": [
+  4.0,
+  4.0
+ ],
+ "pixels": [
+  4096,
+  4096
+ ],
+ "pixels_par_m": 1024.0,
+ "pixels_par_m_2k": 512.0,
+ "profondeur_mm": 5.1,
+ "clarte": {
+  "moyenne": 202,
+  "p5": 160,
+  "p95": 228
+ },
+ "rugosite": {
+  "moyenne": 0.85,
+  "p5": 0.81,
+  "p95": 0.92
+ },
+ "cartes": [
+  "Couleur",
+  "Hauteur",
+  "Normal",
+  "Occlusion",
+  "Rugosite",
+  "Teinte"
+ ],
+ "sources": [
+  "painted_plaster_wall",
+  "white_rough_plaster"
+ ],
+ "note": "chaux blanche écaillée ; 60 % de surface calme"
+}
