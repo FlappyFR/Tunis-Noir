@@ -28,25 +28,50 @@ def _pieds(mb, w, d, h, r, mat, ecart=0.03, rond=True):
                 mb.beam(a, b, r * 2, r * 2, mat)
 
 
-def chaise(mb, kind, mat=None):
+def chaise(mb, kind, mat=None, k=0):
     if kind == "Plastique":                                                    # monobloc blanche
         mb.scan(mat or "TN_Scan_chaise", (0.5707, 0.5635, 0.8687))
     elif kind == "Paille":                                                     # bois peint, assise de paille
         m = mat or "TN_Wood_Sky"
+        r = rnd_de("chaise%d" % k)                                             # quatre chaises, quatre vécus : barreaux un peu de travers, paille plus ou moins creusée
         for sx in (-1, 1):
-            mb.beam((sx * 0.19, -0.18, 0), (sx * 0.19, -0.18, 0.45), 0.035, 0.035, m)
+            if mb.lod == 0:                                                    # pied tourné : deux bagues, un renflement
+                with mb.at(sx * 0.19, -0.18, 0):
+                    mb.lathe([(0.0135, 0.0), (0.0165, 0.07), (0.0185, 0.145), (0.0185, 0.175), (0.0150, 0.19), (0.0190, 0.235), (0.0185, 0.285), (0.0185, 0.315), (0.0145, 0.33), (0.0205, 0.365), (0.0205, 0.45)], m, seg=8)
+            else:
+                mb.beam((sx * 0.19, -0.18, 0), (sx * 0.19, -0.18, 0.45), 0.035, 0.035, m)
             mb.beam((sx * 0.18, 0.18, 0), (sx * 0.17, 0.24, 0.92), 0.035, 0.035, m)
             for z in (0.16, 0.30):
-                mb.beam((sx * 0.19, -0.18, z), (sx * 0.18, 0.19, z), 0.02, 0.02, m)
+                mb.beam((sx * 0.19, -0.18, z + r.uniform(-0.006, 0.006)), (sx * 0.18, 0.19, z + r.uniform(-0.006, 0.006)), 0.02, 0.02, m)
         for z in (0.16, 0.30):
             mb.beam((-0.19, -0.18, z), (0.19, -0.18, z), 0.02, 0.02, m)
         for i, z in enumerate((0.58, 0.72, 0.86)):
-            mb.beam((-0.175, 0.205 + i * 0.012, z), (0.175, 0.205 + i * 0.012, z), 0.014, 0.05, m)
+            if mb.lod == 0:                                                    # traverse cintrée, le haut en accolade
+                y0, dz = 0.205 + i * 0.012, r.uniform(-0.004, 0.004)
+                X = [-0.175 + 0.35 * j / 6 for j in range(7)]
+                C = [1 - (x / 0.175) ** 2 for x in X]
+                mb.grid([[(x, y0 + 0.020 * c, z + dz * x / 0.175 + v * 0.025 + (0.012 * c if v > 0 else 0.004 * c)) for x, c in zip(X, C)] for v in (-1, 1)], m, thick=0.014)
+            else:
+                mb.beam((-0.175, 0.205 + i * 0.012, z), (0.175, 0.205 + i * 0.012, z), 0.014, 0.05, m)
         q, h = 0.207, 0.468                                                    # paille tressée : quatre triangles qui se rejoignent au milieu, creusé par l'usage
-        V = [(-q, -q, h - 0.03), (q, -q, h - 0.03), (q, q, h - 0.03), (-q, q, h - 0.03), (-q, -q, h), (q, -q, h), (q, q, h), (-q, q, h), (0, 0.01, h - 0.018)]
-        F = [(0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7), (4, 5, 8), (5, 6, 8), (6, 7, 8), (7, 4, 8)]
-        d = 2 * q
-        mb.image([(V, F, [[(0, 0), (d, 0), (d, 0.03), (0, 0.03)]] * 4 + [[(0, 0), (d, 0), (q, q)]] * 4)], "TN_Wicker", lisse=False)
+        creux = r.uniform(0.020, 0.034)
+        A = [(q - 0.010, h - 0.040), (q, h - 0.026), (q, h - 0.012), (q - 0.012, h - 0.001), (q * 0.62, h - 0.40 * creux), (q * 0.28, h - 0.88 * creux)]      # le bourrelet passe autour du cadre, le milieu s'est creusé
+        if mb.lod:
+            A = [A[0], A[2], A[4]]
+        V = [(sx * a, sy * a, z) for a, z in A for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))] + [(0, 0.01, h - creux)]
+        long = [0.0]
+        for (a, z), (b, w) in zip(A, A[1:]):
+            long.append(long[-1] + math.hypot(a - b, z - w))
+        F, U = [], []
+        for i in range(len(A) - 1):
+            for j in range(4):
+                F.append((4 * i + j, 4 * i + (j + 1) % 4, 4 * i + 4 + (j + 1) % 4, 4 * i + 4 + j))
+                U.append([(q - A[i][0], long[i]), (q + A[i][0], long[i]), (q + A[i + 1][0], long[i + 1]), (q - A[i + 1][0], long[i + 1])])
+        n4 = 4 * (len(A) - 1)
+        for j in range(4):
+            F.append((n4 + j, n4 + (j + 1) % 4, len(V) - 1))
+            U.append([(q - A[-1][0], long[-1]), (q + A[-1][0], long[-1]), (q, long[-1] + A[-1][0])])
+        mb.image([(V, F, [[(b + 0.13 * k, a + 0.31 * (j % 4)) for a, b in f] for j, f in enumerate(U)])], "TN_Thatch", lisse=True)      # brins de paille couchés le long du cadre, un quartier par côté
     elif kind == "Bistrot":                                                    # fer noir, dossier en volutes
         m = mat or D
         for a in (45, 135, 225, 315):
@@ -218,7 +243,7 @@ def ensemble(mb, t, c, n=4, R=0.62, dessus="The", haut=0.72):
     for i in range(n):
         a = 2 * PI * i / n + PI / 4 * (n == 4 and t in ("Plastique", "Marbre"))
         with mb.at(R * math.sin(a), R * math.cos(a), 0, rz=-math.degrees(a) + r.uniform(-14, 14)):
-            chaise(mb, c, "TN_Scan_chaise_b" if c == "Plastique" else None)
+            chaise(mb, c, "TN_Scan_chaise_b" if c == "Plastique" else None, k=i)
     if dessus:
         with mb.at(0, 0, haut):
             service(mb, dessus)

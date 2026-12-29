@@ -146,5 +146,47 @@
       "recu": false,
       "manque": "rayures et rouille aux mêmes endroits d'une lame à l'autre, bords de lames trop droits, peinture trop égale en brillance"
     }
+  ],
+  "STREET_Lamp_CastIron_3": [
+    {
+      "note": 10,
+      "recu": false,
+      "manque": "cercles à facettes de près, fonte trop lisse et trop propre, verre brouillé et montants sans assemblage"
+    }
+  ],
+  "ROOF_Parapet_MerlonsFrieze_Stepped_W100": [
+    {
+      "note": 9,
+      "recu": false,
+      "manque": "zigzag en saillie au lieu d'être peint à plat, émail mat, merlons identiques et trop nets"
+    }
+  ],
+  "RAIL_Hearts_Seg050": [
+    {
+      "note": 11,
+      "recu": false,
+      "manque": "volutes et anneaux à facettes, aucune attache entre les fers, volutes trop propres et bouts coupés net"
+    }
+  ],
+  "FENCE_Gate_DoubleCircles_GD300x200": [
+    {
+      "note": 12,
+      "recu": false,
+      "manque": "cercles à facettes, aucune soudure, rouille sans coulure ni concentration en bas, grande tôle trop vide et trop mate"
+    }
+  ],
+  "PLANT_Palm_Date_H500": [
+    {
+      "note": 8,
+      "recu": false,
+      "manque": "écailles du tronc en blocs à arêtes vives, palmes bleutées trop brillantes, base chaulée lisse et coupée net"
+    }
+  ],
+  "TERR_Set_StrawSky_4": [
+    {
+      "note": 10,
+      "recu": false,
+      "manque": "assise de paille raide et neuve, barres toutes droites, usure pas plus forte aux pieds et en haut du dossier"
+    }
   ]
 }

@@ -261,7 +261,7 @@ def usure_piece():
 
 def _usure_piece():
     g, a, z = _groupe("UsurePiece", [("Couleur", "Color", (0.5, 0.5, 0.5, 1)), ("Rugosite", "Float", 0.7), ("Hauteur", "Float", 0.5), ("Bruit", "Float", 0.5), ("Grain", "Float", 0.5), ("Voile", "Float", 0.5), ("Dessous", "Color", (0.30, 0.24, 0.18, 1)), ("Dessous rugosite", "Float", 0.8),
-                                     ("Plaques", "Float", 0.0), ("Plaques douces", "Float", 0.0), ("Craquelures", "Float", 0.0), ("Arete", "Float", 0.0), ("Arete large", "Float", 0.0), ("Frotte", "Float", 0.0), ("Sous-couche", "Color", (0.5, 0.5, 0.5, 1)), ("Part sous-couche", "Float", 0.0), ("Satine", "Float", 0.0), ("Jonction", "Float", 0.0), ("Bas", "Float", 1.0), ("Trace", "Float", 0.0), ("Place", "Float", 0.0),
+                                     ("Plaques", "Float", 0.0), ("Plaques douces", "Float", 0.0), ("Craquelures", "Float", 0.0), ("Arete", "Float", 0.0), ("Arete large", "Float", 0.0), ("Frotte", "Float", 0.0), ("Sous-couche", "Color", (0.5, 0.5, 0.5, 1)), ("Part sous-couche", "Float", 0.0), ("Satine", "Float", 0.0), ("Jonction", "Float", 0.0), ("Bas", "Float", 1.0), ("Trace", "Float", 0.0), ("Place", "Float", 0.0), ("Trainee", "Float", 0.0),
                                      ("Ecaille", "Float", 0.6), ("Halo", "Float", 0.0), ("Crasse", "Float", 0.6), ("Humide", "Float", 0.6), ("Poussiere", "Float", 0.2)], [("Couleur", "Color"), ("Rugosite", "Float"), ("Peinture", "Float"), ("Epaisseur", "Float")])
     n, i = N(g), a.outputs
     I = grp(n, intensite()).outputs                                        # réglage de l'objet, de 0 à 1
@@ -281,7 +281,7 @@ def _usure_piece():
     p = n.math("ADD", n.math("MULTIPLY", i["Arete"], n.math("ADD", 0.20, n.math("MULTIPLY", zone, 0.75))), n.math("MULTIPLY", i["Arete large"], n.math("MULTIPLY", zone, 0.38)))
     # chaque trace a une cause : rien ou presque au milieu d'une face saine ; l'eau du bas et les angles où elle dort (jonctions du fer) attaquent d'abord
     p = n.math("ADD", p, n.math("MULTIPLY", n.pas(i["Bruit"], 0.80, 1.0), 0.02))
-    p = n.math("ADD", p, n.math("MULTIPLY", i["Trace"], n.mixf(zone, 0.04, 0.26)))      # là où l'eau file toujours, la peinture lâche : la tache et sa coulure vont ensemble
+    p = n.math("ADD", p, n.math("MULTIPLY", i["Trace"], n.mixf(zone, 0.02, 0.15)))      # là où l'eau file toujours, la peinture lâche : la tache et sa coulure vont ensemble
     p = n.math("ADD", p, n.math("MULTIPLY", n.math("MULTIPLY", n.pas(sep.outputs[2], 0.30, 0.95), i["Bas"]), n.mixf(zone, 0.08, 0.42)))
     p = n.math("ADD", p, n.math("MULTIPLY", n.math("MULTIPLY", n.pas(sep.outputs[1], 0.28, 0.85), n.mixf(zone, 0.35, 1.0)), i["Jonction"]))
     p = n.math("ADD", p, n.math("MULTIPLY", n.pas(use, 0.40, 0.95), n.mixf(zone, 0.30, 0.75)))
@@ -309,6 +309,12 @@ def _usure_piece():
     main = n.math("MULTIPLY", n.math("ADD", n.pas(use, 0.45, 0.80), n.math("MULTIPLY", i["Frotte"], 0.6)), i["Satine"], borne=True)
     rug = n.math("SUBTRACT", rug, n.math("MULTIPLY", main, 0.26), borne=True)
     prev = n.mix(n.math("MULTIPLY", n.math("MULTIPLY", i["Craquelures"], n.pas(p, 0.04, 0.30)), 0.55), prev, n.mix(1.0, prev, (0.42, 0.38, 0.34), "MULTIPLY"))
+    # coulure : elle part toujours d'une plaque de rouille placée au-dessus, l'eau l'a tirée vers le bas en filets
+    dessus = n.pas(i["Trainee"], n.math("SUBTRACT", s0, 0.13), n.math("ADD", s0, 0.03))      # bord fondu : une teinte lavée, pas une écaille
+    file = n.mixf(n.pas(i["Trace"], 0.05, 0.55), 0.16, 1.0)                # l'eau suit ses filets
+    tr = n.math("MULTIPLY", n.math("MULTIPLY", dessus, n.pas(p, 0.02, 0.16)), n.math("MULTIPLY", file, n.math("MULTIPLY", n.math("SUBTRACT", 1.0, f), 0.85)), borne=True)
+    prev = n.mix(tr, prev, n.mix(0.55, n.mix(1.0, prev, (0.62, 0.36, 0.19), "MULTIPLY"), (0.165, 0.070, 0.028)))
+    rug = n.math("ADD", rug, n.math("MULTIPLY", tr, 0.20), borne=True)
     prev = n.mix(f2, prev, i["Sous-couche"])
     rug = n.mixf(f2, rug, 0.80)
     coeur = n.math("MULTIPLY", n.pas(i["Plaques douces"], n.mixf(0.08, s0, 1.0), n.mixf(0.62, s0, 1.0)), n.math("MULTIPLY", i["Halo"], 0.85), borne=True)      # rouille ancienne au cœur de la plaque : brun sombre ; fraîche au bord : orangée
@@ -426,6 +432,33 @@ def champ(n, fil=1.0, taille=0.5):
     s = n._n("ShaderNodeSeparateColor")
     n._l(t.outputs[0], s.inputs[0])
     return tuple(s.outputs[k] for k in range(3))
+
+
+UVHAUT = "UVHaut"                                                        # où monter, dans la carte d'usure, pour trouver ce qui est au-dessus
+
+
+def trainees(n, taille):
+    """Coulure de rouille : la plus forte plaque au-dessus de ce point, jusqu'à 24 cm. Elle faiblit en descendant, donc une petite tache coule peu et une grosse coule loin."""
+    a, b = n._n("ShaderNodeUVMap"), n._n("ShaderNodeUVMap")
+    a.uv_map, b.uv_map = UV2, UVHAUT
+    r = None
+    for d in (0.012, 0.028, 0.048, 0.074, 0.106, 0.146, 0.192, 0.240):
+        s, o = n._n("ShaderNodeVectorMath"), n._n("ShaderNodeVectorMath")
+        s.operation, o.operation = "MULTIPLY_ADD", "SCALE"
+        n._l(b.outputs[0], s.inputs[0])
+        s.inputs[1].default_value = (d, d, 0)
+        n._l(a.outputs[0], s.inputs[2])
+        n._l(s.outputs[0], o.inputs[0])
+        o.inputs["Scale"].default_value = 1 / taille
+        t = n._n("ShaderNodeTexImage")
+        t.image = bpy.data.images.load(os.path.join(RACINE, "Matieres", "_Bruit", "Ecaille.png"), check_existing=True)
+        t.image.colorspace_settings.name = "Non-Color"
+        n._l(o.outputs[0], t.inputs[0])
+        c = n._n("ShaderNodeSeparateColor")
+        n._l(t.outputs[0], c.inputs[0])
+        v = n.math("SUBTRACT", c.outputs[1], 0.36 * d)
+        r = v if r is None else n.math("MAXIMUM", r, v)
+    return r
 
 
 def bords(n):

@@ -204,7 +204,7 @@ ESP = {
     "Ram_Sec": dict(long=0.13, pas=0.10, cotes=9, ampleur=0.42, fin=1, tige=(0.32, 0.26, 0.20), especes=[rang("Leaf_Oval", 1, 0.9, (1.05, 0.52, 0.45), 1, OVJ)]),
 }
 LAMES = [i for i, q in enumerate(FEU["Leaf_Blade"]) if q[3] - q[1] > 0.6]
-PALMES = {"Ram_Palme": dict(folioles=84, long=0.30, larg=0.80, vert=(0.95, 0.72, 1.15), sec=(2.8, 1.10, 1.9), lames=LAMES)}
+PALMES = {"Ram_Palme": dict(folioles=84, long=0.30, larg=0.80, vert=(1.30, 0.86, 0.72), sec=(2.8, 1.10, 1.9), lames=LAMES)}
 EVENTAILS = {"Ram_Eventail": dict(vert=(0.95, 0.80, 0.80), sec=(2.7, 1.12, 1.9), lames=LAMES)}
 
 

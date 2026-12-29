@@ -15,7 +15,7 @@ Pour les voix : glisse les fichiers dans `Assets/Resources/Reglages/SonsDuCorps`
 
 ## Modèles restés sous la note demandée
 
-Trois essais chacun, note demandée 13 sur 16. Ils sont utilisables, mais une meilleure source aiderait. Rien ne bloque.
+Note demandée : 13 sur 16. La limite de trois essais est levée depuis le 29 décembre 2026 : ces pièces sont corrigées puis renotées. Une meilleure source aiderait quand même. Rien ne bloque.
 
 | Pièce | Notes | Ce qui manque | Ce qui aiderait |
 | --- | --- | --- | --- |
@@ -26,3 +26,7 @@ Trois essais chacun, note demandée 13 sur 16. Ils sont utilisables, mais une me
 | Climatiseur (`DET_AC_Split_Large`) | 9, 11, 12 | Rouille en pleine tôle, grille plate, tuyaux coupés net | Scan 3D ou photos de face, de côté et de près d'un vieux bloc extérieur |
 | Store en toile (`AWN_Folding`) | 8, 8, 10 | Plis dessinés dans la surface et pas dans la forme, trame et coutures peu visibles | Photo nette, de face, d'une toile de store avec ses coutures |
 | Dalle de balcon à consoles (`BALC_Corbels`) | 9, 9, 12 | Consoles trop simples, bandeau trop propre | Scan 3D ou photos de près d'une console de balcon sculptée |
+
+### Végétation : 52 modèles provisoires
+
+Gardés dans la bibliothèque (choix du 29 décembre 2026), à remplacer plus tard par de vrais scans ou des modèles de spécialistes : palmiers, bougainvilliers, lauriers, orangers, haies. Le palmier dattier a eu 8 sur 16 au premier essai ; il a été corrigé depuis, sans nouvelle note.

@@ -1001,6 +1001,23 @@ def _etendue(F, rang):
     return Q[:, 0].min(), Q[:, 1].min(), np.ptp(Q[:, 0]), np.ptp(Q[:, 1])
 
 
+def _vers_le_haut(V, idx, U):
+    """Par face : de combien la carte d'usure avance quand on monte d'un mètre. Une coulure cherche ainsi la tache qui est au-dessus d'elle ; face couchée : zéro, l'eau n'y file pas."""
+    P = np.array([tuple(v) for v in V], float).reshape(-1, 3)
+    n = np.array([len(I) for I in idx])
+    G = np.zeros((len(idx), 2))
+    for k in np.unique(n):
+        q = np.nonzero(n == k)[0]
+        A = P[np.array([idx[i] for i in q])]
+        B = np.array([np.asarray(U[i], float) for i in q])
+        A, B = A - A.mean(1, keepdims=True), B - B.mean(1, keepdims=True)
+        J = np.linalg.pinv(A, rcond=1e-3) @ B                              # dU = dP . J, dans le plan de la face
+        G[q] = J[:, 2]
+    l = np.linalg.norm(G, axis=1, keepdims=True)
+    G *= np.minimum(1.0, 1.2 / np.maximum(l, 1e-9))
+    return np.repeat(G, n, axis=0)
+
+
 def _uv_usure(F):
     """Seconde carte UV, en mètres : u le long du fil, v autour du morceau, sans saut d'une face à l'autre. La peinture écaillée tourne donc avec l'arête."""
     parc, out = {}, []
@@ -1096,9 +1113,11 @@ def _masques(V, N, F, idx, lod):
             C[i, 2] *= 0.35
         u = 0.12 + 0.26 * r["use"]
         if f.c["inf"]["classe"] == "metal" and CTX["sol"]:               # la rouille monte du sol
-            u = max(u, 0.90 * max(0.0, 1 - (z - zh) / 0.24))
+            u = max(u, 0.95 * max(0.0, 1 - (z - zh) / 0.32))
         if CTX["vif"][i] and f.c["inf"]["classe"] in ("metal", "bois", "mineral"):
             u = max(u, 0.56 + 0.12 * r["use"])
+        if f.c["inf"]["classe"] == "bois" and CTX["sol"]:               # pieds de meuble : la serpillière et les chaussures mangent le bas
+            u = max(u, 0.78 * max(0.0, 1 - (z - zh) / 0.20))
         if f.c["forme"] == "dome" and f.c["inf"]["classe"] == "metal":   # têtes de vis et rivets : la rouille commence là
             u = max(u, 0.86)
         if CTX["cat"] == "DOOR" and CTX["piece"].startswith(("Leaf", "Wicket")):
@@ -1244,6 +1263,8 @@ def maillage(mb, nom):
         uv.data.foreach_set("uv", np.concatenate([f.uv for f in F]).astype(np.float32).ravel())
         u2 = me.uv_layers.new(name=groupes.UV2)
         u2.data.foreach_set("uv", np.concatenate(_uv_usure(F)).astype(np.float32).ravel())
+        u3 = me.uv_layers.new(name=groupes.UVHAUT)
+        u3.data.foreach_set("uv", _vers_le_haut(V, idx, _uv_usure(F)).astype(np.float32).ravel())
         me.uv_layers["UVMap"].active = True
         me.uv_layers["UVMap"].active_render = True
     CTX["vif"] = vif

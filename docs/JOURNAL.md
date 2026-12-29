@@ -29,3 +29,9 @@ La règle vaut aussi pour les assets déjà faits : on corrige leurs matières, 
 ### Rouillés, bruts ou ruinés par nature (l'exception)
 
 Vieille tôle ondulée, rideau de fer « Rusty », fers à béton, rails, ancres, canon, armature du store déchiré, murs des ruines. Le réglage n'y change que la saleté.
+
+### Coulures de rouille (29 décembre 2026)
+
+Une coulure part toujours d'une vraie tache placée au-dessus d'elle, jusqu'à 24 cm, et s'efface en descendant. Chaque pièce porte pour cela une carte UV de plus, `UVHaut` (où est le haut dans la carte d'usure). **Si on change les entrées du groupe `UsurePiece`, il faut refaire toute la bibliothèque**, sinon des pièces s'affichent blanches.
+
+Décidé, pas encore fait : séparer le réglage en deux, **dégradation** (peinture écaillée, rouille, coulures) et **saleté** (poussière, crasse, eau).

@@ -46,20 +46,31 @@ def palme(mb, r, base, az, elev, L, courbe, mat="TN_Leaf_Blade", n=9, larg=0.42,
     mb.nappes([([A, B, C], (0.0, q / 3 + 0.004, 1.0, (q + 1) / 3 - 0.004), False, r.uniform(0.25, 0.75))], "TN_Ram_Palme")
 
 
-def ecailles(mb, r, h0, h1, axe, rayon, ecorce="TN_Palm_Bark"):
+def ecailles(mb, r, h0, h1, axe, rayon, ecorce="TN_Palm_Bark", chaux=0.0):
     """Restes de palmes coupées, en spirale : le tronc en « écailles » du palmier dattier."""
     z, i = h0, 0
     while z < h1:
         t = z / max(0.01, h1)
         a = i * 2.39996
         cx, cy, R = axe(z)[0], axe(z)[1], rayon(z)
-        s = r.uniform(0.85, 1.15)
-        w, H, e = 0.115 * s, 0.15 * s, 0.045 * s + 0.035 * max(0.0, t - 0.75) * 4
+        a += r.uniform(-0.16, 0.16)
+        s = r.uniform(0.70, 1.12)
+        w, H, e = 0.142 * s * R / 0.21, 0.175 * r.uniform(0.8, 1.15), 0.034 * r.uniform(0.6, 1.35) + 0.030 * max(0.0, t - 0.75) * 4
+        b1, b2, pen = r.uniform(-0.022, 0.014), r.uniform(-0.022, 0.014), r.uniform(-0.018, 0.018)      # moignon coupé à la hache : jamais droit, jamais pareil
+        mat = "TN_Palm_Chaux" if z + r.uniform(-0.07, 0.07) < chaux else ecorce      # la chaux s'arrête où le pinceau s'est arrêté
         c, q = math.cos(a), math.sin(a)
         P = lambda x, y, zz: (cx + c * y - q * x, cy + q * y + c * x, z + zz)
-        v = [P(-w, R * 0.93, 0), P(w, R * 0.93, 0), P(-w * 0.45, R + e, H * 0.75), P(w * 0.45, R + e, H * 0.75), P(-w * 0.42, R + e * 0.2, H), P(w * 0.42, R + e * 0.2, H)]
-        mb.raw(v, [(0, 1, 3, 2), (2, 3, 5, 4), (1, 5, 3), (0, 2, 4)], [ecorce] * 4, lod_max=0)
-        z += 0.034 * (R / 0.2) ** -0.5 * 1.0
+        # moignon de palme : large et collé au tronc en bas, ventru, lèvre cassée en biais qui recouvre le pied du suivant
+        def C(x, y, zz):                                                   # x suit la rondeur du tronc : rien ne flotte
+            q_ = x / R
+            return P(y * math.sin(q_), y * math.cos(q_), zz)
+        U = [-1, -0.62, 0, 0.62, 1] if z < 2.2 else [-1, 0, 1]            # plus fin à hauteur d'yeux ; les joues reviennent toujours au tronc : pas de trou
+        B = [math.sqrt(1 - 0.96 * u * u) - 0.2 * abs(u) for u in U]
+        mb.grid([[C(w * u, R * 0.96 + 0.012 * k, -0.04) for u, k in zip(U, B)],
+                 [C(w * 0.92 * u + pen * 0.4, R * 0.97 + (e * 0.62 + 0.03 * R) * k, H * 0.45) for u, k in zip(U, B)],
+                 [C(w * 0.66 * u + pen, R * 0.97 + (e + 0.03 * R) * k, H * (0.80 + 0.20 * k) + (b1 if u < 0 else b2) * abs(u)) for u, k in zip(U, B)],
+                 [C(w * 0.60 * u + pen, R * 0.955, H * (0.84 + 0.20 * k) + (b1 if u < 0 else b2) * abs(u)) for u, k in zip(U, B)]], mat, lod_max=0)
+        z += 0.0235 * (R / 0.2) ** -0.5 * max(1.0, h1 / 5.5)
         i += 1
 
 
@@ -69,6 +80,7 @@ def palmier(mb, h=5.0, r0=0.21, n=44, L=2.6, nom="p", chaux=True, sec=9, ecorce=
     ax = [(penche * (i / k) ** 1.6 + 0.04 * math.sin(i * 2.1), 0.03 * math.sin(i * 1.3), h * i / k) for i in range(k + 1)]
     ax[0] = (0, 0, -0.05)
     mb.sweep(ax, r0 * 1.12, ecorce, seg=10, r_end=r0 * 0.92)
+    mb.lathe([(r0 * 1.42, -0.04), (r0 * 1.36, 0.03), (r0 * 1.22, 0.11), (r0 * 1.08, 0.24)], "TN_Palm_Chaux" if chaux else ecorce, seg=12, cap0=False, cap1=False)      # le pied s'évase
     zc = min(1.3, h * 0.3) if chaux else 0.10
 
     def axe(z):
@@ -76,8 +88,8 @@ def palmier(mb, h=5.0, r0=0.21, n=44, L=2.6, nom="p", chaux=True, sec=9, ecorce=
         a, b = ax[int(q)], ax[int(q) + 1]
         return tuple(a[j] + (b[j] - a[j]) * (q - int(q)) for j in range(3))
     if chaux:                                                                   # base peinte en blanc, comme sur l'avenue
-        mb.sweep([(0, 0, 0), axe(zc * 0.5), axe(zc)], r0 * 1.17, "TN_Paint_White", seg=10, r_end=r0 * 1.14)
-    ecailles(mb, r, zc, h - 0.05, axe, lambda z: r0 * (1.12 - 0.20 * z / h), ecorce)
+        mb.sweep([(0, 0, 0), axe(zc * 0.5), axe(zc - 0.05)], r0 * (1.13 if mb.lod == 0 else 1.17), "TN_Palm_Chaux", seg=10, r_end=r0 * (1.10 if mb.lod == 0 else 1.14))
+    ecailles(mb, r, 0.12 if chaux else zc, h - 0.05, axe, lambda z: r0 * (1.12 - 0.20 * z / h), ecorce, zc if chaux else 0.0)
     c = ax[-1]
     if not tete:                                                                # palmier mort, étêté
         mb.lathe([(r0 * 0.84, h - 0.02), (r0 * 0.9, h + 0.05), (r0 * 0.4, h + 0.12), (0.0, h + 0.06)], ecorce, seg=10, cap0=False)

@@ -89,7 +89,10 @@ def groupe_clim(mb, w, h, d, fer):
         mb.sweep(P, e, mat, seg=8)
     for z in (-0.06, -0.52, -0.93):
         mb.box((xt - 0.062, -0.046, z), (xt + 0.040, 0.0, z + 0.018), G, lod_max=1)
-    mb.box((xt - 0.066, -0.006, -0.9995), (xt + 0.044, 0.0, -0.925), "TN_Plaster_Patch", lod_max=1)      # trou rebouché au mortier
+    c, q = xt - 0.010, 0.085                                               # trou rebouché au mortier : une galette irrégulière, bombée là où les tubes entrent
+    A = [(c + q * (0.86 + 0.14 * math.sin(2.3 * i + 0.7)) * math.cos(2 * math.pi * i / 14), -0.918 + 0.079 * (0.88 + 0.12 * math.sin(3.1 * i)) * math.sin(2 * math.pi * i / 14)) for i in range(14)]
+    mb.raw([(x, 0.0, z) for x, z in A] + [(c + 0.62 * (x - c), -0.020, -0.918 + 0.62 * (z + 0.918)) for x, z in A] + [(c, -0.026, -0.918)],
+           [(i, (i + 1) % 14, 14 + (i + 1) % 14, 14 + i) for i in range(14)] + [(14 + i, 14 + (i + 1) % 14, 28) for i in range(14)], ["TN_Plaster_Patch"] * 28, lod_max=1)
     mb.box((xt - 0.060, y1 - 0.006, 0.150), (xt + 0.030, y1 + 0.006, 0.310), G, lod_max=0)      # platine des robinets
 
 

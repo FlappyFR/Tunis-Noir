@@ -40,7 +40,7 @@ def _soleil(mb, x0, z0, x1, z1, y, n=9, mat=D):
         mb.beam((cx + R * 0.28 * math.cos(a), y, z0 + R * 0.28 * math.sin(a)), (cx + R * math.cos(a), y, z0 + R * math.sin(a)), 0.012, 0.012, mat)
 
 
-def _volutes(mb, x0, z0, x1, z1, y, n=2, mat=D, bas=True, rond=True):
+def _volutes(mb, x0, z0, x1, z1, y, n=2, mat=D, bas=True, rond=True, soin=False):
     """Volutes affrontées, réparties sur la largeur."""
     L, H = x1 - x0, z1 - z0
     q = L / n
@@ -48,9 +48,15 @@ def _volutes(mb, x0, z0, x1, z1, y, n=2, mat=D, bas=True, rond=True):
     for i in range(n):
         cx = x0 + (i + 0.5) * q
         for s in (1, -1):
-            fer(mb, volute(cx + s * (r + 0.01), z1 - r - 0.004, r, s, 1.25, 90, 18), 0.012, mat, y=y, d=0.012)
-            if bas:
-                fer(mb, volute(cx + s * (r + 0.01), z0 + r + 0.004, r, -s, 1.25, 270, 18), 0.012, mat, y=y, d=0.012)
+            for zc, sens, a0 in ((z1 - r - 0.004, s, 90),) + (((z0 + r + 0.004, -s, 270),) if bas else ()):
+                P = volute(cx + s * (r + 0.01), zc, r, sens, 1.25, a0, 44 if soin else 18)
+                fer(mb, P, 0.012, mat, y=y, d=0.012, fin=0.45 if soin else 1.0)
+                if soin and mb.lod == 0:                                  # bout forgé en noyau, cordon de soudure sur la lisse
+                    mb.cyl((P[-1][0], y - 0.0085, P[-1][1]), (P[-1][0], y + 0.0085, P[-1][1]), 0.0105, mat, seg=10)
+                    mb.dome((P[0][0], y - 0.004, P[0][1]), 0.0105, mat, normal=(0, -1, 0), h=0.005, seg=7, steps=1)
+        if soin:                                                          # colliers qui serrent les deux volutes sur le montant
+            for zc in (z1 - r - 0.004,) + ((z0 + r + 0.004,) if bas else ()):
+                mb.box((cx - 0.021, y - 0.0115, zc - 0.009), (cx + 0.021, y + 0.0115, zc + 0.009), mat, lod_max=1)
         mb.beam((cx, y, z0), (cx, y, z1), 0.014, 0.012, mat)
         if n > 1 and rond:
             fer(mb, cercle(cx, (z0 + z1) / 2, min(r * 0.55, 0.06), 14), 0.012, mat, y=y - 0.002, d=0.014)

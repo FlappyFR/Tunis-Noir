@@ -211,7 +211,7 @@ MATIERES = {
     "TN_Wicker": _m("M_Wicker", "Wicker", rug=0.7), "TN_Reed": _m("M_Reed", "Reed", rug=0.8), "TN_Thatch": _m("M_Thatch", "Thatch", (0.66, 0.52, 0.32), rug=0.95),
     "TN_Rope": _m("M_Rope", "Rope", rug=0.95), "TN_Cardboard": _m("M_Cardboard", "Cardboard", rug=0.9),
     # --- plantes --- #
-    "TN_Palm_Bark": _m("M_Palm_Bark", "Palm_Bark", rug=0.95), "TN_Palm_Trunk": _m("M_Palm_Trunk", "Palm_Trunk", rug=0.95),
+    "TN_Palm_Bark": _m("M_Palm_Bark", "Palm_Bark", rug=0.95), "TN_Palm_Chaux": _m("M_Palm_Chaux", "Thatch", (0.90, 0.88, 0.83), rug=0.95), "TN_Palm_Trunk": _m("M_Palm_Trunk", "Palm_Trunk", rug=0.95),
     "TN_Bark": _m("M_Bark", "Bark", (0.62, 0.55, 0.47), rug=0.95),
     "TN_Leaf_Oval": _m("M_Leaf_Oval", "Leaf_Oval", (0.55, 0.68, 0.48), rug=0.6), "TN_Leaf_Small": _m("M_Leaf_Small", "Leaf_Small", (0.62, 0.72, 0.52), rug=0.6),
     "TN_Leaf_Olive": _m("M_Leaf_Olive", "Leaf_Small", (0.58, 0.64, 0.50), rug=0.6),

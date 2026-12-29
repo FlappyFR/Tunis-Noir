@@ -85,7 +85,7 @@ EPAISSEUR = {"metal": 0.0010, "bois": 0.0015, "mineral": 0.0030}            # m�
 LIQUIDES = {"TN_Water": (0.02, 0.07, 0.07), "TN_Huile": (0.34, 0.15, 0.02), "TN_The": (0.25, 0.13, 0.02)}
 SANS_PEINTURE = {"Trim_Metal_Nu", "Trim_Rouille", "Trim_Bois_Brut", "Trim_Beton", "Trim_Pierre", "Trim_Marbre"}
 PAR_NATURE = {"Trim_Rouille", "Trim_Bois_Brut", "Trim_Beton", "Trim_Pierre", "Trim_Marbre", "Shutter_Rusty", "Corrugated_Old"}      # rien dessous : rouillé, brut ou massif par nature
-SANS_ROUILLE = {"TN_Metal_Brass", "TN_Metal_Gold", "TN_Net"}
+SANS_ROUILLE = {"TN_Metal_Brass", "TN_Net"}
 
 
 def sorte(i):
@@ -138,7 +138,7 @@ def _finir(n, b, L, i, c, fort=1.0, poussiere=None):
         c = n.mix(n.math("MULTIPLY", n.pas(bruit(n, 0.42, canal=1, fil=0.13), 0.47, 0.80), n.math("MULTIPLY", I["Douce"], 0.42)), c, n.mix(1.0, c, (0.50, 0.45, 0.37), "MULTIPLY"))
         creux = _plis(n, "Creux", "jpg")                                 # la poussière et l'eau sale restent au fond des plis, la crête passe au soleil
         tendu = n.pas(bruit(n, 1.9, canal=1), 0.10, 0.95)                # ici la toile est tendue, là elle fait des plis : jamais une tôle ondulée
-        c = n.mix(n.math("MULTIPLY", n.math("MULTIPLY", n.math("SUBTRACT", 1.0, n.pas(creux, 0.80, 1.0)), n.mixf(tendu, 0.08, 0.36)), I["Douce"]), c, n.mix(1.0, c, (0.62, 0.58, 0.52), "MULTIPLY"))
+        c = n.mix(n.math("MULTIPLY", n.math("MULTIPLY", n.math("SUBTRACT", 1.0, n.pas(creux, 0.80, 1.0)), n.mixf(tendu, 0.03, 0.13)), I["Douce"]), c, n.mix(1.0, c, (0.62, 0.58, 0.52), "MULTIPLY"))
     des, gain, dr, eca, halo, cra, eau, pou = USE[s]
     trace = filets = None
     if s in ("metal", "lisse") and i["cle"] not in ("TN_Screen_Off",):       # panneaux lisses dehors : traînées de pluie
@@ -147,7 +147,7 @@ def _finir(n, b, L, i, c, fort=1.0, poussiere=None):
         c = n.mix(trace, c, n.mix(1.0, n.mix(0.10 if s == "lisse" else 0.24, c, (0.42, 0.33, 0.22) if s == "lisse" else (0.40, 0.21, 0.10)), (0.56, 0.50, 0.41), "MULTIPLY"))      # sur le fer peint, l'eau descend avec de la rouille
     elif s == "mineral" and i["genre"] == "trim":                         # enduit et pierre : filets d'eau sale sous les saillies
         voile, filets = groupes.coulures(n)
-        eau_ = n.math("ADD", n.math("MULTIPLY", filets, 0.62), n.math("MULTIPLY", voile, 0.20))      # filets nets, dans un voile gris plus large
+        eau_ = n.math("ADD", n.math("MULTIPLY", filets, 0.80), n.math("MULTIPLY", voile, 0.24))      # filets nets, dans un voile gris plus large
         trace = n.math("MULTIPLY", I["Douce"], eau_, borne=True)
         c = n.mix(trace, c, n.mix(1.0, c, (0.52, 0.48, 0.42), "MULTIPLY"))
     u = grp(n, groupes.usure_piece())
@@ -161,6 +161,7 @@ def _finir(n, b, L, i, c, fort=1.0, poussiere=None):
         n._l(L("Hauteur"), u.inputs["Hauteur"])
     if s == "metal":
         n._l(filets, u.inputs["Trace"])
+        n._l(groupes.trainees(n, 0.36), u.inputs["Trainee"])
     fond = None                                                           # relief de la matière mise à nu
     bois = s == "bois"                                                    # bois : écailles longues, dans le sens du fil
     n._l(bruit(n, 1.1 if bois else 0.9, canal=0, fil=3.0 if bois else 1.0, carte=groupes.UV2), u.inputs["Bruit"])
@@ -203,7 +204,7 @@ def _finir(n, b, L, i, c, fort=1.0, poussiere=None):
     if i["base"].startswith("Tas_") and "Brique" not in i["base"]:
         pou, eau = 0.015, 0.0
     if i["genre"] == "lumiere":                                           # la pluie lave le plexiglas : peu de crasse au milieu
-        cra *= 0.85
+        cra *= 0.50
     for k, v in (("Dessous rugosite", dr), ("Ecaille", eca * fort), ("Halo", halo if i["base"] not in SANS_PEINTURE else 0.2), ("Crasse", cra), ("Humide", eau), ("Poussiere", pou if poussiere is None else poussiere)):
         u.inputs[k].default_value = v
     n._l(u.outputs["Couleur"], b.inputs["Base Color"])
@@ -233,12 +234,14 @@ def _finir(n, b, L, i, c, fort=1.0, poussiere=None):
     if toile:                                                            # vrais plis, relevés sur une toile simulée
         y = n._n("ShaderNodeBump")
         y.inputs["Strength"].default_value, y.inputs["Distance"].default_value = 1.0, groupes.fiche("_Plis")["profondeur_mm"] / 1000 * PLIS
-        n._l(n.math("ADD", n.math("ADD", n.math("MULTIPLY", n.math("SUBTRACT", _plis(n, "Hauteur", "png"), 0.35), n.mixf(tendu, 0.45, 1.25)), n.math("MULTIPLY", n.math("SUBTRACT", _plis(n, "Hauteur", "png", 0.42), 0.35), n.mixf(tendu, 0.12, 0.40))), n.math("MULTIPLY", bruit(n, 0.62, canal=1, fil=0.8), 0.40)), y.inputs["Height"])      # grands plis, et plis fins qui partent des points d'attache
+        n._l(n.math("ADD", n.math("ADD", n.math("MULTIPLY", n.math("SUBTRACT", _plis(n, "Hauteur", "png"), 0.35), n.mixf(tendu, 0.18, 0.60)), n.math("MULTIPLY", n.math("SUBTRACT", _plis(n, "Hauteur", "png", 0.42), 0.35), n.mixf(tendu, 0.05, 0.18))), n.math("MULTIPLY", bruit(n, 0.62, canal=1, fil=0.8), 0.40)), y.inputs["Height"])      # grands plis, et plis fins qui partent des points d'attache
         n._l(x_sortie, y.inputs["Normal"])
         x_sortie = y.outputs[0]
     n._l(x_sortie, b.inputs["Normal"])
     if fruit:                                                             # au fond du tas, un fruit reflète ses voisins, pas le ciel
         n._l(n.math("MULTIPLY", n.math("MULTIPLY", L("Occlusion"), L("Occlusion")), 0.42), b.inputs["Specular IOR Level"])
+    if s == "carreau" and i["base"].startswith(("Tile_", "Glaze")):       # émail au plomb : plus brillant que la pierre (indice 1,7)
+        n._l(n.mixf(u.outputs["Peinture"], 0.4, 0.85), b.inputs["Specular IOR Level"])
     if L("Metal"):
         n._l(n.math("MULTIPLY", L("Metal"), u.outputs["Peinture"]), b.inputs["Metallic"])
 
@@ -271,13 +274,13 @@ def materiau(cle):
         sale = n.math("MULTIPLY", L("Salete"), grp(n, groupes.intensite()).outputs["Douce"], borne=True)      # crasse et pluie sèche : carte à part, réglée par l'usure de l'objet
         depoli = cle == "TN_Glass_Frosted"
         if depoli:                                                       # verre de lanterne : la pluie ne laisse qu'un voile
-            sale = n.math("MULTIPLY", sale, 0.45)
+            sale = n.math("MULTIPLY", sale, 0.28)
         n._l(n.mix(sale, (0.93, 0.96, 0.95) if not depoli else (0.92, 0.89, 0.80), (0.52, 0.48, 0.40)), b.inputs["Base Color"])
         n._l(n.math("ADD", n.math("MULTIPLY_ADD", sale, 0.75, L("Rugosite")), 0.38 if depoli else 0.0, borne=True), b.inputs["Roughness"])
-        n._l(n.math("SUBTRACT", 1.0, n.math("MULTIPLY", sale, 0.90)), b.inputs["Transmission Weight"])
+        n._l(n.math("SUBTRACT", 0.52 if depoli else 1.0, n.math("MULTIPLY", sale, 0.90), borne=True), b.inputs["Transmission Weight"])      # verre opale : blanc laiteux, l'ampoule se devine
         b.inputs["IOR"].default_value = 1.5
         x = n._n("ShaderNodeNormalMap")
-        x.inputs["Strength"].default_value = 0.35 if not depoli else 1.0   # vieux verre étiré : le reflet ondule à peine
+        x.inputs["Strength"].default_value = 0.35 if not depoli else 0.25   # vieux verre étiré : le reflet ondule à peine
         n._l(L("Normal"), x.inputs["Color"])
         n._l(x.outputs[0], b.inputs["Normal"])
         f = n.math("MULTIPLY", L("Occlusion"), 1.0)
@@ -298,7 +301,8 @@ def materiau(cle):
             c = n.mix(1.0, c, _lin(i["teinte"]) if not plante else tuple(min(4, x) for x in i["teinte"]), "MULTIPLY")
         _finir(n, b, L, i, c)
         n._l(n.math("GREATER_THAN", L("Opacite"), 0.42), b.inputs["Alpha"])
-        if plante:                                                       # la lumière traverse un peu la feuille
+        if plante:                                                       # la lumière traverse un peu la feuille ; poussière et cire : un reflet doux, jamais bleu de ciel
+            b.inputs["Specular IOR Level"].default_value = 0.22
             b.inputs["Transmission Weight"].default_value = 0.0
             b.inputs["Thin Wall"].default_value = True
             b.inputs["Subsurface Weight"].default_value = 0.75

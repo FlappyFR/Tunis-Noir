@@ -164,10 +164,10 @@ def merlons(mb, kind, frise=True, W=1.0):
         mb.box((0, -0.02, 0), (W, e, 0.24), MUR)
         mb.box((0, -0.028, 0.03), (W, -0.02, 0.21), "TN_Tile_White")
         n = 8
-        for i in range(n):                                                    # zigzag bleu en relief
+        for i in range(n):                                                    # zigzag bleu peint dans l'émail : à fleur des carreaux
             x0, x1 = i * W / n, (i + 1) * W / n
             a, b = (0.07, 0.17) if i % 2 == 0 else (0.17, 0.07)
-            brut(mb, [(x0, -0.036, a - 0.025), (x1, -0.036, b - 0.025), (x1, -0.036, b + 0.025), (x0, -0.036, a + 0.025),
+            brut(mb, [(x0, -0.0286, a - 0.025), (x1, -0.0286, b - 0.025), (x1, -0.0286, b + 0.025), (x0, -0.0286, a + 0.025),
                       (x0, -0.027, a - 0.025), (x1, -0.027, b - 0.025), (x1, -0.027, b + 0.025), (x0, -0.027, a + 0.025)],
                  [(0, 1, 2, 3), (4, 7, 6, 5), (0, 4, 5, 1), (3, 2, 6, 7), (0, 3, 7, 4), (1, 5, 6, 2)], "TN_Tile_Blue")
         z = 0.24
@@ -182,6 +182,15 @@ def merlons(mb, kind, frise=True, W=1.0):
             pts = [(-0.18, 0), (0.18, 0), (0.18, 0.16)] + [(0.18 * math.cos(PI * k / 8), 0.16 + 0.18 * math.sin(PI * k / 8)) for k in range(1, 8)] + [(-0.18, 0.16)]
         else:                                                                 # Fort : merlon droit de rempart
             pts = [(-0.17, 0), (0.17, 0), (0.17, 0.42), (-0.17, 0.42)]
+        if kind == "Gradins" and mb.lod < 2:                                  # maçonnés à la main : gradins inégaux, un coin cassé, jamais deux pareils
+            c = 0.020 if i else -0.020
+            k = 3 if i else 8                                                 # le coin cassé : à droite sur l'un, à gauche sur l'autre
+            pts = [(x + (0.005 if (j * 7 + i * 3) % 5 < 2 else -0.003) * (0 < zz < 0.36), zz + (0.006 if (j + i) % 3 == 0 else -0.004) * (0.0 < zz < 0.36)) for j, (x, zz) in enumerate(pts)]
+            k = next(j for j, p in enumerate(pts) if p[1] > 0.2 and p[1] < 0.3 and (p[0] > 0.1 if i else p[0] < -0.1))
+            x, zz = pts[k]
+            u = 1 if i else -1
+            coin = [(x, zz - 0.024), (x - u * 0.007, zz - 0.013), (x - u * 0.022, zz)]
+            pts[k:k + 1] = coin if i else coin[::-1]
         mb.slab([(cx + x, z + zz) for x, zz in pts], 0.0, e - 0.02, MUR)
 
 

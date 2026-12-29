@@ -90,10 +90,15 @@ def r_coeur(S, I, L=SEG):
     rail_cap(S, 0, L, 0.0, RH - 0.05, RH, 0.05, D)
     for z in (0.05, 0.80):
         S.box((0, -0.01, z), (L, 0.01, z + 0.022), D)
-    _volutes(I, 0.0, 0.072, L, 0.80, 0.0, n=1)
+    _volutes(I, 0.0, 0.072, L, 0.80, 0.0, n=1, soin=True)
     I.beam((0.004, 0, 0.072), (0.004, 0, 0.80), 0.014, 0.012, D)
     for i in range(3):                                                    # ronds serrés entre les deux lisses
-        fer(I, cercle((i + 0.5) * L / 3, 0.906, 0.079, 14), 0.010, D, d=0.012)
+        x = (i + 0.5) * L / 3
+        fer(I, cercle(x, 0.906, 0.079, 40), 0.010, D, d=0.012, fin=0.4)
+        for z in (0.8225, 0.9885):                                        # soudures en haut et en bas
+            I.dome((x, -0.004, z), 0.010, D, normal=(0, -1, 0), h=0.005, seg=7, steps=1)
+        if i:
+            I.box((x - L / 6 - 0.011, -0.0085, 0.899), (x - L / 6 + 0.011, 0.0085, 0.913), D, lod_max=0)      # bague entre deux ronds
 
 
 def r_ecailles(S, I, L=SEG):
@@ -547,6 +552,12 @@ def _portail(motif, mat, leaves, plein=0.55):
             cadre(lf, a, 0.05, b, h - 0.02, -0.02, 0.02, 0.05, mat)
             lf.box((a + 0.05, -0.018, plein), (b - 0.05, 0.018, plein + 0.04), mat)
             lf.box((a + 0.05, -0.004, 0.10), (b - 0.05, 0.004, plein), mat)
+            if b - a > 0.7 and plein > 0.4:                                    # tôle renforcée : panneau embouti et fer plat en croix soudé, comme chez le forgeron
+                x0, x1, z0, z1 = a + 0.12, b - 0.12, 0.165, plein - 0.065
+                for u0, v0, u1, v1 in ((x0, z0, x1, z0 + 0.022), (x0, z1 - 0.022, x1, z1), (x0, z0 + 0.022, x0 + 0.022, z1 - 0.022), (x1 - 0.022, z0 + 0.022, x1, z1 - 0.022)):
+                    lf.box((u0, -0.011, v0), (u1, 0.011, v1), mat, lod_max=1)
+                xm, zm, d = (x0 + x1) / 2, (z0 + z1) / 2, 0.45 * (z1 - z0 - 0.044)
+                lf.raw([(xm - 1.7 * d, -0.004, zm), (xm, -0.004, zm - d), (xm + 1.7 * d, -0.004, zm), (xm, -0.004, zm + d), (xm, -0.022, zm)], [(0, 1, 4), (1, 2, 4), (2, 3, 4), (3, 0, 4)], [mat] * 4, lod_max=1)      # pointe de diamant
             motif(lf, a + 0.05, plein + 0.04, b - 0.05, h - 0.07, 0.0)
             for z in (0.3, h - 0.35):
                 lf.cyl((hx, 0.0, z), (hx, 0.0, z + 0.1), 0.016, mat, seg=8)

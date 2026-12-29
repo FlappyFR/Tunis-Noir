@@ -461,7 +461,7 @@ def ancre_marine(mb, patte=0.056, mat="TN_Rust", jas="TN_Rust"):
         R, zc = 0.66, 0.695
         for i in range(9):
             t = i / 8
-            a = math.radians(-90 + s * (2 + 56 * t))
+            a = math.radians(-90 + s * 58 * t)                            # les deux bras se rejoignent sous la verge
             c = (R * math.cos(a), 0, zc + R * math.sin(a))
             n = (math.cos(a), 0, math.sin(a))
             e = 0.072 * (1 - t) ** 0.8 + 0.020

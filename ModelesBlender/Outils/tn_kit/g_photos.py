@@ -355,7 +355,11 @@ def r_croix_cercles(mb, x0, z0, x1, z1, y):
         for i in range(n):
             cx, cz = x0 + (i + 0.5) * q, z0 + (j + 0.5) * p
             if (i + j) % 2 == 0:
-                fer(mb, cercle(cx, cz, min(p, q) / 2 - 0.01, 11), 0.016, "TN_Metal_White", y=y)
+                R = min(p, q) / 2 - 0.01
+                fer(mb, cercle(cx, cz, R, 40), 0.016, "TN_Metal_White", y=y, fin=0.35)
+                for dx, dz in ((-1, 0), (1, 0), (0, -1), (0, 1)):                # point de soudure là où le rond touche les barres
+                    if mb.lod == 0:
+                        mb.dome((cx + dx * (R + 0.006), y - 0.005, cz + dz * (R + 0.006)), 0.0125, "TN_Metal_White", normal=(0, -1, 0), h=0.006, seg=6, steps=1)
             else:
                 for s in (-1, 1):
                     mb.rod((x0 + i * q, y, cz - s * p / 2), (x0 + (i + 1) * q, y, cz + s * p / 2), 0.016, 0.016, "TN_Metal_White")
