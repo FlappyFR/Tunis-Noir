@@ -812,3 +812,15 @@ En plus : la couleur des photos était ramenée au gris puis teintée d'une coul
 - deux planches voisines d'une porte montraient le même éclat à la même hauteur : chaque lame lit maintenant un autre endroit de l'image ;
 - les volutes de fer forgé avaient 7 côtés : 12 par tour maintenant. J'ai dû augmenter la limite de triangles de 14 pièces de fer forgé (portes à volutes 2 500, grilles à cœurs et à ronds 2 000 à 2 200, portail à volutes 3 200, lampadaires de l'avenue 1 800 à 3 000) ;
 - le lampadaire de l'avenue a été remodelé d'après les photos 1, 5, 8 et 10 : pied rond à étages, fût bagué, lanternes évasées, bronze brun.
+
+**Premières notes de l'agent séparé : deux refus, et une cause commune.** La persienne bleue a eu 10/16 et la porte bleue en arc 9/16 (il faut 13/16). Les reproches étaient presque les mêmes, donc j'ai changé la recette de la peinture pour toute la bibliothèque au lieu de corriger deux pièces :
+- les écailles sont maintenant nettes à 50 cm, avec une vraie épaisseur, une sous-couche claire et le bois gris ou la rouille dessous. Elles passent d'une face à l'autre au lieu de s'arrêter net sur l'arête ;
+- les arêtes sont plus rondes, et la peinture n'a plus la même brillance partout ;
+- les textures des bords et des moulures sont en 4K (1 024 points par mètre) ;
+- les deux vantaux d'une porte ou d'un volet n'ont plus la même teinte ;
+- **persienne** : elle a un cadre de bois fixe autour des vantaux ;
+- **porte en arc** : les vantaux ne faisaient que 1,55 m de haut. L'arc est plus plat, ils font environ 2 m. La porte garde ses dimensions totales. Sa limite de triangles passe de 1 500 à 2 600.
+
+Les 21 familles ont été refaites, puis contrôlées : 913 pièces sur 913. Dans ce contrôle, l'eau, le thé et l'huile comptent comme du verre : on ne leur demande pas de carte de couleur ni d'occlusion.
+
+Mémoire : une fabrication a été coupée par manque de mémoire, au milieu de l'écriture de deux textures (enduit et béton). Elles ont été refaites en entier. Depuis, les textures et les photos se font une par une.

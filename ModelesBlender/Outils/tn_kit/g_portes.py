@@ -80,28 +80,51 @@ def _treillis(mb, x0, z0, x1, z1, y, pas=0.13, mat=D, e=0.012):
 
 def st_arched_blue(asm, w, h):
     """Double porte bleue cintrée, cloutée, éventail de fer dans l'arc (photos des vieilles maisons)."""
-    fw = 0.07
+    fw = 0.055
     r = w / 2
-    zi = h - r
-    frame(asm, w, h, fw, "TN_Door_Paint", arch=(r, zi, r))
-    arch_infill(asm.part("Infill", collision=None), w, h, 0.0, T, mat="TN_WallPaint")
+    zi = max(h - r, 2.04)                                                 # naissance de l'arc : on passe toujours debout, même sous une petite baie
+    f = h - zi                                                            # flèche : plein cintre si la place le permet, sinon anse de panier
+    E = lambda k, a: (r + (r - k) * math.cos(a), zi + (f - k) * math.sin(a))
+    fr = frame(asm, w, zi, fw, "TN_Door_Paint", head=False)
+    n = 20
+    for i in range(n):                                                    # dormant cintré, d'un seul morceau de bois à l'œil
+        a, b = math.pi * i / n, math.pi * (i + 1) / n
+        p, q, s, t = E(0, a), E(0, b), E(fw, b), E(fw, a)
+        fr.raw([(x, y, z) for y in (DY0, DY1) for x, z in (p, q, s, t)], [(0, 1, 2, 3), (7, 6, 5, 4), (3, 2, 6, 7)], ["TN_Door_Paint"] * 3)
+    inf = asm.part("Infill", collision=None)
+    for s in (0, 1):
+        c = [E(0, math.pi * (i / 10 / 2 + 0.5 * s)) for i in range(11)]
+        inf.prism(([(w, h)] + c[::-1] if s == 0 else [(0.0, h)] + c[::-1]), 0.0, T, "TN_WallPaint")
     tr = asm.part("Transom", collision=lambda: [((fw, DY0, zi - 0.06), (w - fw, DY1, h - 0.15))])
     tr.box((fw, DY0, zi - 0.06), (w - fw, DY1, zi), "TN_Door_Paint")
-    _soleil(tr, fw + 0.03, zi, w - fw - 0.03, h, 0.09, 9)
+    tr.box((fw, DY0 - 0.018, zi - 0.012), (w - fw, DY0, zi + 0.012), "TN_Door_Paint")
+    fer(tr, [E(fw + 0.014, math.pi * i / 24) for i in range(25)], 0.013, D, y=0.09, d=0.012)
+    k0 = 0.30
+    P = lambda k, a: (r + (r - fw - 0.014) * k * math.cos(a), zi + (f - fw - 0.014) * k * math.sin(a))
+    fer(tr, [P(k0, math.pi * i / 16) for i in range(17)], 0.013, D, y=0.09, d=0.012)
+    m = 14
+    for i in range(1, m):                                                 # rayons, reliés deux à deux par de petits arcs près du bord
+        a = math.pi * i / m
+        p, q = P(k0, a), P(0.99, a)
+        tr.beam((p[0], 0.09, p[1]), (q[0], 0.09, q[1]), 0.010, 0.010, D)
+    for i in range(m):
+        a = math.pi * i / m
+        fer(tr, [P(0.80 + 0.12 * math.sin(math.pi * j / 5), a + math.pi / m * j / 5) for j in range(6)], 0.008, D, y=0.09, d=0.008)
     v = asm.part("Glass_T", pivot=(r, 0.12, zi), parent="Transom", collision=None)           # une seule vitre en demi-lune
-    v.prism([(r + (r - fw + 0.004) * math.cos(math.pi * i / 12), zi + (r - fw + 0.004) * math.sin(math.pi * i / 12)) for i in range(13)], 0.118, 0.122, "TN_Glass")
-    bandeau_arc(asm.part("Surround", collision=None), r, zi, w, "Plein", 0.14, -0.04, 0.0, "TN_Plaster_Trim", z0=0.0, n=16)
+    v.prism([E(fw - 0.004, math.pi * i / 16) for i in range(17)], 0.118, 0.122, "TN_Glass")
+    bandeau_arc(asm.part("Surround", collision=None), r, zi, w, f"Anse{f:.4f}", 0.14, -0.04, 0.0, "TN_Plaster_Trim", z0=0.0, n=24)
 
     def dessin(mb, side, a, b, nom):
         mb.box((a, LY0, Z0), (b, LY1, zi - 0.06), "TN_Door_Paint")
         zt = zi - 0.06
-        for z0, z1 in ((0.14, 0.62), (0.74, zt - 0.14)):
+        zm = 0.14 + max(0.50, b - a - 0.20 + 0.03)                        # panneau du bas plus haut que large : le fil du bois reste debout
+        for z0, z1 in ((0.14, zm), (zm + 0.12, zt - 0.14)):
             panneau(mb, a + 0.10, b - 0.10, z0, z1, LY0, 0.014, "TN_Door_Paint")
             studs(mb, [(a + 0.05, z0), (a + 0.05, z1)], step=0.12)
             studs(mb, [(b - 0.05, z0), (b - 0.05, z1)], step=0.12)
-        studs(mb, [(a + 0.05, 0.68), (b - 0.05, 0.68)], step=0.1)
+        studs(mb, [(a + 0.05, zm + 0.06), (b - 0.05, zm + 0.06)], step=0.1)
     _deux(asm, w, zi - 0.06, fw, dessin, "Heavy_H140")
-    knocker(_vantail(asm, "Leaf_R"), w / 2 + 0.17, 1.32, mat="TN_Metal_Brass")
+    knocker(_vantail(asm, "Leaf_R"), w / 2 + 0.17, 1.42, mat="TN_Metal_Brass")
     lever(asm, "Leaf_R", w / 2 + 0.07, toward=1, mat=D)
     return dict(leaves=2, overhang_x=0.14, overhang_top=0.14, locale="maison ancienne")
 

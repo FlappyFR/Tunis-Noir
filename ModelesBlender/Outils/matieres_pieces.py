@@ -14,7 +14,8 @@ import groupes
 from groupes import N, Lecture, bruit, grp, mat
 from tn_kit.palette import MATIERES, JEUX, DETOURES, SCANS
 
-K2 = True                                                                # images 2K dans les fichiers de pièces (les 4K restent à côté)
+K2 = True                                                                # images 2K dans les fichiers de pièces
+K2_TRIM = False                                                          # bandes à bords usés en 4K : 1024 px/m, portes et fenêtres se regardent de tout près
 
 # ancien jeu -> (genre, base, classe)   classe : sert aux arêtes et aux budgets
 J = {}
@@ -70,8 +71,8 @@ def _lin(c):
 
 # sorte de matière -> (dessous : image, gain, rugosité ; écailles, halo, crasse, eau, poussière)
 USE = {
-    "metal": ("Trim_Rouille", 0.85, 0.88, 0.62, 0.28, 0.55, 0.25, 0.16), "bois": ("Trim_Bois_Brut", 0.80, 0.80, 0.62, 0.0, 0.60, 0.45, 0.16),
-    "mineral": ("Trim_Beton", 0.95, 0.90, 0.60, 0.0, 0.65, 0.85, 0.22), "lisse": (None, 1.0, 0.7, 0.0, 0.0, 0.60, 0.18, 0.18),
+    "metal": ("Trim_Rouille", 0.66, 0.90, 0.46, 0.45, 0.55, 0.25, 0.16), "bois": ("Trim_Bois_Brut", 0.92, 0.93, 0.50, 0.0, 0.60, 0.45, 0.16),
+    "mineral": ("Trim_Beton", 0.95, 0.90, 0.34, 0.0, 0.65, 0.85, 0.22), "lisse": (None, 1.0, 0.7, 0.0, 0.0, 0.60, 0.18, 0.18),
     "carreau": (None, 1.0, 0.85, 0.30, 0.0, 0.75, 0.10, 0.14), "tissu": (None, 1.0, 0.95, 0.0, 0.0, 0.50, 0.25, 0.14),
     "plante": (None, 1.0, 0.9, 0.0, 0.0, 0.70, 0.0, 0.05), "brut": (None, 1.0, 0.9, 0.0, 0.0, 0.65, 0.40, 0.18),
 }
@@ -119,12 +120,23 @@ def _finir(n, b, L, i, c, fort=1.0, poussiere=None):
     n._l(n.math("ADD", r, n.math("MULTIPLY", trace, 0.45), borne=True) if trace else r, u.inputs["Rugosite"])
     if L("Hauteur"):
         n._l(L("Hauteur"), u.inputs["Hauteur"])
-    fil = 7.0 if s == "bois" else 1.0                                     # bois : écailles longues, dans le sens du fil
-    n._l(bruit(n, 0.9 * (1.6 if fil > 1 else 1), canal=0, fil=fil), u.inputs["Bruit"])
-    n._l(bruit(n, 0.17 * (3 if fil > 1 else 1), canal=2, fil=fil), u.inputs["Grain"])
+    bois = s == "bois"                                                    # bois : écailles longues, dans le sens du fil
+    n._l(bruit(n, 1.1 if bois else 0.9, canal=0, fil=3.0 if bois else 1.0, carte=groupes.UV2), u.inputs["Bruit"])
+    n._l(bruit(n, 0.30 if bois else 0.17, canal=2, fil=3.0 if bois else 1.0, carte=groupes.UV2), u.inputs["Grain"])
+    for k, v in zip(("Plaques", "Plaques douces", "Craquelures"), groupes.champ(n, 2.8 if bois else 1.0, {"bois": 0.5, "metal": 0.36, "mineral": 0.9}.get(s, 0.5))):
+        n._l(v, u.inputs[k])
+    if i["genre"] == "trim":
+        for k, v in zip(("Arete", "Arete large", "Frotte"), groupes.bords(n)):
+            n._l(v, u.inputs[k])
+    if s in ("bois", "metal", "lisse") and i["base"] not in SANS_PEINTURE:
+        u.inputs["Satine"].default_value = {"lisse": 0.45}.get(s, 1.0)
+        u.inputs["Craquelures"].default_value = 0.0
+        if bois:                                                         # l'ancienne couche, plus pâle, borde le bois nu
+            u.inputs["Part sous-couche"].default_value = 1.0
+            n._l(n.mix(1.0, n.mix(0.72, c, (0.52, 0.52, 0.49)), (0.92, 0.95, 0.94), "MULTIPLY"), u.inputs["Sous-couche"])
     if des and i["genre"] == "trim" and i["base"] not in SANS_PEINTURE:   # sous la peinture : la photo de la vraie matière, mêmes UV
-        D = Lecture(n, des, K2, dossier="Trims")
-        n._l(n.mix(1.0, D("Couleur"), (gain * 0.70, gain * 0.62, gain * 0.58) if s == "metal" else (gain,) * 3, "MULTIPLY"), u.inputs["Dessous"])      # rouille brune
+        D = Lecture(n, des, K2_TRIM, dossier="Trims")
+        n._l(n.mix(1.0, D("Couleur"), (gain * 0.70, gain * 0.62, gain * 0.58) if s == "metal" else (gain * 0.94, gain, gain * 1.05) if s == "bois" else (gain,) * 3, "MULTIPLY"), u.inputs["Dessous"])      # rouille brune ; bois grisé par le soleil
     elif s == "metal" and i["genre"] == "tuile" and JEUX[i["jeu"]]["neutre"] and max(i["teinte"]) > 0:      # tôle peinte (rideau de fer) : de la rouille sous les éclats, et peu d'éclats
         n._l(n.mix(1.0, L("Couleur"), (0.215, 0.095, 0.050), "MULTIPLY"), u.inputs["Dessous"])
         eca *= 0.34
@@ -216,7 +228,7 @@ def materiau(cle):
             b.inputs["Subsurface Radius"].default_value = (0.8, 1.0, 0.4)
         m.use_backface_culling = False
     elif g == "lumiere":
-        L = Lecture(n, i["base"], K2, dossier="Trims")
+        L = Lecture(n, i["base"], K2_TRIM, dossier="Trims")
         c = n.mix(1.0, L("Couleur"), (1.25, 1.17, 0.98), "MULTIPLY")                  # plexiglas jauni par le soleil
         _finir(n, b, L, i, c)
         n._l(c, b.inputs["Emission Color"])
@@ -228,7 +240,7 @@ def materiau(cle):
         if not trim:
             ech = (i["taille"] or JEUX[i["jeu"]]["taille"]) / groupes.fiche(i["base"])["taille_m"][0]
         rep = not trim and i["base"] in ("Sand", "Rubble", "Roof_Membrane", "Terracotta", "Granite")
-        L = Lecture(n, i["base"], K2, rep, echelle=ech, dossier="Trims" if trim else "Matieres", bruit=n.pas(bruit(n, 5.3), 0.4, 0.6) if rep else None)
+        L = Lecture(n, i["base"], K2_TRIM if trim else K2, rep, echelle=ech, dossier="Trims" if trim else "Matieres", bruit=n.pas(bruit(n, 5.3), 0.4, 0.6) if rep else None)
         c = _teinter(n, L, i)
         if g == "interieur":
             c = n.mix(1.0, c, (0.75, 0.72, 0.68), "MULTIPLY")

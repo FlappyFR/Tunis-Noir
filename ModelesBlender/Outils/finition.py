@@ -26,7 +26,7 @@ import matieres_pieces as mp
 CTX = dict(nom="", cat="", mur=False, sol=False, ouverture=None, reste=0, piece="", chanfrein=True, tableau=0.25, pivot=(0, 0, 0), pivots={}, raccord=False, bas_mur=False, coupe=0.0, lames=set(), lame_cassee=None, poignee=None)
 BILAN = dict(cachees=0, chanfreins=0)
 H_PLEIN = bandes.PLEIN[1] - bandes.PLEIN[0]
-CHANFREIN = {"mineral": 0.007, "bois": 0.0025, "metal": 0.002, "lisse": 0.0025}
+CHANFREIN = {"mineral": 0.008, "bois": 0.0035, "metal": 0.0025, "lisse": 0.003}
 PETITE = bandes.BANDES[0]
 # morceaux d'une boîte, dans l'ordre des sommets de MB.box
 BOITE = ((0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7))
@@ -224,7 +224,8 @@ def _faces(mb, nom):
         P0 = V[v0:v1]
         P = P0 if forme in ("nappes", "cards", "scan") else _desordre(CTX["nom"] + CTX["piece"], rang, forme, P0, inf["classe"], lames, bbox)
         r = _rnd(CTX["nom"], CTX["piece"], rang, "uv")
-        rr = dict(u=r.uniform(0, 4), v=r.random(), ton=0.5 + r.uniform(-1, 1) * (0.12 if inf["classe"] == "mineral" else 0.26), use=r.random())
+        vantail = _rnd(CTX["nom"], CTX["piece"], "vantail").uniform(-0.17, 0.17) if CTX["piece"].startswith("Leaf") else 0.0      # deux vantaux n'ont jamais vieilli pareil
+        rr = dict(u=r.uniform(0, 4), v=r.random(), ton=0.5 + vantail + r.uniform(-1, 1) * (0.12 if inf["classe"] == "mineral" or vantail else 0.26), use=r.random())
         if rang in boites:
             vol.append((len(vol), rang, P0))
         c = dict(rang=rang, forme=forme, r=rr, axe=None, inf=inf)
@@ -604,6 +605,35 @@ def _etendue(F, rang):
     return Q[:, 0].min(), Q[:, 1].min(), np.ptp(Q[:, 0]), np.ptp(Q[:, 1])
 
 
+def _uv_usure(F):
+    """Seconde carte UV, en mètres : u le long du fil, v autour du morceau, sans saut d'une face à l'autre. La peinture écaillée tourne donc avec l'arête."""
+    parc, out = {}, []
+    for f in F:
+        parc.setdefault(f.c["rang"], []).append(f)
+    rep = {}
+    for k, L in parc.items():
+        c = L[0].c
+        r = _rnd(CTX["nom"], CTX["piece"], k, "usure")
+        d = np.array([r.uniform(0, 3), r.uniform(0, 3)])
+        if c.get("rond") is not None and c["forme"] not in ("prism", "slab"):
+            rep[k] = (None, None, d)                                     # forme ronde : ses propres UV se suivent déjà
+            continue
+        Q = np.concatenate([f.p for f in L])
+        a = c["axe"]
+        if a is None:
+            e = Q.max(0) - Q.min(0)
+            a = np.eye(3)[int(np.argmax(e))]
+        a = np.asarray(a, float) / (np.linalg.norm(a) + 1e-12)
+        x = np.eye(3)[int(np.argmin(np.abs(a)))]
+        b = np.cross(a, x)
+        b /= np.linalg.norm(b)
+        rep[k] = (a, b + np.cross(a, b) * 0.93, d)
+    for f in F:
+        a, b, d = rep[f.c["rang"]]
+        out.append(f.uv + d if a is None else np.stack([f.p @ a, f.p @ b], 1) + d)
+    return out
+
+
 def _masques(V, N, F, idx, lod):
     """Couleur des points : R usure, G creux (rayons), B humidité, A nuance."""
     m = len(V)
@@ -768,6 +798,10 @@ def maillage(mb, nom):
     uv = me.uv_layers.new(name="UVMap")
     if F:
         uv.data.foreach_set("uv", np.concatenate([f.uv for f in F]).astype(np.float32).ravel())
+        u2 = me.uv_layers.new(name=groupes.UV2)
+        u2.data.foreach_set("uv", np.concatenate(_uv_usure(F)).astype(np.float32).ravel())
+        me.uv_layers["UVMap"].active = True
+        me.uv_layers["UVMap"].active_render = True
     C = _masques(V, NV, F, idx, mb.lod)
     a = me.color_attributes.new(groupes.COUCHE, "FLOAT_COLOR", "POINT")
     if len(V):

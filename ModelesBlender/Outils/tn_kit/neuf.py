@@ -46,6 +46,9 @@ def ancre(nom, typ, pos, rot_z=0.0, **props):
 # --------------------------------------------------------------------------- #
 def arc(kind, cx, zi, w, n=16):
     r = w / 2
+    if kind.startswith("Anse"):                           # anse de panier : largeur w, flèche donnée (Anse0.38)
+        f = float(kind[4:])
+        return [(cx - r * math.cos(PI * i / n), zi + f * math.sin(PI * i / n)) for i in range(n + 1)]
     if kind == "Plein":                                   # plein cintre
         return [(cx - r * math.cos(PI * i / n), zi + r * math.sin(PI * i / n)) for i in range(n + 1)]
     if kind == "Segment":                                 # arc surbaissé
@@ -95,7 +98,8 @@ def bandeau_arc(mb, cx, zi, w, kind, e, y0, y1, mat, z0=None, n=16):
     a = arc(kind, cx, zi, w, n)
     dedans = ([(cx - w / 2, z0)] if z0 is not None else []) + a + ([(cx + w / 2, z0)] if z0 is not None else [])
     k = (w + 2 * e) / w
-    dehors = ([(cx - w / 2 - e, z0)] if z0 is not None else []) + [(cx + (x - cx) * k, zi + (z - zi) * k) for x, z in a] + (
+    kz = 1 + e / float(kind[4:]) if kind.startswith("Anse") else k
+    dehors = ([(cx - w / 2 - e, z0)] if z0 is not None else []) + [(cx + (x - cx) * k, zi + (z - zi) * kz) for x, z in a] + (
         [(cx + w / 2 + e, z0)] if z0 is not None else [])
     m = len(dedans)
     v, f = [], []

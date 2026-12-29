@@ -203,6 +203,10 @@ def fond(trou, larg=7.0, haut=4.2, ep=0.25):
         q([(x0, 0, z1), (x0, ep, z1), (x1, ep, z1), (x1, 0, z1)][::-1], [(x0, z1), (x0, z1 + ep), (x1, z1 + ep), (x1, z1)][::-1])
         if z0 > 0.02:
             q([(x0, 0, z0), (x0, ep, z0), (x1, ep, z0), (x1, 0, z0)], [(x0, z0), (x0, z0 - ep), (x1, z0 - ep), (x1, z0)])
+        noir = bpy.data.meshes.new("Fond_Sombre")                        # une pièce sombre derrière le trou : pas de jour entre les lames
+        noir.from_pydata([(x0 - 0.1, ep + 0.004, z0 - 0.1), (x1 + 0.1, ep + 0.004, z0 - 0.1), (x1 + 0.1, ep + 0.004, z1 + 0.1), (x0 - 0.1, ep + 0.004, z1 + 0.1)], [], [(0, 1, 2, 3)])
+        noir.materials.append(salle.gris("Examen_Sombre", 0.012, 0.9))
+        bpy.context.scene.collection.objects.link(bpy.data.objects.new("Fond_Sombre", noir))
     bmesh.ops.remove_doubles(bm, verts=bm.verts[:], dist=1e-5)
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
     me = bpy.data.meshes.new("Fond_Enduit")

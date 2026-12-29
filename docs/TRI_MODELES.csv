@@ -72,8 +72,8 @@ DET_WallLight_Lantern;DET;À remplacer;0,2;0,3151;0,26;384;600;"meilleure source
 DET_WaterMeterBox;DET;À habiller;0,4;0,163;0,3;300;600;"bonne forme ; UV, matières, arêtes et usure à refaire"
 DET_WaterPipe_Valve;DET;À habiller;0,616;0,0887;1,305;504;600;"bonne forme ; UV, matières, arêtes et usure à refaire"
 DET_WindowCage;DET;À habiller;1,43;0,15;1,5;580;600;"bonne forme ; UV, matières, arêtes et usure à refaire"
-DOOR_ArchedBlue_D2150x240;DOOR;À simplifier;1,78;0,33;2,56;4974;1500;4974 triangles pour 1500 : relief fin à passer dans les images
-DOOR_ArchedBlue_D3180x280;DOOR;À simplifier;2,08;0,33;2,96;5522;1500;5522 triangles pour 1500 : relief fin à passer dans les images
+DOOR_ArchedBlue_D2150x240;DOOR;À simplifier;1,78;0,33;2,56;4974;2600;4974 triangles pour 2600 : relief fin à passer dans les images
+DOOR_ArchedBlue_D3180x280;DOOR;À simplifier;2,08;0,33;2,96;5522;2600;5522 triangles pour 2600 : relief fin à passer dans les images
 DOOR_ArchedWood_D1100x220;DOOR;À simplifier;1,247;0,375;2,3435;3862;1500;3862 triangles pour 1500 : relief fin à passer dans les images
 DOOR_Armored_D1100x220;DOOR;À simplifier;1,1;0,2752;2,22;1568;1500;1568 triangles pour 1500 : relief fin à passer dans les images
 DOOR_DecoSurround_D1100x220;DOOR;À simplifier;1,76;0,3052;2,58;1616;1500;1616 triangles pour 1500 : relief fin à passer dans les images

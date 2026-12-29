@@ -10,16 +10,16 @@
  ],
  "pixels_par_m": 1024.0,
  "pixels_par_m_2k": 512.0,
- "profondeur_mm": 3.1,
+ "profondeur_mm": 4.6,
  "clarte": {
-  "moyenne": 202,
-  "p5": 96,
+  "moyenne": 200,
+  "p5": 88,
   "p95": 221
  },
  "rugosite": {
   "moyenne": 0.48,
   "p5": 0.3,
-  "p95": 0.82
+  "p95": 0.83
  },
  "cartes": [
   "Couleur",

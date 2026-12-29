@@ -47,6 +47,10 @@ def _leaves(asm, w, h, state, fill, mat, penture=0.3):
     dessine le remplissage d'un vantail."""
     y1, y0 = HY, HY + LT                      # le vantail occupe [HY, HY + LT] = [-0.04, -0.01]
     m = w / 2
+    cad = asm.part("Cadre", collision=None)   # dormant de bois scellé au mur : les vantaux ferment dedans
+    cad.box((-0.024, -0.026, 0.0), (0.012, 0.0, h), mat)
+    cad.box((w - 0.012, -0.026, 0.0), (w + 0.024, 0.0, h), mat)
+    cad.box((0.012, -0.026, h - 0.034), (w - 0.012, 0.0, h), mat)
     gz = (0.2, h - 0.25) if h < 1.8 else (0.2, h / 2, h - 0.25)
     g = asm.part("Gonds", collision=None)
     for hx in (-0.015, w + 0.015):
@@ -54,13 +58,13 @@ def _leaves(asm, w, h, state, fill, mat, penture=0.3):
             g.box((hx - 0.008, HY, z - 0.03), (hx + 0.008, 0.0, z - 0.015), DARK)      # patte scellée
             g.cyl((hx, HY, z - 0.015), (hx, HY, z + 0.03), 0.006, DARK, seg=6)      # gond
     damaged = state == "Damaged"
-    for side, a, b, hx in (("L", -0.01, m - 0.002, -0.015), ("R", m + 0.002, w + 0.01, w + 0.015)):
+    for side, a, b, hx in (("L", 0.0145, m - 0.002, -0.015), ("R", m + 0.002, w - 0.0145, w + 0.015)):
         mo = dict(type="hinge", axis="Z", min=-175, max=0) if side == "L" else \
             dict(type="hinge", axis="Z", min=0, max=175)
         lf = asm.part(f"Leaf_{side}", pivot=(hx, HY, 0.0), motion=mo)
-        fill(lf, a, b, 0.0, h, y1, y0, side, damaged)
+        fill(lf, a, b, 0.004, h - 0.0375, y1, y0, side, damaged)
         for z in gz:                                                                   # pentures
-            xa, xb = (a, a + min(penture, (b - a) * 0.6)) if side == "L" else (b - min(penture, (b - a) * 0.6), b)
+            xa, xb = (hx + 0.004, a + min(penture, (b - a) * 0.6)) if side == "L" else (b - min(penture, (b - a) * 0.6), hx - 0.004)
             lf.rbox((xa, HY - 0.006, z), (xb, HY, z + 0.03), DARK, r=0.012)
             lf.cyl((hx, HY, z), (hx, HY, z + 0.03), 0.009, DARK, seg=10)
             for k_ in (0.3, 0.7):                                                      # rivets

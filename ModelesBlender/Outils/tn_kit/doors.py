@@ -133,8 +133,8 @@ def lever(asm, leaf_name, x, z=1.0, toward=-1, mat="TN_Metal_Galva", suffix=None
 def knocker(mb, x, z, y=LY0, r=0.06, mat="TN_Metal_Dark"):
     """Heurtoir : anneau torique suspendu à un piton sur platine ronde, butoir bombé en bas."""
     rc = 0.007
-    ring = [(x + r * math.sin(2 * math.pi * i / 14), y - 0.03, z + r * math.cos(2 * math.pi * i / 14))
-            for i in range(14)]
+    ring = [(x + r * math.sin(2 * math.pi * i / 24), y - 0.03, z + r * math.cos(2 * math.pi * i / 24))
+            for i in range(24)]
     mb.sweep(ring, rc, mat, seg=6, closed=True)
     with mb.xf(mb._frame_to((x, y, z + r), (x, y - 1, z + r))[0]):
         mb.lathe([(0.03, 0.0), (0.03, 0.004), (0.024, 0.008), (0.012, 0.010)], mat, seg=10)
