@@ -852,14 +852,18 @@ def _biseauter(F):
             nv = max(4, vives()[1])
             z = Q[:, ax].min() + r.uniform(0.15, 0.4)
             nb = max(1, min(int(e[2] / 0.24), int(CTX["reste"] / (4.0 * nv))))
+            zs = []
             while z < Q[:, ax].max() - 0.12:
                 bmesh.ops.bisect_plane(bm, geom=vives()[0], dist=1e-5, plane_co=n * z, plane_no=n)
+                zs.append(z)
                 z += r.uniform(0.6, 1.4) * e[2] / nb
             for _ in range(min(5, int(e[2] / 0.45) + 1, int(CTX["reste"] / (10.0 * nv)))):
                 c0 = r.uniform(Q[:, ax].min() + 0.08, Q[:, ax].max() - 0.08)
                 if any(abs(c0 - x) < 0.14 for x, _, _ in coups):
                     continue
                 g_, d_ = r.uniform(0.014, 0.045), r.uniform(0.014, 0.045)
+                if any(abs(z - q) < 0.013 for z in (c0 - g_, c0, c0 + d_) for q in zs):      # deux coupes presque au même endroit : une lamelle sans chanfrein
+                    continue
                 coups.append((c0, g_, d_))
                 for z in (c0 - g_, c0, c0 + d_):
                     bmesh.ops.bisect_plane(bm, geom=vives()[0], dist=1e-5, plane_co=n * z, plane_no=n)
@@ -923,12 +927,12 @@ def _biseauter(F):
             # les points qui n'ont presque pas reculé ne servent à rien : on recolle, si le gain en vaut la peine
             for a in bm.edges:
                 q = a.link_faces
-                a.seam = len(q) != 2 or q[0][li] != q[1][li] or q[0][lp] != q[1][lp]
+                a.seam = len(q) != 2 or (q[0][li] != q[1][li] or q[0][lp] != q[1][lp]) and a.calc_face_angle(0.0) < 0.35      # une vraie arête ne se recolle pas, inutile de la protéger
             c = bm.copy()
             bmesh.ops.dissolve_limit(c, angle_limit=math.radians(0.3), use_dissolve_boundaries=False, verts=c.verts[:], edges=c.edges[:], delimit={"SEAM", "UV"})
             gain = t1 - sum(len(b.verts) - 2 for b in c.faces)
             c.free()
-            if gain > max(4, 0.05 * t1):
+            if gain > 2:
                 bmesh.ops.dissolve_limit(bm, angle_limit=math.radians(0.3), use_dissolve_boundaries=False, verts=bm.verts[:], edges=bm.edges[:], delimit={"SEAM", "UV"})
                 bm.normal_update()
                 t1 -= gain

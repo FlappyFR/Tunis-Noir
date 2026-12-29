@@ -54,6 +54,7 @@ def cercle(cx, cz, r, n=12, a0=0, a1=360):
 
 def volute(cx, cz, r, sens=1, tours=1.25, a0=0, n=12, r1=0.25):
     """Spirale (fer forgé) : du rayon r vers r * r1."""
+    n = max(n, math.ceil(26 * abs(tours)))                               # de quoi faire une vraie courbe : ruban() enlève ensuite les points inutiles
     out = []
     for i in range(n + 1):
         t = i / n

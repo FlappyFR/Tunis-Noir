@@ -176,7 +176,7 @@ def roue(mb, x, y, z, r, e, mat="TN_Rubber", jante=G):
         mb.lathe([(r * 0.54, e * 0.5), (r * 0.52, e * 0.16), (r * 0.24, e * 0.10), (r * 0.18, e * 0.30), (0.0, e * 0.30)], jante, seg=14, cap0=False, cap1=False)
 
 
-def couronne(mb, r0, r1, z0, z1, dents, mat="TN_Rust"):
+def couronne(mb, r0, r1, z0, z1, dents, mat="TN_Metal_Dark"):
     """Couronne dentée de fonte."""
 
     P, F = [], []

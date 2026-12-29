@@ -78,7 +78,7 @@ def _lin(c):
 USE = {
     "metal": ("Rouille", 1.0, 0.90, 0.46, 0.45, 0.55, 0.25, 0.16), "bois": ("Bois", 1.0, 0.93, 0.50, 0.0, 0.60, 0.45, 0.16),
     "mineral": ("Mortier", 1.0, 0.90, 0.34, 0.0, 0.38, 0.55, 0.22), "lisse": (None, 1.0, 0.7, 0.0, 0.0, 0.60, 0.18, 0.18),
-    "carreau": (None, 1.0, 0.85, 0.30, 0.0, 0.75, 0.10, 0.14), "tissu": (None, 1.0, 0.95, 0.0, 0.0, 0.50, 0.25, 0.14),
+    "carreau": (None, 1.0, 0.85, 0.30, 0.0, 0.42, 0.10, 0.14), "tissu": (None, 1.0, 0.95, 0.0, 0.0, 0.50, 0.25, 0.14),
     "plante": (None, 1.0, 0.9, 0.0, 0.0, 0.70, 0.0, 0.05), "brut": (None, 1.0, 0.9, 0.0, 0.0, 0.65, 0.40, 0.18),
 }
 EPAISSEUR = {"metal": 0.0010, "bois": 0.0015, "mineral": 0.0030}            # mètres : plusieurs couches de peinture, un enduit de 3 mm
@@ -265,6 +265,8 @@ def materiau(cle):
         L = Lecture(n, "Verre", K2)
         sale = n.math("MULTIPLY", L("Salete"), grp(n, groupes.intensite()).outputs["Douce"], borne=True)      # crasse et pluie sèche : carte à part, réglée par l'usure de l'objet
         depoli = cle == "TN_Glass_Frosted"
+        if depoli:                                                       # verre de lanterne : la pluie ne laisse qu'un voile
+            sale = n.math("MULTIPLY", sale, 0.45)
         n._l(n.mix(sale, (0.93, 0.96, 0.95) if not depoli else (0.92, 0.89, 0.80), (0.52, 0.48, 0.40)), b.inputs["Base Color"])
         n._l(n.math("ADD", n.math("MULTIPLY_ADD", sale, 0.75, L("Rugosite")), 0.38 if depoli else 0.0, borne=True), b.inputs["Roughness"])
         n._l(n.math("SUBTRACT", 1.0, n.math("MULTIPLY", sale, 0.90)), b.inputs["Transmission Weight"])
