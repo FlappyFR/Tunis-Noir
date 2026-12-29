@@ -82,14 +82,7 @@ def objet(mb, kind):
     elif kind == "Bassine":
         ref.bassine(mb)
     elif kind == "Kanoun":                                                     # brasero de terre et théière
-        mb.lathe([(0.12, 0), (0.10, 0.06), (0.17, 0.15), (0.19, 0.20), (0.16, 0.20), (0.12, 0.13), (0.0, 0.12)], "TN_Terracotta", seg=16, cap1=False)
-        for i in range(9):
-            a, q = i * 2.4, 0.09 * math.sqrt((i + 0.5) / 9)
-            mb.dome((q * math.cos(a), q * math.sin(a), 0.13), 0.035, "TN_Plastic_Black" if i % 3 else "TN_Food_Orange", normal=(0, 0, 1), h=0.035, seg=5, steps=1)
-        with mb.at(0, 0, 0.17):
-            mb.lathe([(0.05, 0), (0.07, 0.04), (0.06, 0.09), (0.03, 0.12), (0.035, 0.125), (0.0, 0.16)], "TN_Metal_Painted", seg=12)
-            mb.sweep([(-0.06, 0, 0.04), (-0.11, 0, 0.08), (-0.125, 0, 0.13)], 0.010, "TN_Metal_Painted", seg=5)
-            mb.sweep([(0.045, 0, 0.11), (0.10, 0, 0.10), (0.09, 0, 0.04), (0.06, 0, 0.03)], 0.007, "TN_Metal_Painted", seg=5)
+        ref.kanoun(mb)
     elif kind == "Cartons":
         for x, y, z, w, d, h, a in ((-0.3, 0, 0, 0.5, 0.4, 0.4, 5), (0.28, 0.05, 0, 0.45, 0.45, 0.32, -8), (-0.22, 0.02, 0.4, 0.40, 0.32, 0.28, 14)):
             with mb.at(x, y, z, rz=a):
@@ -102,19 +95,11 @@ def objet(mb, kind):
     elif kind == "Balai":
         ref.balai(mb)
     elif kind == "Chaussures":
-        for i, (x, y, a, m) in enumerate(((-0.25, 0, 5, "TN_Plastic_Black"), (-0.13, 0.02, -4, "TN_Plastic_Black"), (0.08, 0, 12, "TN_Plastic_Blue"), (0.22, -0.05, -20, "TN_Plastic_Blue"), (0.42, 0.04, 40, "TN_Plastic_Brown"))):
-            with mb.at(x, y, 0, rz=a):
-                mb.rbox((-0.045, -0.13, 0), (0.045, 0.13, 0.022), m, r=0.03, seg=2, plane="XY")
-                mb.sweep([(-0.045, -0.04, 0.02), (-0.03, -0.045, 0.055), (0.03, -0.045, 0.055), (0.045, -0.04, 0.02)], 0.013, m, seg=5)
+        ref.tongs(mb)
     elif kind == "Canape":                                                     # canapé abandonné
         mb.scan("TN_Scan_canape", (1.90, 0.9223, 0.8555))
     elif kind == "Lave":                                                       # lave-linge hors d'usage
-        mb.rbox((-0.30, -0.30, 0.02), (0.30, 0.30, 0.86), "TN_Metal_White", r=0.02, seg=1)
-        anneau(mb, (0, -0.305, 0.42), 0.18, 0.022, G)
-        mb.cyl((0, -0.30, 0.42), (0, -0.315, 0.42), 0.165, "TN_Plastic_Black", seg=18)
-        mb.box((-0.28, -0.308, 0.72), (0.28, -0.30, 0.84), "TN_Plastic_White")
-        for x in (0.10, 0.20):
-            mb.cyl((x, -0.308, 0.78), (x, -0.335, 0.78), 0.022, "TN_Plastic_Black", seg=10)
+        ref.lave_linge(mb)
     elif kind == "Tele":
         mb.scan("TN_Scan_tele", (0.64, 0.485, 0.49))
         for s in (-1, 1):
@@ -137,30 +122,13 @@ def objet(mb, kind):
                     x = -0.6 + i * 0.1834
                     mb.box((x, -0.4, 0.10), (x + 0.10, 0.4, 0.122), "TN_Wood_Raw")
     elif kind == "Touret":
-        for z in (0.0, 0.62):
-            mb.cyl((0, 0, z), (0, 0, z + 0.05), 0.45, "TN_Wood_Raw", seg=20)
-        mb.cyl((0, 0, 0.05), (0, 0, 0.62), 0.20, "TN_Wood_Raw", seg=14)
+        ref.touret(mb)
     elif kind == "Poussette":                                                  # caddie de marché à roulettes
-        mb.rbox((-0.17, -0.12, 0.12), (0.17, 0.12, 0.66), "TN_Fabric_Check_Blue", r=0.03, seg=2)
-        for s in (-1, 1):
-            mb.sweep([(s * 0.15, 0.13, 0.06), (s * 0.15, 0.14, 0.75), (s * 0.12, 0.17, 1.0)], 0.010, G, seg=6)
-            mb.cyl((s * 0.19, 0.13, 0.08), (s * 0.22, 0.13, 0.08), 0.08, "TN_Rubber", seg=12)
-        mb.cyl((-0.13, 0.17, 1.0), (0.13, 0.17, 1.0), 0.016, "TN_Plastic_Black", seg=7)
+        ref.caddie(mb)
     elif kind == "Cartes":                                                     # partie de cartes sur une caisse
-        for i in range(3):
-            mb.box((-0.26, -0.2 + i * 0.14, 0.42), (0.26, -0.07 + i * 0.14, 0.435), "TN_Wood_Raw")
-        for x in (-0.24, 0.24):
-            mb.box((x - 0.012, -0.2, 0), (x + 0.012, 0.21, 0.42), "TN_Wood_Raw")
-        for i in range(11):
-            with mb.at(r.uniform(-0.18, 0.18), r.uniform(-0.13, 0.13), 0.436 + i * 0.0006, rz=r.uniform(0, 180)):
-                mb.box((-0.03, -0.045, 0), (0.03, 0.045, 0.0005), "TN_Paint_White" if i % 2 else "TN_Fabric_Red")
+        ref.cartes(mb)
     elif kind == "Jarre":                                                      # jarre à eau sur trépied
-        for k in range(3):
-            a = 2 * PI * k / 3
-            mb.beam((0.26 * math.cos(a), 0.26 * math.sin(a), 0), (0.17 * math.cos(a), 0.17 * math.sin(a), 0.42), 0.025, 0.025, D)
-        anneau(mb, (0, 0, 0.42), 0.18, 0.012, D, "Z", 14, 5)
-        with mb.at(0, 0, 0.24):
-            mb.lathe([(0.03, 0), (0.15, 0.14), (0.225, 0.36), (0.20, 0.56), (0.10, 0.70), (0.09, 0.78), (0.13, 0.83), (0.11, 0.83), (0.07, 0.76), (0.0, 0.70)], "TN_Terracotta", seg=18, cap1=False)
+        ref.jarre(mb)
 
 
 # --------------------------------------------------------------------------- #

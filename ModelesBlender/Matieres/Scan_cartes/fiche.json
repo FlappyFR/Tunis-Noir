@@ -1,0 +1,22 @@
+{
+ "nom": "Scan_cartes",
+ "taille_m": [
+  1.0,
+  1.0
+ ],
+ "pixels": [
+  1024,
+  768
+ ],
+ "profondeur_mm": 0.0,
+ "cartes": [
+  "Couleur",
+  "Normal",
+  "Occlusion",
+  "Rugosite"
+ ],
+ "sources": [
+  "ambientCG (CC0)"
+ ],
+ "note": "sept cartes à jouer et un dos : points dessinés, papier photographié"
+}

@@ -95,7 +95,7 @@ def matiere(m):
         return MATIERES[m.name]
     R, cartes, px = [], {}, None
     s = m.get("tn_semantic", "")
-    genre = "scan" if "Scan_" in s else "verre" if "Glass" in s or "Water" in s else "trace" if "trace" in s.lower() or not s else "mur" if m.name.endswith("_Grand") else "normal"
+    genre = "scan" if "Scan_" in s else "verre" if "Glass" in s or s in ("TN_Water", "TN_The", "TN_Huile") else "trace" if "trace" in s.lower() or not s else "mur" if m.name.endswith("_Grand") else "normal"
     for nt, n in noeuds(m.node_tree):
         if n.type in CALCULES:
             R.append(f"nœud calculé : {n.type}")

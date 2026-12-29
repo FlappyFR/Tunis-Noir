@@ -355,6 +355,8 @@ def lisse():
 def bois_brut():
     """Bois jamais repeint, grisé par le soleil et le sel : palettes, bancs, cageots, treilles."""
     a, b = sans_joints(Tuile("weathered_planks", 2, 2.0, tourne=1)), Tuile("Wood086", 4, 1.6)
+    j = np.clip((a.t.c[..., 0] - a.t.c[..., 2] - 0.10) / 0.14, 0, 1)[..., None]                # éclats jaunes trop reconnaissables : ramenés au gris du bois
+    a.t.c = a.t.c * (1 - 0.88 * j) + np.median(a.t.c, axis=(0, 1)) * (0.75 + 0.5 * np.clip(a.t.c @ LUM, 0, 1))[..., None] * 0.88 * j
     a.t.moyenne((142, 126, 106))
     b.t.moyenne((134, 121, 104))
 

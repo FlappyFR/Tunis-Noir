@@ -412,7 +412,7 @@ def etal(mb, kind, W=2.0):
                 with mb.at(-0.33 + i * 0.33 + r.uniform(-0.01, 0.01), y - 0.035, z + 0.015, rx=-12, ry=r.uniform(-1.5, 1.5)):
                     mar.journal(mb, 0, 0, 0, (i + 2 * k + k // 2) % 4, r)
         for i in range(3):
-            mar.journal(mb, -0.32 + i * 0.32, -0.30, 0.0, (i * 3 + 1) % 4, r, pile=True)
+            mar.journal(mb, -0.32 + i * 0.32, -0.095, 0.0, (i * 3 + 1) % 4, r, pile=True)
 
 
 def charrette(mb, kind):

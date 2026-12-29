@@ -962,3 +962,214 @@ def caisson_lumineux(mb, W, h, e=0.18):
     for x in (-W / 2 + 0.2, W / 2 - 0.2):
         mb.box((x - 0.022, -0.024, -0.0), (x + 0.022, 0, h), D)
     mb.sweep([(W / 2 - 0.32, -0.012, h * 0.5), (W / 2 - 0.33, -0.010, h - 0.004)], 0.007, "TN_Rubber", seg=5)
+
+
+def jarre(mb):
+    """Grande jarre à eau tournée à la main : anses, col à lèvre roulée, traces de tour, posée dans un trépied de fer."""
+    def f(mb):
+        for k in range(3):
+            a = 2 * PI * k / 3 + 0.3
+            mb.sweep([(0.275 * math.cos(a), 0.275 * math.sin(a), 0.010), (0.262 * math.cos(a), 0.262 * math.sin(a), 0.012), (0.232 * math.cos(a), 0.232 * math.sin(a), 0.22), (0.196 * math.cos(a), 0.196 * math.sin(a), 0.42)], 0.0105, D, seg=6)
+        mb.sweep([(0.192 * math.cos(2 * PI * i / 24), 0.192 * math.sin(2 * PI * i / 24), 0.424) for i in range(24)], 0.0105, D, seg=6, closed=True)
+        with mb.at(0.006, 0, 0.215, rx=1.6):
+            P = [(0.030, 0.0), (0.062, 0.030), (0.108, 0.092), (0.150, 0.155), (0.186, 0.220), (0.212, 0.290), (0.226, 0.360), (0.224, 0.425), (0.204, 0.490), (0.170, 0.548), (0.132, 0.596), (0.108, 0.640), (0.098, 0.690), (0.096, 0.735), (0.104, 0.775), (0.124, 0.800), (0.133, 0.818), (0.131, 0.834), (0.118, 0.842), (0.104, 0.832), (0.090, 0.790), (0.082, 0.730), (0.0, 0.690)]
+            mb.lathe([(q * (1 + 0.006 * math.sin(i * 2.6)), z) for i, (q, z) in enumerate(P)], "TN_Terracotta", seg=28, cap1=False)
+            for s in (-1, 1):                                                 # anses
+                A = [(0.094, 0.745), (0.150, 0.762), (0.196, 0.730), (0.208, 0.665), (0.196, 0.590), (0.176, 0.535)]
+                mb.sweep([(s * x, 0.006 * s, z) for x, z in A], 0.0155, "TN_Terracotta", seg=8)
+    cale(mb, (0.4972, 0.484, 1.0726), f)
+
+
+def kanoun(mb):
+    """Kanoun : brasero de terre cuite à bord dentelé, braises sous la cendre, théière émaillée."""
+    E = "TN_Metal_Painted"
+
+    def f(mb):
+        r = rnd_de("kanoun")
+        n = 28
+        P = [(0.0, 0.004), (0.118, 0.0), (0.126, 0.010), (0.118, 0.030), (0.098, 0.062), (0.104, 0.086), (0.142, 0.130), (0.174, 0.172), (0.190, 0.205), (0.187, 0.216), (0.174, 0.216), (0.158, 0.186), (0.128, 0.150), (0.0, 0.140)]
+        mb.grid([[(q * math.cos(2 * PI * j / n), q * math.sin(2 * PI * j / n), z + (0.012 * (j % 7 in (0, 1, 2)) if 8 <= i <= 10 else 0.0)) for j in range(n + 1)] for i, (q, z) in enumerate(P)], "TN_Terracotta")
+        for i in range(17):                                                   # morceaux de charbon
+            a, q = 2.39996 * i, 0.128 * math.sqrt((i + 0.4) / 17)
+            s = r.uniform(0.034, 0.052)
+            with mb.at(q * math.cos(a), q * math.sin(a), 0.143 + 0.012 * (1 - q / 0.13), rz=r.uniform(0, 360), rx=r.uniform(-25, 25), ry=r.uniform(-25, 25)):
+                tesson(mb, r, s, s * 0.75, s * 0.7, "TN_Charbon" if i % 4 else "TN_Concrete", 5, 0.6, sol=False)
+        with mb.at(0.0, 0.0, 0.176, rz=-14):                                   # théière
+            mb.lathe([(0.0, 0.002), (0.046, 0.0), (0.056, 0.008), (0.068, 0.028), (0.071, 0.050), (0.064, 0.076), (0.048, 0.098), (0.038, 0.106), (0.041, 0.110), (0.039, 0.114), (0.024, 0.127), (0.010, 0.133), (0.007, 0.138), (0.012, 0.146), (0.010, 0.153), (0.0, 0.156)], E, seg=20, cap0=False, cap1=False)
+            loft(mb, [((-0.058, 0, 0.038), (0.35, 0, 0.94), (0, 1, 0), 0.020, 0.014), ((-0.086, 0, 0.056), (0.55, 0, 0.83), (0, 1, 0), 0.013, 0.011), ((-0.104, 0, 0.088), (0.90, 0, 0.42), (0, 1, 0), 0.009, 0.009), ((-0.120, 0, 0.116), (0.80, 0, 0.60), (0, 1, 0), 0.007, 0.007)], E)
+            mb.sweep([(0.040, 0, 0.098), (0.066, 0, 0.112), (0.098, 0, 0.104), (0.107, 0, 0.074), (0.094, 0, 0.044), (0.066, 0, 0.034)], 0.0058, E, seg=7)
+    cale(mb, (0.38, 0.38, 0.33), f)
+
+
+def tongs(mb):
+    """Trois paires laissées sur un pas de porte : semelles cambrées, brides en Y ou larges, usées et de travers."""
+    B, Bl, Br = "TN_Plastic_Black", "TN_Plastic_Blue", "TN_Plastic_Brown"
+    demi = lambda t: 0.030 + 0.0165 * math.sin(PI * min(1, t * 1.05)) ** 0.8 * (0.55 + 0.75 * t) - 0.004 * math.sin(2 * PI * t)
+
+    def semelle(mb, s, m, e):
+        L, n = 0.262, 12
+        z = lambda t: 0.010 * (1 - t) ** 2 + (0.012 * (t - 0.8) / 0.2 if t > 0.8 else 0)
+        rows = [[], [], [], []]
+        bord = []
+        for i in range(n + 1):
+            t = i / n
+            q = demi(t) * (math.sin(PI * (0.10 + 0.80 * t)) ** 0.35 if 0 < t < 1 else 0.55)
+            c = s * 0.010 * math.sin(PI * t)
+            bord.append((q, c, -L / 2 + L * t, z(t)))
+        tour = [(c + q, y, h) for q, c, y, h in bord] + [(c - q, y, h) for q, c, y, h in reversed(bord)]
+        lo = lambda f, dz: [(x * f, y * (0.5 + f / 2) if f < 1 else y, h + dz) for x, y, h in tour + tour[:1]]
+        mb.grid([lo(0.97, 0.0), lo(1.0, e * 0.35), lo(1.0, e * 0.75), lo(0.95, e)][::1], m)
+        k = 2 * (n + 1)
+        g = [(c - q * 0.95, y * 0.975, h + e) for q, c, y, h in bord]
+        d = [(c + q * 0.95, y * 0.975, h + e) for q, c, y, h in bord]
+        mb.grid([[a, tuple((u + v) / 2 - (0.0025 if j == 2 else 0) for j, (u, v) in enumerate(zip(a, b))), b] for a, b in zip(g, d)], m)
+        return z
+
+    def f(mb):
+        for i, (x, y, a, m, b, s, dos) in enumerate(((-0.300, 0.0, 6, B, 0, -1, 0), (-0.185, 0.020, -5, B, 0, 1, 0), (0.010, 0.010, 14, Bl, 1, -1, 0), (0.150, -0.045, -24, Bl, 1, 1, 0), (0.355, 0.050, 52, Br, 1, -1, 0), (0.300, -0.075, 12, Br, 1, 1, 0))):
+            with mb.at(x, y, 0, rz=a):
+                e = 0.017 if b else 0.021
+                semelle(mb, s, m, e)
+                if b:                                                         # bride en Y
+                    for w in (-1, 1):
+                        mb.sweep([(0.004 * s, 0.072, e - 0.002), (0.004 * s + w * 0.006, 0.066, e + 0.016), (w * 0.026, 0.030, e + 0.036), (w * 0.040, -0.010, e + 0.024), (w * 0.0425, -0.030, e - 0.004)], 0.0048, m, seg=6)
+                else:                                                         # large bride de cuir
+                    mb.grid([[(0.048 * math.cos(t) * k, yy, e - 0.004 + (0.043 + dz) * math.sin(t)) for t in [PI * j / 9 for j in range(10)]] for yy, k, dz in ((-0.012, 1.0, 0.010), (0.022, 1.02, 0.004), (0.060, 0.96, -0.008))], m, thick=0.004)
+    cale(mb, (0.8292, 0.3334, 0.0655), f)
+
+
+def caddie(mb):
+    """Caddie de marché : sac de toile qui se tient mal, rabat, poche, châssis de tube plié, roues à moyeu."""
+    T, N = "TN_Fabric_Check_Blue", "TN_Plastic_Black"
+
+    def f(mb):
+        r = rnd_de("caddie")
+        b = _n2(r)
+        n = 20
+        rows = []
+        for i, (z, kx, ky) in enumerate(((0.135, 0.86, 0.84), (0.142, 0.97, 0.95), (0.24, 1.02, 1.04), (0.36, 1.03, 1.07), (0.48, 1.0, 1.0), (0.57, 0.97, 0.92), (0.635, 0.95, 0.84), (0.660, 0.90, 0.78))):
+            row = []
+            for j in range(n):
+                t = 2 * PI * (j + 0.5) / n
+                c, s = math.cos(t), math.sin(t)
+                q = (abs(c) ** 5 + abs(s) ** 5) ** (-1 / 5)
+                g = 0.007 * b(j * 0.5, z * 6) * (0 < i < 7)
+                row.append((0.166 * kx * q * c + g * c, 0.112 * ky * q * s + g * s - 0.006 * math.sin(PI * i / 7), z + 0.004 * math.sin(j * 1.3) * (i > 5)))
+            rows.append(row + row[:1])
+        mb.grid(rows, T)
+        mb.raw([p for p in rows[0][:-1]], [tuple(reversed(range(n)))], [N])
+        mb.grid([[(-0.163 + 0.326 * j / 8, y, z + 0.005 * math.sin(j * 1.9 + y * 30)) for j in range(9)] for y, z in ((0.105, 0.655), (0.02, 0.683), (-0.07, 0.676), (-0.118, 0.640), (-0.126, 0.560), (-0.128, 0.505))][::-1], T, thick=0.004)
+        mb.grid([[(-0.110 + 0.22 * j / 6, -0.128 - 0.012 * math.sin(PI * j / 6) * k, z) for j in range(7)] for z, k in ((0.20, 0.3), (0.28, 1.2), (0.37, 1.0), (0.40, 0.6))], T, thick=0.004)
+        for x in (-0.07, 0.07):                                               # sangles du rabat
+            mb.box((x - 0.011, -0.137, 0.47), (x + 0.011, -0.128, 0.56), N)
+        P = [(-0.15, -0.115, 0.020), (-0.15, -0.105, 0.12), (-0.15, 0.10, 0.125), (-0.15, 0.128, 0.17), (-0.15, 0.135, 0.74), (-0.135, 0.150, 0.88), (-0.125, 0.165, 0.985), (-0.105, 0.169, 1.003), (0.105, 0.169, 1.003), (0.125, 0.165, 0.985), (0.135, 0.150, 0.88), (0.15, 0.135, 0.74), (0.15, 0.128, 0.17), (0.15, 0.10, 0.125), (0.15, -0.105, 0.12), (0.15, -0.115, 0.020)]
+        mb.sweep(P, 0.0088, G, seg=8)
+        mb.cyl((-0.095, 0.169, 1.003), (0.095, 0.169, 1.003), 0.0150, N, seg=10)
+        mb.cyl((-0.212, 0.10, 0.080), (0.212, 0.10, 0.080), 0.0065, G, seg=6)
+        for s in (-1, 1):
+            mb.sweep([(s * 0.15, 0.10, 0.125), (s * 0.15, 0.10, 0.078)], 0.0088, G, seg=6)
+            with mb.at(s * 0.198, 0.10, 0.080, rz=90 * s):
+                with mb.at(0, 0, 0, rx=90):
+                    mb.lathe([(0.030, -0.011), (0.060, -0.009), (0.063, -0.014), (0.076, -0.012), (0.080, -0.005), (0.080, 0.005), (0.076, 0.012), (0.063, 0.014), (0.060, 0.009), (0.030, 0.011)], "TN_Rubber", seg=20, cap0=False, cap1=False)
+                    mb.lathe([(0.0, -0.016), (0.014, -0.016), (0.016, -0.010), (0.031, -0.007), (0.061, -0.0095)], "TN_Plastic_White", seg=14, cap0=False, cap1=False)
+                    mb.lathe([(0.061, 0.0095), (0.031, 0.007), (0.016, 0.010), (0.014, 0.016), (0.0, 0.016)], "TN_Plastic_White", seg=14, cap0=False, cap1=False)
+    cale(mb, (0.44, 0.33, 1.0156), f)
+
+
+def lave_linge(mb):
+    """Lave-linge abandonné : tôle cabossée, hublot bombé dans son cadre, bac à lessive, boutons, trappe, pieds vissés."""
+    W = "TN_Metal_White"
+
+    def f(mb):
+        r = rnd_de("lave linge")
+        mb.rbox((-0.298, -0.285, 0.022), (0.298, 0.29, 0.840), W, r=0.014, seg=2, plane="XY")
+        mb.rbox((-0.300, -0.300, 0.838), (0.300, 0.300, 0.862), W, r=0.010, seg=2, plane="XY")
+        for x in (-0.25, 0.25):
+            for y in (-0.24, 0.24):
+                mb.cyl((x, y, 0.0), (x, y, 0.024), 0.020, "TN_Plastic_Black", seg=8)
+        n = 28
+        mb.box((-0.290, -0.298, 0.728), (0.290, -0.284, 0.834), "TN_Plastic_White")
+        mb.box((-0.278, -0.306, 0.742), (-0.105, -0.297, 0.822), "TN_Plastic_White")      # bac à lessive
+        mb.box((-0.235, -0.3085, 0.752), (-0.148, -0.3055, 0.768), "TN_Plastic_Black")
+        for x, q in ((0.075, 0.026), (0.205, 0.031)):
+            with mb.at(x, -0.297, 0.781, rx=90):
+                mb.lathe([(q * 1.18, 0.0), (q * 1.18, 0.003), (q, 0.004), (q * 0.93, 0.021), (q * 0.86, 0.024), (0.0, 0.024)], "TN_Plastic_White", seg=18, cap0=False, cap1=False)
+            mb.box((x - 0.0035, -0.330, 0.781 - q * 0.8), (x + 0.0035, -0.318, 0.781 + q * 0.8), "TN_Plastic_Black")
+        for i in range(3):
+            mb.cyl((0.125 + i * 0.016, -0.297, 0.748), (0.125 + i * 0.016, -0.302, 0.748), 0.005, "TN_Plastic_Black", seg=8)
+        with mb.at(0, -0.285, 0.405, rx=90):                                    # hublot
+            mb.lathe([(0.214, 0.0), (0.212, 0.010), (0.200, 0.018), (0.190, 0.017), (0.186, 0.026), (0.176, 0.033), (0.152, 0.035), (0.144, 0.030)], "TN_Plastic_White", seg=n, cap0=False, cap1=False)
+            mb.lathe([(0.144, 0.030), (0.140, 0.010), (0.132, -0.030)], "TN_Rubber", seg=n, cap0=False, cap1=False)
+            mb.lathe([(0.142, 0.022), (0.118, 0.034), (0.070, 0.044), (0.0, 0.047)], "TN_Plastic_Black", seg=n, cap0=False, cap1=False)
+        mb.rbox((0.168, -0.326, 0.372), (0.192, -0.312, 0.438), "TN_Plastic_White", r=0.006, seg=2)
+        mb.rbox((0.150, -0.292, 0.060), (0.262, -0.284, 0.150), "TN_Plastic_White", r=0.008, seg=2)      # trappe du filtre
+        mb.box((-0.29, -0.2865, 0.180), (0.29, -0.2845, 0.1835), "TN_Plastic_Black")
+        mb.sweep([(0.18, 0.29, 0.70), (0.19, 0.325, 0.55), (0.14, 0.330, 0.20), (0.02, 0.325, 0.03), (-0.10, 0.31, 0.02)], 0.015, "TN_Rubber", seg=7)       # tuyau
+    cale(mb, (0.6, 0.635, 0.84), f)
+
+
+def cartes(mb):
+    """Partie de cartes sur une caisse de bois retournée : planches clouées, cartes cornées, verre de thé, jetons."""
+    B = "TN_Wood_Raw"
+
+    def f(mb):
+        r = rnd_de("cartes")
+        for i in range(4):
+            mb.box((-0.26 + r.uniform(0, 0.004), -0.205 + i * 0.1035, 0.415), (0.26 - r.uniform(0, 0.005), -0.205 + i * 0.1035 + 0.099, 0.429 + r.uniform(0, 0.002)), B)
+        for s in (-1, 1):
+            for i in range(3):                                                # côtés à claire-voie
+                z = 0.015 + i * 0.138
+                mb.box((-0.25, s * 0.196 - 0.006, z), (0.25, s * 0.196 + 0.006, z + 0.105 + r.uniform(-0.006, 0.006)), B)
+                mb.box((s * 0.250 - 0.006, -0.19, z), (s * 0.250 + 0.006, 0.19, z + 0.105 + r.uniform(-0.006, 0.006)), B)
+        for x in (-1, 1):
+            for y in (-1, 1):
+                mb.box((x * 0.227 - 0.016, y * 0.173 - 0.016, 0.0), (x * 0.227 + 0.016, y * 0.173 + 0.016, 0.414), B)
+        def carte(x, y, z, a, k, c):
+            u0, v0 = (k % 4) / 4 + 0.004, 0.5 * (1 - k // 4) + 0.004
+            V = [(-0.0285 + 0.057 * i / 2, -0.0435 + 0.087 * j / 2, c * (abs(i - 1) + abs(j - 1)) * 0.0016) for j in range(3) for i in range(3)]
+            q = [(j * 3 + i, j * 3 + i + 1, j * 3 + i + 4, j * 3 + i + 3) for j in range(2) for i in range(2)]
+            with mb.at(x, y, z, rz=a):
+                mb.image([(V, q, [[(u0 + 0.242 * (n % 3) / 2, v0 + 0.492 * (n // 3) / 2) for n in t] for t in q])], "TN_Scan_cartes")
+        for i, (x, y, a) in enumerate(((-0.02, 0.01, 12), (0.03, -0.015, -28), (0.005, 0.045, 65), (-0.065, -0.03, 100), (0.07, 0.035, 8))):
+            carte(x, y, 0.4318 + i * 0.0012, a, i, r.uniform(0.2, 1))
+        for k, (x, y, a) in enumerate(((-0.17, -0.12, 20), (0.17, 0.115, 200), (0.165, -0.125, 95))):      # mains posées en éventail, dos visible
+            for i in range(4):
+                carte(x + 0.011 * i * math.cos(math.radians(a)), y + 0.011 * i * math.sin(math.radians(a)), 0.4318 + i * 0.0012, a + i * 9 - 14, 7, r.uniform(0, 1))
+        for x, y in ((-0.185, 0.115), (0.075, 0.150)):                         # verres de thé
+            with mb.at(x, y, 0.431):
+                mb.lathe([(0.0, 0.004), (0.017, 0.0), (0.019, 0.003), (0.0215, 0.052), (0.0195, 0.052), (0.0175, 0.006), (0.0, 0.006)], "TN_Glass", seg=14, cap0=False, cap1=False)
+                mb.lathe([(0.0175, 0.007), (0.0188, 0.036), (0.0, 0.036)], "TN_The", seg=12, cap0=False, cap1=False)
+    cale(mb, (0.52, 0.41, None), f)
+
+
+def touret(mb):
+    """Touret de câble : joues en planches jointives cerclées, fût en douves, tirants boulonnés, reste de câble."""
+    B = "TN_Wood_Raw"
+
+    def f(mb):
+        r = rnd_de("touret")
+        for z, h in ((0.0, 0.046), (0.624, 0.046)):
+            for i in range(7):                                                # planches de la joue, arrondies au bout
+                w = 0.90 / 7
+                y0, y1 = -0.45 + i * w + 0.0016, -0.45 + (i + 1) * w - 0.0016
+                X = lambda y: math.sqrt(max(0.0, 0.45 ** 2 - y * y))
+                m = [y0 + (y1 - y0) * k / 4 for k in range(5)]
+                e = r.uniform(-0.0015, 0.0015)
+                pts = [(X(y), y) for y in m] + [(-X(y), y) for y in reversed(m)]
+                q = [p for k, p in enumerate(pts) if math.dist(p, pts[k - 1]) > 0.002]
+                mb.prism(q, z + e, z + h + e, B, plane="XY")
+        for i in range(16):                                                   # douves
+            a = 2 * PI * i / 16
+            with mb.at(0.192 * math.cos(a), 0.192 * math.sin(a), 0, rz=math.degrees(a)):
+                mb.box((-0.009, -0.0362, 0.044), (0.009 + r.uniform(0, 0.003), 0.0362, 0.627), B)
+        for i in range(3):
+            a = 2 * PI * i / 3 + 0.5
+            x, y = 0.145 * math.cos(a), 0.145 * math.sin(a)
+            mb.cyl((x, y, 0.668), (x, y, 0.6725), 0.024, "TN_Rust", seg=12)
+            mb.cyl((x, y, 0.6725), (x, y, 0.682), 0.0115, "TN_Rust", seg=6, smooth=False)
+        with mb.at(0, 0, 0.6705):
+            mb.lathe([(0.052, 0.0), (0.052, 0.003), (0.036, 0.003), (0.034, -0.02)], "TN_Rust", seg=16, cap0=False, cap1=False)
+            mb.lathe([(0.035, 0.0008), (0.0, 0.0008)], "TN_Plastic_Black", seg=12, cap0=False, cap1=False)
+        P = [(0.214 * math.cos(0.42 * i), 0.214 * math.sin(0.42 * i), 0.062 + 0.0021 * i) for i in range(46)]
+        mb.sweep(P + [(0.24, 0.12, 0.13), (0.31, 0.19, 0.062), (0.36, 0.20, 0.058)], 0.0145, "TN_Plastic_Black", seg=6)
+    cale(mb, (0.9, 0.9, 0.67), f)

@@ -151,7 +151,7 @@ MATIERES = {
     "TN_Tile_Brown": _m("M_Tile_Brown", "Tile_White", (0.36, 0.17, 0.08), rug=0.2),
     "TN_Tile_Cement": _m("M_Tile_Cement", "Tile_Cement", rug=0.5), "TN_Tile_Checker": _m("M_Tile_Checker", "Tile_Checker", rug=0.3),
     "TN_Tile_Facade": _m("M_Tile_Facade", "Tile_Facade", rug=0.4), "TN_Tile_Sky": _m("M_Tile_Sky", "Tile_Sky", rug=0.2),
-    "TN_Roof_Clay": _m("M_Roof_Clay", "Roof_Clay", rug=0.8), "TN_Terracotta": _m("M_Terracotta", "Terracotta", (0.72, 0.36, 0.22), rug=0.8),
+    "TN_Roof_Clay": _m("M_Roof_Clay", "Roof_Clay", rug=0.8), "TN_Terracotta": _m("M_Terracotta", "Terracotta", (0.66, 0.385, 0.265), rug=0.8),
     "TN_Ceramic_White": _m("M_Ceramic_White", "Glaze", (0.94, 0.93, 0.90), rug=0.25),
     **{"TN_Glaze_" + k: _m("M_Glaze_" + k, "Glaze", t, rug=0.2) for k, t in (("Blue", (0.10, 0.27, 0.50)), ("Green", (0.10, 0.42, 0.24)), ("Yellow", (0.86, 0.62, 0.12)), ("Brown", (0.36, 0.17, 0.08)))},
     # --- métaux --- #
@@ -241,7 +241,7 @@ for _r in RAMEAUX:                                                      # rameau
     MATIERES["TN_Ram_" + _r] = _m("M_Ram_" + _r, "Ram_" + _r, rug=0.6)
 
 # objets scannés (cuire_scans.py) : clé -> (scan, couleur de remplacement, seulement la peinture verte)
-SCANS = {"TN_Scan_" + n: (n, None, False) for n in ("clim", "clim_rouille", "fut", "carton", "ciment", "tele", "pneu", "ardoise", "sac", "chaise", "chaise_b", "borne", "citron", "pomme", "figue", "pasteque", "pain", "ballon", "pot_a", "pot_b", "pot_c", "pot_bleu", "jerrican", "balai", "canon", "panier", "panier_b", "pelle", "caillou", "caillou_b", "caisse_plastique", "etagere", "poissons", "journaux", "produits")}
+SCANS = {"TN_Scan_" + n: (n, None, False) for n in ("clim", "clim_rouille", "fut", "carton", "ciment", "tele", "pneu", "ardoise", "sac", "chaise", "chaise_b", "borne", "citron", "pomme", "figue", "pasteque", "pain", "ballon", "pot_a", "pot_b", "pot_c", "pot_bleu", "jerrican", "balai", "canon", "panier", "panier_b", "pelle", "caillou", "caillou_b", "caisse_plastique", "etagere", "poissons", "journaux", "cartes", "produits")}
 SCANS.update({"TN_Scan_canape": ("canape", (0.31, 0.19, 0.13), False), "TN_Scan_armoire": ("armoire", (0.60, 0.61, 0.58), True), "TN_Scan_armoire_Creme": ("armoire", (0.84, 0.82, 0.74), True)})
 SCANS.update({"TN_Scan_orange": ("citron", (0.98, 0.55, 0.08), False), "TN_Scan_melon": ("citron", (0.93, 0.76, 0.22), False), "TN_Scan_tomate": ("pomme", (0.78, 0.15, 0.09), False), "TN_Scan_figue_mure": ("figue", (0.84, 0.43, 0.16), False)})
 SCANS.update({f"TN_Scan_pot_{c}": (n, t, False) for c, n, t in (("vert", "pot_a", (0.16, 0.36, 0.24)), ("ocre", "pot_b", (0.80, 0.52, 0.20)), ("terre", "pot_c", (0.72, 0.38, 0.24)), ("ciel", "pot_a", (0.30, 0.55, 0.74)))})

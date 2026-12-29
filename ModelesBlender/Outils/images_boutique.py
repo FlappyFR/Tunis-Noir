@@ -130,7 +130,45 @@ def produits():
     finir("Scan_produits", a, 0.42, "16 emballages inventés, étiquettes vides, photos libres", ["https://polyhaven.com (CC0)", "photos FDA (domaine public)"])
 
 
+def cartes():
+    """Jeu de cartes usé : 7 faces et 1 dos (4 x 2). Points dessinés, papier photographié, coins sales."""
+    w, h = 256, 384
+    p = photo("Anc_Cardboard/couleur.jpg", 0, 0, 1, 1, 4 * w, 2 * h)
+    a = np.repeat((p.mean(-1) / p.mean())[..., None], 3, -1) * np.array([0.80, 0.775, 0.70], F)
+    y, x = np.mgrid[0:h, 0:w].astype(F)
+
+    def signe(k, cx, cy, t, bas):
+        u, v = (x - cx) / t, (y - cy) / t * (-1 if bas else 1)
+        if k == 0:                                                       # carreau
+            return np.abs(u) * 1.25 + np.abs(v) < 0.95
+        o = lambda a0, b0, r: (u - a0) ** 2 + (v - b0) ** 2 < r * r
+        if k == 1:                                                       # coeur
+            return o(-0.42, -0.35, 0.48) | o(0.42, -0.35, 0.48) | ((np.abs(u) * 1.02 + v < 0.92) & (v > -0.22))
+        if k == 2:                                                       # pique
+            return o(-0.42, 0.25, 0.44) | o(0.42, 0.25, 0.44) | ((np.abs(u) - v * 0.92 < 0.92) & (v < 0.18) & (np.abs(u) < 0.86 + v)) | ((np.abs(u) < 0.10 + 0.32 * (v - 0.2)) & (v > 0.2) & (v < 0.95))
+        return o(0, -0.42, 0.42) | o(-0.45, 0.16, 0.42) | o(0.45, 0.16, 0.42) | ((np.abs(u) < 0.10 + 0.32 * (v - 0.1)) & (v > 0) & (v < 0.95))
+    P = {1: [(0, 0)], 3: [(0, -1), (0, 0), (0, 1)], 4: [(-1, -1), (1, -1), (-1, 1), (1, 1)], 5: [(-1, -1), (1, -1), (0, 0), (-1, 1), (1, 1)], 6: [(-1, -1), (1, -1), (-1, 0), (1, 0), (-1, 1), (1, 1)], 7: [(-1, -1), (1, -1), (0, -0.5), (-1, 0), (1, 0), (-1, 1), (1, 1)], 2: [(0, -1), (0, 1)]}
+    for i, (n, k) in enumerate(((7, 0), (1, 2), (5, 1), (3, 3), (6, 2), (4, 0), (2, 1), (0, 0))):
+        y0, x0 = (i // 4) * h, (i % 4) * w
+        c = a[y0:y0 + h, x0:x0 + w]
+        if n:
+            m = np.zeros((h, w), bool)
+            for q, z in P[n]:
+                m |= signe(k, 128 + q * 58, 192 + z * 112, 27 if n > 1 else 58, z > 0)
+            m |= signe(k, 26, 34, 13, False) | signe(k, w - 26, h - 34, 13, True)
+            e = np.array([0.58, 0.05, 0.05] if k < 2 else [0.05, 0.05, 0.055], F)
+        else:                                                            # dos : losanges croisés dans un cadre
+            f = (x > 18) & (x < w - 18) & (y > 18) & (y < h - 18)
+            m = f & ((((x + y) % 22 < 4) | ((x - y) % 22 < 4)) | (x < 25) | (x > w - 25) | (y < 25) | (y > h - 25) | ((((x + 11) % 22 - 11) ** 2 + ((y) % 22 - 11) ** 2) < 9))
+            e = np.array([0.50, 0.07, 0.08], F)
+        m = lisser(m.astype(F), 0.8)[..., None]
+        c[:] = c * (1 - m * 0.94) + e * m * 0.94
+        b = np.minimum(np.minimum(x, w - x), np.minimum(y, h - y))
+        s = np.clip(1 - b / 26, 0, 1) * (0.35 + 0.65 * bruit(h, w, 30, 80 + i, 3)) * 0.5 + 0.10 * bruit(h, w, 90, 90 + i, 3)
+        c[:] = c * (1 - s[..., None] * np.array([0.35, 0.42, 0.52], F))
+    finir("Scan_cartes", a, 0.45, "sept cartes à jouer et un dos : points dessinés, papier photographié", ["ambientCG (CC0)"])
+
+
 if __name__ == "__main__":
-    croute()
-    journaux()
-    produits()
+    for f in (sys.argv[1:] or ["croute", "journaux", "produits", "cartes"]):
+        globals()[f]()

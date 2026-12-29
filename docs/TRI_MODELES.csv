@@ -439,22 +439,22 @@ LAND_Station_Platform_W400;LAND;À habiller;4;3,08;0,953;108;8000;"bonne forme ;
 LAND_Station_Shelter_W600;LAND;À habiller;6;3,24;3,3;2902;8000;"bonne forme ; UV, matières, arêtes et usure à refaire"
 LAND_Station_Track_W300;LAND;À habiller;3;2,6;0,435;1384;8000;"bonne forme ; UV, matières, arêtes et usure à refaire"
 LIFE_BroomBucket;LIFE;À remplacer;0,68;0,492;1,3227;248;900;"meilleure source : wooden_broom / wooden_bucket_01 (Poly Haven, CC0) ; dimensions et nom gardés"
-LIFE_CableSpool;LIFE;À habiller;0,9;0,9;0,67;460;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
-LIFE_CardGame;LIFE;À habiller;0,52;0,41;0,4425;232;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+LIFE_CableSpool;LIFE;À habiller;0,9;0,9;0,67;460;1900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+LIFE_CardGame;LIFE;À habiller;0,52;0,41;0,4425;232;1300;"bonne forme ; UV, matières, arêtes et usure à refaire"
 LIFE_CardboardBoxes;LIFE;À remplacer;1,5925;0,6357;0,6825;160;900;"meilleure source : cardboard_box_01 (Poly Haven, CC0) ; dimensions et nom gardés"
-LIFE_DoorstepShoes;LIFE;À habiller;0,8292;0,3334;0,0655;476;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+LIFE_DoorstepShoes;LIFE;À habiller;0,8292;0,3334;0,0655;476;2600;"bonne forme ; UV, matières, arêtes et usure à refaire"
 LIFE_Football;LIFE;À habiller;0,22;0,2216;0,22;412;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
 LIFE_Jerrycans;LIFE;À remplacer;0,8582;0,243;0,4416;516;1400;"meilleure source : plastic_jerrycan (Poly Haven, CC0) ; dimensions et nom gardés"
-LIFE_KanounBrazier;LIFE;À habiller;0,38;0,38;0,33;577;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
-LIFE_MarketTrolley;LIFE;À habiller;0,44;0,33;1,0156;248;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+LIFE_KanounBrazier;LIFE;À habiller;0,38;0,38;0,33;577;2200;"bonne forme ; UV, matières, arêtes et usure à refaire"
+LIFE_MarketTrolley;LIFE;À habiller;0,44;0,33;1,0156;248;1900;"bonne forme ; UV, matières, arêtes et usure à refaire"
 LIFE_OldSofa;LIFE;À remplacer;1,9;0,9223;0,8555;1068;900;"meilleure source : sofa_02 (Poly Haven, CC0) ; dimensions et nom gardés"
 LIFE_OldTelevision;LIFE;À remplacer;0,64;0,485;0,9516;403;900;"meilleure source : Television_01 (Poly Haven, CC0) ; dimensions et nom gardés"
-LIFE_OldWashingMachine;LIFE;À simplifier;0,6;0,635;0,84;1024;900;1024 triangles pour 900 : relief fin à passer dans les images
+LIFE_OldWashingMachine;LIFE;À habiller;0,6;0,635;0,84;1024;1700;"bonne forme ; UV, matières, arêtes et usure à refaire"
 LIFE_Pallets;LIFE;À refaire;1,2536;0,8917;0,267;1616;900;silhouette trop raide ou trop régulière
 LIFE_StreetGoal;LIFE;À simplifier;2,47;0,7547;1,6436;1380;900;1380 triangles pour 900 : relief fin à passer dans les images
 LIFE_Tyres;LIFE;À remplacer;1,2516;0,684;0,7339;1400;1900;"meilleure source : old_tyre (Poly Haven, CC0) ; dimensions et nom gardés"
 LIFE_WashBasin;LIFE;À habiller;1,02;0,7485;0,28;467;2600;"bonne forme ; UV, matières, arêtes et usure à refaire"
-LIFE_WaterJar;LIFE;À habiller;0,4972;0,484;1,0726;666;900;"bonne forme ; UV, matières, arêtes et usure à refaire"
+LIFE_WaterJar;LIFE;À habiller;0,4972;0,484;1,0726;666;1700;"bonne forme ; UV, matières, arêtes et usure à refaire"
 PLANT_Agave;PLANT;À refaire;2,0657;1,9374;0,893;3152;1500;silhouette trop raide ou trop régulière
 PLANT_Agave_Flowering_H350;PLANT;À refaire;1,8049;1,6004;3,4272;2964;1500;silhouette trop raide ou trop régulière
 PLANT_Bougainvillea_Canopy_W300;PLANT;À refaire;3,7073;3,1876;1,3737;516;2000;silhouette trop raide ou trop régulière
