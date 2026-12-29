@@ -1,13 +1,33 @@
 # Journal de travail (depuis la nuit du 26 décembre 2026)
 
+## Bilan : les routes et les ponts de toute La Goulette (29 décembre 2026)
+
+Sources : `LA_GOULETTE_ROUTES.md` et l'export OpenStreetMap, lus en entier. Détail dans `docs/VILLE.md`.
+
+- **Toutes les rues refaites** : carrefours arrondis d'un seul morceau, îlots et ronds-points gardés, bordures, caniveaux, ruelles creusées au milieu, marquages usés, passages du TGM à plat, ralentisseurs.
+- **Ponts du canal de Khereddine** : ils n'existaient pas, on ne pouvait pas aller à Khereddine en voiture. Cinq ponts routiers et deux pour le TGM. Place réelle ; hauteur et parapets provisoires.
+- **603 bâtiments ajoutés**, contours vus par satellite. Hauteurs mesurées partout où c'est possible.
+- **Réseau pour la circulation** : 650 rues reliées, avec sens uniques, stops et priorités. 89 laissées de côté. Aucune voiture ne roule d'office.
+- **Essais** : tous les groupes de La Goulette réussis sur la version finale, conduite sur les passages du TGM et les ralentisseurs comprise. Avenue à l'arrêt : 6,6 ms par image. À 130 km/h : 16,6 ms en moyenne, 2 images de plus de 34 ms.
+
+### À savoir
+
+- **À vérifier par l'équipe** : 107 rues trop étroites ou qui passent dans un bâtiment, et 48 coins de murs de la carte qui avancent de plus de 50 cm sur une chaussée, jusqu'à 2,5 m impasse Remada. Rien n'a été déplacé. Liste avec les positions dans `docs/Cartes/RAPPORT_VILLE.md`.
+- **Écartés** : deux contours satellite, S084 et S269, posés surtout sur une rue. 28 autres ont été recoupés pour laisser passer la rue.
+- **Corrigé, vieux défaut de la nage** : déplacé pile au moment d'entrer dans l'eau, le personnage restait figé. Un essai refait ce cas.
+- **Corrigé** : près d'un ralentisseur, le milieu de la rue s'affaissait de 2 à 3 cm et la bosse paraissait trop haute.
+- **Panneaux de circulation** : leurs places sont dans `docs/Cartes/SIGNALISATION.csv`, aucun n'est posé en 3D.
+- **Le PC a planté, très probablement à cause de moi**, dans la nuit du 28 au 29 décembre. Un de mes calculs de sol tournait sans fin et Unity a pris 30 Go de mémoire. Aucun fichier abîmé. Ce calcul a maintenant une limite fixe, il a été essayé hors d'Unity sur 400 cas tordus, et un gardien met Unity en pause au-dessus de 8 Go.
+- **Exports OpenStreetMap** (`export (1).geojson` et `export.osm`, ce dernier du 29 décembre, rien de nouveau dedans) : leurs 804 rues de La Goulette sont les mêmes que celles du jeu. Le reste est hors de la ville et n'a pas été pris, comme le grand pont Radès-La Goulette.
+
 ## Bilan : les rues de La Goulette, d'après le document PGES
 
 Source : PGES du projet de voirie et de drainage, commune de La Goulette, octobre 2017, 87 pages lues, photos comprises. Détail dans `docs/VILLE.md`.
 
 - **Chaque rue a un nom, en français et en arabe** : 212 rues. 90 viennent de la carte, 1 du document, **121 sont inventés** et marqués comme tels. Les 278 petits accès disent quelle rue ils desservent.
-- **648 plaques de rue provisoires** : 384 sur des murs, 178 poteaux qui en portent une ou deux. En arabe et en français. Tout tient dans deux prefabs, à remplacer par le modèle Blender (mode d'emploi dans `docs/VILLE.md`).
+- **655 plaques de rue provisoires** : 434 sur des murs, 156 poteaux qui en portent une ou deux. En arabe et en français. Tout tient dans deux prefabs, à remplacer par le modèle Blender (mode d'emploi dans `docs/VILLE.md`).
 - **Nom à vérifier** : la carte écrit « Impasse Apolon » en français et « نهج مجردة » (Medjerda) en arabe pour la même rue. Je n'ai pas choisi à ta place.
-- **Dossier d'urbanisme lu.** Données publiques téléchargées pour La Goulette : 605 bâtiments manquants trouvés, 973 hauteurs mesurées ou connues. Carte à valider dans `docs/Cartes/CARTE_A_VALIDER.html`. La 3D n'est pas touchée avant l'accord de l'équipe.
+- **Dossier d'urbanisme lu.** Données publiques téléchargées pour La Goulette : 605 bâtiments manquants trouvés, 973 hauteurs mesurées ou connues. Carte dans `docs/Cartes/CARTE_A_VALIDER.html`. Appliqué à toute la ville le 29 décembre.
 - **Largeurs du document retrouvées dans le jeu**, mesurées d'une bordure à l'autre : République, Mohamed Ali, Skolly et Travail 6 m, Bahreïn 8 m, à 5 cm près.
 - **État des rues** : bitume propre, usé ou en écailles, 36 nids-de-poule de 3 à 6 cm qui se remplissent quand il pleut, béton fissuré rue de Soliman, bordures rouges et blanches avenue de la République.
 - **Maisons de plain-pied** : c'était 0 dans les quartiers d'habitation, alors que le document dit « la majorité ». Maintenant 62 % à La Goulette Neuve, 67 % à Khereddine, 52 % à la Petite Sicile. Seulement 35 % au Casino, où les maisons sont collées à des immeubles.

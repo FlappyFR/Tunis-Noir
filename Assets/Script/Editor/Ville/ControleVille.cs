@@ -80,7 +80,9 @@ public static class ControleVille
         {
             var dans = t.ligne.Select(p => (p, b: bat.Autour(p, 0.01).FirstOrDefault(x => Geo.Dedans(x.contour, p) && !x.cours.Any(k => Geo.Dedans(k, p))))).Where(x => x.b != null).ToList(); if (dans.Count > 0) Dire(t, dans[0].p, $"passe dans le bâtiment {dans[0].b.id}{(dans[0].b.source == "" ? "" : ", contour vu par satellite")}"); else if (t.voie.classe <= ClasseVoie.Habitation && t.chaussee < 3) Dire(t, t.ligne[t.ligne.Count / 2], $"seulement {t.chaussee.ToString("0.0", I)} m entre les murs");
         }
-        return $"\n## Rues à vérifier : {n}\n\n" + s;
+        // Un coin de mur de la carte qui avance sur la chaussée : ni la rue ni le bâtiment n'est déplacé, l'équipe tranche
+        var coins = new List<(double de, string quoi)>(); foreach (var b in plan.batiments) { double pire = 0.5; string quoi = null; Geo.Boite(b.contour, out var a, out var c); foreach (var t in plan.troncons.Where(t => !t.voie.pont && t.voie.classe != ClasseVoie.Pietonne)) { double demi = t.chaussee * 0.5; if (!t.ligne.Any(p => p.x > a.x - demi - 6 && p.x < c.x + demi + 6 && p.z > a.z - demi - 6 && p.z < c.z + demi + 6)) continue; foreach (var p in b.contour) { double d = demi - Geo.ALigne(t.ligne, p); if (d <= pire) continue; pire = d; quoi = $"- {(t.voie.RueOuDesservie == "" ? "sans nom" : t.voie.RueOuDesservie)} en {p.x.ToString("0", I)}, {p.z.ToString("0", I)} : le bâtiment {b.id} avance de {d.ToString("0.0", I)} m sur la chaussée\n"; } } if (quoi != null) coins.Add((pire, quoi)); }
+        return $"\n## Rues à vérifier : {n}\n\n" + s + $"\n## Coins de murs qui avancent de plus de 50 cm sur une chaussée : {coins.Count}\n\n" + string.Concat(coins.OrderByDescending(x => x.de).Take(150).Select(x => x.quoi));
     }
 
     /// <summary>Les tests de la carte et du sol qui se mesurent sans jouer (docs/BATIMENTS.md et docs/TERRAIN.md, « Tests »).</summary>

@@ -547,6 +547,19 @@ public static class EssaisNage
     }
 
     // ------------------------------------------------------------------
+    /// <summary>L'eau disparaît pendant qu'il y entre : le jeu l'a déplacé, ou le quartier s'est rangé. Il ressort de la nage, rien ne se bloque.</summary>
+    [Essai("NageSansEau", 359)]
+    public static async Awaitable EauDisparue(Banc b)
+    {
+        var n = Le<Nage>(b); Le<Apnee>(b).Remettre();
+        await b.Placer(Point(5f, Eau + 3f, 14f));
+        bool entre = await b.Jusqua(() => n.EnCours && n.Phase == PhaseNage.Entree, 4f) >= 0f;
+        b.Joueur.transform.position = Point(5f, Bord + 0.3f, -5f);
+        Physics.SyncTransforms();
+        await b.Attendre(1.5f);
+        b.Vrai("déplacé en plein plongeon, il ne nage plus et tient debout", entre && !n.EnCours && !n.TeteSousLEau && b.Moteur.AuSol, $"entré {entre}, nage {n.EnCours}, au sol {b.Moteur.AuSol}, y {b.Pos.y - Bassin.y:0.00}");
+    }
+
     [Essai("PhotosNage", 990)]
     public static async Awaitable Photos(Banc b)
     {

@@ -47,7 +47,7 @@ public class Nage : MonoBehaviour
     public float Fond { get; private set; }
     public Vector3 Vitesse => vitesse;
     /// <summary>La tête est sous l'eau : il retient son souffle.</summary>
-    public bool TeteSousLEau => etat.EnCours && (Phase == PhaseNage.Dessous || (Phase == PhaseNage.Canard && etatTemps > 0.35f) || (Phase == PhaseNage.Entree && Milieu.y + 0.6f < Eau.Surface));
+    public bool TeteSousLEau => etat.EnCours && (Phase == PhaseNage.Dessous || (Phase == PhaseNage.Canard && etatTemps > 0.35f) || (Phase == PhaseNage.Entree && Eau != null && Milieu.y + 0.6f < Eau.Surface));
     /// <summary>Il nage vite (crawl, ou battements sous l'eau).</summary>
     public bool Rapide { get; private set; }
     /// <summary>Il donne une direction, au lieu de se laisser glisser.</summary>
