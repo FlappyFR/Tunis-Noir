@@ -1,5 +1,7 @@
 # Ce que contient la bibliothèque de façades, et ce qui manque
 
+> Cette page décrit l'**ancienne** bibliothèque, celle que le jeu utilise encore. La nouvelle, faite pour La Goulette, comble presque tous ces manques : `INVENTAIRE_GOULETTE.csv` et `Planches_Goulette/`.
+
 Bibliothèque de l'équipe, lue sur une copie, jamais modifiée. Liste complète : `INVENTAIRE_PIECES.csv`. Images : `Planches/`, 24 pièces par planche.
 
 - **906 pièces** : murs 37, décors de façade 73, fenêtres 402 (dont 352 vitres, entières ou cassées), portes 53, garages 32, volets 82, clôtures 43, garde-corps et grilles 73, balcons 19, toits 46, détails 31, gabarits 15.

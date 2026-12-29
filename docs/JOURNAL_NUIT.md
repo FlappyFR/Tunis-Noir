@@ -98,6 +98,20 @@ Les deux documents sont codés et envoyés :
 1. `TerrainDeTest.unity`, puis F7 : le panneau coupe ou force chaque effet, un par un.
 2. Dans le téléphone : Réglages, puis « En voiture ».
 
+## Bibliothèque de La Goulette (Blender, 29 décembre 2026)
+
+**Prête dans Blender, pas encore branchée dans le jeu.** La ville utilise toujours les anciennes pièces.
+
+- Fichier : `Modeles 3D/ArchiLibrary_Goulette/Source/ArchiLibrary_Goulette.blend`. L'original `ArchiLibrary_Blender` n'a pas été modifié.
+- **1 006 modèles différents** : 310 anciens refaits, 696 nouveaux. L'original comptait 906 pièces, mais 328 vrais modèles une fois retirées les copies ouvertes, fermées, fixes et cassées.
+- Une seule version par objet, qui s'ouvre. 72 modèles ont d'autres couleurs possibles, sans copie.
+- Vitres transparentes et séparées. 9 vitres déjà cassées pour les maisons délabrées, au lieu de 790.
+- 84 textures 2K (6 en 4K) avec normale et relief, toutes CC0 : `TEXTURES_GOULETTE.csv`. Aucune texture fabriquée.
+- Listes : `INVENTAIRE_GOULETTE.csv`, `OBJETS_DES_PHOTOS.md`. Images : `Planches_Goulette/`.
+- Contrôlé dans Blender : 21 lots, 0 défaut. Contrôlé dans un projet Unity vide : 105 modèles importés, tailles, formes abîmées, collisions et niveaux de détail justes (les écarts signalés venaient de l'essai lui-même : boîte sombre non comptée, mouvements comptés deux fois).
+- Retirés : 15 gabarits de bâtiments gris, que le jeu n'utilise pas.
+- **Reste à faire** : adapter `ImportPieces.cs` et `Catalogue.cs` aux nouveaux noms, ouvrir les volets et rideaux par le code, ajouter les nouvelles matières. Il manque la véranda d'angle en aluminium (photo 42).
+
 ## Bilan précédent : corps, réactions aux balles, téléphone
 
 Tout ce que tu as demandé est codé et envoyé, sauf le taxi et la livraison, que tu as reportés :

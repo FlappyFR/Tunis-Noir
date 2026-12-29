@@ -1,0 +1,85 @@
+﻿texture;source;lien;taille_reelle_m;pixels;version_4k;cartes;relief_cm;licence;matieres
+Wall_Plaster;ambientCG;https://ambientcg.com/a/Plaster001;2;2048;oui;couleur, normale, relief, occlusion + rugosité + métal;0.4;CC0;M_Wall_Plaster M_Wall_Blue_Light
+Wall_Plaster_Accent;ambientCG;https://ambientcg.com/a/Plaster007;2.4;2048;oui;couleur, normale, relief, occlusion + rugosité + métal;0.4;CC0;M_Wall_Plaster_Accent M_Wall_Blue_Mid M_Wall_Blue_Grey
+Wall_Peeling;Poly Haven;https://polyhaven.com/a/cracked_concrete_wall;1.6;2048;oui;couleur, normale, relief, occlusion + rugosité + métal;1;CC0;M_Wall_Peeling
+Wall_Damaged;Poly Haven;https://polyhaven.com/a/damaged_plaster;1.85;2048;oui;couleur, normale, relief, occlusion + rugosité + métal;2;CC0;M_Wall_Damaged
+Wall_Roughcast;Poly Haven;https://polyhaven.com/a/white_stucco_02;1.8;2048;non;couleur, normale, relief, occlusion + rugosité + métal;0.8;CC0;M_Wall_Roughcast
+Plaster_Trim;Poly Haven;https://polyhaven.com/a/white_plaster_02;1;2048;non;couleur, normale, relief, occlusion + rugosité + métal;0.2;CC0;M_Plaster_Trim M_Paint_Blue M_Paint_Red M_Paint_White M_Paint_Yellow M_Paint_Black M_Paint_Ochre
+Plaster_Patch;Poly Haven;https://polyhaven.com/a/plaster_grey_04;1.5;2048;non;couleur, normale, relief, occlusion + rugosité + métal;0.4;CC0;M_Plaster_Patch
+Concrete;Poly Haven;https://polyhaven.com/a/concrete_wall_008;2.7;2048;oui;couleur, normale, relief, occlusion + rugosité + métal;0.4;CC0;M_Concrete
+Brick;ambientCG;https://ambientcg.com/a/Bricks080A;1.5;2048;oui;couleur, normale, relief, occlusion + rugosité + métal;1.2;CC0;M_Brick
+Brick_Old;Poly Haven;https://polyhaven.com/a/red_brick_plaster_patch_02;1.5;2048;non;couleur, normale, relief, occlusion + rugosité + métal;2;CC0;M_Brick_Old
+Stone;Poly Haven;https://polyhaven.com/a/sandstone_blocks_08;3;2048;non;couleur, normale, relief, occlusion + rugosité + métal;1.5;CC0;M_Stone
+Stone_Rubble;Poly Haven;https://polyhaven.com/a/yellow_stone_wall;2;2048;non;couleur, normale, relief, occlusion + rugosité + métal;4;CC0;M_Stone_Rubble
+Stone_Cladding;ambientCG;https://ambientcg.com/a/Bricks034;1.9;2048;non;couleur, normale, relief, occlusion + rugosité + métal;1;CC0;M_Stone_Cladding
+Stone_Cut;ambientCG;https://ambientcg.com/a/Concrete048;1.6;2048;non;couleur, normale, relief, occlusion + rugosité + métal;0.2;CC0;M_Stone_Cut
+Tile_Deco;ambientCG;https://ambientcg.com/a/Tiles099;0.8;2048;non;couleur, normale, relief, occlusion + rugosité + métal;0.15;CC0;M_Tile_Deco
+Tile_Deco_B;ambientCG;https://ambientcg.com/a/Tiles100;0.8;2048;non;couleur, normale, relief, occlusion + rugosité + métal;0.15;CC0;M_Tile_Deco_B
+Tile_Deco_C;ambientCG;https://ambientcg.com/a/Tiles103;0.8;2048;non;couleur, normale, relief, occlusion + rugosité + métal;0.15;CC0;M_Tile_Deco_C
+Tile_Deco_D;ambientCG;https://ambientcg.com/a/Tiles101;0.8;2048;non;couleur, normale, relief, occlusion + rugosité + métal;0.15;CC0;M_Tile_Deco_D
+Tile_Blue;ambientCG;https://ambientcg.com/a/GlazedTerracotta002;0.6;2048;non;couleur, normale, relief, occlusion + rugosité + métal;0.2;CC0;M_Tile_Blue
+Tile_White;ambientCG;https://ambientcg.com/a/GlazedTerracotta003;0.6;2048;non;couleur, normale, relief, occlusion + rugosité + métal;0.2;CC0;M_Tile_White M_Tile_Green M_Tile_Yellow M_Tile_Brown M_Ceramic_White M_Ice
+Tile_Floor;Poly Haven;https://polyhaven.com/a/terrazzo_tiles;2;2048;non;couleur, normale, relief, occlusion + rugosité + métal;0.15;CC0;M_Tile_Floor
+Tile_Cement;ambientCG;https://ambientcg.com/a/Tiles131;1.5;2048;non;couleur, normale, relief, occlusion + rugosité + métal;0.1;CC0;M_Tile_Cement
+Tile_Checker;ambientCG;https://ambientcg.com/a/Tiles012;1.6;2048;non;couleur, normale, relief, occlusion + rugosité + métal;0.15;CC0;M_Tile_Checker
+Tile_Facade;Poly Haven;https://polyhaven.com/a/exterior_wall_cladding_02;2;2048;non;couleur, normale, relief, occlusion + rugosité + métal;0.4;CC0;M_Tile_Facade
+Tile_Sky;ambientCG;https://ambientcg.com/a/Tiles132A;1;2048;non;couleur, normale, relief, occlusion + rugosité + métal;0.2;CC0;M_Tile_Sky
+Roof_Clay;ambientCG;https://ambientcg.com/a/RoofingTiles014B;2.9;2048;non;couleur, normale, relief, occlusion + rugosité + métal;4;CC0;M_Roof_Clay
+Roof_Glazed;ambientCG;https://ambientcg.com/a/RoofingTiles014B;2.9;2048;non;couleur, normale, relief, occlusion + rugosité + métal;4;CC0;M_Tile_Roof
+Terracotta;ambientCG;https://ambientcg.com/a/Clay001;0.6;2048;non;couleur, normale, relief, occlusion + rugosité + métal;0.1;CC0;M_Terracotta M_Food_Bread
+Aluminium;ambientCG;https://ambientcg.com/a/Plastic013A;0.6;2048;non;couleur, normale, relief, occlusion + rugosité + métal;0.02;CC0;M_Aluminium M_Aluminium_Brown M_Panel_Blue
+Aluminium_Dark;ambientCG;https://ambientcg.com/a/Metal046A;0.8;2048;non;couleur, normale, relief, occlusion + rugosité + métal;0.02;CC0;M_Aluminium_Dark
+Metal_Dark;ambientCG;https://ambientcg.com/a/Metal041A;0.8;2048;non;couleur, normale, relief, occlusion + rugosité + métal;0.05;CC0;M_Metal_Dark M_Metal_Gold M_Metal_Brass M_Fish
+Metal_Painted;ambientCG;https://ambientcg.com/a/PaintedMetal010;1.2;2048;non;couleur, normale, relief, occlusion + rugosité + métal;0.05;CC0;M_Metal_Painted M_Metal_White M_Metal_Green M_Metal_Red M_Metal_Yellow M_Metal_Black M_Metal_Grey M_Metal_Brown
+Metal_Galvanized;ambientCG;https://ambientcg.com/a/Metal014;1.2;2048;non;couleur, normale, relief, occlusion + rugosité + métal;0.03;CC0;M_Metal_Galvanized
+Rust;ambientCG;https://ambientcg.com/a/Rust003;1;2048;non;couleur, normale, relief, occlusion + rugosité + métal;0.15;CC0;M_Rust
+Shutter_Steel;Poly Haven;https://polyhaven.com/a/painted_metal_shutter;2;2048;non;couleur, normale, relief, occlusion + rugosité + métal;1.2;CC0;M_PVC_Shutter M_Shutter_Steel M_Shutter_Steel_Blue M_Shutter_Steel_White M_Shutter_Alu
+Shutter_Rusty;Poly Haven;https://polyhaven.com/a/rusted_shutter;1.8;2048;non;couleur, normale, relief, occlusion + rugosité + métal;1.2;CC0;M_Shutter_Rusty
+Corrugated;Poly Haven;https://polyhaven.com/a/corrugated_iron;1.12;2048;non;couleur, normale, relief, occlusion + rugosité + métal;1.8;CC0;M_Corrugated
+Corrugated_Old;ambientCG;https://ambientcg.com/a/CorrugatedSteel005;1.8;2048;non;couleur, normale, relief, occlusion + rugosité + métal;2;CC0;M_Corrugated_Old
+Grille_Curtain;ambientCG;https://ambientcg.com/a/SheetMetal002;0.4;2048;non;couleur, normale, relief, occlusion + rugosité + métal;0.2;CC0;M_Grille_Curtain
+Fence_Mesh;ambientCG;https://ambientcg.com/a/Fence003;0.6;2048;non;couleur, normale, relief, occlusion + rugosité + métal;0.3;CC0;M_Fence_Mesh M_Net
+Fence_Welded;ambientCG;https://ambientcg.com/a/Fence008A;1;2048;non;couleur, normale, relief, occlusion + rugosité + métal;0.3;CC0;M_Fence_Welded
+Paint_Door;ambientCG;https://ambientcg.com/a/PaintedWood001;1;2048;non;couleur, normale, relief, occlusion + rugosité + métal;0.15;CC0;M_Paint_Door M_Wood_Brown
+Wood_Shutter;ambientCG;https://ambientcg.com/a/PaintedWood008A;1.2;2048;non;couleur, normale, relief, occlusion + rugosité + métal;0.2;CC0;M_Wood_Shutter
+Wood;Poly Haven;https://polyhaven.com/a/stained_pine;0.9;2048;non;couleur, normale, relief, occlusion + rugosité + métal;0.1;CC0;M_Wood
+Wood_Dark;Poly Haven;https://polyhaven.com/a/dark_wood;2;2048;non;couleur, normale, relief, occlusion + rugosité + métal;0.1;CC0;M_Wood_Dark
+Wood_Planks;Poly Haven;https://polyhaven.com/a/weathered_planks;2;2048;non;couleur, normale, relief, occlusion + rugosité + métal;0.8;CC0;M_Wood_Planks M_Wood_Raw
+Wood_White;ambientCG;https://ambientcg.com/a/PaintedWood006C;1.2;2048;non;couleur, normale, relief, occlusion + rugosité + métal;0.15;CC0;M_Wood_White M_Wood_Green M_Wood_Sky M_Wood_Red
+Roof_Membrane;Poly Haven;https://polyhaven.com/a/bitumen;4;2048;non;couleur, normale, relief, occlusion + rugosité + métal;0.3;CC0;M_Roof_Membrane
+Plastic;ambientCG;https://ambientcg.com/a/Plastic010;0.6;2048;non;couleur, normale, relief, occlusion + rugosité + métal;0.02;CC0;M_Plastic M_Sign M_Plastic_Red M_Plastic_Blue M_Plastic_Green M_Plastic_Yellow M_Plastic_Brown M_Plastic_Orange
+Plastic_Dark;ambientCG;https://ambientcg.com/a/Plastic018A;0.6;2048;non;couleur, normale, relief, occlusion + rugosité + métal;0.03;CC0;M_Plastic_Dark M_Leaf_Core M_Agave M_Cactus M_Food_Orange M_Food_Red M_Food_Green M_Food_Yellow
+Plastic_Tank;ambientCG;https://ambientcg.com/a/Plastic008;0.8;2048;non;couleur, normale, relief, occlusion + rugosité + métal;0.02;CC0;M_Plastic_Tank
+Solar_Panel;ambientCG;https://ambientcg.com/a/SolarPanel003;1.3;2048;non;couleur, normale, relief, occlusion + rugosité + métal;0.05;CC0;M_Solar_Panel
+Rubber;ambientCG;https://ambientcg.com/a/Rubber004;0.75;2048;non;couleur, normale, relief, occlusion + rugosité + métal;0.05;CC0;M_Rubber
+Fabric_Canvas;ambientCG;https://ambientcg.com/a/Fabric061;0.4;2048;non;couleur, normale, relief, occlusion + rugosité + métal;0.05;CC0;M_Fabric_White M_Fabric_Red M_Fabric_Blue M_Fabric_Green M_Fabric_Beige M_Fabric_Black M_Net_Core
+Fabric_Stripes;ambientCG;https://ambientcg.com/a/Fabric076;1;2048;non;couleur, normale, relief, occlusion + rugosité + métal;0.05;CC0;M_Fabric_Stripes
+Fabric_Check;ambientCG;https://ambientcg.com/a/Fabric055;0.5;2048;non;couleur, normale, relief, occlusion + rugosité + métal;0.05;CC0;M_Fabric_Check
+Fabric_Check_Blue;ambientCG;https://ambientcg.com/a/Fabric056;0.5;2048;non;couleur, normale, relief, occlusion + rugosité + métal;0.05;CC0;M_Fabric_Check_Blue
+Fabric_Linen;Poly Haven;https://polyhaven.com/a/rough_linen;0.5;2048;non;couleur, normale, relief, occlusion + rugosité + métal;0.05;CC0;M_Fabric_Linen M_Fabric_Pink M_Fabric_Sky
+Fabric_Towel;Poly Haven;https://polyhaven.com/a/terry_cloth;0.5;2048;non;couleur, normale, relief, occlusion + rugosité + métal;0.2;CC0;M_Fabric_Towel
+Rug;ambientCG;https://ambientcg.com/a/Carpet015;0.6;2048;non;couleur, normale, relief, occlusion + rugosité + métal;0.4;CC0;M_Rug
+Rug_Pattern;ambientCG;https://ambientcg.com/a/Carpet005;0.8;2048;non;couleur, normale, relief, occlusion + rugosité + métal;0.4;CC0;M_Rug_Pattern
+Wicker;ambientCG;https://ambientcg.com/a/Wicker011A;0.35;2048;non;couleur, normale, relief, occlusion + rugosité + métal;0.4;CC0;M_Wicker
+Reed;ambientCG;https://ambientcg.com/a/Bamboo002B;1.8;2048;non;couleur, normale, relief, occlusion + rugosité + métal;0.8;CC0;M_Reed
+Thatch;Poly Haven;https://polyhaven.com/a/thatch_roof_angled;0.9;2048;non;couleur, normale, relief, occlusion + rugosité + métal;1.5;CC0;M_Thatch
+Rope;ambientCG;https://ambientcg.com/a/Rope001;0.2;2048;non;couleur, normale, relief, occlusion + rugosité + métal;0.4;CC0;M_Rope
+Cardboard;ambientCG;https://ambientcg.com/a/Paper006;0.6;2048;non;couleur, normale, relief, occlusion + rugosité + métal;0.03;CC0;M_Cardboard
+Palm_Bark;Poly Haven;https://polyhaven.com/a/palm_bark;1.5;2048;non;couleur, normale, relief, occlusion + rugosité + métal;1.5;CC0;M_Palm_Bark
+Palm_Trunk;Poly Haven;https://polyhaven.com/a/palm_tree_bark;1.3;2048;non;couleur, normale, relief, occlusion + rugosité + métal;0.8;CC0;M_Palm_Trunk
+Bark;ambientCG;https://ambientcg.com/a/Bark007;1;2048;non;couleur, normale, relief, occlusion + rugosité + métal;1.5;CC0;M_Bark
+Leaf_Oval;ambientCG;https://ambientcg.com/a/LeafSet022;1;2048;non;couleur, normale, relief, occlusion + rugosité + métal;0.05;CC0;M_Leaf_Oval M_Petal_Pink M_Petal_Red M_Leaf_Dead
+Leaf_Small;ambientCG;https://ambientcg.com/a/LeafSet001;1;2048;non;couleur, normale, relief, occlusion + rugosité + métal;0.05;CC0;M_Leaf_Small M_Leaf_Olive
+Leaf_Sprig;ambientCG;https://ambientcg.com/a/LeafSet005;1;2048;non;couleur, normale, relief, occlusion + rugosité + métal;0.05;CC0;M_Leaf_Sprig
+Leaf_Vine;ambientCG;https://ambientcg.com/a/LeafSet017;1;2048;non;couleur, normale, relief, occlusion + rugosité + métal;0.05;CC0;M_Leaf_Vine
+Leaf_Blade;ambientCG;https://ambientcg.com/a/Foliage001;1;2048;non;couleur, normale, relief, occlusion + rugosité + métal;0.05;CC0;M_Leaf_Dry_Palm M_Leaf_Blade
+Leaf_Dry;ambientCG;https://ambientcg.com/a/Foliage002;1;2048;non;couleur, normale, relief, occlusion + rugosité + métal;0.05;CC0;M_Leaf_Dry
+Leaf_Grass;ambientCG;https://ambientcg.com/a/Foliage006;1;2048;non;couleur, normale, relief, occlusion + rugosité + métal;0.05;CC0;M_Leaf_Grass
+Flower;ambientCG;https://ambientcg.com/a/FlowerSet001;1;2048;non;couleur, normale, relief, occlusion + rugosité + métal;0.05;CC0;M_Flower M_Leaf_Mimosa M_Petal_White
+Marble_White;ambientCG;https://ambientcg.com/a/Marble001;1.6;2048;non;couleur, normale, relief, occlusion + rugosité + métal;0.02;CC0;M_Marble_White
+Marble_Dark;ambientCG;https://ambientcg.com/a/Marble016;1.6;2048;non;couleur, normale, relief, occlusion + rugosité + métal;0.02;CC0;M_Marble_Dark
+Granite;ambientCG;https://ambientcg.com/a/Granite001B;1;2048;non;couleur, normale, relief, occlusion + rugosité + métal;0.02;CC0;M_Granite
+Sand;Poly Haven;https://polyhaven.com/a/sand_02;2;2048;non;couleur, normale, relief, occlusion + rugosité + métal;1;CC0;M_Sand M_Soil
+Rubble;Poly Haven;https://polyhaven.com/a/concrete_debris;2;2048;non;couleur, normale, relief, occlusion + rugosité + métal;5;CC0;M_Rubble
+Interior_Floor;ambientCG;https://ambientcg.com/a/Tiles139;2;2048;non;couleur, normale, relief, occlusion + rugosité + métal;0.1;CC0;M_Interior_Floor
+Interior;ambientCG;https://ambientcg.com/a/PaintedPlaster017;2;2048;non;couleur, normale, relief, occlusion + rugosité + métal;0.2;CC0;M_Interior

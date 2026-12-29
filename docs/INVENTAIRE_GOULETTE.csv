@@ -1,0 +1,1007 @@
+﻿nom;categorie;origine;largeur_m;profondeur_m;hauteur_m;triangles;triangles_loin;pieces_mobiles;formes_abimees;couleurs;matieres;repere_goulette;fichier
+AWN_Basket_W160;Stores;nouveau;1.62;0.81;0.85;840;338;;Charge_Eau Vent;6;M_Fabric_Red M_Metal_White;non;Awnings/AWN_Basket_W160.fbx
+AWN_Folding_W240;Stores;nouveau;2.46;1.32;0.89;1344;216;;Charge_Eau Vent Replie;6;M_Fabric_Red M_Metal_White;oui;Awnings/AWN_Folding_W240.fbx
+AWN_Folding_W360;Stores;nouveau;3.66;1.32;0.89;1680;264;;Charge_Eau Vent Replie;6;M_Fabric_Red M_Metal_White;oui;Awnings/AWN_Folding_W360.fbx
+AWN_GlassMarquee_W200;Stores;nouveau;2.04;1.13;0.78;1152;132;;;1;M_Metal_Dark M_Glass;non;Awnings/AWN_GlassMarquee_W200.fbx
+AWN_Reed_W240;Stores;nouveau;2.50;1.32;0.89;644;96;;;1;M_Reed M_Wood_Planks;oui;Awnings/AWN_Reed_W240.fbx
+AWN_ShadeSail_W400;Stores;nouveau;4.60;3.41;0.83;624;144;;Charge_Eau Vent;3;M_Fabric_White M_Metal_Galvanized;non;Awnings/AWN_ShadeSail_W400.fbx
+AWN_SheetLeanTo_W300;Stores;nouveau;3.00;1.61;0.85;1520;84;;;1;M_Corrugated M_Metal_Galvanized;non;Awnings/AWN_SheetLeanTo_W300.fbx
+AWN_Terrace_W400;Stores;nouveau;4.06;2.66;2.95;2066;224;;Charge_Eau Vent;6;M_Fabric_White M_Metal_White;oui;Awnings/AWN_Terrace_W400.fbx
+AWN_Terrace_W600;Stores;nouveau;6.06;3.06;2.95;3544;296;;Charge_Eau Vent;6;M_Fabric_White M_Metal_White;oui;Awnings/AWN_Terrace_W600.fbx
+AWN_Terrace_Winter_W400;Stores;nouveau;4.06;2.66;2.95;2258;248;;Charge_Eau Vent;6;M_Fabric_White M_Metal_White M_Glass_Frosted;oui;Awnings/AWN_Terrace_Winter_W400.fbx
+AWN_Torn_W300;Stores;nouveau;3.02;1.01;1.00;1688;296;;;3;M_Rust M_Fabric_Stripes;non;Awnings/AWN_Torn_W300.fbx
+BALC_Balconette_W160_D050;Balcons;refait;1.66;0.53;0.70;648;156;;;1;M_Plaster_Trim M_Tile_Floor;non;Balconies/BALC_Balconette_W160_D050.fbx
+BALC_Balconette_W300_D060;Balcons;refait;3.06;0.63;0.70;908;212;;;1;M_Plaster_Trim M_Tile_Floor;non;Balconies/BALC_Balconette_W300_D060.fbx
+BALC_Chamfered_W300_D100;Balcons;refait;3.00;1.00;0.17;71;71;;;1;M_Concrete M_Tile_Floor;non;Balconies/BALC_Chamfered_W300_D100.fbx
+BALC_Consoles_W180_D100;Balcons;nouveau;1.84;1.03;0.64;270;270;;;1;M_Plaster_Trim M_Tile_Floor;oui;Balconies/BALC_Consoles_W180_D100.fbx
+BALC_Consoles_W300_D100;Balcons;nouveau;3.04;1.03;0.64;270;270;;;1;M_Plaster_Trim M_Tile_Floor;oui;Balconies/BALC_Consoles_W300_D100.fbx
+BALC_Continuous_W600_D090;Balcons;nouveau;6.04;0.92;0.61;194;194;;;1;M_Concrete M_Tile_Floor M_Plaster_Trim M_Wall_Plaster;non;Balconies/BALC_Continuous_W600_D090.fbx
+BALC_Corbels_W300_D100;Balcons;refait;3.04;1.02;0.77;152;152;;;1;M_Concrete M_Tile_Floor M_Wall_Plaster_Accent;non;Balconies/BALC_Corbels_W300_D100.fbx
+BALC_Corner_L200_D100;Balcons;nouveau;3.03;3.03;0.17;107;107;;;1;M_Concrete M_Tile_Floor M_Plaster_Trim;non;Balconies/BALC_Corner_L200_D100.fbx
+BALC_Deep_W300_D150;Balcons;refait;3.04;1.52;0.18;98;98;;;1;M_Concrete M_Tile_Floor M_Plaster_Trim;non;Balconies/BALC_Deep_W300_D150.fbx
+BALC_EdgeBeam_W300_D100;Balcons;refait;3.00;1.00;0.41;102;102;;;1;M_Concrete M_Tile_Floor M_Wall_Plaster;non;Balconies/BALC_EdgeBeam_W300_D100.fbx
+BALC_French_PF140x220;Balcons;nouveau;1.44;0.27;0.96;1096;312;;;1;M_Metal_Dark;non;Balconies/BALC_French_PF140x220.fbx
+BALC_HalfMoon_W190;Balcons;nouveau;2.00;0.88;1.36;2826;758;;;1;M_Plaster_Trim M_Metal_Dark;non;Balconies/BALC_HalfMoon_W190.fbx
+BALC_Loggia_W300_D120;Balcons;nouveau;3.00;1.20;3.27;258;258;;;1;M_Wall_Plaster M_Tile_Floor;non;Balconies/BALC_Loggia_W300_D120.fbx
+BALC_MuretClaustra_W300_D100;Balcons;refait;3.04;1.03;1.23;498;498;;;1;M_Concrete M_Tile_Floor M_Plaster_Trim M_Wall_Plaster;non;Balconies/BALC_MuretClaustra_W300_D100.fbx
+BALC_MuretSolid_W300_D100;Balcons;refait;3.04;1.03;1.23;102;102;;;1;M_Concrete M_Tile_Floor M_Plaster_Trim M_Wall_Plaster;non;Balconies/BALC_MuretSolid_W300_D100.fbx
+BALC_Narrow_W150_D050;Balcons;refait;1.54;0.52;0.18;98;98;;;1;M_Concrete M_Tile_Floor M_Plaster_Trim;non;Balconies/BALC_Narrow_W150_D050.fbx
+BALC_Narrow_W300_D050;Balcons;refait;3.04;0.52;0.18;98;98;;;1;M_Concrete M_Tile_Floor M_Plaster_Trim;non;Balconies/BALC_Narrow_W300_D050.fbx
+BALC_Planter_W240_D100;Balcons;nouveau;2.46;1.32;0.50;176;176;;;1;M_Wall_Plaster M_Tile_Floor M_Soil;non;Balconies/BALC_Planter_W240_D100.fbx
+BALC_Prow_W300_D110;Balcons;refait;3.00;1.10;0.21;92;92;;;1;M_Concrete M_Tile_Floor M_Plaster_Trim;non;Balconies/BALC_Prow_W300_D110.fbx
+BALC_Rounded_W300_D110;Balcons;nouveau;3.04;1.15;1.17;2326;718;;;1;M_Wall_Plaster M_Plaster_Trim M_Paint_Blue M_Metal_White;non;Balconies/BALC_Rounded_W300_D110.fbx
+BALC_Rounded_W300_D120;Balcons;refait;3.00;1.20;0.15;124;124;;;1;M_Concrete;non;Balconies/BALC_Rounded_W300_D120.fbx
+BALC_SideFinsCovered_W300_D100;Balcons;refait;3.00;1.05;3.15;62;62;;;1;M_Concrete M_Tile_Floor M_Wall_Plaster M_Wall_Plaster_Accent;non;Balconies/BALC_SideFinsCovered_W300_D100.fbx
+BALC_SideFins_W300_D100;Balcons;refait;3.00;1.00;1.25;114;114;;;1;M_Concrete M_Tile_Floor M_Wall_Plaster;non;Balconies/BALC_SideFins_W300_D100.fbx
+BALC_Simple_W150_D100;Balcons;refait;1.54;1.02;0.18;98;98;;;1;M_Concrete M_Tile_Floor M_Plaster_Trim;non;Balconies/BALC_Simple_W150_D100.fbx
+BALC_Simple_W300_D100;Balcons;refait;3.04;1.02;0.18;98;98;;;1;M_Concrete M_Tile_Floor M_Plaster_Trim;non;Balconies/BALC_Simple_W300_D100.fbx
+BALC_WoodBrackets_W240_D090;Balcons;nouveau;2.39;0.90;0.67;948;948;;;1;M_Wood_Planks M_Wood_Brown;non;Balconies/BALC_WoodBrackets_W240_D090.fbx
+DET_AC_Split_Large;Détails;refait;0.95;0.51;1.74;1935;410;;;1;M_Plastic M_Plastic_Dark M_Metal_Dark M_Metal_Galvanized;non;Details/DET_AC_Split_Large.fbx
+DET_AC_Split_Small;Détails;refait;0.78;0.44;1.59;1507;314;;;1;M_Plastic M_Plastic_Dark M_Metal_Dark M_Metal_Galvanized;non;Details/DET_AC_Split_Small.fbx
+DET_AC_Window;Détails;refait;0.66;0.56;0.78;752;752;;;1;M_Plastic M_Metal_Dark M_Metal_Galvanized;non;Details/DET_AC_Window.fbx
+DET_Awning_Concrete;Détails;refait;1.54;0.62;0.14;88;88;;;1;M_Wall_Plaster M_Plaster_Trim;non;Details/DET_Awning_Concrete.fbx
+DET_Awning_Metal;Détails;refait;1.80;0.78;0.47;632;36;;;1;M_Corrugated_Old M_Metal_Dark;non;Details/DET_Awning_Metal.fbx
+DET_Awning_ShopFabric;Détails;refait;2.80;1.01;0.71;1200;200;;;1;M_Metal_Dark M_Fabric_Red M_Metal_Galvanized;non;Details/DET_Awning_ShopFabric.fbx
+DET_Awning_Tiled;Détails;refait;1.74;0.83;0.61;784;46;;;1;M_Wood_Dark M_Roof_Clay M_Terracotta;non;Details/DET_Awning_Tiled.fbx
+DET_Cable_Horizontal_3m;Détails;refait;3.00;0.04;0.07;276;36;;;1;M_Plastic_Dark;non;Details/DET_Cable_Horizontal_3m.fbx
+DET_Cable_Sagging_3m;Détails;refait;3.06;0.35;0.53;680;680;;;1;M_Plastic_Dark M_Metal_Galvanized;non;Details/DET_Cable_Sagging_3m.fbx
+DET_Cable_Vertical_3m;Détails;refait;0.09;0.04;3.00;276;36;;;1;M_Plastic_Dark;non;Details/DET_Cable_Vertical_3m.fbx
+DET_Conduit_3m;Détails;refait;0.13;0.06;3.00;200;12;;;1;M_Plastic;non;Details/DET_Conduit_3m.fbx
+DET_Dish_Wall_Large;Détails;refait;0.84;0.85;0.78;620;256;;;1;M_Metal_Galvanized M_Plastic M_Plastic_Dark;non;Details/DET_Dish_Wall_Large.fbx
+DET_Dish_Wall_Small;Détails;refait;0.60;0.76;0.56;596;256;;;1;M_Metal_Galvanized M_Plastic M_Plastic_Dark;non;Details/DET_Dish_Wall_Small.fbx
+DET_DoorBell;Détails;nouveau;0.06;0.02;0.09;76;48;;;1;M_Plastic M_Plastic_Dark;non;Details/DET_DoorBell.fbx
+DET_DoorCurtain;Détails;nouveau;1.12;0.07;2.11;316;36;;;5;M_Metal_Galvanized M_Fabric_Stripes;oui;Details/DET_DoorCurtain.fbx
+DET_DoorCurtain_Strips;Détails;nouveau;0.96;0.04;2.08;776;232;;;1;M_Wood_Brown M_Plastic_Blue M_Plastic M_Plastic_Red M_Plastic_Yellow M_Plastic_Green;non;Details/DET_DoorCurtain_Strips.fbx
+DET_DoorMat;Détails;nouveau;0.60;0.40;0.02;28;28;;;1;M_Thatch;non;Details/DET_DoorMat.fbx
+DET_DrainPipe_3m;Détails;refait;0.12;0.13;3.00;308;12;;;1;M_Plastic M_Metal_Galvanized;non;Details/DET_DrainPipe_3m.fbx
+DET_DrainPipe_Offset;Détails;refait;0.10;0.43;0.80;228;60;;;1;M_Plastic;non;Details/DET_DrainPipe_Offset.fbx
+DET_ElectricMeterBox;Détails;refait;0.50;0.21;0.60;735;211;;;1;M_Plastic M_Glass M_Metal_Dark;non;Details/DET_ElectricMeterBox.fbx
+DET_ExhaustDuct_Zinc_H400;Détails;nouveau;0.54;0.54;4.36;2684;791;;Choc;1;M_Metal_Galvanized M_Metal_Dark;non;Details/DET_ExhaustDuct_Zinc_H400.fbx
+DET_ExhaustVent_Kitchen;Détails;refait;0.34;0.09;0.34;192;192;;;1;M_Plastic;non;Details/DET_ExhaustVent_Kitchen.fbx
+DET_Gargoyle_Spout;Détails;refait;0.09;0.46;0.15;76;20;;;1;M_Plastic;non;Details/DET_Gargoyle_Spout.fbx
+DET_GasBottle;Détails;refait;0.30;0.29;0.66;408;166;;;1;M_Plastic_Tank M_Metal_Galvanized;non;Details/DET_GasBottle.fbx
+DET_GasWaterHeater;Détails;refait;0.36;0.24;1.49;1030;102;;;1;M_Plastic M_Metal_Galvanized M_Plastic_Dark M_Metal_Painted;non;Details/DET_GasWaterHeater.fbx
+DET_HouseNumber_Plate;Détails;refait;0.22;0.01;0.16;216;216;;;1;M_Plastic M_Tile_Deco;non;Details/DET_HouseNumber_Plate.fbx
+DET_Intercom_Panel;Détails;refait;0.14;0.04;0.26;503;383;;;1;M_Aluminium_Dark M_Metal_Galvanized M_Plastic;non;Details/DET_Intercom_Panel.fbx
+DET_Mailbox;Détails;refait;0.38;0.12;0.32;338;208;;;1;M_Metal_Painted M_Metal_Dark M_Metal_Galvanized;non;Details/DET_Mailbox.fbx
+DET_Planter_Box;Détails;refait;1.24;0.12;0.53;330;330;;;1;M_Metal_Painted;non;Details/DET_Planter_Box.fbx
+DET_ShopSign_Board;Détails;refait;2.06;0.05;0.66;768;768;;;1;M_Sign M_Plastic;non;Details/DET_ShopSign_Board.fbx
+DET_StreetLamp_Wall;Détails;refait;0.28;1.25;0.40;952;190;;;1;M_Metal_Dark M_Glass_Frosted M_Light_Emissive;non;Details/DET_StreetLamp_Wall.fbx
+DET_WallLight_Bar;Détails;refait;0.30;0.06;0.07;172;172;;;1;M_Metal_Dark M_Light_Emissive;non;Details/DET_WallLight_Bar.fbx
+DET_WallLight_Lantern;Détails;refait;0.20;0.32;0.26;384;216;;;1;M_Metal_Dark M_Glass_Frosted M_Light_Emissive;non;Details/DET_WallLight_Lantern.fbx
+DET_WaterMeterBox;Détails;refait;0.40;0.16;0.30;300;154;;;1;M_Metal_Painted M_Metal_Dark;non;Details/DET_WaterMeterBox.fbx
+DET_WaterPipe_Valve;Détails;refait;0.62;0.09;1.30;504;24;;;1;M_Metal_Galvanized M_Metal_Dark M_Sign;non;Details/DET_WaterPipe_Valve.fbx
+DET_WindowCage;Détails;refait;1.43;0.15;1.50;580;116;;;1;M_Metal_Dark;non;Details/DET_WindowCage.fbx
+DOOR_ArchedBlue_D2150x240;Portes et marches;nouveau;1.78;0.33;2.56;4974;650;Leaf_L Leaf_R Handle_R;Enfonce Arrache Choc_Bas Choc_Centre Force Tordu Gonfle;1;M_Stone M_Wood_Dark M_Wall_Plaster M_Paint_Door M_Metal_Dark M_Glass M_Paint_Blue M_Metal_Brass M_Interior;oui;Doors/Frames/DOOR_ArchedBlue_D2150x240.fbx
+DOOR_ArchedBlue_D3180x280;Portes et marches;nouveau;2.08;0.33;2.96;5522;650;Leaf_L Leaf_R Handle_R;Enfonce Arrache Choc_Bas Choc_Centre Force Tordu Gonfle;1;M_Stone M_Wood_Dark M_Wall_Plaster M_Paint_Door M_Metal_Dark M_Glass M_Paint_Blue M_Metal_Brass M_Interior;oui;Doors/Frames/DOOR_ArchedBlue_D3180x280.fbx
+DOOR_ArchedWood_D1100x220;Portes et marches;refait;1.25;0.38;2.34;3862;326;Leaf_L Handle_L;Enfonce Arrache Choc_Bas Choc_Centre Force Tordu Gonfle;1;M_Stone M_Wood_Dark M_Plaster_Trim M_Wood M_Metal_Dark M_Interior;non;Doors/Frames/DOOR_ArchedWood_D1100x220.fbx
+DOOR_Armored_D1100x220;Portes et marches;nouveau;1.10;0.28;2.22;1568;136;Leaf_L Handle_L;Choc_Bas Choc_Centre Force Tordu Gonfle;1;M_Stone M_Metal_Brown M_Wood_Brown M_Metal_Galvanized M_Metal_Brass M_Metal_Dark M_Interior;non;Doors/Frames/DOOR_Armored_D1100x220.fbx
+DOOR_DecoSurround_D1100x220;Portes et marches;refait;1.76;0.31;2.58;1616;228;Leaf_L Handle_L;Choc_Bas Choc_Centre Force Tordu Gonfle;1;M_Stone M_Wood_Dark M_Wood M_Metal_Galvanized M_Metal_Dark M_Interior;non;Doors/Frames/DOOR_DecoSurround_D1100x220.fbx
+DOOR_DoubleWoodGlazed_D2150x240;Portes et marches;refait;1.60;0.28;2.42;2458;270;Leaf_L Leaf_R Handle_R;Choc_Bas Choc_Centre Force Tordu Gonfle;1;M_Stone M_Wood_Dark M_Wood M_Metal_Galvanized M_Glass M_Metal_Dark M_Interior;non;Doors/Frames/DOOR_DoubleWoodGlazed_D2150x240.fbx
+DOOR_GlazedAlu_D1100x220;Portes et marches;refait;1.10;0.28;2.22;2378;258;Leaf_L Handle_L;Choc_Bas Choc_Centre Force Tordu;1;M_Stone M_Aluminium M_Plastic_Dark M_Metal_Galvanized M_Glass M_Metal_Dark M_Interior;non;Doors/Frames/DOOR_GlazedAlu_D1100x220.fbx
+DOOR_HalfGlazed_D1100x220;Portes et marches;nouveau;1.10;0.28;2.22;1664;152;Leaf_L Handle_L;Choc_Bas Choc_Centre Force Tordu Gonfle;1;M_Stone M_Wood_Green M_Metal_Galvanized M_Glass M_Metal_Dark M_Interior;non;Doors/Frames/DOOR_HalfGlazed_D1100x220.fbx
+DOOR_HallGlazed_D2150x240;Portes et marches;nouveau;1.60;0.29;2.42;3558;486;Leaf_L Leaf_R;Choc_Bas Choc_Centre Force Tordu;1;M_Stone M_Aluminium_Brown M_Glass M_Plastic_Dark M_Metal_Galvanized M_Interior;non;Doors/Frames/DOOR_HallGlazed_D2150x240.fbx
+DOOR_HallGlazed_D3180x280;Portes et marches;nouveau;1.90;0.29;2.82;2694;486;Leaf_L Leaf_R;Choc_Bas Choc_Centre Force Tordu;1;M_Stone M_Aluminium_Brown M_Glass M_Plastic_Dark M_Metal_Galvanized M_Interior;non;Doors/Frames/DOOR_HallGlazed_D3180x280.fbx
+DOOR_IronFlower_D1100x220;Portes et marches;nouveau;1.10;0.28;2.22;4120;196;Leaf_L Handle_L;Choc_Bas Choc_Centre Force Tordu;1;M_Stone M_Metal_Brown M_Metal_Dark M_Glass M_Metal_Galvanized M_Interior;non;Doors/Frames/DOOR_IronFlower_D1100x220.fbx
+DOOR_Keyhole_D2150x240;Portes et marches;nouveau;1.82;0.33;2.89;3976;388;Leaf_L Leaf_R Handle_R;Enfonce Arrache Choc_Bas Choc_Centre Force Tordu Gonfle;1;M_Wall_Plaster M_Stone_Cut M_Tile_Deco M_Wood_Dark M_Tile_Deco_B M_Stone M_Paint_Door M_Metal_Dark M_Metal_Brass M_Interior;oui;Doors/Frames/DOOR_Keyhole_D2150x240.fbx
+DOOR_LouvredBlue_D1100x220;Portes et marches;nouveau;1.10;0.28;2.22;2778;166;Leaf_L Leaf_R Handle_R;Choc_Bas Choc_Centre Force Tordu Gonfle;1;M_Stone M_Wood_Sky M_Metal_Galvanized M_Metal_Dark M_Interior;non;Doors/Frames/DOOR_LouvredBlue_D1100x220.fbx
+DOOR_LouvredBlue_D2150x240;Portes et marches;nouveau;1.60;0.28;2.42;2722;166;Leaf_L Leaf_R Handle_R;Choc_Bas Choc_Centre Force Tordu Gonfle;1;M_Stone M_Wood_Sky M_Metal_Galvanized M_Metal_Dark M_Interior;non;Doors/Frames/DOOR_LouvredBlue_D2150x240.fbx
+DOOR_MetalDouble_D2150x240;Portes et marches;refait;1.60;0.28;2.42;4602;806;Leaf_L Leaf_R Handle_R;Choc_Bas Choc_Centre Force Tordu;1;M_Stone M_Metal_Painted M_Metal_Dark M_Glass M_Metal_Galvanized M_Interior;non;Doors/Frames/DOOR_MetalDouble_D2150x240.fbx
+DOOR_MetalGrille_D1100x220;Portes et marches;refait;1.10;0.28;2.22;2750;382;Leaf_L Handle_L;Choc_Bas Choc_Centre Force Tordu;1;M_Stone M_Metal_Painted M_Metal_Dark M_Metal_Galvanized M_Glass M_Interior;non;Doors/Frames/DOOR_MetalGrille_D1100x220.fbx
+DOOR_ModernFlush_D1100x220;Portes et marches;refait;1.10;0.28;2.22;1332;120;Leaf_L Handle_L;Choc_Bas Choc_Centre Force Tordu Gonfle;1;M_Stone M_Aluminium_Dark M_Glass M_Wood_Dark M_Metal_Galvanized M_Metal_Dark M_Interior;non;Doors/Frames/DOOR_ModernFlush_D1100x220.fbx
+DOOR_PanelFanlight_D2150x240;Portes et marches;refait;1.60;0.28;2.42;2668;468;Leaf_L Handle_L;Choc_Bas Choc_Centre Force Tordu Gonfle;1;M_Stone M_Wood_Dark M_Glass M_Wood M_Plastic_Dark M_Metal_Galvanized M_Metal_Dark M_Interior;non;Doors/Frames/DOOR_PanelFanlight_D2150x240.fbx
+DOOR_PanelWood_D1100x220;Portes et marches;refait;1.10;0.28;2.22;1482;186;Leaf_L Handle_L;Choc_Bas Choc_Centre Force Tordu Gonfle;1;M_Stone M_Wood_Dark M_Wood M_Metal_Galvanized M_Metal_Dark M_Interior;non;Doors/Frames/DOOR_PanelWood_D1100x220.fbx
+DOOR_PlankOld_D1100x220;Portes et marches;nouveau;1.10;0.28;2.22;1242;186;Leaf_L;Choc_Bas Choc_Centre Force Tordu Gonfle;1;M_Stone M_Wood_Planks M_Metal_Dark M_Metal_Brass M_Metal_Galvanized M_Interior;non;Doors/Frames/DOOR_PlankOld_D1100x220.fbx
+DOOR_PlankOld_DR80x200;Portes et marches;nouveau;0.90;0.28;2.02;1070;174;Leaf_L;Choc_Bas Choc_Centre Force Tordu Gonfle;1;M_Stone M_Wood_Planks M_Metal_Dark M_Metal_Brass M_Metal_Galvanized M_Interior;non;Doors/Frames/DOOR_PlankOld_DR80x200.fbx
+DOOR_RoofSheet_DR80x200;Portes et marches;nouveau;0.80;0.16;2.00;2010;102;Leaf_L Handle_L;Choc_Bas Choc_Centre Force Tordu;1;M_Metal_Grey M_Corrugated_Old M_Metal_Galvanized M_Metal_Dark M_Interior;non;Doors/Frames/DOOR_RoofSheet_DR80x200.fbx
+DOOR_ScrollDouble_D2150x240;Portes et marches;nouveau;1.60;0.28;2.42;5728;280;Leaf_L Leaf_R Handle_R;Choc_Bas Choc_Centre Force Tordu;1;M_Stone M_Metal_Black M_Metal_Dark M_Glass M_Metal_Galvanized M_Interior;non;Doors/Frames/DOOR_ScrollDouble_D2150x240.fbx
+DOOR_ScrollDouble_D3180x280;Portes et marches;nouveau;1.90;0.28;2.82;5816;1016;Leaf_L Leaf_R Handle_R;Choc_Bas Choc_Centre Force Tordu;1;M_Stone M_Metal_Black M_Metal_Dark M_Glass M_Metal_Galvanized M_Interior;non;Doors/Frames/DOOR_ScrollDouble_D3180x280.fbx
+DOOR_SheetMetal_D1100x220;Portes et marches;refait;1.00;0.16;2.20;2200;210;Leaf_L Handle_L;Choc_Bas Choc_Centre Force Tordu;1;M_Metal_Dark M_Metal_Painted M_Metal_Galvanized M_Interior;non;Doors/Frames/DOOR_SheetMetal_D1100x220.fbx
+DOOR_Step_Plain_N1_W120;Portes et marches;nouveau;1.23;0.32;0.17;42;42;;;5;M_Concrete;non;Doors/DOOR_Step_Plain_N1_W120.fbx
+DOOR_Step_Plain_N1_W200;Portes et marches;nouveau;2.03;0.32;0.17;42;42;;;5;M_Concrete;non;Doors/DOOR_Step_Plain_N1_W200.fbx
+DOOR_Step_Plain_N2_W120;Portes et marches;nouveau;1.23;0.62;0.33;84;84;;;5;M_Concrete;non;Doors/DOOR_Step_Plain_N2_W120.fbx
+DOOR_Step_Plain_N2_W200;Portes et marches;nouveau;2.03;0.62;0.33;84;84;;;5;M_Concrete;non;Doors/DOOR_Step_Plain_N2_W200.fbx
+DOOR_Step_Plain_N3_W120;Portes et marches;nouveau;1.23;0.92;0.49;126;126;;;5;M_Concrete;non;Doors/DOOR_Step_Plain_N3_W120.fbx
+DOOR_Step_Plain_N3_W200;Portes et marches;nouveau;2.03;0.92;0.49;126;126;;;5;M_Concrete;non;Doors/DOOR_Step_Plain_N3_W200.fbx
+DOOR_Step_Plain_N4_W120;Portes et marches;nouveau;1.23;1.22;0.66;168;168;;;5;M_Concrete;non;Doors/DOOR_Step_Plain_N4_W120.fbx
+DOOR_Step_Plain_N4_W200;Portes et marches;nouveau;2.03;1.22;0.66;168;168;;;5;M_Concrete;non;Doors/DOOR_Step_Plain_N4_W200.fbx
+DOOR_Step_Ramp_W120;Portes et marches;nouveau;1.20;1.94;1.24;820;112;;;1;M_Concrete M_Metal_Galvanized;non;Doors/DOOR_Step_Ramp_W120.fbx
+DOOR_Step_Round_N2_R090;Portes et marches;nouveau;2.40;1.20;0.33;216;216;;;1;M_Tile_Cement;non;Doors/DOOR_Step_Round_N2_R090.fbx
+DOOR_Step_Round_N3_R090;Portes et marches;nouveau;3.00;1.50;0.49;300;300;;;1;M_Tile_Cement;non;Doors/DOOR_Step_Round_N3_R090.fbx
+DOOR_Step_Stair_Straight_H300;Portes et marches;nouveau;4.63;1.01;3.97;2000;494;;;1;M_Concrete M_Tile_Cement M_Wall_Plaster M_Metal_Painted;non;Doors/DOOR_Step_Stair_Straight_H300.fbx
+DOOR_Step_Terrazzo_N2_W120;Portes et marches;nouveau;1.83;0.62;0.33;70;70;;;1;M_Tile_Cement M_Marble_White;non;Doors/DOOR_Step_Terrazzo_N2_W120.fbx
+DOOR_Step_Terrazzo_N2_W200;Portes et marches;nouveau;2.63;0.62;0.33;70;70;;;1;M_Tile_Cement M_Marble_White;non;Doors/DOOR_Step_Terrazzo_N2_W200.fbx
+DOOR_Step_Terrazzo_N3_W120;Portes et marches;nouveau;2.43;0.92;0.49;98;98;;;1;M_Tile_Cement M_Marble_White;non;Doors/DOOR_Step_Terrazzo_N3_W120.fbx
+DOOR_Step_Terrazzo_N3_W200;Portes et marches;nouveau;3.23;0.92;0.49;98;98;;;1;M_Tile_Cement M_Marble_White;non;Doors/DOOR_Step_Terrazzo_N3_W200.fbx
+DOOR_Step_Zellige_N1_W120;Portes et marches;nouveau;1.23;0.32;0.17;52;52;;;1;M_Concrete M_Tile_Cement M_Tile_Deco;non;Doors/DOOR_Step_Zellige_N1_W120.fbx
+DOOR_Step_Zellige_N1_W200;Portes et marches;nouveau;2.03;0.32;0.17;52;52;;;1;M_Concrete M_Tile_Cement M_Tile_Deco;non;Doors/DOOR_Step_Zellige_N1_W200.fbx
+DOOR_Step_Zellige_N2_W120;Portes et marches;nouveau;1.23;0.62;0.33;104;104;;;1;M_Concrete M_Tile_Cement M_Tile_Deco;non;Doors/DOOR_Step_Zellige_N2_W120.fbx
+DOOR_Step_Zellige_N2_W200;Portes et marches;nouveau;2.03;0.62;0.33;104;104;;;1;M_Concrete M_Tile_Cement M_Tile_Deco;non;Doors/DOOR_Step_Zellige_N2_W200.fbx
+DOOR_Step_Zellige_N3_W120;Portes et marches;nouveau;1.23;0.92;0.49;156;156;;;1;M_Concrete M_Tile_Cement M_Tile_Deco;non;Doors/DOOR_Step_Zellige_N3_W120.fbx
+DOOR_Step_Zellige_N3_W200;Portes et marches;nouveau;2.03;0.92;0.49;156;156;;;1;M_Concrete M_Tile_Cement M_Tile_Deco;non;Doors/DOOR_Step_Zellige_N3_W200.fbx
+DOOR_StuddedKhoukha_D2150x240;Portes et marches;refait;2.10;0.28;2.72;4714;184;Leaf_L Leaf_R Wicket Handle_W;Choc_Bas Choc_Centre Force Tordu Gonfle;1;M_Stone M_Wood_Dark M_Paint_Door M_Metal_Dark M_Interior;non;Doors/Frames/DOOR_StuddedKhoukha_D2150x240.fbx
+DOOR_SunDouble_D2150x240;Portes et marches;nouveau;1.60;0.28;2.42;4978;606;Leaf_L Leaf_R Handle_R;Choc_Bas Choc_Centre Force Tordu;1;M_Stone M_Metal_Green M_Metal_Dark M_Glass M_Metal_Galvanized M_Interior;non;Doors/Frames/DOOR_SunDouble_D2150x240.fbx
+DOOR_TallScroll_D3180x280;Portes et marches;nouveau;1.90;0.28;2.82;3348;264;Leaf_L Leaf_R Handle_R;Choc_Bas Choc_Centre Force Tordu Gonfle;1;M_Stone M_Wood_Brown M_Metal_Dark M_Glass M_Metal_Brass M_Interior;non;Doors/Frames/DOOR_TallScroll_D3180x280.fbx
+DOOR_TechLouvre_DR80x200;Portes et marches;nouveau;0.80;0.12;2.00;1392;138;Leaf_L;Choc_Bas Choc_Centre Force Tordu;1;M_Metal_Grey M_Metal_Dark M_Metal_Yellow M_Metal_Galvanized M_Interior;non;Doors/Frames/DOOR_TechLouvre_DR80x200.fbx
+DOOR_Traditional_D2150x240;Portes et marches;refait;1.98;0.40;2.57;6446;374;Leaf_L Leaf_R Handle_R;Enfonce Arrache Choc_Bas Choc_Centre Force Tordu Gonfle;1;M_Stone M_Wood_Dark M_Paint_Door M_Metal_Dark M_Interior;non;Doors/Frames/DOOR_Traditional_D2150x240.fbx
+DOOR_WhiteLattice_D1100x220;Portes et marches;nouveau;1.10;0.28;2.22;4366;392;Leaf_L Handle_L;Choc_Bas Choc_Centre Force Tordu;1;M_Stone M_Metal_White M_Metal_Galvanized M_Glass M_Metal_Dark M_Interior;non;Doors/Frames/DOOR_WhiteLattice_D1100x220.fbx
+DOOR_WroughtIron_D1100x220;Portes et marches;refait;1.10;0.28;2.22;3478;278;Leaf_L Handle_L;Choc_Bas Choc_Centre Force Tordu;1;M_Stone M_Metal_Dark M_Glass M_Metal_Painted M_Metal_Galvanized M_Interior;non;Doors/Frames/DOOR_WroughtIron_D1100x220.fbx
+FACADE_Arcade_Horseshoe_Ceramic_W300;Décors de façade;nouveau;3.48;0.48;4.00;816;390;;;1;M_Wall_Plaster M_Stone_Cut M_Marble_White M_Plaster_Trim M_Tile_Deco M_Tile_Blue;non;Facades/FACADE_Arcade_Horseshoe_Ceramic_W300.fbx
+FACADE_Arcade_Horseshoe_Columns_W300;Décors de façade;nouveau;3.48;0.48;4.00;806;380;;;1;M_Wall_Plaster M_Stone_Cut M_Marble_White M_Plaster_Trim;non;Facades/FACADE_Arcade_Horseshoe_Columns_W300.fbx
+FACADE_Arcade_Horseshoe_Piers_W300;Décors de façade;nouveau;3.00;0.51;4.00;374;374;;;1;M_Wall_Plaster M_Plaster_Trim M_Stone_Cut;non;Facades/FACADE_Arcade_Horseshoe_Piers_W300.fbx
+FACADE_Arcade_Horseshoe_Voussoirs_W300;Décors de façade;nouveau;3.00;0.51;4.00;452;452;;;1;M_Wall_Plaster M_Plaster_Trim M_Stone_Cut M_Tile_Blue;non;Facades/FACADE_Arcade_Horseshoe_Voussoirs_W300.fbx
+FACADE_Arcade_Onion_Ceramic_W300;Décors de façade;nouveau;3.48;0.48;4.00;837;390;;;1;M_Wall_Plaster M_Stone_Cut M_Marble_White M_Plaster_Trim M_Tile_Deco M_Tile_Blue;non;Facades/FACADE_Arcade_Onion_Ceramic_W300.fbx
+FACADE_Arcade_Onion_Columns_W300;Décors de façade;nouveau;3.48;0.48;4.00;827;380;;;1;M_Wall_Plaster M_Stone_Cut M_Marble_White M_Plaster_Trim;non;Facades/FACADE_Arcade_Onion_Columns_W300.fbx
+FACADE_Arcade_Onion_Piers_W300;Décors de façade;nouveau;3.00;0.51;4.00;395;395;;;1;M_Wall_Plaster M_Plaster_Trim M_Stone_Cut;non;Facades/FACADE_Arcade_Onion_Piers_W300.fbx
+FACADE_Arcade_Pointed_Ceramic_W300;Décors de façade;nouveau;3.48;0.48;4.00;816;390;;;1;M_Wall_Plaster M_Stone_Cut M_Marble_White M_Plaster_Trim M_Tile_Deco M_Tile_Blue;non;Facades/FACADE_Arcade_Pointed_Ceramic_W300.fbx
+FACADE_Arcade_Pointed_Columns_W300;Décors de façade;nouveau;3.48;0.48;4.00;806;380;;;1;M_Wall_Plaster M_Stone_Cut M_Marble_White M_Plaster_Trim;non;Facades/FACADE_Arcade_Pointed_Columns_W300.fbx
+FACADE_Arcade_Pointed_Piers_W300;Décors de façade;nouveau;3.00;0.51;4.00;374;374;;;1;M_Wall_Plaster M_Plaster_Trim M_Stone_Cut;non;Facades/FACADE_Arcade_Pointed_Piers_W300.fbx
+FACADE_Arcade_Pointed_Voussoirs_W300;Décors de façade;nouveau;3.00;0.51;4.00;444;444;;;1;M_Wall_Plaster M_Plaster_Trim M_Stone_Cut M_Tile_Blue;non;Facades/FACADE_Arcade_Pointed_Voussoirs_W300.fbx
+FACADE_Arcade_Round_Ceramic_W300;Décors de façade;nouveau;3.48;0.48;4.00;816;390;;;1;M_Wall_Plaster M_Stone_Cut M_Marble_White M_Plaster_Trim M_Tile_Deco M_Tile_Blue;non;Facades/FACADE_Arcade_Round_Ceramic_W300.fbx
+FACADE_Arcade_Round_Columns_W300;Décors de façade;nouveau;3.48;0.48;4.00;806;380;;;1;M_Wall_Plaster M_Stone_Cut M_Marble_White M_Plaster_Trim;non;Facades/FACADE_Arcade_Round_Columns_W300.fbx
+FACADE_Arcade_Round_Piers_W300;Décors de façade;nouveau;3.00;0.51;4.00;374;374;;;1;M_Wall_Plaster M_Plaster_Trim M_Stone_Cut;non;Facades/FACADE_Arcade_Round_Piers_W300.fbx
+FACADE_Arcade_Round_Voussoirs_W300;Décors de façade;nouveau;3.00;0.51;4.00;452;452;;;1;M_Wall_Plaster M_Plaster_Trim M_Stone_Cut M_Tile_Blue;non;Facades/FACADE_Arcade_Round_Voussoirs_W300.fbx
+FACADE_Arcade_Segmental_Ceramic_W300;Décors de façade;nouveau;3.48;0.48;4.00;817;390;;;1;M_Wall_Plaster M_Stone_Cut M_Marble_White M_Plaster_Trim M_Tile_Deco M_Tile_Blue;non;Facades/FACADE_Arcade_Segmental_Ceramic_W300.fbx
+FACADE_Arcade_Segmental_Columns_W300;Décors de façade;nouveau;3.48;0.48;4.00;807;380;;;1;M_Wall_Plaster M_Stone_Cut M_Marble_White M_Plaster_Trim;non;Facades/FACADE_Arcade_Segmental_Columns_W300.fbx
+FACADE_Arcade_Segmental_Piers_W300;Décors de façade;nouveau;3.00;0.51;4.00;360;360;;;1;M_Wall_Plaster M_Plaster_Trim M_Stone_Cut;non;Facades/FACADE_Arcade_Segmental_Piers_W300.fbx
+FACADE_Band_Cornice30_Corner;Décors de façade;refait;0.08;0.08;0.30;32;26;;;1;M_Plaster_Trim;non;Facades/FACADE_Band_Cornice30_Corner.fbx
+FACADE_Band_Cornice30_W050;Décors de façade;refait;0.50;0.33;0.30;110;12;;;1;M_Wall_Plaster M_Plaster_Trim;non;Facades/FACADE_Band_Cornice30_W050.fbx
+FACADE_Band_Cornice30_W100;Décors de façade;refait;1.00;0.33;0.30;110;12;;;1;M_Wall_Plaster M_Plaster_Trim;non;Facades/FACADE_Band_Cornice30_W100.fbx
+FACADE_Band_Cornice30_W150;Décors de façade;refait;1.50;0.33;0.30;110;12;;;1;M_Wall_Plaster M_Plaster_Trim;non;Facades/FACADE_Band_Cornice30_W150.fbx
+FACADE_Band_Cornice30_W300;Décors de façade;refait;3.00;0.33;0.30;110;12;;;1;M_Wall_Plaster M_Plaster_Trim;non;Facades/FACADE_Band_Cornice30_W300.fbx
+FACADE_Band_Cornice_Ceramic_W100;Décors de façade;nouveau;1.00;0.05;0.30;46;38;;;4;M_Plaster_Trim M_Tile_Blue;non;Facades/FACADE_Band_Cornice_Ceramic_W100.fbx
+FACADE_Band_Cornice_Ceramic_W300;Décors de façade;nouveau;3.00;0.05;0.30;46;38;;;4;M_Plaster_Trim M_Tile_Blue;non;Facades/FACADE_Band_Cornice_Ceramic_W300.fbx
+FACADE_Band_Cornice_Dentils_W100;Décors de façade;nouveau;1.00;0.20;0.32;352;36;;;1;M_Plaster_Trim;non;Facades/FACADE_Band_Cornice_Dentils_W100.fbx
+FACADE_Band_Cornice_Dentils_W300;Décors de façade;nouveau;3.00;0.20;0.32;924;36;;;1;M_Plaster_Trim;non;Facades/FACADE_Band_Cornice_Dentils_W300.fbx
+FACADE_Band_Cornice_Genoise_W100;Décors de façade;nouveau;1.02;0.20;0.23;808;4;;;1;M_Wall_Plaster M_Terracotta;non;Facades/FACADE_Band_Cornice_Genoise_W100.fbx
+FACADE_Band_Cornice_Genoise_W300;Décors de façade;nouveau;3.02;0.20;0.23;2248;4;;;1;M_Wall_Plaster M_Terracotta;non;Facades/FACADE_Band_Cornice_Genoise_W300.fbx
+FACADE_Band_Cornice_GreenTiles_W100;Décors de façade;nouveau;1.00;0.33;0.36;164;74;;;1;M_Plaster_Trim M_Tile_Green;non;Facades/FACADE_Band_Cornice_GreenTiles_W100.fbx
+FACADE_Band_Cornice_GreenTiles_W300;Décors de façade;nouveau;3.00;0.33;0.36;364;194;;;1;M_Plaster_Trim M_Tile_Green;non;Facades/FACADE_Band_Cornice_GreenTiles_W300.fbx
+FACADE_Band_Cornice_Modillions_W100;Décors de façade;nouveau;1.00;0.33;0.33;144;144;;;1;M_Plaster_Trim;non;Facades/FACADE_Band_Cornice_Modillions_W100.fbx
+FACADE_Band_Cornice_Modillions_W300;Décors de façade;nouveau;3.00;0.33;0.33;360;360;;;1;M_Plaster_Trim;non;Facades/FACADE_Band_Cornice_Modillions_W300.fbx
+FACADE_Band_Cornice_Ogee_W100;Décors de façade;nouveau;1.00;0.22;0.27;44;44;;;1;M_Plaster_Trim;non;Facades/FACADE_Band_Cornice_Ogee_W100.fbx
+FACADE_Band_Cornice_Ogee_W300;Décors de façade;nouveau;3.00;0.22;0.27;44;44;;;1;M_Plaster_Trim;non;Facades/FACADE_Band_Cornice_Ogee_W300.fbx
+FACADE_Band_Cornice_Stepped_W100;Décors de façade;nouveau;1.00;0.16;0.26;92;92;;;1;M_Plaster_Trim;non;Facades/FACADE_Band_Cornice_Stepped_W100.fbx
+FACADE_Band_Cornice_Stepped_W300;Décors de façade;nouveau;3.00;0.16;0.26;92;92;;;1;M_Plaster_Trim;non;Facades/FACADE_Band_Cornice_Stepped_W300.fbx
+FACADE_Band_Double25_Corner;Décors de façade;refait;0.03;0.03;0.25;24;20;;;1;M_Plaster_Trim;non;Facades/FACADE_Band_Double25_Corner.fbx
+FACADE_Band_Double25_W050;Décors de façade;refait;0.50;0.28;0.25;140;10;;;1;M_Wall_Plaster M_Plaster_Trim;non;Facades/FACADE_Band_Double25_W050.fbx
+FACADE_Band_Double25_W100;Décors de façade;refait;1.00;0.28;0.25;140;10;;;1;M_Wall_Plaster M_Plaster_Trim;non;Facades/FACADE_Band_Double25_W100.fbx
+FACADE_Band_Double25_W150;Décors de façade;refait;1.50;0.28;0.25;140;10;;;1;M_Wall_Plaster M_Plaster_Trim;non;Facades/FACADE_Band_Double25_W150.fbx
+FACADE_Band_Double25_W300;Décors de façade;refait;3.00;0.28;0.25;140;10;;;1;M_Wall_Plaster M_Plaster_Trim;non;Facades/FACADE_Band_Double25_W300.fbx
+FACADE_Band_Flat20_Corner;Décors de façade;refait;0.02;0.02;0.20;12;10;;;1;M_Wall_Plaster_Accent;non;Facades/FACADE_Band_Flat20_Corner.fbx
+FACADE_Band_Flat20_W050;Décors de façade;refait;0.50;0.27;0.20;62;4;;;1;M_Wall_Plaster M_Wall_Plaster_Accent;non;Facades/FACADE_Band_Flat20_W050.fbx
+FACADE_Band_Flat20_W100;Décors de façade;refait;1.00;0.27;0.20;62;4;;;1;M_Wall_Plaster M_Wall_Plaster_Accent;non;Facades/FACADE_Band_Flat20_W100.fbx
+FACADE_Band_Flat20_W150;Décors de façade;refait;1.50;0.27;0.20;62;4;;;1;M_Wall_Plaster M_Wall_Plaster_Accent;non;Facades/FACADE_Band_Flat20_W150.fbx
+FACADE_Band_Flat20_W300;Décors de façade;refait;3.00;0.27;0.20;62;4;;;1;M_Wall_Plaster M_Wall_Plaster_Accent;non;Facades/FACADE_Band_Flat20_W300.fbx
+FACADE_Band_Flush10_W050;Décors de façade;refait;0.50;0.25;0.10;44;2;;;1;M_Wall_Plaster;non;Facades/FACADE_Band_Flush10_W050.fbx
+FACADE_Band_Flush10_W100;Décors de façade;refait;1.00;0.25;0.10;44;2;;;1;M_Wall_Plaster;non;Facades/FACADE_Band_Flush10_W100.fbx
+FACADE_Band_Flush10_W150;Décors de façade;refait;1.50;0.25;0.10;44;2;;;1;M_Wall_Plaster;non;Facades/FACADE_Band_Flush10_W150.fbx
+FACADE_Band_Flush10_W300;Décors de façade;refait;3.00;0.25;0.10;44;2;;;1;M_Wall_Plaster;non;Facades/FACADE_Band_Flush10_W300.fbx
+FACADE_Band_Frieze_Diamonds_W100;Décors de façade;nouveau;1.00;0.04;0.30;112;6;;;1;M_Tile_White M_Plaster_Trim M_Tile_Blue M_Tile_Yellow;non;Facades/FACADE_Band_Frieze_Diamonds_W100.fbx
+FACADE_Band_Frieze_Diamonds_W300;Décors de façade;nouveau;3.00;0.04;0.30;272;6;;;1;M_Tile_White M_Plaster_Trim M_Tile_Blue M_Tile_Yellow;non;Facades/FACADE_Band_Frieze_Diamonds_W300.fbx
+FACADE_Band_Frieze_Stars_W100;Décors de façade;nouveau;1.00;0.04;0.30;304;6;;;1;M_Tile_White M_Plaster_Trim M_Tile_Green M_Tile_Yellow;non;Facades/FACADE_Band_Frieze_Stars_W100.fbx
+FACADE_Band_Frieze_Stars_W300;Décors de façade;nouveau;3.00;0.04;0.30;848;6;;;1;M_Tile_White M_Plaster_Trim M_Tile_Green M_Tile_Yellow;non;Facades/FACADE_Band_Frieze_Stars_W300.fbx
+FACADE_Band_Frieze_Waves_W100;Décors de façade;nouveau;1.03;0.04;0.30;298;272;;;1;M_Tile_White M_Plaster_Trim M_Tile_Blue;non;Facades/FACADE_Band_Frieze_Waves_W100.fbx
+FACADE_Band_Frieze_Waves_W300;Décors de façade;nouveau;3.03;0.04;0.30;826;800;;;1;M_Tile_White M_Plaster_Trim M_Tile_Blue;non;Facades/FACADE_Band_Frieze_Waves_W300.fbx
+FACADE_Band_Moulded35_Corner;Décors de façade;refait;0.16;0.16;0.35;52;36;;;1;M_Plaster_Trim;non;Facades/FACADE_Band_Moulded35_Corner.fbx
+FACADE_Band_Moulded35_W050;Décors de façade;refait;0.50;0.41;0.35;168;20;;;1;M_Wall_Plaster M_Plaster_Trim;non;Facades/FACADE_Band_Moulded35_W050.fbx
+FACADE_Band_Moulded35_W100;Décors de façade;refait;1.00;0.41;0.35;168;20;;;1;M_Wall_Plaster M_Plaster_Trim;non;Facades/FACADE_Band_Moulded35_W100.fbx
+FACADE_Band_Moulded35_W150;Décors de façade;refait;1.50;0.41;0.35;168;20;;;1;M_Wall_Plaster M_Plaster_Trim;non;Facades/FACADE_Band_Moulded35_W150.fbx
+FACADE_Band_Moulded35_W300;Décors de façade;refait;3.00;0.41;0.35;168;20;;;1;M_Wall_Plaster M_Plaster_Trim;non;Facades/FACADE_Band_Moulded35_W300.fbx
+FACADE_Band_Tiled20_Corner;Décors de façade;refait;0.01;0.01;0.20;12;10;;;1;M_Tile_Deco;non;Facades/FACADE_Band_Tiled20_Corner.fbx
+FACADE_Band_Tiled20_W050;Décors de façade;refait;0.50;0.27;0.20;62;4;;;1;M_Wall_Plaster M_Tile_Deco;non;Facades/FACADE_Band_Tiled20_W050.fbx
+FACADE_Band_Tiled20_W100;Décors de façade;refait;1.00;0.27;0.20;62;4;;;1;M_Wall_Plaster M_Tile_Deco;non;Facades/FACADE_Band_Tiled20_W100.fbx
+FACADE_Band_Tiled20_W150;Décors de façade;refait;1.50;0.27;0.20;62;4;;;1;M_Wall_Plaster M_Tile_Deco;non;Facades/FACADE_Band_Tiled20_W150.fbx
+FACADE_Band_Tiled20_W300;Décors de façade;refait;3.00;0.27;0.20;62;4;;;1;M_Wall_Plaster M_Tile_Deco;non;Facades/FACADE_Band_Tiled20_W300.fbx
+FACADE_Bay_Canted_W240;Décors de façade;nouveau;2.50;0.72;3.10;1170;1170;;;1;M_Plaster_Trim M_Wall_Plaster M_Aluminium M_Glass;non;Facades/FACADE_Bay_Canted_W240.fbx
+FACADE_Bay_GlazedLoggia_W300;Décors de façade;nouveau;3.06;1.03;3.05;2148;2148;;;3;M_Concrete M_Wall_Plaster M_Aluminium_Brown M_Glass;non;Facades/FACADE_Bay_GlazedLoggia_W300.fbx
+FACADE_Bay_Oriental_W200;Décors de façade;nouveau;2.16;0.85;3.57;4610;678;;;1;M_Wood_Sky M_Tile_Green;oui;Facades/FACADE_Bay_Oriental_W200.fbx
+FACADE_Bay_Projecting_W300;Décors de façade;refait;3.16;0.90;3.75;224;224;;;1;M_Wall_Plaster M_Plaster_Trim;non;Facades/FACADE_Bay_Projecting_W300.fbx
+FACADE_Bay_Rounded_W200;Décors de façade;nouveau;2.10;0.83;3.13;2746;678;;;1;M_Plaster_Trim M_Wall_Plaster M_Aluminium M_Glass M_Paint_Blue;non;Facades/FACADE_Bay_Rounded_W200.fbx
+FACADE_Blocked_Block_D1100x220;Décors de façade;nouveau;1.00;0.16;2.20;144;144;;;1;M_Concrete M_Plaster_Patch;non;Facades/FACADE_Blocked_Block_D1100x220.fbx
+FACADE_Blocked_Block_SH280x270;Décors de façade;nouveau;2.80;0.16;2.70;164;164;;;1;M_Concrete M_Plaster_Patch;non;Facades/FACADE_Blocked_Block_SH280x270.fbx
+FACADE_Blocked_Block_WL160x130;Décors de façade;nouveau;1.60;0.16;1.30;94;94;;;1;M_Concrete M_Plaster_Patch;non;Facades/FACADE_Blocked_Block_WL160x130.fbx
+FACADE_Blocked_Block_WM120x130;Décors de façade;nouveau;1.20;0.16;1.30;94;94;;;1;M_Concrete M_Plaster_Patch;non;Facades/FACADE_Blocked_Block_WM120x130.fbx
+FACADE_Blocked_Brick_D1100x220;Décors de façade;nouveau;1.00;0.10;2.20;104;104;;;1;M_Brick;non;Facades/FACADE_Blocked_Brick_D1100x220.fbx
+FACADE_Blocked_Brick_PF140x220;Décors de façade;nouveau;1.40;0.10;2.20;122;122;;;1;M_Brick;non;Facades/FACADE_Blocked_Brick_PF140x220.fbx
+FACADE_Blocked_Brick_WL160x130;Décors de façade;nouveau;1.60;0.10;1.30;142;142;;;1;M_Brick;non;Facades/FACADE_Blocked_Brick_WL160x130.fbx
+FACADE_Blocked_Brick_WM120x130;Décors de façade;nouveau;1.20;0.10;1.30;114;114;;;1;M_Brick;non;Facades/FACADE_Blocked_Brick_WM120x130.fbx
+FACADE_Blocked_Brick_WS60x60;Décors de façade;nouveau;0.60;0.10;0.59;74;74;;;1;M_Brick;non;Facades/FACADE_Blocked_Brick_WS60x60.fbx
+FACADE_Blocked_Planks_D1100x220;Décors de façade;nouveau;1.16;0.06;2.20;820;820;;;1;M_Wood_Planks;non;Facades/FACADE_Blocked_Planks_D1100x220.fbx
+FACADE_Blocked_Planks_WL160x130;Décors de façade;nouveau;1.76;0.06;1.31;432;432;;;1;M_Wood_Planks;non;Facades/FACADE_Blocked_Planks_WL160x130.fbx
+FACADE_Blocked_Planks_WM120x130;Décors de façade;nouveau;1.35;0.06;1.31;468;468;;;1;M_Wood_Planks;non;Facades/FACADE_Blocked_Planks_WM120x130.fbx
+FACADE_Blocked_Planks_WN80x120;Décors de façade;nouveau;0.96;0.06;1.20;384;384;;;1;M_Wood_Planks;non;Facades/FACADE_Blocked_Planks_WN80x120.fbx
+FACADE_Blocked_Plaster_D1100x220;Décors de façade;nouveau;1.00;0.10;2.20;44;44;;;1;M_Plaster_Patch;non;Facades/FACADE_Blocked_Plaster_D1100x220.fbx
+FACADE_Blocked_Plaster_WM120x130;Décors de façade;nouveau;1.20;0.10;1.30;44;44;;;1;M_Plaster_Patch;non;Facades/FACADE_Blocked_Plaster_WM120x130.fbx
+FACADE_Blocked_Sheet_D1100x220;Décors de façade;nouveau;1.06;0.01;2.20;440;12;;Enfonce Affaisse;1;M_Corrugated_Old M_Metal_Galvanized;non;Facades/FACADE_Blocked_Sheet_D1100x220.fbx
+FACADE_Blocked_Sheet_SH280x270;Décors de façade;nouveau;2.86;0.01;2.70;1036;12;;Enfonce Affaisse;1;M_Corrugated_Old M_Metal_Galvanized;non;Facades/FACADE_Blocked_Sheet_SH280x270.fbx
+FACADE_Blocked_Sheet_WL160x130;Décors de façade;nouveau;1.66;0.01;1.30;752;12;;Enfonce Affaisse;1;M_Corrugated_Old M_Metal_Galvanized;non;Facades/FACADE_Blocked_Sheet_WL160x130.fbx
+FACADE_Blocked_Sheet_WM120x130;Décors de façade;nouveau;1.26;0.01;1.30;596;12;;Enfonce Affaisse;1;M_Corrugated_Old M_Metal_Galvanized;non;Facades/FACADE_Blocked_Sheet_WM120x130.fbx
+FACADE_BriseSoleil_BlueFins_W300;Décors de façade;nouveau;3.00;0.29;2.89;1632;168;;;1;M_Panel_Blue M_Aluminium_Dark;non;Facades/FACADE_BriseSoleil_BlueFins_W300.fbx
+FACADE_BriseSoleil_ConcreteGrid_W300;Décors de façade;nouveau;3.00;0.35;3.00;292;292;;;1;M_Wall_Plaster;non;Facades/FACADE_BriseSoleil_ConcreteGrid_W300.fbx
+FACADE_BriseSoleil_Horizontal_W100;Décors de façade;refait;1.00;0.40;3.00;192;32;;;1;M_Concrete;non;Facades/FACADE_BriseSoleil_Horizontal_W100.fbx
+FACADE_BriseSoleil_Vertical_W100;Décors de façade;refait;1.00;0.40;3.00;168;32;;;1;M_Concrete;non;Facades/FACADE_BriseSoleil_Vertical_W100.fbx
+FACADE_BriseSoleil_WoodSlats_W300;Décors de façade;nouveau;3.00;0.19;3.00;2628;2628;;;1;M_Metal_Dark M_Wood_Brown;non;Facades/FACADE_BriseSoleil_WoodSlats_W300.fbx
+FACADE_Ceramic_Lozenge_90;Décors de façade;nouveau;0.90;0.03;0.90;32;32;;;1;M_Tile_Blue M_Tile_White M_Tile_Deco_B;non;Facades/FACADE_Ceramic_Lozenge_90.fbx
+FACADE_Ceramic_Medallion_60;Décors de façade;nouveau;0.60;0.05;0.60;282;96;;;1;M_Plaster_Trim M_Tile_Deco;non;Facades/FACADE_Ceramic_Medallion_60.fbx
+FACADE_Ceramic_Medallion_90;Décors de façade;nouveau;0.90;0.05;0.90;282;96;;;1;M_Plaster_Trim M_Tile_Deco_B;non;Facades/FACADE_Ceramic_Medallion_90.fbx
+FACADE_Clad_Base_BluePaint_W100;Décors de façade;nouveau;1.00;0.01;1.00;12;12;;;1;M_Paint_Blue;non;Facades/FACADE_Clad_Base_BluePaint_W100.fbx
+FACADE_Clad_Base_BluePaint_W300;Décors de façade;nouveau;3.00;0.01;1.00;12;12;;;1;M_Paint_Blue;non;Facades/FACADE_Clad_Base_BluePaint_W300.fbx
+FACADE_Clad_Base_Cement_W100;Décors de façade;nouveau;1.00;0.03;0.74;18;18;;;1;M_Wall_Roughcast;non;Facades/FACADE_Clad_Base_Cement_W100.fbx
+FACADE_Clad_Base_Cement_W300;Décors de façade;nouveau;3.00;0.03;0.74;18;18;;;1;M_Wall_Roughcast;non;Facades/FACADE_Clad_Base_Cement_W300.fbx
+FACADE_Clad_Base_DryStone_W100;Décors de façade;nouveau;1.00;0.07;0.80;44;44;;;1;M_Stone_Rubble;non;Facades/FACADE_Clad_Base_DryStone_W100.fbx
+FACADE_Clad_Base_DryStone_W300;Décors de façade;nouveau;3.00;0.07;0.80;44;44;;;1;M_Stone_Rubble;non;Facades/FACADE_Clad_Base_DryStone_W300.fbx
+FACADE_Clad_Base_Marble_W100;Décors de façade;nouveau;1.00;0.04;0.93;22;22;;;1;M_Marble_Dark M_Plaster_Trim;non;Facades/FACADE_Clad_Base_Marble_W100.fbx
+FACADE_Clad_Base_Marble_W300;Décors de façade;nouveau;3.00;0.04;0.93;22;22;;;1;M_Marble_Dark M_Plaster_Trim;non;Facades/FACADE_Clad_Base_Marble_W300.fbx
+FACADE_Clad_Base_Stoneware_W100;Décors de façade;nouveau;1.00;0.04;1.13;22;22;;;1;M_Tile_Brown M_Plaster_Trim;non;Facades/FACADE_Clad_Base_Stoneware_W100.fbx
+FACADE_Clad_Base_Stoneware_W300;Décors de façade;nouveau;3.00;0.04;1.13;22;22;;;1;M_Tile_Brown M_Plaster_Trim;non;Facades/FACADE_Clad_Base_Stoneware_W300.fbx
+FACADE_Clad_Base_Zellige_W100;Décors de façade;nouveau;1.00;0.04;1.26;32;32;;;1;M_Tile_Deco M_Tile_Blue;non;Facades/FACADE_Clad_Base_Zellige_W100.fbx
+FACADE_Clad_Base_Zellige_W300;Décors de façade;nouveau;3.00;0.04;1.26;32;32;;;1;M_Tile_Deco M_Tile_Blue;non;Facades/FACADE_Clad_Base_Zellige_W300.fbx
+FACADE_Clad_BluePanels_W100;Décors de façade;nouveau;1.00;0.06;3.00;348;348;;;1;M_Aluminium_Dark M_Panel_Blue;non;Facades/FACADE_Clad_BluePanels_W100.fbx
+FACADE_Clad_BluePanels_W300;Décors de façade;nouveau;3.00;0.06;3.00;892;892;;;1;M_Aluminium_Dark M_Panel_Blue;non;Facades/FACADE_Clad_BluePanels_W300.fbx
+FACADE_Clad_CurtainWallBrown_W100;Décors de façade;nouveau;1.00;0.09;3.00;372;372;;;1;M_Aluminium_Brown M_Panel_Blue M_Glass;non;Facades/FACADE_Clad_CurtainWallBrown_W100.fbx
+FACADE_Clad_CurtainWallBrown_W300;Décors de façade;nouveau;3.00;0.09;3.00;700;700;;;1;M_Aluminium_Brown M_Panel_Blue M_Glass;non;Facades/FACADE_Clad_CurtainWallBrown_W300.fbx
+FACADE_Clad_CurtainWall_Curved_R400;Décors de façade;nouveau;1.57;0.40;3.00;984;984;;;1;M_Aluminium_Dark M_Panel_Blue M_Glass;non;Facades/FACADE_Clad_CurtainWall_Curved_R400.fbx
+FACADE_Clad_CurtainWall_W100;Décors de façade;nouveau;1.00;0.09;3.00;428;428;;;1;M_Aluminium_Dark M_Panel_Blue M_Glass;non;Facades/FACADE_Clad_CurtainWall_W100.fbx
+FACADE_Clad_CurtainWall_W300;Décors de façade;nouveau;3.00;0.09;3.00;852;852;;;1;M_Aluminium_Dark M_Panel_Blue M_Glass;non;Facades/FACADE_Clad_CurtainWall_W300.fbx
+FACADE_Clad_Slab_W100;Décors de façade;nouveau;1.00;0.03;3.00;12;12;;;6;M_Stone_Cut;non;Facades/FACADE_Clad_Slab_W100.fbx
+FACADE_Clad_Slab_W300;Décors de façade;nouveau;3.00;0.03;3.00;12;12;;;6;M_Stone_Cut;non;Facades/FACADE_Clad_Slab_W300.fbx
+FACADE_Clad_StoneRubble_W100;Décors de façade;nouveau;1.00;0.08;3.00;44;44;;;2;M_Stone_Rubble;non;Facades/FACADE_Clad_StoneRubble_W100.fbx
+FACADE_Clad_StoneRubble_W300;Décors de façade;nouveau;3.00;0.08;3.00;44;44;;;2;M_Stone_Rubble;non;Facades/FACADE_Clad_StoneRubble_W300.fbx
+FACADE_Clad_Tiles_W100;Décors de façade;nouveau;1.00;0.02;3.00;12;12;;;9;M_Tile_Facade;non;Facades/FACADE_Clad_Tiles_W100.fbx
+FACADE_Clad_Tiles_W300;Décors de façade;nouveau;3.00;0.02;3.00;12;12;;;9;M_Tile_Facade;non;Facades/FACADE_Clad_Tiles_W300.fbx
+FACADE_Claustra_Slots_W100;Décors de façade;refait;1.04;0.18;3.00;2466;2466;;;1;M_Concrete M_Plaster_Trim;non;Facades/FACADE_Claustra_Slots_W100.fbx
+FACADE_Claustra_Square_W100;Décors de façade;refait;1.04;0.18;3.00;1924;1924;;;1;M_Concrete M_Plaster_Trim;non;Facades/FACADE_Claustra_Square_W100.fbx
+FACADE_Column_Concrete_H260;Décors de façade;nouveau;0.48;0.48;2.60;116;32;;;1;M_Concrete;non;Facades/FACADE_Column_Concrete_H260.fbx
+FACADE_Column_Concrete_H340;Décors de façade;nouveau;0.48;0.48;3.40;116;32;;;1;M_Concrete;non;Facades/FACADE_Column_Concrete_H340.fbx
+FACADE_Column_Doric_H300;Décors de façade;refait;0.42;0.42;3.00;376;114;;;1;M_Plaster_Trim;non;Facades/FACADE_Column_Doric_H300.fbx
+FACADE_Column_Marble_H260;Décors de façade;nouveau;0.48;0.48;2.60;568;108;;;3;M_Stone_Cut M_Marble_White M_Plaster_Trim;non;Facades/FACADE_Column_Marble_H260.fbx
+FACADE_Column_Marble_H340;Décors de façade;nouveau;0.48;0.48;3.40;568;108;;;3;M_Stone_Cut M_Marble_White M_Plaster_Trim;non;Facades/FACADE_Column_Marble_H340.fbx
+FACADE_Column_Round_H270;Décors de façade;refait;0.42;0.42;2.70;304;96;;;1;M_Plaster_Trim;non;Facades/FACADE_Column_Round_H270.fbx
+FACADE_Column_Round_H300;Décors de façade;refait;0.42;0.42;3.00;304;96;;;1;M_Plaster_Trim;non;Facades/FACADE_Column_Round_H300.fbx
+FACADE_Column_Square_H300;Décors de façade;refait;0.34;0.34;3.00;88;88;;;1;M_Wall_Plaster M_Plaster_Trim;non;Facades/FACADE_Column_Square_H300.fbx
+FACADE_Column_TiledPillar_H260;Décors de façade;nouveau;0.48;0.48;2.60;178;178;;;1;M_Stone_Cut M_Wall_Plaster M_Tile_Deco M_Plaster_Trim;non;Facades/FACADE_Column_TiledPillar_H260.fbx
+FACADE_Column_TiledPillar_H340;Décors de façade;nouveau;0.48;0.48;3.40;178;178;;;1;M_Stone_Cut M_Wall_Plaster M_Tile_Deco M_Plaster_Trim;non;Facades/FACADE_Column_TiledPillar_H340.fbx
+FACADE_Column_Twin_H260;Décors de façade;nouveau;0.83;0.48;2.60;1048;192;;;1;M_Stone_Cut M_Marble_White M_Plaster_Trim;non;Facades/FACADE_Column_Twin_H260.fbx
+FACADE_Column_Twin_H340;Décors de façade;nouveau;0.83;0.48;3.40;1048;192;;;1;M_Stone_Cut M_Marble_White M_Plaster_Trim;non;Facades/FACADE_Column_Twin_H340.fbx
+FACADE_Column_Twisted_H260;Décors de façade;nouveau;0.48;0.48;2.60;1188;176;;;1;M_Stone_Cut M_Marble_White M_Plaster_Trim;non;Facades/FACADE_Column_Twisted_H260.fbx
+FACADE_Column_Twisted_H340;Décors de façade;nouveau;0.48;0.48;3.40;1188;176;;;1;M_Stone_Cut M_Marble_White M_Plaster_Trim;non;Facades/FACADE_Column_Twisted_H340.fbx
+FACADE_Console_Carved_L;Décors de façade;refait;0.22;0.43;0.66;274;58;;;1;M_Plaster_Trim;non;Facades/FACADE_Console_Carved_L.fbx
+FACADE_Console_Carved_S;Décors de façade;refait;0.22;0.28;0.46;212;58;;;1;M_Plaster_Trim;non;Facades/FACADE_Console_Carved_S.fbx
+FACADE_Corner_EdgeTrim;Décors de façade;refait;0.12;0.12;3.00;22;22;;;1;M_Plaster_Trim;non;Facades/FACADE_Corner_EdgeTrim.fbx
+FACADE_Corner_Pilaster_Accent;Décors de façade;refait;0.34;0.34;3.00;22;22;;;1;M_Wall_Plaster_Accent;non;Facades/FACADE_Corner_Pilaster_Accent.fbx
+FACADE_Corner_Pilaster_Tiled;Décors de façade;refait;0.27;0.27;3.00;22;22;;;1;M_Tile_Deco;non;Facades/FACADE_Corner_Pilaster_Tiled.fbx
+FACADE_Corner_Quoins_Stone;Décors de façade;refait;0.43;0.43;2.98;176;176;;;1;M_Stone;non;Facades/FACADE_Corner_Quoins_Stone.fbx
+FACADE_Eyebrow_Curved_WM120x130;Décors de façade;refait;1.50;0.22;1.62;220;220;;;1;M_Plaster_Trim;non;Facades/FACADE_Eyebrow_Curved_WM120x130.fbx
+FACADE_Eyebrow_Curved_WN80x120;Décors de façade;refait;1.10;0.22;1.52;220;220;;;1;M_Plaster_Trim;non;Facades/FACADE_Eyebrow_Curved_WN80x120.fbx
+FACADE_Hood_Arched_W160;Décors de façade;nouveau;1.75;0.60;0.77;300;60;;;1;M_Wall_Plaster M_Plaster_Trim;non;Facades/FACADE_Hood_Arched_W160.fbx
+FACADE_Hood_Sloped_WL160x130;Décors de façade;refait;2.00;0.45;0.45;88;88;;;1;M_Plaster_Trim;non;Facades/FACADE_Hood_Sloped_WL160x130.fbx
+FACADE_Hood_Sloped_WM120x130;Décors de façade;refait;1.60;0.45;0.45;88;88;;;1;M_Plaster_Trim;non;Facades/FACADE_Hood_Sloped_WM120x130.fbx
+FACADE_Hood_Wave_W160;Décors de façade;nouveau;1.63;0.70;0.27;320;44;;;1;M_Wall_Plaster;non;Facades/FACADE_Hood_Wave_W160.fbx
+FACADE_Medallion_Ring_D060;Décors de façade;refait;0.63;0.05;0.63;288;288;;;1;M_Plaster_Trim;non;Facades/FACADE_Medallion_Ring_D060.fbx
+FACADE_Medallion_Ring_D100;Décors de façade;refait;1.03;0.07;1.03;288;288;;;1;M_Plaster_Trim;non;Facades/FACADE_Medallion_Ring_D100.fbx
+FACADE_Oculus_Vent_D040;Décors de façade;refait;0.43;0.05;0.43;436;148;;;1;M_Plaster_Trim M_Interior M_Metal_Dark;non;Facades/FACADE_Oculus_Vent_D040.fbx
+FACADE_Panel_Tiles_W080;Décors de façade;nouveau;0.80;0.04;1.20;54;54;;;6;M_Tile_Blue M_Tile_Deco M_Plaster_Trim;non;Facades/FACADE_Panel_Tiles_W080.fbx
+FACADE_Panel_TreeVase_Arched_W120;Décors de façade;nouveau;1.20;0.04;2.00;866;320;;;1;M_Tile_Blue M_Tile_White M_Tile_Yellow M_Tile_Brown M_Tile_Green M_Tile_Deco_C;oui;Facades/FACADE_Panel_TreeVase_Arched_W120.fbx
+FACADE_Panel_TreeVase_W120;Décors de façade;nouveau;1.20;0.04;2.00;760;248;;;1;M_Tile_Blue M_Tile_White M_Plaster_Trim M_Tile_Yellow M_Tile_Brown M_Tile_Green M_Tile_Deco_C;oui;Facades/FACADE_Panel_TreeVase_W120.fbx
+FACADE_Pediment_D1100x220;Décors de façade;refait;1.72;0.11;2.76;242;38;;;1;M_Plaster_Trim;non;Facades/FACADE_Pediment_D1100x220.fbx
+FACADE_Pediment_RoofRound_W200;Décors de façade;nouveau;2.00;0.32;0.93;490;222;;;1;M_Plaster_Trim M_Wall_Plaster M_Tile_Deco;non;Facades/FACADE_Pediment_RoofRound_W200.fbx
+FACADE_Pediment_RoofRound_W300;Décors de façade;nouveau;3.00;0.32;1.19;497;222;;;1;M_Plaster_Trim M_Wall_Plaster M_Tile_Deco;non;Facades/FACADE_Pediment_RoofRound_W300.fbx
+FACADE_Pediment_RoofScroll_W200;Décors de façade;nouveau;2.00;0.34;1.12;966;272;;;1;M_Plaster_Trim M_Wall_Plaster;non;Facades/FACADE_Pediment_RoofScroll_W200.fbx
+FACADE_Pediment_RoofScroll_W300;Décors de façade;nouveau;3.00;0.34;1.12;958;272;;;1;M_Plaster_Trim M_Wall_Plaster;non;Facades/FACADE_Pediment_RoofScroll_W300.fbx
+FACADE_Pediment_RoofSquare_W200;Décors de façade;nouveau;2.00;0.32;0.86;94;94;;;1;M_Plaster_Trim M_Wall_Plaster M_Tile_Blue;non;Facades/FACADE_Pediment_RoofSquare_W200.fbx
+FACADE_Pediment_RoofSquare_W300;Décors de façade;nouveau;3.00;0.32;0.86;94;94;;;1;M_Plaster_Trim M_Wall_Plaster M_Tile_Blue;non;Facades/FACADE_Pediment_RoofSquare_W300.fbx
+FACADE_Pediment_RoofTriangle_W200;Décors de façade;nouveau;2.06;0.32;0.73;142;142;;;1;M_Plaster_Trim M_Wall_Plaster;non;Facades/FACADE_Pediment_RoofTriangle_W200.fbx
+FACADE_Pediment_RoofTriangle_W300;Décors de façade;nouveau;3.06;0.32;0.99;142;142;;;1;M_Plaster_Trim M_Wall_Plaster;non;Facades/FACADE_Pediment_RoofTriangle_W300.fbx
+FACADE_Pilaster_Flat_H300;Décors de façade;refait;0.52;0.11;3.00;134;134;;;1;M_Plaster_Trim;non;Facades/FACADE_Pilaster_Flat_H300.fbx
+FACADE_Pilaster_Fluted_H300;Décors de façade;nouveau;0.42;0.13;3.00;220;100;;;1;M_Plaster_Trim;non;Facades/FACADE_Pilaster_Fluted_H300.fbx
+FACADE_Pilaster_Fluted_H400;Décors de façade;nouveau;0.42;0.13;4.00;220;100;;;1;M_Plaster_Trim;non;Facades/FACADE_Pilaster_Fluted_H400.fbx
+FACADE_Pilaster_Gilded_H300;Décors de façade;nouveau;0.42;0.13;3.00;394;52;;;1;M_Plaster_Trim M_Metal_Gold;non;Facades/FACADE_Pilaster_Gilded_H300.fbx
+FACADE_Pilaster_Gilded_H400;Décors de façade;nouveau;0.42;0.13;4.00;394;52;;;1;M_Plaster_Trim M_Metal_Gold;non;Facades/FACADE_Pilaster_Gilded_H400.fbx
+FACADE_Pilaster_Quoined_H300;Décors de façade;nouveau;0.42;0.13;3.00;302;302;;;1;M_Plaster_Trim M_Stone_Cut;non;Facades/FACADE_Pilaster_Quoined_H300.fbx
+FACADE_Pilaster_Quoined_H400;Décors de façade;nouveau;0.42;0.13;4.00;390;390;;;1;M_Plaster_Trim M_Stone_Cut;non;Facades/FACADE_Pilaster_Quoined_H400.fbx
+FACADE_Pilaster_Tiled_H300;Décors de façade;nouveau;0.42;0.13;3.00;140;140;;;1;M_Plaster_Trim M_Tile_Deco;non;Facades/FACADE_Pilaster_Tiled_H300.fbx
+FACADE_Pilaster_Tiled_H400;Décors de façade;nouveau;0.42;0.13;4.00;140;140;;;1;M_Plaster_Trim M_Tile_Deco;non;Facades/FACADE_Pilaster_Tiled_H400.fbx
+FACADE_Plinth_StoneRubble_W300;Décors de façade;refait;3.00;0.07;0.95;622;622;;;1;M_Stone M_Concrete M_Plaster_Trim;non;Facades/FACADE_Plinth_StoneRubble_W300.fbx
+FACADE_Portico_Pier_H300;Décors de façade;refait;0.30;0.90;3.00;44;44;;;1;M_Wall_Plaster;non;Facades/FACADE_Portico_Pier_H300.fbx
+FACADE_Portico_Top_W300;Décors de façade;refait;3.00;0.92;0.34;56;56;;;1;M_Wall_Plaster M_Plaster_Trim;non;Facades/FACADE_Portico_Top_W300.fbx
+FACADE_Rustication_W100;Décors de façade;refait;1.00;0.04;3.00;112;112;;;1;M_Wall_Plaster M_Plaster_Trim;non;Facades/FACADE_Rustication_W100.fbx
+FACADE_Rustication_W300;Décors de façade;refait;3.00;0.04;3.00;112;112;;;1;M_Wall_Plaster M_Plaster_Trim;non;Facades/FACADE_Rustication_W300.fbx
+FACADE_Screen_Circles_100x100;Décors de façade;nouveau;1.00;0.12;1.00;984;984;;;1;M_Wall_Plaster;non;Facades/FACADE_Screen_Circles_100x100.fbx
+FACADE_Screen_Crosses_100x100;Décors de façade;nouveau;1.00;0.12;1.00;360;124;;;1;M_Wall_Plaster;non;Facades/FACADE_Screen_Crosses_100x100.fbx
+FACADE_Screen_Diamonds_100x100;Décors de façade;nouveau;1.00;0.12;1.00;240;240;;;1;M_Wall_Plaster;non;Facades/FACADE_Screen_Diamonds_100x100.fbx
+FACADE_Screen_Honeycomb_100x100;Décors de façade;nouveau;1.00;0.12;1.00;910;374;;;1;M_Wall_Plaster;non;Facades/FACADE_Screen_Honeycomb_100x100.fbx
+FACADE_Screen_Scales_100x100;Décors de façade;nouveau;1.00;0.12;1.00;1608;1264;;;1;M_Wall_Plaster;non;Facades/FACADE_Screen_Scales_100x100.fbx
+FACADE_Screen_Stars_100x100;Décors de façade;nouveau;1.00;0.12;1.00;1784;552;;;1;M_Wall_Plaster;non;Facades/FACADE_Screen_Stars_100x100.fbx
+FACADE_Surround_Arched_WM120x130;Décors de façade;refait;1.44;0.12;2.10;288;96;;;1;M_Plaster_Trim M_Tile_Deco;non;Facades/FACADE_Surround_Arched_WM120x130.fbx
+FACADE_Surround_Arched_WN80x120;Décors de façade;refait;1.04;0.12;1.80;288;96;;;1;M_Plaster_Trim M_Tile_Deco;non;Facades/FACADE_Surround_Arched_WN80x120.fbx
+FACADE_Surround_BluePaint_D1100x220;Décors de façade;nouveau;1.32;0.01;2.36;32;32;;;1;M_Paint_Blue;non;Facades/FACADE_Surround_BluePaint_D1100x220.fbx
+FACADE_Surround_BluePaint_D2150x240;Décors de façade;nouveau;1.82;0.01;2.56;32;32;;;1;M_Paint_Blue;non;Facades/FACADE_Surround_BluePaint_D2150x240.fbx
+FACADE_Surround_BluePaint_PF140x220;Décors de façade;nouveau;1.72;0.01;2.36;32;32;;;1;M_Paint_Blue;non;Facades/FACADE_Surround_BluePaint_PF140x220.fbx
+FACADE_Surround_BluePaint_WL160x130;Décors de façade;nouveau;1.92;0.01;1.62;40;40;;;1;M_Paint_Blue;non;Facades/FACADE_Surround_BluePaint_WL160x130.fbx
+FACADE_Surround_BluePaint_WM120x130;Décors de façade;nouveau;1.52;0.01;1.62;40;40;;;1;M_Paint_Blue;non;Facades/FACADE_Surround_BluePaint_WM120x130.fbx
+FACADE_Surround_BluePaint_WN80x120;Décors de façade;nouveau;1.12;0.01;1.52;40;40;;;1;M_Paint_Blue;non;Facades/FACADE_Surround_BluePaint_WN80x120.fbx
+FACADE_Surround_BluePaint_WS60x60;Décors de façade;nouveau;0.92;0.01;0.92;40;40;;;1;M_Paint_Blue;non;Facades/FACADE_Surround_BluePaint_WS60x60.fbx
+FACADE_Surround_Box_WL160x130;Décors de façade;refait;1.84;0.25;1.58;120;120;;;1;M_Plaster_Trim;non;Facades/FACADE_Surround_Box_WL160x130.fbx
+FACADE_Surround_Box_WM120x130;Décors de façade;refait;1.44;0.25;1.58;120;120;;;1;M_Plaster_Trim;non;Facades/FACADE_Surround_Box_WM120x130.fbx
+FACADE_Surround_Box_WN80x120;Décors de façade;refait;1.04;0.25;1.48;120;120;;;1;M_Plaster_Trim;non;Facades/FACADE_Surround_Box_WN80x120.fbx
+FACADE_Surround_Flat_PF140x220;Décors de façade;refait;1.70;0.03;2.35;32;32;;;1;M_Plaster_Trim;non;Facades/FACADE_Surround_Flat_PF140x220.fbx
+FACADE_Surround_Flat_WL160x130;Décors de façade;refait;1.90;0.03;1.49;32;32;;;1;M_Plaster_Trim;non;Facades/FACADE_Surround_Flat_WL160x130.fbx
+FACADE_Surround_Flat_WM120x130;Décors de façade;refait;1.50;0.03;1.49;32;32;;;1;M_Plaster_Trim;non;Facades/FACADE_Surround_Flat_WM120x130.fbx
+FACADE_Surround_Flat_WN80x120;Décors de façade;refait;1.10;0.03;1.39;32;32;;;1;M_Plaster_Trim;non;Facades/FACADE_Surround_Flat_WN80x120.fbx
+FACADE_Surround_Keystone_PF140x220;Décors de façade;refait;1.84;0.07;2.40;122;122;;;1;M_Plaster_Trim M_Stone;non;Facades/FACADE_Surround_Keystone_PF140x220.fbx
+FACADE_Surround_Keystone_WM120x130;Décors de façade;refait;1.64;0.07;1.54;122;122;;;1;M_Plaster_Trim M_Stone;non;Facades/FACADE_Surround_Keystone_WM120x130.fbx
+FACADE_Surround_Onion_D1100x220;Décors de façade;nouveau;1.30;0.05;3.16;388;388;;;1;M_Plaster_Trim M_Tile_Blue;non;Facades/FACADE_Surround_Onion_D1100x220.fbx
+FACADE_Surround_Onion_D2150x240;Décors de façade;nouveau;1.83;0.05;3.76;388;388;;;1;M_Plaster_Trim M_Tile_Blue;non;Facades/FACADE_Surround_Onion_D2150x240.fbx
+FACADE_Surround_Onion_WM120x130;Décors de façade;nouveau;1.51;0.08;2.48;404;404;;;1;M_Plaster_Trim M_Tile_Blue;non;Facades/FACADE_Surround_Onion_WM120x130.fbx
+FACADE_Surround_Onion_WN80x120;Décors de façade;nouveau;1.09;0.08;2.07;404;404;;;1;M_Plaster_Trim M_Tile_Blue;non;Facades/FACADE_Surround_Onion_WN80x120.fbx
+FACADE_Surround_StoneKey_D1100x220;Décors de façade;nouveau;1.56;0.12;2.46;102;46;;;1;M_Stone_Cut M_Plaster_Trim;non;Facades/FACADE_Surround_StoneKey_D1100x220.fbx
+FACADE_Surround_StoneKey_D2150x240;Décors de façade;nouveau;2.06;0.12;2.66;102;46;;;1;M_Stone_Cut M_Plaster_Trim;non;Facades/FACADE_Surround_StoneKey_D2150x240.fbx
+FACADE_Surround_StoneKey_PF140x220;Décors de façade;nouveau;1.96;0.12;2.46;102;46;;;1;M_Stone_Cut M_Plaster_Trim;non;Facades/FACADE_Surround_StoneKey_PF140x220.fbx
+FACADE_Surround_StoneKey_WM120x130;Décors de façade;nouveau;1.76;0.12;1.63;142;54;;;1;M_Stone_Cut M_Plaster_Trim;non;Facades/FACADE_Surround_StoneKey_WM120x130.fbx
+FACADE_Surround_StoneKey_WN80x120;Décors de façade;nouveau;1.36;0.12;1.53;142;54;;;1;M_Stone_Cut M_Plaster_Trim;non;Facades/FACADE_Surround_StoneKey_WN80x120.fbx
+FACADE_Surround_Stone_D1100x220;Décors de façade;refait;1.60;0.07;2.55;880;216;;;1;M_Stone;non;Facades/FACADE_Surround_Stone_D1100x220.fbx
+FACADE_Surround_Stone_WM120x130;Décors de façade;refait;1.80;0.07;1.69;660;660;;;1;M_Stone;non;Facades/FACADE_Surround_Stone_WM120x130.fbx
+FACADE_Surround_Zellige_D1100x220;Décors de façade;nouveau;1.38;0.04;2.39;54;54;;;1;M_Tile_Deco M_Tile_Blue;non;Facades/FACADE_Surround_Zellige_D1100x220.fbx
+FACADE_Surround_Zellige_D2150x240;Décors de façade;nouveau;1.88;0.04;2.59;54;54;;;1;M_Tile_Deco M_Tile_Blue;non;Facades/FACADE_Surround_Zellige_D2150x240.fbx
+FACADE_Surround_Zellige_PF140x220;Décors de façade;nouveau;1.78;0.04;2.39;54;54;;;1;M_Tile_Deco M_Tile_Blue;non;Facades/FACADE_Surround_Zellige_PF140x220.fbx
+FACADE_Surround_Zellige_WL160x130;Décors de façade;nouveau;1.98;0.07;1.54;58;58;;;1;M_Tile_Deco M_Tile_Blue M_Plaster_Trim;non;Facades/FACADE_Surround_Zellige_WL160x130.fbx
+FACADE_Surround_Zellige_WM120x130;Décors de façade;nouveau;1.58;0.07;1.54;58;58;;;1;M_Tile_Deco M_Tile_Blue M_Plaster_Trim;non;Facades/FACADE_Surround_Zellige_WM120x130.fbx
+FACADE_Surround_Zellige_WN80x120;Décors de façade;nouveau;1.18;0.07;1.44;58;58;;;1;M_Tile_Deco M_Tile_Blue M_Plaster_Trim;non;Facades/FACADE_Surround_Zellige_WN80x120.fbx
+FACADE_TileHood_Clay_W120;Décors de façade;nouveau;1.20;0.60;0.64;732;60;;;1;M_Roof_Clay M_Terracotta M_Wood_Dark;non;Facades/FACADE_TileHood_Clay_W120.fbx
+FACADE_TileHood_Clay_W180;Décors de façade;nouveau;1.80;0.60;0.64;936;60;;;1;M_Roof_Clay M_Terracotta M_Wood_Dark;non;Facades/FACADE_TileHood_Clay_W180.fbx
+FACADE_TileHood_Clay_W300;Décors de façade;nouveau;3.00;0.60;0.64;1516;84;;;1;M_Roof_Clay M_Terracotta M_Wood_Dark;non;Facades/FACADE_TileHood_Clay_W300.fbx
+FACADE_TileHood_Green_W120;Décors de façade;nouveau;1.20;0.54;0.58;504;32;;;1;M_Tile_Green M_Plaster_Trim;non;Facades/FACADE_TileHood_Green_W120.fbx
+FACADE_TileHood_Green_W180;Décors de façade;nouveau;1.80;0.54;0.58;708;32;;;1;M_Tile_Green M_Plaster_Trim;non;Facades/FACADE_TileHood_Green_W180.fbx
+FACADE_TileHood_Green_W300;Décors de façade;nouveau;3.00;0.54;0.58;1210;42;;;1;M_Tile_Green M_Plaster_Trim;non;Facades/FACADE_TileHood_Green_W300.fbx
+FACADE_TilePanel_D1100x220;Décors de façade;refait;1.68;0.04;2.54;70;70;;;1;M_Tile_Deco M_Stone;non;Facades/FACADE_TilePanel_D1100x220.fbx
+FACADE_TilePanel_D2150x240;Décors de façade;refait;2.18;0.04;2.74;70;70;;;1;M_Tile_Deco M_Stone;non;Facades/FACADE_TilePanel_D2150x240.fbx
+FACADE_Wall_Fountain;Décors de façade;nouveau;1.38;0.46;2.23;355;203;;;1;M_Tile_White M_Tile_Deco M_Stone_Cut M_Plaster_Trim M_Water M_Metal_Brass;oui;Facades/FACADE_Wall_Fountain.fbx
+FENCE_BarbedWire_W250;Clôtures et portails;refait;2.50;0.20;0.35;1764;72;;Enfonce Arrache;1;M_Metal_Dark M_Metal_Galvanized;non;Fences/Frames/FENCE_BarbedWire_W250.fbx
+FENCE_ChainLink_Panel_W250_H180;Clôtures et portails;refait;2.50;0.01;1.72;600;68;;Enfonce Arrache;1;M_Metal_Galvanized M_Fence_Mesh;non;Fences/Frames/FENCE_ChainLink_Panel_W250_H180.fbx
+FENCE_ChainLink_PostCorner_H200;Clôtures et portails;refait;0.94;0.94;2.04;456;36;;;1;M_Metal_Galvanized M_Metal_Dark;non;Fences/FENCE_ChainLink_PostCorner_H200.fbx
+FENCE_ChainLink_Post_H200;Clôtures et portails;refait;0.06;0.06;2.03;240;12;;;1;M_Metal_Galvanized M_Metal_Dark;non;Fences/FENCE_ChainLink_Post_H200.fbx
+FENCE_CorrugatedOld_Panel_W200;Clôtures et portails;nouveau;2.00;0.01;2.00;1212;20;;Enfonce Affaisse;1;M_Corrugated_Old;non;Fences/FENCE_CorrugatedOld_Panel_W200.fbx
+FENCE_Gate_DoubleBars_GD300x200;Clôtures et portails;refait;3.03;0.12;1.96;2948;404;Leaf_L Leaf_R DropBolt;Choc_Bas Choc_Centre Force Tordu;1;M_Metal_Dark M_Metal_Painted M_Metal_Galvanized;non;Fences/Frames/FENCE_Gate_DoubleBars_GD300x200.fbx
+FENCE_Gate_DoubleCircles_GD300x200;Clôtures et portails;nouveau;3.03;0.11;1.93;5240;2292;Leaf_L Leaf_R;Choc_Bas Choc_Centre Force Tordu;1;M_Metal_Dark M_Metal_White;oui;Fences/Frames/FENCE_Gate_DoubleCircles_GD300x200.fbx
+FENCE_Gate_DoubleGreenLattice_GD300x200;Clôtures et portails;nouveau;3.03;0.11;1.93;5684;536;Leaf_L Leaf_R;Choc_Bas Choc_Centre Force Tordu;1;M_Metal_Dark M_Metal_Green;non;Fences/Frames/FENCE_Gate_DoubleGreenLattice_GD300x200.fbx
+FENCE_Gate_DoubleScroll_GD300x200;Clôtures et portails;nouveau;3.03;0.11;1.93;3660;1608;Leaf_L Leaf_R;Choc_Bas Choc_Centre Force Tordu;1;M_Metal_Dark;non;Fences/Frames/FENCE_Gate_DoubleScroll_GD300x200.fbx
+FENCE_Gate_DoubleSheet_GD300x200;Clôtures et portails;refait;3.03;0.12;1.96;2620;404;Leaf_L Leaf_R DropBolt;Choc_Bas Force Tordu;1;M_Metal_Dark M_Metal_Painted M_Metal_Galvanized;non;Fences/Frames/FENCE_Gate_DoubleSheet_GD300x200.fbx
+FENCE_Gate_DoubleWhiteWave_GD300x200;Clôtures et portails;nouveau;3.03;0.11;1.93;2996;448;Leaf_L Leaf_R;Choc_Bas Choc_Centre Force Tordu;1;M_Metal_Dark M_Metal_White;oui;Fences/Frames/FENCE_Gate_DoubleWhiteWave_GD300x200.fbx
+FENCE_Gate_DoubleWoodBlue_GD300x200;Clôtures et portails;nouveau;3.02;0.10;1.93;2136;336;Leaf_L Leaf_R;Choc_Bas Choc_Centre Force Tordu Gonfle;1;M_Metal_Dark M_Paint_Door;oui;Fences/Frames/FENCE_Gate_DoubleWoodBlue_GD300x200.fbx
+FENCE_Gate_PedestrianBars_GP100x200;Clôtures et portails;refait;1.01;0.12;1.93;1164;136;Leaf;Choc_Bas Choc_Centre Force Tordu Enfonce Arrache;1;M_Metal_Dark M_Metal_Painted M_Metal_Galvanized;non;Fences/Frames/FENCE_Gate_PedestrianBars_GP100x200.fbx
+FENCE_Gate_PedestrianPattern_GP100x200;Clôtures et portails;refait;1.01;0.12;1.93;1728;44;Leaf;Choc_Bas Choc_Centre Force Tordu Enfonce Arrache;1;M_Metal_Dark M_Metal_Painted M_Metal_Galvanized;non;Fences/Frames/FENCE_Gate_PedestrianPattern_GP100x200.fbx
+FENCE_Gate_PedestrianScroll_GP100x200;Clôtures et portails;nouveau;1.01;0.11;1.93;1196;428;Leaf;Choc_Bas Choc_Centre Force Tordu;1;M_Metal_Dark;non;Fences/Frames/FENCE_Gate_PedestrianScroll_GP100x200.fbx
+FENCE_Gate_PedestrianSun_GP100x200;Clôtures et portails;nouveau;1.01;0.11;1.93;1324;332;Leaf;Choc_Bas Choc_Centre Force Tordu;1;M_Metal_Dark;non;Fences/Frames/FENCE_Gate_PedestrianSun_GP100x200.fbx
+FENCE_Gate_Sliding_GS350x180;Clôtures et portails;refait;7.30;0.12;1.85;2420;380;Leaf;Choc_Bas Force Tordu Enfonce Arrache;1;M_Metal_Galvanized M_Metal_Dark;non;Fences/Frames/FENCE_Gate_Sliding_GS350x180.fbx
+FENCE_PalmFronds_W200;Clôtures et portails;nouveau;2.40;0.12;1.81;280;54;;;1;M_Leaf_Dry_Palm M_Wood_Planks;non;Fences/FENCE_PalmFronds_W200.fbx
+FENCE_Reed_Panel_W200;Clôtures et portails;nouveau;2.00;0.03;1.77;320;44;;Enfonce Affaisse;1;M_Reed M_Metal_Galvanized;non;Fences/FENCE_Reed_Panel_W200.fbx
+FENCE_Wall_BrickRaw_H180_W200;Clôtures et portails;nouveau;2.00;0.26;1.85;148;148;;;1;M_Brick M_Concrete;non;Fences/FENCE_Wall_BrickRaw_H180_W200.fbx
+FENCE_Wall_Circles_H170_W200;Clôtures et portails;nouveau;2.00;0.24;1.68;1080;1080;;;1;M_Wall_Plaster M_Plaster_Trim;non;Fences/FENCE_Wall_Circles_H170_W200.fbx
+FENCE_Wall_Collapsed_H160_W200;Clôtures et portails;nouveau;2.00;1.27;1.63;532;96;;;1;M_Wall_Damaged M_Stone_Rubble;non;Fences/FENCE_Wall_Collapsed_H160_W200.fbx
+FENCE_Wall_ConcretePanels_H200_W200;Clôtures et portails;nouveau;2.00;0.12;2.05;124;124;;;1;M_Concrete;non;Fences/FENCE_Wall_ConcretePanels_H200_W200.fbx
+FENCE_Wall_LowWallRail_W200;Clôtures et portails;refait;2.00;0.26;1.94;1178;234;;Enfonce Arrache;1;M_Wall_Plaster M_Plaster_Trim M_Metal_Dark;non;Fences/Frames/FENCE_Wall_LowWallRail_W200.fbx
+FENCE_Wall_Pillar_Lamp_H190;Clôtures et portails;refait;0.50;0.50;2.42;118;42;;;1;M_Wall_Plaster M_Plaster_Trim M_Metal_Dark M_Light_Emissive;non;Fences/FENCE_Wall_Pillar_Lamp_H190.fbx
+FENCE_Wall_Pillar_Plaster_H200;Clôtures et portails;refait;0.50;0.50;2.18;82;82;;;1;M_Wall_Plaster M_Plaster_Trim;non;Fences/FENCE_Wall_Pillar_Plaster_H200.fbx
+FENCE_Wall_Pillar_Stone_H140;Clôtures et portails;refait;0.50;0.50;1.48;338;338;;;1;M_Concrete M_Stone M_Plaster_Trim;non;Fences/FENCE_Wall_Pillar_Stone_H140.fbx
+FENCE_Wall_Pillar_TileCap_H210;Clôtures et portails;refait;0.58;0.58;2.48;94;94;;;1;M_Wall_Plaster M_Plaster_Trim M_Tile_Roof;non;Fences/FENCE_Wall_Pillar_TileCap_H210.fbx
+FENCE_Wall_Plaster_H120_W200;Clôtures et portails;refait;2.00;0.26;1.26;104;104;;;1;M_Wall_Plaster M_Plaster_Trim;non;Fences/FENCE_Wall_Plaster_H120_W200.fbx
+FENCE_Wall_Plaster_H180_W200;Clôtures et portails;refait;2.00;0.26;1.86;104;104;;;1;M_Wall_Plaster M_Plaster_Trim;non;Fences/FENCE_Wall_Plaster_H180_W200.fbx
+FENCE_Wall_StarBlocks;Clôtures et portails;nouveau;2.00;0.26;1.68;996;996;;;1;M_Wall_Plaster M_Paint_White M_Plaster_Trim;oui;Fences/FENCE_Wall_StarBlocks.fbx
+FENCE_Wall_StonePortholes;Clôtures et portails;nouveau;2.00;0.36;1.58;1106;684;;;1;M_Stone_Rubble M_Paint_White M_Plaster_Trim;non;Fences/FENCE_Wall_StonePortholes.fbx
+FENCE_Wall_Stone_H120_W200;Clôtures et portails;refait;2.00;0.30;1.27;594;594;;;1;M_Concrete M_Stone M_Plaster_Trim;non;Fences/FENCE_Wall_Stone_H120_W200.fbx
+FENCE_Wall_TileCoping_H200_W200;Clôtures et portails;refait;2.00;0.40;2.10;2290;30;;;1;M_Wall_Plaster M_Tile_Roof;non;Fences/FENCE_Wall_TileCoping_H200_W200.fbx
+FENCE_Wall_WaveTop_H150_W200;Clôtures et portails;nouveau;2.00;0.26;1.73;308;308;;;1;M_Wall_Plaster M_Plaster_Trim;non;Fences/FENCE_Wall_WaveTop_H150_W200.fbx
+FENCE_Wall_WhiteBlue_H160_W200;Clôtures et portails;nouveau;2.00;0.24;1.68;118;118;;;1;M_Wall_Plaster M_Paint_Blue;oui;Fences/FENCE_Wall_WhiteBlue_H160_W200.fbx
+FENCE_Wall_Zellige_H150_W200;Clôtures et portails;nouveau;2.00;0.26;1.56;84;84;;;1;M_Wall_Plaster M_Tile_Deco M_Plaster_Trim;non;Fences/FENCE_Wall_Zellige_H150_W200.fbx
+FENCE_WeldedMesh_Panel_W250_H150;Clôtures et portails;refait;2.42;0.04;1.44;1616;128;;Enfonce Arrache;1;M_Metal_Dark M_Fence_Welded;non;Fences/Frames/FENCE_WeldedMesh_Panel_W250_H150.fbx
+FENCE_WeldedMesh_Post_H160;Clôtures et portails;refait;0.20;0.20;1.60;170;12;;;1;M_Metal_Dark;non;Fences/FENCE_WeldedMesh_Post_H160.fbx
+FENCE_WhitePickets_W200;Clôtures et portails;nouveau;2.00;0.08;1.00;1464;1464;;;1;M_Wood_White;non;Fences/FENCE_WhitePickets_W200.fbx
+FENCE_WoodPost_H210;Clôtures et portails;nouveau;0.09;0.09;2.10;92;12;;;1;M_Wood_Planks;non;Fences/FENCE_WoodPost_H210.fbx
+GARAGE_Folding_G1260x240;Garages et devantures;refait;2.60;0.13;2.40;1206;186;Panel_1 Panel_2 Panel_3 Panel_4 Panel_5 Panel_6;Choc_Bas Choc_Centre Force Tordu;1;M_Metal_Dark M_Metal_Painted M_Glass_Frosted M_Metal_Galvanized M_Interior;non;GarageDoors/Frames/GARAGE_Folding_G1260x240.fbx
+GARAGE_Front_BlueShutter_SH280x270;Garages et devantures;nouveau;2.80;0.33;2.70;3458;392;Door Axle Curtain BottomBar;Choc_Bas Arrache Gondole;1;M_Tile_White M_Aluminium_Dark M_Glass M_Plastic_Dark M_Metal_Galvanized M_Metal_Painted M_Metal_Dark M_Shutter_Steel_Blue M_Interior;oui;GarageDoors/Frames/GARAGE_Front_BlueShutter_SH280x270.fbx
+GARAGE_Front_BlueShutter_SW360x270;Garages et devantures;nouveau;3.60;0.33;2.70;3766;392;Door Axle Curtain BottomBar;Choc_Bas Arrache Gondole;1;M_Tile_White M_Aluminium_Dark M_Glass M_Plastic_Dark M_Metal_Galvanized M_Metal_Painted M_Metal_Dark M_Shutter_Steel_Blue M_Interior;oui;GarageDoors/Frames/GARAGE_Front_BlueShutter_SW360x270.fbx
+GARAGE_Front_BrownGrille_SH280x270;Garages et devantures;nouveau;2.80;0.22;2.70;3416;448;Door Axle Curtain BottomBar;Choc_Bas Arrache Gondole;1;M_Marble_Dark M_Aluminium_Brown M_Glass M_Plastic_Dark M_Metal_Galvanized M_Metal_Dark M_Grille_Curtain M_Interior;non;GarageDoors/Frames/GARAGE_Front_BrownGrille_SH280x270.fbx
+GARAGE_Front_BrownGrille_SW360x270;Garages et devantures;nouveau;3.60;0.22;2.70;3844;460;Door Axle Curtain BottomBar;Choc_Bas Arrache Gondole;1;M_Marble_Dark M_Aluminium_Brown M_Glass M_Plastic_Dark M_Metal_Galvanized M_Metal_Dark M_Grille_Curtain M_Interior;non;GarageDoors/Frames/GARAGE_Front_BrownGrille_SW360x270.fbx
+GARAGE_Front_CafeFolding_SH280x270;Garages et devantures;nouveau;2.80;0.14;2.70;1142;378;Panel_1 Panel_2 Panel_3 Panel_4;Choc_Bas Choc_Centre Force Tordu Gonfle;1;M_Wood_Brown M_Glass M_Interior;non;GarageDoors/Frames/GARAGE_Front_CafeFolding_SH280x270.fbx
+GARAGE_Front_CafeFolding_SW360x270;Garages et devantures;nouveau;3.60;0.14;2.70;1206;378;Panel_1 Panel_2 Panel_3 Panel_4;Choc_Bas Choc_Centre Force Tordu Gonfle;1;M_Wood_Brown M_Glass M_Interior;non;GarageDoors/Frames/GARAGE_Front_CafeFolding_SW360x270.fbx
+GARAGE_Front_Hanout_SH280x270;Garages et devantures;nouveau;2.82;0.42;2.70;649;148;Leaf_L Leaf_R Leaf_D;Choc_Bas Choc_Centre Force Tordu Gonfle;1;M_Tile_Deco M_Marble_White M_Wall_Plaster M_Paint_Door M_Metal_Dark M_Interior;oui;GarageDoors/Frames/GARAGE_Front_Hanout_SH280x270.fbx
+GARAGE_Front_OldWood_SH280x270;Garages et devantures;nouveau;2.80;0.23;2.70;1662;484;Door Curtain;Choc_Bas Arrache Gondole;1;M_Wood_Green M_Paint_White M_Glass M_Plastic_Dark M_Metal_Galvanized M_Interior;non;GarageDoors/Frames/GARAGE_Front_OldWood_SH280x270.fbx
+GARAGE_Front_RustyShutter_SH280x270;Garages et devantures;nouveau;2.80;0.33;2.70;4242;392;Door Axle Curtain BottomBar;Choc_Bas Arrache Gondole;1;M_Tile_Brown M_Metal_Grey M_Glass M_Plastic_Dark M_Metal_Galvanized M_Rust M_Metal_Dark M_Shutter_Rusty M_Interior;non;GarageDoors/Frames/GARAGE_Front_RustyShutter_SH280x270.fbx
+GARAGE_Front_StoneVault_SH280x270;Garages et devantures;nouveau;2.80;0.25;2.70;2126;426;Leaf_L Leaf_R;Choc_Bas Choc_Centre Force Tordu Gonfle;1;M_Stone_Cut M_Paint_Door M_Metal_Dark M_Interior;non;GarageDoors/Frames/GARAGE_Front_StoneVault_SH280x270.fbx
+GARAGE_Front_WhiteShutter_SH280x270;Garages et devantures;nouveau;2.80;0.33;2.70;3312;370;Door Axle Curtain BottomBar;Choc_Bas Arrache Gondole;1;M_Aluminium M_Glass M_Plastic_Dark M_Metal_Galvanized M_Metal_White M_Metal_Dark M_Shutter_Steel_White M_Interior;non;GarageDoors/Frames/GARAGE_Front_WhiteShutter_SH280x270.fbx
+GARAGE_Front_WhiteShutter_SW360x270;Garages et devantures;nouveau;3.60;0.33;2.70;3644;370;Door Axle Curtain BottomBar;Choc_Bas Arrache Gondole;1;M_Aluminium M_Glass M_Plastic_Dark M_Metal_Galvanized M_Metal_White M_Metal_Dark M_Shutter_Steel_White M_Interior;non;GarageDoors/Frames/GARAGE_Front_WhiteShutter_SW360x270.fbx
+GARAGE_RollUp_G1260x240;Garages et devantures;refait;2.60;0.32;2.40;1580;94;Axle Curtain BottomBar;Choc_Bas Arrache Gondole;1;M_Metal_Galvanized M_Metal_Dark M_Shutter_Steel M_Interior;non;GarageDoors/Frames/GARAGE_RollUp_G1260x240.fbx
+GARAGE_Sectional_G1260x240;Garages et devantures;refait;2.60;2.61;2.40;1310;266;Panel_1 Panel_2 Panel_3 Panel_4;Choc_Bas Choc_Centre Force Tordu;1;M_Aluminium M_Metal_Dark M_Plastic M_Metal_Galvanized M_Interior;non;GarageDoors/Frames/GARAGE_Sectional_G1260x240.fbx
+GARAGE_ShopGrille_SH280x270;Garages et devantures;refait;2.80;0.21;2.70;3134;428;Door Axle Curtain BottomBar;Choc_Bas Arrache Gondole;1;M_Aluminium_Dark M_Glass M_Plastic_Dark M_Metal_Galvanized M_Metal_Dark M_Grille_Curtain M_Interior;non;GarageDoors/Frames/GARAGE_ShopGrille_SH280x270.fbx
+GARAGE_ShopShutter_SH280x270;Garages et devantures;refait;2.80;0.33;2.70;3144;372;Door Axle Curtain BottomBar;Choc_Bas Arrache Gondole;1;M_Aluminium_Dark M_Glass M_Plastic_Dark M_Metal_Galvanized M_Metal_Dark M_Shutter_Steel M_Interior;non;GarageDoors/Frames/GARAGE_ShopShutter_SH280x270.fbx
+GARAGE_SwingWicket_G1260x240;Garages et devantures;refait;2.60;0.12;2.40;2238;164;Leaf_L Leaf_R Wicket;Choc_Bas Choc_Centre Force Tordu;1;M_Metal_Dark M_Metal_Painted M_Metal_Galvanized M_Interior;non;GarageDoors/Frames/GARAGE_SwingWicket_G1260x240.fbx
+GARAGE_Swing_G1260x240;Garages et devantures;refait;2.60;0.12;2.40;3290;430;Leaf_L Leaf_R;Choc_Bas Choc_Centre Force Tordu;1;M_Metal_Dark M_Metal_Painted M_Interior;non;GarageDoors/Frames/GARAGE_Swing_G1260x240.fbx
+GARAGE_Tilting_G1260x240;Garages et devantures;refait;2.60;0.12;2.40;2378;284;Panel Handle;Choc_Bas Choc_Centre Force Tordu;1;M_Metal_Dark M_Metal_Painted M_Metal_Galvanized M_Interior;non;GarageDoors/Frames/GARAGE_Tilting_G1260x240.fbx
+LAND_BellGable_W300;Repères;nouveau;3.20;0.72;4.50;926;270;;;1;M_Wall_Plaster M_Metal_Brass M_Wood_Planks M_Plaster_Trim M_Roof_Clay;oui;Landmarks/LAND_BellGable_W300.fbx
+LAND_Fort_Cannon;Repères;nouveau;1.81;0.74;0.98;1421;210;;;1;M_Wood_Planks M_Metal_Dark;oui;Landmarks/LAND_Fort_Cannon.fbx
+LAND_Fort_Gate_W500;Repères;nouveau;5.10;1.32;6.00;380;380;;;1;M_Stone_Rubble M_Stone_Cut M_Marble_White;oui;Landmarks/LAND_Fort_Gate_W500.fbx
+LAND_Fort_Tower_R340;Repères;nouveau;6.80;6.80;7.90;916;188;;;1;M_Stone_Rubble;oui;Landmarks/LAND_Fort_Tower_R340.fbx
+LAND_Fort_Turret;Repères;nouveau;1.70;1.70;4.20;506;106;;;1;M_Stone_Rubble M_Plastic_Dark;oui;Landmarks/LAND_Fort_Turret.fbx
+LAND_Fort_Wall_W400;Repères;nouveau;4.00;1.75;7.10;178;46;;;1;M_Stone_Rubble M_Stone_Cut;oui;Landmarks/LAND_Fort_Wall_W400.fbx
+LAND_Lighthouse_H880;Repères;nouveau;3.00;3.00;8.85;3498;792;;;1;M_Stone_Cut M_Paint_White M_Paint_Red M_Metal_Red M_Glass M_Light_Emissive M_Paint_Blue;oui;Landmarks/LAND_Lighthouse_H880.fbx
+LAND_Minaret_Balcony;Repères;nouveau;3.92;3.92;1.98;1018;1018;;;1;M_Wall_Plaster M_Plaster_Trim;oui;Landmarks/LAND_Minaret_Balcony.fbx
+LAND_Minaret_Lantern;Repères;nouveau;2.14;2.14;5.00;1252;300;;;1;M_Wall_Plaster M_Plastic_Dark M_Tile_Green M_Plaster_Trim M_Metal_Brass;oui;Landmarks/LAND_Minaret_Lantern.fbx
+LAND_Minaret_Shaft_H500;Repères;nouveau;3.30;3.30;5.00;1084;1084;;;1;M_Wall_Plaster M_Tile_Deco_B M_Tile_Green;oui;Landmarks/LAND_Minaret_Shaft_H500.fbx
+LAND_Monument_AnchorFountain;Repères;nouveau;5.00;5.00;3.68;1965;231;;;1;M_Marble_White M_Tile_Blue M_Water M_Stone_Cut M_Metal_Dark M_Wood_Planks;oui;Landmarks/LAND_Monument_AnchorFountain.fbx
+LAND_Monument_Bandstand;Repères;nouveau;5.50;6.70;5.45;10274;1300;;;1;M_Stone_Cut M_Metal_White M_Metal_Green;non;Landmarks/LAND_Monument_Bandstand.fbx
+LAND_Monument_FlagMast;Repères;nouveau;2.70;1.40;8.67;1526;168;;;1;M_Marble_White M_Metal_White M_Metal_Brass M_Fabric_Red M_Fabric_White;oui;Landmarks/LAND_Monument_FlagMast.fbx
+LAND_Monument_Obelisk;Repères;nouveau;2.00;2.00;5.05;114;114;;;1;M_Marble_White M_Marble_Dark;non;Landmarks/LAND_Monument_Obelisk.fbx
+LAND_Monument_StoneStage;Repères;nouveau;8.20;6.16;3.72;298;298;;;1;M_Stone_Cladding M_Marble_White M_Wall_Plaster M_Paint_Blue;non;Landmarks/LAND_Monument_StoneStage.fbx
+LAND_Station_CatenaryPole;Repères;nouveau;0.50;3.15;7.00;2344;216;;;1;M_Concrete M_Metal_Galvanized M_Terracotta;oui;Landmarks/LAND_Station_CatenaryPole.fbx
+LAND_Station_LevelCrossing;Repères;nouveau;5.57;0.51;2.90;1702;202;;;1;M_Metal_White M_Metal_Grey M_Metal_Red M_Metal_Dark M_Metal_Galvanized M_Plastic_Red M_Plastic_Dark;oui;Landmarks/LAND_Station_LevelCrossing.fbx
+LAND_Station_Platform_W400;Repères;nouveau;4.00;3.08;0.95;108;108;;;1;M_Concrete M_Stone_Cut M_Tile_Floor M_Paint_Yellow;oui;Landmarks/LAND_Station_Platform_W400.fbx
+LAND_Station_Shelter_W600;Repères;nouveau;6.00;3.24;3.30;2902;2902;;;1;M_Metal_Painted M_Paint_White M_Wood_Sky;oui;Landmarks/LAND_Station_Shelter_W600.fbx
+LAND_Station_Track_W300;Repères;nouveau;3.00;2.60;0.43;1384;1384;;;1;M_Rubble M_Wood_Planks M_Rust M_Metal_Galvanized;oui;Landmarks/LAND_Station_Track_W300.fbx
+LIFE_Bicycle;Vie de rue;nouveau;1.71;0.56;0.96;2552;636;;Choc Ecrase;4;M_Rubber M_Metal_Galvanized M_Metal_Painted M_Plastic_Dark M_Metal_Dark;non;Life/LIFE_Bicycle.fbx
+LIFE_BroomBucket;Vie de rue;nouveau;0.68;0.49;1.32;248;66;;;1;M_Wood_Raw M_Plastic_Red M_Rope;non;Life/LIFE_BroomBucket.fbx
+LIFE_CableSpool;Vie de rue;nouveau;0.90;0.90;0.67;460;86;;Choc Ecrase;1;M_Wood_Raw;non;Life/LIFE_CableSpool.fbx
+LIFE_CardGame;Vie de rue;nouveau;0.52;0.41;0.44;232;232;;;1;M_Wood_Raw M_Fabric_Red M_Paint_White;oui;Life/LIFE_CardGame.fbx
+LIFE_CardboardBoxes;Vie de rue;nouveau;1.59;0.64;0.68;160;160;;Choc Ecrase;1;M_Cardboard M_Wood_Raw;non;Life/LIFE_CardboardBoxes.fbx
+LIFE_DoorstepShoes;Vie de rue;nouveau;0.83;0.33;0.07;476;476;;;1;M_Plastic_Dark M_Plastic_Blue M_Plastic_Brown;oui;Life/LIFE_DoorstepShoes.fbx
+LIFE_Football;Vie de rue;nouveau;0.22;0.22;0.22;412;139;;;1;M_Plastic M_Plastic_Dark;non;Life/LIFE_Football.fbx
+LIFE_Jerrycans;Vie de rue;nouveau;0.86;0.24;0.44;516;276;;Choc Ecrase;1;M_Plastic_Blue M_Plastic_Red M_Plastic M_Plastic_Yellow;non;Life/LIFE_Jerrycans.fbx
+LIFE_KanounBrazier;Vie de rue;nouveau;0.38;0.38;0.33;577;368;;;1;M_Terracotta M_Food_Orange M_Plastic_Dark M_Metal_Painted;oui;Life/LIFE_KanounBrazier.fbx
+LIFE_MarketTrolley;Vie de rue;nouveau;0.44;0.33;1.02;248;84;;Choc Ecrase;1;M_Fabric_Check_Blue M_Metal_Galvanized M_Rubber M_Plastic_Dark;non;Life/LIFE_MarketTrolley.fbx
+LIFE_Moped;Vie de rue;nouveau;1.82;0.62;1.01;2680;616;;Choc;3;M_Rubber M_Metal_Galvanized M_Metal_Painted M_Plastic_Dark M_Glass_Frosted;oui;Life/LIFE_Moped.fbx
+LIFE_OldSofa;Vie de rue;nouveau;1.90;0.92;0.86;1068;160;;Choc Ecrase;1;M_Fabric_Beige M_Wood_Planks;non;Life/LIFE_OldSofa.fbx
+LIFE_OldTelevision;Vie de rue;nouveau;0.64;0.48;0.95;403;131;;Choc Ecrase;1;M_Plastic_Dark M_Screen_Off M_Metal_Galvanized;non;Life/LIFE_OldTelevision.fbx
+LIFE_OldWashingMachine;Vie de rue;nouveau;0.60;0.64;0.84;1024;388;;Choc;1;M_Metal_White M_Metal_Galvanized M_Plastic_Dark M_Plastic;non;Life/LIFE_OldWashingMachine.fbx
+LIFE_Pallets;Vie de rue;nouveau;1.25;0.89;0.27;1616;240;;Choc Ecrase;1;M_Wood_Raw;non;Life/LIFE_Pallets.fbx
+LIFE_StreetGoal;Vie de rue;nouveau;2.47;0.75;1.64;1380;62;;;1;M_Metal_White M_Net;non;Life/LIFE_StreetGoal.fbx
+LIFE_Tyres;Vie de rue;nouveau;1.25;0.68;0.73;1400;640;;;1;M_Rubber;non;Life/LIFE_Tyres.fbx
+LIFE_WashBasin;Vie de rue;nouveau;1.02;0.75;0.28;467;70;;Choc Ecrase;1;M_Plastic_Blue M_Water M_Plastic M_Plastic_Red;non;Life/LIFE_WashBasin.fbx
+LIFE_WaterJar;Vie de rue;nouveau;0.50;0.48;1.07;666;258;;Choc Ecrase;1;M_Metal_Dark M_Terracotta;oui;Life/LIFE_WaterJar.fbx
+PLANT_Agave;Plantes;nouveau;2.07;1.94;0.89;3152;480;;Vent Ecrase;1;M_Agave;oui;Plants/PLANT_Agave.fbx
+PLANT_Agave_Flowering_H350;Plantes;nouveau;1.80;1.60;3.43;2964;516;;Vent;1;M_Agave M_Bark M_Food_Yellow;non;Plants/PLANT_Agave_Flowering_H350.fbx
+PLANT_Bougainvillea_Canopy_W300;Plantes;nouveau;3.71;3.19;1.37;516;132;;Vent Ecrase;1;M_Leaf_Small M_Petal_Pink;oui;Plants/PLANT_Bougainvillea_Canopy_W300.fbx
+PLANT_Bougainvillea_W240;Plantes;nouveau;2.52;0.87;3.14;488;180;;Vent;2;M_Bark M_Leaf_Small M_Petal_Pink;oui;Plants/PLANT_Bougainvillea_W240.fbx
+PLANT_Bougainvillea_W360;Plantes;nouveau;3.81;1.12;4.69;488;180;;Vent;2;M_Bark M_Leaf_Small M_Petal_Pink;oui;Plants/PLANT_Bougainvillea_W360.fbx
+PLANT_Cycas;Plantes;nouveau;2.11;2.08;0.94;1216;636;;Vent Ecrase;1;M_Palm_Bark M_Leaf_Blade;non;Plants/PLANT_Cycas.fbx
+PLANT_Hedge_Green_W200;Plantes;nouveau;2.55;1.07;1.66;776;108;;Vent Ecrase;1;M_Leaf_Sprig M_Leaf_Core;non;Plants/PLANT_Hedge_Green_W200.fbx
+PLANT_Hedge_Low_W200;Plantes;nouveau;2.52;1.01;1.17;696;108;;Vent Ecrase;1;M_Leaf_Small M_Leaf_Core;non;Plants/PLANT_Hedge_Low_W200.fbx
+PLANT_Hedge_Oleander_W200;Plantes;nouveau;2.58;1.11;2.15;924;132;;Vent Ecrase;1;M_Leaf_Sprig M_Petal_Pink M_Leaf_Core;non;Plants/PLANT_Hedge_Oleander_W200.fbx
+PLANT_Palm_Date_H350;Plantes;nouveau;4.30;4.04;4.64;2288;1096;;Vent;1;M_Palm_Bark M_Paint_White M_Leaf_Blade M_Leaf_Dry_Palm;oui;Plants/PLANT_Palm_Date_H350.fbx
+PLANT_Palm_Date_H500;Plantes;nouveau;4.74;4.61;6.30;2288;1096;;Vent;1;M_Palm_Bark M_Paint_White M_Leaf_Blade M_Leaf_Dry_Palm;oui;Plants/PLANT_Palm_Date_H500.fbx
+PLANT_Palm_Date_H700;Plantes;nouveau;5.53;5.21;8.39;2288;1096;;Vent;1;M_Palm_Bark M_Paint_White M_Leaf_Blade M_Leaf_Dry_Palm;oui;Plants/PLANT_Palm_Date_H700.fbx
+PLANT_Palm_Date_Leaning_H550;Plantes;nouveau;5.01;4.65;6.81;2288;1096;;Vent;1;M_Palm_Bark M_Paint_White M_Leaf_Blade M_Leaf_Dry_Palm;oui;Plants/PLANT_Palm_Date_Leaning_H550.fbx
+PLANT_Palm_Date_Wild_H450;Plantes;nouveau;4.76;4.68;5.77;2448;1220;;Vent;1;M_Palm_Bark M_Leaf_Blade M_Leaf_Dry_Palm;oui;Plants/PLANT_Palm_Date_Wild_H450.fbx
+PLANT_Palm_Dwarf;Plantes;nouveau;1.81;1.66;0.91;508;316;;Vent Ecrase;1;M_Leaf_Blade M_Palm_Bark;non;Plants/PLANT_Palm_Dwarf.fbx
+PLANT_Palm_Headless_H400;Plantes;nouveau;0.64;0.61;4.19;352;174;;;1;M_Palm_Bark M_Paint_White;oui;Plants/PLANT_Palm_Headless_H400.fbx
+PLANT_Palm_Stump_H090;Plantes;nouveau;0.76;0.76;1.13;258;154;;;1;M_Palm_Bark;non;Plants/PLANT_Palm_Stump_H090.fbx
+PLANT_Palm_Washingtonia_H1000;Plantes;nouveau;3.60;3.54;11.80;1352;736;;Vent;1;M_Palm_Trunk M_Paint_White M_Leaf_Blade M_Leaf_Dry_Palm;non;Plants/PLANT_Palm_Washingtonia_H1000.fbx
+PLANT_Palm_Washingtonia_H700;Plantes;nouveau;3.70;3.72;8.87;1352;736;;Vent;1;M_Palm_Trunk M_Paint_White M_Leaf_Blade M_Leaf_Dry_Palm;non;Plants/PLANT_Palm_Washingtonia_H700.fbx
+PLANT_Potted_Aloe;Plantes;nouveau;0.68;0.61;0.60;1386;345;;Vent Ecrase;1;M_Terracotta M_Soil M_Agave;non;Plants/PLANT_Potted_Aloe.fbx
+PLANT_Potted_Basil;Plantes;nouveau;0.44;0.41;0.57;344;122;;Vent Ecrase;1;M_Metal_Galvanized M_Soil M_Leaf_Small;oui;Plants/PLANT_Potted_Basil.fbx
+PLANT_Potted_Cactus;Plantes;nouveau;0.32;0.31;0.73;495;227;;Vent Ecrase;1;M_Paint_Blue M_Soil M_Cactus;non;Plants/PLANT_Potted_Cactus.fbx
+PLANT_Potted_Geranium;Plantes;nouveau;0.49;0.49;0.50;264;119;;Vent Ecrase;1;M_Terracotta M_Soil M_Leaf_Vine M_Petal_Red;non;Plants/PLANT_Potted_Geranium.fbx
+PLANT_Potted_Hanging;Plantes;nouveau;0.69;0.73;0.82;318;165;;Vent Ecrase;1;M_Terracotta M_Soil M_Rope M_Leaf_Vine;non;Plants/PLANT_Potted_Hanging.fbx
+PLANT_Potted_Jasmine;Plantes;nouveau;0.84;0.48;1.79;596;166;;Vent Ecrase;1;M_Tile_Deco M_Soil M_Wood M_Leaf_Sprig M_Petal_White;oui;Plants/PLANT_Potted_Jasmine.fbx
+PLANT_Potted_OilCan;Plantes;nouveau;0.75;0.82;1.00;230;82;;Vent Ecrase;1;M_Metal_Yellow M_Soil M_Leaf_Small M_Petal_Pink;oui;Plants/PLANT_Potted_OilCan.fbx
+PLANT_Potted_Olive;Plantes;nouveau;0.87;0.88;1.84;454;116;;Vent Ecrase;1;M_Terracotta M_Soil M_Bark M_Leaf_Olive;non;Plants/PLANT_Potted_Olive.fbx
+PLANT_Potted_Palm;Plantes;nouveau;2.57;2.45;1.24;878;430;;Vent Ecrase;1;M_Terracotta M_Soil M_Leaf_Blade;non;Plants/PLANT_Potted_Palm.fbx
+PLANT_Potted_WindowBox;Plantes;nouveau;0.94;0.44;0.42;190;94;;Vent Ecrase;1;M_Terracotta M_Soil M_Leaf_Vine M_Petal_Red M_Petal_Pink M_Petal_White;non;Plants/PLANT_Potted_WindowBox.fbx
+PLANT_PricklyPear_H120;Plantes;nouveau;0.63;0.68;0.49;1018;432;;Vent Ecrase;1;M_Cactus;oui;Plants/PLANT_PricklyPear_H120.fbx
+PLANT_PricklyPear_H180;Plantes;nouveau;1.47;1.09;1.41;3298;544;;Vent Ecrase;1;M_Cactus;oui;Plants/PLANT_PricklyPear_H180.fbx
+PLANT_Tree_Araucaria_H900;Plantes;nouveau;5.32;4.94;9.05;1488;1150;;Vent;1;M_Bark M_Leaf_Sprig;oui;Plants/PLANT_Tree_Araucaria_H900.fbx
+PLANT_Tree_BareWinter_H400;Plantes;nouveau;1.67;1.68;3.69;326;186;;;1;M_Bark M_Paint_White M_Leaf_Dead;non;Plants/PLANT_Tree_BareWinter_H400.fbx
+PLANT_Tree_Cypress_H600;Plantes;nouveau;1.57;1.57;6.13;772;140;;Vent;1;M_Bark M_Leaf_Sprig M_Leaf_Core;non;Plants/PLANT_Tree_Cypress_H600.fbx
+PLANT_Tree_FalsePepper_H500;Plantes;nouveau;4.66;4.63;5.11;782;274;;Vent;1;M_Bark M_Paint_White M_Leaf_Olive;non;Plants/PLANT_Tree_FalsePepper_H500.fbx
+PLANT_Tree_FicusBall_H260;Plantes;nouveau;1.58;1.68;2.69;708;130;;Vent;1;M_Bark M_Paint_White M_Leaf_Sprig M_Leaf_Core;oui;Plants/PLANT_Tree_FicusBall_H260.fbx
+PLANT_Tree_FicusCube_H280;Plantes;nouveau;1.85;1.92;2.95;1038;120;;Vent;1;M_Bark M_Paint_White M_Leaf_Sprig M_Leaf_Core;non;Plants/PLANT_Tree_FicusCube_H280.fbx
+PLANT_Tree_Ficus_H550;Plantes;nouveau;4.87;5.05;5.87;824;270;;Vent;1;M_Bark M_Paint_White M_Leaf_Sprig;non;Plants/PLANT_Tree_Ficus_H550.fbx
+PLANT_Tree_Fig_H350;Plantes;nouveau;3.27;3.42;3.64;598;218;;Vent;1;M_Bark M_Leaf_Vine;non;Plants/PLANT_Tree_Fig_H350.fbx
+PLANT_Tree_Hibiscus_H200;Plantes;nouveau;1.89;1.75;2.16;574;226;;Vent;1;M_Bark M_Leaf_Oval M_Petal_Red;non;Plants/PLANT_Tree_Hibiscus_H200.fbx
+PLANT_Tree_Mimosa_H420;Plantes;nouveau;4.04;3.98;4.47;824;272;;Vent;1;M_Bark M_Paint_White M_Leaf_Sprig M_Leaf_Mimosa;non;Plants/PLANT_Tree_Mimosa_H420.fbx
+PLANT_Tree_Oleander_H260;Plantes;nouveau;2.35;2.47;2.73;734;280;;Vent;1;M_Bark M_Leaf_Sprig M_Petal_Pink;non;Plants/PLANT_Tree_Oleander_H260.fbx
+PLANT_Tree_Olive_H380;Plantes;nouveau;3.71;3.53;4.03;680;238;;Vent;1;M_Bark M_Leaf_Olive;non;Plants/PLANT_Tree_Olive_H380.fbx
+PLANT_Tree_OrangeTree_H280;Plantes;nouveau;2.44;2.44;2.92;644;226;;Vent;1;M_Bark M_Paint_White M_Leaf_Oval;non;Plants/PLANT_Tree_OrangeTree_H280.fbx
+PLANT_Vine_Canopy_W300;Plantes;nouveau;3.49;2.93;0.83;300;76;;Vent Ecrase;1;M_Leaf_Vine;non;Plants/PLANT_Vine_Canopy_W300.fbx
+PLANT_Vine_Wall_W240;Plantes;nouveau;2.46;0.73;2.64;346;116;;Vent Ecrase;1;M_Bark M_Leaf_Vine;non;Plants/PLANT_Vine_Wall_W240.fbx
+PLANT_Weeds_DeadLeaves;Plantes;nouveau;1.51;1.18;0.03;52;14;;Ecrase;1;M_Leaf_Dead;non;Plants/PLANT_Weeds_DeadLeaves.fbx
+PLANT_Weeds_Dry;Plantes;nouveau;0.93;0.89;0.53;40;20;;Vent Ecrase;1;M_Leaf_Dry;non;Plants/PLANT_Weeds_Dry.fbx
+PLANT_Weeds_IcePlant;Plantes;nouveau;1.74;1.35;0.21;148;38;;Vent Ecrase;1;M_Leaf_Small M_Petal_Pink;non;Plants/PLANT_Weeds_IcePlant.fbx
+PLANT_Weeds_Pavement;Plantes;nouveau;1.16;0.29;0.29;60;20;;Vent Ecrase;1;M_Leaf_Grass;non;Plants/PLANT_Weeds_Pavement.fbx
+PLANT_Weeds_Reeds;Plantes;nouveau;1.56;0.90;2.53;1032;168;;Vent Ecrase;1;M_Reed M_Leaf_Blade;non;Plants/PLANT_Weeds_Reeds.fbx
+PLANT_Weeds_Tuft;Plantes;nouveau;0.85;0.71;0.62;44;22;;Vent Ecrase;1;M_Leaf_Grass;non;Plants/PLANT_Weeds_Tuft.fbx
+PORT_Beach_BathHut;Port et plage;nouveau;1.44;1.44;2.66;2454;424;;;1;M_Wood_White M_Wood_Sky M_Wood_Planks M_Metal_Brass;oui;Port/PORT_Beach_BathHut.fbx
+PORT_Beach_Deckchair;Port et plage;nouveau;1.08;0.60;0.82;340;92;;Choc Ecrase;3;M_Wood_Raw M_Fabric_Stripes;non;Port/PORT_Beach_Deckchair.fbx
+PORT_Beach_LifeguardChair;Port et plage;nouveau;0.93;1.19;2.46;1336;1336;;;1;M_Wood_White M_Wood_Red;non;Port/PORT_Beach_LifeguardChair.fbx
+PORT_Beach_ReedBar;Port et plage;nouveau;4.10;3.50;3.20;2670;128;;;1;M_Wood_Planks M_Reed M_Wood_Sky M_Thatch;oui;Port/PORT_Beach_ReedBar.fbx
+PORT_Beach_Shower;Port et plage;nouveau;1.00;1.00;2.31;400;38;;Plie Penche;1;M_Concrete M_Metal_Galvanized M_Metal_Brass;non;Port/PORT_Beach_Shower.fbx
+PORT_Beach_TowelBag;Port et plage;nouveau;0.90;1.80;0.47;368;92;;;4;M_Fabric_Stripes M_Wicker M_Rope;non;Port/PORT_Beach_TowelBag.fbx
+PORT_Boat_Barque_L520;Port et plage;nouveau;5.62;1.88;1.30;1893;504;;;4;M_Paint_White M_Paint_Blue M_Wood_Planks M_Wood_Sky M_Metal_Galvanized M_Wood_Raw M_Plastic_Dark M_Metal_Dark;oui;Port/PORT_Boat_Barque_L520.fbx
+PORT_Boat_Dinghy_L360;Port et plage;nouveau;3.66;1.45;1.14;1481;436;;;4;M_Paint_White M_Paint_Blue M_Wood_Planks M_Wood_Sky M_Metal_Galvanized M_Wood_Raw;non;Port/PORT_Boat_Dinghy_L360.fbx
+PORT_Boat_LateenSail_L580;Port et plage;nouveau;6.03;1.97;4.68;2729;552;;;4;M_Paint_White M_Paint_Blue M_Wood_Planks M_Wood_Sky M_Metal_Galvanized M_Wood_Raw M_Fabric_Linen M_Rope;oui;Port/PORT_Boat_LateenSail_L580.fbx
+PORT_Boat_Trawler_L700;Port et plage;nouveau;7.06;2.45;4.07;2503;550;;;4;M_Paint_White M_Paint_Blue M_Wood_Planks M_Wood_Sky M_Metal_Galvanized M_Wood_Raw M_Glass M_Metal_White M_Plastic_Orange;oui;Port/PORT_Boat_Trawler_L700.fbx
+PORT_Boat_Upturned_L420;Port et plage;nouveau;4.26;1.49;1.12;788;332;;;1;M_Paint_White M_Paint_Red M_Wood_Planks;oui;Port/PORT_Boat_Upturned_L420.fbx
+PORT_Float_ChannelBuoy;Port et plage;nouveau;1.10;1.10;2.01;1112;295;;;2;M_Plastic_Red M_Light_Emissive;non;Port/PORT_Float_ChannelBuoy.fbx
+PORT_Float_Floats;Port et plage;nouveau;0.72;0.76;0.32;826;154;;;1;M_Plastic_Orange M_Plastic M_Rope;non;Port/PORT_Float_Floats.fbx
+PORT_Float_Kayak;Port et plage;nouveau;2.90;0.96;0.35;812;192;;;1;M_Plastic_Yellow M_Plastic_Dark M_Metal_Galvanized;non;Port/PORT_Float_Kayak.fbx
+PORT_Float_LifeRing;Port et plage;nouveau;0.84;0.16;1.90;1094;200;;;1;M_Wood_White M_Paint_White M_Plastic M_Plastic_Red;non;Port/PORT_Float_LifeRing.fbx
+PORT_Gear_Anchor;Port et plage;nouveau;1.20;0.12;1.57;812;76;;;1;M_Metal_Dark M_Wood_Planks;non;Port/PORT_Gear_Anchor.fbx
+PORT_Gear_BoatTrailer;Port et plage;nouveau;3.38;1.70;0.64;1668;200;;Choc;1;M_Metal_Galvanized M_Rubber M_Metal_Dark;non;Port/PORT_Gear_BoatTrailer.fbx
+PORT_Gear_FishBoxes;Port et plage;nouveau;1.26;0.44;0.64;1108;1108;;Choc Ecrase;1;M_Plastic_Blue M_Plastic M_Plastic_Green;non;Port/PORT_Gear_FishBoxes.fbx
+PORT_Gear_FishingRods;Port et plage;nouveau;1.08;1.50;2.51;598;130;;Choc Ecrase;1;M_Plastic_Dark M_Metal_Dark M_Wood_Raw M_Plastic_Blue M_Metal_Galvanized;non;Port/PORT_Gear_FishingRods.fbx
+PORT_Gear_QuayCrane;Port et plage;nouveau;0.60;2.22;3.01;1352;84;;;1;M_Metal_Yellow M_Metal_Dark M_Metal_Red;non;Port/PORT_Gear_QuayCrane.fbx
+PORT_Gear_RopeCoil;Port et plage;nouveau;1.14;0.65;0.26;1168;668;;;1;M_Rope;non;Port/PORT_Gear_RopeCoil.fbx
+PORT_Net_Drying;Port et plage;nouveau;3.20;0.50;1.98;1971;360;;;1;M_Wood_Planks M_Net M_Net_Core M_Rope M_Plastic_Orange;non;Port/PORT_Net_Drying.fbx
+PORT_Net_Pile;Port et plage;nouveau;1.60;1.23;0.44;1247;60;;Choc Ecrase;1;M_Net M_Net_Core M_Plastic M_Plastic_Orange;oui;Port/PORT_Net_Pile.fbx
+PORT_Net_Trap;Port et plage;nouveau;0.81;0.52;0.34;772;772;;Choc Ecrase;1;M_Metal_Galvanized M_Net;non;Port/PORT_Net_Trap.fbx
+PORT_OctopusPots;Port et plage;nouveau;1.43;0.55;0.60;2070;836;;Choc Ecrase;1;M_Terracotta M_Rope;oui;Port/PORT_OctopusPots.fbx
+PORT_Pontoon_W200;Port et plage;nouveau;2.00;1.56;2.75;2224;168;;;1;M_Wood_Planks;non;Port/PORT_Pontoon_W200.fbx
+PORT_Quay_Bollard;Port et plage;nouveau;0.48;0.47;0.48;614;306;;;1;M_Metal_Dark M_Rope;non;Port/PORT_Quay_Bollard.fbx
+PORT_Quay_Ladder;Port et plage;nouveau;0.44;0.29;2.04;608;140;;;1;M_Metal_Galvanized;non;Port/PORT_Quay_Ladder.fbx
+PORT_Quay_Stone_W200;Port et plage;nouveau;2.00;0.70;1.60;132;132;;;1;M_Stone_Rubble M_Stone_Cut;non;Port/PORT_Quay_Stone_W200.fbx
+PORT_Quay_TyreFender;Port et plage;nouveau;0.67;0.28;0.90;456;244;;;1;M_Rubber M_Rope;non;Port/PORT_Quay_TyreFender.fbx
+RAIL_AtticVases_Seg050;Garde-corps et grilles;nouveau;0.50;0.23;1.41;610;204;;;1;M_Plaster_Trim M_Wall_Plaster;non;Railings/Frames/RAIL_AtticVases_Seg050.fbx
+RAIL_Balusters_Seg050;Garde-corps et grilles;refait;0.50;0.20;1.00;512;160;;Enfonce Arrache;1;M_Plaster_Trim;non;Railings/Frames/RAIL_Balusters_Seg050.fbx
+RAIL_BlueCircles_Seg050;Garde-corps et grilles;nouveau;0.50;0.05;1.00;484;116;;Enfonce Arrache;1;M_Metal_Painted;oui;Railings/Frames/RAIL_BlueCircles_Seg050.fbx
+RAIL_Bombe_Seg050;Garde-corps et grilles;refait;0.50;0.17;1.00;600;56;;Enfonce Arrache;1;M_Metal_Dark;non;Railings/Frames/RAIL_Bombe_Seg050.fbx
+RAIL_Claustra_Seg050;Garde-corps et grilles;refait;0.50;0.16;1.00;344;144;;Enfonce Arrache;1;M_Plaster_Trim M_Concrete;non;Railings/Frames/RAIL_Claustra_Seg050.fbx
+RAIL_Cover_Reed_W200;Garde-corps et grilles;nouveau;2.00;0.09;1.00;376;12;;Enfonce Affaisse;1;M_Reed M_Rope;oui;Railings/RAIL_Cover_Reed_W200.fbx
+RAIL_Cover_Rug_W200;Garde-corps et grilles;nouveau;1.80;0.19;1.00;588;184;;Enfonce Affaisse;1;M_Rug M_Fabric_Linen M_Fabric_Blue;oui;Railings/RAIL_Cover_Rug_W200.fbx
+RAIL_Cover_Tarp_W200;Garde-corps et grilles;nouveau;2.00;0.07;0.97;496;102;;Enfonce Affaisse;3;M_Fabric_Green;non;Railings/RAIL_Cover_Tarp_W200.fbx
+RAIL_Decorative_Seg050;Garde-corps et grilles;refait;0.51;0.05;1.00;508;164;;Enfonce Arrache;1;M_Metal_Dark;non;Railings/Frames/RAIL_Decorative_Seg050.fbx
+RAIL_Diamond_Seg050;Garde-corps et grilles;refait;0.51;0.04;1.00;256;104;;Enfonce Arrache;1;M_Metal_Dark;non;Railings/Frames/RAIL_Diamond_Seg050.fbx
+RAIL_Glass_Seg050;Garde-corps et grilles;refait;0.50;0.06;1.00;112;36;;Arrache;1;M_Aluminium_Dark M_Metal_Galvanized M_Glass;non;Railings/Frames/RAIL_Glass_Seg050.fbx
+RAIL_Grille_Door_Double_D2150x240;Garde-corps et grilles;refait;1.50;0.11;2.38;1920;364;Leaf_L Leaf_R;Choc_Bas Choc_Centre Force Tordu;1;M_Metal_Dark M_Metal_Painted M_Metal_Galvanized;non;Railings/Frames/RAIL_Grille_Door_Double_D2150x240.fbx
+RAIL_Grille_Door_Single_D1100x220;Garde-corps et grilles;refait;1.00;0.11;2.18;1272;246;Leaf_L;Choc_Bas Choc_Centre Force Tordu;1;M_Metal_Dark M_Metal_Painted M_Metal_Galvanized;non;Railings/Frames/RAIL_Grille_Door_Single_D1100x220.fbx
+RAIL_Grille_Window_Basket_WL160x130;Garde-corps et grilles;nouveau;1.78;0.28;1.49;1904;256;;Enfonce Arrache;1;M_Metal_White;oui;Railings/Frames/RAIL_Grille_Window_Basket_WL160x130.fbx
+RAIL_Grille_Window_Basket_WM120x130;Garde-corps et grilles;nouveau;1.38;0.28;1.49;1484;220;;Enfonce Arrache;1;M_Metal_White;oui;Railings/Frames/RAIL_Grille_Window_Basket_WM120x130.fbx
+RAIL_Grille_Window_Basket_WN80x120;Garde-corps et grilles;nouveau;0.98;0.28;1.39;1160;184;;Enfonce Arrache;1;M_Metal_White;oui;Railings/Frames/RAIL_Grille_Window_Basket_WN80x120.fbx
+RAIL_Grille_Window_Circles_WL160x130;Garde-corps et grilles;nouveau;1.78;0.07;1.49;3012;292;;Enfonce Arrache;1;M_Metal_Dark;non;Railings/Frames/RAIL_Grille_Window_Circles_WL160x130.fbx
+RAIL_Grille_Window_Circles_WM120x130;Garde-corps et grilles;nouveau;1.38;0.07;1.49;2340;244;;Enfonce Arrache;1;M_Metal_Dark;non;Railings/Frames/RAIL_Grille_Window_Circles_WM120x130.fbx
+RAIL_Grille_Window_Circles_WN80x120;Garde-corps et grilles;nouveau;0.98;0.07;1.39;1748;196;;Enfonce Arrache;1;M_Metal_Dark;non;Railings/Frames/RAIL_Grille_Window_Circles_WN80x120.fbx
+RAIL_Grille_Window_Curved_WM120x130;Garde-corps et grilles;refait;1.41;0.29;1.51;2008;240;;Enfonce Arrache;1;M_Metal_Dark;non;Railings/Frames/RAIL_Grille_Window_Curved_WM120x130.fbx
+RAIL_Grille_Window_Curved_WN80x120;Garde-corps et grilles;refait;1.01;0.29;1.41;1312;192;;Enfonce Arrache;1;M_Metal_Dark;non;Railings/Frames/RAIL_Grille_Window_Curved_WN80x120.fbx
+RAIL_Grille_Window_Diamond_WL160x130;Garde-corps et grilles;refait;1.78;0.08;1.49;2876;352;;Enfonce Arrache;1;M_Metal_Dark;non;Railings/Frames/RAIL_Grille_Window_Diamond_WL160x130.fbx
+RAIL_Grille_Window_Diamond_WM120x130;Garde-corps et grilles;refait;1.38;0.08;1.49;2408;304;;Enfonce Arrache;1;M_Metal_Dark;non;Railings/Frames/RAIL_Grille_Window_Diamond_WM120x130.fbx
+RAIL_Grille_Window_Flat_WL160x130;Garde-corps et grilles;refait;1.78;0.08;1.49;1328;232;;Enfonce Arrache;1;M_Metal_Dark;non;Railings/Frames/RAIL_Grille_Window_Flat_WL160x130.fbx
+RAIL_Grille_Window_Flat_WM120x130;Garde-corps et grilles;refait;1.38;0.08;1.49;1028;196;;Enfonce Arrache;1;M_Metal_Dark;non;Railings/Frames/RAIL_Grille_Window_Flat_WM120x130.fbx
+RAIL_Grille_Window_Flat_WN80x120;Garde-corps et grilles;refait;0.98;0.08;1.39;700;148;;Enfonce Arrache;1;M_Metal_Dark;non;Railings/Frames/RAIL_Grille_Window_Flat_WN80x120.fbx
+RAIL_Grille_Window_Flowers_WL160x130;Garde-corps et grilles;nouveau;1.78;0.08;1.49;2138;412;;Enfonce Arrache;1;M_Metal_Dark;oui;Railings/Frames/RAIL_Grille_Window_Flowers_WL160x130.fbx
+RAIL_Grille_Window_Flowers_WM120x130;Garde-corps et grilles;nouveau;1.38;0.08;1.49;2146;420;;Enfonce Arrache;1;M_Metal_Dark;oui;Railings/Frames/RAIL_Grille_Window_Flowers_WM120x130.fbx
+RAIL_Grille_Window_Flowers_WN80x120;Garde-corps et grilles;nouveau;0.98;0.08;1.39;1176;220;;Enfonce Arrache;1;M_Metal_Dark;oui;Railings/Frames/RAIL_Grille_Window_Flowers_WN80x120.fbx
+RAIL_Grille_Window_Hearts_WM120x130;Garde-corps et grilles;nouveau;1.38;0.07;1.49;2264;352;;Enfonce Arrache;1;M_Metal_Dark;non;Railings/Frames/RAIL_Grille_Window_Hearts_WM120x130.fbx
+RAIL_Grille_Window_Hearts_WT100x200;Garde-corps et grilles;nouveau;1.18;0.07;2.19;2248;352;;Enfonce Arrache;1;M_Metal_Dark;non;Railings/Frames/RAIL_Grille_Window_Hearts_WT100x200.fbx
+RAIL_Grille_Window_Honeycomb_WM120x130;Garde-corps et grilles;nouveau;1.38;0.07;1.49;3480;40;;Enfonce Arrache;1;M_Metal_White;non;Railings/Frames/RAIL_Grille_Window_Honeycomb_WM120x130.fbx
+RAIL_Grille_Window_Honeycomb_WN80x120;Garde-corps et grilles;nouveau;0.98;0.07;1.39;2456;40;;Enfonce Arrache;1;M_Metal_White;non;Railings/Frames/RAIL_Grille_Window_Honeycomb_WN80x120.fbx
+RAIL_Grille_Window_MeshGreen_WL160x130;Garde-corps et grilles;nouveau;1.78;0.07;1.49;4976;424;;Enfonce Arrache;1;M_Metal_Green;non;Railings/Frames/RAIL_Grille_Window_MeshGreen_WL160x130.fbx
+RAIL_Grille_Window_MeshGreen_WM120x130;Garde-corps et grilles;nouveau;1.38;0.07;1.49;3744;376;;Enfonce Arrache;1;M_Metal_Green;non;Railings/Frames/RAIL_Grille_Window_MeshGreen_WM120x130.fbx
+RAIL_Grille_Window_Scrolls_WM120x130;Garde-corps et grilles;refait;1.38;0.07;1.49;1788;172;;Enfonce Arrache;1;M_Metal_Dark;non;Railings/Frames/RAIL_Grille_Window_Scrolls_WM120x130.fbx
+RAIL_Grille_Window_Sun_WL160x130;Garde-corps et grilles;nouveau;1.78;0.07;1.49;2160;248;;Enfonce Arrache;1;M_Metal_Dark;non;Railings/Frames/RAIL_Grille_Window_Sun_WL160x130.fbx
+RAIL_Grille_Window_Sun_WM120x130;Garde-corps et grilles;nouveau;1.38;0.07;1.49;2004;248;;Enfonce Arrache;1;M_Metal_Dark;non;Railings/Frames/RAIL_Grille_Window_Sun_WM120x130.fbx
+RAIL_Grille_Window_Sun_WN80x120;Garde-corps et grilles;nouveau;0.98;0.07;1.39;1632;248;;Enfonce Arrache;1;M_Metal_Dark;non;Railings/Frames/RAIL_Grille_Window_Sun_WN80x120.fbx
+RAIL_Grille_Window_Waves_WM120x130;Garde-corps et grilles;nouveau;1.38;0.08;1.49;1776;1384;;Enfonce Arrache;1;M_Metal_Dark;non;Railings/Frames/RAIL_Grille_Window_Waves_WM120x130.fbx
+RAIL_Grille_Window_Waves_WN80x120;Garde-corps et grilles;nouveau;0.98;0.08;1.39;1284;988;;Enfonce Arrache;1;M_Metal_Dark;non;Railings/Frames/RAIL_Grille_Window_Waves_WN80x120.fbx
+RAIL_Hearts_Seg050;Garde-corps et grilles;nouveau;0.50;0.05;0.95;1204;80;;Enfonce Arrache;1;M_Metal_Dark;non;Railings/Frames/RAIL_Hearts_Seg050.fbx
+RAIL_HorizontalTubes_Seg050;Garde-corps et grilles;refait;0.50;0.05;1.00;304;84;;Enfonce Arrache;1;M_Metal_Galvanized;non;Railings/Frames/RAIL_HorizontalTubes_Seg050.fbx
+RAIL_LowWallBars_Seg050;Garde-corps et grilles;refait;0.50;0.18;1.00;186;102;;;1;M_Wall_Plaster M_Plaster_Trim M_Metal_Dark;non;Railings/Frames/RAIL_LowWallBars_Seg050.fbx
+RAIL_Masonry_Seg050;Garde-corps et grilles;refait;0.50;0.20;1.00;74;74;;;1;M_Wall_Plaster M_Plaster_Trim;non;Railings/RAIL_Masonry_Seg050.fbx
+RAIL_Post_04_H100;Garde-corps et grilles;refait;0.04;0.04;1.00;28;28;;;1;M_Metal_Dark;non;Railings/RAIL_Post_04_H100.fbx
+RAIL_Post_05_H100;Garde-corps et grilles;refait;0.05;0.05;1.00;76;76;;;1;M_Metal_Galvanized;non;Railings/RAIL_Post_05_H100.fbx
+RAIL_Post_05_H104;Garde-corps et grilles;refait;0.05;0.05;1.04;76;76;;;1;M_Metal_Dark;non;Railings/RAIL_Post_05_H104.fbx
+RAIL_Post_09_H105;Garde-corps et grilles;nouveau;0.09;0.09;1.05;92;92;;;1;M_Wood_Sky;non;Railings/RAIL_Post_09_H105.fbx
+RAIL_Post_20_H100;Garde-corps et grilles;nouveau;0.24;0.24;1.05;74;12;;;1;M_Wall_Plaster M_Plaster_Trim;non;Railings/RAIL_Post_20_H100.fbx
+RAIL_Post_20_H105;Garde-corps et grilles;refait;0.24;0.24;1.10;74;12;;;1;M_Plaster_Trim;non;Railings/RAIL_Post_20_H105.fbx
+RAIL_Post_20_H108;Garde-corps et grilles;nouveau;0.24;0.24;1.13;74;12;;;1;M_Wall_Plaster M_Plaster_Trim;non;Railings/RAIL_Post_20_H108.fbx
+RAIL_Post_22_H108;Garde-corps et grilles;refait;0.26;0.26;1.13;74;74;;;1;M_Plaster_Trim;non;Railings/RAIL_Post_22_H108.fbx
+RAIL_Post_24_H110;Garde-corps et grilles;nouveau;0.28;0.28;1.15;74;74;;;1;M_Plaster_Trim;non;Railings/RAIL_Post_24_H110.fbx
+RAIL_Scrolls_Seg050;Garde-corps et grilles;refait;0.50;0.05;1.00;552;104;;Enfonce Arrache;1;M_Metal_Dark;non;Railings/Frames/RAIL_Scrolls_Seg050.fbx
+RAIL_Sun_Seg050;Garde-corps et grilles;nouveau;0.51;0.04;0.94;336;116;;Enfonce Arrache;1;M_Metal_Dark;non;Railings/Frames/RAIL_Sun_Seg050.fbx
+RAIL_TileClaustra_Seg050;Garde-corps et grilles;nouveau;0.52;0.20;1.00;896;24;;;1;M_Wall_Plaster M_Plaster_Trim M_Terracotta;non;Railings/Frames/RAIL_TileClaustra_Seg050.fbx
+RAIL_VerticalBars_Seg050;Garde-corps et grilles;refait;0.50;0.04;1.00;224;104;;Enfonce Arrache;1;M_Metal_Dark;non;Railings/Frames/RAIL_VerticalBars_Seg050.fbx
+RAIL_Wave_Seg050;Garde-corps et grilles;nouveau;0.50;0.18;0.95;224;224;;;1;M_Wall_Plaster M_Paint_Blue;oui;Railings/RAIL_Wave_Seg050.fbx
+RAIL_WhiteTubes_Seg050;Garde-corps et grilles;nouveau;0.50;0.04;1.00;212;82;;Enfonce Arrache;1;M_Metal_White;non;Railings/Frames/RAIL_WhiteTubes_Seg050.fbx
+RAIL_WoodCross_Seg050;Garde-corps et grilles;nouveau;0.51;0.07;1.00;233;76;;Enfonce Arrache;1;M_Wood_Sky;non;Railings/Frames/RAIL_WoodCross_Seg050.fbx
+RAIL_Zellige_Seg050;Garde-corps et grilles;nouveau;0.50;0.20;1.00;114;114;;;1;M_Wall_Plaster M_Tile_Deco_B M_Plaster_Trim M_Tile_Blue;oui;Railings/RAIL_Zellige_Seg050.fbx
+ROOF_AerialMast;Toits;nouveau;1.68;1.56;3.20;1628;306;;;1;M_Metal_Galvanized M_Aluminium;non;Roofs/ROOF_AerialMast.fbx
+ROOF_Chimney_Flue;Toits;nouveau;0.60;0.60;2.48;644;56;;;1;M_Metal_Galvanized;non;Roofs/ROOF_Chimney_Flue.fbx
+ROOF_Chimney_Masonry;Toits;nouveau;0.72;0.62;1.42;210;74;;;1;M_Wall_Plaster M_Plaster_Trim M_Terracotta;non;Roofs/ROOF_Chimney_Masonry.fbx
+ROOF_Chimney_Vent;Toits;nouveau;0.76;0.76;1.18;200;200;;;1;M_Wall_Plaster M_Concrete;non;Roofs/ROOF_Chimney_Vent.fbx
+ROOF_Clothesline;Toits;refait;2.85;0.90;1.70;480;480;;;1;M_Metal_Galvanized M_Plastic;non;Roofs/ROOF_Clothesline.fbx
+ROOF_Dish_Stand;Toits;refait;0.90;0.77;1.46;782;126;;;1;M_Metal_Galvanized M_Plastic M_Plastic_Dark;non;Roofs/ROOF_Dish_Stand.fbx
+ROOF_Dome_Drum_R110;Toits;nouveau;2.56;2.56;1.95;556;106;;;1;M_Wall_Plaster M_Plaster_Trim M_Metal_Brass;non;Roofs/ROOF_Dome_Drum_R110.fbx
+ROOF_Dome_Koubba_220;Toits;refait;2.32;2.32;2.13;658;222;;;1;M_Wall_Plaster M_Plaster_Trim M_Metal_Galvanized;non;Roofs/ROOF_Dome_Koubba_220.fbx
+ROOF_Dome_Ribbed_Green_R140;Toits;nouveau;3.16;3.16;2.45;1772;1066;;;1;M_Wall_Plaster M_Plaster_Trim M_Tile_Green M_Metal_Brass;non;Roofs/ROOF_Dome_Ribbed_Green_R140.fbx
+ROOF_Dome_Square_R160;Toits;nouveau;3.54;3.54;2.30;532;106;;;1;M_Wall_Plaster M_Plaster_Trim M_Metal_Brass;non;Roofs/ROOF_Dome_Square_R160.fbx
+ROOF_Extension_Room;Toits;refait;4.64;3.14;3.12;5808;1426;;;1;M_Wall_Plaster M_Roof_Membrane M_Plaster_Trim M_Aluminium M_Plastic_Dark M_Glass M_Aluminium_Dark M_Stone;non;Roofs/ROOF_Extension_Room.fbx
+ROOF_Extension_Unfinished;Toits;refait;4.52;3.02;3.70;1034;346;;;1;M_Brick M_Concrete M_Metal_Dark;non;Roofs/ROOF_Extension_Unfinished.fbx
+ROOF_FireWall_Gable_W600;Toits;nouveau;6.00;0.35;1.98;110;110;;;1;M_Wall_Peeling M_Terracotta;non;Roofs/ROOF_FireWall_Gable_W600.fbx
+ROOF_GableRoof_Clay_W400;Toits;nouveau;4.60;3.60;1.31;702;58;;;1;M_Roof_Clay M_Wall_Plaster M_Terracotta M_Wood_Brown;non;Roofs/ROOF_GableRoof_Clay_W400.fbx
+ROOF_GableRoof_Clay_W600;Toits;nouveau;6.60;4.60;1.71;1006;58;;;1;M_Roof_Clay M_Wall_Plaster M_Terracotta M_Wood_Brown;non;Roofs/ROOF_GableRoof_Clay_W600.fbx
+ROOF_GableRoof_Clay_W800;Toits;nouveau;8.60;5.60;2.11;1374;58;;;1;M_Roof_Clay M_Wall_Plaster M_Terracotta M_Wood_Brown;non;Roofs/ROOF_GableRoof_Clay_W800.fbx
+ROOF_HipRoof_Clay_W400;Toits;nouveau;4.71;3.71;1.31;894;102;;;2;M_Roof_Clay M_Terracotta M_Wood_Brown;oui;Roofs/ROOF_HipRoof_Clay_W400.fbx
+ROOF_HipRoof_Clay_W600;Toits;nouveau;6.71;4.71;1.71;1198;102;;;2;M_Roof_Clay M_Terracotta M_Wood_Brown;oui;Roofs/ROOF_HipRoof_Clay_W600.fbx
+ROOF_HipRoof_Clay_W800;Toits;nouveau;8.71;5.71;2.11;1566;102;;;2;M_Roof_Clay M_Terracotta M_Wood_Brown;oui;Roofs/ROOF_HipRoof_Clay_W800.fbx
+ROOF_HipRoof_GreenTile_300;Toits;refait;3.60;3.60;1.47;162;70;;;1;M_Plaster_Trim M_Tile_Roof M_Tile_Green;non;Roofs/ROOF_HipRoof_GreenTile_300.fbx
+ROOF_Life_Clutter_BlockPile;Toits;nouveau;1.24;0.25;0.60;576;108;;;1;M_Concrete M_Plastic_Dark;non;Roofs/ROOF_Life_Clutter_BlockPile.fbx
+ROOF_Life_Clutter_Mattress;Toits;nouveau;1.10;0.45;0.45;252;36;;;1;M_Fabric_Stripes M_Rope;non;Roofs/ROOF_Life_Clutter_Mattress.fbx
+ROOF_Life_Clutter_TilePile;Toits;nouveau;1.26;0.30;0.35;176;176;;;1;M_Tile_Floor;non;Roofs/ROOF_Life_Clutter_TilePile.fbx
+ROOF_Life_Laundry_Clothes_W300;Toits;nouveau;3.04;0.50;1.80;640;264;;;1;M_Metal_Galvanized M_Plastic M_Fabric_Sky M_Wood M_Fabric_Blue M_Fabric_White;oui;Roofs/ROOF_Life_Laundry_Clothes_W300.fbx
+ROOF_Life_Laundry_Sheets_W300;Toits;nouveau;3.04;0.50;1.80;612;220;;;1;M_Metal_Galvanized M_Plastic M_Fabric_Stripes M_Wood M_Fabric_Beige;oui;Roofs/ROOF_Life_Laundry_Sheets_W300.fbx
+ROOF_Life_Laundry_Street_W400;Toits;nouveau;4.00;0.04;1.21;496;160;;;1;M_Plastic M_Fabric_Beige M_Wood M_Fabric_Sky M_Fabric_White M_Fabric_Blue M_Fabric_Stripes;oui;Roofs/ROOF_Life_Laundry_Street_W400.fbx
+ROOF_Life_Laundry_Window_W160;Toits;nouveau;1.62;0.55;0.81;528;114;;;1;M_Metal_Galvanized M_Plastic M_Fabric_Sky M_Fabric_Towel M_Fabric_Pink;non;Roofs/ROOF_Life_Laundry_Window_W160.fbx
+ROOF_PV_Panels;Toits;refait;2.10;1.56;1.05;548;548;;;1;M_Aluminium M_Solar_Panel M_Metal_Galvanized;non;Roofs/ROOF_PV_Panels.fbx
+ROOF_Parapet_Balustrade_Corner;Toits;refait;0.28;0.28;0.91;74;74;;;1;M_Wall_Plaster M_Plaster_Trim;non;Roofs/ROOF_Parapet_Balustrade_Corner.fbx
+ROOF_Parapet_Balustrade_Seg050;Toits;refait;0.50;0.26;0.85;398;146;;;1;M_Wall_Plaster M_Plaster_Trim;non;Roofs/ROOF_Parapet_Balustrade_Seg050.fbx
+ROOF_Parapet_Claustra_Corner;Toits;refait;0.28;0.28;1.11;74;74;;;1;M_Wall_Plaster M_Plaster_Trim;non;Roofs/ROOF_Parapet_Claustra_Corner.fbx
+ROOF_Parapet_Claustra_Seg050;Toits;refait;0.50;0.24;1.05;176;176;;;1;M_Wall_Plaster M_Concrete M_Plaster_Trim;non;Roofs/ROOF_Parapet_Claustra_Seg050.fbx
+ROOF_Parapet_Cornice_Corner;Toits;refait;0.28;0.28;0.98;74;74;;;1;M_Wall_Plaster M_Plaster_Trim;non;Roofs/ROOF_Parapet_Cornice_Corner.fbx
+ROOF_Parapet_Cornice_Seg050;Toits;refait;0.50;0.32;1.04;106;106;;;1;M_Wall_Plaster M_Plaster_Trim;non;Roofs/ROOF_Parapet_Cornice_Seg050.fbx
+ROOF_Parapet_High_Corner;Toits;refait;0.28;0.28;1.21;74;74;;;1;M_Wall_Plaster M_Plaster_Trim;non;Roofs/ROOF_Parapet_High_Corner.fbx
+ROOF_Parapet_High_Seg050;Toits;refait;0.50;0.25;1.15;74;74;;;1;M_Wall_Plaster M_Plaster_Trim;non;Roofs/ROOF_Parapet_High_Seg050.fbx
+ROOF_Parapet_Low_Corner;Toits;refait;0.28;0.28;0.61;74;74;;;1;M_Wall_Plaster M_Plaster_Trim;non;Roofs/ROOF_Parapet_Low_Corner.fbx
+ROOF_Parapet_Low_Seg050;Toits;refait;0.50;0.25;0.55;74;74;;;1;M_Wall_Plaster M_Plaster_Trim;non;Roofs/ROOF_Parapet_Low_Seg050.fbx
+ROOF_Parapet_MerlonsFrieze_Fortress_W100;Toits;nouveau;1.00;0.22;0.66;204;42;;;1;M_Wall_Plaster M_Tile_White M_Tile_Blue;non;Roofs/ROOF_Parapet_MerlonsFrieze_Fortress_W100.fbx
+ROOF_Parapet_MerlonsFrieze_Pointed_W100;Toits;nouveau;1.00;0.22;0.62;212;50;;;1;M_Wall_Plaster M_Tile_White M_Tile_Blue;non;Roofs/ROOF_Parapet_MerlonsFrieze_Pointed_W100.fbx
+ROOF_Parapet_MerlonsFrieze_Rounded_W100;Toits;nouveau;1.00;0.22;0.58;300;98;;;1;M_Wall_Plaster M_Tile_White M_Tile_Blue;non;Roofs/ROOF_Parapet_MerlonsFrieze_Rounded_W100.fbx
+ROOF_Parapet_MerlonsFrieze_Stepped_W100;Toits;nouveau;1.00;0.22;0.60;412;106;;;1;M_Wall_Plaster M_Tile_White M_Tile_Blue;non;Roofs/ROOF_Parapet_MerlonsFrieze_Stepped_W100.fbx
+ROOF_Parapet_Merlons_Fortress_W100;Toits;nouveau;0.84;0.16;0.42;88;88;;;1;M_Wall_Plaster;non;Roofs/ROOF_Parapet_Merlons_Fortress_W100.fbx
+ROOF_Parapet_Merlons_Pointed_W100;Toits;nouveau;0.86;0.16;0.38;96;96;;;1;M_Wall_Plaster;non;Roofs/ROOF_Parapet_Merlons_Pointed_W100.fbx
+ROOF_Parapet_Merlons_Rounded_W100;Toits;nouveau;0.86;0.16;0.34;184;184;;;1;M_Wall_Plaster;non;Roofs/ROOF_Parapet_Merlons_Rounded_W100.fbx
+ROOF_Parapet_Merlons_Stepped_W100;Toits;nouveau;0.90;0.16;0.36;280;280;;;1;M_Wall_Plaster;non;Roofs/ROOF_Parapet_Merlons_Stepped_W100.fbx
+ROOF_Parapet_Rail_Corner;Toits;refait;0.28;0.28;1.08;74;74;;;1;M_Wall_Plaster M_Plaster_Trim;non;Roofs/ROOF_Parapet_Rail_Corner.fbx
+ROOF_Parapet_Rail_Seg050;Toits;refait;0.50;0.24;1.02;134;54;;;1;M_Wall_Plaster M_Plaster_Trim M_Metal_Galvanized;non;Roofs/ROOF_Parapet_Rail_Seg050.fbx
+ROOF_Parapet_Stepped_Corner;Toits;refait;0.28;0.28;1.26;74;74;;;1;M_Wall_Plaster M_Plaster_Trim;non;Roofs/ROOF_Parapet_Stepped_Corner.fbx
+ROOF_Parapet_Stepped_Seg050;Toits;refait;0.50;0.25;1.20;134;32;;;1;M_Wall_Plaster M_Plaster_Trim;non;Roofs/ROOF_Parapet_Stepped_Seg050.fbx
+ROOF_Parapet_Unfinished_Corner;Toits;refait;0.20;0.20;0.60;44;44;;;1;M_Brick;non;Roofs/ROOF_Parapet_Unfinished_Corner.fbx
+ROOF_Parapet_Unfinished_Seg050;Toits;refait;0.50;0.20;0.60;44;44;;;1;M_Brick;non;Roofs/ROOF_Parapet_Unfinished_Seg050.fbx
+ROOF_Pergola_Canvas_W300;Toits;nouveau;3.40;2.80;2.67;2916;188;;;1;M_Wood_White M_Fabric_White;non;Roofs/ROOF_Pergola_Canvas_W300.fbx
+ROOF_Pergola_Concrete_W400;Toits;nouveau;4.60;3.25;2.98;732;732;;;1;M_Wall_Plaster;non;Roofs/ROOF_Pergola_Concrete_W400.fbx
+ROOF_Pergola_Corrugated;Toits;refait;3.20;3.19;2.32;3040;92;;;1;M_Metal_Dark M_Corrugated;non;Roofs/ROOF_Pergola_Corrugated.fbx
+ROOF_Pergola_Reed_W300;Toits;nouveau;3.40;2.80;2.66;2412;188;;;1;M_Wood_Brown M_Reed;oui;Roofs/ROOF_Pergola_Reed_W300.fbx
+ROOF_Pergola_White_W300;Toits;nouveau;3.40;2.80;2.64;2248;2248;;;1;M_Wood_White;non;Roofs/ROOF_Pergola_White_W300.fbx
+ROOF_Pergola_Wood;Toits;refait;3.20;3.30;2.36;2636;2636;;;1;M_Wood;non;Roofs/ROOF_Pergola_Wood.fbx
+ROOF_PigeonLoft;Toits;nouveau;1.80;1.29;1.89;1404;64;;;1;M_Wood_Planks M_Plastic_Dark M_Corrugated_Old;oui;Roofs/ROOF_PigeonLoft.fbx
+ROOF_RebarStub;Toits;refait;0.25;0.25;1.10;220;60;;;1;M_Concrete M_Metal_Dark;non;Roofs/ROOF_RebarStub.fbx
+ROOF_RoofHVAC;Toits;refait;1.00;0.80;0.83;346;35;;;1;M_Concrete M_Plastic M_Metal_Dark;non;Roofs/ROOF_RoofHVAC.fbx
+ROOF_RoofHatch;Toits;refait;1.00;1.00;0.42;502;52;;;1;M_Wall_Plaster M_Metal_Painted M_Metal_Galvanized;non;Roofs/ROOF_RoofHatch.fbx
+ROOF_Skylight_Dome;Toits;refait;1.28;1.28;0.58;254;254;;;1;M_Wall_Plaster M_Aluminium M_Glass_Frosted;non;Roofs/ROOF_Skylight_Dome.fbx
+ROOF_Skylight_Gabled_W160;Toits;nouveau;1.60;2.20;0.94;1226;1226;;;1;M_Wall_Plaster M_Metal_White M_Glass;non;Roofs/ROOF_Skylight_Gabled_W160.fbx
+ROOF_Slab_050x050;Toits;refait;0.50;0.50;0.22;62;62;;;1;M_Wall_Plaster M_Roof_Membrane;non;Roofs/ROOF_Slab_050x050.fbx
+ROOF_Slab_100x100;Toits;refait;1.00;1.00;0.22;62;62;;;1;M_Wall_Plaster M_Roof_Membrane;non;Roofs/ROOF_Slab_100x100.fbx
+ROOF_Slab_100x100_Drain;Toits;refait;1.00;1.00;0.23;72;22;;;1;M_Wall_Plaster M_Roof_Membrane M_Metal_Dark;non;Roofs/ROOF_Slab_100x100_Drain.fbx
+ROOF_Slab_150x050;Toits;refait;1.50;0.50;0.22;62;62;;;1;M_Wall_Plaster M_Roof_Membrane;non;Roofs/ROOF_Slab_150x050.fbx
+ROOF_Slab_150x150;Toits;refait;1.50;1.50;0.22;62;62;;;1;M_Wall_Plaster M_Roof_Membrane;non;Roofs/ROOF_Slab_150x150.fbx
+ROOF_Slab_300x050;Toits;refait;3.00;0.50;0.22;62;62;;;1;M_Wall_Plaster M_Roof_Membrane;non;Roofs/ROOF_Slab_300x050.fbx
+ROOF_Slab_300x100;Toits;refait;3.00;1.00;0.22;62;62;;;1;M_Wall_Plaster M_Roof_Membrane;non;Roofs/ROOF_Slab_300x100.fbx
+ROOF_Slab_300x150;Toits;refait;3.00;1.50;0.22;62;62;;;1;M_Wall_Plaster M_Roof_Membrane;non;Roofs/ROOF_Slab_300x150.fbx
+ROOF_Slab_300x300;Toits;refait;3.00;3.00;0.22;62;62;;;1;M_Wall_Plaster M_Roof_Membrane;non;Roofs/ROOF_Slab_300x300.fbx
+ROOF_SolarHeater;Toits;nouveau;1.96;1.95;1.79;1814;142;;;1;M_Aluminium M_Solar_Panel M_Metal_White M_Metal_Grey M_Metal_Galvanized M_Metal_Dark;non;Roofs/ROOF_SolarHeater.fbx
+ROOF_SolarWaterHeater;Toits;refait;1.50;1.97;1.87;1532;156;;;1;M_Metal_Galvanized M_Aluminium M_Solar_Panel;non;Roofs/ROOF_SolarWaterHeater.fbx
+ROOF_StairHead_Domed;Toits;nouveau;2.50;2.70;3.59;1596;242;;;1;M_Wall_Plaster M_Metal_Grey M_Metal_Dark M_Metal_Yellow M_Metal_Galvanized M_Plaster_Trim;non;Roofs/ROOF_StairHead_Domed.fbx
+ROOF_StairHead_Flat;Toits;nouveau;2.56;2.76;2.64;1346;214;;;1;M_Wall_Plaster M_Stone M_Wood_Planks M_Metal_Dark M_Metal_Brass M_Metal_Galvanized M_Concrete;non;Roofs/ROOF_StairHead_Flat.fbx
+ROOF_StairHead_Tiled;Toits;nouveau;2.64;2.83;3.14;1386;222;;;1;M_Wall_Plaster M_Stone M_Wood_Planks M_Metal_Dark M_Metal_Brass M_Metal_Galvanized M_Roof_Clay;non;Roofs/ROOF_StairHead_Tiled.fbx
+ROOF_StairRoom_A;Toits;refait;3.14;3.15;2.82;3136;440;;;1;M_Wall_Plaster M_Roof_Membrane M_Plaster_Trim M_Stone M_Metal_Painted M_Metal_Dark M_Metal_Galvanized M_Glass;non;Roofs/ROOF_StairRoom_A.fbx
+ROOF_StairRoom_B;Toits;refait;3.17;3.64;2.80;3170;692;;;1;M_Wall_Plaster M_Roof_Membrane M_Plaster_Trim M_Metal_Dark M_Metal_Painted M_Metal_Galvanized M_Aluminium M_Plastic_Dark M_Aluminium_Dark M_Glass;non;Roofs/ROOF_StairRoom_B.fbx
+ROOF_TV_Antenna;Toits;refait;1.51;1.74;3.20;974;298;;;1;M_Concrete M_Metal_Galvanized M_Metal_Dark;non;Roofs/ROOF_TV_Antenna.fbx
+ROOF_Tank_Concrete;Toits;nouveau;1.80;1.40;1.41;266;54;;;1;M_Wall_Plaster M_Wall_Roughcast M_Concrete M_Metal_Grey M_Metal_Galvanized;non;Roofs/ROOF_Tank_Concrete.fbx
+ROOF_Tank_Pair;Toits;nouveau;2.45;1.02;1.20;1532;296;;;1;M_Plastic_Tank M_Plastic;non;Roofs/ROOF_Tank_Pair.fbx
+ROOF_Tank_Stand;Toits;nouveau;1.20;1.02;2.15;1324;242;;;3;M_Metal_Dark M_Plastic;non;Roofs/ROOF_Tank_Stand.fbx
+ROOF_Trellis_W300;Toits;nouveau;3.01;2.50;2.33;1124;204;;;1;M_Metal_Green M_Metal_Galvanized;non;Roofs/ROOF_Trellis_W300.fbx
+ROOF_VentStack_Masonry;Toits;refait;0.72;0.72;1.42;182;34;;;1;M_Wall_Plaster M_Plaster_Trim M_Brick M_Concrete;non;Roofs/ROOF_VentStack_Masonry.fbx
+ROOF_WaterTank_Horizontal;Toits;refait;1.60;0.90;1.42;724;84;;;1;M_Metal_Dark M_Plastic_Tank;non;Roofs/ROOF_WaterTank_Horizontal.fbx
+ROOF_WaterTank_Pair;Toits;refait;1.50;0.80;1.30;776;118;;;1;M_Wall_Plaster M_Plastic;non;Roofs/ROOF_WaterTank_Pair.fbx
+ROOF_WaterTank_Vertical;Toits;refait;1.16;1.16;1.66;1276;356;;;1;M_Plastic_Tank;non;Roofs/ROOF_WaterTank_Vertical.fbx
+RUIN_BrokenColumn;Ruines;nouveau;0.81;0.46;2.25;548;92;;;1;M_Concrete M_Rust;non;Ruins/RUIN_BrokenColumn.fbx
+RUIN_CollapsedSlab;Ruines;nouveau;3.95;2.10;1.43;536;156;;;1;M_Concrete M_Rust M_Rubble;non;Ruins/RUIN_CollapsedSlab.fbx
+RUIN_FallenBeams;Ruines;nouveau;2.94;2.21;0.81;1484;1484;;;1;M_Wood_Planks M_Terracotta;non;Ruins/RUIN_FallenBeams.fbx
+RUIN_Rubble_Large;Ruines;nouveau;3.61;3.05;0.91;1606;303;;;1;M_Rubble M_Brick_Old M_Wall_Damaged M_Concrete M_Terracotta;non;Ruins/RUIN_Rubble_Large.fbx
+RUIN_Rubble_Small;Ruines;nouveau;1.48;1.25;0.46;724;75;;;1;M_Rubble M_Wall_Damaged M_Concrete M_Brick_Old M_Terracotta;non;Ruins/RUIN_Rubble_Small.fbx
+RUIN_ShedFrame_W600;Ruines;nouveau;6.24;3.81;4.74;4008;4008;;;1;M_Concrete M_Wood_Planks M_Terracotta;non;Ruins/RUIN_ShedFrame_W600.fbx
+RUIN_StoneArch_W260;Ruines;nouveau;2.60;0.45;3.24;322;322;;;1;M_Stone_Rubble;non;Ruins/RUIN_StoneArch_W260.fbx
+RUIN_Wall_High_W300;Ruines;nouveau;3.00;0.28;2.94;680;64;;;1;M_Wall_Damaged M_Brick_Old;non;Ruins/RUIN_Wall_High_W300.fbx
+RUIN_Wall_Low_W300;Ruines;nouveau;3.00;0.28;1.39;700;64;;;1;M_Wall_Damaged M_Brick_Old;non;Ruins/RUIN_Wall_Low_W300.fbx
+RUIN_Wall_Opening_W300;Ruines;nouveau;3.00;0.34;3.10;132;132;;;1;M_Wall_Damaged M_Concrete M_Wood_Planks;non;Ruins/RUIN_Wall_Opening_W300.fbx
+SHOP_Cart_Corn;Boutiques et étals;nouveau;2.21;1.08;2.12;2766;744;;Choc Ecrase;1;M_Wood_Green M_Rubber M_Metal_Galvanized M_Metal_Dark M_Rust M_Food_Yellow M_Wood M_Fabric_Stripes;oui;Shops/SHOP_Cart_Corn.fbx
+SHOP_Cart_Lemonade;Boutiques et étals;nouveau;2.21;1.08;2.12;2820;797;;Choc Ecrase;1;M_Wood_Sky M_Rubber M_Metal_Galvanized M_Metal_Dark M_Wood M_Fabric_Stripes;oui;Shops/SHOP_Cart_Lemonade.fbx
+SHOP_Cart_PricklyPear;Boutiques et étals;nouveau;2.21;1.08;2.12;5584;734;;Choc Ecrase;1;M_Wood_Sky M_Rubber M_Metal_Galvanized M_Metal_Dark M_Food_Orange M_Wood M_Fabric_Stripes;oui;Shops/SHOP_Cart_PricklyPear.fbx
+SHOP_Crate_FishIce;Boutiques et étals;nouveau;0.58;0.39;0.14;996;996;;;1;M_Plastic M_Ice M_Fish;oui;Shops/SHOP_Crate_FishIce.fbx
+SHOP_Crate_Fruit;Boutiques et étals;nouveau;0.51;0.34;0.20;936;528;;Choc Ecrase;4;M_Wood_Raw M_Food_Orange;non;Shops/SHOP_Crate_Fruit.fbx
+SHOP_Crate_Melon;Boutiques et étals;nouveau;0.51;0.34;0.21;552;288;;Choc Ecrase;1;M_Wood_Raw M_Food_Yellow;non;Shops/SHOP_Crate_Melon.fbx
+SHOP_Crate_Watermelon;Boutiques et étals;nouveau;0.51;0.34;0.23;472;208;;Choc Ecrase;1;M_Wood_Raw M_Food_Green;non;Shops/SHOP_Crate_Watermelon.fbx
+SHOP_Crate_Wood_Empty;Boutiques et étals;nouveau;0.51;0.34;0.19;300;300;;Choc Ecrase;1;M_Wood_Raw;non;Shops/SHOP_Crate_Wood_Empty.fbx
+SHOP_Fixture_BirdCage;Boutiques et étals;nouveau;0.31;0.31;0.48;1020;1020;;Choc Ecrase;1;M_Paint_White M_Paint_Blue M_Wood_Sky M_Wood M_Metal_Galvanized;oui;Shops/SHOP_Fixture_BirdCage.fbx
+SHOP_Fixture_CounterCafe;Boutiques et étals;nouveau;2.12;0.78;1.10;698;54;;Choc Ecrase;1;M_Tile_Deco_C M_Metal_Galvanized M_Metal_Brass;non;Shops/SHOP_Fixture_CounterCafe.fbx
+SHOP_Fixture_CounterWood;Boutiques et étals;nouveau;2.12;0.72;1.00;416;416;;Choc Ecrase;1;M_Wood_Brown M_Marble_White;non;Shops/SHOP_Fixture_CounterWood.fbx
+SHOP_Fixture_DrinksFridge;Boutiques et étals;nouveau;0.66;0.66;1.95;5082;108;;Choc;1;M_Metal_Red M_Plastic_Dark M_Plastic M_Glass M_Light_Emissive M_Metal_Galvanized M_Plastic_Red M_Plastic_Orange M_Plastic_Green M_Plastic_Yellow;non;Shops/SHOP_Fixture_DrinksFridge.fbx
+SHOP_Fixture_FirewoodBundles;Boutiques et étals;nouveau;1.18;0.96;0.63;2872;2000;;;1;M_Bark M_Rope;oui;Shops/SHOP_Fixture_FirewoodBundles.fbx
+SHOP_Fixture_GasBottles;Boutiques et étals;nouveau;1.15;0.75;0.95;2968;456;;Choc;1;M_Metal_Green M_Metal_Painted M_Metal_Dark;non;Shops/SHOP_Fixture_GasBottles.fbx
+SHOP_Fixture_IceCreamFreezer;Boutiques et étals;nouveau;1.30;0.67;0.87;950;102;;Choc;1;M_Plastic M_Plastic_Dark M_Plastic_Blue M_Glass;non;Shops/SHOP_Fixture_IceCreamFreezer.fbx
+SHOP_Fixture_Mannequin;Boutiques et étals;nouveau;0.60;0.60;1.53;827;177;;Choc Ecrase;4;M_Metal_Galvanized M_Plastic M_Fabric_Red;non;Shops/SHOP_Fixture_Mannequin.fbx
+SHOP_Fixture_PastryCase;Boutiques et étals;nouveau;1.50;0.70;1.29;3512;64;;Choc Ecrase;1;M_Metal_White M_Marble_White M_Glass M_Metal_Galvanized M_Food_Bread M_Food_Yellow M_Food_Green M_Food_Red M_Fabric_White;non;Shops/SHOP_Fixture_PastryCase.fbx
+SHOP_Fixture_Scale;Boutiques et étals;nouveau;0.34;0.34;0.14;184;68;;Choc Ecrase;1;M_Metal_White M_Metal_Galvanized M_Plastic_Dark;non;Shops/SHOP_Fixture_Scale.fbx
+SHOP_Fixture_Shelves;Boutiques et étals;nouveau;1.24;0.36;2.00;3052;94;;Choc Ecrase;1;M_Metal_Grey M_Plastic_Red M_Cardboard M_Plastic_Blue M_Plastic M_Plastic_Yellow M_Plastic_Green;non;Shops/SHOP_Fixture_Shelves.fbx
+SHOP_Fixture_WaterPacks;Boutiques et étals;nouveau;0.88;0.18;0.61;2780;1380;;Choc Ecrase;1;M_Glass_Frosted M_Plastic_Blue;non;Shops/SHOP_Fixture_WaterPacks.fbx
+SHOP_Stall_Bambalouni;Boutiques et étals;nouveau;1.68;0.88;1.70;1375;98;;;1;M_Tile_Deco M_Marble_White M_Metal_Dark M_Food_Yellow M_Food_Bread M_Metal_White M_Metal_Galvanized;oui;Shops/SHOP_Stall_Bambalouni.fbx
+SHOP_Stall_Baskets;Boutiques et étals;nouveau;1.18;1.10;0.47;1132;434;;Choc Ecrase;1;M_Wicker M_Rope;non;Shops/SHOP_Stall_Baskets.fbx
+SHOP_Stall_BeachToys;Boutiques et étals;nouveau;0.73;0.68;2.10;4002;800;;Choc Ecrase;1;M_Metal_Galvanized M_Metal_Dark M_Plastic_Orange M_Plastic_Blue M_Plastic_Yellow M_Plastic_Red M_Plastic_Green M_Plastic;non;Shops/SHOP_Stall_BeachToys.fbx
+SHOP_Stall_Bread;Boutiques et étals;nouveau;1.14;0.52;1.35;1316;452;;Choc Ecrase;1;M_Wood M_Food_Bread;non;Shops/SHOP_Stall_Bread.fbx
+SHOP_Stall_Clothes;Boutiques et étals;nouveau;1.53;0.56;1.52;1328;300;;Choc Ecrase;1;M_Metal_Galvanized M_Fabric_Red M_Fabric_Stripes M_Fabric_Sky M_Fabric_Pink M_Fabric_Black M_Fabric_Beige M_Fabric_Green;non;Shops/SHOP_Stall_Clothes.fbx
+SHOP_Stall_Fish;Boutiques et étals;nouveau;2.08;0.90;0.90;2506;2006;;;1;M_Tile_White M_Marble_White M_Ice M_Fish M_Food_Red;oui;Shops/SHOP_Stall_Fish.fbx
+SHOP_Stall_Fruit;Boutiques et étals;nouveau;1.99;1.14;1.00;8948;1548;;Choc Ecrase;1;M_Wood_Raw M_Food_Orange M_Food_Red M_Food_Yellow M_Food_Green M_Wood_Planks;non;Shops/SHOP_Stall_Fruit.fbx
+SHOP_Stall_Newspapers;Boutiques et étals;nouveau;1.03;0.35;1.52;984;984;;Choc Ecrase;1;M_Metal_Dark M_Paint_White M_Cardboard M_Fabric_Sky M_Fabric_Red;non;Shops/SHOP_Stall_Newspapers.fbx
+SHOP_Stall_Pottery;Boutiques et étals;nouveau;1.60;0.86;1.06;1666;416;;Choc Ecrase;1;M_Wood M_Tile_Deco M_Tile_Green M_Tile_Deco_B M_Tile_Yellow M_Tile_Blue M_Terracotta;oui;Shops/SHOP_Stall_Pottery.fbx
+SHOP_Stall_Rugs;Boutiques et étals;nouveau;2.00;0.64;1.64;724;100;;Choc Ecrase;1;M_Wood_Planks M_Rug_Pattern M_Rug;non;Shops/SHOP_Stall_Rugs.fbx
+SHOP_Stall_Spices;Boutiques et étals;nouveau;1.26;0.84;0.52;892;312;;Choc Ecrase;1;M_Fabric_Linen M_Food_Red M_Food_Yellow M_Food_Orange M_Food_Green M_Soil M_Food_Bread;non;Shops/SHOP_Stall_Spices.fbx
+SHOP_Tray_JasmineSeller;Boutiques et étals;nouveau;0.52;0.51;0.15;1826;362;;;1;M_Wicker M_Reed M_Fabric_White M_Fabric_Red;oui;Shops/SHOP_Tray_JasmineSeller.fbx
+SHUT_Board_WM120x130;Volets;refait;1.25;0.10;1.30;1936;332;Leaf_L Leaf_R;Choc_Bas Choc_Centre Force Tordu Gonfle;1;M_Metal_Dark M_Wood_Shutter;non;Shutters/Frames/SHUT_Board_WM120x130.fbx
+SHUT_Board_WN80x120;Volets;refait;0.85;0.10;1.20;1592;156;Leaf_L Leaf_R;Choc_Bas Choc_Centre Force Tordu Gonfle;1;M_Metal_Dark M_Wood_Shutter;non;Shutters/Frames/SHUT_Board_WN80x120.fbx
+SHUT_CanvasBlind_PF140x220;Volets;nouveau;1.52;0.17;2.34;640;64;Curtain;Choc_Bas Arrache Gondole;5;M_Metal_White M_Fabric_Stripes;non;Shutters/Frames/SHUT_CanvasBlind_PF140x220.fbx
+SHUT_CanvasBlind_WL160x130;Volets;nouveau;1.72;0.17;1.44;680;64;Curtain;Choc_Bas Arrache Gondole;5;M_Metal_White M_Fabric_Stripes;non;Shutters/Frames/SHUT_CanvasBlind_WL160x130.fbx
+SHUT_CanvasBlind_WM120x130;Volets;nouveau;1.32;0.17;1.44;592;64;Curtain;Choc_Bas Arrache Gondole;5;M_Metal_White M_Fabric_Stripes;non;Shutters/Frames/SHUT_CanvasBlind_WM120x130.fbx
+SHUT_CanvasBlind_WXL240x130;Volets;nouveau;2.52;0.17;1.44;764;76;Curtain;Choc_Bas Arrache Gondole;5;M_Metal_White M_Fabric_Stripes;non;Shutters/Frames/SHUT_CanvasBlind_WXL240x130.fbx
+SHUT_FoldingSteel_PF140x220;Volets;nouveau;1.40;0.02;2.20;2608;176;Leaf_1 Leaf_2 Leaf_3 Leaf_4;Choc_Bas Choc_Centre Force Tordu;1;M_Metal_White;non;Shutters/Frames/SHUT_FoldingSteel_PF140x220.fbx
+SHUT_FoldingSteel_WL160x130;Volets;nouveau;1.60;0.02;1.30;2576;176;Leaf_1 Leaf_2 Leaf_3 Leaf_4;Choc_Bas Choc_Centre Force Tordu;1;M_Metal_White;non;Shutters/Frames/SHUT_FoldingSteel_WL160x130.fbx
+SHUT_FoldingSteel_WM120x130;Volets;nouveau;1.20;0.02;1.30;1968;128;Leaf_1 Leaf_2 Leaf_3 Leaf_4;Choc_Bas Choc_Centre Force Tordu;1;M_Metal_White;non;Shutters/Frames/SHUT_FoldingSteel_WM120x130.fbx
+SHUT_Italian_PF140x220;Volets;refait;1.46;0.19;2.40;1048;94;Curtain Panel Arms;Choc_Bas Arrache Gondole Choc_Centre Force Tordu;1;M_Wood_Shutter M_Metal_Dark M_Shutter_Steel_Blue;non;Shutters/Frames/SHUT_Italian_PF140x220.fbx
+SHUT_Italian_WL160x130;Volets;refait;1.66;0.19;1.50;754;94;Curtain Panel Arms;Choc_Bas Arrache Gondole Choc_Centre Force Tordu;1;M_Wood_Shutter M_Metal_Dark M_Shutter_Steel_Blue;non;Shutters/Frames/SHUT_Italian_WL160x130.fbx
+SHUT_Italian_WM120x130;Volets;refait;1.26;0.19;1.50;604;94;Curtain Panel Arms;Choc_Bas Arrache Gondole Choc_Centre Force Tordu;1;M_Wood_Shutter M_Metal_Dark M_Shutter_Steel_Blue;non;Shutters/Frames/SHUT_Italian_WM120x130.fbx
+SHUT_Mashrabiya_WM120x130;Volets;refait;1.48;0.38;1.56;2636;216;Wicket;Choc_Bas Choc_Centre Force Tordu Gonfle;1;M_Wood_Dark;non;Shutters/Frames/SHUT_Mashrabiya_WM120x130.fbx
+SHUT_PanelledBlue_WM120x130;Volets;nouveau;1.25;0.08;1.30;1040;172;Leaf_L Leaf_R;Choc_Bas Choc_Centre Force Tordu Gonfle;1;M_Metal_Dark M_Wood_Shutter;non;Shutters/Frames/SHUT_PanelledBlue_WM120x130.fbx
+SHUT_PanelledBlue_WN80x120;Volets;nouveau;0.85;0.08;1.20;1024;76;Leaf_L Leaf_R;Choc_Bas Choc_Centre Force Tordu Gonfle;1;M_Metal_Dark M_Wood_Shutter;non;Shutters/Frames/SHUT_PanelledBlue_WN80x120.fbx
+SHUT_PanelledBlue_WT100x200;Volets;nouveau;1.05;0.08;2.00;1432;240;Leaf_L Leaf_R;Choc_Bas Choc_Centre Force Tordu Gonfle;1;M_Metal_Dark M_Wood_Shutter;non;Shutters/Frames/SHUT_PanelledBlue_WT100x200.fbx
+SHUT_PersienneBrown_WL160x130;Volets;nouveau;1.65;0.08;1.30;1672;228;Leaf_L Leaf_R;Choc_Bas Choc_Centre Force Tordu Gonfle;1;M_Metal_Dark M_Wood_Brown;non;Shutters/Frames/SHUT_PersienneBrown_WL160x130.fbx
+SHUT_PersienneBrown_WT100x200;Volets;nouveau;1.05;0.08;2.00;2298;310;Leaf_L Leaf_R;Choc_Bas Choc_Centre Force Tordu Gonfle;1;M_Metal_Dark M_Wood_Brown;non;Shutters/Frames/SHUT_PersienneBrown_WT100x200.fbx
+SHUT_PersienneFlap_PF140x220;Volets;nouveau;1.45;0.08;2.20;2598;390;Leaf_L Leaf_R;Choc_Bas Choc_Centre Force Tordu Gonfle;5;M_Metal_Dark M_Wood_Sky;oui;Shutters/Frames/SHUT_PersienneFlap_PF140x220.fbx
+SHUT_PersienneFlap_WM120x130;Volets;nouveau;1.25;0.08;1.30;1808;308;Leaf_L Leaf_R;Choc_Bas Choc_Centre Force Tordu Gonfle;5;M_Metal_Dark M_Wood_Sky;oui;Shutters/Frames/SHUT_PersienneFlap_WM120x130.fbx
+SHUT_PersienneFlap_WN80x120;Volets;nouveau;0.85;0.08;1.20;1840;180;Leaf_L Leaf_R;Choc_Bas Choc_Centre Force Tordu Gonfle;5;M_Metal_Dark M_Wood_Sky;oui;Shutters/Frames/SHUT_PersienneFlap_WN80x120.fbx
+SHUT_PersienneFlap_WT100x200;Volets;nouveau;1.05;0.08;2.00;2586;390;Leaf_L Leaf_R;Choc_Bas Choc_Centre Force Tordu Gonfle;5;M_Metal_Dark M_Wood_Sky;oui;Shutters/Frames/SHUT_PersienneFlap_WT100x200.fbx
+SHUT_Persiennes_PF140x220;Volets;refait;1.45;0.08;2.20;2310;310;Leaf_L Leaf_R;Choc_Bas Choc_Centre Force Tordu Gonfle;1;M_Metal_Dark M_Wood_Shutter;non;Shutters/Frames/SHUT_Persiennes_PF140x220.fbx
+SHUT_Persiennes_WM120x130;Volets;refait;1.25;0.08;1.30;1632;228;Leaf_L Leaf_R;Choc_Bas Choc_Centre Force Tordu Gonfle;1;M_Metal_Dark M_Wood_Shutter;non;Shutters/Frames/SHUT_Persiennes_WM120x130.fbx
+SHUT_Persiennes_WN80x120;Volets;refait;0.85;0.08;1.20;1568;100;Leaf_L Leaf_R;Choc_Bas Choc_Centre Force Tordu Gonfle;1;M_Metal_Dark M_Wood_Shutter;non;Shutters/Frames/SHUT_Persiennes_WN80x120.fbx
+SHUT_ReedBlind_PF140x220;Volets;nouveau;1.50;0.06;2.22;520;68;Curtain;Choc_Bas Arrache Gondole;1;M_Wood_Brown M_Reed M_Rope;oui;Shutters/Frames/SHUT_ReedBlind_PF140x220.fbx
+SHUT_ReedBlind_WL160x130;Volets;nouveau;1.70;0.06;1.32;500;68;Curtain;Choc_Bas Arrache Gondole;1;M_Wood_Brown M_Reed M_Rope;oui;Shutters/Frames/SHUT_ReedBlind_WL160x130.fbx
+SHUT_ReedBlind_WM120x130;Volets;nouveau;1.30;0.06;1.32;408;68;Curtain;Choc_Bas Arrache Gondole;1;M_Wood_Brown M_Reed M_Rope;oui;Shutters/Frames/SHUT_ReedBlind_WM120x130.fbx
+SHUT_RollerAlu_WM120x130;Volets;refait;1.26;0.19;1.50;764;84;Axle Curtain BottomBar;Choc_Bas Arrache Gondole;1;M_Aluminium_Dark M_Metal_Dark M_Shutter_Alu;non;Shutters/Frames/SHUT_RollerAlu_WM120x130.fbx
+SHUT_RollerAlu_WXL240x130;Volets;refait;2.46;0.19;1.50;824;84;Axle Curtain BottomBar;Choc_Bas Arrache Gondole;1;M_Aluminium_Dark M_Metal_Dark M_Shutter_Alu;non;Shutters/Frames/SHUT_RollerAlu_WXL240x130.fbx
+SHUT_RollerPVC_PF140x220;Volets;refait;1.46;0.19;2.40;668;84;Axle Curtain BottomBar;Choc_Bas Arrache Gondole;1;M_Plastic M_Metal_Dark M_PVC_Shutter;non;Shutters/Frames/SHUT_RollerPVC_PF140x220.fbx
+SHUT_RollerPVC_WL160x130;Volets;refait;1.66;0.19;1.50;800;84;Axle Curtain BottomBar;Choc_Bas Arrache Gondole;1;M_Plastic M_Metal_Dark M_PVC_Shutter;non;Shutters/Frames/SHUT_RollerPVC_WL160x130.fbx
+SHUT_RollerPVC_WM120x130;Volets;refait;1.26;0.19;1.50;644;84;Axle Curtain BottomBar;Choc_Bas Arrache Gondole;1;M_Plastic M_Metal_Dark M_PVC_Shutter;non;Shutters/Frames/SHUT_RollerPVC_WM120x130.fbx
+SHUT_RollerPVC_WN80x120;Volets;refait;0.86;0.19;1.40;496;84;Axle Curtain BottomBar;Choc_Bas Arrache Gondole;1;M_Plastic M_Metal_Dark M_PVC_Shutter;non;Shutters/Frames/SHUT_RollerPVC_WN80x120.fbx
+SIGN_Banner_W500;Enseignes et panneaux;nouveau;6.00;0.17;0.90;232;84;;;1;M_Fabric_White M_Rope;non;Signs/SIGN_Banner_W500.fbx
+SIGN_Billboard_W400;Enseignes et panneaux;nouveau;4.10;1.11;5.67;2220;124;;;1;M_Metal_Galvanized M_Concrete M_Plastic M_Metal_Dark M_Light_Emissive;non;Signs/SIGN_Billboard_W400.fbx
+SIGN_Ceramic_W160;Enseignes et panneaux;nouveau;1.60;0.03;0.60;44;44;;;1;M_Tile_White M_Tile_Blue;oui;Signs/SIGN_Ceramic_W160.fbx
+SIGN_Chalkboard_ABoard;Enseignes et panneaux;nouveau;0.60;0.55;0.98;244;244;;Choc Ecrase;1;M_Wood_Brown M_Plastic_Dark;non;Signs/SIGN_Chalkboard_ABoard.fbx
+SIGN_Fascia_W240;Enseignes et panneaux;nouveau;2.44;0.12;0.64;276;276;;;6;M_Paint_Blue M_Metal_White;non;Signs/SIGN_Fascia_W240.fbx
+SIGN_Fascia_W360;Enseignes et panneaux;nouveau;3.64;0.12;0.64;356;356;;;6;M_Paint_Blue M_Metal_White;non;Signs/SIGN_Fascia_W360.fbx
+SIGN_FeatherFlag;Enseignes et panneaux;nouveau;0.84;0.43;3.21;618;120;;Choc Ecrase;3;M_Plastic_Dark M_Metal_Galvanized M_Fabric_White;non;Signs/SIGN_FeatherFlag.fbx
+SIGN_Fish_W160;Enseignes et panneaux;nouveau;1.54;0.06;0.64;1176;164;;;1;M_Metal_White M_Metal_Painted M_Plastic_Dark M_Metal_Dark;oui;Signs/SIGN_Fish_W160.fbx
+SIGN_GiantCan;Enseignes et panneaux;nouveau;0.60;0.60;1.39;783;110;;Choc;3;M_Plastic_Red M_Plastic M_Metal_Galvanized;non;Signs/SIGN_GiantCan.fbx
+SIGN_LightBox_W160;Enseignes et panneaux;nouveau;1.60;0.19;0.65;400;44;;;1;M_Aluminium M_Light_Emissive M_Metal_Dark;non;Signs/SIGN_LightBox_W160.fbx
+SIGN_LightBox_W260;Enseignes et panneaux;nouveau;2.60;0.19;0.65;392;44;;;1;M_Aluminium M_Light_Emissive M_Metal_Dark;non;Signs/SIGN_LightBox_W260.fbx
+SIGN_PaintedWood_W200;Enseignes et panneaux;nouveau;2.00;0.04;0.49;308;308;;;1;M_Wood_Sky M_Wood_Planks;non;Signs/SIGN_PaintedWood_W200.fbx
+SIGN_Projecting_BarberPole;Enseignes et panneaux;nouveau;0.21;0.95;0.94;574;201;;Choc;1;M_Metal_Dark M_Fabric_Stripes M_Metal_White;non;Signs/SIGN_Projecting_BarberPole.fbx
+SIGN_Projecting_Panel;Enseignes et panneaux;nouveau;0.06;0.95;0.67;406;158;;Choc;1;M_Metal_Dark M_Metal_White;non;Signs/SIGN_Projecting_Panel.fbx
+SIGN_Projecting_PharmacyCross;Enseignes et panneaux;nouveau;0.17;0.95;0.88;522;210;;Choc;1;M_Metal_Dark M_Metal_Green M_Light_Emissive;non;Signs/SIGN_Projecting_PharmacyCross.fbx
+SIGN_Projecting_Round;Enseignes et panneaux;nouveau;0.06;0.95;0.88;362;170;;Choc;1;M_Metal_Dark M_Metal_White;non;Signs/SIGN_Projecting_Round.fbx
+SIGN_Projecting_Shield;Enseignes et panneaux;nouveau;0.06;0.95;0.81;442;146;;Choc;1;M_Metal_Dark M_Metal_White;non;Signs/SIGN_Projecting_Shield.fbx
+SIGN_Road_Beach;Enseignes et panneaux;nouveau;0.60;0.08;2.83;843;182;;Plie Penche;1;M_Metal_Galvanized M_Plastic M_Plastic_Blue M_Plastic_Yellow;non;Signs/SIGN_Road_Beach.fbx
+SIGN_Road_Bend;Enseignes et panneaux;nouveau;0.62;0.08;2.91;576;34;;Plie Penche;1;M_Metal_Galvanized M_Plastic_Red M_Plastic M_Plastic_Dark;non;Signs/SIGN_Road_Bend.fbx
+SIGN_Road_Crossing;Enseignes et panneaux;nouveau;0.60;0.08;2.83;780;52;;Plie Penche;1;M_Metal_Galvanized M_Plastic M_Plastic_Blue M_Plastic_Dark;non;Signs/SIGN_Road_Crossing.fbx
+SIGN_Road_Danger;Enseignes et panneaux;nouveau;0.62;0.08;2.91;600;34;;Plie Penche;1;M_Metal_Galvanized M_Plastic_Red M_Plastic M_Plastic_Dark;non;Signs/SIGN_Road_Danger.fbx
+SIGN_Road_Direction;Enseignes et panneaux;nouveau;1.10;0.08;2.73;698;56;;Plie Penche;1;M_Metal_Galvanized M_Plastic_Blue M_Plastic;non;Signs/SIGN_Road_Direction.fbx
+SIGN_Road_GiveWay;Enseignes et panneaux;nouveau;0.62;0.08;2.73;542;34;;Plie Penche;1;M_Metal_Galvanized M_Plastic_Red M_Plastic;non;Signs/SIGN_Road_GiveWay.fbx
+SIGN_Road_Hospital;Enseignes et panneaux;nouveau;0.60;0.08;2.83;752;68;;Plie Penche;1;M_Metal_Galvanized M_Plastic M_Plastic_Blue;non;Signs/SIGN_Road_Hospital.fbx
+SIGN_Road_MandatoryRight;Enseignes et panneaux;nouveau;0.66;0.08;2.86;1241;289;;Plie Penche;1;M_Metal_Galvanized M_Plastic M_Plastic_Blue;non;Signs/SIGN_Road_MandatoryRight.fbx
+SIGN_Road_NoEntry;Enseignes et panneaux;nouveau;0.66;0.08;2.86;1174;186;;Plie Penche;1;M_Metal_Galvanized M_Plastic_Red M_Plastic;non;Signs/SIGN_Road_NoEntry.fbx
+SIGN_Road_NoParking;Enseignes et panneaux;nouveau;0.66;0.08;2.86;1298;278;;Plie Penche;1;M_Metal_Galvanized M_Plastic_Red M_Plastic_Blue;non;Signs/SIGN_Road_NoParking.fbx
+SIGN_Road_NoStopping;Enseignes et panneaux;nouveau;0.66;0.08;2.86;1310;290;;Plie Penche;1;M_Metal_Galvanized M_Plastic_Red M_Plastic_Blue;non;Signs/SIGN_Road_NoStopping.fbx
+SIGN_Road_Parking;Enseignes et panneaux;nouveau;0.60;0.08;2.83;740;88;;Plie Penche;1;M_Metal_Galvanized M_Plastic M_Plastic_Blue;non;Signs/SIGN_Road_Parking.fbx
+SIGN_Road_Roundabout;Enseignes et panneaux;nouveau;0.66;0.08;2.86;1486;266;;Plie Penche;1;M_Metal_Galvanized M_Plastic M_Plastic_Blue;non;Signs/SIGN_Road_Roundabout.fbx
+SIGN_Road_School;Enseignes et panneaux;nouveau;0.62;0.08;2.91;650;34;;Plie Penche;1;M_Metal_Galvanized M_Plastic_Red M_Plastic M_Plastic_Dark;non;Signs/SIGN_Road_School.fbx
+SIGN_Road_SpeedLimit;Enseignes et panneaux;nouveau;0.66;0.08;2.86;1238;266;;Plie Penche;1;M_Metal_Galvanized M_Plastic_Red M_Plastic;non;Signs/SIGN_Road_SpeedLimit.fbx
+SIGN_Road_Stop;Enseignes et panneaux;nouveau;0.61;0.08;2.83;654;102;;Plie Penche;1;M_Metal_Galvanized M_Plastic M_Plastic_Red;non;Signs/SIGN_Road_Stop.fbx
+SIGN_Roof_LetterFrame_W400;Enseignes et panneaux;nouveau;4.20;1.07;1.36;1612;1612;;;1;M_Metal_Dark M_Concrete;non;Signs/SIGN_Roof_LetterFrame_W400.fbx
+SIGN_StreetPlate_Ceramic;Enseignes et panneaux;nouveau;0.60;0.03;0.30;22;22;;;1;M_Tile_Blue M_Tile_White;non;Signs/SIGN_StreetPlate_Ceramic.fbx
+SIGN_StreetPlate_Enamel;Enseignes et panneaux;nouveau;0.50;0.01;0.30;342;342;;;1;M_Metal_White M_Metal_Painted;non;Signs/SIGN_StreetPlate_Enamel.fbx
+SIGN_Totem_Column;Enseignes et panneaux;nouveau;0.90;0.24;2.60;216;216;;;1;M_Concrete M_Panel_Blue M_Paint_White;non;Signs/SIGN_Totem_Column.fbx
+SIGN_Totem_FuelPrices;Enseignes et panneaux;nouveau;1.50;0.28;4.60;2228;2228;;;1;M_Metal_Galvanized M_Metal_White M_Plastic_Dark M_Light_Emissive;non;Signs/SIGN_Totem_FuelPrices.fbx
+SIGN_Totem_RoundLit;Enseignes et panneaux;nouveau;0.99;0.17;3.55;564;58;;;1;M_Metal_Galvanized M_Metal_White M_Light_Emissive;non;Signs/SIGN_Totem_RoundLit.fbx
+STREET_ATM_Wall;Mobilier de rue;nouveau;0.90;0.35;1.50;838;104;;Choc;1;M_Aluminium_Dark M_Paint_Blue M_Screen_Off M_Metal_Dark M_Aluminium M_Plastic_Yellow M_Plastic M_Plastic_Dark M_Plastic_Green;non;StreetFurniture/STREET_ATM_Wall.fbx
+STREET_Barrier_Chicane;Mobilier de rue;nouveau;2.20;0.73;0.80;1196;204;;Choc;1;M_Metal_Dark;non;StreetFurniture/STREET_Barrier_Chicane.fbx
+STREET_Barrier_Crowd;Mobilier de rue;nouveau;2.24;0.61;1.08;1132;316;;Choc;1;M_Metal_Galvanized;non;StreetFurniture/STREET_Barrier_Crowd.fbx
+STREET_Barrier_Lifting;Mobilier de rue;nouveau;4.33;0.30;1.02;944;944;;Choc;1;M_Metal_Yellow M_Metal_White M_Metal_Red M_Metal_Dark M_Metal_Galvanized;non;StreetFurniture/STREET_Barrier_Lifting.fbx
+STREET_Barrier_Waterfront_W200;Mobilier de rue;nouveau;2.08;0.16;1.03;328;108;;Choc;1;M_Paint_White M_Paint_Red;oui;StreetFurniture/STREET_Barrier_Waterfront_W200.fbx
+STREET_Bench_Concrete;Mobilier de rue;nouveau;1.80;0.50;0.44;112;112;;;1;M_Concrete;non;StreetFurniture/STREET_Bench_Concrete.fbx
+STREET_Bench_CurvedWall;Mobilier de rue;nouveau;1.98;0.72;0.45;1036;1036;;;1;M_Wall_Plaster M_Paint_Blue;oui;StreetFurniture/STREET_Bench_CurvedWall.fbx
+STREET_Bench_Slats;Mobilier de rue;nouveau;1.80;0.57;0.87;844;844;;Choc;1;M_Metal_Dark M_Wood_Green;non;StreetFurniture/STREET_Bench_Slats.fbx
+STREET_Bench_Stone;Mobilier de rue;nouveau;1.80;0.52;0.48;104;104;;;1;M_Stone_Cut M_Marble_White;non;StreetFurniture/STREET_Bench_Stone.fbx
+STREET_Bench_Zellige;Mobilier de rue;nouveau;1.88;0.54;0.45;84;84;;;1;M_Wall_Plaster M_Tile_Deco M_Tile_Blue;oui;StreetFurniture/STREET_Bench_Zellige.fbx
+STREET_Bin_Basket;Mobilier de rue;nouveau;0.43;0.42;1.00;1328;528;;Choc;1;M_Metal_Dark M_Metal_Green;non;StreetFurniture/STREET_Bin_Basket.fbx
+STREET_Bin_Container;Mobilier de rue;nouveau;1.56;1.03;1.38;2128;76;;Choc;1;M_Metal_Green M_Rubber M_Metal_Galvanized;non;StreetFurniture/STREET_Bin_Container.fbx
+STREET_Bin_Drum;Mobilier de rue;nouveau;0.60;0.59;0.88;680;144;;Choc;1;M_Metal_Painted M_Plastic_Dark;non;StreetFurniture/STREET_Bin_Drum.fbx
+STREET_Bin_WheelieBin;Mobilier de rue;nouveau;0.58;0.70;1.00;528;56;;Choc Ecrase;1;M_Plastic_Green M_Rubber;non;StreetFurniture/STREET_Bin_WheelieBin.fbx
+STREET_Bollard_CastIron;Mobilier de rue;nouveau;0.26;0.26;0.93;292;68;;Plie Penche;1;M_Metal_Dark;non;StreetFurniture/STREET_Bollard_CastIron.fbx
+STREET_Bollard_Chain;Mobilier de rue;nouveau;1.64;0.13;0.95;518;140;;Choc;1;M_Metal_White;non;StreetFurniture/STREET_Bollard_Chain.fbx
+STREET_Bollard_Concrete;Mobilier de rue;nouveau;0.34;0.33;0.59;144;36;;;1;M_Concrete;non;StreetFurniture/STREET_Bollard_Concrete.fbx
+STREET_Bollard_Hoop;Mobilier de rue;nouveau;0.85;0.05;0.84;284;60;;Choc;1;M_Metal_Galvanized;non;StreetFurniture/STREET_Bollard_Hoop.fbx
+STREET_Bollard_Sphere;Mobilier de rue;nouveau;0.50;0.50;0.55;412;116;;;1;M_Paint_White;non;StreetFurniture/STREET_Bollard_Sphere.fbx
+STREET_Bollard_StoneHat;Mobilier de rue;nouveau;0.48;0.48;0.78;326;76;;;1;M_Marble_White;oui;StreetFurniture/STREET_Bollard_StoneHat.fbx
+STREET_Bunting_W500;Mobilier de rue;nouveau;5.00;0.10;0.69;252;128;;;1;M_Rope M_Fabric_Red M_Fabric_White M_Fabric_Blue;non;StreetFurniture/STREET_Bunting_W500.fbx
+STREET_BusShelter_Glass;Mobilier de rue;nouveau;3.60;1.60;2.58;3304;176;;;1;M_Metal_Painted M_Metal_White M_Glass;non;StreetFurniture/STREET_BusShelter_Glass.fbx
+STREET_BusShelter_Masonry;Mobilier de rue;nouveau;3.92;1.76;2.55;146;146;;;1;M_Wall_Plaster M_Concrete M_Paint_Blue M_Tile_Blue M_Tile_White;oui;StreetFurniture/STREET_BusShelter_Masonry.fbx
+STREET_Cabinet_Electric;Mobilier de rue;nouveau;1.04;0.46;1.36;1170;132;;Choc;1;M_Concrete M_Metal_Grey M_Metal_Dark;non;StreetFurniture/STREET_Cabinet_Electric.fbx
+STREET_Cabinet_Telecom;Mobilier de rue;nouveau;0.72;0.34;1.10;348;348;;Choc;1;M_Concrete M_Plastic;non;StreetFurniture/STREET_Cabinet_Telecom.fbx
+STREET_Clock_Post;Mobilier de rue;nouveau;0.67;0.40;3.86;1096;122;;Plie Penche;1;M_Metal_Dark M_Paint_White M_Metal_Black;non;StreetFurniture/STREET_Clock_Post.fbx
+STREET_Drain;Mobilier de rue;nouveau;0.70;0.44;0.04;304;304;;;1;M_Metal_Dark;non;StreetFurniture/STREET_Drain.fbx
+STREET_Fountain_Octagon;Mobilier de rue;nouveau;3.20;3.20;1.66;812;235;;;1;M_Tile_Deco M_Marble_White M_Water;oui;StreetFurniture/STREET_Fountain_Octagon.fbx
+STREET_Fuel_Canopy_W720;Mobilier de rue;nouveau;7.24;4.84;5.10;5616;5616;;;1;M_Panel_Blue M_Metal_White M_Light_Emissive;non;StreetFurniture/STREET_Fuel_Canopy_W720.fbx
+STREET_Fuel_Pump;Mobilier de rue;nouveau;1.03;0.56;1.75;1870;194;;Choc;1;M_Concrete M_Metal_White M_Metal_Red M_Plastic_Dark M_Light_Emissive M_Rubber M_Metal_Green;non;StreetFurniture/STREET_Fuel_Pump.fbx
+STREET_Hydrant;Mobilier de rue;nouveau;0.40;0.35;0.82;508;76;;Choc;1;M_Metal_Red M_Metal_Galvanized;non;StreetFurniture/STREET_Hydrant.fbx
+STREET_Kerb_W200;Mobilier de rue;nouveau;2.00;0.15;0.18;224;224;;;4;M_Paint_Red M_Paint_White;oui;StreetFurniture/STREET_Kerb_W200.fbx
+STREET_Kiosk_IceCream;Mobilier de rue;nouveau;2.40;1.96;2.50;3906;274;;;1;M_Metal_White M_Paint_Blue M_Fabric_Stripes M_Rubber;oui;StreetFurniture/STREET_Kiosk_IceCream.fbx
+STREET_Kiosk_News;Mobilier de rue;nouveau;3.04;2.64;3.45;4392;174;;;1;M_Metal_Green M_Shutter_Steel_White M_Metal_White;non;StreetFurniture/STREET_Kiosk_News.fbx
+STREET_Lamp_Bollard;Mobilier de rue;nouveau;0.15;0.15;0.96;240;12;;Plie Penche;1;M_Metal_Dark M_Light_Emissive;non;StreetFurniture/STREET_Lamp_Bollard.fbx
+STREET_Lamp_CastIron_1;Mobilier de rue;nouveau;0.48;0.48;4.41;1206;216;;Plie Penche;3;M_Metal_Gold M_Glass_Frosted M_Light_Emissive;oui;StreetFurniture/STREET_Lamp_CastIron_1.fbx
+STREET_Lamp_CastIron_2;Mobilier de rue;nouveau;1.42;0.48;4.14;2002;362;;Plie Penche;3;M_Metal_Gold M_Glass_Frosted M_Light_Emissive;oui;StreetFurniture/STREET_Lamp_CastIron_2.fbx
+STREET_Lamp_CastIron_3;Mobilier de rue;nouveau;1.42;0.48;4.41;2458;472;;Plie Penche;3;M_Metal_Gold M_Glass_Frosted M_Light_Emissive;oui;StreetFurniture/STREET_Lamp_CastIron_3.fbx
+STREET_Lamp_Floodlights_H900;Mobilier de rue;nouveau;2.20;0.70;9.42;1652;140;;Plie Penche;1;M_Concrete M_Metal_Galvanized M_Metal_Dark M_Light_Emissive;non;StreetFurniture/STREET_Lamp_Floodlights_H900.fbx
+STREET_Lamp_Globe_H300;Mobilier de rue;nouveau;0.40;0.40;3.43;706;105;;Plie Penche;1;M_Metal_White M_Light_Emissive;non;StreetFurniture/STREET_Lamp_Globe_H300.fbx
+STREET_Lamp_RoadDouble_H800;Mobilier de rue;nouveau;0.32;4.04;8.14;1972;194;;Plie Penche;1;M_Metal_Galvanized M_Metal_Grey M_Light_Emissive;non;StreetFurniture/STREET_Lamp_RoadDouble_H800.fbx
+STREET_Lamp_Road_H700;Mobilier de rue;nouveau;0.32;2.18;7.14;1368;122;;Plie Penche;1;M_Metal_Galvanized M_Metal_Grey M_Light_Emissive;non;StreetFurniture/STREET_Lamp_Road_H700.fbx
+STREET_Lamp_Saucer_H360;Mobilier de rue;nouveau;0.94;0.93;4.00;897;111;;Plie Penche;1;M_Metal_White M_Light_Emissive;non;StreetFurniture/STREET_Lamp_Saucer_H360.fbx
+STREET_Lamp_StringLights_W500;Mobilier de rue;nouveau;5.00;0.06;0.58;972;116;;;1;M_Plastic_Dark M_Light_Emissive;non;StreetFurniture/STREET_Lamp_StringLights_W500.fbx
+STREET_Lamp_Wall;Mobilier de rue;nouveau;0.37;0.62;0.89;542;152;;;2;M_Metal_Gold M_Glass_Frosted M_Light_Emissive;non;StreetFurniture/STREET_Lamp_Wall.fbx
+STREET_Manhole;Mobilier de rue;nouveau;0.70;0.69;0.04;150;74;;;1;M_Metal_Dark;non;StreetFurniture/STREET_Manhole.fbx
+STREET_PhoneBooth;Mobilier de rue;nouveau;0.96;0.96;2.38;1348;180;;Choc;1;M_Metal_Painted M_Glass M_Metal_Grey M_Plastic_Dark M_Metal_Dark;non;StreetFurniture/STREET_PhoneBooth.fbx
+STREET_Planter_LongZellige;Mobilier de rue;nouveau;2.02;0.52;0.55;252;252;;;1;M_Tile_Deco_B M_Plaster_Trim M_Soil;non;StreetFurniture/STREET_Planter_LongZellige.fbx
+STREET_Planter_Round;Mobilier de rue;nouveau;1.00;1.00;0.52;359;86;;;1;M_Concrete M_Soil;non;StreetFurniture/STREET_Planter_Round.fbx
+STREET_Planter_SquareWhiteBlue;Mobilier de rue;nouveau;0.92;0.92;0.60;298;298;;;1;M_Wall_Plaster M_Paint_Blue M_Soil;non;StreetFurniture/STREET_Planter_SquareWhiteBlue.fbx
+STREET_Planter_TreeSurround;Mobilier de rue;nouveau;1.20;1.20;0.14;44;44;;;1;M_Paint_White M_Soil;non;StreetFurniture/STREET_Planter_TreeSurround.fbx
+STREET_Pole_Concrete;Mobilier de rue;nouveau;1.50;0.24;8.50;1160;132;;;1;M_Concrete M_Metal_Galvanized M_Ceramic_White;non;StreetFurniture/STREET_Pole_Concrete.fbx
+STREET_Pole_Transformer;Mobilier de rue;nouveau;2.20;1.00;7.50;2408;392;;;1;M_Concrete M_Metal_Galvanized M_Metal_Grey M_Terracotta;non;StreetFurniture/STREET_Pole_Transformer.fbx
+STREET_Pole_Wood;Mobilier de rue;nouveau;1.20;0.36;7.00;730;44;;Plie Penche;1;M_Wood_Planks M_Glass_Frosted M_Metal_Grey;non;StreetFurniture/STREET_Pole_Wood.fbx
+STREET_PostBox;Mobilier de rue;nouveau;0.44;0.37;1.45;574;66;;Choc;1;M_Metal_Dark M_Metal_Yellow M_Metal_White;non;StreetFurniture/STREET_PostBox.fbx
+STREET_TrafficLight;Mobilier de rue;nouveau;0.36;0.57;3.20;1388;116;;Plie Penche;1;M_Metal_Galvanized M_Metal_Grey M_Metal_Yellow M_Plastic_Dark M_Plastic_Green M_Plastic_Orange M_Plastic_Red;non;StreetFurniture/STREET_TrafficLight.fbx
+STREET_TrafficLight_Mast;Mobilier de rue;nouveau;0.36;3.71;5.89;2904;236;;Plie Penche;1;M_Metal_Galvanized M_Metal_Grey M_Metal_Yellow M_Plastic_Dark M_Plastic_Green M_Plastic_Orange M_Plastic_Red;non;StreetFurniture/STREET_TrafficLight_Mast.fbx
+STREET_Trash_Bag;Mobilier de rue;nouveau;0.43;0.43;0.49;195;16;;Choc Ecrase;1;M_Plastic_Dark;non;StreetFurniture/STREET_Trash_Bag.fbx
+STREET_Trash_BagPile;Mobilier de rue;nouveau;0.76;0.78;0.85;1498;96;;Choc Ecrase;1;M_Plastic_Dark;non;StreetFurniture/STREET_Trash_BagPile.fbx
+TERR_Chicha;Terrasses;nouveau;0.46;0.37;0.76;778;384;;;1;M_Tile_Blue M_Metal_Brass M_Terracotta M_Plastic_Dark M_Fabric_Red M_Wood_Brown;oui;Terrace/TERR_Chicha.fbx
+TERR_Parasol_Beach;Terrasses;nouveau;1.81;1.81;2.01;2278;340;;Plie Penche Ferme;4;M_Metal_White M_Fabric_Stripes;non;Terrace/TERR_Parasol_Beach.fbx
+TERR_Parasol_Round;Terrasses;nouveau;2.38;2.38;2.41;2538;376;;Plie Penche Ferme;6;M_Concrete M_Metal_White M_Fabric_White;non;Terrace/TERR_Parasol_Round.fbx
+TERR_Parasol_Square;Terrasses;nouveau;2.69;2.69;2.66;1446;212;;Plie Penche Ferme;3;M_Concrete M_Metal_White M_Fabric_Beige;non;Terrace/TERR_Parasol_Square.fbx
+TERR_Parasol_Thatch_Beach;Terrasses;nouveau;2.78;2.71;2.40;818;142;;;1;M_Wood_Planks M_Thatch;oui;Terrace/TERR_Parasol_Thatch_Beach.fbx
+TERR_Seat_BarStool;Terrasses;nouveau;0.40;0.39;0.78;508;223;;Choc Ecrase;1;M_Metal_Galvanized M_Metal_Red;non;Terrace/TERR_Seat_BarStool.fbx
+TERR_Seat_Bistro;Terrasses;nouveau;0.40;0.40;0.91;448;308;;Choc Ecrase;3;M_Metal_Dark M_Wood_Brown;non;Terrace/TERR_Seat_Bistro.fbx
+TERR_Seat_Folding;Terrasses;nouveau;0.42;0.43;0.86;464;464;;Choc Ecrase;3;M_Metal_Painted;non;Terrace/TERR_Seat_Folding.fbx
+TERR_Seat_Plastic;Terrasses;nouveau;0.57;0.56;0.87;896;896;;Choc Ecrase;4;M_Plastic;non;Terrace/TERR_Seat_Plastic.fbx
+TERR_Seat_PlasticStack;Terrasses;nouveau;0.59;0.74;1.34;3208;784;;Choc Ecrase;1;M_Plastic;oui;Terrace/TERR_Seat_PlasticStack.fbx
+TERR_Seat_Sedari;Terrasses;nouveau;1.80;0.74;0.79;492;140;;;1;M_Wall_Plaster M_Rug_Pattern M_Fabric_Blue M_Fabric_Stripes M_Fabric_Red;oui;Terrace/TERR_Seat_Sedari.fbx
+TERR_Seat_Stool;Terrasses;nouveau;0.35;0.35;0.46;148;72;;Choc Ecrase;2;M_Wood_Planks;non;Terrace/TERR_Seat_Stool.fbx
+TERR_Seat_Straw;Terrasses;nouveau;0.41;0.46;0.92;280;280;;Choc Ecrase;4;M_Wood_Sky M_Wicker;oui;Terrace/TERR_Seat_Straw.fbx
+TERR_Seat_Wicker;Terrasses;nouveau;0.55;0.50;0.84;424;172;;Choc Ecrase;1;M_Wood_Brown M_Wicker;non;Terrace/TERR_Seat_Wicker.fbx
+TERR_Service_Coffee;Terrasses;nouveau;0.30;0.22;0.06;478;248;;;1;M_Ceramic_White M_Glass_Frosted;non;Terrace/TERR_Service_Coffee.fbx
+TERR_Service_FishMeal;Terrasses;nouveau;0.52;0.28;0.24;475;306;;;1;M_Ceramic_White M_Fish M_Food_Yellow M_Food_Bread M_Glass_Frosted M_Plastic_Blue;non;Terrace/TERR_Service_FishMeal.fbx
+TERR_Service_TeaTray;Terrasses;nouveau;0.40;0.39;0.15;531;254;;;1;M_Metal_Brass M_Metal_Painted M_Glass_Frosted M_Food_Green;non;Terrace/TERR_Service_TeaTray.fbx
+TERR_Set_Bistro_2;Terrasses;nouveau;0.64;1.51;0.91;1762;322;;Choc Ecrase;1;M_Metal_Dark M_Marble_White M_Wood_Brown M_Ceramic_White M_Glass_Frosted;non;Terrace/TERR_Set_Bistro_2.fbx
+TERR_Set_PlasticRound_4;Terrasses;nouveau;1.67;1.67;0.87;4552;1110;;Choc Ecrase;1;M_Plastic M_Metal_Brass M_Metal_Painted M_Glass_Frosted M_Food_Green;non;Terrace/TERR_Set_PlasticRound_4.fbx
+TERR_Set_Restaurant_4;Terrasses;nouveau;1.91;1.89;0.98;2506;846;;Choc Ecrase;1;M_Metal_Dark M_Fabric_Check M_Wood_Sky M_Wicker M_Ceramic_White M_Fish M_Food_Yellow M_Food_Bread M_Glass_Frosted M_Plastic_Blue;oui;Terrace/TERR_Set_Restaurant_4.fbx
+TERR_Set_StrawSky_4;Terrasses;nouveau;1.73;1.73;0.92;2218;780;;Choc Ecrase;1;M_Wood_Sky M_Wicker M_Metal_Brass M_Metal_Painted M_Glass_Frosted M_Food_Green;oui;Terrace/TERR_Set_StrawSky_4.fbx
+TERR_Table_BrassTray;Terrasses;nouveau;0.72;0.71;0.43;458;145;;Choc Ecrase;1;M_Wood_Brown M_Metal_Brass;oui;Terrace/TERR_Table_BrassTray.fbx
+TERR_Table_High;Terrasses;nouveau;0.64;0.64;1.08;458;63;;Choc Ecrase;1;M_Metal_Dark M_Wood;non;Terrace/TERR_Table_High.fbx
+TERR_Table_LongWood;Terrasses;nouveau;1.90;0.76;0.75;544;544;;Choc Ecrase;1;M_Wood_Planks;non;Terrace/TERR_Table_LongWood.fbx
+TERR_Table_MarbleBistro;Terrasses;nouveau;0.64;0.63;0.71;348;129;;Choc Ecrase;1;M_Metal_Dark M_Marble_White;non;Terrace/TERR_Table_MarbleBistro.fbx
+TERR_Table_Picnic;Terrasses;nouveau;1.80;1.60;0.77;1064;1064;;Choc Ecrase;1;M_Wood_Planks;non;Terrace/TERR_Table_Picnic.fbx
+TERR_Table_PlasticRound;Terrasses;nouveau;0.90;0.89;0.72;388;120;;Choc Ecrase;1;M_Plastic;non;Terrace/TERR_Table_PlasticRound.fbx
+TERR_Table_Tablecloth;Terrasses;nouveau;0.92;0.92;0.73;460;192;;Choc Ecrase;1;M_Metal_Dark M_Fabric_Check;non;Terrace/TERR_Table_Tablecloth.fbx
+TERR_Table_WoodSky;Terrasses;nouveau;0.70;0.70;0.74;206;206;;Choc Ecrase;1;M_Wood_Sky;non;Terrace/TERR_Table_WoodSky.fbx
+WALL_D1100x220_Center_W300;Murs;refait;3.00;0.25;3.00;108;16;;;1;M_Wall_Plaster;non;Walls/WALL_D1100x220_Center_W300.fbx
+WALL_D1100x220_Plinth_W300;Murs;refait;3.00;0.29;3.00;170;24;;;1;M_Wall_Plaster M_Stone M_Plaster_Trim;non;Walls/WALL_D1100x220_Plinth_W300.fbx
+WALL_D1100x220_Tiled_W300;Murs;refait;3.00;0.28;3.00;146;22;;;1;M_Wall_Plaster M_Tile_Deco M_Plaster_Trim;non;Walls/WALL_D1100x220_Tiled_W300.fbx
+WALL_D1100x220_WN80x120_W300;Murs;refait;3.00;0.25;3.00;176;34;;;1;M_Wall_Plaster;non;Walls/WALL_D1100x220_WN80x120_W300.fbx
+WALL_D2150x240_Center_W300;Murs;refait;3.00;0.25;3.00;108;16;;;1;M_Wall_Plaster;non;Walls/WALL_D2150x240_Center_W300.fbx
+WALL_D2150x240_Plinth_W300;Murs;refait;3.00;0.29;3.00;170;24;;;1;M_Wall_Plaster M_Stone M_Plaster_Trim;non;Walls/WALL_D2150x240_Plinth_W300.fbx
+WALL_G1260x240_Center_W300;Murs;refait;3.00;0.25;3.00;108;16;;;1;M_Wall_Plaster;non;Walls/WALL_G1260x240_Center_W300.fbx
+WALL_G1260x240_Plinth_W300;Murs;refait;3.00;0.29;3.00;170;20;;;1;M_Wall_Plaster M_Stone M_Plaster_Trim;non;Walls/WALL_G1260x240_Plinth_W300.fbx
+WALL_Loggia_PF140x220_W300;Murs;refait;3.00;1.45;3.02;80;24;;;1;M_Wall_Plaster M_Tile_Floor M_Wall_Plaster_Accent;non;Walls/WALL_Loggia_PF140x220_W300.fbx
+WALL_Loggia_WM120x130_W300;Murs;refait;3.00;1.45;3.02;92;30;;;1;M_Wall_Plaster M_Tile_Floor M_Wall_Plaster_Accent;non;Walls/WALL_Loggia_WM120x130_W300.fbx
+WALL_PF140x220_Center_W300;Murs;refait;3.00;0.25;3.00;108;16;;;1;M_Wall_Plaster;non;Walls/WALL_PF140x220_Center_W300.fbx
+WALL_PF140x220_Deco_W300;Murs;refait;3.00;0.30;3.00;176;22;;;1;M_Wall_Plaster M_Wall_Plaster_Accent M_Plaster_Trim;non;Walls/WALL_PF140x220_Deco_W300.fbx
+WALL_PF140x220_Recessed_W300;Murs;refait;3.00;0.25;3.00;76;24;;;1;M_Wall_Plaster M_Wall_Plaster_Accent;non;Walls/WALL_PF140x220_Recessed_W300.fbx
+WALL_SH280x270_Center_W300;Murs;refait;3.00;0.25;3.00;108;16;;;1;M_Wall_Plaster;non;Walls/WALL_SH280x270_Center_W300.fbx
+WALL_SH280x270_Fascia_W300;Murs;refait;3.00;0.34;3.00;486;22;;;1;M_Wall_Plaster M_Sign M_Tile_Deco;non;Walls/WALL_SH280x270_Fascia_W300.fbx
+WALL_Solid_Brick_W300;Murs;refait;3.00;0.26;3.00;60;8;;;1;M_Brick M_Concrete;non;Walls/WALL_Solid_Brick_W300.fbx
+WALL_Solid_Plinth_W300;Murs;refait;3.00;0.29;3.00;90;8;;;1;M_Wall_Plaster M_Stone M_Plaster_Trim;non;Walls/WALL_Solid_Plinth_W300.fbx
+WALL_Solid_W050;Murs;refait;0.50;0.25;3.00;60;4;;;1;M_Wall_Plaster;non;Walls/WALL_Solid_W050.fbx
+WALL_Solid_W100;Murs;refait;1.00;0.25;3.00;60;4;;;1;M_Wall_Plaster;non;Walls/WALL_Solid_W100.fbx
+WALL_Solid_W150;Murs;refait;1.50;0.25;3.00;60;4;;;1;M_Wall_Plaster;non;Walls/WALL_Solid_W150.fbx
+WALL_Solid_W300;Murs;refait;3.00;0.25;3.00;60;4;;;1;M_Wall_Plaster;non;Walls/WALL_Solid_W300.fbx
+WALL_WL160x130_Center_W300;Murs;refait;3.00;0.25;3.00;128;22;;;1;M_Wall_Plaster;non;Walls/WALL_WL160x130_Center_W300.fbx
+WALL_WM120x130_Center_W300;Murs;refait;3.00;0.25;3.00;128;22;;;1;M_Wall_Plaster;non;Walls/WALL_WM120x130_Center_W300.fbx
+WALL_WM120x130_Deco_W300;Murs;refait;3.00;0.30;3.00;208;30;;;1;M_Wall_Plaster M_Wall_Plaster_Accent M_Plaster_Trim M_Tile_Deco;non;Walls/WALL_WM120x130_Deco_W300.fbx
+WALL_WM120x130_OffsetR_W300;Murs;refait;3.00;0.25;3.00;128;22;;;1;M_Wall_Plaster;non;Walls/WALL_WM120x130_OffsetR_W300.fbx
+WALL_WM120x130_Offset_W300;Murs;refait;3.00;0.25;3.00;128;22;;;1;M_Wall_Plaster;non;Walls/WALL_WM120x130_Offset_W300.fbx
+WALL_WM120x130_Plinth_W300;Murs;refait;3.00;0.29;3.00;146;26;;;1;M_Wall_Plaster M_Stone M_Plaster_Trim;non;Walls/WALL_WM120x130_Plinth_W300.fbx
+WALL_WM120x130_Recessed_W300;Murs;refait;3.00;0.25;3.00;88;30;;;1;M_Wall_Plaster M_Wall_Plaster_Accent;non;Walls/WALL_WM120x130_Recessed_W300.fbx
+WALL_WM120x130_Repaired_W300;Murs;refait;3.00;0.26;3.00;192;34;;;1;M_Wall_Plaster M_Plaster_Patch M_Brick;non;Walls/WALL_WM120x130_Repaired_W300.fbx
+WALL_WN2_W300;Murs;refait;3.00;0.25;3.00;196;40;;;1;M_Wall_Plaster;non;Walls/WALL_WN2_W300.fbx
+WALL_WN80x120_Brick_W300;Murs;refait;3.00;0.26;3.00;136;26;;;1;M_Brick M_Concrete;non;Walls/WALL_WN80x120_Brick_W300.fbx
+WALL_WN80x120_Center_W150;Murs;refait;1.50;0.25;3.00;128;22;;;1;M_Wall_Plaster;non;Walls/WALL_WN80x120_Center_W150.fbx
+WALL_WN80x120_Center_W300;Murs;refait;3.00;0.25;3.00;128;22;;;1;M_Wall_Plaster;non;Walls/WALL_WN80x120_Center_W300.fbx
+WALL_WS60x60_Center_W150;Murs;refait;1.50;0.25;3.00;152;28;;;1;M_Wall_Plaster;non;Walls/WALL_WS60x60_Center_W150.fbx
+WALL_WS60x60_Center_W300;Murs;refait;3.00;0.25;3.00;152;28;;;1;M_Wall_Plaster;non;Walls/WALL_WS60x60_Center_W300.fbx
+WALL_WS60x60_WN80x120_W300;Murs;refait;3.00;0.25;3.00;228;50;;;1;M_Wall_Plaster;non;Walls/WALL_WS60x60_WN80x120_W300.fbx
+WALL_WXL240x130_Center_W300;Murs;refait;3.00;0.25;3.00;128;22;;;1;M_Wall_Plaster;non;Walls/WALL_WXL240x130_Center_W300.fbx
+WIN_Arched_WM120x130;Fenêtres;refait;1.36;0.23;1.49;2686;614;Sash_L Sash_R;Enfonce Arrache;1;M_Plaster_Trim M_Aluminium M_Plastic_Dark M_Aluminium_Dark M_Glass M_Stone M_Interior;non;Windows/Frames/WIN_Arched_WM120x130.fbx
+WIN_Arched_WN80x120;Fenêtres;refait;0.96;0.23;1.39;2390;622;Sash_L Sash_R;Enfonce Arrache;1;M_Plaster_Trim M_Aluminium M_Plastic_Dark M_Aluminium_Dark M_Glass M_Stone M_Interior;non;Windows/Frames/WIN_Arched_WN80x120.fbx
+WIN_Barred_WL160x130;Fenêtres;refait;1.72;0.21;1.34;3666;738;Sash_L Sash_R;Enfonce Arrache;1;M_Plaster_Trim M_Aluminium M_Plastic_Dark M_Aluminium_Dark M_Glass M_Metal_Dark M_Interior;non;Windows/Frames/WIN_Barred_WL160x130.fbx
+WIN_Barred_WM120x130;Fenêtres;refait;1.32;0.21;1.34;2722;670;Sash_L Sash_R;Enfonce Arrache;1;M_Plaster_Trim M_Aluminium M_Plastic_Dark M_Aluminium_Dark M_Glass M_Metal_Dark M_Interior;non;Windows/Frames/WIN_Barred_WM120x130.fbx
+WIN_Barred_WN80x120;Fenêtres;refait;0.92;0.21;1.25;1962;454;Sash_L;Enfonce Arrache;1;M_Plaster_Trim M_Aluminium M_Plastic_Dark M_Aluminium_Dark M_Glass M_Metal_Dark M_Interior;non;Windows/Frames/WIN_Barred_WN80x120.fbx
+WIN_Barred_WS60x60;Fenêtres;refait;0.72;0.21;0.65;836;422;Sash_L;Enfonce Arrache;1;M_Plaster_Trim M_Aluminium M_Plastic_Dark M_Aluminium_Dark M_Glass M_Metal_Dark M_Interior;non;Windows/Frames/WIN_Barred_WS60x60.fbx
+WIN_BrownFrench_PF140x220;Fenêtres;nouveau;1.46;0.20;2.22;2098;514;Sash_L Sash_R;;1;M_Stone M_Aluminium_Brown M_Plastic_Dark M_Glass M_Aluminium_Dark M_Interior;non;Windows/Frames/WIN_BrownFrench_PF140x220.fbx
+WIN_BrownSliding_WL160x130;Fenêtres;nouveau;1.72;0.21;1.34;2874;522;Sash_L Sash_R;;1;M_Plaster_Trim M_Aluminium_Brown M_Plastic_Dark M_Glass M_Aluminium_Dark M_Interior;non;Windows/Frames/WIN_BrownSliding_WL160x130.fbx
+WIN_BrownSliding_WM120x130;Fenêtres;nouveau;1.32;0.21;1.34;2206;522;Sash_L Sash_R;;1;M_Plaster_Trim M_Aluminium_Brown M_Plastic_Dark M_Glass M_Aluminium_Dark M_Interior;non;Windows/Frames/WIN_BrownSliding_WM120x130.fbx
+WIN_BrownSliding_WXL240x130;Fenêtres;nouveau;2.52;0.21;1.34;3484;698;Sash_L Sash_M Sash_R;;1;M_Plaster_Trim M_Aluminium_Brown M_Plastic_Dark M_Glass M_Aluminium_Dark M_Interior;non;Windows/Frames/WIN_BrownSliding_WXL240x130.fbx
+WIN_CasementDouble_WL160x130;Fenêtres;refait;1.72;0.21;1.34;3102;558;Sash_L Sash_R;;1;M_Plaster_Trim M_Aluminium M_Plastic_Dark M_Aluminium_Dark M_Glass M_Interior;non;Windows/Frames/WIN_CasementDouble_WL160x130.fbx
+WIN_CasementDouble_WM120x130;Fenêtres;refait;1.32;0.21;1.34;2290;526;Sash_L Sash_R;;1;M_Plaster_Trim M_Aluminium M_Plastic_Dark M_Aluminium_Dark M_Glass M_Interior;non;Windows/Frames/WIN_CasementDouble_WM120x130.fbx
+WIN_CasementSingle_WN80x120;Fenêtres;refait;0.92;0.21;1.25;1698;358;Sash_L;;1;M_Plaster_Trim M_Aluminium M_Plastic_Dark M_Aluminium_Dark M_Glass M_Interior;non;Windows/Frames/WIN_CasementSingle_WN80x120.fbx
+WIN_CasementSingle_WS60x60;Fenêtres;refait;0.72;0.21;0.65;752;338;Sash_L;;1;M_Plaster_Trim M_Aluminium M_Plastic_Dark M_Aluminium_Dark M_Glass M_Interior;non;Windows/Frames/WIN_CasementSingle_WS60x60.fbx
+WIN_FrenchCasement_PF140x220;Fenêtres;refait;1.46;0.20;2.22;2134;530;Sash_L Sash_R;;1;M_Stone M_Aluminium M_Plastic_Dark M_Glass M_Aluminium_Dark M_Interior;non;Windows/Frames/WIN_FrenchCasement_PF140x220.fbx
+WIN_FrenchSliding_PF140x220;Fenêtres;refait;1.46;0.20;2.22;2066;486;Sash_L Sash_R;;1;M_Stone M_Aluminium M_Plastic_Dark M_Glass M_Aluminium_Dark M_Interior;non;Windows/Frames/WIN_FrenchSliding_PF140x220.fbx
+WIN_GlassBlocks_WB100x50;Fenêtres;nouveau;1.00;0.08;0.50;226;106;;;1;M_Plaster_Trim M_Glass_Frosted M_Interior;non;Windows/Frames/WIN_GlassBlocks_WB100x50.fbx
+WIN_GlassBlocks_WN80x120;Fenêtres;nouveau;0.80;0.08;1.20;414;126;;;1;M_Plaster_Trim M_Glass_Frosted M_Interior;non;Windows/Frames/WIN_GlassBlocks_WN80x120.fbx
+WIN_GlassBlocks_WS60x60;Fenêtres;nouveau;0.60;0.08;0.60;198;90;;;1;M_Plaster_Trim M_Glass_Frosted M_Interior;non;Windows/Frames/WIN_GlassBlocks_WS60x60.fbx
+WIN_GlassBlocks_WT100x200;Fenêtres;nouveau;1.00;0.08;2.00;770;170;;;1;M_Plaster_Trim M_Glass_Frosted M_Interior;non;Windows/Frames/WIN_GlassBlocks_WT100x200.fbx
+WIN_Jalousie_WN80x120;Fenêtres;refait;0.92;0.19;1.25;946;338;Louvre_01 Louvre_02 Louvre_03 Louvre_04 Louvre_05 Louvre_06 Louvre_07 Louvre_08 Louvre_09 Louvre_10 Louvre_11 Louvre_12 Louvre_13;;1;M_Plaster_Trim M_Aluminium M_Plastic_Dark M_Aluminium_Dark M_Glass_Frosted M_Interior;non;Windows/Frames/WIN_Jalousie_WN80x120.fbx
+WIN_Jalousie_WS60x60;Fenêtres;refait;0.72;0.19;0.65;410;254;Louvre_01 Louvre_02 Louvre_03 Louvre_04 Louvre_05 Louvre_06;;1;M_Plaster_Trim M_Aluminium M_Plastic_Dark M_Aluminium_Dark M_Glass_Frosted M_Interior;non;Windows/Frames/WIN_Jalousie_WS60x60.fbx
+WIN_Lattice_WL160x130;Fenêtres;refait;1.72;0.21;1.35;5358;778;Sash_L Sash_R;;1;M_Plaster_Trim M_Aluminium M_Plastic_Dark M_Glass M_Aluminium_Dark M_Metal_Dark M_Interior;non;Windows/Frames/WIN_Lattice_WL160x130.fbx
+WIN_Lattice_WM120x130;Fenêtres;refait;1.32;0.21;1.35;4086;754;Sash_L Sash_R;;1;M_Plaster_Trim M_Aluminium M_Plastic_Dark M_Glass M_Aluminium_Dark M_Metal_Dark M_Interior;non;Windows/Frames/WIN_Lattice_WM120x130.fbx
+WIN_LowBarred_WB100x50;Fenêtres;nouveau;1.12;0.18;0.55;1852;436;Sash_T1;Enfonce Arrache;1;M_Concrete M_Metal_Grey M_Plastic_Dark M_Glass M_Metal_Dark M_Interior;non;Windows/Frames/WIN_LowBarred_WB100x50.fbx
+WIN_Oculus_WS60x60;Fenêtres;nouveau;0.68;0.15;0.68;502;190;;Enfonce Arrache;1;M_Wall_Plaster M_Paint_Blue M_Paint_White M_Glass M_Interior;non;Windows/Frames/WIN_Oculus_WS60x60.fbx
+WIN_Onion_WM120x130;Fenêtres;nouveau;1.32;0.21;1.40;2348;744;Sash_L Sash_R;Enfonce Arrache;1;M_Plaster_Trim M_Wood_Sky M_Plastic_Dark M_Glass M_Aluminium_Dark M_Wall_Plaster M_Tile_Blue M_Interior;oui;Windows/Frames/WIN_Onion_WM120x130.fbx
+WIN_PVCTiltTurn_WL160x130;Fenêtres;refait;1.68;0.23;1.35;5044;526;Sash_L Sash_R;;1;M_Aluminium M_Plastic M_Plastic_Dark M_Glass M_Aluminium_Dark M_Interior;non;Windows/Frames/WIN_PVCTiltTurn_WL160x130.fbx
+WIN_PVCTiltTurn_WM120x130;Fenêtres;refait;1.28;0.23;1.35;3570;522;Sash_L Sash_R;;1;M_Aluminium M_Plastic M_Plastic_Dark M_Glass M_Aluminium_Dark M_Interior;non;Windows/Frames/WIN_PVCTiltTurn_WM120x130.fbx
+WIN_PVCTiltTurn_WN80x120;Fenêtres;refait;0.88;0.23;1.25;2070;346;Sash_L;;1;M_Aluminium M_Plastic M_Plastic_Dark M_Glass M_Aluminium_Dark M_Interior;non;Windows/Frames/WIN_PVCTiltTurn_WN80x120.fbx
+WIN_Pane_Square_BrokenA;Fenêtres;nouveau;0.70;0.03;0.70;316;36;;;1;M_Glass M_Glass_FractureEdge;non;Windows/WIN_Pane_Square_BrokenA.fbx
+WIN_Pane_Square_BrokenB;Fenêtres;nouveau;0.70;0.05;0.70;424;48;;;1;M_Glass M_Glass_FractureEdge;non;Windows/WIN_Pane_Square_BrokenB.fbx
+WIN_Pane_Square_Cracked;Fenêtres;nouveau;0.70;0.00;0.70;1328;42;;;1;M_Glass M_Glass_FractureEdge;non;Windows/WIN_Pane_Square_Cracked.fbx
+WIN_Pane_Tall_BrokenA;Fenêtres;nouveau;0.45;0.04;1.20;436;72;;;1;M_Glass M_Glass_FractureEdge;non;Windows/WIN_Pane_Tall_BrokenA.fbx
+WIN_Pane_Tall_BrokenB;Fenêtres;nouveau;0.45;0.03;1.20;324;24;;;1;M_Glass M_Glass_FractureEdge;non;Windows/WIN_Pane_Tall_BrokenB.fbx
+WIN_Pane_Tall_Cracked;Fenêtres;nouveau;0.45;0.00;1.20;1084;52;;;1;M_Glass M_Glass_FractureEdge;non;Windows/WIN_Pane_Tall_Cracked.fbx
+WIN_Pane_Wide_BrokenA;Fenêtres;nouveau;1.20;0.04;0.60;460;60;;;1;M_Glass M_Glass_FractureEdge;non;Windows/WIN_Pane_Wide_BrokenA.fbx
+WIN_Pane_Wide_BrokenB;Fenêtres;nouveau;1.20;0.04;0.60;520;60;;;1;M_Glass M_Glass_FractureEdge;non;Windows/WIN_Pane_Wide_BrokenB.fbx
+WIN_Pane_Wide_Cracked;Fenêtres;nouveau;1.20;0.00;0.60;1200;72;;;1;M_Glass M_Glass_FractureEdge;non;Windows/WIN_Pane_Wide_Cracked.fbx
+WIN_SegmentBarred_WL160x130;Fenêtres;nouveau;1.80;0.21;1.38;3410;882;Sash_L Sash_R;Enfonce Arrache;1;M_Plaster_Trim M_Wood_White M_Plastic_Dark M_Glass M_Aluminium_Dark M_Wall_Plaster M_Metal_Dark M_Interior;non;Windows/Frames/WIN_SegmentBarred_WL160x130.fbx
+WIN_SegmentBarred_WM120x130;Fenêtres;nouveau;1.40;0.21;1.38;2826;814;Sash_L Sash_R;Enfonce Arrache;1;M_Plaster_Trim M_Wood_White M_Plastic_Dark M_Glass M_Aluminium_Dark M_Wall_Plaster M_Metal_Dark M_Interior;non;Windows/Frames/WIN_SegmentBarred_WM120x130.fbx
+WIN_SegmentBarred_WN80x120;Fenêtres;nouveau;1.00;0.21;1.28;1886;610;Sash_L;Enfonce Arrache;1;M_Plaster_Trim M_Wood_White M_Plastic_Dark M_Glass M_Aluminium_Dark M_Wall_Plaster M_Metal_Dark M_Interior;non;Windows/Frames/WIN_SegmentBarred_WN80x120.fbx
+WIN_Sliding2_WL160x130;Fenêtres;refait;1.72;0.21;1.34;2710;530;Sash_L Sash_R;;1;M_Plaster_Trim M_Aluminium M_Plastic_Dark M_Glass M_Aluminium_Dark M_Interior;non;Windows/Frames/WIN_Sliding2_WL160x130.fbx
+WIN_Sliding2_WM120x130;Fenêtres;refait;1.32;0.21;1.34;2142;530;Sash_L Sash_R;;1;M_Plaster_Trim M_Aluminium M_Plastic_Dark M_Glass M_Aluminium_Dark M_Interior;non;Windows/Frames/WIN_Sliding2_WM120x130.fbx
+WIN_Sliding3_WL160x130;Fenêtres;refait;1.72;0.21;1.34;2890;710;Sash_L Sash_M Sash_R;;1;M_Plaster_Trim M_Aluminium M_Plastic_Dark M_Glass M_Aluminium_Dark M_Interior;non;Windows/Frames/WIN_Sliding3_WL160x130.fbx
+WIN_Sliding3_WXL240x130;Fenêtres;refait;2.52;0.21;1.34;3564;710;Sash_L Sash_M Sash_R;;1;M_Plaster_Trim M_Aluminium M_Plastic_Dark M_Glass M_Aluminium_Dark M_Interior;non;Windows/Frames/WIN_Sliding3_WXL240x130.fbx
+WIN_SunBarred_WL160x130;Fenêtres;nouveau;1.72;0.21;1.34;4356;784;Sash_L Sash_R;;1;M_Plaster_Trim M_Aluminium M_Plastic_Dark M_Glass M_Aluminium_Dark M_Metal_Dark M_Interior;non;Windows/Frames/WIN_SunBarred_WL160x130.fbx
+WIN_SunBarred_WM120x130;Fenêtres;nouveau;1.32;0.21;1.34;3480;784;Sash_L Sash_R;;1;M_Plaster_Trim M_Aluminium M_Plastic_Dark M_Glass M_Aluminium_Dark M_Metal_Dark M_Interior;non;Windows/Frames/WIN_SunBarred_WM120x130.fbx
+WIN_TallBlue_PF140x220;Fenêtres;nouveau;1.52;0.21;2.25;2820;668;Sash_L Sash_R;;1;M_Marble_White M_Wood_Sky M_Plastic_Dark M_Glass M_Metal_Brass M_Interior;oui;Windows/Frames/WIN_TallBlue_PF140x220.fbx
+WIN_TallBlue_WT100x200;Fenêtres;nouveau;1.12;0.21;2.04;2848;644;Sash_L Sash_R;;1;M_Marble_White M_Wood_Sky M_Plastic_Dark M_Glass M_Metal_Brass M_Interior;oui;Windows/Frames/WIN_TallBlue_WT100x200.fbx
+WIN_TallWhite_WM120x130;Fenêtres;nouveau;1.32;0.21;1.34;2498;638;Sash_L Sash_R;;1;M_Marble_White M_Wood_White M_Plastic_Dark M_Glass M_Metal_Brass M_Interior;non;Windows/Frames/WIN_TallWhite_WM120x130.fbx
+WIN_TallWhite_WT100x200;Fenêtres;nouveau;1.12;0.21;2.04;2440;668;Sash_L Sash_R;;1;M_Marble_White M_Wood_White M_Plastic_Dark M_Glass M_Metal_Brass M_Interior;non;Windows/Frames/WIN_TallWhite_WT100x200.fbx
+WIN_Transom_WL160x130;Fenêtres;refait;1.72;0.18;1.34;2166;466;Sash_T1 Sash_T2;;1;M_Plaster_Trim M_Aluminium M_Plastic_Dark M_Glass M_Interior;non;Windows/Frames/WIN_Transom_WL160x130.fbx
+WIN_Transom_WXL240x130;Fenêtres;refait;2.52;0.18;1.34;2622;608;Sash_T1 Sash_T2 Sash_T3;;1;M_Plaster_Trim M_Aluminium M_Plastic_Dark M_Glass M_Interior;non;Windows/Frames/WIN_Transom_WXL240x130.fbx
+WIN_WoodBlue_WL160x130;Fenêtres;nouveau;1.72;0.21;1.34;2754;568;Sash_L Sash_R;;1;M_Plaster_Trim M_Wood_Sky M_Plastic_Dark M_Glass M_Aluminium_Dark M_Interior;oui;Windows/Frames/WIN_WoodBlue_WL160x130.fbx
+WIN_WoodBlue_WM120x130;Fenêtres;nouveau;1.32;0.21;1.34;2494;596;Sash_L Sash_R;;1;M_Plaster_Trim M_Wood_Sky M_Plastic_Dark M_Glass M_Aluminium_Dark M_Interior;oui;Windows/Frames/WIN_WoodBlue_WM120x130.fbx
+WIN_WoodBlue_WN80x120;Fenêtres;nouveau;0.92;0.21;1.25;1338;388;Sash_L;;1;M_Plaster_Trim M_Wood_Sky M_Plastic_Dark M_Glass M_Aluminium_Dark M_Interior;oui;Windows/Frames/WIN_WoodBlue_WN80x120.fbx
+WIN_WoodGreen_WM120x130;Fenêtres;nouveau;1.32;0.21;1.34;2158;548;Sash_L Sash_R;;1;M_Plaster_Trim M_Wood_Green M_Plastic_Dark M_Glass M_Aluminium_Dark M_Interior;non;Windows/Frames/WIN_WoodGreen_WM120x130.fbx
+WIN_WoodGreen_WN80x120;Fenêtres;nouveau;0.92;0.21;1.25;1250;364;Sash_L;;1;M_Plaster_Trim M_Wood_Green M_Plastic_Dark M_Glass M_Aluminium_Dark M_Interior;non;Windows/Frames/WIN_WoodGreen_WN80x120.fbx
+WIN_WoodGreen_WT100x200;Fenêtres;nouveau;1.12;0.21;2.04;2502;524;Sash_L Sash_R;;1;M_Plaster_Trim M_Wood_Green M_Plastic_Dark M_Glass M_Aluminium_Dark M_Interior;non;Windows/Frames/WIN_WoodGreen_WT100x200.fbx
+SITE_BrickPallet;Chantier;nouveau;1.25;0.89;1.07;4628;852;;;1;M_Wood_Raw M_Terracotta M_Plastic_Dark;oui;Worksite/SITE_BrickPallet.fbx
+SITE_CementBags;Chantier;nouveau;1.65;0.64;0.53;576;288;;Choc Ecrase;1;M_Fabric_Linen;non;Worksite/SITE_CementBags.fbx
+SITE_ConcreteMixer;Chantier;nouveau;0.98;0.95;1.51;1712;362;;Choc;1;M_Metal_Yellow M_Metal_Dark;non;Worksite/SITE_ConcreteMixer.fbx
+SITE_GravelPile;Chantier;nouveau;2.62;2.33;0.75;150;15;;;1;M_Rubble;non;Worksite/SITE_GravelPile.fbx
+SITE_Hoarding_W200;Chantier;nouveau;2.00;0.09;2.00;1804;494;;Enfonce Affaisse;1;M_Shutter_Steel_Blue M_Corrugated M_Wood_Planks;non;Worksite/SITE_Hoarding_W200.fbx
+SITE_Ladder;Chantier;nouveau;0.46;0.75;2.92;380;132;;;1;M_Wood_Raw;non;Worksite/SITE_Ladder.fbx
+SITE_PlankStack;Chantier;nouveau;2.51;0.90;0.13;528;528;;;1;M_Wood_Raw;non;Worksite/SITE_PlankStack.fbx
+SITE_Props;Chantier;nouveau;1.52;0.46;2.61;1750;110;;;1;M_Metal_Red M_Metal_Galvanized;non;Worksite/SITE_Props.fbx
+SITE_RebarBundle;Chantier;nouveau;3.19;0.23;0.11;1248;192;;;1;M_Rust M_Metal_Galvanized;non;Worksite/SITE_RebarBundle.fbx
+SITE_RoofHoist;Chantier;nouveau;0.77;2.01;3.20;1336;122;;;1;M_Metal_Galvanized M_Metal_Dark M_Concrete M_Rope M_Rubber;non;Worksite/SITE_RoofHoist.fbx
+SITE_SandPile;Chantier;nouveau;2.67;2.21;1.19;240;43;;;1;M_Sand M_Wood_Raw M_Metal_Galvanized;non;Worksite/SITE_SandPile.fbx
+SITE_Scaffold_W250;Chantier;nouveau;2.70;0.94;4.20;2304;240;;;1;M_Metal_Galvanized M_Metal_Dark M_Wood_Planks;non;Worksite/SITE_Scaffold_W250.fbx
+SITE_Skip;Chantier;nouveau;4.00;1.93;1.18;3085;142;;Choc;1;M_Metal_Yellow M_Rubble;non;Worksite/SITE_Skip.fbx
+SITE_TrafficCone;Chantier;nouveau;0.36;0.36;0.68;208;87;;Choc Ecrase;1;M_Plastic_Orange M_Plastic;non;Worksite/SITE_TrafficCone.fbx
+SITE_Wheelbarrow;Chantier;nouveau;1.73;0.64;0.64;940;124;;Choc;1;M_Metal_Green M_Metal_Dark M_Rubber;non;Worksite/SITE_Wheelbarrow.fbx
