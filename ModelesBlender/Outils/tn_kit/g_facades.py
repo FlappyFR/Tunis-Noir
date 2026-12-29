@@ -124,13 +124,14 @@ def modillons(mb, W):
              + [(0.292 + 0.019 * (1 - math.cos(a)), 0.262 + 0.020 * math.sin(a)) for a in q[1:]] + [(0.311 + 0.015 * math.sin(a), 0.282 + 0.020 * (1 - math.cos(a))) for a in q[1:]] + [(0.33, 0.304), (0.33, 0.322), (0.322, 0.33)], TRIM)      # doucine
     n = round(W / 0.5)
     S = [(-0.022, 0.22), (-0.262, 0.22), (-0.262, 0.190), (-0.250, 0.172), (-0.226, 0.162), (-0.192, 0.157), (-0.158, 0.146), (-0.130, 0.124), (-0.112, 0.096), (-0.094, 0.070), (-0.066, 0.054), (-0.022, 0.050)]      # console en S
-    for i in range(n):
+    for i in range(-1, n):
         x = (i + 0.5) * W / n
-        mb.prism(S, x - 0.046, x + 0.046, TRIM, plane="YZ")
-        mb.box((x - 0.058, -0.272, 0.202), (x + 0.058, -0.03, 0.2195), TRIM)
+        if i >= 0:
+            mb.prism(S, x - 0.046, x + 0.046, TRIM, plane="YZ")
+            mb.box((x - 0.058, -0.272, 0.202), (x + 0.058, -0.03, 0.2195), TRIM)
         for k in range(1, 5):                                             # denticules serrés entre deux modillons, comme sur les vieilles façades
             y = x + (k - 2.5) * 0.084 + 0.5 * W / n
-            if y + 0.02 < W:
+            if 0.02 < y and y + 0.02 < W:                                 # le rang commence aussi au bout gauche : deux corniches se suivent sans trou
                 mb.box((y - 0.021, -0.080, 0.166), (y + 0.021, -0.02, 0.2195), TRIM)
 
 

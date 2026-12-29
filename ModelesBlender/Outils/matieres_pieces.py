@@ -147,13 +147,15 @@ def _finir(n, b, L, i, c, fort=1.0, poussiere=None):
         c = n.mix(trace, c, n.mix(1.0, n.mix(0.10 if s == "lisse" else 0.24, c, (0.42, 0.33, 0.22) if s == "lisse" else (0.40, 0.21, 0.10)), (0.56, 0.50, 0.41), "MULTIPLY"))      # sur le fer peint, l'eau descend avec de la rouille
     elif s == "mineral" and i["genre"] == "trim":                         # enduit et pierre : filets d'eau sale sous les saillies
         voile, filets = groupes.coulures(n)
-        c = n.mix(n.math("MULTIPLY", filets, n.math("MULTIPLY", I["Douce"], 0.42)), c, n.mix(1.0, c, (0.58, 0.53, 0.45), "MULTIPLY"))
+        eau_ = n.math("ADD", n.math("MULTIPLY", filets, 0.62), n.math("MULTIPLY", voile, 0.20))      # filets nets, dans un voile gris plus large
+        trace = n.math("MULTIPLY", I["Douce"], eau_, borne=True)
+        c = n.mix(trace, c, n.mix(1.0, c, (0.52, 0.48, 0.42), "MULTIPLY"))
     u = grp(n, groupes.usure_piece())
     n._l(c, u.inputs["Couleur"])
     r = L("Rugosite")
     r = n.math("ADD", r, i["rug"], borne=True) if i["rug"] else r
     if i["base"].startswith("Tas_") and "Brique" not in i["base"]:        # peau de fruit : satinée, pas vernie
-        r = n.math("ADD", n.math("MULTIPLY", r, 0.6), 0.30, borne=True)
+        r = n.math("ADD", n.math("MULTIPLY", r, 0.6), 0.40, borne=True)
     n._l(n.math("ADD", r, n.math("MULTIPLY", trace, 0.45), borne=True) if trace else r, u.inputs["Rugosite"])
     if L("Hauteur"):
         n._l(L("Hauteur"), u.inputs["Hauteur"])
@@ -172,7 +174,7 @@ def _finir(n, b, L, i, c, fort=1.0, poussiere=None):
     u.inputs["Bas"].default_value = {"metal": 2.1, "mineral": 1.3}.get(s, 1.0)      # le fer rouille d'abord en bas, là où l'eau stagne
     u.inputs["Jonction"].default_value = {"metal": 0.50, "bois": 0.16, "mineral": 0.08}.get(s, 0.0)
     if s in ("bois", "metal", "lisse", "mineral") and i["base"] not in SANS_PEINTURE:
-        u.inputs["Satine"].default_value = {"lisse": 0.45, "mineral": 0.55}.get(s, 1.0)
+        u.inputs["Satine"].default_value = {"lisse": 0.45, "mineral": 0.85}.get(s, 1.0)
         u.inputs["Craquelures"].default_value = 0.0
         if bois:                                                         # l'ancienne couche, plus pâle, borde le bois nu
             u.inputs["Part sous-couche"].default_value = 1.0
@@ -187,7 +189,10 @@ def _finir(n, b, L, i, c, fort=1.0, poussiere=None):
         n._l(D.outputs["Rugosite"], u.inputs["Dessous rugosite"])
         eca *= 0.34 if s == "metal" and i["genre"] != "trim" else 0.55 if i["base"] in ("Trim_Metal_Nu", "Trim_Bois_Verni") or s == "carreau" else 1.0
         if L("Usure"):
-            n._l(L("Usure"), u.inputs["Place"])
+            place = L("Usure")
+            if s == "carreau":                                            # un carreau sur trois s'ébrèche, pas tous de la même façon
+                place = n.math("MULTIPLY", place, n.mixf(n.pas(bruit(n, 1.1, canal=0, carte=groupes.UV2), 0.42, 0.68), 0.52, 1.0))
+            n._l(place, u.inputs["Place"])
     else:                                                                # pas de peinture : l'usure éclaircit ou noircit un peu la matière elle-même
         n._l(n.mix(1.0, c, (0.62, 0.58, 0.52) if s != "metal" or i["cle"] == "TN_Metal_Brass" else (0.55, 0.38, 0.26), "MULTIPLY"), u.inputs["Dessous"])
         eca *= 0.7
@@ -198,7 +203,7 @@ def _finir(n, b, L, i, c, fort=1.0, poussiere=None):
     if i["base"].startswith("Tas_") and "Brique" not in i["base"]:
         pou, eau = 0.015, 0.0
     if i["genre"] == "lumiere":                                           # la pluie lave le plexiglas : peu de crasse au milieu
-        cra *= 0.40
+        cra *= 0.85
     for k, v in (("Dessous rugosite", dr), ("Ecaille", eca * fort), ("Halo", halo if i["base"] not in SANS_PEINTURE else 0.2), ("Crasse", cra), ("Humide", eau), ("Poussiere", pou if poussiere is None else poussiere)):
         u.inputs[k].default_value = v
     n._l(u.outputs["Couleur"], b.inputs["Base Color"])

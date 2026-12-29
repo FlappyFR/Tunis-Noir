@@ -41,8 +41,9 @@ def rangees():
 def rangee(i, L):
     sc = ph.ouvrir(1000, int(o.get("ech", 40)))
     racines = ph.charger(fichier, L)
-    if "usure" in o:                                                      # toute la rangée à 0, 0,4 ou 1
-        ph.regler([m for r in racines.values() for m in ph.membres(r)], float(o["usure"]))
+    tous = [m for r in racines.values() for m in ph.membres(r)]
+    niveaux = [float(k) for k in o.get("usure", "0.4").split(",")]        # toute la rangée à 0, 0,4 ou 1 ; plusieurs valeurs : une image, un étage par valeur
+    ph.regler(tous, niveaux[0])
     x, places, haut = -LARG / 2 + 0.05, [], 2.2
     for n in L:
         w = F[n]["size"][0]
@@ -84,16 +85,35 @@ def rangee(i, L):
     cam.data.sensor_width, cam.data.sensor_fit = 36, "HORIZONTAL"
     cam.data.lens = 36 * d / larg
     os.makedirs(sortie, exist_ok=True)
-    p = os.path.join(sortie, f"{FAM}_{i + 1:02d}" + (f"_usure_{o['usure']}" if "usure" in o and float(o["usure"]) != 0.4 else "") + ".jpg")
-    t = ph.rendre(sc, cam, p)
+    p = image(i)
+    if len(niveaux) == 1:
+        t = ph.rendre(sc, cam, p)
+    else:
+        sc.render.use_persistent_data = True                              # même scène, seul le réglage change
+        t, P = 0, []
+        for k in niveaux:
+            ph.regler(tous, k)
+            for m in tous:
+                m.update_tag()
+            bpy.context.view_layer.update()
+            P.append(p[:-4] + f"_tmp{k}.jpg")
+            t += ph.rendre(sc, cam, P[-1])
+        ph.assembler(P, 1, p)
     json.dump(dict(noms=[q[0] for q in places], larg=W, haut=Hp, boites=[[int((q[1] - q[4] / 2 + LARG / 2) * PXM), int(Hp - (q[3] + 0.2) * PXM), int((q[1] + q[4] / 2 + LARG / 2) * PXM), int(Hp - (q[2] + 0.2) * PXM)] for q in places]),
               open(os.path.join(os.environ.get("TEMP", sortie), f"planche_{FAM}_{i + 1:02d}.json"), "w"))
     print("PLANCHE", p, t, "s :", ", ".join(L), flush=True)
 
 
+def image(i):
+    u = o.get("usure", "0.4")
+    return os.path.join(sortie, f"{FAM}_{i + 1:02d}" + (f"_usure_{u}" if u not in ("0.4", "0,0.4,1") else "") + ".jpg")
+
+
 R = rangees()
 a, n = (int(v) for v in o.get("part", "1/1").split("/"))
 for i, L in enumerate(R):
-    if i % n == a - 1:
+    if i % n == a - 1 and not ("suite" in o and os.path.exists(image(i)) and os.path.getmtime(image(i)) > os.path.getmtime(fichier)):      # --suite=1 : reprend là où ça s'est arrêté
         rangee(i, L)
+        if "suite" in o:                                                  # une rangée par processus : la mémoire est rendue à chaque fois
+            break
 print("PLANCHES", FAM, len(R), "rangées", len(noms), "pièces")

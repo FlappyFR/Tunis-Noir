@@ -644,6 +644,10 @@ def _deplier(F):
                 f.uv = np.stack([P @ a + r["u"], bandes.PLEIN[0] + r["v"] * (H_PLEIN - f.c["bas_plaque"][1]) + v - f.c["bas_plaque"][0]], 1)
                 out.append(f)
                 continue
+            if abs(n[2]) < 0.05 and i["base"] == "Trim_Enduit":          # plus haute que le plein (mur percé d'un arc) : la matière de mur, d'un seul tenant
+                f.uv, f.m, f.grand = np.stack([P @ a, P @ b], 1), "MUR:" + f.m, True
+                out.append(f)
+                continue
         axe = f.c["axe"] if f.c["axe"] is not None else _axe(P)
         if len(P) == 4 and f.c["axe"] is None:
             axe = _axe(P)
@@ -899,12 +903,14 @@ def _biseauter(F):
                 l = np.linalg.norm(d)
                 if l < 1e-6:
                     continue
-                s = min(abs(r.gauss(0, 1)) * 0.36 * w, 0.12 * float(e[0]) + 0.3 * w)
+                s = min(abs(r.gauss(0, 1)) * (0.52 if float(e[0]) > 0.04 else 0.36) * w, 0.12 * float(e[0]) + 0.3 * w)
+                if float(e[1]) < 0.075:                                  # petite pièce (denticule) : à peine ébréchée, sinon elle perd sa forme
+                    s *= 0.35
                 if courbe:                                               # sur une courbe, un point qui recule fait un angle : on y touche à peine
                     s *= 0.25
                 for c0, g_, d_ in coups:
                     if abs(p[ax] - c0) < 1e-3 and r.random() < 0.55:
-                        s = min(r.uniform(1.1, 2.3) * w, 0.20 * float(e[0]) + 0.5 * w)
+                        s = min(r.uniform(1.3, 2.9) * w, 0.20 * float(e[0]) + 0.5 * w)
                         CTX["coups"].add(tuple(np.round(p + d / l * s, 3) + 0.0))
                     elif c0 - g_ - 1e-3 < p[ax] < c0 + d_ + 1e-3:
                         s = 0.0
@@ -1109,7 +1115,7 @@ def _masques(V, N, F, idx, lod):
         if f.grand:                                                      # grandes faces de mur : A = enduit tombé
             C[i, 0] = 0.0
             bas = max(0.0, 1 - (z - z0) / 0.7) if CTX["bas_mur"] else 0.0
-            x = _rnd(round(float(V[i, 0]), 2), round(float(z), 2)).random()
+            x = _rnd(round(float(V[i, 0]), 2), round(float(z), 2)).random() if len(f.p) == 4 else 0.5      # pan découpé d'un arc : une valeur par point dessinerait des rayons jusqu'aux coins
             C[i, 3] = min(0.8, 0.55 * bas * (0.3 + x) + (0.25 if x > 0.88 else 0.0))
             C[i, 2] = max(C[i, 2], bas * 0.8)
     for f, I in zip(F, idx):                                              # grande face sans point au milieu : la crasse et la rouille des bords ne doivent pas la remplir

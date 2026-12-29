@@ -158,7 +158,10 @@ def panneau_pub(mb):
     for x in (-1.3, 1.3):
         mb.beam((x, 0.08, 0), (x, 0.08, 5.4), 0.14, 0.14, G)
         mb.box((x - 0.25, -0.17, 0), (x + 0.25, 0.33, 0.12), "TN_Concrete")
-    mb.box((-2.0, -0.02, 2.4), (2.0, 0.02, 5.4), "TN_Plastic_White")
+    for i in range(4):                                                    # quatre tôles laquées, joints verticaux, deux traverses derrière
+        mb.box((-2.0 + i + (0.0025 if i else 0), -0.02 - 0.002 * (i % 2), 2.4), (-1.0 + i - (0.0025 if i < 3 else 0), 0.004, 5.4), "TN_Metal_White")
+    for z in (3.0, 4.8):
+        mb.box((-1.96, 0.004, z - 0.03), (1.96, 0.028, z + 0.03), G)
     cadre(mb, -2.05, 2.35, 2.05, 5.45, -0.06, 0.03, 0.08, D)
     for x in (-1.2, 1.2):
         mb.tube((x, -0.02, 5.45), (x, -0.7, 5.65), 0.016, D, step=0.5)

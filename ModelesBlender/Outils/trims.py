@@ -375,8 +375,12 @@ def _mineral(nom, base, dessous, cible, cible2, note, rayon, bord_mm, part, rug=
         if veines != 1.0:                                                 # marbre : les veines du scan, plus franches
             mo = np.array([lisser(np.pad(k.c[..., q], ((40, 40), (0, 0)), "edge"), 40)[40:-40] for q in range(3)]).transpose(1, 2, 0)
             k.c = np.clip(mo + (k.c - mo) * veines - 0.05 * np.clip(mo.mean() - k.c, 0, 1) * veines, 0.05, 0.95).astype(F)
+        if peint:                                                         # base propre : la photo a des milliers de petits points bruns (saleté du mur d'origine) ; on garde le fond, les points partent
+            flou = lambda c, r: np.stack([lisser(np.pad(c[..., q], ((40, 40), (0, 0)), "reflect"), r)[40:-40] for q in range(3)], -1)
+            fond = flou(k.c, 12)
+            k.c = np.clip(fond + np.clip(k.c - fond, -0.012, 0.05), 0.02, 0.98).astype(F)
         k.c = k.c * (0.92 + 0.14 * zone)[..., None] * (1 - voile[..., None] * np.array([0.10, 0.13, 0.18], F))
-        k.r = np.clip(rug + (k.r - k.r.mean()) * 0.8 + 0.12 * (fin - 0.5) + 0.26 * (zone - 0.5), 0.12, 0.97)
+        k.r = np.clip(rug + (k.r - k.r.mean()) * 0.8 + 0.12 * (fin - 0.5) + (0.52 if peint else 0.26) * (zone - 0.5), 0.12, 0.97)      # peinture encore satinée par endroits, farineuse ailleurs
         s, _ = melanger(b, k, mas * eclats, casse, PX, nettete=0.8, ombre=0.16)
         _oc(s)
         s.c = s.c * (0.78 + 0.22 * s.o)[..., None]

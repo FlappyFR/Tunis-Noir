@@ -280,8 +280,8 @@ def _usure_piece():
     zone, use = n.pas(i["Bruit"], 0.34, 0.72), sep.outputs[0]
     p = n.math("ADD", n.math("MULTIPLY", i["Arete"], n.math("ADD", 0.20, n.math("MULTIPLY", zone, 0.75))), n.math("MULTIPLY", i["Arete large"], n.math("MULTIPLY", zone, 0.38)))
     # chaque trace a une cause : rien ou presque au milieu d'une face saine ; l'eau du bas et les angles où elle dort (jonctions du fer) attaquent d'abord
-    p = n.math("ADD", p, n.math("MULTIPLY", n.pas(i["Bruit"], 0.80, 1.0), 0.05))
-    p = n.math("ADD", p, n.math("MULTIPLY", i["Trace"], n.mixf(zone, 0.10, 0.42)))      # là où l'eau file toujours, la peinture lâche : la tache et sa coulure vont ensemble
+    p = n.math("ADD", p, n.math("MULTIPLY", n.pas(i["Bruit"], 0.80, 1.0), 0.02))
+    p = n.math("ADD", p, n.math("MULTIPLY", i["Trace"], n.mixf(zone, 0.04, 0.26)))      # là où l'eau file toujours, la peinture lâche : la tache et sa coulure vont ensemble
     p = n.math("ADD", p, n.math("MULTIPLY", n.math("MULTIPLY", n.pas(sep.outputs[2], 0.30, 0.95), i["Bas"]), n.mixf(zone, 0.08, 0.42)))
     p = n.math("ADD", p, n.math("MULTIPLY", n.math("MULTIPLY", n.pas(sep.outputs[1], 0.28, 0.85), n.mixf(zone, 0.35, 1.0)), i["Jonction"]))
     p = n.math("ADD", p, n.math("MULTIPLY", n.pas(use, 0.40, 0.95), n.mixf(zone, 0.30, 0.75)))
@@ -298,18 +298,21 @@ def _usure_piece():
     s1 = n.math("SUBTRACT", 1.004, ps)
     f2 = n.math("MULTIPLY", n.pas(dur, s1, n.math("ADD", s1, 0.012)), i["Part sous-couche"])
     h = n.math("MULTIPLY", n.math("MULTIPLY", n.pas(i["Plaques douces"], n.math("SUBTRACT", s0, 0.30), s0), n.pas(p, 0.03, 0.22)), n.math("MULTIPLY", i["Halo"], n.math("SUBTRACT", 1.0, f)))
-    prev = n.mix(h, prev, n.mix(1.0, prev, (0.80, 0.52, 0.32), "MULTIPLY"))
+    h = n.math("POWER", h, 0.62)                                         # la tache s'étale à deux ou trois centimètres, puis s'efface
+    prev = n.mix(h, prev, n.mix(0.42, n.mix(1.0, prev, (0.80, 0.52, 0.32), "MULTIPLY"), (0.150, 0.078, 0.040)))      # tache brune autour de l'éclat : elle se voit aussi sur du fer noir
+    rug = n.math("ADD", rug, n.math("MULTIPLY", h, 0.22), borne=True)
     # la peinture elle-même : satinée à l'abri, farineuse et pâlie au soleil, lustrée où l'on touche, craquelée près des éclats
     farine = n.math("MULTIPLY", n.math("ADD", n.pas(n.mixf(0.18, i["Voile"], i["Grain"]), 0.0, 1.0), n.math("MULTIPLY", ciel, 0.4)), i["Satine"], borne=True)
     vecu = n.mixf(I["Base"], 0.40, 1.0)                                  # à 0 : propre, mais pas neuf      # voile flou : jamais de taches à bord net
     prev = n.mix(n.math("MULTIPLY", farine, n.math("MULTIPLY", vecu, 0.11)), prev, n.mix(0.16, n.mix(1.0, prev, (1.22, 1.20, 1.16), "MULTIPLY"), (0.60, 0.60, 0.58)))
-    rug = n.math("ADD", rug, n.math("MULTIPLY", n.math("SUBTRACT", farine, 0.46), n.math("MULTIPLY", vecu, 0.62)), borne=True)      # du satiné encore brillant au mat brûlé par le soleil
+    rug = n.math("MAXIMUM", n.math("ADD", rug, n.math("MULTIPLY", n.math("SUBTRACT", farine, 0.46), n.math("MULTIPLY", vecu, 0.86)), borne=True), n.mixf(i["Satine"], 0.0, 0.20))      # du satiné encore brillant au mat brûlé par le soleil
     main = n.math("MULTIPLY", n.math("ADD", n.pas(use, 0.45, 0.80), n.math("MULTIPLY", i["Frotte"], 0.6)), i["Satine"], borne=True)
     rug = n.math("SUBTRACT", rug, n.math("MULTIPLY", main, 0.26), borne=True)
     prev = n.mix(n.math("MULTIPLY", n.math("MULTIPLY", i["Craquelures"], n.pas(p, 0.04, 0.30)), 0.55), prev, n.mix(1.0, prev, (0.42, 0.38, 0.34), "MULTIPLY"))
     prev = n.mix(f2, prev, i["Sous-couche"])
     rug = n.mixf(f2, rug, 0.80)
-    prev = n.mix(f, prev, i["Dessous"])
+    coeur = n.math("MULTIPLY", n.pas(i["Plaques douces"], n.mixf(0.08, s0, 1.0), n.mixf(0.62, s0, 1.0)), n.math("MULTIPLY", i["Halo"], 0.85), borne=True)      # rouille ancienne au cœur de la plaque : brun sombre ; fraîche au bord : orangée
+    prev = n.mix(f, prev, n.mix(coeur, i["Dessous"], n.mix(1.0, i["Dessous"], (0.52, 0.47, 0.50), "MULTIPLY")))
     rug = n.mixf(f, rug, n.math("SUBTRACT", i["Dessous rugosite"], n.math("MULTIPLY", i["Frotte"], 0.22)))
     # crasse des creux
     m = n.math("MULTIPLY", sep.outputs[1], n.math("MULTIPLY", i["Crasse"], I["Force"]))

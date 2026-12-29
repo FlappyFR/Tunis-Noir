@@ -5,7 +5,7 @@ Pivot : au pied, au centre, face vers -Y (la chaussée). Enseignes murales : mil
 """
 import math
 
-from .aides import brut, cadre, cercle, fer, pli, rnd_de, volute
+from .aides import brut, cadre, cercle, courbe, fer, pli, rnd_de, volute
 from .core import MB, arc_points
 from . import g_refaits as ref
 from .neuf import Atelier, ancre, teintes
@@ -23,7 +23,9 @@ def _texte(x, y, z, w, h, rz=0):
 
 
 def bandeau(mb, W, h, fond, bord, e=0.10):
-    mb.box((-W / 2, -e, 0), (W / 2, 0, h), fond)
+    n = max(2, round(W / 1.2))                                            # tôles posées bord à bord, joint de 4 mm
+    for i in range(n):
+        mb.box((-W / 2 + W * i / n + (0.002 if i else 0), -e, 0), (-W / 2 + W * (i + 1) / n - (0.002 if i < n - 1 else 0), 0, h), fond)
     for a, b in (((-W / 2 - 0.02, 0 - 0.02), (W / 2 + 0.02, 0.02)), ((-W / 2 - 0.02, h - 0.02), (W / 2 + 0.02, h + 0.02)), ((-W / 2 - 0.02, 0.02), (-W / 2 + 0.02, h - 0.02)), ((W / 2 - 0.02, 0.02), (W / 2 + 0.02, h - 0.02))):
         mb.box((a[0], -e - 0.015, a[1]), (b[0], 0, b[1]), bord)
     return [_texte(0, -e - 0.002, h / 2, W - 0.2, h - 0.12)]
@@ -61,11 +63,24 @@ def drapeau(mb, forme, fond="TN_Metal_White", d=0.7):
     cy = -0.2 - d / 2
     for y in (cy - d * 0.3, cy + d * 0.3):
         mb.beam((0, y, 0.36), (0, y, 0.27), 0.008, 0.008, D)
+    def jonc(q, m=D, e=0.030, l=0.014):                                   # profilé qui ceinture la tôle et dépasse des deux faces, coupé d'onglet
+        cz = sum(b for _, b in q) / len(q)
+        k = [(a + (cy - a) * l / (d / 2) * 1.02, b + (cz - b) * l / max(abs(cz - b), 0.12)) for a, b in q]
+        for i in range(len(q)):
+            j = (i + 1) % len(q)
+            p = [q[i], q[j], k[j], k[i]]
+            aire = sum(p[n - 1][0] * p[n][1] - p[n][0] * p[n - 1][1] for n in range(4))
+            mb.prism(p if aire > 0 else p[::-1], -e, e, m, plane="YZ")
     if forme == "Rond":
-        mb.cyl((-0.03, cy, 0.27 - d / 2), (0.03, cy, 0.27 - d / 2), d / 2, fond, seg=20)
+        mb.cyl((-0.026, cy, 0.27 - d / 2), (0.026, cy, 0.27 - d / 2), d / 2 - 0.012, fond, seg=20)
+        mb.sweep([(0, cy + (d / 2 - 0.016) * math.cos(2 * PI * k / 20), 0.27 - d / 2 + (d / 2 - 0.016) * math.sin(2 * PI * k / 20)) for k in range(21)], 0.016, D, seg=6)
+        for s in (-1, 1):
+            mb.sweep([(s * 0.026, cy + (d / 2 - 0.016) * math.cos(2 * PI * k / 20), 0.27 - d / 2 + (d / 2 - 0.016) * math.sin(2 * PI * k / 20)) for k in range(21)], 0.009, D, seg=4)
     elif forme == "Ecu":
         q = [(cy - d / 2, 0.27), (cy + d / 2, 0.27), (cy + d / 2, -0.1), (cy, -0.36), (cy - d / 2, -0.1)]
+        q = [(cy + (a - cy) * 0.982, 0.262 + (b - 0.27) * 0.985) for a, b in q]
         mb.prism(q, -0.025, 0.025, fond, plane="YZ")
+        jonc(q)
     elif forme == "Croix":                                                     # croix de pharmacie, lumineuse
         q = d / 3
         mb.box((-0.08, cy - d / 2, 0.27 - d / 2 - q / 2), (0.08, cy + d / 2, 0.27 - d / 2 + q / 2), "TN_Metal_Green")
@@ -79,7 +94,8 @@ def drapeau(mb, forme, fond="TN_Metal_White", d=0.7):
             mb.cyl((0, cy, z), (0, cy, z + 0.05), 0.105, "TN_Metal_White", seg=14)
         return []
     else:
-        mb.box((-0.03, cy - d / 2, 0.27 - d * 0.7), (0.03, cy + d / 2, 0.27), fond)
+        mb.box((-0.026, cy - d / 2 + 0.006, 0.276 - d * 0.7), (0.026, cy + d / 2 - 0.006, 0.264), fond)
+        jonc([(cy - d / 2 + 0.007, 0.277 - d * 0.7), (cy + d / 2 - 0.007, 0.277 - d * 0.7), (cy + d / 2 - 0.007, 0.263), (cy - d / 2 + 0.007, 0.263)])
     return [_texte(-0.032, cy, 0.27 - d * 0.35, d * 0.75, d * 0.5, rz=-90), ]
 
 
@@ -131,6 +147,12 @@ def chevalet(mb):
 def banderole(mb, W=5.0, h=0.7):
     pts = [(-W / 2 + W * i / 10, 0.06 * math.sin(i * 1.3), -0.10 * math.sin(PI * i / 10)) for i in range(11)]
     mb.grid([[(x, y, z - h) for x, y, z in pts], [(x, y * 1.5, z - h / 2) for x, y, z in pts], pts], "TN_Fabric_White", thick=0.003)
+    for dz, s in ((-0.022, 1), (-h + 0.022, -1)):                         # ourlets haut et bas, œillets de laiton
+        mb.grid([[(x, y * (1.0 if s > 0 else 1.0) - 0.004, z + dz - 0.018) for x, y, z in pts], [(x, y - 0.0045, z + dz + 0.018) for x, y, z in pts]], "TN_Fabric_White")
+        for x in (-W / 2 + 0.03, 0.0, W / 2 - 0.03):
+            y = -0.012 + 0.06 * math.sin((x + W / 2) / W * 10 * 1.3)
+            z = dz - 0.10 * math.sin(PI * (x + W / 2) / W)
+            mb.cyl((x, y, z), (x, y + 0.004, z), 0.013, "TN_Metal_Brass", seg=8)
     for s in (-1, 1):
         for dz in (0.0, -h):
             mb.tube((s * W / 2, 0, dz), (s * (W / 2 + 0.5), 0, dz + 0.1), 0.004, "TN_Rope", seg=4, step=1)
@@ -163,13 +185,15 @@ def panneau(mb, kind, h=2.2):
     z, r, y = h + 0.33, 0.33, 0.0
     _mat(mb, z + (0.2 if kind != "Double" else 0.5))
     mb.box((-0.12, -0.0, z - 0.05), (0.12, 0.04, z + 0.05), G)
-    dos = lambda pts: mb.slab(pts, y, y + 0.012, G)
+    dos = lambda pts: mb.slab(pts, y, y + 0.026, G)                       # tôle à bord tombé : 2,6 cm d'épaisseur vue de côté
+    for q in (-0.13, 0.13):                                               # deux rails au dos, bridés sur le poteau
+        mb.box((-0.17, y + 0.026, z + q - 0.014), (0.17, y + 0.042, z + q + 0.014), G)
     cer = lambda q, seg=24, a0=0.0: [(q * math.cos(2 * PI * i / seg + a0), z + q * math.sin(2 * PI * i / seg + a0)) for i in range(seg)]
     if kind == "Stop":
         dos(cer(r, 8, PI / 8))
         _disque(mb, z, r, W, y, 8, PI / 8)
         _disque(mb, z, r * 0.92, R, y - 0.003, 8, PI / 8)
-        mb.box((-0.20, y - 0.010, z - 0.05), (0.20, y - 0.007, z + 0.05), W)
+        # pas de barre blanche : ce serait un sens interdit ; le mot sera écrit par le jeu
     elif kind in ("Ceder", "Danger", "Ecole", "Virage"):
         s = -1 if kind == "Ceder" else 1
         t = lambda q: [(q * 0.95 * math.cos(a), z + s * q * math.sin(a)) for a in (PI / 2, PI / 2 + 2 * PI / 3, PI / 2 + 4 * PI / 3)]
@@ -300,14 +324,14 @@ def _lanterne_ronde(mb, x, y, z, mat=OCRE, s=1.0):
     k = lambda L: [(r * s, h * s * 1.12) for r, h in L]
     with mb.at(x, y, z):
         mb.lathe(k([(0.028, -0.12), (0.046, -0.095), (0.030, -0.065), (0.075, -0.015), (0.098, 0.0), (0.098, 0.022)]), mat, seg=12, cap0=False)
-        mb.lathe(k([(0.090, 0.022), (0.128, 0.15), (0.150, 0.30)]), "TN_Glass_Frosted", seg=12, cap0=False, cap1=False)
+        mb.lathe(k([(0.090, 0.022), (0.128, 0.15), (0.150, 0.30)]), "TN_Glass_Frosted", seg=18 if mb.lod == 0 else 12, cap0=False, cap1=False)
         for i in range(6):                                                  # côtes de fonte devant le verre
             a = 2 * PI * i / 6
             c, d = math.cos(a), math.sin(a)
             q = k([(0.094, 0.015), (0.132, 0.15), (0.154, 0.305)])
             mb.sweep([(r * c, r * d, h) for r, h in q], 0.0075 * s, mat, seg=4)
         mb.lathe(k([(0.146, 0.295), (0.184, 0.300), (0.192, 0.312), (0.191, 0.330), (0.180, 0.341), (0.158, 0.345), (0.150, 0.375), (0.159, 0.384), (0.150, 0.402), (0.124, 0.420), (0.100, 0.432), (0.084, 0.442), (0.088, 0.466), (0.076, 0.484), (0.044, 0.505),
-                    (0.026, 0.525), (0.037, 0.542), (0.034, 0.558), (0.014, 0.580), (0.0, 0.625)]), mat, seg=12)      # bord roulé, gorge, dôme galbé, bouton
+                    (0.026, 0.525), (0.037, 0.542), (0.034, 0.558), (0.014, 0.580), (0.0, 0.625)]), mat, seg=20 if mb.lod == 0 else 12)      # bord roulé, gorge, dôme galbé, bouton
         mb.lathe(k([(0.014, 0.0), (0.014, 0.10)]), mat, seg=5, cap0=False)
         mb.lathe(k([(0.014, 0.10), (0.032, 0.14), (0.034, 0.17), (0.022, 0.205), (0.0, 0.215)]), "TN_Light_Emissive", seg=8, cap0=False)      # ampoule
 
@@ -452,7 +476,8 @@ def borne(mb, kind):
             mb.lathe([(0.07, 0), (0.045, 0.06), (0.04, 0.85), (0.06, 0.88), (0.0, 0.95)], "TN_Metal_White", seg=10)
         mb.sweep([(1.5 * i / 8, 0, 0.80 - 0.22 * math.sin(PI * i / 8)) for i in range(9)], 0.014, "TN_Metal_White", seg=5)
     else:                                                                       # Arceau à vélos ou anti-stationnement
-        mb.sweep([(-0.4, 0, 0), (-0.4, 0, 0.65), (-0.33, 0, 0.78), (-0.2, 0, 0.82), (0.2, 0, 0.82), (0.33, 0, 0.78), (0.4, 0, 0.65), (0.4, 0, 0)], 0.024, G, seg=8)
+        q = [(0.17 * math.sin(PI / 2 * k / 6), 0.17 * math.cos(PI / 2 * k / 6)) for k in range(7)]      # vrai cintrage de tube
+        mb.sweep([(-0.4, 0, 0)] + [(-0.4 + 0.17 - c, 0, 0.65 + s) for s, c in q] + [(0.4 - 0.17 + s, 0, 0.65 + c) for s, c in q] + [(0.4, 0, 0)], 0.024, G, seg=9)
 
 
 def bordure(mb, a, b, L=2.0):
@@ -699,9 +724,20 @@ def pompe(mb, kind="Essence"):
             mb.beam((x, 0, 1.12), (x + s * 0.02, -0.14, 1.02), 0.035, 0.03, "TN_Metal_Green")
     else:                                                                       # Auvent de station (module)
         for x in (0.5, 5.5):
-            mb.box((x - 0.18, -0.18, 0), (x + 0.18, 0.18, 4.5), "TN_Alu_Panel_Blue")
+            mb.box((x - 0.24, -0.24, 0), (x + 0.24, 0.24, 0.035), G)     # platine boulonnée
+            for i in range(4):
+                bx, by = x + (0.21 if i % 2 else -0.21), 0.21 if i > 1 else -0.21
+                mb.cyl((bx, by, 0.035), (bx, by, 0.06), 0.014, G, seg=6)
+            for a, c in ((0.036, 2.247), (2.253, 4.5)):                   # habillage du poteau en deux tôles, joint à mi-hauteur
+                mb.box((x - 0.18, -0.18, a), (x + 0.18, 0.18, c), "TN_Alu_Panel_Blue")
         mb.box((-0.6, -2.4, 4.5), (6.6, 2.4, 5.1), "TN_Metal_White")
-        mb.box((-0.62, -2.42, 4.62), (6.62, 2.42, 4.92), "TN_Alu_Panel_Blue")
+        for i in range(3):                                                # bandeau bleu en panneaux rapportés, joints de 6 mm
+            for s in (-1, 1):
+                mb.box((-0.62 + i * 2.4133 + 0.003, min(s * 2.40, s * 2.42), 4.62), (-0.62 + (i + 1) * 2.4133 - 0.003, max(s * 2.40, s * 2.42), 4.92), "TN_Alu_Panel_Blue")
+        for s in (-1, 1):
+            x = 3.0 + s * 3.61
+            for a, c in ((-2.397, -0.003), (0.003, 2.397)):
+                mb.box((x - 0.01, a, 4.62), (x + 0.01, c, 4.92), "TN_Alu_Panel_Blue")
         for x in (1.0, 3.0, 5.0):
             for y in (-1.2, 1.2):
                 mb.box((x - 0.3, y - 0.15, 4.485), (x + 0.3, y + 0.15, 4.5), "TN_Light_Emissive")
@@ -709,10 +745,10 @@ def pompe(mb, kind="Essence"):
 
 def build_enseignes(kit):
     s = Atelier(kit, "Signs", etages="rdc", collision="none", placement="shop_top", texte="vierge : le jeu écrit le nom")
-    f, b = "TN_Paint_Blue", "TN_Metal_White"
+    f, b = "TN_Shutter_Steel_Blue", "TN_Metal_White"                       # tôle peinte, pas un mur peint : elle rouille, elle ne montre pas de mortier
     for W in (2.4, 3.6):
         s(f"Fascia_W{int(W * 100)}", lambda mb, W=W: bandeau(mb, W, 0.6, f, b), ["sign", "fascia", "blank"], width=W,
-          couleurs=[{f: BLANC, b: "TN_Metal_Painted"}, {f: "TN_Paint_Red"}, {f: "TN_Paint_Black", b: "TN_Metal_Gold"}, {f: "TN_Metal_Green"}, {f: "TN_Paint_Ochre"}])
+          couleurs=[{f: "TN_Metal_White", b: "TN_Metal_Painted"}, {f: "TN_Plastic_Red"}, {f: "TN_Metal_Dark", b: "TN_Metal_Gold"}, {f: "TN_Metal_Green"}, {f: "TN_Plastic_Yellow"}])
     for W in (1.6, 2.6):
         s(f"LightBox_W{int(W * 100)}", lambda mb, W=W: caisson(mb, W, 0.65), ["sign", "lightbox", "blank", "light"], width=W)
     s("PaintedWood_W200", lambda mb: bois_peint(mb, 2.0, 0.5), ["sign", "wood", "blank", "old"], width=2.0)

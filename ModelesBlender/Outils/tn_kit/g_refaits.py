@@ -90,10 +90,14 @@ def monticule(mb, nom, RX, RY, h, mat, n=26, m=8, rude=0.06, pointe=1.0, z0=0.0,
     mb.image(niveaux, mat)
 
 
-def tesson(mb, r, L, l, e, mat, pans=6, pente=0.75, sol=True):
-    """Morceau cassé : contour à cinq ou six pans, dessus plus petit et penché. Posé à plat, centré."""
+def tesson(mb, r, L, l, e, mat, pans=6, pente=0.75, sol=True, brique=False):
+    """Morceau cassé : contour à cinq ou six pans, dessus plus petit et penché. Posé à plat, centré. brique : trois côtés d'usine bien droits, un bout cassé en dents."""
     A = sorted(r.uniform(0, 2 * PI / pans * 0.7) + 2 * PI * k / pans for k in range(pans))
     bas = [(L / 2 * math.cos(a) * r.uniform(0.8, 1.05), l / 2 * math.sin(a) * r.uniform(0.8, 1.05)) for a in A]
+    if brique:
+        t = r.uniform(-0.35, 0.35)
+        bas = [(-L / 2, -l / 2), (L * (0.36 - t * 0.5), -l / 2), (L * r.uniform(0.12, 0.30), -l * 0.14), (L * r.uniform(0.38, 0.52), l * 0.16), (L * (0.36 + t * 0.5), l / 2), (-L / 2, l / 2)]
+        pans, pente = 6, 0.965
     c = mb.stack[-1]                                                               # un morceau penché ne passe pas sous le sol
     zb = min((c @ Vector((x, y, 0))).z for x, y in bas)
     if zb < -0.012 and sol:
@@ -121,6 +125,10 @@ def eparpille(mb, nom, RX, RY, h, n, t0, t1, mats, plat=0.45, bord=0.15):
         z = max(0.0, h * (1 - q) - 0.25 * s) if q < 1 else 0.0
         with mb.at(RX * q * math.cos(a), RY * q * math.sin(a), z, rz=r.uniform(0, 360), rx=r.uniform(-24, 24) * (q < 1), ry=r.uniform(-24, 24) * (q < 1)):
             m = mats[i % len(mats)]
+            if m in ("TN_Brique_Stries", "TN_Brick_Old") and s > 0.05:    # demi-brique : on reconnaît ses faces d'usine
+                k = max(s, 0.09)
+                tesson(mb, r, k, min(0.105, k * 0.62), min(0.062, k * 0.42), m, brique=True)
+                continue
             tesson(mb, r, s, s * r.uniform(0.55, 0.9), s * r.uniform(0.25, plat), m, pans=r.choice((5, 6)))
 
 
@@ -959,10 +967,13 @@ def caisson_lumineux(mb, W, h, e=0.18):
         x0 = -W / 2 + c + k * q
         r = rnd_de("plexi%d%s" % (k, W))
         b = r.uniform(0.004, 0.009)
-        rows = [[(x0 + q * j / 6, y0 + 0.010 - b * math.sin(PI * j / 6) * math.sin(PI * min(1, i / 3)) - 0.002 * (k % 2), c + (h - 2 * c) * i / 3) for j in range(7)] for i in range(4)]
+        # des points près du cadre : la crasse reste dans l'angle et ne monte pas au milieu
+        rows = [[(x0 + q * j, y0 + 0.010 - b * math.sin(PI * j) * math.sin(PI * i) - 0.002 * (k % 2), c + (h - 2 * c) * i) for j in (0, 0.035, 0.22, 0.5, 0.78, 0.965, 1)] for i in (0, 0.07, 0.24, 0.6, 0.94, 1)]
         mb.grid(rows, "TN_Light_Emissive")
         if k:
             mb.box((x0 - 0.011, y0 + 0.001, c), (x0 + 0.011, y0 + 0.012, h - c), A)
+    for z in (c, h - c - 0.007):                                          # parclose : le joint qui tient le plexiglas
+        mb.box((-W / 2 + c, y0 - 0.001, z), (W / 2 - c, y0 + 0.010, z + 0.007), "TN_Rubber")
     for x in [-W / 2 + c / 2, W / 2 - c / 2] + [-W / 2 + c + k * q for k in range(1, n)]:      # vis du cadre
         for z in (c / 2, h - c / 2):
             mb.dome((x, y0 - 0.006, z), 0.0065, "TN_Metal_Galva", normal=(0, -1, 0))

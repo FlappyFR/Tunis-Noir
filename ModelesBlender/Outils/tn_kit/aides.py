@@ -263,3 +263,15 @@ def rameaux(mb, mat, points, normales, taille, rnd, rep=1.0, desordre=0.5, centr
         uv = (u, v, u + 0.5, v + 0.5) if rnd.random() < 0.5 else (u + 0.5, v, u, v + 0.5)
         items.append((R, uv, N, min(1.0, max(0.0, 0.10 + 0.75 * (l / lm) ** 1.5 + rnd.uniform(-0.18, 0.18)))))
     mb.nappes(items, mat)
+
+
+def courbe(P, n=4):
+    """Tuyau, corde, tube cintré : une courbe douce qui passe par tous les points (n pas entre deux points)."""
+    P = [tuple(p) for p in P]
+    Q = [P[0]] + P + [P[-1]]
+    out = []
+    for a, b, c, d in zip(Q, Q[1:], Q[2:], Q[3:]):
+        for k in range(n):
+            t = k / n
+            out.append(tuple(0.5 * (2 * y + (z - x) * t + (2 * x - 5 * y + 4 * z - w) * t * t + (3 * y - x - 3 * z + w) * t ** 3) for x, y, z, w in zip(a, b, c, d)))
+    return out + [P[-1]]

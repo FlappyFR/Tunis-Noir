@@ -4,7 +4,7 @@ Pivot : au sol, au centre (modules de mur : bas-gauche, longueur vers +X). Aucun
 """
 import math
 
-from .aides import brut, cadre, cercle, fer, pli, rnd_de, toile, tole, volute
+from .aides import brut, cadre, cercle, courbe, fer, pli, rnd_de, toile, tole, volute
 from . import g_refaits as ref
 from .neuf import Atelier, ancre, arc, mur_arc, teintes
 
@@ -159,13 +159,29 @@ def chantier(mb, kind):
     elif kind == "Betonniere":
         ref.betonniere(mb)
     elif kind == "Brouette":
-        v = [(-0.32, -0.20, 0.30), (0.30, -0.16, 0.30), (0.30, 0.16, 0.30), (-0.32, 0.20, 0.30), (-0.42, -0.32, 0.60), (0.48, -0.28, 0.62), (0.48, 0.28, 0.62), (-0.42, 0.32, 0.60)]
-        F = [(0, 3, 2, 1), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)]
-        brut(mb, v + [(x * 0.96, y * 0.95, z + 0.015) for x, y, z in v], F + [tuple(reversed([i + 8 for i in f])) for f in F] + [(4, 5, 13, 12), (5, 6, 14, 13), (6, 7, 15, 14), (7, 4, 12, 15)], "TN_Metal_Green")
+        def tour(x0, x1, ya, yb, za, zb, c):                              # caisse emboutie : coins ronds, plus large en haut ; a : côté poignées, b : côté roue
+            out = []
+            for cx, cy, sx, sy, sens in ((x0, -ya, 1, 1, 1), (x1, -yb, -1, 1, -1), (x1, yb, -1, -1, 1), (x0, ya, 1, -1, -1)):
+                for k in (0, 1, 2, 3) if sens > 0 else (3, 2, 1, 0):
+                    t = PI / 6 * k
+                    x = cx + sx * c * (1 - math.cos(t))
+                    out.append((x, cy + sy * c * (1 - math.sin(t)), za + (zb - za) * (x - x0) / (x1 - x0)))
+            return out + out[:1]
+        A, C, H = tour(-0.30, 0.28, 0.175, 0.135, 0.300, 0.300, 0.05), tour(-0.325, 0.31, 0.205, 0.165, 0.325, 0.325, 0.07), tour(-0.409, 0.469, 0.309, 0.269, 0.600, 0.626, 0.09)
+        mb.grid([A, C, H], "TN_Metal_Green", thick=0.005, entier=True)
+        mb.raw([(x, y, 0.3005) for x, y, _ in A[:-1]] + [(x, y, 0.306) for x, y, _ in A[:-1]], [tuple(range(15, -1, -1)), tuple(range(16, 32))], ["TN_Metal_Green"] * 2)
+        mb.sweep(H, 0.0095, "TN_Metal_Green", seg=6)                      # bord roulé
         for s in (-1, 1):
-            mb.sweep([(0.58, s * 0.05, 0.19), (0.30, s * 0.17, 0.27), (-0.35, s * 0.24, 0.29), (-0.95, s * 0.27, 0.58)], 0.018, D, seg=6)
-            mb.beam((-0.30, s * 0.22, 0.29), (-0.42, s * 0.24, 0.0), 0.025, 0.025, D)
-        mb.cyl((0.58, -0.045, 0.19), (0.58, 0.045, 0.19), 0.19, "TN_Rubber", seg=16)
+            mb.sweep([(0.58, s * 0.062, 0.19)] + courbe([(0.40, s * 0.13, 0.265), (0.25, s * 0.185, 0.284), (-0.33, s * 0.24, 0.286), (-0.62, s * 0.262, 0.41), (-0.95, s * 0.27, 0.565)], 2), 0.016, D, seg=7)
+            mb.tube((-0.82, s * 0.267, 0.504), (-0.955, s * 0.27, 0.5675), 0.021, "TN_Rubber", seg=8)      # poignée de caoutchouc
+            mb.sweep(courbe([(-0.24, s * 0.232, 0.285), (-0.34, s * 0.238, 0.05), (-0.37, s * 0.238, 0.014), (-0.45, s * 0.238, 0.014)], 2), 0.013, D, seg=6)
+        mb.tube((-0.29, -0.235, 0.17), (-0.29, 0.235, 0.17), 0.010, D, seg=6)
+        mb.tube((0.58, -0.075, 0.19), (0.58, 0.075, 0.19), 0.011, "TN_Metal_Painted", seg=7)
+        with mb.at(0.58, 0, 0.19, rx=90):                                  # pneu gonflé sur jante de tôle, moyeu
+            mb.lathe([(0.118, -0.030), (0.142, -0.043), (0.168, -0.040), (0.185, -0.022), (0.19, 0.0), (0.185, 0.022), (0.168, 0.040), (0.142, 0.043), (0.118, 0.030)], "TN_Rubber", seg=22, cap0=False, cap1=False)
+            for q in (-1, 1):
+                L = [(0.121, 0.032 * q), (0.113, 0.030 * q), (0.105, 0.012 * q), (0.040, 0.010 * q), (0.032, 0.034 * q), (0.0, 0.036 * q)]
+                mb.lathe(L if q > 0 else L[::-1], "TN_Metal_White", seg=16, cap0=False, cap1=False)
     elif kind in ("Sable", "Gravier"):
         (ref.tas_sable if kind == "Sable" else ref.tas_gravier)(mb)
     elif kind == "Briques":
@@ -288,7 +304,7 @@ def fort(mb, kind):
         for i, (a, b) in enumerate(zip(pts, pts[1:])):
             k = 1.28
             o = lambda q: (2.5 + (q[0] - 2.5) * k, 2.6 + (q[1] - 2.6) * k)
-            mb.slab([a, b, o(b), o(a)], -0.07 if i % 2 else -0.12, 0.05, GRES)
+            mb.slab([a, b, o(b), o(a)], -0.12, 0.05, GRES)                 # même saillie partout : une pierre en retrait ouvrait une fente noire
         for s in (0, 1):
             for k in range(6):
                 x0 = 0.72 if s == 0 else 3.9
@@ -378,19 +394,48 @@ def monument(mb, kind):
         mb.dome((0, 0, 8.55), 0.07, "TN_Metal_Brass", normal=(0, 0, 1), h=0.12, seg=9, steps=3)
         y = lambda x: 0.14 * math.sin(x * 3.6) * min(1.0, x)
         mb.grid([[(0.05 + 1.95 * i / 14, y(1.95 * i / 14), 7.05 + 1.35 * j / 4 - 0.05 * (i / 14)) for i in range(15)] for j in range(5)], "TN_Fabric_Red", thick=0.004)
-        for s in (-1, 1):
-            f = lambda px, pz, dy: (px, y(px - 0.05) + s * dy, pz)
+        noeuds = [0.05 + 1.95 * i / 14 for i in range(15)]                 # plis de la toile : le disque, le croissant et l'étoile sont coupés aux mêmes endroits, ils épousent le tissu
+        ys = [y(q - 0.05) for q in noeuds]
+
+        def toile(px):
+            i = min(13, max(0, int((px - 0.05) / 1.95 * 14)))
+            t = (px - noeuds[i]) / (noeuds[i + 1] - noeuds[i])
+            return ys[i] * (1 - t) + ys[i + 1] * t
+
+        def bande(poly, x0, x1):                                           # part d'un contour convexe entre deux plis
+            for bord, sens in ((x0, 1), (x1, -1)):
+                out = []
+                for (ax, az), (bx, bz) in zip(poly, poly[1:] + poly[:1]):
+                    da, db = sens * (ax - bord), sens * (bx - bord)
+                    if da >= 0:
+                        out.append((ax, az))
+                    if (da > 1e-9 and db < -1e-9) or (da < -1e-9 and db > 1e-9):
+                        t = da / (da - db)
+                        out.append((bord, az + (bz - az) * t))
+                poly = out
+                if len(poly) < 3:
+                    return []
+            q = [v for i, v in enumerate(poly) if math.hypot(v[0] - poly[i - 1][0], v[1] - poly[i - 1][1]) > 1e-5]
+            return q if len(q) > 2 else []
+        for s, ecart in ((-1, 0.0), (1, 0.004)):
             def plaque(pts, mat, dy):
-                q = [f(px, pz, dy) for px, pz in pts]
-                mb.raw(q, [tuple(range(len(q))) if s < 0 else tuple(range(len(q) - 1, -1, -1))], [mat])
-            plaque(cercle(1.02, 7.70, 0.34, 20)[:-1], "TN_Fabric_White", 0.030)
-            R = [(1.0 + 0.25 * math.cos(a), 7.70 + 0.25 * math.sin(a)) for a in [0.62 + (2 * PI - 1.24) * i / 14 for i in range(15)]]
-            I = [(1.06 + 0.20 * math.cos(a), 7.70 + 0.20 * math.sin(a)) for a in [0.80 + (2 * PI - 1.6) * i / 14 for i in range(15)]]
-            for i in range(14):
-                plaque([R[i], R[i + 1], I[i + 1], I[i]], "TN_Fabric_Red", 0.034)
+                for x0, x1 in zip(noeuds, noeuds[1:]):
+                    q = bande(list(pts), x0, x1)
+                    if q:
+                        n = len(q)
+                        aire = sum(q[i - 1][0] * q[i][1] - q[i][0] * q[i - 1][1] for i in range(n))
+                        ordre = tuple(range(n)) if (aire > 0) == (s < 0) else tuple(range(n - 1, -1, -1))
+                        mb.raw([(px, toile(px) + s * (dy + ecart), pz) for px, pz in q], [ordre], [mat])
+            plaque(cercle(1.02, 7.70, 0.34, 28)[:-1], "TN_Fabric_White", 0.003)
+            tr = 1.2175                                                    # pointes du croissant : là où les deux cercles se croisent
+            a0, a1 = math.acos((tr - 1.0) / 0.25), math.acos((tr - 1.06) / 0.20)
+            R = [(1.0 + 0.25 * math.cos(a), 7.70 + 0.25 * math.sin(a)) for a in [a0 + (2 * PI - 2 * a0) * i / 18 for i in range(19)]]
+            I = [(1.06 + 0.20 * math.cos(a), 7.70 + 0.20 * math.sin(a)) for a in [a1 + (2 * PI - 2 * a1) * i / 18 for i in range(19)]]
+            for i in range(18):
+                plaque([R[i], R[i + 1], I[i + 1], I[i]], "TN_Fabric_Red", 0.006)
             st = [(1.09 + (0.13 if i % 2 == 0 else 0.05) * math.cos(PI + PI * i / 5), 7.70 + (0.13 if i % 2 == 0 else 0.05) * math.sin(PI + PI * i / 5)) for i in range(10)]
             for i in range(0, 10, 2):
-                plaque([(1.09, 7.70), st[i - 1], st[i], st[(i + 1) % 10]], "TN_Fabric_Red", 0.034)
+                plaque([(1.09, 7.70), st[i - 1], st[i], st[(i + 1) % 10]], "TN_Fabric_Red", 0.006)
     elif kind == "Obelisque":
         mb.box((-1.0, -1.0, 0), (1.0, 1.0, 0.25), "TN_Marble_White")
         mb.box((-0.7, -0.7, 0.25), (0.7, 0.7, 1.35), "TN_Marble_White")

@@ -854,3 +854,18 @@ Outil photo corrigé : sur une pièce à deux vantaux, l'image « sans relief »
 - Rouille ensuite assombrie, encore trop orange sur les premières photos. Ce changement est dans le fichier commun : aucune pièce n'a été refaite pour ça.
 - Chaque modèle étalon a une image de plus, `10_usure.jpg` : 0, 0,4 et 1, à 3 m et à 50 cm.
 - Les photos ont été coupées une fois par manque de mémoire, pendant qu'un jeu tournait. Elles passent maintenant par petits lots, sur le processeur et en priorité basse.
+
+### 29 décembre, soir : quatre refus, et ce qu'ils ont appris
+
+Le juge séparé a noté pour la troisième fois la corniche (11), le climatiseur (12), le store (10) et le balcon (12). Il fallait 13 : ces quatre pièces sont refusées, elles sont dans `A_TELECHARGER.md` et ne seront pas représentées.
+
+Ses remarques se répétaient, donc la cause était commune. Corrigé pour toutes les pièces :
+
+- **Points bruns dans l'enduit.** Ils étaient dans la photo de départ, donc visibles même à usure 0. C'était contraire à la règle « base propre ». La texture est nettoyée à la source.
+- **Brillance.** L'enduit peint va maintenant du satiné au farineux.
+- **Coulures.** L'eau sale descend sous les saillies d'enduit, et la surface y devient plus mate.
+- **Rouille.** Moins de taches au milieu des tôles, là où rien ne les explique.
+- **Bords.** Les arêtes d'enduit et de pierre sont plus ébréchées.
+- **Carreaux.** Un sur trois environ s'ébrèche, plus tous de la même façon.
+
+Formes reprises : clocher (les écailles suivaient des triangles), arc de la porte du fort (fentes noires), bandeau de magasin (c'est une tôle peinte, plus un mur), panneau stop (la barre blanche en faisait un sens interdit), lanterne de fonte plus ronde, joint autour du caisson lumineux.

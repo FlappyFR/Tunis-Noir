@@ -6,7 +6,7 @@ import math
 
 from mathutils import Vector
 
-from .aides import brut, cadre, cercle, fer, pli, pot, rnd_de, toile, volute
+from .aides import brut, cadre, cercle, courbe, fer, pli, pot, rnd_de, toile, volute
 from . import marchandises as mar
 from .marchandises import poisson
 from .neuf import Atelier, ancre, teintes
@@ -162,8 +162,10 @@ def parasol(mb, mat, R=1.25, h=2.35, carre=False, pied=True, paille=False):
     for t, z in ((1.0, h - 0.42), (0.55, h - 0.17), (0.06, h + 0.0)):
         rows.append([(R * t * bord(j)[1] * math.cos(bord(j)[0]), R * t * bord(j)[1] * math.sin(bord(j)[0]), z - (0.035 * math.sin(PI * (j % 3) / 3)) * t) for j in range(n + 1)])
     vol = [(x * 1.0, y * 1.0, z - 0.15 - 0.03 * math.sin(PI * (j % 3) / 3)) for j, (x, y, z) in enumerate(rows[0])]
-    mb.grid(rows, mat, thick=0.004)
-    mb.grid([vol, rows[0]], mat, thick=0.003, smooth=False)
+    for i in range(k):                                                          # un pan de toile par baleine, cousu au suivant : les rayures descendent droit dans chaque pan
+        a, b = i * 3, i * 3 + 4
+        mb.grid([q[a:b] for q in rows], mat, thick=0.004)
+        mb.grid([vol[a:b], rows[0][a:b]], mat, thick=0.003, smooth=False)
     for i in range(k):
         a = 2 * PI * i / k + a0
         c, s = math.cos(a), math.sin(a)
@@ -178,7 +180,7 @@ def chicha(mb, mat="TN_Glass_Frosted"):
     mb.lathe([(0.018, 0.69), (0.035, 0.735), (0.03, 0.735)], "TN_Terracotta", seg=10)
     mb.cyl((0.0, 0, 0.735), (0.0, 0, 0.75), 0.022, "TN_Plastic_Black", seg=8)
     P = [(0.02, 0, 0.28), (0.14, -0.02, 0.33), (0.26, -0.08, 0.18), (0.24, -0.20, 0.04), (0.08, -0.26, 0.02), (-0.12, -0.20, 0.02), (-0.18, -0.06, 0.16), (-0.13, 0.0, 0.40), (-0.09, 0.0, 0.62)]
-    mb.sweep(P, 0.010, "TN_Fabric_Red", seg=6)
+    mb.sweep(courbe(P, 4), 0.010, "TN_Fabric_Red", seg=6)
     mb.beam((-0.09, 0, 0.60), (-0.03, 0.0, 0.76), 0.012, 0.012, "TN_Wood_Brown")
 
 
