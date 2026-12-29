@@ -161,6 +161,13 @@ def add(self, family, variant, mb, tags=(), meta=None, anchors=(), subdir=None, 
         mb = rejouer()
     b = budget_de(nom, family)
     i, t = niveau_pour(nom, lambda: [(nom, rejouer())], b)
+    if family not in PARTAGE and (not SANS_LIMITE.match(nom) or "Turret" in nom):               # la simplification a pu rogner un rond ou un bord : retour aux dimensions de la liste
+        lo, hi = rejouer().bounds()
+        E = [float(T.tri[nom][c].replace(",", ".")) / max(1e-3, v - u) for c, u, v in zip(("Largeur_m", "Profondeur_m", "Hauteur_m"), lo, hi)]
+        if any(abs(x - 1) > 0.004 for x in E) and all(0.85 < x < 1.18 for x in E):
+            S = Matrix.Diagonal(E + [1.0])
+            mb.ops = [(n, x, k, S @ M) for n, x, k, M in mb.ops]
+            niveau_pour(nom, lambda: [(nom, rejouer())], b)
     o = _add(self, family, variant, rejouer(), tags, meta, anchors, subdir, lod_source)
     if family not in PARTAGE:
         suite(self, nom, i, b, t0)
@@ -200,6 +207,8 @@ def rideau(nom, asm, meta):
     w, h, k = meta["w"], meta["h"], r.random()
     y, z0, mb = 0.205, 0.02 if h > 1.8 else 0.0, I["mb"]
     n = max(4, min(9, round(w / 0.16)))
+    if nom.startswith("DOOR_"):
+        n = 3
     if nom.startswith("DOOR_"):
         k *= 0.6                                                         # une porte vitrée a presque toujours un voilage
     if k < 0.42:                                                         # voilage sur toute la largeur

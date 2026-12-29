@@ -185,6 +185,10 @@ class MB:
                 return s[0] >= COLLISION_MIN_THICK and s[2] >= COLLISION_MIN_SIZE
             return name in ("wall", "prism")
         from . import reglages
+        if not self.lod and name in ("box", "rod", "beam", "tube", "cyl"):              # patte scellée dans le mur : jamais retirée, sinon la grille flotte
+            y = [(self.stack[-1] @ Vector(q)).y for q in a[:2]]
+            if -0.003 <= max(y) <= 0.06 and min(y) < -0.02:
+                return True
         min_size = max(LOD_RULES[self.lod]["min_size"], reglages.PETIT)
         if not self.lod and reglages.MINCE and name == "box":                          # budget serré : les joints fins passent dans l'image
             e0, ep, _ = sorted(abs(b - c) for b, c in zip(a[0], a[1]))
@@ -604,7 +608,7 @@ class MB:
         return {0: n, 1: max(1, n // 2)}.get(self.lod, 1)
 
     @_prim
-    def rod(self, p0, p1, w, d=None, mat="TN_Metal_Dark", step=0.1):
+    def rod(self, p0, p1, w, d=None, mat="TN_Metal_Dark", step=0.1, bouts=True):
         """Barre de section w x d entre deux points, SUBDIVISÉE sur sa longueur (topologie pour plier :
         barreaux, lisses, fils). Pas de boucle aux extrémités inutile : n anneaux de 4 sommets."""
         d = w if d is None else d
@@ -619,8 +623,9 @@ class MB:
                 for k in range(4):
                     k2 = (k + 1) % 4
                     self.face([a + k, a + k2, b + k2, b + k], mat)
-            self.face([rings[0] + 3, rings[0] + 2, rings[0] + 1, rings[0]], mat)
-            self.face([rings[-1], rings[-1] + 1, rings[-1] + 2, rings[-1] + 3], mat)
+            if bouts:                                                      # bouts=False : encastrés, on ne les voit jamais
+                self.face([rings[0] + 3, rings[0] + 2, rings[0] + 1, rings[0]], mat)
+                self.face([rings[-1], rings[-1] + 1, rings[-1] + 2, rings[-1] + 3], mat)
 
     @_prim
     def tube(self, p0, p1, r, mat="TN_Metal_Galva", seg=8, step=0.1):
@@ -779,7 +784,7 @@ class MB:
             self.face([b + i for i in f], m)
 
     @_prim
-    def ruban(self, pts, w, mat="TN_Metal_Dark", y=0.0, d=None):
+    def ruban(self, pts, w, mat="TN_Metal_Dark", y=0.0, d=None, bouts=True):
         """Fer plat ou carré qui suit des points (x, z) dans le plan y ; angles raccordés, points en trop retirés selon le budget."""
         if self.mode == "collision":
             return
@@ -815,7 +820,7 @@ class MB:
             for k in range(4):
                 self.face([a + k, a + (k + 1) % 4, b + (k + 1) % 4, b + k], mat, smooth=True, auto=True)
                 self.fuv[len(self.f) - 1] = [(lo[i], c[k]), (lo[i], c[k + 1]), (lo[i + 1], c[k + 1]), (lo[i + 1], c[k])]
-        if not ferme:
+        if not ferme and bouts:
             self.face([b0 + k for k in range(4)], mat, auto=True)
             self.face([b0 + 4 * n - 1 - k for k in range(4)], mat, auto=True)
 

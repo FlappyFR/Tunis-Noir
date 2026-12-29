@@ -139,16 +139,20 @@ def lattice(mb, u0, u1, v0, v1, put, step=0.07, bar=0.018, damaged=False):
     """Treillis à mailles carrées dans le rectangle (u, v) ; put(u, v) -> point 3D.
     Barreaux SUBDIVISÉS (déformables). Endommagé : un tiers des barreaux bas absents."""
     nu = max(2, round((u1 - u0) / step))
+    if lattice.engage:                                             # bouts encastrés dans le cadre
+        e = 0.006
+        met = put
+        put = lambda u, v: met(u0 - e if u == u0 else u1 + e if u == u1 else u, v0 - e if v == v0 else v1 + e if v == v1 else v)
     nv = max(2, round((v1 - v0) / step))
     for i in range(1, nu):
         u = u0 + (u1 - u0) * i / nu
         if damaged and i % 3 == 0:
-            mb.rod(put(u, v0 + (v1 - v0) * 0.45), put(u, v1), bar, bar, "TN_Wood_Dark", step=0.2, lod_max=1)
+            mb.rod(put(u, v0 + (v1 - v0) * 0.45), put(u, v1), bar, bar, "TN_Wood_Dark", step=0.2, lod_max=1, bouts=False)
             continue
-        mb.rod(put(u, v0), put(u, v1), bar, bar, "TN_Wood_Dark", step=0.2, lod_max=1)
+        mb.rod(put(u, v0), put(u, v1), bar, bar, "TN_Wood_Dark", step=0.2, lod_max=1, bouts=False)
     for j in range(1, nv):
         v = v0 + (v1 - v0) * j / nv
-        mb.rod(put(u0, v), put(u1, v), bar, bar * 0.8, "TN_Wood_Dark", step=0.2, lod_max=1)
+        mb.rod(put(u0, v), put(u1, v), bar, bar * 0.8, "TN_Wood_Dark", step=0.2, lod_max=1, bouts=False)
     # LOD2 : le treillis devient une plaque mince
     p0, p1 = put(u0, v0), put(u1, v1)
     lo = [min(a, b) for a, b in zip(p0, p1)]
@@ -158,6 +162,9 @@ def lattice(mb, u0, u1, v0, v1, put, step=0.07, bar=0.018, damaged=False):
             c = (hi[i] + lo[i]) / 2
             lo[i], hi[i] = c - bar / 2, c + bar / 2
     mb.box(tuple(lo), tuple(hi), "TN_Wood_Dark", lod_min=2)
+
+
+lattice.engage = True
 
 
 def st_mashrabiya(asm, w, h, state=None):

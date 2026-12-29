@@ -132,7 +132,8 @@ def genoise(mb, W):
         n = round(W / 0.17)
         for i in range(n):
             x = (i + (0.5 if k else 0.25)) * W / n
-            mb.cyl((x, -s, z + 0.03), (x, 0.0, z + 0.03), 0.062, "TN_Terracotta", seg=8)
+            A = [(x + 0.066 * math.cos(PI + PI * q / 4), z + 0.060 + 0.060 * math.sin(PI + PI * q / 4)) for q in range(5)]      # tuile canal vue par le bout, bourrée de mortier
+            mb.raw([(u, -s, v) for u, v in A] + [(u, 0.0, v) for u, v in A], [(q, q + 5, q + 6, q + 1) for q in range(4)] + [tuple(range(5))], ["TN_Terracotta"] * 4 + ["TN_Concrete"])
 
 
 def auvent_vert(mb, W):
@@ -505,14 +506,14 @@ def casquette(mb, W, D, mat="TN_Roof_Clay", consoles=2, bois=True):
             mb.beam((x, 0, -0.30), (x, -D * 0.75, -0.02 + D * 0.25 * p - 0.03), 0.06, 0.06, m)
             mb.box((x - 0.03, -0.05, -0.36), (x + 0.03, 0, z1 - 0.02), m)
         else:
-            mb.prism([(0, -0.32), (0, z1 - 0.02), (-D * 0.8, D * 0.2 * p - 0.02), (-D * 0.35, -0.08)], x - 0.05, x + 0.05, m, plane="YZ")
+            mb.prism([(-D * 0.35, -0.08), (-D * 0.8, D * 0.2 * p - 0.02), (0, z1 - 0.02), (0, -0.32)], x - 0.05, x + 0.05, m, plane="YZ")
 
 
 def auvent_vague(mb, W=1.6, D=0.7):
     """Auvent de béton ondulé des années 60."""
     n = 14
     rows = []
-    for y in (0.0, -D * 0.5, -D):
+    for y in (0.0, -D):
         rows.append([(W * j / n, y, 0.09 * math.sin(2 * PI * j / n) + 0.02) for j in range(n + 1)])
     mb.grid(rows, "TN_WallPaint", thick=0.09)
 

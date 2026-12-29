@@ -552,7 +552,8 @@ def _portail(motif, mat, leaves, plein=0.55):
         x = m + 0.06 if leaves == 2 else w - 0.08
         lk = asm.part("Lock", pivot=(x, -0.02, 1.0), parent=noms[-1][0], collision=None)
         lk.rbox((x - 0.05, -0.05, 0.94), (x + 0.05, -0.02, 1.08), D, r=0.01, seg=1)
-        lk.cyl((x, -0.05, 1.02), (x, -0.08, 1.02), 0.012, D, seg=8)
+        lk.rod((x, -0.072, 1.02), (x - 0.12, -0.072, 1.02), 0.016, 0.016, D, step=0.5)                    # béquille
+        lk.cyl((x, -0.05, 1.02), (x, -0.066, 1.02), 0.009, D, seg=8)
         t = {"HalfOpen": 45, "Open": 95}.get(state)
         poses, boxes = {}, [((0.0, -0.04, 0.0), (w, 0.04, h))]
         if t:

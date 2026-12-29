@@ -9,11 +9,11 @@ import re
 import sys
 
 # préfixe de nom -> (budget de triangles LOD0, matières)
-BUDGET = [("WIN_Pane", 60), ("WIN_GlassBlocks", 200), ("WIN_", 900), ("SHUT_Persienne", 1300), ("SHUT_Mashrabiya", 1200), ("SHUT_FoldingSteel", 900), ("SHUT_", 600), ("DOOR_Step", 150), ("DOOR_", 1500), ("GARAGE_Front", 1500), ("GARAGE_", 900), ("BALC_", 1500), ("RAIL_Post", 120),
-          ("RAIL_Cover", 600), ("RAIL_Grille", 1200), ("RAIL_", 900), ("FACADE_Band_Frieze", 600), ("FACADE_Band", 300), ("FACADE_Arcade", 1200), ("FACADE_Column", 800), ("FACADE_Surround", 500), ("FACADE_", 900), ("FENCE_Gate", 1500), ("FENCE_", 600),
-          ("DET_AC", 800), ("DET_Dish", 800), ("DET_", 600), ("AWN_", 900), ("ROOF_Parapet", 600), ("ROOF_Slab", 100), ("ROOF_StairRoom", 1500), ("ROOF_Extension", 2000), ("ROOF_Pergola", 1200), ("ROOF_", 1000), ("SIGN_Road", 300), ("SIGN_", 600),
+BUDGET = [("FACADE_Band_Cornice_Genoise", 450), ("FACADE_Claustra", 1000), ("FACADE_Screen", 1000), ("WIN_Pane", 550), ("WIN_GlassBlocks", 800), ("WIN_", 900), ("SHUT_Persienne", 1300), ("SHUT_Mashrabiya", 1200), ("SHUT_FoldingSteel", 900), ("SHUT_", 600), ("DOOR_Step", 400), ("DOOR_", 1500), ("GARAGE_Front", 1500), ("GARAGE_", 900), ("BALC_", 1500), ("RAIL_Post", 120),
+          ("RAIL_Cover", 600), ("RAIL_Grille", 1500), ("RAIL_", 900), ("FACADE_Band_Frieze", 600), ("FACADE_Band", 300), ("FACADE_Arcade", 1200), ("FACADE_Column", 800), ("FACADE_Surround", 500), ("FACADE_", 900), ("FENCE_Gate_Double", 2000), ("FENCE_Gate", 1500), ("FENCE_", 600),
+          ("DET_AC", 800), ("DET_Dish", 800), ("DET_", 600), ("AWN_", 900), ("ROOF_Parapet", 600), ("ROOF_Slab", 100), ("ROOF_StairRoom", 1500), ("ROOF_Extension", 2000), ("ROOF_Pergola", 1200), ("ROOF_", 1000), ("SIGN_Road", 400), ("SIGN_", 600),
           ("STREET_Kiosk", 2500), ("STREET_BusShelter", 1500), ("STREET_", 900), ("TERR_Seat_PlasticStack", 2000), ("TERR_Set", 2500), ("TERR_Parasol", 900), ("TERR_", 900), ("SHOP_Stall", 3000), ("SHOP_Cart", 2500), ("SHOP_Fixture", 1500), ("SHOP_", 900),
-          ("PORT_", 1500), ("PLANT_Tree", 4000), ("PLANT_Palm", 3000), ("PLANT_Bougain", 2000), ("PLANT_Agave", 1500), ("PLANT_Prickly", 1800), ("PLANT_", 1200), ("LIFE_", 900), ("SITE_Scaffold", 1500), ("SITE_", 900), ("RUIN_", 1200), ("LAND_", 8000)]
+          ("PORT_", 1500), ("PLANT_Tree", 4000), ("PLANT_Palm", 3000), ("PLANT_Bougain", 2000), ("PLANT_Agave", 1500), ("PLANT_Prickly", 1800), ("PLANT_", 1200), ("LIFE_", 900), ("SITE_Scaffold", 1500), ("SITE_BrickPallet", 1000), ("SITE_", 900), ("RUIN_", 1200), ("LAND_", 8000)]
 # murs : seule leur matière est gardée
 MURS = re.compile(r"^(WALL_|FACADE_Clad_|FACADE_Wall|FENCE_Wall_|RUIN_Wall)")
 # un modèle Poly Haven (CC0, scanné ou soigné) fait mieux

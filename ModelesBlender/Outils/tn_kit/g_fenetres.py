@@ -270,7 +270,7 @@ def _pliante(mat):
             z = 0.06
             while z + 0.05 < h - 0.05:
                 mb.prism([(y - 0.008, z), (y + 0.006, z + 0.03), (y + 0.006, z + 0.036), (y - 0.008, z + 0.006)], x0 + c, x1 - c, mat, plane="YZ", lod_max=0)
-                z += 0.06
+                z += 0.085
             mb.box((x0 + c, y - 0.001, 0.05), (x1 - c, y + 0.003, h - 0.05), mat)
             noms.append((nom, hx, g))
         poses = {}
@@ -366,7 +366,7 @@ def g_soleil(S, I, w, h):
 
 def g_nid(S, I, w, h):
     x0, z0, x1, z1, y = _cadre(S, w, h, "TN_Metal_White")
-    r = 0.09
+    r = 0.13
     dx, dz = r * 1.5, r * math.sqrt(3)
     nx, nz = int((x1 - x0) / dx) + 2, int((z1 - z0) / dz) + 2
     borne = lambda p: (min(max(p[0], x0), x1), min(max(p[1], z0), z1))
@@ -377,7 +377,7 @@ def g_nid(S, I, w, h):
             if sum(math.dist(a, b) for a, b in zip(p, p[1:])) > 0.05:
                 p = [q for j, q in enumerate(p) if j == 0 or math.dist(q, p[j - 1]) > 1e-4]
                 if len(p) > 1:
-                    fer(I, p, 0.012, "TN_Metal_White", y=y, d=0.014)
+                    fer(I, p, 0.012, "TN_Metal_White", y=y, d=0.014, bouts=False)
     return dict(projection=0.08)
 
 

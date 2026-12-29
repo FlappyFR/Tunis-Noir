@@ -605,7 +605,7 @@ def kiosque(mb, kind):
         mb.box((-0.6, -R * 0.87 - 0.35, 0.95), (0.6, -R * 0.87 + 0.05, 1.0), "TN_Metal_White")
     elif kind == "Glaces":
         mb.box((-1.0, -0.7, 0.12), (1.0, 0.7, 1.05), "TN_Metal_White")
-        mb.box((-1.0, -0.705, 0.3), (1.0, -0.7, 0.85), "TN_Paint_Blue")
+        mb.box((-1.0, -0.705, 0.3), (1.0, -0.7, 0.85), "TN_Metal_Painted")
         mb.box((-1.05, -0.85, 1.05), (1.05, 0.72, 1.10), "TN_Metal_White")
         for x in (-0.95, 0.95):
             for y in (-0.65, 0.65):

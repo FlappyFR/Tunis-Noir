@@ -247,7 +247,7 @@ def st_arched(asm, w, h):
     arch_infill(inf, w, h, -0.001, FY0 - 0.002)
     tr = asm.part("Trim", collision=None)
     r = w / 2
-    pts = arc_points(r, h - r, r + 0.06, 180, 0, 12)
+    pts = arc_points(r, h - r, r + 0.06, 180, 0, 16)
     for a, b in zip(pts, pts[1:]):
         tr.beam((a[0], -0.02, a[1]), (b[0], -0.02, b[1]), 0.1, 0.04, "TN_Plaster_Trim")
     tr.box((r - 0.07, -0.05, h - 0.03), (r + 0.07, 0.0, h + 0.14), "TN_Stone")

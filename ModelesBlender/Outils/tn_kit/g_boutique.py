@@ -479,10 +479,10 @@ def meuble(mb, kind):
         brut(mb, q + [(x, y + 0.006, z) for x, y, z in q], [(0, 1, 2, 3), (7, 6, 5, 4), (1, 0, 4, 5), (2, 1, 5, 6), (3, 2, 6, 7), (0, 3, 7, 4)], "TN_Glass")
         for k, z in enumerate((0.58, 0.88)):
             mb.box((-0.73, -0.22 + k * 0.08, z), (0.73, 0.30, z + 0.012), G)
-            for i in range(10):
+            for i in range(9):
                 m = ("TN_Food_Bread", "TN_Food_Yellow", "TN_Food_Green", "TN_Food_Red", "TN_Fabric_White")[(i + k) % 5]
                 for j in range(3):
-                    mb.rbox((-0.68 + i * 0.137, -0.15 + k * 0.06 + j * 0.13, z + 0.012), (-0.58 + i * 0.137, -0.05 + k * 0.06 + j * 0.13, z + 0.055), m, r=0.01, seg=1)
+                    mb.rbox((-0.68 + i * 0.152, -0.15 + k * 0.06 + j * 0.13, z + 0.012), (-0.57 + i * 0.152, -0.05 + k * 0.06 + j * 0.13, z + 0.055), m, r=0.01, seg=1)
     elif kind == "Rayonnage":
         for x in (-0.6, 0.6):
             mb.box((x - 0.02, -0.18, 0), (x + 0.02, 0.18, 2.0), "TN_Metal_Grey")

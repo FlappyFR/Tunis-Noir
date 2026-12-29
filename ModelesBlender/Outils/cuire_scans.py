@@ -35,7 +35,7 @@ S = {
     "tele": dict(src="Television_01", effacer=[(.426, .386, .444, .461), (.848, .886, .866, .957), (.152, .288, .183, .352)], cage=0.03, tris=640, px=1024),
     "pneu": dict(src="old_tyre", forme="tore", tris=176, px=1024),
     "ardoise": dict(src="standing_chalkboard_01", tris=440, px=1024),
-    "armoire": dict(src="utility_box_02", tris=560, px=1024),
+    "armoire": dict(src="utility_box_02", tris=560, px=1536),
     "sac": dict(src="trashbag", forme="voxel", grain=0.022, cage=0.035, tris=300, px=1024),
     "chaise": dict(src="plastic_monobloc_chair_01", tris=880, px=1024),
     "chaise_b": dict(src="plastic_monobloc_chair_01", tris=440, px=1024),

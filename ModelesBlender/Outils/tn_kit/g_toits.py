@@ -49,8 +49,8 @@ def coupole(mb, r, h, base="Carre", mat=MUR, cotes=0):
         mb.box((-s, -s, 0), (s, s, 0.6), MUR)
         mb.box((-s - 0.05, -s - 0.05, 0.6), (s + 0.05, s + 0.05, 0.68), TRIM)
     else:
-        mb.lathe([(s, 0), (s, 0.6)], MUR, seg=8, smooth=False)
-        mb.lathe([(s + 0.06, 0.6), (s + 0.06, 0.68)], TRIM, seg=8, smooth=False)
+        mb.lathe([(s, 0), (s, 0.6)], MUR, seg=8, smooth=False, cap0=False, cap1=False)
+        mb.lathe([(s - 0.02, 0.6), (s + 0.06, 0.6), (s + 0.06, 0.68), (r - 0.12, 0.68)], TRIM, seg=8, smooth=False, cap0=False, cap1=False)
     prof = [(r * math.cos(PI / 2 * i / 7), 0.68 + h * math.sin(PI / 2 * i / 7)) for i in range(8)]
     mb.lathe(prof, mat, seg=20, cap0=False)
     if cotes:

@@ -30,10 +30,10 @@ def cadre(mb, x0, z0, x1, z1, y0, y1, l, mat, bas=True):
         mb.box((x0 + l, y0, z0), (x1 - l, y1, z0 + l), mat)
 
 
-def fer(mb, pts, w, mat="TN_Metal_Dark", y=0.0, d=None):
+def fer(mb, pts, w, mat="TN_Metal_Dark", y=0.0, d=None, bouts=True):
     """Fer plat ou carré qui suit des points (x, z) dans le plan y ; section constante, angles raccordés."""
     if len(pts) > 1:
-        mb.ruban([(p[0], p[1]) for p in pts], w, mat, y=y, d=d)
+        mb.ruban([(p[0], p[1]) for p in pts], w, mat, y=y, d=d, bouts=bouts)
 
 
 def brut(mb, v, f, mat, lod_max=2):

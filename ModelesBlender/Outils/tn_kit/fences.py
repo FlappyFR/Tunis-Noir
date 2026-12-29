@@ -75,7 +75,7 @@ def welded_profile(h=1.5):
 
 
 def welded_mesh(mb, w=W, h=1.5):
-    mb.sheet(0.04, w - 0.04, welded_profile(h), WELDED, stepx=0.25)
+    mb.sheet(0.04, w - 0.04, welded_profile(h), WELDED, stepx=0.8)
 
 
 def welded_frame(mb, w=W, h=1.5):

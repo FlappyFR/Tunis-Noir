@@ -246,7 +246,7 @@ def chantier(mb, kind):
         for k in range(4):
             for i in range(5):
                 for j in range(3):
-                    if k == 3 and (i > 2 or j == 2):
+                    if k == 3 and (i > 2 or j == 2) or (k < 2 and j == 1 and 0 < i < 4):      # le cœur de la pile ne se voit pas
                         continue
                     mb.box((-0.58 + i * 0.235, -0.39 + j * 0.262, 0.268 + k * 0.2), (-0.35 + i * 0.235, -0.135 + j * 0.262, 0.466 + k * 0.2), "TN_Terracotta")
                     if j == 0:

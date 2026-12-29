@@ -40,7 +40,7 @@ def _soleil(mb, x0, z0, x1, z1, y, n=9, mat=D):
         mb.beam((cx + R * 0.28 * math.cos(a), y, z0 + R * 0.28 * math.sin(a)), (cx + R * math.cos(a), y, z0 + R * math.sin(a)), 0.012, 0.012, mat)
 
 
-def _volutes(mb, x0, z0, x1, z1, y, n=2, mat=D):
+def _volutes(mb, x0, z0, x1, z1, y, n=2, mat=D, bas=True, rond=True):
     """Volutes affrontées, réparties sur la largeur."""
     L, H = x1 - x0, z1 - z0
     q = L / n
@@ -48,10 +48,12 @@ def _volutes(mb, x0, z0, x1, z1, y, n=2, mat=D):
     for i in range(n):
         cx = x0 + (i + 0.5) * q
         for s in (1, -1):
-            fer(mb, volute(cx + s * (r + 0.01), z1 - r - 0.02, r, s, 1.3, 90 if s > 0 else 90, 11), 0.012, mat, y=y, d=0.012)
-            fer(mb, volute(cx + s * (r + 0.01), z0 + r + 0.02, r, -s, 1.3, 270, 11), 0.012, mat, y=y, d=0.012)
+            fer(mb, volute(cx + s * (r + 0.01), z1 - r - 0.02, r, s, 1.25, 90, 9), 0.012, mat, y=y, d=0.012)
+            if bas:
+                fer(mb, volute(cx + s * (r + 0.01), z0 + r + 0.02, r, -s, 1.25, 270, 9), 0.012, mat, y=y, d=0.012)
         mb.beam((cx, y, z0), (cx, y, z1), 0.014, 0.012, mat)
-        fer(mb, cercle(cx, (z0 + z1) / 2, min(r * 0.55, 0.06), 10), 0.012, mat, y=y - 0.002, d=0.014)
+        if n > 1 and rond:
+            fer(mb, cercle(cx, (z0 + z1) / 2, min(r * 0.55, 0.06), 10), 0.012, mat, y=y - 0.002, d=0.014)
 
 
 def _fleur(mb, cx, cz, r, y, mat=D, n=6):
@@ -109,7 +111,7 @@ def st_tall_scroll(asm, w, h):
     fw = 0.07
     zi = h - 0.62
     frame(asm, w, h, fw, "TN_Wood_Brown")
-    _imposte(asm, w, zi, h, fw, "TN_Wood_Brown", lambda m, *a: _volutes(m, *a, n=3))
+    _imposte(asm, w, zi, h, fw, "TN_Wood_Brown", lambda m, *a: _volutes(m, *a, n=2))
 
     def dessin(mb, side, a, b, nom):
         mb.box((a, LY0, Z0), (b, LY1, zi - 0.06), "TN_Wood_Brown")
@@ -181,7 +183,7 @@ def st_sun_gate(asm, w, h):
 
 
 def st_scroll_double(asm, w, h):
-    return _fer_plein(asm, w, h, "TN_Metal_Black", lambda m, *a: _volutes(m, *a, n=1), double=True, imposte=lambda m, *a: _volutes(m, *a, n=3))
+    return _fer_plein(asm, w, h, "TN_Metal_Black", lambda m, *a: _volutes(m, *a, n=1, bas=False), z0v=1.32, double=True, imposte=lambda m, *a: _volutes(m, *a, n=2, rond=False))
 
 
 def st_plank_old(asm, w, h):

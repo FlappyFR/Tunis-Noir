@@ -134,7 +134,8 @@ def gaine_zinc(mb, h=4.0):
     for i in range(n):
         z0, z1 = 0.42 + (h - 0.42) * i / n, 0.42 + (h - 0.42) * (i + 1) / n
         mb.cyl((0, y, z0), (0, y, z1 - 0.01), 0.165, G, seg=16)
-        mb.sweep([(0.168 * math.cos(2 * PI * k / 16), y + 0.168 * math.sin(2 * PI * k / 16), z1 - 0.01) for k in range(16)], 0.010, G, seg=5, closed=True)
+        with mb.at(0, y, z1 - 0.022):
+            mb.lathe([(0.165, 0), (0.180, 0.008), (0.180, 0.016), (0.165, 0.024)], G, seg=16, cap0=False, cap1=False)
         if i % 2 == 0:
             mb.box((-0.20, y + 0.10, (z0 + z1) / 2 - 0.02), (0.20, 0.0, (z0 + z1) / 2 + 0.02), D)
     with mb.at(0, y, h):
@@ -363,7 +364,7 @@ def r_croix_cercles(mb, x0, z0, x1, z1, y):
         for i in range(n):
             cx, cz = x0 + (i + 0.5) * q, z0 + (j + 0.5) * p
             if (i + j) % 2 == 0:
-                fer(mb, cercle(cx, cz, min(p, q) / 2 - 0.01, 14), 0.016, "TN_Metal_White", y=y)
+                fer(mb, cercle(cx, cz, min(p, q) / 2 - 0.01, 11), 0.016, "TN_Metal_White", y=y)
             else:
                 for s in (-1, 1):
                     mb.rod((x0 + i * q, y, cz - s * p / 2), (x0 + (i + 1) * q, y, cz + s * p / 2), 0.016, 0.016, "TN_Metal_White")

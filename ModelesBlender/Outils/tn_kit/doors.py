@@ -50,8 +50,8 @@ def hinge_geo(mb, kind):
     hh, r, mat = HINGES[kind]
     mb.cyl((0, 0, 0.0), (0, 0, hh), r, mat, seg=8)
     pl = 0.03 + 2 * r
-    mb.rbox((r * 0.6, -0.002, 0.006), (r * 0.6 + pl, 0.002, hh - 0.006), mat, r=0.006, seg=1, plane="XZ")
-    mb.rbox((-r * 0.6 - pl, -0.002, 0.006), (-r * 0.6, 0.002, hh - 0.006), mat, r=0.006, seg=1, plane="XZ")
+    mb.box((r * 0.6, -0.002, 0.006), (r * 0.6 + pl, 0.002, hh - 0.006), mat)
+    mb.box((-r * 0.6 - pl, -0.002, 0.006), (-r * 0.6, 0.002, hh - 0.006), mat)
 
 
 def add_hinges(asm, side, x_axis, z0, z1, kind="Butt_H100", parent="Frame", prefix=""):
@@ -86,7 +86,7 @@ def frame(asm, w, h, fw, mat, sill=True, head=True, arch=None):
         mb.box((0, DY0, h - fw), (w, DY1, h), mat)
     if arch:
         cx, spring, r = arch
-        pts = arc_points(cx, spring, r - fw / 2, 180, 0, 12)
+        pts = arc_points(cx, spring, r - fw / 2, 180, 0, 16)
         for a, b in zip(pts, pts[1:]):
             mb.beam((a[0], (DY0 + DY1) / 2, a[1]), (b[0], (DY0 + DY1) / 2, b[1]), fw, DY1 - DY0, mat)
     return mb
@@ -303,7 +303,7 @@ def st_traditional(asm, w, h):
     inf = asm.part("Infill", collision=None)
     arch_infill(inf, w, h, DY0 - 0.04, T, mat="TN_Stone")             # écoinçons sur toute l'épaisseur
     sur = asm.part("Surround", collision=None)
-    pts = arc_points(r, spring, r + 0.12, 180, 0, 14)
+    pts = arc_points(r, spring, r + 0.12, 180, 0, 18)
     for a, b in zip(pts, pts[1:]):
         sur.beam((a[0], -0.03, a[1]), (b[0], -0.03, b[1]), 0.24, 0.06, "TN_Stone")
     sur.box((-0.24, -0.06, 0), (0, 0, spring), "TN_Stone")
@@ -490,7 +490,7 @@ def st_arched_wood(asm, w, h):
     inf = asm.part("Infill", collision=None)
     arch_infill(inf, w, h, DY0 - 0.03, T, mat="TN_Plaster_Trim")
     tr = asm.part("Trim", collision=None)
-    pts = arc_points(r, spring, r + 0.1, 180, 0, 12)
+    pts = arc_points(r, spring, r + 0.1, 180, 0, 16)
     for a, b in zip(pts, pts[1:]):
         tr.beam((a[0], -0.025, a[1]), (b[0], -0.025, b[1]), 0.2, 0.05, "TN_Plaster_Trim")
     rl = r - fw

@@ -44,7 +44,7 @@ def ancre(nom, typ, pos, rot_z=0.0, **props):
 # --------------------------------------------------------------------------- #
 # Arcs : points (x, z) de gauche à droite, naissances à z = zi, ouverture centrée sur cx, largeur w
 # --------------------------------------------------------------------------- #
-def arc(kind, cx, zi, w, n=12):
+def arc(kind, cx, zi, w, n=16):
     r = w / 2
     if kind == "Plein":                                   # plein cintre
         return [(cx - r * math.cos(PI * i / n), zi + r * math.sin(PI * i / n)) for i in range(n + 1)]
@@ -80,7 +80,7 @@ def haut_arc(kind, w):
     return max(z for _, z in arc(kind, 0, 0, w))
 
 
-def mur_arc(mb, x0, x1, z0, z1, y0, y1, w, zi, kind, mat, n=12, cx=None):
+def mur_arc(mb, x0, x1, z0, z1, y0, y1, w, zi, kind, mat, n=16, cx=None):
     """Pan de mur (plan XZ, épaisseur y0..y1) ouvert jusqu'en bas par un arc de largeur w, naissance zi."""
     cx = (x0 + x1) / 2 if cx is None else cx
     pts = [(x0, z0), (cx - w / 2, z0)] + arc(kind, cx, zi, w, n) + [(cx + w / 2, z0), (x1, z0), (x1, z1), (x0, z1)]
@@ -90,7 +90,7 @@ def mur_arc(mb, x0, x1, z0, z1, y0, y1, w, zi, kind, mat, n=12, cx=None):
             ((cx - w / 2, y0, zi + haut_arc(kind, w) * 0.9), (cx + w / 2, y1, z1))]
 
 
-def bandeau_arc(mb, cx, zi, w, kind, e, y0, y1, mat, z0=None, n=12):
+def bandeau_arc(mb, cx, zi, w, kind, e, y0, y1, mat, z0=None, n=16):
     """Moulure qui suit l'arc (et les piédroits jusqu'à z0), largeur e vers l'extérieur."""
     a = arc(kind, cx, zi, w, n)
     dedans = ([(cx - w / 2, z0)] if z0 is not None else []) + a + ([(cx + w / 2, z0)] if z0 is not None else [])

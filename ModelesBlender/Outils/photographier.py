@@ -317,7 +317,7 @@ def poser(o, nom, meta, fond_mur=True):
         o.location = (-meta["w"] / 2, 0, z)
     else:
         H = hi.z - lo.z
-        z = {"BALC": 1.7, "AWN": 2.3 - lo.z, "SIGN": 2.2 - lo.z, "FACADE": max(0.0, 1.4 - H / 2) - lo.z if H < 1.5 else -lo.z, "RAIL": 0.9 if "Grille" in nom else 0.0}.get(cat, 1.3 - H / 2 - lo.z if cat == "DET" else 0.0)
+        z = {"BALC": 1.7, "AWN": 2.3 - lo.z, "SIGN": -lo.z if "ABoard" in nom else 2.2 - lo.z, "FACADE": max(0.0, 1.4 - H / 2) - lo.z if H < 1.5 else -lo.z, "RAIL": 0.9 if "Grille" in nom else 0.0}.get(cat, 1.3 - H / 2 - lo.z if cat == "DET" else 0.0)
         o.location = (-(lo.x + hi.x) / 2, 0, max(z, -lo.z))
     bpy.context.view_layer.update()
     mur = None

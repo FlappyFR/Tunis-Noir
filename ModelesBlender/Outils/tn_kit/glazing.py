@@ -203,7 +203,7 @@ def pane(mb, w, h, state="Intact", mat="TN_Glass", impact=None):
     state : Intact (vitre posée) ou Cracked / Shattered (pièces de rechange, impact = clé de IMPACTS)."""
     y0, y1 = -GLASS_T / 2, GLASS_T / 2
     if state == "Intact":
-        mb.box((0, y0, 0), (w, y1, h), mat)
+        mb.raw([(0, y0, 0), (w, y0, 0), (w, y0, h), (0, y0, h), (0, y1, 0), (w, y1, 0), (w, y1, h), (0, y1, h)], [(0, 1, 2, 3), (5, 4, 7, 6)], [mat] * 2)      # les chants sont dans la feuillure
         return
     fx, fz = IMPACTS[impact or "C"]
     ix, iz = w * fx, h * fz

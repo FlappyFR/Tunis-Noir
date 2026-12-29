@@ -262,6 +262,13 @@ def _faces(mb, nom):
             F.append(f)
         if any(mb.fs[f0:f1]):
             lisses.add(rang)
+        if inf["genre"] == "trim" and forme not in ("nappes", "cards", "scan"):   # pièce agrandie ou réduite : le dessin garde sa vraie taille
+            L = [f for f in F[-(f1 - f0):] if isinstance(f.uv, tuple)]
+            a3 = sum(_aire(f.p) for f in L)
+            a2 = sum(0.5 * abs(float(np.dot(q[:, 0], np.roll(q[:, 1], -1)) - np.dot(q[:, 1], np.roll(q[:, 0], -1)))) for q in (f.uv[1] for f in L))
+            if a2 > 1e-9 and not 0.75 < a3 / a2 < 1.33:
+                for f in L:
+                    f.uv = ("brut", f.uv[1] * math.sqrt(a3 / a2))
     # sens des faces des prismes : vers l'extérieur du morceau
     parc = {}
     for f in F:
@@ -390,10 +397,16 @@ def _deplier(F):
                 f.uv = f.uv * 0.02 + 0.49
             out.append(f)
             continue
+        if isinstance(f.uv, tuple) and f.c["forme"] in ("slab", "prism") and not f.lisse and _rectangle(P) and min(np.linalg.norm(P[1] - P[0]), np.linalg.norm(P[2] - P[1])) > H_PLEIN:
+            f.uv = None                                                  # grande dalle : coupée au plein comme une boîte
         if isinstance(f.uv, tuple):                                      # forme ronde : le long, puis autour, dans le plein
             q = f.uv[1]
             L = f.c.setdefault("rond", _etendue(F, f.c["rang"]))
             (u0, v0, lu, lv) = L
+            if min(lu, lv) > H_PLEIN and i["classe"] == "mineral" and i["base"] == "Trim_Enduit":      # coupole, gros fût : la matière de mur, qui se répète dans les deux sens
+                f.uv, f.m, f.grand = np.array(q, float), "MUR:" + f.m, True
+                out.append(f)
+                continue
             u, v = q[:, 0] - u0, q[:, 1] - v0
             if lv > H_PLEIN and lu < lv or (lv > lu and lv > 0.3):
                 u, v, lu, lv = v, u, lv, lu
@@ -439,6 +452,8 @@ def _deplier(F):
                 nv = math.ceil(d2 / H_PLEIN)
             else:
                 nu = math.ceil(d1 / H_PLEIN)
+            if uv is None:                                               # les bandes suivent le grand côté, quel que soit l'axe de la pièce
+                axe = (P[1] - P[0]) / d1 if d1 >= d2 else (P[2] - P[1]) / d2
             if gros:
                 nu, nv = max(nu, round(d1 / CTX["coupe"])), max(nv, round(d2 / CTX["coupe"]))
                 f.c["bloc"] = (uv, P, n)
@@ -451,12 +466,96 @@ def _deplier(F):
             continue
         if uv is None:                                                   # grand polygone quelconque : réduit au plein
             a = axe - n * float(axe @ n)
-            a /= np.linalg.norm(a) + 1e-9
+            a = _axe(P) if np.linalg.norm(a) < 0.2 else a / np.linalg.norm(a)      # bout d'une barre : son axe est perpendiculaire à la face
             b = np.cross(n, a)
-            u, v = P @ a, P @ b
-            uv = np.stack([u + r["u"], bandes.PLEIN[0] + (v - v.min()) * H_PLEIN / np.ptp(v)], 1)
+            if np.ptp(P @ b) > np.ptp(P @ a):
+                a, b = b, -a
+            if i["classe"] == "mineral" and i["base"] == "Trim_Enduit" and np.ptp(P @ b) > 0.5:
+                a, b = _plan(n)
+                f.uv, f.m, f.grand = np.stack([P @ a, P @ b], 1), "MUR:" + f.m, True
+                out.append(f)
+                continue
+            v0 = float((P @ b).min())
+            f.c["tranche"] = True
+            for k, Q in enumerate(_tranches(P, b, v0, H_PLEIN)):              # tranches retournées une fois sur deux : le dessin se suit sans couture
+                t = (Q @ b) - v0
+                t = np.abs((t + H_PLEIN) % (2 * H_PLEIN) - H_PLEIN)
+                out.append(Face(Q, f.m, f.c, uv=np.stack([Q @ a + r["u"], bandes.PLEIN[0] + t], 1), n=f.n if isinstance(f.n, str) else None, lisse=f.lisse))
+            continue
         f.uv = uv
         out.append(f)
+    return out
+
+
+def _tranches(P, b, v0, pas):
+    """Coupe un polygone plat, même creux, par des plans espacés de `pas` le long de b."""
+    if np.ptp(P @ b) <= pas * 1.001:
+        return [P]
+    bm = bmesh.new()
+    bm.faces.new([bm.verts.new(p) for p in P])
+    z = v0 + pas
+    while z < (P @ b).max() - 1e-4:
+        bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], dist=1e-5, plane_co=b * z, plane_no=b)
+        z += pas
+    L = [np.array([v.co for v in f.verts], float) for f in bm.faces]
+    bm.free()
+    return L
+
+
+def _fondre(F):
+    """Réunit les faces plates voisines d'un même morceau quand leurs UV se suivent : aucune découpe inutile. Les découpes des masques restent."""
+    parc, ordre = {}, []
+    for f in F:
+        k = f.c["rang"]
+        if k not in parc:
+            parc[k] = []
+            ordre.append(k)
+        parc[k].append(f)
+    out = []
+    for k in ordre:
+        L = parc[k]
+        c = L[0].c
+        if len(L) < 2 or c["forme"] in ("nappes", "cards", "scan", "card") or c["inf"]["genre"] not in ("trim", "tuile", "interieur") or "bloc" in c or "tranche" in c or any(f.grand or f.n is not None for f in L):
+            out += L
+            continue
+        vus, double = set(), False
+        for f in L:                                                      # deux faces dans le même plan ?
+            n = _normale(f.p)
+            q = (f.m, *np.round(n, 2), round(float(n @ f.p[0]), 3))
+            if q in vus:
+                double = True
+                break
+            vus.add(q)
+        if not double:
+            out += L
+            continue
+        bm = bmesh.new()
+        lu, li = bm.loops.layers.uv.new("u"), bm.faces.layers.int.new("i")
+        cle, ms, ok = {}, sorted({f.m for f in L}), True
+        for no, f in enumerate(L):
+            vs = []
+            for p in f.p:
+                q = tuple(np.round(p, 5))
+                if q not in cle:
+                    cle[q] = bm.verts.new(p)
+                vs.append(cle[q])
+            try:
+                b = bm.faces.new(vs)
+            except ValueError:
+                ok = False
+                break
+            b[li], b.material_index, b.smooth = no, ms.index(f.m), f.lisse
+            for l, u in zip(b.loops, f.uv):
+                l[lu].uv = u
+        if ok:
+            bm.normal_update()                                           # sans cela, aucune face n’est reconnue plate
+            bmesh.ops.dissolve_limit(bm, angle_limit=math.radians(0.3), use_dissolve_boundaries=False, verts=bm.verts[:], edges=bm.edges[:], delimit={"MATERIAL", "UV"})
+            for b in bm.faces:
+                g = L[b[li]]
+                out.append(Face(np.array([v.co for v in b.verts], float), ms[b.material_index], g.c, uv=np.array([l[lu].uv for l in b.loops], float), lisse=g.lisse))
+        else:
+            out += L
+        bm.free()
     return out
 
 
@@ -564,7 +663,7 @@ def compter(mbs, pivots=None):
     for nom, mb in mbs:
         _placer(nom)
         F, vol, _ = _faces(mb, nom)
-        t += sum(len(f.p) - 2 for f in _deplier(_cacher(F, vol)))
+        t += sum(len(f.p) - 2 for f in _fondre(_deplier(_cacher(F, vol))))
     CTX["chanfrein"], CTX["reste"] = c, r
     return t
 
@@ -578,7 +677,7 @@ def maillage(mb, nom):
     _placer(nom)
     F, vol, lisses = _faces(mb, nom)
     F = _cacher(F, vol)
-    F = _deplier(F)
+    F = _fondre(_deplier(F))
     # sommets : partagés à l'intérieur d'un morceau, jamais entre deux morceaux
     V, idx, cle = [], [], {}
     for f in F:
@@ -589,6 +688,11 @@ def maillage(mb, nom):
                 cle[k] = len(V)
                 V.append(p)
             I.append(cle[k])
+        garde = [q for q in range(len(I)) if I[q] != I[q - 1]]           # bout d'une nappe refermée en un point : le quad devient un triangle
+        if 3 <= len(garde) < len(I):
+            f.p, f.uv, I = f.p[garde], f.uv[garde], [I[q] for q in garde]
+            if isinstance(f.n, np.ndarray):
+                f.n = f.n[garde]
         idx.append(I)
     bons = [(f, I) for f, I in zip(F, idx) if len(set(I)) == len(I)]
     vus = set()
