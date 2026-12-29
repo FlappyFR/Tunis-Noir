@@ -22,7 +22,7 @@ T = {
     "Glaze": ("Anc_Tile_White", 0.6, 1.2, 0.18, 1, {}), "Tile_Floor": ("terrazzo_tiles", 2.0, 1.5, 0.38, 0, {}),
     "Tile_Cement": ("Tiles131", 1.5, 1.5, 0.45, 0, {}), "Tile_Checker": ("Anc_Tile_Checker", 1.6, 2.0, 0.30, 0, {}), "Tile_Facade": ("Anc_Tile_Facade", 2.0, 4, 0.40, 0, {}), "Tile_Sky": ("Anc_Tile_Sky", 1.0, 2.0, 0.20, 0, {}),
     "Roof_Clay": ("clay_roof_tiles_02", None, 45, 0.82, 0, {}), "Roof_Glazed": ("clay_roof_tiles_02", None, 45, 0.30, 1, {}), "Terracotta": ("Anc_Terracotta", 0.6, 1.2, 0.80, 1, {}),
-    "Shutter_Steel": ("painted_metal_shutter", 2.0, 14, 0.48, 1, dict(rouille=1)), "Shutter_Rusty": ("rusted_shutter", 1.8, 14, 0.75, 0, {}),
+    "Shutter_Steel": ("painted_metal_shutter", 2.0, 14, 0.48, 1, {}), "Shutter_Rusty": ("rusted_shutter", 1.8, 14, 0.75, 0, {}),
     "Corrugated": ("corrugated_iron", 1.12, 18, None, 0, {}), "Corrugated_Old": ("rusty_corrugated_iron", None, 18, 0.75, 0, {}),
     "Grille_Curtain": ("Anc_Grille_Curtain", 0.4, 2, 0.45, 1, {}), "Fence_Mesh": ("Anc_Fence_Mesh", 0.6, 3, 0.5, 0, {}), "Fence_Welded": ("Anc_Fence_Welded", 1.0, 3, 0.5, 1, {}),
     "Roof_Membrane": ("bitumen", 4.0, 4, 0.88, 0, {}), "Solar_Panel": ("Anc_Solar_Panel", 1.3, 0.5, 0.14, 0, {}), "Rubber": ("Anc_Rubber", 0.75, 0.6, 0.80, 1, {}),
@@ -32,6 +32,10 @@ T = {
     "Palm_Bark": ("Anc_Palm_Bark", 1.5, 15, 0.92, 0, {}), "Palm_Trunk": ("Anc_Palm_Trunk", 1.3, 10, 0.92, 0, {}), "Bark": ("bark_willow_02", 1.0, 18, 0.92, 0, dict(sat=0.75)),
     "Sand": ("park_sand", 2.0, 10, 0.94, 0, {}), "Rubble": ("concrete_debris", 2.0, 45, 0.93, 0, dict(sat=0.9)), "Gravel": ("gravel_stones", 3.0, 28, 0.90, 0, dict(gain=(5.4, 4.7, 3.7))), "Ice": ("gravel_stones", 1.5, 14, 0.20, 1, {}), "Powder": ("park_sand", 1.1, 5, 0.96, 1, {}),
     **{"Tas_" + k: ("Tas_" + k, None, p, None, 0, {}) for k, p in (("Orange", 60), ("Citron", 45), ("Tomate", 55), ("Pomme", 55), ("Piment", 36), ("Figue", 40), ("Oignon", 60), ("Mais", 4), ("Brique_Trous", 30), ("Brique_Stries", 6))},
+    # matières d'usure, communes à toutes les pièces (Usure.blend) : ce qu'on voit là où la peinture, le vernis ou l'émail est parti
+    "Usure_Rouille": ("rust_coarse_01", 0.9, 1.6, 0.90, 0, dict(moy=(108, 70, 46), contraste=0.85)), "Usure_Bois": ("Wood086", 1.3, 1.6, 0.92, 0, dict(moy=(134, 121, 102), contraste=0.9)),
+    "Usure_Mortier": ("brushed_concrete", 1.2, 3.0, 0.93, 0, dict(moy=(168, 160, 146), contraste=1.2)), "Usure_Terre_Cuite": ("Anc_Terracotta", 0.5, 1.4, 0.86, 0, dict(moy=(172, 122, 92), contraste=1.2)),
+    "Enduit_Propre": ("painted_plaster_wall", 2.4, 2.0, 0.80, 0, dict(moy=(222, 219, 211), contraste=0.8)),
     "Croute": ("Croute", 0.25, 2.0, None, 0, {}), "Interior_Floor": ("Anc_Interior_Floor", 2.0, 1, 0.35, 0, {}), "Interior": ("Anc_Interior", 2.0, 1, 0.88, 1, {}),
     **{k: ("Anc_" + k, 1.0, 0.5, 0.58, 0, {}) for k in ("Leaf_Oval", "Leaf_Small", "Leaf_Sprig", "Leaf_Vine", "Leaf_Blade", "Leaf_Dry", "Leaf_Grass", "Flower")},
 }
@@ -63,6 +67,11 @@ def une(nom):
         k.teinter(sat=o["sat"])
     if o.get("gain"):
         k.c = np.clip(k.c * np.array(o["gain"], F), 0, 0.9)
+    if o.get("contraste"):
+        m = k.c.mean((0, 1))
+        k.c = np.clip(m + (k.c - m) * o["contraste"], 0.004, 0.95).astype(F)
+    if o.get("moy"):
+        k.moyenne(o["moy"])
     plante = op is not None and prof <= 0.5
     if not plante:
         k.o = np.clip(k.o * occlusion(k.h, px, 0.8), 0, 1)
@@ -127,21 +136,19 @@ def Tile_White():
     l = g.c @ LUM
     l = 0.62 * ton * np.clip(l / l.mean(), 0.6, 1.3)
     # éclats d'émail au bord de quelques carreaux : la terre cuite apparaît
-    ecl = pas(0.0, 0.8, (bruit(H, W, 26, 21, 4) - 0.735) * 14 - b * 0.50 + 1.6 * (manque < 0.14)[i]) * (1 - joint)
     c = np.repeat(l[..., None], 3, -1)
     sale = bruit(H, W, 150, 31, 5)
-    cj = np.array([0.36, 0.335, 0.29], F) * (0.55 + 0.75 * sale)[..., None]
+    cj = np.array([0.42, 0.40, 0.355], F) * (0.85 + 0.25 * sale)[..., None]
     c = c * (1 - joint[..., None]) + cj * joint[..., None]
-    c = c * (1 - ecl[..., None]) + np.array([0.46, 0.24, 0.14], F) * (0.8 + 0.4 * sale)[..., None] * ecl[..., None]
-    h = k.h - k.h.mean() - 1.3 * joint - 0.8 * ecl + r.normal(0, 0.16, (n, n)).astype(F)[i] * (1 - joint)
+    h = k.h - k.h.mean() - 1.3 * joint + r.normal(0, 0.16, (n, n)).astype(F)[i] * (1 - joint)
     nrm = joindre(normale_de(lisser(h, 0.8), px, 1.0), g.n)
     ao = np.clip(1 - 0.45 * lisser(joint, 5) - 0.25 * joint, 0, 1)
     fin = bruit(H, W, 34, 41, 5)
     rug = np.clip(0.13 + 0.10 * sale + 0.06 * (fin - 0.5), 0.07, 0.5) * (1 - joint) + 0.88 * joint
-    rug = rug * (1 - ecl) + 0.80 * ecl
+    place = np.clip(0.5 + ((bruit(H, W, 26, 21, 4) - 0.735) * 14 - b * 0.50 + 1.6 * (manque < 0.14)[i]) * 0.11, 0, 1) * (1 - joint)      # 1 = l'émail saute en premier ; la carte _Usure sert de masque
     q = Couche(c.astype(F), nrm, h.astype(F), rug.astype(F), ao.astype(F))
-    q.p = ((1 - joint) * (1 - ecl)).astype(F)
-    livrer("Tile_White", q, px, ["Anc_Tile_Deco", "Anc_Tile_White"], None, tx, tx)
+    q.p = (1 - joint).astype(F)
+    livrer("Tile_White", q, px, ["Anc_Tile_Deco", "Anc_Tile_White"], None, tx, tx, plus={"Usure": place.astype(F)})
 
 
 def Verre():
@@ -157,13 +164,43 @@ def Verre():
     filet = np.rot90(bruit(W, H, 14, 9, 5, 0.6, 14.0)) * pas(0.45, 0.8, n1)
     sale = np.clip(0.40 * bord + 0.025 * A[0] + 0.02 * A[1] * n1 + 0.012 * A[2] + 0.03 * pas(0.66, 0.94, filet) + 0.012 * n1, 0, 0.8).astype(F)
     h = (bruit(H, W, 700, 11, 2) - 0.5) * 0.9 + (bruit(H, W, 230, 12, 2) - 0.5) * 0.10
-    k = Couche(np.repeat((0.16 + 0.10 * n2 * sale)[..., None], 3, -1).astype(F) * np.array([1.0, 0.92, 0.78], F), joindre(normale_de(h, N, 0.9), normale_de(sale * 0.05, N, 0.6)), h, np.clip(0.025 + 0.75 * sale, 0.02, 0.8), 1 - 0.3 * np.clip(bord, 0, 1))
+    k = Couche(np.repeat((0.16 + 0.10 * n2 * sale)[..., None], 3, -1).astype(F) * np.array([1.0, 0.92, 0.78], F), joindre(normale_de(h, N, 0.9), normale_de(sale * 0.05, N, 0.6)), h, np.clip(0.025 + 0.012 * n1, 0.02, 0.8), 1 - 0.3 * np.clip(bord, 0, 1))
     livrer("Verre", k, N, ["SurfaceImperfections012", "SurfaceImperfections013", "SurfaceImperfections018"], None, 1.0, 1.0, plus={"Salete": sale})
+
+
+def Grille_Ventilo():
+    """Grille de ventilateur de climatiseur, une image = la grille entière (50 cm) : anneaux de fil de 3 mm soudés sur huit rayons, peinture photographiée. Rouille des soudures : carte _Usure."""
+    H = W = N
+    tx = 0.50
+    px = W / tx
+    k = source(S, "blue_metal_plate", H, W, px, 0.15, taille_m=1.2, periode=(False, False))
+    y, x = np.meshgrid((np.arange(H, dtype=F) + 0.5) / px * 1000 - 250, (np.arange(W, dtype=F) + 0.5) / px * 1000 - 250, indexing="ij")      # mm
+    r, a = np.hypot(x, y), np.arctan2(y, x)
+    fil = lambda d, q: np.sqrt(np.clip(q * q - d * d, 0, None))            # demi-rond d'un fil de rayon q
+    pas_an = 15.0
+    d = np.abs((r - 52) % pas_an - pas_an / 2)
+    an = np.where((r > 52) & (r < 232), fil(d, 1.7), 0) + 0
+    ang = (a + 0.20 * np.clip(r / 240, 0, 1)) % (np.pi / 4)                # rayons un peu vrillés, comme les vraies grilles moulées
+    dr = np.minimum(ang, np.pi / 4 - ang) * r
+    ray = np.where((r > 46) & (r < 238), fil(dr, 2.4), 0)
+    tour = fil(np.abs(r - 239), 4.2)
+    moyeu = np.where(r < 50, 3.0 + 2.0 * np.sqrt(np.clip(1 - (r / 50) ** 2, 0, 1)), 0) - 1.2 * np.exp(-((r - 30) / 1.6) ** 2)
+    h = np.maximum(np.maximum(an + 1.6 * (an > 0), ray), np.maximum(tour, moyeu)).astype(F)
+    op = (h > 0.05).astype(F)
+    soude = np.exp(-(dr / 7) ** 2) * (an > 0) * (r > 52)
+    b1, b2 = bruit(H, W, 210, 4, 4), bruit(H, W, 18, 7, 5, 0.7)
+    place = np.clip(soude * (0.35 + 0.65 * b1) * 0.8 + 0.40 * pas(0.62, 0.90, b1) * (y > 0) + 0.35 * (b2 - 0.5), 0, 1)      # soudures d'abord, puis le bas
+    l = k.c @ LUM
+    c = np.repeat((np.clip(l / l.mean(), 0.7, 1.25) * 0.62)[..., None], 3, -1)
+    c *= (0.80 + 0.20 * pas(0.0, 1.4, h))[..., None]
+    q = Couche(c.astype(F), joindre(normale_de(lisser(h, 0.7), px, 1.0), k.n), h, np.clip(0.36 + 0.22 * (b1 - 0.5) + 0.12 * (b2 - 0.5), 0.15, 0.95).astype(F), np.clip(0.55 + 0.45 * pas(0.0, 2.0, h), 0, 1).astype(F))
+    q.p = np.ones_like(q.h)
+    livrer("Grille_Ventilo", q, px, ["blue_metal_plate"], op, 1.0, 1.0, plus={"Usure": place.astype(F)})
 
 
 if __name__ == "__main__":
     a = sys.argv[1:]
-    L = ["Verre", "Tile_White", *T]
+    L = ["Verre", "Tile_White", "Grille_Ventilo", *T]
     if a and "/" in a[0]:
         i, m = map(int, a[0].split("/"))
         L = L[i::m]
@@ -171,5 +208,5 @@ if __name__ == "__main__":
         L = a
     t = time.time()
     for q in L:
-        Verre() if q == "Verre" else Tile_White() if q == "Tile_White" else une(q)
+        {"Verre": Verre, "Tile_White": Tile_White, "Grille_Ventilo": Grille_Ventilo}.get(q, lambda: une(q))()
     print(len(L), "matières en", round(time.time() - t), "s")

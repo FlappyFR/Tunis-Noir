@@ -1,0 +1,32 @@
+{
+ "nom": "Enduit_Propre",
+ "taille_m": [
+  2.4,
+  2.4
+ ],
+ "pixels": [
+  2048,
+  2048
+ ],
+ "pixels_par_m_2k": 853,
+ "profondeur_mm": 2.8,
+ "clarte": {
+  "moyenne": 217
+ },
+ "rugosite": {
+  "moyenne": 0.81,
+  "p5": 0.73,
+  "p95": 0.88
+ },
+ "cartes": [
+  "Couleur",
+  "Hauteur",
+  "Normal",
+  "Occlusion",
+  "Rugosite"
+ ],
+ "sources": [
+  "painted_plaster_wall"
+ ],
+ "note": ""
+}

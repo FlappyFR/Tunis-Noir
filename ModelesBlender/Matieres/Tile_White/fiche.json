@@ -11,10 +11,10 @@
  "pixels_par_m_2k": 2560,
  "profondeur_mm": 4.2,
  "clarte": {
-  "moyenne": 200
+  "moyenne": 204
  },
  "rugosite": {
-  "moyenne": 0.24,
+  "moyenne": 0.22,
   "p5": 0.11,
   "p95": 0.88
  },
@@ -24,7 +24,8 @@
   "Normal",
   "Occlusion",
   "Rugosite",
-  "Teinte"
+  "Teinte",
+  "Usure"
  ],
  "sources": [
   "Anc_Tile_Deco",

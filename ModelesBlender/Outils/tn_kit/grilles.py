@@ -67,13 +67,23 @@ def window_curved(S, I, w, h):
     prof = [(-0.05, z1), (-0.05, h * 0.62), (-0.09, h * 0.47), (-0.17, h * 0.3),
             (-0.25, h * 0.14), (-bulge, 0.02), (-bulge, -0.04), (-0.05, -0.1)]
     n = max(3, round((x1 - x0) / 0.12))
+    from .aides import _lisse
+    t = [sum(math.dist(prof[k], prof[k + 1]) for k in range(i)) for i in range(7)]
+    N = 26
+    ventre = [prof[0]] + [tuple(_lisse(t, [q[c] for q in prof[:7]], t[1] + (t[-1] - t[1]) * i / N) for c in (0, 1)) for i in range(N + 1)] + [prof[-1]]
     for i in range(n + 1):
         x = x0 + i * (x1 - x0) / n
-        with I.at(x, 0, 0, rz=90):                           # un seul fer cintré : pas de marche aux raccords
-            I.ruban(prof, ROD, M, d=ROD, bouts=False)
+        with I.at(x, 0, 0, rz=90):                           # un seul fer cintré à la forge : un vrai ventre rond, sans coude
+            I.ruban(ventre, ROD, M, d=ROD, bouts=False, fin=0.6)
     for k in (0, 2, 4, 5):                                   # lisses horizontales
         y, z = prof[k]
         mb.box((x0, y - 0.012, z - 0.015), (x1, y + 0.012, z + 0.015), M)
+        for i in range(n + 1 if k else 0):                        # cordon de soudure noyé sous les couches de peinture, au-dessus de chaque croisement
+            x = x0 + i * (x1 - x0) / n
+            t = 0.5 * ROD + 0.0045
+            c, d = 0.5 * ROD + 0.0005, z + 0.015
+            mb.raw([(x - t, y - 0.0115, d), (x + t, y - 0.0115, d), (x + t, y + 0.0115, d), (x - t, y + 0.0115, d), (x - c, y - c, d + 0.008), (x + c, y - c, d + 0.008), (x + c, y + c, d + 0.008), (x - c, y + c, d + 0.008)],
+                   [(0, 1, 5, 4), (1, 2, 6, 5), (3, 0, 4, 7)], [M] * 3)
     mb.box((x0, -bulge, -0.06), (x1, -0.05, -0.04), M)        # tablette (fond)
     for x in (x0, x1):                                       # écharpes latérales (raidisseurs)
         mb.beam((x, -bulge, 0.02), (x, -0.05, h * 0.47), 0.012, 0.03, M)

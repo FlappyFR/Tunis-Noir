@@ -10,16 +10,16 @@
  ],
  "pixels_par_m": 1024.0,
  "pixels_par_m_2k": 512.0,
- "profondeur_mm": 5.7,
+ "profondeur_mm": 10.1,
  "clarte": {
   "moyenne": 75,
-  "p5": 58,
-  "p95": 96
+  "p5": 61,
+  "p95": 91
  },
  "rugosite": {
-  "moyenne": 0.53,
+  "moyenne": 0.44,
   "p5": 0.26,
-  "p95": 0.81
+  "p95": 0.62
  },
  "cartes": [
   "Couleur",
@@ -32,7 +32,7 @@
   "weathered_brown_planks",
   "stained_pine"
  ],
- "note": "bois brun, vernis parti par endroits",
+ "note": "bois brun verni, propre",
  "bandes_cm": [
   0.8,
   1.0,

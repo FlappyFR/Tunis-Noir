@@ -246,3 +246,34 @@ def pane(mb, w, h, state="Intact", mat="TN_Glass", impact=None):
                 c = Vector((fx_, 0.0, fz_))                    # bascule autour du bord encore tenu
                 tilt = Matrix.Translation(c) @ Matrix.Rotation(ang, 4, axis) @ Matrix.Translation(-c)
         _shard(mb, p, y0, y1, mat, tilt)
+
+
+def carreaux(me, w, h, nx, nz):
+    """La même vitre, coupée au droit des petits bois : chaque carreau a sa propre crasse sur ses quatre bords (l'image de verre recommence à chaque carreau, retournée au hasard)."""
+    import bmesh
+    import bpy
+    nom = f"{me.name}_{nx}x{nz}"
+    if nom in bpy.data.meshes:
+        return bpy.data.meshes[nom]
+    q = me.copy()
+    q.name = nom
+    b = bmesh.new()
+    b.from_mesh(q)
+    for n, L, a in ((nx, w, 0), (nz, h, 2)):
+        for i in range(1, n):
+            c, d = [0.0, 0.0, 0.0], [0.0, 0.0, 0.0]
+            c[a], d[a] = L * i / n, 1.0
+            bmesh.ops.bisect_plane(b, geom=b.verts[:] + b.edges[:] + b.faces[:], dist=1e-5, plane_co=c, plane_no=d)
+    uv = b.loops.layers.uv.get("UVMap") or b.loops.layers.uv[0]
+    for f in b.faces:
+        m = f.calc_center_median()
+        i, k = min(nx - 1, int(m.x / w * nx)), min(nz - 1, int(m.z / h * nz))
+        r = random.Random(f"{nom}{i}{k}")
+        miroir, e, o = r.random() < 0.5, r.uniform(0.86, 1.0), r.random()
+        for l in f.loops:
+            u, v = l.vert.co.x / w * nx - i, l.vert.co.z / h * nz - k
+            u = 1 - u if miroir else u
+            l[uv].uv = (u * e + o * (1 - e), v)
+    b.to_mesh(q)
+    b.free()
+    return q

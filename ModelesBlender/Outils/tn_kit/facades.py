@@ -299,14 +299,29 @@ def portico_top(mb):
 def console_carved(mb, D, Hc, wc=0.18):
     """Console de balcon moulurée (immeubles coloniaux) : profil en quart d'ellipse, volute basse,
     tablette haute. Pivot = haut, au nu du mur, au milieu de la console (sous la dalle)."""
-    m, n = "TN_Plaster_Trim", 10
-    prof = [(0.0, 0.0), (-D, 0.0), (-D, -0.08)]
-    prof += [(-D * math.cos(math.pi / 2 * i / n), -0.08 - (Hc - 0.08) * math.sin(math.pi / 2 * i / n))
-             for i in range(1, n + 1)]
+    m, n = "TN_Plaster_Trim", 9
+    t, b = 0.045 + 0.20 * Hc, 0.085                                       # tête carrée, puis le corps se creuse et s'affine jusqu'au mur (photos)
+    a = D - 0.035
+    prof = [(0.0, 0.0), (-D, 0.0), (-D, -t + 0.02), (-a, -t)]
+    dos = [(-a + (a - b) * math.sin(math.pi / 2 * i / n), -t - (Hc - t) * (1 - math.cos(math.pi / 2 * i / n)) - 0.10 * Hc * math.sin(math.pi * i / n) * (1 - i / n)) for i in range(1, n + 1)]
+    prof += dos
+    if mb.lod < 2:                                                        # côte saillante au milieu du corps, enroulements en relief sur les deux joues : une vraie console sculptée
+        from .aides import volute
+        q = min(0.052, 0.42 * t)
+        cy, cz = -D + q + 0.022, -0.05 - q - 0.006
+        with mb.at(rz=90):
+            mb.ruban([(-a - 0.004, -t - 0.004)] + dos[:-1], 0.026, m, y=0.0, d=0.40 * wc)
+            for s in (-1, 1):
+                y = s * (wc / 2 + 0.002)
+                bas = volute(-0.09, -Hc + 0.06, 0.046, -1, 1.3, 100, 14, 0.22)
+                haut = volute(cy, cz, q, 1, 1.3, -80, 14, 0.22)
+                milieu = [(p[0] + 0.030, p[1] + 0.034) for p in dos[1:-2]]
+                mb.ruban(haut[::-1] + milieu + bas, 0.013, m, y=y, d=0.018)
+    prof += [(0.0, -Hc)]
     mb.prism(prof, -wc / 2, wc / 2, m, plane="YZ")
     mb.box((-wc / 2 - 0.02, -D - 0.03, -0.05), (wc / 2 + 0.02, 0.0, 0.0), m)          # tablette
     mb.cyl((-wc / 2 - 0.01, -0.09, -Hc + 0.06), (wc / 2 + 0.01, -0.09, -Hc + 0.06), 0.06, m, seg=12)   # volute
-    mb.cyl((-wc / 2 - 0.01, -D + 0.05, -0.11), (wc / 2 + 0.01, -D + 0.05, -0.11), 0.04, m, seg=10)
+    mb.box((-wc / 2 - 0.012, -D - 0.012, -t + 0.004), (wc / 2 + 0.012, -D + 0.10, -t + 0.034), m)      # listel sous la tête
     mb.box((-wc / 2 + 0.03, -0.04, -Hc - 0.06), (wc / 2 - 0.03, 0.0, -Hc + 0.02), m)   # goutte
 
 

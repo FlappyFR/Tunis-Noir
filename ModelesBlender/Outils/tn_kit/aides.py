@@ -6,7 +6,7 @@ import random
 
 from mathutils import Matrix, Vector
 
-from .core import MB, arc_points, d_handle
+from .core import _droits, MB, arc_points, d_handle
 
 PI = math.pi
 
@@ -30,10 +30,10 @@ def cadre(mb, x0, z0, x1, z1, y0, y1, l, mat, bas=True):
         mb.box((x0 + l, y0, z0), (x1 - l, y1, z0 + l), mat)
 
 
-def fer(mb, pts, w, mat="TN_Metal_Dark", y=0.0, d=None, bouts=True):
+def fer(mb, pts, w, mat="TN_Metal_Dark", y=0.0, d=None, bouts=True, fin=1.0):
     """Fer plat ou carré qui suit des points (x, z) dans le plan y ; section constante, angles raccordés."""
     if len(pts) > 1:
-        mb.ruban([(p[0], p[1]) for p in pts], w, mat, y=y, d=d, bouts=bouts)
+        mb.ruban([(p[0], p[1]) for p in pts], w, mat, y=y, d=d, bouts=bouts, fin=fin)
 
 
 def brut(mb, v, f, mat, lod_max=2):
@@ -70,10 +70,13 @@ def esse(x0, z0, x1, z1, r, n=7):
     return list(reversed(a)) + b
 
 
-def toile(mb, x0, x1, prof, mat, creux=0.0, vagues=0, n=8, thick=0.004, lambrequin=0.0, feston=0, decal=None):
+def toile(mb, x0, x1, prof, mat, creux=0.0, vagues=0, n=8, thick=0.004, lambrequin=0.0, feston=0, decal=None, coutures=True):
     """Toile tendue : profil (y, z) du mur vers l'avant. creux : affaissement au milieu (m) ;
     vagues : plis en largeur ; lambrequin : bande verticale au bord avant, festonnée au besoin."""
     P = list(prof)
+    if len(P) < 9:                                                        # profil repris en courbe : au moins neuf rangs, la toile tombe sans cassure
+        t = [sum(math.dist(P[k], P[k + 1]) for k in range(i)) for i in range(len(P))]
+        P = [tuple(_lisse(t, [q[c] for q in prof], t[-1] * i / 8) for c in (0, 1)) for i in range(9)]
     rows = []
     m = len(P)
     for i, (y, z) in enumerate(P):
@@ -88,21 +91,57 @@ def toile(mb, x0, x1, prof, mat, creux=0.0, vagues=0, n=8, thick=0.004, lambrequ
         rows.append(r)
     if lambrequin:
         yb = P[-1][0]
-        nn = max(n, feston * (6 if feston < 10 else 4)) if feston else n
+        gros = 2 * feston if feston else n                                # rangs du haut : deux points par feston suffisent, seul le bord du bas est découpé fin
+        nn = gros * (5 if feston and mb.lod == 0 else 1) if feston else n
         haut = [(x0 + (x1 - x0) * j / nn, yb, _interp(rows[-1], j / nn)) for j in range(nn + 1)]
         bas = []
         for j in range(nn + 1):
             u = j / nn
             d = lambrequin * (1.0 if not feston else 0.72 + 0.28 * abs(math.sin(PI * u * feston)))
             bas.append((haut[j][0], yb - 0.012 + 0.016 * math.sin(2 * PI * u * max(3, feston) * 0.62 + 1.1) + 0.007 * math.sin(2 * PI * u * max(3, feston) * 1.9), haut[j][2] - d))      # le bas flotte un peu
-        mb.grid([bas, haut], mat, thick=thick)
-    mb.grid(list(reversed(rows)), mat, thick=thick)
+        s_ = nn // gros
+        zm = lambda j: haut[j][2] - 0.5 * lambrequin
+        cle = {j: (haut[j][0], yb - 0.006 + 0.010 * math.sin(2 * PI * 1.7 * j / nn + 0.6) + 0.5 * (bas[j][1] - yb + 0.012), zm(j)) for j in range(0, nn + 1, s_)}
+        mil = [tuple(cle[j - j % s_][c] + (cle[min(nn, j - j % s_ + s_)][c] - cle[j - j % s_][c]) * (j % s_) / s_ for c in range(3)) for j in range(nn + 1)]
+        mb.grid([bas, mil], mat, thick=thick, entier=True)
+        mb.grid([mil[::s_], haut[::s_]], mat, thick=thick, entier=True)
+        if feston:                                                        # galon cousu qui suit chaque feston, d'une autre toile
+            g = "TN_Fabric_White" if mat != "TN_Fabric_White" else "TN_Fabric_Beige"
+            mb.grid([[(x, y - 0.0012, z - 0.0015) for x, y, z in bas], [(x, y - 0.0040, z + 0.002) for x, y, z in bas], [(x, y - 0.0040, z + 0.018) for x, y, z in bas], [(x, y - 0.0008, z + 0.020) for x, y, z in bas]], g, lod_max=0, entier=True)
+        else:
+            mb.grid([[(x, y - 0.0035, z + d) for x, y, z in bas] for d in (0.002, 0.026)], mat, lod_max=0)
+        hg = haut[::s_]
+        mb.grid([[(x, y - 0.005, z - 0.030) for x, y, z in hg], [(x, y - 0.010, z - 0.006) for x, y, z in hg], [(x, y + 0.004, z + 0.008) for x, y, z in hg], [(x, y + 0.040, z + 0.004 + 0.04 * _pente(P)) for x, y, z in hg]], mat, lod_max=1)      # fourreau de la barre : il passe par-dessus le bord
+    rows = _droits(rows)                                                  # même découpe pour la toile et ses coutures : elles restent posées dessus
+    rows = [list(c) for c in zip(*_droits([list(c) for c in zip(*rows)]))]
+    mb.grid(list(reversed(rows)), mat, thick=thick, entier=True)
+    if coutures and x1 - x0 > 1.0:                                        # lés cousus l'un sur l'autre tous les 80 cm environ, bords ourlés
+        k = max(2, round((x1 - x0) / 0.8))
+        for u in [0.5 * 0.022 / (x1 - x0)] + [round(q / k * n) / n for q in range(1, k)] + [1 - 0.5 * 0.022 / (x1 - x0)]:
+            l = 0.011 / (x1 - x0)
+            u = min([(q[0] - x0) / (x1 - x0) for q in rows[0]], key=lambda q: abs(q - u)) if 0.02 < u < 0.98 else u      # sur une colonne de la toile
+            mb.grid([[(x0 + (x1 - x0) * v, r[0][1], _interp(r, v) + 0.0030) for v in (u - l, u, u + l)] for r in reversed(rows)], mat, lod_max=0, entier=True)
+
+
+def _pente(P):
+    (a, b), (c, d) = P[-2], P[-1]
+    return (b - d) / max(1e-6, abs(c - a))
+
+
+def _lisse(T, V, t):
+    """Courbe douce qui passe par les points (T, V)."""
+    k = max(0, min(len(T) - 2, next((i for i in range(len(T) - 1) if t <= T[i + 1] + 1e-9), len(T) - 2)))
+    d = lambda i: (V[min(i + 1, len(V) - 1)] - V[max(i - 1, 0)]) / (T[min(i + 1, len(T) - 1)] - T[max(i - 1, 0)])
+    h = T[k + 1] - T[k]
+    s = (t - T[k]) / h
+    return V[k] * (1 + 2 * s) * (1 - s) ** 2 + d(k) * h * s * (1 - s) ** 2 + V[k + 1] * s * s * (3 - 2 * s) + d(k + 1) * h * s * s * (s - 1)
 
 
 def _interp(row, u):
-    n = len(row) - 1
-    k = min(n - 1, int(u * n))
-    f = u * n - k
+    """Hauteur du rang à la fraction u de sa largeur (points à pas quelconque)."""
+    x = row[0][0] + (row[-1][0] - row[0][0]) * u
+    k = max([i for i in range(len(row) - 1) if (x - row[i][0]) * (1 if row[-1][0] > row[0][0] else -1) >= -1e-9] or [0])
+    f = (x - row[k][0]) / (row[k + 1][0] - row[k][0])
     return row[k][2] * (1 - f) + row[k + 1][2] * f
 
 

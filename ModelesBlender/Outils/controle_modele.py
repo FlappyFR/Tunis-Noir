@@ -58,7 +58,8 @@ def image(i, carte):
     if k in IMAGES:
         return IMAGES[k]
     R = []
-    p = bpy.path.abspath(i.filepath)
+    carte = carte.replace("Usure ", "")                              # images de la matière d'usure commune
+    p = bpy.path.abspath(i.filepath, library=i.library)
     if not os.path.exists(p):
         R.append(f"image introuvable : {os.path.basename(p)}")
     else:
@@ -115,6 +116,12 @@ def matiere(m):
                     q = n.inputs[0].links[0].from_node
                     if q.type == "MAPPING":
                         px = n.image.size[0] * abs(q.inputs["Scale"].default_value[0])
+    if s not in ("TN_Water", "TN_The", "TN_Huile"):                       # l'usure est à part : réglage de l'objet, lu dans le fichier commun
+        G = {n.node_tree.name: n.node_tree for nt, n in noeuds(m.node_tree) if n.type == "GROUP" and n.node_tree}
+        if "Intensite" not in G:
+            R.append("usure non réglable")
+        elif not G["Intensite"].library:
+            R.append("usure recopiée au lieu d'être liée")
     b = next((n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None)
     if b is None:
         R.append("pas de Principled BSDF")
@@ -197,6 +204,11 @@ def piece(e, b, objs):
     for x in L:
         if not x.data.polygons:
             continue
+        k = x.get("usure")
+        if k is None or not 0 <= k <= 1:
+            R.append(f"réglage d'usure absent : {x.name}")
+        elif x is not o and not (x.animation_data and x.animation_data.drivers):
+            R.append(f"usure qui ne suit pas la pièce : {x.name}")
         if not x.data.uv_layers.active:
             R.append(f"UV absentes : {x.name}")
             continue
@@ -216,7 +228,7 @@ def piece(e, b, objs):
         R.append(f"points en double ou perdus : {dbl + seuls}")
     if inv:
         R.append(f"faces inversées : {inv}")
-    if n0 and n1 < n0 * 0.9 and not nom.startswith(DECOUPES):
+    if n0 and n1 < n0 * 0.9 and n0 - n1 > 4 and not nom.startswith(DECOUPES):                # quatre triangles : le bord ébréché d’une plaque, pas une coupe inutile
         R.append(f"fusion possible : {n0} -> {n1}")
     net = []
     for k, (a, u) in aires.items():

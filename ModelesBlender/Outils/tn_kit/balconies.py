@@ -22,7 +22,8 @@ def rail_anchor(name, start, direction, length):
 
 def slab_rect(mb, W, D, mat="TN_Concrete", thick=SLAB):
     mb.box((0, -D, -thick), (W, 0, 0), mat)
-    mb.box((0.02, -D + 0.02, 0.0), (W - 0.02, 0, 0.015), "TN_Tile_Floor")
+    mb.box((0.02, -D + 0.075, 0.0), (W - 0.02, 0, 0.015), "TN_Tile_Floor")
+    mb.prism([(-D + 0.075, 0.0), (-D + 0.020, 0.0), (-D + 0.0155, 0.004), (-D + 0.0165, 0.010), (-D + 0.022, 0.015), (-D + 0.075, 0.015)], 0.02, W - 0.02, "TN_Marble_White", plane="YZ")      # nez de marbre arrondi au bord du carrelage
 
 
 def drip_edge(mb, W, D, sides=True):
@@ -54,7 +55,7 @@ def build_balconies(kit):
     # 2. Poutre de rive retombante
     W, D = 3.0, 1.0
     mb = MB()
-    slab_rect(mb, W, D)
+    slab_rect(mb, W, D, "TN_Plaster_Trim")      # rive peinte comme la façade (photos)
     mb.box((0, -D, -0.4), (W, -D + 0.15, -SLAB), "TN_WallPaint")
     mb.box((0, -D, -0.4), (0.15, 0, -SLAB), "TN_WallPaint")
     mb.box((W - 0.15, -D, -0.4), (W, 0, -SLAB), "TN_WallPaint")
@@ -105,13 +106,16 @@ def build_balconies(kit):
     # 8. Sur consoles
     W, D = 3.0, 1.0
     mb = MB()
-    slab_rect(mb, W, D)
+    slab_rect(mb, W, D, "TN_Plaster_Trim")      # rive peinte comme la façade (photos)
     from .facades import console_carved
     for x in (0.3, 1.5, 2.7):                                             # vraies consoles moulurées : tablette, quart d'ellipse, volute, goutte
         with mb.at(x, 0.0, -SLAB):
-            console_carved(mb, D - 0.13, 0.75 - SLAB - 0.06, 0.16)
-    mb.box((-0.02, -D - 0.02, -SLAB - 0.04), (W + 0.02, -D + 0.05, -SLAB + 0.02), "TN_Plaster_Trim")
-    mb.box((-0.012, -D - 0.012, -0.035), (W + 0.012, -D + 0.02, -0.004), "TN_Plaster_Trim")      # listel sous le carrelage
+            console_carved(mb, D - 0.13, 0.75 - SLAB - 0.06, 0.16)      # corps creusé, tête carrée
+    a = [math.pi / 2 * i / 5 for i in range(6)]
+    b = -SLAB - 0.04
+    mb.prism([(-D + 0.05, b), (-D + 0.004, b)] + [(-D + 0.004 - 0.024 * math.sin(q), b + 0.026 * (1 - math.cos(q))) for q in a[1:]] + [(-D - 0.020, b + 0.036), (-D - 0.013, b + 0.038)]
+             + [(-D + 0.002 - 0.015 * math.cos(q), b + 0.038 + 0.026 * math.sin(q)) for q in a[1:]] + [(-D + 0.05, b + 0.064)], -0.02, W + 0.02, "TN_Plaster_Trim", plane="YZ")      # quart de rond, filet, cavet : une moulure tirée au gabarit
+    mb.prism([(-D + 0.02, -0.037), (-D - 0.002, -0.037)] + [(-D + 0.002 - 0.014 * math.sin(2 * q), -0.0205 - 0.0165 * math.cos(2 * q)) for q in a[1:]] + [(-D + 0.02, -0.004)], -0.012, W + 0.012, "TN_Plaster_Trim", plane="YZ")      # boudin sous le carrelage
     add("Corbels_W300_D100", mb, ["balcony", "corbels", "decorative", "traditional"], dict(width=W, depth=D),
         std_anchors(W, D))
 
@@ -119,7 +123,7 @@ def build_balconies(kit):
     for covered in (False, True):
         W, D = 3.0, 1.0
         mb = MB()
-        slab_rect(mb, W, D)
+        slab_rect(mb, W, D, "TN_Plaster_Trim")      # rive peinte comme la façade (photos)
         hh = 2.85
         for x0 in (0.0, W - 0.15):
             mb.box((x0, -D, -SLAB), (x0 + 0.15, 0, hh if covered else 1.1), "TN_WallPaint")

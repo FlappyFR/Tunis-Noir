@@ -10,16 +10,16 @@
  ],
  "pixels_par_m": 1024.0,
  "pixels_par_m_2k": 512.0,
- "profondeur_mm": 3.6,
+ "profondeur_mm": 7.0,
  "clarte": {
-  "moyenne": 214,
-  "p5": 202,
-  "p95": 222
+  "moyenne": 216,
+  "p5": 208,
+  "p95": 223
  },
  "rugosite": {
-  "moyenne": 0.37,
+  "moyenne": 0.35,
   "p5": 0.21,
-  "p95": 0.55
+  "p95": 0.49
  },
  "cartes": [
   "Couleur",
@@ -33,7 +33,7 @@
   "Plastic013A (ambientCG)",
   "painted_plaster_wall"
  ],
- "note": "aluminium laqué, PVC et plastique : poussière, rayures, crasse aux angles ; teinte libre",
+ "note": "aluminium laqué, PVC et plastique : fines rayures, propre : la crasse est une matière à part ; teinte libre",
  "bandes_cm": [
   0.8,
   1.0,

@@ -1,8 +1,115 @@
 {
   "SHUT_PersienneFlap_WM120x130": [
-    {"note": 10, "recu": false, "manque": "arêtes trop parfaites, écailles sans épaisseur, usure coupée net et répétée d'une lame à l'autre, brillance uniforme, pas de cadre dormant, deux vantaux de la même teinte"}
+    {
+      "note": 10,
+      "recu": false,
+      "manque": "arêtes trop parfaites, écailles sans épaisseur, usure coupée net et répétée d'une lame à l'autre, brillance uniforme, pas de cadre dormant, deux vantaux de la même teinte"
+    },
+    {
+      "note": 13,
+      "recu": true,
+      "manque": "quelques écailles sans cause en pleine lame, brillance encore trop égale, tringle trop lisse"
+    }
   ],
   "DOOR_ArchedBlue_D2150x240": [
-    {"note": 9, "recu": false, "manque": "échelle fausse (vantaux de 1,55 m sous l'imposte), facettes sur l'arc et l'anneau, écailles floues et sans cause, imposte trop simple"}
+    {
+      "note": 9,
+      "recu": false,
+      "manque": "échelle fausse (vantaux de 1,55 m sous l'imposte), facettes sur l'arc et l'anneau, écailles floues et sans cause, imposte trop simple"
+    },
+    {
+      "note": 12,
+      "recu": false,
+      "manque": "arc trop plat et à facettes, bord de l'encadrement trop droit, écailles semées au milieu des panneaux et trop minces"
+    },
+    {
+      "note": 12,
+      "recu": false,
+      "manque": "courbes à facettes de près (arc d'enduit, éventail), texture coupée net sur le montant gauche, panneaux du bas trop intacts"
+    }
+  ],
+  "WIN_TallWhite_WM120x130": [
+    {
+      "note": 12,
+      "recu": false,
+      "manque": "écailles et assemblages sans profondeur, saleté des vitres qui ignore les petits bois, appui trop lisse"
+    },
+    {
+      "note": 11,
+      "recu": false,
+      "manque": "l'appui ne se lit pas comme du marbre, le reflet des vitres est trop déformé, fibre du bois trop forte et cadre trop simple"
+    }
+  ],
+  "RAIL_Grille_Window_Curved_WM120x130": [
+    {
+      "note": 12,
+      "recu": false,
+      "manque": "relief et brillance du fer trop timides, rouille au hasard au lieu des jonctions, croisements sans soudure ni crasse"
+    },
+    {
+      "note": 11,
+      "recu": false,
+      "manque": "ventre des barreaux en ligne brisée, écailles comme gravées au trait, rouille qui commence net en pleine face"
+    }
+  ],
+  "DET_AC_Split_Large": [
+    {
+      "note": 9,
+      "recu": false,
+      "manque": "brillance uniforme (0), grille plate avec des stries, tôle floue de près, tuyau sans raccord"
+    },
+    {
+      "note": 11,
+      "recu": false,
+      "manque": "collerette à facettes, même groupe de taches deux fois, tuyaux coupés dans le vide"
+    }
+  ],
+  "AWN_Folding_W240": [
+    {
+      "note": 8,
+      "recu": false,
+      "manque": "plis peints et non en relief (0), brillance uniforme (0), bords de toile sans ourlet ni couture"
+    },
+    {
+      "note": 8,
+      "recu": false,
+      "manque": "le coffre ne ressemble pas à de l'aluminium (brillance 0), plis flous, festons à facettes"
+    }
+  ],
+  "BALC_Corbels_W300_D100": [
+    {
+      "note": 9,
+      "recu": false,
+      "manque": "brillance uniforme (0), bandeau de béton qui ressemble à de l'écorce, ligne en dents de scie sur les moulures, flanc des consoles nu"
+    },
+    {
+      "note": 9,
+      "recu": false,
+      "manque": "écailles cernées d'un trait noir, consoles trop simples, grain étiré sur les moulures"
+    }
+  ],
+  "FACADE_Band_Cornice_Modillions_W300": [
+    {
+      "note": 9,
+      "recu": false,
+      "manque": "arêtes coupantes et contour trop droit (0), profil trop simple, relief et couleur des écailles mal accordés"
+    },
+    {
+      "note": 9,
+      "recu": false,
+      "manque": "écailles sans épaisseur, moulures plates aux contours trop droits, grain trop gros et écailles en double"
+    }
+  ],
+  "GARAGE_Front_BlueShutter_SH280x270": [
+    {
+      "note": 9,
+      "recu": false,
+      "manque": "tablier plat (lames sans volume réel), rouille des lames répétée et sans cause, coffre trop simple et trop net"
+    },
+    {
+      "note": 12,
+      "recu": false,
+      "manque": "coupures verticales dans la peinture, rouille sans coulure, lames trop parfaites et bleu trop neuf"
+    }
   ]
 }

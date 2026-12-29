@@ -46,7 +46,7 @@ JEUX = {
     "Metal_Galvanized": _j(AC, "Metal014", 1.2, prof=0.03), "Rust": _j(AC, "Rust003", 1.0, prof=0.15),
     "Shutter_Steel": _j(PH, "painted_metal_shutter", 2.0, True, prof=1.2), "Shutter_Rusty": _j(PH, "rusted_shutter", 1.8, prof=1.2),
     "Corrugated": _j(PH, "corrugated_iron", 1.12, prof=1.8), "Corrugated_Old": _j(AC, "CorrugatedSteel005", 1.8, prof=2.0),
-    "Grille_Curtain": _j(AC, "SheetMetal002", 0.4, True, prof=0.2, detoure=True),
+    "Grille_Curtain": _j(AC, "SheetMetal002", 0.4, True, prof=0.2, detoure=True), "Grille_Ventilo": _j(AC, "SheetMetal002", 1.0, True, prof=0.2, detoure=True),
     "Fence_Mesh": _j(AC, "Fence003", 0.6, prof=0.3, detoure=True), "Fence_Welded": _j(AC, "Fence008A", 1.0, True, prof=0.3, detoure=True),
     # bois
     "Paint_Door": _j(AC, "PaintedWood001", 1.0, True, prof=0.15, rot=True), "Wood_Shutter": _j(AC, "PaintedWood008A", 1.2, True, prof=0.2, rot=True),
@@ -57,7 +57,7 @@ JEUX = {
     "Plastic_Dark": _j(AC, "Plastic018A", 0.6, True, prof=0.03), "Plastic_Tank": _j(AC, "Plastic008", 0.8, True, prof=0.02),
     "Solar_Panel": _j(AC, "SolarPanel003", 1.3, prof=0.05), "Rubber": _j(AC, "Rubber004", 0.75, True, prof=0.05),
     # tissus, vannerie
-    "Fabric_Canvas": _j(AC, "Fabric061", 0.2, True, prof=0.05), "Fabric_Stripes": _j(AC, "Fabric076", 1.0, prof=0.05),
+    "Fabric_Canvas": _j(AC, "Fabric061", 0.12, True, prof=0.05), "Fabric_Stripes": _j(AC, "Fabric076", 1.0, prof=0.05),
     "Fabric_Check": _j(AC, "Fabric055", 0.5, prof=0.05), "Fabric_Check_Blue": _j(AC, "Fabric056", 0.5, prof=0.05),
     "Fabric_Linen": _j(PH, "rough_linen", 0.5, True, prof=0.05), "Fabric_Towel": _j(PH, "terry_cloth", 0.5, True, prof=0.2),
     "Rug": _j(AC, "Carpet015", 0.6, prof=0.4), "Rug_Pattern": _j(AC, "Carpet005", 0.8, prof=0.4),
@@ -97,6 +97,7 @@ MATIERES = {
     "TN_Tile_Floor": _m("M_Tile_Floor", "Tile_Floor", rug=0.4),
     "TN_Tile_Roof_Green": _m("M_Tile_Roof", "Roof_Glazed", (0.13, 0.42, 0.24), rug=0.35),
     "TN_Alu_Frame": _m("M_Aluminium", "Aluminium", (0.92, 0.92, 0.91), rug=0.4),
+    "TN_Alu_Coffre": _m("M_Aluminium_Brut", "Aluminium", (0.80, 0.81, 0.82), rug=0.3),
     "TN_Alu_Dark": _m("M_Aluminium_Dark", "Aluminium_Dark", (0.24, 0.24, 0.25), metal=0.7, rug=0.4),
     "TN_Glass": _m("M_Glass", None, (0.86, 0.91, 0.89), rug=0.02, alpha=0.12),
     "TN_Glass_Frosted": _m("M_Glass_Frosted", None, (0.88, 0.90, 0.90), rug=0.45, alpha=0.65),
@@ -174,6 +175,7 @@ MATIERES = {
     "TN_Shutter_Alu": _m("M_Shutter_Alu", "Shutter_Steel", (0.30, 0.30, 0.31), metal=0.5, rug=0.4, taille=1.0),
     "TN_Corrugated": _m("M_Corrugated", "Corrugated", metal=0.7, rug=0.5),
     "TN_Corrugated_Old": _m("M_Corrugated_Old", "Corrugated_Old", metal=None, rug=0.7),
+    "TN_Grille_Ventilo": _m("M_Grille_Ventilo", "Grille_Ventilo", (0.80, 0.785, 0.735), rug=0.5),
     "TN_Grille_Curtain": _m("M_Grille_Curtain", "Grille_Curtain", (0.62, 0.64, 0.65), metal=0.8, rug=0.4),
     "TN_Net": _m("M_Net", "Fence_Mesh", (0.12, 0.30, 0.34), rug=0.9, taille=1.1),
     # --- bois --- #

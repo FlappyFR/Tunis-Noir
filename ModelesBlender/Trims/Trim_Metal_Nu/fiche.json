@@ -10,14 +10,14 @@
  ],
  "pixels_par_m": 1024.0,
  "pixels_par_m_2k": 512.0,
- "profondeur_mm": 3.2,
+ "profondeur_mm": 6.1,
  "clarte": {
-  "moyenne": 180,
-  "p5": 170,
+  "moyenne": 183,
+  "p5": 173,
   "p95": 192
  },
  "rugosite": {
-  "moyenne": 0.55,
+  "moyenne": 0.56,
   "p5": 0.33,
   "p95": 0.85
  },
@@ -34,7 +34,7 @@
   "Metal014 (ambientCG)",
   "rust_coarse_01"
  ],
- "note": "métal nu : galva, zinc, laiton ; oxyde blanc et rouille aux arêtes ; teinte libre",
+ "note": "métal nu : galva, zinc, laiton ; léger oxyde blanc, propre : la rouille est une matière à part ; teinte libre",
  "bandes_cm": [
   0.8,
   1.0,

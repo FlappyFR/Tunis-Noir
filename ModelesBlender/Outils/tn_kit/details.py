@@ -5,25 +5,101 @@ from .core import MB, arc_points
 from .roofs import dish
 
 
+def groupe_clim(mb, w, h, d, fer):
+    """Groupe extérieur : caisson de tôle peinte aux coins ronds, capot rapporté, bouche ronde avec son hélice au fond et sa grille de fils devant, équerres boulonnées, tuyaux isolés tenus au mur."""
+    B, G, N = "TN_Metal_White", "TN_Metal_Galva", "TN_Plastic_Black"
+    y1, y0 = -0.12, -0.12 - d                                              # dos, face
+    z0, z1 = 0.066, 0.04 + h
+    X, r = w / 2, 0.028
+    yf = y0 + 0.004                                                        # la tôle est en retrait sous le capot
+    zc = z0 + (z1 - z0) * 0.49
+    R = min(0.235, (z1 - z0) / 2 - 0.055)
+    xc = -X + R + 0.055
+    # flancs : du dos au bord de la face, coin rond compris
+    for s in (-1, 1):
+        prof = [(s * (X - 0.003), y1)] + [(s * (X - 0.003 - r + r * math.cos(a)), yf + r - r * math.sin(a)) for a in [math.pi / 2 * i / 4 for i in range(5)]]
+        rg = prof if s > 0 else prof
+        rg = rg[::-1] if s > 0 else rg
+        mb.grid([[(x, y, z) for x, y in rg] for z in (z0, z1 - 0.024)], B)
+    a0, a1, b0, b1 = -X + 0.003 + r, X - 0.003 - r, z0, z1 - 0.024
+    # face percée d'un rond : l'anneau rejoint le rectangle, sans coupe inutile
+    n = 40 if mb.lod == 0 else 20
+    C = [(xc + R * math.cos(2 * math.pi * i / n), zc + R * math.sin(2 * math.pi * i / n)) for i in range(n)]
+    x2 = xc + R + 0.030
+
+    def bord(i):
+        a = 2 * math.pi * i / n
+        c, s = math.cos(a), math.sin(a)
+        t = min([((x2 if c > 0 else a0) - xc) / c] if abs(c) > 1e-6 else [9e9])
+        u = ((b1 if s > 0 else b0) - zc) / s if abs(s) > 1e-6 else 9e9
+        k = min(t, u)
+        return (xc + c * k, zc + s * k)
+    V, F4 = [(x, yf, z) for x, z in C] + [(*(bord(i)[0:1]), yf, bord(i)[1]) for i in range(n)], []
+    for i in range(n):
+        F4.append((n + i, n + (i + 1) % n, (i + 1) % n, i))
+    coins = {}
+    for cx, cz in ((x2, b1), (a0, b1), (a0, b0), (x2, b0)):               # les quatre coins du rectangle
+        a = math.atan2(cz - zc, cx - xc) % (2 * math.pi)
+        i = int(a / (2 * math.pi) * n) % n
+        V.append((cx, yf, cz))
+        F4.append((n + i, len(V) - 1, n + (i + 1) % n))
+    mb.raw(V, F4, [B] * len(F4))
+    mb.box((x2, yf, b0), (a1, yf + 0.012, b1), B)                          # panneau de droite, emboîté : il se démonte pour l'entretien
+    mb.box((x2 + 0.030, yf - 0.004, b0 + (b1 - b0) * 0.52), (a1 - 0.012, yf, b1 - 0.045), B)
+    for i in range(5):                                                     # ouïes embouties
+        z = b0 + 0.075 + i * 0.036
+        mb.box((x2 + 0.034, yf - 0.005, z), (a1 - 0.016, yf, z + 0.011), B, lod_max=0)
+    # bouche : lèvre roulée, fourreau, fond noir, hélice, grille
+    L = lambda q, y: [(xc + q * math.cos(2 * math.pi * i / n), y, zc + q * math.sin(2 * math.pi * i / n)) for i in range(n + 1)]
+    mb.grid([L(R + 0.016, yf), L(R + 0.010, yf - 0.007), L(R + 0.001, yf - 0.006), L(R - 0.004, yf + 0.010), L(R - 0.004, yf + 0.095)], B)
+    yb = yf + 0.095
+    mb.raw(L(R - 0.004, yb)[:n], [tuple(range(n - 1, -1, -1))], ["TN_Metal_Dark"])
+    mb.cyl((xc, yb, zc), (xc, yf + 0.030, zc), 0.048, N, seg=12)
+    for k in range(3):                                                     # pales vrillées
+        P = []
+        for i, q in enumerate((0.045, 0.45 * R, 0.80 * R, 0.93 * R)):
+            m, o = math.radians(120 * k + 18), (0.42, 0.46, 0.44, 0.34)[i]
+            P.append([(xc + q * math.cos(m + o * t), yf + 0.060 - 0.026 * t, zc + q * math.sin(m + o * t)) for t in (-1, 0, 1)])
+        mb.grid(P, "TN_Metal_Dark", thick=0.003, lod_max=0)
+        mb.grid([[p[0], p[0], p[2]] for p in (P[0], P[0], P[-1], P[-1])], N, lod_min=1)
+    g = R + 0.002
+    mb.card([(xc - g, yf - 0.013, zc - g), (xc + g, yf - 0.013, zc - g), (xc + g, yf - 0.013, zc + g), (xc - g, yf - 0.013, zc + g)], "TN_Grille_Ventilo", uv=(0.012, 0.012, 0.988, 0.988))
+    mb.box((-X, y0, z1 - 0.026), (X, y1, z1), B)                           # capot, il déborde de la tôle
+    mb.box((-X + 0.004, y0 + 0.002, z0 - 0.022), (X - 0.004, y1, z0 + 0.004), B)      # bac
+    mb.box((-X + 0.012, y1 - 0.010, z0), (X - 0.012, y1 - 0.004, z1 - 0.026), "TN_Metal_Dark")      # serpentin, côté mur
+    for x, z in ((a0 + 0.012, b0 + 0.014), (a0 + 0.012, b1 - 0.014), (x2 + 0.014, b1 - 0.014), (x2 + 0.014, b0 + 0.014), (a1 - 0.010, b1 - 0.014), (a1 - 0.010, b0 + 0.014)):
+        mb.cyl((x, yf + 0.001, z), (x, yf - 0.0035, z), 0.006, G, seg=6, lod_max=0)
+    # équerres : bras, montant, jambe de force, boulons, patins
+    for x in (-X + 0.12, X - 0.12):
+        mb.box((x - 0.021, y0 - 0.02, 0.0), (x + 0.021, 0.0, 0.034), fer)
+        mb.box((x - 0.021, -0.034, -0.30), (x + 0.021, 0.0, 0.0), fer)
+        mb.beam((x, -0.020, -0.25), (x, y0 + 0.055, 0.004), 0.030, 0.026, fer)
+        for y in (y0 + 0.045, y1 - 0.045):
+            mb.box((x - 0.030, y - 0.026, 0.034), (x + 0.030, y + 0.026, z0 - 0.022), "TN_Rubber", lod_max=1)
+        for z in (-0.265, -0.06):
+            mb.cyl((x, -0.034, z), (x, -0.045, z), 0.010, G, seg=6, lod_max=0)
+    # liaisons : deux tubes sous mousse et un câble, du robinet au mur, puis le long du mur sous des colliers
+    xt = X - 0.055
+    for k, (q, e, mat) in enumerate(((0.0, 0.0185, "TN_Plastic_White"), (0.038, 0.0135, "TN_Plastic_White"), (-0.028, 0.006, N))):
+        x = xt - q
+        o = [0.004 * math.sin(2.1 * i + 1.7 * k) for i in range(9)]
+        P = [(x, y1 + 0.004, 0.185 + 0.045 * k), (x, -0.075, 0.180 + 0.040 * k), (x + 0.004, -0.042, 0.150 + 0.03 * k), (x, -0.004 - e, 0.085 + 0.02 * k)]
+        P += [(x + o[i], -0.003 - e, z) for i, z in enumerate((-0.10, -0.33, -0.56, -0.78))]
+        P += [(x + o[5], -0.012 - e, -0.90), (x + o[5], -0.024 - 0.5 * e, -1.0 + 1.5 * e), (x + o[5], 0.0, -1.0 + e)]      # coude : les tubes rentrent dans le mur
+        mb.sweep(P, e, mat, seg=8)
+    for z in (-0.06, -0.52, -0.93):
+        mb.box((xt - 0.062, -0.046, z), (xt + 0.040, 0.0, z + 0.018), G, lod_max=1)
+    mb.box((xt - 0.066, -0.006, -0.9995), (xt + 0.044, 0.0, -0.925), "TN_Plaster_Patch", lod_max=1)      # trou rebouché au mortier
+    mb.box((xt - 0.060, y1 - 0.006, 0.150), (xt + 0.030, y1 + 0.006, 0.310), G, lod_max=0)      # platine des robinets
+
+
 def build(kit):
     add = lambda v, mb, tags, meta=None: kit.add("Details", v, mb, tags=["detail"] + tags, meta=meta or {})
 
     # --- Climatiseurs (unités extérieures split) -------------------------- #
     for name, (w, h, d) in (("AC_Split_Small", (0.78, 0.55, 0.28)), ("AC_Split_Large", (0.95, 0.7, 0.34))):
         mb = MB()
-        y0 = -0.12
-        hc = min(h, w * 0.63 * 1.06)                                       # caisson scanné, à ses proportions ; il repose sur des patins
-        with mb.at(0, y0 - d / 2, 0.04 + h - hc):
-            mb.scan("TN_Scan_clim" if "Small" in name else "TN_Scan_clim_rouille", (w, d, hc))
-        for x in (-w / 2 + 0.10, w / 2 - 0.10):
-            mb.box((x - 0.03, y0 - d + 0.03, 0.04), (x + 0.03, y0 - 0.03, 0.04 + h - hc), "TN_Rubber")
-        for x in (-w / 2 + 0.08, w / 2 - 0.08):
-            mb.box((x - 0.02, y0, 0.0), (x + 0.02, 0.0, 0.04), "TN_Metal_Galva")
-            mb.beam((x, -0.005, -0.25), (x, y0 - d + 0.02, 0.0), 0.03, 0.03, "TN_Metal_Galva")
-            mb.box((x - 0.02, -0.02, -0.3), (x + 0.02, 0.0, 0.04), "TN_Metal_Galva")
-        mb.box((-w / 2 + 0.02, y0 - d - 0.02, 0.0), (w / 2 - 0.02, y0, 0.04), "TN_Metal_Galva")
-        mb.cyl((w / 2 - 0.05, y0, 0.2), (w / 2 - 0.05, -0.01, 0.2), 0.012, "TN_Plastic_White", seg=6)
-        mb.cyl((w / 2 - 0.05, -0.012, 0.2), (w / 2 - 0.05, -0.012, -1.0), 0.025, "TN_Plastic_White", seg=8)
+        groupe_clim(mb, w, h, d, "TN_Metal_Galva" if "Small" in name else "TN_Metal_Grey")
         add(name, mb, ["ac", "split", "wall_mounted"], dict(min_height=1.8, needs_clear_width=w + 0.2))
 
     # Climatiseur de fenêtre (caisson traversant, posé sur l'appui)

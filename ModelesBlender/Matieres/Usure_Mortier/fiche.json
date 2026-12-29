@@ -1,0 +1,32 @@
+{
+ "nom": "Usure_Mortier",
+ "taille_m": [
+  1.2,
+  1.2
+ ],
+ "pixels": [
+  2048,
+  2048
+ ],
+ "pixels_par_m_2k": 1707,
+ "profondeur_mm": 3.7,
+ "clarte": {
+  "moyenne": 157
+ },
+ "rugosite": {
+  "moyenne": 0.93,
+  "p5": 0.84,
+  "p95": 0.97
+ },
+ "cartes": [
+  "Couleur",
+  "Hauteur",
+  "Normal",
+  "Occlusion",
+  "Rugosite"
+ ],
+ "sources": [
+  "brushed_concrete"
+ ],
+ "note": ""
+}

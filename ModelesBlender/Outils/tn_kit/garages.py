@@ -51,11 +51,41 @@ CAISSON = {"TN_Shutter_Steel": GALVA, "TN_Shutter_Steel_Blue": PAINT, "TN_Shutte
 
 
 def roller_slats(mb, x0, x1, z0, z1, y, pitch=0.08, depth=0.02, mat="TN_Shutter_Steel", bottom=None, missing=()):
-    """Tablier de z1 (sous le coffre) à z0. bottom(x) : bord bas oblique (rideau sorti de son guide)."""
-    if bottom is None:
-        mb.box((x0, y, z0), (x1, y + depth, z1), mat)
-    else:
+    """Tablier de z1 (sous le coffre) à z0 : de vraies lames bombées, agrafées l'une à l'autre. De loin, moins de lames et moins de pans. bottom(x) : bord bas oblique (rideau sorti de son guide)."""
+    if mb.mode == "collision":
+        return
+    if bottom is not None:
         mb.prism([(x0, bottom(x0)), (x1, bottom(x1)), (x1, z1), (x0, z1)], y, y + depth, mat)
+        return
+    H = z1 - z0
+    n = max(3, round(H / max(pitch, 0.04)))
+    f = depth * 0.95                                                      # la lame reste dans l'épaisseur du tablier : la pièce garde ses dimensions
+    if pitch < 0.06:
+        P = [(0.0, 1.0), (0.10, 0.36), (0.50, 0.0), (0.90, 0.36), (1.0, 1.0)]
+    else:
+        P = [(0.0, 1.0), (0.07, 0.42), (0.30, 0.06), (0.66, 0.0), (0.92, 0.36), (1.0, 1.0)]
+    import random
+    r = random.Random(f"{x0:.3f}|{x1:.3f}|{z0:.3f}|{mat}")
+    choc = (z0 + r.uniform(0.35, 0.75), x0 + (x1 - x0) * r.uniform(0.22, 0.78), 0.16, 0.24)      # un coup de pied ancien : trois ou quatre lames enfoncées au même endroit
+    xs = [0.0, 0.16, 0.34, 0.5, 0.66, 0.84, 1.0]
+    for nv, m, prof in ((0, n, P), (1, n, [P[0], P[len(P) // 2], P[-1]]), (2, max(2, n // 3), [P[0], P[len(P) // 2], P[-1]])):
+        p = H / m
+        for i in range(m):
+            za = z0 + i * p
+            jx, jy, jz = ((r.gauss(0, 0.0022), r.uniform(-0.0024, 0.0024), r.gauss(0, 0.0016)) if nv == 0 and 0 < i < m - 1 else (0.0, 0.0, 0.0))      # lames fatiguées : l'une pend d'un côté, l'autre sort un peu de l'alignement
+            touche = nv == 0 and pitch >= 0.06 and x1 - x0 > 1.2 and abs(za + p / 2 - choc[0]) < 0.17
+            rangs = []
+            for t, d in prof:
+                z = za + t * p
+                if touche:
+                    c = [choc[1] + (u - 0.5) * 0.9 for u in xs]
+                    c = [x0] + [min(x1 - 0.02, max(x0 + 0.02, q)) for q in c] + [x1]
+                    rangs.append([(q, y + f * d + depth * 0.62 * math.exp(-((q - choc[1]) / choc[3]) ** 2 - ((z - choc[0]) / choc[2]) ** 2), z - 0.006 * math.exp(-((q - choc[1]) / choc[3]) ** 2 - ((z - choc[0]) / choc[2]) ** 2)) for q in c])
+                else:
+                    rangs.append([(x0, y + f * d + (jy if 0 < t < 1 else 0), z + (jz + jx if 0 < t < 1 else 0)), (x1, y + f * d + (jy if 0 < t < 1 else 0), z + (jz - jx if 0 < t < 1 else 0))])
+            if nv:                                                        # le niveau allégé garde un rang sur (nv + 1) : on répète pour garder le bombé
+                rangs = [q for q in rangs[:-1] for _ in range(nv + 1)] + [rangs[-1]]
+            mb.grid(rangs, mat, lod_min=nv, lod_max=nv)
 
 
 def roller_parts(asm, x0, x1, ztop, zbot, y, box, guides, slat_mat="TN_Shutter_Steel", depth=0.02, pitch=0.08,
@@ -64,7 +94,20 @@ def roller_parts(asm, x0, x1, ztop, zbot, y, box, guides, slat_mat="TN_Shutter_S
     mouvements) ; sinon géométrie de l'état demandé."""
     bx0, by0, bz0, bx1, by1, bz1 = box
     b = asm.part("Box", collision="bbox")
-    b.box((bx0, by0, bz0), (bx1, by1, bz1), CAISSON.get(slat_mat, slat_mat) if not grille else GALVA)
+    cm = CAISSON.get(slat_mat, slat_mat) if not grille else GALVA
+    if bx1 - bx0 > 1.6 and bz1 - bz0 > 0.2:                               # caisson de tôle : deux flancs, tôles rapportées, joint couvert, plis haut et bas, vis
+        e = 0.008
+        b.box((bx0, by0 + e, bz0 + 0.004), (bx1, by1, bz1 - 0.004), cm)
+        b.box((bx0, by0, bz0), (bx1, by0 + e + 0.004, bz0 + 0.028), cm)
+        b.box((bx0, by0, bz1 - 0.024), (bx1, by0 + e + 0.004, bz1), cm)
+        xm = bx0 + (bx1 - bx0) * 0.46
+        for q, l in ((bx0 + 0.022, 0.022), (xm, 0.026), (bx1 - 0.022, 0.022)):
+            b.box((q - l, by0 + 0.002, bz0 + 0.028), (q + l, by0 + e + 0.004, bz1 - 0.024), cm, lod_max=1)
+        for q in (bx0 + 0.022, xm - 0.014, xm + 0.014, bx1 - 0.022):
+            for z in (bz0 + 0.055, (bz0 + bz1) / 2, bz1 - 0.055):
+                b.cyl((q, by0 - 0.0015, z), (q, by0 + 0.003, z), 0.0055, GALVA, seg=6, lod_max=0)
+    else:
+        b.box((bx0, by0, bz0), (bx1, by1, bz1), cm)
     g = asm.part("Guides", collision=None)
     for gx0, gx1 in guides:
         g.box((gx0, y - 0.02, zbot), (gx1, y + depth + 0.02, ztop), DARK)
@@ -111,6 +154,12 @@ def roller_parts(asm, x0, x1, ztop, zbot, y, box, guides, slat_mat="TN_Shutter_S
         if lock:
             cx = (x0 + x1) / 2
             bar.box((cx - 0.05, y - 0.015, zfinal + 0.01), (cx + 0.05, y - 0.005, zfinal + 0.04), DARK)
+            bar.cyl((cx, y - 0.019, zfinal + 0.025), (cx, y - 0.014, zfinal + 0.025), 0.0105, "TN_Metal_Brass", seg=10, lod_max=0)      # barillet
+            for s in (-1, 1):                                             # verrous de côté et poignées de tirage
+                q = cx + s * (L / 2 - 0.16)
+                bar.box((q - 0.045, y - 0.013, zfinal + 0.014), (q + 0.045, y - 0.005, zfinal + 0.036), GALVA, lod_max=1)
+                q = cx + s * 0.42
+                bar.box((q - 0.055, y - 0.016, zfinal + 0.030), (q + 0.055, y - 0.004, zfinal + 0.046), DARK, lod_max=1)
     else:
         bar.rod((x0, y + depth / 2, bottom_fn(x0) + 0.025), (x1, y + depth / 2, bottom_fn(x1) + 0.025),
                 0.05, depth + 0.015, DARK, step=0.5)

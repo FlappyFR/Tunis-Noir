@@ -118,11 +118,20 @@ def bandeau_ceramique(mb, W, tuile="TN_Tile_Blue"):
 
 
 def modillons(mb, W):
-    corniche(mb, 0, W, [(0.03, 0), (0.03, 0.22), (0.30, 0.22), (0.33, 0.25), (0.33, 0.31), (0.30, 0.33)], TRIM)
+    q = [math.pi / 2 * i / 5 for i in range(6)]
+    corniche(mb, 0, W, [(0.030, 0)] + [(0.030 + 0.018 * math.sin(math.pi * k / 8), 0.018 - 0.018 * math.cos(math.pi * k / 8)) for k in range(1, 8)] + [(0.030, 0.036)] + [(0.024 + 0.006 * math.cos(a), 0.038 + 0.014 * math.sin(a)) for a in q[2:]]      # boudin
+             + [(0.024, 0.165)] + [(0.048 - 0.024 * math.cos(a), 0.165 + 0.030 * math.sin(a)) for a in q[1:]] + [(0.058, 0.196), (0.058, 0.220), (0.286, 0.220), (0.286, 0.258), (0.292, 0.262)]      # cavet, larmier
+             + [(0.292 + 0.019 * (1 - math.cos(a)), 0.262 + 0.020 * math.sin(a)) for a in q[1:]] + [(0.311 + 0.015 * math.sin(a), 0.282 + 0.020 * (1 - math.cos(a))) for a in q[1:]] + [(0.33, 0.304), (0.33, 0.322), (0.322, 0.33)], TRIM)      # doucine
     n = round(W / 0.5)
+    S = [(-0.022, 0.22), (-0.262, 0.22), (-0.262, 0.190), (-0.250, 0.172), (-0.226, 0.162), (-0.192, 0.157), (-0.158, 0.146), (-0.130, 0.124), (-0.112, 0.096), (-0.094, 0.070), (-0.066, 0.054), (-0.022, 0.050)]      # console en S
     for i in range(n):
         x = (i + 0.5) * W / n
-        mb.prism([(-0.28, 0.22), (-0.03, 0.22), (-0.03, 0.03), (-0.09, 0.04), (-0.14, 0.12), (-0.26, 0.16)], x - 0.05, x + 0.05, TRIM, plane="YZ")
+        mb.prism(S, x - 0.046, x + 0.046, TRIM, plane="YZ")
+        mb.box((x - 0.058, -0.272, 0.202), (x + 0.058, -0.03, 0.2195), TRIM)
+        for k in range(1, 5):                                             # denticules serrés entre deux modillons, comme sur les vieilles façades
+            y = x + (k - 2.5) * 0.084 + 0.5 * W / n
+            if y + 0.02 < W:
+                mb.box((y - 0.021, -0.080, 0.166), (y + 0.021, -0.02, 0.2195), TRIM)
 
 
 def genoise(mb, W):

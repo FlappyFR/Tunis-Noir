@@ -142,11 +142,42 @@ def _prim(fn):
     return wrapper
 
 
+def _droits(R, angle=0.052, fleche=0.004):
+    """Retire les rangs où aucun point ne tourne de plus de 3 degrés ni ne s'écarte de 4 mm du chemin droit."""
+    out, i = [R[0]], 1
+    saute = []
+    while i < len(R) - 1:
+        droit = True
+        for a, p, b in zip(out[-1], R[i], R[i + 1]):
+            a, p, b = Vector(a), Vector(p), Vector(b)
+            u, v, w = p - a, b - p, b - a
+            if u.length < 1e-6 or v.length < 1e-6 or w.length < 1e-6 or u.angle(v) > angle:
+                droit = False
+                break
+        if droit:
+            for q in saute + [R[i]]:
+                for a, p, b in zip(out[-1], q, R[i + 1]):
+                    a, w = Vector(a), Vector(b) - Vector(a)
+                    if (Vector(p) - a - w * ((Vector(p) - a).dot(w) / w.length_squared)).length > fleche:
+                        droit = False
+                        break
+                if not droit:
+                    break
+        if droit:
+            saute.append(R[i])
+        else:
+            out.append(R[i])
+            saute = []
+        i += 1
+    return out + [R[-1]]
+
+
 class MB:
     def __init__(self, lod=0, mode="render", front_only=False, no_back=False):
         self.v, self.f, self.fm, self.fs, self.mats = [], [], [], [], []
         self.auto_faces = []          # faces dont l'orientation est recalculée (prismes)
         self.fton = {}                # nappes : (numéro du rameau, nuance)
+        self.fseg = {}                # nombre de côtés des formes tournées, par face
         self.fnor = {}                # normales imposées par face (feuillages : houppe éclairée comme un volume)
         self.fuv = {}                 # UV1 imposés par face (surfaces de révolution lisses)
         self.stack = [Matrix.Identity(4)]
@@ -177,7 +208,7 @@ class MB:
         if rayon and seg > 4:                                              # assez de côtés pour rester à 2 mm du vrai rond
             vrai = math.pi / math.acos(max(0.2, 1 - reglages.FLECHE / max(rayon, 0.004)))
             c = reglages.COUPE_ROND
-            seg = max(5, round(min(max(seg, vrai), 32) * c), min(round(vrai), 12 if rayon > 0.09 else 8 if rayon > 0.03 else 5))
+            seg = max(5, round(min(max(seg, vrai), 32) * c), min(round(vrai), 12 if rayon > 0.09 else 8 if rayon > 0.03 else 7 if rayon > 0.012 and c > 0.85 else 5))
         else:
             seg = min(seg, reglages.COTES) if seg <= 14 else max(8, round(seg * reglages.RONDEUR))
         r = LOD_RULES[self.lod]
@@ -526,7 +557,7 @@ class MB:
             self.fuv[len(self.f) - 1] = [tuple(q) for q in u]
 
     @_prim
-    def grid(self, rows, mat, thick=0.0, smooth=True, closed=False):
+    def grid(self, rows, mat, thick=0.0, smooth=True, closed=False, entier=False):
         """Nappe libre (toile, tapis, tôle courbe, coque) : rows = lignes de points 3D de même longueur,
         du bas vers le haut, vues de face de gauche à droite. thick > 0 : deux faces décalées + chants."""
         if self.mode == "collision":
@@ -536,6 +567,9 @@ class MB:
             out = list(seq[::k])
             return out if (len(seq) - 1) % k == 0 else out + [seq[-1]]
         R = [garde(r) for r in garde(rows)]
+        if smooth and not entier:                                         # rang ou colonne qui ne tourne pas : inutile, on le retire en entier (jamais de morceaux inégaux)
+            R = _droits(R)
+            R = [list(c) for c in zip(*_droits([list(c) for c in zip(*R)]))]
         n, m = len(R), len(R[0])
         F = [self._add(r) for r in R]
         # UV continus en mètres : longueur le long des lignes et des colonnes
@@ -571,8 +605,8 @@ class MB:
             B.append(self._add([tuple(Vector(R[i][j]) - (nor[i][j].normalized() if nor[i][j].length else Vector((0, 1, 0))) * thick) for j in range(m)]))
         for i in paires(n):
             for j in paires(m):
-                self.face([B[i] + j + 1, B[i] + j, B[i + 1] + j, B[i + 1] + j + 1], mat, smooth)
-                self.fuv[len(self.f) - 1] = [uv(i, j + 1), uv(i, j), uv(i + 1, j), uv(i + 1, j + 1)]
+                self.face([B[i] + j, B[i + 1] + j, B[i + 1] + j + 1, B[i] + j + 1], mat, smooth)      # même premier coin que devant : même diagonale, le dos ne perce jamais la face
+                self.fuv[len(self.f) - 1] = [uv(i, j), uv(i + 1, j), uv(i + 1, j + 1), uv(i, j + 1)]
         for j in paires(m):
             self.face([F[0] + j + 1, F[0] + j, B[0] + j, B[0] + j + 1], mat)
             self.face([F[n - 1] + j, F[n - 1] + j + 1, B[n - 1] + j + 1, B[n - 1] + j], mat)
@@ -730,6 +764,8 @@ class MB:
             for i in range(seg):
                 j = (i + 1) % seg
                 self.face([a + i, a + j, b + j, b + i], mat, smooth)
+                if smooth:
+                    self.fseg[len(self.f) - 1] = seg
                 if unwrap:
                     ki = (i - i0) % seg
                     ra, rb = max(profile[ri][0], 1e-4), max(profile[ri + 1][0], 1e-4)
@@ -807,7 +843,7 @@ class MB:
             self.face([b + i for i in f], m)
 
     @_prim
-    def ruban(self, pts, w, mat="TN_Metal_Dark", y=0.0, d=None, bouts=True):
+    def ruban(self, pts, w, mat="TN_Metal_Dark", y=0.0, d=None, bouts=True, fin=1.0):
         """Fer plat ou carré qui suit des points (x, z) dans le plan y ; angles raccordés, points en trop retirés selon le budget."""
         if self.mode == "collision":
             return
@@ -820,7 +856,17 @@ class MB:
         if n_tours(P) > 0.45:                                              # volute, rond : douze côtés par tour au moins de près
             demi = 0.5 * max(max(p.x for p in P) - min(p.x for p in P), max(p.y for p in P) - min(p.y for p in P))
             tol = min(tol, reglages.ROND * (1 + 1.6 * self.lod) * demi)
-        P = _alleger(P, tol)
+        r0, c0 = 0.0, None
+        if ferme:                                                          # rond parfait : ses côtés restent égaux
+            c0 = sum(P[:-1], Vector((0.0, 0.0))) / (len(P) - 1)
+            q = [(p - c0).length for p in P]
+            r0 = max(q) if max(q) - min(q) < 0.02 * max(q) and len(P) > 7 else 0.0
+        if r0:
+            m = max(6, round(math.pi / math.acos(1 - min(0.13, tol * fin / r0))))
+            s, t = 1 if (P[0] - c0).cross(P[1] - c0) > 0 else -1, math.atan2(P[0].y - c0.y, P[0].x - c0.x)
+            P = [c0 + Vector((r0 * math.cos(t + s * 2 * math.pi * k / m), r0 * math.sin(t + s * 2 * math.pi * k / m))) for k in range(m + 1)]
+        else:
+            P = _alleger(P, tol * fin)
         if ferme:
             P = P[:-1]
         n = len(P)

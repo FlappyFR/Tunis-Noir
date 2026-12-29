@@ -80,12 +80,12 @@ def profil(H, w_px, marge_px, rayon_px, graine, irregul=0.35):
         e = e + 1.5 * np.clip((coup - 0.66) / 0.34, 0, 1) ** 1.3 * (0.35 + large)   # quelques coups, bords fondus
         d = d - np.maximum(e, 0)[None, :] * irregul * rayon_px * 1.25
         r = rayon_px * (0.62 + 0.75 * L(240, 51, 3))                        # l'arrondi change de place en place
-        cote.append(np.clip(d, 0, 1e4))
+        cote.append(d)
         ray.append(np.broadcast_to(r[None, :], d.shape))
     r = np.where(cote[0] < cote[1], ray[0], ray[1])
     d = np.minimum(*cote)
-    q = np.clip(r - d, 0, r)
-    return d, -(r - np.sqrt(np.maximum(r ** 2 - q ** 2, 0)))
+    q = np.clip(r - d, 0, 0.72 * r)                                         # rond jusqu'à 46°, puis pente droite jusqu'au bord : jamais de marche qui dessine une ligne en dents de scie
+    return np.clip(d, 0, 1e4), -(r - np.sqrt(np.maximum(r ** 2 - q ** 2, 0))) - 1.04 * np.clip(0.28 * r - d, 0, 1.6 * r)
 
 
 def neutre(t, peint, cible=0.62):
@@ -189,9 +189,9 @@ def bois_peint():
         l = k.c @ LUM
         k.c = np.repeat(np.clip(0.70 + (l - 0.70) * 0.55 * (1 - ecl), 0.52, 0.80)[..., None], 3, -1)
         poil = B(5, 8, 4, 0.7, 26.0) - 0.5
-        k.h = k.h * 0.30 + w.h * 0.55 + poil * 0.16
-        k.n = joindre(joindre(adoucir(k.n, 0.55 ), adoucir(w.n, 0.60)), normale_de(np.pad(poil * 0.16, ((2, 2), (0, 0)), "edge"), PX, 1.0)[2:-2])
-        k.r = np.clip(0.50 + 0.16 * (fin - 0.5) + 0.14 * (zone - 0.5) + 0.05 * bord, 0.34, 0.74)
+        k.h = k.h * 0.26 + w.h * 0.40 + poil * 0.10                         # la peinture bouche une partie du fil : on le devine, ce n'est pas du bois flotté
+        k.n = joindre(joindre(adoucir(k.n, 0.48 ), adoucir(w.n, 0.42)), normale_de(np.pad(poil * 0.10, ((2, 2), (0, 0)), "edge"), PX, 1.0)[2:-2])
+        k.r = np.clip(0.44 + 0.16 * (fin - 0.5) + 0.28 * (zone - 0.5) + 0.04 * bord, 0.24, 0.72)
         k.c = k.c * (0.95 + 0.10 * zone)[..., None]
         k.o = np.clip(w.o * 0.5 + 0.5, 0, 1) * np.clip(occlusion(np.pad(k.h, ((30, 30), (0, 0)), "edge"), PX, 0.8)[30:-30], 0, 1)
         k.c = k.c * (0.78 + 0.22 * k.o)[..., None]
@@ -210,13 +210,11 @@ def bois_verni():
         zone, fil, fin = B(170, 3, 4, 0.6, 3.0), B(14, 4, 4, 0.7, 9.0), B(26, 5, 5, 0.7, 2.0)
         w.r = np.clip(w.r * 0.4 + 0.52, 0.6, 0.95)
         v.r = np.clip(0.44 + 0.22 * (fin - 0.5) + 0.22 * (zone - 0.5), 0.26, 0.7)
-        mas = np.clip(pas(0.50, 0.85, zone * 0.7 + fil * 0.3) + bord * 0.8 * pas(0.35, 0.65, fil), 0, 1)
-        mas = np.clip(dechirer(mas, g + 40, 4.0, 1.2), 0, 1)
-        s, _ = melanger(w, v, mas, 0.3, PX, nettete=0.8, ombre=0.15)
+        s = v                                                             # vernis entier : là où il est parti, c'est la matière d'usure à part
         s.c = s.c * (0.86 + 0.28 * zone)[..., None]
         s.o = np.clip(s.o * occlusion(np.pad(s.h, ((30, 30), (0, 0)), "edge"), PX, 0.8)[30:-30], 0, 1)
         return s
-    feuille("Trim_Bois_Verni", faire, 3.6, ["weathered_brown_planks", "stained_pine"], "bois brun, vernis parti par endroits", metal=False)
+    feuille("Trim_Bois_Verni", faire, 3.6, ["weathered_brown_planks", "stained_pine"], "bois brun verni, propre", metal=False)
 
 
 def _rouille(k=4):
@@ -247,18 +245,11 @@ def metal_peint():
         k.m, k.p = np.zeros_like(k.h), np.ones_like(k.h)
         k.h = k.h + (pin - 0.5) * 0.40                                    # couches de peinture épaisses, au pinceau
         k.n = joindre(k.n, adoucir(normale_de(np.pad((pin - 0.5) * 0.40, ((2, 2), (0, 0)), "edge"), PX, 1.0)[2:-2], 1.0))
-        k.r = np.clip(0.45 + 0.20 * (zone - 0.5) + 0.18 * (fin - 0.5) + 0.08 * bord, 0.3, 0.68)
-        piq = np.clip(q.m * pas(0.70, 0.97, zone), 0, 1)                    # piqûres : la rouille perce la peinture par petits points
-        piq = pas(0.30, 0.72, dechirer(piq, g + 40, 1.6, 0.9))
-        halo = np.clip(lisser(np.pad(piq, ((24, 24), (0, 0)), "edge"), 5)[24:-24] * 1.3, 0, 1) * 0.6
-        k.c = k.c * (1 - halo[..., None] * (1 - np.array([0.80, 0.50, 0.30], F)))
-        k.h = k.h + halo * 0.35
-        k.n = joindre(k.n, normale_de(np.pad(halo * 0.45, ((2, 2), (0, 0)), "edge"), PX, 1.0)[2:-2])
-        s, _ = melanger(b, k, piq, 0.4, PX, nettete=0.30, ombre=0.10)
-        s.p = pas(0.04, 0.34, lisser(s.p, 1.0))
+        k.r = np.clip(0.34 + 0.34 * (zone - 0.5) + 0.16 * (fin - 0.5) + 0.04 * bord, 0.16, 0.66)
+        s = k                                                             # base propre : la rouille vient de la matière d'usure commune (Usure.blend), jamais d'ici
         s.o = np.clip(s.o * occlusion(np.pad(s.h, ((30, 30), (0, 0)), "edge"), PX, 0.8)[30:-30], 0, 1)
         return s
-    feuille("Trim_Metal_Peint", faire, 3.0, ["green_metal_rust", "rusty_metal_02", "rusty_metal_04", "rust_coarse_01"], "fer peint au pinceau en plusieurs couches, rouille aux arêtes ; teinte libre", bord_mm=2.5, metal=False)
+    feuille("Trim_Metal_Peint", faire, 3.0, ["green_metal_rust", "rusty_metal_02", "rusty_metal_04", "rust_coarse_01"], "fer peint au pinceau en plusieurs couches, propre : la rouille est une matière à part ; teinte libre", bord_mm=2.5, metal=False)
 
 
 # --------------------------------------------------------------------------- #
@@ -311,13 +302,8 @@ def metal_nu():
         k.c = k.c * (1 - ox[..., None] * 0.6) + 0.42 * ox[..., None] * 0.6
         k.r = np.clip(0.40 + 0.16 * (fin - 0.5) + 0.22 * (zone - 0.5) + 0.32 * ox - 0.10 * rayure + 0.06 * bord, 0.24, 0.85)
         b.m, b.p = np.zeros_like(k.h), np.zeros_like(k.h)
-        mas = np.clip(bord * pas(0.72, 0.92, zone) * pas(0.45, 0.72, fin) * 1.1 + pas(0.95, 1.0, zone * 0.85 + fin * 0.15), 0, 1)
-        halo = np.clip(lisser(np.pad(mas, ((24, 24), (0, 0)), "edge"), 6)[24:-24] * 1.2, 0, 1) * 0.5
-        k.c = k.c * (1 - halo[..., None] * (1 - np.array([0.82, 0.55, 0.36], F)))
-        k.m = k.m * (1 - 0.6 * halo)
-        s, _ = melanger(b, k, mas, 0.12, PX, nettete=0.4, ombre=0.15)
-        return _oc(s)
-    feuille("Trim_Metal_Nu", faire, 2.2, ["Metal014 (ambientCG)", "rust_coarse_01"], "métal nu : galva, zinc, laiton ; oxyde blanc et rouille aux arêtes ; teinte libre", bord_mm=2.0, metal=True)
+        return _oc(k)                                                     # base propre : pas de rouille ici
+    feuille("Trim_Metal_Nu", faire, 2.2, ["Metal014 (ambientCG)", "rust_coarse_01"], "métal nu : galva, zinc, laiton ; léger oxyde blanc, propre : la rouille est une matière à part ; teinte libre", bord_mm=2.0, metal=True)
 
 
 def lisse():
@@ -334,7 +320,7 @@ def lisse():
         k, s = p.prendre(H, g + 1), d1.prendre(H, g + 2)
         zone, fin, ray, cou = B(260, 3, 4, 0.6), B(14, 4, 5, 0.72), B(4, 5, 3, 0.7, 60.0), B(9, 6, 4, 0.6, 0.12)
         rayure = pas(0.76, 0.88, ray) * pas(0.45, 0.75, B(340, 7))
-        crasse = np.clip(s.m * 0.16 * pas(0.35, 0.8, zone) + 0.8 * bord * pas(0.35, 0.7, B(120, 8)) * (0.4 + 0.6 * fin) + 0.35 * pas(0.62, 0.9, cou) * pas(0.5, 0.8, zone), 0, 1) * 0.6
+        crasse = np.zeros_like(k.h)                                       # base propre : la crasse vient des masques de la pièce
         ton = np.array([0.42, 0.37, 0.30], F)
         k.c = k.c * (0.95 + 0.10 * zone)[..., None] * (1 - 0.10 * rayure[..., None])
         k.c = k.c * (1 - crasse[..., None]) + k.c * ton * 1.35 * crasse[..., None]
@@ -342,7 +328,7 @@ def lisse():
         k.n = joindre(k.n, adoucir(s.n, 0.25))
         k.r = np.clip(0.34 + 0.12 * (fin - 0.5) + 0.20 * (zone - 0.5) + 0.38 * crasse + 0.12 * rayure, 0.2, 0.85)
         return _oc(k, 0.5)
-    feuille("Trim_Lisse", faire, 2.6, ["Plastic013A (ambientCG)", "painted_plaster_wall"], "aluminium laqué, PVC et plastique : poussière, rayures, crasse aux angles ; teinte libre", bord_mm=4.0, irregul=0.05, metal=False)
+    feuille("Trim_Lisse", faire, 2.6, ["Plastic013A (ambientCG)", "painted_plaster_wall"], "aluminium laqué, PVC et plastique : fines rayures, propre : la crasse est une matière à part ; teinte libre", bord_mm=4.0, irregul=0.05, metal=False)
 
 
 def bois_brut():
@@ -368,7 +354,7 @@ def bois_brut():
     feuille("Trim_Bois_Brut", faire, 4.0, ["weathered_planks", "Wood086"], "bois brut grisé, fendu, arêtes émoussées", metal=False)
 
 
-def _mineral(nom, base, dessous, cible, cible2, note, rayon, bord_mm, part, rug=0.86, peint=True, prof=2.0, k1=2, casse=6.0, joints=0.0):
+def _mineral(nom, base, dessous, cible, cible2, note, rayon, bord_mm, part, rug=0.86, peint=True, prof=2.0, k1=2, casse=6.0, joints=0.0, eclats=1.0, veines=1.0, doux=1.0):
     a, m = Tuile(base, k1, prof), Tuile(dessous, 2, 3.0)
     a.t.moyenne(cible)
     m.t.moyenne(cible2)
@@ -380,25 +366,30 @@ def _mineral(nom, base, dessous, cible, cible2, note, rayon, bord_mm, part, rug=
         b.h = b.h + (gros - 0.5) * 3.0
         b.n = joindre(b.n, normale_de(np.pad((gros - 0.5) * 3.0, ((2, 2), (0, 0)), "edge"), PX, 0.8)[2:-2])
         b.r, b.m, b.p = np.clip(0.93 + (fin - 0.5) * 0.08, 0.8, 0.98), np.zeros_like(k.h), np.zeros_like(k.h)
+        if doux != 1.0:                                                   # enduit taloché, pierre polie : le grain du scan est presque effacé
+            k.n = adoucir(k.n, doux)
         k.m, k.p = np.zeros_like(k.h), np.ones_like(k.h) * (1.0 if peint else 0.0)
         # éclats sur les arêtes et quelques plaques, jamais partout
-        mas = np.clip(bord * pas(0.54, 0.76, gros) * pas(0.52, 0.85, zone) * 1.2 + pas(1 - part, 1 - part * 0.35, zone * 0.62 + gros * 0.30 + fin * 0.08), 0, 1)
-        voile = pas(0.45, 0.85, B(120, 6, 6, 0.7)) * 0.5
+        mas = np.zeros_like(k.h)                                          # base propre : ni éclat ni crasse, ils viennent de la matière d'usure à part
+        voile = pas(0.45, 0.85, B(120, 6, 6, 0.7)) * (0.08 if doux < 0.5 else 0.14)
+        if veines != 1.0:                                                 # marbre : les veines du scan, plus franches
+            mo = np.array([lisser(np.pad(k.c[..., q], ((40, 40), (0, 0)), "edge"), 40)[40:-40] for q in range(3)]).transpose(1, 2, 0)
+            k.c = np.clip(mo + (k.c - mo) * veines - 0.05 * np.clip(mo.mean() - k.c, 0, 1) * veines, 0.05, 0.95).astype(F)
         k.c = k.c * (0.92 + 0.14 * zone)[..., None] * (1 - voile[..., None] * np.array([0.10, 0.13, 0.18], F))
-        k.r = np.clip(rug + (k.r - k.r.mean()) * 0.8 + 0.10 * (fin - 0.5) + 0.14 * (zone - 0.5), 0.12, 0.97)
-        s, _ = melanger(b, k, mas, casse, PX, nettete=0.8, ombre=0.16)
+        k.r = np.clip(rug + (k.r - k.r.mean()) * 0.8 + 0.12 * (fin - 0.5) + 0.26 * (zone - 0.5), 0.12, 0.97)
+        s, _ = melanger(b, k, mas * eclats, casse, PX, nettete=0.8, ombre=0.16)
         _oc(s)
         s.c = s.c * (0.78 + 0.22 * s.o)[..., None]
         return s
-    feuille(nom, faire, rayon, [base, dessous], note, irregul=0.8, bord_mm=bord_mm, metal=False)
+    feuille(nom, faire, rayon, [base, dessous], note, irregul=0.12 if doux < 0.5 else 0.35, bord_mm=bord_mm, metal=False)
 
 
 def enduit():
-    _mineral("Trim_Enduit", "painted_plaster_wall", "brushed_concrete", (222, 219, 211), (172, 162, 146), "moulures et encadrements d'enduit peint : arêtes ébréchées, mortier dessous ; teinte libre", 7.0, 9.0, 0.05, casse=2.5, prof=1.6)
+    _mineral("Trim_Enduit", "painted_plaster_wall", "brushed_concrete", (222, 219, 211), (172, 162, 146), "moulures et encadrements d'enduit peint : arêtes ébréchées, mortier dessous ; teinte libre", 7.0, 9.0, 0.05, rug=0.58, casse=2.5, prof=0.35, eclats=0.0, doux=0.34)      # peinte : les éclats viennent tous des plaques communes, relief et couleur vont ensemble
 
 
 def beton():
-    _mineral("Trim_Beton", "brushed_concrete", "chipped_concrete", (142, 137, 129), (128, 119, 108), "béton et ciment : arêtes cassées, granulats", 7.0, 14.0, 0.09, rug=0.88, peint=False, casse=7.0, prof=2.5)
+    _mineral("Trim_Beton", "concrete_floor_worn_001", "chipped_concrete", (166, 160, 150), (142, 133, 121), "béton et ciment : arêtes cassées, granulats", 7.0, 14.0, 0.012, rug=0.86, peint=False, casse=4.0, prof=2.0, eclats=0.55)
 
 
 def pierre():
@@ -406,7 +397,7 @@ def pierre():
 
 
 def marbre():
-    _mineral("Trim_Marbre", "Anc_Marble_White", "brushed_concrete", (206, 203, 197), (186, 180, 170), "marbre de seuil et d'appui : poli, arêtes usées, taches", 4.0, 6.0, 0.02, rug=0.30, peint=False, casse=1.5, prof=0.2)
+    _mineral("Trim_Marbre", "Anc_Marble_White", "brushed_concrete", (206, 203, 197), (186, 180, 170), "marbre de seuil et d'appui : poli, arêtes usées, taches", 4.0, 6.0, 0.02, rug=0.22, peint=False, casse=0.5, prof=0.12, eclats=0.0, veines=2.6, doux=0.30)
 
 
 if __name__ == "__main__":

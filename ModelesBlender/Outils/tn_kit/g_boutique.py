@@ -261,7 +261,7 @@ def caisse(mb, f):
     if f in ("Melon", "Watermelon"):
         mar.gros_fruits(mb, r, -0.235, -0.155, 0.235, 0.155, 0.015, f, 2 if f == "Melon" else 1)
     elif f:
-        mar.tas(mb, r, -0.236, -0.156, 0.236, 0.156, 0.135, f, 0.05, 6, 4)
+        mar.tas(mb, r, -0.236, -0.156, 0.236, 0.156, 0.135, f, 0.05, 6, 4, 6 if f != "Pepper" else 0)
 
 
 def _bac(mb, L, W, H, mat, e=0.01):
@@ -281,7 +281,7 @@ def etal(mb, kind, W=2.0):
                 f = ("Orange", "Tomato", "Lemon", "Pepper", "Apple", "Onion", "Pepper", "Orange", "Lemon", "Fig", "Tomato", "Apple")[i * 4 + j]
                 with mb.at(-W / 2 + 0.25 + j * 0.5, y, z, rx=14):
                     cageot(mb, 0.47, 0.33, 0.12)
-                    mar.tas(mb, r, -0.225, -0.155, 0.225, 0.155, 0.10, f, 0.055, 4, 3, 2 if f != "Pepper" else 0)
+                    mar.tas(mb, r, -0.225, -0.155, 0.225, 0.155, 0.10, f, 0.055, 4, 3, 5 if f != "Pepper" else 0)
         for x in (-W / 2 + 0.03, 0, W / 2 - 0.03):
             mb.beam((x, -0.72, 0), (x, -0.72, 0.44), 0.05, 0.05, "TN_Wood_Planks")
             mb.beam((x, 0.36, 0), (x, 0.36, 0.86), 0.05, 0.05, "TN_Wood_Planks")
@@ -439,7 +439,7 @@ def charrette(mb, kind):
         mb.box((-0.65, -0.33, 0.70), (0.10, 0.33, 0.84), D)
         mb.box((-0.62, -0.30, 0.822), (0.07, 0.30, 0.826), "TN_Charbon")
         for i in range(15):                                                      # grille
-            mb.rod((-0.62, -0.28 + i * 0.04, 0.848), (0.07, -0.28 + i * 0.04, 0.848), 0.006, 0.006, "TN_Rust")
+            mb.rod((-0.62, -0.28 + i * 0.04, 0.848), (0.07, -0.28 + i * 0.04, 0.848), 0.006, 0.006, "TN_Metal_Dark")
         for i in range(12):
             y = -0.235 + (i % 6) * 0.094
             x = -0.50 + (i // 6) * 0.30

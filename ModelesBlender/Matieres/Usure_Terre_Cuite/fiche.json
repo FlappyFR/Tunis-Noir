@@ -1,0 +1,32 @@
+{
+ "nom": "Usure_Terre_Cuite",
+ "taille_m": [
+  0.5,
+  0.5
+ ],
+ "pixels": [
+  2048,
+  2048
+ ],
+ "pixels_par_m_2k": 4096,
+ "profondeur_mm": 1.8,
+ "clarte": {
+  "moyenne": 131
+ },
+ "rugosite": {
+  "moyenne": 0.86,
+  "p5": 0.77,
+  "p95": 0.96
+ },
+ "cartes": [
+  "Couleur",
+  "Hauteur",
+  "Normal",
+  "Occlusion",
+  "Rugosite"
+ ],
+ "sources": [
+  "Anc_Terracotta"
+ ],
+ "note": ""
+}

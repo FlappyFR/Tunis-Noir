@@ -1,0 +1,35 @@
+{
+ "nom": "Grille_Ventilo",
+ "taille_m": [
+  1.0,
+  1.0
+ ],
+ "pixels": [
+  2048,
+  2048
+ ],
+ "pixels_par_m_2k": 4096,
+ "profondeur_mm": 4.9,
+ "clarte": {
+  "moyenne": 190
+ },
+ "rugosite": {
+  "moyenne": 0.37,
+  "p5": 0.23,
+  "p95": 0.5
+ },
+ "cartes": [
+  "Couleur",
+  "Hauteur",
+  "Normal",
+  "Occlusion",
+  "Opacite",
+  "Rugosite",
+  "Teinte",
+  "Usure"
+ ],
+ "sources": [
+  "blue_metal_plate"
+ ],
+ "note": ""
+}

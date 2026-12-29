@@ -163,12 +163,43 @@ class Fil:
     def __exit__(self, *a):
         for w in self.c:
             bpy.data.objects.remove(w, do_unlink=True)
-        for o, L in self.m:
+        for o, L in reversed(self.m):                                     # deux objets peuvent partager le même maillage : on rend les matières dans l’ordre inverse
             for s, m in zip(o.material_slots, L):
                 s.material = m
 
 
+def regler(objs, k):
+    """Usure de la pièce entière, de 0 à 1 (le mur d'essai garde la sienne)."""
+    for o in objs:
+        r = o
+        while r.parent:
+            r = r.parent
+        for q in {o, r}:
+            if "usure" in q:
+                q["usure"] = float(k)
+                q.update_tag()
+    bpy.context.view_layer.update()
+
+
+def assembler(P, cols, sortie):
+    """Colonne par colonne : une seule image, les morceaux sont retirés."""
+    import numpy as np
+    import OpenImageIO as oiio
+    A = [oiio.ImageBuf(p).get_pixels(oiio.UINT8)[..., :3] for p in P]
+    n = len(P) // cols
+    img = np.concatenate([np.concatenate(A[c * n:(c + 1) * n], 0) for c in range(cols)], 1)
+    b = oiio.ImageBuf(oiio.ImageSpec(img.shape[1], img.shape[0], 3, oiio.UINT8))
+    b.set_pixels(oiio.ROI(), img)
+    b.specmod().attribute("CompressionQuality", 88)
+    b.write(sortie)
+    for p in P:
+        os.remove(p)
+
+
 def rendre(sc, cam, chemin):
+    for o in sc.objects:                                                  # faces lisses peu nombreuses : évite les fausses lignes d’ombre du moteur de rendu
+        if o.type == "MESH":
+            o.cycles.shadow_terminator_geometry_offset, o.cycles.shadow_terminator_offset = 0.12, 0.08
     sc.camera = cam
     sc.render.filepath = chemin
     t = time.time()
@@ -215,6 +246,7 @@ def fond(trou, larg=7.0, haut=4.2, ep=0.25):
     masques(me, lambda p: (0, 0, max(0.0, 1 - p.z / 0.55) * 0.75, 0))
     me.materials.append(groupes.mur("Examen_Enduit", "Enduit_Casse", "Brique_Restes", k2=True))
     o = bpy.data.objects.new("Fond_Enduit", me)
+    o["usure"] = groupes.NORMALE
     bpy.context.scene.collection.objects.link(o)
     return o
 
@@ -289,10 +321,19 @@ def photographier(sc, nom, objs, sortie, vues, mur=True, vise=None, dist=3.0, me
     bpy.data.objects["Cube_1m"].location = (max(xs + 0.45, hi.x + 0.9), avant - 1.1, 0)
     bpy.data.objects["Panneau_Gris_18"].location = (xs - 0.05, avant - 0.62, 0.22)
     for v in vues:
-        ch = os.path.join(sortie, {"50cm": "2_50cm", "3m": "3_3m", "15m": "4_15m", "gris": "5_gris", "fil": "6_fil_de_fer", "sans": "7_sans_relief", "depl": "8_deplacement", "60m": "9_60m"}[v] + ".jpg")
+        ch = os.path.join(sortie, {"50cm": "2_50cm", "3m": "3_3m", "15m": "4_15m", "gris": "5_gris", "fil": "6_fil_de_fer", "sans": "7_sans_relief", "usure": "10_usure", "depl": "8_deplacement", "60m": "9_60m"}[v] + ".jpg")
         R.hide_render = v not in ("3m", "15m", "60m")
         if v in ("50cm", "3m", "15m", "60m"):
             temps[v] = rendre(sc, cams[v], ch)
+        elif v == "usure":                                                # la même pièce à 0, 0,4 et 1 : en haut à 3 m, en bas à 50 cm
+            P = []
+            for k in (0.0, 0.4, 1.0):
+                regler(objs, k)
+                for c in ("3m", "50cm"):
+                    P.append(ch[:-4] + f"_{c}_{k}.jpg")
+                    temps[f"usure {k} {c}"] = rendre(sc, cams[c], P[-1])
+            regler(objs, groupes.NORMALE)
+            assembler(P, 3, ch)
         elif v == "gris":
             with Gris(objs):
                 temps[v] = rendre(sc, cams["50cm"], ch)

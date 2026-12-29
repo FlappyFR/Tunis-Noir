@@ -1,0 +1,32 @@
+{
+ "nom": "Usure_Bois",
+ "taille_m": [
+  1.3,
+  1.3
+ ],
+ "pixels": [
+  2048,
+  2048
+ ],
+ "pixels_par_m_2k": 1575,
+ "profondeur_mm": 2.3,
+ "clarte": {
+  "moyenne": 118
+ },
+ "rugosite": {
+  "moyenne": 0.92,
+  "p5": 0.82,
+  "p95": 0.97
+ },
+ "cartes": [
+  "Couleur",
+  "Hauteur",
+  "Normal",
+  "Occlusion",
+  "Rugosite"
+ ],
+ "sources": [
+  "Wood086"
+ ],
+ "note": ""
+}

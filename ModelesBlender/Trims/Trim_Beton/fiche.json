@@ -10,15 +10,15 @@
  ],
  "pixels_par_m": 1024.0,
  "pixels_par_m_2k": 512.0,
- "profondeur_mm": 16.6,
+ "profondeur_mm": 17.7,
  "clarte": {
-  "moyenne": 131,
-  "p5": 103,
-  "p95": 161
+  "moyenne": 158,
+  "p5": 144,
+  "p95": 170
  },
  "rugosite": {
-  "moyenne": 0.87,
-  "p5": 0.76,
+  "moyenne": 0.85,
+  "p5": 0.69,
   "p95": 0.97
  },
  "cartes": [
@@ -29,7 +29,7 @@
   "Rugosite"
  ],
  "sources": [
-  "brushed_concrete",
+  "concrete_floor_worn_001",
   "chipped_concrete"
  ],
  "note": "béton et ciment : arêtes cassées, granulats",

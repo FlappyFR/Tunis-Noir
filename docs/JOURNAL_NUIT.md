@@ -831,3 +831,17 @@ Mémoire : une fabrication a été coupée par manque de mémoire, au milieu de 
 - les consoles du balcon étaient de simples triangles : ce sont maintenant de vraies consoles moulurées.
 
 Les 21 familles ont été refaites et contrôlées de nouveau : 913 sur 913.
+
+**Neuf premières pièces de façade notées : une seule acceptée.** La persienne (13/16) passe. Les huit autres pièces de façade ont eu entre 8 et 12, puis encore entre 8 et 12 au deuxième essai. La porte en arc en est à son troisième refus (9, 12, 12). J'ai donc arrêté les retouches pièce par pièce et repris les causes communes :
+- **écailles dessinées au trait** : sous l'éclat, on voit et on sent maintenant la vraie matière (rouille grenue, bois gris, mortier), pas seulement un contour ;
+- **rouille sans cause** : elle suit les filets d'eau, avec sa coulure ; il n'y en a presque plus au milieu d'une tôle saine ;
+- **enduit en peau d'orange** : l'enduit peint est lisse, comme taloché ; seul le mortier cassé est rugueux ;
+- **moulures en tôle ondulée** : une doucine ou un boudin lit une seule bande de texture, et la lumière y glisse ;
+- **bords tirés à la règle** : de vrais éclats sont taillés dans l'arête des longues pièces ;
+- **courbes à facettes** : éventail de la porte, ventre des grilles, bouche du climatiseur, festons du store ;
+- **toile** : les plis viennent d'une vraie simulation de tissu, grands et fins mélangés ;
+- **marbre** : veines plus franches, plus brillant, sans écailles.
+
+Formes refaites en plus : consoles de balcon sculptées (côte et enroulements), moulures de dalle, coffre de store en aluminium, galon blanc, petits bois moulurés et jet d'eau des fenêtres, lames de rideau de fer un peu fatiguées, tuyaux de climatiseur qui rentrent dans le mur.
+
+Outil photo corrigé : sur une pièce à deux vantaux, l'image « sans relief » montrait des vitres grises. C'était l'outil, pas la pièce.

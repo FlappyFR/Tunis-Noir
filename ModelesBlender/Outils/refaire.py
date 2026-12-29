@@ -90,7 +90,7 @@ T = None
 def contexte(nom, famille, tags, meta, pivots):
     cat = nom.split("_")[0]
     v = {k: meta[k] for k in ("w", "h") if k in meta}
-    CTX.update(nom=nom, cat=cat, mur=cat in SUR_MUR or (cat in ("RAIL",) and "Grille" in nom) or "wall" in tags, sol=cat in AU_SOL and "upper" not in tags, ouverture=(v["w"], v["h"]) if len(v) == 2 and cat in ("WIN", "DOOR", "GARAGE") else None,
+    CTX.update(coups=set(), nom=nom, cat=cat, mur=cat in SUR_MUR or (cat in ("RAIL",) and "Grille" in nom) or "wall" in tags, sol=cat in AU_SOL and "upper" not in tags, ouverture=(v["w"], v["h"]) if len(v) == 2 and cat in ("WIN", "DOOR", "GARAGE") else None,
                reste=0, piece="", chanfrein=True, pivots=pivots, raccord=bool(RACCORD.match(nom)), bas_mur=False, coupe=0.5 if cat in ("DOOR", "GARAGE") else 0.0, lame_cassee=None, poignee=None)
 
 
@@ -188,7 +188,7 @@ def add_assembly(kit, family, variant, asm, tags=(), meta=None, anchors=(), subd
     h = next((p for p in asm.parts if p["name"].startswith("Handle")), None)
     CTX["poignee"] = tuple(h["pivot"]) if h else None
     b = budget_de(nom, family)
-    fixes = sum(12 for p in asm.parts if p["glass"]) + sum(len(kit.objects[p["shared"][0]].data.polygons) * 2 for p in asm.parts if p["shared"] and p["shared"][0] in kit.objects)
+    fixes = sum(max(12, 4 * p.get("carreaux", (1, 1))[0] * p.get("carreaux", (1, 1))[1]) for p in asm.parts if p["glass"]) + sum(len(kit.objects[p["shared"][0]].data.polygons) * 2 for p in asm.parts if p["shared"] and p["shared"][0] in kit.objects)
 
     def tous():
         return [(f"{nom}_{p['name']}", core.transformed([(p["mb"], Matrix.Translation(-p["pivot"]))])) for p in asm.parts if p["mb"] is not None and not p["glass"] and not p["shared"]]
@@ -243,6 +243,29 @@ def suite(kit, nom, niv, budget, t0):
     print(f"PIECE {nom} {e['lods']['LOD0']}/{budget} LOD1 {e['lods']['LOD1']} LOD2 {e['lods']['LOD2']} niveau {niv} écart {round(ecart * 1000)} mm {round(time.time() - t0, 1)} s{depasse}", flush=True)
 
 
+def regler_usure():
+    """Chaque pièce porte UN nombre « usure », de 0 (propre) à 1 (abandonnée), 0,4 par défaut. On le règle sur la racine : les morceaux, les LOD et les traces sur le mur suivent."""
+    L = [o for o in bpy.data.objects if o.type == "MESH" and ".UCX_" not in o.name]
+    T0 = {}
+    for o in L:
+        r = o
+        while r.parent:
+            r = r.parent
+        if r is o and ".LOD" in o.name:
+            r = bpy.data.objects.get(o.name.split(".LOD")[0], o)
+        T0[o] = r
+    for o in set(L) | set(T0.values()):
+        o["usure"] = groupes.NORMALE
+        o.id_properties_ui("usure").update(min=0.0, max=1.0, soft_min=0.0, soft_max=1.0, default=groupes.NORMALE, description="0 : propre. 0,4 : normal. 1 : abandonne")
+    for o, r in T0.items():
+        if r is not o:
+            d = o.driver_add('["usure"]').driver
+            d.type = "SUM"
+            v = d.variables.new()
+            v.type = "SINGLE_PROP"
+            v.targets[0].id, v.targets[0].data_path = r, '["usure"]'
+
+
 def main():
     global T
     a = sys.argv[sys.argv.index("--") + 1:]
@@ -284,6 +307,7 @@ def main():
     etats.appliquer(k)
     tn_kit.mark_assets(k)
     k.scene.name = "Library"
+    regler_usure()
     sortie = o.get("sortie") or os.path.join(RACINE, "Pieces", code + ".blend")
     os.makedirs(os.path.dirname(sortie), exist_ok=True)
     bpy.data.libraries.write(sortie, {k.scene}, compress=True, path_remap="RELATIVE_ALL")

@@ -70,10 +70,12 @@ def tas(mb, r, x0, y0, x1, y1, z, fruit, bombe=0.04, nx=5, ny=4, libres=0):
         P.append(l)
     mb.grid(P, m)
     if seul:
-        for _ in range(libres):
-            a, b = r.uniform(0.16, 0.84), r.uniform(0.18, 0.82)
+        col = max(1, round((libres * (x1 - x0) / (y1 - y0)) ** 0.5))
+        for k in range(libres):                                          # fruits entiers à demi enfoncés, bien répartis : ce sont eux qui font le contour du tas
+            a = 0.13 + 0.74 * ((k % col) + 0.5 + r.uniform(-0.28, 0.28)) / col
+            b = 0.16 + 0.68 * ((k // col) + 0.5 + r.uniform(-0.28, 0.28)) / math.ceil(libres / col)
             d = (1 - (2 * a - 1) ** 4) * (1 - (2 * b - 1) ** 4)
-            with mb.at(x0 + (x1 - x0) * a, y0 + (y1 - y0) * b, z + bombe * d + q * 0.30, rz=r.uniform(0, 360), rx=r.uniform(20, 160)):
+            with mb.at(x0 + (x1 - x0) * a, y0 + (y1 - y0) * b, z + bombe * d + q * r.uniform(0.10, 0.26), rz=r.uniform(0, 360), rx=r.uniform(-50, 50)):
                 mb.scan(seul, (q, q, q * (1.25 if fruit in ("Lemon", "Fig") else 1.0 if fruit != "Orange" else 1.02)), centre=True)
 
 

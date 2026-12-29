@@ -311,9 +311,15 @@ def store_banne(mb, W, av, mat, feston=True, coffre=True):
     p = [(-0.06, 0.02), (-av * 0.35, -0.02 - av * 0.12), (-av * 0.7, -0.02 - av * 0.27), (-av, -0.02 - av * 0.42)]
     toile(mb, x0, x1, p, mat, creux=0.03, n=max(6, round(W * 4)), lambrequin=0.22, feston=round(W * 3) if feston else 0)
     zb = p[-1][1]
-    mb.tube((x0, -av, zb), (x1, -av, zb), 0.018, "TN_Metal_White", seg=6, step=0.8)
-    if coffre:
-        mb.cyl((x0 - 0.03, -0.07, 0.05), (x1 + 0.03, -0.07, 0.05), 0.06, "TN_Metal_White", seg=10)
+    mb.tube((x0, -av + 0.020, zb - 0.024), (x1, -av + 0.020, zb - 0.024), 0.018, "TN_Alu_Frame", seg=6, step=9)      # barre de charge glissée dans l'ourlet : on n'en voit que les bouts
+    if coffre:                                                            # coffre d'aluminium laqué : tube, joues, gouttière au-dessus de la toile, vis
+        mb.cyl((x0 - 0.024, -0.07, 0.05), (x1 + 0.024, -0.07, 0.05), 0.056, "TN_Alu_Coffre", seg=16)
+        for s, q in ((-1, x0 - 0.03), (1, x1 + 0.03)):
+            mb.cyl((q, -0.07, 0.05), (q - s * 0.012, -0.07, 0.05), 0.060, "TN_Plastic_Black", seg=16)
+        mb.box((x0 - 0.018, -0.118, 0.020), (x1 + 0.018, -0.100, 0.030), "TN_Alu_Coffre", lod_max=0)
+        for k in range(max(2, round(W / 1.2)) + 1):                        # colliers de fixation vissés
+            q = x0 + 0.10 + (W - 0.20) * k / max(2, round(W / 1.2))
+            mb.cyl((q - 0.020, -0.07, 0.05), (q + 0.020, -0.07, 0.05), 0.0595, "TN_Alu_Coffre", seg=16, lod_max=0)
     for x in (x0 + 0.12, x1 - 0.12):                                            # bras articulés
         s = 1 if x < 0 else -1
         c = (x + s * 0.45, -av * 0.5, -0.30)

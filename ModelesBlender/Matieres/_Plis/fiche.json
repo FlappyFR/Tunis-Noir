@@ -1,0 +1,12 @@
+{
+ "nom": "_Plis",
+ "taille_m": [
+  2.0,
+  2.0
+ ],
+ "profondeur_mm": 12.4,
+ "sources": [
+  "simulation de tissu Blender (cuire_plis.py)"
+ ],
+ "note": "répétée en miroir"
+}

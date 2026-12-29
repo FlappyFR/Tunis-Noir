@@ -421,7 +421,7 @@ def hangar_ruine(mb):
             mb.rod((a[0], y, a[1]), (b[0], y, b[1]), 0.10, w, B, step=1.2)
         for x, z in ((3.0, 4.60), (3.0, 3.34), (0.12, 3.30), (5.88, 3.30)):   # plaques d'assemblage
             for s in (-1, 1):
-                mb.box((x - 0.11, y + s * 0.052 - 0.003, z - 0.09), (x + 0.11, y + s * 0.052 + 0.003, z + 0.09), "TN_Rust")
+                mb.box((x - 0.11, y + s * 0.052 - 0.003, z - 0.09), (x + 0.11, y + s * 0.052 + 0.003, z + 0.09), "TN_Metal_Grey")
     pente = 1.45 / 3.13
     for i, x in enumerate((0.25, 1.45, 2.70, 3.30, 5.75)):
         z = 3.27 + 0.105 + pente * ((x + 0.10) if x < 3 else (6.10 - x))
@@ -493,7 +493,7 @@ def bitte(mb):
     mb.lathe([(0.24, 0.0), (0.24, 0.028), (0.228, 0.042), (0.165, 0.058), (0.135, 0.085), (0.122, 0.14), (0.118, 0.22), (0.124, 0.285), (0.150, 0.325), (0.190, 0.345), (0.203, 0.372), (0.200, 0.405), (0.180, 0.432), (0.135, 0.455), (0.07, 0.470), (0.0, 0.474)], D, seg=24, cap0=False, cap1=False)
     for i in range(4):
         a = PI / 4 + PI / 2 * i
-        mb.cyl((0.20 * math.cos(a), 0.20 * math.sin(a), 0.044), (0.20 * math.cos(a), 0.20 * math.sin(a), 0.066), 0.018, "TN_Rust", seg=6, smooth=False)
+        mb.cyl((0.20 * math.cos(a), 0.20 * math.sin(a), 0.044), (0.20 * math.cos(a), 0.20 * math.sin(a), 0.066), 0.018, "TN_Metal_Galva", seg=6, smooth=False)
     n = 40
     P = [((0.139 + 0.004 * math.sin(i)) * math.cos(2 * PI * i / 16), (0.139 + 0.004 * math.sin(i)) * math.sin(2 * PI * i / 16), 0.125 + 0.0024 * i + 0.004 * math.sin(i * 0.9)) for i in range(n)]
     mb.sweep(P + [(0.17, 0.10, 0.15), (0.235, 0.05, 0.075), (0.238, -0.02, 0.055)], 0.0165, "TN_Rope", seg=7)
@@ -748,7 +748,7 @@ def palissade(mb):
             mb.beam((x, 0.08, 0), (x, 0.08, 1.95), 0.075, 0.075, B)
         for x in (0.45, 0.88, 1.34, 1.72):                                    # clous
             for z in (0.40, 1.62):
-                mb.dome((x, -0.014, z), 0.012, "TN_Rust", normal=(0, -1, 0), h=0.004, seg=6, steps=1)
+                mb.dome((x, -0.014, z), 0.012, "TN_Metal_Galva", normal=(0, -1, 0), h=0.004, seg=6, steps=1)
     cale(mb, (2.0, 0.087, 2.0), f, bas=(0.0, -0.006, 0.0))
 
 
@@ -831,7 +831,7 @@ def grue_quai(mb):
         mb.lathe([(0.30, 0.0), (0.30, 0.03), (0.285, 0.035), (0.13, 0.04)], J, seg=20, cap1=False)
         for i in range(8):
             a = 2 * PI * i / 8
-            mb.cyl((0.245 * math.cos(a), 0.245 * math.sin(a), 0.034), (0.245 * math.cos(a), 0.245 * math.sin(a), 0.066), 0.019, "TN_Rust", seg=6, smooth=False)
+            mb.cyl((0.245 * math.cos(a), 0.245 * math.sin(a), 0.034), (0.245 * math.cos(a), 0.245 * math.sin(a), 0.066), 0.019, "TN_Metal_Galva", seg=6, smooth=False)
         for i in range(4):                                                    # goussets
             with mb.at(0, 0, 0, rz=45 + 90 * i):
                 mb.prism([(0.10, 0.035), (0.225, 0.035), (0.225, 0.06), (0.125, 0.26), (0.10, 0.26)], -0.006, 0.006, J)
@@ -944,7 +944,7 @@ def ballon(mb):
 # --------------------------------------------------------------------------- #
 def caisson_lumineux(mb, W, h, e=0.18):
     """Caisson lumineux ancien : tôle laquée, cadre d'aluminium rapporté, plexiglas un peu bombé en plusieurs plaques, équerres et câble."""
-    A = "TN_Alu_Frame"
+    A = "TN_Alu_Coffre"
     mb.rbox((-W / 2 + 0.004, -e + 0.012, 0.004), (W / 2 - 0.004, -0.02, h - 0.004), A, r=0.012, seg=1)
     c, y0 = 0.034, -e
     for x0, x1, z0, z1 in ((-W / 2, W / 2, h - c, h), (-W / 2, W / 2, 0, c), (-W / 2, -W / 2 + c, c, h - c), (W / 2 - c, W / 2, c, h - c)):      # cadre en saillie
@@ -959,6 +959,9 @@ def caisson_lumineux(mb, W, h, e=0.18):
         mb.grid(rows, "TN_Light_Emissive")
         if k:
             mb.box((x0 - 0.011, y0 + 0.001, c), (x0 + 0.011, y0 + 0.012, h - c), A)
+    for x in [-W / 2 + c / 2, W / 2 - c / 2] + [-W / 2 + c + k * q for k in range(1, n)]:      # vis du cadre
+        for z in (c / 2, h - c / 2):
+            mb.dome((x, y0 - 0.006, z), 0.0065, "TN_Metal_Galva", normal=(0, -1, 0))
     for x in (-W / 2 + 0.2, W / 2 - 0.2):
         mb.box((x - 0.022, -0.024, -0.0), (x + 0.022, 0, h), D)
     mb.sweep([(W / 2 - 0.32, -0.012, h * 0.5), (W / 2 - 0.33, -0.010, h - 0.004)], 0.007, "TN_Rubber", seg=5)
@@ -1165,10 +1168,10 @@ def touret(mb):
         for i in range(3):
             a = 2 * PI * i / 3 + 0.5
             x, y = 0.145 * math.cos(a), 0.145 * math.sin(a)
-            mb.cyl((x, y, 0.668), (x, y, 0.6725), 0.024, "TN_Rust", seg=12)
-            mb.cyl((x, y, 0.6725), (x, y, 0.682), 0.0115, "TN_Rust", seg=6, smooth=False)
+            mb.cyl((x, y, 0.668), (x, y, 0.6725), 0.024, "TN_Metal_Galva", seg=12)
+            mb.cyl((x, y, 0.6725), (x, y, 0.682), 0.0115, "TN_Metal_Galva", seg=6, smooth=False)
         with mb.at(0, 0, 0.6705):
-            mb.lathe([(0.052, 0.0), (0.052, 0.003), (0.036, 0.003), (0.034, -0.02)], "TN_Rust", seg=16, cap0=False, cap1=False)
+            mb.lathe([(0.052, 0.0), (0.052, 0.003), (0.036, 0.003), (0.034, -0.02)], "TN_Metal_Galva", seg=16, cap0=False, cap1=False)
             mb.lathe([(0.035, 0.0008), (0.0, 0.0008)], "TN_Plastic_Black", seg=12, cap0=False, cap1=False)
         P = [(0.214 * math.cos(0.42 * i), 0.214 * math.sin(0.42 * i), 0.062 + 0.0021 * i) for i in range(46)]
         mb.sweep(P + [(0.24, 0.12, 0.13), (0.31, 0.19, 0.062), (0.36, 0.20, 0.058)], 0.0145, "TN_Plastic_Black", seg=6)

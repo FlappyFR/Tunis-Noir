@@ -38,6 +38,7 @@ def grille(pas):
         v = me.vertices[l.vertex_index].co
         uv.data[l.index].uv = (v.x, v.z)
     ob = bpy.data.objects.new("Panneau", me)
+    ob["usure"] = groupes.NORMALE
     sc.collection.objects.link(ob)
     return ob
 

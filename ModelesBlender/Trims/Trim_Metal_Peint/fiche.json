@@ -10,16 +10,16 @@
  ],
  "pixels_par_m": 1024.0,
  "pixels_par_m_2k": 512.0,
- "profondeur_mm": 4.6,
+ "profondeur_mm": 8.4,
  "clarte": {
-  "moyenne": 200,
-  "p5": 88,
+  "moyenne": 210,
+  "p5": 195,
   "p95": 221
  },
  "rugosite": {
-  "moyenne": 0.48,
-  "p5": 0.3,
-  "p95": 0.83
+  "moyenne": 0.35,
+  "p5": 0.16,
+  "p95": 0.56
  },
  "cartes": [
   "Couleur",
@@ -35,7 +35,7 @@
   "rusty_metal_04",
   "rust_coarse_01"
  ],
- "note": "fer peint au pinceau en plusieurs couches, rouille aux arêtes ; teinte libre",
+ "note": "fer peint au pinceau en plusieurs couches, propre : la rouille est une matière à part ; teinte libre",
  "bandes_cm": [
   0.8,
   1.0,

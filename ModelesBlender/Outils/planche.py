@@ -1,6 +1,6 @@
 """Planches d'une famille : les pièces côte à côte, à la même échelle, dans la lumière de la salle d'examen.
 
-    blender -b --factory-startup -P planche.py -- <Pieces/FAM.blend> [--noms=expression] [--sortie=dossier] [--pxm=150] [--ech=40] [--part=1/3] [--vignettes=dossier]
+    blender -b --factory-startup -P planche.py -- <Pieces/FAM.blend> [--noms=expression] [--sortie=dossier] [--pxm=150] [--ech=40] [--part=1/3] [--usure=0.4]
 
 Une image par rangée (16 m de large au plus). --part : ne faire qu'une rangée sur n (plusieurs processus en même temps).
 """
@@ -41,6 +41,8 @@ def rangees():
 def rangee(i, L):
     sc = ph.ouvrir(1000, int(o.get("ech", 40)))
     racines = ph.charger(fichier, L)
+    if "usure" in o:                                                      # toute la rangée à 0, 0,4 ou 1
+        ph.regler([m for r in racines.values() for m in ph.membres(r)], float(o["usure"]))
     x, places, haut = -LARG / 2 + 0.05, [], 2.2
     for n in L:
         w = F[n]["size"][0]
@@ -82,7 +84,7 @@ def rangee(i, L):
     cam.data.sensor_width, cam.data.sensor_fit = 36, "HORIZONTAL"
     cam.data.lens = 36 * d / larg
     os.makedirs(sortie, exist_ok=True)
-    p = os.path.join(sortie, f"{FAM}_{i + 1:02d}.jpg")
+    p = os.path.join(sortie, f"{FAM}_{i + 1:02d}" + (f"_usure_{o['usure']}" if "usure" in o and float(o["usure"]) != 0.4 else "") + ".jpg")
     t = ph.rendre(sc, cam, p)
     json.dump(dict(noms=[q[0] for q in places], larg=W, haut=Hp, boites=[[int((q[1] - q[4] / 2 + LARG / 2) * PXM), int(Hp - (q[3] + 0.2) * PXM), int((q[1] + q[4] / 2 + LARG / 2) * PXM), int(Hp - (q[2] + 0.2) * PXM)] for q in places]),
               open(os.path.join(os.environ.get("TEMP", sortie), f"planche_{FAM}_{i + 1:02d}.json"), "w"))

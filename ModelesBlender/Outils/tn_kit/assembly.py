@@ -48,7 +48,7 @@ class Assembly:
         """Vitre de w x h (arrondis au cm) : pivot au coin bas-gauche, milieu de l'épaisseur."""
         w, h = round(w, 2), round(h, 2)
         self.parts.append(dict(name=name, mb=None, pivot=Vector((x0, y, z0)), parent=parent,
-                               motion=None, collision="bbox", glass=(w, h), shared=None, rot_z=0.0))
+                               motion=None, collision="bbox", glass=(w, h), shared=None, rot_z=0.0, carreaux=(1, 1)))
         return w, h
 
     def glass_sizes(self):
@@ -187,6 +187,8 @@ def add_assembly(kit, family, variant, asm, tags=(), meta=None, anchors=(), subd
             src = kit.objects[gname]
             meshes = [src.data] + [bpy.data.objects[f"{gname}.LOD{i}"].data
                                    for i in (1, 2) if bpy.data.objects.get(f"{gname}.LOD{i}")]
+            if p.get("carreaux", (1, 1)) != (1, 1):
+                meshes[0] = glazing.carreaux(src.data, w, h, *p["carreaux"])
             local = None
             blo, bhi = Vector((0, -glazing.GLASS_T / 2, 0)), Vector((w, glazing.GLASS_T / 2, h))
             if p.get("rot"):                                 # vitre orientée (version statique posée)

@@ -34,12 +34,24 @@ def _coulissant(asm, w, h, n, mat, z0=0.0):
 def _petits_bois(asm, nom, x0, z0, x1, z1, nx, nz, mat, y0=0.088, y1=0.112, l=0.022):
     """Petits bois posés sur une seule grande vitre (une vitre au lieu de douze : plus léger, même casse)."""
     mb = next(p["mb"] for p in asm.parts if p["name"] == nom)
+    for p in asm.parts:
+        if p["glass"] and p["parent"] == nom:
+            p["carreaux"] = (nx, nz)
+    P = lambda c, e: [(c - l / 2, y1 - e), (c - l / 2, y0 + 0.010 + e), (c - l * 0.22, y0 + e), (c + l * 0.22, y0 + e), (c + l / 2, y0 + 0.010 + e), (c + l / 2, y1 - e)]      # petit bois mouluré : deux pentes de mastic, un nez étroit
     for i in range(1, nx):
         x = x0 + (x1 - x0) * i / nx
-        mb.box((x - l / 2, y0, z0), (x + l / 2, y1, z1), mat)
+        mb.prism(P(x, 0.0), z0, z1, mat, plane="XY") if mb.lod == 0 else mb.box((x - l / 2, y0, z0), (x + l / 2, y1, z1), mat)
     for k in range(1, nz):
         z = z0 + (z1 - z0) * k / nz
-        mb.box((x0, y0 + 0.001, z - l / 2), (x1, y1 - 0.001, z + l / 2), mat)
+        mb.prism([(b, a) for a, b in P(z, 0.001)], x0, x1, mat, plane="YZ") if mb.lod == 0 else mb.box((x0, y0 + 0.001, z - l / 2), (x1, y1 - 0.001, z + l / 2), mat)
+    if mb.lod == 0:                                                       # mastic en pente autour de la vitre, jet d'eau arrondi sur la traverse du bas
+        e, ya, yb = 0.011, y0 - 0.002, (y0 + y1) / 2 - 0.004
+        R0 = [(x0, z0), (x1, z0), (x1, z1), (x0, z1)]
+        R1 = [(x0 + e, z0 + e), (x1 - e, z0 + e), (x1 - e, z1 - e), (x0 + e, z1 - e)]
+        mb.raw([(x, ya, z) for x, z in R0] + [(x, yb, z) for x, z in R1], [(i, (i + 1) % 4, 4 + (i + 1) % 4, 4 + i) for i in range(4)], [mat] * 4)
+        q = [PI / 2 * i / 4 for i in range(5)]
+        yj = y0 - 0.008
+        mb.prism([(yj, z0 - 0.042), (yj - 0.026, z0 - 0.042)] + [(yj - 0.026 * math.cos(a), z0 - 0.034 + 0.026 * math.sin(a)) for a in q], x0 - 0.036, x1 + 0.036, mat, plane="YZ")
 
 
 def _haute(asm, w, h, mat, nz=4, imposte=True):
@@ -51,6 +63,7 @@ def _haute(asm, w, h, mat, nz=4, imposte=True):
     if imposte:
         fr.box((fw, FY0, zt), (w - fw, FY1, zt + 0.06), mat)
         add_glass(asm, "Glass_T", fw, zt + 0.06, w - fw, h - fw, 0.10, "Frame")
+        asm.parts[-1]["carreaux"] = (4, 1)
         for i in (1, 2, 3):
             x = fw + (w - 2 * fw) * i / 4
             fr.box((x - 0.011, 0.088, zt + 0.06), (x + 0.011, 0.112, h - fw), mat)

@@ -53,7 +53,7 @@ def poser(nom, cat, lo, hi, meta, tags, ancres, parties):
                 d(r.choice(("rouille_a", "rouille_b", "rouille_c")), p[0], p[2] + 0.02, 0.16, r.uniform(0.25, 0.7))
     elif cat == "BALC":
         z = meta["_sous_dalle"]                                          # la dalle goutte à un bout, et noircit le mur sous elle
-        d("fuite", r.choice((lo[0] + 0.16, hi[0] - 0.16)), z, 0.24, r.uniform(0.7, 1.1))
+        d("coulure_fine", r.choice((lo[0] + 0.16, hi[0] - 0.16)), z, 0.26, r.uniform(0.6, 0.9))
         rideau(lo[0] + 0.05, hi[0] - 0.05, z, r.uniform(0.35, 0.6))
     if not D:
         return None

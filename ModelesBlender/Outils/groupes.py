@@ -122,6 +122,83 @@ def melange_hauteur():
     return g
 
 
+# --------------------------------------------------------------------------- #
+# L'usure est une matière à part, commune à toutes les pièces : Matieres/Usure.blend (faire_usure.py). Les fichiers de pièces la lient, ils n'en
+# gardent pas de copie : corriger la rouille là-bas la corrige partout. Chaque objet porte un nombre « usure » de 0 (propre) à 1 (abandonné) ; 0,4 = normal.
+USURE = os.path.join(RACINE, "Matieres", "Usure.blend")
+CREER = False                                                            # vrai seulement dans faire_usure.py
+NORMALE = 0.4
+
+
+def commun(nom, faire):
+    g = bpy.data.node_groups.get(nom)
+    if g:
+        return g
+    if not CREER:
+        with bpy.data.libraries.load(USURE, link=True) as (a, b):
+            if nom not in a.node_groups:
+                raise RuntimeError(f"{nom} absent de Usure.blend : lancer faire_usure.py")
+            b.node_groups = [nom]
+        return b.node_groups[0]
+    return faire()
+
+
+def intensite():
+    """Le nombre « usure » de l'objet -> Force (0 ; 1 à 0,4 ; 2,2 à 1), Douce (0 ; 1 ; 1,6 : coulures, taches), Base (0 ; 1 ; 1), Plus (0 ; 0 ; 1), Seuil (cartes _Usure : ce qui est au-dessus part)."""
+    return commun("Intensite", _intensite)
+
+
+def _intensite():
+    g, a, z = _groupe("Intensite", [], [(k, "Float") for k in ("Force", "Douce", "Base", "Plus", "Seuil")])
+    n = N(g)
+    t = n._n("ShaderNodeAttribute")
+    t.attribute_type, t.attribute_name = "OBJECT", "usure"
+    i = n.math("ADD", t.outputs["Fac"], 0.0, borne=True)
+    base = n.math("MULTIPLY", i, 1 / NORMALE, borne=True)
+    plus = n.math("DIVIDE", n.math("SUBTRACT", i, NORMALE), 1 - NORMALE, borne=True)
+    for k, v in (("Base", base), ("Plus", plus), ("Force", n.math("MULTIPLY_ADD", plus, 1.2, base)), ("Douce", n.math("MULTIPLY_ADD", plus, 0.6, base)),
+                 ("Seuil", n.math("MAXIMUM", n.math("MULTIPLY_ADD", i, -1.3, 1.02), n.math("MULTIPLY_ADD", i, -0.4167, 0.6667)))):
+        n._l(v, z.inputs[k])
+    return g
+
+
+DESSOUS = {"Rouille": (0.80, 0.70, 0.70), "Bois": (0.95, 0.97, 1.0), "Mortier": (0.95, 0.93, 0.90), "Terre_Cuite": (0.76, 0.70, 0.68)}
+
+
+def matiere_usure(nom):
+    """Rouille, bois nu, mortier ou terre cuite : la photo commune, lue sur UVUsure (ou sur un autre vecteur en mètres)."""
+    def faire():
+        g, a, z = _groupe("Usure_" + nom, [("Vecteur", "Vector", None)], [("Couleur", "Color"), ("Rugosite", "Float"), ("Normal", "Vector")])
+        n, f = N(g), fiche("Usure_" + nom)
+        m = n._n("ShaderNodeMapping")
+        m.inputs["Scale"].default_value = (1 / f["taille_m"][0], 1 / f["taille_m"][1], 1)
+        n._l(a.outputs["Vecteur"], m.inputs[0])
+        s = {}
+        for k in ("Couleur", "Rugosite", "Normal"):
+            t = n._n("ShaderNodeTexImage")
+            t.image, t.label = img("Usure_" + nom, k, True), "Usure " + k
+            n._l(m.outputs[0], t.inputs[0])
+            s[k] = t.outputs[0]
+        x = n._n("ShaderNodeNormalMap")
+        x.uv_map = UV2
+        n._l(s["Normal"], x.inputs["Color"])
+        n._l(n.mix(1.0, s["Couleur"], DESSOUS[nom], "MULTIPLY"), z.inputs["Couleur"])
+        n._l(s["Rugosite"], z.inputs["Rugosite"])
+        n._l(x.outputs[0], z.inputs["Normal"])
+        return g
+    return commun("Usure_" + nom, faire)
+
+
+def dessous(n, nom, vecteur=None):
+    x = grp(n, matiere_usure(nom))
+    if vecteur is None:
+        uv = n._n("ShaderNodeUVMap")
+        uv.uv_map = UV2
+        vecteur = uv.outputs[0]
+    n._l(vecteur, x.inputs["Vecteur"])
+    return x
+
+
 def n_gris(n, v):
     c = n._n("ShaderNodeCombineColor")
     for k in range(3):
@@ -131,12 +208,15 @@ def n_gris(n, v):
 
 def usure():
     """Saleté et usure pilotées par la couleur des points, cassées par une image de bruit et par la hauteur de la matière."""
-    g = bpy.data.node_groups.get("Usure")
-    if g:
-        return g
+    return commun("Usure", _usure)
+
+
+def _usure():
     g, a, z = _groupe("Usure", [("Couleur", "Color", (0.5, 0.5, 0.5, 1)), ("Rugosite", "Float", 0.7), ("Hauteur", "Float", 0.5), ("Bruit", "Float", 0.5), ("Force", "Float", 1.0), ("Usure nue", "Color", (0.30, 0.24, 0.18, 1)), ("Usure rugosite", "Float", 0.55), ("Poussiere", "Float", 0.0), ("Sel", "Float", 1.0)],
                       [("Couleur", "Color"), ("Rugosite", "Float")])
     n, i = N(g), a.outputs
+    I = grp(n, intensite()).outputs
+    force = n.math("MULTIPLY", i["Force"], I["Force"])
     vc = n._n("ShaderNodeVertexColor")
     vc.layer_name = COUCHE
     sep = n._n("ShaderNodeSeparateColor")
@@ -145,7 +225,7 @@ def usure():
     prev, rug = i["Couleur"], i["Rugosite"]
     # G saleté des creux : brune, mate ; B humidité : plus sombre, un peu plus lisse ; R usure : la matière nue apparaît
     for canal, teinte, force, dr, lo in ((1, (0.42, 0.38, 0.32), 0.85, 0.12, 0.30), (2, (0.40, 0.385, 0.36), 0.88, -0.36, 0.42)):
-        m = n.math("MULTIPLY", sep.outputs[canal], i["Force"])
+        m = n.math("MULTIPLY", sep.outputs[canal], force)
         x = n.math("ADD", m, n.math("MULTIPLY", n.math("SUBTRACT", grain, 0.5), 1.0 if canal == 1 else 1.9))
         f = n.math("MULTIPLY", n.pas(x, lo, 0.95 if canal == 1 else 0.80), n.math("MULTIPLY", n.pas(m, 0.03, 0.35), force))
         if canal == 2:                                                   # auréole de sel au bord de la tache humide
@@ -153,7 +233,7 @@ def usure():
             prev = n.mix(sel, prev, (0.70, 0.67, 0.60))
         prev = n.mix(f, prev, n.mix(1.0, prev, teinte, "MULTIPLY"))
         rug = n.math("ADD", rug, n.math("MULTIPLY", f, dr), borne=True)
-    m = n.math("MULTIPLY", sep.outputs[0], i["Force"])
+    m = n.math("MULTIPLY", sep.outputs[0], force)
     # la peinture s'écaille net : bord franc, tenu par le relief de la matière
     f = n.pas(n.math("ADD", n.math("ADD", m, n.math("MULTIPLY", n.math("SUBTRACT", i["Bruit"], 0.5), 1.1)), n.math("MULTIPLY", n.math("SUBTRACT", 0.5, i["Hauteur"]), 0.35)), 0.74, 0.79)
     prev = n.mix(f, prev, i["Usure nue"])
@@ -162,7 +242,7 @@ def usure():
     geo = n._n("ShaderNodeNewGeometry")
     xyz = n._n("ShaderNodeSeparateXYZ")
     n._l(geo.outputs["Normal"], xyz.inputs[0])
-    d = n.math("MULTIPLY", n.math("MULTIPLY", n.pas(xyz.outputs[2], 0.35, 0.95), n.pas(i["Bruit"], 0.25, 0.70)), i["Poussiere"])
+    d = n.math("MULTIPLY", n.math("MULTIPLY", n.pas(xyz.outputs[2], 0.35, 0.95), n.pas(i["Bruit"], 0.25, 0.70)), n.math("MULTIPLY", i["Poussiere"], I["Douce"]))
     prev = n.mix(d, prev, (0.46, 0.40, 0.31))
     rug = n.mixf(d, rug, 0.92)
     n._l(prev, z.inputs["Couleur"])
@@ -176,13 +256,16 @@ def usure_piece():
     R usure -> la peinture part net et montre la photo du dessous (rouille, bois gris, mortier), cernée d'une tache ; G creux -> crasse brune ;
     B eau -> matière plus sombre, bord fondu ; ce qui regarde le ciel -> film de poussière presque uni, jamais en taches.
     """
-    g = bpy.data.node_groups.get("UsurePiece")
-    if g:
-        return g
+    return commun("UsurePiece", _usure_piece)
+
+
+def _usure_piece():
     g, a, z = _groupe("UsurePiece", [("Couleur", "Color", (0.5, 0.5, 0.5, 1)), ("Rugosite", "Float", 0.7), ("Hauteur", "Float", 0.5), ("Bruit", "Float", 0.5), ("Grain", "Float", 0.5), ("Voile", "Float", 0.5), ("Dessous", "Color", (0.30, 0.24, 0.18, 1)), ("Dessous rugosite", "Float", 0.8),
-                                     ("Plaques", "Float", 0.0), ("Plaques douces", "Float", 0.0), ("Craquelures", "Float", 0.0), ("Arete", "Float", 0.0), ("Arete large", "Float", 0.0), ("Frotte", "Float", 0.0), ("Sous-couche", "Color", (0.5, 0.5, 0.5, 1)), ("Part sous-couche", "Float", 0.0), ("Satine", "Float", 0.0),
+                                     ("Plaques", "Float", 0.0), ("Plaques douces", "Float", 0.0), ("Craquelures", "Float", 0.0), ("Arete", "Float", 0.0), ("Arete large", "Float", 0.0), ("Frotte", "Float", 0.0), ("Sous-couche", "Color", (0.5, 0.5, 0.5, 1)), ("Part sous-couche", "Float", 0.0), ("Satine", "Float", 0.0), ("Jonction", "Float", 0.0), ("Bas", "Float", 1.0), ("Trace", "Float", 0.0), ("Place", "Float", 0.0),
                                      ("Ecaille", "Float", 0.6), ("Halo", "Float", 0.0), ("Crasse", "Float", 0.6), ("Humide", "Float", 0.6), ("Poussiere", "Float", 0.2)], [("Couleur", "Color"), ("Rugosite", "Float"), ("Peinture", "Float"), ("Epaisseur", "Float")])
     n, i = N(g), a.outputs
+    I = grp(n, intensite()).outputs                                        # réglage de l'objet, de 0 à 1
+    ecaille = n.math("MULTIPLY", i["Ecaille"], I["Force"])
     vc = n._n("ShaderNodeVertexColor")
     vc.layer_name = COUCHE
     sep = n._n("ShaderNodeSeparateColor")
@@ -196,41 +279,49 @@ def usure_piece():
     # part de la surface où la peinture est partie : les arêtes d'abord, puis là où la main, le pied et l'eau passent (R des points), quelques zones fatiguées
     zone, use = n.pas(i["Bruit"], 0.34, 0.72), sep.outputs[0]
     p = n.math("ADD", n.math("MULTIPLY", i["Arete"], n.math("ADD", 0.20, n.math("MULTIPLY", zone, 0.75))), n.math("MULTIPLY", i["Arete large"], n.math("MULTIPLY", zone, 0.38)))
-    p = n.math("ADD", p, n.math("MULTIPLY", n.pas(i["Bruit"], 0.66, 0.92), 0.34))
+    # chaque trace a une cause : rien ou presque au milieu d'une face saine ; l'eau du bas et les angles où elle dort (jonctions du fer) attaquent d'abord
+    p = n.math("ADD", p, n.math("MULTIPLY", n.pas(i["Bruit"], 0.80, 1.0), 0.05))
+    p = n.math("ADD", p, n.math("MULTIPLY", i["Trace"], n.mixf(zone, 0.10, 0.42)))      # là où l'eau file toujours, la peinture lâche : la tache et sa coulure vont ensemble
+    p = n.math("ADD", p, n.math("MULTIPLY", n.math("MULTIPLY", n.pas(sep.outputs[2], 0.30, 0.95), i["Bas"]), n.mixf(zone, 0.08, 0.42)))
+    p = n.math("ADD", p, n.math("MULTIPLY", n.math("MULTIPLY", n.pas(sep.outputs[1], 0.28, 0.85), n.mixf(zone, 0.35, 1.0)), i["Jonction"]))
     p = n.math("ADD", p, n.math("MULTIPLY", n.pas(use, 0.40, 0.95), n.mixf(zone, 0.30, 0.75)))
     p = n.math("ADD", p, n.math("MULTIPLY", ciel, n.math("MULTIPLY", zone, 0.16)))
-    p = n.math("MULTIPLY", p, i["Ecaille"], borne=True)
+    p = n.math("ADD", p, n.math("MULTIPLY", I["Plus"], n.mixf(zone, 0.0, 0.20)))      # très usé : les zones fatiguées gagnent le milieu des faces
+    p = n.math("MULTIPLY", p, ecaille, borne=True)
     # bord franc à toute distance : on compare l'image des plaques à la part voulue, on n'agrandit jamais un dessin de peinture
     dur = n.math("ADD", i["Plaques"], n.math("MULTIPLY", n.math("SUBTRACT", 0.5, i["Hauteur"]), 0.05))
     s0 = n.math("SUBTRACT", 1.004, p)
     f = n.pas(dur, s0, n.math("ADD", s0, 0.012))
+    fp = n.pas(i["Place"], I["Seuil"], n.math("ADD", I["Seuil"], 0.05))      # carte _Usure de la matière : carreaux, soudures, objets scannés
+    f = n.math("MAXIMUM", f, fp)
     ps = n.math("ADD", p, n.math("MULTIPLY", n.pas(p, 0.02, 0.25), n.mixf(i["Grain"], 0.03, 0.20)))
     s1 = n.math("SUBTRACT", 1.004, ps)
     f2 = n.math("MULTIPLY", n.pas(dur, s1, n.math("ADD", s1, 0.012)), i["Part sous-couche"])
     h = n.math("MULTIPLY", n.math("MULTIPLY", n.pas(i["Plaques douces"], n.math("SUBTRACT", s0, 0.30), s0), n.pas(p, 0.03, 0.22)), n.math("MULTIPLY", i["Halo"], n.math("SUBTRACT", 1.0, f)))
     prev = n.mix(h, prev, n.mix(1.0, prev, (0.80, 0.52, 0.32), "MULTIPLY"))
     # la peinture elle-même : satinée à l'abri, farineuse et pâlie au soleil, lustrée où l'on touche, craquelée près des éclats
-    farine = n.math("MULTIPLY", n.math("ADD", n.pas(n.mixf(0.18, i["Voile"], i["Grain"]), 0.0, 1.0), n.math("MULTIPLY", ciel, 0.4)), i["Satine"], borne=True)      # voile flou : jamais de taches à bord net
-    prev = n.mix(n.math("MULTIPLY", farine, 0.17), prev, n.mix(0.16, n.mix(1.0, prev, (1.22, 1.20, 1.16), "MULTIPLY"), (0.60, 0.60, 0.58)))
-    rug = n.math("ADD", rug, n.math("MULTIPLY", n.math("SUBTRACT", farine, 0.42), 0.38), borne=True)
+    farine = n.math("MULTIPLY", n.math("ADD", n.pas(n.mixf(0.18, i["Voile"], i["Grain"]), 0.0, 1.0), n.math("MULTIPLY", ciel, 0.4)), i["Satine"], borne=True)
+    vecu = n.mixf(I["Base"], 0.40, 1.0)                                  # à 0 : propre, mais pas neuf      # voile flou : jamais de taches à bord net
+    prev = n.mix(n.math("MULTIPLY", farine, n.math("MULTIPLY", vecu, 0.11)), prev, n.mix(0.16, n.mix(1.0, prev, (1.22, 1.20, 1.16), "MULTIPLY"), (0.60, 0.60, 0.58)))
+    rug = n.math("ADD", rug, n.math("MULTIPLY", n.math("SUBTRACT", farine, 0.46), n.math("MULTIPLY", vecu, 0.62)), borne=True)      # du satiné encore brillant au mat brûlé par le soleil
     main = n.math("MULTIPLY", n.math("ADD", n.pas(use, 0.45, 0.80), n.math("MULTIPLY", i["Frotte"], 0.6)), i["Satine"], borne=True)
-    rug = n.math("SUBTRACT", rug, n.math("MULTIPLY", main, 0.20), borne=True)
+    rug = n.math("SUBTRACT", rug, n.math("MULTIPLY", main, 0.26), borne=True)
     prev = n.mix(n.math("MULTIPLY", n.math("MULTIPLY", i["Craquelures"], n.pas(p, 0.04, 0.30)), 0.55), prev, n.mix(1.0, prev, (0.42, 0.38, 0.34), "MULTIPLY"))
     prev = n.mix(f2, prev, i["Sous-couche"])
     rug = n.mixf(f2, rug, 0.80)
     prev = n.mix(f, prev, i["Dessous"])
     rug = n.mixf(f, rug, n.math("SUBTRACT", i["Dessous rugosite"], n.math("MULTIPLY", i["Frotte"], 0.22)))
     # crasse des creux
-    m = n.math("MULTIPLY", sep.outputs[1], i["Crasse"])
+    m = n.math("MULTIPLY", sep.outputs[1], n.math("MULTIPLY", i["Crasse"], I["Force"]))
     c = n.math("MULTIPLY", n.pas(n.math("ADD", m, n.math("MULTIPLY", n.math("SUBTRACT", br, 0.5), 0.45)), 0.05, 0.95), n.pas(m, 0.02, 0.30))
     prev = n.mix(c, prev, n.mix(1.0, prev, (0.36, 0.32, 0.26), "MULTIPLY"))
     rug = n.math("ADD", rug, n.math("MULTIPLY", c, 0.14), borne=True)
     # eau et éclaboussures en bas
-    m = n.math("MULTIPLY", sep.outputs[2], i["Humide"])
+    m = n.math("MULTIPLY", sep.outputs[2], n.math("MULTIPLY", i["Humide"], I["Force"]))
     c = n.math("MULTIPLY", n.pas(n.math("ADD", m, n.math("MULTIPLY", n.math("SUBTRACT", br, 0.5), 0.9)), 0.12, 0.95), n.pas(m, 0.02, 0.30))
     prev = n.mix(c, prev, n.mix(1.0, prev, (0.44, 0.40, 0.34), "MULTIPLY"))
     # film de poussière
-    d = n.math("MULTIPLY", n.math("MULTIPLY", n.pas(xyz.outputs[2], 0.30, 0.95), n.mixf(i["Bruit"], 0.6, 1.0)), i["Poussiere"])
+    d = n.math("MULTIPLY", n.math("MULTIPLY", n.pas(xyz.outputs[2], 0.30, 0.95), n.mixf(i["Bruit"], 0.6, 1.0)), n.math("MULTIPLY", i["Poussiere"], I["Force"]))
     prev = n.mix(d, prev, (0.33, 0.285, 0.215))
     rug = n.mixf(n.math("MULTIPLY", d, 1.8, borne=True), rug, 0.92)
     n._l(prev, z.inputs["Couleur"])
@@ -242,7 +333,8 @@ def usure_piece():
     levre = n.math("MULTIPLY", n.math("MULTIPLY", n.pas(pd, n.math("SUBTRACT", s0, 0.13), n.math("SUBTRACT", s0, 0.02)), n.pas(p, 0.03, 0.15)), n.mixf(i["Grain"], 0.0, 0.55))
     e = n.math("SUBTRACT", n.math("ADD", 0.70, n.math("MULTIPLY", levre, 0.6)), n.math("ADD", n.math("MULTIPLY", marche(s0), 0.70), n.math("MULTIPLY", n.math("MULTIPLY", marche(s1), i["Part sous-couche"]), 0.30)))
     e = n.math("SUBTRACT", e, n.math("MULTIPLY", n.math("MULTIPLY", i["Craquelures"], n.pas(p, 0.04, 0.30)), 0.22))
-    n._l(n.math("MULTIPLY", e, n.pas(i["Ecaille"], 0.0, 0.15)), z.inputs["Epaisseur"])
+    e = n.math("SUBTRACT", e, n.math("MULTIPLY", fp, 0.70))
+    n._l(n.math("MULTIPLY", e, n.pas(ecaille, 0.0, 0.15)), z.inputs["Epaisseur"])
     return g
 
 
@@ -355,7 +447,7 @@ def coulures(n):
     n._l(tc.outputs["Object"], sp.inputs[0])
     x = n.math("ADD", sp.outputs[0], n.math("MULTIPLY", sp.outputs[1], 0.83))
     r = []
-    for e, fil, canal in ((0.50, 0.11, 1), (1.30, 0.55, 0)):
+    for e, fil, canal in ((0.62, 0.30, 1), (0.85, 0.045, 0), (0.34, 0.030, 2)):
         co = n._n("ShaderNodeCombineXYZ")
         n._l(n.math("DIVIDE", x, e), co.inputs[0])
         n._l(n.math("MULTIPLY", sp.outputs[2], fil / e), co.inputs[1])
@@ -369,7 +461,9 @@ def coulures(n):
     geo, nz = n._n("ShaderNodeNewGeometry"), n._n("ShaderNodeSeparateXYZ")
     n._l(geo.outputs["Normal"], nz.inputs[0])
     droit = n.math("SUBTRACT", 1.0, n.pas(n.math("ABSOLUTE", nz.outputs[2]), 0.25, 0.75))
-    return n.math("MULTIPLY", n.math("MULTIPLY", n.pas(r[0], 0.44, 0.78), n.mixf(n.pas(r[1], 0.35, 0.70), 0.35, 1.0)), droit)
+    voile = n.math("MULTIPLY", n.pas(r[0], 0.15, 1.0), droit)              # voile large, sans bord
+    filets = n.math("MULTIPLY", n.math("MULTIPLY", n.pas(n.mixf(0.45, r[1], r[2]), 0.42, 0.95), n.mixf(voile, 0.25, 1.0)), droit)      # filets fins, plus ou moins longs
+    return voile, filets
 
 
 def mat(nom):
@@ -416,7 +510,11 @@ def mur(nom, haut, bas, teinte=None, epaisseur=16.0, tranche=13.0, tranche_teint
     rep = n.pas(br, 0.38, 0.62)
     H, B = Lecture(n, haut, k2, True, bruit=rep), Lecture(n, bas, k2, False)
     g = grp(n, melange_hauteur())
-    c = H("Couleur")
+    I = grp(n, intensite()).outputs
+    q = Lecture(n, "Enduit_Propre", True)                                 # à 0 l'enduit est entier et propre ; l'enduit fatigué est son usure
+    fatigue = n.pas(n.math("SUBTRACT", n.math("MULTIPLY", I["Base"], 1.6), br), 0.0, 0.6)
+    hc = {k: n.mix(fatigue, q(k), H(k)) for k in ("Couleur", "Normal", "Rugosite", "Occlusion")}
+    c = hc["Couleur"]
     if teinte:
         l = n.mix(1.0, c, teinte, "MULTIPLY")
         c = n.mix(H("Teinte"), c, l) if H("Teinte") else l
@@ -426,11 +524,11 @@ def mur(nom, haut, bas, teinte=None, epaisseur=16.0, tranche=13.0, tranche_teint
     for p, L, col in (("Haut", H, c), ("Bas", B, B("Couleur"))):
         n._l(col, g.inputs[p + " Couleur"])
         for k in ("Normal", "Rugosite", "Occlusion", "Hauteur"):
-            n._l(L(k), g.inputs[f"{p} {k}"])
+            n._l(hc[k] if p == "Haut" and k in hc else L(k), g.inputs[f"{p} {k}"])
         g.inputs[p + " Profondeur mm"].default_value = L.f["profondeur_mm"]
     vc = n._n("ShaderNodeVertexColor")
     vc.layer_name = COUCHE
-    n._l(chute(n, vc.outputs["Alpha"], k2), g.inputs["Distance mm"])
+    n._l(chute(n, n.math("MULTIPLY", vc.outputs["Alpha"], n.math("MULTIPLY_ADD", I["Plus"], 0.35, I["Base"]), borne=True), k2), g.inputs["Distance mm"])
     g.inputs["Epaisseur mm"].default_value, g.inputs["Tranche mm"].default_value = epaisseur, tranche
     g.inputs["Tranche couleur"].default_value = (*tranche_teinte, 1)
     n._l(bruit(n, 1.9, canal=2), g.inputs["Bruit"])
@@ -465,7 +563,7 @@ def matiere_decals(k2=True):
     L = Lecture(n, "Decals_Mur", k2, dossier="Trims")
     n._l(L("Couleur"), b.inputs["Base Color"])
     n._l(L("Rugosite"), b.inputs["Roughness"])
-    n._l(L("Opacite"), b.inputs["Alpha"])
+    n._l(n.math("MULTIPLY", L("Opacite"), grp(n, intensite()).outputs["Douce"], borne=True), b.inputs["Alpha"])      # traces sur le mur : elles suivent l'usure de la pièce
     x = n._n("ShaderNodeNormalMap")
     n._l(L("Normal"), x.inputs["Color"])
     n._l(x.outputs[0], b.inputs["Normal"])
@@ -494,4 +592,6 @@ def decal(zone, origine, axe_u=(1, 0, 0), axe_v=(0, 0, 1), ech=1.0, longueur=Non
     for i, c in enumerate(((u0, v0), (u1, v0), (u1, v1), (u0, v1))):
         uv.data[i].uv = c
     me.materials.append(matiere_decals())
-    return bpy.data.objects.new(me.name, me)
+    o = bpy.data.objects.new(me.name, me)
+    o["usure"] = NORMALE
+    return o
