@@ -212,7 +212,7 @@ def _finir(n, b, L, i, c, fort=1.0, poussiere=None):
     x = n._n("ShaderNodeNormalMap")
     fruit = i["base"].startswith("Tas_") and "Brique" not in i["base"]
     x.inputs["Strength"].default_value = 0.72 if fruit else 1.0
-    relief = n.mix(0.88, L("Normal"), (0.5, 0.5, 1.0)) if i["genre"] == "lumiere" else L("Normal")      # plexiglas : une plaque lisse
+    relief = n.mix(0.88, L("Normal"), (0.5, 0.5, 1.0)) if i["genre"] == "lumiere" else n.mix(0.80, L("Normal"), (0.5, 0.5, 1.0)) if i["cle"] == "TN_Metal_Clim" else L("Normal")      # plexiglas et tôle laquée d'usine : plaques lisses
     n._l(relief, x.inputs["Color"])
     if fond is not None:                                                  # sous l'écaille, on touche la rouille, le bois ou le mortier : deux repères différents, on mélange les directions
         y = n._n("ShaderNodeMix")
@@ -244,6 +244,29 @@ def _finir(n, b, L, i, c, fort=1.0, poussiere=None):
         n._l(n.mixf(u.outputs["Peinture"], 0.4, 0.85), b.inputs["Specular IOR Level"])
     if L("Metal"):
         n._l(n.math("MULTIPLY", L("Metal"), u.outputs["Peinture"]), b.inputs["Metallic"])
+
+
+def _traverser(n, b, o):
+    """Toile : la lumière passe à travers, sans rien laisser voir derrière. Carte d'épaisseur commune : claire où elle passe, sombre sur les ourlets, les coutures et les plis."""
+    uv, t = n._n("ShaderNodeUVMap"), n._n("ShaderNodeTexImage")
+    uv.uv_map = groupes.UVTISSU
+    t.image = bpy.data.images.load(os.path.join(groupes.RACINE, "Matieres", "_Tissus", "Tissus_Epaisseur.png"), check_existing=True)
+    t.image.colorspace_settings.name = "Non-Color"
+    t.extension, t.label = "EXTEND", "Epaisseur"
+    n._l(uv.outputs[0], t.inputs[0])
+    y = n._n("ShaderNodeBump")                                           # un ourlet est plus épais : il ressort d'un bon millimètre
+    y.invert = True
+    y.inputs["Strength"].default_value, y.inputs["Distance"].default_value = 0.8, 0.0022
+    n._l(t.outputs[0], y.inputs["Height"])
+    n._l(b.inputs["Normal"].links[0].from_socket, y.inputs["Normal"])
+    n._l(y.outputs[0], b.inputs["Normal"])
+    d, m = n._n("ShaderNodeBsdfTranslucent"), n._n("ShaderNodeMixShader")
+    n._l(b.inputs["Base Color"].links[0].from_socket, d.inputs["Color"])
+    n._l(y.outputs[0], d.inputs["Normal"])
+    n._l(n.math("MULTIPLY", t.outputs[0], 0.50), m.inputs[0])
+    n._l(b.outputs[0], m.inputs[1])
+    n._l(d.outputs[0], m.inputs[2])
+    n._l(m.outputs[0], o.inputs["Surface"])
 
 
 def _teinter(n, L, i):
@@ -326,6 +349,8 @@ def materiau(cle):
         if g == "interieur":
             c = n.mix(1.0, c, (0.75, 0.72, 0.68), "MULTIPLY")
         _finir(n, b, L, i, c, poussiere=0.0 if g == "interieur" else None)
+        if i["base"].startswith("Fabric_"):
+            _traverser(n, b, o)
     FAIT[cle] = m
     return m
 

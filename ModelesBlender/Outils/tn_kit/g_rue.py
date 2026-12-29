@@ -659,8 +659,8 @@ def kiosque(mb, kind):
                 mb.box((x - 0.03, y - 0.03, 1.1), (x + 0.03, y + 0.03, 2.2), "TN_Metal_White")
         mb.box((-1.0, 0.64, 1.1), (1.0, 0.68, 2.2), "TN_Metal_White")
         from .aides import toile
-        for s in (1, -1):
-            toile(mb, -1.2, 1.2, [(0.0, 2.5), (-0.5 * s, 2.36), (-1.0 * s, 2.2)], "TN_Fabric_Stripes", n=8, lambrequin=0.18, feston=8) if s > 0 else mb.grid([[(-1.2 + 2.4 * j / 8, 0.95, 2.2) for j in range(9)][::-1], [(-1.2 + 2.4 * j / 8, 0.0, 2.5) for j in range(9)][::-1]], "TN_Fabric_Stripes", thick=0.004)
+        toile(mb, -1.2, 1.2, [(0.0, 2.5), (-0.5, 2.36), (-1.0, 2.2)], "TN_Fabric_Stripes", creux=0.03, lambrequin=0.18, feston=8, part=0.66)
+        toile(mb, 1.2, -1.2, [(0.0, 2.5), (0.95, 2.2)], "TN_Fabric_Stripes", creux=0.03, part=0.34)
         for x in (-0.8, 0.8):
             mb.cyl((x - 0.03, -0.4, 0.16), (x + 0.03, -0.4, 0.16), 0.16, "TN_Rubber", seg=12)
             mb.cyl((x - 0.03, 0.4, 0.16), (x + 0.03, 0.4, 0.16), 0.16, "TN_Rubber", seg=12)

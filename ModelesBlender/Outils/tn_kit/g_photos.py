@@ -8,6 +8,8 @@ from mathutils import Vector
 from .aides import boule, brut, cadre, cercle, esse, fer, pli, rameaux, rnd_de, toile, tronc
 from .g_refaits import hangar_ruine
 from .neuf import Atelier, ancre, teintes
+import numpy as np
+from . import tissu as ts
 
 PI = math.pi
 D, G, MUR, TRIM, B = "TN_Metal_Dark", "TN_Metal_Galva", "TN_WallPaint", "TN_Plaster_Trim", "TN_Wood_Planks"
@@ -309,7 +311,7 @@ def sur_rambarde(mb, kind, W=2.0):
             y = lambda x, z: (-0.10 + 0.01 * (z - 0.05) / 0.4 if z < 0.45 else -0.09 + 0.04 * (z - 0.45) / 0.47) + 0.012 * math.sin(x * 7 + z * 3) - 0.010
             mb.grid([[(x, y(x, z), z) for x in [0.1 + (W - 0.2) * j / 8 for j in range(9)]] for z in (a, b)], m, thick=0.003)
         return
-    pli(mb, 0.0, W, 0.05, 1.02, -0.05, "TN_Fabric_Green", n=12, amp=0.035, lignes=4, thick=0.004)
+    pli(mb, 0.0, W, 0.05, 1.02, -0.05, "TN_Fabric_Green", amp=0.045, pinces=[i / 7 for i in range(8)], jeu=0.066)
 
 
 def fanions(mb, W=5.0):
@@ -331,18 +333,20 @@ def store_dechire(mb, W=3.0):
         mb.sweep([(x, 0, 0.0), (x, -0.5, -0.32 + dz * 0.4), (x, -0.95, -0.55 + dz)], 0.016, "TN_Rust", seg=6)
     mb.sweep([(0.0, -0.95, -0.55), (W * 0.45, -0.98, -0.66), (W, -0.95, -0.93)], 0.018, "TN_Rust", seg=6)
     mb.cyl((0, -0.03, 0.02), (W, -0.03, 0.02), 0.035, "TN_Rust", seg=8)
-    x = 0.0
+    x, L = 0.0, []
     while x < W - 0.1:
-        w = r.uniform(0.28, 0.55)
-        x1 = min(W, x + w)
-        t = r.choice((1.0, 1.0, 0.45, 0.7))
-        zb = lambda q: -0.55 - 0.38 * q / W
-        rows = []
-        for i in range(5):
-            k = i / 4 * t
-            rows.append([(a + 0.02 * math.sin(i * 2 + a * 5), -0.03 - 0.92 * k, 0.03 + (zb(a) - 0.03) * k - 0.10 * math.sin(PI * k) + (0.0 if t == 1.0 or i < 4 else -0.20 * (0.5 + 0.5 * math.sin(a * 40)))) for a in [x + (x1 - x) * j / 4 for j in range(5)]])
-        mb.grid(rows, "TN_Fabric_Stripes", thick=0.003)
+        x1 = min(W, x + r.uniform(0.28, 0.55))
+        L.append((x, x1, r.choice((1.0, 1.0, 0.45, 0.7)), r.uniform(0, 6)))
         x = x1 + (0.0 if r.random() < 0.55 else 0.05)
+    for no, (x, x1, t, g) in enumerate(L):                                # lambeaux : encore tenus à la barre, ou arrachés et pendants
+        zb = lambda q: -0.55 - 0.38 * q / W
+        def bout(u, v, x=x, x1=x1, t=t, g=g):
+            q = x + (x1 - x) * u
+            k = v * t * (1.0 if t == 1.0 else 0.82 + 0.10 * math.sin(9 * u + g) + 0.08 * math.sin(23 * u + g))
+            return (q, -0.03 - 0.92 * k, 0.03 + (zb(q) - 0.03) * k)
+        e = ts.nappe("lambeau", bout, lambda u, v, t=t: v == 0.0 or (t == 1.0 and v == 1.0), ampleur=(1.03, 1.03 if t == 1.0 else 1.0), ourlets="", raideur=0.8,
+                     borne=lambda x: np.stack([x[:, 0], np.clip(x[:, 1], -0.95, -0.03), x[:, 2]], 1), souple=0.4 if t == 1.0 else 1.0)
+        mb.tissu(e, "TN_Fabric_Stripes", part=(x1 - x) / W, vent=f"lambeau{no}")
 
 
 def r_croix_cercles(mb, x0, z0, x1, z1, y):

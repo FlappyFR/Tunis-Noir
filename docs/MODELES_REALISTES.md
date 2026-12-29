@@ -374,6 +374,8 @@ Un script Blender `controle_modele.py` refuse la pièce si une seule ligne est v
 | Échelle | Jouet | Juste à côté de la silhouette |
 | Répétition | Motif visible | Invisible à 15 m |
 
+**L'usure se juge sur l'image à 0,4**, pas sur la version propre à 0. Les autres critères se jugent sur les deux.
+
 **Il faut 13 sur 16, et aucun 0.** Écris en une phrase ce qui manque encore.
 
 Fais noter la pièce par **un agent séparé**, qui reçoit seulement les images, la photo et ce tableau, pas ton travail ni ton avis. Sa note compte, pas la tienne.

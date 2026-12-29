@@ -20,7 +20,6 @@ Note demandée : 13 sur 16. La limite de trois essais est levée depuis le 29 d�
 | Pièce | Notes | Ce qui manque | Ce qui aiderait |
 | --- | --- | --- | --- |
 | Porte bleue en arc (`DOOR_ArchedBlue`) | 9, 12, 12 | Courbes encore un peu anguleuses de près, panneaux du bas trop intacts | Photos nettes, de face et de près, d'une vraie porte cloutée en arc |
-| Rideau de garage bleu (`GARAGE_Front_BlueShutter`) | 9, 12, 12 | Lames trop droites, peinture trop égale en brillance | Photos nettes d'un vieux rideau de fer à lames, de face et de biais |
 | Grille de fenêtre bombée (`RAIL_Grille_Window_Curved`) | 12, 11, 12 | Ventre un peu anguleux, barreaux trop droits et trop propres | Photos nettes, de profil et de près, d'une vieille grille bombée |
 | Corniche à modillons (`FACADE_Band_Cornice_Modillions`) | 9, 9, 11 | Brillance trop égale, points bruns dans l'enduit, bords trop droits (les trois corrigés après la note, sans nouvelle note) | Photos nettes et de près d'une corniche d'enduit abîmée |
 | Climatiseur (`DET_AC_Split_Large`) | 9, 11, 12 | Rouille en pleine tôle, grille plate, tuyaux coupés net | Scan 3D ou photos de face, de côté et de près d'un vieux bloc extérieur |

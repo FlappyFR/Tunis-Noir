@@ -435,6 +435,8 @@ def champ(n, fil=1.0, taille=0.5):
 
 
 UVHAUT = "UVHaut"                                                        # où monter, dans la carte d'usure, pour trouver ce qui est au-dessus
+VENT = "Vent"                                                             # couleurs réservées au vent : rouge = liberté de mouvement, vert = décalage du morceau
+UVTISSU = "UVTissu"                                                       # place de la toile dans la carte d'épaisseur commune
 
 
 def trainees(n, taille):
@@ -590,16 +592,18 @@ def mur(nom, haut, bas, teinte=None, epaisseur=16.0, tranche=13.0, tranche_teint
 
 
 # --------------------------------------------------------------------------- #
-def matiere_decals(k2=True):
+def matiere_decals(k2=True, fort=False):
     """Une seule matière pour toutes les décalcomanies de mur (atlas commun)."""
-    m = bpy.data.materials.get("Decals_Mur")
+    nom = "Decals_Tole" if fort else "Decals_Mur"                          # sur la tôle, les coulures sont petites : même image, opacité relevée
+    m = bpy.data.materials.get(nom)
     if m:
         return m
-    m, n, b, o = mat("Decals_Mur")
+    m, n, b, o = mat(nom)
     L = Lecture(n, "Decals_Mur", k2, dossier="Trims")
     n._l(L("Couleur"), b.inputs["Base Color"])
     n._l(L("Rugosite"), b.inputs["Roughness"])
-    n._l(n.math("MULTIPLY", L("Opacite"), grp(n, intensite()).outputs["Douce"], borne=True), b.inputs["Alpha"])      # traces sur le mur : elles suivent l'usure de la pièce
+    op = n.math("MULTIPLY", n.math("POWER", L("Opacite"), 0.55), 1.15, borne=True) if fort else L("Opacite")
+    n._l(n.math("MULTIPLY", op, grp(n, intensite()).outputs["Douce"], borne=True), b.inputs["Alpha"])      # traces sur le mur : elles suivent l'usure de la pièce
     x = n._n("ShaderNodeNormalMap")
     n._l(L("Normal"), x.inputs["Color"])
     n._l(x.outputs[0], b.inputs["Normal"])

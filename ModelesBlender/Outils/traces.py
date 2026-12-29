@@ -11,6 +11,7 @@ import bpy
 import groupes
 
 Y = -0.002
+SUR_PIECE = {}                                                            # nom -> [(x, y, z du haut, largeur, hauteur)] : coulures de rouille posées sur la pièce elle-même
 
 def _r(nom):
     return random.Random(zlib.crc32(("traces" + nom).encode()))
@@ -21,12 +22,12 @@ def poser(nom, cat, lo, hi, meta, tags, ancres, parties):
     r = _r(nom)
     D = []
 
-    def d(zone, x, z_haut, w, h):
+    def d(zone, x, z_haut, w, h, y=Y):
         """Un filet, centré sur x."""
         import decals_zones as dz
         a = dz.ZONES[zone]
         W, H = a[2] - a[0] - 0.006, a[3] - a[1] - 0.006
-        D.append(groupes.decal(zone, (x - w / 2, Y - 0.0003 * len(D), z_haut - h), etire=w / W, etire_v=h / H, miroir=r.random() < 0.5))
+        D.append(groupes.decal(zone, (x - w / 2, y - 0.0003 * (len(D) if y == Y else len(D) % 3), z_haut - h), etire=w / W, etire_v=h / H, miroir=r.random() < 0.5))
 
     def rideau(x0, x1, z_haut, h):
         """Crasse lavée par la pluie sur toute une largeur, étirée au plus de 40 %."""
@@ -55,6 +56,9 @@ def poser(nom, cat, lo, hi, meta, tags, ancres, parties):
         z = meta["_sous_dalle"]                                          # la dalle goutte à un bout, et noircit le mur sous elle
         d("coulure_fine", r.choice((lo[0] + 0.16, hi[0] - 0.16)), z, 0.26, r.uniform(0.6, 0.9))
         rideau(lo[0] + 0.05, hi[0] - 0.05, z, r.uniform(0.35, 0.6))
+    mur = len(D)
+    for x, y, z, w, h in SUR_PIECE.get(nom, ()):
+        d(r.choice(("rouille_a", "rouille_b", "rouille_c")), x, z, w, h, y)
     if not D:
         return None
     # un seul maillage
@@ -69,7 +73,14 @@ def poser(nom, cat, lo, hi, meta, tags, ancres, parties):
     uv = me.uv_layers.new(name="UVMap")
     for l, u in zip(uv.data, U):
         l.uv = u
-    me.materials.append(groupes.matiere_decals())
+    if mur < len(D):                                                     # traînées sur la tôle : seconde matière, seulement si la pièce en a
+        me.materials.append(groupes.matiere_decals(fort=True))
+        if mur:
+            me.materials.append(groupes.matiere_decals())
+            for p in me.polygons:
+                p.material_index = 1 if p.index < mur else 0
+    else:
+        me.materials.append(groupes.matiere_decals())
     for o in D:
         m = o.data
         bpy.data.objects.remove(o)

@@ -227,7 +227,15 @@ def metal_peint():
     rou, eca = _rouille()
     pei, pic = Tuile("green_metal_rust", 4, 0.25), Tuile("rusty_metal_02", 4, 0.4)
     pl = pei.t.c @ LUM
-    pei.t.c = np.repeat((np.clip(pl / np.median(pl), 0.62, 1.10) * 0.66)[..., None], 3, -1).astype(F)
+    # le scan porte ses piqûres, ses griffures et ses traînées dans la couleur : une tôle propre n'en a pas. On ne garde que ses nuages très doux et un souffle de grain.
+    pl = np.clip(pl / np.median(pl), 0.80, 1.08).astype(F)
+    large = lambda x, s: lisser(np.pad(x, 4 * s, "wrap"), s)[4 * s:-4 * s, 4 * s:-4 * s]
+    nuage, grain = large(pl, 40), np.clip(pl - large(pl, 6), -0.03, 0.03)
+    nuage = nuage - large(nuage, 120).mean(0, keepdims=True) + 1.0         # sans les deux bandes claires, qui se répétaient d'une lame à l'autre
+    pei.t.c = np.repeat((np.clip(1.0 + 0.45 * (nuage - nuage.mean()) + 0.35 * grain, 0.90, 1.08) * 0.66)[..., None], 3, -1).astype(F)
+    hs = np.clip(pei.t.h - large(pei.t.h, 10), *np.percentile(pei.t.h - large(pei.t.h, 10), (12, 99)))      # creux de piqûre bouchés
+    pei.t.h = (large(pei.t.h, 10) + 0.5 * hs).astype(F)
+    pei.t.n = adoucir(pei.t.n, 0.30).astype(F)
     q = pic.t                                                            # vraies piqûres et petites coulures de rouille
     sat = (q.c.max(-1) - q.c.min(-1)) / (q.c.max(-1) + 1e-4)
     q.m = pas(np.percentile(sat, 60), np.percentile(sat, 93), sat)
@@ -243,9 +251,11 @@ def metal_peint():
         b.r = np.clip(0.88 + (fin - 0.5) * 0.12, 0.78, 0.96)
         b.m = np.zeros_like(b.h)
         k.m, k.p = np.zeros_like(k.h), np.ones_like(k.h)
+        bosse = B(170, 9, 2, 0.45, 1.5)                                   # la tôle a vécu : creux larges de 10 à 20 cm, un ou deux millimètres, on ne les voit qu'au reflet
+        k.n = joindre(k.n, normale_de(np.pad((bosse - 0.5) * 2.6, ((2, 2), (0, 0)), "edge"), PX, 1.0)[2:-2])
         k.h = k.h + (pin - 0.5) * 0.40                                    # couches de peinture épaisses, au pinceau
         k.n = joindre(k.n, adoucir(normale_de(np.pad((pin - 0.5) * 0.40, ((2, 2), (0, 0)), "edge"), PX, 1.0)[2:-2], 1.0))
-        k.r = np.clip(0.34 + 0.34 * (zone - 0.5) + 0.16 * (fin - 0.5) + 0.04 * bord, 0.16, 0.66)
+        k.r = np.clip(0.31 + 0.36 * (zone - 0.5) + 0.10 * (fin - 0.5) + 0.04 * bord, 0.16, 0.62)      # laque : reflets nets, plus ternes par zones
         s = k                                                             # base propre : la rouille vient de la matière d'usure commune (Usure.blend), jamais d'ici
         s.o = np.clip(s.o * occlusion(np.pad(s.h, ((30, 30), (0, 0)), "edge"), PX, 0.8)[30:-30], 0, 1)
         return s

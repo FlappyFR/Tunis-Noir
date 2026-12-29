@@ -185,3 +185,9 @@ __pycache__/
 /ModelesBlender/**/*.exr
 /ModelesBlender/**/*.hdr
 /ModelesBlender/Pieces/
+
+# formes de tissu figées et tuiles d epaisseur : refaites par la construction
+**/_Tissus/*.npz
+**/_Tissus/*.npy
+**/_Tissus/atlas.json
+**/_Tissus/verrou

@@ -7,6 +7,8 @@ import random
 from mathutils import Matrix, Vector
 
 from .core import _droits, MB, arc_points, d_handle
+import numpy as np
+from . import tissu as ts
 
 PI = math.pi
 
@@ -71,57 +73,50 @@ def esse(x0, z0, x1, z1, r, n=7):
     return list(reversed(a)) + b
 
 
-def toile(mb, x0, x1, prof, mat, creux=0.0, vagues=0, n=8, thick=0.004, lambrequin=0.0, feston=0, decal=None, coutures=True):
-    """Toile tendue : profil (y, z) du mur vers l'avant. creux : affaissement au milieu (m) ;
-    vagues : plis en largeur ; lambrequin : bande verticale au bord avant, festonnée au besoin."""
+def toile(mb, x0, x1, prof, mat, creux=0.0, lambrequin=0.0, feston=0, part=1.0, tenue=False, appuis=(), **_):
+    """Toile tendue, simulée puis figée : profil (y, z) du mur vers l'avant. creux : ventre voulu au milieu (m) ; lambrequin : bande pendue au bord avant, festonnée au besoin.
+    tenue : chaque point du profil est une barre ; appuis : positions u des chevrons qui portent la toile. x0 > x1 : pan arrière."""
     P = list(prof)
-    if len(P) < 9:                                                        # profil repris en courbe : au moins neuf rangs, la toile tombe sans cassure
-        t = [sum(math.dist(P[k], P[k + 1]) for k in range(i)) for i in range(len(P))]
-        P = [tuple(_lisse(t, [q[c] for q in prof], t[-1] * i / 8) for c in (0, 1)) for i in range(9)]
-    rows = []
-    m = len(P)
-    for i, (y, z) in enumerate(P):
-        t = i / (m - 1)
-        r = []
-        for j in range(n + 1):
-            u = j / n
-            s = creux * (1 + 0.30 * math.sin(5 * PI * u + 0.8) + 0.18 * math.sin(11 * PI * u)) * math.sin(PI * u) * math.sin(PI * min(1.0, t * 1.0)) if creux else 0.0
-            w = 0.012 * vagues * math.sin(2 * PI * u * max(1, vagues)) * t if vagues else 0.0
-            dz = decal(u, t) if decal else 0.0
-            r.append((x0 + (x1 - x0) * u, y, z - s + w + dz))
-        rows.append(r)
-    if lambrequin:
-        yb = P[-1][0]
-        gros = 2 * feston if feston else n                                # rangs du haut : deux points par feston suffisent, seul le bord du bas est découpé fin
-        nn = gros * (5 if feston and mb.lod == 0 else 1) if feston else n
-        haut = [(x0 + (x1 - x0) * j / nn, yb, _interp(rows[-1], j / nn)) for j in range(nn + 1)]
-        bas = []
-        for j in range(nn + 1):
-            u = j / nn
-            d = lambrequin * (1.0 if not feston else 0.72 + 0.28 * abs(math.sin(PI * u * feston)))
-            bas.append((haut[j][0], yb - 0.012 + 0.016 * math.sin(2 * PI * u * max(3, feston) * 0.62 + 1.1) + 0.007 * math.sin(2 * PI * u * max(3, feston) * 1.9), haut[j][2] - d))      # le bas flotte un peu
-        s_ = nn // gros
-        zm = lambda j: haut[j][2] - 0.5 * lambrequin
-        cle = {j: (haut[j][0], yb - 0.006 + 0.010 * math.sin(2 * PI * 1.7 * j / nn + 0.6) + 0.5 * (bas[j][1] - yb + 0.012), zm(j)) for j in range(0, nn + 1, s_)}
-        mil = [tuple(cle[j - j % s_][c] + (cle[min(nn, j - j % s_ + s_)][c] - cle[j - j % s_][c]) * (j % s_) / s_ for c in range(3)) for j in range(nn + 1)]
-        mb.grid([bas, mil], mat, thick=thick, entier=True)
-        mb.grid([mil[::s_], haut[::s_]], mat, thick=thick, entier=True)
+    t = [sum(math.dist(P[k], P[k + 1]) for k in range(i)) for i in range(len(P))]
+    L, W = t[-1], abs(x1 - x0)
+    fin = 0.034 if max(W, L) < 2.5 else 0.066
+    r = rnd_de("toile%.2f%.2f" % (W, L))
+    ph = [r.uniform(0, 6.28) for _ in range(3)]
+    mou = (8 / 3) * (1.5 * max(creux, 0.02) / L) ** 2                    # ce qu'il faut de toile en trop pour ce ventre
+    if tenue:
+        def profil(v):                                                   # lignes droites d'une barre à l'autre
+            k = max(0, min(len(t) - 2, next((i for i in range(len(t) - 1) if v * L <= t[i + 1] + 1e-9), len(t) - 2)))
+            f = (v * L - t[k]) / (t[k + 1] - t[k])
+            return tuple(P[k][c] * (1 - f) + P[k + 1][c] * f for c in (0, 1))
+        rangs = [q / L for q in t]
+    else:
+        def profil(v):
+            return tuple(_lisse(t, [q[c] for q in P], L * v) for c in (0, 1))
+        rangs = [0.0, 1.0]
+    a = ts.nappe("toile", lambda u, v: (x0 + (x1 - x0) * u, *profil(v)),
+                 lambda u, v: any(abs(v - q) < 0.51 * fin / L for q in rangs) or any(abs(u - q) < 0.51 * fin / W for q in appuis),
+                 ampleur=(1.010 if W > 1 else 1.004, lambda u: 1.001 + mou * (0.75 + 0.35 * math.sin(7 * u + ph[0]) + 0.30 * math.sin(17 * u + ph[1]) + 0.2 * math.sin(31 * u + ph[2]))),
+                 coutures=[q / max(2, round(W / 0.8)) for q in range(1, max(2, round(W / 0.8)))] if W > 1.0 else (), ourlets="gd", souple=0.35)
+    if not lambrequin:
+        mb.tissu(a, mat, part=part)
+        return
+    yb, zb = P[-1]
+    d = lambda u: lambrequin * (1.0 if not feston else 0.72 + 0.28 * abs(math.sin(PI * u * feston)))
+    s = 1 if P[0][0] >= yb else -1                                       # le bord avant regarde du côté de la rue
+    b = ts.nappe("lambrequin", lambda u, v: (x0 + (x1 - x0) * u, yb - s * (0.012 * v + 0.012 * v * math.sin(2 * PI * u * W / 0.42 + ph[0] + 0.8 * math.sin(5 * u))), zb - d(u) * v),
+                 lambda u, v: v == 0.0, ampleur=(1.025, 1.0), ourlets="hbgd", borne=lambda x: np.stack([x[:, 0], np.clip(x[:, 1], yb - 0.034, yb + 0.034), x[:, 2]], 1), raideur=1.6, pas=0.10)
+    if mb.lod == 0:
+        nc = feston * 4 if feston else max(6, round(W / 0.1))
+        while nc * 4 + (nc * 2 if feston else 0) > 0.42 * 600 * part and nc > feston * 2:
+            nc -= feston or 1
+        pris = nc * 4 + (nc * 2 if feston else 0)
+        mb.tissu(b, mat, part=1.0, colonnes=nc, rangs=2, vent="lambrequin")
         if feston:                                                        # galon cousu qui suit chaque feston, d'une autre toile
-            g = "TN_Fabric_White" if mat != "TN_Fabric_White" else "TN_Fabric_Beige"
-            mb.grid([[(x, y - 0.0012, z - 0.0015) for x, y, z in bas], [(x, y - 0.0040, z + 0.002) for x, y, z in bas], [(x, y - 0.0040, z + 0.018) for x, y, z in bas], [(x, y - 0.0008, z + 0.020) for x, y, z in bas]], g, lod_max=0, entier=True)
-        else:
-            mb.grid([[(x, y - 0.0035, z + d) for x, y, z in bas] for d in (0.002, 0.026)], mat, lod_max=0)
-        hg = haut[::s_]
-        mb.grid([[(x, y - 0.005, z - 0.030) for x, y, z in hg], [(x, y - 0.010, z - 0.006) for x, y, z in hg], [(x, y + 0.004, z + 0.008) for x, y, z in hg], [(x, y + 0.040, z + 0.004 + 0.04 * _pente(P)) for x, y, z in hg]], mat, lod_max=1)      # fourreau de la barre : il passe par-dessus le bord
-    rows = _droits(rows)                                                  # même découpe pour la toile et ses coutures : elles restent posées dessus
-    rows = [list(c) for c in zip(*_droits([list(c) for c in zip(*rows)]))]
-    mb.grid(list(reversed(rows)), mat, thick=thick, entier=True)
-    if coutures and x1 - x0 > 1.0:                                        # lés cousus l'un sur l'autre tous les 80 cm environ, bords ourlés
-        k = max(2, round((x1 - x0) / 0.8))
-        for u in [0.5 * 0.022 / (x1 - x0)] + [round(q / k * n) / n for q in range(1, k)] + [1 - 0.5 * 0.022 / (x1 - x0)]:
-            l = 0.011 / (x1 - x0)
-            u = min([(q[0] - x0) / (x1 - x0) for q in rows[0]], key=lambda q: abs(q - u)) if 0.02 < u < 0.98 else u      # sur une colonne de la toile
-            mb.grid([[(x0 + (x1 - x0) * v, r[0][1], _interp(r, v) + 0.0030) for v in (u - l, u, u + l)] for r in reversed(rows)], mat, lod_max=0, entier=True)
+            mb.tissu(ts.bande(b, lambda u: 1 - 0.018 / d(u), 0.0030), "TN_Fabric_White" if mat != "TN_Fabric_White" else "TN_Fabric_Beige", colonnes=nc, rangs=1, vent="lambrequin")
+        mb.tissu(a, mat, part=part - pris / 600)
+    else:
+        mb.tissu(b, mat, part=0.2 * part, vent="lambrequin")
+        mb.tissu(a, mat, part=0.8 * part)
 
 
 def _pente(P):
@@ -146,19 +141,23 @@ def _interp(row, u):
     return row[k][2] * (1 - f) + row[k + 1][2] * f
 
 
-def pli(mb, x0, x1, z0, z1, y, mat, n=8, amp=0.03, lignes=4, bas=None, thick=0.0):
-    """Rideau de tissu pendu : plis verticaux qui s'ouvrent vers le bas."""
-    rows = []
-    for i in range(lignes + 1):
-        t = i / lignes
-        z = z0 + (z1 - z0) * t
-        r = []
-        for j in range(n * 2 + 1):
-            u = j / (n * 2)
-            a = amp * (0.55 + 0.45 * (1 - t))
-            r.append((x0 + (x1 - x0) * u, y + (a if j % 2 else -a), z + (bas(u) * (1 - t) if bas else 0.0)))
-        rows.append(r)
-    mb.grid(rows, mat, thick=thick)
+def pli(mb, x0, x1, z0, z1, y, mat, n=8, amp=0.03, lignes=4, bas=None, thick=0.0, part=1.0, pinces=None, jeu=None, vent=None):
+    """Tissu pendu, simulé puis figé. Rideau : froncé sur toute sa tringle. pinces : positions u des pinces ou des attaches, le reste du bord du haut pend. jeu : écart permis en profondeur."""
+    W, H = x1 - x0, z1 - z0
+    r = rnd_de("pli%.2f%.2f%.2f" % (x0, W, H))
+    ph = r.uniform(0, 6.28)
+    jeu = jeu or amp * 1.7
+    tol = 0.51 * (0.034 if max(W, H) < 2.4 else 0.066) / W
+    fronce = pinces is None
+    ondes = max(1.0, W / (0.30 if fronce else 0.36))
+    trop = 1.0 if fronce else 1.0 + min(0.10, 2.4 * (0.8 * jeu * PI * ondes / W) ** 2)      # tissu en trop entre les pinces : c'est lui qui fait les plis, dans la profondeur permise
+    if not fronce:
+        amp = max(amp, 0.75 * jeu)
+    a = ts.nappe("rideau" if fronce else "linge",
+                 lambda u, v: (x0 + W * u, y + amp * (0.8 + 0.2 * v if fronce else min(1.0, 2.5 * v)) * math.sin(2 * PI * ondes * (u + 0.05 * math.sin(6 * u + ph)) + ph + (0.0 if fronce else 0.5 * v)), z1 - H * v),
+                 lambda u, v: v == 0.0 and (fronce or any(abs(u - q) <= tol for q in pinces)),
+                 ampleur=(trop, 1.0), borne=lambda x: np.stack([np.clip(x[:, 0], x0, x1), np.clip(x[:, 1], y - jeu, y + jeu), x[:, 2]], 1), bas=z0)
+    mb.tissu(a, mat, part=part, vent=vent)
 
 
 def carte(c, droite, haut, w, h):

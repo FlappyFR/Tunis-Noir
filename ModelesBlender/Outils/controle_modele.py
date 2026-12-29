@@ -193,6 +193,38 @@ def maillage(o, plante):
     return aires, dbl, seuls, inv, n0, n1
 
 
+TISSU_MAX = (600, 165, 40)                                                # triangles de tissu par niveau ; au LOD2, deux triangles par morceau au moins
+PLI_PROFOND = 90                                                          # mm : un vrai pli a une profondeur, la toile plate de la liste n'en avait pas
+
+
+def tissu(nom, objs):
+    """Tissus simulés : nombre de triangles par niveau, couleurs du vent, place dans la carte d'épaisseur. (raisons, vrai si la pièce en a)"""
+    R, oui = [], False
+    for lod in range(3):
+        o = objs.get(nom if lod == 0 else f"{nom}.LOD{lod}")
+        L = [x for x in ([o] + list(o.children_recursive) if o else []) if x.type == "MESH" and x.data and ".UCX" not in x.name and (".LOD" in x.name) == (lod > 0)]
+        n, haut, bas = 0, 0.0, 1.0
+        for x in L:
+            u, v = x.data.uv_layers.get("UVTissu"), x.data.color_attributes.get("Vent")
+            if u is None:
+                continue
+            if v is None:
+                R.append(f"couleurs du vent absentes : {x.name}")
+                continue
+            for p in x.data.polygons:
+                if any(u.data[i].uv.length > 1e-6 for i in p.loop_indices):
+                    n += len(p.vertices) - 2
+                    c = [v.data[i].color[0] for i in p.vertices]
+                    haut, bas = max(haut, *c), min(bas, *c)
+        if n:
+            oui = True
+            if n > TISSU_MAX[lod]:
+                R.append(f"trop de tissu au LOD{lod} : {n}/{TISSU_MAX[lod]}")
+            if bas > 0.02 or haut < 0.2 and lod == 0:
+                R.append(f"vent : accroche {bas:.2f}, bord libre {haut:.2f} au LOD{lod}")
+    return R, oui
+
+
 def piece(e, b, objs):
     R = []
     nom = e["name"]
@@ -245,7 +277,12 @@ def piece(e, b, objs):
     t, bud = b["tris"]["LOD0"], b["budget"]
     if t > bud * 1.001:
         R.append(f"budget dépassé : {t}/{bud}")
-    if b["ecart_rel"] > 0.02 and b["ecart_mm"] > 4:
+    r, nappe = tissu(nom, objs)
+    R += r
+    E = [(abs(x - y) * 1000, abs(x - y) / max(y, 0.05)) for x, y in zip(b["dims"], b["attendu"])]
+    if nappe and E[1][0] <= PLI_PROFOND and all(m <= 4 or r <= 0.02 for m, r in (E[0], E[2])):
+        pass
+    elif b["ecart_rel"] > 0.02 and b["ecart_mm"] > 4:
         R.append(f"dimensions : écart {b['ecart_mm']} mm, {b['ecart_rel']:.0%}")
     n = round(sum(a * d for a, d in net) / max(1e-9, sum(a for a, _ in net))) if net else 0
     return dict(nom=nom, refus=sorted(set(R)), tris=t, budget=bud, matieres=len(aires), nettete=n)

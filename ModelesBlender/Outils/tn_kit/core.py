@@ -179,6 +179,7 @@ class MB:
         self.fton = {}                # nappes : (numéro du rameau, nuance)
         self.fseg = {}                # nombre de côtés des formes tournées, par face
         self.fnor = {}                # normales imposées par face (feuillages : houppe éclairée comme un volume)
+        self.tis = {}                 # tissus : place dans la carte d'épaisseur, liberté au vent et décalage, par sommet
         self.fuv = {}                 # UV1 imposés par face (surfaces de révolution lisses)
         self.stack = [Matrix.Identity(4)]
         self.morceaux, self.n_op = [], 0
@@ -274,7 +275,7 @@ class MB:
             return max(_bbox_size(a[0]))
         if name == "card":
             return max(_bbox_size(a[0]))
-        if name == "scan":
+        if name in ("scan", "tissu"):
             return 1e9
         if name == "raw":
             return max(_bbox_size(a[0]))
@@ -555,6 +556,32 @@ class MB:
         for f, u in zip(F, U):
             self.face([b + i for i in f], cle, smooth=lisse)
             self.fuv[len(self.f) - 1] = [tuple(q) for q in u]
+
+    @_prim
+    def tissu(self, a, mat, part=1.0, colonnes=None, rangs=None, vent=None):
+        """Nappe de tissu simulée puis figée (tissu.py). Une seule épaisseur. part : part des triangles de tissu de la pièce ; colonnes, rangs : découpe imposée au LOD0."""
+        if self.mode == "collision":
+            return
+        from . import tissu as ts
+        nx, ny = ts.decoupe(a, self.lod, part)
+        if self.lod == 0:
+            nx, ny = colonnes or nx, rangs or ny
+        P, N, Q, T, R = ts.relever(a, nx, ny)
+        b = self._add([tuple(p) for r in P for p in r])
+        rot = self.stack[-1].to_3x3()
+        N = [[tuple((rot @ Vector(n)).normalized()) for n in r] for r in N]
+        g = float(ts._hasard(vent or f"{a.cle}{self.n_op}").random())
+        haut = float(Q[..., 1].max())
+        for i in range(ny + 1):
+            for j in range(nx + 1):
+                self.tis[b + i * (nx + 1) + j] = (float(T[i, j, 0]), float(T[i, j, 1]), float(R[i, j]), g)
+        for i in range(ny):
+            for j in range(nx):
+                q = [(i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1)]
+                self.face([b + y * (nx + 1) + x for y, x in q], mat, smooth=True)
+                k = len(self.f) - 1
+                self.fuv[k] = [(float(Q[y, x, 0]), haut - float(Q[y, x, 1])) for y, x in q]
+                self.fnor[k] = [N[y][x] for y, x in q]
 
     @_prim
     def grid(self, rows, mat, thick=0.0, smooth=True, closed=False, entier=False):

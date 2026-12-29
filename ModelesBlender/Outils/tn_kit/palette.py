@@ -158,6 +158,7 @@ MATIERES = {
     # --- métaux --- #
     "TN_Alu_Brown": _m("M_Aluminium_Brown", "Aluminium", (0.20, 0.115, 0.07), rug=0.4),
     "TN_Alu_Panel_Blue": _m("M_Panel_Blue", "Aluminium", (0.07, 0.24, 0.55), rug=0.35),
+    "TN_Metal_Clim": _m("M_Metal_Clim", "Metal_Painted", (0.90, 0.90, 0.87), rug=0.40),
     "TN_Metal_White": _m("M_Metal_White", "Metal_Painted", (0.92, 0.92, 0.90), rug=0.5),
     "TN_Metal_Green": _m("M_Metal_Green", "Metal_Painted", (0.08, 0.30, 0.17), rug=0.5),
     "TN_Metal_Red": _m("M_Metal_Red", "Metal_Painted", (0.62, 0.07, 0.06), rug=0.5),

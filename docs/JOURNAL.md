@@ -35,3 +35,36 @@ Vieille tôle ondulée, rideau de fer « Rusty », fers à béton, rails, ancres
 Une coulure part toujours d'une vraie tache placée au-dessus d'elle, jusqu'à 24 cm, et s'efface en descendant. Chaque pièce porte pour cela une carte UV de plus, `UVHaut` (où est le haut dans la carte d'usure). **Si on change les entrées du groupe `UsurePiece`, il faut refaire toute la bibliothèque**, sinon des pièces s'affichent blanches.
 
 Décidé, pas encore fait : séparer le réglage en deux, **dégradation** (peinture écaillée, rouille, coulures) et **saleté** (poussière, crasse, eau).
+
+### Notation des pièces (règle du 29 décembre 2026)
+
+- Le critère **Usure** se juge sur l'image à **0,4**, jamais sur la version propre à 0.
+- Les **sept autres critères** se jugent sur les deux versions, à 0 et à 0,4. Si elles diffèrent, la plus basse compte.
+- Le juge reçoit donc deux photos de plus : `11_propre_50cm.jpg` et `11_propre_3m.jpg`.
+
+### Tissus : linge, rideaux, bâches, auvents, parasols (règle du 29 décembre 2026)
+
+Seulement les pièces déjà dans la liste, aucun nouvel asset.
+
+- **Carte d'épaisseur** : claire où la lumière passe, sombre sur les coutures, les ourlets et les plis.
+- **Couleurs de points réservées au vent**, dans une couche à part : rouge = liberté de mouvement (0 aux accroches, 1 au bord libre), vert = décalage propre à chaque morceau.
+- **Maillage régulier**, selon la taille : moins de 2,5 m, un point tous les 10 cm ; plus grand, un point tous les 20 cm, plus serré seulement près du bord libre.
+- **Triangles de tissu** : 600 au maximum en `_LOD0`, environ 150 en `_LOD1`, une dizaine en `_LOD2`.
+- **Plis au repos** issus d'une simulation, puis figés. Les petits plis passent dans la normal map.
+- **Une seule épaisseur**, visible des deux côtés. Le tissu reste **opaque** : pas de vraie transparence.
+- **Essai de translucidité** dans Blender, soleil derrière.
+
+Comment c'est fait (`tn_kit/tissu.py`) :
+
+- chaque nappe est simulée une fois (poids, souffle au début, accroches), figée dans `Matieres/_Tissus/`, puis relue ;
+- une seule image d'épaisseur pour tous les tissus, `Tissus_Epaisseur.png`, lue par la couche `UVTissu` : aucune matière en plus. Après une construction : `tissus_composer.py` ;
+- la couche de couleurs s'appelle `Vent`. Elle est à part : les couleurs de l'usure ne changent pas ;
+- le plafond de triangles passe avant l'espacement des points : une toile de 6 m a des points un peu plus écartés que 20 cm ;
+- au LOD2, une corde à linge compte deux triangles par vêtement : elle dépasse un peu la dizaine ;
+- un tissu peut s'écarter de la liste de 9 cm au plus en **profondeur** : un vrai pli a une profondeur, l'ancienne toile plate n'en avait pas. Largeur et hauteur restent tenues ;
+- `soleil_derriere.py` fait l'essai de translucidité, soleil devant puis derrière ;
+- le tapis, la nappe de table, les drapeaux et les vêtements des étals ne sont pas dans la règle : inchangés.
+
+### Tôle peinte : rien de peint dans la couleur (29 décembre 2026)
+
+La matière commune du fer peint gardait des piqûres et des traînées du scan dans sa couleur : une tôle propre faisait plâtre. Elles sont retirées à la source. La tôle a maintenant des creux très larges, visibles seulement au reflet.

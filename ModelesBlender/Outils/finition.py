@@ -218,11 +218,14 @@ def _faces(mb, nom):
     lisses = set()
     F, vol = [], []
     auto = set(mb.auto_faces)
+    CTX["tissu"] = {}
     for rang, forme, a, f0, f1, v0, v1 in M:
         cle = mb.mats[mb.fm[f0]]
         inf = mp.info(cle)
         P0 = V[v0:v1]
-        P = P0 if forme in ("nappes", "cards", "scan") else _desordre(CTX["nom"] + CTX["piece"], rang, forme, P0, inf["classe"], lames, bbox)
+        P = P0 if forme in ("nappes", "cards", "scan", "tissu") else _desordre(CTX["nom"] + CTX["piece"], rang, forme, P0, inf["classe"], lames, bbox)
+        if forme == "tissu":
+            CTX["tissu"].update({(rang, *np.round(P0[i - v0], 5)): mb.tis[i] for i in range(v0, v1)})
         r = _rnd(CTX["nom"], CTX["piece"], rang, "uv")
         vantail = _rnd(CTX["nom"], CTX["piece"], "vantail").uniform(-0.17, 0.17) if CTX["piece"].startswith("Leaf") else 0.0      # deux vantaux n'ont jamais vieilli pareil
         rr = dict(u=r.uniform(0, 4), v=r.random(), ton=0.5 + vantail + r.uniform(-1, 1) * (0.12 if inf["classe"] == "mineral" or vantail else 0.26), use=r.random())
@@ -267,7 +270,7 @@ def _faces(mb, nom):
             F.append(f)
         if any(mb.fs[f0:f1]):
             lisses.add(rang)
-        if inf["genre"] == "trim" and forme not in ("nappes", "cards", "scan"):   # pièce agrandie ou réduite : le dessin garde sa vraie taille
+        if inf["genre"] == "trim" and forme not in ("nappes", "cards", "scan", "tissu"):   # pièce agrandie ou réduite : le dessin garde sa vraie taille
             L = [f for f in F[-(f1 - f0):] if isinstance(f.uv, tuple)]
             a3 = sum(_aire(f.p) for f in L)
             a2 = sum(0.5 * abs(float(np.dot(q[:, 0], np.roll(q[:, 1], -1)) - np.dot(q[:, 1], np.roll(q[:, 0], -1)))) for q in (f.uv[1] for f in L))
@@ -379,7 +382,7 @@ def _decaler(F):
     parc = {}
     for f in F:
         f.dec = 0
-        if f.c["forme"] not in ("nappes", "cards", "scan", "card") and not f.lisse and f.uv is None:
+        if f.c["forme"] not in ("nappes", "cards", "scan", "card", "tissu") and not f.lisse and f.uv is None:
             parc.setdefault((f.c["rang"], *np.round(_normale(f.p), 1) + 0.0), []).append(f)
     for L in parc.values():
         if len(L) < 2:
@@ -469,7 +472,7 @@ def _rubans(F):
     parc, neuf, pris = {}, [], set()
     for no, f in enumerate(F):
         i = f.c["inf"]
-        if f.uv is None and not f.lisse and len(f.p) == 4 and i["genre"] == "trim" and mp.info(f.m)["genre"] == "trim" and f.c["forme"] not in ("nappes", "cards", "scan", "card") and not ((mp.info(f.m)["jeu"] or "").startswith("Wall_") and CTX["mur"]):
+        if f.uv is None and not f.lisse and len(f.p) == 4 and i["genre"] == "trim" and mp.info(f.m)["genre"] == "trim" and f.c["forme"] not in ("nappes", "cards", "scan", "card", "tissu") and not ((mp.info(f.m)["jeu"] or "").startswith("Wall_") and CTX["mur"]):
             parc.setdefault((f.c["rang"], f.m), []).append(no)
     for L in parc.values():
         if len(L) < 4:
@@ -738,7 +741,7 @@ def _fondre(F):
     for k in ordre:
         L = parc[k]
         c = L[0].c
-        if len(L) < 2 or c["forme"] in ("nappes", "cards", "scan", "card") or (c["forme"] == "grid" and any(f.lisse for f in L)) or c["inf"]["genre"] not in ("trim", "tuile", "interieur") or "bloc" in c or "tranche" in c or any(f.grand or f.n is not None for f in L):
+        if len(L) < 2 or c["forme"] in ("nappes", "cards", "scan", "card", "tissu") or (c["forme"] == "grid" and any(f.lisse for f in L)) or c["inf"]["genre"] not in ("trim", "tuile", "interieur") or "bloc" in c or "tranche" in c or any(f.grand or f.n is not None for f in L):
             out += L
             continue
         vus, double = set(), False
@@ -808,7 +811,7 @@ def _biseauter(F):
         cl = c["inf"]["classe"]
         if CTX["reste"] < 12:
             break
-        if cl not in CHANFREIN or k in CTX.get("lames", ()) or c["forme"] in ("nappes", "cards", "scan", "card", "dome") or any(f.lisse or (isinstance(f.n, np.ndarray) and f.ruban is None) or not (f.m.startswith("MUR:") or mp.info(f.m)["genre"] == "trim") for f in L):
+        if cl not in CHANFREIN or k in CTX.get("lames", ()) or c["forme"] in ("nappes", "cards", "scan", "card", "dome", "tissu") or any(f.lisse or (isinstance(f.n, np.ndarray) and f.ruban is None) or not (f.m.startswith("MUR:") or mp.info(f.m)["genre"] == "trim") for f in L):
             continue
         Q = np.concatenate([f.p for f in L])
         e = np.sort(np.ptp(Q, axis=0))
@@ -1279,6 +1282,18 @@ def maillage(mb, nom):
         for f, I in zip(F, idx):
             t[I] = num.setdefault(f.c["rang"], len(num))
         p.data.foreach_set("value", t)
+        if CTX["tissu"]:                                                 # tissus : couleurs réservées au vent, et place dans la carte d'épaisseur ; le reste de la pièce ne bouge pas
+            D = [None] * len(V)
+            for f, I in zip(F, idx):
+                for i in I:
+                    D[i] = D[i] or CTX["tissu"].get((f.c["rang"], *np.round(V[i], 5)))
+            a = me.color_attributes.new(groupes.VENT, "FLOAT_COLOR", "POINT")
+            a.data.foreach_set("color", np.array([(d[2], d[3], 0, 1) if d else (0, 0, 0, 1) for d in D], np.float32).ravel())
+            u4 = me.uv_layers.new(name=groupes.UVTISSU)
+            u4.data.foreach_set("uv", np.array([D[i][:2] if D[i] else (0, 0) for I in idx for i in I], np.float32).ravel())
+            me.color_attributes.active_color = me.color_attributes[groupes.COUCHE]
+            me.uv_layers["UVMap"].active = True
+            me.uv_layers["UVMap"].active_render = True
     me.polygons.foreach_set("use_smooth", [True] * len(F))
     if loops:
         me.normals_split_custom_set(loops)

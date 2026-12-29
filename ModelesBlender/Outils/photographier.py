@@ -327,10 +327,16 @@ def photographier(sc, nom, objs, sortie, vues, mur=True, vise=None, dist=3.0, me
     bpy.data.objects["Cube_1m"].location = (max(xs + 0.45, hi.x + 0.9), avant - 1.1, 0)
     bpy.data.objects["Panneau_Gris_18"].location = (xs - 0.05, avant - 0.62, 0.22)
     for v in vues:
-        ch = os.path.join(sortie, {"50cm": "2_50cm", "3m": "3_3m", "15m": "4_15m", "gris": "5_gris", "fil": "6_fil_de_fer", "sans": "7_sans_relief", "usure": "10_usure", "depl": "8_deplacement", "60m": "9_60m"}[v] + ".jpg")
+        ch = os.path.join(sortie, {"50cm": "2_50cm", "3m": "3_3m", "15m": "4_15m", "gris": "5_gris", "fil": "6_fil_de_fer", "sans": "7_sans_relief", "usure": "10_usure", "propre": "11_propre", "depl": "8_deplacement", "60m": "9_60m"}[v] + ".jpg")
         R.hide_render = v not in ("3m", "15m", "60m")
         if v in ("50cm", "3m", "15m", "60m"):
             temps[v] = rendre(sc, cams[v], ch)
+        elif v == "propre":                                               # la base sans usure, mêmes cadrages : le juge note tout sauf l'usure sur les deux
+            regler(objs, 0.0)
+            for c in ("50cm", "3m"):
+                R.hide_render = c == "50cm"
+                temps["propre " + c] = rendre(sc, cams[c], ch[:-4] + f"_{c}.jpg")
+            regler(objs, groupes.NORMALE)
         elif v == "usure":                                                # la même pièce à 0, 0,4 et 1 : en haut à 3 m, en bas à 50 cm
             P = []
             for k in (0.0, 0.4, 1.0):

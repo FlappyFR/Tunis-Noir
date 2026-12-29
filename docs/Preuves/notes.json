@@ -77,6 +77,11 @@
       "note": 12,
       "recu": false,
       "manque": "taches de rouille en pleine tôle sans coulure, grille plate, tuyaux coupés net, caisson trop carré"
+    },
+    {
+      "note": 11,
+      "recu": false,
+      "manque": "rouille qui ne coule pas d'un morceau à l'autre, tôle bosselée comme de l'enduit, tuyaux coupés net, grille plate"
     }
   ],
   "AWN_Folding_W240": [
@@ -145,6 +150,16 @@
       "note": 12,
       "recu": false,
       "manque": "rayures et rouille aux mêmes endroits d'une lame à l'autre, bords de lames trop droits, peinture trop égale en brillance"
+    },
+    {
+      "note": 13,
+      "recu": true,
+      "manque": "taches de rouille en trois colonnes, bords de lames très droits, guide sombre trop uni"
+    },
+    {
+      "note": 12,
+      "recu": false,
+      "manque": "noté propre et à 0,4 : petits creux peints dans la couleur qui font plâtre, reflets répétés d'une lame à l'autre, lames trop parfaites"
     }
   ],
   "STREET_Lamp_CastIron_3": [
@@ -187,6 +202,11 @@
       "note": 10,
       "recu": false,
       "manque": "assise de paille raide et neuve, barres toutes droites, usure pas plus forte aux pieds et en haut du dossier"
+    },
+    {
+      "note": 10,
+      "recu": false,
+      "manque": "brins de paille trop gros comme de l'écorce, assise en plaque aux coins vifs, traverses du dossier presque neuves"
     }
   ]
 }

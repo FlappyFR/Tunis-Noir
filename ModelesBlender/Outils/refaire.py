@@ -212,12 +212,12 @@ def rideau(nom, asm, meta):
     if nom.startswith("DOOR_"):
         k *= 0.6                                                         # une porte vitrée a presque toujours un voilage
     if k < 0.42:                                                         # voilage sur toute la largeur
-        aides.pli(mb, 0.01, w - 0.01, z0, h - 0.01, y, "TN_Fabric_Linen", n=n * 2, amp=0.022, lignes=1)
+        aides.pli(mb, 0.01, w - 0.01, z0, h - 0.01, y, "TN_Fabric_Linen", amp=0.022)
     elif k < 0.66:                                                       # deux pans écartés
         for a, b in ((0.01, w * r.uniform(0.18, 0.34)), (w * r.uniform(0.68, 0.84), w - 0.01)):
-            aides.pli(mb, a, b, z0, h - 0.01, y, "TN_Fabric_Linen", n=n, amp=0.030, lignes=1)
+            aides.pli(mb, a, b, z0, h - 0.01, y, "TN_Fabric_Linen", amp=0.030, part=0.5)
     elif k < 0.80:                                                       # store à demi baissé
-        mb.box((0.01, y, h * r.uniform(0.35, 0.7)), (w - 0.01, y + 0.004, h - 0.01), "TN_Fabric_Linen")
+        aides.pli(mb, 0.01, w - 0.01, h * r.uniform(0.35, 0.7), h - 0.01, y, "TN_Fabric_Linen", amp=0.004, jeu=0.008)
 
 
 def suite(kit, nom, niv, budget, t0):

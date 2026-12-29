@@ -5,6 +5,8 @@ from . import roofs
 from .aides import brut, cadre, fer, pli, rnd_de, toile, tole
 from .core import MB
 from .neuf import Atelier, ancre, teintes
+import numpy as np
+from . import tissu as ts
 
 PI = math.pi
 D, G, TRIM, MUR = "TN_Metal_Dark", "TN_Metal_Galva", "TN_Plaster_Trim", "TN_WallPaint"
@@ -75,7 +77,7 @@ def pergola(mb, W=3.0, D_=2.5, h=2.4, couverture=None, mat="TN_Wood_White"):
     if couverture == "Reed":
         mb.sheet(-0.1, W + 0.1, [(-D_ - 0.1 + (D_ + 0.15) * i / 5, h + 0.25) for i in range(6)], "TN_Reed", stepx=0.5, thick=0.015)
     elif couverture == "Toile":
-        toile(mb, 0.0, W, [(0.05, h + 0.27), (-D_ * 0.33, h + 0.25), (-D_ * 0.66, h + 0.25), (-D_ - 0.1, h + 0.27)], "TN_Fabric_White", creux=0.05, n=6)
+        toile(mb, 0.0, W, [(0.05, h + 0.27), (-D_ * 0.33, h + 0.25), (-D_ * 0.66, h + 0.25), (-D_ - 0.1, h + 0.27)], "TN_Fabric_White", creux=0.05, appuis=[i / n for i in range(n + 1)])
 
 
 def treille(mb, W=3.0, D_=2.5, h=2.3):
@@ -224,23 +226,54 @@ def linge(mb, W=3.0, pieces=("Drap", "Chemise", "Serviette", "Drap"), h=1.75, po
         mb.sweep([(W * i / 6, y, h + 0.02 - 0.05 * math.sin(PI * i / 6)) for i in range(7)], 0.003, "TN_Plastic_White", seg=4)
     x = 0.12
     T = ("TN_Fabric_White", "TN_Fabric_Sky", "TN_Fabric_Stripes", "TN_Fabric_Pink", "TN_Towel", "TN_Fabric_Beige")
+    TAILLE = {"Drap": (0.85, 1.15), "Serviette": (0.45, 0.75), "Chemise": (0.5, 0.62), "Pantalon": (0.36, 0.85), "Maillot": (0.5, 0.6)}
+    L = []
     for i, p in enumerate(pieces):
-        y = ys[i % len(ys)]
-        w, hh = {"Drap": (0.85, 1.15), "Serviette": (0.45, 0.75), "Chemise": (0.5, 0.62), "Pantalon": (0.36, 0.85), "Maillot": (0.5, 0.6)}[p]
+        w, hh = TAILLE[p]
         if x + w > W - 0.05:
             break
-        zt = h - 0.04
         m = r.choice(T)
-        if p in ("Chemise", "Maillot"):
-            pts = [(x + 0.12, zt - hh), (x + w - 0.12, zt - hh), (x + w - 0.12, zt - 0.22), (x + w - 0.03, zt - 0.30), (x + w, zt - 0.18), (x + w - 0.14, zt), (x + 0.14, zt), (x, zt - 0.18), (x + 0.03, zt - 0.30), (x + 0.12, zt - 0.22)]
-            mb.slab(pts, y - 0.006, y + 0.006, m)
-        elif p == "Pantalon":
-            mb.slab([(x, zt - hh), (x + 0.15, zt - hh), (x + 0.18, zt - 0.32), (x + 0.21, zt - hh), (x + 0.36, zt - hh), (x + 0.34, zt), (x + 0.02, zt)], y - 0.006, y + 0.006, "TN_Fabric_Blue")
-        else:
-            pli(mb, x, x + w, zt - hh, zt, y, m, n=5, amp=0.018, lignes=4)
-        for xx in (x + 0.08, x + w - 0.08):
-            mb.box((xx - 0.006, y - 0.012, zt - 0.03), (xx + 0.006, y + 0.012, zt + 0.05), "TN_Wood")
+        L.append((i, p, x, w, hh, m))
         x += w + r.uniform(0.08, 0.2)
+    total = sum(w * hh + 0.12 for _, _, _, w, hh, _ in L)                 # chacun reçoit sa part de triangles, selon sa surface
+    for i, p, x, w, hh, m in L:
+        y, zt, q = ys[i % len(ys)], h - 0.04, (w * hh + 0.12) / total
+        v = f"linge{i}"
+        if p in ("Chemise", "Maillot"):
+            haut(mb, x, w, hh, y, zt, m, q, v, 0.46 if p == "Chemise" else 0.30)
+        elif p == "Pantalon":
+            for s in (0, 1):                                              # deux jambes, réunies à la ceinture
+                e = ts.nappe("jambe", lambda u, t: (x + (0.02 + 0.16 * (u + s)) * (1 - t) + (0.15 * u + 0.21 * s) * t, y + 0.022 * min(1.0, 2 * t) * math.sin(5 * u + 4 * t + 2 * s), zt - hh * t), lambda u, t: t == 0.0,
+                             ampleur=(1.02, 1.0), borne=_entre(y, 0.05), bas=zt - hh, raideur=1.5)
+                mb.tissu(e, "TN_Fabric_Blue", part=q / 2, vent=v)
+        else:
+            pli(mb, x, x + w, zt - hh, zt, y, m, amp=0.018, part=q, pinces=(0.08 / w, 0.5, 1 - 0.08 / w) if w > 0.6 else (0.06 / w, 1 - 0.06 / w), jeu=0.06, vent=v)
+        for xx in (x + 0.08, x + w - 0.08) if p not in ("Chemise", "Maillot") else (x + 0.16, x + w - 0.16):
+            mb.box((xx - 0.006, y - 0.012, zt - 0.03), (xx + 0.006, y + 0.012, zt + 0.05), "TN_Wood")
+
+
+def _entre(y, jeu, x0=-1e9, x1=1e9):
+    return lambda x: np.stack([np.clip(x[:, 0], x0, x1), np.clip(x[:, 1], y - jeu, y + jeu), x[:, 2]], 1)
+
+
+def haut(mb, x, w, hh, y, zt, m, part, vent, manche):
+    """Chemise ou maillot pendu par les épaules : corps et deux manches, l'encolure pend entre les pinces."""
+    a, b = x + 0.12, x + w - 0.12
+    l = b - a
+    c = ts.nappe("corps", lambda u, t: (a + l * u, y + 0.030 * min(1.0, 2 * t) * math.sin(11 * u + 1.5 * t + 9 * x), zt - hh * t), lambda u, t: t == 0.0 and (u <= 0.27 or u >= 0.73),
+                 ampleur=(1.05, 1.0), borne=_entre(y, 0.06, a, b), bas=zt - hh, raideur=1.2)
+    mb.tissu(c, m, part=0.66 * part, vent=vent)
+    for s in (-1, 1):                                                     # de l'emmanchure au poignet
+        o = a if s < 0 else b
+        bout = x if s < 0 else x + w
+        A = [(o, zt), (o, zt - 0.20)]
+        B = [(bout, zt - manche + 0.04), (bout - s * 0.11, zt - manche)]
+        if s > 0:
+            A, B = A[::-1], B[::-1]
+        e = ts.nappe("manche", lambda u, t: tuple((A[0][k] * (1 - u) + A[1][k] * u) * (1 - t) + (B[0][k] * (1 - u) + B[1][k] * u) * t if k < 2 else 0 for k in (0,)) + (y - 0.004 + 0.006 * math.sin(6 * t + 3 * u),)
+                     + ((A[0][1] * (1 - u) + A[1][1] * u) * (1 - t) + (B[0][1] * (1 - u) + B[1][1] * u) * t,),
+                     lambda u, t: t == 0.0, ampleur=(1.02, 1.0), borne=_entre(y, 0.05), raideur=1.5, ourlets="bgd")
+        mb.tissu(e, m, part=0.17 * part, vent=vent, lod_max=1)
 
 
 def linge_fenetre(mb, w=1.6):
@@ -252,7 +285,7 @@ def linge_fenetre(mb, w=1.6):
         y = -0.14 - i * 0.13
         mb.tube((0, y, 0), (w, y, 0), 0.003, "TN_Plastic_White", seg=4, step=0.8)
     for x0, ww, hh, y, m in ((0.08, 0.5, 0.8, -0.53, "TN_Fabric_Sky"), (0.72, 0.42, 0.6, -0.40, "TN_Towel"), (1.18, 0.34, 0.55, -0.53, "TN_Fabric_Pink")):
-        pli(mb, x0, x0 + ww, -hh, 0.0, y, m, n=4, amp=0.014, lignes=3)
+        pli(mb, x0, x0 + ww, -hh, 0.0, y, m, amp=0.010, part=ww * hh / 0.84, pinces=(0.1, 0.9), jeu=0.02)
 
 
 def pigeonnier(mb):
@@ -309,13 +342,7 @@ def bassine_terrasse(mb, kind):
 def store_banne(mb, W, av, mat, feston=True, coffre=True):
     x0, x1 = -W / 2, W / 2
     p = [(-0.06, 0.02), (-av * 0.35, -0.02 - av * 0.12), (-av * 0.7, -0.02 - av * 0.27), (-av, -0.02 - av * 0.42)]
-    r = rnd_de("banne%.2f" % W)
-    plis = [(r.uniform(0.06, 0.94), r.uniform(0.018, 0.045), r.uniform(0.5, 1.0), r.uniform(-0.10, 0.10)) for _ in range(round(W * 2.5))]
-
-    def pli(u, t):                                                             # vrais plis en volume : ils partent du coffre, s'ouvrent et meurent avant la barre ; la barre a pris du ventre
-        d = sum(-0.016 * k * math.exp(-((u - c - v * t) / (l * (0.7 + 0.9 * t))) ** 2) for c, l, k, v in plis)
-        return d * math.sin(PI * min(1.0, t * 1.02)) ** 0.7 * (1 - 0.45 * t) - 0.014 * math.sin(PI * u) * t
-    toile(mb, x0, x1, p, mat, creux=0.038, n=max(6, round(W * (14 if mb.lod == 0 else 4))), lambrequin=0.22, feston=round(W * 3) if feston else 0, decal=pli)
+    toile(mb, x0, x1, p, mat, creux=0.045, lambrequin=0.22, feston=round(W * 3) if feston else 0)      # vrais plis : la toile est simulée entre le coffre et la barre
     zb = p[-1][1]
     mb.sweep([(x0 + W * i / 6, -av + 0.020, zb - 0.024 - 0.014 * math.sin(PI * i / 6)) for i in range(7)], 0.018, "TN_Alu_Frame", seg=6)      # barre de charge glissée dans l'ourlet : on n'en voit que les bouts
     if coffre:                                                            # coffre d'aluminium laqué : tube, joues, gouttière au-dessus de la toile, vis
@@ -336,16 +363,16 @@ def store_banne(mb, W, av, mat, feston=True, coffre=True):
 
 def corbeille(mb, W, mat, av=0.8, h=0.7):
     """Corbeille (capote en quart de sphère) au-dessus d'une vitrine ou d'une porte."""
-    n, m = 10, 7
-    rows = []
-    for i in range(m + 1):
-        a = PI / 2 * i / m
-        rows.append([(-W / 2 * math.cos(PI * j / n), -av * math.sin(PI * j / n) * math.cos(a) - 0.0, h * math.sin(a) * (0.25 + 0.75 * math.sin(PI * j / n)) if 0 < j < n else h * math.sin(a) * 0.25) for j in range(n + 1)])
-    mb.grid(rows, mat, thick=0.004)
+    def forme(u, v):                                                      # u : tour de la capote, v : du mur vers le bord
+        a, s_ = PI / 2 * (1 - v), math.sin(PI * u)
+        return (-W / 2 * math.cos(PI * u), -av * s_ * math.cos(a), h * math.sin(a) * (0.25 + 0.75 * s_))
+    c = ts.nappe("corbeille", forme, lambda u, v: u in (0.0, 1.0) or v in (0.0, 1.0) or min(abs(u - q) for q in (0.25, 0.5, 0.75)) < 0.011, ampleur=(1.004, 1.003), coutures=(0.25, 0.5, 0.75), ourlets="gd", souple=0.3, raideur=3.0)
+    mb.tissu(c, mat, part=0.7)
     nn = 24
     haut = [(-W / 2 * math.cos(PI * j / nn), -av * math.sin(PI * j / nn), 0.0) for j in range(nn + 1)]
-    bas = [(x, y, -0.16 * (0.75 + 0.25 * abs(math.sin(j * PI / 3)))) for j, (x, y, z) in enumerate(haut)]
-    mb.grid([bas, haut], mat, thick=0.003, smooth=False)
+    f = ts.nappe("lambrequin", lambda u, v: (-W / 2 * math.cos(PI * u) * (1 - 0.01 * v), -av * math.sin(PI * u) * (1 - 0.01 * v), -0.16 * (0.75 + 0.25 * abs(math.sin(u * 8 * PI))) * v),
+                 lambda u, v: v == 0.0, ampleur=(1.02, 1.0), raideur=2.0, pas=0.10)
+    mb.tissu(f, mat, part=0.3, colonnes=32, rangs=2)
     mb.sweep(haut, 0.012, "TN_Metal_White", seg=6)
 
 
@@ -353,8 +380,8 @@ def auvent_poteaux(mb, W, av, mat, h=2.6, pente=0.35, cotes=False):
     """Grande toile de café sur poteaux, pivot au pied du mur (photos des terrasses)."""
     n = max(6, round(W * 2.5))
     p = [(0.0, h + pente), (-av * 0.33, h + pente * 0.66), (-av * 0.66, h + pente * 0.33), (-av, h)]
-    toile(mb, 0, W, p, mat, creux=0.06, n=n, lambrequin=0.28, feston=round(W * 2))
     k = max(2, round(W / 2.2) + 1)
+    toile(mb, 0, W, p, mat, creux=0.05, lambrequin=0.28, feston=round(W * 2), appuis=[(0.05 + (W - 0.1) * i / (k - 1)) / W for i in range(k)])
     for i in range(k):
         x = 0.05 + (W - 0.1) * i / (k - 1)
         mb.tube((x, -av + 0.02, 0), (x, -av + 0.02, h), 0.025, "TN_Metal_White", step=0.6)
@@ -371,18 +398,9 @@ def auvent_poteaux(mb, W, av, mat, h=2.6, pente=0.35, cotes=False):
 
 def voile(mb, W=4.0, L=3.0, mat="TN_Fabric_White"):
     """Voile d'ombrage tendue entre deux façades (ruelles)."""
-    n = 10
-    rows = []
-    for i in range(n + 1):
-        u = i / n
-        r = []
-        for j in range(n + 1):
-            v = j / n
-            inx = 0.12 * W * math.sin(PI * u) * (1 if v < 0.5 else -1) * abs(1 - 2 * v)
-            iny = 0.12 * L * math.sin(PI * v) * (1 if u < 0.5 else -1) * abs(1 - 2 * u)
-            r.append((W * v + inx, -L * (1 - u) + iny, 0.35 * ((2 * u - 1) * (2 * v - 1)) - 0.25 * math.sin(PI * u) * math.sin(PI * v)))
-        rows.append(r)
-    mb.grid(rows, mat, thick=0.003)
+    v_ = ts.nappe("voile", lambda u, v: (W * u + 0.12 * W * math.sin(PI * v) * (1 - 2 * u), -L * v + 0.12 * L * math.sin(PI * u) * (2 * v - 1), 0.35 * (1 - 2 * v) * (2 * u - 1)),
+                  lambda u, v: u in (0.0, 1.0) and v in (0.0, 1.0), ampleur=(0.93, 0.93), coutures=(0.25, 0.5, 0.75), souple=0.8, gravite=1.5)      # tendue par ses quatre coins : le poids compte peu
+    mb.tissu(v_, mat)
     for x, y, z, dx, dy in ((0, 0, -0.35, -0.3, 0.2), (W, 0, 0.35, 0.3, 0.2), (0, -L, 0.35, -0.3, -0.2), (W, -L, -0.35, 0.3, -0.2)):
         mb.tube((x, y, z), (x + dx, y + dy, z + 0.12), 0.004, G, seg=4, step=1)
 

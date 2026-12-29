@@ -10,6 +10,7 @@ from .aides import brut, cadre, cercle, courbe, fer, pli, pot, rnd_de, toile, vo
 from . import marchandises as mar
 from .marchandises import poisson
 from .neuf import Atelier, ancre, teintes
+from . import tissu as ts
 
 PI = math.pi
 D, G = "TN_Metal_Dark", "TN_Metal_Galva"
@@ -48,9 +49,9 @@ def chaise(mb, kind, mat=None, k=0):
         for i, z in enumerate((0.58, 0.72, 0.86)):
             if mb.lod == 0:                                                    # traverse cintrée, le haut en accolade
                 y0, dz = 0.205 + i * 0.012, r.uniform(-0.004, 0.004)
-                X = [-0.175 + 0.35 * j / 6 for j in range(7)]
-                C = [1 - (x / 0.175) ** 2 for x in X]
-                mb.grid([[(x, y0 + 0.020 * c, z + dz * x / 0.175 + v * 0.025 + (0.012 * c if v > 0 else 0.004 * c)) for x, c in zip(X, C)] for v in (-1, 1)], m, thick=0.014)
+                X = [-0.178 + 0.356 * j / 8 for j in range(9)]
+                C = [1 - (x / 0.178) ** 2 for x in X]
+                mb.ruban([(x, z + dz * x / 0.178 + 0.010 * c) for x, c in zip(X, C)], 0.052, m, y=y0, d=0.014)      # planche cintrée : le fil suit la courbe
             else:
                 mb.beam((-0.175, 0.205 + i * 0.012, z), (0.175, 0.205 + i * 0.012, z), 0.014, 0.05, m)
         q, h = 0.207, 0.468                                                    # paille tressée : quatre triangles qui se rejoignent au milieu, creusé par l'usage
@@ -58,20 +59,34 @@ def chaise(mb, kind, mat=None, k=0):
         A = [(q - 0.010, h - 0.040), (q, h - 0.026), (q, h - 0.012), (q - 0.012, h - 0.001), (q * 0.62, h - 0.40 * creux), (q * 0.28, h - 0.88 * creux)]      # le bourrelet passe autour du cadre, le milieu s'est creusé
         if mb.lod:
             A = [A[0], A[2], A[4]]
-        V = [(sx * a, sy * a, z) for a, z in A for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))] + [(0, 0.01, h - creux)]
+        n = 16 if mb.lod == 0 else 4                                           # quatre côtés, coins ronds : la paille tourne autour du cadre
+        def tour(a, i):
+            x = [(-1, -1), (1, -1), (1, 1), (-1, 1)]
+            j, t = divmod(i, n // 4)
+            t = t * 4 / n
+            (xa, ya), (xb, yb) = x[j], x[(j + 1) % 4]
+            k = 0.90 if t == 0 and mb.lod == 0 else 1.0
+            return a * k * (xa + (xb - xa) * t), a * k * (ya + (yb - ya) * t)
+        V = [(*tour(a, i), z) for a, z in A for i in range(n)] + [(0, 0.01, h - creux)]
         long = [0.0]
         for (a, z), (b, w) in zip(A, A[1:]):
             long.append(long[-1] + math.hypot(a - b, z - w))
         F, U = [], []
-        for i in range(len(A) - 1):
-            for j in range(4):
-                F.append((4 * i + j, 4 * i + (j + 1) % 4, 4 * i + 4 + (j + 1) % 4, 4 * i + 4 + j))
-                U.append([(q - A[i][0], long[i]), (q + A[i][0], long[i]), (q + A[i + 1][0], long[i + 1]), (q - A[i + 1][0], long[i + 1])])
-        n4 = 4 * (len(A) - 1)
-        for j in range(4):
-            F.append((n4 + j, n4 + (j + 1) % 4, len(V) - 1))
-            U.append([(q - A[-1][0], long[-1]), (q + A[-1][0], long[-1]), (q, long[-1] + A[-1][0])])
-        mb.image([(V, F, [[(b + 0.13 * k, a + 0.31 * (j % 4)) for a, b in f] for j, f in enumerate(U)])], "TN_Thatch", lisse=True)      # brins de paille couchés le long du cadre, un quartier par côté
+        def lg(i, j):                                                          # avance le long du côté j
+            x, y, _ = V[i]
+            return (x, y, -x, -y)[j] + q
+        for r_ in range(len(A)):
+            for i in range(n):
+                j, i2 = i // (n // 4), (i + 1) % n
+                p0, p1 = n * r_ + i, n * r_ + i2
+                if r_ < len(A) - 1:
+                    F.append((p0, p1, p1 + n, p0 + n))
+                    U.append([(lg(p0, j), long[r_]), (lg(p1, j), long[r_]), (lg(p1, j), long[r_ + 1]), (lg(p0, j), long[r_ + 1])])
+                else:
+                    F.append((p0, p1, len(V) - 1))
+                    U.append([(lg(p0, j), long[r_]), (lg(p1, j), long[r_]), (q, long[r_] + A[-1][0])])
+        fin = 2.4                                                              # brins de 2 mm, comme du vrai jonc tordu
+        mb.image([(V, F, [[(fin * b + 0.13 * k, 0.55 * fin * a + 0.31 * (f // (n // 4) % 4)) for a, b in uv] for f, uv in enumerate(U)])], "TN_Thatch", lisse=True)
     elif kind == "Bistrot":                                                    # fer noir, dossier en volutes
         m = mat or D
         for a in (45, 135, 225, 315):
@@ -176,21 +191,20 @@ def parasol(mb, mat, R=1.25, h=2.35, carre=False, pied=True, paille=False):
             a = 2 * PI * i / 6
             mb.cyl((0, 0, h - 0.15), (R * 0.95 * math.cos(a), R * 0.95 * math.sin(a), h - 0.62), 0.02, m, seg=5)
         return
-    n = k * 3
     a0 = PI / k
-    def bord(j):
-        a = 2 * PI * j / n + a0
-        q = (j % 3) / 3
-        s = math.cos(PI / k) / math.cos(PI / k - 2 * PI / k * q) if carre else 1 - 0.045 * math.sin(PI * q)
-        return a, s
-    rows = []
-    for t, z in ((1.0, h - 0.42), (0.55, h - 0.17), (0.06, h + 0.0)):
-        rows.append([(R * t * bord(j)[1] * math.cos(bord(j)[0]), R * t * bord(j)[1] * math.sin(bord(j)[0]), z - (0.035 * math.sin(PI * (j % 3) / 3)) * t) for j in range(n + 1)])
-    vol = [(x * 1.0, y * 1.0, z - 0.15 - 0.03 * math.sin(PI * (j % 3) / 3)) for j, (x, y, z) in enumerate(rows[0])]
-    for i in range(k):                                                          # un pan de toile par baleine, cousu au suivant : les rayures descendent droit dans chaque pan
-        a, b = i * 3, i * 3 + 4
-        mb.grid([q[a:b] for q in rows], mat, thick=0.004)
-        mb.grid([vol[a:b], rows[0][a:b]], mat, thick=0.003, smooth=False)
+    c0 = 0.80                                                             # au-delà, la toile dépasse les baleines et pend
+    def pan(i):
+        def f(u, v):
+            t = 0.05 + 0.95 * min(1.0, v / c0)
+            a = 2 * PI * (i + u) / k + a0
+            s = math.cos(PI / k) / math.cos(PI / k - 2 * PI / k * u) if carre else 1 - 0.045 * math.sin(PI * u)
+            z = h - 0.42 * t ** 1.45
+            return (R * t * s * math.cos(a), R * t * s * math.sin(a), z - max(0.0, v - c0) / (1 - c0) * 0.15)
+        return f
+    for i in range(k):                                                    # un pan de toile par baleine, cousu au suivant ; trois tirages différents, jamais deux voisins pareils
+        e = ts.nappe(f"pan{i % 3}", pan(0), lambda u, v: v == 0.0 or (u in (0.0, 1.0) and v <= c0 + 0.01), ampleur=(1.02, 1.004), ourlets="bgd", cassure=c0, raideur=1.5)
+        with mb.at(rz=360.0 * i / k):
+            mb.tissu(e, mat, part=1 / k)
     for i in range(k):
         a = 2 * PI * i / k + a0
         c, s = math.cos(a), math.sin(a)
@@ -482,7 +496,7 @@ def charrette(mb, kind):
     for x in (-0.68, 0.68):
         for y in (-0.36, 0.36):
             mb.rod((x, y, 0.86), (x, y, 2.0), 0.025, 0.025, "TN_Wood")
-    toile(mb, -0.85, 0.85, [(0.5, 1.95), (0.18, 2.12), (-0.18, 2.12), (-0.5, 1.95)], "TN_Fabric_Stripes", n=8, lambrequin=0.14, feston=6)
+    toile(mb, -0.85, 0.85, [(0.5, 1.95), (0.18, 2.12), (-0.18, 2.12), (-0.5, 1.95)], "TN_Fabric_Stripes", creux=0.02, lambrequin=0.14, feston=6, tenue=True)
 
 
 def meuble(mb, kind):

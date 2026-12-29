@@ -1,0 +1,12 @@
+{
+ "nom": "_Tissus",
+ "taille_m": [
+  25.6,
+  25.6
+ ],
+ "pieces": 45,
+ "sources": [
+  "simulation de tissu du projet (tn_kit/tissu.py)"
+ ],
+ "note": "clair : la lumière passe ; sombre : ourlets, coutures, plis"
+}

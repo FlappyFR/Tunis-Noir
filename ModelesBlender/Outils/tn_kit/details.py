@@ -1,13 +1,16 @@
 """Détails de façade. Pivot : point de contact avec le mur (x centré, y = 0, z = bas),
 l'objet s'étend vers -Y (extérieur). Exceptions notées dans les métadonnées."""
 import math
+import random
+
+import traces
 from .core import MB, arc_points
 from .roofs import dish
 
 
 def groupe_clim(mb, w, h, d, fer):
     """Groupe extérieur : caisson de tôle peinte aux coins ronds, capot rapporté, bouche ronde avec son hélice au fond et sa grille de fils devant, équerres boulonnées, tuyaux isolés tenus au mur."""
-    B, G, N = "TN_Metal_White", "TN_Metal_Galva", "TN_Plastic_Black"
+    B, G, N = "TN_Metal_Clim", "TN_Metal_Galva", "TN_Plastic_Black"
     y1, y0 = -0.12, -0.12 - d                                              # dos, face
     z0, z1 = 0.066, 0.04 + h
     X, r = w / 2, 0.028
@@ -63,7 +66,8 @@ def groupe_clim(mb, w, h, d, fer):
         mb.grid(P, "TN_Metal_Dark", thick=0.003, lod_max=0)
         mb.grid([[p[0], p[0], p[2]] for p in (P[0], P[0], P[-1], P[-1])], N, lod_min=1)
     g = R + 0.002
-    mb.card([(xc - g, yf - 0.013, zc - g), (xc + g, yf - 0.013, zc - g), (xc + g, yf - 0.013, zc + g), (xc - g, yf - 0.013, zc + g)], "TN_Grille_Ventilo", uv=(0.012, 0.012, 0.988, 0.988))
+    q = 8 if mb.lod == 0 else 2                                            # fils soudés en coupole : la grille a du ventre, même vue de côté
+    mb.nappes([([[(xc + g * (2 * i / q - 1), yf - 0.012 - 0.008 * max(0.0, 1 - (2 * i / q - 1) ** 2 - (2 * j / q - 1) ** 2), zc + g * (2 * j / q - 1)) for i in range(q + 1)] for j in range(q + 1)], (0.012, 0.012, 0.988, 0.988), False, 0.5)], "TN_Grille_Ventilo")
     mb.box((-X, y0, z1 - 0.026), (X, y1, z1), B)                           # capot, il déborde de la tôle
     mb.box((-X + 0.004, y0 + 0.002, z0 - 0.022), (X - 0.004, y1, z0 + 0.004), B)      # bac
     mb.box((-X + 0.012, y1 - 0.010, z0), (X - 0.012, y1 - 0.004, z1 - 0.026), "TN_Metal_Dark")      # serpentin, côté mur
@@ -84,15 +88,21 @@ def groupe_clim(mb, w, h, d, fer):
         x = xt - q
         o = [0.004 * math.sin(2.1 * i + 1.7 * k) for i in range(9)]
         P = [(x, y1 + 0.004, 0.185 + 0.045 * k), (x, -0.075, 0.180 + 0.040 * k), (x + 0.004, -0.042, 0.150 + 0.03 * k), (x, -0.004 - e, 0.085 + 0.02 * k)]
-        P += [(x + o[i], -0.003 - e, z) for i, z in enumerate((-0.10, -0.33, -0.56, -0.78))]
-        P += [(x + o[5], -0.012 - e, -0.90), (x + o[5], -0.024 - 0.5 * e, -1.0 + 1.5 * e), (x + o[5], 0.0, -1.0 + e)]      # coude : les tubes rentrent dans le mur
+        P += [(x + o[i], -0.003 - e, z) for i, z in enumerate((-0.10, -0.33, -0.56, -0.72))]
+        P += [(x + o[5], -0.020 - e, -0.80), (x + o[5], -0.040 - e, -0.86), (x + o[5], -0.036 - e, -0.905), (x + o[5], -0.012, -0.922), (x + o[5], 0.0, -0.924)]      # coude bien visible : les tubes rentrent dans le mur
         mb.sweep(P, e, mat, seg=8)
-    for z in (-0.06, -0.52, -0.93):
+    for z in (-0.06, -0.40, -0.72):
         mb.box((xt - 0.062, -0.046, z), (xt + 0.040, 0.0, z + 0.018), G, lod_max=1)
     c, q = xt - 0.010, 0.085                                               # trou rebouché au mortier : une galette irrégulière, bombée là où les tubes entrent
     A = [(c + q * (0.86 + 0.14 * math.sin(2.3 * i + 0.7)) * math.cos(2 * math.pi * i / 14), -0.918 + 0.079 * (0.88 + 0.12 * math.sin(3.1 * i)) * math.sin(2 * math.pi * i / 14)) for i in range(14)]
     mb.raw([(x, 0.0, z) for x, z in A] + [(c + 0.62 * (x - c), -0.020, -0.918 + 0.62 * (z + 0.918)) for x, z in A] + [(c, -0.026, -0.918)],
-           [(i, (i + 1) % 14, 14 + (i + 1) % 14, 14 + i) for i in range(14)] + [(14 + i, 14 + (i + 1) % 14, 28) for i in range(14)], ["TN_Plaster_Patch"] * 28, lod_max=1)
+           [(i, (i + 1) % 14, 14 + (i + 1) % 14, 14 + i) for i in range(14)] + [(14 + i, 14 + (i + 1) % 14, 28) for i in range(14)], ["TN_Concrete"] * 28, lod_max=1)
+    r = random.Random("clim%.2f" % w)                                      # coulures posées sur la tôle : sous les ouïes, le panneau et les vis, là où l'eau s'arrête puis repart
+    S = [(x2 + 0.034 + (a1 - x2 - 0.050) * u, yf - 0.0008, b0 + 0.075 + i * 0.036, r.uniform(0.05, 0.10), r.uniform(0.045, 0.085)) for i, u in ((4, 0.55), (3, 0.80), (1, 0.38), (1, 0.62), (0, 0.86), (0, 0.22))]
+    S += [(x2 + 0.030 + (a1 - x2 - 0.042) * u, yf - 0.0008, b0 + (b1 - b0) * 0.52, r.uniform(0.05, 0.09), r.uniform(0.05, 0.09)) for u in (0.18, 0.62)]
+    S += [(x, yf - 0.0008, z, 0.030, r.uniform(0.05, 0.11)) for x, z in ((a0 + 0.012, b1 - 0.018), (x2 + 0.014, b1 - 0.018), (a1 - 0.010, b1 - 0.018))]
+    S += [(xc + R * 0.5, yf - 0.0008, zc - R * 0.90, 0.07, 0.10)]
+    return S
     mb.box((xt - 0.060, y1 - 0.006, 0.150), (xt + 0.030, y1 + 0.006, 0.310), G, lod_max=0)      # platine des robinets
 
 
@@ -102,7 +112,8 @@ def build(kit):
     # --- Climatiseurs (unités extérieures split) -------------------------- #
     for name, (w, h, d) in (("AC_Split_Small", (0.78, 0.55, 0.28)), ("AC_Split_Large", (0.95, 0.7, 0.34))):
         mb = MB()
-        groupe_clim(mb, w, h, d, "TN_Metal_Galva" if "Small" in name else "TN_Metal_Grey")
+        S = groupe_clim(mb, w, h, d, "TN_Metal_Galva" if "Small" in name else "TN_Metal_Grey")
+        traces.SUR_PIECE["DET_" + name] = S
         add(name, mb, ["ac", "split", "wall_mounted"], dict(min_height=1.8, needs_clear_width=w + 0.2))
 
     # Climatiseur de fenêtre (caisson traversant, posé sur l'appui)
