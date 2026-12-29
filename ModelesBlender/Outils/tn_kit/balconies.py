@@ -106,9 +106,12 @@ def build_balconies(kit):
     W, D = 3.0, 1.0
     mb = MB()
     slab_rect(mb, W, D)
-    for x in (0.3, 1.5, 2.7):
-        mb.prism([(0.0, -SLAB), (-D + 0.1, -SLAB), (-0.0, -0.75)], x - 0.08, x + 0.08, "TN_WallPaint_Accent", plane="YZ")
-    mb.box((-0.02, -D - 0.02, -SLAB - 0.04), (W + 0.02, -D + 0.05, -SLAB + 0.02), "TN_WallPaint_Accent")
+    from .facades import console_carved
+    for x in (0.3, 1.5, 2.7):                                             # vraies consoles moulurées : tablette, quart d'ellipse, volute, goutte
+        with mb.at(x, 0.0, -SLAB):
+            console_carved(mb, D - 0.13, 0.75 - SLAB - 0.06, 0.16)
+    mb.box((-0.02, -D - 0.02, -SLAB - 0.04), (W + 0.02, -D + 0.05, -SLAB + 0.02), "TN_Plaster_Trim")
+    mb.box((-0.012, -D - 0.012, -0.035), (W + 0.012, -D + 0.02, -0.004), "TN_Plaster_Trim")      # listel sous le carrelage
     add("Corbels_W300_D100", mb, ["balcony", "corbels", "decorative", "traditional"], dict(width=W, depth=D),
         std_anchors(W, D))
 

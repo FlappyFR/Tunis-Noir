@@ -5,4 +5,4 @@
 - **Trois détails vrais** : cercles et croix de fer peints en blanc ; bas de tôle rouillé ; gonds et béquille noirs.
 - **Géométrie** : cadre, cercles, croix, tôle basse. **Hauteur** : aucune (moins de 3 mm). **Normal map** : peinture épaisse, piqûres. **Décalcomanies** : aucune.
 - **Matières** : `M_Metal_Dark`, `M_Metal_White`.
-- **Triangles** : 1970 (budget 2000), puis 1018 et 964 pour les versions allégées.
+- **Triangles** : 1984 (budget 2000), puis 1928 et 1348 pour les versions allégées.

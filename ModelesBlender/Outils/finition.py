@@ -37,10 +37,10 @@ def _rnd(*a):
 
 
 class Face:
-    __slots__ = ("p", "m", "uv", "n", "c", "lisse", "grand", "dec")
+    __slots__ = ("p", "m", "uv", "n", "c", "lisse", "grand", "dec", "ruban")
 
     def __init__(self, p, m, c, uv=None, n=None, lisse=False):
-        self.p, self.m, self.c, self.uv, self.n, self.lisse, self.grand = p, m, c, uv, n, lisse, False
+        self.p, self.m, self.c, self.uv, self.n, self.lisse, self.grand, self.ruban = p, m, c, uv, n, lisse, False, None
         self.dec = 0
 
 
@@ -400,10 +400,91 @@ def _decaler(F):
             f.dec = no.setdefault(tete(i), len(no))
 
 
+def _rubans(F):
+    """Suites de quads qui tournent (arc, console, encadrement cintré) : la planche se lit d'un trait le long de la courbe et la lumière glisse, au lieu de recommencer à chaque facette."""
+    parc, neuf, pris = {}, [], set()
+    for no, f in enumerate(F):
+        i = f.c["inf"]
+        if f.uv is None and not f.lisse and len(f.p) == 4 and i["genre"] == "trim" and mp.info(f.m)["genre"] == "trim" and f.c["forme"] not in ("nappes", "cards", "scan", "card") and not ((mp.info(f.m)["jeu"] or "").startswith("Wall_") and CTX["mur"]):
+            parc.setdefault((f.c["rang"], f.m), []).append(no)
+    for L in parc.values():
+        if len(L) < 4:
+            continue
+        N = {k: _normale(F[k].p) for k in L}
+        ar = {}
+        for k in L:
+            S = [tuple(np.round(p, 4) + 0.0) for p in F[k].p]
+            for e in range(4):
+                ar.setdefault(frozenset((S[e], S[(e + 1) % 4])), []).append((k, e))
+
+        def lien(k, e):
+            P = F[k].p
+            if np.linalg.norm(P[(e + 1) % 4] - P[e]) > H_PLEIN:
+                return None
+            v = ar[frozenset((tuple(np.round(P[e], 4) + 0.0), tuple(np.round(P[(e + 1) % 4], 4) + 0.0)))]
+            if len(v) != 2 or v[0][0] == v[1][0]:
+                return None
+            j = v[0] if v[1][0] == k else v[1]
+            return j if float(N[k] @ N[j[0]]) > 0.80 else None
+        for k0 in L:
+            if k0 in pris:
+                continue
+            P = F[k0].p
+            l = [np.linalg.norm(P[(e + 1) % 4] - P[e]) for e in range(4)]
+            e0 = max((0, 1), key=lambda e: ((lien(k0, e) is not None) + (lien(k0, e + 2) is not None), -(l[e] + l[e + 2])))
+            suite, vus = [(k0, e0)], {k0}                                 # (quad, arête d'entrée)
+            for sens in (1, -1):
+                k, e = k0, (e0 + 2) % 4 if sens > 0 else e0
+                while True:
+                    j = lien(k, e)
+                    if j is None or j[0] in vus or j[0] in pris:
+                        break
+                    k = j[0]
+                    vus.add(k)
+                    suite.append((k, j[1])) if sens > 0 else suite.insert(0, (k, (j[1] + 2) % 4))
+                    e = (j[1] + 2) % 4
+            if len(suite) < 4:
+                continue
+            C = [np.roll(F[k].p, -e, axis=0) for k, e in suite]           # coins A B (entrée) C D (sortie)
+            M = [(c[0] + c[1]) / 2 for c in C] + [(C[-1][2] + C[-1][3]) / 2]
+            D = [b - a for a, b in zip(M, M[1:])]
+            lg = [float(np.linalg.norm(d)) for d in D]
+            w = [float(np.linalg.norm(c[1] - c[0])) for c in C] + [float(np.linalg.norm(C[-1][3] - C[-1][2]))]
+            if min(lg) < 1e-5 or min(w) < 1e-4 or max(w) > 1.6 * min(w):
+                continue
+            tour = sum(math.acos(max(-1.0, min(1.0, float(a @ b) / (x * y)))) for a, b, x, y in zip(D, D[1:], lg, lg[1:]))
+            lar = sum(w) / len(w)
+            if tour < 0.26 or sum(lg) < 1.2 * lar or (lar > 0.5 and mp.info(F[k0].m)["base"] == "Trim_Enduit"):
+                continue
+            r, dec = F[suite[0][0]].c["r"], F[suite[0][0]].dec
+            q = bandes.choisir(lar)
+            v0, v1 = (q[1], q[2]) if q else (bandes.PLEIN[0] + (r["v"] + 0.37 * dec) % 1 * (H_PLEIN - min(lar, H_PLEIN)),) * 2
+            v1 = v1 if q else v0 + min(lar, H_PLEIN)
+            n = [N[k] for k, _ in suite]
+            j = [n[0]] + [(a + b) / np.linalg.norm(a + b) for a, b in zip(n, n[1:])] + [n[-1]]
+            u, no = r["u"] + 1.37 * dec, len(pris)
+            for m, ((k, _), c) in enumerate(zip(suite, C)):
+                pris.add(k)
+                nb = max(1, round(lg[m] / CTX["coupe"])) if CTX["coupe"] and lg[m] > CTX["coupe"] * 1.6 else 1
+                for x in range(nb):
+                    s, t = x / nb, (x + 1) / nb
+                    A, B, C2, D2 = c[0] * (1 - s) + c[3] * s, c[1] * (1 - s) + c[2] * s, c[1] * (1 - t) + c[2] * t, c[0] * (1 - t) + c[3] * t
+                    na, nc = j[m] * (1 - s) + j[m + 1] * s, j[m] * (1 - t) + j[m + 1] * t
+                    na, nc = na / np.linalg.norm(na), nc / np.linalg.norm(nc)
+                    a, b = u + lg[m] * s, u + lg[m] * t
+                    g = Face(np.array([A, B, C2, D2]), F[k].m, F[k].c, uv=np.array([(a, v1), (a, v0), (b, v0), (b, v1)]), n=np.array([na, na, nc, nc]))
+                    g.dec = 0
+                    g.ruban = np.array([(a, lar), (a, 0.0), (b, 0.0), (b, lar)]) + np.array([0.0, 0.61 * no])
+                    neuf.append(g)
+                u += lg[m]
+    return [f for no, f in enumerate(F) if no not in pris] + neuf
+
+
 def _deplier(F):
     """UV de chaque face ; coupe celles qui dépassent le plein, et tous les 60 cm les grandes faces (pour les masques)."""
     out = []
     _decaler(F)
+    F = _rubans(F)
     for f in F:
         i = mp.info(f.m)
         g = i["genre"]
@@ -630,7 +711,7 @@ def _uv_usure(F):
         rep[k] = (a, b + np.cross(a, b) * 0.93, d)
     for f in F:
         a, b, d = rep[f.c["rang"]]
-        out.append(f.uv + d if a is None else np.stack([f.p @ a, f.p @ b], 1) + d)
+        out.append(f.ruban + d if f.ruban is not None else f.uv + d if a is None else np.stack([f.p @ a, f.p @ b], 1) + d)
     return out
 
 
@@ -754,6 +835,8 @@ def maillage(mb, nom):
         garde = [q for q in range(len(I)) if I[q] != I[q - 1]]           # bout d'une nappe refermée en un point : le quad devient un triangle
         if 3 <= len(garde) < len(I):
             f.p, f.uv, I = f.p[garde], f.uv[garde], [I[q] for q in garde]
+            if f.ruban is not None:
+                f.ruban = f.ruban[garde]
             if isinstance(f.n, np.ndarray):
                 f.n = f.n[garde]
         idx.append(I)

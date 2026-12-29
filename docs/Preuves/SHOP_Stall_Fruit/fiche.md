@@ -4,5 +4,5 @@
 - **Dimensions** : 199 x 114 x 100 cm (largeur, profondeur, hauteur)
 - **Trois détails vrais** : cageots inclinés en gradins ; fruits jamais tous pareils ; bois brut taché.
 - **Géométrie** : étal, cageots, fruits. **Hauteur** : aucune. **Normal map** : peau des fruits, veines du bois. **Décalcomanies** : aucune.
-- **Matières** : `M_Wood_Raw`, `M_Food_Orange`, `M_Food_Red`, `M_Food_Yellow`, `M_Food_Green`, `M_Wood_Planks`.
-- **Triangles** : 2736 (budget 3000), puis 2736 et 384 pour les versions allégées.
+- **Matières** : `M_Wood_Raw`, `M_Tas_Orange`, `M_Scan_orange`, `M_Tas_Tomate`, `M_Scan_tomate`, `M_Tas_Citron`, `M_Scan_citron`, `M_Tas_Piment`, `M_Tas_Pomme`, `M_Scan_pomme`, `M_Tas_Oignon`, `M_Tas_Figue`, `M_Scan_figue_mure`, `M_Wood_Planks`.
+- **Triangles** : 4508 (budget 5200), puis 2744 et 732 pour les versions allégées.

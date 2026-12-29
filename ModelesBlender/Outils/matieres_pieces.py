@@ -106,7 +106,10 @@ def _finir(n, b, L, i, c, fort=1.0, poussiere=None):
     s = sorte(i)
     toile = s == "tissu" and i["base"].startswith("Fabric_") and i["base"] != "Fabric_Towel"
     if toile:                                                            # toile dehors : passée au soleil par plages, coulures de pluie dans la pente
-        c = n.mix(n.math("MULTIPLY", n.pas(bruit(n, 1.9, canal=0), 0.45, 0.85), 0.34), c, n.mix(1.0, n.mix(0.18, c, (0.62, 0.58, 0.52)), (1.18, 1.14, 1.08), "MULTIPLY"))
+        geo, xyz = n._n("ShaderNodeNewGeometry"), n._n("ShaderNodeSeparateXYZ")
+        n._l(geo.outputs["Normal"], xyz.inputs[0])
+        pale = n.math("ADD", n.math("MULTIPLY", n.pas(xyz.outputs[2], 0.05, 0.80), 0.26), n.math("MULTIPLY", bruit(n, 2.3, canal=1), 0.12))      # le dessus pâlit, ce qui pend reste vif ; jamais de taches à bord net
+        c = n.mix(pale, c, n.mix(1.0, n.mix(0.18, c, (0.62, 0.58, 0.52)), (1.18, 1.14, 1.08), "MULTIPLY"))
         c = n.mix(n.math("MULTIPLY", n.pas(bruit(n, 0.42, canal=1, fil=0.13), 0.47, 0.80), 0.42), c, n.mix(1.0, c, (0.50, 0.45, 0.37), "MULTIPLY"))
     des, gain, dr, eca, halo, cra, eau, pou = USE[s]
     trace = None
@@ -123,6 +126,7 @@ def _finir(n, b, L, i, c, fort=1.0, poussiere=None):
     bois = s == "bois"                                                    # bois : écailles longues, dans le sens du fil
     n._l(bruit(n, 1.1 if bois else 0.9, canal=0, fil=3.0 if bois else 1.0, carte=groupes.UV2), u.inputs["Bruit"])
     n._l(bruit(n, 0.30 if bois else 0.17, canal=2, fil=3.0 if bois else 1.0, carte=groupes.UV2), u.inputs["Grain"])
+    n._l(bruit(n, 1.3, canal=1, fil=1.6 if bois else 1.0, carte=groupes.UV2), u.inputs["Voile"])
     for k, v in zip(("Plaques", "Plaques douces", "Craquelures"), groupes.champ(n, 2.8 if bois else 1.0, {"bois": 0.5, "metal": 0.36, "mineral": 0.9}.get(s, 0.5))):
         n._l(v, u.inputs[k])
     if i["genre"] == "trim":

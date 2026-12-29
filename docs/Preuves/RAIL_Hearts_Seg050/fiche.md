@@ -5,4 +5,4 @@
 - **Trois détails vrais** : fer forgé noir en cœurs, rouille aux soudures ; main courante plus polie au milieu ; barreaux jamais parfaitement droits.
 - **Géométrie** : barreaux, volutes, lisses. **Hauteur** : aucune (moins de 3 mm). **Normal map** : peinture épaisse, piqûres. **Décalcomanies** : aucune.
 - **Matières** : `M_Metal_Dark`.
-- **Triangles** : 852 (budget 900), puis 372 et 80 pour les versions allégées.
+- **Triangles** : 1008 (budget 1100), puis 848 et 80 pour les versions allégées.

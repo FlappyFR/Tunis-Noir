@@ -5,4 +5,4 @@
 - **Trois détails vrais** : toile rouge passée au soleil, plus sale vers l'avant ; lambrequin à festons ; barre de charge et coffre de tôle rouillés.
 - **Géométrie** : toile un peu creuse, festons, bras, coffre. **Hauteur** : aucune (tissu). **Normal map** : trame de la toile. **Décalcomanies** : aucune.
 - **Matières** : `M_Fabric_Red`, `M_Metal_White`.
-- **Triangles** : 694 (budget 900), puis 348 et 220 pour les versions allégées.
+- **Triangles** : 702 (budget 900), puis 348 et 220 pour les versions allégées.

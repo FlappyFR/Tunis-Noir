@@ -95,7 +95,7 @@ def toile(mb, x0, x1, prof, mat, creux=0.0, vagues=0, n=8, thick=0.004, lambrequ
             u = j / nn
             d = lambrequin * (1.0 if not feston else 0.72 + 0.28 * abs(math.sin(PI * u * feston)))
             bas.append((haut[j][0], yb - 0.012 + 0.016 * math.sin(2 * PI * u * max(3, feston) * 0.62 + 1.1) + 0.007 * math.sin(2 * PI * u * max(3, feston) * 1.9), haut[j][2] - d))      # le bas flotte un peu
-        mb.grid([bas, haut], mat, thick=thick, smooth=False)
+        mb.grid([bas, haut], mat, thick=thick)
     mb.grid(list(reversed(rows)), mat, thick=thick)
 
 

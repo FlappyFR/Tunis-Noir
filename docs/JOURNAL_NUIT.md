@@ -824,3 +824,10 @@ En plus : la couleur des photos était ramenée au gris puis teintée d'une coul
 Les 21 familles ont été refaites, puis contrôlées : 913 pièces sur 913. Dans ce contrôle, l'eau, le thé et l'huile comptent comme du verre : on ne leur demande pas de carte de couleur ni d'occlusion.
 
 Mémoire : une fabrication a été coupée par manque de mémoire, au milieu de l'écriture de deux textures (enduit et béton). Elles ont été refaites en entier. Depuis, les textures et les photos se font une par une.
+
+**Avant de faire renoter**, trois défauts vus à l'œil et corrigés partout :
+- la décoloration au soleil faisait des taches de camouflage à bords nets, surtout sur les toiles : elle est maintenant douce, plus forte sur le dessus ;
+- sur les formes courbes (arcs, consoles, encadrements cintrés), la texture recommençait à chaque facette, comme des pierres empilées : elle suit maintenant la courbe d'un seul trait ;
+- les consoles du balcon étaient de simples triangles : ce sont maintenant de vraies consoles moulurées.
+
+Les 21 familles ont été refaites et contrôlées de nouveau : 913 sur 913.

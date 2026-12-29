@@ -179,7 +179,7 @@ def usure_piece():
     g = bpy.data.node_groups.get("UsurePiece")
     if g:
         return g
-    g, a, z = _groupe("UsurePiece", [("Couleur", "Color", (0.5, 0.5, 0.5, 1)), ("Rugosite", "Float", 0.7), ("Hauteur", "Float", 0.5), ("Bruit", "Float", 0.5), ("Grain", "Float", 0.5), ("Dessous", "Color", (0.30, 0.24, 0.18, 1)), ("Dessous rugosite", "Float", 0.8),
+    g, a, z = _groupe("UsurePiece", [("Couleur", "Color", (0.5, 0.5, 0.5, 1)), ("Rugosite", "Float", 0.7), ("Hauteur", "Float", 0.5), ("Bruit", "Float", 0.5), ("Grain", "Float", 0.5), ("Voile", "Float", 0.5), ("Dessous", "Color", (0.30, 0.24, 0.18, 1)), ("Dessous rugosite", "Float", 0.8),
                                      ("Plaques", "Float", 0.0), ("Plaques douces", "Float", 0.0), ("Craquelures", "Float", 0.0), ("Arete", "Float", 0.0), ("Arete large", "Float", 0.0), ("Frotte", "Float", 0.0), ("Sous-couche", "Color", (0.5, 0.5, 0.5, 1)), ("Part sous-couche", "Float", 0.0), ("Satine", "Float", 0.0),
                                      ("Ecaille", "Float", 0.6), ("Halo", "Float", 0.0), ("Crasse", "Float", 0.6), ("Humide", "Float", 0.6), ("Poussiere", "Float", 0.2)], [("Couleur", "Color"), ("Rugosite", "Float"), ("Peinture", "Float"), ("Epaisseur", "Float")])
     n, i = N(g), a.outputs
@@ -210,8 +210,8 @@ def usure_piece():
     h = n.math("MULTIPLY", n.math("MULTIPLY", n.pas(i["Plaques douces"], n.math("SUBTRACT", s0, 0.30), s0), n.pas(p, 0.03, 0.22)), n.math("MULTIPLY", i["Halo"], n.math("SUBTRACT", 1.0, f)))
     prev = n.mix(h, prev, n.mix(1.0, prev, (0.80, 0.52, 0.32), "MULTIPLY"))
     # la peinture elle-même : satinée à l'abri, farineuse et pâlie au soleil, lustrée où l'on touche, craquelée près des éclats
-    farine = n.math("MULTIPLY", n.math("ADD", n.pas(n.mixf(0.35, i["Bruit"], i["Grain"]), 0.12, 0.92), n.math("MULTIPLY", ciel, 0.4)), i["Satine"], borne=True)
-    prev = n.mix(n.math("MULTIPLY", farine, 0.24), prev, n.mix(0.16, n.mix(1.0, prev, (1.22, 1.20, 1.16), "MULTIPLY"), (0.60, 0.60, 0.58)))
+    farine = n.math("MULTIPLY", n.math("ADD", n.pas(n.mixf(0.18, i["Voile"], i["Grain"]), 0.0, 1.0), n.math("MULTIPLY", ciel, 0.4)), i["Satine"], borne=True)      # voile flou : jamais de taches à bord net
+    prev = n.mix(n.math("MULTIPLY", farine, 0.17), prev, n.mix(0.16, n.mix(1.0, prev, (1.22, 1.20, 1.16), "MULTIPLY"), (0.60, 0.60, 0.58)))
     rug = n.math("ADD", rug, n.math("MULTIPLY", n.math("SUBTRACT", farine, 0.42), 0.38), borne=True)
     main = n.math("MULTIPLY", n.math("ADD", n.pas(use, 0.45, 0.80), n.math("MULTIPLY", i["Frotte"], 0.6)), i["Satine"], borne=True)
     rug = n.math("SUBTRACT", rug, n.math("MULTIPLY", main, 0.20), borne=True)

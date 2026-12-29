@@ -5,4 +5,4 @@
 - **Trois détails vrais** : le bas de la grille avance pour laisser la place d'un pot ; rouille par plaques sur les barreaux, jamais partout ; pattes scellées dans le mur.
 - **Géométrie** : barreaux, lisses, tablette, pattes. **Hauteur** : aucune (moins de 3 mm). **Normal map** : peinture épaisse, piqûres. **Décalcomanies** : coulures de rouille sous les pattes.
 - **Matières** : `M_Metal_Dark`.
-- **Triangles** : 1094 (budget 1500), puis 908 et 216 pour les versions allégées.
+- **Triangles** : 852 (budget 1500), puis 708 et 476 pour les versions allégées.
