@@ -1,0 +1,32 @@
+{
+ "nom": "Solar_Panel",
+ "taille_m": [
+  1.3,
+  1.3
+ ],
+ "pixels": [
+  2048,
+  2048
+ ],
+ "pixels_par_m_2k": 1575,
+ "profondeur_mm": 0.5,
+ "clarte": {
+  "moyenne": 61
+ },
+ "rugosite": {
+  "moyenne": 0.14,
+  "p5": 0.06,
+  "p95": 0.22
+ },
+ "cartes": [
+  "Couleur",
+  "Hauteur",
+  "Normal",
+  "Occlusion",
+  "Rugosite"
+ ],
+ "sources": [
+  "Anc_Solar_Panel"
+ ],
+ "note": ""
+}

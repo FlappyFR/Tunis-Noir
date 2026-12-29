@@ -1,0 +1,33 @@
+{
+ "nom": "Fabric_Towel",
+ "taille_m": [
+  0.5,
+  0.4946
+ ],
+ "pixels": [
+  2048,
+  2024
+ ],
+ "pixels_par_m_2k": 4096,
+ "profondeur_mm": 2.4,
+ "clarte": {
+  "moyenne": 204
+ },
+ "rugosite": {
+  "moyenne": 0.95,
+  "p5": 0.89,
+  "p95": 0.97
+ },
+ "cartes": [
+  "Couleur",
+  "Hauteur",
+  "Normal",
+  "Occlusion",
+  "Rugosite",
+  "Teinte"
+ ],
+ "sources": [
+  "Anc_Fabric_Towel"
+ ],
+ "note": ""
+}

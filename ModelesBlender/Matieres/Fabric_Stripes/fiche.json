@@ -1,0 +1,32 @@
+{
+ "nom": "Fabric_Stripes",
+ "taille_m": [
+  1.0,
+  1.0
+ ],
+ "pixels": [
+  2048,
+  2048
+ ],
+ "pixels_par_m_2k": 2048,
+ "profondeur_mm": 0.7,
+ "clarte": {
+  "moyenne": 175
+ },
+ "rugosite": {
+  "moyenne": 0.89,
+  "p5": 0.8,
+  "p95": 0.97
+ },
+ "cartes": [
+  "Couleur",
+  "Hauteur",
+  "Normal",
+  "Occlusion",
+  "Rugosite"
+ ],
+ "sources": [
+  "Anc_Fabric_Stripes"
+ ],
+ "note": ""
+}

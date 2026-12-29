@@ -1,0 +1,32 @@
+{
+ "nom": "Tile_Checker",
+ "taille_m": [
+  1.6,
+  1.6
+ ],
+ "pixels": [
+  2048,
+  2048
+ ],
+ "pixels_par_m_2k": 1280,
+ "profondeur_mm": 2.1,
+ "clarte": {
+  "moyenne": 132
+ },
+ "rugosite": {
+  "moyenne": 0.3,
+  "p5": 0.17,
+  "p95": 0.5
+ },
+ "cartes": [
+  "Couleur",
+  "Hauteur",
+  "Normal",
+  "Occlusion",
+  "Rugosite"
+ ],
+ "sources": [
+  "Anc_Tile_Checker"
+ ],
+ "note": ""
+}

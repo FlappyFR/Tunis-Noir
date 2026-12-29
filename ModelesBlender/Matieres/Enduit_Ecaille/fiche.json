@@ -1,0 +1,37 @@
+{
+ "nom": "Enduit_Ecaille",
+ "taille_m": [
+  4.0,
+  4.0
+ ],
+ "pixels": [
+  4096,
+  4096
+ ],
+ "pixels_par_m": 1024.0,
+ "pixels_par_m_2k": 512.0,
+ "profondeur_mm": 6.2,
+ "clarte": {
+  "moyenne": 199,
+  "p5": 162,
+  "p95": 229
+ },
+ "rugosite": {
+  "moyenne": 0.86,
+  "p5": 0.79,
+  "p95": 0.95
+ },
+ "cartes": [
+  "Couleur",
+  "Hauteur",
+  "Normal",
+  "Occlusion",
+  "Rugosite",
+  "Teinte"
+ ],
+ "sources": [
+  "painted_plaster_wall",
+  "cracked_concrete_wall"
+ ],
+ "note": "chaux calme et zones écaillées, fissurées, tachées ; teinte libre"
+}

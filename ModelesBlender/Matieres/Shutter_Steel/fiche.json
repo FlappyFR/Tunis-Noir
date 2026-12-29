@@ -1,0 +1,33 @@
+{
+ "nom": "Shutter_Steel",
+ "taille_m": [
+  2.0,
+  2.0
+ ],
+ "pixels": [
+  2048,
+  2048
+ ],
+ "pixels_par_m_2k": 1024,
+ "profondeur_mm": 14.7,
+ "clarte": {
+  "moyenne": 204
+ },
+ "rugosite": {
+  "moyenne": 0.52,
+  "p5": 0.4,
+  "p95": 0.68
+ },
+ "cartes": [
+  "Couleur",
+  "Hauteur",
+  "Normal",
+  "Occlusion",
+  "Rugosite",
+  "Teinte"
+ ],
+ "sources": [
+  "painted_metal_shutter"
+ ],
+ "note": ""
+}

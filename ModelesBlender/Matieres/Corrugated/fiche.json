@@ -1,0 +1,33 @@
+{
+ "nom": "Corrugated",
+ "taille_m": [
+  1.12,
+  1.12
+ ],
+ "pixels": [
+  2048,
+  2048
+ ],
+ "pixels_par_m_2k": 1829,
+ "profondeur_mm": 18.9,
+ "clarte": {
+  "moyenne": 174
+ },
+ "rugosite": {
+  "moyenne": 0.7,
+  "p5": 0.64,
+  "p95": 0.76
+ },
+ "cartes": [
+  "Couleur",
+  "Hauteur",
+  "Metal",
+  "Normal",
+  "Occlusion",
+  "Rugosite"
+ ],
+ "sources": [
+  "corrugated_iron"
+ ],
+ "note": ""
+}

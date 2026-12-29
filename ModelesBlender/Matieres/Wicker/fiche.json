@@ -1,0 +1,32 @@
+{
+ "nom": "Wicker",
+ "taille_m": [
+  0.35,
+  0.35
+ ],
+ "pixels": [
+  2048,
+  2048
+ ],
+ "pixels_par_m_2k": 5851,
+ "profondeur_mm": 4.5,
+ "clarte": {
+  "moyenne": 128
+ },
+ "rugosite": {
+  "moyenne": 0.75,
+  "p5": 0.56,
+  "p95": 0.97
+ },
+ "cartes": [
+  "Couleur",
+  "Hauteur",
+  "Normal",
+  "Occlusion",
+  "Rugosite"
+ ],
+ "sources": [
+  "Anc_Wicker"
+ ],
+ "note": ""
+}

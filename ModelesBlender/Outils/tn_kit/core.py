@@ -64,14 +64,8 @@ def _set_input(node, names, value):
 
 
 def get_material(key):
-    """Matériau du slot : vraies textures 2K (voir matieres.py) ou verre transparent ; couleur unie si les
-    textures ne sont pas encore préparées."""
-    name = SLOTS[key]
-    mat = bpy.data.materials.get(name)
-    if mat:
-        return mat
-    from . import matieres
-    return matieres.creer(key)
+    """Matière de repli des boîtes de collision (les vraies matières viennent de matieres_pieces.py)."""
+    return bpy.data.materials.get("Collision") or bpy.data.materials.new("Collision")
 
 
 # --------------------------------------------------------------------------- #
@@ -106,6 +100,8 @@ def _prim(fn):
 
     def wrapper(self, *a, **k):
         top = self._depth == 0
+        if top:
+            self.n_op += 1
         if top and self.recording:
             self.ops.append((name, a, dict(k), self.stack[-1].copy()))
         # lod_min / lod_max (phase 6) : pièce réservée à certains LOD (ex. plaque simplifiée qui
@@ -116,10 +112,13 @@ def _prim(fn):
         if top and not self._accept(name, a, k):
             return None
         self._depth += 1
+        i0, j0 = len(self.f), len(self.v)
         try:
             return fn(self, *a, **k)
         finally:
             self._depth -= 1
+            if top and len(self.f) > i0:                  # morceau : (rang, forme, arguments, faces, sommets), lu par finition.py
+                self.morceaux.append((self.n_op, name, a, i0, len(self.f), j0, len(self.v)))
     wrapper.__name__ = name
     wrapper.__doc__ = fn.__doc__
     return wrapper
@@ -131,6 +130,7 @@ class MB:
         self.auto_faces = []          # faces dont l'orientation est recalculée (prismes)
         self.fuv = {}                 # UV1 imposés par face (surfaces de révolution lisses)
         self.stack = [Matrix.Identity(4)]
+        self.morceaux, self.n_op = [], 0
         self.ops = []
         self.recording = True
         self._depth = 0
@@ -153,6 +153,8 @@ class MB:
         return m
 
     def _seg(self, seg):
+        from . import reglages
+        seg = min(seg, reglages.COTES) if seg <= 14 else max(8, round(seg * reglages.RONDEUR))
         r = LOD_RULES[self.lod]
         return min(seg, max(r["min_seg"], seg // r["seg_div"])) if self.lod else seg   # jamais plus qu'au LOD0
 
@@ -162,7 +164,21 @@ class MB:
                 s = sorted(abs(b - c) for b, c in zip(a[0], a[1]))
                 return s[0] >= COLLISION_MIN_THICK and s[2] >= COLLISION_MIN_SIZE
             return name in ("wall", "prism")
-        min_size = LOD_RULES[self.lod]["min_size"]
+        from . import reglages
+        min_size = max(LOD_RULES[self.lod]["min_size"], reglages.PETIT)
+        if not self.lod and reglages.MINCE and name == "box":                          # budget serré : les joints fins passent dans l'image
+            e0, ep, _ = sorted(abs(b - c) for b, c in zip(a[0], a[1]))
+            if e0 < reglages.MINCE and ep < 0.03:
+                return False
+        if self.lod and name in ("box", "rbox", "rod", "beam", "tube", "sweep"):      # de loin, un filet mince disparaît
+            if name in ("box", "rbox"):
+                e0, ep, _ = sorted(abs(b - c) for b, c in zip(a[0], a[1]))
+                if (e0 < 0.0055 and ep < 0.035) if self.lod == 1 else (e0 < 0.014 and ep < 0.05):
+                    return False
+            else:
+                ep = a[2] * (2 if name == "tube" else 1) if name != "sweep" else a[1] * 2
+            if ep < (0.0085 if self.lod == 1 else 0.0135):
+                return False
         if min_size <= 0:
             return True
         return self._op_size(name, a, k) >= min_size
@@ -191,6 +207,9 @@ class MB:
             pts = a[0]
             us, vs = zip(*pts)
             return max(max(us) - min(us), max(vs) - min(vs), abs(a[2] - a[1]))
+        if name == "ruban":
+            xs, zs = zip(*[(p[0], p[1]) for p in a[0]])
+            return max(max(xs) - min(xs), max(zs) - min(zs)) + a[1]
         if name == "polyline":
             return max(_bbox_size(a[0]))
         if name == "card":
@@ -301,12 +320,10 @@ class MB:
         n = len(pts)
         f0 = self._add([p3(u, v, w0) for u, v in pts])
         f1 = self._add([p3(u, v, w1) for u, v in pts])
-        cu, cv = (u0 + u1) / 2, (v0 + v1) / 2
-        c0 = self._add([p3(cu, cv, w0), p3(cu, cv, w1)])
+        self.face([f0 + i for i in reversed(range(n))], mat, auto=True)
+        self.face([f1 + i for i in range(n)], mat, auto=True)
         for i in range(n):
             j = (i + 1) % n
-            self.face([c0, f0 + j, f0 + i], mat, auto=True)
-            self.face([c0 + 1, f1 + i, f1 + j], mat, auto=True)
             self.face([f0 + i, f0 + j, f1 + j, f1 + i], mat, auto=True)
 
     @_prim
@@ -315,8 +332,9 @@ class MB:
         en D, bras) ; repère transporté (pas de torsion) ; r_end : rayon final (pièce effilée)."""
         if self.mode == "collision":
             return
+        from . import reglages
         seg = self._seg(seg)
-        P = [Vector(p) for p in path]
+        P = _alleger([Vector(p) for p in path], reglages.TOLERANCE * (1 + 3 * self.lod))
         n = len(P)
         if n < 2:
             return
@@ -342,10 +360,15 @@ class MB:
                                                   B * math.sin(2 * math.pi * k / seg)) * rr)
                                     for k in range(seg)]))
         pairs = list(zip(rings, rings[1:])) + ([(rings[-1], rings[0])] if closed else [])
-        for a_, b_ in pairs:
+        lo = [0.0]
+        for i in range(len(pairs)):
+            lo.append(lo[-1] + (P[(i + 1) % n] - P[i]).length)
+        for i, (a_, b_) in enumerate(pairs):
             for k in range(seg):
                 k2 = (k + 1) % seg
                 self.face([a_ + k, a_ + k2, b_ + k2, b_ + k], mat, smooth=True)
+                c = 2 * math.pi * r / seg
+                self.fuv[len(self.f) - 1] = [(lo[i], k * c), (lo[i], (k + 1) * c), (lo[i + 1], (k + 1) * c), (lo[i + 1], k * c)]
         if not closed:
             self.face([rings[0] + k for k in reversed(range(seg))], mat)
             self.face([rings[-1] + k for k in range(seg)], mat)
@@ -357,11 +380,9 @@ class MB:
             return
         h = r * 0.55 if h is None else h
         m, _ = self._frame_to(c, tuple(Vector(c) + Vector(normal)))
-        st = steps if self.lod == 0 else 1
-        prof = [(r, 0.0)] + [(r * math.cos(math.pi / 2 * 0.85 * i / st), h * math.sin(math.pi / 2 * i / st))
-                             for i in range(1, st + 1)]
-        with self.xf(m):
-            self.lathe(prof, mat, seg=seg, smooth=True, cap0=True, cap1=True)
+        st = 1
+        with self.xf(m):                                  # petit dôme : un anneau et une calotte, le fond est caché
+            self.lathe([(r, 0.0), (r * 0.62, h)], mat, seg=min(seg, 8), smooth=True, cap0=False, cap1=True)
 
     @_prim
     def quads(self, quads, mat):
@@ -503,7 +524,8 @@ class MB:
     def _len_div(self, L, step):
         """Subdivisions le long d'une pièce déformable : tous les `step` m au LOD0, moitié au LOD1,
         aucune au LOD2."""
-        n = max(1, round(L / max(step, BAR_STEP)))
+        from . import reglages
+        n = max(1, round(L / max(step, reglages.PAS_BARRE)))
         return {0: n, 1: max(1, n // 2)}.get(self.lod, 1)
 
     @_prim
@@ -536,10 +558,12 @@ class MB:
         with self.xf(m):
             rings = [self._add([(r * math.cos(2 * math.pi * k / seg), r * math.sin(2 * math.pi * k / seg),
                                  L * i / n) for k in range(seg)]) for i in range(n + 1)]
-            for a, b in zip(rings, rings[1:]):
+            for i, (a, b) in enumerate(zip(rings, rings[1:])):
                 for k in range(seg):
                     k2 = (k + 1) % seg
                     self.face([a + k, a + k2, b + k2, b + k], mat, smooth=True)
+                    c, u0, u1 = 2 * math.pi * r / seg, L * i / n, L * (i + 1) / n
+                    self.fuv[len(self.f) - 1] = [(u0, k * c), (u0, (k + 1) * c), (u1, (k + 1) * c), (u1, k * c)]
             self.face([rings[0] + k for k in reversed(range(seg))], mat)
             self.face([rings[-1] + k for k in range(seg)], mat)
 
@@ -640,9 +664,13 @@ class MB:
         n = len(pts)
         f0 = self._add([p3(u, v, a0) for u, v in pts])
         f1 = self._add([p3(u, v, a1) for u, v in pts])
-        for i in range(1, n - 1):
-            self.face([f0, f0 + i, f0 + i + 1], mat, auto=True)
-            self.face([f1, f1 + i + 1, f1 + i], mat, auto=True)
+        if _convex_2d(pts):
+            self.face([f0 + i for i in range(n)], mat, auto=True)
+            self.face([f1 + i for i in reversed(range(n))], mat, auto=True)
+        else:
+            for i in range(1, n - 1):
+                self.face([f0, f0 + i, f0 + i + 1], mat, auto=True)
+                self.face([f1, f1 + i + 1, f1 + i], mat, auto=True)
         for i in range(n):
             j = (i + 1) % n
             self.face([f0 + i, f0 + j, f1 + j, f1 + i], mat, auto=True)
@@ -674,6 +702,47 @@ class MB:
         b = self._add(verts)
         for f, m in zip(faces, mats):
             self.face([b + i for i in f], m)
+
+    @_prim
+    def ruban(self, pts, w, mat="TN_Metal_Dark", y=0.0, d=None):
+        """Fer plat ou carré qui suit des points (x, z) dans le plan y ; angles raccordés, points en trop retirés selon le budget."""
+        if self.mode == "collision":
+            return
+        from . import reglages
+        d = w if d is None else d
+        P = [Vector((p[0], p[1])) for p in pts]
+        ferme = len(P) > 3 and (P[0] - P[-1]).length < 1e-5
+        P = _alleger(P, reglages.TOLERANCE * (1 + 3 * self.lod))
+        if ferme:
+            P = P[:-1]
+        n = len(P)
+        if n < 2:
+            return
+        g, dr, lo = [], [], [0.0]
+        for i in range(n):
+            a = P[i - 1] if (ferme or i > 0) else P[i]
+            b = P[(i + 1) % n] if (ferme or i < n - 1) else P[i]
+            t0, t1 = (P[i] - a), (b - P[i])
+            t0 = t0.normalized() if t0.length > 1e-9 else t1.normalized()
+            t1 = t1.normalized() if t1.length > 1e-9 else t0
+            t = t0 + t1
+            t = t.normalized() if t.length > 1e-6 else t0
+            nn = Vector((-t.y, t.x))
+            k = min(2.0, 1.0 / max(0.35, nn.dot(Vector((-t0.y, t0.x)))))
+            g.append(P[i] + nn * w / 2 * k)
+            dr.append(P[i] - nn * w / 2 * k)
+            lo.append(lo[-1] + (P[(i + 1) % n] - P[i]).length)
+        v = [(q.x, yy, q.y) for i in range(n) for q, yy in ((g[i], y - d / 2), (dr[i], y - d / 2), (dr[i], y + d / 2), (g[i], y + d / 2))]
+        b0 = self._add(v)
+        c = (0.0, w, w + d, 2 * w + d, 2 * (w + d))
+        for i in range(n if ferme else n - 1):
+            a, b = b0 + 4 * i, b0 + 4 * ((i + 1) % n)
+            for k in range(4):
+                self.face([a + k, a + (k + 1) % 4, b + (k + 1) % 4, b + k], mat, smooth=True, auto=True)
+                self.fuv[len(self.f) - 1] = [(lo[i], c[k]), (lo[i], c[k + 1]), (lo[i + 1], c[k + 1]), (lo[i + 1], c[k])]
+        if not ferme:
+            self.face([b0 + k for k in range(4)], mat, auto=True)
+            self.face([b0 + 4 * n - 1 - k for k in range(4)], mat, auto=True)
 
     @_prim
     def polyline(self, pts, w, mat, d=None):
@@ -757,6 +826,10 @@ class MB:
         return sum(len(f) - 2 for f in self.f)
 
     def to_mesh(self, name, uv=True, clean=True):
+        if uv and clean and self.mode == "render":
+            import finition
+            self.deform_info = None
+            return finition.maillage(self, name)
         me = bpy.data.meshes.new(name)
         me.from_pydata(self.v, [], self.f)
         for m in self.mats:
@@ -842,6 +915,25 @@ FINISH = True     # chanfreins + densification + données de déformation (désa
 # l'intérieur.
 NO_CULL_MATS = {"TN_Interior"} | DETOURES
 CULL_STATS = {"hidden": 0, "cofacing": 0, "cofacing_other_mat": 0}
+
+
+def _alleger(P, tol):
+    """Retire les points qui s'écartent de moins de tol de la ligne (Douglas-Peucker)."""
+    if tol <= 0 or len(P) < 3:
+        return P
+    if (P[0] - P[-1]).length < 1e-5:                                     # boucle : deux moitiés
+        k = max(range(len(P)), key=lambda i: (P[i] - P[0]).length)
+        return _alleger(P[:k + 1], tol)[:-1] + _alleger(P[k:], tol)
+    a, b = P[0], P[-1]
+    ab = b - a
+
+    def e(p):
+        t = max(0.0, min(1.0, (p - a).dot(ab) / max(ab.length_squared, 1e-12)))
+        return (p - a - ab * t).length
+    k = max(range(1, len(P) - 1), key=lambda i: e(P[i]))
+    if e(P[k]) <= tol:
+        return [a, b]
+    return _alleger(P[:k + 1], tol)[:-1] + _alleger(P[k:], tol)
 
 
 def _convex_2d(poly):
@@ -1018,7 +1110,7 @@ def arc_points(cx, cz, r, a0, a1, n):
              cz + r * math.sin(math.radians(a0 + (a1 - a0) * i / n))) for i in range(n + 1)]
 
 
-def arch_infill(mb, w, h, y0, y1, mat="TN_Plaster_Trim", n=10):
+def arch_infill(mb, w, h, y0, y1, mat="TN_WallPaint", n=10):
     """Remplit les écoinçons supérieurs d'une ouverture pour la rendre cintrée."""
     r = w / 2
     left = [(0.0, h)] + arc_points(r, h - r, r, 180, 90, n)

@@ -1,0 +1,32 @@
+{
+ "nom": "Rubble",
+ "taille_m": [
+  2.0,
+  2.0
+ ],
+ "pixels": [
+  2048,
+  2048
+ ],
+ "pixels_par_m_2k": 1024,
+ "profondeur_mm": 63.3,
+ "clarte": {
+  "moyenne": 131
+ },
+ "rugosite": {
+  "moyenne": 0.96,
+  "p5": 0.9,
+  "p95": 0.97
+ },
+ "cartes": [
+  "Couleur",
+  "Hauteur",
+  "Normal",
+  "Occlusion",
+  "Rugosite"
+ ],
+ "sources": [
+  "Anc_Rubble"
+ ],
+ "note": ""
+}

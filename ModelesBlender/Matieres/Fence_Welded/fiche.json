@@ -1,0 +1,34 @@
+{
+ "nom": "Fence_Welded",
+ "taille_m": [
+  1.0,
+  1.0
+ ],
+ "pixels": [
+  2048,
+  2048
+ ],
+ "pixels_par_m_2k": 2048,
+ "profondeur_mm": 3.1,
+ "clarte": {
+  "moyenne": 109
+ },
+ "rugosite": {
+  "moyenne": 0.51,
+  "p5": 0.33,
+  "p95": 0.71
+ },
+ "cartes": [
+  "Couleur",
+  "Hauteur",
+  "Normal",
+  "Occlusion",
+  "Opacite",
+  "Rugosite",
+  "Teinte"
+ ],
+ "sources": [
+  "Anc_Fence_Welded"
+ ],
+ "note": ""
+}

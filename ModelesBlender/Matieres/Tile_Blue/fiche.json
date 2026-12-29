@@ -1,0 +1,32 @@
+{
+ "nom": "Tile_Blue",
+ "taille_m": [
+  0.6,
+  0.6
+ ],
+ "pixels": [
+  2048,
+  2048
+ ],
+ "pixels_par_m_2k": 3413,
+ "profondeur_mm": 2.9,
+ "clarte": {
+  "moyenne": 67
+ },
+ "rugosite": {
+  "moyenne": 0.17,
+  "p5": 0.1,
+  "p95": 0.25
+ },
+ "cartes": [
+  "Couleur",
+  "Hauteur",
+  "Normal",
+  "Occlusion",
+  "Rugosite"
+ ],
+ "sources": [
+  "Anc_Tile_Blue"
+ ],
+ "note": ""
+}

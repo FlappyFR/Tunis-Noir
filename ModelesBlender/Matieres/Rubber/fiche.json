@@ -1,0 +1,33 @@
+{
+ "nom": "Rubber",
+ "taille_m": [
+  0.75,
+  0.75
+ ],
+ "pixels": [
+  2048,
+  2048
+ ],
+ "pixels_par_m_2k": 2731,
+ "profondeur_mm": 0.7,
+ "clarte": {
+  "moyenne": 202
+ },
+ "rugosite": {
+  "moyenne": 0.8,
+  "p5": 0.7,
+  "p95": 0.91
+ },
+ "cartes": [
+  "Couleur",
+  "Hauteur",
+  "Normal",
+  "Occlusion",
+  "Rugosite",
+  "Teinte"
+ ],
+ "sources": [
+  "Anc_Rubber"
+ ],
+ "note": ""
+}

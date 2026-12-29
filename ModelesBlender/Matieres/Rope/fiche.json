@@ -1,0 +1,32 @@
+{
+ "nom": "Rope",
+ "taille_m": [
+  0.2,
+  0.1
+ ],
+ "pixels": [
+  2048,
+  1024
+ ],
+ "pixels_par_m_2k": 10240,
+ "profondeur_mm": 4.2,
+ "clarte": {
+  "moyenne": 107
+ },
+ "rugosite": {
+  "moyenne": 0.87,
+  "p5": 0.7,
+  "p95": 0.97
+ },
+ "cartes": [
+  "Couleur",
+  "Hauteur",
+  "Normal",
+  "Occlusion",
+  "Rugosite"
+ ],
+ "sources": [
+  "Anc_Rope"
+ ],
+ "note": ""
+}

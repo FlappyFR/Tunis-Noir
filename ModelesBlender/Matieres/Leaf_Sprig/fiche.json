@@ -1,0 +1,33 @@
+{
+ "nom": "Leaf_Sprig",
+ "taille_m": [
+  1.0,
+  0.5
+ ],
+ "pixels": [
+  2048,
+  1024
+ ],
+ "pixels_par_m_2k": 2048,
+ "profondeur_mm": 0.5,
+ "clarte": {
+  "moyenne": 53
+ },
+ "rugosite": {
+  "moyenne": 0.57,
+  "p5": 0.48,
+  "p95": 0.71
+ },
+ "cartes": [
+  "Couleur",
+  "Hauteur",
+  "Normal",
+  "Occlusion",
+  "Opacite",
+  "Rugosite"
+ ],
+ "sources": [
+  "Anc_Leaf_Sprig"
+ ],
+ "note": ""
+}

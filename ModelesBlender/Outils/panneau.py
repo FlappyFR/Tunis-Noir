@@ -25,7 +25,7 @@ def bosse(p, c, r, f=1.0):
 
 
 def masque(p):
-    tombe = max(bosse(p, (0.95, 0.75), (1.05, 0.95)), bosse(p, (-0.2, 0.15), (0.9, 0.55), 0.9), bosse(p, (-1.55, 2.35), (0.55, 0.62), 0.85))
+    tombe = max(bosse(p, (0.80, 0.62), (0.80, 0.72), 0.90), bosse(p, (-0.9, 0.05), (0.7, 0.40), 0.75))
     return (0.0, 0.10 + 0.20 * max(0, 1 - p.z / 0.8), max(0.0, 1 - p.z / 1.1) * 0.85, tombe)
 
 
@@ -49,7 +49,7 @@ pan.data.materials.append(groupes.mur("Panneau_" + nom, haut, bas, k2="k2" in o,
 # décalcomanies : réparation au ciment, saignée de câble, fissure, coulures depuis le haut, éclaboussures et sable au pied
 D = []
 if o.get("decals") != "non":
-    for z, x, h, e, mi in (("ciment_a", 0.78, 1.70, 0.90, False), ("ciment_saignee", 1.62, 0.55, 1.1, False), ("fissure_b", -0.62, 1.06, 1.0, False), ("coulures_a", -0.75, 1.80, 1.02, False), ("coulure_fine", 1.0, 2.36, 0.98, False), ("coulures_b", 0.60, 1.95, 0.88, True)):
+    for z, x, h, e, mi in (("ciment_a", 0.78, 1.70, 0.90, False), ("ciment_saignee", 1.62, 0.55, 1.1, False), ("coulures_a", -0.75, 1.80, 1.02, False), ("coulure_fine", 1.0, 2.36, 0.98, False), ("coulures_b", 0.60, 1.95, 0.88, True)):
         D.append(groupes.decal(z, (x, -0.002 - 0.0004 * len(D), h), ech=e, miroir=mi))
     D.append(groupes.decal("eclaboussures", (-2, -0.0052, 0), longueur=4.0, dec_u=0.6))
     D.append(groupes.decal("sable", (-2, 0, 0.003), axe_v=(0, -1, 0), longueur=4.0, ech=1.0))

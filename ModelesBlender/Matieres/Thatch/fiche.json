@@ -1,0 +1,33 @@
+{
+ "nom": "Thatch",
+ "taille_m": [
+  0.9,
+  0.9
+ ],
+ "pixels": [
+  2048,
+  2048
+ ],
+ "pixels_par_m_2k": 2276,
+ "profondeur_mm": 19.3,
+ "clarte": {
+  "moyenne": 199
+ },
+ "rugosite": {
+  "moyenne": 0.95,
+  "p5": 0.87,
+  "p95": 0.97
+ },
+ "cartes": [
+  "Couleur",
+  "Hauteur",
+  "Normal",
+  "Occlusion",
+  "Rugosite",
+  "Teinte"
+ ],
+ "sources": [
+  "Anc_Thatch"
+ ],
+ "note": ""
+}

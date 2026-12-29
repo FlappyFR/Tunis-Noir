@@ -1,0 +1,32 @@
+{
+ "nom": "Tile_Cement",
+ "taille_m": [
+  1.5,
+  1.5
+ ],
+ "pixels": [
+  2048,
+  2048
+ ],
+ "pixels_par_m_2k": 1365,
+ "profondeur_mm": 2.5,
+ "clarte": {
+  "moyenne": 128
+ },
+ "rugosite": {
+  "moyenne": 0.46,
+  "p5": 0.33,
+  "p95": 0.63
+ },
+ "cartes": [
+  "Couleur",
+  "Hauteur",
+  "Normal",
+  "Occlusion",
+  "Rugosite"
+ ],
+ "sources": [
+  "Tiles131"
+ ],
+ "note": ""
+}

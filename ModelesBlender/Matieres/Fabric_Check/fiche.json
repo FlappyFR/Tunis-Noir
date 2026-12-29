@@ -1,0 +1,32 @@
+{
+ "nom": "Fabric_Check",
+ "taille_m": [
+  0.5,
+  0.5
+ ],
+ "pixels": [
+  2048,
+  2048
+ ],
+ "pixels_par_m_2k": 4096,
+ "profondeur_mm": 0.7,
+ "clarte": {
+  "moyenne": 172
+ },
+ "rugosite": {
+  "moyenne": 0.91,
+  "p5": 0.81,
+  "p95": 0.97
+ },
+ "cartes": [
+  "Couleur",
+  "Hauteur",
+  "Normal",
+  "Occlusion",
+  "Rugosite"
+ ],
+ "sources": [
+  "Anc_Fabric_Check"
+ ],
+ "note": ""
+}

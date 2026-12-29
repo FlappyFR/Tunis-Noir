@@ -1,0 +1,32 @@
+{
+ "nom": "Shutter_Rusty",
+ "taille_m": [
+  1.8,
+  1.8
+ ],
+ "pixels": [
+  2048,
+  2048
+ ],
+ "pixels_par_m_2k": 1138,
+ "profondeur_mm": 15.0,
+ "clarte": {
+  "moyenne": 46
+ },
+ "rugosite": {
+  "moyenne": 0.83,
+  "p5": 0.73,
+  "p95": 0.94
+ },
+ "cartes": [
+  "Couleur",
+  "Hauteur",
+  "Normal",
+  "Occlusion",
+  "Rugosite"
+ ],
+ "sources": [
+  "rusted_shutter"
+ ],
+ "note": ""
+}

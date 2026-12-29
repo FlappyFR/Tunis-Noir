@@ -1,0 +1,33 @@
+{
+ "nom": "Tile_White",
+ "taille_m": [
+  0.6,
+  0.6
+ ],
+ "pixels": [
+  2048,
+  2048
+ ],
+ "pixels_par_m_2k": 3413,
+ "profondeur_mm": 2.8,
+ "clarte": {
+  "moyenne": 206
+ },
+ "rugosite": {
+  "moyenne": 0.17,
+  "p5": 0.1,
+  "p95": 0.24
+ },
+ "cartes": [
+  "Couleur",
+  "Hauteur",
+  "Normal",
+  "Occlusion",
+  "Rugosite",
+  "Teinte"
+ ],
+ "sources": [
+  "Anc_Tile_White"
+ ],
+ "note": ""
+}

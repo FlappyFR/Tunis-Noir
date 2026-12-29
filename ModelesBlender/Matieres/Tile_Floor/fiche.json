@@ -1,0 +1,32 @@
+{
+ "nom": "Tile_Floor",
+ "taille_m": [
+  2.0,
+  2.0
+ ],
+ "pixels": [
+  2048,
+  2048
+ ],
+ "pixels_par_m_2k": 1024,
+ "profondeur_mm": 2.9,
+ "clarte": {
+  "moyenne": 113
+ },
+ "rugosite": {
+  "moyenne": 0.38,
+  "p5": 0.31,
+  "p95": 0.46
+ },
+ "cartes": [
+  "Couleur",
+  "Hauteur",
+  "Normal",
+  "Occlusion",
+  "Rugosite"
+ ],
+ "sources": [
+  "terrazzo_tiles"
+ ],
+ "note": ""
+}

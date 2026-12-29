@@ -1,36 +1,38 @@
 {
  "nom": "Brique_Restes",
  "taille_m": [
-  3.0,
-  3.0
+  2.4,
+  2.4
  ],
  "pixels": [
   4096,
   4096
  ],
- "pixels_par_m": 1365.3333333333333,
- "pixels_par_m_2k": 682.6666666666666,
- "profondeur_mm": 20.8,
+ "pixels_par_m": 1706.6666666666667,
+ "pixels_par_m_2k": 853.3333333333334,
+ "profondeur_mm": 23.9,
  "clarte": {
-  "moyenne": 141,
-  "p5": 82,
-  "p95": 190
+  "moyenne": 131,
+  "p5": 66,
+  "p95": 179
  },
  "rugosite": {
-  "moyenne": 0.88,
-  "p5": 0.8,
+  "moyenne": 0.89,
+  "p5": 0.82,
   "p95": 0.97
  },
  "cartes": [
   "Couleur",
   "Hauteur",
+  "Metal",
   "Normal",
   "Occlusion",
   "Rugosite"
  ],
  "sources": [
-  "brick_wall_006",
-  "brushed_concrete"
+  "red_brick_plaster_patch_02 (Poly Haven)",
+  "brushed_concrete",
+  "white_rough_plaster"
  ],
- "note": "briques tachées de restes de mortier et de chaux, joints creusés"
+ "note": "mortier gris, vieille brique par endroits"
 }

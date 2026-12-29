@@ -1,0 +1,32 @@
+{
+ "nom": "Brick",
+ "taille_m": [
+  1.5,
+  1.5
+ ],
+ "pixels": [
+  2048,
+  2048
+ ],
+ "pixels_par_m_2k": 1365,
+ "profondeur_mm": 11.4,
+ "clarte": {
+  "moyenne": 142
+ },
+ "rugosite": {
+  "moyenne": 0.56,
+  "p5": 0.43,
+  "p95": 0.78
+ },
+ "cartes": [
+  "Couleur",
+  "Hauteur",
+  "Normal",
+  "Occlusion",
+  "Rugosite"
+ ],
+ "sources": [
+  "Anc_Brick"
+ ],
+ "note": ""
+}

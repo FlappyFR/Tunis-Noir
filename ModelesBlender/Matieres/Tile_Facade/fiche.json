@@ -1,0 +1,32 @@
+{
+ "nom": "Tile_Facade",
+ "taille_m": [
+  2.0,
+  2.0
+ ],
+ "pixels": [
+  2048,
+  2048
+ ],
+ "pixels_par_m_2k": 1024,
+ "profondeur_mm": 4.2,
+ "clarte": {
+  "moyenne": 66
+ },
+ "rugosite": {
+  "moyenne": 0.42,
+  "p5": 0.33,
+  "p95": 0.58
+ },
+ "cartes": [
+  "Couleur",
+  "Hauteur",
+  "Normal",
+  "Occlusion",
+  "Rugosite"
+ ],
+ "sources": [
+  "Anc_Tile_Facade"
+ ],
+ "note": ""
+}

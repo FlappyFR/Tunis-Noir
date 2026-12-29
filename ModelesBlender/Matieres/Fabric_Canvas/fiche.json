@@ -1,0 +1,33 @@
+{
+ "nom": "Fabric_Canvas",
+ "taille_m": [
+  0.4,
+  0.4
+ ],
+ "pixels": [
+  2048,
+  2048
+ ],
+ "pixels_par_m_2k": 5120,
+ "profondeur_mm": 0.7,
+ "clarte": {
+  "moyenne": 200
+ },
+ "rugosite": {
+  "moyenne": 0.93,
+  "p5": 0.85,
+  "p95": 0.97
+ },
+ "cartes": [
+  "Couleur",
+  "Hauteur",
+  "Normal",
+  "Occlusion",
+  "Rugosite",
+  "Teinte"
+ ],
+ "sources": [
+  "Anc_Fabric_Canvas"
+ ],
+ "note": ""
+}

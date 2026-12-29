@@ -1,0 +1,32 @@
+{
+ "nom": "Palm_Bark",
+ "taille_m": [
+  1.5,
+  1.5
+ ],
+ "pixels": [
+  2048,
+  2048
+ ],
+ "pixels_par_m_2k": 1365,
+ "profondeur_mm": 20.9,
+ "clarte": {
+  "moyenne": 78
+ },
+ "rugosite": {
+  "moyenne": 0.95,
+  "p5": 0.88,
+  "p95": 0.97
+ },
+ "cartes": [
+  "Couleur",
+  "Hauteur",
+  "Normal",
+  "Occlusion",
+  "Rugosite"
+ ],
+ "sources": [
+  "Anc_Palm_Bark"
+ ],
+ "note": ""
+}

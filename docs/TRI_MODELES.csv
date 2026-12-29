@@ -729,25 +729,25 @@ SHUT_CanvasBlind_PF140x220;SHUT;À refaire;1,52;0,17;2,336;640;600;silhouette tr
 SHUT_CanvasBlind_WL160x130;SHUT;À refaire;1,72;0,17;1,436;680;600;silhouette trop raide ou trop régulière
 SHUT_CanvasBlind_WM120x130;SHUT;À refaire;1,32;0,17;1,436;592;600;silhouette trop raide ou trop régulière
 SHUT_CanvasBlind_WXL240x130;SHUT;À refaire;2,52;0,17;1,436;764;600;silhouette trop raide ou trop régulière
-SHUT_FoldingSteel_PF140x220;SHUT;À simplifier;1,396;0,02;2,2;2608;600;2608 triangles pour 600 : relief fin à passer dans les images
-SHUT_FoldingSteel_WL160x130;SHUT;À simplifier;1,596;0,02;1,3;2576;600;2576 triangles pour 600 : relief fin à passer dans les images
-SHUT_FoldingSteel_WM120x130;SHUT;À simplifier;1,196;0,02;1,3;1968;600;1968 triangles pour 600 : relief fin à passer dans les images
+SHUT_FoldingSteel_PF140x220;SHUT;À simplifier;1,396;0,02;2,2;2608;900;2608 triangles pour 900 : relief fin à passer dans les images
+SHUT_FoldingSteel_WL160x130;SHUT;À simplifier;1,596;0,02;1,3;2576;900;2576 triangles pour 900 : relief fin à passer dans les images
+SHUT_FoldingSteel_WM120x130;SHUT;À simplifier;1,196;0,02;1,3;1968;900;1968 triangles pour 900 : relief fin à passer dans les images
 SHUT_Italian_PF140x220;SHUT;À simplifier;1,46;0,19;2,4;1048;600;1048 triangles pour 600 : relief fin à passer dans les images
 SHUT_Italian_WL160x130;SHUT;À simplifier;1,66;0,19;1,5;754;600;754 triangles pour 600 : relief fin à passer dans les images
 SHUT_Italian_WM120x130;SHUT;À simplifier;1,26;0,19;1,5;604;600;604 triangles pour 600 : relief fin à passer dans les images
-SHUT_Mashrabiya_WM120x130;SHUT;À simplifier;1,48;0,38;1,56;2636;600;2636 triangles pour 600 : relief fin à passer dans les images
+SHUT_Mashrabiya_WM120x130;SHUT;À simplifier;1,48;0,38;1,56;2636;1200;2636 triangles pour 1200 : relief fin à passer dans les images
 SHUT_PanelledBlue_WM120x130;SHUT;À simplifier;1,248;0,081;1,3;1040;600;1040 triangles pour 600 : relief fin à passer dans les images
 SHUT_PanelledBlue_WN80x120;SHUT;À simplifier;0,848;0,081;1,2;1024;600;1024 triangles pour 600 : relief fin à passer dans les images
 SHUT_PanelledBlue_WT100x200;SHUT;À simplifier;1,048;0,081;2;1432;600;1432 triangles pour 600 : relief fin à passer dans les images
-SHUT_PersienneBrown_WL160x130;SHUT;À simplifier;1,648;0,081;1,3;1672;600;1672 triangles pour 600 : relief fin à passer dans les images
-SHUT_PersienneBrown_WT100x200;SHUT;À simplifier;1,048;0,081;2;2298;600;2298 triangles pour 600 : relief fin à passer dans les images
-SHUT_PersienneFlap_PF140x220;SHUT;À simplifier;1,448;0,081;2,2;2598;600;2598 triangles pour 600 : relief fin à passer dans les images
-SHUT_PersienneFlap_WM120x130;SHUT;À simplifier;1,248;0,081;1,3;1808;600;1808 triangles pour 600 : relief fin à passer dans les images
-SHUT_PersienneFlap_WN80x120;SHUT;À simplifier;0,848;0,081;1,2;1840;600;1840 triangles pour 600 : relief fin à passer dans les images
-SHUT_PersienneFlap_WT100x200;SHUT;À simplifier;1,048;0,081;2;2586;600;2586 triangles pour 600 : relief fin à passer dans les images
-SHUT_Persiennes_PF140x220;SHUT;À simplifier;1,448;0,081;2,2;2310;600;2310 triangles pour 600 : relief fin à passer dans les images
-SHUT_Persiennes_WM120x130;SHUT;À simplifier;1,248;0,081;1,3;1632;600;1632 triangles pour 600 : relief fin à passer dans les images
-SHUT_Persiennes_WN80x120;SHUT;À simplifier;0,848;0,081;1,2;1568;600;1568 triangles pour 600 : relief fin à passer dans les images
+SHUT_PersienneBrown_WL160x130;SHUT;À simplifier;1,648;0,081;1,3;1672;1300;1672 triangles pour 1300 : relief fin à passer dans les images
+SHUT_PersienneBrown_WT100x200;SHUT;À simplifier;1,048;0,081;2;2298;1300;2298 triangles pour 1300 : relief fin à passer dans les images
+SHUT_PersienneFlap_PF140x220;SHUT;À simplifier;1,448;0,081;2,2;2598;1300;2598 triangles pour 1300 : relief fin à passer dans les images
+SHUT_PersienneFlap_WM120x130;SHUT;À simplifier;1,248;0,081;1,3;1808;1300;1808 triangles pour 1300 : relief fin à passer dans les images
+SHUT_PersienneFlap_WN80x120;SHUT;À simplifier;0,848;0,081;1,2;1840;1300;1840 triangles pour 1300 : relief fin à passer dans les images
+SHUT_PersienneFlap_WT100x200;SHUT;À simplifier;1,048;0,081;2;2586;1300;2586 triangles pour 1300 : relief fin à passer dans les images
+SHUT_Persiennes_PF140x220;SHUT;À simplifier;1,448;0,081;2,2;2310;1300;2310 triangles pour 1300 : relief fin à passer dans les images
+SHUT_Persiennes_WM120x130;SHUT;À simplifier;1,248;0,081;1,3;1632;1300;1632 triangles pour 1300 : relief fin à passer dans les images
+SHUT_Persiennes_WN80x120;SHUT;À simplifier;0,848;0,081;1,2;1568;1300;1568 triangles pour 1300 : relief fin à passer dans les images
 SHUT_ReedBlind_PF140x220;SHUT;À habiller;1,5;0,0552;2,22;520;600;"bonne forme ; UV, matières, arêtes et usure à refaire"
 SHUT_ReedBlind_WL160x130;SHUT;À habiller;1,7;0,0552;1,32;500;600;"bonne forme ; UV, matières, arêtes et usure à refaire"
 SHUT_ReedBlind_WM120x130;SHUT;À habiller;1,3;0,0552;1,32;408;600;"bonne forme ; UV, matières, arêtes et usure à refaire"

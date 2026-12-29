@@ -1,0 +1,641 @@
+"""Finition des pièces : remplace la fabrication des maillages de tn_kit (core.MB.to_mesh).
+
+Chaque morceau dessiné par les anciens générateurs garde sa place et sa taille, puis reçoit :
+  - une vraie arête cassée sur les gros morceaux (un segment, normales pondérées), dans la limite du budget ;
+  - des UV posées sur la bande de trim sheet de sa largeur (longueur le long de U, départ différent pour chaque morceau) ;
+  - un très petit désordre (une fraction de millimètre, une lame de travers), jamais sur les bords de raccord ;
+  - les faces cachées retirées (dans un autre morceau, contre le mur, sous le sol) ;
+  - la couleur des points « Masques » : R usure, G creux, B humidité, A nuance du morceau (A = enduit tombé sur les grandes faces de mur).
+CTX est rempli par refaire.py avant chaque pièce.
+"""
+import math
+import random
+import re
+import zlib
+
+import bmesh
+import bpy
+import numpy as np
+from mathutils import Matrix, Vector
+from mathutils.bvhtree import BVHTree
+
+import bandes
+import groupes
+import matieres_pieces as mp
+
+CTX = dict(nom="", cat="", mur=False, sol=False, ouverture=None, reste=0, piece="", chanfrein=True, tableau=0.25, pivot=(0, 0, 0), pivots={}, raccord=False, bas_mur=False, coupe=0.0, lames=set(), lame_cassee=None, poignee=None)
+BILAN = dict(cachees=0, chanfreins=0)
+H_PLEIN = bandes.PLEIN[1] - bandes.PLEIN[0]
+CHANFREIN = {"mineral": 0.007, "bois": 0.0025, "metal": 0.002, "lisse": 0.0025}
+PETITE = bandes.BANDES[0]
+# morceaux d'une boîte, dans l'ordre des sommets de MB.box
+BOITE = ((0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7))
+
+
+def _rnd(*a):
+    return random.Random(zlib.crc32("|".join(map(str, a)).encode()))
+
+
+class Face:
+    __slots__ = ("p", "m", "uv", "n", "c", "lisse", "grand")
+
+    def __init__(self, p, m, c, uv=None, n=None, lisse=False):
+        self.p, self.m, self.c, self.uv, self.n, self.lisse, self.grand = p, m, c, uv, n, lisse, False
+
+
+def _normale(P):
+    n = np.zeros(3)
+    for i in range(len(P)):
+        a, b = P[i - 1], P[i]
+        n += np.cross(a, b)
+    l = np.linalg.norm(n)
+    return n / l if l > 1e-12 else n
+
+
+def _axe(P):
+    """Direction de la plus longue arête."""
+    d = [P[i] - P[i - 1] for i in range(len(P))]
+    l = [float(x @ x) for x in d]
+    return d[int(np.argmax(l))] / math.sqrt(max(l) + 1e-18)
+
+
+def _uv_bande(P, n, axe, r, larg_uv=None):
+    """UV d'une face plane sur la bande de sa largeur ; None si elle est trop large pour le plein."""
+    a = axe - n * float(axe @ n)
+    l = np.linalg.norm(a)
+    a = _axe(P) if l < 0.2 else a / l
+    b = np.cross(n, a)
+    u, v = P @ a, P @ b
+    lu, lv = u.max() - u.min(), v.max() - v.min()
+    if lv > lu * 1.02 and l < 0.2:
+        a, b, u, v, lu, lv = b, -a, v, -u, lv, lu
+    q = bandes.choisir(lv)
+    if q is None:
+        if lv > H_PLEIN * 1.03:
+            return None
+        lib = max(0.0, H_PLEIN - lv)
+        v0 = bandes.PLEIN[0] + r["v"] * lib
+        k = min(1.0, H_PLEIN / lv)
+        V = v0 + (v - v.min()) * k
+    else:
+        V = q[1] + (v - v.min()) / max(lv, 1e-6) * (q[2] - q[1])
+    return np.stack([u + r["u"], V], 1)
+
+
+def _plan(n):
+    """Repère (droite, haut) d'une face, vu de l'extérieur : même règle que l'ancienne bibliothèque."""
+    up = np.array([0, 0, 1.0]) - n * n[2]
+    l = np.linalg.norm(up)
+    if l < 1e-3:
+        up = np.array([0, 1.0 if n[2] > 0 else -1.0, 0])
+        l = 1.0
+    up = up / l
+    return np.cross(up, n), up
+
+
+def _couper(f, nu, nv, a, b):
+    """Coupe un rectangle en nu x nv."""
+    P = f.p
+    out = []
+    A, B, C, D = P
+    pt = lambda s, t: (A * (1 - s) + B * s) * (1 - t) + (D * (1 - s) + C * s) * t
+    for i in range(nu):
+        for j in range(nv):
+            q = np.array([pt(i / nu, j / nv), pt((i + 1) / nu, j / nv), pt((i + 1) / nu, (j + 1) / nv), pt(i / nu, (j + 1) / nv)])
+            out.append(q)
+    return out
+
+
+def _rectangle(P):
+    if len(P) != 4:
+        return False
+    return np.linalg.norm(P[0] + P[2] - P[1] - P[3]) < 1e-4 and abs((P[1] - P[0]) @ (P[3] - P[0])) < 1e-3 * (np.linalg.norm(P[1] - P[0]) * np.linalg.norm(P[3] - P[0]) + 1e-9)
+
+
+def _barre(P, c):
+    """Boîte aux quatre longues arêtes cassées (largeur c) : 8 pans le long de l'axe, 2 bouts. Rend [(points, normales des coins, genre)]."""
+    o = P[0]
+    e = [P[1] - o, P[3] - o, P[4] - o]
+    L = [np.linalg.norm(x) for x in e]
+    k = int(np.argmax(L))
+    i, j = (k + 1) % 3, (k + 2) % 3
+    ui, uj, uk = e[i] / L[i], e[j] / L[j], e[k]
+    if np.cross(ui, uj) @ uk < 0:
+        i, j, ui, uj = j, i, uj, ui
+    a, b = L[i], L[j]
+    c = min(c, a * 0.3, b * 0.3)
+    S = [(c, 0), (a - c, 0), (a, c), (a, b - c), (a - c, b), (c, b), (0, b - c), (0, c)]
+    pts0 = [o + ui * x + uj * y for x, y in S]
+    pts1 = [p + uk for p in pts0]
+    N = [-uj, ui, uj, -ui]
+    out = []
+    for q in range(8):
+        r = (q + 1) % 8
+        F = np.array([pts0[q], pts0[r], pts1[r], pts1[q]])
+        if q % 2 == 0:
+            n = N[q // 2]
+            out.append((F, np.array([n] * 4), "pan"))
+        else:
+            n0, n1 = N[q // 2], N[(q // 2 + 1) % 4]
+            out.append((F, np.array([n0, n1, n1, n0]), "arete"))
+    d = uk / L[k]
+    out.append((np.array(pts0[::-1]), np.array([-d] * 8), "bout"))
+    out.append((np.array(pts1), np.array([d] * 8), "bout"))
+    return out, d
+
+
+def _desordre(nom, rang, forme, P, cls, lames, bbox):
+    """Petit déplacement d'un morceau : jamais visible comme une erreur, seulement comme une main humaine."""
+    r = _rnd(nom, rang, "d")
+    c = (P.max(0) + P.min(0)) / 2
+    ext = P.max(0) - P.min(0)
+    L = float(ext.max())
+    if cls in ("verre", "tuile", "carte") or L > 6:
+        return P
+    # morceau qui touche le bord de la pièce sur toute sa longueur : il se raccorde, on n'y touche pas
+    if CTX["raccord"] and (abs(P[:, 0].min() - bbox[0][0]) < 1e-3 and abs(P[:, 0].max() - bbox[1][0]) < 1e-3):
+        return P
+    if rang in lames:                                                    # lames de persienne : chacune un peu de travers
+        t, tr, dep = math.radians(r.uniform(-2.2, 2.2)), math.radians(r.uniform(-0.25, 0.25)), 0.0012
+        if (CTX["piece"], rang) == CTX["lame_cassee"]:
+            t, tr = math.radians(r.uniform(9, 16)), math.radians(r.choice((-1, 1)) * r.uniform(2.0, 3.2))
+        M = Matrix.Rotation(tr, 3, "Y") @ Matrix.Rotation(t, 3, "X")
+    else:
+        m = 0.0009 / max(L, 0.05)
+        M = Matrix.Rotation(r.uniform(-m, m), 3, "X") @ Matrix.Rotation(r.uniform(-m, m), 3, "Y") @ Matrix.Rotation(r.uniform(-m, m), 3, "Z")
+        dep = 0.0004
+        if forme == "dome":
+            dep = 0.0014
+    A = np.array(M)
+    return (P - c) @ A.T + c + np.array([r.uniform(-dep, dep) for _ in range(3)])
+
+
+def _lames(mb):
+    """Rangs des lames : prismes longs et minces, au moins six de même longueur."""
+    G = {}
+    for rang, forme, a, f0, f1, v0, v1 in mb.morceaux:
+        if forme not in ("prism", "box", "beam"):
+            continue
+        P = np.array(mb.v[v0:v1])
+        e = P.max(0) - P.min(0)
+        if e[0] > 0.15 and e[2] < 0.09 and e[1] < 0.09:
+            G.setdefault(round(float(e[0]), 2), []).append(rang)
+    return {r for L in G.values() if len(L) >= 6 for r in L}
+
+
+def _faces(mb, nom):
+    lames = _lames(mb) if CTX["cat"] in ("SHUT", "DOOR", "WIN", "DET", "GARAGE") else set()
+    CTX["lames"] = lames
+    if lames and CTX["cat"] == "SHUT" and CTX["lame_cassee"] is None and CTX["piece"].startswith("Leaf"):
+        CTX["lame_cassee"] = (CTX["piece"], _rnd(CTX["nom"], "cassee").choice(sorted(lames)))
+    V = np.array(mb.v, float) if mb.v else np.zeros((0, 3))
+    bbox = (V.min(0), V.max(0)) if len(V) else None
+    M = mb.morceaux
+    # chanfreins : les plus gros morceaux d'abord, tant que le budget le permet
+    cand = []
+    boites = {}
+    for q in M:
+        rang, forme, a, f0, f1, v0, v1 = q
+        if f1 - f0 == 6 and v1 - v0 == 8 and forme in ("box", "beam", "rbox", "rod") and all(len(f) == 4 for f in mb.f[f0:f1]):
+            P = V[v0:v1]
+            if np.linalg.norm(P[0] + (P[1] - P[0]) + (P[3] - P[0]) + (P[4] - P[0]) - P[6]) > 1e-3:
+                continue
+            L = sorted((np.linalg.norm(P[1] - P[0]), np.linalg.norm(P[3] - P[0]), np.linalg.norm(P[4] - P[0])))
+            boites[rang] = L
+            i = mp.info(mb.mats[mb.fm[f0]])
+            if i["genre"] == "trim" and L[0] >= (0.020 if i["classe"] != "metal" else 0.028) and L[2] > 0.10:
+                cand.append((-(L[1] * L[2]), rang))
+    choisis = set()
+    if CTX["chanfrein"] and mb.lod == 0:
+        for _, rang in sorted(cand):
+            if CTX["reste"] < 24:
+                break
+            CTX["reste"] -= 24
+            choisis.add(rang)
+    BILAN["chanfreins"] += len(choisis)
+    lisses = set()
+    F, vol = [], []
+    auto = set(mb.auto_faces)
+    for rang, forme, a, f0, f1, v0, v1 in M:
+        cle = mb.mats[mb.fm[f0]]
+        inf = mp.info(cle)
+        P0 = V[v0:v1]
+        P = _desordre(CTX["nom"] + CTX["piece"], rang, forme, P0, inf["classe"], lames, bbox)
+        r = _rnd(CTX["nom"], CTX["piece"], rang, "uv")
+        rr = dict(u=r.uniform(0, 4), v=r.random(), ton=0.5 + r.uniform(-1, 1) * (0.12 if inf["classe"] == "mineral" else 0.26), use=r.random())
+        if rang in boites:
+            vol.append((len(vol), rang, P0))
+        c = dict(rang=rang, forme=forme, r=rr, axe=None, inf=inf)
+        if rang in choisis:
+            L, d = _barre(P, CHANFREIN[inf["classe"]])
+            c["axe"] = d
+            for Q, N, g in L:
+                f = Face(Q, cle, c, n=N)
+                if g == "arete":                                         # l'arête cassée prend la bande la plus fine, tout usée
+                    u = Q @ d + rr["u"]
+                    f.uv = np.stack([u, np.array([PETITE[1], PETITE[2], PETITE[2], PETITE[1]])], 1)
+                F.append(f)
+            continue
+        if rang in boites:
+            e = [P[1] - P[0], P[3] - P[0], P[4] - P[0]]
+            k = int(np.argmax([x @ x for x in e]))
+            c["axe"] = e[k] / np.linalg.norm(e[k])
+        elif forme in ("prism", "slab"):
+            e = P.max(0) - P.min(0)
+            d = P[len(P) // 2] - P[0]
+            if np.linalg.norm(d) > max(0.12, 0.5 * float(np.linalg.norm(e))):
+                c["axe"] = d / np.linalg.norm(d)
+        for fi in range(f0, f1):
+            idx = mb.f[fi]
+            Q = P[[i - v0 for i in idx]]
+            uv = mb.fuv.get(fi)
+            f = Face(Q, mb.mats[mb.fm[fi]], c, uv=("brut", np.array(uv, float)) if uv is not None else None, lisse=mb.fs[fi])
+            f.n = ("auto" if fi in auto else None)
+            F.append(f)
+        if any(mb.fs[f0:f1]):
+            lisses.add(rang)
+    # sens des faces des prismes : vers l'extérieur du morceau
+    parc = {}
+    for f in F:
+        parc.setdefault(f.c["rang"], []).append(f)
+    for rang, L in parc.items():
+        if any(isinstance(f.n, str) for f in L):
+            vtot = sum(float(np.dot(f.p[0], np.cross(f.p[i], f.p[i + 1]))) for f in L for i in range(1, len(f.p) - 1))
+            _orienter(L)
+    return F, vol, lisses
+
+
+def _orienter(L):
+    """Oriente ensemble les faces d'un morceau fermé (comme recalc_face_normals)."""
+    bm = bmesh.new()
+    cle = {}
+    fs = []
+    for f in L:
+        vs = []
+        for p in f.p:
+            k = tuple(np.round(p, 6))
+            if k not in cle:
+                cle[k] = bm.verts.new(p)
+            vs.append(cle[k])
+        try:
+            fs.append((f, bm.faces.new(vs)))
+        except ValueError:
+            fs.append((f, None))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+    for f, b in fs:
+        if b is not None and _normale(f.p) @ np.array(b.normal) < 0:
+            f.p = f.p[::-1]
+            if isinstance(f.uv, tuple):
+                f.uv = (f.uv[0], f.uv[1][::-1])
+        if isinstance(f.n, str):
+            f.n = None
+    bm.free()
+
+
+def _cacher(F, vol):
+    """Retire les faces que personne ne peut voir."""
+    if not F:
+        return F
+    C = np.array([f.p.mean(0) for f in F])
+    N = np.array([_normale(f.p) for f in F])
+    lo = np.array([f.p.min(0) for f in F])
+    hi = np.array([f.p.max(0) for f in F])
+    pv = np.array(CTX["pivot"], float)
+    aire = np.array([_aire(f.p) for f in F])
+    mort = aire < 1e-9
+    genre = [f.c["inf"]["genre"] for f in F]
+    fixe = np.array([mp.info(f.m)["genre"] in ("verre", "carte", "interieur") for f in F])
+    rang = np.array([f.c["rang"] for f in F])
+    e = 0.0011
+    for _, rv, P in vol:
+        gv = next((g for g, r in zip(genre, rang) if r == rv), "trim")
+        if gv in ("verre", "carte", "interieur"):
+            continue
+        o = P[0]
+        ax = [P[1] - o, P[3] - o, P[4] - o]
+        L = [np.linalg.norm(x) for x in ax]
+        if min(L) < 1e-6:
+            continue
+        A = np.array([x / l for x, l in zip(ax, L)])
+        mi, ma = P.min(0) - e, P.max(0) + e
+        S = np.where(((lo >= mi) & (hi <= ma)).all(1) & (rang != rv) & ~mort & ~fixe)[0]
+        for s in S:
+            q = (F[s].p - o) @ A.T
+            if (q < -e).any() or (q > np.array(L) + e).any():
+                continue
+            t = (C[s] + N[s] * 0.0016 - o) @ A.T                         # juste devant la face : dans l'autre volume ?
+            if (t > 0.0002).all() and (t < np.array(L) - 0.0002).all():
+                mort[s] = True
+    if CTX["mur"]:                                                       # contre le mur ou contre les bords du trou
+        la, ha = lo + pv, hi + pv
+        mort |= (la[:, 1] > -0.0015) & (ha[:, 1] < 0.0015) & (N[:, 1] > 0.99) & ~fixe
+        if CTX["ouverture"] and not CTX["piece"].startswith(("Sash", "Leaf", "Wicket", "Panel", "Handle")):
+            w, h = CTX["ouverture"]
+            dedans = (la[:, 1] > -0.001) & (ha[:, 1] < CTX["tableau"] + 0.002)
+            for k, v, s in ((0, 0.0, -1), (0, w, 1), (2, 0.0, -1), (2, h, 1)):
+                mort |= dedans & (np.abs(la[:, k] - v) < 0.002) & (np.abs(ha[:, k] - v) < 0.002) & (N[:, k] * s > 0.99) & ~fixe
+    if CTX["sol"]:
+        z0 = lo[:, 2].min()
+        mort |= (hi[:, 2] < z0 + 0.0015) & (N[:, 2] < -0.99) & ~fixe
+    if CTX["lames"] and CTX.get("niveau", 0) >= 3:                       # lames : la tranche arrière ne se voit jamais
+        ep = np.array([_mince(f.p) for f in F])
+        mort |= np.isin(rang, list(CTX["lames"])) & (ep < 0.012) & (N[:, 1] > 0.5)
+    BILAN["cachees"] += int(mort.sum())
+    return [f for f, m in zip(F, mort) if not m]
+
+
+def _mince(P):
+    """Petite dimension d'une face."""
+    a = _aire(P)
+    return a / max(np.linalg.norm(P[i] - P[i - 1]) for i in range(len(P)))
+
+
+def _aire(P):
+    return 0.5 * float(np.linalg.norm(sum(np.cross(P[i] - P[0], P[i + 1] - P[0]) for i in range(1, len(P) - 1))))
+
+
+def _deplier(F):
+    """UV de chaque face ; coupe celles qui dépassent le plein, et tous les 60 cm les grandes faces (pour les masques)."""
+    out = []
+    for f in F:
+        i = mp.info(f.m)
+        g = i["genre"]
+        r = f.c["r"]
+        P = f.p
+        n = _normale(P)
+        if f.uv is not None and not isinstance(f.uv, tuple):
+            out.append(f)
+            continue
+        if g == "carte" or (g in ("tuile", "interieur") and isinstance(f.uv, tuple)):
+            if isinstance(f.uv, tuple):
+                f.uv = f.uv[1]
+            else:
+                a, b = _plan(n)
+                f.uv = np.stack([P @ a, P @ b], 1)
+            out.append(f)
+            continue
+        if g == "verre" or g == "eau":                                   # une image par vitre
+            a, b = _plan(n)
+            u, v = P @ a, P @ b
+            f.uv = np.stack([(u - u.min()) / max(np.ptp(u), 1e-5), (v - v.min()) / max(np.ptp(v), 1e-5)], 1)
+            if min(np.ptp(u), np.ptp(v)) < 0.02:
+                f.uv = f.uv * 0.02 + 0.49
+            out.append(f)
+            continue
+        if isinstance(f.uv, tuple):                                      # forme ronde : le long, puis autour, dans le plein
+            q = f.uv[1]
+            L = f.c.setdefault("rond", _etendue(F, f.c["rang"]))
+            (u0, v0, lu, lv) = L
+            u, v = q[:, 0] - u0, q[:, 1] - v0
+            if lv > H_PLEIN and lu < lv or (lv > lu and lv > 0.3):
+                u, v, lu, lv = v, u, lv, lu
+            k = min(1.0, H_PLEIN / max(lv, 1e-6))
+            v = v * k + bandes.PLEIN[0] + r["v"] * max(0.0, H_PLEIN - lv)
+            if f.lisse and lv > H_PLEIN:                                 # très gros : aller et retour dans le plein
+                v = v
+            f.uv = np.stack([u + r["u"], v], 1)
+            out.append(f)
+            continue
+        if g in ("tuile", "interieur", "mur"):
+            a, b = _plan(n)
+            f.uv = np.stack([P @ a, P @ b], 1)
+            if g == "tuile" and f.c["axe"] is not None and abs(f.c["axe"][2]) < 0.5 and f.m in ("TN_Reed",):
+                f.uv = f.uv[:, ::-1] * np.array([1, -1])
+            out.append(f)
+            continue
+        # trim sheet
+        axe = f.c["axe"] if f.c["axe"] is not None else _axe(P)
+        if len(P) == 4 and f.c["axe"] is None:
+            axe = _axe(P)
+        rect = _rectangle(P)
+        d1, d2 = (np.linalg.norm(P[1] - P[0]), np.linalg.norm(P[2] - P[1])) if len(P) == 4 else (0, 0)
+        if (i["jeu"] or "").startswith("Wall_") and CTX["mur"]:                  # coins d'arc : la même matière que le mur autour
+            a, b = _plan(n)
+            f.uv, f.m, f.grand = np.stack([P @ a, P @ b], 1), "MUR:" + f.m, True
+            out.append(f)
+            continue
+        grand = i["classe"] == "mineral" and i["base"] == "Trim_Enduit" and rect and min(d1, d2) > 0.5
+        if grand:                                                        # grande face d'enduit : la matière de mur du palier 1
+            nu, nv = max(1, round(d1 / 0.6)), max(1, round(d2 / 0.6))
+            a, b = _plan(n)
+            for Q in _couper(f, nu, nv, None, None):
+                h = Face(Q, "MUR:" + f.m, f.c, uv=np.stack([Q @ a, Q @ b], 1), lisse=f.lisse)
+                h.grand = True
+                out.append(h)
+            continue
+        uv = _uv_bande(P, n, axe, r)
+        gros = CTX["coupe"] and rect and max(d1, d2) > CTX["coupe"] * 1.6 and min(d1, d2) > 0.07
+        if (uv is None or gros) and rect:
+            nu = nv = 1
+            if d1 >= d2:
+                nv = math.ceil(d2 / H_PLEIN)
+            else:
+                nu = math.ceil(d1 / H_PLEIN)
+            if gros:
+                nu, nv = max(nu, round(d1 / CTX["coupe"])), max(nv, round(d2 / CTX["coupe"]))
+                f.c["bloc"] = (uv, P, n)
+            for Q in _couper(f, nu, nv, None, None):
+                h = Face(Q, f.m, f.c, uv=_uv_bande(Q, n, axe, r) if uv is None else _uv_dans(Q, P, uv), n=None, lisse=f.lisse)
+                if h.uv is None:
+                    a, b = _plan(n)
+                    h.uv = np.stack([Q @ a, (Q @ b) % 1.0 + bandes.PLEIN[0]], 1)
+                out.append(h)
+            continue
+        if uv is None:                                                   # grand polygone quelconque : réduit au plein
+            a = axe - n * float(axe @ n)
+            a /= np.linalg.norm(a) + 1e-9
+            b = np.cross(n, a)
+            u, v = P @ a, P @ b
+            uv = np.stack([u + r["u"], bandes.PLEIN[0] + (v - v.min()) * H_PLEIN / np.ptp(v)], 1)
+        f.uv = uv
+        out.append(f)
+    return out
+
+
+def _uv_dans(Q, P, uv):
+    """UV d'un morceau de rectangle : les mêmes que celles du rectangle entier."""
+    e1, e2 = P[1] - P[0], P[3] - P[0]
+    s, t = (Q - P[0]) @ e1 / (e1 @ e1), (Q - P[0]) @ e2 / (e2 @ e2)
+    return uv[0] + s[:, None] * (uv[1] - uv[0]) + t[:, None] * (uv[3] - uv[0])
+
+
+def _etendue(F, rang):
+    Q = np.concatenate([f.uv[1] for f in F if f.c["rang"] == rang and isinstance(f.uv, tuple)])
+    return Q[:, 0].min(), Q[:, 1].min(), np.ptp(Q[:, 0]), np.ptp(Q[:, 1])
+
+
+def _masques(V, N, F, idx, lod):
+    """Couleur des points : R usure, G creux (rayons), B humidité, A nuance."""
+    m = len(V)
+    C = np.zeros((m, 4), np.float32)
+    C[:, 3] = 0.5
+    ref = [None] * m
+    for f, I in zip(F, idx):
+        for i in I:
+            ref[i] = f
+    polys = [tuple(int(i) for i in I) for f, I in zip(F, idx) if mp_genre(f.m) not in ("verre", "carte")]
+    arbre = BVHTree.FromPolygons([tuple(v) for v in V], polys) if polys else None
+    nr = 12 if lod == 0 else 6
+    dirs = []
+    g = math.pi * (3 - math.sqrt(5))
+    for k in range(nr):
+        z = math.sqrt(1 - (k + 0.5) / nr)
+        r = math.sqrt(1 - z * z)
+        dirs.append((r * math.cos(g * k), r * math.sin(g * k), z))
+    z0 = V[:, 2].min() if m else 0
+    zh = -CTX["pivot"][2] if CTX["sol"] else z0
+    D = 0.22
+    for i in range(m):
+        f = ref[i]
+        if f is None:
+            continue
+        r = f.c["r"]
+        n = Vector(N[i])
+        if n.length < 0.5:
+            continue
+        q = n.to_track_quat("Z", "Y")
+        o = Vector(V[i]) + n * 0.004
+        s = 0.0
+        for d in dirs:
+            w = q @ Vector(d)
+            t = 1.0
+            if arbre:
+                h = arbre.ray_cast(o, w, D)
+                if h[0] is not None:
+                    t = h[3] / D
+            oy = o.y + CTX["pivot"][1]
+            if CTX["mur"] and w.y > 1e-3 and oy < 0:                     # le mur, derrière la pièce
+                k = -oy / w.y
+                if k < D and not _dans_trou(o + w * k):
+                    t = min(t, k / D)
+            s += 1 - t
+        s /= nr
+        C[i, 1] = min(1.0, max(0.0, (s - 0.10) * 1.75))
+        C[i, 3] = r["ton"]
+        z = V[i, 2]
+        if CTX["sol"]:
+            C[i, 2] = max(0.0, 1 - (z - zh) / 0.45) * 0.75
+        elif N[i][2] < -0.5 and CTX["mur"]:
+            C[i, 2] = 0.40
+        if f.c["inf"]["classe"] in ("metal", "lisse"):                   # l'eau file sur le métal et le plastique
+            C[i, 2] *= 0.35
+        u = 0.12 + 0.26 * r["use"]
+        if f.c["inf"]["classe"] == "metal" and CTX["sol"]:               # la rouille monte du sol
+            u = max(u, 0.72 * max(0.0, 1 - (z - zh) / 0.28))
+        if CTX["cat"] == "DOOR" and CTX["piece"].startswith(("Leaf", "Wicket")):
+            zb = z + CTX["pivot"][2]
+            if zb < 0.30:
+                u = max(u, 0.75 * (1 - max(zb, 0) / 0.30) + 0.2)                  # coups de pied, serpillière
+            p = CTX.get("poignee")
+            if p is not None:
+                dd = math.hypot(V[i, 0] + CTX["pivot"][0] - p[0], z + CTX["pivot"][2] - p[2])
+                u = max(u, 0.80 * max(0.0, 1 - dd / 0.32))
+        C[i, 0] = min(1.0, u)
+        if f.grand:                                                      # grandes faces de mur : A = enduit tombé
+            C[i, 0] = 0.0
+            bas = max(0.0, 1 - (z - z0) / 0.7) if CTX["bas_mur"] else 0.0
+            x = _rnd(round(float(V[i, 0]), 2), round(float(z), 2)).random()
+            C[i, 3] = min(0.8, 0.55 * bas * (0.3 + x) + (0.25 if x > 0.88 else 0.0))
+            C[i, 2] = max(C[i, 2], bas * 0.8)
+    return C
+
+
+def _dans_trou(p):
+    o = CTX["ouverture"]
+    return bool(o) and 0 < p.x + CTX["pivot"][0] < o[0] and 0 < p.z + CTX["pivot"][2] < o[1]
+
+
+def mp_genre(m):
+    return "mur" if m.startswith("MUR:") else mp.info(m)["genre"]
+
+
+def compter(mbs, pivots=None):
+    """Triangles d'une pièce avant les arêtes cassées (pour choisir la finesse)."""
+    t, c, r = 0, CTX["chanfrein"], CTX["reste"]
+    CTX["chanfrein"] = False
+    for nom, mb in mbs:
+        _placer(nom)
+        F, vol, _ = _faces(mb, nom)
+        t += sum(len(f.p) - 2 for f in _deplier(_cacher(F, vol)))
+    CTX["chanfrein"], CTX["reste"] = c, r
+    return t
+
+
+def _placer(nom):
+    base = re.sub(r"_LOD\d$", "", nom)
+    CTX["pivot"], CTX["piece"] = CTX["pivots"].get(base, ((0, 0, 0), ""))
+
+
+def maillage(mb, nom):
+    _placer(nom)
+    F, vol, lisses = _faces(mb, nom)
+    F = _cacher(F, vol)
+    F = _deplier(F)
+    # sommets : partagés à l'intérieur d'un morceau, jamais entre deux morceaux
+    V, idx, cle = [], [], {}
+    for f in F:
+        I = []
+        for p in f.p:
+            k = (f.c["rang"], f.m, *np.round(p, 5))
+            if k not in cle:
+                cle[k] = len(V)
+                V.append(p)
+            I.append(cle[k])
+        idx.append(I)
+    bons = [(f, I) for f, I in zip(F, idx) if len(set(I)) == len(I)]
+    vus = set()
+    F, idx = [], []
+    for f, I in bons:                                                    # deux fois la même face : une seule reste
+        k = frozenset(I)
+        if k not in vus:
+            vus.add(k)
+            F.append(f)
+            idx.append(I)
+    V = np.array(V, np.float64) if V else np.zeros((0, 3))
+    # normales : pondérées par la surface sur les formes rondes et les arêtes cassées, plates ailleurs
+    NV = np.zeros((len(V), 3))
+    NL = np.zeros((len(V), 3))
+    nf = [_normale(f.p) for f in F]
+    for f, I, n in zip(F, idx, nf):
+        a = _aire(f.p)
+        for i in I:
+            NV[i] += n * (a + 1e-9)
+            if f.lisse:
+                NL[i] += n * (a + 1e-9)
+    NV /= np.linalg.norm(NV, axis=1, keepdims=True) + 1e-12
+    NL /= np.linalg.norm(NL, axis=1, keepdims=True) + 1e-12
+    loops = []
+    for f, I, n in zip(F, idx, nf):
+        if isinstance(f.n, np.ndarray):
+            loops += [tuple(x) for x in f.n]
+        elif f.lisse:
+            loops += [tuple(NL[i]) if NL[i] @ n > 0.5 else tuple(n) for i in I]
+        else:
+            loops += [tuple(n)] * len(I)
+    me = bpy.data.meshes.new(nom)
+    me.from_pydata([tuple(v) for v in V], [], idx)
+    mats = {}
+    for f in F:
+        if f.m not in mats:
+            mats[f.m] = len(mats)
+            me.materials.append(mp.mur_facade(f.m[4:]) if f.m.startswith("MUR:") else mp.materiau(f.m))
+    me.polygons.foreach_set("material_index", [mats[f.m] for f in F])
+    uv = me.uv_layers.new(name="UVMap")
+    if F:
+        uv.data.foreach_set("uv", np.concatenate([f.uv for f in F]).astype(np.float32).ravel())
+    C = _masques(V, NV, F, idx, mb.lod)
+    a = me.color_attributes.new(groupes.COUCHE, "FLOAT_COLOR", "POINT")
+    if len(V):
+        a.data.foreach_set("color", C.ravel())
+        # numéro du morceau : le jeu pourra le détacher (barreau, lame, panneau)
+        p = me.attributes.new("tn_piece", "INT", "POINT")
+        num = {}
+        t = np.zeros(len(V), np.int32)
+        for f, I in zip(F, idx):
+            t[I] = num.setdefault(f.c["rang"], len(num))
+        p.data.foreach_set("value", t)
+    me.polygons.foreach_set("use_smooth", [True] * len(F))
+    if loops:
+        me.normals_split_custom_set(loops)
+    me.update()
+    return me

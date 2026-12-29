@@ -1,0 +1,32 @@
+{
+ "nom": "Marble_Dark",
+ "taille_m": [
+  1.6,
+  1.6
+ ],
+ "pixels": [
+  2048,
+  2048
+ ],
+ "pixels_par_m_2k": 1280,
+ "profondeur_mm": 0.3,
+ "clarte": {
+  "moyenne": 62
+ },
+ "rugosite": {
+  "moyenne": 0.23,
+  "p5": 0.16,
+  "p95": 0.31
+ },
+ "cartes": [
+  "Couleur",
+  "Hauteur",
+  "Normal",
+  "Occlusion",
+  "Rugosite"
+ ],
+ "sources": [
+  "Anc_Marble_Dark"
+ ],
+ "note": ""
+}

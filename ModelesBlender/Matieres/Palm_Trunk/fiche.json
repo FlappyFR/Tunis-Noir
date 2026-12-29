@@ -1,0 +1,32 @@
+{
+ "nom": "Palm_Trunk",
+ "taille_m": [
+  1.3,
+  2.6
+ ],
+ "pixels": [
+  2048,
+  4096
+ ],
+ "pixels_par_m_2k": 1575,
+ "profondeur_mm": 12.6,
+ "clarte": {
+  "moyenne": 145
+ },
+ "rugosite": {
+  "moyenne": 0.92,
+  "p5": 0.83,
+  "p95": 0.97
+ },
+ "cartes": [
+  "Couleur",
+  "Hauteur",
+  "Normal",
+  "Occlusion",
+  "Rugosite"
+ ],
+ "sources": [
+  "Anc_Palm_Trunk"
+ ],
+ "note": ""
+}

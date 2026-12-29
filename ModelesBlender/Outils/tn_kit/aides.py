@@ -32,38 +32,8 @@ def cadre(mb, x0, z0, x1, z1, y0, y1, l, mat, bas=True):
 
 def fer(mb, pts, w, mat="TN_Metal_Dark", y=0.0, d=None):
     """Fer plat ou carré qui suit des points (x, z) dans le plan y ; section constante, angles raccordés."""
-    d = w if d is None else d
-    P = [Vector((p[0], p[1])) for p in pts]
-    if len(P) < 2:
-        return
-    ferme = (P[0] - P[-1]).length < 1e-5 and len(P) > 3
-    if ferme:
-        P = P[:-1]
-    n = len(P)
-    g, dr = [], []
-    for i in range(n):
-        a = P[i - 1] if (ferme or i > 0) else P[i]
-        b = P[(i + 1) % n] if (ferme or i < n - 1) else P[i]
-        t0, t1 = (P[i] - a), (b - P[i])
-        t0 = t0.normalized() if t0.length > 1e-9 else t1.normalized()
-        t1 = t1.normalized() if t1.length > 1e-9 else t0
-        t = (t0 + t1)
-        t = t.normalized() if t.length > 1e-6 else t0
-        nn = Vector((-t.y, t.x))
-        k = min(2.0, 1.0 / max(0.35, nn.dot(Vector((-t0.y, t0.x)))))
-        g.append(P[i] + nn * w / 2 * k)
-        dr.append(P[i] - nn * w / 2 * k)
-    v, f = [], []
-    for i in range(n):
-        for q, yy in ((g[i], y - d / 2), (dr[i], y - d / 2), (dr[i], y + d / 2), (g[i], y + d / 2)):
-            v.append((q.x, yy, q.y))
-    for i in range(n if ferme else n - 1):
-        a, b = 4 * i, 4 * ((i + 1) % n)
-        for k in range(4):
-            f.append((a + k, b + k, b + (k + 1) % 4, a + (k + 1) % 4))
-    if not ferme:
-        f += [(0, 1, 2, 3), (4 * n - 1, 4 * n - 2, 4 * n - 3, 4 * n - 4)]
-    brut(mb, v, f, mat)
+    if len(pts) > 1:
+        mb.ruban([(p[0], p[1]) for p in pts], w, mat, y=y, d=d)
 
 
 def brut(mb, v, f, mat, lod_max=2):

@@ -787,3 +787,7 @@ En plus : la couleur des photos était ramenée au gris puis teintée d'une coul
 
 - Retiré à la demande : tous les véhicules (5 bateaux, kayak, remorque à bateau, vélo, mobylette). Il reste 997 modèles, classés dans `TRI_MODELES.csv`.
 - Gardés, car ce ne sont pas des véhicules : charrettes de marchand, chariot de marché, brouette, benne. À dire si vous les vouliez aussi supprimés.
+
+**Premier palier reçu (29 décembre)** : le mur d'enduit cassé sur brique, noté par un agent séparé qui ne voit que les images. Notes des cinq essais : 10, 10, 11, 11, puis **13/16 sans aucun 0**. Ce qui a tout changé : une vraie photo de vieilles briques, des plaques d'enduit plus grandes, une tranche épaisse et irrégulière. Remarques qui restent : brique un peu molle, humidité au dessin trop net, trous encore peu profonds.
+
+**Atelier de finition écrit** : chaque pièce garde son nom et ses dimensions, mais reçoit des images photographiées, des arêtes cassées, un léger désordre, des masques d'usure et de saleté, des coulures, trois niveaux de détail et un budget de triangles.

@@ -1,0 +1,33 @@
+{
+ "nom": "Roof_Glazed",
+ "taille_m": [
+  2.5,
+  2.5
+ ],
+ "pixels": [
+  2048,
+  2048
+ ],
+ "pixels_par_m_2k": 819,
+ "profondeur_mm": 50.8,
+ "clarte": {
+  "moyenne": 195
+ },
+ "rugosite": {
+  "moyenne": 0.36,
+  "p5": 0.24,
+  "p95": 0.53
+ },
+ "cartes": [
+  "Couleur",
+  "Hauteur",
+  "Normal",
+  "Occlusion",
+  "Rugosite",
+  "Teinte"
+ ],
+ "sources": [
+  "clay_roof_tiles_02"
+ ],
+ "note": ""
+}

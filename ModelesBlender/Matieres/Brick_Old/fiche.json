@@ -1,0 +1,32 @@
+{
+ "nom": "Brick_Old",
+ "taille_m": [
+  1.2,
+  1.2
+ ],
+ "pixels": [
+  2048,
+  2048
+ ],
+ "pixels_par_m_2k": 1707,
+ "profondeur_mm": 21.8,
+ "clarte": {
+  "moyenne": 99
+ },
+ "rugosite": {
+  "moyenne": 0.51,
+  "p5": 0.45,
+  "p95": 0.59
+ },
+ "cartes": [
+  "Couleur",
+  "Hauteur",
+  "Normal",
+  "Occlusion",
+  "Rugosite"
+ ],
+ "sources": [
+  "Anc_Brick_Old"
+ ],
+ "note": ""
+}

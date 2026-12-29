@@ -1,0 +1,32 @@
+{
+ "nom": "Stone_Cladding",
+ "taille_m": [
+  1.9,
+  1.9
+ ],
+ "pixels": [
+  2048,
+  2048
+ ],
+ "pixels_par_m_2k": 1078,
+ "profondeur_mm": 14.4,
+ "clarte": {
+  "moyenne": 101
+ },
+ "rugosite": {
+  "moyenne": 0.68,
+  "p5": 0.5,
+  "p95": 0.87
+ },
+ "cartes": [
+  "Couleur",
+  "Hauteur",
+  "Normal",
+  "Occlusion",
+  "Rugosite"
+ ],
+ "sources": [
+  "Anc_Stone_Cladding"
+ ],
+ "note": ""
+}

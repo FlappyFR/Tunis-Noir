@@ -1,0 +1,32 @@
+{
+ "nom": "Roof_Clay",
+ "taille_m": [
+  2.5,
+  2.5
+ ],
+ "pixels": [
+  2048,
+  2048
+ ],
+ "pixels_par_m_2k": 819,
+ "profondeur_mm": 50.8,
+ "clarte": {
+  "moyenne": 95
+ },
+ "rugosite": {
+  "moyenne": 0.87,
+  "p5": 0.76,
+  "p95": 0.97
+ },
+ "cartes": [
+  "Couleur",
+  "Hauteur",
+  "Normal",
+  "Occlusion",
+  "Rugosite"
+ ],
+ "sources": [
+  "clay_roof_tiles_02"
+ ],
+ "note": ""
+}

@@ -86,28 +86,31 @@ def melange_hauteur():
     E = []
     for m, c in (("Haut", 1.0), ("Bas", 1.0)):
         E += [(f"{m} Couleur", "Color", (0.5, 0.5, 0.5, 1)), (f"{m} Normal", "Color", (0.5, 0.5, 1, 1)), (f"{m} Rugosite", "Float", 0.8), (f"{m} Occlusion", "Float", c), (f"{m} Hauteur", "Float", 0.5), (f"{m} Profondeur mm", "Float", 6.0)]
-    E += [("Distance mm", "Float", 100.0), ("Epaisseur mm", "Float", 16.0), ("Tranche mm", "Float", 7.0), ("Tranche couleur", "Color", (0.42, 0.34, 0.25, 1))]
-    g, a, z = _groupe("MelangeHauteur", E, [("Couleur", "Color"), ("Normal", "Vector"), ("Rugosite", "Float"), ("Hauteur m", "Float"), ("Haut visible", "Float")])
+    E += [("Distance mm", "Float", 100.0), ("Epaisseur mm", "Float", 16.0), ("Tranche mm", "Float", 7.0), ("Tranche couleur", "Color", (0.42, 0.34, 0.25, 1)), ("Bruit", "Float", 0.5)]
+    g, a, z = _groupe("MelangeHauteur", E, [("Couleur", "Color"), ("Normal", "Vector"), ("Rugosite", "Float"), ("Hauteur m", "Float"), ("Haut visible", "Float"), ("Occlusion", "Float")])
     n, i = N(g), a.outputs
     hh = n.math("MULTIPLY", n.math("SUBTRACT", i["Haut Hauteur"], 0.5), i["Haut Profondeur mm"])
     hb = n.math("MULTIPLY", n.math("SUBTRACT", i["Bas Hauteur"], 0.5), i["Bas Profondeur mm"])
     # la hauteur du dessous pousse un peu le bord : l'enduit tient mieux dans les creux
     d = n.math("SUBTRACT", i["Distance mm"], n.math("MULTIPLY", hb, 0.45))
-    w = i["Tranche mm"]
+    w = n.math("MULTIPLY", i["Tranche mm"], n.math("ADD", 0.75, n.math("MULTIPLY", n.pas(i["Bruit"], 0.25, 0.75), 1.25)))      # cassure plus ou moins inclinée : 10 à 26 mm
     dessus = n.pas(d, n.math("MULTIPLY", w, 0.75), n.math("MULTIPLY", w, 1.15))        # surface peinte
     t = n.pas(d, -0.6, 0.6)                                                             # enduit présent, tranche comprise
-    pied = n.math("MULTIPLY", n.pas(d, n.math("MULTIPLY", i["Epaisseur mm"], -1.7), 0.0), n.math("SUBTRACT", 1.0, t))
-    ombre = n.math("MULTIPLY", n.math("POWER", pied, 1.8), 0.62, borne=True)
-    tr = n.mix(1.0, i["Tranche couleur"], n.mix(i["Bas Hauteur"], (0.70, 0.70, 0.70), (1.25, 1.25, 1.25)), "MULTIPLY")
+    pied = n.math("MULTIPLY", n.pas(d, n.math("MULTIPLY", i["Epaisseur mm"], n.math("SUBTRACT", -0.5, n.math("MULTIPLY", i["Bruit"], 3.2))), 0.0), n.math("SUBTRACT", 1.0, t))
+    ombre = n.math("MULTIPLY", n.math("POWER", pied, 2.0), 0.42, borne=True)
+    tr = n.mix(1.0, i["Tranche couleur"], n.mix(i["Bas Hauteur"], (0.72, 0.72, 0.72), (1.18, 1.18, 1.18)), "MULTIPLY")
     haut = n.mix(dessus, tr, i["Haut Couleur"])
     c = n.mix(t, i["Bas Couleur"], haut)
     oc = n.mixf(t, i["Bas Occlusion"], i["Haut Occlusion"])
     k = n.math("MULTIPLY", n.math("SUBTRACT", 1.0, ombre), n.mixf(0.40, 1.0, oc))
     n._l(n.mix(1.0, c, n_gris(n, k), "MULTIPLY"), z.inputs["Couleur"])
+    n._l(k, z.inputs["Occlusion"])
     nm = n._n("ShaderNodeNormalMap")
-    n._l(n.mix(t, i["Bas Normal"], i["Haut Normal"]), nm.inputs["Color"])
+    n._l(n.mix(dessus, i["Bas Normal"], i["Haut Normal"]), nm.inputs["Color"])       # la tranche a le grain du mortier
     pente = n.pas(d, -0.8, n.math("MULTIPLY", w, 1.1))
-    marche = n.math("MULTIPLY", n.math("MULTIPLY", pente, i["Epaisseur mm"]), 0.001)
+    # le bord se décolle un peu : une lèvre de 1 à 3 mm, par endroits
+    levre = n.math("MULTIPLY", n.math("MULTIPLY", n.pas(d, w, n.math("MULTIPLY", w, 1.5)), n.math("SUBTRACT", 1.0, n.pas(d, n.math("MULTIPLY", w, 1.5), n.math("MULTIPLY", w, 4.0)))), n.math("MULTIPLY", n.pas(i["Bruit"], 0.45, 0.8), 2.0))
+    marche = n.math("MULTIPLY", n.math("ADD", n.math("MULTIPLY", pente, i["Epaisseur mm"]), levre), 0.001)
     b = n._n("ShaderNodeBump")                                                         # la tranche penche : claire vers le soleil, sombre à l'opposé
     b.inputs["Strength"].default_value, b.inputs["Distance"].default_value = 0.85, 1.0
     n._l(marche, b.inputs["Height"])
@@ -131,7 +134,7 @@ def usure():
     g = bpy.data.node_groups.get("Usure")
     if g:
         return g
-    g, a, z = _groupe("Usure", [("Couleur", "Color", (0.5, 0.5, 0.5, 1)), ("Rugosite", "Float", 0.7), ("Hauteur", "Float", 0.5), ("Bruit", "Float", 0.5), ("Force", "Float", 1.0), ("Usure nue", "Color", (0.30, 0.24, 0.18, 1)), ("Usure rugosite", "Float", 0.55)],
+    g, a, z = _groupe("Usure", [("Couleur", "Color", (0.5, 0.5, 0.5, 1)), ("Rugosite", "Float", 0.7), ("Hauteur", "Float", 0.5), ("Bruit", "Float", 0.5), ("Force", "Float", 1.0), ("Usure nue", "Color", (0.30, 0.24, 0.18, 1)), ("Usure rugosite", "Float", 0.55), ("Poussiere", "Float", 0.0), ("Sel", "Float", 1.0)],
                       [("Couleur", "Color"), ("Rugosite", "Float")])
     n, i = N(g), a.outputs
     vc = n._n("ShaderNodeVertexColor")
@@ -141,19 +144,27 @@ def usure():
     grain = n.math("ADD", n.math("MULTIPLY", i["Bruit"], 0.75), n.math("MULTIPLY", n.math("SUBTRACT", 1.0, i["Hauteur"]), 0.25))
     prev, rug = i["Couleur"], i["Rugosite"]
     # G saleté des creux : brune, mate ; B humidité : plus sombre, un peu plus lisse ; R usure : la matière nue apparaît
-    for canal, teinte, force, dr, lo in ((1, (0.36, 0.30, 0.23), 0.85, 0.12, 0.30), (2, (0.52, 0.47, 0.40), 0.85, -0.26, 0.42)):
+    for canal, teinte, force, dr, lo in ((1, (0.42, 0.38, 0.32), 0.85, 0.12, 0.30), (2, (0.40, 0.385, 0.36), 0.88, -0.36, 0.42)):
         m = n.math("MULTIPLY", sep.outputs[canal], i["Force"])
-        x = n.math("ADD", m, n.math("MULTIPLY", n.math("SUBTRACT", grain, 0.5), 1.0 if canal == 1 else 1.3))
-        f = n.math("MULTIPLY", n.pas(x, lo, 0.95 if canal == 1 else 0.72), n.math("MULTIPLY", n.pas(m, 0.03, 0.35), force))
+        x = n.math("ADD", m, n.math("MULTIPLY", n.math("SUBTRACT", grain, 0.5), 1.0 if canal == 1 else 1.9))
+        f = n.math("MULTIPLY", n.pas(x, lo, 0.95 if canal == 1 else 0.80), n.math("MULTIPLY", n.pas(m, 0.03, 0.35), force))
         if canal == 2:                                                   # auréole de sel au bord de la tache humide
-            sel = n.math("MULTIPLY", n.math("MULTIPLY", n.pas(x, 0.26, 0.40), n.math("SUBTRACT", 1.0, n.pas(x, 0.40, 0.56))), n.math("MULTIPLY", m, 0.75), borne=True)
+            sel = n.math("MULTIPLY", n.math("MULTIPLY", n.pas(x, 0.26, 0.40), n.math("SUBTRACT", 1.0, n.pas(x, 0.40, 0.56))), n.math("MULTIPLY", m, i["Sel"]), borne=True)
             prev = n.mix(sel, prev, (0.70, 0.67, 0.60))
         prev = n.mix(f, prev, n.mix(1.0, prev, teinte, "MULTIPLY"))
         rug = n.math("ADD", rug, n.math("MULTIPLY", f, dr), borne=True)
     m = n.math("MULTIPLY", sep.outputs[0], i["Force"])
-    f = n.pas(n.math("ADD", m, n.math("MULTIPLY", n.math("SUBTRACT", i["Bruit"], 0.5), 1.1)), 0.62, 0.80)
+    # la peinture s'écaille net : bord franc, tenu par le relief de la matière
+    f = n.pas(n.math("ADD", n.math("ADD", m, n.math("MULTIPLY", n.math("SUBTRACT", i["Bruit"], 0.5), 1.1)), n.math("MULTIPLY", n.math("SUBTRACT", 0.5, i["Hauteur"]), 0.35)), 0.74, 0.79)
     prev = n.mix(f, prev, i["Usure nue"])
     rug = n.mixf(f, rug, i["Usure rugosite"])
+    # poussière claire et mate sur ce qui regarde le ciel
+    geo = n._n("ShaderNodeNewGeometry")
+    xyz = n._n("ShaderNodeSeparateXYZ")
+    n._l(geo.outputs["Normal"], xyz.inputs[0])
+    d = n.math("MULTIPLY", n.math("MULTIPLY", n.pas(xyz.outputs[2], 0.35, 0.95), n.pas(i["Bruit"], 0.25, 0.70)), i["Poussiere"])
+    prev = n.mix(d, prev, (0.46, 0.40, 0.31))
+    rug = n.mixf(d, rug, 0.92)
     n._l(prev, z.inputs["Couleur"])
     n._l(rug, z.inputs["Rugosite"])
     return g
@@ -166,8 +177,8 @@ def fiche(nom, dossier="Matieres"):
 
 def img(nom, carte, k2=False, dossier="Matieres"):
     d = os.path.join(RACINE, dossier, nom, "2K" if k2 else "")
-    for e in ("jpg", "png"):
-        p = os.path.join(d, f"{nom}_{carte}.{e}")
+    for e in ("jpg", "png", "2.jpg", "2.png"):
+        p = os.path.join(d, f"{nom}_{carte}.{e}") if len(e) == 3 else os.path.join(RACINE, dossier, nom, "2K", f"{nom}_{carte}.{e[2:]}")    # matière livrée seulement en 2K
         if os.path.exists(p):
             i = bpy.data.images.load(p, check_existing=True)
             i.colorspace_settings.name = "sRGB" if carte == "Couleur" else "Non-Color"
@@ -210,12 +221,12 @@ class Lecture:
         return self.t[carte]
 
 
-def bruit(n, echelle=6.0, k2=True, canal=0):
+def bruit(n, echelle=6.0, k2=True, canal=0, fil=1.0):
     """Image de bruit commune (masque de mélange), en Non-Color."""
     uv = n._n("ShaderNodeUVMap")
     uv.uv_map = "UVMap"
     m = n._n("ShaderNodeMapping")
-    m.inputs["Scale"].default_value = (1 / echelle, 1 / echelle, 1)
+    m.inputs["Scale"].default_value = (1 / echelle, fil / echelle, 1)
     n._l(uv.outputs[0], m.inputs[0])
     t = n._n("ShaderNodeTexImage")
     p = os.path.join(RACINE, "Matieres", "_Bruit", "Bruit.png")
@@ -259,12 +270,12 @@ def chute(n, alpha, k2=False):
     grand = n.math("SUBTRACT", n.math("MULTIPLY", s.outputs[0], 300.0), n.math("SUBTRACT", n.math("MULTIPLY", alpha, 290.0), 30.0))
     # petits éclats autour des plaques, seulement là où l'enduit fatigue
     pres = n.math("SUBTRACT", 1.0, n.pas(grand, 8.0, 75.0))              # à moins de 7 cm d'une plaque tombée
-    r = n.math("MULTIPLY", n.math("MULTIPLY", pres, n.pas(s.outputs[2], 0.50, 0.75)), 27.0)
-    petit = n.math("ADD", n.math("SUBTRACT", n.math("MULTIPLY", s.outputs[1], 60.0), r), 13.0)      # sans rayon : jamais sous la tranche
+    r = n.math("MULTIPLY", n.math("MULTIPLY", pres, n.pas(s.outputs[2], 0.50, 0.75)), 52.0)
+    petit = n.math("ADD", n.math("SUBTRACT", n.math("MULTIPLY", s.outputs[1], 60.0), r), 38.0)      # sans rayon : jamais sous la tranche
     return n.math("MINIMUM", grand, petit)
 
 
-def mur(nom, haut, bas, teinte=None, epaisseur=16.0, tranche=9.0, tranche_teinte=(0.60, 0.51, 0.40), deplacement=False, k2=False, force=1.0):
+def mur(nom, haut, bas, teinte=None, epaisseur=16.0, tranche=13.0, tranche_teinte=(0.64, 0.60, 0.53), deplacement=False, k2=False, force=1.0):
     """Mur de La Goulette : `haut` tombe par endroits et laisse voir `bas`. Alpha des points = enduit tombé, affiné par une image de bruit."""
     m, n, b, o = mat(nom)
     br = bruit(n, 7.3)
@@ -288,11 +299,14 @@ def mur(nom, haut, bas, teinte=None, epaisseur=16.0, tranche=9.0, tranche_teinte
     n._l(chute(n, vc.outputs["Alpha"], k2), g.inputs["Distance mm"])
     g.inputs["Epaisseur mm"].default_value, g.inputs["Tranche mm"].default_value = epaisseur, tranche
     g.inputs["Tranche couleur"].default_value = (*tranche_teinte, 1)
+    n._l(bruit(n, 1.9, canal=2), g.inputs["Bruit"])
+    oc = n.math("MULTIPLY", g.outputs["Occlusion"], 1.0)
+    oc.node.label = "Occlusion finale"
     u = grp(n, usure())
     n._l(g.outputs["Couleur"], u.inputs["Couleur"])
     n._l(g.outputs["Rugosite"], u.inputs["Rugosite"])
     n._l(H("Hauteur"), u.inputs["Hauteur"])
-    n._l(bruit(n, 2.1, canal=0), u.inputs["Bruit"])
+    n._l(n.mixf(0.52, bruit(n, 2.1, canal=0), bruit(n, 0.53, canal=2)), u.inputs["Bruit"])       # grandes taches cassées par un grain fin
     u.inputs["Force"].default_value = force
     n._l(u.outputs["Couleur"], b.inputs["Base Color"])
     n._l(u.outputs["Rugosite"], b.inputs["Roughness"])
@@ -324,7 +338,7 @@ def matiere_decals(k2=True):
     return m
 
 
-def decal(zone, origine, axe_u=(1, 0, 0), axe_v=(0, 0, 1), ech=1.0, longueur=None, miroir=False, dec_u=0.0, nom=None, largeur=None, hauteur=None):
+def decal(zone, origine, axe_u=(1, 0, 0), axe_v=(0, 0, 1), ech=1.0, longueur=None, miroir=False, dec_u=0.0, nom=None, largeur=None, hauteur=None, gauche=0.0, etire=1.0, etire_v=1.0):
     """Quadrilatère d'une décalcomanie. origine : coin bas gauche. longueur : pour les bandes sans fin (éclaboussures, sable).
     largeur, hauteur : ne garder qu'un morceau (depuis la gauche et le haut)."""
     import decals_zones as dz
@@ -333,13 +347,13 @@ def decal(zone, origine, axe_u=(1, 0, 0), axe_v=(0, 0, 1), ech=1.0, longueur=Non
     e = 0.003
     w = longueur if longueur else (largeur or (x1 - x0) - 2 * e)
     h = hauteur or (y1 - y0) - 2 * e
-    u0, u1 = (dec_u, dec_u + w) if longueur else (x0 + e, x0 + e + w)
+    u0, u1 = (dec_u, dec_u + w) if longueur else (x0 + e + gauche, x0 + e + gauche + w)
     v1 = dz.TAILLE - y0 - e
     v0 = v1 - h
     if miroir:
         u0, u1 = u1, u0
     O, U, V = Vector(origine), Vector(axe_u), Vector(axe_v)
-    P = [O, O + U * w * ech, O + U * w * ech + V * h * ech, O + V * h * ech]
+    P = [O, O + U * w * ech * etire, O + U * w * ech * etire + V * h * ech * etire_v, O + V * h * ech * etire_v]
     me = bpy.data.meshes.new(nom or "Decal_" + zone)
     me.from_pydata(P, [], [(0, 1, 2, 3)])
     uv = me.uv_layers.new(name="UVMap")

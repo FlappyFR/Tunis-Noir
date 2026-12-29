@@ -1,0 +1,37 @@
+{
+ "nom": "Enduit_Casse",
+ "taille_m": [
+  4.0,
+  4.0
+ ],
+ "pixels": [
+  4096,
+  4096
+ ],
+ "pixels_par_m": 1024.0,
+ "pixels_par_m_2k": 512.0,
+ "profondeur_mm": 8.3,
+ "clarte": {
+  "moyenne": 201,
+  "p5": 176,
+  "p95": 220
+ },
+ "rugosite": {
+  "moyenne": 0.85,
+  "p5": 0.75,
+  "p95": 0.96
+ },
+ "cartes": [
+  "Couleur",
+  "Hauteur",
+  "Normal",
+  "Occlusion",
+  "Rugosite",
+  "Teinte"
+ ],
+ "sources": [
+  "painted_plaster_wall",
+  "rough_plaster_broken"
+ ],
+ "note": "chaux lisse et plaques tombées jusqu'au mortier gris ; teinte libre"
+}

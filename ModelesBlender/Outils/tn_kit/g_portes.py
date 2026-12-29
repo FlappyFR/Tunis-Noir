@@ -86,7 +86,8 @@ def st_arched_blue(asm, w, h):
     tr = asm.part("Transom", collision=lambda: [((fw, DY0, zi - 0.06), (w - fw, DY1, h - 0.15))])
     tr.box((fw, DY0, zi - 0.06), (w - fw, DY1, zi), "TN_Door_Paint")
     _soleil(tr, fw + 0.03, zi, w - fw - 0.03, h, 0.09, 9)
-    glass_in(asm, "Glass_T", r - 0.55 * (r - fw), zi, r + 0.55 * (r - fw), zi + 0.72 * (r - fw), "Transom", y=0.12)
+    v = asm.part("Glass_T", pivot=(r, 0.12, zi), parent="Transom", collision=None)           # une seule vitre en demi-lune
+    v.prism([(r + (r - fw + 0.004) * math.cos(math.pi * i / 12), zi + (r - fw + 0.004) * math.sin(math.pi * i / 12)) for i in range(13)], 0.118, 0.122, "TN_Glass")
     bandeau_arc(asm.part("Surround", collision=None), r, zi, w, "Plein", 0.14, -0.04, 0.0, "TN_Paint_Blue", z0=0.0, n=16)
 
     def dessin(mb, side, a, b, nom):

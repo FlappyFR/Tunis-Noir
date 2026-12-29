@@ -1,0 +1,33 @@
+{
+ "nom": "Interior",
+ "taille_m": [
+  2.0,
+  1.0
+ ],
+ "pixels": [
+  2048,
+  1024
+ ],
+ "pixels_par_m_2k": 1024,
+ "profondeur_mm": 1.2,
+ "clarte": {
+  "moyenne": 205
+ },
+ "rugosite": {
+  "moyenne": 0.87,
+  "p5": 0.8,
+  "p95": 0.95
+ },
+ "cartes": [
+  "Couleur",
+  "Hauteur",
+  "Normal",
+  "Occlusion",
+  "Rugosite",
+  "Teinte"
+ ],
+ "sources": [
+  "Anc_Interior"
+ ],
+ "note": ""
+}

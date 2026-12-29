@@ -1,0 +1,35 @@
+{
+ "nom": "Grille_Curtain",
+ "taille_m": [
+  0.4,
+  0.4
+ ],
+ "pixels": [
+  2048,
+  2048
+ ],
+ "pixels_par_m_2k": 5120,
+ "profondeur_mm": 2.0,
+ "clarte": {
+  "moyenne": 138
+ },
+ "rugosite": {
+  "moyenne": 0.46,
+  "p5": 0.35,
+  "p95": 0.6
+ },
+ "cartes": [
+  "Couleur",
+  "Hauteur",
+  "Metal",
+  "Normal",
+  "Occlusion",
+  "Opacite",
+  "Rugosite",
+  "Teinte"
+ ],
+ "sources": [
+  "Anc_Grille_Curtain"
+ ],
+ "note": ""
+}

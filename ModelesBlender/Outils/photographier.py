@@ -94,12 +94,24 @@ class Gris:
                 for x in list(s.links):
                     n.id_data.links.remove(x)
                 s.default_value = (0.42, 0.42, 0.42, 1)
+                oc = next((x for x in n.id_data.nodes if x.label == "Occlusion finale"), None)     # l'ombre des creux fait partie du relief
+                if oc:
+                    m = n.id_data.nodes.new("ShaderNodeMix")
+                    m.data_type, m.blend_type = "RGBA", "MULTIPLY"
+                    m.inputs["Factor"].default_value = 1.0
+                    e = {k.identifier: k for k in m.inputs}
+                    e["A_Color"].default_value = (0.42, 0.42, 0.42, 1)
+                    n.id_data.links.new(oc.outputs[0], e["B_Color"])
+                    n.id_data.links.new(next(k for k in m.outputs if k.identifier == "Result_Color"), s)
+                    self.mix = getattr(self, "mix", []) + [(n.id_data, m)]
 
     def __exit__(self, *a):
         for n, s, v in self.l:
             n.inputs["Base Color"].default_value = v
             if s:
                 n.id_data.links.new(s, n.inputs["Base Color"])
+        for nt, m in getattr(self, "mix", []):
+            nt.nodes.remove(m)
 
 
 class SansRelief:
@@ -197,7 +209,7 @@ def fond(trou, larg=7.0, haut=4.2, ep=0.25):
     bm.to_mesh(me)
     bm.free()
     masques(me, lambda p: (0, 0, max(0.0, 1 - p.z / 0.55) * 0.75, 0))
-    me.materials.append(groupes.mur("Examen_Enduit", "Enduit_Chaux", "Brique_Ancienne"))
+    me.materials.append(groupes.mur("Examen_Enduit", "Enduit_Casse", "Brique_Restes", k2=True))
     o = bpy.data.objects.new("Fond_Enduit", me)
     bpy.context.scene.collection.objects.link(o)
     return o
@@ -209,9 +221,9 @@ def masques(me, f):
         d.color = f(v.co)
 
 
-def photographier(sc, nom, objs, sortie, vues, mur=True, vise=None, dist=3.0, meta=None, depl=None):
+def photographier(sc, nom, objs, sortie, vues, mur=True, vise=None, dist=3.0, meta=None, depl=None, corps=None):
     """Toutes les images d'une pièce. depl : fonction qui prépare la copie avec déplacement et la rend à la fin."""
-    lo, hi = boite(objs)
+    lo, hi = boite(corps or objs)
     L, H = hi.x - lo.x, hi.z - lo.z
     cx, cz = (lo.x + hi.x) / 2, (lo.z + hi.z) / 2
     avant = lo.y
@@ -242,7 +254,7 @@ def photographier(sc, nom, objs, sortie, vues, mur=True, vise=None, dist=3.0, me
             with SansRelief(objs):
                 temps[v] = rendre(sc, cams["50cm"], ch)
         elif v == "fil":
-            with Fil(objs, 0.0016 * d3):
+            with Fil(corps or objs, 0.0016 * d3):
                 temps[v] = rendre(sc, cams["3m"], ch)
         elif v == "depl" and depl:
             fin = depl()
@@ -251,3 +263,82 @@ def photographier(sc, nom, objs, sortie, vues, mur=True, vise=None, dist=3.0, me
     R.hide_render = False
     print("PHOTO", nom, temps, flush=True)
     return temps
+
+
+# --------------------------------------------------------------------------- #
+APPUI = {"WS": 1.6, "WN": 0.9, "WM": 0.9, "WL": 0.9, "WXL": 0.9, "WT": 0.5, "WB": 1.9}
+
+
+def charger(chemin, noms):
+    """{nom: racine} : pièces simples (objet) ou articulées (collection), posées dans la scène."""
+    with bpy.data.libraries.load(chemin, link=False) as (src, dst):
+        ens = [n for n in noms if n in src.collections]
+        dst.collections = ens
+        dst.objects = [n for n in noms if n in src.objects and n not in ens] + [n + ".Traces" for n in noms if n not in ens and n + ".Traces" in src.objects]
+    sc = bpy.context.scene
+    out = {}
+    for c in dst.collections:
+        sc.collection.children.link(c)
+        out[c.name] = next(o for o in c.objects if o.parent is None and o.type == "EMPTY")
+    for o in dst.objects:
+        if o.name not in sc.collection.objects:
+            sc.collection.objects.link(o)
+        if o.name in noms:
+            out[o.name] = o
+    return out
+
+
+def membres(o):
+    return [x for x in [o, *o.children_recursive] if x.type == "MESH"]
+
+
+def murale(nom):
+    """Pièce accrochée à un mur (les autres sont posées au sol)."""
+    return nom.split("_")[0] in ("WIN", "SHUT", "DOOR", "GARAGE", "BALC", "DET", "AWN", "FACADE") or nom.startswith(("RAIL_Grille", "SIGN_Wall", "SIGN_Shop"))
+
+
+def poser(o, nom, meta, fond_mur=True):
+    """Met la pièce à sa vraie place devant un mur d'essai ; rend (objets, mur)."""
+    lo, hi = None, None
+    o.location = (0, 0, 0)
+    o.rotation_euler = (0, 0, 0)
+    bpy.context.view_layer.update()
+    M = [x for x in membres(o) if not x.name.endswith((".Traces", ".Interior"))]
+    lo, hi = boite(M)
+    cat = nom.split("_")[0]
+    z = 0.0
+    trou = None
+    ouvre = meta.get("w") and meta.get("h") and cat in ("WIN", "DOOR", "GARAGE", "SHUT")
+    if ouvre:
+        z = next((v for k, v in APPUI.items() if meta.get("opening") == k), 0.9 if cat in ("WIN", "SHUT") else 0.0)
+        if cat == "SHUT" and meta["h"] > 1.9:
+            z = 0.3
+        trou = (-meta["w"] / 2, meta["w"] / 2, z, z + meta["h"])
+        o.location = (-meta["w"] / 2, 0, z)
+    else:
+        H = hi.z - lo.z
+        z = {"BALC": 1.7, "AWN": 2.3 - lo.z, "SIGN": 2.2 - lo.z, "FACADE": max(0.0, 1.4 - H / 2) - lo.z if H < 1.5 else -lo.z, "RAIL": 0.9 if "Grille" in nom else 0.0}.get(cat, 1.3 - H / 2 - lo.z if cat == "DET" else 0.0)
+        o.location = (-(lo.x + hi.x) / 2, 0, max(z, -lo.z))
+    bpy.context.view_layer.update()
+    mur = None
+    if fond_mur and murale(nom):
+        mur = fond(trou, larg=max(7.0, hi.x - lo.x + 4), haut=max(4.2, o.location.z + hi.z + 0.8))
+    return membres(o), mur
+
+
+def main():
+    (fichier, noms), o = options()
+    noms = noms.split(",")
+    vues = o.get("vues", ",".join(TOUTES[:-1])).split(",")
+    sortie = o.get("sortie", os.path.join(PROJET, "docs", "Preuves"))
+    F = {p["name"]: p for p in json.load(open(fichier[:-6] + ".json", encoding="utf-8"))["pieces"]}
+    for nom in noms:
+        sc = ouvrir(int(o.get("px", 1000)), int(o.get("ech", 48)))
+        R = charger(fichier, [nom])
+        objs, mur = poser(R[nom], nom, F[nom]["meta"], o.get("mur") != "non")
+        corps = [x for x in objs if not x.name.endswith((".Traces", ".Interior"))]
+        photographier(sc, nom, objs, os.path.join(sortie, nom), vues, vise=tuple(float(x) for x in o["vise"].split(",")) if "vise" in o else None, dist=float(o.get("dist", 3.0)), corps=corps)
+
+
+if __name__ == "__main__":
+    main()

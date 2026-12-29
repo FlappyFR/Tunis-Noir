@@ -1,0 +1,32 @@
+{
+ "nom": "Tile_Deco",
+ "taille_m": [
+  0.8,
+  0.8
+ ],
+ "pixels": [
+  2048,
+  2048
+ ],
+ "pixels_par_m_2k": 2560,
+ "profondeur_mm": 2.3,
+ "clarte": {
+  "moyenne": 157
+ },
+ "rugosite": {
+  "moyenne": 0.22,
+  "p5": 0.1,
+  "p95": 0.76
+ },
+ "cartes": [
+  "Couleur",
+  "Hauteur",
+  "Normal",
+  "Occlusion",
+  "Rugosite"
+ ],
+ "sources": [
+  "Anc_Tile_Deco"
+ ],
+ "note": ""
+}

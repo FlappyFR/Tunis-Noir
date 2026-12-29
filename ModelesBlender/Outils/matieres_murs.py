@@ -62,27 +62,88 @@ def brique():
 
 
 def brique_restes():
-    """Ce qu'on voit quand l'enduit est tombé à La Goulette : briques encore tachées de mortier gris et de chaux (photos 16, 20, 34)."""
-    PX = N / 3.0
-    b = source(S, "brick_wall_006", N, N, PX, 12.0)
-    b.o = np.clip(b.o * occlusion(b.h, PX), 0, 1)
-    b.r = np.clip(0.84 + (b.r - b.r.mean()) * 1.6, 0.6, 0.97)
-    b.teinter(sat=0.62)
-    b.moyenne((136, 110, 94))
-    b.c *= (0.75 + 0.25 * b.o)[..., None]
+    """Sous l'enduit tombé : un mortier gris presque partout, et par endroits une vraie vieille brique scannée, avec sa chaux et ses taches."""
+    PX = N / 2.4                                                         # la photo couvre 1,2 m : briques de 23 x 6 cm
+    b = source(S, "Anc_Brick_Old", N, N, PX, 16.0, taille_m=1.2)
+    b.teinter(sat=0.60)
+    b.moyenne((124, 104, 90))
+    b.r = np.clip(0.86 + (b.r - b.r.mean()) * 1.2, 0.6, 0.97)
+    b.n = b.n * np.array([1.3, 1.3, 1], F)
+    b.n /= np.linalg.norm(b.n, axis=-1, keepdims=True)
     m = source(S, "brushed_concrete", N, N, PX, 3.0)
-    m.moyenne((158, 147, 130))
+    q = source(S, "white_rough_plaster", N, N, PX, 6.0, dec=(0.3, 0.7))
+    z = pas(0.40, 0.62, bruit(N, N, 420, 41, 5))                         # mortier lisse et mortier grenu
+    m.n = joindre(m.n * np.array([1.2, 1.2, 1], F), q.n * np.stack([z, z, np.ones_like(z)], -1))
+    m.h = m.h + q.h * z
+    m.c = m.c * (1 + 0.25 * (q.o - q.o.mean()) * z)[..., None]
+    del q
+    m.moyenne((156, 149, 136))
     m.r = np.clip(0.91 + (m.r - m.r.mean()), 0.8, 0.97)
-    m.n = m.n * np.array([1.3, 1.3, 1], F)
-    m.h = m.h + 0.75 * lisser(b.h, 6)                                    # le mortier épouse les briques, ses joints se devinent
-    m.n = joindre(m.n / np.linalg.norm(m.n, axis=-1, keepdims=True), normale_de(0.75 * lisser(b.h, 6), PX, 0.9))
-    g, f = bruit(N, N, 620, 5, 5, 0.62), bruit(N, N, 60, 6, 5, 0.7)
-    k, t = melanger(b, m, pas(0.36, 0.60, g * 0.8 + f * 0.2 + 0.04), 5.0, PX, nettete=1.2, ombre=0.35)
-    voile = pas(0.52, 0.80, bruit(N, N, 260, 9, 6, 0.7)) * (0.35 + 0.65 * f) * pas(-6, 4, b.h) * 0.75     # voile de chaux sur les bosses
-    k.c = k.c * (1 - voile[..., None]) + lin(np.array((206, 200, 188), F) / 255) * voile[..., None] * (0.85 + 0.3 * f[..., None])
-    k.r = np.clip(k.r + 0.05 * voile, 0, 0.97)
+    creux = 0.55 * lisser(b.h, 9)                                        # le mortier épouse les briques, ses joints se devinent
+    m.h = m.h + creux
+    m.n = joindre(m.n / np.linalg.norm(m.n, axis=-1, keepdims=True), normale_de(creux, PX, 0.9))
+    g, f = bruit(N, N, 700, 5, 5, 0.62), bruit(N, N, 50, 6, 5, 0.7)
+    k, t = melanger(b, m, pas(0.60, 0.74, g * 0.85 + f * 0.15), 7.0, PX, nettete=2.6, ombre=0.12)
+    k.p[:] = 0
+    k.o = np.clip(k.o * occlusion(k.h, PX, 0.7), 0, 1)
+    enregistrer(R, "Brique_Restes", k, PX, ["red_brick_plaster_patch_02 (Poly Haven)", "brushed_concrete", "white_rough_plaster"], "mortier gris, vieille brique par endroits")
+
+
+def enduit_ecaille():
+    """Chaux calme, et par grandes zones un vrai mur écaillé scanné : fissures, plaques et taches y ont leur relief d'origine."""
+    calme = source(S, "painted_plaster_wall", N, N, PX, 1.4)
+    calme.moyenne((221, 217, 207))
+    calme.r = np.clip(0.85 + (calme.r - calme.r.mean()) * 1.5 + (bruit(N, N, 260, 21) - 0.5) * 0.12, 0.6, 0.97)
+    a = source(S, "cracked_concrete_wall", N, N, PX, 9.0, taille_m=1.333)
+    b = source(S, "cracked_concrete_wall", N, N, PX, 9.0, taille_m=1.333, dec=(0.71, 0.48), miroir=True)
+    use, _ = melanger(a, b, pas(0.46, 0.54, bruit(N, N, 800, 8, 4)), 0.0, PX, nettete=2.0, ombre=0.0)
+    del a, b
+    l = use.c @ np.array([0.2126, 0.7152, 0.0722], F)
+    peint = pas(0.34, 0.52, l)                                           # blanc = chaux encore en place
+    use.moyenne((224, 219, 208), poids=peint + 1e-3)
+    use.r = np.clip(0.93 - 0.10 * peint + (use.r - use.r.mean()) * 0.6, 0.5, 0.98)
+    use.n = use.n * np.array([1.25, 1.25, 1], F)
+    use.n /= np.linalg.norm(use.n, axis=-1, keepdims=True)
+    use.p, calme.p = peint, np.ones_like(calme.h)
+    m = bruit(N, N, 760, 14, 6, 0.62)                                    # les deux tiers restent calmes
+    k, t = melanger(use, calme, pas(0.55, 0.72, m), 0.9, PX, nettete=0.8, ombre=0.25)
+    v = (bruit(N, N, 1500, 31, 3) - 0.5)[..., None]
+    k.c = k.c * (1 + v * np.array([0.10, 0.12, 0.16], F))
     k.o = np.clip(k.o * occlusion(k.h, PX, 0.8), 0, 1)
-    enregistrer(R, "Brique_Restes", k, PX, ["brick_wall_006", "brushed_concrete"], "briques tachées de restes de mortier et de chaux, joints creusés")
+    k.c *= (0.80 + 0.20 * k.o)[..., None]
+    enregistrer(R, "Enduit_Ecaille", k, PX, ["painted_plaster_wall", "cracked_concrete_wall"], "chaux calme et zones écaillées, fissurées, tachées ; teinte libre")
+
+
+def enduit_casse():
+    """Chaux lisse, et un vrai enduit cassé scanné (rough_plaster_broken) : ses plaques tombées, ses lèvres et son mortier gris viennent de la photo."""
+    calme = source(S, "painted_plaster_wall", N, N, PX, 1.2)
+    calme.moyenne((219, 215, 205))
+    calme.n = calme.n * np.array([0.7, 0.7, 1], F)
+    calme.n /= np.linalg.norm(calme.n, axis=-1, keepdims=True)
+    calme.r = np.clip(0.83 + (calme.r - calme.r.mean()) * 1.5 + (bruit(N, N, 300, 21) - 0.5) * 0.16, 0.55, 0.97)
+    L = []
+    for d, mi in (((0, 0), False), ((0.63, 0.41), True)):
+        a = source(S, "rough_plaster_broken", N, N, PX, 15.0, taille_m=1.333, dec=d, miroir=mi)
+        l = a.c @ np.array([0.2126, 0.7152, 0.0722], F)
+        sat = (a.c.max(-1) - a.c.min(-1)) / (a.c.max(-1) + 1e-4)
+        gris = lisser(pas(0.50, 0.30, sat) * pas(0.05, 0.12, l), 0.8)     # mortier gris mis à nu
+        a.p = 1 - gris
+        v = l / (np.average(l, weights=a.p + 1e-3) + 1e-5)
+        creme = lin(np.array((214, 208, 196), F) / 255) * np.clip(v, 0.25, 1.25)[..., None] ** 0.75
+        a.c = (creme * (1 - gris[..., None]) + np.clip(a.c * 1.25, 0, 0.6) * gris[..., None]).astype(F)
+        a.r = np.clip(0.88 + (a.r - a.r.mean()) * 0.6 + 0.05 * gris, 0.6, 0.98)
+        a.n = a.n * np.array([1.2, 1.2, 1], F)
+        a.n /= np.linalg.norm(a.n, axis=-1, keepdims=True)
+        L.append(a)
+    use, _ = melanger(L[0], L[1], pas(0.47, 0.53, bruit(N, N, 820, 8, 4)), 0.0, PX, nettete=2.5, ombre=0.0)
+    del L
+    m = bruit(N, N, 820, 14, 5, 0.6)
+    k, t = melanger(use, calme, pas(0.50, 0.66, m), 0.6, PX, nettete=1.4, ombre=0.12)
+    v = (bruit(N, N, 1500, 31, 3) - 0.5)[..., None]
+    k.c = k.c * (1 + v * np.array([0.08, 0.09, 0.11], F))
+    k.o = np.clip(k.o * occlusion(k.h, PX, 0.9), 0, 1)
+    k.c *= (0.80 + 0.20 * k.o)[..., None]
+    enregistrer(R, "Enduit_Casse", k, PX, ["painted_plaster_wall", "rough_plaster_broken"], "chaux lisse et plaques tombées jusqu'au mortier gris ; teinte libre")
 
 
 def cassure():
@@ -102,7 +163,7 @@ def cassure():
                 q = P[(iy + b) % m, (ix + a) % m]
                 d = np.minimum(d, np.hypot(ix + a + q[..., 0] - X, iy + b + q[..., 1] - Y))
         return d * L / m * 1000
-    g = f1(7, 3, ((0.055, 0.30), (0.016, 0.07), (0.0045, 0.018), (0.0012, 0.006)))
+    g = f1(5, 3, ((0.15, 0.42), (0.065, 0.15), (0.024, 0.055), (0.008, 0.019), (0.0022, 0.006)))     # grandes plaques, jamais rondes
     p = f1(30, 8, ((0.012, 0.05), (0.003, 0.012)))
     from compo import _ecrire
     d = os.path.join(R, "Matieres", "_Bruit")

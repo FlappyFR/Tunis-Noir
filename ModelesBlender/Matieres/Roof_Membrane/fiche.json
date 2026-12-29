@@ -1,0 +1,32 @@
+{
+ "nom": "Roof_Membrane",
+ "taille_m": [
+  4.0,
+  4.0
+ ],
+ "pixels": [
+  2048,
+  2048
+ ],
+ "pixels_par_m_2k": 512,
+ "profondeur_mm": 4.9,
+ "clarte": {
+  "moyenne": 55
+ },
+ "rugosite": {
+  "moyenne": 0.87,
+  "p5": 0.8,
+  "p95": 0.95
+ },
+ "cartes": [
+  "Couleur",
+  "Hauteur",
+  "Normal",
+  "Occlusion",
+  "Rugosite"
+ ],
+ "sources": [
+  "bitumen"
+ ],
+ "note": ""
+}

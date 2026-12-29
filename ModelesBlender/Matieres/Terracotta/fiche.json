@@ -1,0 +1,33 @@
+{
+ "nom": "Terracotta",
+ "taille_m": [
+  0.6,
+  0.6
+ ],
+ "pixels": [
+  2048,
+  2048
+ ],
+ "pixels_par_m_2k": 3413,
+ "profondeur_mm": 1.5,
+ "clarte": {
+  "moyenne": 206
+ },
+ "rugosite": {
+  "moyenne": 0.8,
+  "p5": 0.71,
+  "p95": 0.9
+ },
+ "cartes": [
+  "Couleur",
+  "Hauteur",
+  "Normal",
+  "Occlusion",
+  "Rugosite",
+  "Teinte"
+ ],
+ "sources": [
+  "Anc_Terracotta"
+ ],
+ "note": ""
+}

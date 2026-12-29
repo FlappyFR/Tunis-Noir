@@ -1,0 +1,32 @@
+{
+ "nom": "Cardboard",
+ "taille_m": [
+  0.6,
+  0.6
+ ],
+ "pixels": [
+  2048,
+  2048
+ ],
+ "pixels_par_m_2k": 3413,
+ "profondeur_mm": 0.4,
+ "clarte": {
+  "moyenne": 140
+ },
+ "rugosite": {
+  "moyenne": 0.89,
+  "p5": 0.82,
+  "p95": 0.97
+ },
+ "cartes": [
+  "Couleur",
+  "Hauteur",
+  "Normal",
+  "Occlusion",
+  "Rugosite"
+ ],
+ "sources": [
+  "Anc_Cardboard"
+ ],
+ "note": ""
+}

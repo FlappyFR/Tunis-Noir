@@ -1,0 +1,32 @@
+{
+ "nom": "Wall_Peeling",
+ "taille_m": [
+  1.4,
+  1.4
+ ],
+ "pixels": [
+  2048,
+  2048
+ ],
+ "pixels_par_m_2k": 1463,
+ "profondeur_mm": 10.8,
+ "clarte": {
+  "moyenne": 174
+ },
+ "rugosite": {
+  "moyenne": 0.46,
+  "p5": 0.39,
+  "p95": 0.55
+ },
+ "cartes": [
+  "Couleur",
+  "Hauteur",
+  "Normal",
+  "Occlusion",
+  "Rugosite"
+ ],
+ "sources": [
+  "cracked_concrete_wall"
+ ],
+ "note": ""
+}

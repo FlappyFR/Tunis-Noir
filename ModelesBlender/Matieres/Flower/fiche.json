@@ -1,0 +1,33 @@
+{
+ "nom": "Flower",
+ "taille_m": [
+  1.0,
+  1.0
+ ],
+ "pixels": [
+  2048,
+  2048
+ ],
+ "pixels_par_m_2k": 2048,
+ "profondeur_mm": 0.5,
+ "clarte": {
+  "moyenne": 63
+ },
+ "rugosite": {
+  "moyenne": 0.57,
+  "p5": 0.49,
+  "p95": 0.68
+ },
+ "cartes": [
+  "Couleur",
+  "Hauteur",
+  "Normal",
+  "Occlusion",
+  "Opacite",
+  "Rugosite"
+ ],
+ "sources": [
+  "Anc_Flower"
+ ],
+ "note": ""
+}

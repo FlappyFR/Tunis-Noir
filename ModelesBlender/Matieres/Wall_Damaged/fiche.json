@@ -1,0 +1,32 @@
+{
+ "nom": "Wall_Damaged",
+ "taille_m": [
+  1.85,
+  1.85
+ ],
+ "pixels": [
+  2048,
+  2048
+ ],
+ "pixels_par_m_2k": 1107,
+ "profondeur_mm": 30.8,
+ "clarte": {
+  "moyenne": 132
+ },
+ "rugosite": {
+  "moyenne": 0.9,
+  "p5": 0.84,
+  "p95": 0.97
+ },
+ "cartes": [
+  "Couleur",
+  "Hauteur",
+  "Normal",
+  "Occlusion",
+  "Rugosite"
+ ],
+ "sources": [
+  "damaged_plaster"
+ ],
+ "note": ""
+}

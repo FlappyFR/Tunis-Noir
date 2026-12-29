@@ -41,6 +41,9 @@ def coulures(h, w, g, longueur, dense, finesse=1.0):
     v = vertical(h, w, 16, g + 1, 5, 0.7, 7)
     gr = bruit(h, w, 9, g + 2, 3)
     a = a * (0.45 + 0.75 * v) * (0.75 + 0.5 * gr)
+    # les filets dévient un peu, comme l'eau sur un enduit bosselé
+    dx = ((bruit(h, w, 150, g + 5, 4, 0.6) - 0.5) * 46 * np.clip(y / (0.25 * PX), 0, 1) + (bruit(h, w, 34, g + 6, 3) - 0.5) * 12).astype(int)
+    a = a[np.arange(h)[:, None], (np.arange(w)[None] + dx) % w]
     a += np.exp(-y / (0.03 * PX)) * 0.35 * bruit(h, w, 90, g + 3) * (0.4 + s[None])
     return np.clip(a, 0, 1)
 
@@ -115,12 +118,24 @@ def tout():
             k = tuile(src, h, w, 2.0, 1.0, moy, (0.13 * g % 1, 0.31 * g % 1))
             return k.c, coulures(h, w, g, longueur, dense, fin) * bords(h, w, g + 9) * force, None, np.full((h, w), rug, F) + (k.r - k.r.mean()) * 0.6, None, None
         return f
-    A.poser("coulures_a", crasse(11, 0.75, 0.62, 0.80, (74, 65, 54)))
-    A.poser("coulures_b", crasse(29, 0.50, 0.50, 0.74, (84, 75, 62)))
-    A.poser("coulure_fine", crasse(37, 0.40, 0.70, 0.85, (66, 58, 48), fin=0.45))
-    A.poser("coulure_large", crasse(43, 0.42, 0.95, 0.70, (78, 70, 58), fin=1.8))
-    for z, g, l in (("rouille_a", 51, 0.75), ("rouille_b", 61, 0.55), ("rouille_c", 71, 0.35)):
-        A.poser(z, crasse(g, l, 0.70, 0.92, (128, 74, 38), "rust_coarse_01", 0.45, 0.88))
+    def photo(src, x0, x1, y0, y1, moy, force, matiere="brushed_concrete", rug=0.9, cote=0.08, gamma=1.0, g=1):
+        """Contour d'une vraie coulure photographiée (ambientCG), couleur d'une matière scannée."""
+        def f(h, w):
+            a = lire(os.path.join(S, src, "opacite.jpg"), 2048, 2048)
+            a = a if a.ndim == 2 else a[..., 0]
+            a = oiio_reduit(a[int(y0 * 2048):int(y1 * 2048), int(x0 * 2048):int(x1 * 2048)], h, w)
+            a = np.clip(a, 0, 1) ** gamma
+            k = tuile(matiere, h, w, 2.0, 1.0, moy, (0.13 * g % 1, 0.31 * g % 1))
+            v = bruit(h, w, 200, g, 4) * 0.7 + 0.65
+            return k.c, a * v * bords(h, w, g + 9, cote, 0.10) * force, None, np.full((h, w), rug, F) + (k.r - k.r.mean()) * 0.6, None, None
+        return f
+    A.poser("coulures_a", photo("Leaking001", 0.05, 0.75, 0.0, 0.88, (112, 103, 89), 0.55, g=11))
+    A.poser("coulures_b", photo("Leaking005", 0.15, 0.95, 0.0, 0.92, (118, 109, 95), 0.70, g=29))
+    A.poser("coulure_fine", photo("Leaking011C", 0.38, 0.62, 0.075, 0.90, (98, 88, 74), 0.66, cote=0.02, g=37))
+    A.poser("coulure_large", photo("Leaking002", 0.10, 0.80, 0.0, 0.90, (116, 107, 93), 0.80, g=43))
+    A.poser("rouille_a", photo("Leaking010C", 0.36, 0.64, 0.075, 0.95, (126, 74, 40), 0.95, "rust_coarse_01", cote=0.02, gamma=0.8, g=51))
+    A.poser("rouille_b", photo("Leaking010B", 0.38, 0.62, 0.075, 0.90, (118, 70, 40), 0.95, "rust_coarse_01", cote=0.02, gamma=0.8, g=61))
+    A.poser("rouille_c", photo("Leaking011C", 0.38, 0.62, 0.075, 0.90, (132, 78, 42), 0.90, "rust_coarse_01", cote=0.02, g=71))
     A.poser("oiseaux", crasse(81, 0.28, 0.42, 0.95, (206, 202, 190), "white_rough_plaster", 0.35, 0.8))
 
     def fuite(h, w):
@@ -215,7 +230,7 @@ def tout():
     C = {"Couleur": (srgb(np.clip(A.c, 0.002, 0.93)), "jpg", 8), "Normal": (A.n * 0.5 + 0.5, "png", 8), "Rugosite": (A.r, "jpg", 8), "Occlusion": (A.o, "jpg", 8), "Hauteur": ((A.h - lo) / (hi - lo), "png", 16), "Opacite": (A.a, "png", 8)}
     tout_ecrire(d, "Decals_Mur", C)
     json.dump(dict(nom="Decals_Mur", taille_m=[4, 4], pixels=[N, N], pixels_par_m=PX, profondeur_mm=round(float(hi - lo), 1), cartes=sorted(C), zones_m=ZONES,
-                   sources=["brushed_concrete", "rust_coarse_01", "white_rough_plaster", "park_sand", "Leaking006"], note="décalcomanies de mur : couleurs scannées, contours calculés"), open(os.path.join(d, "fiche.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+                   sources=["brushed_concrete", "rust_coarse_01", "white_rough_plaster", "park_sand", "Leaking001", "Leaking002", "Leaking005", "Leaking006", "Leaking010B", "Leaking010C", "Leaking011C"], note="décalcomanies de mur : couleurs scannées, contours photographiés pour les coulures"), open(os.path.join(d, "fiche.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
 
 def oiio_reduit(a, h, w):

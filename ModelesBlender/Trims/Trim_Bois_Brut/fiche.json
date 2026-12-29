@@ -1,0 +1,67 @@
+{
+ "nom": "Trim_Bois_Brut",
+ "taille_m": [
+  4.0,
+  4.0
+ ],
+ "pixels": [
+  4096,
+  4096
+ ],
+ "pixels_par_m": 1024.0,
+ "pixels_par_m_2k": 512.0,
+ "profondeur_mm": 4.2,
+ "clarte": {
+  "moyenne": 122,
+  "p5": 87,
+  "p95": 155
+ },
+ "rugosite": {
+  "moyenne": 0.86,
+  "p5": 0.8,
+  "p95": 0.92
+ },
+ "cartes": [
+  "Couleur",
+  "Hauteur",
+  "Normal",
+  "Occlusion",
+  "Rugosite"
+ ],
+ "sources": [
+  "weathered_planks",
+  "Wood086"
+ ],
+ "note": "bois brut grisé, fendu, arêtes émoussées",
+ "bandes_cm": [
+  0.8,
+  1.0,
+  1.2,
+  1.5,
+  1.8,
+  2.2,
+  2.6,
+  3.0,
+  3.5,
+  4.0,
+  4.6,
+  5.3,
+  6.0,
+  7.0,
+  8.0,
+  9.2,
+  10.5,
+  12.0,
+  14.0,
+  16.0,
+  18.5,
+  21.0,
+  24.5,
+  28.0,
+  32.0
+ ],
+ "plein_m": [
+  2.7838,
+  3.988
+ ]
+}
