@@ -845,3 +845,12 @@ Les 21 familles ont été refaites et contrôlées de nouveau : 913 sur 913.
 Formes refaites en plus : consoles de balcon sculptées (côte et enroulements), moulures de dalle, coffre de store en aluminium, galon blanc, petits bois moulurés et jet d'eau des fenêtres, lames de rideau de fer un peu fatiguées, tuyaux de climatiseur qui rentrent dans le mur.
 
 Outil photo corrigé : sur une pièce à deux vantaux, l'image « sans relief » montrait des vitres grises. C'était l'outil, pas la pièce.
+
+**Usure séparée de la base (29 décembre).** La rouille, la saleté et la peinture écaillée ne sont plus peintes dans les textures de base. Chaque pièce a maintenant trois choses à part : une matière propre un peu vécue, une matière d'usure commune à toute la bibliothèque (`Matieres/Usure.blend`), et un masque qui dit où l'usure apparaît. Un seul réglage par pièce, `usure`, de 0 à 1 (0,4 par défaut). La règle et les exceptions sont dans `docs/JOURNAL.md`.
+
+- Les 8 bandes de texture et les scans rouillés (borne, fût, bidon, armoire électrique) ont été nettoyés ; les images d'origine sont gardées.
+- Les formes n'ont pas été refaites. Seules retouches : des coupes inutiles retirées, des volutes plus rondes, et le linge de la bassine qui pend avec de vrais plis.
+- Contrôle complet : 913 pièces sur 913. Le contrôle refuse maintenant une pièce sans réglage, ou dont l'usure n'est pas la matière commune.
+- Rouille ensuite assombrie, encore trop orange sur les premières photos. Ce changement est dans le fichier commun : aucune pièce n'a été refaite pour ça.
+- Chaque modèle étalon a une image de plus, `10_usure.jpg` : 0, 0,4 et 1, à 3 m et à 50 cm.
+- Les photos ont été coupées une fois par manque de mémoire, pendant qu'un jeu tournait. Elles passent maintenant par petits lots, sur le processeur et en priorité basse.

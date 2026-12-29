@@ -37,6 +37,12 @@ def ouvrir(px=1000, ech=48):
     sc.cycles.samples = ech
     sc.render.resolution_x = sc.render.resolution_y = px
     sc.render.threads_mode, sc.render.threads = "FIXED", 14
+    if os.environ.get("TN_DOUX") == "1" and os.name == "nt":              # quelqu'un se sert de l'ordinateur : priorité basse, moins de fils
+        import ctypes
+        k = ctypes.windll.kernel32
+        k.GetCurrentProcess.restype = ctypes.c_void_p
+        k.SetPriorityClass(ctypes.c_void_p(k.GetCurrentProcess()), 0x40)
+        sc.render.threads = 10
     p = bpy.context.preferences.addons["cycles"].preferences
     if os.environ.get("TN_GPU") == "1":
         p.compute_device_type = "HIP"

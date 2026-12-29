@@ -5,4 +5,4 @@
 - **Trois détails vrais** : bassin rond à margelle claire ; carreaux bleus sur le tour ; eau sombre et sale.
 - **Géométrie** : bassin, socle, ancre. **Hauteur** : joints de carreaux, pierre. **Normal map** : grain, piqûres. **Décalcomanies** : aucune.
 - **Matières** : `M_Marble_White`, `M_Tile_Blue`, `M_Water`, `M_Stone_Cut`, `M_Metal_Dark`.
-- **Triangles** : 2112 (budget 100000), puis 1190 et 622 pour les versions allégées.
+- **Triangles** : 3190 (budget 100000), puis 1182 et 664 pour les versions allégées.

@@ -4,5 +4,5 @@
 - **Dimensions** : 260 x 19 x 65 cm (largeur, profondeur, hauteur)
 - **Trois détails vrais** : caisson de tôle à face de plastique jauni ; coulures sales sur les bords ; enseigne livrée vide.
 - **Géométrie** : caisson, cadre, équerres. **Hauteur** : aucune. **Normal map** : petites bosses, rayures. **Décalcomanies** : coulures sous le caisson.
-- **Matières** : `M_Aluminium`, `M_Light_Emissive`, `M_Metal_Dark`, `M_Rubber`.
-- **Triangles** : 252 (budget 600), puis 140 et 112 pour les versions allégées.
+- **Matières** : `M_Aluminium_Brut`, `M_Light_Emissive`, `M_Metal_Galvanized`, `M_Metal_Dark`, `M_Rubber`.
+- **Triangles** : 440 (budget 600), puis 132 et 108 pour les versions allégées.

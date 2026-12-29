@@ -9,7 +9,7 @@
  "PLANT_Palm_Date_H500": ["5, 6, 7, 12, 16", ["tronc en écailles, bases de palmes coupées", "palmes sèches qui pendent sous la couronne", "palmes jamais toutes à la même hauteur"], "tronc à écailles, nervures, palmes découpées", "écorce", "écorce, folioles", "aucune"],
  "PORT_Gear_Anchor": ["6", ["fer rongé par le sel, rouille par plaques épaisses", "chaîne posée au sol", "jas de bois fendu"], "verge, bras, pattes, jas, anneau", "rouille épaisse", "piqûres", "aucune"],
  "LAND_Monument_AnchorFountain": ["6", ["bassin rond à margelle claire", "carreaux bleus sur le tour", "eau sombre et sale"], "bassin, socle, ancre", "joints de carreaux, pierre", "grain, piqûres", "aucune"],
- "LIFE_WashBasin": ["photos de cours intérieures, non montrées", ["bac de ciment usé, auge tachée", "robinet de laiton terni", "coulures de calcaire"], "bac, planche à laver, robinet", "ciment", "grain", "aucune"],
+ "LIFE_WashBasin": ["objet courant de maison, sans photo de rue", ["grande bassine de plastique bleu, bord roulé", "linge mouillé qui pend sur le bord", "bidon et savon vert posés à côté"], "bassine, linge, bidon, savon", "aucune", "grain", "aucune"],
  "SITE_ConcreteMixer": ["objet courant de chantier, sans photo de l'équipe", ["cuve couverte de ciment séché", "peinture orange écaillée", "roues poussiéreuses"], "cuve, châssis, roues, volant", "aucune", "peinture épaisse, piqûres", "aucune"],
  "RUIN_CollapsedSlab": ["57, 58", ["dalle cassée en biais, fers tordus et rouillés", "gravats au pied", "béton brut, granulats visibles à la cassure"], "dalle, fers, tas", "béton, gravats", "grain", "aucune"]
 }

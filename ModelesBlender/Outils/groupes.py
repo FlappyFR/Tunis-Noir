@@ -162,7 +162,7 @@ def _intensite():
     return g
 
 
-DESSOUS = {"Rouille": (0.80, 0.70, 0.70), "Bois": (0.95, 0.97, 1.0), "Mortier": (0.95, 0.93, 0.90), "Terre_Cuite": (0.76, 0.70, 0.68)}
+DESSOUS = {"Rouille": (0.70, 0.59, 0.61), "Bois": (0.95, 0.97, 1.0), "Mortier": (0.95, 0.93, 0.90), "Terre_Cuite": (0.76, 0.70, 0.68)}
 
 
 def matiere_usure(nom):

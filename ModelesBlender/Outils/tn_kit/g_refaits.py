@@ -896,7 +896,11 @@ def bassine(mb):
             linge(mb, "a", 0.20, 0.16, 0.075, "TN_Towel", 0.135)
         with mb.at(0.13, -0.09, 0):
             linge(mb, "b", 0.13, 0.11, 0.05, "TN_Fabric_Red", 0.140)
-        mb.grid([[(0.20 + 0.03 * j, -0.10 - 0.30 * (1 - i / 5) ** 0.8 * (1 + 0.1 * math.sin(j)), q) for j in range(5)] for i, q in enumerate((0.055, 0.13, 0.195, 0.214, 0.205, 0.165))], "TN_Fabric_Red", thick=0.004)
+        L = []                                                            # linge qui pend sur le bord : plis de plus en plus creux vers le bas, ourlet de travers
+        for i, q in enumerate((0.055, 0.095, 0.145, 0.195, 0.214, 0.205, 0.165)):
+            t = max(0.0, (0.214 - q) / 0.16) if i < 4 else 0.0
+            L.append([(0.20 + 0.0165 * j * (1 - 0.16 * t) + 0.010 * t, -0.10 - 0.30 * (1 - i / 6) ** 0.8 + t * 0.017 * math.sin(j * 1.75 + 0.6 * i) - 0.004 * t, q + t * (0.020 * math.sin(j * 0.55 + 0.4) - 0.016 * (j / 9.0))) for j in range(10)])
+        mb.grid(L, "TN_Fabric_Red", thick=0.004)
         with mb.at(0.52, 0.10, 0, rz=25):
             mb.scan("TN_Scan_jerrican", (0.225, 0.29, 0.28))
         with mb.at(0.47, -0.16, 0, rz=-30):

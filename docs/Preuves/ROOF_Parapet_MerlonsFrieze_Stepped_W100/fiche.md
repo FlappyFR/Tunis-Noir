@@ -5,4 +5,4 @@
 - **Trois détails vrais** : créneaux à gradins blanchis à la chaux ; frise bleue en zigzag dont quelques carreaux sont ternis ; coulures noires sous les redans.
 - **Géométrie** : gradins, bandeau, frise. **Hauteur** : enduit écaillé, joints de la frise. **Normal map** : grain. **Décalcomanies** : aucune.
 - **Matières** : `M_Wall_Plaster`, `M_Tile_White`, `M_Tile_Blue`.
-- **Triangles** : 202 (budget 600), puis 202 et 106 pour les versions allégées.
+- **Triangles** : 338 (budget 600), puis 338 et 106 pour les versions allégées.

@@ -5,4 +5,4 @@
 - **Trois détails vrais** : fonte brun doré à trois lanternes ; base moulurée plus sale et rouillée en bas ; verres jaunis.
 - **Géométrie** : fût mouluré, crosses, lanternes. **Hauteur** : aucune. **Normal map** : peinture épaisse, piqûres. **Décalcomanies** : aucune.
 - **Matières** : `M_Metal_Gold`, `M_Glass_Frosted`, `M_Light_Emissive`.
-- **Triangles** : 3319 (budget 3450), puis 1963 et 996 pour les versions allégées.
+- **Triangles** : 5025 (budget 5200), puis 2565 et 1244 pour les versions allégées.
