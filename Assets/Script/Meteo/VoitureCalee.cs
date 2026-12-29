@@ -28,7 +28,7 @@ public class VoitureCalee : MonoBehaviour
     private Rigidbody corps;
     private EffetsMeteoConduite meteo;
     private BoxCollider boite;
-    private float prochaine, sorti, depuis, attente;
+    private float prochaine, sorti, depuis, attente, coteDuSecond = 1f;
     private bool lancee;
     private Vector3 demi = new Vector3(0.9f, 0.7f, 2.2f), centre;
 
@@ -61,12 +61,14 @@ public class VoitureCalee : MonoBehaviour
             if (qui != null) { aides.Add(new Aide { ia = qui }); Inondation.Accepter(qui.transform, true); }
         }
         if (aides.Count > 0) Choisir();
+        // Le second longe la voiture d'un côté : le premier prend la place d'en face, sinon il lui bouche le passage
+        if (aides.Count == 2 && !aides[1].la && aides[1].ia != null) { float x = transform.InverseTransformPoint(aides[1].ia.transform.position).x; if (Mathf.Abs(x) > demi.x) coteDuSecond = Mathf.Sign(x); }
         for (int i = aides.Count - 1; i >= 0; i--)
         {
             var a = aides[i];
             if (a.ia == null || a.ia.CurrentState is not (PedestrianAI.State.Walking or PedestrianAI.State.Idle)) { if (a.ia != null) Inondation.Accepter(a.ia.transform, false); aides.RemoveAt(i); continue; }
             // Derrière la voiture, à bout de bras ; ils en font le tour, sans passer au travers
-            Vector3 l = transform.InverseTransformPoint(a.ia.transform.position); float cote = i == 0 ? -0.42f : 0.42f;
+            Vector3 l = transform.InverseTransformPoint(a.ia.transform.position); float cote = i == 0 ? -0.42f * coteDuSecond : 0.42f * coteDuSecond;
             Vector3 place = new Vector3(cote, 0f, centre.z - Sens * (demi.z + 0.55f));
             if (l.z * Sens > (centre.z * Sens - demi.z - 0.2f)) place = new Vector3((l.x < 0f ? -1f : 1f) * (demi.x + 0.75f), 0f, Mathf.Abs(Mathf.Abs(l.x) - demi.x - 0.75f) > 0.35f ? l.z : centre.z - Sens * (demi.z + 0.9f));
             Vector3 monde = transform.TransformPoint(place); monde.y = a.ia.transform.position.y;

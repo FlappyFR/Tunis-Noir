@@ -16,6 +16,8 @@ Sources : `LA_GOULETTE_ROUTES.md` et l'export OpenStreetMap, lus en entier. Dét
 - **Écartés** : deux contours satellite, S084 et S269, posés surtout sur une rue. 28 autres ont été recoupés pour laisser passer la rue.
 - **Corrigé, vieux défaut de la nage** : déplacé pile au moment d'entrer dans l'eau, le personnage restait figé. Un essai refait ce cas.
 - **Corrigé** : près d'un ralentisseur, le milieu de la rue s'affaissait de 2 à 3 cm et la bosse paraissait trop haute.
+- **Corrigé, voiture calée dans l'eau** : quand les deux voisins arrivaient du même côté, le premier bouchait le passage du second, et un seul poussait.
+- **Essai qui peut échouer par hasard** : « une tempête de sable en bouche deux ou trois ». Les déchets du jour peuvent en boucher une de plus, donc quatre. Le jeu est bon, l'essai ne le prévoit pas.
 - **Panneaux de circulation** : leurs places sont dans `docs/Cartes/SIGNALISATION.csv`, aucun n'est posé en 3D.
 - **Le PC a planté, très probablement à cause de moi**, dans la nuit du 28 au 29 décembre. Un de mes calculs de sol tournait sans fin et Unity a pris 30 Go de mémoire. Aucun fichier abîmé. Ce calcul a maintenant une limite fixe, il a été essayé hors d'Unity sur 400 cas tordus, et un gardien met Unity en pause au-dessus de 8 Go.
 - **Exports OpenStreetMap** (`export (1).geojson` et `export.osm`, ce dernier du 29 décembre, rien de nouveau dedans) : leurs 804 rues de La Goulette sont les mêmes que celles du jeu. Le reste est hors de la ville et n'a pas été pris, comme le grand pont Radès-La Goulette.
