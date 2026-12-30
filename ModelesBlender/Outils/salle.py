@@ -119,7 +119,7 @@ def reglages(sc):
     sc.cycles.use_denoising = True
     sc.cycles.denoiser = "OPENIMAGEDENOISE"
     sc.cycles.max_bounces, sc.cycles.diffuse_bounces, sc.cycles.glossy_bounces = 8, 3, 3
-    sc.cycles.transmission_bounces, sc.cycles.transparent_max_bounces = 6, 12
+    sc.cycles.transmission_bounces, sc.cycles.transparent_max_bounces = 6, 64
     sc.cycles.caustics_reflective = sc.cycles.caustics_refractive = False
     sc.cycles.sample_clamp_indirect = 8
     sc.render.use_persistent_data = True
