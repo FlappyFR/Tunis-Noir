@@ -169,6 +169,12 @@
       "note": 9,
       "recu": false,
       "manque": "plis mous et toile floue, lambrequin plus vif et festons anguleux, moiré du tissage"
+    },
+    {
+      "note": 11,
+      "zeros": 0,
+      "recu": true,
+      "manque": "plis encore un peu flous de près, toile lisse, taches du tube sans cause claire"
     }
   ],
   "BALC_Corbels_W300_D100": [
@@ -435,6 +441,30 @@
       "note": 10,
       "recu": false,
       "manque": "fruits du dessous aplatis en galettes, tomates à facettes, tas pas assez plein, cageots identiques"
+    },
+    {
+      "note": 9,
+      "zeros": 0,
+      "recu": false,
+      "manque": "fruits anguleux au bas coupé, tomates en plastique, oignons en terre cuite, cageots trop alignés, bois à l'usure sans cause"
+    },
+    {
+      "note": 10,
+      "zeros": 0,
+      "recu": false,
+      "manque": "bas des pommes et citrons coupé en dents, aubergines illisibles, oranges saumon, cageots identiques"
+    },
+    {
+      "note": 9,
+      "zeros": 0,
+      "recu": false,
+      "manque": "fruits uniformes et cireux, pommes anguleuses vernies, cageots en grille, usure à peine visible"
+    },
+    {
+      "note": 11,
+      "zeros": 0,
+      "recu": true,
+      "manque": "bois de devant lisse et uni, oignons cuivrés, caisse plastique neuve, cageots en grille régulière"
     }
   ],
   "LIFE_WashBasin": [
@@ -452,6 +482,42 @@
       "note": 9,
       "recu": false,
       "manque": "linge trempé en monticules sans plis ni bords, linge du bord raide comme du skaï, eau plate sans mousse"
+    },
+    {
+      "note": 8,
+      "zeros": 0,
+      "recu": false,
+      "manque": "linge raide en cône et en plaque de cuir, mousse en granité, eau sans reflet"
+    },
+    {
+      "note": 10,
+      "zeros": 0,
+      "recu": false,
+      "manque": "eau en camouflage sans reflet, linge trempé anguleux à bords nets, mousse en billes"
+    },
+    {
+      "note": 10,
+      "zeros": 0,
+      "recu": false,
+      "manque": "eau opaque et mate, linge raide sans plis fins, savon qui ressemble à une boîte"
+    },
+    {
+      "note": 10,
+      "zeros": 0,
+      "recu": false,
+      "manque": "linge en pétales raides, mousse en chapelet de billes, savon et torchon trop neufs"
+    },
+    {
+      "note": 10,
+      "zeros": 0,
+      "recu": false,
+      "manque": "eau opaque et mousse en cailloux, bords du linge nets, torchon raide et sec"
+    },
+    {
+      "note": 11,
+      "zeros": 0,
+      "recu": true,
+      "manque": "linge à bords nets, bas du torchon anguleux avec un pli qui se traverse, savon peu lisible, pas de dépôt à la ligne d'eau"
     }
   ],
   "LAND_Monument_AnchorFountain": [

@@ -998,17 +998,41 @@ def bassine(mb):
         m, n = ((9, 40), (4, 24), (1, 14))[mb.lod]                       # eau savonneuse : à peine ridée, plus haute contre le plastique
         O = [[(0.322 * i / m * math.cos(2 * PI * j / n), 0.322 * i / m * math.sin(2 * PI * j / n), 0.150 + (0.0011 * math.sin(38 * i / m + 3 * math.sin(2 * PI * j / n)) + 0.0009 * math.sin(6 * PI * j / n + 9 * i / m)) * (0 < i < m) + 0.0015 * (i == m)) for j in range(n + 1)] for i in range(m + 1)]
         mb.grid(O[::-1], "TN_Water_Soap")
-        for a, x, y, z, t, mat, rz in ((ts.froisse("m3", 0.55, 0.45, 0.80, 0.21, 0.045, raideur=14, gravite=4.0, amp=0.024, fond=0.134), -0.07, 0.05, -0.016, 2.0, "TN_Linen_White", 20), (ts.froisse("m4", 0.55, 0.45, 0.70, 0.21, 0.045, raideur=14, gravite=4.0, amp=0.024, fond=0.134), 0.09, -0.06, -0.012, 1.9, "TN_Linen_Red", -35)):
-            with mb.at(x, y, z, rz=rz):
-                mb.tissu(a, mat, part=t)
-        mb.tissu(ts.sur_bord("bassine bord", -0.98, 0.30, 0.17), "TN_Linen_Red", part=2.7)      # il sort de l'eau, passe sur le bord roulé, puis pend
+        with mb.at(0.015, 0.0, 0.0, rz=-40):
+            mb.tissu(ts.froisse("e", 0.55, 0.80, 0.25), "TN_Linen_Check", part=8.0, colonnes=(46, 22, 9)[mb.lod], rangs=(46, 22, 9)[mb.lod])
+        a = ts.sur_bord("bassine bord", -0.98, 0.30, 0.17)                 # torchon : il sort de l'eau, passe sur le bord roulé, puis pend
+        mb.tissu(a, "TN_Linen_Stripes", part=4.0)
+        for u0, u1 in ((0.0, 0.045), (0.955, 1.0)):
+            mb.tissu(ts.couture(a, u0, u1, 0.0030), "TN_Linen_Stripes", part=0.1, colonnes=2, rangs=26, lod_max=0)
+        mb.tissu(ts.bande(a, lambda u: 0.945, 0.0030), "TN_Linen_Stripes", part=0.1, colonnes=30, rangs=2, lod_max=0)
+        if mb.lod < 2:                                                    # mousse : grappes de bulles contre le plastique et le long du linge
+            r = rnd_de("bulles bassine")
+            b_ = _n2(r)
+            amas = []                                                      # amas de mousse : contre le plastique, et autour du linge
+            for k in range(26):
+                a_ = r.uniform(0, 2 * PI)
+                amas.append((0.305 if k % 3 else r.uniform(0.255, 0.285), a_, r.uniform(0.004, 0.009), r.uniform(0.03, 0.11)))
+            for k in range(1100 if mb.lod == 0 else 90):
+                gq, ga, lq, la = r.choice(amas)
+                x_, y_ = r.gauss(0, 1), r.gauss(0, 1)
+                q, a_ = min(0.3205, gq + lq * x_), ga + la * y_
+                t = min(0.0030, 0.0009 * math.exp(abs(r.gauss(0, 0.55)))) * (1.0 if mb.lod == 0 else 2.6)      # beaucoup de très fines, quelques grosses
+                z = 0.1494 + 0.006 * math.exp(-(x_ * x_ + y_ * y_)) * r.random()
+                gros = t > 0.0021 and mb.lod == 0
+                m = 6 if gros else 5
+                V = [(t * math.cos(2 * PI * i / m) * e, t * math.sin(2 * PI * i / m) * e, t * h) for e, h in (((1.0, 0.0), (0.72, 0.62)) if gros else ((1.0, 0.0),)) for i in range(m)] + [(0, 0, 0.86 * t)]
+                h = len(V) - 1 - m
+                with mb.at(q * math.cos(a_), q * math.sin(a_), z, rz=r.uniform(0, 72)):
+                    brut(mb, V, ([(i, (i + 1) % m, m + (i + 1) % m, m + i) for i in range(m)] if gros else []) + [(h + i, h + (i + 1) % m, h + m) for i in range(m)], "TN_Soap_Foam")
         with mb.at(0.52, 0.10, 0, rz=25):
             mb.scan("TN_Scan_jerrican", (0.225, 0.29, 0.28))
         with mb.at(0.47, -0.16, 0, rz=-30):
             P = [(math.copysign(abs(math.cos(2 * PI * (i + 0.5) / 20)) ** 0.45, math.cos(2 * PI * (i + 0.5) / 20)), math.copysign(abs(math.sin(2 * PI * (i + 0.5) / 20)) ** 0.45, math.sin(2 * PI * (i + 0.5) / 20))) for i in range(20)]
-            C = ((0.0, 0.90), (0.005, 0.99), (0.018, 1.0), (0.030, 0.97), (0.0345, 0.88), (0.0335, 0.45))      # savon vert usé : bords fondus, dessus un peu creusé
-            V = [(0.045 * k * x, 0.032 * k * y, z) for z, k in C for x, y in P] + [(0, 0, 0.0325)]
-            brut(mb, V, [(g * 20 + i, g * 20 + (i + 1) % 20, (g + 1) * 20 + (i + 1) % 20, (g + 1) * 20 + i) for g in range(5) for i in range(20)] + [(100 + i, 100 + (i + 1) % 20, 120) for i in range(20)], "TN_Food_Green")
+            C = ((0.0, 0.93), (0.004, 0.985), (0.011, 1.0), (0.018, 0.985), (0.024, 0.94), (0.0285, 0.85), (0.0305, 0.70), (0.0300, 0.42), (0.0290, 0.02))      # savon à l'huile d'olive, usé : bords fondus, dessus creusé
+            mb.grid([[(0.045 * k * x * (1 + 0.03 * y), 0.032 * k * y * (1 - 0.05 * x), z * (1 + 0.07 * x)) for x, y in P + P[:1]] for z, k in C], "TN_Soap_Olive")
+            for x, y, l, k in ((0, 0.0115, 0.024, 0), (0, -0.0115, 0.024, 0), (-0.024, 0, 0.0115, 1), (0.024, 0, 0.0115, 1)):      # cadre moulé, à demi fondu
+                dx, dy = (0.0006, l) if k else (l, 0.0006)
+                mb.box((x - dx, y - dy, 0.0285), (x + dx, y + dy, 0.0306), "TN_Soap_Olive")
     cale(mb, (1.02, 0.7485, 0.28), f)
 
 

@@ -320,9 +320,14 @@ def etal(mb, kind, W=2.0):
             y, z = -0.55 + i * 0.36, 0.45 + i * 0.18
             for j in range(4):
                 f = ("Orange", "Tomato", "Lemon", "Pepper", "Apple", "Onion", "Pepper", "Orange", "Lemon", "FigueViolette", "Tomato", "Apple")[i * 4 + j]
-                with mb.at(-W / 2 + 0.25 + j * 0.5 + (r.uniform(-0.006, 0.006) if 0 < j < 3 else 0.0), y + (r.uniform(-0.012, 0.012) if i == 1 else 0.0), z, rx=14 + (r.uniform(-1.5, 1.5) if i == 1 else 0.0), rz=r.uniform(-1.6, 1.6) if 0 < j < 3 else 0.0):      # posés à la main
-                    cageot(mb, 0.47, 0.33, 0.12)
-                    mar.tas(mb, r, -0.225, -0.155, 0.225, 0.155, 0.10, f, 0.045, 6, 4, 12 if i else 15, 1 if i else 0)      # rangs du fond : fruits un peu plus légers
+                with mb.at(-W / 2 + 0.25 + j * 0.5 + (r.uniform(-0.006, 0.006) if 0 < j < 3 else 0.0), y + (r.uniform(-0.016, 0.016) if i == 1 else r.uniform(0.0, 0.014) if i == 0 else r.uniform(-0.014, 0.0)), z, rx=14 + (r.uniform(-1.5, 1.5) if i == 1 else 0.0), rz=r.uniform(-3.2, 3.2) if 0 < j < 3 else 0.0):      # posés à la main
+                    p = {(0, 2): "bleue", (1, 0): "plastique", (1, 3): "verte", (2, 2): "bleue"}.get((i, j))      # caisses de plastique dépareillées parmi les cageots de bois
+                    if p:
+                        mb.scan("TN_Scan_caisse_" + p, (0.47, 0.33, 0.125))
+                    else:
+                        cageot(mb, 0.47, 0.33, 0.12, lattes=3 if (i + 2 * j) % 5 == 1 else 2)
+                    e = {(0, 1): 0.075, (1, 2): 0.080, (2, 1): 0.082}.get((i, j), 0.10)      # certaines sont déjà bien entamées
+                    mar.tas(mb, r, -0.225, -0.155, 0.225, 0.155, e, f, 0.045 if e == 0.10 else 0.018, 6, 4, 12 if i else 15, 1 if i else 0)      # rangs du fond : fruits un peu plus légers
         for x in (-W / 2 + 0.03, 0, W / 2 - 0.03):
             mb.beam((x, -0.72, 0), (x, -0.72, 0.44), 0.05, 0.05, "TN_Wood_Planks")
             mb.beam((x, 0.36, 0), (x, 0.36, 0.86), 0.05, 0.05, "TN_Wood_Planks")

@@ -99,3 +99,7 @@ Les impacts de balles existent déjà dans Unity : on n'y touche pas.
 - **Plis cassés** (`cuire_froisse.py`) : une toile de 1,2 m simulée dans un cadre trop petit. Sert à toutes les toiles.
 - **Linge mouillé** : vraie simulation, à la place de bosses calculées.
 - **Eau** : la bassine a sa matière, `TN_Water_Soap`. `TN_Water` (fontaine) ne change pas : l'utilisateur écrira son propre script d'eau dans Unity.
+- **Fruits** : la coupe sous le tas était calculée dans le mauvais repère, d'où des coquilles vides. Ils sont entiers ; calibre et maturité varient. L'étal passe à 62 000 triangles au plus (il était à 40 000), les versions allégées prennent le relais de loin.
+- **Orange** : le rendu délave un orange trop vif vers le rose. Partir d'une teinte plus jaune et plus sombre.
+- **Bassine** : dix notes avant 11. Ce qui a débloqué : un motif de tissu, des bords de linge sous l'eau, une eau claire. Répéter de petites retouches ne faisait rien gagner.
+- **GitHub** : connexion à environ 22 Ko/s en envoi, un envoi de plus de 1 Mo peut être coupé (erreur 408). Découper en petits commits (`atelier/envoi.sh`).

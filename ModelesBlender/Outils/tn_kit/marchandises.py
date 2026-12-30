@@ -89,14 +89,24 @@ def tas(mb, r, x0, y0, x1, y1, z, fruit, bombe=0.04, nx=5, ny=4, libres=0, fin=0
                 a, b = min(0.93, max(0.07, a)), min(0.90, max(0.10, b))
             d = (1 - (2 * a - 1) ** 4) * (1 - (2 * b - 1) ** 4)
             x, y, zn = x0 + (x1 - x0) * a, y0 + (y1 - y0) * b, z + bombe * d
-            s = q * r.uniform(0.90, 1.08)
+            s = q * (r.uniform(0.84, 1.12) if plein else r.uniform(0.90, 1.08))      # calibres mêlés
             # tomate et oignon : posés sur leur queue, on ne voit pas le creux ; piment : couché
             queue = fruit == "Tomato" and r.random() < 0.45
             rx = {"Tomato": 0 if queue else 180, "Onion": 180 * r.randint(0, 1), "Pepper": 90, "Lemon": 90}.get(fruit, 0) + r.uniform(-14, 14) * (1 if fruit in ("Pepper", "Tomato") else 2.4)
             rz = r.uniform(65, 115) if fruit == "Pepper" else r.uniform(0, 360)
-            sol = (tuple(M @ Vector((x, y, zn - (0.34 * q if not plein else 0.50 * q)))), tuple(M.to_3x3() @ Vector((0, 0, 1))))      # sous la nappe, le fruit ne se voit pas
             with mb.at(x, y, zn + q * (h if plein else r.uniform(0.12, 0.34)), rz=rz, rx=rx):
-                mb.scan(seul, (s, s * (0.80 if fruit == "Pepper" else 1.0), s * haut), centre=True, sol=None if plein and h > 0.5 else sol, fin=fin)
+                inv = (M.inverted() @ mb.stack[-1]).inverted()
+                sol = tuple(inv @ Vector((x, y, zn - (0.34 if not plein else 0.42 if min(a, 1 - a) < 0.20 or min(b, 1 - b) < 0.24 else 0.14) * q))), tuple(inv.to_3x3() @ Vector((0, 0, 1)))      # sous la nappe, le fruit ne se voit pas ; au milieu du tas, ses voisins cachent son bas
+                mb.scan(seul, (s, s * (0.80 if fruit == "Pepper" else 1.0), s * haut), centre=True, sol=None if plein and h > 0.5 else sol, fin=fin, rond={"Orange": 0.85, "Tomato": 0.35, "Apple": 0.45}.get(fruit, 0.0))
+                if fruit == "Orange" and r.random() < 0.6:                # le petit bouton vert sec où tenait la queue
+                    t, V = r.uniform(0, 1), [(0.0, 0.0, 0.535 * s)]
+                    V += [((0.062 if i % 2 == 0 else 0.036) * s * math.cos(PI * i / 5 + t), (0.062 if i % 2 == 0 else 0.036) * s * math.sin(PI * i / 5 + t), 0.512 * s) for i in range(10)]
+                    mb.raw(V, [(0, 1 + i, 1 + (i + 1) % 10) for i in range(10)], ["TN_Leaf_Core"] * 10)
+                if fruit == "Orange" and plein and r.random() < 0.22:     # une feuille restée accrochée, pliée le long de sa nervure
+                    t, l = r.uniform(0, 6.28), r.uniform(0.60, 0.85) * s
+                    f_ = lambda a, c, z_: (a * l * math.cos(t) - c * l * math.sin(t), a * l * math.sin(t) + c * l * math.cos(t), z_ * s)
+                    V = [f_(0, 0, 0.53), f_(0.35, 0.17, 0.60), f_(0.35, 0, 0.555), f_(0.35, -0.17, 0.59), f_(0.72, 0.13, 0.55), f_(0.72, 0, 0.515), f_(0.72, -0.13, 0.54), f_(1.02, 0, 0.43)]
+                    mb.raw(V, [(0, 2, 1), (0, 3, 2), (1, 2, 5, 4), (2, 3, 6, 5), (4, 5, 7), (5, 6, 7)], ["TN_Leaf_Core"] * 6)
                 if queue:                                                 # le pédoncule vert, en étoile, bouche le creux
                     V = [(0.0, 0.0, 0.43 * s)]
                     for i in range(10):

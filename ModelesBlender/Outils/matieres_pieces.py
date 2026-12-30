@@ -37,7 +37,7 @@ PLUS = {
     "TN_Alu_Coffre": dict(base="Trim_Metal_Nu", classe="lisse", teinte=(0.84, 0.85, 0.86), rug=0.05),
     "TN_Shutter_Alu": dict(base="Trim_Metal_Peint"), "TN_Shutter_PVC": dict(base="Trim_Lisse", classe="lisse"),
     "TN_Metal_Clim": dict(rug=-0.17),                                     # laque d'usine : satinée, elle garde un reflet
-    "TN_Plastic_Blue": dict(rug=-0.13), "TN_Linen_White": dict(rug=-0.16), "TN_Linen_Red": dict(rug=-0.16),      # linge mouillé : plus foncé, il luit
+    "TN_Plastic_Blue": dict(rug=-0.13), "TN_Linen_White": dict(rug=-0.08), "TN_Linen_Red": dict(rug=-0.08), "TN_Linen_Stripes": dict(rug=-0.08), "TN_Linen_Check": dict(rug=-0.08), "TN_Soap_Foam": dict(rug=-0.15),      # linge mouillé : plus foncé, il luit
     "TN_Agave": dict(rug=0.12), "TN_Cactus": dict(rug=0.18),
 }
 FAIT = {}
@@ -84,7 +84,7 @@ USE = {
     "plante": (None, 1.0, 0.9, 0.0, 0.0, 0.70, 0.0, 0.05), "brut": (None, 1.0, 0.9, 0.0, 0.0, 0.65, 0.40, 0.18),
 }
 EPAISSEUR = {"metal": 0.0010, "bois": 0.0015, "mineral": 0.0030}            # mètres : plusieurs couches de peinture, un enduit de 3 mm
-LIQUIDES = {"TN_Water": (0.02, 0.07, 0.07), "TN_Water_Soap": (0.17, 0.25, 0.27), "TN_Huile": (0.34, 0.15, 0.02), "TN_The": (0.25, 0.13, 0.02)}
+LIQUIDES = {"TN_Water": (0.02, 0.07, 0.07), "TN_Water_Soap": (0.23, 0.30, 0.31), "TN_Huile": (0.34, 0.15, 0.02), "TN_The": (0.25, 0.13, 0.02)}
 SANS_PEINTURE = {"Trim_Metal_Nu", "Trim_Rouille", "Trim_Bois_Brut", "Trim_Beton", "Trim_Pierre", "Trim_Marbre"}
 PAR_NATURE = {"Trim_Rouille", "Trim_Bois_Brut", "Trim_Beton", "Trim_Pierre", "Trim_Marbre", "Shutter_Rusty", "Corrugated_Old"}      # rien dessous : rouillé, brut ou massif par nature
 SANS_ROUILLE = {"TN_Metal_Brass", "TN_Net"}
@@ -150,6 +150,17 @@ def _finir(n, b, L, i, c, fort=1.0, poussiere=None):
         c = n.mix(n.math("MULTIPLY", aur, I["Douce"], borne=True), c, n.mix(1.0, c, (0.52, 0.44, 0.35), "MULTIPLY"))
         fond_ = n.math("SUBTRACT", 1.0, n.pas(_plis(n, "Froisse", "png", 0.60), 0.18, 0.46))      # crasse au creux des plis cassés
         c = n.mix(n.math("MULTIPLY", n.math("MULTIPLY", fond_, n.mixf(tendu, 0.12, 0.34)), I["Douce"]), c, n.mix(1.0, c, (0.60, 0.55, 0.48), "MULTIPLY"))
+    lin = s == "tissu" and i["cle"].startswith("TN_Linen_")
+    if lin:                                                              # linge de lessive : gorgé d'eau en bas, plus foncé et luisant ; il sèche vers le haut
+        tc, xyz = n._n("ShaderNodeTexCoord"), n._n("ShaderNodeSeparateXYZ")
+        n._l(tc.outputs["Object"], xyz.inputs[0])
+        h_ = n.math("ADD", xyz.outputs[2], n.math("MULTIPLY", n.math("SUBTRACT", bruit(n, 0.35, canal=1), 0.5), 0.05))
+        mouille = n.math("SUBTRACT", 1.0, n.pas(h_, 0.158, 0.215))
+        if "Stripes" in i["cle"]:                                         # torchon sorti de l'eau : trempé partout, un peu moins par plages
+            mouille = n.math("SUBTRACT", 0.95, n.math("MULTIPLY", n.pas(bruit(n, 0.45, canal=1), 0.40, 0.80), 0.50))
+        c = n.mix(mouille, c, n.mix(1.0, c, (0.43, 0.43, 0.46), "MULTIPLY"))
+        casse = _plis(n, "Froisse", "png", 0.22)                          # petits plis cassés du linge essoré
+        c = n.mix(n.math("MULTIPLY", n.math("SUBTRACT", 1.0, n.pas(casse, 0.20, 0.50)), 0.30), c, n.mix(1.0, c, (0.66, 0.66, 0.68), "MULTIPLY"))
     des, gain, dr, eca, halo, cra, eau, pou = USE[s]
     trace = filets = None
     if s in ("metal", "lisse") and i["cle"] not in ("TN_Screen_Off",):       # panneaux lisses dehors : traînées de pluie
@@ -255,6 +266,13 @@ def _finir(n, b, L, i, c, fort=1.0, poussiere=None):
         x_sortie = y.outputs[0]
         lustre = n.math("SUBTRACT", bruit(n, 0.62, canal=0, carte=groupes.UV2), 0.5)      # peinture ternie par plaques, lustrée ailleurs
         n._l(n.math("ADD", u.outputs["Rugosite"], n.math("MULTIPLY", lustre, 0.34), borne=True), b.inputs["Roughness"])
+    if lin:
+        y = n._n("ShaderNodeBump")
+        y.inputs["Strength"].default_value, y.inputs["Distance"].default_value = 1.0, 0.0045
+        n._l(casse, y.inputs["Height"])
+        n._l(x_sortie, y.inputs["Normal"])
+        x_sortie = y.outputs[0]
+        n._l(n.math("SUBTRACT", u.outputs["Rugosite"], n.math("MULTIPLY", mouille, 0.36), borne=True), b.inputs["Roughness"])
     if toile:                                                            # vrais plis, relevés sur une toile simulée
         y = n._n("ShaderNodeBump")
         y.inputs["Strength"].default_value, y.inputs["Distance"].default_value = 1.0, groupes.fiche("_Plis")["profondeur_mm"] / 1000 * PLIS
@@ -270,7 +288,7 @@ def _finir(n, b, L, i, c, fort=1.0, poussiere=None):
         n._l(n.math("MULTIPLY", L("Metal"), u.outputs["Peinture"]), b.inputs["Metallic"])
 
 
-def _traverser(n, b, o):
+def _traverser(n, b, o, part=0.50):
     """Toile : la lumière passe à travers, sans rien laisser voir derrière. Carte d'épaisseur commune : claire où elle passe, sombre sur les ourlets, les coutures et les plis."""
     uv, t = n._n("ShaderNodeUVMap"), n._n("ShaderNodeTexImage")
     uv.uv_map = groupes.UVTISSU
@@ -290,7 +308,7 @@ def _traverser(n, b, o):
     d, m = n._n("ShaderNodeBsdfTranslucent"), n._n("ShaderNodeMixShader")
     n._l(b.inputs["Base Color"].links[0].from_socket, d.inputs["Color"])
     n._l(y.outputs[0], d.inputs["Normal"])
-    n._l(n.math("MULTIPLY", t.outputs[0], 0.50), m.inputs[0])
+    n._l(n.math("MULTIPLY", t.outputs[0], part), m.inputs[0])
     n._l(b.outputs[0], m.inputs[1])
     n._l(d.outputs[0], m.inputs[2])
     n._l(m.outputs[0], o.inputs["Surface"])
@@ -345,10 +363,13 @@ def materiau(cle):
         n._l(L("Normal"), x.inputs["Color"])
         n._l(x.outputs[0], b.inputs["Normal"])
         b.inputs["IOR"].default_value = 1.33
-        if cle == "TN_Water_Soap":                                       # eau de lessive : trouble, avec des îlots de mousse
-            f = n.math("MULTIPLY", n.pas(bruit(n, 0.90, canal=0), 0.46, 0.66), 0.75)
-            n._l(n.mix(f, LIQUIDES[cle], (0.78, 0.80, 0.80)), b.inputs["Base Color"])
-            n._l(n.mixf(f, 0.05, 0.62), b.inputs["Roughness"])
+        if cle == "TN_Water_Soap":                                       # eau de lessive : claire ; la mousse est en vraies bulles
+            for q in ("Roughness", "Normal"):                             # surface lisse qui reflète : les rides sont dans la forme
+                for l in list(b.inputs[q].links):
+                    m.node_tree.links.remove(l)
+            b.inputs["Roughness"].default_value = 0.03
+            b.inputs["Alpha"].default_value = 0.46                        # à peine laiteuse : on voit le fond et le linge sous l'eau
+            b.inputs["Specular IOR Level"].default_value = 1.0
     elif g == "carte":
         plante = "Leaf" in i["base"] or i["base"].startswith("Ram_") or i["base"] == "Flower"
         L = Lecture(n, i["base"], K2, echelle=(i["taille"] or JEUX[i["jeu"]]["taille"]) / groupes.fiche(i["base"])["taille_m"][0])
@@ -385,7 +406,7 @@ def materiau(cle):
             c = n.mix(1.0, c, (0.75, 0.72, 0.68), "MULTIPLY")
         _finir(n, b, L, i, c, poussiere=0.0 if g == "interieur" else None)
         if i["base"].startswith("Fabric_"):
-            _traverser(n, b, o)
+            _traverser(n, b, o, 0.10 if "Linen" in cle and "Fabric" not in cle else 0.50)      # linge mouillé et double : presque rien ne passe
     FAIT[cle] = m
     return m
 
@@ -445,6 +466,12 @@ def scan(cle):
     c = n.mix(1.0, c, groupes.n_gris(n, oc), "MULTIPLY")
     I = grp(n, groupes.intensite()).outputs
     r, me = L("Rugosite"), L("Metal")
+    if nom in ("citron", "pomme", "figue", "oignon"):                     # chaque fruit a sa nuance : plus mûr, plus pâle, plus ou moins luisant
+        vc = n._n("ShaderNodeVertexColor")
+        vc.layer_name = groupes.COUCHE
+        c = n.mix(1.0, c, n.mix(n.pas(vc.outputs["Alpha"], 0.15, 0.85), *(((0.80, 0.46, 0.50), (1.06, 1.24, 1.0)) if nom == "citron" else ((0.52, 0.46, 0.50), (1.14, 1.26, 1.10)))), "MULTIPLY")
+        r = n.math("ADD", r, n.math("ADD", 0.0 if nom == "oignon" else 0.13, n.math("MULTIPLY", n.math("SUBTRACT", bruit(n, 0.21, canal=0), 0.5), 0.34)), borne=True)
+        b.inputs["Specular IOR Level"].default_value = 0.36               # peau cireuse, pas vernie
     if cle == "TN_Scan_rocher":                                                  # rocaille d'une fontaine (eau à 42 cm du sol) : pierre mouillée, voile d'algues, dépôt de calcaire au-dessus
         tc, xyz = n._n("ShaderNodeTexCoord"), n._n("ShaderNodeSeparateXYZ")
         n._l(tc.outputs["Object"], xyz.inputs[0])
@@ -459,8 +486,8 @@ def scan(cle):
     if nom == "jerrican":                                                # bidon et bouchon de plastique : rien de métallique
         me = None
         r = n.math("ADD", r, 0.10, borne=True)
-    if nom == "oignon":                                                  # pelure sèche : mate, à peine satinée
-        r = n.math("ADD", n.math("MULTIPLY", r, 0.5), 0.42, borne=True)
+    if nom == "oignon":                                                  # pelure sèche et fine : elle luit un peu
+        r = n.math("ADD", n.math("MULTIPLY", r, 0.5), 0.24, borne=True)
     if cle == "TN_Scan_tomate":                                          # une tomate essuyée brille, sa voisine garde de la poussière
         r = n.math("ADD", r, n.math("MULTIPLY", bruit(n, 0.33, canal=1), 0.30), borne=True)
     if L("Usure"):                                                       # rouille et éclats sortis de la photo (separer_scans.py) : la rouille commune, là où le masque le dit

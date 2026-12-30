@@ -226,24 +226,28 @@ def nappe(nom, depart, fixe, ampleur=(1.0, 1.0), borne=None, raideur=1.0, coutur
     return a
 
 
-def froisse(nom, L, H, serre, rayon, bosse, raideur=8, duree=1.0, gravite=3.0, amp=0.02, fond=0.118):
-    """Linge chiffonné tombé dans une bassine (centre 0, 0) : trop de tissu pour la place, il fait de vrais plis. L, H : le linge à plat."""
+def froisse(nom, C, serre, rayon, raideur=8.0, n=14, haut=0.055, fond=0.122, duree=1.3):
+    """Linge carré (C à plat) qui trempe dans une bassine (centre 0, 0) : tassé, il se plisse sur le linge du dessous (n bosses) ; ses bords plongent sous l'eau, seules les bosses dépassent."""
     r = _hasard(nom)
-    O = [(r.uniform(0, 6.28), r.uniform(14, 40), r.uniform(0, 6.28)) for _ in range(9)]
+    B = []
+    for _ in range(n):
+        q, a = rayon * 0.80 * math.sqrt(r.uniform(0, 1)), r.uniform(0, 6.28)
+        B.append((q * math.cos(a), q * math.sin(a), r.uniform(0.028, 0.055), r.uniform(0.5, 1)))
+    O = [(r.uniform(0, 6.28), r.uniform(30, 85), r.uniform(0, 6.28)) for _ in range(9)]
 
     def depart(u, v):
-        x, y = (u - 0.5) * L, (v - 0.5) * H
-        z = sum(math.sin((x * math.cos(t) + y * math.sin(t)) * f + p) for t, f, p in O)
-        return x * serre, y * serre, 0.145 + bosse * math.exp(-2 * serre ** 2 * (x * x + y * y) / rayon ** 2) + amp * z / 3
+        x, y, e = (u - 0.5) * C, (v - 0.5) * C, 2 * max(abs(u - 0.5), abs(v - 0.5))
+        return x * serre, y * serre, fond + haut * 0.7 + 0.006 * sum(math.sin((x * math.cos(t) + y * math.sin(t)) * f + p) for t, f, p in O) - 0.05 * max(0, e - 0.7) / 0.3
 
     def borne(x):
-        d = np.hypot(x[:, 0], x[:, 1])
-        m = np.minimum(1, rayon / np.maximum(d, 1e-6))
         x = x.copy()
-        x[:, :2] *= m[:, None]
-        x[:, 2] = np.maximum(x[:, 2], fond + bosse * np.exp(-2.2 * (d * m / rayon) ** 2))
+        d = np.hypot(x[:, 0], x[:, 1])
+        x[:, :2] *= np.minimum(1, rayon / np.maximum(d, 1e-6))[:, None]
+        plafond = 0.196 - 0.070 * np.clip((np.minimum(d, rayon) / rayon - 0.55) / 0.42, 0, 1)
+        sol = fond + haut * np.max([h * np.exp(-((x[:, 0] - a) ** 2 + (x[:, 1] - b) ** 2) / s ** 2) for a, b, s, h in B], 0)
+        x[:, 2] = np.clip(x[:, 2], np.minimum(sol, plafond - 0.006), plafond)
         return x
-    return nappe(nom, depart, lambda u, v: False, ampleur=(1.18, 1.18), borne=borne, raideur=raideur, souple=0.0, duree=duree, gravite=gravite, fin=0.0125, pas=0.016)
+    return nappe(nom, depart, lambda u, v: False, ampleur=(1.12, 1.12), borne=borne, raideur=raideur, souple=0.0, duree=duree, gravite=9.81, fin=0.0115, pas=0.014)
 
 
 def sur_bord(nom, angle, large, pend, rb=0.365, zb=0.1925, ep=0.0165):
@@ -266,7 +270,7 @@ def sur_bord(nom, angle, large, pend, rb=0.365, zb=0.1925, ep=0.0165):
         else:
             q, z = C[-1][0], C[-1][1] - (s - tour)
         pli = max(0.0, 0.55 * math.sin(w * 112 + p[0] + 1.3 * v) + 0.35 * math.sin(w * 187 + p[1] - 2 * v) + 0.25 * math.sin(w * 61 + p[2]))      # crêtes seulement : le creux touche le plastique
-        n = 0.0135 * pli * (0.45 + 0.55 * min(1.0, s / tour))
+        n = 0.0290 * pli * (0.45 + 0.55 * min(1.0, s / tour))
         e = max(0.0, min(1.0, (s / tour - 0.35) / 0.5))                    # crête vers le haut sur le bord, vers l'extérieur ensuite
         a = angle + w / 0.385 + 0.05 * (v - 0.4) * math.sin(p[3])
         q, z = q + n * e, z + n * (1 - e)

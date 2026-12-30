@@ -52,17 +52,14 @@ Tissus (linge, rideaux, bâches, auvents, parasols) :
 | Contrôle technique | Toutes les familles sont passées à leur dernière construction, sauf PLANT : pas revérifiée depuis |
 | Usure séparée, réglage 0 à 1 | Fait |
 | Tissus simulés, épaisseur, vent | Fait, reste à revoir DET_DoorCurtain |
-| Modèles témoins à 12 ou plus, règle actuelle | **5 sur 22** |
+| Modèles témoins à 12 ou plus, règle actuelle | **21 sur 21, au seuil de 11** (palmier provisoire à part) |
 | Extension, planches, bilan | À faire |
 
 **« Reçu au contrôle » n'est pas « validé »** : le contrôle regarde la technique, le juge regarde le réalisme.
 
-**État au 30 décembre 2026, 06:10. Seuil : 11/16 sans aucun 0** (décidé avec l'utilisateur, qui vérifie après coup : **son avis passe avant la note**). Sa page : `docs/Planches_Realistes/VERIFICATION.html`, refaite par `Outils/planche_verif.py`.
+**État au 30 décembre 2026, 06:45. Seuil : 11/16 sans aucun 0** (décidé avec l'utilisateur, qui vérifie après coup : **son avis passe avant la note**). Sa page : `docs/Planches_Realistes/VERIFICATION.html`, refaite par `Outils/planche_verif.py`.
 
-- **18 témoins validés sur 21** (notes dans `docs/Preuves/notes.json`).
-- **SHOP_Stall_Fruit** (10) : vrais fruits entiers, photos en cours.
-- **LIFE_WashBasin** (9) : linge simulé (`tissu.froisse`, `tissu.sur_bord`), eau savonneuse `TN_Water_Soap`, photos en cours.
-- **AWN_Folding_W240** (9) : plis cassés, festons ronds, auréoles, photos en cours.
+- **21 témoins validés sur 21** (notes dans `docs/Preuves/notes.json`).
 - PLANT_Palm_Date_H500 : provisoire, on n'y touche pas.
 - Retouchés après leur note, à revoir en image à la reconstruction : climatiseur, corniche, balcon, porte bleue, fontaine, dalle, garage, terrasse.
 
@@ -88,10 +85,10 @@ Le PC n'a qu'une puce graphique intégrée (AMD). Une photo Cycles prend 13 à 2
 
 ## 6. La suite, dans l'ordre
 
-1. Faire noter SHOP_Stall_Fruit et DET_AC_Split_Large (photos prêtes).
-2. Photos : `bash $T/lot5.sh FAMILLE:NOM …` (cinq photos pour le juge, 800 px, 24 échantillons ; un verrou empêche deux Blender en même temps ; reprend d'après `f4.txt`). Les trois autres preuves après validation : `VUES=fil,sans,propre3`.
-3. Faire noter, corriger, renoter jusqu'à **11** sans aucun 0.
-4. Donner à l'utilisateur une **nouvelle heure de fin** : promise après ce tour de notes.
+1. Fait : les 21 témoins sont validés.
+2. Photos : `bash $T/lot5.sh FAMILLE:NOM …` (cinq photos pour le juge ; un verrou empêche deux Blender en même temps ; reprend d'après `f4.txt`). **Les autres preuves** (`VUES=fil,sans,propre3`, et `10_usure.jpg`) sont à faire après l'étape 5 : elle change l'usure, donc ces images.
+3. Mémoire : sous 3,5 Go libres, Claude Code arrête les rendus. Vérifier avant de lancer.
+4. Donner à l'utilisateur une **nouvelle heure de fin**, mesurée sur la première famille reconstruite.
 5. Couper le réglage d'usure en deux : **le changement est écrit et essayé sur une copie**, `atelier/etape5.py`, à lancer quand aucun Blender ne tourne. Cela change `Usure.blend` : relancer `faire_usure.py`, puis **toute** la bibliothèque et le contrôle.
 6. Étendre à toutes les familles, planches dans `Docs/Planches_Realistes/`, corriger les plus faibles.
 7. Ajouter les **imperfections** décrites dans `Docs/JOURNAL.md` (« Imperfections à ajouter »).
