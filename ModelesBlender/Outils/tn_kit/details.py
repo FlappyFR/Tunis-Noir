@@ -155,12 +155,17 @@ def build(kit):
     add("Cable_Horizontal_3m", mb, ["cable", "electric", "tileable"], dict(length=3.0, axis="X", pivot="start"))
 
     mb = MB()
-    pts = [(x, -0.3, -0.45 * (1 - ((x - 1.5) / 1.5) ** 2)) for x in [i * 0.25 for i in range(13)]]
+    pts = [(x, -0.3, -0.45 * (1 - ((x - 1.5) / 1.5) ** 2)) for x in [i * 0.125 for i in range(25)]]
     mb.polyline(pts, 0.012, "TN_Plastic_Black")
-    pts2 = [(x, -0.33, 0.05 - 0.35 * (1 - ((x - 1.5) / 1.5) ** 2)) for x in [i * 0.25 for i in range(13)]]
+    pts2 = [(x, -0.33, 0.05 - 0.35 * (1 - ((x - 1.5) / 1.5) ** 2)) for x in [i * 0.125 for i in range(25)]]
     mb.polyline(pts2, 0.01, "TN_Plastic_Black")
     for x in (0.0, 3.0):
-        mb.box((x - 0.03, -0.35, -0.03), (x + 0.03, 0.0, 0.07), "TN_Metal_Galva")
+        s = 1 if x == 0 else -1
+        mb.box((x - 0.03, -0.008, -0.05), (x + 0.03, 0.0, 0.09), "TN_Metal_Galva")      # platine vissée, bras cintré, deux isolateurs
+        mb.sweep([(x, -0.006, -0.03), (x, -0.16, -0.028), (x, -0.30, -0.010), (x, -0.335, 0.03), (x, -0.33, 0.07)], 0.009, "TN_Metal_Galva", seg=8)
+        for y, z in ((-0.30, -0.012), (-0.33, 0.045)):
+            with mb.at(x, y, z, ry=90 * s):
+                mb.lathe([(0.010, -0.022), (0.021, -0.018), (0.021, -0.006), (0.013, 0.0), (0.021, 0.006), (0.021, 0.018), (0.010, 0.022)], "TN_Ceramic_White", seg=12)
     add("Cable_Sagging_3m", mb, ["cable", "electric", "sag"], dict(length=3.0, pivot="start"))
 
     # --- Tuyaux / gaines ------------------------------------------------- #
@@ -187,8 +192,13 @@ def build(kit):
     add("Conduit_3m", mb, ["conduit", "gaine", "electric", "tileable"], dict(length=3.0, axis="Z"))
 
     mb = MB()
-    mb.cyl((0, -0.04, 0), (0, -0.04, 1.2), 0.016, "TN_Metal_Galva", seg=8)
-    mb.cyl((0, -0.04, 1.2), (0.6, -0.04, 1.2), 0.016, "TN_Metal_Galva", seg=8)
+    mb.cyl((0, -0.04, 0), (0, -0.04, 1.165), 0.0145, "TN_Metal_Galva", seg=12)
+    mb.sweep([(0, -0.04, 1.145), (0, -0.04, 1.170), (0.009, -0.04, 1.191), (0.030, -0.04, 1.2), (0.055, -0.04, 1.2)], 0.0205, "TN_Metal_Galva", seg=12)      # coude vissé
+    mb.cyl((0.04, -0.04, 1.2), (0.6, -0.04, 1.2), 0.0145, "TN_Metal_Galva", seg=12)
+    for x, z in ((0, 0.25), (0, 0.85), (0.50, 1.2)):                       # colliers et pattes au mur
+        a, b = ((x, -0.04, z - 0.009), (x, -0.04, z + 0.009)) if x == 0 else ((x - 0.009, -0.04, z), (x + 0.009, -0.04, z))
+        mb.cyl(a, b, 0.0185, "TN_Metal_Dark", seg=12)
+        mb.box((x - 0.012, -0.026, z - 0.009), (x + 0.012, 0.0, z + 0.009), "TN_Metal_Dark")
     with mb.at(0.3, -0.04, 1.2):
         mb.lathe([(0.018, -0.05), (0.022, -0.045), (0.03, -0.02), (0.03, 0.02), (0.022, 0.045), (0.018, 0.05)],
                  "TN_Metal_Dark", seg=12)                                      # corps de vanne
@@ -203,7 +213,13 @@ def build(kit):
     mb = MB()
     mb.rbox((-0.25, -0.2, 0), (0.25, 0.0, 0.6), "TN_Plastic_White", r=0.025, seg=4)
     mb.rbox((-0.22, -0.205, 0.05), (0.22, -0.2, 0.55), "TN_Plastic_White", r=0.02, seg=4)
-    mb.rbox((-0.08, -0.21, 0.32), (0.08, -0.2, 0.42), "TN_Glass", r=0.01)
+    mb.rbox((-0.09, -0.212, 0.29), (0.09, -0.2, 0.44), "TN_Metal_Dark", r=0.012)      # hublot : cadran, chiffres, disque rouge
+    mb.box((-0.076, -0.2135, 0.304), (0.076, -0.212, 0.426), "TN_Plastic_White")
+    for i in range(6):
+        mb.box((-0.062 + i * 0.021, -0.2150, 0.372), (-0.045 + i * 0.021, -0.2135, 0.402), "TN_Plastic_Red" if i == 5 else "TN_Plastic_Black")
+        mb.box((-0.0565 + i * 0.021, -0.2154, 0.379), (-0.0525 + i * 0.021, -0.2150, 0.395), "TN_Plastic_White")
+    mb.box((-0.050, -0.2150, 0.326), (0.050, -0.2135, 0.334), "TN_Metal_Galva")
+    mb.box((0.006, -0.2154, 0.326), (0.016, -0.2150, 0.334), "TN_Plastic_Red")
     mb.cyl((-0.17, -0.205, 0.11), (-0.17, -0.214, 0.11), 0.02, "TN_Metal_Dark", seg=14)   # serrure triangle
     add("ElectricMeterBox", mb, ["meter", "electric", "ground_only"], dict(z_default=1.2))
 
@@ -232,9 +248,14 @@ def build(kit):
     mb.sweep([(0, -0.02, 0.0), (0, -0.1, 0.01), (0, -0.17, 0.0), (0, -0.21, -0.03), (0, -0.22, -0.01)],
              0.012, "TN_Metal_Dark", seg=10)                                    # crosse cintrée
     with mb.at(0, -0.22, -0.18):
-        mb.lathe([(0.06, 0.0), (0.08, 0.15), (0.03, 0.17)], "TN_Glass_Frosted", seg=10)
-        mb.lathe([(0.03, 0.04), (0.03, 0.12)], "TN_Light_Emissive", seg=8)
-        mb.lathe([(0.1, 0.17), (0.06, 0.22), (0.01, 0.24)], "TN_Metal_Dark", seg=10)
+        mb.lathe([(0.058, 0.004), (0.078, 0.152)], "TN_Glass", seg=6, cap0=False, cap1=False, smooth=False)
+        mb.lathe([(0.0, -0.012), (0.030, -0.006), (0.063, 0.0), (0.063, 0.008), (0.0, 0.008)], "TN_Metal_Dark", seg=6, smooth=False)
+        for i in range(6):                                                    # six montants tiennent les verres et portent le chapeau
+            a = math.pi / 3 * i
+            mb.rod((0.060 * math.cos(a), 0.060 * math.sin(a), 0.0), (0.081 * math.cos(a), 0.081 * math.sin(a), 0.158), 0.006, 0.006, "TN_Metal_Dark")
+        mb.lathe([(0.084, 0.150), (0.084, 0.160), (0.0, 0.162)], "TN_Metal_Dark", seg=6, smooth=False)
+        mb.lathe([(0.012, 0.150), (0.013, 0.120), (0.024, 0.095), (0.029, 0.072), (0.024, 0.050), (0.0, 0.040)], "TN_Light_Emissive", seg=12)      # ampoule
+        mb.lathe([(0.1, 0.160), (0.098, 0.168), (0.055, 0.205), (0.030, 0.218), (0.012, 0.226), (0.012, 0.24)], "TN_Metal_Dark", seg=6, smooth=False)
     add("WallLight_Lantern", mb, ["light", "entrance"], dict(z_default=2.3, emissive=True))
 
     mb = MB()
@@ -244,7 +265,11 @@ def build(kit):
 
     mb = MB()
     mb.rbox((-0.18, -0.1, 0), (0.18, 0.0, 0.3), "TN_Metal_Painted", r=0.02, seg=4)
-    mb.rbox((-0.14, -0.105, 0.21), (0.14, -0.1, 0.24), "TN_Metal_Dark", r=0.012)   # fente
+    mb.box((-0.135, -0.1012, 0.205), (0.135, -0.0995, 0.238), "TN_Plastic_Black")   # fente, et son volet entrouvert
+    mb.beam((-0.14, -0.104, 0.240), (0.14, -0.104, 0.240), 0.006, 0.006, "TN_Metal_Galva")
+    mb.quads([((-0.138, -0.124, 0.212), (0.138, -0.124, 0.212), (0.138, -0.103, 0.243), (-0.138, -0.103, 0.243))], "TN_Metal_Painted")
+    mb.rbox((-0.15, -0.1035, 0.025), (0.15, -0.1, 0.185), "TN_Metal_Painted", r=0.012)   # porte
+    mb.box((-0.07, -0.1055, 0.125), (0.05, -0.1035, 0.160), "TN_Plastic_White")   # étiquette du nom
     mb.rbox((-0.19, -0.11, 0.3), (0.19, 0.01, 0.32), "TN_Metal_Painted", r=0.01, plane="XY")
     mb.cyl((0.12, -0.1, 0.08), (0.12, -0.108, 0.08), 0.011, "TN_Metal_Galva", seg=12)  # serrure
     add("Mailbox", mb, ["mailbox", "entrance", "ground_only"], dict(z_default=1.1))
@@ -252,7 +277,11 @@ def build(kit):
     mb = MB()
     mb.rbox((-0.11, -0.01, 0), (0.11, 0.0, 0.16), "TN_Plastic_White", r=0.03, seg=4)
     mb.rbox((-0.1, -0.012, 0.01), (0.1, -0.01, 0.15), "TN_Tile_Deco", r=0.025, seg=4)
-    mb.rbox((-0.04, -0.014, 0.04), (0.04, -0.012, 0.12), "TN_Plastic_White", r=0.01)
+    mb.rbox((-0.068, -0.014, 0.030), (0.068, -0.012, 0.130), "TN_Plastic_White", r=0.012)
+    from .aides import fer, souple
+    B = "TN_Plastic_Blue"                                                  # 27, peint à la main
+    fer(mb, souple([(-0.050, 0.098), (-0.044, 0.111), (-0.028, 0.115), (-0.013, 0.107), (-0.011, 0.093), (-0.022, 0.075), (-0.040, 0.057), (-0.050, 0.047)], 3) + [(-0.008, 0.047)], 0.010, B, y=-0.0145, d=0.0015)
+    fer(mb, [(0.008, 0.112), (0.050, 0.112)] + souple([(0.050, 0.112), (0.036, 0.088), (0.027, 0.066), (0.023, 0.043)], 3)[1:], 0.010, B, y=-0.0145, d=0.0015)
     add("HouseNumber_Plate", mb, ["number", "entrance", "ground_only"], dict(z_default=2.0, text_slot=True))
 
     # --- Auvents --------------------------------------------------------- #
@@ -309,7 +338,9 @@ def build(kit):
 
     mb = MB()
     mb.box((-0.6, -0.1, 0), (0.6, 0.0, 0.5), "TN_Metal_Painted")
-    mb.box((-0.62, -0.12, 0.5), (0.62, 0.0, 0.53), "TN_Metal_Painted")
+    for a, b in (((-0.62, -0.12), (0.62, -0.09)), ((-0.62, -0.02), (0.62, 0.0)), ((-0.62, -0.09), (-0.59, -0.02)), ((0.59, -0.09), (0.62, -0.02))):
+        mb.box((a[0], a[1], 0.5), (b[0], b[1], 0.53), "TN_Metal_Painted")
+    mb.grid([[(-0.59 + 1.18 * i / 10, y, 0.508 + 0.008 * math.sin(i * 2.3 + y * 40)) for i in range(11)] for y in (-0.09, -0.055, -0.02)], "TN_Soil")      # terre
     add("Planter_Box", mb, ["planter", "balcony_prop"], dict(placement="railing_or_sill"))
 
     mb = MB()

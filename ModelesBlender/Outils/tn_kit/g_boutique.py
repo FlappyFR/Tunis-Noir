@@ -240,21 +240,28 @@ def chicha(mb, mat="TN_Glass_Frosted"):
 
 def service(mb, kind):
     if kind == "The":                                                          # plateau, théière, verres à thé
-        mb.lathe([(0.0, 0.0), (0.18, 0.0), (0.20, 0.02), (0.19, 0.02), (0.17, 0.008), (0.0, 0.008)], "TN_Metal_Brass", seg=18, cap0=False, cap1=False)
+        mb.lathe([(0.0, 0.0), (0.18, 0.0), (0.20, 0.02), (0.19, 0.02), (0.17, 0.008), (0.0, 0.008)], "TN_Metal_Brass", seg=32, cap0=False, cap1=False)
         with mb.at(0.05, 0.04, 0.008):
-            mb.lathe([(0.035, 0), (0.05, 0.03), (0.045, 0.07), (0.025, 0.10), (0.03, 0.105), (0.0, 0.14)], "TN_Metal_Painted", seg=12)
-            mb.sweep([(-0.045, 0, 0.03), (-0.08, 0, 0.06), (-0.095, 0, 0.10)], 0.008, "TN_Metal_Painted", seg=5)
-            mb.sweep([(0.035, 0, 0.09), (0.075, 0, 0.08), (0.07, 0, 0.03), (0.045, 0, 0.025)], 0.005, "TN_Metal_Painted", seg=5)
+            mb.lathe([(0.033, 0), (0.044, 0.010), (0.050, 0.030), (0.049, 0.052), (0.042, 0.075), (0.030, 0.095), (0.030, 0.100), (0.026, 0.110), (0.012, 0.122), (0.005, 0.126), (0.008, 0.133), (0.0, 0.14)], "TN_Metal_Painted", seg=20)
+            mb.sweep([(-0.045, 0, 0.032), (-0.062, 0, 0.040), (-0.075, 0, 0.058), (-0.083, 0, 0.080), (-0.095, 0, 0.100)], 0.010, "TN_Metal_Painted", seg=8, r_end=0.005)
+            mb.sweep([(0.033, 0, 0.090), (0.055, 0, 0.096), (0.073, 0, 0.086), (0.078, 0, 0.064), (0.070, 0, 0.042), (0.047, 0, 0.026)], 0.005, "TN_Metal_Painted", seg=7)
         for x, y in ((-0.09, -0.06), (-0.02, -0.10), (0.07, -0.09)):
             with mb.at(x, y, 0.008):
-                mb.lathe([(0.017, 0), (0.02, 0.07)], "TN_Glass_Frosted", seg=9)
-                mb.cyl((0, 0, 0.004), (0, 0, 0.05), 0.0165, "TN_The", seg=9)
+                mb.lathe([(0.016, 0), (0.0185, 0.02), (0.0165, 0.035), (0.0205, 0.07)], "TN_Glass", seg=16, cap1=False)
+                mb.lathe([(0.0145, 0.004), (0.0170, 0.02), (0.0150, 0.035), (0.0170, 0.053)], "TN_The", seg=16)
     elif kind == "Cafe":
         for x in (-0.09, 0.09):
             with mb.at(x, 0, 0):
-                mb.lathe([(0.055, 0), (0.06, 0.012), (0.02, 0.012), (0.03, 0.03), (0.035, 0.06), (0.03, 0.06), (0.028, 0.05), (0.0, 0.05)], "TN_Ceramic_White", seg=14, cap1=False)
+                mb.lathe([(0.030, 0), (0.034, 0.003), (0.056, 0.010), (0.060, 0.013), (0.054, 0.013), (0.030, 0.007), (0.0, 0.007)], "TN_Ceramic_White", seg=24, cap1=False)      # soucoupe
+                mb.lathe([(0.020, 0.007), (0.026, 0.014), (0.032, 0.030), (0.0345, 0.052), (0.035, 0.060), (0.032, 0.060), (0.031, 0.049)], "TN_Ceramic_White", seg=22, cap1=False)
+                mb.lathe([(0.0309, 0.0495), (0.0, 0.0495)], "TN_The", seg=22, cap0=False, cap1=False)
+                k = 1 if x > 0 else -1
+                mb.sweep([(k * 0.032, 0, 0.050), (k * 0.045, 0, 0.052), (k * 0.052, 0, 0.041), (k * 0.046, 0, 0.028), (k * 0.029, 0, 0.022)], 0.0032, "TN_Ceramic_White", seg=7)      # anse
+                mb.sweep([(-0.030, -0.040, 0.0135), (0.010, -0.043, 0.0145), (0.032, -0.036, 0.0150)], 0.0022, "TN_Alu_Frame", seg=5)      # petite cuillère
         with mb.at(0, 0.12, 0):
-            mb.lathe([(0.035, 0), (0.04, 0.03), (0.03, 0.03), (0.028, 0.012), (0.0, 0.012)], "TN_Glass_Frosted", seg=10, cap1=False)
+            mb.lathe([(0.040, 0), (0.044, 0.004), (0.044, 0.026), (0.040, 0.030), (0.034, 0.026), (0.032, 0.008), (0.0, 0.007)], "TN_Glaze_Brown", seg=22, cap1=False)      # cendrier, deux mégots
+            for a, b in (((-0.018, 0.010), (0.012, 0.016)), ((0.006, -0.018), (0.030, -0.030))):
+                mb.cyl((a[0], a[1], 0.011), (b[0], b[1], 0.013 if b[0] < 0.02 else 0.031), 0.0036, "TN_Plastic_White", seg=7)
     else:                                                                       # assiette de poisson, pain, bouteille d'eau
         mb.lathe([(0.09, 0), (0.14, 0.018), (0.135, 0.02), (0.085, 0.008), (0.0, 0.008)], "TN_Ceramic_White", seg=18, cap1=False)
         poisson(mb, (-0.11, 0, 0.016), 0.22, 0.0, "daurade")
@@ -497,7 +504,8 @@ def charrette(mb, kind):
         mb.box((a[0], a[1], 0.68), (b[0], b[1], 0.86), m)
     for s in (-1, 1):
         with mb.at(0.15, s * 0.50, 0.38):
-            mb.sweep([(0.36 * math.cos(2 * PI * i / 18), 0, 0.36 * math.sin(2 * PI * i / 18)) for i in range(18)], 0.022, "TN_Rubber", seg=6, closed=True)
+            mb.sweep([(0.36 * math.cos(2 * PI * i / 40), 0, 0.36 * math.sin(2 * PI * i / 40)) for i in range(40)], 0.022, "TN_Rubber", seg=6, closed=True)
+            mb.sweep([(0.334 * math.cos(2 * PI * i / 40), 0, 0.334 * math.sin(2 * PI * i / 40)) for i in range(40)], 0.009, G, seg=4, closed=True)
             for i in range(8):
                 a = 2 * PI * i / 8
                 mb.rod((0, 0, 0), (0.35 * math.cos(a), 0, 0.35 * math.sin(a)), 0.012, 0.012, G)

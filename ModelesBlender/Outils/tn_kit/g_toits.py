@@ -179,7 +179,8 @@ def chauffe_eau_solaire(mb):
     a = math.radians(38)
     with mb.at(0, 0, 0.12, rx=38):
         mb.box((-0.95, 0, 0), (0.95, 1.9, 0.09), "TN_Alu_Frame")
-        mb.box((-0.91, 0.04, 0.09), (0.91, 1.86, 0.094), "TN_Solar_Panel")
+        roofs.capteur(mb, -0.95, 0.0, 0.0, 1.9, 0.09)                              # deux capteurs d'eau chaude, sans cellules
+        roofs.capteur(mb, 0.0, 0.95, 0.0, 1.9, 0.09)
     zt = 0.12 + 1.9 * math.sin(a)
     yt = 1.9 * math.cos(a)
     mb.cyl((-0.85, yt + 0.12, zt + 0.22), (0.85, yt + 0.12, zt + 0.22), 0.27, "TN_Metal_White", seg=16)
@@ -368,12 +369,12 @@ def bassine_terrasse(mb, kind):
             R = []
             for j in range(41):
                 t = j / 40
-                a, q = 2 * PI * 2.6 * t + 0.4, (0.035 + 0.155 * t) * serre + 0.004 * math.sin(9 * t + 4 * x)
-                R.append((x + 0.02 * math.sin(a) * (i in (0, 8)), 0.22 + 1.06 * q * math.cos(a), max(0.030, 0.205 + q * math.sin(a) * (1.0 if math.sin(a) > 0 else 0.92))))
+                a, q = 2 * PI * 2.6 * t + 0.4, (0.035 + 0.180 * t) * serre + 0.004 * math.sin(9 * t + 4 * x)
+                R.append((x + 0.02 * math.sin(a) * (i in (0, 8)), 0.22 + 0.95 * q * math.cos(a), max(0.030, 0.205 + q * math.sin(a) * (1.0 if math.sin(a) > 0 else 0.92))))
             L.append(R)
         mb.grid(L, "TN_Fabric_Stripes", thick=0.052)
         for x in (0.3, 0.8):
-            mb.sweep([(x, 0.22 + 0.186 * math.cos(2 * PI * k / 18), 0.206 + 0.180 * math.sin(2 * PI * k / 18)) for k in range(18)], 0.007, "TN_Rope", seg=6, closed=True)
+            mb.sweep([(x, 0.22 + 0.200 * math.cos(2 * PI * k / 18), 0.214 + 0.206 * math.sin(2 * PI * k / 18)) for k in range(18)], 0.007, "TN_Rope", seg=6, closed=True)
 
 
 # --------------------------------------------------------------------------- #

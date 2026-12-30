@@ -94,15 +94,24 @@ def drapeau(mb, forme, fond="TN_Metal_White", d=0.7):
         jonc(q)
     elif forme == "Croix":                                                     # croix de pharmacie, lumineuse
         q = d / 3
-        mb.box((-0.08, cy - d / 2, 0.27 - d / 2 - q / 2), (0.08, cy + d / 2, 0.27 - d / 2 + q / 2), "TN_Metal_Green")
-        mb.box((-0.08, cy - q / 2, 0.27 - d), (0.08, cy + q / 2, 0.27), "TN_Metal_Green")
+        zc = 0.27 - d / 2
+        X = [(1, 3), (1, 1), (3, 1), (3, -1), (1, -1), (1, -3), (-1, -3), (-1, -1), (-3, -1), (-3, 1), (-1, 1), (-1, 3)]
+        for a, b in (((-3, -1), (3, 1)), ((-1, 1), (1, 3)), ((-1, -3), (1, -1))):      # caisson d'un seul dessin, sans morceaux qui se croisent
+            mb.box((-0.08, cy + a[0] * q / 2, zc + a[1] * q / 2), (0.08, cy + b[0] * q / 2, zc + b[1] * q / 2), "TN_Metal_Green")
         for s in (-1, 1):
-            mb.box((s * 0.08, cy - d / 2 + 0.03, 0.27 - d / 2 - q / 2 + 0.03), (s * 0.086, cy + d / 2 - 0.03, 0.27 - d / 2 + q / 2 - 0.03), "TN_Light_Emissive")
+            e = q / 2 - 0.022
+            for a, b in (((-q * 1.5 + 0.022, -e), (q * 1.5 - 0.022, e)), ((-e, e), (e, q * 1.5 - 0.022)), ((-e, -q * 1.5 + 0.022), (e, -e))):
+                mb.box((min(s * 0.079, s * 0.083), cy + a[0], zc + a[1]), (max(s * 0.079, s * 0.083), cy + b[0], zc + b[1]), "TN_Plastic_Black")
+            for w in (0.040, 0.072):                                           # deux filets de diodes vertes
+                f = lambda u: (abs(u) * q / 2 - w) * (1 if u > 0 else -1)
+                mb.sweep([(s * 0.085, cy + f(a), zc + f(b)) for a, b in X], 0.0055, "TN_Led_Green", seg=5, closed=True)
         return []
     elif forme == "Barbier":                                                   # bloc cylindrique rayé
-        mb.cyl((0, cy, -0.45), (0, cy, 0.22), 0.09, "TN_Fabric_Stripes", seg=14)
+        for b in range(6):                                                     # bandes en spirale : rouge, blanc, bleu, blanc…
+            m = ("TN_Plastic_Red", "TN_Plastic_White", "TN_Plastic_Blue")[b % 3]
+            mb.grid([[(0.088 * math.cos(a), cy + 0.088 * math.sin(a), -0.45 + 0.67 * k / 14) for a in [2 * PI * (b + j / 4) / 6 + 2.2 * PI * k / 14 for j in range(5)]] for k in range(15)], m)
         for z in (-0.49, 0.22):
-            mb.cyl((0, cy, z), (0, cy, z + 0.05), 0.105, "TN_Metal_White", seg=14)
+            mb.cyl((0, cy, z), (0, cy, z + 0.05), 0.105, "TN_Metal_White", seg=22)
         return []
     else:
         mb.box((-0.026, cy - d / 2 + 0.006, 0.276 - d * 0.7), (0.026, cy + d / 2 - 0.006, 0.264), fond)
@@ -311,10 +320,10 @@ def feu(mb, potence=False):
         mb.rbox((x - 0.14, y - 0.10, z), (x + 0.14, y + 0.06, z + 0.9), J, r=0.03, seg=2)
         for i, m in enumerate(("TN_Plastic_Green", "TN_Plastic_Orange", "TN_Plastic_Red")):
             c = z + 0.16 + i * 0.29
-            mb.cyl((x, y - 0.12, c), (x, y - 0.10, c), 0.10, "TN_Plastic_Black", seg=16)
-            mb.dome((x, y - 0.12, c), 0.085, m, h=0.02, seg=14, steps=2)
-            v = [(x - 0.10 * math.cos(PI * j / 6), y - 0.12, c + 0.10 * math.sin(PI * j / 6)) for j in range(7)]
-            mb.grid([v, [(a, b - 0.13, c_ - 0.01) for a, b, c_ in v]], "TN_Plastic_Black", thick=0.004)
+            mb.cyl((x, y - 0.12, c), (x, y - 0.10, c), 0.10, "TN_Plastic_Black", seg=28)
+            mb.dome((x, y - 0.12, c), 0.085, m, h=0.02, seg=28, steps=2)
+            v = [(x - 0.102 * math.cos(1.3 * PI * j / 16 - 0.15 * PI), y - 0.10, c + 0.102 * math.sin(1.3 * PI * j / 16 - 0.15 * PI)) for j in range(17)]
+            mb.grid([v, [(a, b - 0.15 * (0.55 + 0.45 * max(0.0, (c_ - c) / 0.102)), c_ - 0.01) for a, b, c_ in v]], "TN_Plastic_Black", thick=0.004)
             anc.append(ancre(f"Feu{k}_{('Vert', 'Orange', 'Rouge')[i]}", "light", (x, y - 0.13, c)))
     return anc
 
@@ -532,7 +541,23 @@ def borne(mb, kind):
             mb.lathe([(0.07, 0), (0.045, 0.06), (0.04, 0.85), (0.06, 0.88), (0.0, 0.95)], "TN_Metal_White", seg=10) if x == 0 else None
         with mb.at(1.5, 0, 0):
             mb.lathe([(0.07, 0), (0.045, 0.06), (0.04, 0.85), (0.06, 0.88), (0.0, 0.95)], "TN_Metal_White", seg=10)
-        mb.sweep([(1.5 * i / 8, 0, 0.80 - 0.22 * math.sin(PI * i / 8)) for i in range(9)], 0.014, "TN_Metal_White", seg=5)
+        f = lambda t: (0.045 + 1.41 * t, 0, 0.80 - 0.22 * math.sin(PI * t))
+        if mb.lod:
+            mb.sweep([f(i / 10) for i in range(11)], 0.010, "TN_Metal_White", seg=4)
+        else:                                                                 # vrais maillons, un sur deux tourné d'un quart
+            n = 27
+            for i in range(n):
+                a, b = Vector(f(i / n)), Vector(f((i + 1) / n))
+                c, d = (a + b) / 2, (b - a).normalized()
+                k = Vector((0, 1, 0)) if i % 2 else d.cross(Vector((0, 1, 0)))
+                L = (b - a).length / 2 + 0.006
+                P = []
+                for j in range(10):
+                    t = 2 * PI * j / 10
+                    P.append(tuple(c + d * (math.cos(t) * 0.017 + (L - 0.017) * (1 if math.cos(t) > 0 else -1)) + k * (0.016 * math.sin(t))))
+                mb.sweep(P, 0.0055, "TN_Metal_White", seg=5, closed=True)
+            for x in (0.045, 1.455):
+                mb.sweep([(x + (0.022 if x < 1 else -0.022) * math.cos(2 * PI * j / 10), 0, 0.80 + 0.022 * math.sin(2 * PI * j / 10)) for j in range(10)], 0.005, "TN_Metal_White", seg=5, closed=True)
     else:                                                                       # Arceau à vélos ou anti-stationnement
         q = [(0.17 * math.sin(PI / 2 * k / 6), 0.17 * math.cos(PI / 2 * k / 6)) for k in range(7)]      # vrai cintrage de tube
         mb.sweep([(-0.4, 0, 0)] + [(-0.4 + 0.17 - c, 0, 0.65 + s) for s, c in q] + [(0.4 - 0.17 + s, 0, 0.65 + c) for s, c in q] + [(0.4, 0, 0)], 0.024, G, seg=9)
@@ -567,7 +592,14 @@ def poubelle(mb, kind):
         with mb.at(0, 0.28, 0.95, rx=6):
             mb.rbox((-0.29, -0.62, 0.0), (0.29, 0.02, 0.05), "TN_Plastic_Green", r=0.04, seg=2, plane="XY")
         for x in (-0.23, 0.23):
-            mb.cyl((x - 0.025, 0.22, 0.10), (x + 0.025, 0.22, 0.10), 0.10, "TN_Rubber", seg=12)
+            mb.cyl((x - 0.025, 0.22, 0.10), (x + 0.025, 0.22, 0.10), 0.10, "TN_Rubber", seg=20)
+            mb.cyl((x - 0.028, 0.22, 0.10), (x + 0.028, 0.22, 0.10), 0.055, "TN_Plastic_Grey", seg=14)
+            mb.rbox((x - 0.045, 0.265, 0.905), (x + 0.045, 0.325, 0.985), "TN_Plastic_Green", r=0.012, seg=1)      # charnière
+        for x in (-0.13, 0.0, 0.13):                                               # nervures moulées de la face, et bourrelet du bord
+            mb.beam((x * 0.84, -0.262, 0.14), (x, -0.316, 0.84), 0.022, 0.014, "TN_Plastic_Green")
+        for a, b in (((-0.285, -0.335), (0.285, -0.312)), ((-0.285, -0.312), (-0.262, 0.28)), ((0.262, -0.312), (0.285, 0.28))):
+            mb.box((a[0], a[1], 0.895), (b[0], b[1], 0.945), "TN_Plastic_Green")
+        mb.rbox((-0.10, -0.362, 0.955), (0.10, -0.325, 0.985), "TN_Plastic_Green", r=0.010, seg=1)      # prise du couvercle
         mb.tube((-0.22, 0.34, 0.93), (0.22, 0.34, 0.93), 0.016, "TN_Plastic_Green", seg=6)
     elif kind == "Corbeille":
         mb.tube((0, 0.18, 0), (0, 0.18, 1.0), 0.03, "TN_Metal_Dark", step=0.4)
@@ -604,7 +636,7 @@ def reseau(mb, kind):
         an = []
         for i, x in enumerate((-0.65, -0.25, 0.25, 0.65)):
             with mb.at(x, 0, h - 0.25):
-                mb.lathe([(0.012, 0), (0.012, 0.06), (0.045, 0.07), (0.03, 0.10), (0.045, 0.11), (0.03, 0.15), (0.0, 0.16)], "TN_Ceramic_White", seg=8)
+                mb.lathe([(0.012, 0), (0.012, 0.05), (0.040, 0.052), (0.046, 0.060), (0.030, 0.080), (0.030, 0.090), (0.046, 0.105), (0.030, 0.122), (0.030, 0.135), (0.022, 0.155), (0.0, 0.16)], "TN_Ceramic_White", seg=16)
             an.append(ancre(f"Fil{i}", "wire", (x, 0, h - 0.12)))
         return an
     if kind == "PoteauBois":
@@ -613,7 +645,7 @@ def reseau(mb, kind):
         an = []
         for i, x in enumerate((-0.5, 0.0, 0.5)):
             with mb.at(x, 0.08, 6.65):
-                mb.lathe([(0.012, 0), (0.045, 0.05), (0.03, 0.09), (0.0, 0.13)], "TN_Glass_Frosted", seg=8)
+                mb.lathe([(0.012, 0), (0.012, 0.030), (0.046, 0.034), (0.048, 0.046), (0.030, 0.062), (0.030, 0.072), (0.043, 0.084), (0.026, 0.100), (0.024, 0.118), (0.0, 0.13)], "TN_Ceramic_White", seg=16)
             an.append(ancre(f"Fil{i}", "wire", (x, 0.08, 6.76)))
         mb.box((-0.10, -0.24, 5.2), (0.10, -0.10, 5.6), "TN_Metal_Grey")
         return an
@@ -627,8 +659,12 @@ def reseau(mb, kind):
                 mb.box((-0.42 + i * 0.115, s * 0.38, 4.25), (-0.40 + i * 0.115, s * 0.50, 5.05), "TN_Metal_Grey")
         for x in (-0.3, 0.0, 0.3):
             with mb.at(x, 0, 5.2):
-                mb.lathe([(0.05, 0), (0.07, 0.05), (0.045, 0.09), (0.07, 0.14), (0.045, 0.18), (0.06, 0.23), (0.0, 0.3)], "TN_Terracotta", seg=8)
+                mb.lathe([(0.05, 0.0)] + [q for k in range(4) for q in ((0.036, 0.018 + k * 0.058), (0.070, 0.030 + k * 0.058), (0.066, 0.040 + k * 0.058), (0.036, 0.050 + k * 0.058))] + [(0.014, 0.26), (0.014, 0.30), (0.0, 0.30)], "TN_Glaze_Brown", seg=16)
         mb.box((-1.1, -0.05, 7.1), (1.1, 0.05, 7.2), G)
+        for x, u in ((-0.3, -0.8), (0.0, 0.0), (0.3, 0.8)):                      # un câble par borne, jusqu'à son isolateur sur la traverse
+            with mb.at(u, 0, 7.2):
+                mb.lathe([(0.012, 0), (0.012, 0.03), (0.046, 0.034), (0.030, 0.062), (0.043, 0.084), (0.024, 0.118), (0.0, 0.13)], "TN_Ceramic_White", seg=12)
+            mb.sweep([(x, 0, 5.49), (x, -0.02, 5.62), (x + (u - x) * 0.25, -0.10, 6.0), (x + (u - x) * 0.7, -0.10, 6.7), (u, -0.07, 7.12), (u, -0.045, 7.25)], 0.010, "TN_Plastic_Black", seg=6)
         return [ancre(f"Fil{i}", "wire", (x, 0, 7.3)) for i, x in enumerate((-0.8, 0.0, 0.8))]
     if kind == "Armoire":
         mb.scan("TN_Scan_armoire", (1.04, 0.46, 1.36))
@@ -639,8 +675,17 @@ def reseau(mb, kind):
     elif kind == "Boite":                                                       # boîte aux lettres jaune, sans logo
         mb.tube((0, 0.0, 0), (0, 0.0, 0.8), 0.035, "TN_Metal_Dark", step=0.5)
         mb.rbox((-0.22, -0.18, 0.8), (0.22, 0.18, 1.45), "TN_Metal_Yellow", r=0.05, seg=2)
-        mb.box((-0.16, -0.19, 1.25), (0.16, -0.18, 1.29), D)
-        mb.box((-0.14, -0.186, 0.95), (0.14, -0.18, 1.15), "TN_Metal_White")
+        mb.box((-0.15, -0.1815, 1.285), (0.15, -0.179, 1.325), "TN_Plastic_Black")      # fente sous son auvent
+        mb.prism([(-0.180, 1.345), (-0.212, 1.318), (-0.210, 1.312), (-0.180, 1.330)], -0.165, 0.165, "TN_Metal_Yellow", plane="YZ")
+        mb.rbox((-0.175, -0.186, 0.85), (0.175, -0.179, 1.255), "TN_Metal_Yellow", r=0.02, seg=2)      # porte : charnières, serrure, plaque des levées
+        for z in (0.93, 1.17):
+            mb.cyl((-0.178, -0.186, z - 0.025), (-0.178, -0.186, z + 0.025), 0.007, G, seg=8)
+        mb.cyl((0.145, -0.185, 1.06), (0.145, -0.193, 1.06), 0.014, G, seg=12)
+        mb.box((0.143, -0.1935, 1.052), (0.147, -0.1929, 1.068), "TN_Plastic_Black")
+        mb.box((-0.10, -0.1885, 1.02), (0.10, -0.186, 1.20), "TN_Metal_White")
+        mb.box((-0.10, -0.1895, 1.165), (0.10, -0.1884, 1.20), "TN_Plastic_Blue")
+        for i in range(4):
+            mb.box((-0.085, -0.1895, 1.036 + i * 0.030), (0.085 - 0.03 * (i % 2), -0.1884, 1.044 + i * 0.030), "TN_Plastic_Black")
     elif kind == "Cabine":                                                      # taxiphone hors service
         cadre(mb, -0.45, 0, 0.45, 2.2, 0.38, 0.44, 0.06, "TN_Metal_Painted")
         for x in (-0.42, 0.42):
@@ -792,6 +837,11 @@ def horloge(mb, h=3.4):
         for i in range(12):
             a = 2 * PI * i / 12
             mb.box((0.25 * math.sin(a) - 0.008, min(y + s * 0.012, y + s * 0.018), h + 0.12 + 0.25 * math.cos(a) - 0.02), (0.25 * math.sin(a) + 0.008, max(y + s * 0.012, y + s * 0.018), h + 0.12 + 0.25 * math.cos(a) + 0.02), "TN_Metal_Black")
+        for a, l, w in ((305, 0.155, 0.018), (60, 0.225, 0.012)):                    # dix heures dix ; le jeu peut les cacher et poser les siennes
+            c, d = math.sin(math.radians(a)) * s * -1, math.cos(math.radians(a))
+            q = lambda t, e: (t * c + e * d, h + 0.12 + t * d - e * c)
+            mb.slab([q(-0.04, -w / 2), q(l * 0.8, -w / 2), q(l, 0), q(l * 0.8, w / 2), q(-0.04, w / 2)], min(y + s * 0.019, y + s * 0.023), max(y + s * 0.019, y + s * 0.023), "TN_Metal_Black")
+        mb.cyl((0, y + s * 0.012, h + 0.12), (0, y + s * 0.027, h + 0.12), 0.016, "TN_Metal_Black", seg=12)
     return [ancre("Aiguilles_A", "clock", (0, -0.135, h + 0.12)), ancre("Aiguilles_B", "clock", (0, 0.135, h + 0.12), rot_z=180)]
 
 

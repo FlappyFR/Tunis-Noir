@@ -47,7 +47,7 @@ def r_soleil(S, I, L=SEG):
 
 def r_vague(S, I, L=SEG):
     """Muret à découpe en vague, chaperon bleu (photo du balcon ondulé)."""
-    n = 14
+    n = 28
     haut = [(L * i / n, 0.82 + 0.09 * math.cos(2 * PI * i / n)) for i in range(n + 1)]
     S.slab([(0, 0), (L, 0)] + haut[::-1], -0.07, 0.07, MUR)
     v, f = [], []

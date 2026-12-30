@@ -232,8 +232,19 @@ def build_equipment(kit):
         for y in (-0.35, 0.35):
             mb.box((x - 0.02, y - 0.02, 0), (x + 0.02, y + 0.02, 0.45), "TN_Metal_Dark")
         mb.box((x - 0.02, -0.4, 0.4), (x + 0.02, 0.4, 0.45), "TN_Metal_Dark")
-    mb.cyl((-0.8, 0, 0.9), (0.8, 0, 0.9), 0.45, "TN_Tank_Plastic", seg=18)
-    mb.cyl((-0.2, 0, 1.3), (-0.2, 0, 1.42), 0.1, "TN_Tank_Plastic", seg=12)
+    prof = [(0.0, -0.8), (0.20, -0.79), (0.34, -0.755), (0.41, -0.70), (0.43, -0.63)]      # fonds bombés, nervures de renfort
+    for i in range(4):
+        z = -0.60 + i * 0.32
+        prof += [(0.43, z), (0.45, z + 0.03), (0.45, z + 0.09), (0.43, z + 0.12)]
+    prof += [(0.43, 0.63), (0.41, 0.70), (0.34, 0.755), (0.20, 0.79), (0.0, 0.8)]
+    with mb.at(0, 0, 0.9, ry=90):
+        mb.lathe(prof, "TN_Tank_Plastic", seg=30, cap0=False, cap1=False)
+    for x in (-0.55, 0.55):                                                # berceaux cintrés
+        mb.sweep([(x, 0.47 * math.cos(math.radians(a)), 0.9 + 0.47 * math.sin(math.radians(a))) for a in range(205, 336, 13)], 0.018, "TN_Metal_Dark", seg=6)
+    mb.sweep([(0.72, 0, 0.60), (0.80, 0, 0.56), (0.80, 0, 0.48), (0.80, 0, 0.0)], 0.017, "TN_Plastic_White", seg=8)      # sortie d'eau
+    mb.cyl((0.80, 0, 0.36), (0.80, 0, 0.42), 0.026, "TN_Metal_Brass", seg=8)
+    mb.cyl((-0.2, 0, 1.3), (-0.2, 0, 1.40), 0.1, "TN_Tank_Plastic", seg=20)
+    mb.cyl((-0.2, 0, 1.38), (-0.2, 0, 1.42), 0.115, "TN_Tank_Plastic", seg=20)
     add("WaterTank_Horizontal", mb, ["water_tank"], dict(capacity_l=1000))
 
     # Réservoir vertical polyéthylène nervuré
@@ -251,7 +262,9 @@ def build_equipment(kit):
     mb.box((-0.75, -0.4, 0), (0.75, 0.4, 0.35), "TN_WallPaint")
     for x in (-0.37, 0.37):
         with mb.at(x, 0, 0.35):
-            mb.lathe([(0.33, 0), (0.36, 0.05), (0.36, 0.75), (0.3, 0.85), (0.12, 0.9), (0.12, 0.95)], "TN_Plastic_White", seg=16)
+            mb.lathe([(0.33, 0), (0.352, 0.02), (0.36, 0.05), (0.36, 0.24), (0.348, 0.255), (0.348, 0.275), (0.36, 0.29), (0.36, 0.50), (0.348, 0.515), (0.348, 0.535), (0.36, 0.55), (0.36, 0.74), (0.350, 0.785), (0.318, 0.825), (0.26, 0.858), (0.135, 0.885), (0.135, 0.91), (0.148, 0.912), (0.148, 0.95)], "TN_Plastic_White", seg=26)
+            mb.sweep([(0.0, -0.34, 0.06), (0.0, -0.385, 0.06), (0.0, -0.392, 0.03), (0.0, -0.392, -0.02 if x < 0 else -0.18)], 0.013, "TN_Metal_Galva", seg=8)      # sorties, pas à la même hauteur
+            mb.cyl((0.0, -0.355, 0.06), (0.0, -0.375, 0.06), 0.022, "TN_Metal_Brass", seg=8)
     add("WaterTank_Pair", mb, ["water_tank", "pair"], dict(capacity_l=2 * 500))
 
     # Chauffe-eau solaire (thermosiphon) : capteur incliné + ballon horizontal
@@ -264,13 +277,12 @@ def build_equipment(kit):
         mb.beam((x, -0.55 + L * math.cos(math.radians(ang)), 0.0), (x, -0.55 + L * math.cos(math.radians(ang)), L * math.sin(math.radians(ang)) + 0.15), 0.04, 0.04, "TN_Metal_Galva")
     with mb.xf(Matrix.Translation((0, -0.55, 0.05)) @ Matrix.Rotation(math.radians(ang), 4, "X")):
         mb.box((-0.5, 0.0, 0.0), (0.5, L, 0.07), "TN_Alu_Frame")
-        mb.box((-0.47, 0.03, 0.07), (0.47, L - 0.03, 0.075), "TN_Solar_Panel")
-        for i in range(1, 8):
-            x = -0.47 + i * 0.94 / 8
-            mb.box((x - 0.004, 0.03, 0.07), (x + 0.004, L - 0.03, 0.078), "TN_Alu_Frame")
+        capteur(mb, -0.5, 0.5, 0.0, L, 0.07)
     yt = -0.55 + L * math.cos(math.radians(ang)) + 0.05
     zt = L * math.sin(math.radians(ang)) + 0.38
-    mb.cyl((-0.75, yt, zt), (0.75, yt, zt), 0.24, "TN_Alu_Frame", seg=16)
+    ballon(mb, -0.75, 0.75, yt, zt, 0.24)
+    mb.sweep([(-0.62, yt - 0.05, zt - 0.20), (-0.62, yt - 0.10, zt - 0.32), (-0.52, yt - 0.10, zt - 0.36)], 0.014, "TN_Metal_Galva", seg=8)
+    mb.sweep([(0.62, yt, zt - 0.20), (0.62, yt + 0.02, zt - 0.40), (0.62, yt + 0.02, 0.10), (0.62, -0.45, 0.04)], 0.012, "TN_Metal_Galva", seg=8)
     mb.cyl((-0.4, yt, zt + 0.24), (-0.4, yt, zt + 0.33), 0.02, "TN_Metal_Galva", seg=6)
     add("SolarWaterHeater", mb, ["solar", "water_heater", "typical"], dict(capacity_l=200))
 
@@ -290,11 +302,11 @@ def build_equipment(kit):
     mb.box((-0.15, -0.15, 0), (0.15, 0.15, 0.05), "TN_Concrete")
     mb.cyl((0, 0, 0.05), (0, 0, 3.2), 0.02, "TN_Metal_Galva", seg=8)
     for z, L in ((2.6, 1.6), (3.1, 1.2)):
-        mb.cyl((0, -L / 2, z), (0, L / 2, z), 0.009, "TN_Metal_Galva", seg=6)
+        mb.cyl((0, -L / 2, z), (0, L / 2, z), 0.012, "TN_Alu_Frame", seg=8)
         for i in range(9):
             y = -L / 2 + 0.05 + i * (L - 0.1) / 8
             w = 0.45 - i * 0.025
-            mb.cyl((-w / 2, y, z), (w / 2, y, z), 0.004, "TN_Metal_Galva", seg=4, smooth=False)
+            mb.cyl((-w / 2, y, z), (w / 2, y, z), 0.0065, "TN_Alu_Frame", seg=5)
     for a in (0, 120, 240):
         ca, sa = math.cos(math.radians(a)), math.sin(math.radians(a))
         mb.cyl((0, 0, 1.6), (1.0 * ca, 1.0 * sa, 0.02), 0.003, "TN_Metal_Dark", seg=4, smooth=False)
@@ -345,14 +357,43 @@ def build_equipment(kit):
     add("RoofHVAC", mb, ["hvac", "commercial"])
 
 
+def capteur(mb, x0, x1, y0, y1, z):
+    """Dessus d'un capteur solaire thermique : tôle noire ondulée par ses tubes, vue sous une vitre, cadre d'aluminium. Pas de cellules : il chauffe de l'eau."""
+    mb.box((x0 + 0.03, y0 + 0.03, z), (x1 - 0.03, y1 - 0.03, z + 0.003), "TN_Plastic_Black")
+    n = max(4, round((x1 - x0) / 0.12))
+    for i in range(n):
+        x = x0 + 0.05 + (x1 - x0 - 0.10) * (i + 0.5) / n
+        mb.beam((x, y0 + 0.05, z + 0.005), (x, y1 - 0.05, z + 0.005), 0.016, 0.008, "TN_Metal_Dark")
+    for y in (y0 + 0.055, y1 - 0.055):
+        mb.beam((x0 + 0.05, y, z + 0.007), (x1 - 0.05, y, z + 0.007), 0.022, 0.012, "TN_Metal_Dark")
+    mb.box((x0 + 0.03, y0 + 0.03, z + 0.016), (x1 - 0.03, y1 - 0.03, z + 0.020), "TN_Glass")
+    for a, b in (((x0, y0), (x1, y0 + 0.032)), ((x0, y1 - 0.032), (x1, y1)), ((x0, y0 + 0.032), (x0 + 0.032, y1 - 0.032)), ((x1 - 0.032, y0 + 0.032), (x1, y1 - 0.032))):
+        mb.box((a[0], a[1], z), (b[0], b[1], z + 0.024), "TN_Alu_Frame")
+
+
+def ballon(mb, x0, x1, y, z, r):
+    """Ballon d'eau chaude couché : fonds bombés, deux cerclages."""
+    with mb.at(x0, y, z, ry=90):
+        h = x1 - x0
+        mb.lathe([(0.0, 0.0), (r * 0.55, 0.012), (r * 0.86, 0.040), (r, 0.085), (r, h - 0.085), (r * 0.86, h - 0.040), (r * 0.55, h - 0.012), (0.0, h)], "TN_Alu_Coffre", seg=28, cap0=False, cap1=False)
+        for q in (0.22, 0.78):
+            mb.lathe([(r + 0.0005, h * q - 0.015), (r + 0.004, h * q - 0.013), (r + 0.004, h * q + 0.013), (r + 0.0005, h * q + 0.015)], "TN_Metal_Galva", seg=28, cap0=False, cap1=False)
+
+
 def dish(mb, center, r, facing_tilt=-20):
     cx, cy, cz = center
     with mb.xf(Matrix.Translation((cx, cy, cz)) @ Matrix.Rotation(math.radians(90 + facing_tilt), 4, "X")):
-        prof = [(0.02, 0.0), (r * 0.5, 0.03), (r * 0.85, 0.08), (r, 0.12), (r, 0.125), (r * 0.85, 0.09),
-                (r * 0.5, 0.04), (0.02, 0.01)]
-        mb.lathe(prof, "TN_Plastic_White", seg=18)
-        mb.cyl((0, -r * 0.6, 0.12), (0, 0, r * 0.8), 0.008, "TN_Metal_Galva", seg=6)
-        mb.box((-0.03, -0.03, r * 0.8), (0.03, 0.03, r * 0.8 + 0.08), "TN_Plastic_Black")
+        z = lambda q: 0.112 * (q / r) ** 2                                  # vraie parabole, bord roulé
+        prof = [(r * k, z(r * k)) for k in (0.03, 0.25, 0.45, 0.62, 0.78, 0.92)] + [(r * 0.985, 0.112), (r, 0.118), (r * 0.99, 0.125), (r * 0.965, 0.121)]
+        prof += [(r * k, z(r * k) + 0.008) for k in (0.92, 0.78, 0.62, 0.45, 0.25, 0.03)]
+        mb.lathe(prof, "TN_Plastic_White", seg=30)
+        mb.lathe([(r * 0.16, -0.03), (r * 0.18, -0.022), (r * 0.18, 0.004)], "TN_Metal_Galva", seg=14)      # platine au dos
+        mb.sweep([(0, -r * 0.30, 0.004), (0, -r * 0.93, 0.085), (0, -r * 0.90, 0.16), (0, -r * 0.12, r * 0.8 + 0.035)], 0.010, "TN_Metal_Galva", seg=8)      # bras coudé qui passe sous la cuvette
+        for s in (-1, 1):
+            mb.rod((s * r * 0.80, 0, z(r * 0.8) + 0.004), (s * 0.02, -0.01, r * 0.8 + 0.03), 0.006, 0.006, "TN_Metal_Galva")
+        mb.lathe([(0.030, r * 0.8 - 0.022), (0.032, r * 0.8 - 0.016), (0.032, r * 0.8 + 0.006), (0.021, r * 0.8 + 0.012), (0.021, r * 0.8 + 0.080)], "TN_Plastic_Grey", seg=14)      # tête de réception : cornet, corps, prise
+        mb.box((-0.017, -0.062, r * 0.8 + 0.030), (0.017, 0.0, r * 0.8 + 0.066), "TN_Plastic_Grey")
+        mb.cyl((0, -0.055, r * 0.8 + 0.048), (0, -0.082, r * 0.8 + 0.048), 0.006, "TN_Metal_Brass", seg=8)
 
 
 def build_extras(kit):
@@ -402,11 +443,13 @@ def build_extras(kit):
     mb = MB()
     mb.box((-0.6, -0.6, 0), (0.6, 0.6, 0.25), "TN_WallPaint")
     mb.box((-0.64, -0.64, 0.25), (0.64, 0.64, 0.29), "TN_Alu_Frame")
-    mb.prism([(-0.6, -0.6), (0.6, -0.6), (0.6, 0.6), (-0.6, 0.6)], 0.29, 0.32, "TN_Glass_Frosted", plane="XY")
+    mb.prism([(-0.6, -0.6), (0.6, -0.6), (0.6, 0.6), (-0.6, 0.6)], 0.29, 0.32, "TN_Alu_Frame", plane="XY")
     q = math.sqrt(2)
     with mb.at(0, 0, 0.32, rz=45):
-        mb.lathe([(0.6 * q, 0.0), (0.5 * q, 0.12), (0.3 * q, 0.22), (0.0, 0.26)], "TN_Glass_Frosted",
-                 seg=4, smooth=False, cap0=False)
+        pass
+    n = 12                                                                 # coupole moulée d'un seul morceau : carrée au bord, ronde au sommet
+    U = [-math.cos(math.pi * i / n) for i in range(n + 1)]
+    mb.grid([[(0.6 * u, 0.6 * v, 0.32 + 0.26 * (max(0.0, (1 - abs(u) ** 2.6) * (1 - abs(v) ** 2.6))) ** 0.55) for u in U] for v in U], "TN_Glass_Edge")
     add("Skylight_Dome", mb, ["skylight", "lanterneau", "glass"], dict(footprint=1.28))
     # Trappe d'accès (costière + couvercle métallique)
     mb = MB()

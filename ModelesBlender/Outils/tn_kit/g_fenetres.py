@@ -428,7 +428,7 @@ def g_ondes(S, I, w, h):
     for i in range(n):
         cx = x0 + (i + 0.5) * q
         s = 1 if i % 2 else -1
-        fer(I, [(cx + s * q * 0.36 * math.sin(2 * PI * k / 8 * (2 if h > 1 else 1)), z0 + (z1 - z0) * k / 16) for k in range(17)], 0.012, D, y=y, d=0.012)
+        fer(I, [(cx + s * q * 0.36 * math.sin(2 * PI * k / 24 * (2 if h > 1 else 1)), z0 + (z1 - z0) * k / 48) for k in range(49)], 0.012, D, y=y, d=0.012)
     for z in (z0 + (z1 - z0) / 3, z0 + 2 * (z1 - z0) / 3):
         S.box((x0, y - 0.016, z - 0.012), (x1, y - 0.007, z + 0.012), D)
     return dict(projection=0.08)
@@ -446,7 +446,7 @@ def g_fleurs(S, I, w, h):
     for i in range(n):
         cx, cz = x0 + (i + 0.5) * q, (z0 + z1) / 2
         _fleur(I, cx, cz, r, y)
-        fer(I, cercle(cx, cz, r * 1.08, 14), 0.012, D, y=y, d=0.012)
+        fer(I, cercle(cx, cz, r * 1.08, 28), 0.012, D, y=y, d=0.012)
         for sx in (1, -1):
             for sz in (1, -1):
                 I.rod((cx + sx * r * 0.77, y, cz + sz * r * 0.77), (cx + sx * q / 2, y, cz + sz * (z1 - z0) / 2), 0.012, 0.012, D)
