@@ -35,7 +35,7 @@ Usure :
 - Accepté, **pas encore fait** : couper le réglage en deux, **dégradation** (peinture écaillée, rouille, coulures) et **saleté** (poussière, crasse, eau).
 
 Notes :
-- Un agent séparé note chaque modèle témoin sur 16. Il faut **13 et aucun 0**.
+- Un agent séparé note chaque modèle témoin sur 16. Il faut **12 et aucun 0** (abaissé de 13 à 12 par l'utilisateur le 30 décembre 2026).
 - « Usure » se juge à 0,4. Les sept autres critères se jugent sur la version propre et sur celle à 0,4 ; la plus basse compte.
 - Un modèle refusé est **corrigé puis renoté**. La limite de 3 essais du document est levée. On garde toutes les notes.
 
@@ -51,7 +51,7 @@ Tissus (linge, rideaux, bâches, auvents, parasols) :
 | 913 pièces refaites, 21 familles | Fait. Elles passaient toutes le contrôle technique avant les tissus et les dernières corrections |
 | Usure séparée, réglage 0 à 1 | Fait |
 | Tissus simulés, épaisseur, vent | Codé. Reste à reconstruire ROOF, AWN, WIN, DOOR et SHOP avec la dernière version |
-| Modèles témoins validés par le juge | **0** avec la règle actuelle |
+| Modèles témoins validés par le juge | **5** avec la règle actuelle (12 sur 16) : GARAGE, DET_AC, FENCE, TERR, WIN |
 | Extension aux autres pièces, planches, bilan | À faire |
 
 Dernière note de chaque modèle témoin :
@@ -106,7 +106,7 @@ Résultats déjà connus : FENCE, DET, TERR, RAIL et STREET passent en entier ; 
 ## 6. La suite, dans l'ordre
 
 1. Finir la chaîne ci-dessus. Reconstruire GARAGE.
-2. Regarder les photos, faire noter, corriger, renoter jusqu'à 13. Remettre AWN_Folding_W240 dans la file de photos : il en a été retiré.
+2. Regarder les photos, faire noter, corriger, renoter jusqu'à 12. Remettre AWN_Folding_W240 dans la file de photos : il en a été retiré.
 3. Regarder les tissus soleil derrière (`soleil_derriere.py`). Vu : linge, bâche, parasols, corbeille et store pliant, corrects. À revoir : DET_DoorCurtain.
 4. Faire noter les 7 modèles jamais notés.
 5. Couper le réglage d'usure en deux. Cela change `Usure.blend` : relancer `faire_usure.py`, puis **toute** la bibliothèque.

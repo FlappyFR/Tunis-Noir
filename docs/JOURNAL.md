@@ -38,6 +38,7 @@ Décidé, pas encore fait : séparer le réglage en deux, **dégradation** (pein
 
 ### Notation des pièces (règle du 29 décembre 2026)
 
+- **Note minimum : 12 sur 16, aucun 0** (abaissée de 13 à 12 le 30 décembre 2026). Une note obtenue avec l'ancienne règle, sans les photos propres, ne suffit pas : le modèle est renoté.
 - Le critère **Usure** se juge sur l'image à **0,4**, jamais sur la version propre à 0.
 - Les **sept autres critères** se jugent sur les deux versions, à 0 et à 0,4. Si elles diffèrent, la plus basse compte.
 - Le juge reçoit donc deux photos de plus : `11_propre_50cm.jpg` et `11_propre_3m.jpg`.

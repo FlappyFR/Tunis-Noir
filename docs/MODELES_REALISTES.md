@@ -376,7 +376,7 @@ Un script Blender `controle_modele.py` refuse la pièce si une seule ligne est v
 
 **L'usure se juge sur l'image à 0,4**, pas sur la version propre à 0. Les autres critères se jugent sur les deux.
 
-**Il faut 13 sur 16, et aucun 0.** Écris en une phrase ce qui manque encore.
+**Il faut 12 sur 16, et aucun 0** (13 jusqu'au 30 décembre 2026). Écris en une phrase ce qui manque encore.
 
 Fais noter la pièce par **un agent séparé**, qui reçoit seulement les images, la photo et ce tableau, pas ton travail ni ton avis. Sa note compte, pas la tienne.
 
@@ -392,7 +392,7 @@ Ce contrôle porte sur la pièce qui vient d'être créée. Il respecte donc la 
 2. Crée le rangement, la salle d'examen, `photographier.py` et `controle_modele.py`.
 3. Crée le groupe `MelangeHauteur` et les premières matières : enduit, brique, bitume.
 4. **Une matière de mur, sur le panneau d'essai** de 4 × 3 m : enduit abîmé, brique visible dessous. Le panneau reste dans `Examen/`, il ne rejoint pas la bibliothèque.
-5. **PALIER 1.** La matière obtient 13 sur 16, sans aucun 0 : continue. Sinon, corrige avec la partie 14, puis change de texture ou de source, jusqu'à **trois sources différentes**. Tant qu'elle est refusée, ne fabrique aucune pièce.
+5. **PALIER 1.** La matière obtient 12 sur 16, sans aucun 0 : continue. Sinon, corrige avec la partie 14, puis change de texture ou de source, jusqu'à **trois sources différentes**. Tant qu'elle est refusée, ne fabrique aucune pièce.
 6. Les autres matières de murs, puis les *trim sheets* : enduit, bois, métal, béton.
 7. **Un premier modèle de chaque famille déjà créée** (une fenêtre, une porte, un balcon…), refait et contrôlé seul.
 8. **PALIER 2.** Presque tous ces premiers modèles sont acceptés : continue. Sinon, corrige la cause commune avant la suite.

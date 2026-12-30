@@ -51,7 +51,7 @@
     },
     {
       "note": 12,
-      "recu": false,
+      "recu": true,
       "manque": "noté propre et à 0,4 : vide noir régulier autour des vantaux, pas de paumelle, montants à fil épais et mou, coulures de vitre en traits courts"
     }
   ],
@@ -100,7 +100,7 @@
     },
     {
       "note": 12,
-      "recu": false,
+      "recu": true,
       "manque": "noté propre et à 0,4 : stries de pinceau sur la tôle, coulure du panneau sans cause et trop droite, brillance trop égale et mate"
     }
   ],
@@ -188,7 +188,7 @@
     },
     {
       "note": 12,
-      "recu": false,
+      "recu": true,
       "manque": "noté propre et à 0,4 : stries de la tôle propre qui font bois peint, reflets alignés d'une lame à l'autre, joints sans épaisseur de tôle, coffre trop plat"
     }
   ],
@@ -236,7 +236,7 @@
     },
     {
       "note": 12,
-      "recu": false,
+      "recu": true,
       "manque": "noté propre et à 0,4 : coulures sans source et floues, tôle propre qui fait bois peint, soudures trop simples"
     }
   ],
@@ -265,7 +265,7 @@
     },
     {
       "note": 12,
-      "recu": false,
+      "recu": true,
       "manque": "noté propre et à 0,4 : bourrelet d'assise à pans, texture étirée sur le chant des traverses, assise neuve alors que le bois est usé"
     }
   ]

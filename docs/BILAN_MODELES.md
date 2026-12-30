@@ -17,7 +17,7 @@ Ne changent pas avec le réglage, parce qu'ils sont vieux par nature : vieille t
 
 Quelques objets scannés gardent un peu de leur vieillissement dans la photo : pelle, chaise de jardin, pots, télévision.
 
-## Notes du juge séparé (13 sur 16 demandés)
+## Notes du juge séparé (12 sur 16 demandés, 13 avant le 30 décembre 2026)
 
 NOTES
 
