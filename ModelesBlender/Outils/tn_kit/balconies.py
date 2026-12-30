@@ -273,9 +273,10 @@ def rail_balusters(S, I, L=SEG):
     S.box((0, -0.1, RH - 0.1), (L, 0.1, RH), "TN_Plaster_Trim")
     prof = [(0.05, 0.0), (0.05, 0.04), (0.035, 0.06), (0.06, 0.25), (0.07, 0.35), (0.04, 0.55),
             (0.03, 0.63), (0.045, 0.66), (0.045, 0.70)]
+    prof = [(q, z * (RH - 0.22) / 0.70) for q, z in prof]                  # le balustre porte la main courante, sans jour
     for x in (L / 4, 3 * L / 4):
         with I.at(x, 0, 0.12):
-            I.lathe(prof, "TN_Plaster_Trim", seg=12)
+            I.lathe(prof, "TN_Plaster_Trim", seg=16)
 
 
 def rail_diamond(S, I, L=SEG):
@@ -301,8 +302,8 @@ def rail_scrolls(S, I, L=SEG):
     for i in range(4):
         c = (i + 0.5) * L / 4
         for side, (a0, a1) in ((-1, (90, 270)), (1, (-90, 90))):
-            pts = arc_points(c + side * 0.008, zc, 0.045, a0, a1, 4)
-            I.polyline([(x, 0, z) for x, z in pts], 0.01, MD)
+            pts = [(c + side * 0.004 + (x - c) * 1.1, zc + (z - zc) * 2.0) for x, z in arc_points(c, zc, 0.045, a0, a1, 7)]      # la volute touche les deux lisses : elle porte la main courante
+            I.ruban(pts, 0.010, MD, y=0.0, d=0.012)
 
 
 def rail_bombe(S, I, L=SEG):

@@ -124,10 +124,13 @@ def chaise(mb, kind, mat=None, k=0):
         mb.sweep([(0.15 * math.cos(2 * PI * i / 12), 0.15 * math.sin(2 * PI * i / 12), 0.28) for i in range(12)], 0.010, G, seg=5, closed=True)
     else:                                                                       # Banquette maçonnée à coussins (sedari)
         mb.box((-0.9, -0.33, 0), (0.9, 0.33, 0.30), "TN_WallPaint")
-        mb.rbox((-0.9, -0.35, 0.30), (0.9, 0.33, 0.42), "TN_Rug_Pattern", r=0.05, seg=2)
+        from .aides import coussin
+        for i in range(2):                                                     # deux matelas d'assise bombés
+            with mb.at(-0.45 + i * 0.9, 0.33, 0.36, rx=90):
+                coussin(mb, 0.90, 0.68, 0.125, "TN_Rug_Pattern", k=9.0, n=10, rentre=0.0)
         for i in range(3):
-            with mb.at(-0.6 + i * 0.6, 0.24, 0.42, rx=-14):
-                mb.rbox((-0.27, -0.07, 0), (0.27, 0.07, 0.36), ("TN_Fabric_Blue", "TN_Fabric_Stripes", "TN_Fabric_Red")[i], r=0.06, seg=2)
+            with mb.at(-0.6 + i * 0.6, 0.22, 0.405, rx=-16, rz=(3, -2, 4)[i]):
+                coussin(mb, 0.56, 0.40, 0.19, ("TN_Fabric_Blue", "TN_Fabric_Stripes", "TN_Fabric_Red")[i], n=10)
 
 
 def table(mb, kind):
@@ -257,9 +260,15 @@ def service(mb, kind):
         poisson(mb, (-0.11, 0, 0.016), 0.22, 0.0, "daurade")
         mb.dome((0.04, -0.07, 0.012), 0.025, "TN_Food_Yellow", normal=(0, 0, 1), seg=8, steps=2)
         for i in range(3):
-            mb.rbox((0.18 + i * 0.035, -0.03, 0.0), (0.21 + i * 0.035, 0.05, 0.05), "TN_Food_Bread", r=0.015, seg=2)
+            with mb.at(0.215 + i * 0.024, 0.0, 0.026 - 0.003 * i, rz=8 * i - 6, ry=62):      # tranches de baguette : croûte autour, mie au milieu
+                mb.cyl((0, 0, -0.009), (0, 0, 0.009), 0.030, "TN_Croute", seg=14)
+                mb.cyl((0, 0, -0.0095), (0, 0, 0.0095), 0.026, "TN_Food_Bread", seg=14)
+        for i in range(7):                                                      # salade au bord de l'assiette
+            a = 0.5 + i * 0.28
+            mb.dome((0.085 * math.cos(a), 0.085 * math.sin(a), 0.010), 0.021, ("TN_Food_Green", "TN_Food_Red")[i % 3 == 1], normal=(math.cos(i * 2.0) * 0.4, math.sin(i * 2.0) * 0.4, 1), h=0.016, seg=7, steps=2)
         with mb.at(-0.2, 0.08, 0):
-            mb.lathe([(0.035, 0), (0.035, 0.16), (0.014, 0.21), (0.014, 0.23)], "TN_Glass_Frosted", seg=10)
+            mb.lathe([(0.030, 0), (0.035, 0.005), (0.035, 0.055), (0.032, 0.062), (0.035, 0.069), (0.035, 0.16), (0.024, 0.195), (0.013, 0.215), (0.013, 0.23)], "TN_Glass_Edge", seg=14)
+            mb.lathe([(0.0355, 0.08), (0.0355, 0.135)], "TN_Plastic_Blue", seg=14, cap0=False, cap1=False)
             mb.cyl((0, 0, 0.23), (0, 0, 0.245), 0.016, "TN_Plastic_Blue", seg=8)
 
 
@@ -398,12 +407,16 @@ def etal(mb, kind, W=2.0):
         mb.sweep([(-0.5, 0.2, 0.95), (-0.62, 0.32, 1.3), (-0.62, 0.32, 1.7)], 0.008, G, seg=5)
     elif kind == "Machmoum":                                                   # plateau du vendeur de jasmin
         mb.lathe([(0.24, 0), (0.26, 0.05), (0.25, 0.05), (0.23, 0.012), (0.0, 0.012)], "TN_Wicker", seg=18, cap1=False)
-        for i in range(24):
-            a, q = i * 2.4, 0.20 * math.sqrt((i + 0.5) / 24)
+        for i in range(14):                                                    # machmoum : boutons de jasmin fermés, liés au fil rouge sur une tige d'alfa
+            a, q = i * 2.4, 0.195 * math.sqrt((i + 0.5) / 14)
             x, y = q * math.cos(a), q * math.sin(a)
-            mb.rod((x, y, 0.012), (x * 1.06, y * 1.06, 0.12), 0.004, 0.004, "TN_Reed")
-            mb.dome((x * 1.06, y * 1.06, 0.115), 0.020, "TN_Fabric_White", normal=(0, 0, 1), h=0.035, seg=7, steps=2)
-            mb.cyl((x * 1.05, y * 1.05, 0.10), (x * 1.06, y * 1.06, 0.117), 0.012, "TN_Fabric_Red", seg=6)
+            mb.rod((x, y, 0.012), (x * 1.06, y * 1.06, 0.10), 0.004, 0.004, "TN_Reed")
+            mb.cyl((x * 1.05, y * 1.05, 0.088), (x * 1.06, y * 1.06, 0.108), 0.0075, "TN_Fabric_Red", seg=6)
+            for j in range(10):
+                b, t = j * 2.4 + i, (0.0, 24.0, 24.0, 24.0, 52.0, 52.0, 52.0, 52.0, 52.0, 52.0)[j]
+                with mb.at(x * 1.06, y * 1.06, 0.100, rz=math.degrees(b)):
+                    with mb.at(0, 0, 0, ry=t):
+                        mb.lathe([(0.0024, 0.006), (0.0058, 0.034), (0.0, 0.050)], "TN_Ceramic_White", seg=4, cap0=False, cap1=False)
     elif kind == "Poterie":                                                    # céramiques de Nabeul sur gradins
         for i in range(3):
             mb.box((-0.8, -0.45 + i * 0.28, 0.0), (0.8, -0.17 + i * 0.28, 0.25 + i * 0.25), "TN_Wood")
@@ -631,9 +644,13 @@ def meuble(mb, kind):
                 for a in range(3):
                     for b in range(2):
                         with mb.at(x0 + 0.05 + a * 0.09, -0.05 + b * 0.09, k * 0.31):
-                            mb.lathe([(0.042, 0), (0.042, 0.21), (0.015, 0.27), (0.015, 0.30)], "TN_Glass_Frosted", seg=8)
+                            mb.lathe([(0.036, 0.0), (0.042, 0.006), (0.042, 0.07), (0.039, 0.078), (0.042, 0.086), (0.042, 0.205), (0.030, 0.245), (0.014, 0.27), (0.014, 0.285)], "TN_Glass_Edge", seg=10)
+                            mb.lathe([(0.0425, 0.095), (0.0425, 0.165)], "TN_Plastic_Blue", seg=10, cap0=False, cap1=False)
                             mb.cyl((0, 0, 0.285), (0, 0, 0.305), 0.017, "TN_Plastic_Blue", seg=6)
-                mb.box((x0, -0.095, k * 0.31 + 0.09), (x0 + 0.28, 0.09, k * 0.31 + 0.16), "TN_Plastic_Blue")
+                q = [(x0 + 0.004, -0.050), (x0 + 0.050, -0.096), (x0 + 0.230, -0.096), (x0 + 0.276, -0.050), (x0 + 0.276, 0.040), (x0 + 0.230, 0.086), (x0 + 0.050, 0.086), (x0 + 0.004, 0.040)]
+                mb.sweep([(a, b, k * 0.31 + 0.20) for a, b in q], 0.002, "TN_Plastic_White", seg=4, closed=True)      # liens du pack et poignée
+                mb.sweep([(a, b, k * 0.31 + 0.05) for a, b in q], 0.002, "TN_Plastic_White", seg=4, closed=True)
+                mb.grid([[(x0 + 0.05 + 0.18 * i / 6, y, k * 0.31 + 0.30 + 0.03 * math.sin(PI * i / 6)) for i in range(7)] for y in (-0.015, 0.010)], "TN_Plastic_White", thick=0.002)
     elif kind == "Balance":
         mb.rbox((-0.15, -0.17, 0), (0.15, 0.17, 0.10), "TN_Metal_White", r=0.02, seg=1)
         mb.box((-0.17, -0.13, 0.12), (0.17, 0.15, 0.135), G)

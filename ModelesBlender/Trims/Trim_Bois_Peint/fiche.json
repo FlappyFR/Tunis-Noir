@@ -17,9 +17,9 @@
   "p95": 230
  },
  "rugosite": {
-  "moyenne": 0.41,
-  "p5": 0.2,
-  "p95": 0.67
+  "moyenne": 0.45,
+  "p5": 0.3,
+  "p95": 0.6
  },
  "cartes": [
   "Couleur",

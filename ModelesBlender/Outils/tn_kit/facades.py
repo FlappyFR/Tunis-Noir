@@ -317,6 +317,16 @@ def console_carved(mb, D, Hc, wc=0.18):
                 haut = volute(cy, cz, q, 1, 1.3, -80, 14, 0.22)
                 milieu = [(p[0] + 0.030, p[1] + 0.034) for p in dos[1:-2]]
                 mb.ruban(haut[::-1] + milieu + bas, 0.013, m, y=y, d=0.018)
+        G_ = [(-a, -t)] + dos                                             # feuille d'acanthe couchée sur le devant : nervure, lobes, pointe qui se relève
+        N_ = min(len(G_) - 1, 7)
+        R_ = []
+        for i in range(N_ + 1):
+            u = i / N_
+            lw = wc * (0.40 + 0.07 * math.cos(u * math.pi * 5)) * (1 - u ** 3 * 0.85)
+            py, pz = G_[i]
+            s_ = 0.004 + 0.016 * u ** 4
+            R_.append([(k * lw, py - s_ - 0.012 * (1 - abs(k)) - 0.007 * abs(math.sin(k * math.pi * 2)), pz - 0.004) for k in (-1, -0.75, -0.5, -0.25, 0, 0.25, 0.5, 0.75, 1)])
+        mb.grid(R_, m, thick=0.010)
     prof += [(0.0, -Hc)]
     mb.prism(prof, -wc / 2, wc / 2, m, plane="YZ")
     mb.box((-wc / 2 - 0.02, -D - 0.03, -0.05), (wc / 2 + 0.02, 0.0, 0.0), m)          # tablette

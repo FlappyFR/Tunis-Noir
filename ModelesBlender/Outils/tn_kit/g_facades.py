@@ -239,18 +239,24 @@ def arbre_vase(mb, w=1.2, h=2.0, haut="Rect"):
     mb.slab([(cx - 0.10, 0.16), (cx + 0.10, 0.16), (cx + 0.06, 0.22), (cx + 0.17, 0.34), (cx + 0.15, 0.46), (cx + 0.10, 0.52), (cx + 0.13, 0.56), (cx - 0.13, 0.56),
              (cx - 0.10, 0.52), (cx - 0.15, 0.46), (cx - 0.17, 0.34), (cx - 0.06, 0.22)], y, -0.026, "TN_Tile_Blue")
     mb.box((cx - 0.15, y - 0.003, 0.36), (cx + 0.15, -0.026, 0.40), "TN_Tile_Yellow")
-    fer(mb, [(cx, 0.55), (cx + 0.02, 0.9), (cx - 0.01, 1.25), (cx, h * 0.80)], 0.035, "TN_Tile_Brown", y=-0.03, d=0.008)
+    from .aides import souple
+    fer(mb, souple([(cx, 0.55), (cx + 0.02, 0.9), (cx - 0.01, 1.25), (cx, h * 0.80)], 4), 0.035, "TN_Tile_Brown", y=-0.03, d=0.008)
     r = rnd_de("arbre")
     for i in range(5):
         z = 0.72 + i * (h - 1.15) / 5.2
         for s in (-1, 1):
             L = 0.30 * w * (1 - 0.10 * i)
             pts = [(cx, z), (cx + s * L * 0.5, z + 0.10), (cx + s * L, z + 0.09 + 0.02 * i)]
-            fer(mb, pts, 0.018, "TN_Tile_Green", y=-0.03, d=0.008)
-            for q, m in ((0.45, "TN_Tile_Green"), (0.72, "TN_Tile_Green"), (1.0, "TN_Tile_Deco_C" if i % 2 else "TN_Tile_Yellow")):
+            fer(mb, souple(pts, 3), 0.018, "TN_Tile_Green", y=-0.03, d=0.008)
+            for q, m in ((0.45, "TN_Tile_Green"), (0.72, "TN_Tile_Green"), (1.0, "TN_Tile_Blue" if i % 2 else "TN_Tile_Yellow")):
                 x_, z_ = cx + s * L * q, z + 0.10 * min(1, q * 2) + r.uniform(-0.02, 0.03)
                 R = 0.045 if q == 1.0 else 0.055
-                mb.slab([(x_ + R * math.cos(a) * (1 if q == 1.0 else 0.6), z_ + R * math.sin(a)) for a in [2 * PI * k / 6 for k in range(6)]], y - 0.002, -0.026, m)
+                if q == 1.0:                                                     # fruit rond
+                    mb.slab([(x_ + R * math.cos(a), z_ + R * math.sin(a)) for a in [2 * PI * k / 14 for k in range(14)]], y - 0.002, -0.026, m)
+                else:                                                            # feuille en amande, tournée vers le dehors
+                    t = math.radians(90 - s * (35 if q < 0.6 else 60))
+                    f_ = [(-1.0, 0), (-0.55, 0.30), (0.0, 0.42), (0.55, 0.28), (1.0, 0), (0.55, -0.28), (0.0, -0.42), (-0.55, -0.30)]
+                    mb.slab([(x_ + R * 1.35 * (a * math.cos(t) - b * math.sin(t)), z_ + R * 1.35 * (a * math.sin(t) + b * math.cos(t))) for a, b in f_][::1], y - 0.002, -0.026, m)
 
 
 def losange(mb, r=0.45):
@@ -330,13 +336,14 @@ def pilastre(mb, kind, h=H, w=0.3):
         for i in range(int((h - 0.56) / 0.3)):
             if i % 2 == 0:
                 mb.box((-w / 2 - 0.025, -p - 0.02, 0.22 + i * 0.3), (w / 2 + 0.025, 0, 0.22 + i * 0.3 + 0.28), "TN_Stone_Cut")
-    chap = "TN_Metal_Brass" if kind == "Dore" else TRIM
+    chap = "TN_Glaze_Yellow" if kind == "Dore" else TRIM
     mb.box((-w / 2 - 0.02, -p - 0.02, h - 0.34), (w / 2 + 0.02, 0, h - 0.30), chap)
     corbeille = [(-w / 2 + 0.01, h - 0.30), (w / 2 - 0.01, h - 0.30), (w / 2 + 0.05, h - 0.07), (-w / 2 - 0.05, h - 0.07)]
     mb.slab(corbeille, -p - 0.02, 0.0, chap)
     if kind == "Dore":                                                        # feuilles et volutes dorées
-        for x in (-0.10, 0.0, 0.10):
-            mb.slab([(x - 0.045, h - 0.29), (x + 0.045, h - 0.29), (x + 0.05, h - 0.18), (x, h - 0.11), (x - 0.05, h - 0.18)], -p - 0.045, -p - 0.018, chap)
+        for x, k in ((-0.10, 1.0), (0.0, 1.0), (0.10, 1.0), (-0.05, 0.72), (0.05, 0.72)):      # feuilles d'acanthe : nervure creuse, pointe qui s'enroule vers l'avant
+            R_ = [(0.0, 0.034, 0.000), (0.25, 0.046, 0.010), (0.5, 0.044, 0.014), (0.75, 0.034, 0.024), (0.92, 0.020, 0.042), (0.98, 0.008, 0.050)]
+            mb.grid([[(x + e * b, -p - 0.020 - 0.46 * c * k - 0.004 * (1 - abs(e)), h - 0.295 + 0.19 * t * k) for e in (-1, -0.5, 0, 0.5, 1)] for t, b, c in R_], chap, thick=0.006)
         for s in (-1, 1):
             fer(mb, volute(s * (w / 2 + 0.0), h - 0.12, 0.05, s, 1.3, 90, 10), 0.016, chap, y=-p - 0.03, d=0.03)
     mb.box((-w / 2 - 0.06, -p - 0.05, h - 0.07), (w / 2 + 0.06, 0, h), TRIM)
@@ -359,8 +366,8 @@ def colonne(mb, kind, h=3.0, r=0.14):
             with mb.at(x, 0, 0):
                 mb.lathe([(r * 1.35, 0.12), (r * 1.4, 0.16), (r * 1.15, 0.19), (r * 1.25, 0.23), (r, 0.26)], "TN_Marble_White", seg=14, cap0=False, cap1=False)
                 if kind == "Torse":
-                    n, tours = 14, 3
-                    m = 24
+                    n, tours = 27, 3
+                    m = 40
                     rows = []
                     for i in range(m + 1):
                         z = 0.26 + (h - 0.72) * i / m

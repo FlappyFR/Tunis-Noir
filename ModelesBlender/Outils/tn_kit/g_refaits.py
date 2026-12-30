@@ -656,8 +656,13 @@ def filet_tas(mb):
     def f(mb):
         r = rnd_de("filet tas")
         b = _n2(r)
-        n, m = 24, 7
-        z = lambda x, y, t: 0.38 * (1 - t ** 2.0) + 0.055 * b(x * 1.9, y * 1.9) * (1 - t ** 4) + 0.022 * math.sin(7 * math.atan2(y, x) + 9 * t) * (1 - t ** 6)
+        n, m = 60, 11
+
+        def z(x, y, t):                                                          # gros plis qui se chevauchent : crêtes rondes, creux pincés
+            a = math.atan2(y, x)
+            p = abs(math.sin(4.5 * a + 5.5 * t + 1.6 * b(x * 2.2, y * 2.2))) ** 0.6 - 0.55
+            q = abs(math.sin(7.0 * t + 2.0 * a + 1.3 * b(x * 1.7 + 5, y * 1.7))) ** 0.7 - 0.55
+            return max(0.0, 0.36 * (1 - t ** 2.4) + 0.060 * b(x * 1.9, y * 1.9) * (1 - t ** 4) + (0.085 * p * min(1, 2.2 * t) + 0.050 * q) * (1 - t ** 8))
         def nappe(k, dz, mat):
             rows = []
             for i in range(m + 1):
@@ -665,7 +670,7 @@ def filet_tas(mb):
                 row = []
                 for j in range(n + 1):
                     a = 2 * PI * j / n
-                    x, y = (0.80 + 0.07 * math.sin(3 * a + 1)) * t * math.cos(a) * k, (0.60 + 0.06 * math.cos(4 * a)) * t * math.sin(a) * k
+                    x, y = (0.80 + 0.07 * math.sin(3 * a + 1) + 0.035 * math.sin(11 * a)) * t * math.cos(a) * k, (0.60 + 0.06 * math.cos(4 * a) + 0.03 * math.sin(9 * a + 2)) * t * math.sin(a) * k
                     row.append((x, y, max(0.0, z(x, y, t) + dz) if t < 1 else 0.0))
                 rows.append(row)
             mb.grid(rows, mat)
@@ -868,15 +873,23 @@ def poteau_casse(mb):
 
 
 def tranche_poteau(mb, r):
-    n = 12                                                                    # douze points par rang : la tête se déchire
-    c = [(-0.15, -0.15), (-0.05, -0.15), (0.05, -0.15), (0.15, -0.15), (0.15, -0.05), (0.15, 0.05), (0.15, 0.15), (0.05, 0.15), (-0.05, 0.15), (-0.15, 0.15), (-0.15, 0.05), (-0.15, -0.05)]
+    k = 6                                                                     # six points par côté : la cassure est en éclats, pas en pointes
+    n = 4 * k
+    A = [(-0.15, -0.15), (0.15, -0.15), (0.15, 0.15), (-0.15, 0.15)]
+    c = [(A[e][0] + (A[(e + 1) % 4][0] - A[e][0]) * i / k, A[e][1] + (A[(e + 1) % 4][1] - A[e][1]) * i / k) for e in range(4) for i in range(k)]
+    casse = [1.36 + 0.11 * math.sin(2 * PI * j / n + 0.6) + 0.05 * math.sin(6 * PI * j / n + 2) + r.uniform(-0.035, 0.035) for j in range(n)]      # la rupture est de biais
     rows = [[(x, y, 0.0) for x, y in c], [(x, y, 0.95) for x, y in c]]
-    rows.append([(x * r.uniform(0.94, 1.0), y * r.uniform(0.94, 1.0), 1.22 + r.uniform(-0.12, 0.14)) for x, y in c])
-    rows.append([(x * r.uniform(0.66, 0.92), y * r.uniform(0.66, 0.92), 1.40 + r.uniform(-0.08, 0.10)) for x, y in c])
-    rows.append([(x * r.uniform(0.25, 0.60), y * r.uniform(0.25, 0.60), 1.53 + r.uniform(-0.07, 0.06)) for x, y in c])
-    V = [p for q in rows for p in q] + [(0.02, -0.01, 1.56)]
-    F = [(i * n + j, i * n + (j + 1) % n, (i + 1) * n + (j + 1) % n, (i + 1) * n + j) for i in range(4) for j in range(n)]
-    F += [(4 * n + j, 4 * n + (j + 1) % n, 5 * n) for j in range(n)] + [tuple(reversed(range(n)))]
+    rows.append([(x, y, z - 0.05) for (x, y), z in zip(c, casse)])
+    for q0, q1, dz, e in ((0.90, 0.99, 0.0, 0.012), (0.66, 0.84, 0.035, 0.030), (0.40, 0.56, 0.060, 0.034), (0.16, 0.28, 0.070, 0.026)):
+        L = []
+        for (x, y), z in zip(c, casse):
+            q = r.uniform(q0, q1)
+            L.append((x * q, y * q, 1.36 + (z - 1.36) * q + dz + r.uniform(-e, e)))
+        rows.append(L)
+    V = [p for q in rows for p in q] + [(0.0, 0.0, 1.44)]
+    h = len(rows) - 1
+    F = [(i * n + j, i * n + (j + 1) % n, (i + 1) * n + (j + 1) % n, (i + 1) * n + j) for i in range(h) for j in range(n)]
+    F += [(h * n + j, h * n + (j + 1) % n, (h + 1) * n) for j in range(n)] + [tuple(reversed(range(n)))]
     mb.raw(V, F, ["TN_Concrete"] * len(F))
 
 

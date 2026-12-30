@@ -233,7 +233,11 @@ def lanterneau(mb, W=1.6, D_=2.2):
     for s in (0, 1):
         x0, x1 = (0.0, W / 2) if s == 0 else (W, W / 2)
         q = [(x0, 0, 0.375), (x0, D_, 0.375), (x1, D_, 0.375 + h), (x1, 0, 0.375 + h)]
-        brut(mb, q + [(a, b, c + 0.006) for a, b, c in q], [(3, 2, 1, 0), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)], "TN_Glass")
+        brut(mb, q + [(a, b, c + 0.006) for a, b, c in q], [(3, 2, 1, 0), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)], "TN_Glass_Edge")
+    for y in (0.012, D_ - 0.018):                                              # pignons vitrés, montant au milieu
+        mb.slab([(0.03, 0.375), (W - 0.03, 0.375), (W / 2, 0.355 + h)], y, y + 0.006, "TN_Glass_Edge")
+        mb.box((W / 2 - 0.015, y - 0.01, 0.36), (W / 2 + 0.015, y + 0.016, 0.36 + h), "TN_Metal_White")
+        mb.box((0.02, y - 0.01, 0.35), (W - 0.02, y + 0.016, 0.38), "TN_Metal_White")
 
 
 def linge(mb, W=3.0, pieces=("Drap", "Chemise", "Serviette", "Drap"), h=1.75, poteaux=True):
@@ -351,11 +355,25 @@ def bassine_terrasse(mb, kind):
                     mb.box((x, -0.002, 0.04), (x + 0.11, 0.0, 0.16), "TN_Plastic_Black")
     elif kind == "Carreaux":
         for i in range(4):
-            mb.box((i * 0.32, 0, 0), (i * 0.32 + 0.3, 0.3, 0.08 + 0.09 * r.random() * 3), "TN_Tile_Floor")
+            h = 0.08 + 0.09 * r.random() * 3
+            n = max(3, round(h / 0.024))
+            for j in range(n):                                                 # carreaux empilés un à un, un peu de travers, quelques-uns d'une autre couleur
+                with mb.at(i * 0.32 + 0.15 + r.uniform(-0.006, 0.006) * (j > 0), 0.15 + r.uniform(-0.006, 0.006) * (j > 0), j * h / n, rz=r.uniform(-3, 3) * (0 < j)):
+                    mb.box((-0.147, -0.147, 0.0015), (0.147, 0.147, h / n - 0.0015), ("TN_Tile_Floor", "TN_Terracotta", "TN_Tile_Floor", "TN_Tile_White")[i])
     else:                                                                       # vieux matelas roulé, cageots
-        mb.cyl((0, 0.22, 0.22), (1.1, 0.22, 0.22), 0.22, "TN_Fabric_Stripes", seg=12)
-        mb.cyl((0.3, 0.22, 0.22), (0.34, 0.22, 0.22), 0.226, "TN_Rope", seg=12)
-        mb.cyl((0.75, 0.22, 0.22), (0.79, 0.22, 0.22), 0.226, "TN_Rope", seg=12)
+        L = []
+        for i in range(9):                                                     # la toile s'enroule sur elle-même ; les liens la serrent, elle gonfle entre eux
+            x = 1.1 * i / 8
+            serre = 1 - 0.13 * max(math.exp(-((x - 0.3) / 0.07) ** 2), math.exp(-((x - 0.8) / 0.07) ** 2))
+            R = []
+            for j in range(41):
+                t = j / 40
+                a, q = 2 * PI * 2.6 * t + 0.4, (0.035 + 0.155 * t) * serre + 0.004 * math.sin(9 * t + 4 * x)
+                R.append((x + 0.02 * math.sin(a) * (i in (0, 8)), 0.22 + 1.06 * q * math.cos(a), max(0.030, 0.205 + q * math.sin(a) * (1.0 if math.sin(a) > 0 else 0.92))))
+            L.append(R)
+        mb.grid(L, "TN_Fabric_Stripes", thick=0.052)
+        for x in (0.3, 0.8):
+            mb.sweep([(x, 0.22 + 0.186 * math.cos(2 * PI * k / 18), 0.206 + 0.180 * math.sin(2 * PI * k / 18)) for k in range(18)], 0.007, "TN_Rope", seg=6, closed=True)
 
 
 # --------------------------------------------------------------------------- #

@@ -187,8 +187,19 @@ def _mat(mb, h, r=0.03, mat=G):
     mb.tube((0, 0.04, 0), (0, 0.04, h), r, mat, seg=8, step=0.35)
 
 
-def _disque(mb, z, r, mat, y, seg=24, a0=0.0):
+def _disque(mb, z, r, mat, y, seg=36, a0=0.0):
     mb.slab([(r * math.cos(2 * PI * i / seg + a0), z + r * math.sin(2 * PI * i / seg + a0)) for i in range(seg)], y - 0.004, y, mat)
+
+
+def _pieton(mb, x, z, s, mat, y, marche=1.0, sens=1):
+    """Silhouette de panneau : tête, buste penché, deux bras, deux jambes pliées. z = sol, s = taille."""
+    p = lambda a, b: (x + sens * a * s, z + b * s)
+    _disque_x(mb, *p(0.05, 0.90), 0.095 * s, mat, y, 12)
+    fer(mb, [p(0.035, 0.74), p(0.0, 0.44)], 0.17 * s, mat, y=y - 0.002, d=0.004)
+    for L, w in (([(0.02, 0.45), (0.13 * marche, 0.25), (0.11 * marche, 0.03), (0.20 * marche, 0.02)], 0.085),
+                 ([(-0.01, 0.45), (-0.06 * marche, 0.24), (-0.22 * marche, 0.06), (-0.17 * marche, 0.00)], 0.085),
+                 ([(0.05, 0.74), (0.17, 0.58), (0.29, 0.62)], 0.060), ([(0.01, 0.74), (-0.13, 0.60), (-0.16, 0.44)], 0.060)):
+        fer(mb, [p(*q) for q in L], w * s, mat, y=y - 0.002, d=0.004)
 
 
 def panneau(mb, kind, h=2.2):
@@ -199,7 +210,7 @@ def panneau(mb, kind, h=2.2):
     dos = lambda pts: mb.slab(pts, y, y + 0.026, G)                       # tôle à bord tombé : 2,6 cm d'épaisseur vue de côté
     for q in (-0.13, 0.13):                                               # deux rails au dos, bridés sur le poteau
         mb.box((-0.17, y + 0.026, z + q - 0.014), (0.17, y + 0.042, z + q + 0.014), G)
-    cer = lambda q, seg=24, a0=0.0: [(q * math.cos(2 * PI * i / seg + a0), z + q * math.sin(2 * PI * i / seg + a0)) for i in range(seg)]
+    cer = lambda q, seg=36, a0=0.0: [(q * math.cos(2 * PI * i / seg + a0), z + q * math.sin(2 * PI * i / seg + a0)) for i in range(seg)]
     if kind == "Stop":
         dos(cer(r, 8, PI / 8))
         _disque(mb, z, r, W, y, 8, PI / 8)
@@ -215,11 +226,12 @@ def panneau(mb, kind, h=2.2):
             mb.box((-0.022, y - 0.010, z - 0.03), (0.022, y - 0.007, z + 0.13), N)
             _disque(mb, z - 0.085, 0.026, N, y - 0.006, 10)
         elif kind == "Virage":
-            fer(mb, [(-0.05, z - 0.11), (-0.05, z - 0.02), (0.05, z + 0.03), (0.05, z + 0.12)], 0.03, N, y=y - 0.009, d=0.004)
+            from .aides import souple
+            fer(mb, souple([(-0.035, z - 0.12), (-0.035, z - 0.05), (0.0, z), (0.035, z + 0.045), (0.035, z + 0.075)], 4), 0.03, N, y=y - 0.009, d=0.004)
+            mb.slab([(0.0, z + 0.07), (0.07, z + 0.07), (0.035, z + 0.14)], y - 0.011, y - 0.007, N)
         elif kind == "Ecole":                                                  # deux silhouettes schématiques
-            for x, k in ((-0.06, 1.0), (0.05, 0.85)):
-                _disque_x(mb, x, z + 0.07 * k, 0.022, N, y - 0.006)
-                mb.slab([(x - 0.03, z - 0.11), (x + 0.03, z - 0.11), (x + 0.02, z + 0.045 * k), (x - 0.02, z + 0.045 * k)], y - 0.010, y - 0.006, N)
+            _pieton(mb, 0.045, z - 0.125, 0.205, N, y - 0.007)
+            _pieton(mb, -0.055, z - 0.125, 0.165, N, y - 0.007)
     elif kind in ("SensInterdit", "Interdit", "Vitesse", "Stationnement", "Arret"):
         dos(cer(r))
         if kind == "SensInterdit":
@@ -233,9 +245,9 @@ def panneau(mb, kind, h=2.2):
             _disque(mb, z, r * 0.84, B, y - 0.003)
             for a in ((45,) if kind == "Stationnement" else (45, 135)):
                 c, s_ = math.cos(math.radians(a)), math.sin(math.radians(a))
-                q = r * 0.86
+                q = r * 0.81                                              # la barre s'arrête à l'anneau, elle ne monte pas dessus
                 p = [(-q * c - 0.03 * s_, z + q * s_ - 0.03 * c), (-q * c + 0.03 * s_, z + q * s_ + 0.03 * c), (q * c + 0.03 * s_, z - q * s_ + 0.03 * c), (q * c - 0.03 * s_, z - q * s_ - 0.03 * c)]
-                mb.slab(p, y - 0.011, y - 0.007, R)
+                mb.slab(p, y - 0.0085, y - 0.006, R)
     elif kind in ("Obligation", "Rondpoint"):
         dos(cer(r))
         _disque(mb, z, r, W, y)
@@ -245,12 +257,12 @@ def panneau(mb, kind, h=2.2):
         else:
             for k in range(3):
                 a0 = 2 * PI * k / 3
-                p = [(0.17 * math.cos(a0 + t), z + 0.17 * math.sin(a0 + t)) for t in [1.45 * j / 6 for j in range(7)]]
+                p = [(0.17 * math.cos(a0 + t), z + 0.17 * math.sin(a0 + t)) for t in [1.25 * j / 9 for j in range(10)]]
                 fer(mb, p, 0.045, W, y=y - 0.009, d=0.004)
-                a = a0 + 1.45
+                a = a0 + 1.22
                 c = (0.17 * math.cos(a), z + 0.17 * math.sin(a))
                 tx, tz, nx, nz = -math.sin(a), math.cos(a), math.cos(a), math.sin(a)
-                mb.slab([(c[0] - nx * 0.05, c[1] - nz * 0.05), (c[0] + nx * 0.05, c[1] + nz * 0.05), (c[0] + tx * 0.07, c[1] + tz * 0.07)], y - 0.011, y - 0.007, W)
+                mb.slab([(c[0] + nx * 0.06, c[1] + nz * 0.06), (c[0] - nx * 0.06, c[1] - nz * 0.06), (c[0] + tx * 0.10 - nx * 0.022, c[1] + tz * 0.10 - nz * 0.022)], y - 0.0115, y - 0.007, W)
     elif kind in ("Passage", "Parking", "Hopital", "Direction", "Plage"):
         w, hh, m = (0.6, 0.6, B) if kind != "Direction" else (1.1, 0.34, W)
         pts = [(-w / 2, z - hh / 2), (w / 2, z - hh / 2), (w / 2, z + hh / 2), (-w / 2, z + hh / 2)]
@@ -262,19 +274,19 @@ def panneau(mb, kind, h=2.2):
         mb.slab([(x * k, z + (q - z) * (k if kind != "Direction" else 0.86)) for x, q in pts], y - 0.007, y - 0.004, W if kind == "Direction" else B)
         if kind == "Passage":
             mb.slab([(-0.2, z - 0.18), (0.2, z - 0.18), (0.0, z + 0.2)], y - 0.010, y - 0.007, W)
-            for i in range(3):
-                mb.box((-0.10 + i * 0.075, y - 0.013, z - 0.15), (-0.065 + i * 0.075, y - 0.010, z - 0.10), N)
-            _disque_x(mb, 0.0, z + 0.07, 0.022, N, y - 0.009)
-            mb.slab([(-0.03, z - 0.08), (0.03, z - 0.08), (0.02, z + 0.045), (-0.02, z + 0.045)], y - 0.013, y - 0.010, N)
+            for i in range(5):                                                 # bandes du passage, en fuite, et le piéton qui traverse
+                q = -0.135 + i * 0.058
+                mb.slab([(q, z - 0.165), (q + 0.036, z - 0.165), (q * 0.72 + 0.030, z - 0.118), (q * 0.72 + 0.002, z - 0.118)], y - 0.013, y - 0.010, N)
+            _pieton(mb, 0.0, z - 0.135, 0.245, N, y - 0.010)
         elif kind == "Hopital":
             mb.box((-0.04, y - 0.011, z - 0.17), (0.04, y - 0.007, z + 0.17), W)
             mb.box((-0.17, y - 0.011, z - 0.04), (0.17, y - 0.007, z + 0.04), W)
         elif kind == "Parking":
-            fer(mb, [(-0.08, z - 0.18), (-0.08, z + 0.18), (0.05, z + 0.18), (0.10, z + 0.13), (0.10, z + 0.06), (0.05, z + 0.01), (-0.08, z + 0.01)], 0.05, W, y=y - 0.009, d=0.004)
+            fer(mb, [(-0.08, z - 0.18), (-0.08, z + 0.18), (0.02, z + 0.18)] + [(0.02 + 0.085 * math.sin(PI * i / 10), z + 0.095 + 0.085 * math.cos(PI * i / 10)) for i in range(1, 10)] + [(0.02, z + 0.01), (-0.08, z + 0.01)], 0.05, W, y=y - 0.009, d=0.004)
         elif kind == "Plage":
             for q in (-0.10, 0.0):
-                fer(mb, [(-0.2 + 0.4 * i / 10, z + q + 0.025 * math.sin(2 * PI * i / 5)) for i in range(11)], 0.03, W, y=y - 0.009, d=0.004)
-            mb.slab([(-0.12, z + 0.08)] + [(0.12 * -math.cos(PI * i / 6), z + 0.08 + 0.12 * math.sin(PI * i / 6)) for i in range(1, 6)] + [(0.12, z + 0.08)], y - 0.011, y - 0.007, J)
+                fer(mb, [(-0.2 + 0.4 * i / 24, z + q + 0.025 * math.sin(2 * PI * i / 12)) for i in range(25)], 0.03, W, y=y - 0.009, d=0.004)
+            mb.slab([(-0.12, z + 0.08)] + [(0.12 * -math.cos(PI * i / 14), z + 0.08 + 0.12 * math.sin(PI * i / 14)) for i in range(1, 14)] + [(0.12, z + 0.08)], y - 0.011, y - 0.007, J)
     if kind in ("Ceder", "Danger", "Virage", "Direction"):
         return [_texte(0, y - 0.012, z, 0.8 if kind == "Direction" else 0.3, 0.2)]
     if kind == "Vitesse":
@@ -638,7 +650,13 @@ def reseau(mb, kind):
             for z in (0.25, 1.2):
                 mb.box((x - 0.02, -0.39, z), (x + 0.02, 0.38, z + 0.05), "TN_Metal_Painted")
         mb.rbox((-0.48, -0.48, 2.2), (0.48, 0.48, 2.38), "TN_Metal_Painted", r=0.06, seg=2, plane="XY")
-        mb.box((-0.16, 0.24, 1.0), (0.16, 0.38, 1.6), "TN_Metal_Grey")
+        mb.box((-0.39, 0.372, 0.85), (0.39, 0.40, 1.85), "TN_Metal_Painted")          # fond de tôle qui porte l'appareil, tablette dessous
+        mb.box((-0.36, 0.16, 0.86), (0.36, 0.372, 0.885), "TN_Metal_Grey")
+        mb.rbox((-0.16, 0.24, 1.0), (0.16, 0.374, 1.6), "TN_Metal_Grey", r=0.02, seg=2)
+        mb.box((-0.02, 0.236, 1.48), (0.13, 0.241, 1.55), "TN_Screen_Off")
+        for i in range(12):
+            mb.box((0.0 + (i % 3) * 0.042, 0.232, 1.26 + (i // 3) * 0.045), (0.032 + (i % 3) * 0.042, 0.241, 1.292 + (i // 3) * 0.045), "TN_Plastic_Black")
+        mb.box((0.02, 0.232, 1.06), (0.12, 0.241, 1.12), "TN_Plastic_Black")
         mb.box((-0.12, 0.20, 1.32), (-0.05, 0.24, 1.56), "TN_Plastic_Black")
         mb.sweep([(-0.085, 0.21, 1.32), (-0.10, 0.15, 1.05), (0.0, 0.18, 0.92), (0.08, 0.24, 1.02)], 0.008, D, seg=5)
     elif kind == "Regard":
@@ -738,7 +756,7 @@ def barriere(mb, kind):
         for i in range(17):
             mb.rod((-1.0 + i * 0.125, 0, 0.22), (-1.0 + i * 0.125, 0, 1.04), 0.011, 0.011, G)
         for x in (-0.85, 0.85):
-            mb.sweep([(x, -0.3, 0.0), (x, -0.05, 0.10), (x, 0.05, 0.10), (x, 0.3, 0.0)], 0.016, G, seg=6)
+            mb.sweep([(x, -0.3, 0.016), (x, -0.22, 0.05), (x, -0.05, 0.185), (x, 0.0, 0.198), (x, 0.05, 0.185), (x, 0.22, 0.05), (x, 0.3, 0.016)], 0.016, G, seg=8)      # pied cintré, soudé sous la traverse
     elif kind == "Levante":
         mb.box((-0.18, -0.15, 0), (0.18, 0.15, 1.0), "TN_Metal_Yellow")
         for i in range(8):
@@ -787,8 +805,15 @@ def pompe(mb, kind="Essence"):
             mb.box((-0.20, s * 0.23, 1.10), (0.20, s * 0.233, 1.20), "TN_Light_Emissive")
             x = s * 0.42
             mb.box((x - 0.05, -0.05, 0.85), (x + 0.05, 0.05, 1.15), "TN_Plastic_Black")
-            mb.sweep([(x, 0, 0.90), (x + s * 0.08, 0, 0.55), (x + s * 0.04, 0, 0.25), (s * 0.34, 0, 0.35), (s * 0.36, 0, 1.30)], 0.014, "TN_Rubber", seg=6)
-            mb.beam((x, 0, 1.12), (x + s * 0.02, -0.14, 1.02), 0.035, 0.03, "TN_Metal_Green")
+            from .aides import souple
+            mb.sweep(souple([(x, 0.02, 0.90), (x + s * 0.05, 0.02, 0.62), (x + s * 0.03, 0.02, 0.34), (x - s * 0.01, 0.0, 0.27), (x - s * 0.035, -0.02, 0.40), (s * 0.365, -0.03, 1.00), (s * 0.355, -0.03, 1.34)], 5), 0.014, "TN_Rubber", seg=8)
+            c = "TN_Plastic_Green" if s > 0 else "TN_Plastic_Red"      # pistolet dans son berceau : poignée, pontet, canon
+            mb.rbox((x - 0.018, -0.09, 0.93), (x + 0.018, -0.05, 1.10), c, r=0.008, plane="XY")
+            mb.beam((x, -0.07, 1.09), (x, 0.03, 1.16), 0.036, 0.045, c)
+            mb.sweep(souple([(x, 0.03, 1.16), (x, 0.045, 1.19), (x, 0.045, 1.24)], 3), 0.011, "TN_Alu_Coffre", seg=8)
+            for i in range(3):                                          # compteurs : prix, litres, prix au litre
+                mb.box((-0.20, s * 0.2331, 1.225 + i * 0.042), (0.20, s * 0.2345, 1.255 + i * 0.042), "TN_Screen_Off")
+                mb.box((0.02, s * 0.2346, 1.231 + i * 0.042), (0.17, s * 0.2352, 1.249 + i * 0.042), "TN_Led_Green")
     else:                                                                       # Auvent de station (module)
         for x in (0.5, 5.5):
             mb.box((x - 0.24, -0.24, 0), (x + 0.24, 0.24, 0.035), G)     # platine boulonnée

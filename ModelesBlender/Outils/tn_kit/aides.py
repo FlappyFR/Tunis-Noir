@@ -280,3 +280,31 @@ def courbe(P, n=4):
             t = k / n
             out.append(tuple(0.5 * (2 * y + (z - x) * t + (2 * x - 5 * y + 4 * z - w) * t * t + (3 * y - x - 3 * z + w) * t ** 3) for x, y, z, w in zip(a, b, c, d)))
     return out + [P[-1]]
+
+
+def coussin(mb, w, h, e, mat, k=2.6, n=8, rentre=0.05):
+    """Coussin rembourré, debout dans le plan XZ, posé sur z = 0 : bombé au milieu, couture au bord, coins qui pointent."""
+    def f(s):
+        L = []
+        for j in range(n + 1):
+            v = -math.cos(math.pi * j / n)
+            R = []
+            for i in range(n + 1):
+                u = -math.cos(math.pi * i / n)
+                q = max(0.0, 1 - abs(u) ** k) ** 0.5 * max(0.0, 1 - abs(v) ** k) ** 0.5
+                R.append((w / 2 * u * (1 - rentre * (1 - v * v)), s * e / 2 * q, h / 2 + h / 2 * v * (1 - rentre * (1 - u * u))))
+            L.append(R if s < 0 else R[::-1])
+        return L
+    mb.grid(f(-1), mat)
+    mb.grid(f(1), mat)
+
+
+def souple(pts, n=6):
+    """Courbe sans coude qui passe par tous les points (tuyau, câble, profil)."""
+    P = [tuple(2 * a - b for a, b in zip(pts[0], pts[1]))] + [tuple(p) for p in pts] + [tuple(2 * a - b for a, b in zip(pts[-1], pts[-2]))]
+    out = []
+    for a, b, c, d in zip(P, P[1:], P[2:], P[3:]):
+        for i in range(n):
+            t = i / n
+            out.append(tuple(0.5 * (2 * q + (r - p) * t + (2 * p - 5 * q + 4 * r - s) * t * t + (3 * q - p - 3 * r + s) * t ** 3) for p, q, r, s in zip(a, b, c, d)))
+    return out + [tuple(pts[-1])]

@@ -10,11 +10,11 @@
  ],
  "pixels_par_m": 1024.0,
  "pixels_par_m_2k": 512.0,
- "profondeur_mm": 19.0,
+ "profondeur_mm": 18.9,
  "clarte": {
-  "moyenne": 178,
-  "p5": 157,
-  "p95": 196
+  "moyenne": 176,
+  "p5": 141,
+  "p95": 215
  },
  "rugosite": {
   "moyenne": 0.83,
@@ -29,7 +29,7 @@
   "Rugosite"
  ],
  "sources": [
-  "Anc_Stone_Cut",
+  "brushed_concrete",
   "coral_stone_wall"
  ],
  "note": "pierre calcaire taillée, arêtes rongées par le sel",

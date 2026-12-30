@@ -326,9 +326,22 @@ def build_equipment(kit):
     # Groupe de climatisation / extracteur de toit
     mb = MB()
     mb.box((-0.5, -0.4, 0), (0.5, 0.4, 0.1), "TN_Concrete")
-    mb.box((-0.45, -0.35, 0.1), (0.45, 0.35, 0.8), "TN_Plastic_White")
-    with mb.at(0, 0, 0.8):
-        mb.lathe([(0.28, 0), (0.28, 0.03)], "TN_Metal_Dark", seg=16)
+    mb.box((-0.44, -0.34, 0.1), (0.44, 0.34, 0.14), "TN_Metal_Dark")
+    mb.rbox((-0.45, -0.35, 0.14), (0.45, 0.35, 0.8), "TN_Alu_Coffre", r=0.02, seg=2)
+    for s in (-1, 1):                                                      # ouïes du condenseur, devant et derrière
+        mb.box((-0.38, min(s * 0.350, s * 0.353), 0.22), (0.38, max(s * 0.350, s * 0.353), 0.72), "TN_Plastic_Black")
+        for i in range(9):
+            z = 0.235 + i * 0.054
+            mb.box((-0.38, min(s * 0.352, s * 0.366), z), (0.38, max(s * 0.352, s * 0.366), z + 0.026), "TN_Alu_Coffre")
+    mb.box((0.4495, -0.20, 0.24), (0.454, 0.20, 0.70), "TN_Alu_Dark")      # trappe
+    with mb.at(0, 0, 0.8):                                                 # ventilateur : virole, pales, grille
+        mb.lathe([(0.31, 0), (0.31, 0.03), (0.285, 0.03), (0.285, 0.002), (0, 0.001)], "TN_Metal_Dark", seg=22)
+        for i in range(5):
+            a = 2 * math.pi * i / 5
+            mb.beam((0.05 * math.cos(a), 0.05 * math.sin(a), 0.012), (0.27 * math.cos(a), 0.27 * math.sin(a), 0.012), 0.11, 0.004, "TN_Plastic_Grey")
+        for i in range(-4, 5):
+            c = math.sqrt(0.285 ** 2 - (i * 0.06) ** 2)
+            mb.rod((i * 0.06, -c, 0.027), (i * 0.06, c, 0.027), 0.005, mat="TN_Alu_Coffre")
     add("RoofHVAC", mb, ["hvac", "commercial"])
 
 

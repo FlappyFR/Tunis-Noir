@@ -172,13 +172,13 @@ def build(kit):
     add("DrainPipe_3m", mb, ["pipe", "drain", "tileable"], dict(length=3.0, axis="Z"))
 
     mb = MB()
-    mb.cyl((0, -0.07, 0.0), (0, -0.07, 0.2), 0.05, "TN_Plastic_White", seg=12)
-    mb.cyl((0, -0.07, 0.2), (0, -0.4, 0.45), 0.05, "TN_Plastic_White", seg=12)
-    mb.cyl((0, -0.4, 0.45), (0, -0.4, 0.8), 0.05, "TN_Plastic_White", seg=12)
+    mb.sweep([(0, -0.07, 0.0), (0, -0.07, 0.13), (0, -0.078, 0.175), (0, -0.105, 0.215), (0, -0.365, 0.435), (0, -0.392, 0.475), (0, -0.4, 0.52), (0, -0.4, 0.8)], 0.05, "TN_Plastic_White", seg=12)      # un seul tube, coudes arrondis
     add("DrainPipe_Offset", mb, ["pipe", "drain", "elbow"], dict(height=0.8))
 
     mb = MB()
-    mb.cyl((0, 0.0, 0.0), (0, -0.45, -0.06), 0.045, "TN_Plastic_White", seg=10)
+    with mb.at(0, 0, 0, rx=97.6):                                          # tube creux : l'eau en sort
+        mb.lathe([(0.045, 0.0), (0.045, 0.454), (0.038, 0.454), (0.038, 0.16)], "TN_Plastic_White", seg=16, cap1=False)
+        mb.lathe([(0.0379, 0.17), (0.0, 0.171)], "TN_Plastic_Black", seg=16, cap0=False, cap1=False)
     add("Gargoyle_Spout", mb, ["pipe", "roof_drain", "spout"], dict(placement="parapet_base"))
 
     mb = MB()

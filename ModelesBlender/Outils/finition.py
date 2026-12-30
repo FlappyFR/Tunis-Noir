@@ -667,7 +667,7 @@ def _deplier(F):
             out.append(f)
             continue
         # trim sheet
-        if f.c["forme"] == "slab" and i["classe"] == "mineral" and len(P) == 3:      # plaque découpée (merlon à gradins) : une seule nappe d'enduit, jamais une bande par triangle
+        if f.c["forme"] == "slab" and i["classe"] in ("mineral", "lisse", "metal") and len(P) == 3:      # plaque découpée (merlon à gradins) : une seule nappe d'enduit, jamais une bande par triangle
             a, b = _plan(n)
             v = P @ b
             if "bas_plaque" not in f.c:

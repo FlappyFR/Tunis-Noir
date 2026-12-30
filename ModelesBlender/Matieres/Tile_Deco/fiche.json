@@ -1,22 +1,22 @@
 {
  "nom": "Tile_Deco",
  "taille_m": [
-  0.8,
-  0.8
+  1.3,
+  1.3
  ],
  "pixels": [
   2048,
   2048
  ],
- "pixels_par_m_2k": 2560,
+ "pixels_par_m_2k": 1575,
  "profondeur_mm": 2.3,
  "clarte": {
-  "moyenne": 157
+  "moyenne": 144
  },
  "rugosite": {
-  "moyenne": 0.22,
-  "p5": 0.1,
-  "p95": 0.76
+  "moyenne": 0.24,
+  "p5": 0.09,
+  "p95": 0.95
  },
  "cartes": [
   "Couleur",

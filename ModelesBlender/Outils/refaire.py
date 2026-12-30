@@ -265,7 +265,7 @@ def regler_usure():
         T0[o] = r
     for o in set(L) | set(T0.values()):
         groupes.regler(o)
-        if o.name.startswith("ITEM_"):                                    # objet d'intérieur, à l'abri : presque propre
+        if o.name.startswith(("ITEM_", "TERR_Service_", "SHOP_Tray_", "SHOP_Fixture_WaterPacks", "SIGN_FeatherFlag")):                                    # objet d'intérieur, à l'abri : presque propre
             for k in groupes.REGLAGES:
                 o[k] = 0.10
         for k, d in groupes.REGLAGES.items():

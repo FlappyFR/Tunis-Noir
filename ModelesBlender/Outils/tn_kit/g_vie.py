@@ -399,7 +399,7 @@ def monument(mb, kind):
     elif kind == "Mat":                                                        # mât et drapeau rouge au croissant
         mb.lathe([(0.7, 0), (0.7, 0.2), (0.45, 0.22), (0.45, 0.42), (0.12, 0.44), (0.10, 0.9)], "TN_Marble_White", seg=8, smooth=False)
         mb.sweep([(0, 0, 0.4), (0, 0, 4.0), (0, 0, 8.5)], 0.055, "TN_Metal_White", seg=9, r_end=0.03)
-        mb.dome((0, 0, 8.55), 0.07, "TN_Metal_Brass", normal=(0, 0, 1), h=0.12, seg=9, steps=3)
+        mb.dome((0, 0, 8.49), 0.07, "TN_Metal_Brass", normal=(0, 0, 1), h=0.18, seg=12, steps=3)
         y = lambda x: 0.14 * math.sin(x * 3.6) * min(1.0, x)
         mb.grid([[(0.05 + 1.95 * i / 14, y(1.95 * i / 14), 7.05 + 1.35 * j / 4 - 0.05 * (i / 14)) for i in range(15)] for j in range(5)], "TN_Fabric_Red", thick=0.004)
         noeuds = [0.05 + 1.95 * i / 14 for i in range(15)]                 # plis de la toile : le disque, le croissant et l'étoile sont coupés aux mêmes endroits, ils épousent le tissu

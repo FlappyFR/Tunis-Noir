@@ -21,19 +21,24 @@ def _texte(x, y, z, w, h):
 
 def distributeur(mb):
     """Distributeur de billets de façade."""
-    mb.rbox((-0.45, -0.10, 0.55), (0.45, 0.05, 2.05), "TN_Alu_Dark", r=0.03, seg=2)
+    mb.rbox((-0.45, -0.10, 0.55), (0.45, 0.05, 2.05), "TN_Alu_Coffre", r=0.03, seg=2)
+    mb.box((-0.36, -0.106, 1.24), (0.42, -0.099, 1.74), "TN_Plastic_Black")                      # façade noire autour de l'écran
     mb.box((-0.40, -0.13, 1.80), (0.40, -0.10, 2.00), "TN_Paint_Blue")
-    mb.box((-0.22, -0.108, 1.32), (0.16, -0.10, 1.66), "TN_Screen_Off")
-    for s in (-1, 1):
-        mb.box((-0.03 + s * 0.22 - 0.012, -0.13, 1.28), (-0.03 + s * 0.22 + 0.012, -0.10, 1.70), "TN_Metal_Dark")
-    mb.prism([(-0.30, 0.98), (-0.10, 1.08), (-0.10, 1.16), (-0.30, 1.02)], -0.38, 0.38, "TN_Alu_Frame", plane="YZ")
+    mb.box((-0.22, -0.112, 1.32), (0.16, -0.10, 1.66), "TN_Plastic_Blue")
+    for i in range(4):                                                                            # menu affiché et touches de chaque côté
+        z = 1.36 + i * 0.075
+        for s in (-1, 1):
+            mb.box((-0.03 + s * 0.10 - 0.075, -0.114, z), (-0.03 + s * 0.10 + 0.075, -0.111, z + 0.035), "TN_Light_Emissive")
+            mb.box((-0.03 + s * 0.245 - 0.016, -0.120, z + 0.004), (-0.03 + s * 0.245 + 0.016, -0.104, z + 0.030), "TN_Alu_Coffre")
+    mb.prism([(-0.30, 0.98), (-0.10, 1.08), (-0.10, 1.16), (-0.30, 1.02)], -0.38, 0.38, "TN_Plastic_Grey", plane="YZ")
     for i in range(4):
         for j in range(3):
             y = -0.275 + i * 0.045
             z = 1.037 + i * 0.0315
             mb.box((-0.28 + j * 0.055, y, z), (-0.24 + j * 0.055, y + 0.032, z + 0.022), "TN_Plastic_White" if i else "TN_Plastic_Yellow")
     mb.box((0.02, -0.112, 1.20), (0.34, -0.10, 1.25), "TN_Plastic_Black")
-    mb.box((0.24, -0.115, 1.42), (0.38, -0.10, 1.46), "TN_Plastic_Green")
+    mb.box((0.27, -0.125, 1.42), (0.39, -0.10, 1.50), "TN_Plastic_Green")
+    mb.box((0.29, -0.1255, 1.455), (0.37, -0.1245, 1.462), "TN_Plastic_Black")                   # fente de la carte
     return [_texte(0, -0.135, 1.90, 0.7, 0.14), ancre("Ecran", "screen", (-0.03, -0.11, 1.49), width=0.38, height=0.34)]
 
 
@@ -68,25 +73,25 @@ def mannequin(mb):
     for s in (-1, 1):
         mb.dome((s * 0.15, 0, 1.36), 0.055, m, normal=(s, 0, 0.3), h=0.05, seg=8, steps=3)
     pts = [(0.165, 0.60), (0.15, 0.85), (0.165, 0.92), (0.128, 1.08), (0.165, 1.28), (0.172, 1.38), (0.085, 1.445)]
-    n = 24
+    n = 42
     rows = []
-    for i, (q, z) in enumerate([(0.300, 0.44), (0.262, 0.60), (0.205, 0.78)] + pts[2:]):       # robe : godets qui s'ouvrent vers le bas
-        a = (0.040, 0.026, 0.012, 0.004, 0.002, 0.0, 0.0, 0.0)[i]
-        e = 0.72 if i > 3 else 0.86                                                              # un corps est plus large que profond
-        rows.append([((q + a * math.sin(7 * 2 * PI * k / n + 0.5 * i)) * math.cos(2 * PI * k / n), e * (q + a * math.sin(7 * 2 * PI * k / n + 0.5 * i)) * math.sin(2 * PI * k / n), z + 0.012 * (i == 0) * math.sin(3 * 2 * PI * k / n)) for k in range(n + 1)])
+    from .aides import souple
+    prof = souple([(0.300, 0.44, 0.040), (0.262, 0.60, 0.026), (0.205, 0.78, 0.012)] + [(q, z, a) for (q, z), a in zip(pts[2:], (0.004, 0.002, 0.0, 0.0, 0.0))], 2)
+    for i, (q, z, a) in enumerate(prof):                                                      # robe : godets qui s'ouvrent vers le bas, taille et poitrine arrondies
+        e = 0.86 - 0.14 * min(1, max(0, (z - 0.85) / 0.15))                                                              # un corps est plus large que profond
+        rows.append([((q + a * math.sin(7 * 2 * PI * k / n + 0.25 * i)) * math.cos(2 * PI * k / n), e * (q + a * math.sin(7 * 2 * PI * k / n + 0.25 * i)) * math.sin(2 * PI * k / n), z + 0.012 * (i == 0) * math.sin(3 * 2 * PI * k / n)) for k in range(n + 1)])
     mb.grid(rows, "TN_Fabric_Red")
 
 
 def oriflamme(mb):
     """Drapeau-plume publicitaire, vide."""
     mb.lathe([(0.22, 0), (0.22, 0.04), (0.04, 0.10), (0.03, 0.25)], "TN_Plastic_Black", seg=14)
-    p = [(0, 0, 0.2), (0, 0, 1.4), (0.02, 0, 2.6), (0.16, 0, 3.05), (0.42, 0, 3.2)]
-    mb.sweep(p, 0.014, G, seg=6, r_end=0.006)
-    g = lambda z: 0.0 if z < 2.4 else 0.42 * ((z - 2.4) / 0.8) ** 1.8
+    g = lambda z: 0.0 if z < 2.2 else 0.60 * ((z - 2.2) / 1.0) ** 2.2                              # le jonc plie : la toile est enfilée dessus, ils suivent la même courbe
+    mb.sweep([(0, 0, 0.2), (0, 0, 1.2)] + [(g(2.2 + i * 0.1), 0, 2.2 + i * 0.1) for i in range(11)], 0.014, G, seg=7, r_end=0.007)
     rows = []
-    for i in range(11):
-        z = 0.75 + 2.43 * i / 10
-        x0, x1 = g(z) + 0.015, 0.62 - 0.12 * max(0, (0.95 - z) / 0.2)
+    for i in range(17):
+        z = 0.75 + 2.43 * i / 16
+        x0, x1 = g(z) + 0.004, 0.62 - 0.12 * max(0, (0.95 - z) / 0.2)
         rows.append([(x0 + (max(x0 + 0.01, x1) - x0) * j / 5, 0.03 * math.sin(j * 1.1 + i * 0.6) * j / 5, z) for j in range(6)])
     mb.grid(rows, "TN_Fabric_White", thick=0.003)
     return [ancre("Texte", "sign_text", (0.32, -0.05, 1.7), width=0.45, height=1.6)]
@@ -128,6 +133,9 @@ def mat_projecteurs(mb, h=9.0):
     an = []
     for i in range(4):
         x = -0.9 + 0.6 * i
+        mb.box((x - 0.03, -0.03, h + 0.03), (x + 0.03, 0.03, h + 0.15), G)                      # patte soudée sur la barre, puis étrier
+        for s in (-1, 1):
+            mb.beam((x + s * 0.03, 0, h + 0.10), (x + s * 0.215, -0.01, h + 0.24), 0.025, 0.012, G)
         with mb.at(x, -0.02, h + 0.10, rx=-28):
             mb.box((-0.20, -0.09, 0.0), (0.20, 0.06, 0.32), D)
             mb.box((-0.18, -0.10, 0.02), (0.18, -0.09, 0.30), "TN_Light_Emissive")
