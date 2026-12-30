@@ -125,3 +125,9 @@ Les impacts de balles existent déjà dans Unity : on n'y touche pas.
 - **Objets utilisables** : règles dans `docs/OBJETS_INTERACTIFS.md`, liste dans `docs/ASSETS_A_TROUVER.html`, code dans `tn_kit/g_objets.py`, famille ITEM. Première pièce : la caisse enregistreuse, en cours (chiffres et serrures à corriger).
 - **Pharmacie** : 19 pièces (`tn_kit/g_pharmacie.py`) : comptoir, rayon vide ou plein, rangées de produits, colonne et tiroirs, réfrigérateur et sa porte, médicaments, tensiomètre. Caisse corrigée. Les objets ITEM sont réglés à 0,10 d’usure au lieu de 0,4 : ils sont à l’intérieur. 29 pièces sur 29 reçues au contrôle, pas encore notées par un juge.
 - **Tri de toutes les pièces par six juges** (30 décembre 2026, sur les photos de la page) : 942 pièces, **459 bonnes, 409 douteuses, 58 ratées, 16 trop peu visibles**. Détail pièce par pièce : `docs/Preuves/tri_juges.json`. C'est un tri à distance, pas une note sur 16. 11 des 35 pièces déjà validées sont critiquées. Ordre des corrections : causes communes (vitres, courbes, carrelage, peinture, pierre, verre cassé), pièces ratées, plantes, puis vraie note avec photos de près.
+
+## La lumière (`docs/LUMIERE.md`)
+
+- **Étape 1, qualité** : `CapacitesRendu`, trois fiches `Resources/Reglages/Lumiere`, `LumiereDuJeu` qui les pose sur URP et rend tout en partant. Forward+, HDR, Linear et DirectX 12 étaient déjà là.
+- **Attend Unity 6.7** (le projet est en 6000.6.12) : rebonds (partie 4), reflets dans l'image (partie 5), AgX, contact précis, DLSS. Un seul endroit les ouvre : `CapacitesRendu`.
+- **Mesures** : dans l'éditeur, en 1920 × 1080, avec et sans, faute de pouvoir construire le jeu pendant que l'éditeur est ouvert. Résultats dans `docs/LUMIERE_MESURES.md`.

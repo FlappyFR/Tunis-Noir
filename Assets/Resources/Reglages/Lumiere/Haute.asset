@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 81c05e29c0e9e684787e2ad1c0d7dec0, type: 3}
+  m_Name: Haute
+  m_EditorClassIdentifier: Assembly-CSharp::QualiteLumiere
+  niveau: 2
+  distance: 150
+  cascades: 4
+  tailleDeLOmbre: 4096
+  bords: 3
+  effacement: 15
+  rebonds: 1
+  qualiteDesRebonds: High
+  zoneDesRebonds: 120
+  sondeDeLaVoiture: 1
+  refletsDansLImage: 1
+  vraies: 64
+  avecOmbres: 6
+  cones: 12
+  taille: 0.77
+  hdr64: 1
+  budgetOmbres: 2
+  budgetLampes: 1.3
+  budgetRebonds: 2
+  budgetReflets: 1.2
+  budgetContact: 0.6
+  budgetAir: 0.7
