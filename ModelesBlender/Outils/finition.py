@@ -584,7 +584,7 @@ def _deplier(F):
             n = _normale(f.p)
             if abs(n[2]) < 0.05:
                 k = plan(f, n)
-                for j in (-1, 0, 1):                                      # deux faces au même endroit tombent parfois de part et d'autre de l'arrondi
+                for j in range(-3, 4):                                    # à 6 mm près : _decaler bouge chaque bloc d'un ou deux millimètres
                     nus.setdefault(k[:-1] + (k[-1] + j,), []).append(f.c["rang"])
     for f in F:
         i = mp.info(f.m)

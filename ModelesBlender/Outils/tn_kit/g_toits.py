@@ -75,7 +75,7 @@ def coupole(mb, r, h, base="Carre", mat=MUR, cotes=0):
     else:
         mb.lathe([(s, 0), (s, 0.6)], MUR, seg=8, smooth=False, cap0=False, cap1=False)
         mb.lathe([(s - 0.02, 0.6), (s + 0.06, 0.6), (s + 0.06, 0.68), (r - 0.12, 0.68)], TRIM, seg=8, smooth=False, cap0=False, cap1=False)
-    prof = [(r * math.cos(PI / 2 * i / 7), 0.68 + h * math.sin(PI / 2 * i / 7)) for i in range(8)]
+    prof = [(r * math.cos(PI / 2 * i / 12), 0.68 + h * math.sin(PI / 2 * i / 12)) for i in range(13)]
     mb.lathe(prof, mat, seg=32, cap0=False)
     if cotes:
         for k in range(cotes):
@@ -144,7 +144,7 @@ def edicule(mb, W=2.4, D_=2.6, h=2.5, toit="Plat", porte="PlankOld"):
     else:
         mb.box((-0.05, -0.05, h), (W + 0.05, D_ + 0.05, h + 0.08), TRIM)
         with mb.at(W / 2, D_ / 2, h + 0.08):
-            mb.lathe([(W * 0.42 * math.cos(PI / 2 * i / 6), W * 0.42 * math.sin(PI / 2 * i / 6)) for i in range(7)], MUR, seg=32, cap0=False)
+            mb.lathe([(W * 0.42 * math.cos(PI / 2 * i / 10), W * 0.42 * math.sin(PI / 2 * i / 10)) for i in range(11)], MUR, seg=32, cap0=False)
 
 
 def chateau_eau(mb, mat="TN_Tank_Plastic", n=1, pied=True):

@@ -302,7 +302,7 @@ def caisse(mb, f):
     if f in ("Melon", "Watermelon"):
         mar.gros_fruits(mb, r, -0.235, -0.155, 0.235, 0.155, 0.015, f, 2 if f == "Melon" else 1)
     elif f:
-        mar.tas(mb, r, -0.236, -0.156, 0.236, 0.156, 0.135, f, 0.05, 6, 4, 6)
+        mar.tas(mb, r, -0.236, -0.156, 0.236, 0.156, 0.135, f, 0.05, 6, 4, 6, serre=True)
 
 
 def _bac(mb, L, W, H, mat, e=0.01):

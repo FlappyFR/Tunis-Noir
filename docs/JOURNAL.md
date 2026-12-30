@@ -114,4 +114,5 @@ Les impacts de balles existent déjà dans Unity : on n'y touche pas.
 - **Limite des tissus** relevée avec l'accord de l'utilisateur : bassine 6 300 / 1 800 / 120 triangles, 1 300 pour auvents, charrettes, kiosque et store.
 - **Page des 913 pièces** : complète, relue catégorie par catégorie. Étiquette « prêt » ou « à refaire » selon l'âge des photos par rapport au modèle (`planche_toutes.py`).
 - **Mémoire** : un rendu de planche prend 1,9 à 2,4 Go. `planches.sh` attend 3,5 Go libres et s'arrête sous 3,3 Go au lieu de lancer quand même.
-- **À reprendre à la prochaine série** : rectangle clair au-dessus de la porte de `ROOF_StairHead_Tiled` ; contour des coupoles blanches encore un peu anguleux.
+- **Corrigé dans le code, familles pas encore refaites** (ROOF, SHOP, STREET : à refaire avec les numéros que l'utilisateur enverra) : linteau du cabanon à tuiles, coupole verte plus ronde, oranges entières dans la caisse, bornes en béton et en boule plus lisses. Essayé pièce par pièce, images regardées.
+- **Unity** : ville à recalculer et 228 commerces à essayer quand l'utilisateur ne joue plus (mémoire).
