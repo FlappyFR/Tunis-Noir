@@ -45,7 +45,7 @@ def loft(mb, secs, mat, pans=8, ferme=(True, True), lisse=True):
                 f = 0.68
                 r.append(tuple(c + u * a * sx * (1 if not w else f) + v * b * sy * (f if not w else 1)))
         rows.append(r + [r[0]])
-    mb.grid(rows, mat, smooth=lisse)
+    mb.grid(rows, mat, smooth=lisse, axe=True)
     for q, i, s in ((ferme[0], 0, -1), (ferme[1], -1, 1)):
         if q:
             p = rows[i][:-1]
@@ -156,10 +156,24 @@ def eparpille(mb, nom, RX, RY, h, n, t0, t1, mats, plat=0.45, bord=0.15):
 # --------------------------------------------------------------------------- #
 def betonniere(mb):
     J = "TN_Metal_Yellow"
+    D = "TN_Metal_Black"                                                       # pièces d'usine : peintes au pistolet, pas battues au marteau
+
+    def rond(P, r=0.075, k=5):
+        """Tube passé à la cintreuse : chaque coude devient un arc."""
+        out = [Vector(P[0])]
+        for a, b, c in zip(P, P[1:], P[2:]):
+            a, b, c = Vector(a), Vector(b), Vector(c)
+            u, v = (a - b), (c - b)
+            d = min(r, u.length * 0.42, v.length * 0.42)
+            p, q = b + u.normalized() * d, b + v.normalized() * d
+            out += [p * (1 - t) ** 2 + b * 2 * t * (1 - t) + q * t * t for t in [i / k for i in range(k + 1)]]
+        return [tuple(p) for p in out + [Vector(P[-1])]]
 
     def corps(mb):
         for s in (-1, 1):                                                    # deux pieds en A de tube cintré, croisillon
-            mb.sweep([(-0.46, s * 0.30, 0.10), (-0.16, s * 0.335, 0.66), (-0.06, s * 0.34, 0.80), (0.06, s * 0.34, 0.80), (0.16, s * 0.335, 0.66), (0.44, s * 0.30, 0.02)], 0.021, J, seg=8)
+            mb.sweep(rond([(-0.46, s * 0.30, 0.10), (-0.10, s * 0.335, 0.80), (0.10, s * 0.335, 0.80), (0.44, s * 0.30, 0.02)]), 0.021, J, seg=12)
+            for x in (-0.055, 0.055):                                        # boulons du palier
+                mb.cyl((x, s * 0.352, 0.80), (x, s * 0.368, 0.80), 0.0105, G, seg=6, lod_max=0)
             mb.cyl((0, s * 0.315, 0.80), (0, s * 0.415, 0.80), 0.045, D, seg=20)      # palier
             roue(mb, -0.46, s * 0.355, 0.11, 0.11, 0.045)
         mb.cyl((-0.46, -0.38, 0.11), (-0.46, 0.38, 0.11), 0.014, G, seg=6)
@@ -173,13 +187,24 @@ def betonniere(mb):
             mb.cyl((0, 0, -0.47), (0, 0, -0.40), 0.05, D, seg=10)
             with mb.at(0, 0, 0.0):
                 mb.lathe([(0.06, -0.415), (0.17, -0.405), (0.215, -0.375), (0.292, -0.16), (0.302, -0.10), (0.302, -0.012), (0.318, -0.012), (0.318, 0.012), (0.300, 0.014), (0.292, 0.10), (0.262, 0.20), (0.196, 0.395), (0.190, 0.435), (0.200, 0.446), (0.200, 0.456), (0.184, 0.456)],
-                         J, seg=24, cap1=False)
+                         J, seg=56, cap1=False)
+                for i in range(10):                                           # boulons qui serrent les deux moitiés de la cuve
+                    a = 2 * PI * (i + 0.5) / 10
+                    mb.cyl((0.311 * math.cos(a), 0.311 * math.sin(a), 0.010), (0.311 * math.cos(a), 0.311 * math.sin(a), 0.021), 0.0085, G, seg=6, lod_max=0)
                 mb.lathe([(0.184, 0.456), (0.178, 0.40), (0.248, 0.19), (0.284, 0.02), (0.270, -0.16), (0.195, -0.36), (0.0, -0.385)], "TN_Concrete", seg=20, cap0=False, cap1=False)      # dedans : ciment séché
                 for a in (20, 200):                                           # pales
                     with mb.at(0, 0, 0, rz=a):
                         mb.box((0.10, -0.012, -0.30), (0.262, 0.0, 0.10), "TN_Concrete")
                 couronne(mb, 0.318, 0.352, -0.075, -0.030, 40)
-                coulees(mb, "betonniere", [(0.203, 0.452), (0.200, 0.385), (0.266, 0.20), (0.296, 0.10)])
+                coulees(mb, "betonniere", [(0.201, 0.454), (0.191, 0.425), (0.197, 0.392), (0.263, 0.20), (0.293, 0.10)], n=56)
+                r = rnd_de("giclures")
+                for i in range(26 if mb.lod == 0 else 0):                     # giclures de ciment séchées, plus nombreuses près du col
+                    t, a = r.random() ** 1.7, r.uniform(0, 2 * PI)
+                    z = 0.36 - 0.42 * t
+                    q = 0.196 + (0.395 - z) * 0.338 if z > 0.20 else 0.262 + (0.20 - z) * 0.30 if z > 0.10 else 0.302
+                    c, s = math.cos(a), math.sin(a)
+                    if abs(z) > 0.03:
+                        mb.dome((q * c, q * s, z), r.uniform(0.004, 0.013), "TN_Concrete", normal=(c, s, 0.3 if z > 0.1 else 0), h=r.uniform(0.0015, 0.0035), seg=8)
         # capot du moteur, ses ouïes, le câble
         with mb.at(0.0, 0.46, 0.62):
             mb.rbox((-0.15, -0.055, -0.22), (0.17, 0.10, 0.20), J, r=0.035, seg=2)
@@ -242,12 +267,13 @@ def coulees(mb, nom, prof, n=26, mat="TN_Concrete"):
                 t = min(1.0, (s - S[i]) / (S[i + 1] - S[i]))
                 return prof[i][0] + (prof[i + 1][0] - prof[i][0]) * t, prof[i][1] + (prof[i + 1][1] - prof[i][1]) * t
     rows = []
-    m = 4
+    m = 6 if n > 40 else 4
     for i in range(m + 1):
         row = []
         for j in range(n + 1):
             a = 2 * PI * j / n
-            L = S[-1] * min(1.0, max(0.16, 0.42 + 0.42 * b(1.7 * math.cos(a), 1.7 * math.sin(a)) + 0.25 * math.cos(a - PI)))
+            g = b(1.7 * math.cos(a), 1.7 * math.sin(a)) if n <= 40 else 0.55 * b(0.8 * math.cos(a), 0.8 * math.sin(a)) + 0.30 * max(0.0, math.sin(7 * a + 1.3 * math.sin(3 * a))) ** 3      # langues larges et douces
+            L = S[-1] * min(1.0, max(0.16, 0.42 + 0.42 * g + 0.25 * math.cos(a - PI)))
             t = 1 - i / m
             q, z = long(L * t)
             e = 0.0065 * (1 - (2 * t - 1) ** 6) + 0.0006 if 0 < i else -0.004
@@ -482,7 +508,7 @@ def hangar_ruine(mb):
 def ancre_marine(mb, patte=0.056, mat="TN_Rust", jas="TN_Rust"):
     """Ancre à jas : verge effilée, bras en arc qui s'amincit, pattes en écusson, becs, organeau. patte : demi-largeur des pattes."""
     X, Y, Z = (1, 0, 0), (0, 1, 0), (0, 0, 1)
-    loft(mb, [((0, 0, z), X, Y, a, b) for z, a, b in ((0.02, 0.060, 0.050), (0.16, 0.052, 0.044), (0.60, 0.043, 0.037), (1.05, 0.036, 0.032), (1.08, 0.050, 0.042), (1.18, 0.050, 0.042), (1.21, 0.036, 0.032), (1.33, 0.034, 0.030), (1.365, 0.026, 0.022))], mat)
+    loft(mb, [((0, 0, z), X, Y, a, b) for z, a, b in ((0.005, 0.128, 0.055), (0.085, 0.112, 0.055), (0.115, 0.088, 0.054), (0.155, 0.067, 0.050), (0.215, 0.054, 0.045), (0.60, 0.043, 0.037), (1.05, 0.036, 0.032), (1.08, 0.050, 0.042), (1.18, 0.050, 0.042), (1.21, 0.036, 0.032), (1.33, 0.034, 0.030), (1.365, 0.026, 0.022))], mat)
     S = []
     R, zc = 0.66, 0.695
     for i in range(-10, 11):                                                  # les deux bras forgés d'une seule pièce : pas de joint sous la verge
@@ -496,13 +522,13 @@ def ancre_marine(mb, patte=0.056, mat="TN_Rust", jas="TN_Rust"):
         a = math.radians(-90 + s * 43)
         u = Vector((-math.sin(a) * s, 0, math.cos(a) * s))                    # vers le bec
         n = Vector((-math.cos(a), 0, -math.sin(a)))                           # vers la verge
-        c = Vector((R * math.cos(a), 0, zc + R * math.sin(a))) + n * 0.040
-        q = [(-0.155, 0.10), (-0.13, 0.72), (-0.06, 1.0), (0.03, 0.92), (0.11, 0.55), (0.165, 0.06)]
+        c = Vector((R * math.cos(a), 0, zc + R * math.sin(a))) + n * 0.044
+        q = [(-0.185, 0.16), (-0.170, 0.62), (-0.135, 0.92), (-0.075, 1.0), (0.0, 0.97), (0.065, 0.80), (0.120, 0.52), (0.165, 0.24), (0.195, 0.07)]      # écusson large, qui déborde du bras et finit en bec
         rows = []
         for t, k in q:
             w = patte * k
-            b = 0.018 * k
-            rows.append([tuple(c + u * t + Vector((0, y, 0)) + n * h) for y, h in ((-w, 0.0), (-w * 0.5, b * 0.8), (0, b), (w * 0.5, b * 0.8), (w, 0.0), (w * 0.96, -0.014), (0, -0.016), (-w * 0.96, -0.014), (-w, 0.0))])
+            b = 0.024 * k + 0.004
+            rows.append([tuple(c + u * t + Vector((0, y, 0)) + n * h) for y, h in ((-w, 0.0), (-w * 0.5, b * 0.8), (0, b), (w * 0.5, b * 0.8), (w, 0.0), (w * 0.97, -0.017), (0, -0.020), (-w * 0.97, -0.017), (-w, 0.0))])
         if s < 0:
             rows = [list(reversed(q_)) for q_ in rows]
         mb.grid(rows, mat)

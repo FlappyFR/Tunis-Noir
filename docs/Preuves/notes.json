@@ -288,5 +288,26 @@
       "recu": true,
       "manque": "noté propre et à 0,4 : bourrelet d'assise à pans, texture étirée sur le chant des traverses, assise neuve alors que le bois est usé"
     }
+  ],
+  "SITE_ConcreteMixer": [
+    {
+      "note": 9,
+      "recu": false,
+      "manque": "tambour et coudes à facettes, relief grossier sur volant et moyeu, ciment mal raccordé au tambour"
+    }
+  ],
+  "PORT_Gear_Anchor": [
+    {
+      "note": 11,
+      "recu": false,
+      "manque": "texture étirée en biais sur l'arc, jonction verge et arc brute, pattes trop simples"
+    }
+  ],
+  "SIGN_LightBox_W260": [
+    {
+      "note": 11,
+      "recu": false,
+      "manque": "le panneau ne se lit pas comme du plexiglas, aluminium trop bosselé, taches en nuages au lieu de coulures"
+    }
   ]
 }

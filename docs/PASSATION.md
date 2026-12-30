@@ -1,6 +1,6 @@
 # Passation : modèles réalistes de La Goulette (Blender)
 
-État au 30 décembre 2026, vers 1 h. Pour le Claude qui reprend le travail.
+État au 30 décembre 2026, vers 3 h 15. Pour le Claude qui reprend le travail. **La session précédente est arrêtée : rien ne tourne en fond.**
 
 ## 1. Le projet et la demande
 
@@ -48,74 +48,74 @@ Tissus (linge, rideaux, bâches, auvents, parasols) :
 
 | Étape | État |
 |---|---|
-| 913 pièces refaites, 21 familles | Fait. Elles passaient toutes le contrôle technique avant les tissus et les dernières corrections |
+| 21 familles refaites (913 pièces) | Fait |
+| Contrôle technique | Toutes les familles sont passées à leur dernière construction, sauf PLANT : pas revérifiée depuis |
 | Usure séparée, réglage 0 à 1 | Fait |
-| Tissus simulés, épaisseur, vent | Codé. Reste à reconstruire ROOF, AWN, WIN, DOOR et SHOP avec la dernière version |
-| Modèles témoins validés par le juge | **5** avec la règle actuelle (12 sur 16) : GARAGE, DET_AC, FENCE, TERR, WIN |
-| Extension aux autres pièces, planches, bilan | À faire |
+| Tissus simulés, épaisseur, vent | Fait, reste à revoir DET_DoorCurtain |
+| Modèles témoins à 12 ou plus, règle actuelle | **5 sur 22** |
+| Extension, planches, bilan | À faire |
 
-Dernière note de chaque modèle témoin :
+**« Reçu au contrôle » n'est pas « validé »** : le contrôle regarde la technique, le juge regarde le réalisme.
 
-| Modèle | Note | Règle |
+| Modèle témoin | Dernière note | Ce qu'il faut faire |
 |---|---|---|
-| GARAGE_Front_BlueShutter_SH280x270 | 12 | actuelle |
-| DET_AC_Split_Large | 12 | actuelle |
-| FENCE_Gate_DoubleCircles_GD300x200 | 12 | actuelle |
-| TERR_Set_StrawSky_4 | 12 | actuelle |
-| WIN_TallWhite_WM120x130 | 12 | actuelle |
-| SHUT_PersienneFlap_WM120x130 | 11 | actuelle |
-| RAIL_Hearts_Seg050 | 11 | actuelle |
-| STREET_Lamp_CastIron_3 | 10 | actuelle |
-| DOOR_ArchedBlue_D2150x240 | 12 | ancienne |
-| RAIL_Grille_Window_Curved_WM120x130 | 12 | ancienne |
-| BALC_Corbels_W300_D100 | 12 | ancienne |
-| FACADE_Band_Cornice_Modillions_W300 | 11 | ancienne |
-| AWN_Folding_W240 | 10 | ancienne |
-| ROOF_Parapet_MerlonsFrieze_Stepped_W100 | 9 | ancienne |
+| GARAGE_Front_BlueShutter_SH280x270 | 12 | validé |
+| TERR_Set_StrawSky_4 | 12 | validé |
+| DET_AC_Split_Large | 12 | retouché depuis (coulures) : renoter, photos déjà refaites |
+| FENCE_Gate_DoubleCircles_GD300x200 | 12 | retouché depuis (coulures, métal) : photos + note |
+| WIN_TallWhite_WM120x130 | 12 | retouché depuis : photos + note |
+| SHUT_PersienneFlap_WM120x130 | 11 | photos + note |
+| RAIL_Hearts_Seg050 | 11 | corrigé (métal battu, anneaux) : photos + note |
+| STREET_Lamp_CastIron_3 | 11 | corrigé (fonte, couronne, attaches) : photos + note |
+| PORT_Gear_Anchor | 11 | corrigé (grain, jonction, pattes), **bon en image d'essai** : photos + note |
+| SIGN_LightBox_W260 | 11 | reflets et aluminium corrigés, vus en image. **Reste les taches en nuages bruns** à droite du panneau : à remplacer par des coulures avant de renoter |
+| SITE_ConcreteMixer | 9 | corrigé (cuve ronde, volant, ciment, boulons), **bon en image d'essai** : photos + note |
+| FACADE_Band_Cornice_Modillions_W300 | 11 (ancienne règle) | corrigé (moulures ondulées, traces d'eau) : photos + note |
+| BALC_Corbels_W300_D100 | 12 (ancienne règle) | corrigé de même : photos + note |
+| DOOR_ArchedBlue_D2150x240 | 12 (ancienne règle) | photos + note |
+| RAIL_Grille_Window_Curved_WM120x130 | 12 (ancienne règle) | photos + note |
+| AWN_Folding_W240 | 10 (ancienne règle) | photos + note |
+| ROOF_Parapet_MerlonsFrieze_Stepped_W100 | 9 (ancienne règle) | corrigé : photos + note |
+| SHOP_Stall_Fruit | jamais noté | **photos prêtes : noter** |
+| LIFE_WashBasin | jamais noté | il manque le lot « propre », puis noter |
+| LAND_Monument_AnchorFountain | jamais noté | reconstruit après ses photos : photos + note |
+| RUIN_CollapsedSlab | jamais noté | bord de dalle corrigé, **pas encore vu en image** : photos + note |
 | PLANT_Palm_Date_H500 | 8 | provisoire, on n'y touche pas |
-
-Jamais notés : SIGN_LightBox_W260, SHOP_Stall_Fruit, PORT_Gear_Anchor, LAND_Monument_AnchorFountain, LIFE_WashBasin, SITE_ConcreteMixer, RUIN_CollapsedSlab.
 
 L'historique complet, avec les défauts relevés, est dans `Docs/Preuves/notes.json`.
 
-## 4. Corrections écrites après ces notes, pas encore renotées
+## 4. Les dernières corrections de matière, à connaître
 
-- **Tôle peinte** (`trims.py`) : coups de pinceau enlevés, laque lisse et brillance plus variée. Ils faisaient « bois peint ».
-- **Bois peint** (`trims.py`) : fil plus fin, bosses molles enlevées.
-- **Rideau de garage** (`garages.py`) : chaque lame vrillée à sa façon, bord roulé entre les lames.
-- **Fenêtres** (`windows.py`, `g_fenetres.py`) : vide noir autour des vantaux comblé, paumelles, coulures de vitre qui partent du haut. Vu en image d'essai : bon.
-- **Persienne** (`shutters.py`) : vrai collier et bouts arrondis sur la tringle. Reste un défaut : trop d'écailles au milieu des lames.
-- **Portail** (`g_garde.py`) : cordons de soudure en vaguelettes, coulures qui partent des soudures.
-- **Climatiseur** (`details.py`) : coulure du panneau déplacée sous ses coins.
-- **Table et chaises** (`g_boutique.py`) : assise plus ronde et plus creusée. Reste à voir : petites stries verticales sur le chant des traverses du dossier.
-- **Lampadaire** (`g_rue.py`, `matieres_pieces.py`) : rondeurs plus lisses, verre translucide, pattes vissées. Reste : grain de fonte et bras trop simples.
-- **Garde-corps à cœurs** (`g_portes.py`, `g_garde.py`) : volutes et rivets plus ronds. Reste : rouille coupée net au bout droit de la lisse.
-- **GARAGE_RollUp_G1260x240 et GARAGE_ShopShutter_SH280x270** : refusés, trop de triangles. Leur limite vient d'être relevée dans `trier.py` ; il faut **reconstruire GARAGE** et contrôler.
+- **Traînées de pluie** (`groupes.coulures`) : elles dessinaient des bandes verticales trop droites. Maintenant elles ondulent, s'interrompent et ne touchent plus les bandes étroites.
+- **Fer battu et fonte** (`FORGE` dans `matieres_pieces.py`) : coups de marteau et grain pour `TN_Metal_Dark`, `TN_Metal_Brown` et `TN_Metal_Gold`. **Ne pas s'en servir pour une pièce d'usine** (volant, moyeu) : prendre `TN_Metal_Black`.
+- **Moulures** (`neuf.moulure_main`) : elles flottent de 2 mm. Les bouts restent exacts pour s'enchaîner.
+- **Traces d'eau** (`traces.EAU`) : coulures grises posées sur une pièce précise.
+- **Corps cintrés** (`core.grid(..., axe=True)`) : le grain suit l'axe au lieu de filer en biais.
+- **Rondeurs** (`reglages.ROND`, `core._seg`) : plus de côtés sur les cercles et les volutes.
+- **Contrôle** : un tissu n'est plus compté dans les « faces à fusionner », il garde son maillage régulier pour le vent.
 
-## 5. Ce qui tourne au moment où j'écris
+**Familles pas encore reconstruites avec le métal battu** : GARAGE, TERR, ROOF, DET, LIFE, FACADE, SHOP, BALC. Les refaire avant l'étape 5 de la liste ci-dessous, ou pendant (elle refait tout).
 
-Une chaîne de fond (`suite1.sh`), un seul Blender à la fois :
-1. reconstruction et contrôle de GARAGE, FENCE, DET, TERR, RAIL, STREET (faits), puis WIN, SHUT, ROOF, AWN, DOOR, SHOP, BALC ;
-2. `tissus_composer.py`, qui refait la carte d'épaisseur ;
-3. les photos officielles des modèles témoins (`lot3.sh`).
+## 5. Vitesse des photos
 
-Résultats déjà connus : FENCE, DET, TERR, RAIL et STREET passent en entier ; GARAGE 18 sur 20.
-
-**Avant de relancer quoi que ce soit**, vérifier qu'aucun Blender ne tourne. Deux chaînes en même temps se gêneraient. Si la session d'origine est fermée, la chaîne a pu s'arrêter : regarder la date des fichiers dans `ModelesBlender/Pieces/` (`.blend` et `.log.txt`).
+Le PC n'a qu'une puce graphique intégrée (AMD). Une photo Cycles prend 13 à 26 s, un modèle environ 3 minutes. Promis à l'utilisateur, **pas encore fait** :
+- essayer **EEVEE** pour les photos d'essai (rapide, comme une capture de jeu) ;
+- comparer EEVEE et Cycles sur un modèle déjà noté. Si c'est assez proche, passer aussi les photos du juge en EEVEE, mais alors **pour tous**, pour que les notes restent comparables.
 
 ## 6. La suite, dans l'ordre
 
-1. Finir la chaîne ci-dessus. Reconstruire GARAGE.
-2. Regarder les photos, faire noter, corriger, renoter jusqu'à 12. Remettre AWN_Folding_W240 dans la file de photos : il en a été retiré.
-3. Regarder les tissus soleil derrière (`soleil_derriere.py`). Vu : linge, bâche, parasols, corbeille et store pliant, corrects. À revoir : DET_DoorCurtain.
-4. Faire noter les 7 modèles jamais notés.
-5. Couper le réglage d'usure en deux. Cela change `Usure.blend` : relancer `faire_usure.py`, puis **toute** la bibliothèque.
+1. Faire noter SHOP_Stall_Fruit et DET_AC_Split_Large (photos prêtes).
+2. Finir les photos officielles : `bash $T/lot3.sh 2300`. Le script reprend tout seul là où il en était, d'après `faites.txt`.
+3. Faire noter, corriger, renoter jusqu'à 12 sans aucun 0.
+4. Donner à l'utilisateur une **nouvelle heure de fin** : promise après ce tour de notes.
+5. Couper le réglage d'usure en deux. Cela change `Usure.blend` : relancer `faire_usure.py`, puis **toute** la bibliothèque et le contrôle.
 6. Étendre à toutes les familles, planches dans `Docs/Planches_Realistes/`, corriger les plus faibles.
-7. Après la validation des modèles témoins : ajouter les **imperfections** décrites dans `Docs/JOURNAL.md` (« Imperfections à ajouter »).
-8. **Commerces réels** : `Docs/Cartes/commerces_ouverts.csv` (253 lieux, sans noms) n'est **pas encore lu par Unity**. À brancher dans `Usages.Decider`, après la carte et avant les corrections de l'équipe, en gardant la forme du bâtiment (commerce au rez-de-chaussée, logements au-dessus). Ignorer « faible ». Reste à vérifier à la main : `Docs/Cartes/A_VERIFIER.md`.
+7. Ajouter les **imperfections** décrites dans `Docs/JOURNAL.md` (« Imperfections à ajouter »).
+8. **Commerces réels** : `Docs/Cartes/commerces_ouverts.csv` (253 lieux, sans noms) n'est **pas encore lu par Unity**. À brancher dans `Usages.Decider`, après la carte et avant les corrections de l'équipe, en gardant la forme du bâtiment (commerce au rez-de-chaussée, logements au-dessus). Ignorer « faible ». L'utilisateur peut répondre rue par rue à partir de `Docs/Cartes/A_VERIFIER.md` : noter ses réponses dans `Docs/Cartes/corrections.csv`.
 9. Finir `Docs/BILAN_MODELES.md` (brouillon ; notes à remplir), lisible en 2 minutes, et le journal.
+10. Plus tard, proposé à l'utilisateur : la liste des **lieux spéciaux** et des pièces qui manquent pour chacun (centrale électrique, etc.). Les intérieurs sont la phase 2, seulement sur demande.
 
-Défauts déjà repérés ailleurs : DOOR_ArchedBlue (courbes à facettes, texture coupée au montant gauche), caisson lumineux trop simple, tas de fruits plats, joint visible sur l'ancre, volant de la bétonnière, coussins de terrasse plats, toit de roseaux plat, rouille trop lisse à l'intérieur des taches.
+Défauts déjà repérés ailleurs : persienne avec trop d'écailles au milieu des lames, porte bleue (courbes à facettes, texture coupée au montant gauche), coussins de terrasse plats, toit de roseaux plat, climatiseur de fenêtre plat.
 
 ## 7. Où sont les choses
 
@@ -128,6 +128,7 @@ Défauts déjà repérés ailleurs : DOOR_ArchedBlue (courbes à facettes, textu
 | Pièces finies | `ModelesBlender/Pieces/<FAMILLE>.blend` (PC seulement) |
 | Photos et notes | `Docs/Preuves/` |
 | Copie de mes petits scripts de travail et de la consigne du juge | `ModelesBlender/Outils/atelier/` |
+| Mémoire du Claude précédent (à lire si l'autre compte n'y a pas accès) | `C:\Users\alike\.claude-compte2\projects\C--Windows-system32\memory\` |
 | Dossier de travail d'origine (temporaire, peut disparaître) | `C:\Users\alike\AppData\Local\Temp\claude\s\432029106130\scratchpad` |
 
 Les scripts de `atelier/` sont une copie telle quelle. Ils contiennent en dur le chemin du dossier de travail (`T=...`) : le remplacer si ce dossier n'existe plus. Les photos de référence du juge (`noter/ref_*.jpg`) ne sont pas copiées : elles ne doivent pas aller dans le dépôt.
@@ -155,7 +156,9 @@ cd Outils
 "$B" -b --factory-startup -P soleil_derriere.py -- SORTIE 480 DET:DET_DoorCurtain
 ```
 
-Dans `atelier/` : `fam.sh` (refaire + contrôler), `ph2.sh` (photos d'essai), `lot3.sh` (photos officielles, reprend où il en était), `lotn.sh` (prépare un dossier pour le juge ; le prochain est **c30**), `ajoute_note.py` (enregistre une note).
+Dans `atelier/` : `fam.sh` (refaire + contrôler), `ph2.sh` (photos d'essai), `lot3.sh` (photos officielles, reprend où il en était), `lotn.sh` (prépare un dossier pour le juge ; le prochain est **c37**), `ajoute_note.py` (enregistre une note).
+
+Lire un script avant de le lancer : `suite1.sh`, `quatre.sh`, `tis1.sh` et `tout2.sh` sont d'anciennes chaînes, à ne pas relancer.
 
 **Faire noter** : lancer un agent séparé avec la consigne (`consigne.txt`), le dossier et une phrase factuelle sur la pièce. Ne lui dire ni le seuil ni les anciennes notes.
 

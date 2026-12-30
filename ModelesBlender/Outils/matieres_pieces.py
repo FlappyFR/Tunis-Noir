@@ -146,7 +146,7 @@ def _finir(n, b, L, i, c, fort=1.0, poussiere=None):
     trace = filets = None
     if s in ("metal", "lisse") and i["cle"] not in ("TN_Screen_Off",):       # panneaux lisses dehors : traînées de pluie
         voile, filets = groupes.coulures(n, i["genre"] == "trim")
-        trace = n.math("MULTIPLY", I["Douce"], n.math("MULTIPLY", n.math("ADD", n.math("MULTIPLY", voile, 0.25), n.math("MULTIPLY", filets, 0.75)), {"lumiere": 0.75}.get(i["genre"], 0.26 if "Shutter" in i["cle"] else 0.62 if max(i["teinte"]) > 0.3 else 0.30)), borne=True)      # lames bombées : la coulure s'y casse en carrés, on la garde légère
+        trace = n.math("MULTIPLY", I["Douce"], n.math("MULTIPLY", n.math("ADD", n.math("MULTIPLY", voile, 0.25), n.math("MULTIPLY", filets, 0.75)), {"lumiere": 1.15}.get(i["genre"], 0.26 if "Shutter" in i["cle"] else 0.62 if max(i["teinte"]) > 0.3 else 0.30)), borne=True)      # lames bombées : la coulure s'y casse en carrés, on la garde légère
         c = n.mix(trace, c, n.mix(1.0, n.mix(0.10 if s == "lisse" else 0.24, c, (0.42, 0.33, 0.22) if s == "lisse" else (0.40, 0.21, 0.10)), (0.56, 0.50, 0.41), "MULTIPLY"))      # sur le fer peint, l'eau descend avec de la rouille
     elif s == "mineral" and i["genre"] == "trim":                         # enduit et pierre : filets d'eau sale sous les saillies
         voile, filets = groupes.coulures(n)
@@ -207,7 +207,7 @@ def _finir(n, b, L, i, c, fort=1.0, poussiere=None):
     if i["base"].startswith("Tas_") and "Brique" not in i["base"]:
         pou, eau = 0.015, 0.0
     if i["genre"] == "lumiere":                                           # la pluie lave le plexiglas : peu de crasse au milieu
-        cra, eau, pou = cra * 0.24, eau * 0.4, pou * 0.6                  # pas de nuages bruns : la crasse tient dans les joints et descend en filets
+        cra, eau, pou = cra * 0.10, 0.0, pou * 0.4                  # pas de nuages bruns : la crasse tient dans les joints et descend en filets
     for k, v in (("Dessous rugosite", dr), ("Ecaille", eca * fort), ("Halo", halo if i["base"] not in SANS_PEINTURE else 0.2), ("Crasse", cra), ("Humide", eau), ("Poussiere", pou if poussiere is None else poussiere)):
         u.inputs[k].default_value = v
     n._l(u.outputs["Couleur"], b.inputs["Base Color"])
@@ -215,7 +215,7 @@ def _finir(n, b, L, i, c, fort=1.0, poussiere=None):
     x = n._n("ShaderNodeNormalMap")
     fruit = i["base"].startswith("Tas_") and "Brique" not in i["base"]
     x.inputs["Strength"].default_value = 0.72 if fruit else 1.0
-    relief = n.mix(0.88, L("Normal"), (0.5, 0.5, 1.0)) if i["genre"] == "lumiere" else n.mix(0.30, L("Normal"), (0.5, 0.5, 1.0)) if i["cle"] == "TN_Metal_Clim" else L("Normal")      # plexiglas et tôle laquée d'usine : plaques lisses
+    relief = n.mix(0.88, L("Normal"), (0.5, 0.5, 1.0)) if i["genre"] == "lumiere" else n.mix(0.30, L("Normal"), (0.5, 0.5, 1.0)) if i["cle"] == "TN_Metal_Clim" else n.mix(0.82, L("Normal"), (0.5, 0.5, 1.0)) if i["cle"] == "TN_Alu_Coffre" else L("Normal")      # plexiglas et tôle laquée d'usine : plaques lisses
     n._l(relief, x.inputs["Color"])
     if fond is not None:                                                  # sous l'écaille, on touche la rouille, le bois ou le mortier : deux repères différents, on mélange les directions
         y = n._n("ShaderNodeMix")
@@ -345,8 +345,10 @@ def materiau(cle):
         m.use_backface_culling = False
     elif g == "lumiere":
         L = Lecture(n, i["base"], K2_TRIM, dossier="Trims")
-        c = n.mix(1.0, n.mix(0.65, L("Couleur"), (0.64, 0.64, 0.64)), (1.30, 1.26, 1.13), "MULTIPLY")                  # plexiglas à peine jauni par le soleil
+        c = n.mix(1.0, n.mix(0.65, L("Couleur"), (0.64, 0.64, 0.64)), (1.33, 1.32, 1.26), "MULTIPLY")                  # plexiglas à peine jauni par le soleil
         _finir(n, b, L, i, c)
+        b.inputs["Coat Weight"].default_value, b.inputs["Coat Roughness"].default_value = 1.0, 0.045      # surface lisse et brillante : elle reflète la rue
+        b.inputs["Subsurface Weight"].default_value, b.inputs["Subsurface Radius"].default_value, b.inputs["Subsurface Scale"].default_value = 0.35, (1.0, 0.95, 0.85), 0.004      # et la lumière y entre un peu
         n._l(c, b.inputs["Emission Color"])
         b.inputs["Emission Strength"].default_value = 0.0                 # éteint le jour ; le jeu allume
         m["tn_emission"] = i["emit"]

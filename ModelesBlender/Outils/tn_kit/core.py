@@ -588,7 +588,7 @@ class MB:
                 self.fnor[k] = [N[y][x] for y, x in q]
 
     @_prim
-    def grid(self, rows, mat, thick=0.0, smooth=True, closed=False, entier=False):
+    def grid(self, rows, mat, thick=0.0, smooth=True, closed=False, entier=False, axe=False):
         """Nappe libre (toile, tapis, tôle courbe, coque) : rows = lignes de points 3D de même longueur,
         du bas vers le haut, vues de face de gauche à droite. thick > 0 : deux faces décalées + chants."""
         if self.mode == "collision":
@@ -612,6 +612,8 @@ class MB:
         for j in range(m):
             for i in range(1, n):
                 vs[i][j] = vs[i - 1][j] + (Vector(R[i][j]) - Vector(R[i - 1][j])).length
+        if axe:                                                           # corps cintré : la longueur se mesure sur son axe, sinon le grain file en biais
+            vs = [[sum(l) / m] * m for l in vs]
         mid = sum(us[n // 2]) / m if m else 0.0
         def uv(i, j):
             return (us[i][j] - us[i][-1] / 2 + mid, vs[i][j])
