@@ -112,10 +112,13 @@ def build_balconies(kit):
         with mb.at(x, 0.0, -SLAB):
             console_carved(mb, D - 0.13, 0.75 - SLAB - 0.06, 0.16)      # corps creusé, tête carrée
     a = [math.pi / 2 * i / 5 for i in range(6)]
+    from .neuf import moulure_main
     b = -SLAB - 0.04
-    mb.prism([(-D + 0.05, b), (-D + 0.004, b)] + [(-D + 0.004 - 0.024 * math.sin(q), b + 0.026 * (1 - math.cos(q))) for q in a[1:]] + [(-D - 0.020, b + 0.036), (-D - 0.013, b + 0.038)]
-             + [(-D + 0.002 - 0.015 * math.cos(q), b + 0.038 + 0.026 * math.sin(q)) for q in a[1:]] + [(-D + 0.05, b + 0.064)], -0.02, W + 0.02, "TN_Plaster_Trim", plane="YZ")      # quart de rond, filet, cavet : une moulure tirée au gabarit
-    mb.prism([(-D + 0.02, -0.037), (-D - 0.002, -0.037)] + [(-D + 0.002 - 0.014 * math.sin(2 * q), -0.0205 - 0.0165 * math.cos(2 * q)) for q in a[1:]] + [(-D + 0.02, -0.004)], -0.012, W + 0.012, "TN_Plaster_Trim", plane="YZ")      # boudin sous le carrelage
+    moulure_main(mb, -0.02, W + 0.02, [(-D + 0.05, b), (-D + 0.004, b)] + [(-D + 0.004 - 0.024 * math.sin(q), b + 0.026 * (1 - math.cos(q))) for q in a[1:]] + [(-D - 0.020, b + 0.036), (-D - 0.013, b + 0.038)]
+             + [(-D + 0.002 - 0.015 * math.cos(q), b + 0.038 + 0.026 * math.sin(q)) for q in a[1:]] + [(-D + 0.05, b + 0.064)], "TN_Plaster_Trim")      # quart de rond, filet, cavet : une moulure tirée au gabarit
+    moulure_main(mb, -0.012, W + 0.012, [(-D + 0.02, -0.037), (-D - 0.002, -0.037)] + [(-D + 0.002 - 0.014 * math.sin(2 * q), -0.0205 - 0.0165 * math.cos(2 * q)) for q in a[1:]] + [(-D + 0.02, -0.004)], "TN_Plaster_Trim")      # boudin sous le carrelage
+    import traces
+    traces.EAU["BALC_Corbels_W300_D100"] = [(x, -D - 0.0012, -0.040, w, h) for x, w, h in ((0.21, 0.10, 0.086), (0.62, 0.05, 0.06), (1.34, 0.13, 0.086), (1.47, 0.05, 0.05), (2.36, 0.07, 0.078), (2.83, 0.09, 0.086))]
     add("Corbels_W300_D100", mb, ["balcony", "corbels", "decorative", "traditional"], dict(width=W, depth=D),
         std_anchors(W, D))
 

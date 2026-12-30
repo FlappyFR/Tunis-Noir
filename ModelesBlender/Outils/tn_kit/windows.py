@@ -162,7 +162,7 @@ def sliding(asm, w, h, n, z0=0.0, sill=True):
     fr = add_frame(asm, w, h, fw, bottom=z0 >= 0)
     if z0 >= 0:
         for yr in (0.0855, 0.1125):                                        # rails de roulement
-            fr.box((fw * 0.62, yr - 0.0015, fw * 0.62), (w - fw * 0.62, yr + 0.0015, fw - 0.002), ALU)
+            fr.box((fw, yr - 0.0015, fw - 0.004), (w - fw, yr + 0.0015, fw - 0.0005), ALU)
         for x in (0.22, w - 0.25):                                         # busettes d'évacuation
             fr.box((x, FY0 - 0.003, 0.008), (x + 0.03, FY0, 0.018), GASKET)
     ov = 0.05

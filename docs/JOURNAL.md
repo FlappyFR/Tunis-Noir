@@ -69,3 +69,21 @@ Comment c'est fait (`tn_kit/tissu.py`) :
 ### Tôle peinte : rien de peint dans la couleur (29 décembre 2026)
 
 La matière commune du fer peint gardait des piqûres et des traînées du scan dans sa couleur : une tôle propre faisait plâtre. Elles sont retirées à la source. La tôle a maintenant des creux très larges, visibles seulement au reflet.
+
+### Imperfections à ajouter (décidé le 30 décembre 2026, pas encore fait)
+
+À faire après la validation des modèles témoins. Photos sous licence libre, aucun nouveau modèle. Garder des murs calmes : pas tout partout.
+
+**Dans la matière, sous Blender** (dépend de la forme de la pièce) :
+- air marin : métal piqué, sel dans les creux, peinture cloquée ;
+- soleil : couleurs passées ;
+- mains et passage : crasse autour des poignées, bas de porte noirci.
+
+**Images posées dans Unity** (dépend du lieu ; ici on prépare seulement les images) :
+- dégâts des eaux : auréoles de plafond, moisissures, algues et mousse ;
+- réparations : raccords de peinture et de ciment ;
+- restes d'affiches et de colle, graffitis inventés, sans marque ni vrai nom ;
+- sols : huile, chewing-gums, traces de pneus, eau sale ;
+- fumée et graisse, traces de feu.
+
+Les impacts de balles existent déjà dans Unity : on n'y touche pas.

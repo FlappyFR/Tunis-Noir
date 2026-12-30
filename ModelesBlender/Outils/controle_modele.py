@@ -183,9 +183,11 @@ def maillage(o, plante):
     n0 = n1 = 0
     exempt = plante or all(g == "scan" for g in genres)
     if not exempt:
-        L = [f for f in bm.faces if genres[f.material_index] == "normal"]
+        ut = bm.loops.layers.uv.get("UVTissu")                            # un tissu garde son maillage régulier même là où il est tendu : il doit plier au vent
+        toile = {f for f in bm.faces if ut and any(l[ut].uv.length > 1e-6 for l in f.loops)}
+        L = [f for f in bm.faces if genres[f.material_index] == "normal" and f not in toile]
         n0 = sum(len(f.verts) - 2 for f in L)
-        reste = [f for f in bm.faces if genres[f.material_index] != "normal"]
+        reste = [f for f in bm.faces if genres[f.material_index] != "normal" or f in toile]
         bmesh.ops.delete(bm, geom=reste, context="FACES")
         bmesh.ops.dissolve_limit(bm, angle_limit=math.radians(0.3), use_dissolve_boundaries=False, verts=bm.verts[:], edges=bm.edges[:], delimit={"MATERIAL", "UV"})
         n1 = sum(len(f.verts) - 2 for f in bm.faces)

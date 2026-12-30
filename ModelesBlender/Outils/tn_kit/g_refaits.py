@@ -6,7 +6,7 @@ import math
 
 from mathutils import Matrix, Vector
 
-from .aides import cercle, fer, rnd_de
+from .aides import brut, cercle, fer, rnd_de
 from .core import MB
 
 PI = math.pi
@@ -94,10 +94,10 @@ def tesson(mb, r, L, l, e, mat, pans=6, pente=0.75, sol=True, brique=False):
     """Morceau cassé : contour à cinq ou six pans, dessus plus petit et penché. Posé à plat, centré. brique : trois côtés d'usine bien droits, un bout cassé en dents."""
     A = sorted(r.uniform(0, 2 * PI / pans * 0.7) + 2 * PI * k / pans for k in range(pans))
     bas = [(L / 2 * math.cos(a) * r.uniform(0.8, 1.05), l / 2 * math.sin(a) * r.uniform(0.8, 1.05)) for a in A]
-    if brique:
-        t = r.uniform(-0.35, 0.35)
-        bas = [(-L / 2, -l / 2), (L * (0.36 - t * 0.5), -l / 2), (L * r.uniform(0.12, 0.30), -l * 0.14), (L * r.uniform(0.38, 0.52), l * 0.16), (L * (0.36 + t * 0.5), l / 2), (-L / 2, l / 2)]
-        pans, pente = 6, 0.965
+    if brique:                                                                # bout cassé en dents courtes, jamais en pointe
+        t = r.uniform(-0.10, 0.10)
+        bas = [(-L / 2, -l / 2)] + [(L * (0.40 + t * q + r.uniform(-0.07, 0.05)), l * q / 2) for q in (-1, -0.45, 0.05, 0.55, 1)] + [(-L / 2, l / 2)]
+        pans, pente = 7, 0.965
     c = mb.stack[-1]                                                               # un morceau penché ne passe pas sous le sol
     zb = min((c @ Vector((x, y, 0))).z for x, y in bas)
     if zb < -0.012 and sol:
@@ -113,6 +113,25 @@ def _tesson(mb, r, bas, L, l, e, mat, pans, pente):
     k, dx, dy, px, py = r.uniform(pente, 0.97), r.uniform(-0.1, 0.1) * L, r.uniform(-0.1, 0.1) * l, r.uniform(-0.3, 0.3), r.uniform(-0.3, 0.3)
     haut = [(x * k + dx, y * k + dy, e * (1 + px * x / L + py * y / l)) for x, y in bas]
     n = pans
+    if mb.lod == 0 and max(L, l) > 0.10 and pans < 7 and mb.mode != "collision":      # gros morceau : une cassure à mi-hauteur, des angles entamés
+        B = []
+        for i in range(n):                                                    # un point de plus au milieu de chaque côté
+            (x0, y0, z0), (x1, y1, z1) = haut[i], haut[(i + 1) % n]
+            (u0, v0), (u1, v1) = bas[i], bas[(i + 1) % n]
+            q, s = r.uniform(0.3, 0.7), r.uniform(0.93, 1.05)
+            B.append(((u0, v0), haut[i], r.uniform(0.94, 1.05)))
+            B.append((((u0 + (u1 - u0) * q) * s, (v0 + (v1 - v0) * q) * s), ((x0 + (x1 - x0) * q) * s * 0.985, (y0 + (y1 - y0) * q) * s * 0.985, (z0 + (z1 - z0) * q) * r.uniform(0.90, 1.02)), r.uniform(0.96, 1.07)))
+        m = len(B)
+        V = [(a[0], a[1], 0) for a, _, _ in B]
+        for a, h, s in B:
+            f = r.uniform(0.45, 0.72)
+            V.append(((a[0] + (h[0] - a[0]) * f) * s, (a[1] + (h[1] - a[1]) * f) * s, h[2] * f))
+        V += [h for _, h, _ in B]
+        c = [sum(h[k] for _, h, _ in B) / m for k in range(3)]
+        V.append((c[0], c[1], c[2] * r.uniform(0.97, 1.06)))
+        F = [tuple(reversed(range(m)))] + [(g * m + i, g * m + (i + 1) % m, (g + 1) * m + (i + 1) % m, (g + 1) * m + i) for g in range(2) for i in range(m)] + [(2 * m + i, 2 * m + (i + 1) % m, 3 * m) for i in range(m)]
+        mb.raw(V, F, [mat] * len(F))
+        return
     mb.raw([(x, y, 0) for x, y in bas] + haut, [tuple(reversed(range(n))), tuple(range(n, 2 * n))] + [(i, (i + 1) % n, n + (i + 1) % n, n + i) for i in range(n)], [mat] * (n + 2))
 
 
@@ -141,7 +160,7 @@ def betonniere(mb):
     def corps(mb):
         for s in (-1, 1):                                                    # deux pieds en A de tube cintré, croisillon
             mb.sweep([(-0.46, s * 0.30, 0.10), (-0.16, s * 0.335, 0.66), (-0.06, s * 0.34, 0.80), (0.06, s * 0.34, 0.80), (0.16, s * 0.335, 0.66), (0.44, s * 0.30, 0.02)], 0.021, J, seg=8)
-            mb.cyl((0, s * 0.315, 0.80), (0, s * 0.415, 0.80), 0.045, D, seg=10)      # palier
+            mb.cyl((0, s * 0.315, 0.80), (0, s * 0.415, 0.80), 0.045, D, seg=20)      # palier
             roue(mb, -0.46, s * 0.355, 0.11, 0.11, 0.045)
         mb.cyl((-0.46, -0.38, 0.11), (-0.46, 0.38, 0.11), 0.014, G, seg=6)
         mb.sweep([(0.44, -0.30, 0.02), (0.45, -0.26, 0.018), (0.45, 0.26, 0.018), (0.44, 0.30, 0.02)], 0.021, J, seg=8)
@@ -170,7 +189,8 @@ def betonniere(mb):
             mb.sweep([(0.10, 0.06, -0.22), (0.12, 0.06, -0.34), (0.20, 0.04, -0.52), (0.30, -0.02, -0.605), (0.40, -0.10, -0.61)], 0.007, "TN_Rubber", seg=5)
         # volant de basculement
         with mb.at(0, -0.44, 0.80, rx=90):
-            mb.sweep([(0.17 * math.cos(2 * PI * i / 20), 0.17 * math.sin(2 * PI * i / 20), 0) for i in range(20)], 0.011, D, seg=6, closed=True)
+            mb.sweep([(0.17 * math.cos(2 * PI * i / 36), 0.17 * math.sin(2 * PI * i / 36), 0) for i in range(36)], 0.011, D, seg=8, closed=True)
+            mb.lathe([(0.026, -0.016), (0.030, -0.012), (0.030, 0.010), (0.022, 0.018), (0.014, 0.020), (0.0, 0.020)], D, seg=20, cap0=True, cap1=False)      # moyeu
             for a in range(3):
                 mb.cyl((0, 0, 0), (0.17 * math.cos(2 * PI * a / 3 + 0.5), 0.17 * math.sin(2 * PI * a / 3 + 0.5), 0), 0.009, D, seg=5)
     cale(mb, (0.9768, 0.9521, 1.5115), corps)
@@ -319,11 +339,11 @@ def tranche(mb, contour, e, dessus, coeur, nom, casse, pas=0.16, rude=0.035):
     P, C = [], []
     for i, (a, b) in enumerate(zip(contour, contour[1:] + contour[:1])):
         L = math.hypot(b[0] - a[0], b[1] - a[1])
-        n = max(1, round(L / pas)) if casse[i] else 1
+        n = max(1, round(L / pas)) if casse[i] else max(1, round(L / 0.24)) if mb.lod == 0 else 1
         nx, ny = (b[1] - a[1]) / L, -(b[0] - a[0]) / L
         for k in range(n):
             t = k / n
-            d = r.uniform(-1.3, 0.6) * rude * 1.6 if casse[i] and k else 0.0
+            d = r.uniform(-1.3, 0.6) * rude * 1.6 if casse[i] and k else -r.choice((0.0, 0.004, 0.012, 0.030)) * r.uniform(0.6, 1.2) if k else 0.0      # bord de coffrage : ébréché par la chute
             P.append((a[0] + (b[0] - a[0]) * t + nx * d, a[1] + (b[1] - a[1]) * t + ny * d))
             C.append(((nx, ny), casse[i]))
     n = len(P)
@@ -334,11 +354,18 @@ def tranche(mb, contour, e, dessus, coeur, nom, casse, pas=0.16, rude=0.035):
     V = [p for g in rangs for p in g]
     F = [tuple(range(n)), tuple(reversed(range(3 * n, 4 * n)))]
     M = [dessus, coeur if dessus != "TN_Tile_Cement" else "TN_Concrete"]
-    for g in range(3):
-        for i in range(n):
-            j = (i + 1) % n
-            F.append((g * n + j, g * n + i, (g + 1) * n + i, (g + 1) * n + j))
-            M.append(coeur if C[i][1] else "TN_Concrete")
+    for i in range(n):                                                        # côté coffré : une seule face de haut en bas, sinon on croit voir trois planches
+        j = (i + 1) % n
+        if C[i][1]:
+            for g in range(3):
+                F.append((g * n + j, g * n + i, (g + 1) * n + i, (g + 1) * n + j))
+                M.append(coeur)
+        else:                                                                 # et elle suit le bord cassé de sa voisine, sans laisser de trou
+            F.append((j, i) + ((n + i, 2 * n + i) if C[i - 1][1] else ()) + (3 * n + i, 3 * n + j) + ((2 * n + j, n + j) if C[j][1] else ()))
+            M.append("TN_Concrete")
+    pris = sorted({k for f in F for k in f})
+    num = {k: q for q, k in enumerate(pris)}
+    V, F = [V[k] for k in pris], [tuple(num[k] for k in f) for f in F]
     mb.raw(V, F, M)
     return P
 
@@ -456,17 +483,15 @@ def ancre_marine(mb, patte=0.056, mat="TN_Rust", jas="TN_Rust"):
     """Ancre à jas : verge effilée, bras en arc qui s'amincit, pattes en écusson, becs, organeau. patte : demi-largeur des pattes."""
     X, Y, Z = (1, 0, 0), (0, 1, 0), (0, 0, 1)
     loft(mb, [((0, 0, z), X, Y, a, b) for z, a, b in ((0.02, 0.060, 0.050), (0.16, 0.052, 0.044), (0.60, 0.043, 0.037), (1.05, 0.036, 0.032), (1.08, 0.050, 0.042), (1.18, 0.050, 0.042), (1.21, 0.036, 0.032), (1.33, 0.034, 0.030), (1.365, 0.026, 0.022))], mat)
+    S = []
+    R, zc = 0.66, 0.695
+    for i in range(-10, 11):                                                  # les deux bras forgés d'une seule pièce : pas de joint sous la verge
+        t = abs(i) / 10
+        a = math.radians(-90 + 58 * i / 10)
+        c = (R * math.cos(a), 0, zc + R * math.sin(a))
+        S.append((c, (math.cos(a), 0, math.sin(a)), Y, 0.072 * (1 - t) ** 0.8 + 0.020, 0.046 * (1 - t) + 0.016))
+    loft(mb, S, mat)
     for s in (-1, 1):
-        S = []
-        R, zc = 0.66, 0.695
-        for i in range(9):
-            t = i / 8
-            a = math.radians(-90 + s * 58 * t)                            # les deux bras se rejoignent sous la verge
-            c = (R * math.cos(a), 0, zc + R * math.sin(a))
-            n = (math.cos(a), 0, math.sin(a))
-            e = 0.072 * (1 - t) ** 0.8 + 0.020
-            S.append((c, n, Y, e, 0.046 * (1 - t) + 0.016))
-        loft(mb, S, mat, ferme=(False, True))
         # patte : écusson bombé posé sur la face interne du bras
         a = math.radians(-90 + s * 43)
         u = Vector((-math.sin(a) * s, 0, math.cos(a) * s))                    # vers le bec
@@ -898,8 +923,8 @@ def linge(mb, nom, RX, RY, h, mat, z):
 
 def bassine(mb):
     def f(mb):
-        mb.lathe([(0.255, 0.006), (0.262, 0.0), (0.268, 0.012), (0.300, 0.075), (0.304, 0.082), (0.340, 0.160), (0.352, 0.186), (0.376, 0.190), (0.383, 0.197), (0.378, 0.205), (0.350, 0.203), (0.341, 0.190), (0.326, 0.158), (0.262, 0.022), (0.0, 0.016)], "TN_Plastic_Blue", seg=28, cap0=True, cap1=False)
-        mb.lathe([(0.322, 0.150), (0.0, 0.150)], "TN_Water", seg=24, cap0=False, cap1=False)
+        mb.lathe([(0.255, 0.006), (0.262, 0.0), (0.268, 0.012), (0.300, 0.075), (0.304, 0.082), (0.340, 0.160), (0.352, 0.186), (0.376, 0.190), (0.383, 0.197), (0.378, 0.205), (0.350, 0.203), (0.341, 0.190), (0.326, 0.158), (0.262, 0.022), (0.0, 0.016)], "TN_Plastic_Blue", seg=48, cap0=True, cap1=False)
+        mb.lathe([(0.322, 0.150), (0.0, 0.150)], "TN_Water", seg=48, cap0=False, cap1=False)
         with mb.at(-0.06, 0.04, 0):
             linge(mb, "a", 0.20, 0.16, 0.075, "TN_Towel", 0.135)
         with mb.at(0.13, -0.09, 0):
@@ -976,7 +1001,18 @@ def caisson_lumineux(mb, W, h, e=0.18):
         mb.box((-W / 2 + c, y0 - 0.001, z), (W / 2 - c, y0 + 0.010, z + 0.007), "TN_Rubber")
     for x in [-W / 2 + c / 2, W / 2 - c / 2] + [-W / 2 + c + k * q for k in range(1, n)]:      # vis du cadre
         for z in (c / 2, h - c / 2):
-            mb.dome((x, y0 - 0.006, z), 0.0065, "TN_Metal_Galva", normal=(0, -1, 0))
+            mb.dome((x, y0 - 0.0075, z), 0.0065, "TN_Metal_Galva", normal=(0, -1, 0), seg=12)
+    if mb.lod == 0:
+        for sx in (-1, 1):                                                # équerres d'angle vissées, un peu de travers
+            for z, sz in ((0.0, 1), (h, -1)):
+                x, d = sx * W / 2, 0.0012 * sx * sz
+                L = [(0.003, 0.003), (0.092 + d * 3, 0.003), (0.092 + d * 3, 0.030), (0.030, 0.030), (0.030, 0.088 - d * 3), (0.003, 0.088 - d * 3)]
+                P = [(x - sx * a, z + sz * b) for a, b in L]
+                V = [(a, y0 - 0.0078, b) for a, b in P] + [(a, y0 - 0.0058, b) for a, b in P]
+                brut(mb, V, [(0, 1, 2, 3), (0, 3, 4, 5), (6, 9, 8, 7), (6, 11, 10, 9)] + [(i, 6 + i, 6 + (i + 1) % 6, (i + 1) % 6) for i in range(6)], "TN_Metal_Galva")
+                mb.dome((x - sx * 0.078, y0 - 0.0078, z + sz * 0.0165), 0.0055, "TN_Metal_Galva", normal=(0, -1, 0), seg=10)
+        for k in range(n):                                                # trous d'aération en bas de la tôle de dessous, et leur grille
+            mb.box((-W / 2 + c + (k + 0.5) * q - 0.05, -e * 0.62, -0.003), (-W / 2 + c + (k + 0.5) * q + 0.05, -e * 0.38, 0.006), "TN_Metal_Galva")
     for x in (-W / 2 + 0.2, W / 2 - 0.2):
         mb.box((x - 0.022, -0.024, -0.0), (x + 0.022, 0, h), D)
     mb.sweep([(W / 2 - 0.32, -0.012, h * 0.5), (W / 2 - 0.33, -0.010, h - 0.004)], 0.007, "TN_Rubber", seg=5)

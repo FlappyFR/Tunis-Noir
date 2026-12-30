@@ -322,7 +322,7 @@ def etal(mb, kind, W=2.0):
                 f = ("Orange", "Tomato", "Lemon", "Pepper", "Apple", "Onion", "Pepper", "Orange", "Lemon", "Fig", "Tomato", "Apple")[i * 4 + j]
                 with mb.at(-W / 2 + 0.25 + j * 0.5, y, z, rx=14):
                     cageot(mb, 0.47, 0.33, 0.12)
-                    mar.tas(mb, r, -0.225, -0.155, 0.225, 0.155, 0.10, f, 0.055, 4, 3, 5 if f != "Pepper" else 0)
+                    mar.tas(mb, r, -0.225, -0.155, 0.225, 0.155, 0.10, f, 0.055, 6, 4, 9 if f != "Pepper" else 0)
         for x in (-W / 2 + 0.03, 0, W / 2 - 0.03):
             mb.beam((x, -0.72, 0), (x, -0.72, 0.44), 0.05, 0.05, "TN_Wood_Planks")
             mb.beam((x, 0.36, 0), (x, 0.36, 0.86), 0.05, 0.05, "TN_Wood_Planks")

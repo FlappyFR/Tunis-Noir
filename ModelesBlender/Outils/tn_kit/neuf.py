@@ -114,12 +114,24 @@ def bandeau_arc(mb, cx, zi, w, kind, e, y0, y1, mat, z0=None, n=16):
     brut(mb, v, f, mat)
 
 
+def moulure_main(mb, x0, x1, pts, mat, fixe=()):
+    """Moulure tirée au gabarit par un maçon : elle flotte de deux millimètres sur sa longueur. Les bouts restent exacts, pour que deux pièces se suivent.
+    pts = [(y, z)] ; fixe : numéros des points qui touchent le mur et ne bougent pas."""
+    from .aides import brut
+    n, L = len(pts), x1 - x0
+    m = max(1, round(L / 0.42)) if mb.lod == 0 and mb.mode != "collision" else 1
+    v = []
+    for i in range(m + 1):
+        t = i / m
+        e = min(1.0, 4 * t, 4 * (1 - t))
+        dy = 0.0020 * e * (math.sin(7.3 * t * L + 0.6) + 0.6 * math.sin(3.1 * t * L + 2.0)) / 1.6
+        dz = 0.0024 * e * (math.sin(5.1 * t * L + 1.9) + 0.7 * math.sin(2.3 * t * L)) / 1.7
+        v += [(x0 + L * t, y + (0.0 if k in fixe else dy), z + (0.0 if k in fixe else dz)) for k, (y, z) in enumerate(pts)]
+    f = [(g * n + i, g * n + (i + 1) % n, (g + 1) * n + (i + 1) % n, (g + 1) * n + i) for g in range(m) for i in range(n)]
+    brut(mb, v, f + [tuple(range(n)), tuple(range((m + 1) * n - 1, m * n - 1, -1))], mat)
+
+
 def corniche(mb, x0, x1, prof, mat, retours=False):
     """Moulure droite : profil [(saillie, z), ...] du bas vers le haut, le long de X, contre le mur."""
     pts = [(0.0, prof[0][1])] + [(-s, z) for s, z in prof] + [(0.0, prof[-1][1])]
-    v = [(x0, y, z) for y, z in pts] + [(x1, y, z) for y, z in pts]
-    n = len(pts)
-    f = [(i, (i + 1) % n, n + (i + 1) % n, n + i) for i in range(n)]
-    f += [tuple(range(n)), tuple(range(2 * n - 1, n - 1, -1))]
-    from .aides import brut
-    brut(mb, v, f, mat)
+    moulure_main(mb, x0, x1, pts, mat, fixe=(0, len(pts) - 1))

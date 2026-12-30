@@ -52,8 +52,8 @@ def _volutes(mb, x0, z0, x1, z1, y, n=2, mat=D, bas=True, rond=True, soin=False)
                 P = volute(cx + s * (r + 0.01), zc, r, sens, 1.25, a0, 64 if soin else 18)
                 fer(mb, P, 0.012, mat, y=y, d=0.012, fin=0.26 if soin else 1.0)
                 if soin and mb.lod == 0:                                  # bout forgé en noyau, cordon de soudure sur la lisse
-                    mb.cyl((P[-1][0], y - 0.0085, P[-1][1]), (P[-1][0], y + 0.0085, P[-1][1]), 0.0105, mat, seg=18)
-                    mb.dome((P[-1][0], y - 0.0085, P[-1][1]), 0.0098, mat, normal=(0, -1, 0), h=0.003, seg=18, steps=1)
+                    with mb.at(P[-1][0], y, P[-1][1], rx=90):              # vraie boule, un peu écrasée au marteau
+                        mb.lathe([(0.0, -0.0112), (0.0055, -0.0102), (0.0092, -0.0066), (0.0110, 0.0), (0.0092, 0.0066), (0.0055, 0.0102), (0.0, 0.0112)], mat, seg=18, cap0=False, cap1=False)
                     mb.dome((P[0][0], y - 0.004, P[0][1]), 0.0105, mat, normal=(0, -1, 0), h=0.005, seg=12, steps=2)
         if soin:                                                          # colliers qui serrent les deux volutes sur le montant
             for zc in (z1 - r - 0.004,) + ((z0 + r + 0.004,) if bas else ()):

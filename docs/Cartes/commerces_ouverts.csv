@@ -1,0 +1,254 @@
+batiment,genre,surete,distance_m,confiance,effet,source,latitude,longitude,adresse,quartier
+703381197,glacier,moyen,1.3,0.49,ajoute à un connu,meta,36.817879,10.306314,"1, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt
+703399753,restaurant,bon,2.7,0.96,ajoute à un connu,meta,36.816742,10.305368,"10, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt
+703381196,restaurant,bon,0.4,0.93,déjà connu,meta,36.817593,10.306030,"10, Avenue Habib Bourguiba",Avenue Franklin-Roosevelt
+703381196,pâtisserie,moyen,0.0,0.59,ajoute à un connu,meta,36.817871,10.305717,"10, Avenue Habib Bourguiba",Avenue Franklin-Roosevelt
+703381196,restaurant,moyen,0.0,0.48,déjà connu,meta,36.817657,10.306020,"10, Avenue Habib Bourguiba",Avenue Franklin-Roosevelt
+1367357728,médecin,bon,0.0,0.83,remplace un supposé,meta,36.822567,10.311925,"10, Rue El Farabi",Avenue Franklin-Roosevelt
+1367357728,hôpital,bon,0.0,0.6,remplace un supposé,meta,36.822567,10.311925,"10, Rue El Farabi",Avenue Franklin-Roosevelt
+703381210,restaurant,bon,5.6,0.64,remplace un supposé,meta,36.818470,10.307010,"11, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt
+703381210,restaurant,bon,5.6,0.61,remplace un supposé,meta,36.818470,10.307010,"11, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt
+703381189,restaurant,bon,6.4,0.73,déjà connu,meta,36.817162,10.305720,"12, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt
+703381208,restaurant,bon,6.1,0.91,déjà connu,meta,36.818611,10.307175,"13, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt
+703381208,restaurant,bon,7.8,0.91,déjà connu,meta,36.818542,10.307128,"13, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt
+703381208,magasin,bon,0.1,0.8,ajoute à un connu,meta,36.818657,10.307134,"13, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt
+703381208,agence de voyages,moyen,0.1,0.48,ajoute à un connu,meta,36.818657,10.307134,"13, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt
+703381162,café,bon,0.7,0.9,remplace un supposé,meta,36.818321,10.307025,"16, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt
+1369407157,restauration rapide,bon,6.3,0.71,déjà connu,meta,36.818943,10.307479,"19, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt
+703399750,restaurant,moyen,8.4,0.94,déjà connu,meta,36.816208,10.304691,"2, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt
+703399750,restauration rapide,faible,16.3,0.55,déjà connu,meta,36.816319,10.304690,"2, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt
+703381165,restaurant,bon,1.5,0.96,déjà connu,meta,36.818687,10.307443,"24, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt
+703381165,restauration rapide,bon,5.1,0.79,déjà connu,meta,36.818676,10.307316,"24, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt
+703381165,restauration rapide,bon,7.2,0.62,déjà connu,meta,36.818714,10.307323,"24, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt
+9000000143,restaurant,moyen,8.9,0.59,remplace un supposé,meta,36.819405,10.307960,"29, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt
+703381205,restaurant,faible,19.5,0.86,remplace un supposé,meta,36.817841,10.306540,"3, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt
+9000000133,restaurant,bon,0,0.98,déjà connu,meta,36.819866,10.308416,"35, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt
+684999396,restauration rapide,bon,7.6,0.8,remplace un supposé,meta,36.819248,10.307848,"36, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt
+703399748,restauration rapide,bon,2.3,0.79,remplace un supposé,meta,36.816277,10.304852,"4, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt
+703399748,restaurant,moyen,12.2,0.74,remplace un supposé,meta,36.816422,10.304860,"4, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt
+684999392,glacier,bon,5.8,0.64,remplace un supposé,meta,36.819416,10.308066,"40, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt
+1369407883,café,moyen,9.1,0.6,remplace un supposé,meta,36.820061,10.308661,"41, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt
+1369407167,restaurant,bon,0.0,0.73,remplace un supposé,meta,36.819599,10.308343,"44, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt
+1369404585,restaurant,bon,3.8,0.99,remplace un supposé,meta,36.820454,10.308985,"45, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt
+684999386,restaurant,moyen,9.0,0.56,remplace un supposé,meta,36.819969,10.308569,"48, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt
+1365939227,restaurant,bon,3.1,0.98,déjà connu,meta,36.820381,10.309045,"52, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt
+1365939227,café,bon,6.1,0.62,ajoute à un connu,meta,36.820244,10.308861,"52, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt
+1365939228,restaurant,bon,0.0,0.98,déjà connu,meta,36.820244,10.309273,"54, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt
+1367987506,coiffeur,moyen,0.0,0.42,remplace un supposé,meta,36.820530,10.309389,"56, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt
+1365939226,restaurant,bon,0.0,0.97,remplace un supposé,meta,36.820644,10.309663,"58, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt
+1365940016,restaurant,bon,0.0,0.99,ajoute à un connu,meta,36.822029,10.311203,"59, Avenue de la République",Avenue Franklin-Roosevelt
+1365940016,bar,bon,0.0,0.98,déjà connu,meta,36.822018,10.311142,"59, Avenue de la République",Avenue Franklin-Roosevelt
+703399752,médecin,bon,0.0,0.98,ajoute à un connu,meta,36.816528,10.305316,"6, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt
+703399752,centre culturel,moyen,11.7,0.91,ajoute à un connu,meta,36.816631,10.305068,"6, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt
+703399752,café,faible,21.0,0.9,ajoute à un connu,meta,36.816727,10.305047,"6, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt
+1369794877,bar,bon,0.3,0.95,déjà connu,meta,36.817005,10.305333,"6, Avenue Habib Bourguiba",Avenue Franklin-Roosevelt
+1369794877,bar,moyen,8.6,0.95,déjà connu,meta,36.816963,10.305252,"6, Avenue Habib Bourguiba",Avenue Franklin-Roosevelt
+1369794877,restaurant,moyen,10.7,0.74,déjà connu,meta,36.817036,10.305525,"6, Avenue Habib Bourguiba",Avenue Franklin-Roosevelt
+1369407166,magasin,moyen,0.0,0.45,remplace un supposé,meta,36.819477,10.308430,"6, Rue Fattouma Bourguiba",Avenue Franklin-Roosevelt
+684999387,restaurant,bon,4.4,0.97,déjà connu,meta,36.820095,10.308772,"6, Rue Ibn Rochd",Avenue Franklin-Roosevelt
+1369404580,restaurant,bon,0.0,0.99,déjà connu,meta,36.821415,10.309963,"61, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt
+1365939224,restaurant,bon,0.0,0.94,remplace un supposé,meta,36.820869,10.309716,"62, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt
+1365939224,restaurant,bon,0.0,0.73,remplace un supposé,meta,36.820869,10.309716,"62, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt
+1365939224,restaurant,bon,0.0,0.69,remplace un supposé,meta,36.820869,10.309716,"62, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt
+1365939224,restaurant,bon,0.0,0.65,remplace un supposé,meta,36.820869,10.309716,"62, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt
+1365939224,café,moyen,0.0,0.5,remplace un supposé,meta,36.820816,10.309772,"62, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt
+1369407869,restaurant,bon,0.0,0.97,déjà connu,meta,36.821140,10.310032,"64, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt
+1369407869,bar,bon,0.0,0.78,ajoute à un connu,meta,36.821228,10.310038,"64, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt
+1226680323,magasin,moyen,2.8,0.59,remplace un supposé,meta,36.821918,10.310510,"67, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt
+703381207,restauration rapide,moyen,11.5,0.53,remplace un supposé,meta,36.818272,10.306844,"7, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt
+1367987504,café,bon,0.7,0.76,remplace un supposé,meta,36.819489,10.308684,"7, Rue Fattouma Bourguiba",Avenue Franklin-Roosevelt
+1367987504,restauration rapide,faible,18.2,0.53,remplace un supposé,meta,36.819427,10.308881,"7, Rue Fattouma Bourguiba",Avenue Franklin-Roosevelt
+1226680316,café,bon,5.7,0.83,remplace un supposé,meta,36.822258,10.310934,"71, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt
+-97742970,restaurant,bon,6.0,0.97,remplace un supposé,meta,36.816669,10.305273,"8, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt
+672757913,restaurant,bon,0.0,0.69,ajoute à un connu,meta,36.817383,10.305724,"8, Avenue Habib Bourguiba",Avenue Franklin-Roosevelt
+672757913,magasin,bon,0.0,0.61,ajoute à un connu,meta,36.817715,10.305558,"8, Avenue Habib Bourguiba",Avenue Franklin-Roosevelt
+672757913,magasin,moyen,8.9,0.61,ajoute à un connu,meta,36.817398,10.305911,"8, Avenue Habib Bourguiba",Avenue Franklin-Roosevelt
+672757913,bar,moyen,8.0,0.58,ajoute à un connu,meta,36.817108,10.305600,"8, Avenue Habib Bourguiba",Avenue Franklin-Roosevelt
+1369791469,café,bon,7.6,0.8,remplace un supposé,meta,36.822693,10.311468,"88, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt
+1369791469,bar,moyen,0.0,0.52,remplace un supposé,meta,36.822556,10.311484,"88, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt
+703381209,restaurant,bon,1.6,0.77,remplace un supposé,Foursquare,36.818470,10.306918,"9, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt
+1226680304,bar,bon,0.1,0.92,ajoute à un connu,meta,36.822849,10.311719,"90, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt
+1226680304,restaurant,bon,5.5,0.91,déjà connu,meta,36.822857,10.311648,"90, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt
+1369407184,restaurant,bon,0.0,0.78,remplace un supposé,meta,36.822960,10.309665,"2, Avenue Pasteur",Casino
+1226681987,restauration rapide,moyen,0.0,0.43,remplace un supposé,meta,36.823204,10.309099,"26, Rue de Marrakech",Casino
+1226680649,école,bon,0.3,0.93,remplace un supposé,meta,36.822197,10.309308,"3, Rue Ibn Khaldoun",Casino
+1226680649,école,moyen,0.3,0.55,remplace un supposé,meta,36.822197,10.309308,"3, Rue Ibn Khaldoun",Casino
+1226680327,jardin d'enfants,bon,0.0,0.8,remplace un supposé,meta,36.822544,10.310109,"4, Avenue Pasteur",Casino
+1369791464,magasin,bon,0.0,0.75,remplace un supposé,meta,36.822315,10.308969,"46, Avenue Habib Bourguiba",Casino
+1369791464,bureau,bon,0.0,0.69,remplace un supposé,meta,36.822140,10.308647,"46, Avenue Habib Bourguiba",Casino
+1369791464,café,moyen,0.0,0.57,remplace un supposé,meta,36.822037,10.308584,"46, Avenue Habib Bourguiba",Casino
+1369407180,jardin d'enfants,moyen,0.2,0.54,remplace un supposé,meta,36.823460,10.309971,"5, Rue de Paris",Casino
+1369407180,école,moyen,0.0,0.49,remplace un supposé,meta,36.823540,10.309958,"5, Rue de Paris",Casino
+1226680642,médecin,bon,7.0,0.75,ajoute à un connu,meta,36.823051,10.309219,"50, Avenue Habib Bourguiba",Casino
+1226680642,coiffeur,moyen,10.2,0.71,ajoute à un connu,meta,36.823158,10.309260,"50, Avenue Habib Bourguiba",Casino
+1226680642,restauration rapide,moyen,10.4,0.7,ajoute à un connu,meta,36.823158,10.309258,"50, Avenue Habib Bourguiba",Casino
+1226680642,restauration rapide,bon,0.0,0.62,ajoute à un connu,meta,36.822708,10.309116,"50, Avenue Habib Bourguiba",Casino
+1226682013,magasin,bon,0.1,0.94,ajoute à un connu,meta,36.822136,10.308331,"57, Avenue Habib Bourguiba",Casino
+1226681988,coiffeur,bon,0.0,0.94,remplace un supposé,meta,36.822945,10.308925,"61, Avenue Habib Bourguiba",Casino
+1226681988,bureau,bon,5.5,0.75,remplace un supposé,meta,36.822933,10.309059,"61, Avenue Habib Bourguiba",Casino
+1226680639,magasin,bon,0.0,0.86,remplace un supposé,meta,36.823437,10.309258,"63, Avenue Habib Bourguiba",Casino
+1226680641,agence de voyages,bon,0.0,0.62,remplace un supposé,meta,36.824047,10.309680,"65, Avenue Habib Bourguiba",Casino
+1226680617,boulangerie,bon,4.6,0.72,remplace un supposé,meta,36.824356,10.310021,"67, Avenue Habib Bourguiba",Casino
+1226681986,coiffeur,bon,0.0,0.74,remplace un supposé,meta,36.824272,10.308946,sans adresse,Casino
+1369791467,vêtements,bon,0.0,0.69,remplace un supposé,meta,36.820194,10.307670,"1, Rue Fattouma Bourguiba","Centre, avenue Habib-Bourguiba"
+1226680288,mosquée,bon,2.0,0.95,remplace un supposé,meta,36.819843,10.306165,"1, Rue de Marrakech","Centre, avenue Habib-Bourguiba"
+1226680288,vêtements,bon,0.0,0.6,remplace un supposé,meta,36.819664,10.306210,"1, Rue de Marrakech","Centre, avenue Habib-Bourguiba"
+1217313113,restaurant,bon,0.0,0.91,ajoute à un connu,meta,36.816700,10.304569,"11, Avenue Habib Bourguiba","Centre, avenue Habib-Bourguiba"
+1217313113,magasin,bon,0.0,0.81,ajoute à un connu,meta,36.816822,10.304647,"11, Avenue Habib Bourguiba","Centre, avenue Habib-Bourguiba"
+1217313113,agence de voyages,bon,0.0,0.7,ajoute à un connu,meta,36.816971,10.304742,"11, Avenue Habib Bourguiba","Centre, avenue Habib-Bourguiba"
+1217313113,vêtements,bon,0.0,0.69,ajoute à un connu,meta,36.817020,10.304774,"11, Avenue Habib Bourguiba","Centre, avenue Habib-Bourguiba"
+1217313113,restaurant,moyen,0.0,0.59,ajoute à un connu,meta,36.816822,10.304647,"11, Avenue Habib Bourguiba","Centre, avenue Habib-Bourguiba"
+1217313113,café,faible,21.0,0.56,déjà connu,meta,36.816765,10.304900,"11, Avenue Habib Bourguiba","Centre, avenue Habib-Bourguiba"
+1217313113,glacier,moyen,0.0,0.48,déjà connu,meta,36.817028,10.304646,"11, Avenue Habib Bourguiba","Centre, avenue Habib-Bourguiba"
+703381215,coiffeur,bon,1.9,0.67,remplace un supposé,meta,36.818367,10.306068,"16, Avenue Habib Bourguiba","Centre, avenue Habib-Bourguiba"
+1226680300,café,bon,0.0,0.95,remplace un supposé,meta,36.821167,10.308478,"2, Rue Ibn Khaldoun","Centre, avenue Habib-Bourguiba"
+1226680292,café,bon,0.0,0.88,remplace un supposé,meta,36.818729,10.305943,"25, Avenue Habib Bourguiba","Centre, avenue Habib-Bourguiba"
+1369794847,coiffeur,bon,1.1,0.89,remplace un supposé,meta,36.819073,10.306183,"27, Avenue Habib Bourguiba","Centre, avenue Habib-Bourguiba"
+1369794847,magasin,bon,0.0,0.85,remplace un supposé,meta,36.819050,10.306165,"27, Avenue Habib Bourguiba","Centre, avenue Habib-Bourguiba"
+1369794846,coiffeur,moyen,0.0,0.51,remplace un supposé,meta,36.819195,10.306353,"29, Avenue Habib Bourguiba","Centre, avenue Habib-Bourguiba"
+1226680863,glacier,bon,1.6,0.92,remplace un supposé,meta,36.819363,10.306524,"33, Avenue Habib Bourguiba","Centre, avenue Habib-Bourguiba"
+1226680862,coiffeur,bon,0.0,0.84,remplace un supposé,meta,36.819710,10.306376,"35, Avenue Habib Bourguiba","Centre, avenue Habib-Bourguiba"
+1226680297,vêtements,bon,0.0,0.76,remplace un supposé,meta,36.819950,10.306797,"37, Avenue Habib Bourguiba","Centre, avenue Habib-Bourguiba"
+1217313115,coiffeur,moyen,0.1,0.54,remplace un supposé,meta,36.816788,10.303676,"4, Rue des Écoles","Centre, avenue Habib-Bourguiba"
+1226681292,salle de sport,moyen,0.0,0.43,remplace un supposé,meta,36.820580,10.307240,"41, Avenue Habib Bourguiba","Centre, avenue Habib-Bourguiba"
+1217313128,bureau de change,moyen,6.7,0.54,remplace un supposé,meta,36.817146,10.303872,"8, Rue des Écoles","Centre, avenue Habib-Bourguiba"
+703382501,bureau,moyen,0.0,0.57,remplace un supposé,meta,36.814308,10.304509,"1, Rue de la Caserne",Front de mer
+1367357727,restaurant,bon,0.0,0.77,remplace un supposé,meta,36.822510,10.312160,"12, Rue El Farabi",Front de mer
+142843370,bar,bon,0.0,0.97,déjà connu,meta,36.815655,10.305463,"12, Rue de Bagdad",Front de mer
+142843370,hôtel,bon,0.0,0.92,déjà connu,meta,36.815681,10.305552,"12, Rue de Bagdad",Front de mer
+142843370,bar,bon,0.0,0.86,déjà connu,meta,36.815681,10.305729,"12, Rue de Bagdad",Front de mer
+142843370,bar,moyen,8.2,0.54,déjà connu,meta,36.815586,10.305346,"12, Rue de Bagdad",Front de mer
+142843370,bar,moyen,0.0,0.5,déjà connu,meta,36.815670,10.305719,"12, Rue de Bagdad",Front de mer
+703394320,restaurant,bon,6.7,0.98,ajoute à un connu,meta,36.815922,10.306056,"17, Avenue de la République",Front de mer
+703394320,café,moyen,13.8,0.79,déjà connu,meta,36.815907,10.306145,"17, Avenue de la République",Front de mer
+703394321,café,bon,3.8,0.91,déjà connu,meta,36.816017,10.306113,"19, Avenue de la République",Front de mer
+703394321,café,moyen,13.5,0.76,déjà connu,meta,36.816044,10.306283,"19, Avenue de la République",Front de mer
+703382505,hôtel,moyen,7.0,0.52,ajoute à un connu,meta,36.815491,10.305408,"2, Rue Ali Bacha",Front de mer
+1367987493,café,bon,2.4,0.7,remplace un supposé,meta,36.816605,10.306765,"27, Avenue de la République",Front de mer
+1367987493,agence immobilière,bon,0.4,0.61,remplace un supposé,meta,36.816620,10.306640,"27, Avenue de la République",Front de mer
+703399744,restaurant,bon,0.3,0.92,remplace un supposé,meta,36.815815,10.305137,"3, Rue Ali Bacha",Front de mer
+1367987500,restaurant,bon,5.8,0.98,ajoute à un connu,meta,36.818130,10.307985,"35, Avenue de la République",Front de mer
+1367987501,café,bon,0.0,0.97,déjà connu,meta,36.818405,10.308172,"37, Avenue de la République",Front de mer
+1367987501,café,moyen,9.0,0.91,déjà connu,meta,36.818195,10.308078,"37, Avenue de la République",Front de mer
+1367987501,restauration rapide,bon,4.8,0.78,ajoute à un connu,meta,36.818363,10.308247,"37, Avenue de la République",Front de mer
+1369407168,bureau,bon,0.0,0.7,remplace un supposé,meta,36.818943,10.308373,"43, Avenue de la République",Front de mer
+1369407170,café,bon,6.5,0.97,ajoute à un connu,meta,36.822659,10.312860,"67, Avenue de la République",Front de mer
+1369794878,café,bon,0.3,0.96,déjà connu,meta,36.816345,10.306416,"7, Rue El Emir Abdelkader",Front de mer
+1367987497,café,bon,6.9,0.63,déjà connu,meta,36.817722,10.307826,"7, Rue d'El Qods",Front de mer
+9000000453,agence immobilière,bon,7.4,0.74,ajoute à un connu,meta,36.831642,10.302254,"1, Impasse Diogène",Khereddine
+9000000409,salle des fêtes,bon,0,0.6,ajoute à un connu,meta,36.831192,10.305586,"1, Impasse Euclide",Khereddine
+9000000385,école,moyen,13.0,0.88,ajoute à un connu,meta,36.830429,10.307707,"1, Rue Hippocrate",Khereddine
+9000000227,restaurant,bon,3.4,0.93,remplace un supposé,meta,36.828465,10.313722,"10, Rue Ibrahim Ibn El Aghleb",Khereddine
+1365637992,restauration rapide,moyen,3.8,0.54,remplace un supposé,meta,36.824852,10.313370,"10, Rue Mohamed Ali",Khereddine
+9000000261,café,moyen,12.6,0.93,déjà connu,meta,36.828861,10.313284,"103, Avenue Habib Bourguiba",Khereddine
+9000000365,pâtisserie,moyen,2.7,0.58,remplace un supposé,meta,36.829498,10.313634,"109, Avenue Habib Bourguiba",Khereddine
+9000000365,pâtisserie,moyen,7.4,0.46,remplace un supposé,meta,36.829388,10.313548,"109, Avenue Habib Bourguiba",Khereddine
+1226683622,école,bon,0.0,0.7,remplace un supposé,meta,36.824848,10.312365,"11, Rue Habib Thameur",Khereddine
+9000000542,jardin d'enfants,bon,7.7,0.77,ajoute à un connu,meta,36.833508,10.305261,"11, Rue Ibn El Nafis",Khereddine
+9000000382,salle des fêtes,faible,16.5,0.9,remplace un supposé,meta,36.830444,10.313149,"12, Avenue Mohamed V",Khereddine
+9000000382,café,moyen,14.8,0.68,remplace un supposé,meta,36.830402,10.313241,"12, Avenue Mohamed V",Khereddine
+1365637998,bureau,moyen,0.0,0.54,remplace un supposé,meta,36.825626,10.314360,"14, Rue Abou Tammam",Khereddine
+9000000584,école,faible,18.3,0.98,ajoute à un connu,meta,36.832474,10.305025,"15, Rue de Socrate",Khereddine
+9000000435,vêtements,moyen,1.1,0.55,ajoute à un connu,meta,36.831600,10.304678,"16, Rue de Socrate",Khereddine
+1365102779,médecin,moyen,0.0,0.53,remplace un supposé,meta,36.825527,10.313009,"17, Rue Habib Thameur",Khereddine
+9000000576,café,moyen,8.2,0.93,ajoute à un connu,meta,36.832672,10.306207,"19, Rue Ibn El Nafis",Khereddine
+9000000576,café,faible,23.1,0.86,ajoute à un connu,meta,36.832890,10.306499,"19, Rue Ibn El Nafis",Khereddine
+9000000576,bureau,moyen,11.2,0.77,ajoute à un connu,meta,36.832645,10.306212,"19, Rue Ibn El Nafis",Khereddine
+9000000576,agence de voyages,faible,18.4,0.77,ajoute à un connu,Foursquare,36.832592,10.306282,"19, Rue Ibn El Nafis",Khereddine
+9000000434,université,moyen,9.6,0.8,ajoute à un connu,meta,36.831474,10.302601,"2, Impasse Diogène",Khereddine
+9000000434,université,moyen,14.8,0.69,ajoute à un connu,meta,36.831482,10.302695,"2, Impasse Diogène",Khereddine
+9000000361,restauration rapide,moyen,10.9,0.9,remplace un supposé,meta,36.829815,10.314324,"2, Rue Aziza Othmana",Khereddine
+9000000361,restauration rapide,moyen,9.1,0.85,remplace un supposé,meta,36.829811,10.314466,"2, Rue Aziza Othmana",Khereddine
+9000000361,dentiste,bon,0,0.75,remplace un supposé,meta,36.829723,10.314409,"2, Rue Aziza Othmana",Khereddine
+1365841433,coiffeur,bon,0.0,0.63,remplace un supposé,meta,36.826729,10.316039,"2, Rue du 13 Août",Khereddine
+9000000367,hôtel,moyen,8.5,0.58,remplace un supposé,meta,36.829372,10.312263,"24, Rue de la Gare",Khereddine
+9000000533,université,bon,3.5,0.91,déjà connu,meta,36.833332,10.308623,"24, Rue du Travail",Khereddine
+9000000533,université,moyen,14.3,0.81,déjà connu,meta,36.833492,10.308682,"24, Rue du Travail",Khereddine
+1365839919,vêtements,moyen,0.9,0.52,remplace un supposé,meta,36.826344,10.314041,"26, Rue Habib Thameur",Khereddine
+1365841423,centre culturel,bon,0.0,0.88,remplace un supposé,meta,36.828003,10.314096,"34, Rue Ali Belhouane",Khereddine
+9000000363,vêtements,moyen,7.7,0.55,remplace un supposé,meta,36.829750,10.313248,"4, Rue Imam El Ghazali",Khereddine
+9000000501,jardin d'enfants,bon,6.5,0.97,ajoute à un connu,meta,36.833626,10.304419,"5, Rue Ibn El Nafis",Khereddine
+674296536,café,moyen,12.7,0.6,ajoute à un connu,meta,36.832886,10.309758,"5, Rue Omar Khayyam",Khereddine
+674296536,magasin,moyen,0.0,0.45,ajoute à un connu,meta,36.832588,10.309599,"5, Rue Omar Khayyam",Khereddine
+101011768,hôpital,bon,7.6,0.8,déjà connu,meta,36.829269,10.315800,"6, Rue Aziza Othmana",Khereddine
+9000000546,laverie,faible,16.2,0.89,ajoute à un connu,meta,36.833565,10.304146,"6, Rue Ibn El Nafis",Khereddine
+9000000546,magasin,faible,18.1,0.55,ajoute à un connu,meta,36.833347,10.303838,"6, Rue Ibn El Nafis",Khereddine
+1226683611,salle de sport,bon,3.0,0.95,ajoute à un connu,meta,36.825474,10.310988,"68, Avenue Habib Bourguiba",Khereddine
+1226683611,magasin,bon,0.0,0.87,ajoute à un connu,meta,36.825665,10.311156,"68, Avenue Habib Bourguiba",Khereddine
+1226683611,magasin,bon,0.0,0.86,ajoute à un connu,meta,36.825710,10.311186,"68, Avenue Habib Bourguiba",Khereddine
+1226683611,café,bon,0.8,0.64,ajoute à un connu,meta,36.825718,10.311184,"68, Avenue Habib Bourguiba",Khereddine
+1226683611,magasin,moyen,0.0,0.58,ajoute à un connu,meta,36.825386,10.311226,"68, Avenue Habib Bourguiba",Khereddine
+1226683611,magasin,moyen,0.5,0.52,ajoute à un connu,meta,36.825710,10.311198,"68, Avenue Habib Bourguiba",Khereddine
+1226683606,café,bon,0.1,0.83,déjà connu,meta,36.825283,10.310655,"69, Avenue Habib Bourguiba",Khereddine
+1158955770,magasin,faible,16.4,0.62,ajoute à un connu,meta,36.834396,10.304639,"7, Rue des Usines",Khereddine
+9000000162,café,moyen,5.9,0.52,remplace un supposé,meta,36.825947,10.311397,"70, Avenue Habib Bourguiba",Khereddine
+1365841043,magasin,bon,0.0,0.76,remplace un supposé,meta,36.826412,10.311737,"76, Avenue Habib Bourguiba",Khereddine
+1365841043,magasin,bon,0.0,0.69,remplace un supposé,meta,36.826412,10.311737,"76, Avenue Habib Bourguiba",Khereddine
+1365841027,coiffeur,bon,0.2,0.69,remplace un supposé,meta,36.826851,10.312138,"78, Avenue Habib Bourguiba",Khereddine
+1365841027,restaurant,moyen,6.8,0.56,remplace un supposé,meta,36.826839,10.312026,"78, Avenue Habib Bourguiba",Khereddine
+1365841042,station-service,bon,0.0,1.0,déjà connu,Uberall,36.826313,10.311311,"79, Avenue Habib Bourguiba",Khereddine
+9000000198,bar,faible,19.8,0.97,remplace un supposé,meta,36.829052,10.316943,"8, Rue Aziza Othmana",Khereddine
+9000000553,pâtisserie,moyen,10.8,0.86,ajoute à un connu,meta,36.833290,10.304470,"8, Rue Ibn El Nafis",Khereddine
+9000000553,bureau,moyen,9.1,0.78,ajoute à un connu,meta,36.833237,10.304531,"8, Rue Ibn El Nafis",Khereddine
+1226683600,coiffeur,bon,0.0,0.83,remplace un supposé,meta,36.824406,10.313190,"8, Rue Mohamed Ali",Khereddine
+1226683600,salle de sport,bon,0.0,0.7,remplace un supposé,meta,36.824558,10.313330,"8, Rue Mohamed Ali",Khereddine
+9000000578,bureau,faible,23.0,0.71,ajoute à un connu,meta,36.832802,10.303034,"8, Rue de Socrate",Khereddine
+1365841056,bureau,bon,3.1,0.75,remplace un supposé,meta,36.826981,10.312396,"80, Avenue Habib Bourguiba",Khereddine
+1365638004,magasin,faible,19.2,0.88,remplace un supposé,meta,36.826588,10.311810,"83, Avenue Habib Bourguiba",Khereddine
+1365638004,café,moyen,11.5,0.47,remplace un supposé,meta,36.826424,10.311560,"83, Avenue Habib Bourguiba",Khereddine
+1365841060,vêtements,faible,17.0,0.67,remplace un supposé,meta,36.827988,10.312858,"88, Avenue Habib Bourguiba",Khereddine
+9000000485,magasin,moyen,3.6,0.49,ajoute à un connu,meta,36.834286,10.300182,"9, Rue Platon",Khereddine
+9000000579,école,bon,7.6,0.97,ajoute à un connu,meta,36.832787,10.304136,"9, Rue de Socrate",Khereddine
+1365841444,salle de sport,moyen,11.8,0.81,remplace un supposé,meta,36.827393,10.316697,"9, Rue du 13 Août",Khereddine
+1365841454,jardin d'enfants,bon,0.0,0.76,remplace un supposé,meta,36.827179,10.314545,"9, Rue du Docteur Skolly",Khereddine
+9000000225,restauration rapide,moyen,11.7,0.48,ajoute à un connu,meta,36.828384,10.313156,"90, Avenue Habib Bourguiba",Khereddine
+9000000283,café,bon,1.5,0.72,remplace un supposé,meta,36.827850,10.312454,"91, Avenue Habib Bourguiba",Khereddine
+9000000260,café,bon,4.1,0.67,remplace un supposé,meta,36.829090,10.313715,"94, Avenue Habib Bourguiba",Khereddine
+9000000352,café,moyen,9.6,0.93,ajoute à un connu,meta,36.829216,10.313815,"96, Avenue Habib Bourguiba",Khereddine
+9000000352,restaurant,bon,2.5,0.79,ajoute à un connu,meta,36.829304,10.313842,"96, Avenue Habib Bourguiba",Khereddine
+9000000352,café,moyen,13.9,0.7,ajoute à un connu,meta,36.829491,10.313997,"96, Avenue Habib Bourguiba",Khereddine
+9000000468,école,faible,18.9,0.98,ajoute à un connu,meta,36.833256,10.302048,sans adresse,Khereddine
+9000000497,école,faible,16.2,0.94,ajoute à un connu,meta,36.833698,10.301258,sans adresse,Khereddine
+9000000402,université,moyen,13.9,0.85,ajoute à un connu,meta,36.830917,10.306168,sans adresse,Khereddine
+9000000358,hôpital,bon,6.3,0.83,déjà connu,meta,36.829090,10.315328,sans adresse,Khereddine
+1226683597,université,bon,0.0,0.83,remplace un supposé,meta,36.824329,10.312642,sans adresse,Khereddine
+9000000566,magasin,faible,24.0,0.78,ajoute à un connu,meta,36.833366,10.309230,sans adresse,Khereddine
+1226683934,café,bon,0.7,0.76,remplace un supposé,meta,36.823032,10.314006,sans adresse,Khereddine
+9000000402,université,moyen,10.0,0.63,ajoute à un connu,meta,36.830772,10.305914,sans adresse,Khereddine
+674296542,magasin,bon,0.0,0.62,ajoute à un connu,meta,36.834568,10.301758,sans adresse,Khereddine
+674296542,café,moyen,12.8,0.58,ajoute à un connu,meta,36.834881,10.301760,sans adresse,Khereddine
+209309824,restaurant,moyen,0.1,0.54,remplace un supposé,meta,36.828754,10.311367,sans adresse,Khereddine
+9000000585,café,faible,20.6,0.53,ajoute à un connu,meta,36.832626,10.305717,sans adresse,Khereddine
+9000000589,café,moyen,4.3,0.51,ajoute à un connu,meta,36.832134,10.303654,sans adresse,Khereddine
+1365842718,mairie,moyen,10.1,0.94,remplace un supposé,meta,36.818104,10.304049,"5, Rue de Damas",La Goulette Neuve
+1365842732,restaurant,bon,4.4,0.77,remplace un supposé,Foursquare,36.818214,10.304999,"7, Rue de Korbous",La Goulette Neuve
+1226681302,coiffeur,bon,0.9,0.92,remplace un supposé,meta,36.820011,10.305666,sans adresse,La Goulette Neuve
+9000000128,école,bon,0,0.62,remplace un supposé,meta,36.820221,10.304267,sans adresse,La Goulette Neuve
+93164880,administration,bon,0.0,0.9,ajoute à un connu,meta,36.814404,10.300219,"1, Rue de Syracuse",Le Bac et bord du port
+93164370,magasin,faible,15.4,0.7,ajoute à un connu,meta,36.811237,10.300905,"1, Rue des Grues",Le Bac et bord du port
+26206978,salle de sport,faible,24.4,0.96,ajoute à un connu,meta,36.815456,10.298330,"2, Rue de Syracuse",Le Bac et bord du port
+93164824,salle de sport,bon,2.3,0.62,remplace un supposé,meta,36.810307,10.307249,"2, Rue des Chalutiers",Le Bac et bord du port
+26207533,café,moyen,0.0,0.43,ajoute à un connu,meta,36.808575,10.305638,"3, Avenue des Croisières",Le Bac et bord du port
+1365851637,administration,bon,3.8,0.65,ajoute à un connu,meta,36.807892,10.306549,"4, Quai du Môle",Le Bac et bord du port
+26013781,boucherie,bon,0.0,0.62,ajoute à un connu,meta,36.810333,10.306101,"9, Avenue des Croisières",Le Bac et bord du port
+9000000026,restaurant,bon,3.0,0.76,remplace un supposé,meta,36.808773,10.306717,"9, Rue des Voiliers",Le Bac et bord du port
+9000000068,marché,moyen,10.8,0.48,remplace un supposé,meta,36.812775,10.293972,sans adresse,Le Bac et bord du port
+1004748626,école,moyen,1.3,0.56,ajoute à un connu,meta,36.816509,10.300778,"1, Rue de Byrsa",Petite Sicile
+1369791457,salle de sport,faible,15.6,0.58,remplace un supposé,meta,36.816177,10.300444,"1, Rue de Marsala",Petite Sicile
+685007443,bureau,moyen,0.3,0.56,ajoute à un connu,meta,36.814632,10.301744,"13, Avenue du 1er Juin 1955",Petite Sicile
+685007448,école,bon,2.2,0.81,ajoute à un connu,meta,36.814957,10.301768,"2, Rue El Edrissi",Petite Sicile
+1217313122,pâtisserie,moyen,0.0,0.55,remplace un supposé,meta,36.816418,10.302642,"2, Rue Hannibal",Petite Sicile
+1217313105,salle de sport,bon,0.0,0.76,remplace un supposé,meta,36.816349,10.303228,"2, Rue des Écoles",Petite Sicile
+1369778923,bureau,moyen,2.3,0.52,ajoute à un connu,meta,36.815800,10.300467,"3, Avenue du 1er Juin 1955",Petite Sicile
+1365637967,église,bon,0.0,0.97,déjà connu,meta,36.816017,10.301622,"3, Rue de Palestine",Petite Sicile
+1365637967,église,bon,0.0,0.82,déjà connu,meta,36.815994,10.301498,"3, Rue de Palestine",Petite Sicile
+101011801,restaurant,moyen,9.6,0.98,ajoute à un connu,meta,36.815411,10.303969,"3, Rue de la Mosquée",Petite Sicile
+101011801,restaurant,faible,16.4,0.93,ajoute à un connu,meta,36.815983,10.304547,"3, Rue de la Mosquée",Petite Sicile
+101011801,restaurant,moyen,8.7,0.86,ajoute à un connu,meta,36.815392,10.303990,"3, Rue de la Mosquée",Petite Sicile
+101011801,restaurant,bon,0.0,0.79,ajoute à un connu,meta,36.815758,10.304660,"3, Rue de la Mosquée",Petite Sicile
+101011801,agence de voyages,moyen,8.7,0.75,déjà connu,meta,36.815174,10.304289,"3, Rue de la Mosquée",Petite Sicile
+101011801,agence immobilière,faible,15.1,0.64,ajoute à un connu,meta,36.815578,10.304441,"3, Rue de la Mosquée",Petite Sicile
+1217313121,restauration rapide,bon,0.0,0.88,ajoute à un connu,meta,36.815559,10.303773,"5, Avenue Habib Bourguiba",Petite Sicile
+1217313121,bar,bon,1.9,0.79,déjà connu,meta,36.816273,10.302880,"5, Avenue Habib Bourguiba",Petite Sicile
+1217313124,école,bon,0.0,0.87,remplace un supposé,meta,36.817043,10.302040,"5, Rue Hédi Chaker",Petite Sicile
+9000000036,magasin,bon,7.4,0.76,remplace un supposé,meta,36.815174,10.302600,"7, Rue Hammadi Ben Ammar",Petite Sicile

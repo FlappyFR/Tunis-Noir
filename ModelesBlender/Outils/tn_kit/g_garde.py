@@ -95,8 +95,8 @@ def r_coeur(S, I, L=SEG):
     I.beam((0.004, 0, 0.072), (0.004, 0, 0.80), 0.014, 0.012, D)
     for i in range(3):                                                    # ronds serrés entre les deux lisses
         x = (i + 0.5) * L / 3
-        fer(I, cercle(x, 0.906, 0.079, 40), 0.010, D, d=0.012, fin=0.4)
-        for z in (0.8225, 0.9885):                                        # soudures en haut et en bas
+        fer(I, cercle(x, 0.906, 0.0775, 40), 0.010, D, d=0.012, fin=0.4)      # le bord du dernier rond reste dans le segment : sinon il serait coupé à plat
+        for z in (0.8235, 0.9875):                                        # soudures en haut et en bas
             I.dome((x, -0.004, z), 0.010, D, normal=(0, -1, 0), h=0.005, seg=12, steps=2)
         if i:
             I.box((x - L / 6 - 0.011, -0.0085, 0.899), (x - L / 6 + 0.011, 0.0085, 0.913), D, lod_max=0)      # bague entre deux ronds
@@ -576,8 +576,8 @@ def _portail(motif, mat, leaves, plein=0.55):
                 for xa, za, sx, sz in ((x0, z0, 1, 1), (x1, z0, -1, 1), (x0, z1, 1, -1), (x1, z1, -1, -1)):
                     lf.sweep([(xa + sx * 0.022 * u, -0.0112, za + sz * 0.022 * u + r.uniform(-0.001, 0.001)) for u in (0.20, 0.4, 0.6, 0.80)], 0.0030, mat, seg=5, lod_max=0)
                 # coulures de rouille : sous la traverse et sous les fers plats
-                coulures.extend([(x, -0.0052, plein - 0.002, r.uniform(0.060, 0.105), r.uniform(0.12, 0.26)) for x in soudures]
-                                                             + [(r.uniform(x0 + 0.03, x1 - 0.03), -0.0052, z1 - 0.023, r.uniform(0.050, 0.085), r.uniform(0.08, 0.20)) for _ in range(2)])
+                coulures.extend([(x, -0.0052, plein - 0.002, r.uniform(0.018, 0.036), r.uniform(0.09, 0.22)) for x in soudures]
+                                                             + [(r.uniform(x0 + 0.03, x1 - 0.03), -0.0052, z1 - 0.023, r.uniform(0.014, 0.026), r.uniform(0.06, 0.15)) for _ in range(2)])
             motif(lf, a + 0.05, plein + 0.04, b - 0.05, h - 0.07, 0.0)
             for z in (0.3, h - 0.35):
                 lf.cyl((hx, 0.0, z), (hx, 0.0, z + 0.1), 0.016, mat, seg=8)

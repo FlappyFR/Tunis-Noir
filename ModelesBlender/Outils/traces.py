@@ -13,6 +13,9 @@ import groupes
 Y = -0.002
 SUR_PIECE = {}                                                            # nom -> [(x, y, z du haut, largeur, hauteur)] : coulures de rouille posées sur la pièce elle-même
 
+EAU = {}                                                                  # même chose, en crasse grise : là où l'eau goutte d'une moulure
+
+
 def _r(nom):
     return random.Random(zlib.crc32(("traces" + nom).encode()))
 
@@ -56,6 +59,11 @@ def poser(nom, cat, lo, hi, meta, tags, ancres, parties):
         z = meta["_sous_dalle"]                                          # la dalle goutte à un bout, et noircit le mur sous elle
         d("coulure_fine", r.choice((lo[0] + 0.16, hi[0] - 0.16)), z, 0.26, r.uniform(0.6, 0.9))
         rideau(lo[0] + 0.05, hi[0] - 0.05, z, r.uniform(0.35, 0.6))
+    elif cat == "FACADE" and "Cornice" in nom and L > 1.5:               # l'eau quitte le larmier et salit le mur dessous, surtout à un bout
+        d("coulure_fine", r.choice((lo[0] + 0.30, hi[0] - 0.42)), lo[2], 0.26, r.uniform(0.35, 0.6))
+        rideau(lo[0] + 0.02, hi[0] - 0.02, lo[2], r.uniform(0.22, 0.36))
+    for x, y, z, w, h in EAU.get(nom, ()):
+        d("coulure_fine", x, z, w, h, y)
     mur = len(D)
     for x, y, z, w, h in SUR_PIECE.get(nom, ()):
         d(r.choice(("rouille_a", "rouille_b", "rouille_c")), x, z, w, h, y)

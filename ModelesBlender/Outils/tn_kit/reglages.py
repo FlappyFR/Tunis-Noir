@@ -11,12 +11,12 @@ NIVEAUX = [(10, 1.0, 0.6, 0.006, 0, 0.0008)] * 3 + [(8, 0.8, 0.6, 0.012, 0, 0.00
 
 FLECHE = 0.0022     # écart permis entre un tube et le vrai rond (m) : le nombre de côtés suit le rayon
 COUPE_ROND = 1.0    # part gardée quand le budget serre
-ROND = 0.0112       # écart permis sur une volute, en part de son rayon : 21 côtés par tour, 16, 12 puis 10 quand le budget serre
+ROND = 0.006       # écart permis sur une volute, en part de son rayon : 29 côtés par tour, 21, 16, 12 puis 10 quand le budget serre
 
 
 def niveau(i):
     global ROND, COUPE_ROND
-    ROND = 0.0112 if i == 0 else 0.0195 if i == 1 else 0.034 if i < 7 else 0.047
+    ROND = 0.006 if i == 0 else 0.0112 if i == 1 else 0.0195 if i == 2 else 0.034 if i < 7 else 0.047
     COUPE_ROND = (1.0, 1.0, 1.0, 1.0, 0.9, 0.8, 0.72, 0.64, 0.56, 0.5)[min(i, 9)]
     global COTES, RONDEUR, PAS_BARRE, PETIT, MINCE, TOLERANCE
     COTES, RONDEUR, PAS_BARRE, PETIT, MINCE, TOLERANCE = NIVEAUX[min(i, len(NIVEAUX) - 1)]

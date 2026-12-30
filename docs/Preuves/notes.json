@@ -202,6 +202,16 @@
       "note": 10,
       "recu": false,
       "manque": "noté propre et à 0,4 : facettes à 50 cm sur chapeau et bourrelet, verre crème sans vie, montants coupés net, pas de grain de fonte"
+    },
+    {
+      "note": 11,
+      "recu": false,
+      "manque": "noté propre et à 0,4 : facettes sur le contour du chapeau, fonte trop lisse sans grain de moulage, montants et bague trop simples"
+    },
+    {
+      "note": 11,
+      "recu": false,
+      "manque": "facettes au bord du chapeau et des montants, peinture trop lisse façon plastique, chapeau et crosses trop simples"
     }
   ],
   "ROOF_Parapet_MerlonsFrieze_Stepped_W100": [
@@ -221,6 +231,16 @@
       "note": 11,
       "recu": false,
       "manque": "noté propre et à 0,4 : boules et volutes à facettes, rouille coupée net au bout de la lisse, surfaces trop lisses"
+    },
+    {
+      "note": 11,
+      "recu": false,
+      "manque": "noté propre et à 0,4 : boules et rivets à facettes, rouille coupée net au bout droit de la lisse, barres trop lisses en version propre"
+    },
+    {
+      "note": 11,
+      "recu": false,
+      "manque": "bande sombre déchiquetée dans l'anneau du milieu, facettes sur l'anneau de droite, volutes trop lisses et trop régulières"
     }
   ],
   "FENCE_Gate_DoubleCircles_GD300x200": [

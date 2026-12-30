@@ -29,7 +29,7 @@ J.update({"Concrete": ("trim", "Trim_Beton", "mineral"), "Plaster_Patch": ("trim
           "Wood": ("trim", "Trim_Bois_Verni", "bois"), "Wood_Dark": ("trim", "Trim_Bois_Verni", "bois"), "Wood_Planks": ("trim", "Trim_Bois_Brut", "bois")})
 # réglages propres à une clé : base, teinte, rugosité ajoutée, force de salissure
 PLUS = {
-    "TN_Charbon": dict(rug=0.55), "TN_Metal_Gold": dict(teinte=(0.345, 0.265, 0.175), rug=0.05), "TN_Metal_Brass": dict(base="Trim_Metal_Nu", teinte=(0.66, 0.50, 0.27)), "TN_Fish": dict(base="Trim_Lisse", rug=-0.08),
+    "TN_Charbon": dict(rug=0.55), "TN_Metal_Gold": dict(teinte=(0.275, 0.212, 0.140), rug=0.10), "TN_Metal_Brass": dict(base="Trim_Metal_Nu", teinte=(0.66, 0.50, 0.27)), "TN_Fish": dict(base="Trim_Lisse", rug=-0.08),
     "TN_Metal_Galva": dict(teinte=(0.80, 0.80, 0.79)), "TN_Alu_Frame": dict(teinte=(0.86, 0.86, 0.84), rug=0.02), "TN_Alu_Dark": dict(teinte=(0.20, 0.20, 0.205)), "TN_Metal_Dark": dict(teinte=(0.075, 0.075, 0.08)),
     "TN_Plaster_Patch": dict(gain=1.18), "TN_Concrete": dict(gain=1.05), "TN_Wood_Dark": dict(gain=0.62), "TN_Wood_Raw": dict(gain=1.25), "TN_Plastic_White": dict(teinte=(0.88, 0.86, 0.80)),
     # rideaux et volets roulants : les lames sont de vraies tôles bombées, elles prennent la bande de leur matière (rouille aux creux, reflets le long de la lame)
@@ -116,6 +116,9 @@ def _plis(n, carte, ext, k=1.0):
     return t.outputs[0]
 
 
+FORGE = {"TN_Metal_Dark": (0.105, 0.031, 0.00058), "TN_Metal_Brown": (0.075, 0.022, 0.00070), "TN_Metal_Gold": (0.075, 0.022, 0.00052)}      # taille des creux et du grain (m, pour une image), profondeur (m)
+
+
 def _finir(n, b, L, i, c, fort=1.0, poussiere=None):
     """Usure, saleté, occlusion et normale communes à toutes les pièces."""
     vc = n._n("ShaderNodeVertexColor")
@@ -142,7 +145,7 @@ def _finir(n, b, L, i, c, fort=1.0, poussiere=None):
     des, gain, dr, eca, halo, cra, eau, pou = USE[s]
     trace = filets = None
     if s in ("metal", "lisse") and i["cle"] not in ("TN_Screen_Off",):       # panneaux lisses dehors : traînées de pluie
-        voile, filets = groupes.coulures(n)
+        voile, filets = groupes.coulures(n, i["genre"] == "trim")
         trace = n.math("MULTIPLY", I["Douce"], n.math("MULTIPLY", n.math("ADD", n.math("MULTIPLY", voile, 0.25), n.math("MULTIPLY", filets, 0.75)), {"lumiere": 0.75}.get(i["genre"], 0.26 if "Shutter" in i["cle"] else 0.62 if max(i["teinte"]) > 0.3 else 0.30)), borne=True)      # lames bombées : la coulure s'y casse en carrés, on la garde légère
         c = n.mix(trace, c, n.mix(1.0, n.mix(0.10 if s == "lisse" else 0.24, c, (0.42, 0.33, 0.22) if s == "lisse" else (0.40, 0.21, 0.10)), (0.56, 0.50, 0.41), "MULTIPLY"))      # sur le fer peint, l'eau descend avec de la rouille
     elif s == "mineral" and i["genre"] == "trim":                         # enduit et pierre : filets d'eau sale sous les saillies
@@ -204,7 +207,7 @@ def _finir(n, b, L, i, c, fort=1.0, poussiere=None):
     if i["base"].startswith("Tas_") and "Brique" not in i["base"]:
         pou, eau = 0.015, 0.0
     if i["genre"] == "lumiere":                                           # la pluie lave le plexiglas : peu de crasse au milieu
-        cra *= 0.50
+        cra, eau, pou = cra * 0.24, eau * 0.4, pou * 0.6                  # pas de nuages bruns : la crasse tient dans les joints et descend en filets
     for k, v in (("Dessous rugosite", dr), ("Ecaille", eca * fort), ("Halo", halo if i["base"] not in SANS_PEINTURE else 0.2), ("Crasse", cra), ("Humide", eau), ("Poussiere", pou if poussiere is None else poussiere)):
         u.inputs[k].default_value = v
     n._l(u.outputs["Couleur"], b.inputs["Base Color"])
@@ -231,6 +234,15 @@ def _finir(n, b, L, i, c, fort=1.0, poussiere=None):
         n._l(u.outputs["Epaisseur"], y.inputs["Height"])
         n._l(x_sortie, y.inputs["Normal"])
         x_sortie = y.outputs[0]
+    if i["cle"] in FORGE and i["genre"] == "trim":                       # fer battu et fonte de sable : la peinture n'efface ni les coups de marteau ni le grain du moule
+        coup, grain, prof = FORGE[i["cle"]]
+        y = n._n("ShaderNodeBump")
+        y.inputs["Strength"].default_value, y.inputs["Distance"].default_value = 1.0, prof
+        n._l(n.math("ADD", bruit(n, coup, canal=0, carte=groupes.UV2), n.math("MULTIPLY", bruit(n, grain, canal=2, carte=groupes.UV2), 0.30)), y.inputs["Height"])
+        n._l(x_sortie, y.inputs["Normal"])
+        x_sortie = y.outputs[0]
+        lustre = n.math("SUBTRACT", bruit(n, 0.62, canal=0, carte=groupes.UV2), 0.5)      # peinture ternie par plaques, lustrée ailleurs
+        n._l(n.math("ADD", u.outputs["Rugosite"], n.math("MULTIPLY", lustre, 0.34), borne=True), b.inputs["Roughness"])
     if toile:                                                            # vrais plis, relevés sur une toile simulée
         y = n._n("ShaderNodeBump")
         y.inputs["Strength"].default_value, y.inputs["Distance"].default_value = 1.0, groupes.fiche("_Plis")["profondeur_mm"] / 1000 * PLIS

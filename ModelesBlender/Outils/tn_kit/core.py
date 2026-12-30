@@ -209,7 +209,7 @@ class MB:
         if rayon and seg > 4:                                              # assez de côtés pour rester à 2 mm du vrai rond
             vrai = math.pi / math.acos(max(0.2, 1 - reglages.FLECHE / max(rayon, 0.004)))
             c = reglages.COUPE_ROND
-            seg = max(5, round(min(max(seg, vrai), 32) * c), min(round(vrai), 12 if rayon > 0.09 else 8 if rayon > 0.03 else 7 if rayon > 0.012 and c > 0.85 else 5))
+            seg = max(5, round(min(max(seg, vrai), 32 if seg <= 32 else 56) * c), min(round(vrai), 12 if rayon > 0.09 else 8 if rayon > 0.03 else 7 if rayon > 0.012 and c > 0.85 else 5))
         else:
             seg = min(seg, reglages.COTES) if seg <= 14 else max(8, round(seg * reglages.RONDEUR))
         r = LOD_RULES[self.lod]
@@ -403,7 +403,8 @@ class MB:
         tol = reglages.TOLERANCE * (1 + 3 * self.lod)
         if closed:                                                         # un anneau reste rond : 12 côtés au moins de près
             c = sum((Vector(p) for p in path), Vector()) / len(path)
-            tol = min(tol, 0.028 * (1 + self.lod) * max((Vector(p) - c).length for p in path))
+            R = max((Vector(p) - c).length for p in path)
+            tol = min(tol, (0.008 if R > 0.12 and not self.lod else 0.028) * (1 + self.lod) * R)      # un volant tenu en main : vingt-quatre côtés
         P = _alleger([Vector(p) for p in path], tol)
         n = len(P)
         if n < 2:
@@ -452,7 +453,10 @@ class MB:
         m, _ = self._frame_to(c, tuple(Vector(c) + Vector(normal)))
         st = 1
         with self.xf(m):                                  # petit dôme : un anneau et une calotte, le fond est caché
-            self.lathe([(r, 0.0), (r * 0.62, h)], mat, seg=min(seg, 8), smooth=True, cap0=False, cap1=True)
+            if seg > 8 and not self.lod:                  # rivet vu de près : vraie calotte ronde
+                self.lathe([(r, 0.0), (r * 0.90, h * 0.48), (r * 0.58, h * 0.84), (0.0, h)], mat, seg=seg, smooth=True, cap0=False, cap1=False)
+            else:
+                self.lathe([(r, 0.0), (r * 0.62, h)], mat, seg=min(seg, 8), smooth=True, cap0=False, cap1=True)
 
     @_prim
     def quads(self, quads, mat):

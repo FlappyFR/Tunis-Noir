@@ -479,11 +479,21 @@ def bords(n):
     return tuple(s.outputs[k] for k in range(3))
 
 
-def coulures(n):
+def coulures(n, trim=False):
     """Traînées de pluie et salissures larges des grands panneaux lisses : image de bruit étirée vers le bas, prise dans le repère de l'objet (un panneau plat n'a pas de points où peindre un masque)."""
     tc, sp = n._n("ShaderNodeTexCoord"), n._n("ShaderNodeSeparateXYZ")
     n._l(tc.outputs["Object"], sp.inputs[0])
     x = n.math("ADD", sp.outputs[0], n.math("MULTIPLY", sp.outputs[1], 0.83))
+    co = n._n("ShaderNodeCombineXYZ")                                    # l'eau dévie en descendant : les filets ondulent, jamais une bande tracée à la règle
+    n._l(n.math("DIVIDE", x, 0.55), co.inputs[0])
+    n._l(n.math("DIVIDE", sp.outputs[2], 0.55), co.inputs[1])
+    t = n._n("ShaderNodeTexImage")
+    t.image = bpy.data.images.load(os.path.join(RACINE, "Matieres", "_Bruit", "Bruit.png"), check_existing=True)
+    t.image.colorspace_settings.name = "Non-Color"
+    n._l(co.outputs[0], t.inputs[0])
+    devie = n._n("ShaderNodeSeparateColor")
+    n._l(t.outputs[0], devie.inputs[0])
+    x = n.math("ADD", x, n.math("MULTIPLY", n.math("SUBTRACT", devie.outputs[0], 0.5), 0.09))
     r = []
     for e, fil, canal in ((0.62, 0.30, 1), (0.85, 0.045, 0), (0.34, 0.030, 2)):
         co = n._n("ShaderNodeCombineXYZ")
@@ -501,6 +511,15 @@ def coulures(n):
     droit = n.math("SUBTRACT", 1.0, n.pas(n.math("ABSOLUTE", nz.outputs[2]), 0.25, 0.75))
     voile = n.math("MULTIPLY", n.pas(r[0], 0.15, 1.0), droit)              # voile large, sans bord
     filets = n.math("MULTIPLY", n.math("MULTIPLY", n.pas(n.mixf(0.45, r[1], r[2]), 0.42, 0.95), n.mixf(voile, 0.25, 1.0)), droit)      # filets fins, plus ou moins longs
+    filets = n.math("MULTIPLY", filets, n.mixf(n.pas(devie.outputs[2], 0.30, 0.68), 0.25, 1.0))      # et ils s'interrompent
+    if trim:                                                              # bandes étroites d'une trim sheet (barreau, lisse, rebord) : trop fines pour porter un filet
+        import bandes
+        uv, su = n._n("ShaderNodeUVMap"), n._n("ShaderNodeSeparateXYZ")
+        uv.uv_map = "UVMap"
+        n._l(uv.outputs[0], su.inputs[0])
+        v = n.math("MULTIPLY", n.math("FRACT", n.math("MULTIPLY", su.outputs[1], 0.25)), 4.0)
+        large = n.math("GREATER_THAN", v, bandes.PLEIN[0] - 0.004)
+        voile, filets = n.math("MULTIPLY", voile, large), n.math("MULTIPLY", filets, large)
     return voile, filets
 
 

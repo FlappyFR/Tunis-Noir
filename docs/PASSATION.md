@@ -111,7 +111,9 @@ Résultats déjà connus : FENCE, DET, TERR, RAIL et STREET passent en entier ; 
 4. Faire noter les 7 modèles jamais notés.
 5. Couper le réglage d'usure en deux. Cela change `Usure.blend` : relancer `faire_usure.py`, puis **toute** la bibliothèque.
 6. Étendre à toutes les familles, planches dans `Docs/Planches_Realistes/`, corriger les plus faibles.
-7. Finir `Docs/BILAN_MODELES.md` (brouillon ; notes à remplir), lisible en 2 minutes, et le journal.
+7. Après la validation des modèles témoins : ajouter les **imperfections** décrites dans `Docs/JOURNAL.md` (« Imperfections à ajouter »).
+8. **Commerces réels** : `Docs/Cartes/commerces_ouverts.csv` (253 lieux, sans noms) n'est **pas encore lu par Unity**. À brancher dans `Usages.Decider`, après la carte et avant les corrections de l'équipe, en gardant la forme du bâtiment (commerce au rez-de-chaussée, logements au-dessus). Ignorer « faible ». Reste à vérifier à la main : `Docs/Cartes/A_VERIFIER.md`.
+9. Finir `Docs/BILAN_MODELES.md` (brouillon ; notes à remplir), lisible en 2 minutes, et le journal.
 
 Défauts déjà repérés ailleurs : DOOR_ArchedBlue (courbes à facettes, texture coupée au montant gauche), caisson lumineux trop simple, tas de fruits plats, joint visible sur l'ancre, volant de la bétonnière, coussins de terrasse plats, toit de roseaux plat, rouille trop lisse à l'intérieur des taches.
 

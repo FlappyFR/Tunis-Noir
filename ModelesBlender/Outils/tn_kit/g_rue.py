@@ -5,6 +5,8 @@ Pivot : au pied, au centre, face vers -Y (la chaussée). Enseignes murales : mil
 """
 import math
 
+from mathutils import Vector
+
 from .aides import brut, cadre, cercle, courbe, fer, pli, rnd_de, volute
 from .core import MB, arc_points
 from . import g_refaits as ref
@@ -324,19 +326,27 @@ def _lanterne_ronde(mb, x, y, z, mat=OCRE, s=1.0):
     k = lambda L: [(r * s, h * s * 1.12) for r, h in L]
     with mb.at(x, y, z):
         mb.lathe(k([(0.028, -0.12), (0.046, -0.095), (0.030, -0.065), (0.075, -0.015), (0.098, 0.0), (0.098, 0.022)]), mat, seg=32 if mb.lod == 0 else 12, cap0=False)
-        mb.lathe(k([(0.090, 0.022), (0.128, 0.15), (0.150, 0.30)]), "TN_Glass_Frosted", seg=32 if mb.lod == 0 else 12, cap0=False, cap1=False)
+        mb.lathe(k([(0.090, 0.022), (0.128, 0.15), (0.150, 0.30)]), "TN_Glass_Frosted", seg=40 if mb.lod == 0 else 12, cap0=False, cap1=False)
         for i in range(6):                                                  # côtes de fonte devant le verre
             a = 2 * PI * i / 6
             c, d = math.cos(a), math.sin(a)
-            q = k([(0.092, -0.004), (0.114, 0.082), (0.132, 0.155), (0.144, 0.23), (0.154, 0.312)] if mb.lod == 0 else [(0.094, 0.015), (0.132, 0.15), (0.154, 0.305)])
-            mb.sweep([(r * c, r * d, h) for r, h in q], 0.0075 * s, mat, seg=4)
+            q = k([(0.092 + 0.064 * t + 0.017 * math.sin(PI * t), -0.004 + 0.316 * t) for t in [j / 9 for j in range(10)]] if mb.lod == 0 else [(0.094, 0.015), (0.132, 0.15), (0.154, 0.305)])
+            fin = mb.lod == 0
+            mb.sweep([(r * c, r * d, h) for r, h in q], 0.0075 * s, mat, seg=6 if fin else 4)
             r = 0.099 * s                                                  # patte plate et vis qui tiennent la côte sur la bague
             mb.beam((r * c, r * d, 0.001 * s), (r * c, r * d, 0.023 * s), 0.020 * s, 0.006 * s, mat, lod_max=0)
             mb.dome((r * c * 1.035, r * d * 1.035, 0.012 * s), 0.006 * s, mat, normal=(c, d, 0), h=0.004 * s, seg=8, steps=1)      # vis qui tient la côte sur la bague
         mb.lathe(k([(0.146, 0.295), (0.184, 0.300), (0.192, 0.312), (0.191, 0.330), (0.180, 0.341), (0.158, 0.345), (0.150, 0.375), (0.159, 0.384), (0.150, 0.402), (0.124, 0.420), (0.100, 0.432), (0.084, 0.442), (0.088, 0.466), (0.076, 0.484), (0.044, 0.505),
-                    (0.026, 0.525), (0.037, 0.542), (0.034, 0.558), (0.014, 0.580), (0.0, 0.625)]), mat, seg=36 if mb.lod == 0 else 12)      # bord roulé, gorge, dôme galbé, bouton
-        mb.lathe(k([(0.014, 0.0), (0.014, 0.10)]), mat, seg=5, cap0=False)
-        mb.lathe(k([(0.014, 0.10), (0.032, 0.14), (0.034, 0.17), (0.022, 0.205), (0.0, 0.215)]), "TN_Light_Emissive", seg=8, cap0=False)      # ampoule
+                    (0.026, 0.525), (0.037, 0.542), (0.034, 0.558), (0.014, 0.580), (0.0, 0.625)]), mat, seg=52 if mb.lod == 0 else 12)      # bord roulé, gorge, dôme galbé, bouton
+        if mb.lod == 0:                                                     # couronne : palmettes de fonte dressées sur le bord du toit
+            for i in range(14):
+                with mb.at(0, 0, 0, rz=360 * (i + 0.5) / 14):
+                    R, z0, e = 0.180 * s, 0.334 * s * 1.12, 0.005 * s
+                    L = [(-0.026, 0.0), (0.026, 0.0), (0.021, 0.016), (0.012, 0.022), (0.009, 0.036), (0.0, 0.044), (-0.009, 0.036), (-0.012, 0.022), (-0.021, 0.016)]
+                    mb.raw([(R + e + 0.10 * b * s, a * s, z0 + b * s) for a, b in L] + [(R - e + 0.10 * b * s, a * s, z0 + b * s) for a, b in L],
+                           [tuple(range(9)), tuple(reversed(range(9, 18)))] + [(j, 9 + j, 9 + (j + 1) % 9, (j + 1) % 9) for j in range(9)], [mat] * 11)
+        mb.lathe(k([(0.014, 0.0), (0.014, 0.10)]), mat, seg=8, cap0=False)
+        mb.lathe(k([(0.014, 0.10), (0.018, 0.112), (0.027, 0.128), (0.033, 0.146), (0.0345, 0.163), (0.032, 0.182), (0.025, 0.199), (0.014, 0.210), (0.0, 0.215)]), "TN_Light_Emissive", seg=20, cap0=False)      # ampoule
 
 
 def lampadaire_fonte(mb, bras=1, h=3.6, mat=OCRE):
@@ -356,6 +366,18 @@ def lampadaire_fonte(mb, bras=1, h=3.6, mat=OCRE):
             mb.sweep(p + [(s * 0.52, 0, h - 0.32)], 0.021, mat, seg=6)
             fer(mb, volute(s * 0.235, h - 0.53, 0.135, -s, 1.4, 270, 22), 0.017, mat, d=0.017)
             fer(mb, volute(s * 0.42, h - 0.80, 0.060, s, 1.1, 90, 14), 0.013, mat, d=0.013)
+            if mb.lod == 0:                                                 # attache : platine boulonnée sur le fût, bague et feuille sur la crosse
+                mb.rbox((min(s * 0.030, s * 0.062), -0.022, h - 0.60), (max(s * 0.030, s * 0.062), 0.022, h - 0.45), mat, r=0.008, seg=1)
+                for zz in (h - 0.58, h - 0.47):
+                    mb.dome((s * 0.046, -0.022, zz), 0.0085, mat, normal=(0, -1, 0), seg=10)
+                for t, b in ((250, 0.030), (300, 0.027)):
+                    u = math.radians(t)
+                    c, d = math.cos(u), math.sin(u)
+                    M = Vector((s * (0.285 + 0.235 * c), 0, h - 0.46 + 0.27 * d))
+                    T_ = Vector((-s * 0.235 * d, 0, 0.27 * c)).normalized()
+                    mb.cyl(tuple(M - T_ * 0.010), tuple(M + T_ * 0.010), b, mat, seg=16)
+                    N_ = Vector((T_.z, 0, -T_.x)) * (1 if T_.x * s > 0 else -1)      # feuille d'acanthe, côté bas de la crosse
+                    mb.sweep([tuple(M + N_ * 0.016 + T_ * 0.012), tuple(M + N_ * 0.040 + T_ * 0.045), tuple(M + N_ * 0.044 + T_ * 0.080), tuple(M + N_ * 0.030 + T_ * 0.100)], 0.0105, mat, seg=8, r_end=0.004)
             _lanterne_ronde(mb, s * 0.52, 0, h - 0.20, mat)
     return [ancre(f"Lampe{i}", "light", p) for i, p in enumerate({1: [(0, 0, h + 0.2)], 2: [(-0.52, 0, h), (0.52, 0, h)], 3: [(0, 0, h + 0.2), (-0.52, 0, h), (0.52, 0, h)]}[bras])]
 
