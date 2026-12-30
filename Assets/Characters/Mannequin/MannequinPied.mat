@@ -114,7 +114,7 @@ Material:
     - _GlossMapScale: 0
     - _Glossiness: 0
     - _GlossyReflections: 0
-    - _Metallic: 0.6
+    - _Metallic: 0
     - _OcclusionStrength: 1
     - _Parallax: 0.005
     - _QueueOffset: 0
@@ -131,8 +131,8 @@ Material:
     - _XRMotionVectorsPass: 1
     - _ZWrite: 1
     m_Colors:
-    - _BaseColor: {r: 0.09, g: 0.09, b: 0.1, a: 1}
-    - _Color: {r: 0.089999996, g: 0.089999996, b: 0.09999997, a: 1}
+    - _BaseColor: {r: 0.19834527, g: 0.19834527, b: 0.21581733, a: 1}
+    - _Color: {r: 0.19834524, g: 0.19834524, b: 0.2158173, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
   m_BuildTextureStacks: []

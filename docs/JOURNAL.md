@@ -132,3 +132,5 @@ Les impacts de balles existent déjà dans Unity : on n'y touche pas.
 - **Attend Unity 6.7** (le projet est en 6000.6.12) : rebonds (partie 4), reflets dans l'image (partie 5), AgX, contact précis, DLSS. Un seul endroit les ouvre : `CapacitesRendu`.
 - **Mesures** : dans l'éditeur, en 1920 × 1080, avec et sans, faute de pouvoir construire le jeu pendant que l'éditeur est ouvert. Résultats dans `docs/LUMIERE_MESURES.md`.
 - **Étape 2, tri par la carte graphique** : mesuré, plus lent de 1 à 2 ms sur ce PC, donc coupé. Les deux premières mesures étaient fausses (Unity le refusait en silence) ; l'essai `LumTri` vérifie maintenant qu'il tourne.
+- **Étape 3, clarté des matières** : menu `Tunis Noir > Lumière > Contrôle des matières`. 20 teintes corrigées, six `Metallic` intermédiaires ramenés à 0 ou 1. Aucune texture touchée.
+- **Laissé tel quel** : la 406 (10 matières un peu sous 3 %, demande de ne pas toucher à l'apparence des véhicules), et avec l'étiquette `HorsControle` les cheveux, le fond du trou et le sachet noir, dont la texture est noire. Les shaders de la ville ne passent pas dans l'outil : leurs couleurs sont dans leur palette.
