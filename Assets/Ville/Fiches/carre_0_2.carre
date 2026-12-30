@@ -72,6 +72,7 @@ commerce : - | - | non
 adresse : 37 | Avenue Habib Bourguiba | Centre, avenue Habib-Bourguiba
 nature : ImmeubleModerne | Moderne | logement | 1960 | -
 forme : immeuble | Suppose
+lieu : vêtements | Annuaire | -
 etat : 49.789 | 60 | 0 | 0 | 188.065 | 0
 reel : oui | 0
 source : - | satellite
@@ -88,7 +89,7 @@ commerce : - | - | non
 adresse : 41 | Avenue Habib Bourguiba | Centre, avenue Habib-Bourguiba
 nature : ImmeubleAncien | ArtDeco | logement et commerce | 1929 | -
 forme : immeuble | Suppose
-lieu : vêtements | Suppose | -
+lieu : salle de sport | Annuaire | -
 etat : 71.818 | 60 | 0 | 0 | 189.62 | 0
 reel : oui | 0
 source : - | satellite

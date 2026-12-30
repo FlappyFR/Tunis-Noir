@@ -134,7 +134,8 @@ commerce : - | - | non
 adresse : 78 | Avenue Habib Bourguiba | Khereddine
 nature : ImmeubleAncien | ArtDeco | logement et commerce | 1930 | -
 forme : immeuble | Suppose
-lieu : téléphonie | Suppose | -
+lieu : coiffeur | Annuaire | -
+lieu : restaurant | Annuaire | -
 etat : 57.04 | 60 | 0 | 0 | 379.774 | 0
 reel : oui | 0
 source : - | satellite

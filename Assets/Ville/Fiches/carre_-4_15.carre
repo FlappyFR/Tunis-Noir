@@ -57,6 +57,7 @@ adresse : 1 | Impasse Diogène | Khereddine
 nature : Atelier | ArtDeco | atelier | 1942 | usine
 forme : entrepôt | Suppose
 lieu : usine | Terrain | w93164427
+lieu : agence immobilière | Annuaire | -
 etat : 80.445 | 60 | 0 | 0 | 1346.832 | 0
 reel : oui | 0
 source : satellite (Microsoft) | satellite

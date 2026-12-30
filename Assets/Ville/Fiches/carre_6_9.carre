@@ -70,6 +70,7 @@ commerce : - | - | non
 adresse : 26 | Rue Habib Thameur | Khereddine
 nature : Villa | Recent | logement | 2000 | -
 forme : villa | Suppose
+lieu : vêtements | Annuaire | -
 etat : 76.066 | 60 | 0 | 0 | 245.905 | 0
 reel : oui | 0
 source : - | satellite

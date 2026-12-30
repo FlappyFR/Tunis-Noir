@@ -117,6 +117,7 @@ commerce : - | - | non
 adresse : 17 | Rue Habib Thameur | Khereddine
 nature : Villa | Moderne | logement | 1962 | -
 forme : villa | Suppose
+lieu : médecin | Annuaire | -
 etat : 73.141 | 60 | 0 | 0 | 222.447 | 0
 reel : oui | 0
 source : - | satellite

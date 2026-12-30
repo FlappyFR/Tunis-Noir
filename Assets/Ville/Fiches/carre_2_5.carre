@@ -6,6 +6,9 @@ adresse : 50 | Avenue Habib Bourguiba | Casino
 nature : ImmeubleModerne | Moderne | banque | 1962 | banque
 forme : immeuble | Suppose
 lieu : banque | Carte | n6300054989
+lieu : médecin | Annuaire | -
+lieu : restauration rapide | Annuaire | -
+lieu : coiffeur | Annuaire | -
 etat : 67.701 | 60 | 0 | 0 | 202.986 | 0
 reel : oui | 0
 source : - | satellite
@@ -54,7 +57,7 @@ commerce : - | - | non
 adresse : 26 | Rue de Marrakech | Casino
 nature : LogementCollectif | Moderne | logement et commerce | 1977 | -
 forme : immeuble | Suppose
-lieu : café | Suppose | -
+lieu : restauration rapide | Annuaire | -
 etat : 58.083 | 60 | 0 | 0 | 263.5 | 0
 reel : oui | 0
 source : - | satellite
@@ -71,6 +74,8 @@ commerce : - | - | non
 adresse : 61 | Avenue Habib Bourguiba | Casino
 nature : ImmeubleRecent | Recent | logement | 2007 | -
 forme : immeuble | Suppose
+lieu : coiffeur | Annuaire | -
+lieu : bureau | Annuaire | -
 etat : 79.291 | 60 | 0 | 0 | 240.298 | 0
 reel : oui | 0
 source : - | satellite
@@ -103,6 +108,7 @@ commerce : - | - | non
 adresse : 2 | Avenue Pasteur | Casino
 nature : ImmeubleAncien | ArtDeco | logement | 1943 | -
 forme : immeuble | Suppose
+lieu : restaurant | Annuaire | -
 etat : 64.251 | 60 | 0 | 0 | 178.704 | 0
 reel : oui | 0
 source : - | satellite

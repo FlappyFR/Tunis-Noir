@@ -26,6 +26,7 @@ CATEGORIES = [
     ("StreetFurniture", "STREET"),
     ("Terrace", "TERR"),
     ("Shops", "SHOP"),
+    ("Items", "ITEM"),
     ("Port", "PORT"),
     ("Plants", "PLANT"),
     ("Life", "LIFE"),
@@ -70,6 +71,7 @@ FAMILIES = {
     "StreetFurniture": ("StreetFurniture", ""),
     "Terrace": ("Terrace", ""),
     "Shops": ("Shops", ""),
+    "Items": ("Items", ""),
     "Port": ("Port", ""),
     "Plants": ("Plants", ""),
     "Life": ("Life", ""),
@@ -379,7 +381,7 @@ def _tri_count(me):
 
 # Éléments plaqués en façade : au LOD2 on ne garde que les faces visibles depuis la rue.
 FRONT_ONLY_LOD2 = {"Walls", "Windows", "Doors", "GarageDoors", "Bands"}
-CULL_FAR_CATEGORIES = {"Details", "RoofEquipment", "RoofLife", "Terrace", "Shops", "Port", "Life", "Worksite", "Plants", "Signs"}
+CULL_FAR_CATEGORIES = {"Details", "RoofEquipment", "RoofLife", "Terrace", "Shops", "Items", "Port", "Life", "Worksite", "Plants", "Signs"}
 CULL_FAR_SIZE = 1.0          # accessoires < 1 m : pas de LOD2, masqués au-delà du LOD1
 NO_COLLISION_TAGS = {"antenna", "laundry", "cable", "light", "number", "rebar", "trim"}
 

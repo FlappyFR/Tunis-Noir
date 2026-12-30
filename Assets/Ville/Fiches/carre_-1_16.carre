@@ -74,6 +74,8 @@ adresse : 19 | Rue Ibn El Nafis | Khereddine
 nature : Atelier | Moderne | atelier | 1960 | usine
 forme : entrepôt | Suppose
 lieu : usine | Terrain | w93164427
+lieu : café | Annuaire | -
+lieu : bureau | Annuaire | -
 etat : 63.399 | 60 | 0 | 0 | 1058.491 | 0
 reel : oui | 0
 source : satellite (Microsoft) | satellite

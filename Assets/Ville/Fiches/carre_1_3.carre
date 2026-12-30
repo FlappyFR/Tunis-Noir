@@ -39,6 +39,7 @@ commerce : - | - | non
 adresse : 2 | Rue Ibn Khaldoun | Centre, avenue Habib-Bourguiba
 nature : MaisonEtapes | Etapes | logement | 1993 | -
 forme : immeuble | Suppose
+lieu : café | Annuaire | -
 etat : 36.579 | 60 | 0 | 0 | 132.121 | 0
 reel : oui | 0
 source : - | satellite

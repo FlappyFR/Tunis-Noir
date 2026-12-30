@@ -5,7 +5,7 @@ carre -1 -2
 adresse : 8 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
 nature : ImmeubleRecent | Recent | logement et commerce | 2007 | -
 forme : immeuble | Carte
-lieu : entrepôt | Suppose | -
+lieu : restaurant | Annuaire | -
 etat : 77.473 | 60 | 0 | 0 | 115.338 | 0
 reel : oui | 0
 jeu : non | non | - | ferme | habite
@@ -278,6 +278,7 @@ adresse : 10 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
 nature : ImmeubleAncien | ArtDeco | café | 1922 | café
 forme : immeuble | Carte
 lieu : café | Carte | n1453706516
+lieu : restaurant | Annuaire | -
 etat : 67.589 | 60 | 0 | 0 | 117.804 | 0
 reel : oui | 0
 jeu : non | non | - | ferme | habite

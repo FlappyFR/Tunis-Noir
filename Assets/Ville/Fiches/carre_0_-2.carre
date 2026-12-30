@@ -38,6 +38,8 @@ commerce : - | - | non
 adresse : 27 | Avenue de la République | Front de mer
 nature : ImmeubleAncien | ArtDeco | logement | 1927 | -
 forme : immeuble | Suppose
+lieu : café | Annuaire | -
+lieu : agence immobilière | Annuaire | -
 etat : 71.839 | 60 | 0 | 0 | 83.169 | 0
 reel : non | 0
 jeu : non | non | - | ferme | habite

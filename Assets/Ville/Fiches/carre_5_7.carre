@@ -38,6 +38,7 @@ commerce : - | - | non
 adresse : 0 | - | Khereddine
 nature : Villa | ArtDeco | logement | 1948 | -
 forme : villa | Suppose
+lieu : université | Annuaire | -
 etat : 57.788 | 60 | 0 | 0 | 151.623 | 0
 reel : oui | 0
 source : - | satellite
@@ -118,6 +119,7 @@ commerce : - | - | non
 adresse : 11 | Rue Habib Thameur | Khereddine
 nature : ImmeubleRecent | Recent | logement | 2009 | -
 forme : immeuble | Suppose
+lieu : école | Annuaire | -
 etat : 85.101 | 60 | 0 | 0 | 215.568 | 0
 reel : oui | 0
 source : - | satellite

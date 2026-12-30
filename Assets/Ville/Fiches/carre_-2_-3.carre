@@ -8,6 +8,7 @@ forme : immeuble | Suppose
 lieu : banque | Carte | n3164506631
 lieu : agence de voyages | Carte | n14338068949
 lieu : café | Proche | n4929315821
+lieu : restaurant | Annuaire | -
 etat : 54.096 | 60 | 0 | 0 | 89.843 | 0
 reel : oui | 0
 source : - | satellite
@@ -25,6 +26,7 @@ adresse : 2 | Rue Ali Bacha | Front de mer
 nature : ImmeubleModerne | Moderne | café | 1977 | café
 forme : immeuble | Suppose
 lieu : café | Carte | n6605487368
+lieu : hôtel | Annuaire | -
 etat : 66.985 | 60 | 0 | 0 | 36.922 | 0
 reel : oui | 0
 source : - | satellite
@@ -90,6 +92,7 @@ commerce : - | - | non
 adresse : 3 | Rue Ali Bacha | Front de mer
 nature : ImmeubleModerne | Moderne | logement | 1953 | -
 forme : immeuble | Suppose
+lieu : restaurant | Annuaire | -
 etat : 78.312 | 60 | 0 | 0 | 63.169 | 0
 reel : oui | 0
 source : - | satellite

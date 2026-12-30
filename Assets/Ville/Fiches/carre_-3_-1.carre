@@ -40,6 +40,7 @@ commerce : - | - | non
 adresse : 8 | Rue des Écoles | Centre, avenue Habib-Bourguiba
 nature : ImmeubleModerne | Moderne | logement | 1974 | -
 forme : immeuble | Suppose
+lieu : bureau de change | Annuaire | -
 etat : 65.675 | 60 | 0 | 0 | 242.674 | 0
 reel : oui | 0
 source : - | satellite
@@ -136,6 +137,7 @@ commerce : - | - | non
 adresse : 5 | Rue de Damas | La Goulette Neuve
 nature : MaisonEtapes | Etapes | logement | 1979 | -
 forme : immeuble | Suppose
+lieu : mairie | Annuaire | -
 etat : 33.628 | 60 | 0 | 0 | 293.644 | 0
 reel : oui | 0
 source : - | satellite

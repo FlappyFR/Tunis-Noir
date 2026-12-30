@@ -55,6 +55,7 @@ commerce : - | - | non
 adresse : 35 | Avenue Habib Bourguiba | Centre, avenue Habib-Bourguiba
 nature : ImmeubleAncien | Italien | logement | 1889 | -
 forme : immeuble | Suppose
+lieu : coiffeur | Annuaire | -
 etat : 80.103 | 60 | 0 | 0 | 201.318 | 0
 reel : oui | 0
 source : - | satellite
@@ -121,6 +122,7 @@ adresse : 19 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
 nature : ImmeubleAncien | ArtDeco | restaurant | 1928 | restaurant
 forme : immeuble | Suppose
 lieu : restaurant | Carte | n6512178028
+lieu : restauration rapide | Annuaire | -
 etat : 70.791 | 60 | 0 | 0 | 113.484 | 0
 reel : oui | 0
 source : - | satellite

@@ -36,6 +36,7 @@ commerce : - | - | non
 adresse : 2 | Rue des Chalutiers | Le Bac et bord du port
 nature : Ruine | Ruine | logement | 1893 | -
 forme : maison | Suppose
+lieu : salle de sport | Annuaire | -
 etat : 5 | 60 | 0 | 0 | 219.155 | 0
 reel : non | 0
 jeu : non | non | - | ferme | habite

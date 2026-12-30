@@ -86,6 +86,7 @@ commerce : - | - | non
 adresse : 2 | Rue Hannibal | Petite Sicile
 nature : ImmeubleAncien | Italien | logement | 1902 | -
 forme : immeuble | Suppose
+lieu : pâtisserie | Annuaire | -
 etat : 31.166 | 60 | 0 | 0 | 294.321 | 0
 reel : oui | 0
 source : - | satellite

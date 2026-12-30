@@ -1,0 +1,314 @@
+﻿numero,chapitre,quand,objet,recherche,modeles,dossier
+01-01,Végétation,d'abord,Palmier dattier,date palm tree,3,01_Vegetation
+01-02,Végétation,d'abord,Palmier éventail (Washingtonia),washingtonia palm,2,01_Vegetation
+01-03,Végétation,d'abord,Bougainvillier grimpant,bougainvillea,3,01_Vegetation
+01-04,Végétation,d'abord,Ficus taillé de rue,ficus street tree,2,01_Vegetation
+01-05,Végétation,d'abord,Olivier,olive tree,2,01_Vegetation
+01-06,Végétation,d'abord,Oranger ou citronnier,orange tree,2,01_Vegetation
+01-07,Végétation,d'abord,Eucalyptus,eucalyptus tree,1,01_Vegetation
+01-08,Végétation,d'abord,Laurier-rose,oleander bush,2,01_Vegetation
+01-09,Végétation,d'abord,Haie taillée,trimmed hedge,2,01_Vegetation
+01-10,Végétation,d'abord,Figuier de Barbarie,prickly pear cactus,2,01_Vegetation
+01-11,Végétation,d'abord,Agave ou aloès,agave plant,2,01_Vegetation
+01-12,Végétation,d'abord,Géranium en pot,geranium pot,2,01_Vegetation
+01-13,Végétation,d'abord,Mauvaises herbes de trottoir,weeds sidewalk,3,01_Vegetation
+01-14,Végétation,d'abord,Touffe d'herbe sèche,dry grass clump,2,01_Vegetation
+01-15,Végétation,d'abord,Jasmin grimpant,jasmine climbing plant,1,01_Vegetation
+02-01,Café et salon de thé,d'abord,Machine à expresso professionnelle,commercial espresso machine,2,02_Cafe
+02-02,Café et salon de thé,d'abord,Moulin à café,coffee grinder commercial,1,02_Cafe
+02-03,Café et salon de thé,d'abord,Percolateur ou samovar à thé,samovar tea urn,1,02_Cafe
+02-04,Café et salon de thé,d'abord,Étagère à verres,bar glass shelf,1,02_Cafe
+02-05,Café et salon de thé,d'abord,Verres à thé et tasses,tea glass set,2,02_Cafe
+02-06,Café et salon de thé,d'abord,Vitrine de comptoir,countertop display case,1,02_Cafe
+02-07,Café et salon de thé,d'abord,Caisse enregistreuse,cash register,2,02_Cafe
+02-08,Café et salon de thé,d'abord,Télévision murale,wall mounted tv,1,02_Cafe
+02-09,Café et salon de thé,d'abord,Ventilateur de plafond,ceiling fan,1,02_Cafe
+02-10,Café et salon de thé,d'abord,Ventilateur sur pied,pedestal fan,1,02_Cafe
+02-11,Café et salon de thé,d'abord,Évier inox,stainless steel sink commercial,1,02_Cafe
+02-12,Café et salon de thé,d'abord,Cendrier,ashtray,1,02_Cafe
+02-13,Café et salon de thé,d'abord,Jeu de dominos ou de cartes,dominoes game,1,02_Cafe
+02-14,Café et salon de thé,d'abord,Presse-agrumes professionnel,commercial juicer,1,02_Cafe
+03-01,Restaurant et poisson grillé,d'abord,Table dressée,restaurant table setting,2,03_Restaurant
+03-02,Restaurant et poisson grillé,d'abord,Chaise de restaurant en bois,wooden restaurant chair,2,03_Restaurant
+03-03,Restaurant et poisson grillé,d'abord,Banquette,restaurant booth,1,03_Restaurant
+03-04,Restaurant et poisson grillé,d'abord,"Assiettes, couverts, carafe",dinnerware set,2,03_Restaurant
+03-05,Restaurant et poisson grillé,d'abord,Plat de poisson grillé,grilled fish plate,2,03_Restaurant
+03-06,Restaurant et poisson grillé,d'abord,Couscous ou tajine,couscous dish,1,03_Restaurant
+03-07,Restaurant et poisson grillé,d'abord,Salade et entrées,salad plate,1,03_Restaurant
+03-08,Restaurant et poisson grillé,d'abord,Panier de pain,bread basket,1,03_Restaurant
+03-09,Restaurant et poisson grillé,d'abord,Cuisinière professionnelle,commercial gas stove,1,03_Restaurant
+03-10,Restaurant et poisson grillé,d'abord,Hotte de cuisine,kitchen exhaust hood,1,03_Restaurant
+03-11,Restaurant et poisson grillé,d'abord,Plan de travail inox,stainless steel prep table,1,03_Restaurant
+03-12,Restaurant et poisson grillé,d'abord,Grand réfrigérateur inox,commercial refrigerator,1,03_Restaurant
+03-13,Restaurant et poisson grillé,d'abord,Grill à charbon,charcoal grill restaurant,1,03_Restaurant
+03-14,Restaurant et poisson grillé,d'abord,Casseroles et marmites,cooking pots set,1,03_Restaurant
+03-15,Restaurant et poisson grillé,d'abord,Aquarium ou vivier,lobster tank,1,03_Restaurant
+03-16,Restaurant et poisson grillé,d'abord,Porte-menu,menu stand restaurant,1,03_Restaurant
+03-17,Restaurant et poisson grillé,d'abord,Pupitre d'accueil,host stand restaurant,1,03_Restaurant
+04-01,Restauration rapide,d'abord,Broche à chawarma,shawarma machine,1,04_Restauration_rapide
+04-02,Restauration rapide,d'abord,Friteuse,deep fryer commercial,1,04_Restauration_rapide
+04-03,Restauration rapide,d'abord,Plaque de cuisson,commercial griddle,1,04_Restauration_rapide
+04-04,Restauration rapide,d'abord,Four à pizza,pizza oven,2,04_Restauration_rapide
+04-05,Restauration rapide,d'abord,Vitrine chauffante,heated food display,1,04_Restauration_rapide
+04-06,Restauration rapide,d'abord,Bac à ingrédients,sandwich prep table,1,04_Restauration_rapide
+04-07,Restauration rapide,d'abord,"Sandwich, frites, pizza",fast food set,3,04_Restauration_rapide
+04-08,Restauration rapide,d'abord,Panneau de menu lumineux sans texte,menu board blank,1,04_Restauration_rapide
+04-09,Restauration rapide,d'abord,Distributeur de sauces et serviettes,condiment dispenser,1,04_Restauration_rapide
+04-10,Restauration rapide,d'abord,Distributeur de boissons sans marque,soda fountain,1,04_Restauration_rapide
+05-01,Pharmacie,d'abord,Comptoir de pharmacie,pharmacy counter,1,05_Pharmacie
+05-02,Pharmacie,d'abord,Rayonnage à médicaments,pharmacy shelves,2,05_Pharmacie
+05-03,Pharmacie,d'abord,Meuble à tiroirs,pharmacy drawer cabinet,1,05_Pharmacie
+05-04,Pharmacie,d'abord,Boîtes de médicaments sans marque,medicine boxes,3,05_Pharmacie
+05-05,Pharmacie,d'abord,Flacons et sirops,medicine bottles,2,05_Pharmacie
+05-06,Pharmacie,d'abord,Présentoir de crèmes,cosmetics display stand,1,05_Pharmacie
+05-07,Pharmacie,d'abord,Balance pèse-personne,pharmacy scale,1,05_Pharmacie
+05-08,Pharmacie,d'abord,Réfrigérateur à vaccins,medical refrigerator,1,05_Pharmacie
+05-09,Pharmacie,d'abord,Tensiomètre,blood pressure monitor,1,05_Pharmacie
+05-10,Pharmacie,d'abord,Fauteuil roulant,wheelchair,1,05_Pharmacie
+06-01,Coiffeur et barbier,d'abord,Fauteuil de barbier,barber chair,2,06_Coiffeur
+06-02,Coiffeur et barbier,d'abord,Bac à shampoing,salon shampoo chair,1,06_Coiffeur
+06-03,Coiffeur et barbier,d'abord,Poste de coiffure avec miroir,salon mirror station,2,06_Coiffeur
+06-04,Coiffeur et barbier,d'abord,Casque séchoir,hair dryer hood,1,06_Coiffeur
+06-05,Coiffeur et barbier,d'abord,"Outils : ciseaux, tondeuse, peignes",barber tools,1,06_Coiffeur
+06-06,Coiffeur et barbier,d'abord,Flacons et sprays,hair product bottles,1,06_Coiffeur
+06-07,Coiffeur et barbier,d'abord,Chariot de coiffeur,salon trolley,1,06_Coiffeur
+06-08,Coiffeur et barbier,d'abord,Canapé d'attente,waiting sofa,1,06_Coiffeur
+07-01,"Boulangerie, pâtisserie, glacier",d'abord,Baguettes et pains,bread baguette,3,07_Boulangerie
+07-02,"Boulangerie, pâtisserie, glacier",d'abord,Pain plat,flatbread,1,07_Boulangerie
+07-03,"Boulangerie, pâtisserie, glacier",d'abord,Croissants et viennoiseries,croissant pastry,2,07_Boulangerie
+07-04,"Boulangerie, pâtisserie, glacier",d'abord,Gâteaux orientaux,baklava,2,07_Boulangerie
+07-05,"Boulangerie, pâtisserie, glacier",d'abord,Gâteau à étages,layer cake,2,07_Boulangerie
+07-06,"Boulangerie, pâtisserie, glacier",d'abord,Four de boulanger,bakery oven,1,07_Boulangerie
+07-07,"Boulangerie, pâtisserie, glacier",d'abord,Pétrin,dough mixer commercial,1,07_Boulangerie
+07-08,"Boulangerie, pâtisserie, glacier",d'abord,Chariot à plaques,bakery rack trolley,1,07_Boulangerie
+07-09,"Boulangerie, pâtisserie, glacier",d'abord,Bacs à glace,gelato display,1,07_Boulangerie
+07-10,"Boulangerie, pâtisserie, glacier",d'abord,Cornets et coupes,ice cream cone,2,07_Boulangerie
+07-11,"Boulangerie, pâtisserie, glacier",d'abord,Machine à glace italienne,soft serve machine,1,07_Boulangerie
+08-01,"Épicerie, supermarché, magasin",d'abord,Gondole de supermarché,supermarket shelf,2,08_Epicerie
+08-02,"Épicerie, supermarché, magasin",d'abord,Caisse avec tapis,supermarket checkout,1,08_Epicerie
+08-03,"Épicerie, supermarché, magasin",d'abord,Caddie,shopping cart,1,08_Epicerie
+08-04,"Épicerie, supermarché, magasin",d'abord,Panier de courses,shopping basket,1,08_Epicerie
+08-05,"Épicerie, supermarché, magasin",d'abord,Boîtes de conserve sans marque,tin cans food,3,08_Epicerie
+08-06,"Épicerie, supermarché, magasin",d'abord,Paquets et cartons sans marque,grocery products generic,4,08_Epicerie
+08-07,"Épicerie, supermarché, magasin",d'abord,Bouteilles d'eau et de soda sans marque,plastic bottles,3,08_Epicerie
+08-08,"Épicerie, supermarché, magasin",d'abord,Bouteille d'huile et bidon,olive oil bottle,2,08_Epicerie
+08-09,"Épicerie, supermarché, magasin",d'abord,Plateau d'œufs,egg tray,1,08_Epicerie
+08-10,"Épicerie, supermarché, magasin",d'abord,Présentoir de chips et bonbons,snack display rack,2,08_Epicerie
+08-11,"Épicerie, supermarché, magasin",d'abord,Congélateur vertical,supermarket freezer,1,08_Epicerie
+08-12,"Épicerie, supermarché, magasin",d'abord,Portique ou tourniquet d'entrée,store entrance gate,1,08_Epicerie
+09-01,"Banque, change et poste",d'abord,Porte de coffre-fort,bank vault door,1,09_Banque
+09-02,"Banque, change et poste",d'abord,Petit coffre,safe,2,09_Banque
+09-03,"Banque, change et poste",d'abord,Casiers de coffres,safe deposit boxes,1,09_Banque
+09-04,"Banque, change et poste",d'abord,Guichet vitré,bank teller counter,1,09_Banque
+09-05,"Banque, change et poste",d'abord,Poteaux et cordon de file,stanchion rope,1,09_Banque
+09-06,"Banque, change et poste",d'abord,Compteuse de billets,money counter,1,09_Banque
+09-07,"Banque, change et poste",d'abord,Liasses et sacs d'argent sans vraie monnaie,money stack,3,09_Banque
+09-08,"Banque, change et poste",d'abord,Caméra de surveillance,security camera,3,09_Banque
+09-09,"Banque, change et poste",d'abord,Boîtier d'alarme,alarm siren box,1,09_Banque
+09-10,"Banque, change et poste",d'abord,Portique détecteur,metal detector gate,1,09_Banque
+09-11,"Banque, change et poste",d'abord,Boîtes aux lettres et colis,post office parcels,2,09_Banque
+09-12,"Banque, change et poste",d'abord,Balance postale,postal scale,1,09_Banque
+10-01,"Police, douane et zone militaire",d'abord,Comptoir d'accueil,police front desk,1,10_Police
+10-02,"Police, douane et zone militaire",d'abord,Cellule avec barreaux,jail cell,1,10_Police
+10-03,"Police, douane et zone militaire",d'abord,Bureau et chaise d'interrogatoire,interrogation room,1,10_Police
+10-04,"Police, douane et zone militaire",d'abord,Barrière en béton,concrete barrier jersey,1,10_Police
+10-05,"Police, douane et zone militaire",d'abord,Herse,spike strip,1,10_Police
+10-06,"Police, douane et zone militaire",d'abord,Guérite de garde,guard booth,1,10_Police
+10-07,"Police, douane et zone militaire",d'abord,Barbelés en rouleau,razor wire,2,10_Police
+10-08,"Police, douane et zone militaire",d'abord,Sacs de sable,sandbags,2,10_Police
+10-09,"Police, douane et zone militaire",d'abord,Tour de guet,watchtower,1,10_Police
+10-10,"Police, douane et zone militaire",d'abord,Scanner à bagages,baggage scanner,1,10_Police
+10-11,"Police, douane et zone militaire",d'abord,Armoire à armes,gun locker,1,10_Police
+10-12,"Police, douane et zone militaire",d'abord,Radio de bureau,police radio,1,10_Police
+10-13,"Police, douane et zone militaire",d'abord,Menottes,handcuffs,1,10_Police
+10-14,"Police, douane et zone militaire",d'abord,Drapeau tunisien sur mât,tunisia flag,1,10_Police
+11-01,"Port, gare maritime et pêche",d'abord,Barque de pêche en bois (plus tard),wooden fishing boat,0,11_Port
+11-02,"Port, gare maritime et pêche",d'abord,Chalutier (plus tard),fishing trawler,0,11_Port
+11-03,"Port, gare maritime et pêche",d'abord,Voilier (plus tard),sailboat,0,11_Port
+11-04,"Port, gare maritime et pêche",d'abord,Bateau à moteur (plus tard),motorboat,0,11_Port
+11-05,"Port, gare maritime et pêche",d'abord,Zodiac (plus tard),inflatable boat,0,11_Port
+11-06,"Port, gare maritime et pêche",d'abord,Ferry (plus tard),ferry ship,0,11_Port
+11-07,"Port, gare maritime et pêche",d'abord,Cargo (plus tard),cargo ship,0,11_Port
+11-08,"Port, gare maritime et pêche",d'abord,Conteneur,shipping container,3,11_Port
+11-09,"Port, gare maritime et pêche",d'abord,Portique à conteneurs,container crane,1,11_Port
+11-10,"Port, gare maritime et pêche",d'abord,Chariot élévateur (plus tard),forklift,0,11_Port
+11-11,"Port, gare maritime et pêche",d'abord,Chariot de port,harbor cart,1,11_Port
+11-12,"Port, gare maritime et pêche",d'abord,Passerelle d'embarquement,boarding gangway,1,11_Port
+11-13,"Port, gare maritime et pêche",d'abord,Remorque à bateau,boat trailer,1,11_Port
+11-14,"Port, gare maritime et pêche",d'abord,Hélice et moteur hors-bord,outboard motor,2,11_Port
+11-15,"Port, gare maritime et pêche",d'abord,Citerne ou silo,industrial tank,2,11_Port
+12-01,Gare du TGM,d'abord,Rame de train léger (plus tard),light rail train,0,12_Gare_du_TGM
+12-02,Gare du TGM,d'abord,Guichet de gare,ticket booth,1,12_Gare_du_TGM
+12-03,Gare du TGM,d'abord,Distributeur de billets,ticket machine,1,12_Gare_du_TGM
+12-04,Gare du TGM,d'abord,Tourniquet,turnstile,1,12_Gare_du_TGM
+12-05,Gare du TGM,d'abord,Horloge de quai,station clock,1,12_Gare_du_TGM
+12-06,Gare du TGM,d'abord,Signal ferroviaire,railway signal,1,12_Gare_du_TGM
+12-07,Gare du TGM,d'abord,Aiguillage,railway switch,1,12_Gare_du_TGM
+12-08,Gare du TGM,d'abord,Haut-parleur,station loudspeaker,1,12_Gare_du_TGM
+12-09,Gare du TGM,d'abord,Banc de quai,train station bench,1,12_Gare_du_TGM
+13-01,"Station-service, garage et lavage",d'abord,Pont élévateur,car lift,1,13_Stationservice
+13-02,"Station-service, garage et lavage",d'abord,Établi avec étau,workbench vise,1,13_Stationservice
+13-03,"Station-service, garage et lavage",d'abord,Servante à outils,tool chest,1,13_Stationservice
+13-04,"Station-service, garage et lavage",d'abord,Clés et outils,mechanic tools set,3,13_Stationservice
+13-05,"Station-service, garage et lavage",d'abord,Compresseur,air compressor,1,13_Stationservice
+13-06,"Station-service, garage et lavage",d'abord,Cric,floor jack,1,13_Stationservice
+13-07,"Station-service, garage et lavage",d'abord,Moteur sur support,car engine stand,1,13_Stationservice
+13-08,"Station-service, garage et lavage",d'abord,Pièces de carrosserie,car parts,3,13_Stationservice
+13-09,"Station-service, garage et lavage",d'abord,Pile de batteries,car battery,1,13_Stationservice
+13-10,"Station-service, garage et lavage",d'abord,Bidons d'huile sans marque,oil can,2,13_Stationservice
+13-11,"Station-service, garage et lavage",d'abord,Gonfleur de pneus,tire inflator,1,13_Stationservice
+13-12,"Station-service, garage et lavage",d'abord,Nettoyeur haute pression,pressure washer,1,13_Stationservice
+13-13,"Station-service, garage et lavage",d'abord,Rouleaux de lavage,car wash,1,13_Stationservice
+13-14,"Station-service, garage et lavage",d'abord,Extincteur,fire extinguisher,2,13_Stationservice
+14-01,Vie de rue et animaux,d'abord,Chat de rue,stray cat animated,3,14_Vie_de_rue
+14-02,Vie de rue et animaux,d'abord,Chien errant,stray dog animated,2,14_Vie_de_rue
+14-03,Vie de rue et animaux,d'abord,Mouette,seagull animated,1,14_Vie_de_rue
+14-04,Vie de rue et animaux,d'abord,Pigeon,pigeon animated,1,14_Vie_de_rue
+14-05,Vie de rue et animaux,d'abord,Scooter,scooter moped,2,14_Vie_de_rue
+14-06,Vie de rue et animaux,d'abord,Vélo,old bicycle,2,14_Vie_de_rue
+14-07,Vie de rue et animaux,d'abord,Triporteur,cargo tricycle,1,14_Vie_de_rue
+14-08,Vie de rue et animaux,d'abord,Linge étendu,clothesline laundry,3,14_Vie_de_rue
+14-09,Vie de rue et animaux,d'abord,Vélo d'enfant et jouets,kids toys outdoor,3,14_Vie_de_rue
+14-10,Vie de rue et animaux,d'abord,Débris et papiers au sol,street litter,4,14_Vie_de_rue
+14-11,Vie de rue et animaux,d'abord,Bouteilles et canettes vides sans marque,empty cans trash,2,14_Vie_de_rue
+14-12,Vie de rue et animaux,d'abord,Cageots cassés,broken wooden crate,2,14_Vie_de_rue
+14-13,Vie de rue et animaux,d'abord,Meubles jetés,abandoned furniture,3,14_Vie_de_rue
+14-14,Vie de rue et animaux,d'abord,Vieux canapé déchiré,torn old sofa,1,14_Vie_de_rue
+14-15,Vie de rue et animaux,d'abord,Vieux matelas,old mattress,1,14_Vie_de_rue
+14-16,Vie de rue et animaux,d'abord,Échoppe de cireur ou de cordonnier,shoe shine stand,1,14_Vie_de_rue
+15-01,Bar,ensuite,Comptoir de bar,bar counter,1,15_Bar
+15-02,Bar,ensuite,Tireuse à bière,beer tap,1,15_Bar
+15-03,Bar,ensuite,Étagère à bouteilles,liquor shelf,1,15_Bar
+15-04,Bar,ensuite,Bouteilles sans marque,liquor bottles generic,3,15_Bar
+15-05,Bar,ensuite,Casier à bouteilles,bottle crate,2,15_Bar
+15-06,Bar,ensuite,Verres de bar,bar glasses set,1,15_Bar
+15-07,Bar,ensuite,Fût,beer keg,1,15_Bar
+15-08,Bar,ensuite,Lampe suspendue,bar pendant light,2,15_Bar
+16-01,"Hôpital, médecin, dentiste",ensuite,Lit d'hôpital,hospital bed,1,16_Hopital
+16-02,"Hôpital, médecin, dentiste",ensuite,Table d'examen,examination table,1,16_Hopital
+16-03,"Hôpital, médecin, dentiste",ensuite,Brancard,stretcher gurney,1,16_Hopital
+16-04,"Hôpital, médecin, dentiste",ensuite,Pied à perfusion,iv stand,1,16_Hopital
+16-05,"Hôpital, médecin, dentiste",ensuite,Moniteur médical,patient monitor,1,16_Hopital
+16-06,"Hôpital, médecin, dentiste",ensuite,Chariot de soins,medical cart,1,16_Hopital
+16-07,"Hôpital, médecin, dentiste",ensuite,Fauteuil de dentiste,dental chair,1,16_Hopital
+16-08,"Hôpital, médecin, dentiste",ensuite,Lampe d'opération,surgical light,1,16_Hopital
+16-09,"Hôpital, médecin, dentiste",ensuite,Paravent médical,medical screen,1,16_Hopital
+16-10,"Hôpital, médecin, dentiste",ensuite,Rangée de sièges d'attente,waiting room chairs,2,16_Hopital
+16-11,"Hôpital, médecin, dentiste",ensuite,Armoire à pharmacie,medical cabinet,1,16_Hopital
+16-12,"Hôpital, médecin, dentiste",ensuite,Banque d'accueil,hospital reception desk,1,16_Hopital
+16-13,"Hôpital, médecin, dentiste",ensuite,Béquilles,crutches,1,16_Hopital
+17-01,Boucherie et marché couvert,ensuite,Vitrine réfrigérée,meat display case,1,17_Boucherie
+17-02,Boucherie et marché couvert,ensuite,Carcasse suspendue,hanging meat carcass,2,17_Boucherie
+17-03,Boucherie et marché couvert,ensuite,Pièces de viande et poulets,raw meat,3,17_Boucherie
+17-04,Boucherie et marché couvert,ensuite,Billot,butcher block,1,17_Boucherie
+17-05,Boucherie et marché couvert,ensuite,Trancheuse,meat slicer,1,17_Boucherie
+17-06,Boucherie et marché couvert,ensuite,Couteaux de boucher,butcher knife set,1,17_Boucherie
+17-07,Boucherie et marché couvert,ensuite,Rail à crochets,meat hook rail,1,17_Boucherie
+17-08,Boucherie et marché couvert,ensuite,Fruits et légumes en vrac,vegetables pack,6,17_Boucherie
+17-09,Boucherie et marché couvert,ensuite,Poissons entiers et crevettes,fresh fish,4,17_Boucherie
+17-10,Boucherie et marché couvert,ensuite,Sacs de semoule ou d'épices,burlap sack spices,2,17_Boucherie
+17-11,Boucherie et marché couvert,ensuite,Bocaux d'olives,olive jar,1,17_Boucherie
+18-01,"Vêtements, téléphonie, souvenirs",ensuite,Portant à vêtements,clothing rack,2,18_Vetements
+18-02,"Vêtements, téléphonie, souvenirs",ensuite,"Mannequins homme, femme, enfant",store mannequin,3,18_Vetements
+18-03,"Vêtements, téléphonie, souvenirs",ensuite,Table de vêtements pliés,folded clothes display,2,18_Vetements
+18-04,"Vêtements, téléphonie, souvenirs",ensuite,Chaussures sur étagère,shoe shelf,2,18_Vetements
+18-05,"Vêtements, téléphonie, souvenirs",ensuite,Cabine d'essayage,fitting room,1,18_Vetements
+18-06,"Vêtements, téléphonie, souvenirs",ensuite,Sacs à main,handbag,2,18_Vetements
+18-07,"Vêtements, téléphonie, souvenirs",ensuite,Comptoir vitré,glass display counter,1,18_Vetements
+18-08,"Vêtements, téléphonie, souvenirs",ensuite,Téléphones et coques sans marque,smartphone display,2,18_Vetements
+18-09,"Vêtements, téléphonie, souvenirs",ensuite,Présentoir de lunettes,sunglasses display,1,18_Vetements
+18-10,"Vêtements, téléphonie, souvenirs",ensuite,Présentoir de cartes postales,postcard rack,1,18_Vetements
+18-11,"Vêtements, téléphonie, souvenirs",ensuite,"Chéchia, babouches, éventails",moroccan slippers,3,18_Vetements
+18-12,"Vêtements, téléphonie, souvenirs",ensuite,Lampe orientale,moroccan lamp,3,18_Vetements
+18-13,"Vêtements, téléphonie, souvenirs",ensuite,Tapis roulés,rolled carpet,2,18_Vetements
+19-01,"Bureaux, mairie, agences",ensuite,Bureau,office desk,3,19_Bureaux
+19-02,"Bureaux, mairie, agences",ensuite,Chaise de bureau,office chair,2,19_Bureaux
+19-03,"Bureaux, mairie, agences",ensuite,Ordinateur ancien et récent,office computer,2,19_Bureaux
+19-04,"Bureaux, mairie, agences",ensuite,Imprimante ou photocopieur,office copier,2,19_Bureaux
+19-05,"Bureaux, mairie, agences",ensuite,Armoire à dossiers,filing cabinet,2,19_Bureaux
+19-06,"Bureaux, mairie, agences",ensuite,Dossiers et papiers empilés,paper stack folders,2,19_Bureaux
+19-07,"Bureaux, mairie, agences",ensuite,Téléphone fixe,desk phone,1,19_Bureaux
+19-08,"Bureaux, mairie, agences",ensuite,Fontaine à eau,water cooler,1,19_Bureaux
+19-09,"Bureaux, mairie, agences",ensuite,Tableau d'affichage,bulletin board,1,19_Bureaux
+19-10,"Bureaux, mairie, agences",ensuite,Plante de bureau,office plant,2,19_Bureaux
+19-11,"Bureaux, mairie, agences",ensuite,Globe ou maquette de bateau,ship model desk,1,19_Bureaux
+19-12,"Bureaux, mairie, agences",ensuite,Lampe de bureau,desk lamp,1,19_Bureaux
+20-01,"École, université, jardin d'enfants",ensuite,Table d'écolier,school desk,2,20_Ecole
+20-02,"École, université, jardin d'enfants",ensuite,Chaise d'école,school chair,1,20_Ecole
+20-03,"École, université, jardin d'enfants",ensuite,Tableau noir ou blanc,blackboard classroom,2,20_Ecole
+20-04,"École, université, jardin d'enfants",ensuite,Casiers,school lockers,1,20_Ecole
+20-05,"École, université, jardin d'enfants",ensuite,Bibliothèque et livres,bookshelf books,2,20_Ecole
+20-06,"École, université, jardin d'enfants",ensuite,Toboggan,playground slide,1,20_Ecole
+20-07,"École, université, jardin d'enfants",ensuite,Balançoire,playground swing,1,20_Ecole
+20-08,"École, université, jardin d'enfants",ensuite,Tourniquet ou jeu à ressort,spring rider playground,2,20_Ecole
+20-09,"École, université, jardin d'enfants",ensuite,Cage à grimper,playground climber,1,20_Ecole
+20-10,"École, université, jardin d'enfants",ensuite,Panier de basket,basketball hoop,1,20_Ecole
+20-11,"École, université, jardin d'enfants",ensuite,Cartables,school backpack,2,20_Ecole
+21-01,"Mosquée, église, synagogue",ensuite,Coupole de mosquée,mosque dome,1,21_Mosquee
+21-02,"Mosquée, église, synagogue",ensuite,Minaret carré du Maghreb,moroccan minaret,1,21_Mosquee
+21-03,"Mosquée, église, synagogue",ensuite,Mihrab,mihrab,1,21_Mosquee
+21-04,"Mosquée, église, synagogue",ensuite,Minbar,minbar,1,21_Mosquee
+21-05,"Mosquée, église, synagogue",ensuite,Tapis de prière,prayer rug,2,21_Mosquee
+21-06,"Mosquée, église, synagogue",ensuite,Grand lustre,mosque chandelier,1,21_Mosquee
+21-07,"Mosquée, église, synagogue",ensuite,Meuble à chaussures,shoe rack mosque,1,21_Mosquee
+21-08,"Mosquée, église, synagogue",ensuite,Fontaine d'ablution,ablution fountain,1,21_Mosquee
+21-09,"Mosquée, église, synagogue",ensuite,Porte de mosquée,moroccan door carved,1,21_Mosquee
+21-10,"Mosquée, église, synagogue",ensuite,Banc d'église,church pew,1,21_Mosquee
+21-11,"Mosquée, église, synagogue",ensuite,Autel,church altar,1,21_Mosquee
+21-12,"Mosquée, église, synagogue",ensuite,Cloche,church bell,1,21_Mosquee
+21-13,"Mosquée, église, synagogue",ensuite,Vitrail,stained glass window,1,21_Mosquee
+21-14,"Mosquée, église, synagogue",ensuite,Cierges et chandeliers,candelabra,2,21_Mosquee
+22-01,Sport et stade,ensuite,Tapis de course,treadmill,1,22_Sport
+22-02,Sport et stade,ensuite,Vélo d'appartement,exercise bike,1,22_Sport
+22-03,Sport et stade,ensuite,Banc de musculation,weight bench,1,22_Sport
+22-04,Sport et stade,ensuite,Haltères et support,dumbbell rack,1,22_Sport
+22-05,Sport et stade,ensuite,Machine à poulies,cable machine gym,1,22_Sport
+22-06,Sport et stade,ensuite,Sac de frappe,punching bag,1,22_Sport
+22-07,Sport et stade,ensuite,Ring de boxe,boxing ring,1,22_Sport
+22-08,Sport et stade,ensuite,But de football,soccer goal,1,22_Sport
+22-09,Sport et stade,ensuite,Tribune,stadium bleachers,1,22_Sport
+22-10,Sport et stade,ensuite,Projecteur de stade,stadium floodlight,1,22_Sport
+22-11,Sport et stade,ensuite,Banc de touche,soccer dugout,1,22_Sport
+23-01,Plage,ensuite,Parasol en paille scanné,straw beach umbrella,2,23_Plage
+23-02,Plage,ensuite,Serviettes de plage,beach towel,2,23_Plage
+23-03,Plage,ensuite,Pédalo,pedal boat,1,23_Plage
+23-04,Plage,ensuite,Planche à voile ou paddle,paddle board,2,23_Plage
+23-05,Plage,ensuite,Bouée gonflable,inflatable pool ring,2,23_Plage
+23-06,Plage,ensuite,Glacière,cooler box,1,23_Plage
+23-07,Plage,ensuite,"Seau, pelle, château de sable",sand bucket toys,2,23_Plage
+23-08,Plage,ensuite,Filet de volley,beach volleyball net,1,23_Plage
+23-09,Plage,ensuite,Algues échouées,seaweed beach,2,23_Plage
+23-10,Plage,ensuite,Coquillages et galets,seashells,2,23_Plage
+23-11,Plage,ensuite,Rochers de digue,breakwater rocks,3,23_Plage
+24-01,Hôtel et maison d'hôtes,si tu as le temps,Réception,hotel reception desk,1,24_Hotel
+24-02,Hôtel et maison d'hôtes,si tu as le temps,Chariot à bagages,luggage cart,1,24_Hotel
+24-03,Hôtel et maison d'hôtes,si tu as le temps,Valises,suitcase,3,24_Hotel
+24-04,Hôtel et maison d'hôtes,si tu as le temps,Lit double,hotel bed,2,24_Hotel
+24-05,Hôtel et maison d'hôtes,si tu as le temps,Table de nuit et lampe,nightstand lamp,1,24_Hotel
+24-06,Hôtel et maison d'hôtes,si tu as le temps,Fauteuil de hall,lobby armchair,2,24_Hotel
+24-07,Hôtel et maison d'hôtes,si tu as le temps,Transat de piscine,pool lounger,1,24_Hotel
+24-08,Hôtel et maison d'hôtes,si tu as le temps,Échelle de piscine,pool ladder,1,24_Hotel
+24-09,Hôtel et maison d'hôtes,si tu as le temps,Tableau à clés,key rack hotel,1,24_Hotel
+25-01,"Usine, centrale et chantier",si tu as le temps,Transformateur électrique,electrical substation,1,25_Usine
+25-02,"Usine, centrale et chantier",si tu as le temps,Pylône,transmission tower,1,25_Usine
+25-03,"Usine, centrale et chantier",si tu as le temps,Cheminée d'usine,factory chimney,1,25_Usine
+25-04,"Usine, centrale et chantier",si tu as le temps,Tuyauterie modulaire,industrial pipes modular,1,25_Usine
+25-05,"Usine, centrale et chantier",si tu as le temps,Cuve,storage tank,1,25_Usine
+25-06,"Usine, centrale et chantier",si tu as le temps,Vannes et manomètres,industrial valve,2,25_Usine
+25-07,"Usine, centrale et chantier",si tu as le temps,Groupe électrogène,diesel generator,1,25_Usine
+25-08,"Usine, centrale et chantier",si tu as le temps,Fûts métalliques,oil drum,2,25_Usine
+25-09,"Usine, centrale et chantier",si tu as le temps,Antenne-relais,cell tower,1,25_Usine
+25-10,"Usine, centrale et chantier",si tu as le temps,Grue de chantier,tower crane,1,25_Usine
+25-11,"Usine, centrale et chantier",si tu as le temps,Pelleteuse (plus tard),excavator,0,25_Usine
+25-12,"Usine, centrale et chantier",si tu as le temps,Cabane de chantier,construction trailer,1,25_Usine
+25-13,"Usine, centrale et chantier",si tu as le temps,Toilettes de chantier,portable toilet,1,25_Usine
+26-01,Fêtes et culture,si tu as le temps,Chaise de réception,banquet chair,1,26_Fetes
+26-02,Fêtes et culture,si tu as le temps,Table ronde nappée,banquet table,1,26_Fetes
+26-03,Fêtes et culture,si tu as le temps,Trône de mariés,wedding throne,1,26_Fetes
+26-04,Fêtes et culture,si tu as le temps,Scène,stage platform,1,26_Fetes
+26-05,Fêtes et culture,si tu as le temps,Enceintes et micro,pa speaker microphone,2,26_Fetes
+26-06,Fêtes et culture,si tu as le temps,Projecteurs de scène,stage light,1,26_Fetes
+26-07,Fêtes et culture,si tu as le temps,"Darbouka, oud, violon",darbuka,3,26_Fetes
+26-08,Fêtes et culture,si tu as le temps,Piano,upright piano,1,26_Fetes
+26-09,Fêtes et culture,si tu as le temps,Tableaux sans œuvre protégée,framed painting,2,26_Fetes
+26-10,Fêtes et culture,si tu as le temps,Vitrine de musée,museum display case,1,26_Fetes

@@ -38,6 +38,7 @@ commerce : - | - | non
 adresse : 1 | Rue de la Caserne | Front de mer
 nature : ImmeubleModerne | Moderne | logement | 1966 | -
 forme : immeuble | Suppose
+lieu : bureau | Annuaire | -
 etat : 69.477 | 60 | 0 | 0 | 37.586 | 0
 reel : oui | 0
 source : - | satellite

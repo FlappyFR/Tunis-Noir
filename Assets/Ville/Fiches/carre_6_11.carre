@@ -22,6 +22,7 @@ commerce : - | - | non
 adresse : 34 | Rue Ali Belhouane | Khereddine
 nature : ImmeubleAncien | Italien | logement | 1887 | -
 forme : immeuble | Suppose
+lieu : centre culturel | Annuaire | -
 etat : 58.145 | 60 | 0 | 0 | 245.797 | 0
 reel : oui | 0
 source : - | satellite
@@ -56,6 +57,7 @@ adresse : 90 | Avenue Habib Bourguiba | Khereddine
 nature : LogementCollectif | Moderne | banque | 1953 | banque
 forme : immeuble | Suppose
 lieu : banque | Carte | n6343893963
+lieu : restauration rapide | Annuaire | -
 etat : 76.204 | 60 | 0 | 0 | 326.958 | 0
 reel : oui | 0
 source : satellite (Microsoft) | satellite
@@ -88,6 +90,7 @@ commerce : - | - | non
 adresse : 10 | Rue Ibrahim Ibn El Aghleb | Khereddine
 nature : Villa | Recent | logement | 2001 | -
 forme : villa | Suppose
+lieu : restaurant | Annuaire | -
 etat : 83.916 | 60 | 0 | 0 | 288.316 | 0
 reel : oui | 0
 source : satellite (Microsoft) | satellite

@@ -727,9 +727,9 @@
 <path fill="#C9C3B8" d="M1297 1900.5L1286.9 1891.8L1286.1 1896.4L1284.7 1898.1L1284.6 1899.6L1284 1899.1L1284 1898.3L1281.7 1896.3L1282.6 1895.3L1279.8 1892.9L1272.8 1901.2L1277 1905.7L1275.7 1906.8L1276.4 1907.4L1275.6 1908.3L1277.9 1910.3L1277.4 1910.9L1285.2 1917.6L1290.2 1911.7L1289.6 1911.1L1292.2 1908L1291.3 1907.1Z"><title>immeuble, 4 niveaux
 7, Rue de Damas, La Goulette Neuve
 supposé, n° -188010520</title></path>
-<path fill="#8C6D5A" fill-opacity=".45" d="M1373 2024.1L1363.8 2034.9L1376.3 2045.7L1385.6 2034.9Z"><title>entrepôt (immeuble), 4 niveaux
+<path fill="#E15759" d="M1373 2024.1L1363.8 2034.9L1376.3 2045.7L1385.6 2034.9Z"><title>restaurant (immeuble), 4 niveaux
 8, Avenue Franklin Roosevelt, Avenue Franklin-Roosevelt
-supposé, n° -97742970</title></path>
+commerce réel, bâtiment le plus proche, n° -97742970</title></path>
 <path fill="#E15759" d="M1433.4 1951.9L1410.9 1979.6L1433.3 1998L1455.9 1970.2Z"><title>restaurant + restaurant (immeuble), 2 niveaux
 14, Avenue Franklin Roosevelt, Avenue Franklin-Roosevelt
 carte, n° -97741160</title></path>
@@ -748,7 +748,7 @@ carte, n° -13547980</title></path>
 <path fill="#F28E2B" d="M1135.2 2555.3L1138.3 2557.3L1193.2 2599.7L1207.7 2609.7L1232.1 2628.2L1257.4 2595.1L1160.7 2521.7Z"><title>agence de voyages (entrepôt), 2 niveaux
 8, Boulevard du Port, Le Bac et bord du port
 carte, n° 26013761</title></path>
-<path fill="#8C6D5A" d="M1286.9 2684.5L1327.8 2715.8L1335 2706.4L1401.4 2757.2L1386.3 2776.8L1317.4 2724.2L1286.4 2764.9L1377.1 2834.2L1445.7 2744.3L1316.5 2645.7Z"><title>usine (entrepôt), 2 niveaux
+<path fill="#8C6D5A" d="M1286.9 2684.5L1327.8 2715.8L1335 2706.4L1401.4 2757.2L1386.3 2776.8L1317.4 2724.2L1286.4 2764.9L1377.1 2834.2L1445.7 2744.3L1316.5 2645.7Z"><title>usine + boucherie (entrepôt), 2 niveaux
 9, Avenue des Croisières, Le Bac et bord du port
 carte, terrain autour, n° 26013781</title></path>
 <path fill="#17A2B8" d="M632.7 2161.5L727.6 2235.6L750.5 2206L657 2130.9Z"><title>bâtiment du port (entrepôt), 2 niveaux
@@ -835,7 +835,7 @@ carte, terrain autour, n° 26207516</title></path>
 <path fill="#8C6D5A" d="M1637.4 3115L1655.7 3127.6L1675.2 3102.4L1658 3089.8Z"><title>usine (entrepôt), 2 niveaux
 20, Quai du Môle, Le Bac et bord du port
 carte, terrain autour, n° 26207523</title></path>
-<path fill="#8C6D5A" d="M1382.1 2940.4L1425.7 2974.1L1434.5 2962.7L1390.9 2929Z"><title>usine (entrepôt), 2 niveaux
+<path fill="#8C6D5A" d="M1382.1 2940.4L1425.7 2974.1L1434.5 2962.7L1390.9 2929Z"><title>usine + café (entrepôt), 2 niveaux
 3, Avenue des Croisières, Le Bac et bord du port
 carte, terrain autour, n° 26207533</title></path>
 <path fill="#8C6D5A" d="M1422 2931.5L1439.3 2944.6L1460.3 2916.9L1443 2903.8Z"><title>entrepôt, 2 niveaux
@@ -919,15 +919,15 @@ carte, terrain autour, n° 93164714</title></path>
 <path fill="#8C6D5A" d="M1284.7 2708.6L1299.5 2719.8L1286.5 2737.1L1292.1 2741.4L1309.2 2718.6L1288.7 2703.2Z"><title>usine (entrepôt), 2 niveaux
 6, Rue de la Vigie, Le Bac et bord du port
 carte, terrain autour, n° 93164822</title></path>
-<path fill="#C9C3B8" d="M1535.9 2748.2L1548.5 2758L1553.5 2751.5L1540.9 2741.7Z"><title>maison, 1 niveau
+<path fill="#9ACD32" d="M1535.9 2748.2L1548.5 2758L1553.5 2751.5L1540.9 2741.7Z"><title>salle de sport (maison), 1 niveau
 2, Rue des Chalutiers, Le Bac et bord du port
-supposé, n° 93164824</title></path>
+commerce réel, bâtiment le plus proche, n° 93164824</title></path>
 <path fill="#8C6D5A" d="M762.9 2368L757.4 2363.6L746 2378L751.6 2382.4Z"><title>usine (entrepôt), 2 niveaux
 2, Impasse des Charpentiers, Le Bac et bord du port
 carte, terrain autour, n° 93164850</title></path>
-<path fill="#F28E2B" d="M873.1 2265.7L894.9 2282.6L892.7 2285.4L927 2312L936.6 2299.7L930.3 2294.8L928.3 2297.4L915.9 2287.7L918.6 2284.2L884.3 2257.6L881.8 2260.9L878.7 2258.5Z"><title>bureau (entrepôt), 3 niveaux
+<path fill="#4E79A7" d="M873.1 2265.7L894.9 2282.6L892.7 2285.4L927 2312L936.6 2299.7L930.3 2294.8L928.3 2297.4L915.9 2287.7L918.6 2284.2L884.3 2257.6L881.8 2260.9L878.7 2258.5Z"><title>administration (entrepôt), 3 niveaux
 1, Rue de Syracuse, Le Bac et bord du port
-carte, n° 93164880</title></path>
+commerce réel, bâtiment le plus proche, n° 93164880</title></path>
 <path fill="#17A2B8" d="M760.5 2472L756.9 2476.5L756.5 2481.3L751.4 2482.8L746.7 2488.6L746.4 2492.6L748.9 2494.6L753.3 2494L757.8 2488.3L759 2483.1L763.3 2480.9L767.3 2475.9L767.7 2472L772.3 2469.4L776.8 2463.8L776.8 2459.3L775.1 2458L770.4 2458.6L766 2464.2L765 2469.9Z"><title>bâtiment du port (entrepôt), 1 niveau
 4, Rue de la Bascule, Le Bac et bord du port
 carte, terrain autour, n° 93164937</title></path>
@@ -949,7 +949,7 @@ carte, terrain autour, n° 94512625</title></path>
 <path fill="#E83E8C" d="M2318.3 659.8L2319.5 657.9L2298.7 645.6L2297.2 648L2294.9 646.6L2297.5 642.1L2288.6 636.9L2287.1 639.3L2270.5 629.5L2268.9 632.2L2252.7 622.6L2246.6 633L2253 636.8L2249.9 642.1L2286.9 664L2289.6 659.3L2286.6 657.5L2290.7 650.6L2296 653.7L2288.8 666L2302.7 674.2L2309.8 662.2L2314.2 664.7L2306.9 677.2L2318 683.8L2328.5 665.9Z"><title>hôpital (immeuble), 1 niveau
 6, Rue Aziza Othmana, Khereddine
 carte, terrain autour, n° 101011768</title></path>
-<path fill="#2E9E5B" d="M1255.2 2170L1259.2 2179.9L1258.5 2181L1252.1 2188L1261.3 2195.6L1267.1 2189.3L1286.9 2194.1L1292.3 2204.9L1302.1 2200.4L1298.8 2192.4L1299.6 2188.4L1314.2 2170L1317 2169.5L1327.9 2171.7L1329.9 2160.6L1317.8 2159.2L1311.5 2136.7L1314.6 2130.2L1306 2124.8L1303 2129.2L1289 2128.2L1287.1 2138L1299.6 2139.3L1300.1 2142.5L1307.5 2164L1292.2 2181.5L1289 2182.8L1271 2178.7L1268 2176.9L1264.8 2166.8Z"><title>banque + agence de voyages + café (immeuble), 9 niveaux
+<path fill="#2E9E5B" d="M1255.2 2170L1259.2 2179.9L1258.5 2181L1252.1 2188L1261.3 2195.6L1267.1 2189.3L1286.9 2194.1L1292.3 2204.9L1302.1 2200.4L1298.8 2192.4L1299.6 2188.4L1314.2 2170L1317 2169.5L1327.9 2171.7L1329.9 2160.6L1317.8 2159.2L1311.5 2136.7L1314.6 2130.2L1306 2124.8L1303 2129.2L1289 2128.2L1287.1 2138L1299.6 2139.3L1300.1 2142.5L1307.5 2164L1292.2 2181.5L1289 2182.8L1271 2178.7L1268 2176.9L1264.8 2166.8Z"><title>banque + agence de voyages + café + restaurant (immeuble), 9 niveaux
 3, Rue de la Mosquée, Petite Sicile
 carte, n° 101011801</title></path>
 <path fill="#EDC948" d="M1249.3 1962.8L1255.6 1955.8L1231.6 1934.6L1249.7 1912.6L1274.2 1932.4L1280.1 1924.8L1247.6 1897.4L1215.9 1934.4Z"><title>collège (maison), 3 niveaux
@@ -1036,9 +1036,9 @@ supposé, n° 209309822</title></path>
 <path fill="#F28E2B" fill-opacity=".45" d="M1912.4 718.6L1919.2 722.4L1923 715.4L1916.2 711.7Z"><title>agence immobilière (maison), 1 niveau
 3, Rue de la Gare, Khereddine
 supposé, n° 209309823</title></path>
-<path fill="#C9C3B8" d="M1902.1 700.4L1905.9 702.7L1910.4 695.4L1906.6 693.1Z"><title>villa, 1 niveau
+<path fill="#E15759" d="M1902.1 700.4L1905.9 702.7L1910.4 695.4L1906.6 693.1Z"><title>restaurant (villa), 1 niveau
 sans adresse, Khereddine
-supposé, n° 209309824</title></path>
+commerce réel, bâtiment le plus proche, n° 209309824</title></path>
 <path fill="#C9C3B8" d="M2381.2 786.2L2392.8 785.9L2392.5 771.3L2380.9 771.5Z"><title>villa, 2 niveaux
 20, Rue Imam El Ghazali, Khereddine
 supposé, n° 209316897</title></path>
@@ -1141,10 +1141,10 @@ supposé, n° 586409262</title></path>
 <path fill="#E15759" d="M1210 2752.4L1225 2731.4L1199.4 2710L1183.9 2730.6Z"><title>restaurant (entrepôt), 1 niveau
 9, Rue des Pilotes, Le Bac et bord du port
 carte, n° 665875169</title></path>
-<path fill="#F28E2B" d="M1384.5 1981.9L1419.4 1939.6L1391.2 1917L1386.6 1918.8L1363.1 1965.3Z"><title>marché (immeuble), 2 niveaux
+<path fill="#F28E2B" d="M1384.5 1981.9L1419.4 1939.6L1391.2 1917L1386.6 1918.8L1363.1 1965.3Z"><title>marché + restaurant + magasin + bar (immeuble), 2 niveaux
 8, Avenue Habib Bourguiba, Avenue Franklin-Roosevelt
 carte, n° 672757913</title></path>
-<path fill="#F28E2B" d="M1748.1 239.7L1715.9 285.9L1748.1 308.5L1782.1 263.7Z"><title>supermarché (immeuble), 3 niveaux
+<path fill="#F28E2B" d="M1748.1 239.7L1715.9 285.9L1748.1 308.5L1782.1 263.7Z"><title>supermarché + café + magasin (immeuble), 3 niveaux
 5, Rue Omar Khayyam, Khereddine
 carte, n° 674296536</title></path>
 <path fill="#2E9E5B" d="M1467.9 642.7L1474.2 646.3L1475 651.9L1476.3 653.9L1474.5 657.4L1467.4 653.6L1463.3 660L1467.4 663.5L1465.1 667.8L1481.1 676.7L1500.4 648.6L1500.4 642L1478.6 626.3L1468.4 640.7Z"><title>banque (immeuble), 4 niveaux
@@ -1153,7 +1153,7 @@ carte, n° 674296540</title></path>
 <path fill="#F28E2B" d="M1414.8 631.6L1422.5 633.9L1443.6 603.2L1436.4 596.4L1427.3 592.4L1406 623.4Z"><title>vente de voitures (immeuble), 3 niveaux
 sans adresse, Khereddine
 carte, n° 674296541</title></path>
-<path fill="#F28E2B" d="M1018.8 69L1031.5 76.8L1028.7 80.3L1033.5 83.3L1036.3 79.5L1043.2 85.1L1074.7 37.5L1057.1 24.9L1048.3 26.4Z"><title>vente de voitures (immeuble), 5 niveaux
+<path fill="#F28E2B" d="M1018.8 69L1031.5 76.8L1028.7 80.3L1033.5 83.3L1036.3 79.5L1043.2 85.1L1074.7 37.5L1057.1 24.9L1048.3 26.4Z"><title>vente de voitures + magasin + café (immeuble), 5 niveaux
 sans adresse, Khereddine
 carte, n° 674296542</title></path>
 <path fill="#C9C3B8" d="M1682 1698.9L1668 1687.3L1659 1698.1L1673 1709.7Z"><title>maison, 2 niveaux
@@ -1165,9 +1165,9 @@ carte, n° 684999384</title></path>
 <path fill="#C9C3B8" d="M1688.4 1691.1L1682.9 1686.6L1677.3 1682.2L1674.5 1685.6L1671.6 1683.1L1668 1687.3L1681.9 1698.9Z"><title>immeuble, 3 niveaux
 47, Avenue de la République, Avenue Franklin-Roosevelt
 supposé, n° 684999385</title></path>
-<path fill="#F28E2B" fill-opacity=".45" d="M1665.4 1672L1659 1679.3L1668.1 1687.3L1674.5 1679.8Z"><title>garage automobile (immeuble), 3 niveaux
+<path fill="#E15759" d="M1665.4 1672L1659 1679.3L1668.1 1687.3L1674.5 1679.8Z"><title>restaurant (immeuble), 3 niveaux
 48, Avenue Franklin Roosevelt, Avenue Franklin-Roosevelt
-supposé, n° 684999386</title></path>
+commerce réel, bâtiment le plus proche, n° 684999386</title></path>
 <path fill="#E15759" d="M1674.3 1661.6L1683.5 1669.5L1688.2 1663.9L1693.3 1668.1L1686.5 1676.3L1694.8 1683.3L1704.5 1671.8L1681.7 1652.8Z"><title>restaurant (immeuble), 3 niveaux
 6, Rue Ibn Rochd, Avenue Franklin-Roosevelt
 carte, n° 684999387</title></path>
@@ -1180,9 +1180,9 @@ supposé, n° 684999389</title></path>
 <path fill="#E15759" d="M1622.5 1727L1641.5 1742.5L1650.2 1730.9L1638.1 1721.5L1630.2 1714.8Z"><title>restaurant (immeuble), 2 niveaux
 42, Avenue Franklin Roosevelt, Avenue Franklin-Roosevelt
 carte, n° 684999391</title></path>
-<path fill="#F28E2B" fill-opacity=".45" d="M1612.8 1736.9L1632.9 1753.3L1641.5 1742.5L1622.5 1727Z"><title>agence immobilière (immeuble), 2 niveaux
+<path fill="#E15759" d="M1612.8 1736.9L1632.9 1753.3L1641.5 1742.5L1622.5 1727Z"><title>glacier (immeuble), 2 niveaux
 40, Avenue Franklin Roosevelt, Avenue Franklin-Roosevelt
-supposé, n° 684999392</title></path>
+commerce réel, bâtiment le plus proche, n° 684999392</title></path>
 <path fill="#C9C3B8" d="M1624.1 1746.2L1614.6 1758.1L1617.1 1760.1L1613.1 1764.9L1618.2 1769.9L1632.9 1753.3Z"><title>maison, 2 niveaux
 3, Rue de Djerba, Avenue Franklin-Roosevelt
 supposé, n° 684999393</title></path>
@@ -1192,9 +1192,9 @@ supposé, n° 684999394</title></path>
 <path fill="#E15759" fill-opacity=".45" d="M1614.1 1775L1613.8 1774.9L1607 1769.2L1593.8 1758.4L1591.2 1763.2L1610.7 1779.1Z"><title>restaurant (maison), 2 niveaux
 34, Avenue Franklin Roosevelt, Avenue Franklin-Roosevelt
 supposé, n° 684999395</title></path>
-<path fill="#E15759" fill-opacity=".45" d="M1605.6 1758.8L1598.3 1752.9L1593.8 1758.4L1601.1 1764.4Z"><title>café (maison), 2 niveaux
+<path fill="#E15759" d="M1605.6 1758.8L1598.3 1752.9L1593.8 1758.4L1601.1 1764.4Z"><title>restauration rapide (maison), 2 niveaux
 36, Avenue Franklin Roosevelt, Avenue Franklin-Roosevelt
-supposé, n° 684999396</title></path>
+commerce réel, bâtiment le plus proche, n° 684999396</title></path>
 <path fill="#C9C3B8" d="M1618.3 1769.8L1618.2 1769.9L1613.1 1764.9L1611.7 1763.7L1607 1769.1L1613.8 1775Z"><title>maison, 2 niveaux
 1, Rue de Djerba, Avenue Franklin-Roosevelt
 supposé, n° 684999397</title></path>
@@ -1246,9 +1246,9 @@ carte, n° 685007441</title></path>
 <path fill="#C9C3B8" d="M1060.9 2248.1L1063.4 2250L1069 2242.7L1060.6 2236.3L1058.4 2239.2L1055.2 2236.7L1049.6 2244L1058.6 2251.1Z"><title>immeuble, 5 niveaux
 4, Rue El Edrissi, Petite Sicile
 carte, n° 685007442</title></path>
-<path fill="#C9C3B8" d="M1055.4 2248.6L1053.1 2251.5L1050.2 2249.2L1044 2256.9L1053.5 2264.4L1055.9 2261.4L1058.8 2263.7L1064.8 2256.1L1058.6 2251.1Z"><title>immeuble, 4 niveaux
+<path fill="#F28E2B" d="M1055.4 2248.6L1053.1 2251.5L1050.2 2249.2L1044 2256.9L1053.5 2264.4L1055.9 2261.4L1058.8 2263.7L1064.8 2256.1L1058.6 2251.1Z"><title>bureau (immeuble), 4 niveaux
 13, Avenue du 1er Juin 1955, Petite Sicile
-carte, n° 685007443</title></path>
+commerce réel, bâtiment le plus proche, n° 685007443</title></path>
 <path fill="#C9C3B8" d="M1067.3 2272.3L1070.1 2274.4L1075.6 2267.2L1066.6 2260.3L1064.2 2263.5L1061 2261L1054.8 2268.8L1064.4 2276.1Z"><title>immeuble, 3 niveaux
 15, Avenue du 1er Juin 1955, Petite Sicile
 carte, n° 685007444</title></path>
@@ -1261,9 +1261,9 @@ carte, n° 685007446</title></path>
 <path fill="#C9C3B8" d="M1018.7 2234L1021.4 2236.1L1026.9 2228.9L1017.9 2222.1L1015.5 2225.2L1012.3 2222.8L1006.2 2230.6L1015.7 2237.9Z"><title>immeuble, 3 niveaux
 9, Avenue du 1er Juin 1955, Petite Sicile
 carte, n° 685007447</title></path>
-<path fill="#C9C3B8" d="M1039.4 2236.1L1048 2225.1L1036.2 2215.9L1027.6 2226.8Z"><title>immeuble, 5 niveaux
+<path fill="#EDC948" d="M1039.4 2236.1L1048 2225.1L1036.2 2215.9L1027.6 2226.8Z"><title>école (immeuble), 5 niveaux
 2, Rue El Edrissi, Petite Sicile
-carte, n° 685007448</title></path>
+commerce réel, bâtiment le plus proche, n° 685007448</title></path>
 <path fill="#C9C3B8" d="M953 2186.2L976.5 2205.6L984.4 2196L986.9 2198.1L997.7 2185.1L987.6 2176.7L984.3 2180.6L982.3 2179L978.6 2183.4L979.8 2184.4L978 2186.6L979 2187.4L976.7 2190.1L973 2187L975.3 2184.1L963.1 2174Z"><title>immeuble, 5 niveaux
 1, Rue de Raguse, Petite Sicile
 carte, n° 685007449</title></path>
@@ -1303,16 +1303,16 @@ supposé, n° 703381160</title></path>
 <path fill="#C9C3B8" d="M1549.8 1869.2L1537.8 1859.6L1532.3 1866.4L1544.3 1876Z"><title>immeuble, 3 niveaux
 sans adresse, Avenue Franklin-Roosevelt
 supposé, n° 703381161</title></path>
-<path fill="#E15759" fill-opacity=".45" d="M1522.8 1847.4L1517.2 1854.2L1519 1855.8L1532.2 1866.5L1537.8 1859.6Z"><title>café (immeuble), 3 niveaux
+<path fill="#E15759" d="M1522.8 1847.4L1517.2 1854.2L1519 1855.8L1532.2 1866.5L1537.8 1859.6Z"><title>café (immeuble), 3 niveaux
 16, Avenue Franklin Roosevelt, Avenue Franklin-Roosevelt
-supposé, n° 703381162</title></path>
+commerce réel, bâtiment le plus proche, n° 703381162</title></path>
 <path fill="#C9C3B8" d="M1562.5 1871.9L1553.5 1864.5L1549.8 1869.2L1545.8 1874.1L1554.5 1881.3Z"><title>maison, 2 niveaux
 sans adresse, Avenue Franklin-Roosevelt
 supposé, n° 703381163</title></path>
 <path fill="#C9C3B8" d="M1572.4 1878L1563.7 1870.5L1554.5 1881.3L1563 1888.7Z"><title>maison, 2 niveaux
 sans adresse, Front de mer
 supposé, n° 703381164</title></path>
-<path fill="#E15759" d="M1546.6 1817.6L1556.6 1825.8L1563.1 1817.8L1553.1 1809.6Z"><title>restaurant (immeuble), 2 niveaux
+<path fill="#E15759" d="M1546.6 1817.6L1556.6 1825.8L1563.1 1817.8L1553.1 1809.6Z"><title>restaurant + restauration rapide (immeuble), 2 niveaux
 24, Avenue Franklin Roosevelt, Avenue Franklin-Roosevelt
 carte, n° 703381165</title></path>
 <path fill="#C9C3B8" d="M1556.3 1826.5L1562.1 1831.5L1563.6 1830.5L1566.5 1832.9L1564.9 1834.7L1568 1837.3L1574.8 1829.3L1562.7 1819Z"><title>immeuble, 3 niveaux
@@ -1354,10 +1354,10 @@ supposé, n° 703381194</title></path>
 <path fill="#C9C3B8" d="M1452.6 2019.4L1443.1 2011.7L1438.7 2017L1448.2 2024.7Z"><title>maison, 2 niveaux
 4, Passage des Andalous, Front de mer
 supposé, n° 703381195</title></path>
-<path fill="#E15759" d="M1394.3 1907.6L1427 1934.9L1437.7 1922.7L1401.5 1892.6Z"><title>restaurant + administration (immeuble), 2 niveaux
+<path fill="#E15759" d="M1394.3 1907.6L1427 1934.9L1437.7 1922.7L1401.5 1892.6Z"><title>restaurant + administration + pâtisserie (immeuble), 2 niveaux
 10, Avenue Habib Bourguiba, Avenue Franklin-Roosevelt
 carte, n° 703381196</title></path>
-<path fill="#E15759" d="M1450.9 1885.5L1429 1912.1L1437.8 1919.4L1459.8 1892.9Z"><title>restaurant + téléphonie (immeuble), 4 niveaux
+<path fill="#E15759" d="M1450.9 1885.5L1429 1912.1L1437.8 1919.4L1459.8 1892.9Z"><title>restaurant + téléphonie + glacier (immeuble), 4 niveaux
 1, Avenue Franklin Roosevelt, Avenue Franklin-Roosevelt
 carte, n° 703381197</title></path>
 <path fill="#C9C3B8" d="M1450.9 1885.5L1433.1 1870.8L1428.1 1880.3L1444 1893.9Z"><title>maison, 2 niveaux
@@ -1378,18 +1378,18 @@ supposé, n° 703381205</title></path>
 <path fill="#F28E2B" fill-opacity=".45" d="M1473.4 1876.8L1472.1 1875.2L1452.5 1858.9L1445 1867.6L1455 1876.3L1465.9 1885.6Z"><title>épicerie (immeuble), 3 niveaux
 5, Avenue Franklin Roosevelt, Avenue Franklin-Roosevelt
 supposé, n° 703381206</title></path>
-<path fill="#F28E2B" fill-opacity=".45" d="M1480.2 1836.4L1475.5 1842.2L1457.8 1863.3L1472.1 1875.1L1494.4 1848.4L1485.1 1840.6Z"><title>coiffeur (immeuble), 2 niveaux
+<path fill="#E15759" d="M1480.2 1836.4L1475.5 1842.2L1457.8 1863.3L1472.1 1875.1L1494.4 1848.4L1485.1 1840.6Z"><title>restauration rapide (immeuble), 2 niveaux
 7, Avenue Franklin Roosevelt, Avenue Franklin-Roosevelt
-supposé, n° 703381207</title></path>
-<path fill="#E15759" d="M1502.1 1808.6L1520.5 1823.6L1528.6 1813.6L1510.3 1798.6Z"><title>restaurant (immeuble), 4 niveaux
+commerce réel, bâtiment le plus proche, n° 703381207</title></path>
+<path fill="#E15759" d="M1502.1 1808.6L1520.5 1823.6L1528.6 1813.6L1510.3 1798.6Z"><title>restaurant + magasin + agence de voyages (immeuble), 4 niveaux
 13, Avenue Franklin Roosevelt, Avenue Franklin-Roosevelt
 carte, bâtiment le plus proche, n° 703381208</title></path>
-<path fill="#F28E2B" fill-opacity=".45" d="M1510.5 1831L1504 1825.4L1491.7 1839.2L1488.5 1836.6L1485.1 1840.6L1494.5 1848.4Z"><title>garage automobile (immeuble), 3 niveaux
+<path fill="#E15759" d="M1510.5 1831L1504 1825.4L1491.7 1839.2L1488.5 1836.6L1485.1 1840.6L1494.5 1848.4Z"><title>restaurant (immeuble), 3 niveaux
 9, Avenue Franklin Roosevelt, Avenue Franklin-Roosevelt
-supposé, n° 703381209</title></path>
-<path fill="#F28E2B" fill-opacity=".45" d="M1500.4 1820.3L1513.5 1830.7L1519.2 1823.5L1506.1 1813.2Z"><title>coiffeur (maison), 2 niveaux
+commerce réel, bâtiment le plus proche, n° 703381209</title></path>
+<path fill="#E15759" d="M1500.4 1820.3L1513.5 1830.7L1519.2 1823.5L1506.1 1813.2Z"><title>restaurant (maison), 2 niveaux
 11, Avenue Franklin Roosevelt, Avenue Franklin-Roosevelt
-supposé, n° 703381210</title></path>
+commerce réel, bâtiment le plus proche, n° 703381210</title></path>
 <path fill="#C9C3B8" d="M1498.1 1825.3L1491.5 1819.7L1493.6 1817.3L1483.7 1809L1472 1822.7L1488.5 1836.6Z"><title>immeuble, 3 niveaux
 1, Impasse El Hana, Avenue Franklin-Roosevelt
 supposé, n° 703381211</title></path>
@@ -1402,9 +1402,9 @@ supposé, n° 703381213</title></path>
 <path fill="#F28E2B" fill-opacity=".45" d="M1440.6 1827.4L1436.5 1834.5L1447.1 1839.7L1452.3 1833.4L1448.1 1831.2Z"><title>coiffeur (maison), 1 niveau
 18, Avenue Habib Bourguiba, Centre, avenue Habib-Bourguiba
 supposé, n° 703381214</title></path>
-<path fill="#C9C3B8" d="M1447.1 1839.7L1436.5 1834.5L1432.3 1842.5L1440.2 1848.2Z"><title>immeuble, 3 niveaux
+<path fill="#F28E2B" d="M1447.1 1839.7L1436.5 1834.5L1432.3 1842.5L1440.2 1848.2Z"><title>coiffeur (immeuble), 3 niveaux
 16, Avenue Habib Bourguiba, Centre, avenue Habib-Bourguiba
-supposé, n° 703381215</title></path>
+commerce réel, bâtiment le plus proche, n° 703381215</title></path>
 <path fill="#C9C3B8" d="M1488.5 1836.6L1472 1822.7L1468.7 1826.6L1471.3 1829L1485.1 1840.6Z"><title>maison, 2 niveaux
 sans adresse, Avenue Franklin-Roosevelt
 supposé, n° 703381216</title></path>
@@ -1453,9 +1453,9 @@ supposé, n° 703382499</title></path>
 <path fill="#F28E2B" fill-opacity=".45" d="M1287.5 2343.8L1283.9 2342.2L1275.5 2338.3L1272.5 2345.2L1279.9 2348.4L1278.7 2351.2L1283.4 2353.3Z"><title>épicerie (immeuble), 3 niveaux
 1, Avenue de la République, Front de mer
 supposé, n° 703382500</title></path>
-<path fill="#C9C3B8" d="M1289.4 2283.4L1286.9 2289.9L1283.8 2289.5L1281.2 2296.2L1283.7 2297.2L1282.4 2300.6L1288.6 2303L1289.3 2301.1L1295.5 2303.5L1301.5 2288.1Z"><title>immeuble, 3 niveaux
+<path fill="#F28E2B" d="M1289.4 2283.4L1286.9 2289.9L1283.8 2289.5L1281.2 2296.2L1283.7 2297.2L1282.4 2300.6L1288.6 2303L1289.3 2301.1L1295.5 2303.5L1301.5 2288.1Z"><title>bureau (immeuble), 3 niveaux
 1, Rue de la Caserne, Front de mer
-supposé, n° 703382501</title></path>
+commerce réel, bâtiment le plus proche, n° 703382501</title></path>
 <path fill="#C9C3B8" d="M1286.4 2277.6L1303.2 2285.3L1309 2272.6L1292.2 2264.9Z"><title>immeuble, 3 niveaux
 5, Avenue de la République, Front de mer
 supposé, n° 703382502</title></path>
@@ -1465,7 +1465,7 @@ supposé, n° 703382503</title></path>
 <path fill="#C9C3B8" d="M1346.6 2202.8L1333.9 2190.8L1329.8 2187.1L1324.9 2192.3L1341.6 2208.1Z"><title>maison, 2 niveaux
 11, Avenue de la République, Front de mer
 supposé, n° 703382504</title></path>
-<path fill="#E15759" d="M1374.2 2173.7L1354.9 2157.3L1349.6 2163.5L1356.7 2169.6L1356.9 2169.5L1363 2175L1368.7 2180.1Z"><title>café (immeuble), 3 niveaux
+<path fill="#E15759" d="M1374.2 2173.7L1354.9 2157.3L1349.6 2163.5L1356.7 2169.6L1356.9 2169.5L1363 2175L1368.7 2180.1Z"><title>café + hôtel (immeuble), 3 niveaux
 2, Rue Ali Bacha, Front de mer
 carte, n° 703382505</title></path>
 <path fill="#F28E2B" fill-opacity=".45" d="M1368.3 2179.8L1356.9 2169.5L1345.2 2182.4L1356.8 2192.7Z"><title>vêtements (immeuble), 3 niveaux
@@ -1483,7 +1483,7 @@ supposé, n° 703382509</title></path>
 <path fill="#C9C3B8" d="M1388 2106.2L1399.3 2115.6L1407.6 2106.3L1399.6 2099.6L1395.6 2095.7Z"><title>immeuble, 3 niveaux
 3, Rue de Bagdad, Front de mer
 supposé, n° 703394319</title></path>
-<path fill="#E15759" d="M1431.4 2108.2L1419 2097.8L1414.7 2103L1417.7 2105.5L1413.5 2110.5L1422.9 2118.4Z"><title>bar (immeuble), 5 niveaux
+<path fill="#E15759" d="M1431.4 2108.2L1419 2097.8L1414.7 2103L1417.7 2105.5L1413.5 2110.5L1422.9 2118.4Z"><title>bar + restaurant + café (immeuble), 5 niveaux
 17, Avenue de la République, Front de mer
 carte, n° 703394320</title></path>
 <path fill="#E15759" d="M1444.3 2092.8L1436.3 2086.1L1431.9 2082.4L1419 2097.8L1431.4 2108.2Z"><title>restaurant + café (immeuble), 3 niveaux
@@ -1513,9 +1513,9 @@ supposé, n° 703399742</title></path>
 <path fill="#C9C3B8" d="M1404.2 2088L1400.8 2092L1403.1 2093.9L1399.6 2099.6L1407.6 2106.3L1410.5 2108.1L1417.7 2099.4Z"><title>maison, 2 niveaux
 2, Rue Ali Trad, Front de mer
 supposé, n° 703399743</title></path>
-<path fill="#C9C3B8" d="M1378.5 2138.1L1349.1 2114.2L1342.6 2122.2L1372 2146.1Z"><title>immeuble, 3 niveaux
+<path fill="#E15759" d="M1378.5 2138.1L1349.1 2114.2L1342.6 2122.2L1372 2146.1Z"><title>restaurant (immeuble), 3 niveaux
 3, Rue Ali Bacha, Front de mer
-supposé, n° 703399744</title></path>
+commerce réel, bâtiment le plus proche, n° 703399744</title></path>
 <path fill="#C9C3B8" d="M1394.5 2119.3L1382.2 2108.9L1367.9 2125.9L1380.3 2136.3Z"><title>immeuble, 4 niveaux
 10, Rue de Bagdad, Front de mer
 supposé, n° 703399745</title></path>
@@ -1525,9 +1525,9 @@ supposé, n° 703399746</title></path>
 <path fill="#C9C3B8" d="M1355.7 2106.9L1364.1 2114.2L1374.4 2102.2L1365.9 2095Z"><title>maison, 1 niveau
 6, Rue de Bagdad, Avenue Franklin-Roosevelt
 supposé, n° 703399747</title></path>
-<path fill="#C9C3B8" d="M1344.8 2078.5L1334.5 2070.2L1324.9 2082L1335.2 2090.3Z"><title>immeuble, 3 niveaux
+<path fill="#E15759" d="M1344.8 2078.5L1334.5 2070.2L1324.9 2082L1335.2 2090.3Z"><title>restauration rapide + restaurant (immeuble), 3 niveaux
 4, Avenue Franklin Roosevelt, Avenue Franklin-Roosevelt
-supposé, n° 703399748</title></path>
+commerce réel, bâtiment le plus proche, n° 703399748</title></path>
 <path fill="#C9C3B8" d="M1363.7 2092.2L1350.1 2081.3L1339.1 2093.8L1342 2097.3L1352.4 2105.7Z"><title>immeuble, 2 niveaux
 4, Rue de Bagdad, Avenue Franklin-Roosevelt
 supposé, n° 703399749</title></path>
@@ -1537,10 +1537,10 @@ carte, n° 703399750</title></path>
 <path fill="#C9C3B8" d="M1326.6 2109.2L1342.6 2122.2L1345.8 2118.3L1343.5 2116.5L1352.4 2105.6L1342.1 2097.4L1338.8 2101.4L1337.3 2100.2L1332.2 2106.5L1330.1 2104.9Z"><title>immeuble, 2 niveaux
 1, Rue Ali Bacha, Avenue Franklin-Roosevelt
 supposé, n° 703399751</title></path>
-<path fill="#E15759" d="M1339 2063.3L1349.9 2073.3L1369.5 2051.7L1357.7 2042.6L1346.1 2052.3Z"><title>restaurant (immeuble), 6 niveaux
+<path fill="#E15759" d="M1339 2063.3L1349.9 2073.3L1369.5 2051.7L1357.7 2042.6L1346.1 2052.3Z"><title>restaurant + médecin + centre culturel (immeuble), 6 niveaux
 6, Avenue Franklin Roosevelt, Avenue Franklin-Roosevelt
 carte, n° 703399752</title></path>
-<path fill="#E15759" d="M1395.9 2022.8L1381.1 2010.5L1371 2022.5L1385.7 2034.9Z"><title>café (immeuble), 5 niveaux
+<path fill="#E15759" d="M1395.9 2022.8L1381.1 2010.5L1371 2022.5L1385.7 2034.9Z"><title>café + restaurant (immeuble), 5 niveaux
 10, Avenue Franklin Roosevelt, Avenue Franklin-Roosevelt
 carte, n° 703399753</title></path>
 <path fill="#C9C3B8" d="M1389.3 2062L1396.4 2053.8L1384.7 2043.8L1372.8 2057.7L1384.6 2067.7Z"><title>immeuble, 3 niveaux
@@ -1627,9 +1627,9 @@ supposé, n° 1004748624</title></path>
 <path fill="#C9C3B8" d="M982 1989.6L969.1 1999.2L970.7 2001.4L969.6 2002.3L970.5 2003.4L964.1 2008.2L970.2 2016.4L990.6 2001.1Z"><title>immeuble, 3 niveaux
 6, Rue de Palerme, Petite Sicile
 supposé, n° 1004748625</title></path>
-<path fill="#C9C3B8" d="M950.1 2041.3L935.3 2052.7L960.3 2081.6L974.8 2068.2Z"><title>immeuble, 3 niveaux
+<path fill="#EDC948" d="M950.1 2041.3L935.3 2052.7L960.3 2081.6L974.8 2068.2Z"><title>école (immeuble), 3 niveaux
 1, Rue de Byrsa, Petite Sicile
-carte, n° 1004748626</title></path>
+commerce réel, bâtiment le plus proche, n° 1004748626</title></path>
 <path fill="#F28E2B" fill-opacity=".45" d="M1092.1 2157L1081.3 2169.5L1102.4 2187.8L1113.2 2175.3Z"><title>coiffeur (immeuble), 3 niveaux
 5, Rue Hammadi Ben Ammar, Petite Sicile
 supposé, n° 1004748631</title></path>
@@ -1693,9 +1693,9 @@ carte, terrain autour, n° 1158955770</title></path>
 <path fill="#F28E2B" fill-opacity=".45" d="M1488.5 1744.3L1476.1 1761.2L1494 1774.3L1525.2 1731.5L1503.6 1715.7L1496.4 1725.7L1508.5 1734.6L1496.9 1750.4Z"><title>bureau (immeuble), 2 niveaux
 28, Avenue Habib Bourguiba, Centre, avenue Habib-Bourguiba
 supposé, n° 1217130286</title></path>
-<path fill="#C9C3B8" d="M1175.1 2084L1174.9 2083.8L1176.7 2082.1L1184 2073.3L1183.4 2072.7L1198.9 2054L1202.7 2057.1L1204.9 2054.4L1212.9 2061L1210.3 2064.1L1213.6 2066.8L1226.7 2051L1215.8 2042L1218.9 2038.3L1206 2027.6L1182.1 2056.6L1181.2 2055.9L1164.6 2075.9L1174.9 2084.4Z"><title>immeuble, 4 niveaux
+<path fill="#9ACD32" d="M1175.1 2084L1174.9 2083.8L1176.7 2082.1L1184 2073.3L1183.4 2072.7L1198.9 2054L1202.7 2057.1L1204.9 2054.4L1212.9 2061L1210.3 2064.1L1213.6 2066.8L1226.7 2051L1215.8 2042L1218.9 2038.3L1206 2027.6L1182.1 2056.6L1181.2 2055.9L1164.6 2075.9L1174.9 2084.4Z"><title>salle de sport (immeuble), 4 niveaux
 2, Rue des Écoles, Petite Sicile
-supposé, n° 1217313105</title></path>
+commerce réel, bâtiment le plus proche, n° 1217313105</title></path>
 <path fill="#2E9E5B" d="M1195.5 2105.8L1221.1 2121.9L1228.8 2109.7L1219.4 2103.8L1228.5 2089.3L1241.6 2097.5L1233.4 2110.7L1236 2112.3L1227.8 2125.4L1242 2134.3L1265.2 2097.5L1253 2089.8L1262 2075.5L1252.7 2069.6L1239.2 2091L1234.2 2087.9L1239.8 2079L1224.4 2069.4L1217.6 2080.3L1217.3 2080.1L1210.5 2090.9L1206.5 2088.4Z"><title>banque (immeuble), 3 niveaux
 7, Avenue Habib Bourguiba, Centre, avenue Habib-Bourguiba
 carte, bâtiment le plus proche, n° 1217313106</title></path>
@@ -1717,15 +1717,15 @@ supposé, n° 1217313111</title></path>
 <path fill="#C9C3B8" d="M1160.3 2040.7L1168.4 2047.6L1178.5 2035.7L1174.1 2031.9L1172.1 2034.3L1168.5 2031.2Z"><title>villa, 2 niveaux
 3, Rue des Écoles, Petite Sicile
 supposé, n° 1217313112</title></path>
-<path fill="#E15759" d="M1294.1 2046.9L1325.3 1985.4L1322.4 1983.9L1328.3 1972.2L1318.2 1967.1L1318.8 1966L1310.7 1961.9L1292 1998.6L1297.1 2001.2L1303.4 1988.7L1308 1991.1L1282.6 2041.1Z"><title>café + café (immeuble), 3 niveaux
+<path fill="#E15759" d="M1294.1 2046.9L1325.3 1985.4L1322.4 1983.9L1328.3 1972.2L1318.2 1967.1L1318.8 1966L1310.7 1961.9L1292 1998.6L1297.1 2001.2L1303.4 1988.7L1308 1991.1L1282.6 2041.1Z"><title>café + café + restaurant + magasin + agence de voyages + vêtements + glacier (immeuble), 3 niveaux
 11, Avenue Habib Bourguiba, Centre, avenue Habib-Bourguiba
 carte, n° 1217313113</title></path>
 <path fill="#C9C3B8" d="M1265.6 2026.6L1263.8 2025.1L1251.7 2040.2L1259.8 2046.7L1266.1 2038.9L1272.2 2043.8L1277 2037.9L1276.2 2037.3L1284 2027.5L1272.4 2018.2Z"><title>immeuble, 2 niveaux
 4, Rue de Rabat, Centre, avenue Habib-Bourguiba
 supposé, n° 1217313114</title></path>
-<path fill="#C9C3B8" d="M1220.7 2021.4L1224.6 2016.3L1230.7 2021L1238.4 2010.9L1228.2 2003.1L1221.8 2011.5L1220.1 2010.2L1214.9 2017Z"><title>maison, 2 niveaux
+<path fill="#F28E2B" d="M1220.7 2021.4L1224.6 2016.3L1230.7 2021L1238.4 2010.9L1228.2 2003.1L1221.8 2011.5L1220.1 2010.2L1214.9 2017Z"><title>coiffeur (maison), 2 niveaux
 4, Rue des Écoles, Centre, avenue Habib-Bourguiba
-supposé, n° 1217313115</title></path>
+commerce réel, bâtiment le plus proche, n° 1217313115</title></path>
 <path fill="#C9C3B8" d="M1249.9 2020.4L1242.7 2014.6L1238.1 2020.2L1235.4 2018L1233.2 2020.6L1235.8 2022.7L1232.5 2026.7L1239.8 2032.7Z"><title>villa, 2 niveaux
 5, Rue de Rabat, Centre, avenue Habib-Bourguiba
 supposé, n° 1217313116</title></path>
@@ -1741,18 +1741,18 @@ supposé, n° 1217313119</title></path>
 <path fill="#C9C3B8" d="M1192.1 2073.4L1198.6 2080.6L1212.8 2067.8L1206.3 2060.6Z"><title>immeuble, 3 niveaux
 3, Rue de Rabat, Petite Sicile
 supposé, n° 1217313120</title></path>
-<path fill="#4E79A7" d="M1228.8 2146.4L1200.2 2123.9L1189 2140.6L1183.1 2136.3L1194.5 2119.3L1132.1 2066.2L1122.4 2076.5L1141.4 2093.8L1131.9 2102.6L1148.1 2122.4L1155.5 2114.6L1151.8 2111.4L1154.4 2108.7L1160.6 2114.3L1162.3 2112.1L1166 2115.7L1153.3 2129.5L1157.5 2134.3L1165.4 2126.3L1167.4 2127.8L1159.6 2136L1167.2 2145.2L1180.1 2132L1183.6 2134.6L1168.9 2152L1185.7 2165.1L1210.2 2154.2L1219.3 2161.3L1213.9 2168.1L1201.8 2163.9L1193.7 2174.2L1197.7 2177.3L1205.8 2173.7L1202.5 2183.1L1206.3 2186.1L1229.4 2156.9Z"><title>poste + café (immeuble), 3 niveaux
+<path fill="#4E79A7" d="M1228.8 2146.4L1200.2 2123.9L1189 2140.6L1183.1 2136.3L1194.5 2119.3L1132.1 2066.2L1122.4 2076.5L1141.4 2093.8L1131.9 2102.6L1148.1 2122.4L1155.5 2114.6L1151.8 2111.4L1154.4 2108.7L1160.6 2114.3L1162.3 2112.1L1166 2115.7L1153.3 2129.5L1157.5 2134.3L1165.4 2126.3L1167.4 2127.8L1159.6 2136L1167.2 2145.2L1180.1 2132L1183.6 2134.6L1168.9 2152L1185.7 2165.1L1210.2 2154.2L1219.3 2161.3L1213.9 2168.1L1201.8 2163.9L1193.7 2174.2L1197.7 2177.3L1205.8 2173.7L1202.5 2183.1L1206.3 2186.1L1229.4 2156.9Z"><title>poste + café + restauration rapide + bar (immeuble), 3 niveaux
 5, Avenue Habib Bourguiba, Petite Sicile
 carte, n° 1217313121</title></path>
-<path fill="#C9C3B8" d="M1105.7 2061.9L1118.2 2076L1130.6 2064.9L1118 2050.8Z"><title>immeuble, 3 niveaux
+<path fill="#F28E2B" d="M1105.7 2061.9L1118.2 2076L1130.6 2064.9L1118 2050.8Z"><title>pâtisserie (immeuble), 3 niveaux
 2, Rue Hannibal, Petite Sicile
-supposé, n° 1217313122</title></path>
+commerce réel, bâtiment le plus proche, n° 1217313122</title></path>
 <path fill="#E15759" fill-opacity=".45" d="M1069.6 2013.9L1079.9 2029L1082.3 2027.4L1092.1 2041.8L1089.7 2042.8L1092.1 2046.3L1110.9 2033.4L1102.7 2021.3L1096.8 2025.2L1092.5 2018.8L1096.8 2015.9L1087.2 2001.9Z"><title>café (immeuble), 3 niveaux
 3, Rue Hédi Chaker, Petite Sicile
 supposé, n° 1217313123</title></path>
-<path fill="#C9C3B8" d="M1055.1 1991L1060.4 1999.2L1063.6 1997.1L1067.7 2003.3L1075.4 1998.3L1072.5 1993.9L1076.2 1991.5L1069.7 1981.6Z"><title>immeuble, 3 niveaux
+<path fill="#EDC948" d="M1055.1 1991L1060.4 1999.2L1063.6 1997.1L1067.7 2003.3L1075.4 1998.3L1072.5 1993.9L1076.2 1991.5L1069.7 1981.6Z"><title>école (immeuble), 3 niveaux
 5, Rue Hédi Chaker, Petite Sicile
-supposé, n° 1217313124</title></path>
+commerce réel, bâtiment le plus proche, n° 1217313124</title></path>
 <path fill="#C9C3B8" d="M1068.1 1980.1L1062.1 1972.8L1049.7 1982.9L1055.7 1990.2Z"><title>immeuble, 3 niveaux
 7, Rue Hédi Chaker, Petite Sicile
 supposé, n° 1217313125</title></path>
@@ -1762,9 +1762,9 @@ supposé, n° 1217313126</title></path>
 <path fill="#C9C3B8" d="M1245.3 1997.1L1238 1991.2L1228.7 2002.8L1236 2008.6Z"><title>maison, 2 niveaux
 6, Rue des Écoles, Centre, avenue Habib-Bourguiba
 supposé, n° 1217313127</title></path>
-<path fill="#C9C3B8" d="M1242.1 1994.6L1258 1983.5L1253.1 1976.5L1239.7 1988.4Z"><title>immeuble, 3 niveaux
+<path fill="#2E9E5B" d="M1242.1 1994.6L1258 1983.5L1253.1 1976.5L1239.7 1988.4Z"><title>bureau de change (immeuble), 3 niveaux
 8, Rue des Écoles, Centre, avenue Habib-Bourguiba
-supposé, n° 1217313128</title></path>
+commerce réel, bâtiment le plus proche, n° 1217313128</title></path>
 <path fill="#E83E8C" d="M1319.6 1959.4L1336.3 1968.6L1343.7 1954.8L1352 1942L1353.3 1942L1358 1931.4L1363.3 1921.3L1350.8 1914.5L1355.9 1905.4L1346.9 1900.2L1337.3 1920.3L1332 1931.7L1333.6 1933.7L1325.9 1945.9Z"><title>pharmacie (immeuble), 3 niveaux
 13, Avenue Habib Bourguiba, Centre, avenue Habib-Bourguiba
 carte, n° 1217313129</title></path>
@@ -1834,15 +1834,15 @@ supposé, n° 1226680286</title></path>
 <path fill="#C9C3B8" d="M1468.7 1680.6L1480.8 1687.3L1485.7 1676.1L1485.5 1676L1495.5 1654.7L1483.6 1649.2Z"><title>immeuble, 3 niveaux
 2, Rue de Marrakech, Centre, avenue Habib-Bourguiba
 supposé, n° 1226680287</title></path>
-<path fill="#C9C3B8" d="M1460.1 1681.5L1452.6 1678.7L1451.1 1682.7L1445 1680.4L1440.4 1692.8L1442.3 1693.5L1440.9 1697.2L1437.3 1695.9L1425.1 1728.5L1435.8 1732.5L1444.2 1709.9L1441.3 1708.8L1442.9 1704.6L1449.2 1707L1452.2 1698.8L1453.5 1699.3Z"><title>immeuble, 3 niveaux
+<path fill="#0B7A75" d="M1460.1 1681.5L1452.6 1678.7L1451.1 1682.7L1445 1680.4L1440.4 1692.8L1442.3 1693.5L1440.9 1697.2L1437.3 1695.9L1425.1 1728.5L1435.8 1732.5L1444.2 1709.9L1441.3 1708.8L1442.9 1704.6L1449.2 1707L1452.2 1698.8L1453.5 1699.3Z"><title>mosquée + vêtements (immeuble), 3 niveaux
 1, Rue de Marrakech, Centre, avenue Habib-Bourguiba
-supposé, n° 1226680288</title></path>
+commerce réel, bâtiment le plus proche, n° 1226680288</title></path>
 <path fill="#C9C3B8" d="M1439.9 1742.4L1422.2 1732.2L1413.1 1751.5L1407.7 1763.6L1407.1 1763.3L1402.3 1775.2L1401.5 1774.5L1399.5 1778.7L1415.3 1787.3L1417.2 1783.2L1411.3 1780.1L1413.3 1776.8L1418.4 1779.5L1423.5 1770.5L1425.2 1771.3Z"><title>immeuble, 2 niveaux
 6, Rue Abderrahman Mami, Centre, avenue Habib-Bourguiba
 supposé, n° 1226680290</title></path>
-<path fill="#E15759" fill-opacity=".45" d="M1440.5 1785L1423.6 1776.6L1410.3 1800.8L1420.4 1806L1419.7 1806.9L1411.8 1802.7L1407.5 1810.6L1422.5 1818.6Z"><title>café (immeuble), 3 niveaux
+<path fill="#E15759" d="M1440.5 1785L1423.6 1776.6L1410.3 1800.8L1420.4 1806L1419.7 1806.9L1411.8 1802.7L1407.5 1810.6L1422.5 1818.6Z"><title>café (immeuble), 3 niveaux
 25, Avenue Habib Bourguiba, Centre, avenue Habib-Bourguiba
-supposé, n° 1226680292</title></path>
+commerce réel, bâtiment le plus proche, n° 1226680292</title></path>
 <path fill="#E15759" fill-opacity=".45" d="M1477.1 1647.3L1464.9 1641.6L1451.3 1670.8L1463.5 1676.5Z"><title>café (immeuble), 2 niveaux
 3, Rue de Marrakech, La Goulette Neuve
 supposé, n° 1226680293</title></path>
@@ -1855,22 +1855,22 @@ supposé, n° 1226680295</title></path>
 <path fill="#F28E2B" fill-opacity=".45" d="M1511 1636.4L1523.2 1642.6L1534.1 1623.1L1507.3 1602.4L1495.7 1625.1L1495.3 1624.9L1488.7 1638L1489.8 1638.6L1484.7 1648.7L1491.4 1652L1497.2 1640.6L1501.5 1642.8L1512.8 1620.7L1517.8 1623.2Z"><title>téléphonie (immeuble), 4 niveaux
 39, Avenue Habib Bourguiba, Centre, avenue Habib-Bourguiba
 supposé, n° 1226680296</title></path>
-<path fill="#C9C3B8" d="M1488.3 1671.9L1501.4 1678.9L1514.7 1653.8L1509 1650.8L1507.4 1653.8L1501.9 1650.9L1497.3 1659.6L1495.5 1658.6L1492.5 1664.2L1492.5 1664.1Z"><title>immeuble, 3 niveaux
+<path fill="#F28E2B" d="M1488.3 1671.9L1501.4 1678.9L1514.7 1653.8L1509 1650.8L1507.4 1653.8L1501.9 1650.9L1497.3 1659.6L1495.5 1658.6L1492.5 1664.2L1492.5 1664.1Z"><title>vêtements (immeuble), 3 niveaux
 37, Avenue Habib Bourguiba, Centre, avenue Habib-Bourguiba
-supposé, n° 1226680297</title></path>
+commerce réel, bâtiment le plus proche, n° 1226680297</title></path>
 <path fill="#C9C3B8" d="M1516.8 1581.9L1518.4 1583.5L1514.4 1590L1516.5 1591L1513.3 1595.4L1525.3 1605.8L1531.3 1594.9L1526.4 1591.3L1531.3 1583.7L1539.5 1569.1L1532.8 1566.1L1531.8 1568.3L1526.1 1565Z"><title>immeuble, 2 niveaux
 4, Rue de Marrakech, Centre, avenue Habib-Bourguiba
 supposé, n° 1226680298</title></path>
-<path fill="#C9C3B8" d="M1615.1 1565.9L1622 1571.1L1624.6 1567.7L1630.8 1572.4L1632.8 1569.8L1647.8 1581.3L1660.8 1564.2L1652.4 1557.8L1658.6 1549.6L1655.4 1547.1L1665.8 1533.6L1649.3 1521Z"><title>immeuble, 3 niveaux
+<path fill="#E15759" d="M1615.1 1565.9L1622 1571.1L1624.6 1567.7L1630.8 1572.4L1632.8 1569.8L1647.8 1581.3L1660.8 1564.2L1652.4 1557.8L1658.6 1549.6L1655.4 1547.1L1665.8 1533.6L1649.3 1521Z"><title>café (immeuble), 3 niveaux
 2, Rue Ibn Khaldoun, Centre, avenue Habib-Bourguiba
-supposé, n° 1226680300</title></path>
+commerce réel, bâtiment le plus proche, n° 1226680300</title></path>
 <path fill="#C9C3B8" d="M2028.6 1335.2L2014.8 1322.8L2007.4 1331L2021.7 1342.4Z"><title>immeuble, 3 niveaux
 6, Rue Franklin Roosevelt, Casino
 supposé, n° 1226680301</title></path>
 <path fill="#E83E8C" fill-opacity=".45" d="M1880.3 1384L1902.2 1360.5L1910.7 1350.7L1913.4 1347.5L1907.5 1342.3L1898.3 1334.8L1887.9 1346.1L1890.9 1348.8L1884 1356.2L1881.9 1354.2L1873.2 1363.6L1879.6 1369.6L1875.6 1373.9L1872.9 1371.4L1870 1374.5Z"><title>pharmacie (immeuble), 3 niveaux
 77, Avenue Franklin Roosevelt, Avenue Franklin-Roosevelt
 supposé, n° 1226680303</title></path>
-<path fill="#E15759" d="M1955.6 1359.8L1939.5 1346.5L1930.7 1357.1L1932.5 1358.6L1926.2 1366.3L1940.4 1378.1Z"><title>restaurant (immeuble), 5 niveaux
+<path fill="#E15759" d="M1955.6 1359.8L1939.5 1346.5L1930.7 1357.1L1932.5 1358.6L1926.2 1366.3L1940.4 1378.1Z"><title>restaurant + bar (immeuble), 5 niveaux
 90, Avenue Franklin Roosevelt, Avenue Franklin-Roosevelt
 carte, bâtiment le plus proche, n° 1226680304</title></path>
 <path fill="#E15759" fill-opacity=".45" d="M1899.1 1405.2L1900.8 1403.8L1895.1 1397.4L1892 1400.1L1895.9 1404.5L1893.4 1406.7L1891.6 1404.7L1887.2 1408.7L1901.9 1425.1L1910.2 1417.6Z"><title>restaurant (immeuble), 4 niveaux
@@ -1891,9 +1891,9 @@ supposé, n° 1226680314</title></path>
 <path fill="#C9C3B8" d="M1910.6 1342.7L1918.9 1333.6L1903.8 1319.8L1897.8 1326.4L1904.8 1332.7L1902.5 1335.3Z"><title>villa, 2 niveaux
 8, Rue El Farabi, Avenue Franklin-Roosevelt
 supposé, n° 1226680315</title></path>
-<path fill="#C9C3B8" d="M1871.9 1401.7L1857.6 1388.7L1851.2 1395.8L1865.3 1408.9Z"><title>maison, 2 niveaux
+<path fill="#E15759" d="M1871.9 1401.7L1857.6 1388.7L1851.2 1395.8L1865.3 1408.9Z"><title>café (maison), 2 niveaux
 71, Avenue Franklin Roosevelt, Avenue Franklin-Roosevelt
-supposé, n° 1226680316</title></path>
+commerce réel, bâtiment le plus proche, n° 1226680316</title></path>
 <path fill="#E3DFD7" d="M1863.4 1379.8L1860.7 1377.4L1855.8 1383.2L1858.5 1385.5Z"><title>annexe, 1 niveau
 sans adresse, Avenue Franklin-Roosevelt
 supposé, n° 1226680317</title></path>
@@ -1912,9 +1912,9 @@ supposé, n° 1226680321</title></path>
 <path fill="#E15759" d="M1837.9 1418.9L1833 1424.4L1841.5 1431.8L1854.7 1416.9L1839.4 1403.5L1831.2 1413Z"><title>café (immeuble), 4 niveaux
 69, Avenue Franklin Roosevelt, Avenue Franklin-Roosevelt
 carte, n° 1226680322</title></path>
-<path fill="#F28E2B" fill-opacity=".45" d="M1833.1 1450.7L1840.6 1441.7L1836.9 1438.6L1840.5 1434.2L1831 1426.4L1820.6 1439L1817.8 1436.8L1812.6 1443.2L1816.7 1446.6L1817.4 1445.7L1824.5 1451.6L1828.4 1446.8Z"><title>coiffeur (immeuble), 3 niveaux
+<path fill="#F28E2B" d="M1833.1 1450.7L1840.6 1441.7L1836.9 1438.6L1840.5 1434.2L1831 1426.4L1820.6 1439L1817.8 1436.8L1812.6 1443.2L1816.7 1446.6L1817.4 1445.7L1824.5 1451.6L1828.4 1446.8Z"><title>magasin (immeuble), 3 niveaux
 67, Avenue Franklin Roosevelt, Avenue Franklin-Roosevelt
-supposé, n° 1226680323</title></path>
+commerce réel, bâtiment le plus proche, n° 1226680323</title></path>
 <path fill="#C9C3B8" d="M1824.6 1423.3L1807.6 1409.2L1791.3 1426.9L1808.4 1441.5Z"><title>immeuble, 3 niveaux
 46, Rue Cheikh Abdelaziz Thaalbi, Casino
 supposé, n° 1226680324</title></path>
@@ -1924,9 +1924,9 @@ supposé, n° 1226680325</title></path>
 <path fill="#C9C3B8" d="M1781.8 1382.7L1790.7 1372.1L1782.7 1365.5L1769.5 1380.3L1786.3 1393.8L1789.6 1389.4Z"><title>immeuble, 2 niveaux
 12, Rue Ibn Khaldoun, Casino
 supposé, n° 1226680326</title></path>
-<path fill="#C9C3B8" d="M1800.1 1377.1L1793.9 1371.8L1783.8 1383.5L1789.9 1388.8Z"><title>villa, 2 niveaux
+<path fill="#EDC948" d="M1800.1 1377.1L1793.9 1371.8L1783.8 1383.5L1789.9 1388.8Z"><title>jardin d'enfants (villa), 2 niveaux
 4, Avenue Pasteur, Casino
-supposé, n° 1226680327</title></path>
+commerce réel, bâtiment le plus proche, n° 1226680327</title></path>
 <path fill="#C9C3B8" d="M1779.2 1395.5L1768.6 1386.2L1760.6 1395.4L1763.7 1398.1L1761.2 1400.9L1755.6 1396.1L1752.7 1399.5L1765.8 1410.9Z"><title>immeuble, 3 niveaux
 10, Rue Ibn Khaldoun, Casino
 supposé, n° 1226680328</title></path>
@@ -1960,9 +1960,9 @@ supposé, n° 1226680615</title></path>
 <path fill="#F28E2B" fill-opacity=".45" d="M1761.1 1167.7L1749 1161.4L1739.1 1180.5L1744.2 1183.1L1748.6 1174.8L1750.8 1175.9L1748.7 1179.8L1756.4 1183.9L1762.5 1172.3L1759.5 1170.7Z"><title>épicerie (immeuble), 3 niveaux
 2, Rue El Khansa, Casino
 supposé, n° 1226680616</title></path>
-<path fill="#F28E2B" fill-opacity=".45" d="M1760.8 1183.1L1754 1195.2L1769.7 1204.4L1781.9 1182.2L1763.2 1173.1L1758.3 1181.5Z"><title>agence immobilière (immeuble), 3 niveaux
+<path fill="#F28E2B" d="M1760.8 1183.1L1754 1195.2L1769.7 1204.4L1781.9 1182.2L1763.2 1173.1L1758.3 1181.5Z"><title>boulangerie (immeuble), 3 niveaux
 67, Avenue Habib Bourguiba, Casino
-supposé, n° 1226680617</title></path>
+commerce réel, bâtiment le plus proche, n° 1226680617</title></path>
 <path fill="#EDC948" d="M1856.2 1246.8L1863 1252.9L1874.7 1239.8L1867.8 1233.7Z"><title>école (maison), 2 niveaux
 19, Rue Ibn Khaldoun, Casino
 carte, terrain autour, n° 1226680618</title></path>
@@ -1996,16 +1996,16 @@ supposé, n° 1226680633</title></path>
 <path fill="#C9C3B8" d="M1809.5 1317.3L1797.4 1306.8L1793.3 1311.5L1801.7 1319L1800.2 1320.8L1803.6 1323.9Z"><title>maison, 2 niveaux
 11, Rue Ibn Khaldoun, Casino
 supposé, n° 1226680637</title></path>
-<path fill="#8C6D5A" fill-opacity=".45" d="M1688.8 1267L1723.9 1286.6L1740.8 1256.1L1740.2 1255.8L1747 1243.6L1730.2 1234.3L1726.9 1240.2L1730.1 1242L1726 1249.4L1722.1 1247.2L1716.8 1256.6L1724.1 1260.6L1721 1266.3L1708.5 1259.3L1714.9 1247.8L1717.3 1249.2L1727 1231.9L1712.7 1224Z"><title>entrepôt (immeuble), 3 niveaux
+<path fill="#F28E2B" d="M1688.8 1267L1723.9 1286.6L1740.8 1256.1L1740.2 1255.8L1747 1243.6L1730.2 1234.3L1726.9 1240.2L1730.1 1242L1726 1249.4L1722.1 1247.2L1716.8 1256.6L1724.1 1260.6L1721 1266.3L1708.5 1259.3L1714.9 1247.8L1717.3 1249.2L1727 1231.9L1712.7 1224Z"><title>magasin (immeuble), 3 niveaux
 63, Avenue Habib Bourguiba, Casino
-supposé, n° 1226680639</title></path>
+commerce réel, bâtiment le plus proche, n° 1226680639</title></path>
 <path fill="#F28E2B" fill-opacity=".45" d="M1717.2 1223.3L1728.6 1228.9L1739.4 1206.8L1747.7 1210.9L1753.5 1198.9L1749.8 1197.2L1750.9 1195.1L1734.8 1187.2Z"><title>laverie (immeuble), 4 niveaux
 28, Rue de Marrakech, Casino
 supposé, n° 1226680640</title></path>
-<path fill="#E15759" fill-opacity=".45" d="M1748.1 1215.4L1743 1213.1L1733.6 1234.2L1747.7 1240.5L1761.5 1209.7L1752.4 1205.6Z"><title>restaurant (immeuble), 2 niveaux
+<path fill="#F28E2B" d="M1748.1 1215.4L1743 1213.1L1733.6 1234.2L1747.7 1240.5L1761.5 1209.7L1752.4 1205.6Z"><title>agence de voyages (immeuble), 2 niveaux
 65, Avenue Habib Bourguiba, Casino
-supposé, n° 1226680641</title></path>
-<path fill="#2E9E5B" d="M1695.5 1374.2L1710.6 1384.6L1716.4 1376.1L1717.9 1377.1L1723.4 1369.3L1721.6 1368L1725.5 1362.4L1725 1362L1728.5 1357.1L1729.6 1357.8L1739.4 1343.8L1731.1 1338.1L1739.3 1325.1L1728.8 1317L1717 1335.8L1720.2 1338L1722.9 1334.1L1727.4 1337.3L1725.6 1339.8L1722.4 1337.6L1708 1358.4L1707 1357.7Z"><title>banque (immeuble), 3 niveaux
+commerce réel, bâtiment le plus proche, n° 1226680641</title></path>
+<path fill="#2E9E5B" d="M1695.5 1374.2L1710.6 1384.6L1716.4 1376.1L1717.9 1377.1L1723.4 1369.3L1721.6 1368L1725.5 1362.4L1725 1362L1728.5 1357.1L1729.6 1357.8L1739.4 1343.8L1731.1 1338.1L1739.3 1325.1L1728.8 1317L1717 1335.8L1720.2 1338L1722.9 1334.1L1727.4 1337.3L1725.6 1339.8L1722.4 1337.6L1708 1358.4L1707 1357.7Z"><title>banque + médecin + restauration rapide + coiffeur (immeuble), 3 niveaux
 50, Avenue Habib Bourguiba, Casino
 carte, n° 1226680642</title></path>
 <path fill="#C9C3B8" d="M1753.5 1368.6L1763.9 1377.1L1779.7 1357.3L1770.9 1349.9L1757 1365.1Z"><title>immeuble, 3 niveaux
@@ -2020,9 +2020,9 @@ supposé, n° 1226680647</title></path>
 <path fill="#C9C3B8" d="M1726.7 1397.8L1732.3 1389L1727.4 1385.8L1731 1380L1726.7 1377.4L1717.9 1391.4L1716.4 1390.4L1712.8 1396L1713.9 1396.8L1705.8 1408L1716.2 1415.6L1722.9 1405.4L1720.2 1403.1L1722.2 1400L1719.2 1398.2L1721.5 1394.6Z"><title>immeuble, 2 niveaux
 1, Rue Ibn Sina, Casino
 supposé, n° 1226680648</title></path>
-<path fill="#C9C3B8" d="M1748.6 1396.5L1742 1391.3L1735.4 1386.5L1732.3 1391.3L1735.2 1393.2L1732.2 1397.7L1728.9 1395.5L1726.8 1398.6L1725.1 1402.2L1722.9 1405.4L1716.2 1415.6L1725.4 1422.4Z"><title>immeuble, 2 niveaux
+<path fill="#EDC948" d="M1748.6 1396.5L1742 1391.3L1735.4 1386.5L1732.3 1391.3L1735.2 1393.2L1732.2 1397.7L1728.9 1395.5L1726.8 1398.6L1725.1 1402.2L1722.9 1405.4L1716.2 1415.6L1725.4 1422.4Z"><title>école (immeuble), 2 niveaux
 3, Rue Ibn Khaldoun, Casino
-supposé, n° 1226680649</title></path>
+commerce réel, bâtiment le plus proche, n° 1226680649</title></path>
 <path fill="#C9C3B8" d="M1810.8 1362.7L1816.8 1355.9L1811.4 1351.3L1814.6 1347.2L1819.9 1351.2L1825.6 1344.4L1810.9 1332.1L1795.3 1350.4Z"><title>immeuble, 2 niveaux
 14, Rue Ibn Khaldoun, Casino
 supposé, n° 1226680650</title></path>
@@ -2098,12 +2098,12 @@ supposé, n° 1226680857</title></path>
 <path fill="#C9C3B8" d="M1543.4 1742.9L1548.5 1736.8L1540.4 1730.1L1527.5 1745.5L1534.7 1751.5L1542.5 1742.1Z"><title>villa, 2 niveaux
 10, Rue Cheikh Abdelaziz Thaalbi, Avenue Franklin-Roosevelt
 supposé, n° 1226680859</title></path>
-<path fill="#C9C3B8" d="M1484 1708.6L1489.2 1699.2L1466.3 1686.7L1460.2 1697.9L1471.7 1704.2L1472.7 1702.4Z"><title>immeuble, 3 niveaux
+<path fill="#F28E2B" d="M1484 1708.6L1489.2 1699.2L1466.3 1686.7L1460.2 1697.9L1471.7 1704.2L1472.7 1702.4Z"><title>coiffeur (immeuble), 3 niveaux
 35, Avenue Habib Bourguiba, Centre, avenue Habib-Bourguiba
-supposé, n° 1226680862</title></path>
-<path fill="#C9C3B8" d="M1457.4 1721.9L1461 1723.7L1459.2 1727.2L1473.2 1734.3L1484.8 1711.3L1475.2 1706.5L1472.9 1711.1L1464.9 1707.1Z"><title>immeuble, 4 niveaux
+commerce réel, bâtiment le plus proche, n° 1226680862</title></path>
+<path fill="#E15759" d="M1457.4 1721.9L1461 1723.7L1459.2 1727.2L1473.2 1734.3L1484.8 1711.3L1475.2 1706.5L1472.9 1711.1L1464.9 1707.1Z"><title>glacier (immeuble), 4 niveaux
 33, Avenue Habib Bourguiba, Centre, avenue Habib-Bourguiba
-supposé, n° 1226680863</title></path>
+commerce réel, bâtiment le plus proche, n° 1226680863</title></path>
 <path fill="#C9C3B8" d="M1441.3 1737.5L1452 1742.3L1451.3 1743.8L1461.4 1749.2L1470.4 1734.1L1458.6 1728L1456.4 1733.1L1450.7 1730.7L1456.2 1718.8L1451.3 1716.1Z"><title>immeuble, 3 niveaux
 31, Avenue Habib Bourguiba, Centre, avenue Habib-Bourguiba
 supposé, n° 1226680864</title></path>
@@ -2149,9 +2149,9 @@ supposé, n° 1226681290</title></path>
 <path fill="#C9C3B8" d="M1463.4 1549.2L1472.7 1554.2L1470.6 1558.3L1479.9 1563.3L1492.3 1540.6L1487.9 1538.3L1486.9 1540.1L1481.1 1537L1480.2 1538.6L1471.6 1534Z"><title>immeuble, 3 niveaux
 sans adresse, La Goulette Neuve
 supposé, n° 1226681291</title></path>
-<path fill="#F28E2B" fill-opacity=".45" d="M1544.6 1603.9L1536.1 1596.9L1534.4 1600L1528 1609.7L1538 1616.2Z"><title>vêtements (immeuble), 3 niveaux
+<path fill="#9ACD32" d="M1544.6 1603.9L1536.1 1596.9L1534.4 1600L1528 1609.7L1538 1616.2Z"><title>salle de sport (immeuble), 3 niveaux
 41, Avenue Habib Bourguiba, Centre, avenue Habib-Bourguiba
-supposé, n° 1226681292</title></path>
+commerce réel, bâtiment le plus proche, n° 1226681292</title></path>
 <path fill="#C9C3B8" d="M1458.6 1621.4L1453 1631.1L1465 1638L1470.6 1628.3Z"><title>maison, 2 niveaux
 sans adresse, La Goulette Neuve
 supposé, n° 1226681293</title></path>
@@ -2179,9 +2179,9 @@ supposé, n° 1226681300</title></path>
 <path fill="#F28E2B" fill-opacity=".45" d="M1384.4 1684.2L1373.9 1693.9L1379 1699.5L1382.6 1696.1L1387.9 1701.9L1394.8 1695.6Z"><title>épicerie (maison), 1 niveau
 3, Rue Abderrahman Mami, La Goulette Neuve
 supposé, n° 1226681301</title></path>
-<path fill="#C9C3B8" d="M1377.6 1672.6L1381.3 1676.7L1412.5 1649.3L1408.8 1645.1Z"><title>villa, 1 niveau
+<path fill="#F28E2B" d="M1377.6 1672.6L1381.3 1676.7L1412.5 1649.3L1408.8 1645.1Z"><title>coiffeur (villa), 1 niveau
 sans adresse, La Goulette Neuve
-supposé, n° 1226681302</title></path>
+commerce réel, bâtiment le plus proche, n° 1226681302</title></path>
 <path fill="#C9C3B8" d="M1422 1698.9L1413.3 1697.1L1411.3 1706.9L1420 1708.7Z"><title>maison, 1 niveau
 11, Rue de Tripoli, La Goulette Neuve
 supposé, n° 1226681303</title></path>
@@ -2296,15 +2296,15 @@ supposé, n° 1226681984</title></path>
 <path fill="#C9C3B8" d="M1649.2 1162.9L1639.7 1157.5L1633.7 1168.1L1650.8 1177.7L1656.5 1167.7L1651.4 1164.8L1652.5 1162.7L1650.1 1161.4Z"><title>villa, 2 niveaux
 3, Rue Bechir Sfar, Casino
 supposé, n° 1226681985</title></path>
-<path fill="#C9C3B8" d="M1700.4 1199.2L1705.8 1188.6L1689.1 1180.2L1675 1207.9L1683.2 1212.1L1687.4 1203.8L1685.4 1202.8L1689.9 1193.9Z"><title>immeuble, 3 niveaux
+<path fill="#F28E2B" d="M1700.4 1199.2L1705.8 1188.6L1689.1 1180.2L1675 1207.9L1683.2 1212.1L1687.4 1203.8L1685.4 1202.8L1689.9 1193.9Z"><title>coiffeur (immeuble), 3 niveaux
 sans adresse, Casino
-supposé, n° 1226681986</title></path>
-<path fill="#E15759" fill-opacity=".45" d="M1656.8 1330.8L1652.1 1328.7L1648.5 1337L1661.2 1342.6L1675.6 1309.8L1680.2 1311.9L1681.7 1308.5L1677.1 1306.5L1680.3 1303.1L1685.1 1305.2L1692.2 1297.5L1695.6 1300.5L1698.5 1297.3L1691.6 1313.2L1700.6 1317.2L1707.7 1301L1703.8 1299.3L1706.9 1296L1685.9 1276.9L1683.3 1275.8L1670.9 1304.3L1670.4 1303.9L1665.2 1309.6L1662.9 1314.8L1663.6 1315.4Z"><title>café (immeuble), 4 niveaux
+commerce réel, bâtiment le plus proche, n° 1226681986</title></path>
+<path fill="#E15759" d="M1656.8 1330.8L1652.1 1328.7L1648.5 1337L1661.2 1342.6L1675.6 1309.8L1680.2 1311.9L1681.7 1308.5L1677.1 1306.5L1680.3 1303.1L1685.1 1305.2L1692.2 1297.5L1695.6 1300.5L1698.5 1297.3L1691.6 1313.2L1700.6 1317.2L1707.7 1301L1703.8 1299.3L1706.9 1296L1685.9 1276.9L1683.3 1275.8L1670.9 1304.3L1670.4 1303.9L1665.2 1309.6L1662.9 1314.8L1663.6 1315.4Z"><title>restauration rapide (immeuble), 4 niveaux
 26, Rue de Marrakech, Casino
-supposé, n° 1226681987</title></path>
-<path fill="#C9C3B8" d="M1683.5 1361.5L1702.3 1322.8L1683 1313.4L1674.6 1330.6L1675.5 1331L1670.2 1341.8L1672.3 1342.8L1667.1 1353.5Z"><title>immeuble, 4 niveaux
+commerce réel, bâtiment le plus proche, n° 1226681987</title></path>
+<path fill="#F28E2B" d="M1683.5 1361.5L1702.3 1322.8L1683 1313.4L1674.6 1330.6L1675.5 1331L1670.2 1341.8L1672.3 1342.8L1667.1 1353.5Z"><title>coiffeur + bureau (immeuble), 4 niveaux
 61, Avenue Habib Bourguiba, Casino
-supposé, n° 1226681988</title></path>
+commerce réel, bâtiment le plus proche, n° 1226681988</title></path>
 <path fill="#E15759" fill-opacity=".45" d="M1668.6 1376.3L1675.8 1360.4L1666.5 1356.2L1664.3 1361.2L1666.7 1362.3L1664.1 1368L1653.5 1363.2L1656.4 1356.9L1653.9 1355.8L1658.1 1346.6L1646.9 1341.5L1637.5 1362.2Z"><title>café (immeuble), 2 niveaux
 59, Avenue Habib Bourguiba, Casino
 supposé, n° 1226681989</title></path>
@@ -2377,7 +2377,7 @@ supposé, n° 1226682011</title></path>
 <path fill="#C9C3B8" d="M1486.4 1436.8L1497.7 1399.9L1487 1396.6L1480.8 1416.9L1475.7 1415.4L1470.7 1432Z"><title>immeuble, 3 niveaux
 13, Rue de l'Avenir, Casino
 supposé, n° 1226682012</title></path>
-<path fill="#E15759" d="M1662.7 1394.1L1655.7 1390.3L1653.4 1394.4L1641.8 1388.1L1632.9 1404.5L1634.5 1405.4L1631.7 1410.6L1626.3 1407.6L1622.8 1414.1L1626 1415.8L1623.8 1419.9L1620.3 1418L1618.7 1420.8L1625.3 1424.4L1626.6 1421.9L1635.9 1427L1634.3 1429.9L1640.3 1433.2L1642.2 1429.8L1638.3 1427.7L1648 1409.8L1652.7 1412.4Z"><title>café + restaurant (immeuble), 4 niveaux
+<path fill="#E15759" d="M1662.7 1394.1L1655.7 1390.3L1653.4 1394.4L1641.8 1388.1L1632.9 1404.5L1634.5 1405.4L1631.7 1410.6L1626.3 1407.6L1622.8 1414.1L1626 1415.8L1623.8 1419.9L1620.3 1418L1618.7 1420.8L1625.3 1424.4L1626.6 1421.9L1635.9 1427L1634.3 1429.9L1640.3 1433.2L1642.2 1429.8L1638.3 1427.7L1648 1409.8L1652.7 1412.4Z"><title>café + restaurant + magasin (immeuble), 4 niveaux
 57, Avenue Habib Bourguiba, Casino
 carte, n° 1226682013</title></path>
 <path fill="#F28E2B" fill-opacity=".45" d="M1581.8 1439L1594.4 1416.4L1588.1 1413.1L1587.4 1414.6L1575.9 1409L1565.1 1431Z"><title>vêtements (immeuble), 3 niveaux
@@ -2560,18 +2560,18 @@ supposé, n° 1226683595</title></path>
 <path fill="#F28E2B" fill-opacity=".45" d="M2064.2 1136.7L2052 1130.1L2049.1 1135.5L2052.1 1137.1L2037.5 1164.1L2036.5 1163.5L2030.7 1174.4L2042.6 1180.8L2047.6 1171.4L2049.2 1172.3L2063.9 1145.1L2060.7 1143.4Z"><title>pâtisserie (immeuble), 3 niveaux
 7, Rue Mohamed Ali, Khereddine
 supposé, n° 1226683596</title></path>
-<path fill="#C9C3B8" d="M2016.3 1187.9L2024.7 1193.1L2030.1 1184.4L2021.7 1179.2Z"><title>villa, 2 niveaux
+<path fill="#EDC948" d="M2016.3 1187.9L2024.7 1193.1L2030.1 1184.4L2021.7 1179.2Z"><title>université (villa), 2 niveaux
 sans adresse, Khereddine
-supposé, n° 1226683597</title></path>
+commerce réel, bâtiment le plus proche, n° 1226683597</title></path>
 <path fill="#C9C3B8" d="M2006.3 1159.7L2022.2 1167.4L2026.1 1159.3L2020.5 1156.6L2026.1 1145.3L2015.9 1140.3Z"><title>immeuble, 3 niveaux
 10, Rue Habib Thameur, Khereddine
 supposé, n° 1226683598</title></path>
 <path fill="#C9C3B8" d="M2023.6 1142.2L2025.4 1139.2L2031.6 1142.8L2038.9 1130.4L2026.4 1123.1L2017.4 1138.5Z"><title>maison, 2 niveaux
 12, Rue Habib Thameur, Khereddine
 supposé, n° 1226683599</title></path>
-<path fill="#F28E2B" fill-opacity=".45" d="M2094.3 1150.5L2077 1142.6L2053.3 1194.2L2054.9 1195L2052.4 1200.5L2060.4 1204.2L2064.5 1195.2L2064 1195L2078.4 1163.7L2086.5 1167.4Z"><title>téléphonie (immeuble), 3 niveaux
+<path fill="#F28E2B" d="M2094.3 1150.5L2077 1142.6L2053.3 1194.2L2054.9 1195L2052.4 1200.5L2060.4 1204.2L2064.5 1195.2L2064 1195L2078.4 1163.7L2086.5 1167.4Z"><title>coiffeur + salle de sport (immeuble), 3 niveaux
 8, Rue Mohamed Ali, Khereddine
-supposé, n° 1226683600</title></path>
+commerce réel, bâtiment le plus proche, n° 1226683600</title></path>
 <path fill="#C9C3B8" d="M2011.6 1196.6L1998.8 1190L1999.5 1188.6L1990.2 1183.8L1983.5 1196.9L1994.2 1202.5L1994.7 1201.5L2006.1 1207.4Z"><title>immeuble, 2 niveaux
 4, Rue Habib Thameur, Khereddine
 supposé, n° 1226683601</title></path>
@@ -2596,7 +2596,7 @@ supposé, n° 1226683609</title></path>
 <path fill="#E15759" d="M1861 1036L1844 1026.9L1839.6 1035.3L1842.2 1036.7L1839.9 1041L1834.2 1037.9L1830.7 1044.4L1849.9 1054.6L1852 1050.6L1856.5 1053L1860 1046.4L1856.5 1044.5Z"><title>restaurant (immeuble), 3 niveaux
 73, Avenue Habib Bourguiba, Khereddine
 carte, n° 1226683610</title></path>
-<path fill="#E15759" d="M1920.8 1048.7L1903.3 1039.5L1905.7 1035L1894.8 1029.3L1893.2 1032.4L1890.3 1030.9L1879.5 1051.4L1879.1 1051.2L1872.7 1063.4L1875.7 1065L1876.6 1063.3L1891.9 1071.3L1888 1078.8L1900.4 1085.2L1905.1 1076.3L1902.2 1074.8L1908.5 1062.7L1910.1 1063.5L1914.9 1054.3L1917.2 1055.5Z"><title>restauration rapide (immeuble), 5 niveaux
+<path fill="#E15759" d="M1920.8 1048.7L1903.3 1039.5L1905.7 1035L1894.8 1029.3L1893.2 1032.4L1890.3 1030.9L1879.5 1051.4L1879.1 1051.2L1872.7 1063.4L1875.7 1065L1876.6 1063.3L1891.9 1071.3L1888 1078.8L1900.4 1085.2L1905.1 1076.3L1902.2 1074.8L1908.5 1062.7L1910.1 1063.5L1914.9 1054.3L1917.2 1055.5Z"><title>restauration rapide + salle de sport + magasin + café (immeuble), 5 niveaux
 68, Avenue Habib Bourguiba, Khereddine
 carte, n° 1226683611</title></path>
 <path fill="#C9C3B8" d="M1881.8 1087.7L1887.1 1089.7L1890.6 1080.1L1888 1078.8L1888.5 1077.8L1876.6 1073.5L1878.4 1068.6L1872.8 1066.6L1868 1079.9L1863.2 1078.2L1861.3 1083.5L1880.8 1090.5Z"><title>immeuble, 3 niveaux
@@ -2629,9 +2629,9 @@ supposé, n° 1226683620</title></path>
 <path fill="#C9C3B8" d="M1980.6 1106.9L1960.3 1095.9L1955.8 1104.2L1976.1 1115.2Z"><title>immeuble, 3 niveaux
 6, Rue Ali Belhouane, Khereddine
 supposé, n° 1226683621</title></path>
-<path fill="#C9C3B8" d="M1982.2 1127.5L1999.1 1138.4L2005.9 1127.7L1989 1116.9Z"><title>immeuble, 3 niveaux
+<path fill="#EDC948" d="M1982.2 1127.5L1999.1 1138.4L2005.9 1127.7L1989 1116.9Z"><title>école (immeuble), 3 niveaux
 11, Rue Habib Thameur, Khereddine
-supposé, n° 1226683622</title></path>
+commerce réel, bâtiment le plus proche, n° 1226683622</title></path>
 <path fill="#C9C3B8" d="M1989.1 1154.6L1995.5 1141.7L1981 1134.4L1977.1 1142.3L1981.9 1144.6L1981.5 1145.4L1968.7 1139L1964.9 1146.4L1979.8 1153.9L1981.4 1150.7Z"><title>immeuble, 2 niveaux
 7, Rue Habib Thameur, Khereddine
 supposé, n° 1226683623</title></path>
@@ -2725,9 +2725,9 @@ supposé, n° 1226683932</title></path>
 <path fill="#E15759" d="M2137.4 1330.7L2132.2 1325.8L2122 1336.7L2127.3 1341.6Z"><title>café (maison), 1 niveau
 sans adresse, Khereddine
 carte, bâtiment le plus proche, n° 1226683933</title></path>
-<path fill="#C9C3B8" d="M2135.1 1323.9L2140.1 1328.9L2147 1322L2142 1316.9Z"><title>villa, 2 niveaux
+<path fill="#E15759" d="M2135.1 1323.9L2140.1 1328.9L2147 1322L2142 1316.9Z"><title>café (villa), 2 niveaux
 sans adresse, Khereddine
-supposé, n° 1226683934</title></path>
+commerce réel, bâtiment le plus proche, n° 1226683934</title></path>
 <path fill="#C9C3B8" d="M1977 1314.7L1982.1 1309.8L1976.8 1304.2L1971.6 1309.1Z"><title>immeuble, 3 niveaux
 4, Rue Franklin Roosevelt, Avenue Franklin-Roosevelt
 supposé, n° 1226683938</title></path>
@@ -2860,9 +2860,9 @@ supposé, n° 1365102777</title></path>
 <path fill="#C9C3B8" d="M2032.8 987.5L2040.3 976.3L2028.9 968.7L2021.4 979.9Z"><title>villa, 2 niveaux
 20, Rue Ali Belhouane, Khereddine
 supposé, n° 1365102778</title></path>
-<path fill="#C9C3B8" d="M2057.2 1044.7L2042.5 1035.5L2035.5 1046.6L2050.2 1055.8Z"><title>villa, 2 niveaux
+<path fill="#E83E8C" d="M2057.2 1044.7L2042.5 1035.5L2035.5 1046.6L2050.2 1055.8Z"><title>médecin (villa), 2 niveaux
 17, Rue Habib Thameur, Khereddine
-supposé, n° 1365102779</title></path>
+commerce réel, bâtiment le plus proche, n° 1365102779</title></path>
 <path fill="#C9C3B8" d="M2039.6 1034.2L2030.6 1030.2L2026.3 1039.8L2035.3 1043.7Z"><title>maison, 1 niveau
 sans adresse, Khereddine
 supposé, n° 1365102780</title></path>
@@ -2956,9 +2956,9 @@ supposé, n° 1365637990</title></path>
 <path fill="#C9C3B8" d="M1771 1287.4L1774 1284L1768.7 1279.4L1765.7 1282.8Z"><title>villa, 2 niveaux
 3, Rue de Paris, Casino
 supposé, n° 1365637991</title></path>
-<path fill="#E15759" fill-opacity=".45" d="M2095.7 1143.1L2100.7 1132L2095 1129.4L2098.4 1121.9L2103.4 1124.1L2104.5 1121.5L2093.6 1116.6L2084.1 1137.9Z"><title>restaurant (maison), 2 niveaux
+<path fill="#E15759" d="M2095.7 1143.1L2100.7 1132L2095 1129.4L2098.4 1121.9L2103.4 1124.1L2104.5 1121.5L2093.6 1116.6L2084.1 1137.9Z"><title>restauration rapide (maison), 2 niveaux
 10, Rue Mohamed Ali, Khereddine
-supposé, n° 1365637992</title></path>
+commerce réel, bâtiment le plus proche, n° 1365637992</title></path>
 <path fill="#C9C3B8" d="M2227.8 1117.3L2231.8 1119.5L2225.2 1131.6L2235.6 1137.2L2253.1 1105L2238.7 1097.2Z"><title>immeuble, 3 niveaux
 14, Rue Haroun Errachid, Khereddine
 supposé, n° 1365637993</title></path>
@@ -2974,9 +2974,9 @@ supposé, n° 1365637996</title></path>
 <path fill="#C9C3B8" d="M2144 1068.9L2158 1077L2163 1068.3L2162.2 1067.8L2168.3 1057.3L2153.5 1048.6L2145.8 1061.8L2147.6 1062.8Z"><title>immeuble, 3 niveaux
 17, Rue du Général Khaireddine, Khereddine
 supposé, n° 1365637997</title></path>
-<path fill="#C9C3B8" d="M2184.6 1038.6L2175.4 1032.4L2168.7 1042.4L2164.9 1039.8L2160 1046.9L2173 1055.7Z"><title>immeuble, 3 niveaux
+<path fill="#F28E2B" d="M2184.6 1038.6L2175.4 1032.4L2168.7 1042.4L2164.9 1039.8L2160 1046.9L2173 1055.7Z"><title>bureau (immeuble), 3 niveaux
 14, Rue Abou Tammam, Khereddine
-supposé, n° 1365637998</title></path>
+commerce réel, bâtiment le plus proche, n° 1365637998</title></path>
 <path fill="#C9C3B8" d="M2152.3 1038.7L2163.6 1023.9L2156 1018.1L2144.7 1032.9Z"><title>maison, 2 niveaux
 20, Rue Mohamed Ali, Khereddine
 supposé, n° 1365637999</title></path>
@@ -2992,9 +2992,9 @@ supposé, n° 1365638002</title></path>
 <path fill="#C9C3B8" d="M1894.1 919.3L1880.3 911.2L1875.7 918.9L1876.4 919.3L1872.7 925.6L1885.8 933.4Z"><title>maison, 2 niveaux
 16, Rue Abou El Kacem Chebbi, Khereddine
 supposé, n° 1365638003</title></path>
-<path fill="#F28E2B" fill-opacity=".45" d="M1897.5 928.5L1919.1 941.2L1930 922.8L1920.5 917.2L1917 923L1916.1 922.5L1919.4 917L1910.7 911.9L1913.3 907.6L1908.9 905L1905.2 911.3L1907 912.4Z"><title>poissonnerie (immeuble), 4 niveaux
+<path fill="#E15759" d="M1897.5 928.5L1919.1 941.2L1930 922.8L1920.5 917.2L1917 923L1916.1 922.5L1919.4 917L1910.7 911.9L1913.3 907.6L1908.9 905L1905.2 911.3L1907 912.4Z"><title>café (immeuble), 4 niveaux
 83, Avenue Habib Bourguiba, Khereddine
-supposé, n° 1365638004</title></path>
+commerce réel, bâtiment le plus proche, n° 1365638004</title></path>
 <path fill="#8C6D5A" d="M1662.7 3135L1670.1 3140.2L1677.9 3129.3L1665.1 3120.2L1657.6 3130.8L1648 3123.9L1646.9 3125.4L1629.6 3113.1L1625.8 3118.4L1658.1 3141.4Z"><title>usine (entrepôt), 2 niveaux
 9, Quai du Large, Le Bac et bord du port
 carte, terrain autour, n° 1365638005</title></path>
@@ -3115,9 +3115,9 @@ supposé, n° 1365839917</title></path>
 <path fill="#C9C3B8" d="M2146.1 959L2150 953.1L2137.5 945L2135.2 948.6L2133.4 947.4L2131.8 949.7Z"><title>villa, 2 niveaux
 28, Rue Habib Thameur, Khereddine
 supposé, n° 1365839918</title></path>
-<path fill="#C9C3B8" d="M2126.2 963.9L2145 971.2L2148.3 962.8L2129.4 955.5Z"><title>villa, 2 niveaux
+<path fill="#F28E2B" d="M2126.2 963.9L2145 971.2L2148.3 962.8L2129.4 955.5Z"><title>vêtements (villa), 2 niveaux
 26, Rue Habib Thameur, Khereddine
-supposé, n° 1365839919</title></path>
+commerce réel, bâtiment le plus proche, n° 1365839919</title></path>
 <path fill="#E15759" fill-opacity=".45" d="M2116.1 919.6L2130.7 926.6L2138.5 910.3L2131.7 907.1L2128.4 913.4L2120.8 909.8Z"><title>café (immeuble), 3 niveaux
 25, Rue Habib Thameur, Khereddine
 supposé, n° 1365839920</title></path>
@@ -3169,9 +3169,9 @@ supposé, n° 1365839935</title></path>
 <path fill="#F28E2B" fill-opacity=".45" d="M2005 889.4L2010 892.3L2015.8 882.6L2010.8 879.6Z"><title>coiffeur (maison), 1 niveau
 3, Impasse Abou Tammam, Khereddine
 supposé, n° 1365841026</title></path>
-<path fill="#F28E2B" fill-opacity=".45" d="M1975 881.8L1973.2 884.7L1972 884L1966.1 893.7L1967.4 894.5L1965.4 897.8L1975.5 903.9L1976.7 901.9L1981 904.5L1984.4 898.9L1994.2 904.8L1999.2 896.6Z"><title>téléphonie (immeuble), 5 niveaux
+<path fill="#F28E2B" d="M1975 881.8L1973.2 884.7L1972 884L1966.1 893.7L1967.4 894.5L1965.4 897.8L1975.5 903.9L1976.7 901.9L1981 904.5L1984.4 898.9L1994.2 904.8L1999.2 896.6Z"><title>coiffeur + restaurant (immeuble), 5 niveaux
 78, Avenue Habib Bourguiba, Khereddine
-supposé, n° 1365841027</title></path>
+commerce réel, bâtiment le plus proche, n° 1365841027</title></path>
 <path fill="#F28E2B" fill-opacity=".45" d="M1927 975.7L1935.6 986.8L1947.1 978L1938.5 966.8Z"><title>boucherie (maison), 2 niveaux
 74, Avenue Habib Bourguiba, Khereddine
 supposé, n° 1365841028</title></path>
@@ -3217,9 +3217,9 @@ supposé, n° 1365841041</title></path>
 <path fill="#F28E2B" d="M1895.5 967L1902.5 969.9L1907.9 956.6L1901 953.7Z"><title>station-service (maison), 2 niveaux
 79, Avenue Habib Bourguiba, Khereddine
 carte, terrain autour, n° 1365841042</title></path>
-<path fill="#C9C3B8" d="M1934.9 962.6L1943.6 966.7L1948.6 955.8L1940 951.8Z"><title>maison, 2 niveaux
+<path fill="#F28E2B" d="M1934.9 962.6L1943.6 966.7L1948.6 955.8L1940 951.8Z"><title>magasin (maison), 2 niveaux
 76, Avenue Habib Bourguiba, Khereddine
-supposé, n° 1365841043</title></path>
+commerce réel, bâtiment le plus proche, n° 1365841043</title></path>
 <path fill="#C9C3B8" d="M2074.3 940.9L2064.6 934.9L2058.2 945.3L2068 951.3Z"><title>maison, 2 niveaux
 9, Rue Abou Tammam, Khereddine
 supposé, n° 1365841044</title></path>
@@ -3256,9 +3256,9 @@ supposé, n° 1365841054</title></path>
 <path fill="#F28E2B" fill-opacity=".45" d="M2010.2 872.6L2011.4 870.2L2016 872.4L2018.8 866.5L1996.5 855.8L1992.5 864.1Z"><title>quincaillerie (immeuble), 3 niveaux
 82, Avenue Habib Bourguiba, Khereddine
 supposé, n° 1365841055</title></path>
-<path fill="#E15759" fill-opacity=".45" d="M2002.6 876.9L1993.7 872.6L1995.8 868.4L1988.6 864.9L1981.7 879.2L1997.7 886.9Z"><title>restauration rapide (immeuble), 3 niveaux
+<path fill="#F28E2B" d="M2002.6 876.9L1993.7 872.6L1995.8 868.4L1988.6 864.9L1981.7 879.2L1997.7 886.9Z"><title>bureau (immeuble), 3 niveaux
 80, Avenue Habib Bourguiba, Khereddine
-supposé, n° 1365841056</title></path>
+commerce réel, bâtiment le plus proche, n° 1365841056</title></path>
 <path fill="#E3DFD7" d="M2006.5 884L2001.5 881.3L1999.1 885.7L2004.1 888.4Z"><title>annexe, 1 niveau
 sans adresse, Khereddine
 supposé, n° 1365841057</title></path>
@@ -3352,9 +3352,9 @@ supposé, n° 1365841421</title></path>
 <path fill="#C9C3B8" d="M2130 794.1L2153.2 807.6L2158.4 798.8L2135.2 785.2Z"><title>immeuble, 3 niveaux
 32, Rue Ali Belhouane, Khereddine
 supposé, n° 1365841422</title></path>
-<path fill="#C9C3B8" d="M2174 783L2149.6 768.9L2146.3 774.7L2149.5 776.5L2147.8 779.6L2161.4 787.4L2160.2 789.5L2167.7 793.9Z"><title>immeuble, 2 niveaux
+<path fill="#9ACD32" d="M2174 783L2149.6 768.9L2146.3 774.7L2149.5 776.5L2147.8 779.6L2161.4 787.4L2160.2 789.5L2167.7 793.9Z"><title>centre culturel (immeuble), 2 niveaux
 34, Rue Ali Belhouane, Khereddine
-supposé, n° 1365841423</title></path>
+commerce réel, bâtiment le plus proche, n° 1365841423</title></path>
 <path fill="#B07AA1" d="M2150.9 763.9L2161 771.2L2173 754.7L2162.9 747.3Z"><title>maison d'hôtes (maison), 2 niveaux
 12, Rue Ibrahim Ibn El Aghleb, Khereddine
 carte, bâtiment le plus proche, n° 1365841424</title></path>
@@ -3382,9 +3382,9 @@ supposé, n° 1365841431</title></path>
 <path fill="#C9C3B8" d="M2180.8 834.5L2172.4 830.2L2161.6 851.4L2170 855.7Z"><title>immeuble, 3 niveaux
 31, Rue Habib Thameur, Khereddine
 supposé, n° 1365841432</title></path>
-<path fill="#C9C3B8" d="M2312.4 915.4L2305.4 927.4L2316 933.6L2321.9 923.5L2325.3 925.4L2334.1 910.4L2331.5 908.9L2326.6 917.3L2319.1 912.9L2316.3 917.7Z"><title>immeuble, 3 niveaux
+<path fill="#F28E2B" d="M2312.4 915.4L2305.4 927.4L2316 933.6L2321.9 923.5L2325.3 925.4L2334.1 910.4L2331.5 908.9L2326.6 917.3L2319.1 912.9L2316.3 917.7Z"><title>coiffeur (immeuble), 3 niveaux
 2, Rue du 13 Août, Khereddine
-supposé, n° 1365841433</title></path>
+commerce réel, bâtiment le plus proche, n° 1365841433</title></path>
 <path fill="#C9C3B8" d="M2277.9 911.4L2293.6 921.3L2294.8 919.4L2303.1 924.6L2312.6 909.3L2310.6 908.1L2313.7 903.1L2308.3 899.7L2304.4 905.9L2300.6 903.5L2299.4 905.3L2293.7 901.8L2293.9 901.5L2286.9 897Z"><title>immeuble, 2 niveaux
 26, Rue du Général Khaireddine, Khereddine
 supposé, n° 1365841434</title></path>
@@ -3415,9 +3415,9 @@ supposé, n° 1365841442</title></path>
 <path fill="#C9C3B8" d="M2247.9 889.2L2239.2 885.1L2234.3 895.7L2242.9 899.8Z"><title>maison, 1 niveau
 32, Rue Mohamed Ali, Khereddine
 supposé, n° 1365841443</title></path>
-<path fill="#C9C3B8" d="M2349.6 843.3L2361.8 850.2L2364.7 845L2367.2 846.4L2373.4 835.4L2358.8 827.1Z"><title>immeuble, 2 niveaux
+<path fill="#9ACD32" d="M2349.6 843.3L2361.8 850.2L2364.7 845L2367.2 846.4L2373.4 835.4L2358.8 827.1Z"><title>salle de sport (immeuble), 2 niveaux
 9, Rue du 13 Août, Khereddine
-supposé, n° 1365841444</title></path>
+commerce réel, bâtiment le plus proche, n° 1365841444</title></path>
 <path fill="#C9C3B8" d="M2310.1 824.8L2321 808L2310.2 801L2299.3 817.9Z"><title>immeuble, 4 niveaux
 25, Rue du Général Khaireddine, Khereddine
 supposé, n° 1365841445</title></path>
@@ -3445,9 +3445,9 @@ supposé, n° 1365841452</title></path>
 <path fill="#C9C3B8" d="M2211.8 844.1L2213.6 839.3L2200.3 834.1L2195.4 846.4L2228.5 859.6L2231.6 851.9Z"><title>immeuble, 2 niveaux
 38, Rue Habib Thameur, Khereddine
 supposé, n° 1365841453</title></path>
-<path fill="#C9C3B8" d="M2188.2 850.3L2178.6 868.3L2193.2 876.1L2203.1 857.5L2208.5 860.4L2210.9 855.9L2191.7 845.7L2189 850.8Z"><title>immeuble, 3 niveaux
+<path fill="#EDC948" d="M2188.2 850.3L2178.6 868.3L2193.2 876.1L2203.1 857.5L2208.5 860.4L2210.9 855.9L2191.7 845.7L2189 850.8Z"><title>jardin d'enfants (immeuble), 3 niveaux
 9, Rue du Docteur Skolly, Khereddine
-supposé, n° 1365841454</title></path>
+commerce réel, bâtiment le plus proche, n° 1365841454</title></path>
 <path fill="#C9C3B8" d="M2221.7 868.2L2208.9 859.9L2198.8 875.6L2207 880.9L2212.1 873.2L2216.6 876.1Z"><title>maison, 2 niveaux
 11, Rue du Docteur Skolly, Khereddine
 supposé, n° 1365841455</title></path>
@@ -3508,9 +3508,9 @@ supposé, n° 1365842716</title></path>
 <path fill="#C9C3B8" d="M1428.7 1897.2L1433.2 1901.3L1437.1 1897.1L1436.1 1896.3L1439.7 1892.4L1436.1 1889.1Z"><title>maison, 1 niveau
 sans adresse, Avenue Franklin-Roosevelt
 supposé, n° 1365842717</title></path>
-<path fill="#C9C3B8" d="M1255.1 1888.7L1271.1 1902.6L1280 1891.4L1263.9 1878.5Z"><title>immeuble, 1 niveau
+<path fill="#4E79A7" d="M1255.1 1888.7L1271.1 1902.6L1280 1891.4L1263.9 1878.5Z"><title>mairie (immeuble), 1 niveau
 5, Rue de Damas, La Goulette Neuve
-supposé, n° 1365842718</title></path>
+commerce réel, bâtiment le plus proche, n° 1365842718</title></path>
 <path fill="#C9C3B8" d="M1291.6 1894.7L1300 1902.1L1313.4 1886.8L1305 1879.4Z"><title>villa, 2 niveaux
 13, Rue des Écoles, La Goulette Neuve
 supposé, n° 1365842721</title></path>
@@ -3544,9 +3544,9 @@ supposé, n° 1365842730</title></path>
 <path fill="#F28E2B" fill-opacity=".45" d="M1321.9 1825.8L1318.1 1830L1311.8 1837.1L1314.9 1839.9L1320.1 1834.1L1320.3 1834.2L1319.8 1834.8L1320.2 1835.3L1321.6 1833.5L1324.4 1830.3L1325.1 1830.8L1326.2 1829.6Z"><title>poissonnerie (immeuble), 3 niveaux
 3, Rue de Korbous, La Goulette Neuve
 supposé, n° 1365842731</title></path>
-<path fill="#C9C3B8" d="M1327.8 1851.2L1337.1 1858.6L1344.3 1849.6L1335.1 1842.2Z"><title>maison, 2 niveaux
+<path fill="#E15759" d="M1327.8 1851.2L1337.1 1858.6L1344.3 1849.6L1335.1 1842.2Z"><title>restaurant (maison), 2 niveaux
 7, Rue de Korbous, La Goulette Neuve
-supposé, n° 1365842732</title></path>
+commerce réel, bâtiment le plus proche, n° 1365842732</title></path>
 <path fill="#C9C3B8" d="M1323.7 1835.6L1321.8 1838L1320.4 1836.8L1316 1842.1L1327.2 1851.4L1331.4 1846.4L1330.3 1845.4L1332.1 1843.3L1333.4 1844.4L1334.3 1843.3L1330.9 1840.5L1330.3 1841.2L1329.9 1840.8L1330 1840.5L1326.9 1837.9L1324.8 1840.4L1324.2 1840.1L1326.2 1837.7Z"><title>maison, 2 niveaux
 5, Rue de Korbous, La Goulette Neuve
 supposé, n° 1365842733</title></path>
@@ -3619,7 +3619,7 @@ supposé, n° 1365851634</title></path>
 <path fill="#C9C3B8" d="M1487.3 2872.2L1494.7 2878.7L1509.5 2859.2L1501.9 2853.7Z"><title>villa, 1 niveau
 5, Rue des Marins, Le Bac et bord du port
 supposé, n° 1365851635</title></path>
-<path fill="#8C6D5A" d="M1477.9 3012.7L1499.4 3029.8L1506.8 3020.6L1485.4 3003.4Z"><title>usine (entrepôt), 2 niveaux
+<path fill="#8C6D5A" d="M1477.9 3012.7L1499.4 3029.8L1506.8 3020.6L1485.4 3003.4Z"><title>usine + administration (entrepôt), 2 niveaux
 4, Quai du Môle, Le Bac et bord du port
 carte, terrain autour, n° 1365851637</title></path>
 <path fill="#8C6D5A" d="M1507.1 3036.8L1519 3046.3L1525.9 3037.7L1514 3028.2Z"><title>usine (entrepôt), 3 niveaux
@@ -3646,16 +3646,16 @@ supposé, n° 1365851644</title></path>
 <path fill="#E3DFD7" d="M54.8 2478.1L49.7 2477.9L49.5 2482.6L54.7 2482.8Z"><title>annexe, 1 niveau
 sans adresse, Le Bac et bord du port
 supposé, n° 1365851645</title></path>
-<path fill="#F28E2B" fill-opacity=".45" d="M1774.3 1568.4L1760.5 1556.4L1753.1 1564.9L1760 1570.7L1767.1 1576.7Z"><title>laverie (immeuble), 3 niveaux
+<path fill="#E15759" d="M1774.3 1568.4L1760.5 1556.4L1753.1 1564.9L1760 1570.7L1767.1 1576.7Z"><title>restaurant + café (immeuble), 3 niveaux
 62, Avenue Franklin Roosevelt, Avenue Franklin-Roosevelt
-supposé, n° 1365939224</title></path>
+commerce réel, bâtiment le plus proche, n° 1365939224</title></path>
 <path fill="#F28E2B" fill-opacity=".45" d="M1767.2 1576.9L1752.9 1564.7L1745.3 1574.1L1759.8 1585.9Z"><title>agence immobilière (immeuble), 4 niveaux
 60, Avenue Franklin Roosevelt, Avenue Franklin-Roosevelt
 supposé, n° 1365939225</title></path>
-<path fill="#E15759" fill-opacity=".45" d="M1760 1586.1L1746 1574.7L1743.7 1577.8L1744.7 1578.5L1735.3 1589L1749.3 1601.7Z"><title>restaurant (immeuble), 4 niveaux
+<path fill="#E15759" d="M1760 1586.1L1746 1574.7L1743.7 1577.8L1744.7 1578.5L1735.3 1589L1749.3 1601.7Z"><title>restaurant (immeuble), 4 niveaux
 58, Avenue Franklin Roosevelt, Avenue Franklin-Roosevelt
-supposé, n° 1365939226</title></path>
-<path fill="#E15759" d="M1713 1629.2L1703.7 1621.7L1687.6 1641.1L1684.1 1645.5L1695 1654.4L1702.7 1644.9L1701.5 1644.1L1700.9 1643.6L1701.6 1642.8L1704.2 1644.9L1705.5 1643.4L1706 1643.8L1712.3 1636.1L1709.4 1633.7Z"><title>restaurant (immeuble), 5 niveaux
+commerce réel, bâtiment le plus proche, n° 1365939226</title></path>
+<path fill="#E15759" d="M1713 1629.2L1703.7 1621.7L1687.6 1641.1L1684.1 1645.5L1695 1654.4L1702.7 1644.9L1701.5 1644.1L1700.9 1643.6L1701.6 1642.8L1704.2 1644.9L1705.5 1643.4L1706 1643.8L1712.3 1636.1L1709.4 1633.7Z"><title>restaurant + café (immeuble), 5 niveaux
 52, Avenue Franklin Roosevelt, Avenue Franklin-Roosevelt
 carte, n° 1365939227</title></path>
 <path fill="#E15759" d="M1710.7 1649.8L1724.2 1633.7L1725.5 1633.5L1734 1623.5L1732.2 1622L1733.9 1619.4L1730.6 1616.6L1726.7 1620.2L1717.7 1612.6L1713.5 1617.6L1711.9 1616.2L1708.2 1620.6L1718.7 1629.4L1705.3 1645.3Z"><title>restaurant (immeuble), 5 niveaux
@@ -3667,7 +3667,7 @@ supposé, n° 1365940014</title></path>
 <path fill="#9ACD32" fill-opacity=".45" d="M1855 1442.4L1866.6 1453.5L1867.6 1452.2L1869.8 1454.5L1876.5 1446L1878.4 1447.1L1886 1438.6L1884 1436.9L1892.5 1427L1880.4 1415.4L1877.6 1416.6L1869.7 1425.3L1871.5 1427.4L1864.3 1436.4L1862.7 1435Z"><title>salle de sport (immeuble), 6 niveaux
 78, Avenue Franklin Roosevelt, Avenue Franklin-Roosevelt
 supposé, n° 1365940015</title></path>
-<path fill="#E15759" d="M1878.4 1458.9L1887.2 1448L1886.2 1447L1888.4 1444.7L1889.2 1446L1890.9 1447.9L1904.1 1433.5L1895.6 1425.5L1885.3 1436.6L1887.4 1438.5L1878.2 1448.5L1876.6 1447.5L1872.2 1453.1Z"><title>bar (immeuble), 4 niveaux
+<path fill="#E15759" d="M1878.4 1458.9L1887.2 1448L1886.2 1447L1888.4 1444.7L1889.2 1446L1890.9 1447.9L1904.1 1433.5L1895.6 1425.5L1885.3 1436.6L1887.4 1438.5L1878.2 1448.5L1876.6 1447.5L1872.2 1453.1Z"><title>bar + restaurant (immeuble), 4 niveaux
 59, Avenue de la République, Avenue Franklin-Roosevelt
 carte, n° 1365940016</title></path>
 <path fill="#E3DFD7" d="M1907.2 1397.2L1902.1 1392L1899.5 1394.5L1904.5 1399.8Z"><title>annexe, 1 niveau
@@ -3685,12 +3685,12 @@ supposé, n° 1367357724</title></path>
 <path fill="#C9C3B8" d="M1567.9 1888.9L1574.7 1894.6L1581.8 1886.2L1575 1880.5Z"><title>villa, 2 niveaux
 sans adresse, Front de mer
 supposé, n° 1367357725</title></path>
-<path fill="#C9C3B8" d="M1975.3 1390.8L1980.4 1385.2L1971 1376.7L1961 1387.8L1968.6 1394.6L1973.4 1389.2Z"><title>immeuble, 3 niveaux
+<path fill="#E15759" d="M1975.3 1390.8L1980.4 1385.2L1971 1376.7L1961 1387.8L1968.6 1394.6L1973.4 1389.2Z"><title>restaurant (immeuble), 3 niveaux
 12, Rue El Farabi, Front de mer
-supposé, n° 1367357727</title></path>
-<path fill="#C9C3B8" d="M1945.2 1378L1953.7 1385.5L1964.9 1372.2L1957.2 1364.7Z"><title>immeuble, 4 niveaux
+commerce réel, bâtiment le plus proche, n° 1367357727</title></path>
+<path fill="#E83E8C" d="M1945.2 1378L1953.7 1385.5L1964.9 1372.2L1957.2 1364.7Z"><title>médecin + hôpital (immeuble), 4 niveaux
 10, Rue El Farabi, Avenue Franklin-Roosevelt
-supposé, n° 1367357728</title></path>
+commerce réel, bâtiment le plus proche, n° 1367357728</title></path>
 <path fill="#C9C3B8" d="M1949 1403.3L1964.9 1396.9L1959.1 1391.5L1947.2 1381.1L1937.7 1391.5Z"><title>immeuble, 4 niveaux
 63, Avenue de la République, Front de mer
 supposé, n° 1367357729</title></path>
@@ -3709,9 +3709,9 @@ carte, bâtiment le plus proche, n° 1367987491</title></path>
 <path fill="#C9C3B8" d="M1478.8 2052.8L1468.9 2044.7L1462 2053.2L1466.9 2057.4L1471.7 2061.5Z"><title>immeuble, 3 niveaux
 23, Avenue de la République, Front de mer
 supposé, n° 1367987492</title></path>
-<path fill="#C9C3B8" d="M1496.9 2036.6L1477.2 2017.6L1469.4 2026.8L1490.3 2043.8Z"><title>immeuble, 4 niveaux
+<path fill="#E15759" d="M1496.9 2036.6L1477.2 2017.6L1469.4 2026.8L1490.3 2043.8Z"><title>café + agence immobilière (immeuble), 4 niveaux
 27, Avenue de la République, Front de mer
-supposé, n° 1367987493</title></path>
+commerce réel, bâtiment le plus proche, n° 1367987493</title></path>
 <path fill="#E15759" d="M1486.5 2026.4L1496.8 2035.5L1499.7 2032.2L1502.6 2034.8L1513.4 2022.4L1509.8 2019.2L1507.4 2022L1503.9 2019L1502.5 2020.6L1499.2 2017.7L1496.8 2020.5L1493.9 2017.9Z"><title>café (immeuble), 4 niveaux
 29, Avenue de la République, Front de mer
 carte, n° 1367987494</title></path>
@@ -3730,24 +3730,24 @@ supposé, n° 1367987498</title></path>
 <path fill="#C9C3B8" d="M1581.1 1912.6L1588.8 1903.1L1579.4 1896.2L1571.5 1905.2Z"><title>immeuble, 3 niveaux
 31, Avenue de la République, Front de mer
 supposé, n° 1367987499</title></path>
-<path fill="#E15759" d="M1578.6 1877.6L1589 1884.8L1599 1873.2L1597.1 1870.8L1595.5 1871.8L1588 1866.6Z"><title>café (immeuble), 3 niveaux
+<path fill="#E15759" d="M1578.6 1877.6L1589 1884.8L1599 1873.2L1597.1 1870.8L1595.5 1871.8L1588 1866.6Z"><title>café + restaurant (immeuble), 3 niveaux
 35, Avenue de la République, Front de mer
 carte, bâtiment le plus proche, n° 1367987500</title></path>
-<path fill="#E15759" d="M1604 1847.6L1614.7 1855.9L1624.2 1843.5L1617.8 1838.7L1613.4 1835.3Z"><title>café (villa), 2 niveaux
+<path fill="#E15759" d="M1604 1847.6L1614.7 1855.9L1624.2 1843.5L1617.8 1838.7L1613.4 1835.3Z"><title>café + restauration rapide (villa), 2 niveaux
 37, Avenue de la République, Front de mer
 carte, n° 1367987501</title></path>
 <path fill="#C9C3B8" d="M1584.1 1815.5L1607.5 1834.6L1617.7 1822L1594.2 1803Z"><title>immeuble, 4 niveaux
 2, Rue de Djerba, Front de mer
 supposé, n° 1367987502</title></path>
-<path fill="#C9C3B8" d="M1664.8 1718.8L1667.1 1720.7L1674.8 1711.3L1661.1 1699.9L1651.2 1711.8L1662.1 1720.8Z"><title>immeuble, 2 niveaux
+<path fill="#E15759" d="M1664.8 1718.8L1667.1 1720.7L1674.8 1711.3L1661.1 1699.9L1651.2 1711.8L1662.1 1720.8Z"><title>café (immeuble), 2 niveaux
 7, Rue Fattouma Bourguiba, Avenue Franklin-Roosevelt
-supposé, n° 1367987504</title></path>
+commerce réel, bâtiment le plus proche, n° 1367987504</title></path>
 <path fill="#C9C3B8" d="M1715.7 1654.2L1702.7 1644.9L1694.9 1654.4L1707.4 1664.2Z"><title>maison, 2 niveaux
 7, Rue Ibn Rochd, Avenue Franklin-Roosevelt
 supposé, n° 1367987505</title></path>
-<path fill="#E15759" fill-opacity=".45" d="M1724.9 1615.6L1727.4 1612.9L1724.6 1610.3L1726.4 1608.7L1729.5 1611.4L1738.7 1601.1L1735.3 1598.1L1737.5 1595.1L1740.4 1597.7L1742.4 1595.5L1735.3 1589L1727.4 1597.9L1726 1596.8L1722.1 1601.1L1723.8 1602.6L1722.7 1603.9L1723.2 1605L1718.6 1610Z"><title>restauration rapide (immeuble), 7 niveaux
+<path fill="#F28E2B" d="M1724.9 1615.6L1727.4 1612.9L1724.6 1610.3L1726.4 1608.7L1729.5 1611.4L1738.7 1601.1L1735.3 1598.1L1737.5 1595.1L1740.4 1597.7L1742.4 1595.5L1735.3 1589L1727.4 1597.9L1726 1596.8L1722.1 1601.1L1723.8 1602.6L1722.7 1603.9L1723.2 1605L1718.6 1610Z"><title>coiffeur (immeuble), 7 niveaux
 56, Avenue Franklin Roosevelt, Avenue Franklin-Roosevelt
-supposé, n° 1367987506</title></path>
+commerce réel, bâtiment le plus proche, n° 1367987506</title></path>
 <path fill="#E15759" d="M1774.3 1568.4L1786.3 1554.5L1775.5 1545.1L1769.2 1552.3L1767.3 1550.7L1761.5 1557.3Z"><title>café (immeuble), 3 niveaux
 2, Rue des Mouettes, Avenue Franklin-Roosevelt
 carte, n° 1367987507</title></path>
@@ -3766,9 +3766,9 @@ supposé, n° 1369404583</title></path>
 <path fill="#C9C3B8" d="M1676.9 1594.5L1678.2 1595.4L1682.8 1590.2L1687.3 1585.1L1679 1578.1L1668.4 1590.6L1674.9 1596.2Z"><title>immeuble, 3 niveaux
 30, Rue Cheikh Abdelaziz Thaalbi, Avenue Franklin-Roosevelt
 supposé, n° 1369404584</title></path>
-<path fill="#F28E2B" fill-opacity=".45" d="M1692.8 1609.7L1681.4 1599.9L1677.8 1604.3L1673.1 1600.7L1671.5 1602.6L1669.4 1601L1666.7 1604.5L1675.3 1611.7L1673 1614.4L1682.4 1622.2Z"><title>téléphonie (immeuble), 3 niveaux
+<path fill="#E15759" d="M1692.8 1609.7L1681.4 1599.9L1677.8 1604.3L1673.1 1600.7L1671.5 1602.6L1669.4 1601L1666.7 1604.5L1675.3 1611.7L1673 1614.4L1682.4 1622.2Z"><title>restaurant (immeuble), 3 niveaux
 45, Avenue Franklin Roosevelt, Avenue Franklin-Roosevelt
-supposé, n° 1369404585</title></path>
+commerce réel, bâtiment le plus proche, n° 1369404585</title></path>
 <path fill="#E15759" d="M1678 1625.4L1668.7 1617.4L1667.8 1616.7L1659.5 1626.2L1669.6 1635Z"><title>restaurant (immeuble), 4 niveaux
 43, Avenue Franklin Roosevelt, Avenue Franklin-Roosevelt
 carte, bâtiment le plus proche, n° 1369404586</title></path>
@@ -3787,7 +3787,7 @@ supposé, n° 1369404601</title></path>
 <path fill="#E15759" d="M1541.4 1758.9L1551.9 1767.4L1551.2 1768.6L1556.4 1773.7L1563.7 1765.4L1546.9 1751.7Z"><title>café (maison), 2 niveaux
 21, Avenue Franklin Roosevelt, Avenue Franklin-Roosevelt
 carte, n° 1369407156</title></path>
-<path fill="#E15759" d="M1536.9 1776.2L1548.4 1786.3L1556.9 1775L1549.6 1768.5L1547.3 1771L1543.5 1767.6Z"><title>restaurant (immeuble), 3 niveaux
+<path fill="#E15759" d="M1536.9 1776.2L1548.4 1786.3L1556.9 1775L1549.6 1768.5L1547.3 1771L1543.5 1767.6Z"><title>restaurant + restauration rapide (immeuble), 3 niveaux
 19, Avenue Franklin Roosevelt, Avenue Franklin-Roosevelt
 carte, n° 1369407157</title></path>
 <path fill="#C9C3B8" d="M1526 1788.3L1533.7 1795.3L1535 1793.9L1537.6 1796L1545.4 1786.5L1534.5 1777.1Z"><title>maison, 2 niveaux
@@ -3814,19 +3814,19 @@ supposé, n° 1369407164</title></path>
 <path fill="#E15759" d="M1565.8 1794.3L1577.3 1804L1573.9 1807.7L1581.7 1814.3L1590.3 1804.1L1570 1789.6Z"><title>restaurant (immeuble), 3 niveaux
 28, Avenue Franklin Roosevelt, Avenue Franklin-Roosevelt
 carte, n° 1369407165</title></path>
-<path fill="#C9C3B8" d="M1654.1 1723.5L1644.6 1715.8L1639.3 1722.3L1645.4 1727.2L1649 1729.9Z"><title>maison, 2 niveaux
+<path fill="#F28E2B" d="M1654.1 1723.5L1644.6 1715.8L1639.3 1722.3L1645.4 1727.2L1649 1729.9Z"><title>magasin (maison), 2 niveaux
 6, Rue Fattouma Bourguiba, Avenue Franklin-Roosevelt
-supposé, n° 1369407166</title></path>
-<path fill="#9ACD32" fill-opacity=".45" d="M1645.2 1713.5L1637.2 1706.6L1630.2 1714.7L1638.2 1721.6Z"><title>salle de sport (maison), 1 niveau
+commerce réel, bâtiment le plus proche, n° 1369407166</title></path>
+<path fill="#E15759" d="M1645.2 1713.5L1637.2 1706.6L1630.2 1714.7L1638.2 1721.6Z"><title>restaurant (maison), 1 niveau
 44, Avenue Franklin Roosevelt, Avenue Franklin-Roosevelt
-supposé, n° 1369407167</title></path>
-<path fill="#F28E2B" fill-opacity=".45" d="M1614.4 1780.7L1633.2 1796.1L1642.4 1783.4L1623.7 1768.9Z"><title>boucherie (immeuble), 3 niveaux
+commerce réel, bâtiment le plus proche, n° 1369407167</title></path>
+<path fill="#F28E2B" d="M1614.4 1780.7L1633.2 1796.1L1642.4 1783.4L1623.7 1768.9Z"><title>bureau (immeuble), 3 niveaux
 43, Avenue de la République, Front de mer
-supposé, n° 1369407168</title></path>
+commerce réel, bâtiment le plus proche, n° 1369407168</title></path>
 <path fill="#C9C3B8" d="M1601.1 1795.5L1612.4 1804.8L1611 1806.6L1620.4 1814.3L1624.7 1809.1L1627 1811.8L1629.2 1809.2L1630.6 1810.4L1632.9 1807L1630 1804.6L1633.2 1799.6L1612.2 1782.2Z"><title>immeuble, 3 niveaux
 41, Avenue de la République, Front de mer
 supposé, n° 1369407169</title></path>
-<path fill="#E15759" d="M2027.8 1340.4L2017.8 1351.4L2034.9 1364.7L2040.9 1361.2L2045 1365.2L2055.1 1359.6L2049.2 1354.4L2047.5 1355.8Z"><title>restaurant (immeuble), 5 niveaux
+<path fill="#E15759" d="M2027.8 1340.4L2017.8 1351.4L2034.9 1364.7L2040.9 1361.2L2045 1365.2L2055.1 1359.6L2049.2 1354.4L2047.5 1355.8Z"><title>restaurant + café (immeuble), 5 niveaux
 67, Avenue de la République, Front de mer
 carte, n° 1369407170</title></path>
 <path fill="#C9C3B8" d="M2017.1 1369.3L2018.9 1370.6L2027.5 1360.5L2008.9 1344.6L1999.7 1354L2002.7 1356.9L2005.5 1353.7L2013 1360L2009.7 1363.9L2006.4 1367.8L2012.8 1373.4Z"><title>immeuble, 5 niveaux
@@ -3853,9 +3853,9 @@ supposé, n° 1369407178</title></path>
 <path fill="#C9C3B8" d="M1827.1 1264.7L1826 1263.7L1827.8 1261.7L1816.2 1251.6L1793.8 1277.4L1806.5 1288.4Z"><title>immeuble, 3 niveaux
 8, Rue de Paris, Casino
 supposé, n° 1369407179</title></path>
-<path fill="#C9C3B8" d="M1792.6 1266.2L1783.6 1259.6L1779.8 1264.8L1777.1 1262.8L1770.3 1272L1782 1280.6Z"><title>immeuble, 3 niveaux
+<path fill="#EDC948" d="M1792.6 1266.2L1783.6 1259.6L1779.8 1264.8L1777.1 1262.8L1770.3 1272L1782 1280.6Z"><title>jardin d'enfants + école (immeuble), 3 niveaux
 5, Rue de Paris, Casino
-supposé, n° 1369407180</title></path>
+commerce réel, bâtiment le plus proche, n° 1369407180</title></path>
 <path fill="#C9C3B8" d="M1766.1 1244.4L1768.4 1245.8L1759.8 1259.2L1764.9 1262.4L1762.9 1265.5L1768.5 1269L1777.5 1255L1773.5 1252.4L1775.5 1249.3L1780.2 1252.3L1796.5 1226.8L1783 1218.1Z"><title>immeuble, 4 niveaux
 58, Avenue Habib Bourguiba, Casino
 supposé, n° 1369407181</title></path>
@@ -3865,9 +3865,9 @@ supposé, n° 1369407182</title></path>
 <path fill="#C9C3B8" d="M1753.1 1313.1L1764.9 1300.4L1764 1299.6L1768.9 1294.4L1764.2 1290.1L1747.6 1308Z"><title>maison, 1 niveau
 1, Rue de Paris, Casino
 supposé, n° 1369407183</title></path>
-<path fill="#C9C3B8" d="M1764 1357.5L1770.6 1349.8L1752.5 1334L1746.5 1340.9L1747.7 1342L1745.1 1345.1L1745.9 1346.2L1742.4 1350.3L1741.4 1351.7L1757 1365.2Z"><title>immeuble, 3 niveaux
+<path fill="#E15759" d="M1764 1357.5L1770.6 1349.8L1752.5 1334L1746.5 1340.9L1747.7 1342L1745.1 1345.1L1745.9 1346.2L1742.4 1350.3L1741.4 1351.7L1757 1365.2Z"><title>restaurant (immeuble), 3 niveaux
 2, Avenue Pasteur, Casino
-supposé, n° 1369407184</title></path>
+commerce réel, bâtiment le plus proche, n° 1369407184</title></path>
 <path fill="#C9C3B8" d="M1760.6 1316.5L1769.2 1323.7L1779.3 1311.5L1770.7 1304.3Z"><title>maison, 2 niveaux
 2, Rue de Paris, Casino
 supposé, n° 1369407185</title></path>
@@ -3892,7 +3892,7 @@ supposé, n° 1369407867</title></path>
 <path fill="#C9C3B8" d="M1824.3 1519.7L1833.9 1510.6L1831.3 1508L1829.2 1509.7L1821.9 1503.6L1815 1511.3Z"><title>maison, 2 niveaux
 55, Avenue de la République, Avenue Franklin-Roosevelt
 supposé, n° 1369407868</title></path>
-<path fill="#E15759" d="M1777.2 1537L1784 1542.7L1784.6 1542.2L1788.3 1545.1L1789.2 1544.1L1794.9 1548.4L1804.8 1539.7L1802.4 1537.4L1805 1534.4L1790.6 1521.6Z"><title>restaurant (immeuble), 3 niveaux
+<path fill="#E15759" d="M1777.2 1537L1784 1542.7L1784.6 1542.2L1788.3 1545.1L1789.2 1544.1L1794.9 1548.4L1804.8 1539.7L1802.4 1537.4L1805 1534.4L1790.6 1521.6Z"><title>restaurant + bar (immeuble), 3 niveaux
 64, Avenue Franklin Roosevelt, Avenue Franklin-Roosevelt
 carte, n° 1369407869</title></path>
 <path fill="#C9C3B8" d="M1796.6 1526.9L1805 1534.4L1804 1535.7L1804.8 1536.3L1806.3 1537.4L1822.1 1522L1819.2 1518.7L1811.3 1526.5L1807.1 1523L1810 1519.1L1806.2 1515.7Z"><title>immeuble, 3 niveaux
@@ -3934,9 +3934,9 @@ supposé, n° 1369407881</title></path>
 <path fill="#E15759" d="M1712.8 1596.6L1707.1 1591.8L1695.4 1606.3L1700.9 1610.9Z"><title>restaurant (immeuble), 4 niveaux
 49, Avenue Franklin Roosevelt, Avenue Franklin-Roosevelt
 carte, n° 1369407882</title></path>
-<path fill="#F28E2B" fill-opacity=".45" d="M1639.5 1642.2L1655 1655.4L1666.3 1642.1L1655.7 1633.1L1653.3 1635.9L1652 1635L1649 1638.6L1650.7 1640L1648.6 1642.5L1643.2 1637.8Z"><title>coiffeur (immeuble), 3 niveaux
+<path fill="#E15759" d="M1639.5 1642.2L1655 1655.4L1666.3 1642.1L1655.7 1633.1L1653.3 1635.9L1652 1635L1649 1638.6L1650.7 1640L1648.6 1642.5L1643.2 1637.8Z"><title>café (immeuble), 3 niveaux
 41, Avenue Franklin Roosevelt, Avenue Franklin-Roosevelt
-supposé, n° 1369407883</title></path>
+commerce réel, bâtiment le plus proche, n° 1369407883</title></path>
 <path fill="#C9C3B8" d="M1590.9 1600.6L1585.8 1607.2L1597.3 1616.2L1604.7 1606.8L1596.1 1599.9L1593.7 1602.9Z"><title>maison, 2 niveaux
 sans adresse, Centre, avenue Habib-Bourguiba
 supposé, n° 1369407884</title></path>
@@ -3946,7 +3946,7 @@ supposé, n° 1369778920</title></path>
 <path fill="#C9C3B8" d="M850.5 2088.6L852 2090.6L852.6 2090.2L854.6 2092.7L851.9 2094.8L855.6 2099.7L857 2098.6L858.8 2100.5L857.2 2101.5L861.2 2106.8L863.8 2104.1L866.2 2107.2L872.1 2102.8L865.3 2093.9L871.7 2089L872.6 2090.2L873.8 2089.3L875.1 2090.6L876.2 2091.1L877.5 2090.6L877.9 2089.3L877.3 2087.9L879.2 2086.4L878 2084.5L880.1 2082.8L885.9 2078.4L882.5 2073.8L884.9 2071.9L881.9 2067.9L879 2070.2L878.1 2069.1L871.8 2073.9L873 2075.4L867.3 2079.7L865.9 2077.9L859.9 2082.5L861.1 2084.1L859.1 2085.6L857.4 2083.3Z"><title>immeuble, 4 niveaux
 2, Rue de Palerme, Petite Sicile
 supposé, n° 1369778921</title></path>
-<path fill="#E15759" d="M873.6 2118.1L872.3 2126.5L872.6 2134.8L899.7 2155.8L903.1 2156.9L905.3 2156.8L907.9 2155.2L914.8 2147.9L913.4 2146.9L920.8 2138.7L922.2 2139.4L938.4 2122.7L936.7 2121.5L940.4 2117.9L932.3 2110.4L920.1 2121.4L906.3 2107.1L900.3 2107.1L891.7 2109.3L887 2110.3L881.5 2112.8L876.9 2115.3Z"><title>café (immeuble), 4 niveaux
+<path fill="#E15759" d="M873.6 2118.1L872.3 2126.5L872.6 2134.8L899.7 2155.8L903.1 2156.9L905.3 2156.8L907.9 2155.2L914.8 2147.9L913.4 2146.9L920.8 2138.7L922.2 2139.4L938.4 2122.7L936.7 2121.5L940.4 2117.9L932.3 2110.4L920.1 2121.4L906.3 2107.1L900.3 2107.1L891.7 2109.3L887 2110.3L881.5 2112.8L876.9 2115.3Z"><title>café + bureau (immeuble), 4 niveaux
 3, Avenue du 1er Juin 1955, Petite Sicile
 carte, n° 1369778923</title></path>
 <path fill="#C9C3B8" d="M990.1 2086.8L981 2077L966.7 2090.1L975.8 2100Z"><title>immeuble, 4 niveaux
@@ -3988,24 +3988,24 @@ supposé, n° 1369791462</title></path>
 <path fill="#E15759" fill-opacity=".45" d="M1706.1 1445.9L1690.6 1433L1680.7 1444.9L1696.3 1457.8Z"><title>café (immeuble), 2 niveaux
 1, Rue Ibn Khaldoun, Casino
 supposé, n° 1369791463</title></path>
-<path fill="#C9C3B8" d="M1648.9 1453L1655.7 1457.2L1660.2 1460.8L1666 1465.2L1675.1 1453.4L1673.4 1451.6L1680.1 1442.3L1683.4 1438L1681.1 1435.9L1683.8 1431.8L1687 1429.5L1695.5 1435.9L1695.4 1436.4L1706.8 1445L1719.1 1428.9L1704.9 1418L1692.7 1407.3L1678.1 1406.4L1665.8 1423.5L1661.6 1431.2Z"><title>immeuble, 4 niveaux
+<path fill="#F28E2B" d="M1648.9 1453L1655.7 1457.2L1660.2 1460.8L1666 1465.2L1675.1 1453.4L1673.4 1451.6L1680.1 1442.3L1683.4 1438L1681.1 1435.9L1683.8 1431.8L1687 1429.5L1695.5 1435.9L1695.4 1436.4L1706.8 1445L1719.1 1428.9L1704.9 1418L1692.7 1407.3L1678.1 1406.4L1665.8 1423.5L1661.6 1431.2Z"><title>magasin + bureau + café (immeuble), 4 niveaux
 46, Avenue Habib Bourguiba, Casino
-supposé, n° 1369791464</title></path>
+commerce réel, bâtiment le plus proche, n° 1369791464</title></path>
 <path fill="#E15759" fill-opacity=".45" d="M1561.9 1609.6L1583.3 1627.3L1593.4 1616.5L1581.5 1607.8L1586.5 1599.8L1582.9 1597.6L1586 1592.7L1587.9 1593.9L1591.2 1588.4L1595.9 1591.3L1592.2 1596L1602.8 1603L1610.8 1591.5L1591 1576.2L1588.6 1579.1L1582.6 1574.6Z"><title>restaurant (immeuble), 3 niveaux
 36, Avenue Habib Bourguiba, Centre, avenue Habib-Bourguiba
 supposé, n° 1369791465</title></path>
 <path fill="#F28E2B" fill-opacity=".45" d="M1569.1 1639.2L1576.9 1628.3L1570.7 1623.9L1572.1 1621.9L1562.7 1615.2L1554.7 1626.3L1562 1631.5L1560.8 1633.2Z"><title>boucherie (immeuble), 2 niveaux
 34, Avenue Habib Bourguiba, Centre, avenue Habib-Bourguiba
 supposé, n° 1369791466</title></path>
-<path fill="#C9C3B8" d="M1603.4 1629.4L1592.1 1621.7L1585.1 1631.9L1579.8 1628.3L1570.1 1642.5L1578 1647.9L1587.4 1634.2L1586.4 1633.5L1588.9 1629.9L1592.3 1632.3L1589.8 1635.8L1596 1640.1Z"><title>immeuble, 3 niveaux
+<path fill="#F28E2B" d="M1603.4 1629.4L1592.1 1621.7L1585.1 1631.9L1579.8 1628.3L1570.1 1642.5L1578 1647.9L1587.4 1634.2L1586.4 1633.5L1588.9 1629.9L1592.3 1632.3L1589.8 1635.8L1596 1640.1Z"><title>vêtements (immeuble), 3 niveaux
 1, Rue Fattouma Bourguiba, Centre, avenue Habib-Bourguiba
-supposé, n° 1369791467</title></path>
+commerce réel, bâtiment le plus proche, n° 1369791467</title></path>
 <path fill="#F28E2B" fill-opacity=".45" d="M1520.8 1700.8L1541.3 1716.1L1562.8 1691L1531.1 1667.5L1514.9 1694.7L1521.8 1699.4Z"><title>boulangerie (immeuble), 3 niveaux
 30, Avenue Habib Bourguiba, Centre, avenue Habib-Bourguiba
 supposé, n° 1369791468</title></path>
-<path fill="#2E9E5B" fill-opacity=".45" d="M1919.2 1384.6L1922.3 1381.2L1930.1 1388.1L1936.5 1380.8L1924.6 1370.3L1920 1375.5L1917.3 1373.1L1912.4 1378.6Z"><title>banque (maison), 2 niveaux
+<path fill="#E15759" d="M1919.2 1384.6L1922.3 1381.2L1930.1 1388.1L1936.5 1380.8L1924.6 1370.3L1920 1375.5L1917.3 1373.1L1912.4 1378.6Z"><title>café + bar (maison), 2 niveaux
 88, Avenue Franklin Roosevelt, Avenue Franklin-Roosevelt
-supposé, n° 1369791469</title></path>
+commerce réel, bâtiment le plus proche, n° 1369791469</title></path>
 <path fill="#C9C3B8" d="M1909.2 1249.4L1921.8 1260.9L1929.6 1252.3L1917.1 1240.8Z"><title>immeuble, 3 niveaux
 23, Rue Cheikh Abdelaziz Thaalbi, Casino
 supposé, n° 1369791470</title></path>
@@ -4045,12 +4045,12 @@ supposé, n° 1369794844</title></path>
 <path fill="#C9C3B8" d="M1375.6 1776.9L1374 1780L1373.1 1779.7L1371.7 1782.3L1366 1779.2L1364 1783.1L1376.4 1789.7L1381.5 1780Z"><title>immeuble, 4 niveaux
 11, Rue Del Jazaier, La Goulette Neuve
 supposé, n° 1369794845</title></path>
-<path fill="#F28E2B" fill-opacity=".45" d="M1438.5 1754.4L1446.7 1758.9L1447.7 1757.2L1448.7 1758L1444.5 1765.8L1452.5 1770.2L1461.7 1753.6L1444.3 1744Z"><title>téléphonie (immeuble), 2 niveaux
+<path fill="#F28E2B" d="M1438.5 1754.4L1446.7 1758.9L1447.7 1757.2L1448.7 1758L1444.5 1765.8L1452.5 1770.2L1461.7 1753.6L1444.3 1744Z"><title>coiffeur (immeuble), 2 niveaux
 29, Avenue Habib Bourguiba, Centre, avenue Habib-Bourguiba
-supposé, n° 1369794846</title></path>
-<path fill="#C9C3B8" d="M1429.7 1766.5L1446 1775.6L1448.5 1771.2L1432.1 1762.1Z"><title>maison, 2 niveaux
+commerce réel, bâtiment le plus proche, n° 1369794846</title></path>
+<path fill="#F28E2B" d="M1429.7 1766.5L1446 1775.6L1448.5 1771.2L1432.1 1762.1Z"><title>coiffeur + magasin (maison), 2 niveaux
 27, Avenue Habib Bourguiba, Centre, avenue Habib-Bourguiba
-supposé, n° 1369794847</title></path>
+commerce réel, bâtiment le plus proche, n° 1369794847</title></path>
 <path fill="#C9C3B8" d="M1433 1760.7L1439.6 1764.8L1443.9 1759.7L1437.5 1755.6Z"><title>immeuble, 3 niveaux
 2, Passage de Cordoue, Centre, avenue Habib-Bourguiba
 supposé, n° 1369794848</title></path>
@@ -4306,9 +4306,9 @@ supposé, n° 9000000024</title></path>
 <path fill="#C9C3B8" d="M1486.8 2885.1L1485.8 2885.1L1485 2885L1484.4 2884.8L1483.7 2884.4L1479.2 2881L1475.6 2880.3L1473.9 2888.5L1485.6 2891Z"><title>maison, 2 niveaux
 6, Rue des Marins, Le Bac et bord du port
 supposé, n° 9000000025</title></path>
-<path fill="#C9C3B8" d="M1482.6 2893.4L1479.8 2896.9L1483.7 2899.9L1478.1 2907.2L1485.8 2913.1L1494.1 2902.3Z"><title>maison, 1 niveau
+<path fill="#E15759" d="M1482.6 2893.4L1479.8 2896.9L1483.7 2899.9L1478.1 2907.2L1485.8 2913.1L1494.1 2902.3Z"><title>restaurant (maison), 1 niveau
 9, Rue des Voiliers, Le Bac et bord du port
-supposé, n° 9000000026</title></path>
+commerce réel, bâtiment le plus proche, n° 9000000026</title></path>
 <path fill="#E15759" d="M1471.7 2907.6L1467.9 2912.4L1471.8 2915.5L1468.6 2919.6L1471.8 2922.2L1475.2 2917.9L1479.1 2921.1L1485.3 2913.4L1477.5 2907.2L1475 2910.2Z"><title>restaurant (maison), 1 niveau
 7, Rue des Voiliers, Le Bac et bord du port
 carte, n° 9000000027</title></path>
@@ -4336,9 +4336,9 @@ supposé, n° 9000000034</title></path>
 <path fill="#E3DFD7" d="M1246.3 2181.1L1249.1 2177.7L1246.9 2175.9L1244.1 2179.3Z"><title>annexe, 1 niveau
 1, Rue de la Mosquée, Petite Sicile
 supposé, n° 9000000035</title></path>
-<path fill="#C9C3B8" d="M1121.5 2201.1L1125 2197L1114.1 2187.8L1119.4 2181.5L1115.5 2178.2L1106.7 2188.6Z"><title>immeuble, 3 niveaux
+<path fill="#F28E2B" d="M1121.5 2201.1L1125 2197L1114.1 2187.8L1119.4 2181.5L1115.5 2178.2L1106.7 2188.6Z"><title>magasin (immeuble), 3 niveaux
 7, Rue Hammadi Ben Ammar, Petite Sicile
-supposé, n° 9000000036</title></path>
+commerce réel, bâtiment le plus proche, n° 9000000036</title></path>
 <path fill="#C9C3B8" d="M1340.1 2225.8L1341.4 2223.6L1337.5 2220.1L1332.5 2225.6L1336.9 2229.5Z"><title>villa, 2 niveaux
 7, Avenue de la République, Front de mer
 supposé, n° 9000000037</title></path>
@@ -4432,9 +4432,9 @@ supposé, n° 9000000066</title></path>
 <path fill="#C9C3B8" d="M324.4 2477.7L324.7 2482.9L339.4 2482.1L339.1 2476.9Z"><title>villa, 2 niveaux
 sans adresse, Le Bac et bord du port
 supposé, n° 9000000067</title></path>
-<path fill="#C9C3B8" d="M348 2483.2L347.7 2475.7L346.1 2475.8L346 2476.4L340.3 2476.2L340.6 2483.5Z"><title>maison, 2 niveaux
+<path fill="#F28E2B" d="M348 2483.2L347.7 2475.7L346.1 2475.8L346 2476.4L340.3 2476.2L340.6 2483.5Z"><title>marché (maison), 2 niveaux
 sans adresse, Le Bac et bord du port
-supposé, n° 9000000068</title></path>
+commerce réel, bâtiment le plus proche, n° 9000000068</title></path>
 <path fill="#C9C3B8" d="M154.2 2477.7L170 2478L170.1 2472L154.3 2471.8Z"><title>villa, 1 niveau
 2, Rue du Bac, Le Bac et bord du port
 supposé, n° 9000000069</title></path>
@@ -4609,9 +4609,9 @@ supposé, n° 9000000126</title></path>
 <path fill="#F28E2B" fill-opacity=".45" d="M1397.5 1599.2L1401.9 1590.7L1392.8 1586L1388.4 1594.5Z"><title>garage automobile (immeuble), 3 niveaux
 3, Rue de l'Avenir, La Goulette Neuve
 supposé, n° 9000000127</title></path>
-<path fill="#C9C3B8" d="M1269.6 1632.4L1266.8 1637.8L1273 1641L1275.9 1635.6Z"><title>maison, 1 niveau
+<path fill="#EDC948" d="M1269.6 1632.4L1266.8 1637.8L1273 1641L1275.9 1635.6Z"><title>école (maison), 1 niveau
 sans adresse, La Goulette Neuve
-supposé, n° 9000000128</title></path>
+commerce réel, bâtiment le plus proche, n° 9000000128</title></path>
 <path fill="#C9C3B8" d="M1430.9 1624.3L1437.4 1617.6L1434.4 1614.5L1427.8 1621.3Z"><title>maison, 2 niveaux
 sans adresse, La Goulette Neuve
 supposé, n° 9000000129</title></path>
@@ -4654,9 +4654,9 @@ supposé, n° 9000000141</title></path>
 <path fill="#E3DFD7" d="M1681.6 1725L1684.8 1720.6L1682.5 1719L1679.4 1723.4Z"><title>annexe, 1 niveau
 6, Avenue de la République, Front de mer
 supposé, n° 9000000142</title></path>
-<path fill="#E15759" fill-opacity=".45" d="M1599.1 1721.8L1586.7 1711.6L1583.9 1715L1588.2 1718.5L1584.6 1722.9L1592.8 1729.5Z"><title>café (immeuble), 3 niveaux
+<path fill="#E15759" d="M1599.1 1721.8L1586.7 1711.6L1583.9 1715L1588.2 1718.5L1584.6 1722.9L1592.8 1729.5Z"><title>restaurant (immeuble), 3 niveaux
 29, Avenue Franklin Roosevelt, Avenue Franklin-Roosevelt
-supposé, n° 9000000143</title></path>
+commerce réel, bâtiment le plus proche, n° 9000000143</title></path>
 <path fill="#E3DFD7" d="M1571.3 1724.2L1574.5 1719.2L1569.1 1715.7L1565.8 1720.7Z"><title>annexe, 1 niveau
 sans adresse, Avenue Franklin-Roosevelt
 supposé, n° 9000000144</title></path>
@@ -4711,9 +4711,9 @@ supposé, n° 9000000160</title></path>
 <path fill="#C9C3B8" d="M1785.1 1010L1788.8 1003.4L1778.8 997.8L1775.1 1004.5Z"><title>maison, 2 niveaux
 8, Rue du Canal, Khereddine
 supposé, n° 9000000161</title></path>
-<path fill="#E15759" fill-opacity=".45" d="M1914.2 1017.4L1912.4 1025.7L1919.6 1030.4L1926.9 1019.2L1921.2 1015.6L1927.2 1016.8L1928.5 1010.9L1924 1008.1L1924.9 1004.3L1920.1 1001.3L1918.2 1000.9L1914.1 998.2L1908.9 1006.4L1908.7 1007.1L1902 1017.5L1910.2 1022.8L1910.6 1022.9Z"><title>restaurant (immeuble), 3 niveaux
+<path fill="#E15759" d="M1914.2 1017.4L1912.4 1025.7L1919.6 1030.4L1926.9 1019.2L1921.2 1015.6L1927.2 1016.8L1928.5 1010.9L1924 1008.1L1924.9 1004.3L1920.1 1001.3L1918.2 1000.9L1914.1 998.2L1908.9 1006.4L1908.7 1007.1L1902 1017.5L1910.2 1022.8L1910.6 1022.9Z"><title>café (immeuble), 3 niveaux
 70, Avenue Habib Bourguiba, Khereddine
-supposé, n° 9000000162</title></path>
+commerce réel, bâtiment le plus proche, n° 9000000162</title></path>
 <path fill="#E3DFD7" d="M1833.8 1037.1L1835.7 1034.3L1832.8 1032.3L1830.8 1035.1Z"><title>annexe, 1 niveau
 sans adresse, Khereddine
 supposé, n° 9000000163</title></path>
@@ -4900,15 +4900,15 @@ supposé, n° 9000000223</title></path>
 <path fill="#C9C3B8" d="M2186 716.2L2177.9 711.4L2171.2 722.6L2174 724.3L2171.8 728L2176.5 730.8L2179.3 726.2L2183.6 728.8L2186.7 723.5L2183 721.3Z"><title>villa, 2 niveaux
 36, Rue Ali Belhouane, Khereddine
 supposé, n° 9000000224</title></path>
-<path fill="#2E9E5B" d="M2085 741.3L2085.1 738.6L2085.4 738.6L2085.6 734L2086.9 731.1L2076.6 726.6L2090.1 727.3L2091 727.7L2091.3 721.1L2096.8 708.8L2090.6 705L2090 706.3L2086.4 706.1L2078.3 702.6L2074.4 709L2068.5 722.3L2070.5 723.2L2065.6 734.3L2072.4 737.3L2072.2 741.3L2073.7 742L2073.5 745.7L2081.4 749.2Z"><title>banque (immeuble), 5 niveaux
+<path fill="#2E9E5B" d="M2085 741.3L2085.1 738.6L2085.4 738.6L2085.6 734L2086.9 731.1L2076.6 726.6L2090.1 727.3L2091 727.7L2091.3 721.1L2096.8 708.8L2090.6 705L2090 706.3L2086.4 706.1L2078.3 702.6L2074.4 709L2068.5 722.3L2070.5 723.2L2065.6 734.3L2072.4 737.3L2072.2 741.3L2073.7 742L2073.5 745.7L2081.4 749.2Z"><title>banque + restauration rapide (immeuble), 5 niveaux
 90, Avenue Habib Bourguiba, Khereddine
 carte, n° 9000000225</title></path>
 <path fill="#C9C3B8" d="M2110.8 728.5L2102.7 723.9L2100.2 728.4L2093 724.5L2089.8 730.1L2105 738.7Z"><title>maison, 1 niveau
 sans adresse, Khereddine
 supposé, n° 9000000226</title></path>
-<path fill="#C9C3B8" d="M2116.5 725L2110.4 739.2L2120.9 743.7L2127 729.6Z"><title>villa, 2 niveaux
+<path fill="#E15759" d="M2116.5 725L2110.4 739.2L2120.9 743.7L2127 729.6Z"><title>restaurant (villa), 2 niveaux
 10, Rue Ibrahim Ibn El Aghleb, Khereddine
-supposé, n° 9000000227</title></path>
+commerce réel, bâtiment le plus proche, n° 9000000227</title></path>
 <path fill="#C9C3B8" d="M2024.6 719.6L2020.5 726.8L2013.6 722.9L2004.2 739.6L2007.7 741.5L2006.4 743.7L2011 746.3L2012.1 744.2L2026.4 752.3L2030.5 745.1L2022.7 740.7L2021.4 743L2017.8 741L2024.4 729.2L2033.9 734.5L2038 727.1Z"><title>immeuble, 2 niveaux
 95, Avenue Habib Bourguiba, Khereddine
 supposé, n° 9000000228</title></path>
@@ -5005,9 +5005,9 @@ supposé, n° 9000000258</title></path>
 <path fill="#C9C3B8" d="M2188.1 670.8L2194.4 658.5L2180.8 651.6L2174.6 663.9Z"><title>immeuble, 3 niveaux
 37, Rue Ali Belhouane, Khereddine
 supposé, n° 9000000259</title></path>
-<path fill="#E15759" fill-opacity=".45" d="M2115.8 655.5L2111.8 663.4L2129.7 672.4L2138.3 655.4L2121.7 647L2117.1 656.2Z"><title>restauration rapide (immeuble), 3 niveaux
+<path fill="#E15759" d="M2115.8 655.5L2111.8 663.4L2129.7 672.4L2138.3 655.4L2121.7 647L2117.1 656.2Z"><title>café (immeuble), 3 niveaux
 94, Avenue Habib Bourguiba, Khereddine
-supposé, n° 9000000260</title></path>
+commerce réel, bâtiment le plus proche, n° 9000000260</title></path>
 <path fill="#E15759" d="M2052.2 669.8L2070.6 680.7L2081.6 662.2L2063.3 651.2Z"><title>café (immeuble), 3 niveaux
 103, Avenue Habib Bourguiba, Khereddine
 carte, n° 9000000261</title></path>
@@ -5071,9 +5071,9 @@ supposé, n° 9000000281</title></path>
 <path fill="#E3DFD7" d="M1973 788L1971.4 792.7L1977.8 794.9L1979.4 790.2Z"><title>annexe, 1 niveau
 sans adresse, Khereddine
 supposé, n° 9000000282</title></path>
-<path fill="#C9C3B8" d="M1989 781.7L1993.2 783.6L1986.1 798.7L1980.2 795.9L1978.8 799L1994.3 806.3L2000.4 793.2L2006.3 795.9L2012.4 782.9L1992.8 773.6Z"><title>immeuble, 3 niveaux
+<path fill="#E15759" d="M1989 781.7L1993.2 783.6L1986.1 798.7L1980.2 795.9L1978.8 799L1994.3 806.3L2000.4 793.2L2006.3 795.9L2012.4 782.9L1992.8 773.6Z"><title>café (immeuble), 3 niveaux
 91, Avenue Habib Bourguiba, Khereddine
-supposé, n° 9000000283</title></path>
+commerce réel, bâtiment le plus proche, n° 9000000283</title></path>
 <path fill="#C9C3B8" d="M1977 783.8L1982.8 774L1979.2 771.8L1980.3 769.9L1975.6 767.2L1968.7 778.9Z"><title>maison, 2 niveaux
 2, Rue du Docteur Skolly, Khereddine
 supposé, n° 9000000284</title></path>
@@ -5278,7 +5278,7 @@ supposé, n° 9000000350</title></path>
 <path fill="#C9C3B8" d="M2052.3 618.4L2049.5 624.6L2056.2 627.7L2059 621.5Z"><title>villa, 1 niveau
 40, Rue Abou El Kacem Chebbi, Khereddine
 supposé, n° 9000000351</title></path>
-<path fill="#F28E2B" d="M2147.3 624.2L2136.2 617.4L2124 637L2135.1 643.8Z"><title>coiffeur (immeuble), 3 niveaux
+<path fill="#F28E2B" d="M2147.3 624.2L2136.2 617.4L2124 637L2135.1 643.8Z"><title>coiffeur + restaurant + café (immeuble), 3 niveaux
 96, Avenue Habib Bourguiba, Khereddine
 carte, bâtiment le plus proche, n° 9000000352</title></path>
 <path fill="#E15759" d="M2073 631.6L2069.3 641.3L2089 648.6L2091.9 640.9L2092.3 641L2095.6 632.4L2098.1 633.3L2101.8 623.3L2096.3 621.2L2097.6 617.7L2085.4 613.1L2083 619.6L2088 621.5L2085.9 627.1L2080 624.9L2077 633.1Z"><title>restaurant (immeuble), 2 niveaux
@@ -5305,27 +5305,27 @@ supposé, n° 9000000359</title></path>
 <path fill="#C9C3B8" d="M2248.5 648L2240 643L2238.5 645.7L2235.3 643.9L2225.4 661L2237 667.7Z"><title>immeuble, 3 niveaux
 7, Rue Imam El Ghazali, Khereddine
 supposé, n° 9000000360</title></path>
-<path fill="#C9C3B8" d="M2184.3 591.4L2180.1 585.6L2178.4 584.8L2172.6 588.9L2177.6 596.1Z"><title>villa, 1 niveau
+<path fill="#E83E8C" d="M2184.3 591.4L2180.1 585.6L2178.4 584.8L2172.6 588.9L2177.6 596.1Z"><title>dentiste + restauration rapide (villa), 1 niveau
 2, Rue Aziza Othmana, Khereddine
-supposé, n° 9000000361</title></path>
+commerce réel, bâtiment le plus proche, n° 9000000361</title></path>
 <path fill="#C9C3B8" d="M2170.5 606.9L2174 600.5L2166.7 596.4L2163.2 602.8Z"><title>maison, 1 niveau
 sans adresse, Khereddine
 supposé, n° 9000000362</title></path>
-<path fill="#C9C3B8" d="M2091.1 593.8L2075 584.5L2070.3 592.5L2067.1 590.7L2064 596L2083.4 607.2Z"><title>immeuble, 2 niveaux
+<path fill="#F28E2B" d="M2091.1 593.8L2075 584.5L2070.3 592.5L2067.1 590.7L2064 596L2083.4 607.2Z"><title>vêtements (immeuble), 2 niveaux
 4, Rue Imam El Ghazali, Khereddine
-supposé, n° 9000000363</title></path>
+commerce réel, bâtiment le plus proche, n° 9000000363</title></path>
 <path fill="#C9C3B8" d="M2073.3 607.6L2065.9 602.1L2055.2 616.6L2067.3 625.5L2080.2 608.1L2075.5 604.6Z"><title>immeuble, 3 niveaux
 42, Rue Abou El Kacem Chebbi, Khereddine
 supposé, n° 9000000364</title></path>
-<path fill="#E15759" fill-opacity=".45" d="M2097.7 599.2L2089.7 611.2L2102.3 619.8L2110.4 607.8Z"><title>restaurant (immeuble), 3 niveaux
+<path fill="#F28E2B" d="M2097.7 599.2L2089.7 611.2L2102.3 619.8L2110.4 607.8Z"><title>pâtisserie (immeuble), 3 niveaux
 109, Avenue Habib Bourguiba, Khereddine
-supposé, n° 9000000365</title></path>
+commerce réel, bâtiment le plus proche, n° 9000000365</title></path>
 <path fill="#C9C3B8" d="M2038.4 610L2027.6 604.4L2022.9 613.5L2033.8 619.1Z"><title>immeuble, 3 niveaux
 35, Rue Abou El Kacem Chebbi, Khereddine
 supposé, n° 9000000366</title></path>
-<path fill="#C9C3B8" d="M2003.5 618.7L2008.5 621.9L2018.1 606.8L2006.6 599.6L2003.9 603.9L1991.6 596.2L1984.2 608.9L1975.2 624.6L1977.9 626.3L1979.7 623.4L1994.6 632.7Z"><title>immeuble, 3 niveaux
+<path fill="#B07AA1" d="M2003.5 618.7L2008.5 621.9L2018.1 606.8L2006.6 599.6L2003.9 603.9L1991.6 596.2L1984.2 608.9L1975.2 624.6L1977.9 626.3L1979.7 623.4L1994.6 632.7Z"><title>hôtel (immeuble), 3 niveaux
 24, Rue de la Gare, Khereddine
-supposé, n° 9000000367</title></path>
+commerce réel, bâtiment le plus proche, n° 9000000367</title></path>
 <path fill="#C9C3B8" d="M2047.9 598.4L2037 591.6L2031.8 599.8L2042.7 606.6Z"><title>immeuble, 3 niveaux
 37, Rue Abou El Kacem Chebbi, Khereddine
 supposé, n° 9000000368</title></path>
@@ -5368,16 +5368,16 @@ carte, terrain autour, n° 9000000380</title></path>
 <path fill="#C9C3B8" d="M2043.3 546.9L2048.1 539.6L2031.4 528.8L2026.7 536.1Z"><title>villa, 2 niveaux
 1, Rue Imam El Ghazali, Khereddine
 supposé, n° 9000000381</title></path>
-<path fill="#C9C3B8" d="M2078.1 545.7L2082.3 548.9L2093 535.2L2059.9 509.8L2063.9 504.8L2052.8 496.2L2039 514L2035.2 520.9L2051.2 533.2L2054.2 529.3L2059.8 533.5L2055 539.7L2053.5 538.5L2047.4 546.4L2055.1 552.3L2059.9 546L2071.2 554.7Z"><title>immeuble, 4 niveaux
+<path fill="#E15759" d="M2078.1 545.7L2082.3 548.9L2093 535.2L2059.9 509.8L2063.9 504.8L2052.8 496.2L2039 514L2035.2 520.9L2051.2 533.2L2054.2 529.3L2059.8 533.5L2055 539.7L2053.5 538.5L2047.4 546.4L2055.1 552.3L2059.9 546L2071.2 554.7Z"><title>café (immeuble), 4 niveaux
 12, Avenue Mohamed V, Khereddine
-supposé, n° 9000000382</title></path>
+commerce réel, bâtiment le plus proche, n° 9000000382</title></path>
 <path fill="#8C6D5A" d="M1976.1 521.4L1972.6 526.3L1982.3 533.2L1985.7 528.3Z"><title>usine (entrepôt), 1 niveau
 sans adresse, Khereddine
 carte, terrain autour, n° 9000000383</title></path>
 <path fill="#8C6D5A" d="M2009.6 508.4L2014.2 511L2026.5 489.4L2021.9 486.8Z"><title>usine (entrepôt), 1 niveau
 11, Rue de la Gare, Khereddine
 carte, terrain autour, n° 9000000384</title></path>
-<path fill="#8C6D5A" d="M1605.7 489.8L1602.9 478.4L1587.1 482.3L1588 486L1584.6 486.9L1585.8 491.4L1580.3 492.8L1581.6 497.7L1576.2 499L1577.8 505.8L1597.4 500.9L1595.3 492.4Z"><title>usine (entrepôt), 4 niveaux
+<path fill="#8C6D5A" d="M1605.7 489.8L1602.9 478.4L1587.1 482.3L1588 486L1584.6 486.9L1585.8 491.4L1580.3 492.8L1581.6 497.7L1576.2 499L1577.8 505.8L1597.4 500.9L1595.3 492.4Z"><title>usine + école (entrepôt), 4 niveaux
 1, Rue Hippocrate, Khereddine
 carte, terrain autour, n° 9000000385</title></path>
 <path fill="#8C6D5A" d="M1547 574.6L1550.5 573.7L1552.7 570.1L1552.2 568.1L1549 568.9Z"><title>usine (annexe), 1 niveau
@@ -5428,7 +5428,7 @@ carte, terrain autour, n° 9000000400</title></path>
 <path fill="#8C6D5A" d="M1483.5 477.8L1486.4 471.1L1479.9 468.2L1477 474.9Z"><title>usine (entrepôt), 1 niveau
 18, Rue de Socrate, Khereddine
 carte, terrain autour, n° 9000000401</title></path>
-<path fill="#8C6D5A" d="M1439.2 449.9L1417.2 484.1L1432.1 493.6L1454.1 459.5Z"><title>usine (entrepôt), 5 niveaux
+<path fill="#8C6D5A" d="M1439.2 449.9L1417.2 484.1L1432.1 493.6L1454.1 459.5Z"><title>usine + université (entrepôt), 5 niveaux
 sans adresse, Khereddine
 carte, terrain autour, n° 9000000402</title></path>
 <path fill="#8C6D5A" d="M1364.8 439.9L1352.2 459.7L1374.8 474L1387.4 454.2Z"><title>usine (entrepôt), 2 niveaux
@@ -5449,7 +5449,7 @@ carte, terrain autour, n° 9000000407</title></path>
 <path fill="#8C6D5A" d="M1510.8 439L1498.6 429.6L1483.2 417.4L1473.7 410.5L1471.7 409.8L1470.5 409.9L1467.1 410.8L1463.9 413.5L1463 415.1L1462.4 415.7L1461.8 416.1L1460.8 416.6L1459 419L1502 450.8Z"><title>usine (entrepôt), 3 niveaux
 2, Rue Pythagore, Khereddine
 carte, terrain autour, n° 9000000408</title></path>
-<path fill="#8C6D5A" d="M1406.6 427.6L1390.3 416.9L1388.3 420.1L1384.8 417.7L1382.3 421.4L1379.5 419.5L1374.8 426.6L1396.7 442.5Z"><title>usine (entrepôt), 4 niveaux
+<path fill="#8C6D5A" d="M1406.6 427.6L1390.3 416.9L1388.3 420.1L1384.8 417.7L1382.3 421.4L1379.5 419.5L1374.8 426.6L1396.7 442.5Z"><title>usine + salle des fêtes (entrepôt), 4 niveaux
 1, Impasse Euclide, Khereddine
 carte, terrain autour, n° 9000000409</title></path>
 <path fill="#8C6D5A" d="M1645.1 427.7L1651.9 422.2L1655.6 416.3L1641.1 407.3L1635 412.2L1615 444.1L1608.7 449.2L1607.3 451.4L1605.4 453L1603.7 455.7L1618.8 465.1L1623.7 461.1L1625.6 458.2L1629.4 455.1L1632.3 450.5L1637.6 446.2L1639.5 443.2L1637.2 440.4Z"><title>usine (entrepôt), 5 niveaux
@@ -5524,10 +5524,10 @@ carte, terrain autour, n° 9000000432</title></path>
 <path fill="#8C6D5A" d="M1210.3 402L1225.5 411.6L1247.1 377L1231.9 367.5Z"><title>usine (entrepôt), 5 niveaux
 sans adresse, Khereddine
 carte, terrain autour, n° 9000000433</title></path>
-<path fill="#8C6D5A" d="M1135.9 391.5L1124 384.7L1123.3 385.3L1118 393.4L1104.4 412.4L1101.6 417.3L1106.4 420L1105.8 421.2L1115.7 426.8Z"><title>usine (entrepôt), 5 niveaux
+<path fill="#8C6D5A" d="M1135.9 391.5L1124 384.7L1123.3 385.3L1118 393.4L1104.4 412.4L1101.6 417.3L1106.4 420L1105.8 421.2L1115.7 426.8Z"><title>usine + université (entrepôt), 5 niveaux
 2, Impasse Diogène, Khereddine
 carte, terrain autour, n° 9000000434</title></path>
-<path fill="#8C6D5A" d="M1315.3 392.1L1313 390.7L1325.4 370.6L1310.6 361.5L1302.6 372.5L1288.5 395.3L1306.6 406.3Z"><title>usine (entrepôt), 4 niveaux
+<path fill="#8C6D5A" d="M1315.3 392.1L1313 390.7L1325.4 370.6L1310.6 361.5L1302.6 372.5L1288.5 395.3L1306.6 406.3Z"><title>usine + vêtements (entrepôt), 4 niveaux
 16, Rue de Socrate, Khereddine
 carte, terrain autour, n° 9000000435</title></path>
 <path fill="#8C6D5A" d="M1284.7 388.3L1284.3 387.9L1284.1 387.4L1284 386.8L1284.1 386.3L1284.3 385.8L1289 379L1288.6 379.1L1288 379.1L1287.5 378.9L1287 378.5L1286.7 378.1L1286.5 377.5L1286.1 377.2L1286.5 376.7L1286.8 375.9L1288.7 373.1L1301.4 352.8L1286.4 343.5L1277.4 355.9L1263.5 378L1278.8 387.5L1277 390.3L1281.7 393.2Z"><title>usine (entrepôt), 5 niveaux
@@ -5581,7 +5581,7 @@ carte, terrain autour, n° 9000000451</title></path>
 <path fill="#8C6D5A" d="M1092.8 347.3L1085.4 343.3L1083.7 346.5L1085.9 347.7L1083.5 352.1L1092.8 357.1L1095.1 352.9L1091 350.7Z"><title>usine (entrepôt), 1 niveau
 10, Rue Platon, Khereddine
 carte, terrain autour, n° 9000000452</title></path>
-<path fill="#8C6D5A" d="M1095.2 408.5L1094.9 407.9L1094.8 407.2L1094.8 406.5L1095 405.8L1095.4 405.2L1097.2 402.7L1095.3 401.6L1097 398.7L1094.3 397.1L1108.7 372.6L1093.7 363.8L1086.9 375.5L1082.6 373L1090.4 359.7L1074.1 350.1L1054.1 384.3L1069.1 393.1L1073.3 386L1076.8 388.1L1071.9 396.5L1094.5 409.7Z"><title>usine (entrepôt), 4 niveaux
+<path fill="#8C6D5A" d="M1095.2 408.5L1094.9 407.9L1094.8 407.2L1094.8 406.5L1095 405.8L1095.4 405.2L1097.2 402.7L1095.3 401.6L1097 398.7L1094.3 397.1L1108.7 372.6L1093.7 363.8L1086.9 375.5L1082.6 373L1090.4 359.7L1074.1 350.1L1054.1 384.3L1069.1 393.1L1073.3 386L1076.8 388.1L1071.9 396.5L1094.5 409.7Z"><title>usine + agence immobilière (entrepôt), 4 niveaux
 1, Impasse Diogène, Khereddine
 carte, terrain autour, n° 9000000453</title></path>
 <path fill="#8C6D5A" d="M1052.1 376L1048.9 374L1046.9 377.4L1050.1 379.3Z"><title>usine (annexe), 1 niveau
@@ -5677,7 +5677,7 @@ carte, terrain autour, n° 9000000483</title></path>
 <path fill="#8C6D5A" d="M1094.4 54L1080.2 45.5L1059.8 79.1L1074 87.7Z"><title>usine (entrepôt), 6 niveaux
 sans adresse, Khereddine
 carte, terrain autour, n° 9000000484</title></path>
-<path fill="#8C6D5A" d="M911.3 88.2L914.7 90L917.7 84.5L906 78L896.5 95.3L904.8 99.9Z"><title>usine (entrepôt), 2 niveaux
+<path fill="#8C6D5A" d="M911.3 88.2L914.7 90L917.7 84.5L906 78L896.5 95.3L904.8 99.9Z"><title>usine + magasin (entrepôt), 2 niveaux
 9, Rue Platon, Khereddine
 carte, terrain autour, n° 9000000485</title></path>
 <path fill="#8C6D5A" d="M1001.8 100L1020.5 112.3L1032.3 94.4L1010.3 79.8L1001.3 93.3L1004.7 95.6Z"><title>usine (entrepôt), 5 niveaux
@@ -5725,7 +5725,7 @@ carte, terrain autour, n° 9000000499</title></path>
 <path fill="#8C6D5A" d="M1203.1 129.5L1191.9 147.1L1215 161.8L1223.2 148.9L1221 147.5L1224 142.8Z"><title>usine (entrepôt), 4 niveaux
 sans adresse, Khereddine
 carte, terrain autour, n° 9000000500</title></path>
-<path fill="#8C6D5A" d="M1272.4 143.1L1286.7 152.8L1297.5 137L1283.2 127.3Z"><title>usine (entrepôt), 4 niveaux
+<path fill="#8C6D5A" d="M1272.4 143.1L1286.7 152.8L1297.5 137L1283.2 127.3Z"><title>usine + jardin d'enfants (entrepôt), 4 niveaux
 5, Rue Ibn El Nafis, Khereddine
 carte, terrain autour, n° 9000000501</title></path>
 <path fill="#8C6D5A" d="M1195.3 121.4L1179.5 112L1158.8 146.9L1174.6 156.2Z"><title>usine (entrepôt), 2 niveaux
@@ -5848,7 +5848,7 @@ carte, terrain autour, n° 9000000540</title></path>
 <path fill="#8C6D5A" d="M1425 165.1L1420.5 171.5L1424.4 174.3L1429 168Z"><title>usine (annexe), 1 niveau
 19, Rue des Usines, Khereddine
 carte, terrain autour, n° 9000000541</title></path>
-<path fill="#8C6D5A" d="M1345.4 170.7L1334.3 187.1L1350.2 197.9L1362 180.4L1359 178.4L1370.6 161.1L1368.9 160L1368.4 160.7L1357.7 153.5L1351.8 162.2L1347.7 159.4L1342.5 167.1L1353.1 174.2L1354.5 172.2L1356.4 173.5L1354.3 176.7Z"><title>usine (entrepôt), 5 niveaux
+<path fill="#8C6D5A" d="M1345.4 170.7L1334.3 187.1L1350.2 197.9L1362 180.4L1359 178.4L1370.6 161.1L1368.9 160L1368.4 160.7L1357.7 153.5L1351.8 162.2L1347.7 159.4L1342.5 167.1L1353.1 174.2L1354.5 172.2L1356.4 173.5L1354.3 176.7Z"><title>usine + jardin d'enfants (entrepôt), 5 niveaux
 11, Rue Ibn El Nafis, Khereddine
 carte, terrain autour, n° 9000000542</title></path>
 <path fill="#8C6D5A" d="M1325.7 157.5L1316.2 170L1327.9 179L1337.5 166.5Z"><title>usine (entrepôt), 3 niveaux
@@ -5881,7 +5881,7 @@ carte, terrain autour, n° 9000000551</title></path>
 <path fill="#8C6D5A" d="M1356.2 201.5L1369.5 208.3L1377.1 193.6L1363.8 186.8Z"><title>usine (entrepôt), 4 niveaux
 13, Rue Ibn El Nafis, Khereddine
 carte, terrain autour, n° 9000000552</title></path>
-<path fill="#8C6D5A" d="M1286.6 217.5L1290.7 219.8L1293 216.2L1290.3 214.6L1301.3 195.7L1299.4 194.6L1304.6 185.7L1300.8 183.5L1299.7 185.5L1293.6 182L1289.9 188.3L1286.6 186.4L1276.1 200.9L1265 220L1280.1 228.7Z"><title>usine (entrepôt), 3 niveaux
+<path fill="#8C6D5A" d="M1286.6 217.5L1290.7 219.8L1293 216.2L1290.3 214.6L1301.3 195.7L1299.4 194.6L1304.6 185.7L1300.8 183.5L1299.7 185.5L1293.6 182L1289.9 188.3L1286.6 186.4L1276.1 200.9L1265 220L1280.1 228.7Z"><title>usine + pâtisserie + bureau (entrepôt), 3 niveaux
 8, Rue Ibn El Nafis, Khereddine
 carte, terrain autour, n° 9000000553</title></path>
 <path fill="#8C6D5A" d="M1219.4 216.1L1246.3 232.2L1264.2 202.2L1254.9 196.7L1255.7 195.5L1234.7 183L1232.8 186.2L1236.9 188.6L1224.4 209.6L1218.8 206.3L1216.9 209.4L1221.7 212.3Z"><title>usine (entrepôt), 5 niveaux
@@ -5950,7 +5950,7 @@ carte, terrain autour, n° 9000000574</title></path>
 <path fill="#8C6D5A" d="M1661.1 252.1L1654.3 246.1L1651.5 249.3L1658.2 255.3Z"><title>usine (annexe), 1 niveau
 sans adresse, Khereddine
 carte, terrain autour, n° 9000000575</title></path>
-<path fill="#8C6D5A" d="M1437.6 236.8L1422.7 229.5L1414.7 245.8L1436.6 256.6L1437.2 255.4L1452.1 262.7L1456.2 254.2L1462.6 257.3L1466.5 249.5L1464.8 248.6L1473 231.9L1467.4 229.2L1465.8 232.5L1455.6 227.4L1447.2 244.3L1442.8 242.2L1445.7 236.2L1439.4 233.1Z"><title>usine (entrepôt), 4 niveaux
+<path fill="#8C6D5A" d="M1437.6 236.8L1422.7 229.5L1414.7 245.8L1436.6 256.6L1437.2 255.4L1452.1 262.7L1456.2 254.2L1462.6 257.3L1466.5 249.5L1464.8 248.6L1473 231.9L1467.4 229.2L1465.8 232.5L1455.6 227.4L1447.2 244.3L1442.8 242.2L1445.7 236.2L1439.4 233.1Z"><title>usine + café + bureau (entrepôt), 4 niveaux
 19, Rue Ibn El Nafis, Khereddine
 carte, terrain autour, n° 9000000576</title></path>
 <path fill="#8C6D5A" d="M1329.6 260.3L1332.1 259.2L1349.1 230.4L1334.2 221.7L1332 224.4L1330.7 226.1L1315.3 252.5L1315.9 254.4L1316.6 255.5L1319.8 257.9L1323.4 260.4L1326.1 260.8Z"><title>usine (entrepôt), 4 niveaux
@@ -5959,7 +5959,7 @@ carte, terrain autour, n° 9000000577</title></path>
 <path fill="#8C6D5A" d="M1149.4 252.5L1148.8 249.3L1147.8 246.7L1129.3 235L1118.3 252.3L1140.6 266.5Z"><title>usine (entrepôt), 4 niveaux
 8, Rue de Socrate, Khereddine
 carte, terrain autour, n° 9000000578</title></path>
-<path fill="#8C6D5A" d="M1274.4 240.1L1255.4 228.6L1236.4 259.8L1230 255.9L1224.7 264.5L1241 274.4L1240.6 274.9L1249.8 280.5Z"><title>usine (entrepôt), 5 niveaux
+<path fill="#8C6D5A" d="M1274.4 240.1L1255.4 228.6L1236.4 259.8L1230 255.9L1224.7 264.5L1241 274.4L1240.6 274.9L1249.8 280.5Z"><title>usine + école (entrepôt), 5 niveaux
 9, Rue de Socrate, Khereddine
 carte, terrain autour, n° 9000000579</title></path>
 <path fill="#8C6D5A" d="M1259.2 278.9L1274 288.6L1296.2 254.9L1281.3 245.2Z"><title>usine (entrepôt), 4 niveaux
@@ -5989,7 +5989,7 @@ carte, terrain autour, n° 9000000587</title></path>
 <path fill="#8C6D5A" d="M1301.8 298.7L1299.7 297.7L1299.4 298.2L1297.3 302.5L1299.5 303.5Z"><title>usine (annexe), 1 niveau
 13, Rue de Socrate, Khereddine
 carte, terrain autour, n° 9000000588</title></path>
-<path fill="#8C6D5A" d="M1211.4 292.5L1190.4 326.2L1205.8 335.8L1226.9 302.2Z"><title>usine (entrepôt), 3 niveaux
+<path fill="#8C6D5A" d="M1211.4 292.5L1190.4 326.2L1205.8 335.8L1226.9 302.2Z"><title>usine + café (entrepôt), 3 niveaux
 sans adresse, Khereddine
 carte, terrain autour, n° 9000000589</title></path>
 <path fill="#8C6D5A" d="M1348.3 339.3L1350.6 336.3L1369.3 306.6L1369.3 306.1L1369 304.9L1356.8 297.4L1355.5 297.9L1350.6 304.7L1336.5 325.2L1333.3 330.3L1335.9 332.2L1347.8 339.6Z"><title>usine (entrepôt), 4 niveaux
@@ -6466,11 +6466,13 @@ nom : carte</title></text>
 nom : inventé</title></text>
 <text font-size="6.5" font-style="italic" fill="#7a3e9d" transform="translate(685.6 1909.7) rotate(70.4)" dy="1.8">Sentier des Roseaux<title>Sentier des Roseaux / مسلك القصب
 nom : inventé</title></text>
+<text x="1374.7" y="2036.9">restaurant</text>
 <text x="1436.5" y="1964.5">restaurant</text>
 <text x="1421.9" y="1981.8">restaurant</text>
 <text x="1125.6" y="2247.7">mosquée</text>
 <text x="1218.5" y="2284.5">fort</text>
 <text x="1196.2" y="2577.1">agence de voyages</text>
+<text x="1358.9" y="2745.3">boucherie</text>
 <text x="1020.6" y="2770.3">douane</text>
 <text x="1172.2" y="2833.4">douane</text>
 <text x="1168.2" y="2684.7">centre commercial</text>
@@ -6480,12 +6482,15 @@ nom : inventé</title></text>
 <text x="1277.1" y="2944.8">épicerie</text>
 <text x="1298.5" y="2998.1">agence de voyages</text>
 <text x="1442.7" y="2811.9">restaurant</text>
+<text x="1408.3" y="2953.6">café</text>
 <text x="1382.2" y="2583.4">salle de sport</text>
 <text x="1024.6" y="2681.9">douane</text>
-<text x="904.9" y="2286.1">bureau</text>
+<text x="1544.7" y="2751.8">salle de sport</text>
+<text x="904.9" y="2286.1">administration</text>
 <text x="1260.1" y="2174">banque</text>
 <text x="1310.7" y="2167.1">agence de voyages</text>
 <text x="1294.1" y="2170.3">café</text>
+<text x="1294.1" y="2170.3">restaurant</text>
 <text x="1191.6" y="2796.5">bâtiment public</text>
 <text x="1323.9" y="2952.8">gare maritime</text>
 <text x="1318" y="2218.8">police</text>
@@ -6493,116 +6498,279 @@ nom : inventé</title></text>
 <text x="1409.4" y="2139.7">bar</text>
 <text x="10" y="1860.5">vente de voitures</text>
 <text x="1140.1" y="1958.1">mairie</text>
+<text x="1906.2" y="699.9">restaurant</text>
 <text x="1204.6" y="2733.1">restaurant</text>
 <text x="1389.8" y="1951.1">marché</text>
+<text x="1389.8" y="1951.1">restaurant</text>
+<text x="1389.8" y="1951.1">magasin</text>
+<text x="1389.8" y="1951.1">bar</text>
 <text x="1748.7" y="276.2">supermarché</text>
+<text x="1748.7" y="276.2">café</text>
+<text x="1748.7" y="276.2">magasin</text>
 <text x="1482" y="653.6">banque</text>
 <text x="1424.8" y="615.3">vente de voitures</text>
 <text x="1046.8" y="55.9">vente de voitures</text>
+<text x="1046.8" y="55.9">magasin</text>
+<text x="1046.8" y="55.9">café</text>
 <text x="1650.5" y="1703.2">restaurant</text>
+<text x="1666.7" y="1681.6">restaurant</text>
 <text x="1681.4" y="1662.7">restaurant</text>
 <text x="1672.5" y="1672.4">restaurant</text>
 <text x="1631.8" y="1731.5">restaurant</text>
+<text x="1627.4" y="1742">glacier</text>
+<text x="1599.7" y="1760.6">restauration rapide</text>
+<text x="1054.4" y="2258.5">bureau</text>
+<text x="1037.8" y="2228">école</text>
 <text x="1542.7" y="1887.8">glacier</text>
 <text x="1525.3" y="1850">restaurant</text>
 <text x="1544.8" y="1834.8">restaurant</text>
+<text x="1527.5" y="1858.9">café</text>
 <text x="1555.7" y="1827">restaurant</text>
+<text x="1554.8" y="1819.7">restauration rapide</text>
 <text x="1397.8" y="2009.1">restaurant</text>
 <text x="1433.6" y="2040.7">restaurant</text>
 <text x="1425.5" y="1930.6">restaurant</text>
 <text x="1415.2" y="1916.3">administration</text>
+<text x="1415.2" y="1916.3">pâtisserie</text>
 <text x="1458.1" y="1895.7">restaurant</text>
 <text x="1440.4" y="1916.1">téléphonie</text>
+<text x="1444.4" y="1904.5">glacier</text>
 <text x="1419.7" y="1883.4">restaurant</text>
+<text x="1476.1" y="1857.8">restauration rapide</text>
 <text x="1515.4" y="1813.1">restaurant</text>
+<text x="1515.4" y="1813.1">magasin</text>
+<text x="1515.4" y="1813.1">agence de voyages</text>
+<text x="1498.3" y="1839.2">restaurant</text>
+<text x="1509.8" y="1823.9">restaurant</text>
 <text x="1448.2" y="1823.2">banque</text>
+<text x="1439.3" y="1843.2">coiffeur</text>
 <text x="1470.4" y="1790.6">administration</text>
 <text x="1289.3" y="2341.6">café</text>
+<text x="1291.3" y="2295.9">bureau</text>
 <text x="1366" y="2173.5">café</text>
+<text x="1361.9" y="2170.7">hôtel</text>
 <text x="1425" y="2113.8">bar</text>
+<text x="1421.9" y="2110.3">restaurant</text>
+<text x="1421.9" y="2110.3">café</text>
 <text x="1437.2" y="2101.3">restaurant</text>
 <text x="1442.2" y="2096.6">café</text>
 <text x="1449.1" y="2083.2">restaurant</text>
+<text x="1360.6" y="2132.2">restaurant</text>
+<text x="1334.9" y="2082.3">restauration rapide</text>
+<text x="1334.9" y="2082.3">restaurant</text>
 <text x="1324.4" y="2097.3">restaurant</text>
 <text x="1357.5" y="2061.3">restaurant</text>
+<text x="1353.6" y="2059.4">médecin</text>
+<text x="1353.6" y="2059.4">centre culturel</text>
 <text x="1382.3" y="2022.4">café</text>
+<text x="1383.4" y="2024.7">restaurant</text>
 <text x="1059.3" y="1881.8">gare</text>
 <text x="1630.2" y="135.2">lavage auto</text>
 <text x="1087.8" y="2072.4">poste</text>
 <text x="983" y="2039.5">école</text>
 <text x="983.3" y="2038.3">école</text>
+<text x="955.2" y="2063.1">école</text>
 <text x="1199.4" y="2196.8">restaurant</text>
+<text x="1197.4" y="2056.6">salle de sport</text>
 <text x="1233.1" y="2101.9">banque</text>
 <text x="1304.6" y="2021.8">café</text>
 <text x="1306.3" y="2003">café</text>
+<text x="1306.3" y="2003">restaurant</text>
+<text x="1306.3" y="2003">magasin</text>
+<text x="1306.3" y="2003">agence de voyages</text>
+<text x="1306.3" y="2003">vêtements</text>
+<text x="1306.3" y="2003">glacier</text>
+<text x="1227.1" y="2015">coiffeur</text>
 <text x="1209.8" y="2181.2">poste</text>
 <text x="1227.5" y="2158.1">café</text>
+<text x="1177.9" y="2129">restauration rapide</text>
+<text x="1177.9" y="2129">bar</text>
+<text x="1118.1" y="2065.4">pâtisserie</text>
+<text x="1066.6" y="1994.5">école</text>
+<text x="1248.6" y="1987.5">bureau de change</text>
 <text x="1353.6" y="1939.8">pharmacie</text>
+<text x="1442.1" y="1706.1">mosquée</text>
+<text x="1442.1" y="1706.1">vêtements</text>
+<text x="1423.6" y="1799.1">café</text>
+<text x="1501.5" y="1666.3">vêtements</text>
+<text x="1643.1" y="1554.8">café</text>
 <text x="1940.5" y="1364.3">restaurant</text>
+<text x="1940.5" y="1364.3">bar</text>
+<text x="1861.5" y="1400.8">café</text>
 <text x="1848.2" y="1423.1">café</text>
+<text x="1828.3" y="1442.1">magasin</text>
+<text x="1791.9" y="1382.3">jardin d'enfants</text>
+<text x="1767.5" y="1190.4">boulangerie</text>
+<text x="1717.8" y="1258">magasin</text>
+<text x="1747.5" y="1225.5">agence de voyages</text>
 <text x="1736.5" y="1331.2">banque</text>
+<text x="1719.7" y="1355.3">médecin</text>
+<text x="1719.7" y="1355.3">restauration rapide</text>
+<text x="1719.7" y="1355.3">coiffeur</text>
+<text x="1732" y="1406.7">école</text>
 <text x="1689.1" y="1514.4">synagogue</text>
+<text x="1474.4" y="1699.9">coiffeur</text>
+<text x="1470.6" y="1721.4">glacier</text>
 <text x="1601.5" y="1487.4">café</text>
 <text x="1564.7" y="1465.9">transformateur</text>
+<text x="1536.6" y="1608.8">salle de sport</text>
+<text x="1395" y="1662.9">coiffeur</text>
 <text x="1364.5" y="1906.2">café</text>
+<text x="1689.8" y="1196.6">coiffeur</text>
+<text x="1680.5" y="1308.4">restauration rapide</text>
+<text x="1684.1" y="1339">coiffeur</text>
+<text x="1684.1" y="1339">bureau</text>
 <text x="1646.7" y="1407.6">café</text>
 <text x="1641.3" y="1410.3">restaurant</text>
+<text x="1641.3" y="1410.3">magasin</text>
 <text x="1066.8" y="1901.4">café</text>
 <text x="978" y="2261.9">site à voir</text>
+<text x="2023.2" y="1188.1">université</text>
+<text x="2072.4" y="1171.8">coiffeur</text>
+<text x="2072.4" y="1171.8">salle de sport</text>
 <text x="1832.1" y="1081.1">café</text>
 <text x="1848.7" y="1053.3">restaurant</text>
 <text x="1889.8" y="1067.8">restauration rapide</text>
+<text x="1896.3" y="1057.5">salle de sport</text>
+<text x="1896.3" y="1057.5">magasin</text>
+<text x="1896.3" y="1057.5">café</text>
+<text x="1994.1" y="1129.6">école</text>
 <text x="1862.4" y="1027.9">café</text>
 <text x="2129.7" y="1335.7">café</text>
+<text x="2141.1" y="1324.9">café</text>
 <text x="2197.7" y="1175.8">vêtements</text>
+<text x="2046.4" y="1047.6">médecin</text>
 <text x="2072.9" y="1121.7">café</text>
 <text x="1277.8" y="2052.4">restaurant</text>
 <text x="1839.8" y="1477.9">banque</text>
+<text x="2093.5" y="1132.6">restauration rapide</text>
+<text x="2172.8" y="1046.1">bureau</text>
+<text x="1913.4" y="926.9">café</text>
 <text x="21.9" y="2033.9">centrale électrique</text>
+<text x="2137.2" y="965.4">vêtements</text>
+<text x="1980.8" y="896.6">coiffeur</text>
+<text x="1980.8" y="896.6">restaurant</text>
+<text x="1941.8" y="961.2">magasin</text>
+<text x="1992" y="878.5">bureau</text>
 <text x="2013.4" y="822.2">restauration rapide</text>
+<text x="2160.2" y="783.2">centre culturel</text>
 <text x="2161.9" y="761.3">maison d'hôtes</text>
+<text x="2318.2" y="923.9">coiffeur</text>
+<text x="2361.3" y="840.8">salle de sport</text>
+<text x="2193.1" y="862.6">jardin d'enfants</text>
+<text x="1267.6" y="1892.4">mairie</text>
+<text x="1336.1" y="1852.4">restaurant</text>
+<text x="1492.4" y="3018.6">administration</text>
 <text x="360.2" y="2484.8">café</text>
+<text x="1763.7" y="1568.6">restaurant</text>
+<text x="1763.7" y="1568.6">café</text>
+<text x="1747.8" y="1590.1">restaurant</text>
 <text x="1690.8" y="1645.9">restaurant</text>
+<text x="1699.4" y="1640.2">café</text>
 <text x="1719.4" y="1630.7">restaurant</text>
 <text x="1880.4" y="1456.9">bar</text>
+<text x="1889" y="1443.4">restaurant</text>
+<text x="1970.6" y="1387.8">restaurant</text>
+<text x="1955.2" y="1377.2">médecin</text>
+<text x="1955.2" y="1377.2">hôpital</text>
 <text x="1476.4" y="2044.7">café</text>
+<text x="1483.1" y="2032.9">café</text>
+<text x="1483.1" y="2032.9">agence immobilière</text>
 <text x="1500.8" y="2025.3">café</text>
 <text x="1582" y="1919.5">café</text>
 <text x="1588.7" y="1877.6">café</text>
+<text x="1588.7" y="1877.6">restaurant</text>
 <text x="1613.9" y="1849.9">café</text>
+<text x="1614.1" y="1847.6">restauration rapide</text>
+<text x="1662.9" y="1713.2">café</text>
+<text x="1730" y="1604.1">coiffeur</text>
 <text x="1774.9" y="1565.3">café</text>
 <text x="1774.5" y="1504.6">restaurant</text>
+<text x="1680.4" y="1611.9">restaurant</text>
 <text x="1668.7" y="1627.8">restaurant</text>
 <text x="1559.3" y="1765.1">café</text>
 <text x="1544.7" y="1782.5">restaurant</text>
+<text x="1547" y="1778.3">restauration rapide</text>
 <text x="1576.7" y="1803.1">restaurant</text>
+<text x="1646.7" y="1724.9">magasin</text>
+<text x="1637.7" y="1716.1">restaurant</text>
+<text x="1628.5" y="1784.4">bureau</text>
 <text x="2041" y="1358.2">restaurant</text>
+<text x="2034.9" y="1356.2">café</text>
 <text x="1998.5" y="1369.2">restaurant</text>
+<text x="1781.6" y="1271.8">jardin d'enfants</text>
+<text x="1781.6" y="1271.8">école</text>
+<text x="1755.5" y="1351.8">restaurant</text>
 <text x="1784.4" y="1538.8">restaurant</text>
+<text x="1791.9" y="1537.7">bar</text>
 <text x="1705.3" y="1602.3">restaurant</text>
+<text x="1653.8" y="1645.8">café</text>
 <text x="881" y="2139.9">café</text>
+<text x="902.4" y="2131.2">bureau</text>
+<text x="1681.7" y="1434.3">magasin</text>
+<text x="1681.7" y="1434.3">bureau</text>
+<text x="1681.7" y="1434.3">café</text>
+<text x="1586.6" y="1636.5">vêtements</text>
+<text x="1924.8" y="1381.1">café</text>
+<text x="1924.8" y="1381.1">bar</text>
 <text x="1828.1" y="1497.1">café</text>
+<text x="1450.1" y="1758.3">coiffeur</text>
+<text x="1439.1" y="1770.9">coiffeur</text>
+<text x="1439.1" y="1770.9">magasin</text>
 <text x="1366" y="1989.6">restaurant</text>
 <text x="1370.3" y="1983.8">bar</text>
 <text x="1468.3" y="2066">café</text>
+<text x="1485.7" y="2905.6">restaurant</text>
 <text x="1477.9" y="2917">restaurant</text>
+<text x="1115.5" y="2192">magasin</text>
 <text x="1278.1" y="2280.5">restaurant</text>
 <text x="418.3" y="2426.2">restaurant</text>
 <text x="318.5" y="2466.3">magasin</text>
+<text x="344.2" y="2481.7">marché</text>
 <text x="1393.6" y="1860.4">banque</text>
 <text x="1381.4" y="1882.6">banque</text>
+<text x="1271.3" y="1638.7">école</text>
 <text x="1640.9" y="1676.7">restaurant</text>
+<text x="1591.1" y="1723">restaurant</text>
+<text x="1916.4" y="1016.1">café</text>
 <text x="2089.1" y="721">banque</text>
+<text x="2080.4" y="725.8">restauration rapide</text>
+<text x="2118.7" y="736.4">restaurant</text>
 <text x="2040.3" y="713.1">banque</text>
+<text x="2125.3" y="661.7">café</text>
 <text x="2069.2" y="673.7">café</text>
+<text x="1996.9" y="791.6">café</text>
 <text x="2135.7" y="632.6">coiffeur</text>
+<text x="2135.7" y="632.6">restaurant</text>
+<text x="2135.7" y="632.6">café</text>
 <text x="2085.4" y="648">restaurant</text>
 <text x="2176.4" y="620.3">café</text>
+<text x="2178.4" y="592.2">dentiste</text>
+<text x="2178.4" y="592.2">restauration rapide</text>
+<text x="2078.3" y="597.7">vêtements</text>
+<text x="2100" y="611.5">pâtisserie</text>
+<text x="1996.3" y="615.9">hôtel</text>
 <text x="2118.7" y="588.2">restauration rapide</text>
+<text x="2062.6" y="529.9">café</text>
+<text x="1591.3" y="494.1">école</text>
 <text x="1216.8" y="475.5">bureau</text>
+<text x="1435.7" y="473.8">université</text>
+<text x="1391.3" y="430.5">salle des fêtes</text>
 <text x="1699.6" y="342.7">bureau</text>
+<text x="1118.8" y="407.8">université</text>
+<text x="1307.1" y="386">vêtements</text>
+<text x="1081.7" y="381.3">agence immobilière</text>
 <text x="858.6" y="204.9">bureau</text>
+<text x="906.5" y="90.6">magasin</text>
+<text x="1284.9" y="142.1">jardin d'enfants</text>
 <text x="1596.8" y="193.9">administration</text>
+<text x="1352.2" y="177.5">jardin d'enfants</text>
+<text x="1285" y="207.4">pâtisserie</text>
+<text x="1285" y="207.4">bureau</text>
+<text x="1444.8" y="246.1">café</text>
+<text x="1444.8" y="246.1">bureau</text>
+<text x="1251.2" y="256.9">école</text>
+<text x="1208.6" y="316.2">café</text>
 <text x="1128.6" y="2267.1">antenne</text>
 <text x="1345.7" y="3043.2">café</text>
 <text x="1733.8" y="488.1">centrale électrique</text>
@@ -6685,21 +6853,21 @@ nom : inventé</title></text>
 </g></g>
 <g font-size="26" fill="#222"><text x="2571.9" y="60" font-size="38" font-weight="bold">Les lieux de La Goulette</text>
 <text x="2571.9" y="104">Couleur pleine : la carte le dit</text><text x="2571.9" y="138">Couleur pâle : supposé, à vérifier</text><text x="2571.9" y="172" fill="#0b5a3c">Rue en vert : son vrai nom</text><text x="2571.9" y="206" fill="#7a3e9d" font-style="italic">Rue en violet : nom inventé</text>
-<rect x="2571.9" y="238" width="32" height="32" fill="#C9C3B8" stroke="#6b665c"/><text x="2617.9" y="262" font-weight="bold">Logement</text><text x="2617.9" y="290" font-size="22" fill="#555">917 blocs</text>
-<rect x="2571.9" y="310" width="32" height="32" fill="#F28E2B" stroke="#6b665c"/><text x="2617.9" y="334" font-weight="bold">Commerce</text><text x="2617.9" y="362" font-size="22" fill="#555">160 lieux, dont 124 supposés</text>
-<rect x="2571.9" y="382" width="32" height="32" fill="#E15759" stroke="#6b665c"/><text x="2617.9" y="406" font-weight="bold">Restauration</text><text x="2617.9" y="434" font-size="22" fill="#555">152 lieux, dont 70 supposés</text>
-<rect x="2571.9" y="454" width="32" height="32" fill="#2E9E5B" stroke="#6b665c"/><text x="2617.9" y="478" font-weight="bold">Banque et argent</text><text x="2617.9" y="506" font-size="22" fill="#555">13 lieux, dont 3 supposés</text>
-<rect x="2571.9" y="526" width="32" height="32" fill="#B07AA1" stroke="#6b665c"/><text x="2617.9" y="550" font-weight="bold">Hôtel</text><text x="2617.9" y="578" font-size="22" fill="#555">3 lieux</text>
-<rect x="2571.9" y="598" width="32" height="32" fill="#E83E8C" stroke="#6b665c"/><text x="2617.9" y="622" font-weight="bold">Santé</text><text x="2617.9" y="650" font-size="22" fill="#555">18 lieux, dont 10 supposés</text>
-<rect x="2571.9" y="670" width="32" height="32" fill="#EDC948" stroke="#6b665c"/><text x="2617.9" y="694" font-weight="bold">École</text><text x="2617.9" y="722" font-size="22" fill="#555">20 lieux</text>
-<rect x="2571.9" y="742" width="32" height="32" fill="#4E79A7" stroke="#6b665c"/><text x="2617.9" y="766" font-weight="bold">Administration</text><text x="2617.9" y="794" font-size="22" fill="#555">7 lieux</text>
+<rect x="2571.9" y="238" width="32" height="32" fill="#C9C3B8" stroke="#6b665c"/><text x="2617.9" y="262" font-weight="bold">Logement</text><text x="2617.9" y="290" font-size="22" fill="#555">859 blocs</text>
+<rect x="2571.9" y="310" width="32" height="32" fill="#F28E2B" stroke="#6b665c"/><text x="2617.9" y="334" font-weight="bold">Commerce</text><text x="2617.9" y="362" font-size="22" fill="#555">200 lieux, dont 108 supposés</text>
+<rect x="2571.9" y="382" width="32" height="32" fill="#E15759" stroke="#6b665c"/><text x="2617.9" y="406" font-weight="bold">Restauration</text><text x="2617.9" y="434" font-size="22" fill="#555">212 lieux, dont 57 supposés</text>
+<rect x="2571.9" y="454" width="32" height="32" fill="#2E9E5B" stroke="#6b665c"/><text x="2617.9" y="478" font-weight="bold">Banque et argent</text><text x="2617.9" y="506" font-size="22" fill="#555">13 lieux, dont 2 supposés</text>
+<rect x="2571.9" y="526" width="32" height="32" fill="#B07AA1" stroke="#6b665c"/><text x="2617.9" y="550" font-weight="bold">Hôtel</text><text x="2617.9" y="578" font-size="22" fill="#555">5 lieux</text>
+<rect x="2571.9" y="598" width="32" height="32" fill="#E83E8C" stroke="#6b665c"/><text x="2617.9" y="622" font-weight="bold">Santé</text><text x="2617.9" y="650" font-size="22" fill="#555">24 lieux, dont 10 supposés</text>
+<rect x="2571.9" y="670" width="32" height="32" fill="#EDC948" stroke="#6b665c"/><text x="2617.9" y="694" font-weight="bold">École</text><text x="2617.9" y="722" font-size="22" fill="#555">37 lieux</text>
+<rect x="2571.9" y="742" width="32" height="32" fill="#4E79A7" stroke="#6b665c"/><text x="2617.9" y="766" font-weight="bold">Administration</text><text x="2617.9" y="794" font-size="22" fill="#555">10 lieux</text>
 <rect x="2571.9" y="814" width="32" height="32" fill="#1F3A68" stroke="#6b665c"/><text x="2617.9" y="838" font-weight="bold">Police et douane</text><text x="2617.9" y="866" font-size="22" fill="#555">16 lieux</text>
 <rect x="2571.9" y="886" width="32" height="32" fill="#6B4FBB" stroke="#6b665c"/><text x="2617.9" y="910" font-weight="bold">Transport</text><text x="2617.9" y="938" font-size="22" fill="#555">28 lieux</text>
 <rect x="2571.9" y="958" width="32" height="32" fill="#17A2B8" stroke="#6b665c"/><text x="2617.9" y="982" font-weight="bold">Port et mer</text><text x="2617.9" y="1010" font-size="22" fill="#555">74 lieux</text>
-<rect x="2571.9" y="1030" width="32" height="32" fill="#8C6D5A" stroke="#6b665c"/><text x="2617.9" y="1054" font-weight="bold">Industrie</text><text x="2617.9" y="1082" font-size="22" fill="#555">303 lieux, dont 6 supposés</text>
-<rect x="2571.9" y="1102" width="32" height="32" fill="#0B7A75" stroke="#6b665c"/><text x="2617.9" y="1126" font-weight="bold">Lieu de culte</text><text x="2617.9" y="1154" font-size="22" fill="#555">7 lieux</text>
+<rect x="2571.9" y="1030" width="32" height="32" fill="#8C6D5A" stroke="#6b665c"/><text x="2617.9" y="1054" font-weight="bold">Industrie</text><text x="2617.9" y="1082" font-size="22" fill="#555">301 lieux, dont 4 supposés</text>
+<rect x="2571.9" y="1102" width="32" height="32" fill="#0B7A75" stroke="#6b665c"/><text x="2617.9" y="1126" font-weight="bold">Lieu de culte</text><text x="2617.9" y="1154" font-size="22" fill="#555">8 lieux</text>
 <rect x="2571.9" y="1174" width="32" height="32" fill="#9C3D10" stroke="#6b665c"/><text x="2617.9" y="1198" font-weight="bold">Histoire</text><text x="2617.9" y="1226" font-size="22" fill="#555">8 lieux</text>
-<rect x="2571.9" y="1246" width="32" height="32" fill="#9ACD32" stroke="#6b665c"/><text x="2617.9" y="1270" font-weight="bold">Sport et loisirs</text><text x="2617.9" y="1298" font-size="22" fill="#555">8 lieux, dont 4 supposés</text>
+<rect x="2571.9" y="1246" width="32" height="32" fill="#9ACD32" stroke="#6b665c"/><text x="2617.9" y="1270" font-weight="bold">Sport et loisirs</text><text x="2617.9" y="1298" font-size="22" fill="#555">16 lieux, dont 3 supposés</text>
 <rect x="2571.9" y="1318" width="32" height="32" fill="#7FBF7F" stroke="#6b665c"/><text x="2617.9" y="1342" font-weight="bold">Nature</text><text x="2617.9" y="1370" font-size="22" fill="#555">27 lieux</text>
 <rect x="2571.9" y="1390" width="32" height="32" fill="#E3DFD7" stroke="#6b665c"/><text x="2617.9" y="1414" font-weight="bold">Annexe et abri</text><text x="2617.9" y="1442" font-size="22" fill="#555">128 blocs</text>
 <rect x="2571.9" y="1462" width="32" height="32" fill="#8A8A8A" stroke="#6b665c"/><text x="2617.9" y="1486" font-weight="bold">Divers</text><text x="2617.9" y="1514" font-size="22" fill="#555">1 lieux</text>

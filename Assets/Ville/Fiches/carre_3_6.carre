@@ -135,6 +135,8 @@ commerce : - | - | non
 adresse : 5 | Rue de Paris | Casino
 nature : MaisonEtapes | Etapes | logement | 1970 | -
 forme : immeuble | Suppose
+lieu : jardin d'enfants | Annuaire | -
+lieu : école | Annuaire | -
 etat : 62.22 | 60 | 0 | 0 | 214.219 | 0
 reel : oui | 0
 source : - | satellite

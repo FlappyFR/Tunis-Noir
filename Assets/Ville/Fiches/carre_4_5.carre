@@ -23,6 +23,7 @@ adresse : 90 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
 nature : ImmeubleModerne | Moderne | restaurant | 1959 | restaurant
 forme : immeuble | Suppose
 lieu : restaurant | Proche | n1453706527
+lieu : bar | Annuaire | -
 etat : 78.466 | 60 | 0 | 0 | 59.914 | 0
 reel : oui | 0
 source : - | satellite
@@ -120,6 +121,7 @@ commerce : - | - | non
 adresse : 12 | Rue El Farabi | Front de mer
 nature : ImmeubleModerne | Moderne | logement | 1953 | -
 forme : immeuble | Suppose
+lieu : restaurant | Annuaire | -
 etat : 79.723 | 60 | 0 | 0 | 26.519 | 0
 reel : oui | 0
 source : - | satellite
@@ -136,6 +138,8 @@ commerce : - | - | non
 adresse : 10 | Rue El Farabi | Avenue Franklin-Roosevelt
 nature : MaisonEtapes | Etapes | logement | 2000 | -
 forme : immeuble | Suppose
+lieu : médecin | Annuaire | -
+lieu : hôpital | Annuaire | -
 etat : 75.679 | 60 | 0 | 0 | 42.653 | 0
 reel : oui | 0
 source : - | satellite
@@ -169,7 +173,8 @@ commerce : - | - | non
 adresse : 88 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
 nature : MaisonEtapes | Etapes | logement et commerce | 1985 | -
 forme : maison | Suppose
-lieu : banque | Suppose | -
+lieu : café | Annuaire | -
+lieu : bar | Annuaire | -
 etat : 67.784 | 60 | 0 | 0 | 49.917 | 0
 reel : oui | 0
 source : - | satellite

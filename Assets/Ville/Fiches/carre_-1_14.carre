@@ -6,6 +6,7 @@ adresse : 0 | - | Khereddine
 nature : Atelier | ArtDeco | atelier | 1929 | usine
 forme : entrepôt | Suppose
 lieu : usine | Terrain | w93164427
+lieu : université | Annuaire | -
 etat : 70.636 | 60 | 0 | 0 | 995.6 | 0
 reel : oui | 0
 source : satellite (Microsoft) | satellite
@@ -23,6 +24,7 @@ adresse : 1 | Impasse Euclide | Khereddine
 nature : Atelier | Italien | atelier | 1907 | usine
 forme : entrepôt | Suppose
 lieu : usine | Terrain | w93164427
+lieu : salle des fêtes | Annuaire | -
 etat : 71.112 | 60 | 0 | 0 | 1048.56 | 0
 reel : oui | 0
 source : satellite (Microsoft) | satellite

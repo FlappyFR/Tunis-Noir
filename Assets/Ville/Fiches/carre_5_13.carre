@@ -135,6 +135,7 @@ commerce : - | - | non
 adresse : 12 | Avenue Mohamed V | Khereddine
 nature : LogementCollectif | Moderne | logement | 1966 | -
 forme : immeuble | Suppose
+lieu : café | Annuaire | -
 etat : 75.699 | 60 | 0 | 0 | 378.604 | 0
 reel : oui | 0
 source : satellite (Microsoft) | satellite

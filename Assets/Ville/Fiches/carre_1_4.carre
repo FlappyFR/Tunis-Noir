@@ -40,6 +40,7 @@ nature : ImmeubleAncien | ArtDeco | café | 1937 | café
 forme : immeuble | Suppose
 lieu : café | Carte | n6512178024
 lieu : restaurant | Proche | n8405105408
+lieu : magasin | Annuaire | -
 etat : 79.985 | 60 | 0 | 0 | 232.202 | 0
 reel : oui | 0
 source : - | satellite

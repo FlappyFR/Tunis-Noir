@@ -86,7 +86,8 @@ commerce : - | - | non
 adresse : 62 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
 nature : ImmeubleRecent | Recent | logement et commerce | 2022 | -
 forme : immeuble | Suppose
-lieu : laverie | Suppose | -
+lieu : restaurant | Annuaire | -
+lieu : café | Annuaire | -
 etat : 83.21 | 60 | 0 | 0 | 76.83 | 0
 reel : oui | 0
 source : - | satellite

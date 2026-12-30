@@ -118,6 +118,7 @@ commerce : - | - | non
 adresse : 0 | - | Le Bac et bord du port
 nature : MaisonEtapes | Etapes | logement | 1975 | -
 forme : maison | Suppose
+lieu : marché | Annuaire | -
 etat : 5 | 60 | 0 | 0 | 954.385 | 0
 reel : oui | 0
 source : satellite (Microsoft) | satellite

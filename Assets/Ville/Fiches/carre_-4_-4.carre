@@ -55,6 +55,7 @@ commerce : - | - | non
 adresse : 7 | Rue Hammadi Ben Ammar | Petite Sicile
 nature : MaisonItalienne | Italien | logement | 1899 | -
 forme : immeuble | Suppose
+lieu : magasin | Annuaire | -
 etat : 52.254 | 60 | 0 | 0 | 240.118 | 0
 reel : oui | 0
 source : satellite (Google) | satellite

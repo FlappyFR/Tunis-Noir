@@ -73,6 +73,7 @@ adresse : 64 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
 nature : ImmeubleRecent | Recent | restaurant | 2003 | restaurant
 forme : immeuble | Suppose
 lieu : restaurant | Carte | n1453706536
+lieu : bar | Annuaire | -
 etat : 95 | 60 | 0 | 0 | 59.915 | 0
 reel : oui | 0
 source : - | satellite

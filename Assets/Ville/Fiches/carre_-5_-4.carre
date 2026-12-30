@@ -20,6 +20,7 @@ commerce : - | - | non
 adresse : 13 | Avenue du 1er Juin 1955 | Petite Sicile
 nature : ImmeubleRecent | Recent | logement | 2022 | -
 forme : immeuble | Carte
+lieu : bureau | Annuaire | -
 etat : 38.656 | 60 | 0 | 0 | 269.954 | 0
 reel : oui | 0
 jeu : non | non | - | ferme | habite
@@ -98,6 +99,7 @@ commerce : - | - | non
 adresse : 2 | Rue El Edrissi | Petite Sicile
 nature : Villa | Recent | logement | 2008 | -
 forme : immeuble | Carte
+lieu : école | Annuaire | -
 etat : 68.005 | 60 | 0 | 0 | 297.314 | 0
 reel : oui | 0
 jeu : non | non | - | ferme | habite

@@ -40,6 +40,8 @@ nature : ImmeubleAncien | Italien | poste | 1918 | poste
 forme : immeuble | Suppose
 lieu : poste | Carte | n3164506630
 lieu : café | Carte | n6274661890
+lieu : restauration rapide | Annuaire | -
+lieu : bar | Annuaire | -
 etat : 41.945 | 60 | 0 | 0 | 209.484 | 0
 reel : oui | 0
 source : - | satellite

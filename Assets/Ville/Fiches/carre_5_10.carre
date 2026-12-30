@@ -119,7 +119,7 @@ commerce : - | - | non
 adresse : 80 | Avenue Habib Bourguiba | Khereddine
 nature : MaisonItalienne | ArtDeco | logement et commerce | 1931 | -
 forme : immeuble | Suppose
-lieu : restauration rapide | Suppose | -
+lieu : bureau | Annuaire | -
 etat : 89.476 | 60 | 0 | 0 | 388.141 | 0
 reel : oui | 0
 source : - | satellite
@@ -281,6 +281,7 @@ commerce : - | - | non
 adresse : 91 | Avenue Habib Bourguiba | Khereddine
 nature : ImmeubleAncien | ArtDeco | logement | 1933 | -
 forme : immeuble | Suppose
+lieu : café | Annuaire | -
 etat : 72.636 | 60 | 0 | 0 | 399.479 | 0
 reel : oui | 0
 source : satellite (Microsoft) | satellite

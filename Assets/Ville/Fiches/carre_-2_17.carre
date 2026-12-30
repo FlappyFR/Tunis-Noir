@@ -23,6 +23,7 @@ adresse : 5 | Rue Ibn El Nafis | Khereddine
 nature : Atelier | Italien | atelier | 1908 | usine
 forme : entrepôt | Suppose
 lieu : usine | Terrain | w93164427
+lieu : jardin d'enfants | Annuaire | -
 etat : 53.688 | 60 | 0 | 0 | 1247.327 | 0
 reel : oui | 0
 source : satellite (Microsoft) | satellite
@@ -108,6 +109,7 @@ adresse : 11 | Rue Ibn El Nafis | Khereddine
 nature : Atelier | Moderne | atelier | 1959 | usine
 forme : entrepôt | Suppose
 lieu : usine | Terrain | w93164427
+lieu : jardin d'enfants | Annuaire | -
 etat : 54.096 | 60 | 0 | 0 | 1171.366 | 0
 reel : oui | 0
 source : satellite (Microsoft) | satellite

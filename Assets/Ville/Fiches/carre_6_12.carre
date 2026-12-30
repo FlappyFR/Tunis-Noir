@@ -38,7 +38,7 @@ commerce : - | - | non
 adresse : 94 | Avenue Habib Bourguiba | Khereddine
 nature : ImmeubleAncien | ArtDeco | logement et commerce | 1934 | -
 forme : immeuble | Suppose
-lieu : restauration rapide | Suppose | -
+lieu : café | Annuaire | -
 etat : 54.17 | 60 | 0 | 0 | 284.595 | 0
 reel : oui | 0
 source : satellite (Microsoft) | satellite
@@ -121,6 +121,8 @@ adresse : 96 | Avenue Habib Bourguiba | Khereddine
 nature : ImmeubleModerne | Moderne | commerce | 1968 | commerce
 forme : immeuble | Suppose
 lieu : coiffeur | Proche | n1080016517
+lieu : restaurant | Annuaire | -
+lieu : café | Annuaire | -
 etat : 70.398 | 60 | 0 | 0 | 277.981 | 0
 reel : oui | 0
 source : satellite (Microsoft) | satellite
@@ -202,6 +204,7 @@ commerce : - | - | non
 adresse : 4 | Rue Imam El Ghazali | Khereddine
 nature : Villa | ArtDeco | logement | 1943 | -
 forme : immeuble | Suppose
+lieu : vêtements | Annuaire | -
 etat : 63.034 | 60 | 0 | 0 | 341.539 | 0
 reel : oui | 0
 source : satellite (Microsoft) | satellite
@@ -218,7 +221,7 @@ commerce : - | - | non
 adresse : 109 | Avenue Habib Bourguiba | Khereddine
 nature : MaisonItalienne | Italien | logement et commerce | 1923 | -
 forme : immeuble | Suppose
-lieu : restaurant | Suppose | -
+lieu : pâtisserie | Annuaire | -
 etat : 49.886 | 60 | 0 | 0 | 317.132 | 0
 reel : oui | 0
 source : satellite (Microsoft) | satellite

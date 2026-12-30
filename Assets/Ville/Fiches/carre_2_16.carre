@@ -6,6 +6,8 @@ adresse : 5 | Rue Omar Khayyam | Khereddine
 nature : MaisonEtapes | Etapes | commerce | 1958 | commerce
 forme : immeuble | Suppose
 lieu : supermarché | Carte | w674296536
+lieu : café | Annuaire | -
+lieu : magasin | Annuaire | -
 etat : 34.51 | 60 | 0 | 0 | 773.491 | 0
 reel : oui | 0
 source : - | satellite

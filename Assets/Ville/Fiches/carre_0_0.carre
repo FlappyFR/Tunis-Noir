@@ -134,7 +134,7 @@ commerce : - | - | non
 adresse : 16 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
 nature : MaisonEtapes | Etapes | logement et commerce | 1988 | -
 forme : immeuble | Suppose
-lieu : café | Suppose | -
+lieu : café | Annuaire | -
 etat : 61.619 | 60 | 0 | 0 | 93.93 | 0
 reel : non | 0
 jeu : non | non | - | ferme | habite
@@ -182,6 +182,7 @@ adresse : 24 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
 nature : ImmeubleModerne | Moderne | restaurant | 1967 | restaurant
 forme : immeuble | Carte
 lieu : restaurant | Carte | n6512178030
+lieu : restauration rapide | Annuaire | -
 etat : 86.35 | 60 | 0 | 0 | 104.293 | 0
 reel : oui | 0
 jeu : non | non | - | ferme | habite
@@ -213,7 +214,7 @@ commerce : - | - | non
 adresse : 7 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
 nature : ImmeubleAncien | ArtDeco | logement et commerce | 1924 | -
 forme : immeuble | Suppose
-lieu : coiffeur | Suppose | -
+lieu : restauration rapide | Annuaire | -
 etat : 61.638 | 60 | 0 | 0 | 138.452 | 0
 reel : oui | 0
 source : - | satellite
@@ -231,6 +232,8 @@ adresse : 13 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
 nature : ImmeubleAncien | ArtDeco | restaurant | 1932 | restaurant
 forme : immeuble | Suppose
 lieu : restaurant | Proche | n6512178031
+lieu : magasin | Annuaire | -
+lieu : agence de voyages | Annuaire | -
 etat : 80.6 | 60 | 0 | 0 | 134.877 | 0
 reel : oui | 0
 source : - | satellite
@@ -247,7 +250,7 @@ commerce : - | - | non
 adresse : 9 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
 nature : ImmeubleAncien | Italien | logement et commerce | 1911 | -
 forme : immeuble | Suppose
-lieu : garage automobile | Suppose | -
+lieu : restaurant | Annuaire | -
 etat : 61.716 | 60 | 0 | 0 | 129.111 | 0
 reel : oui | 0
 source : - | satellite
@@ -264,7 +267,7 @@ commerce : - | - | non
 adresse : 11 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
 nature : ImmeubleAncien | ArtDeco | logement et commerce | 1947 | -
 forme : maison | Suppose
-lieu : coiffeur | Suppose | -
+lieu : restaurant | Annuaire | -
 etat : 85.325 | 60 | 0 | 0 | 130.566 | 0
 reel : oui | 0
 source : - | satellite

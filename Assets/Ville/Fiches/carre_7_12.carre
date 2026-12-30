@@ -153,6 +153,8 @@ commerce : - | - | non
 adresse : 2 | Rue Aziza Othmana | Khereddine
 nature : Villa | Recent | logement | 2006 | -
 forme : villa | Suppose
+lieu : dentiste | Annuaire | -
+lieu : restauration rapide | Annuaire | -
 etat : 75.342 | 60 | 0 | 0 | 247.743 | 0
 reel : oui | 0
 source : satellite (Microsoft) | satellite

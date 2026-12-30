@@ -69,6 +69,7 @@ commerce : - | - | non
 adresse : 3 | Rue Ibn Khaldoun | Casino
 nature : ImmeubleModerne | Recent | logement | 2015 | -
 forme : immeuble | Suppose
+lieu : école | Annuaire | -
 etat : 74.584 | 60 | 0 | 0 | 159.241 | 0
 reel : oui | 0
 source : - | satellite
@@ -199,6 +200,9 @@ commerce : - | - | non
 adresse : 46 | Avenue Habib Bourguiba | Casino
 nature : ImmeubleRecent | Recent | logement | 2005 | -
 forme : immeuble | Suppose
+lieu : magasin | Annuaire | -
+lieu : bureau | Annuaire | -
+lieu : café | Annuaire | -
 etat : 70.209 | 60 | 0 | 0 | 185.327 | 0
 reel : oui | 0
 source : - | satellite

@@ -116,6 +116,8 @@ MATIERES = {
     "TN_Tank_Plastic": _m("M_Plastic_Tank", "Plastic_Tank", (0.10, 0.24, 0.50), rug=0.5),
     "TN_Solar_Panel": _m("M_Solar_Panel", "Solar_Panel", metal=0.3, rug=0.15),
     "TN_Light_Emissive": _m("M_Light_Emissive", None, (1.0, 0.86, 0.62), rug=0.3, emit=3.0),
+    "TN_Led_Green": _m("M_Led_Green", None, (0.05, 0.85, 0.18), rug=0.3, emit=0.9),
+    "TN_Plastic_Grey": _m("M_Plastic_Grey", "Plastic", (0.48, 0.49, 0.50), rug=0.5),
     "TN_Sign": _m("M_Sign", "Plastic", (0.78, 0.13, 0.10), rug=0.5),
     "TN_Interior": _m("M_Interior", "Interior", (0.55, 0.50, 0.43), rug=0.9),
     "TN_Fence_Mesh": _m("M_Fence_Mesh", "Fence_Mesh", metal=0.8, rug=0.5),

@@ -38,6 +38,7 @@ commerce : - | - | non
 adresse : 0 | - | Khereddine
 nature : Villa | ArtDeco | logement | 1945 | -
 forme : villa | Suppose
+lieu : restaurant | Annuaire | -
 etat : 50.477 | 60 | 0 | 0 | 501.981 | 0
 reel : non | 0
 jeu : non | non | - | ferme | habite

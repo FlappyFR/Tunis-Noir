@@ -53,6 +53,7 @@ commerce : - | - | non
 adresse : 14 | Rue Abou Tammam | Khereddine
 nature : ImmeubleRecent | Recent | logement | 1998 | -
 forme : immeuble | Suppose
+lieu : bureau | Annuaire | -
 etat : 90.6 | 60 | 0 | 0 | 158.46 | 0
 reel : oui | 0
 source : - | satellite

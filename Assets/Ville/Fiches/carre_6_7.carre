@@ -21,7 +21,8 @@ commerce : - | - | non
 adresse : 8 | Rue Mohamed Ali | Khereddine
 nature : ImmeubleAncien | ArtDeco | logement et commerce | 1944 | -
 forme : immeuble | Suppose
-lieu : téléphonie | Suppose | -
+lieu : coiffeur | Annuaire | -
+lieu : salle de sport | Annuaire | -
 etat : 78.417 | 60 | 0 | 0 | 130.774 | 0
 reel : oui | 0
 source : - | satellite
@@ -136,7 +137,7 @@ commerce : - | - | non
 adresse : 10 | Rue Mohamed Ali | Khereddine
 nature : MaisonItalienne | ArtDeco | logement et commerce | 1924 | -
 forme : maison | Suppose
-lieu : restaurant | Suppose | -
+lieu : restauration rapide | Annuaire | -
 etat : 59.07 | 60 | 0 | 0 | 132.671 | 0
 reel : oui | 0
 source : - | satellite

@@ -55,7 +55,7 @@ commerce : - | - | non
 adresse : 40 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
 nature : ImmeubleModerne | Recent | logement et commerce | 2003 | -
 forme : immeuble | Suppose
-lieu : agence immobilière | Suppose | -
+lieu : glacier | Annuaire | -
 etat : 95 | 60 | 0 | 0 | 42.664 | 0
 reel : oui | 0
 source : - | satellite
@@ -122,7 +122,7 @@ commerce : - | - | non
 adresse : 36 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
 nature : ImmeubleAncien | Italien | logement et commerce | 1922 | -
 forme : maison | Suppose
-lieu : café | Suppose | -
+lieu : restauration rapide | Annuaire | -
 etat : 78.845 | 60 | 0 | 0 | 65.74 | 0
 reel : oui | 0
 source : - | satellite
@@ -189,6 +189,7 @@ commerce : - | - | non
 adresse : 7 | Rue Fattouma Bourguiba | Avenue Franklin-Roosevelt
 nature : ImmeubleAncien | ArtDeco | logement | 1943 | -
 forme : immeuble | Suppose
+lieu : café | Annuaire | -
 etat : 86.089 | 60 | 0 | 0 | 26.539 | 0
 reel : oui | 0
 source : - | satellite
@@ -205,6 +206,7 @@ commerce : - | - | non
 adresse : 6 | Rue Fattouma Bourguiba | Avenue Franklin-Roosevelt
 nature : ImmeubleModerne | Moderne | logement | 1971 | -
 forme : maison | Suppose
+lieu : magasin | Annuaire | -
 etat : 88.545 | 60 | 0 | 0 | 33.455 | 0
 reel : oui | 0
 source : - | satellite
@@ -221,7 +223,7 @@ commerce : - | - | non
 adresse : 44 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
 nature : MaisonEtapes | Etapes | logement et commerce | 1991 | -
 forme : maison | Suppose
-lieu : salle de sport | Suppose | -
+lieu : restaurant | Annuaire | -
 etat : 69.224 | 60 | 0 | 0 | 45.877 | 0
 reel : oui | 0
 source : - | satellite
@@ -238,7 +240,7 @@ commerce : - | - | non
 adresse : 43 | Avenue de la République | Front de mer
 nature : ImmeubleAncien | ArtDeco | logement et commerce | 1928 | -
 forme : immeuble | Suppose
-lieu : boucherie | Suppose | -
+lieu : bureau | Annuaire | -
 etat : 86.389 | 60 | 0 | 0 | 32.582 | 0
 reel : oui | 0
 source : - | satellite
@@ -305,7 +307,7 @@ commerce : - | - | non
 adresse : 29 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
 nature : ImmeubleRecent | Recent | logement et commerce | 2002 | -
 forme : immeuble | Suppose
-lieu : café | Suppose | -
+lieu : restaurant | Annuaire | -
 etat : 77.628 | 60 | 0 | 0 | 83.035 | 0
 reel : oui | 0
 source : satellite (Google) | satellite

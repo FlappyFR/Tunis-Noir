@@ -56,6 +56,8 @@ adresse : 17 | Avenue de la République | Front de mer
 nature : ImmeubleModerne | Etapes | restaurant | 1963 | restaurant
 forme : immeuble | Suppose
 lieu : bar | Carte | n7222250727
+lieu : restaurant | Annuaire | -
+lieu : café | Annuaire | -
 etat : 63.99 | 60 | 0 | 0 | 31.495 | 0
 reel : oui | 0
 source : - | satellite

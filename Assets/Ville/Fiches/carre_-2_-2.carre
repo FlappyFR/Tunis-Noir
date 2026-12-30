@@ -5,6 +5,8 @@ carre -2 -2
 adresse : 4 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
 nature : MaisonEtapes | Etapes | logement | 1990 | -
 forme : immeuble | Suppose
+lieu : restauration rapide | Annuaire | -
+lieu : restaurant | Annuaire | -
 etat : 44.433 | 60 | 0 | 0 | 115.396 | 0
 reel : oui | 0
 source : - | satellite
@@ -22,6 +24,8 @@ adresse : 6 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
 nature : ImmeubleModerne | ArtDeco | restaurant | 1947 | restaurant
 forme : immeuble | Suppose
 lieu : restaurant | Carte | n6274661893
+lieu : médecin | Annuaire | -
+lieu : centre culturel | Annuaire | -
 etat : 63.572 | 60 | 0 | 0 | 116.305 | 0
 reel : oui | 0
 source : - | satellite
@@ -40,6 +44,11 @@ nature : ImmeubleModerne | Moderne | café | 1957 | café
 forme : immeuble | Suppose
 lieu : café | Carte | n6300053862
 lieu : café | Proche | n6301144056
+lieu : restaurant | Annuaire | -
+lieu : magasin | Annuaire | -
+lieu : agence de voyages | Annuaire | -
+lieu : vêtements | Annuaire | -
+lieu : glacier | Annuaire | -
 etat : 41.959 | 60 | 0 | 0 | 189.132 | 0
 reel : oui | 0
 source : - | satellite

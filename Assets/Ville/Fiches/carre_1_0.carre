@@ -150,6 +150,7 @@ adresse : 35 | Avenue de la République | Front de mer
 nature : MaisonEtapes | Etapes | café | 1977 | café
 forme : immeuble | Suppose
 lieu : café | Proche | n6512178032
+lieu : restaurant | Annuaire | -
 etat : 63.738 | 60 | 0 | 0 | 41.435 | 0
 reel : oui | 0
 source : - | satellite
@@ -167,6 +168,7 @@ adresse : 37 | Avenue de la République | Front de mer
 nature : Villa | Recent | café | 2013 | café
 forme : villa | Suppose
 lieu : café | Carte | n6361188285
+lieu : restauration rapide | Annuaire | -
 etat : 73.244 | 60 | 0 | 0 | 62.478 | 0
 reel : oui | 0
 source : - | satellite

@@ -21,6 +21,7 @@ commerce : - | - | non
 adresse : 9 | Rue des Voiliers | Le Bac et bord du port
 nature : Ruine | Ruine | logement | 1909 | -
 forme : maison | Suppose
+lieu : restaurant | Annuaire | -
 etat : 5 | 60 | 0 | 0 | 362.129 | 0
 reel : oui | 0
 source : satellite (Microsoft) | satellite

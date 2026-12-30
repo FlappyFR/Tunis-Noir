@@ -51,7 +51,7 @@ def info(cle):
         g, b, c = "scan", "Scan", "scan"
     elif cle in ("TN_Glass", "TN_Glass_Frosted", "TN_Glass_Edge"):
         g, b, c = "verre", "Verre", "verre"
-    elif cle == "TN_Light_Emissive":
+    elif cle in ("TN_Light_Emissive", "TN_Led_Green"):
         g, b, c = "lumiere", "Trim_Lisse", "lisse"
     elif cle == "TN_Screen_Off":
         g, b, c = "trim", "Trim_Lisse", "lisse"

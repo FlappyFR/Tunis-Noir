@@ -118,6 +118,7 @@ commerce : - | - | non
 adresse : 9 | Rue du Docteur Skolly | Khereddine
 nature : ImmeubleAncien | ArtDeco | logement | 1926 | -
 forme : immeuble | Suppose
+lieu : jardin d'enfants | Annuaire | -
 etat : 83.358 | 60 | 0 | 0 | 193.234 | 0
 reel : oui | 0
 source : - | satellite

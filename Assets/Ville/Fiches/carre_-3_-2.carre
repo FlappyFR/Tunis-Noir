@@ -20,6 +20,7 @@ commerce : - | - | non
 adresse : 2 | Rue des Écoles | Petite Sicile
 nature : LogementCollectif | Moderne | logement | 1953 | -
 forme : immeuble | Suppose
+lieu : salle de sport | Annuaire | -
 etat : 55.801 | 60 | 0 | 0 | 236.055 | 0
 reel : oui | 0
 source : - | satellite
@@ -84,6 +85,7 @@ commerce : - | - | non
 adresse : 4 | Rue des Écoles | Centre, avenue Habib-Bourguiba
 nature : MaisonPatio | Italien | logement | 1888 | -
 forme : maison | Suppose
+lieu : coiffeur | Annuaire | -
 etat : 55.709 | 60 | 0 | 0 | 240.732 | 0
 reel : oui | 0
 source : - | satellite

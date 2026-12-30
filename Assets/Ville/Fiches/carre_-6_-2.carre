@@ -37,6 +37,7 @@ commerce : - | - | non
 adresse : 1 | Rue de Byrsa | Petite Sicile
 nature : ImmeubleModerne | Moderne | logement | 1963 | -
 forme : immeuble | Carte
+lieu : école | Annuaire | -
 etat : 37.82 | 60 | 0 | 0 | 438.345 | 0
 reel : oui | 0
 source : - | satellite

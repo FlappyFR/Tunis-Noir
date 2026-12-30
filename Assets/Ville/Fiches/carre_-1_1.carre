@@ -5,6 +5,8 @@ carre -1 1
 adresse : 1 | Rue de Marrakech | Centre, avenue Habib-Bourguiba
 nature : ImmeubleModerne | Moderne | logement | 1979 | -
 forme : immeuble | Suppose
+lieu : mosquée | Annuaire | -
+lieu : vêtements | Annuaire | -
 etat : 31.792 | 60 | 0 | 0 | 231.279 | 0
 reel : oui | 0
 source : - | satellite
@@ -37,6 +39,7 @@ commerce : - | - | non
 adresse : 33 | Avenue Habib Bourguiba | Centre, avenue Habib-Bourguiba
 nature : ImmeubleAncien | Italien | logement | 1891 | -
 forme : immeuble | Suppose
+lieu : glacier | Annuaire | -
 etat : 36.863 | 60 | 0 | 0 | 200.195 | 0
 reel : oui | 0
 source : - | satellite
@@ -150,7 +153,7 @@ commerce : - | - | non
 adresse : 29 | Avenue Habib Bourguiba | Centre, avenue Habib-Bourguiba
 nature : ImmeubleModerne | Moderne | logement et commerce | 1956 | -
 forme : immeuble | Suppose
-lieu : téléphonie | Suppose | -
+lieu : coiffeur | Annuaire | -
 etat : 53.825 | 60 | 0 | 0 | 212.348 | 0
 reel : oui | 0
 source : - | satellite
@@ -167,6 +170,8 @@ commerce : - | - | non
 adresse : 27 | Avenue Habib Bourguiba | Centre, avenue Habib-Bourguiba
 nature : ImmeubleAncien | Italien | logement | 1895 | -
 forme : maison | Suppose
+lieu : coiffeur | Annuaire | -
+lieu : magasin | Annuaire | -
 etat : 47.756 | 60 | 0 | 0 | 218.371 | 0
 reel : oui | 0
 source : - | satellite

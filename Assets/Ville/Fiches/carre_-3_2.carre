@@ -52,6 +52,7 @@ commerce : - | - | non
 adresse : 0 | - | La Goulette Neuve
 nature : MaisonItalienne | Italien | logement | 1913 | terrain vide
 forme : maison | Suppose
+lieu : école | Annuaire | -
 etat : 34.314 | 60 | 0 | 0 | 413.357 | 0
 reel : oui | 0
 source : satellite (Microsoft) | satellite

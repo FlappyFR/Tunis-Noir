@@ -313,6 +313,7 @@ commerce : - | - | non
 adresse : 7 | Rue de Korbous | La Goulette Neuve
 nature : MaisonEtapes | Etapes | logement | 1966 | -
 forme : maison | Suppose
+lieu : restaurant | Annuaire | -
 etat : 13.381 | 60 | 0 | 0 | 261.609 | 0
 reel : oui | 0
 source : - | satellite

@@ -85,7 +85,7 @@ commerce : - | - | non
 adresse : 83 | Avenue Habib Bourguiba | Khereddine
 nature : ImmeubleModerne | Moderne | logement et commerce | 1951 | -
 forme : immeuble | Suppose
-lieu : poissonnerie | Suppose | -
+lieu : café | Annuaire | -
 etat : 46.126 | 60 | 0 | 0 | 401.98 | 0
 reel : oui | 0
 source : - | satellite
@@ -200,6 +200,7 @@ commerce : - | - | non
 adresse : 76 | Avenue Habib Bourguiba | Khereddine
 nature : MaisonItalienne | ArtDeco | logement | 1928 | -
 forme : maison | Suppose
+lieu : magasin | Annuaire | -
 etat : 65.618 | 60 | 0 | 0 | 357.891 | 0
 reel : oui | 0
 source : - | satellite

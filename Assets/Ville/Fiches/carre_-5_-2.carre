@@ -216,6 +216,7 @@ commerce : - | - | non
 adresse : 5 | Rue Hédi Chaker | Petite Sicile
 nature : MaisonItalienne | Italien | logement | 1908 | -
 forme : immeuble | Suppose
+lieu : école | Annuaire | -
 etat : 44.936 | 60 | 0 | 0 | 376.968 | 0
 reel : oui | 0
 source : - | satellite

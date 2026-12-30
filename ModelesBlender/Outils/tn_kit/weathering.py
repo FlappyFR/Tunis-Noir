@@ -26,7 +26,7 @@ LAYER = "Col_Weathering"
 G_HEIGHT = 0.6
 R_OVERHANG = 0.8
 EDGE_FACE_MAX = 0.30
-NO_WEATHER = {"TN_Glass", "TN_Glass_Frosted", "TN_Glass_Edge", "TN_Light_Emissive", "TN_Interior"} | DETOURES
+NO_WEATHER = {"TN_Led_Green", "TN_Glass", "TN_Glass_Frosted", "TN_Glass_Edge", "TN_Light_Emissive", "TN_Interior"} | DETOURES
 
 
 def _smooth(t):

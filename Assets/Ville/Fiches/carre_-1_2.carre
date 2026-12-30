@@ -119,6 +119,7 @@ commerce : - | - | non
 adresse : 0 | - | La Goulette Neuve
 nature : Villa | Moderne | logement | 1981 | -
 forme : villa | Suppose
+lieu : coiffeur | Annuaire | -
 etat : 59.117 | 60 | 0 | 0 | 287.937 | 0
 reel : oui | 0
 source : - | satellite

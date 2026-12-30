@@ -25,6 +25,9 @@ adresse : 8 | Avenue Habib Bourguiba | Avenue Franklin-Roosevelt
 nature : ImmeubleAncien | ArtDeco | marché | 1942 | marché
 forme : immeuble | Suppose
 lieu : marché | Carte | w672757913
+lieu : restaurant | Annuaire | -
+lieu : magasin | Annuaire | -
+lieu : bar | Annuaire | -
 etat : 52.907 | 60 | 0 | 0 | 177.094 | 0
 reel : oui | 0
 source : - | satellite
@@ -59,6 +62,7 @@ nature : ImmeubleAncien | ArtDeco | restaurant | 1943 | restaurant
 forme : immeuble | Suppose
 lieu : restaurant | Carte | n6300053860
 lieu : administration | Proche | n4796341722
+lieu : pâtisserie | Annuaire | -
 etat : 61.726 | 60 | 0 | 0 | 162.483 | 0
 reel : oui | 0
 source : - | satellite
@@ -77,6 +81,7 @@ nature : ImmeubleModerne | Moderne | restaurant | 1970 | restaurant
 forme : immeuble | Suppose
 lieu : restaurant | Carte | n1874365021
 lieu : téléphonie | Carte | n6361188385
+lieu : glacier | Annuaire | -
 etat : 59.699 | 60 | 0 | 0 | 141.782 | 0
 reel : oui | 0
 source : - | satellite

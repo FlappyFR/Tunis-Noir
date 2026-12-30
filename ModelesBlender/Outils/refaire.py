@@ -38,6 +38,7 @@ MODULES = {
     "FACADE": ["walls", "facades", "g_facades"],
     "FENCE": ["grilles", "fences", "boundary", "balconies", "g_devantures", "g_garde", "g_photos"],
     "GARAGE": ["garages", "g_devantures"],
+    "ITEM": ["g_objets"],
     "LAND": ["g_vie"],
     "LIFE": ["g_vie"],
     "PLANT": ["g_photos", "g_plantes"],
@@ -55,7 +56,7 @@ MODULES = {
     "WIN": ["windows", "g_fenetres"],
 }
 SUR_MUR = {"WIN", "SHUT", "DOOR", "GARAGE", "BALC", "DET", "AWN", "FACADE"}
-AU_SOL = {"DOOR", "GARAGE", "FENCE", "STREET", "TERR", "SHOP", "PORT", "LIFE", "SITE", "LAND", "RUIN"}
+AU_SOL = {"DOOR", "GARAGE", "FENCE", "STREET", "TERR", "SHOP", "ITEM", "PORT", "LIFE", "SITE", "LAND", "RUIN"}
 RACCORD = re.compile(r"^(RAIL_|FENCE_|FACADE_Band|FACADE_Corner|ROOF_Parapet|BALC_)")
 SANS_LIMITE = re.compile(r"^LAND_")
 PARTAGE = {"Glass", "Hinges"}

@@ -264,6 +264,7 @@ commerce : - | - | non
 adresse : 24 | Rue de la Gare | Khereddine
 nature : ImmeubleModerne | Moderne | logement | 1965 | -
 forme : immeuble | Suppose
+lieu : hôtel | Annuaire | -
 etat : 66.523 | 60 | 0 | 0 | 418.201 | 0
 reel : oui | 0
 source : satellite (Microsoft) | satellite

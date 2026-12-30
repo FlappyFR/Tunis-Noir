@@ -117,6 +117,7 @@ commerce : - | - | non
 adresse : 9 | Rue du 13 Août | Khereddine
 nature : ImmeubleModerne | Recent | logement | 2016 | -
 forme : immeuble | Suppose
+lieu : salle de sport | Annuaire | -
 etat : 77.073 | 60 | 0 | 0 | 43.505 | 0
 reel : oui | 0
 source : - | satellite

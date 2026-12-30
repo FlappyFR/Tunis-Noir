@@ -5,6 +5,7 @@ carre 3 4
 adresse : 71 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
 nature : ImmeubleAncien | ArtDeco | logement | 1931 | -
 forme : maison | Suppose
+lieu : café | Annuaire | -
 etat : 95 | 60 | 0 | 0 | 65.62 | 0
 reel : oui | 0
 source : - | satellite
@@ -54,7 +55,7 @@ commerce : - | - | non
 adresse : 67 | Avenue Franklin Roosevelt | Avenue Franklin-Roosevelt
 nature : ImmeubleAncien | ArtDeco | logement et commerce | 1946 | -
 forme : immeuble | Suppose
-lieu : coiffeur | Suppose | -
+lieu : magasin | Annuaire | -
 etat : 83.747 | 60 | 0 | 0 | 64.212 | 0
 reel : oui | 0
 source : - | satellite

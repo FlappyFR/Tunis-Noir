@@ -55,6 +55,9 @@ adresse : 68 | Avenue Habib Bourguiba | Khereddine
 nature : LogementCollectif | Moderne | restaurant | 1975 | restaurant
 forme : immeuble | Suppose
 lieu : restauration rapide | Carte | n6512178022
+lieu : salle de sport | Annuaire | -
+lieu : magasin | Annuaire | -
+lieu : café | Annuaire | -
 etat : 65.971 | 60 | 0 | 0 | 332.747 | 0
 reel : oui | 0
 source : - | satellite
@@ -246,7 +249,7 @@ commerce : - | - | non
 adresse : 70 | Avenue Habib Bourguiba | Khereddine
 nature : ImmeubleModerne | Moderne | logement et commerce | 1980 | -
 forme : immeuble | Suppose
-lieu : restaurant | Suppose | -
+lieu : café | Annuaire | -
 etat : 60.289 | 60 | 0 | 0 | 344.652 | 0
 reel : oui | 0
 source : satellite (Microsoft) | satellite

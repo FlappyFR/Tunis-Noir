@@ -100,6 +100,7 @@ commerce : - | - | non
 adresse : 4 | Avenue Pasteur | Casino
 nature : Villa | Moderne | logement | 1954 | -
 forme : villa | Suppose
+lieu : jardin d'enfants | Annuaire | -
 etat : 63.333 | 60 | 0 | 0 | 131.239 | 0
 reel : oui | 0
 source : - | satellite

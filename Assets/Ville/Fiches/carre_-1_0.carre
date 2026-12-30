@@ -138,6 +138,7 @@ commerce : - | - | non
 adresse : 16 | Avenue Habib Bourguiba | Centre, avenue Habib-Bourguiba
 nature : MaisonEtapes | Etapes | logement | 1977 | -
 forme : immeuble | Suppose
+lieu : coiffeur | Annuaire | -
 etat : 50.242 | 60 | 0 | 0 | 178.051 | 0
 reel : non | 0
 jeu : non | non | - | ferme | habite
@@ -250,7 +251,7 @@ commerce : - | - | non
 adresse : 25 | Avenue Habib Bourguiba | Centre, avenue Habib-Bourguiba
 nature : ImmeubleAncien | ArtDeco | logement et commerce | 1946 | -
 forme : immeuble | Suppose
-lieu : café | Suppose | -
+lieu : café | Annuaire | -
 etat : 83.175 | 60 | 0 | 0 | 213.285 | 0
 reel : oui | 0
 source : - | satellite

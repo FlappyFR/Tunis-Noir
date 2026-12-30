@@ -5,7 +5,7 @@ carre 2 6
 adresse : 67 | Avenue Habib Bourguiba | Casino
 nature : ImmeubleAncien | ArtDeco | logement et commerce | 1923 | -
 forme : immeuble | Suppose
-lieu : agence immobilière | Suppose | -
+lieu : boulangerie | Annuaire | -
 etat : 88.361 | 60 | 0 | 0 | 289.513 | 0
 reel : oui | 0
 source : - | satellite
@@ -22,7 +22,7 @@ commerce : - | - | non
 adresse : 63 | Avenue Habib Bourguiba | Casino
 nature : ImmeubleModerne | Moderne | logement et commerce | 1971 | -
 forme : immeuble | Suppose
-lieu : entrepôt | Suppose | -
+lieu : magasin | Annuaire | -
 etat : 53.109 | 60 | 0 | 0 | 267.73 | 0
 reel : oui | 0
 source : - | satellite
@@ -56,7 +56,7 @@ commerce : - | - | non
 adresse : 65 | Avenue Habib Bourguiba | Casino
 nature : ImmeubleAncien | Italien | logement et commerce | 1910 | -
 forme : immeuble | Suppose
-lieu : restaurant | Suppose | -
+lieu : agence de voyages | Annuaire | -
 etat : 65.472 | 60 | 0 | 0 | 271.638 | 0
 reel : oui | 0
 source : - | satellite
@@ -73,6 +73,7 @@ commerce : - | - | non
 adresse : 0 | - | Casino
 nature : ImmeubleAncien | ArtDeco | logement | 1947 | -
 forme : immeuble | Suppose
+lieu : coiffeur | Annuaire | -
 etat : 50.688 | 60 | 0 | 0 | 331.048 | 0
 reel : oui | 0
 source : - | satellite

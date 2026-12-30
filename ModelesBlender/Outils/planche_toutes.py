@@ -10,7 +10,7 @@ R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 S = os.path.join(R, "docs", "Planches_Realistes")
 D = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else S
 FAM = {"WIN": "Fenêtres", "DOOR": "Portes", "SHUT": "Volets", "FACADE": "Façades et décors", "BALC": "Balcons", "RAIL": "Garde-corps et grilles", "ROOF": "Toits", "AWN": "Auvents", "GARAGE": "Garages", "SIGN": "Enseignes",
-       "SHOP": "Commerces", "TERR": "Terrasses de café", "STREET": "Rue", "DET": "Détails de façade", "LIFE": "Vie de rue", "PLANT": "Plantes", "FENCE": "Clôtures et portails", "PORT": "Port", "LAND": "Monuments", "SITE": "Chantier", "RUIN": "Ruines"}
+       "SHOP": "Commerces", "ITEM": "Objets utilisables dans le jeu", "TERR": "Terrasses de café", "STREET": "Rue", "DET": "Détails de façade", "LIFE": "Vie de rue", "PLANT": "Plantes", "FENCE": "Clôtures et portails", "PORT": "Port", "LAND": "Monuments", "SITE": "Chantier", "RUIN": "Ruines"}
 num, corps, sommaire, fait, prets = 0, [], [], set(), []
 for f, nom in FAM.items():
     noms = sorted(p["name"] for p in json.load(open(os.path.join(R, "ModelesBlender", "Pieces", f + ".json"), encoding="utf-8"))["pieces"])

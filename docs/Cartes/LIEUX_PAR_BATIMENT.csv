@@ -1,13 +1,13 @@
 batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longitude,statut,contour,hauteur
 -188010520,immeuble,immeuble,4,,supposé,"7, Rue de Damas",La Goulette Neuve,-187.6,-17.4,36.817843,10.304397,réel,OpenStreetMap,satellite
--97742970,entrepôt,immeuble,4,entrepôt,supposé,"8, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,-97.5,-148.4,36.816663,10.305407,réel,OpenStreetMap,carte ou équipe
+-97742970,restaurant,immeuble,4,restaurant,"commerce réel, bâtiment le plus proche","8, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,-97.5,-148.4,36.816663,10.305407,réel,OpenStreetMap,carte ou équipe
 -97741160,restaurant,immeuble,2,restaurant + restaurant,carte,"14, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,-38.8,-88.4,36.817204,10.306065,réel,OpenStreetMap,satellite
 -95044040,immeuble,immeuble,1,,supposé,"6, Rue Hammadi Ben Ammar",Petite Sicile,-394.4,-322.3,36.815096,10.302080,réel,OpenStreetMap,satellite
 -27216340,mosquée,bâtiment,3,mosquée,carte,"1, Avenue Habib Bourguiba",Petite Sicile,-346.6,-359.1,36.814764,10.302615,réel,OpenStreetMap,satellite
 -14410820,collège,maison,3,collège,"carte, terrain autour","7, Rue des Écoles",Petite Sicile,-257.8,-89.4,36.817194,10.303610,réel,OpenStreetMap,satellite
 -13547980,fort,bâtiment,1,fort,carte,"4, Avenue Habib Bourguiba",Petite Sicile,-253.7,-396.0,36.814432,10.303657,déduit,OpenStreetMap,règle du quartier
 26013761,agence de voyages,entrepôt,2,agence de voyages,carte,"8, Boulevard du Port",Le Bac et bord du port,-276.0,-688.5,36.811796,10.303407,réel,OpenStreetMap,satellite
-26013781,usine,entrepôt,2,usine,"carte, terrain autour","9, Avenue des Croisières",Le Bac et bord du port,-113.3,-856.8,36.810280,10.305230,réel,OpenStreetMap,satellite
+26013781,usine,entrepôt,2,usine + boucherie,"carte, terrain autour","9, Avenue des Croisières",Le Bac et bord du port,-113.3,-856.8,36.810280,10.305230,réel,OpenStreetMap,satellite
 26206978,bâtiment du port,entrepôt,2,bâtiment du port,"carte, terrain autour","2, Rue de Syracuse",Le Bac et bord du port,-780.5,-296.7,36.815326,10.297752,réel,OpenStreetMap,satellite
 26206985,bâtiment du port,entrepôt,2,bâtiment du port,"carte, terrain autour",sans adresse,Le Bac et bord du port,-814.5,-407.8,36.814325,10.297371,réel,OpenStreetMap,satellite
 26206992,bâtiment du port,entrepôt,2,bâtiment du port,"carte, terrain autour","10, Rue du Bac",Le Bac et bord du port,-896.3,-352.1,36.814827,10.296455,réel,OpenStreetMap,satellite
@@ -36,7 +36,7 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 26207512,entrepôt,entrepôt,2,,supposé,"10, Avenue des Croisières",Le Bac et bord du port,30.4,-944.3,36.809491,10.306840,réel,OpenStreetMap,satellite
 26207516,usine,entrepôt,3,usine,"carte, terrain autour","16, Quai du Môle",Le Bac et bord du port,135.2,-1173.1,36.807429,10.308015,réel,OpenStreetMap,satellite
 26207523,usine,entrepôt,2,usine,"carte, terrain autour","20, Quai du Môle",Le Bac et bord du port,184.3,-1222.2,36.806987,10.308565,réel,OpenStreetMap,satellite
-26207533,usine,entrepôt,2,usine,"carte, terrain autour","3, Avenue des Croisières",Le Bac et bord du port,-63.8,-1065.0,36.808403,10.305784,réel,OpenStreetMap,satellite
+26207533,usine,entrepôt,2,usine + café,"carte, terrain autour","3, Avenue des Croisières",Le Bac et bord du port,-63.8,-1065.0,36.808403,10.305784,réel,OpenStreetMap,satellite
 26207534,entrepôt,entrepôt,2,,supposé,"4, Avenue des Croisières",Le Bac et bord du port,-31.0,-1037.6,36.808650,10.306152,réel,OpenStreetMap,satellite
 26207537,usine,entrepôt,2,usine,"carte, terrain autour","2, Quai du Môle",Le Bac et bord du port,-14.4,-1104.0,36.808052,10.306338,réel,OpenStreetMap,satellite
 26207540,usine,entrepôt,2,usine,"carte, terrain autour","10, Quai du Môle",Le Bac et bord du port,75.9,-1170.8,36.807450,10.307351,réel,OpenStreetMap,satellite
@@ -64,9 +64,9 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 93164684,bâtiment du port,entrepôt,1,bâtiment du port,"carte, terrain autour","4, Rue des Chaînes",Le Bac et bord du port,-113.7,-996.8,36.809018,10.305226,déduit,OpenStreetMap,règle du quartier
 93164714,usine,abri,1,usine,"carte, terrain autour","1, Rue de la Vigie",Le Bac et bord du port,-231.1,-803.4,36.810761,10.303910,réel,OpenStreetMap,satellite
 93164822,usine,entrepôt,2,usine,"carte, terrain autour","6, Rue de la Vigie",Le Bac et bord du port,-175.8,-835.0,36.810476,10.304530,réel,OpenStreetMap,satellite
-93164824,maison,maison,1,,supposé,"2, Rue des Chalutiers",Le Bac et bord du port,72.5,-863.3,36.810221,10.307313,déduit,OpenStreetMap,règle du quartier
+93164824,salle de sport,maison,1,salle de sport,"commerce réel, bâtiment le plus proche","2, Rue des Chalutiers",Le Bac et bord du port,72.5,-863.3,36.810221,10.307313,déduit,OpenStreetMap,règle du quartier
 93164850,usine,entrepôt,2,usine,"carte, terrain autour","2, Impasse des Charpentiers",Le Bac et bord du port,-717.7,-486.4,36.813617,10.298456,réel,OpenStreetMap,satellite
-93164880,bureau,entrepôt,3,bureau,carte,"1, Rue de Syracuse",Le Bac et bord du port,-567.3,-397.6,36.814417,10.300142,réel,OpenStreetMap,satellite
+93164880,administration,entrepôt,3,administration,"commerce réel, bâtiment le plus proche","1, Rue de Syracuse",Le Bac et bord du port,-567.3,-397.6,36.814417,10.300142,réel,OpenStreetMap,satellite
 93164937,bâtiment du port,entrepôt,1,bâtiment du port,"carte, terrain autour","4, Rue de la Bascule",Le Bac et bord du port,-710.4,-589.9,36.812684,10.298538,déduit,OpenStreetMap,règle du quartier
 93164938,entrepôt,entrepôt,2,,supposé,"6, Rue des Chalutiers",Le Bac et bord du port,101.2,-839.0,36.810439,10.307634,réel,OpenStreetMap,satellite
 93164964,bâtiment du port,entrepôt,1,bâtiment du port,"carte, terrain autour","6, Rue de la Bascule",Le Bac et bord du port,-672.7,-545.2,36.813087,10.298961,déduit,OpenStreetMap,règle du quartier
@@ -74,7 +74,7 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 94512509,station-service,immeuble,3,station-service,"carte, terrain autour","2, Avenue du 1er Juin 1955",Le Bac et bord du port,-674.9,-191.8,36.816272,10.298936,déduit,OpenStreetMap,règle du quartier
 94512625,station-service,immeuble,4,station-service,"carte, terrain autour","38, Avenue Habib Bourguiba","Centre, avenue Habib-Bourguiba",128.8,328.8,36.820962,10.307944,réel,OpenStreetMap,satellite
 101011768,hôpital,immeuble,1,hôpital,"carte, terrain autour","6, Rue Aziza Othmana",Khereddine,815.2,1234.8,36.829127,10.315637,réel,OpenStreetMap,satellite
-101011801,banque,immeuble,9,banque + agence de voyages + café,carte,"3, Rue de la Mosquée",Petite Sicile,-178.1,-281.7,36.815462,10.304504,réel,OpenStreetMap,satellite
+101011801,banque,immeuble,9,banque + agence de voyages + café + restaurant,carte,"3, Rue de la Mosquée",Petite Sicile,-178.1,-281.7,36.815462,10.304504,réel,OpenStreetMap,satellite
 101011879,collège,maison,3,collège,"carte, terrain autour","6, Rue de Damas",La Goulette Neuve,-227.5,-40.5,36.817635,10.303951,réel,OpenStreetMap,satellite
 101012139,école,immeuble,2,école,"carte, terrain autour","22, Rue Abou El Kacem Chebbi",Khereddine,458.4,1042.9,36.827398,10.311638,réel,OpenStreetMap,satellite
 101012226,école,maison,1,école,"carte, terrain autour","87, Avenue Habib Bourguiba",Khereddine,488.8,1051.1,36.827472,10.311978,réel,OpenStreetMap,satellite
@@ -103,7 +103,7 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 208872980,bâtiment du port,entrepôt,1,bâtiment du port,"carte, terrain autour","2, Boulevard du Port",Le Bac et bord du port,-403.5,-572.0,36.812846,10.301978,déduit,OpenStreetMap,règle du quartier
 209309822,maison,maison,2,,supposé,"27, Rue Abou El Kacem Chebbi",Khereddine,497.2,1168.0,36.828525,10.312072,réel,OpenStreetMap,satellite
 209309823,agence immobilière,maison,1,agence immobilière,supposé,"3, Rue de la Gare",Khereddine,445.5,1169.5,36.828539,10.311493,réel,OpenStreetMap,satellite
-209309824,villa,villa,1,,supposé,sans adresse,Khereddine,434.0,1188.7,36.828711,10.311365,déduit,OpenStreetMap,règle du quartier
+209309824,restaurant,villa,1,restaurant,"commerce réel, bâtiment le plus proche",sans adresse,Khereddine,434.0,1188.7,36.828711,10.311365,déduit,OpenStreetMap,règle du quartier
 209316897,villa,villa,2,,supposé,"20, Rue Imam El Ghazali",Khereddine,914.7,1107.8,36.827983,10.316752,réel,OpenStreetMap,satellite
 586089599,maison,maison,2,,supposé,"2, Rue de Rabat","Centre, avenue Habib-Bourguiba",-236.5,-180.4,36.816374,10.303849,déduit,OpenStreetMap,règle du quartier
 586089601,immeuble,immeuble,4,,supposé,"2, Rue Hammadi Ben Ammar",Petite Sicile,-434.7,-277.4,36.815500,10.301628,réel,OpenStreetMap,satellite
@@ -138,24 +138,24 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 586409261,banque,immeuble,3,banque,supposé,"19, Rue Mohamed Ali",Khereddine,651.6,858.8,36.825739,10.313803,réel,OpenStreetMap,satellite
 586409262,immeuble,immeuble,5,,supposé,"22, Rue Mohamed Ali",Khereddine,704.6,879.3,36.825923,10.314397,réel,OpenStreetMap,satellite
 665875169,restaurant,entrepôt,1,restaurant,carte,"9, Rue des Pilotes",Le Bac et bord du port,-267.6,-844.6,36.810389,10.303501,déduit,OpenStreetMap,règle du quartier
-672757913,marché,immeuble,2,marché,carte,"8, Avenue Habib Bourguiba",Avenue Franklin-Roosevelt,-82.4,-62.5,36.817437,10.305577,réel,OpenStreetMap,satellite
-674296536,supermarché,immeuble,3,supermarché,carte,"5, Rue Omar Khayyam",Khereddine,276.5,1612.3,36.832529,10.309599,réel,OpenStreetMap,satellite
+672757913,marché,immeuble,2,marché + restaurant + magasin + bar,carte,"8, Avenue Habib Bourguiba",Avenue Franklin-Roosevelt,-82.4,-62.5,36.817437,10.305577,réel,OpenStreetMap,satellite
+674296536,supermarché,immeuble,3,supermarché + café + magasin,carte,"5, Rue Omar Khayyam",Khereddine,276.5,1612.3,36.832529,10.309599,réel,OpenStreetMap,satellite
 674296540,banque,immeuble,4,banque,carte,"1, Rue Omar Khayyam",Khereddine,9.8,1235.0,36.829129,10.306610,réel,OpenStreetMap,satellite
 674296541,vente de voitures,immeuble,3,vente de voitures,carte,sans adresse,Khereddine,-47.4,1273.2,36.829473,10.305969,réel,OpenStreetMap,satellite
-674296542,vente de voitures,immeuble,5,vente de voitures,carte,sans adresse,Khereddine,-425.4,1832.6,36.834514,10.301732,réel,OpenStreetMap,satellite
+674296542,vente de voitures,immeuble,5,vente de voitures + magasin + café,carte,sans adresse,Khereddine,-425.4,1832.6,36.834514,10.301732,réel,OpenStreetMap,satellite
 684999382,maison,maison,2,,supposé,"45, Avenue de la République",Avenue Franklin-Roosevelt,198.3,188.0,36.819694,10.308723,réel,OpenStreetMap,satellite
 684999384,restaurant,immeuble,4,restaurant,carte,"46, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,178.4,185.4,36.819671,10.308499,réel,OpenStreetMap,satellite
 684999385,immeuble,immeuble,3,,supposé,"47, Avenue de la République",Avenue Franklin-Roosevelt,206.4,196.6,36.819771,10.308814,réel,OpenStreetMap,satellite
-684999386,garage automobile,immeuble,3,garage automobile,supposé,"48, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,194.6,207.0,36.819865,10.308681,réel,OpenStreetMap,satellite
+684999386,restaurant,immeuble,3,restaurant,"commerce réel, bâtiment le plus proche","48, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,194.6,207.0,36.819865,10.308681,réel,OpenStreetMap,satellite
 684999387,restaurant,immeuble,3,restaurant,carte,"6, Rue Ibn Rochd",Avenue Franklin-Roosevelt,217.6,218.8,36.819972,10.308939,réel,OpenStreetMap,satellite
 684999388,restaurant,immeuble,3,restaurant,carte,"50, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,202.4,215.4,36.819941,10.308769,réel,OpenStreetMap,satellite
 684999389,coiffeur,immeuble,3,coiffeur,supposé,"49, Avenue de la République",Avenue Franklin-Roosevelt,213.0,204.8,36.819846,10.308887,réel,OpenStreetMap,satellite
 684999391,restaurant,immeuble,2,restaurant,carte,"42, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,163.9,157.8,36.819422,10.308338,réel,OpenStreetMap,satellite
-684999392,agence immobilière,immeuble,2,agence immobilière,supposé,"40, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,155.2,146.6,36.819321,10.308240,réel,OpenStreetMap,satellite
+684999392,glacier,immeuble,2,glacier,"commerce réel, bâtiment le plus proche","40, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,155.2,146.6,36.819321,10.308240,réel,OpenStreetMap,satellite
 684999393,maison,maison,2,,supposé,"3, Rue de Djerba",Avenue Franklin-Roosevelt,150.2,129.0,36.819162,10.308183,réel,OpenStreetMap,satellite
 684999394,café,immeuble,3,café,supposé,"38, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,139.2,137.4,36.819238,10.308060,réel,OpenStreetMap,satellite
 684999395,restaurant,maison,2,restaurant,supposé,"34, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,130.2,117.7,36.819060,10.307959,réel,OpenStreetMap,satellite
-684999396,café,maison,2,café,supposé,"36, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,127.5,127.9,36.819153,10.307929,réel,OpenStreetMap,satellite
+684999396,restauration rapide,maison,2,restauration rapide,"commerce réel, bâtiment le plus proche","36, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,127.5,127.9,36.819153,10.307929,réel,OpenStreetMap,satellite
 684999397,maison,maison,2,,supposé,"1, Rue de Djerba",Avenue Franklin-Roosevelt,140.5,117.2,36.819056,10.308074,réel,OpenStreetMap,satellite
 684999398,épicerie,immeuble,3,épicerie,supposé,"32, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,117.8,105.4,36.818950,10.307820,réel,OpenStreetMap,satellite
 684999402,immeuble,immeuble,3,,supposé,"4, Rue de Djerba",Front de mer,131.2,82.6,36.818744,10.307971,déduit,OpenStreetMap,règle du quartier
@@ -173,12 +173,12 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 685007440,usine,entrepôt,1,usine,"carte, terrain autour","7, Boulevard du Port",Le Bac et bord du port,-318.5,-585.4,36.812725,10.302930,déduit,OpenStreetMap,règle du quartier
 685007441,immeuble,immeuble,5,,carte,"6, Rue El Edrissi",Petite Sicile,-384.4,-378.8,36.814586,10.302191,réel,OpenStreetMap,carte ou équipe
 685007442,immeuble,immeuble,5,,carte,"4, Rue El Edrissi",Petite Sicile,-412.9,-357.0,36.814783,10.301872,réel,OpenStreetMap,carte ou équipe
-685007443,immeuble,immeuble,4,,carte,"13, Avenue du 1er Juin 1955",Petite Sicile,-417.7,-369.9,36.814667,10.301818,réel,OpenStreetMap,carte ou équipe
+685007443,bureau,immeuble,4,bureau,"commerce réel, bâtiment le plus proche","13, Avenue du 1er Juin 1955",Petite Sicile,-417.7,-369.9,36.814667,10.301818,réel,OpenStreetMap,carte ou équipe
 685007444,immeuble,immeuble,3,,carte,"15, Avenue du 1er Juin 1955",Petite Sicile,-407.0,-381.5,36.814563,10.301938,réel,OpenStreetMap,carte ou équipe
 685007445,immeuble,immeuble,5,,carte,"2, Rue de Raguse",Petite Sicile,-461.8,-317.9,36.815136,10.301324,réel,OpenStreetMap,satellite
 685007446,immeuble,immeuble,3,,carte,"5, Avenue du 1er Juin 1955",Petite Sicile,-466.4,-331.7,36.815011,10.301273,réel,OpenStreetMap,satellite
 685007447,immeuble,immeuble,3,,carte,"9, Avenue du 1er Juin 1955",Petite Sicile,-455.6,-343.2,36.814907,10.301393,réel,OpenStreetMap,satellite
-685007448,immeuble,immeuble,5,,carte,"2, Rue El Edrissi",Petite Sicile,-434.4,-339.4,36.814941,10.301631,réel,OpenStreetMap,carte ou équipe
+685007448,école,immeuble,5,école,"commerce réel, bâtiment le plus proche","2, Rue El Edrissi",Petite Sicile,-434.4,-339.4,36.814941,10.301631,réel,OpenStreetMap,carte ou équipe
 685007449,immeuble,immeuble,5,,carte,"1, Rue de Raguse",Petite Sicile,-497.0,-302.3,36.815276,10.300929,réel,OpenStreetMap,satellite
 685007452,immeuble,immeuble,3,,supposé,"1, Rue El Edrissi",Petite Sicile,-440.4,-306.3,36.815240,10.301564,réel,OpenStreetMap,satellite
 685007455,immeuble,immeuble,4,,supposé,"4, Rue de Raguse",Petite Sicile,-453.8,-297.2,36.815322,10.301414,réel,OpenStreetMap,satellite
@@ -192,10 +192,10 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 703381159,immeuble,immeuble,2,,supposé,"10, Rue Abderrahman Mami",Avenue Franklin-Roosevelt,84.6,38.5,36.818346,10.307448,réel,OpenStreetMap,satellite
 703381160,maison,maison,2,,supposé,sans adresse,Avenue Franklin-Roosevelt,75.6,27.1,36.818244,10.307347,réel,OpenStreetMap,satellite
 703381161,immeuble,immeuble,3,,supposé,sans adresse,Avenue Franklin-Roosevelt,68.8,18.8,36.818169,10.307272,réel,OpenStreetMap,satellite
-703381162,café,immeuble,3,café,supposé,"16, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,55.3,29.6,36.818267,10.307120,déduit,OpenStreetMap,règle du quartier
+703381162,café,immeuble,3,café,"commerce réel, bâtiment le plus proche","16, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,55.3,29.6,36.818267,10.307120,déduit,OpenStreetMap,règle du quartier
 703381163,maison,maison,2,,supposé,sans adresse,Avenue Franklin-Roosevelt,81.9,13.6,36.818123,10.307418,réel,OpenStreetMap,satellite
 703381164,maison,maison,2,,supposé,sans adresse,Front de mer,91.2,6.9,36.818062,10.307522,déduit,OpenStreetMap,règle du quartier
-703381165,restaurant,immeuble,2,restaurant,carte,"24, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,82.7,68.8,36.818620,10.307426,réel,OpenStreetMap,carte ou équipe
+703381165,restaurant,immeuble,2,restaurant + restauration rapide,carte,"24, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,82.7,68.8,36.818620,10.307426,réel,OpenStreetMap,carte ou équipe
 703381166,immeuble,immeuble,3,,supposé,"2, Rue de Nefta",Avenue Franklin-Roosevelt,93.4,58.7,36.818529,10.307547,réel,OpenStreetMap,satellite
 703381182,maison,maison,2,,supposé,"1, Passage des Andalous",Avenue Franklin-Roosevelt,-22.4,-105.7,36.817048,10.306249,réel,OpenStreetMap,satellite
 703381183,immeuble,immeuble,3,,supposé,"22, Rue Hassen Bakkouch",Avenue Franklin-Roosevelt,-11.7,-94.4,36.817150,10.306369,réel,OpenStreetMap,satellite
@@ -209,23 +209,23 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 703381193,maison,maison,1,,carte,"5, Rue El Emir Abdelkader",Front de mer,-30.9,-155.6,36.816598,10.306153,réel,OpenStreetMap,carte ou équipe
 703381194,maison,maison,1,,supposé,"2, Passage des Andalous",Avenue Franklin-Roosevelt,-36.2,-126.2,36.816863,10.306095,réel,OpenStreetMap,satellite
 703381195,maison,maison,2,,supposé,"4, Passage des Andalous",Front de mer,-26.5,-131.6,36.816814,10.306203,réel,OpenStreetMap,satellite
-703381196,restaurant,immeuble,2,restaurant + administration,carte,"10, Avenue Habib Bourguiba",Avenue Franklin-Roosevelt,-57.0,-27.8,36.817750,10.305861,réel,OpenStreetMap,satellite
-703381197,restaurant,immeuble,4,restaurant + téléphonie,carte,"1, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,-27.8,-15.9,36.817857,10.306188,réel,OpenStreetMap,satellite
+703381196,restaurant,immeuble,2,restaurant + administration + pâtisserie,carte,"10, Avenue Habib Bourguiba",Avenue Franklin-Roosevelt,-57.0,-27.8,36.817750,10.305861,réel,OpenStreetMap,satellite
+703381197,restaurant,immeuble,4,restaurant + téléphonie + glacier,carte,"1, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,-27.8,-15.9,36.817857,10.306188,réel,OpenStreetMap,satellite
 703381198,maison,maison,2,,supposé,sans adresse,Avenue Franklin-Roosevelt,-33.1,4.0,36.818036,10.306129,réel,OpenStreetMap,satellite
 703381199,restaurant,immeuble,2,restaurant,carte,"12, Avenue Habib Bourguiba","Centre, avenue Habib-Bourguiba",-53.6,5.8,36.818053,10.305899,réel,OpenStreetMap,satellite
 703381200,maison,maison,2,,carte,"1, Rue Hamza Ouali",Avenue Franklin-Roosevelt,-48.4,-17.7,36.817840,10.305958,réel,OpenStreetMap,satellite
 703381204,garage automobile,immeuble,3,garage automobile,supposé,"14, Avenue Habib Bourguiba","Centre, avenue Habib-Bourguiba",-34.3,18.4,36.818166,10.306115,déduit,OpenStreetMap,règle du quartier
 703381205,immeuble,immeuble,3,,supposé,"3, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,-14.8,1.9,36.818017,10.306334,réel,OpenStreetMap,satellite
 703381206,épicerie,immeuble,3,épicerie,supposé,"5, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,-12.9,14.3,36.818129,10.306356,réel,OpenStreetMap,satellite
-703381207,coiffeur,immeuble,2,coiffeur,supposé,"7, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,4.0,30.7,36.818277,10.306544,réel,OpenStreetMap,satellite
-703381208,restaurant,immeuble,4,restaurant,"carte, bâtiment le plus proche","13, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,43.2,75.5,36.818680,10.306984,réel,OpenStreetMap,satellite
-703381209,garage automobile,immeuble,3,garage automobile,supposé,"9, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,26.1,49.3,36.818445,10.306793,réel,OpenStreetMap,satellite
-703381210,coiffeur,maison,2,coiffeur,supposé,"11, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,37.6,64.6,36.818582,10.306922,réel,OpenStreetMap,satellite
+703381207,restauration rapide,immeuble,2,restauration rapide,"commerce réel, bâtiment le plus proche","7, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,4.0,30.7,36.818277,10.306544,réel,OpenStreetMap,satellite
+703381208,restaurant,immeuble,4,restaurant + magasin + agence de voyages,"carte, bâtiment le plus proche","13, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,43.2,75.5,36.818680,10.306984,réel,OpenStreetMap,satellite
+703381209,restaurant,immeuble,3,restaurant,"commerce réel, bâtiment le plus proche","9, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,26.1,49.3,36.818445,10.306793,réel,OpenStreetMap,satellite
+703381210,restaurant,maison,2,restaurant,"commerce réel, bâtiment le plus proche","11, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,37.6,64.6,36.818582,10.306922,réel,OpenStreetMap,satellite
 703381211,immeuble,immeuble,3,,supposé,"1, Impasse El Hana",Avenue Franklin-Roosevelt,13.2,63.6,36.818573,10.306648,déduit,OpenStreetMap,règle du quartier
 703381212,banque,maison,2,banque,carte,"20, Avenue Habib Bourguiba","Centre, avenue Habib-Bourguiba",-23.5,65.0,36.818586,10.306237,réel,OpenStreetMap,satellite
 703381213,boulangerie,maison,2,boulangerie,supposé,"22, Avenue Habib Bourguiba","Centre, avenue Habib-Bourguiba",-15.8,75.8,36.818683,10.306323,réel,OpenStreetMap,satellite
 703381214,coiffeur,maison,1,coiffeur,supposé,"18, Avenue Habib Bourguiba","Centre, avenue Habib-Bourguiba",-28.0,52.9,36.818477,10.306186,réel,OpenStreetMap,satellite
-703381215,immeuble,immeuble,3,,supposé,"16, Avenue Habib Bourguiba","Centre, avenue Habib-Bourguiba",-32.9,45.4,36.818409,10.306131,déduit,OpenStreetMap,règle du quartier
+703381215,coiffeur,immeuble,3,coiffeur,"commerce réel, bâtiment le plus proche","16, Avenue Habib Bourguiba","Centre, avenue Habib-Bourguiba",-32.9,45.4,36.818409,10.306131,déduit,OpenStreetMap,règle du quartier
 703381216,maison,maison,2,,supposé,sans adresse,Avenue Franklin-Roosevelt,6.4,54.9,36.818495,10.306572,réel,OpenStreetMap,satellite
 703381217,maison,maison,2,,supposé,sans adresse,Avenue Franklin-Roosevelt,-1.9,49.2,36.818443,10.306479,réel,OpenStreetMap,satellite
 703381218,maison,maison,1,,supposé,sans adresse,"Centre, avenue Habib-Bourguiba",-23.8,38.8,36.818350,10.306233,réel,OpenStreetMap,satellite
@@ -242,17 +242,17 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 703382498,villa,villa,2,,supposé,"6, Rue El Karaka",Petite Sicile,-248.9,-452.3,36.813924,10.303710,réel,OpenStreetMap,satellite
 703382499,immeuble,immeuble,3,,supposé,"4, Rue El Karaka",Petite Sicile,-229.0,-458.3,36.813870,10.303934,réel,OpenStreetMap,satellite
 703382500,épicerie,immeuble,3,épicerie,supposé,"1, Avenue de la République",Front de mer,-191.9,-458.8,36.813866,10.304349,déduit,OpenStreetMap,règle du quartier
-703382501,immeuble,immeuble,3,,supposé,"1, Rue de la Caserne",Front de mer,-180.9,-407.3,36.814330,10.304473,réel,OpenStreetMap,satellite
+703382501,bureau,immeuble,3,bureau,"commerce réel, bâtiment le plus proche","1, Rue de la Caserne",Front de mer,-180.9,-407.3,36.814330,10.304473,réel,OpenStreetMap,satellite
 703382502,immeuble,immeuble,3,,supposé,"5, Avenue de la République",Front de mer,-174.5,-388.5,36.814499,10.304545,réel,OpenStreetMap,satellite
 703382503,restaurant,immeuble,3,restaurant,supposé,"9, Avenue de la République",Front de mer,-142.5,-317.4,36.815140,10.304902,réel,OpenStreetMap,satellite
 703382504,maison,maison,2,,supposé,"11, Avenue de la République",Front de mer,-136.4,-311.0,36.815197,10.304971,réel,OpenStreetMap,satellite
-703382505,café,immeuble,3,café,carte,"2, Rue Ali Bacha",Front de mer,-110.3,-282.1,36.815458,10.305264,réel,OpenStreetMap,satellite
+703382505,café,immeuble,3,café + hôtel,carte,"2, Rue Ali Bacha",Front de mer,-110.3,-282.1,36.815458,10.305264,réel,OpenStreetMap,satellite
 703382506,vêtements,immeuble,3,vêtements,supposé,"15, Avenue de la République",Front de mer,-115.4,-294.5,36.815346,10.305207,réel,OpenStreetMap,satellite
 703382507,immeuble,immeuble,3,,supposé,sans adresse,Front de mer,-124.6,-286.4,36.815419,10.305104,réel,OpenStreetMap,satellite
 703382508,immeuble,immeuble,3,,supposé,sans adresse,Front de mer,-133.9,-298.8,36.815307,10.304999,réel,OpenStreetMap,satellite
 703382509,immeuble,immeuble,3,,supposé,"13, Avenue de la République",Front de mer,-124.9,-307.1,36.815233,10.305100,réel,OpenStreetMap,satellite
 703394319,immeuble,immeuble,3,,supposé,"3, Rue de Bagdad",Front de mer,-74.6,-219.3,36.816024,10.305664,réel,OpenStreetMap,satellite
-703394320,bar,immeuble,5,bar,carte,"17, Avenue de la République",Front de mer,-50.3,-221.7,36.816002,10.305936,réel,OpenStreetMap,satellite
+703394320,bar,immeuble,5,bar + restaurant + café,carte,"17, Avenue de la République",Front de mer,-50.3,-221.7,36.816002,10.305936,réel,OpenStreetMap,satellite
 703394321,restaurant,immeuble,3,restaurant + café,carte,"19, Avenue de la République",Front de mer,-40.5,-208.7,36.816119,10.306046,réel,OpenStreetMap,satellite
 703394322,bureau,maison,2,bureau,supposé,"21, Avenue de la République",Front de mer,-26.5,-200.2,36.816196,10.306203,réel,OpenStreetMap,satellite
 703394323,restaurant,maison,1,restaurant,carte,"10, Rue El Emir Abdelkader",Front de mer,-25.6,-186.3,36.816321,10.306213,réel,OpenStreetMap,carte ou équipe
@@ -262,16 +262,16 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 703394327,maison,maison,2,,supposé,sans adresse,Front de mer,-34.9,-194.4,36.816248,10.306109,réel,OpenStreetMap,satellite
 703399742,maison,maison,2,,supposé,"4, Rue Ali Trad",Front de mer,-54.3,-193.1,36.816260,10.305892,réel,OpenStreetMap,satellite
 703399743,maison,maison,2,,supposé,"2, Rue Ali Trad",Front de mer,-64.2,-211.9,36.816090,10.305781,réel,OpenStreetMap,satellite
-703399744,immeuble,immeuble,3,,supposé,"3, Rue Ali Bacha",Front de mer,-111.6,-243.6,36.815805,10.305249,réel,OpenStreetMap,satellite
+703399744,restaurant,immeuble,3,restaurant,"commerce réel, bâtiment le plus proche","3, Rue Ali Bacha",Front de mer,-111.6,-243.6,36.815805,10.305249,réel,OpenStreetMap,satellite
 703399745,immeuble,immeuble,4,,supposé,"10, Rue de Bagdad",Front de mer,-91.0,-236.0,36.815873,10.305480,réel,OpenStreetMap,satellite
 703399746,maison,maison,2,,supposé,"8, Rue de Bagdad",Front de mer,-99.8,-226.0,36.815964,10.305381,réel,OpenStreetMap,satellite
 703399747,maison,maison,1,,supposé,"6, Rue de Bagdad",Avenue Franklin-Roosevelt,-107.1,-218.0,36.816036,10.305299,réel,OpenStreetMap,satellite
-703399748,immeuble,immeuble,3,,supposé,"4, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,-137.3,-193.7,36.816254,10.304961,réel,OpenStreetMap,satellite
+703399748,restauration rapide,immeuble,3,restauration rapide + restaurant,"commerce réel, bâtiment le plus proche","4, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,-137.3,-193.7,36.816254,10.304961,réel,OpenStreetMap,satellite
 703399749,immeuble,immeuble,2,,supposé,"4, Rue de Bagdad",Avenue Franklin-Roosevelt,-120.9,-206.9,36.816136,10.305145,réel,OpenStreetMap,satellite
 703399750,restaurant,immeuble,3,restaurant,carte,"2, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,-145.8,-208.8,36.816119,10.304866,réel,OpenStreetMap,satellite
 703399751,immeuble,immeuble,2,,supposé,"1, Rue Ali Bacha",Avenue Franklin-Roosevelt,-132.1,-222.5,36.815995,10.305020,réel,OpenStreetMap,satellite
-703399752,restaurant,immeuble,6,restaurant,carte,"6, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,-118.5,-170.9,36.816460,10.305172,réel,OpenStreetMap,satellite
-703399753,café,immeuble,5,café,carte,"10, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,-88.7,-136.1,36.816773,10.305506,réel,OpenStreetMap,carte ou équipe
+703399752,restaurant,immeuble,6,restaurant + médecin + centre culturel,carte,"6, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,-118.5,-170.9,36.816460,10.305172,réel,OpenStreetMap,satellite
+703399753,café,immeuble,5,café + restaurant,carte,"10, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,-88.7,-136.1,36.816773,10.305506,réel,OpenStreetMap,carte ou équipe
 703399755,immeuble,immeuble,3,,supposé,"4, Rue El Kehna",Avenue Franklin-Roosevelt,-87.6,-169.2,36.816475,10.305519,réel,OpenStreetMap,satellite
 703399756,restauration rapide,immeuble,3,restauration rapide,supposé,"2, Rue El Emir Abdelkader",Avenue Franklin-Roosevelt,-76.6,-151.1,36.816638,10.305641,réel,OpenStreetMap,satellite
 703399757,maison,maison,2,,supposé,"4, Rue El Emir Abdelkader",Avenue Franklin-Roosevelt,-67.7,-154.6,36.816607,10.305741,réel,OpenStreetMap,satellite
@@ -300,7 +300,7 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 1004748621,immeuble,immeuble,3,,supposé,"2, Rue de Kerkouane",Petite Sicile,-454.9,-141.9,36.816721,10.301401,réel,OpenStreetMap,satellite
 1004748624,immeuble,immeuble,4,,supposé,"4, Rue de Palerme",Petite Sicile,-531.7,-143.6,36.816706,10.300541,réel,OpenStreetMap,satellite
 1004748625,immeuble,immeuble,3,,supposé,"6, Rue de Palerme",Petite Sicile,-495.0,-116.3,36.816952,10.300952,réel,OpenStreetMap,satellite
-1004748626,immeuble,immeuble,3,,carte,"1, Rue de Byrsa",Petite Sicile,-517.0,-174.6,36.816427,10.300706,réel,OpenStreetMap,satellite
+1004748626,école,immeuble,3,école,"commerce réel, bâtiment le plus proche","1, Rue de Byrsa",Petite Sicile,-517.0,-174.6,36.816427,10.300706,réel,OpenStreetMap,satellite
 1004748631,coiffeur,immeuble,3,coiffeur,supposé,"5, Rue Hammadi Ben Ammar",Petite Sicile,-374.9,-285.8,36.815424,10.302298,réel,OpenStreetMap,satellite
 1004748632,immeuble,immeuble,3,,supposé,"1, Rue d'Utique",Petite Sicile,-473.6,-100.5,36.817095,10.301192,réel,OpenStreetMap,satellite
 1004748633,garage automobile,immeuble,3,garage automobile,supposé,"6, Rue de Palestine",Petite Sicile,-433.7,-133.1,36.816801,10.301639,réel,OpenStreetMap,satellite
@@ -322,7 +322,7 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 1004748653,restaurant,immeuble,3,restaurant,carte,"3, Avenue Habib Bourguiba",Petite Sicile,-278.0,-302.6,36.815274,10.303385,réel,OpenStreetMap,satellite
 1158955770,usine,entrepôt,2,usine,"carte, terrain autour","7, Rue des Usines",Khereddine,-159.0,1858.9,36.834751,10.304718,réel,OpenStreetMap,satellite
 1217130286,bureau,immeuble,2,bureau,supposé,"28, Avenue Habib Bourguiba","Centre, avenue Habib-Bourguiba",29.0,140.1,36.819263,10.306825,réel,OpenStreetMap,satellite
-1217313105,immeuble,immeuble,4,,supposé,"2, Rue des Écoles",Petite Sicile,-274.8,-168.1,36.816485,10.303420,réel,OpenStreetMap,satellite
+1217313105,salle de sport,immeuble,4,salle de sport,"commerce réel, bâtiment le plus proche","2, Rue des Écoles",Petite Sicile,-274.8,-168.1,36.816485,10.303420,réel,OpenStreetMap,satellite
 1217313106,banque,immeuble,3,banque,"carte, bâtiment le plus proche","7, Avenue Habib Bourguiba","Centre, avenue Habib-Bourguiba",-239.0,-213.4,36.816077,10.303821,réel,OpenStreetMap,satellite
 1217313107,immeuble,immeuble,2,,supposé,"1, Rue de Rabat",Petite Sicile,-284.3,-198.3,36.816213,10.303314,réel,OpenStreetMap,satellite
 1217313108,épicerie,immeuble,3,épicerie,supposé,"1, Rue des Écoles",Petite Sicile,-323.4,-157.6,36.816580,10.302875,réel,OpenStreetMap,satellite
@@ -330,22 +330,22 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 1217313110,maison,maison,2,,supposé,sans adresse,Petite Sicile,-317.6,-134.9,36.816784,10.302941,réel,OpenStreetMap,satellite
 1217313111,maison,maison,2,,supposé,"5, Rue des Écoles",Petite Sicile,-290.5,-137.3,36.816763,10.303245,réel,OpenStreetMap,satellite
 1217313112,villa,villa,2,,supposé,"3, Rue des Écoles",Petite Sicile,-302.9,-152.3,36.816628,10.303105,réel,OpenStreetMap,satellite
-1217313113,café,immeuble,3,café + café,carte,"11, Avenue Habib Bourguiba","Centre, avenue Habib-Bourguiba",-165.9,-114.4,36.816969,10.304641,réel,OpenStreetMap,satellite
+1217313113,café,immeuble,3,café + café + restaurant + magasin + agence de voyages + vêtements + glacier,carte,"11, Avenue Habib Bourguiba","Centre, avenue Habib-Bourguiba",-165.9,-114.4,36.816969,10.304641,réel,OpenStreetMap,satellite
 1217313114,immeuble,immeuble,2,,supposé,"4, Rue de Rabat","Centre, avenue Habib-Bourguiba",-203.9,-146.4,36.816681,10.304215,réel,OpenStreetMap,satellite
-1217313115,maison,maison,2,,supposé,"4, Rue des Écoles","Centre, avenue Habib-Bourguiba",-245.1,-126.5,36.816860,10.303753,réel,OpenStreetMap,satellite
+1217313115,coiffeur,maison,2,coiffeur,"commerce réel, bâtiment le plus proche","4, Rue des Écoles","Centre, avenue Habib-Bourguiba",-245.1,-126.5,36.816860,10.303753,réel,OpenStreetMap,satellite
 1217313116,villa,villa,2,,supposé,"5, Rue de Rabat","Centre, avenue Habib-Bourguiba",-231.4,-136.8,36.816767,10.303907,réel,OpenStreetMap,satellite
 1217313117,immeuble,immeuble,3,,supposé,"1, Rue El Jazzar","Centre, avenue Habib-Bourguiba",-190.8,-88.3,36.817204,10.304361,réel,OpenStreetMap,satellite
 1217313118,villa,villa,1,,supposé,"7, Rue de Rabat","Centre, avenue Habib-Bourguiba",-219.8,-121.7,36.816903,10.304036,réel,OpenStreetMap,satellite
 1217313119,immeuble,immeuble,3,,supposé,"2, Rue El Jazzar","Centre, avenue Habib-Bourguiba",-207.3,-108.6,36.817021,10.304177,réel,OpenStreetMap,satellite
 1217313120,immeuble,immeuble,3,,supposé,"3, Rue de Rabat",Petite Sicile,-269.7,-184.0,36.816342,10.303477,réel,OpenStreetMap,satellite
-1217313121,poste,immeuble,3,poste + café,carte,"5, Avenue Habib Bourguiba",Petite Sicile,-294.3,-240.5,36.815833,10.303202,réel,OpenStreetMap,satellite
-1217313122,immeuble,immeuble,3,,supposé,"2, Rue Hannibal",Petite Sicile,-354.0,-176.8,36.816406,10.302532,réel,OpenStreetMap,satellite
+1217313121,poste,immeuble,3,poste + café + restauration rapide + bar,carte,"5, Avenue Habib Bourguiba",Petite Sicile,-294.3,-240.5,36.815833,10.303202,réel,OpenStreetMap,satellite
+1217313122,pâtisserie,immeuble,3,pâtisserie,"commerce réel, bâtiment le plus proche","2, Rue Hannibal",Petite Sicile,-354.0,-176.8,36.816406,10.302532,réel,OpenStreetMap,satellite
 1217313123,café,immeuble,3,café,supposé,"3, Rue Hédi Chaker",Petite Sicile,-382.2,-137.2,36.816764,10.302216,réel,OpenStreetMap,satellite
-1217313124,immeuble,immeuble,3,,supposé,"5, Rue Hédi Chaker",Petite Sicile,-405.5,-105.9,36.817045,10.301955,réel,OpenStreetMap,satellite
+1217313124,école,immeuble,3,école,"commerce réel, bâtiment le plus proche","5, Rue Hédi Chaker",Petite Sicile,-405.5,-105.9,36.817045,10.301955,réel,OpenStreetMap,satellite
 1217313125,immeuble,immeuble,3,,supposé,"7, Rue Hédi Chaker",Petite Sicile,-413.3,-95.0,36.817144,10.301868,réel,OpenStreetMap,satellite
 1217313126,agence immobilière,immeuble,4,agence immobilière,supposé,"9, Rue Hédi Chaker",Petite Sicile,-422.3,-81.3,36.817267,10.301767,réel,OpenStreetMap,satellite
 1217313127,maison,maison,2,,supposé,"6, Rue des Écoles","Centre, avenue Habib-Bourguiba",-235.2,-113.4,36.816978,10.303864,réel,OpenStreetMap,satellite
-1217313128,immeuble,immeuble,3,,supposé,"8, Rue des Écoles","Centre, avenue Habib-Bourguiba",-223.6,-99.0,36.817108,10.303994,réel,OpenStreetMap,satellite
+1217313128,bureau de change,immeuble,3,bureau de change,"commerce réel, bâtiment le plus proche","8, Rue des Écoles","Centre, avenue Habib-Bourguiba",-223.6,-99.0,36.817108,10.303994,réel,OpenStreetMap,satellite
 1217313129,pharmacie,immeuble,3,pharmacie,carte,"13, Avenue Habib Bourguiba","Centre, avenue Habib-Bourguiba",-130.4,-49.6,36.817553,10.305039,réel,OpenStreetMap,satellite
 1217313131,maison,maison,2,,supposé,"3, Rue de Damas",La Goulette Neuve,-235.5,21.5,36.818194,10.303860,réel,OpenStreetMap,satellite
 1217313132,immeuble,immeuble,3,,supposé,"20, Rue Hassen Bakkouch",La Goulette Neuve,-209.3,47.4,36.818427,10.304154,réel,OpenStreetMap,satellite
@@ -369,37 +369,37 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 1217313154,école,maison,2,école,"carte, terrain autour","60, Avenue Habib Bourguiba",Casino,337.7,692.0,36.824236,10.310285,réel,OpenStreetMap,satellite
 1226680286,tabac,immeuble,2,tabac,supposé,"32, Avenue Habib Bourguiba","Centre, avenue Habib-Bourguiba",86.9,226.8,36.820043,10.307474,réel,OpenStreetMap,satellite
 1226680287,immeuble,immeuble,3,,supposé,"2, Rue de Marrakech","Centre, avenue Habib-Bourguiba",9.9,218.4,36.819968,10.306610,réel,OpenStreetMap,satellite
-1226680288,immeuble,immeuble,3,,supposé,"1, Rue de Marrakech","Centre, avenue Habib-Bourguiba",-30.0,182.4,36.819644,10.306163,réel,OpenStreetMap,satellite
+1226680288,mosquée,immeuble,3,mosquée + vêtements,"commerce réel, bâtiment le plus proche","1, Rue de Marrakech","Centre, avenue Habib-Bourguiba",-30.0,182.4,36.819644,10.306163,réel,OpenStreetMap,satellite
 1226680290,immeuble,immeuble,2,,supposé,"6, Rue Abderrahman Mami","Centre, avenue Habib-Bourguiba",-52.3,127.6,36.819150,10.305914,réel,OpenStreetMap,satellite
-1226680292,café,immeuble,3,café,supposé,"25, Avenue Habib Bourguiba","Centre, avenue Habib-Bourguiba",-48.6,89.4,36.818806,10.305955,réel,OpenStreetMap,satellite
+1226680292,café,immeuble,3,café,"commerce réel, bâtiment le plus proche","25, Avenue Habib Bourguiba","Centre, avenue Habib-Bourguiba",-48.6,89.4,36.818806,10.305955,réel,OpenStreetMap,satellite
 1226680293,café,immeuble,2,café,supposé,"3, Rue de Marrakech",La Goulette Neuve,-8.0,227.5,36.820050,10.306411,réel,OpenStreetMap,satellite
 1226680294,immeuble,immeuble,2,,supposé,"15, Rue de Tripoli",La Goulette Neuve,-23.3,234.4,36.820113,10.306239,réel,OpenStreetMap,satellite
 1226680295,coiffeur,immeuble,3,coiffeur,supposé,"5, Rue de Marrakech",La Goulette Neuve,12.3,271.1,36.820443,10.306638,réel,OpenStreetMap,satellite
 1226680296,téléphonie,immeuble,4,téléphonie,supposé,"39, Avenue Habib Bourguiba","Centre, avenue Habib-Bourguiba",37.6,259.7,36.820340,10.306921,réel,OpenStreetMap,satellite
-1226680297,immeuble,immeuble,3,,supposé,"37, Avenue Habib Bourguiba","Centre, avenue Habib-Bourguiba",29.3,222.3,36.820003,10.306828,réel,OpenStreetMap,satellite
+1226680297,vêtements,immeuble,3,vêtements,"commerce réel, bâtiment le plus proche","37, Avenue Habib Bourguiba","Centre, avenue Habib-Bourguiba",29.3,222.3,36.820003,10.306828,réel,OpenStreetMap,satellite
 1226680298,immeuble,immeuble,2,,supposé,"4, Rue de Marrakech","Centre, avenue Habib-Bourguiba",53.2,302.5,36.820726,10.307096,réel,OpenStreetMap,satellite
-1226680300,immeuble,immeuble,3,,supposé,"2, Rue Ibn Khaldoun","Centre, avenue Habib-Bourguiba",170.9,333.8,36.821008,10.308415,réel,OpenStreetMap,satellite
+1226680300,café,immeuble,3,café,"commerce réel, bâtiment le plus proche","2, Rue Ibn Khaldoun","Centre, avenue Habib-Bourguiba",170.9,333.8,36.821008,10.308415,réel,OpenStreetMap,satellite
 1226680301,immeuble,immeuble,3,,supposé,"6, Rue Franklin Roosevelt",Casino,545.8,553.8,36.822991,10.312618,déduit,OpenStreetMap,règle du quartier
 1226680303,pharmacie,immeuble,3,pharmacie,supposé,"77, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,419.3,527.9,36.822757,10.311200,réel,OpenStreetMap,satellite
-1226680304,restaurant,immeuble,5,restaurant,"carte, bâtiment le plus proche","90, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,468.4,524.2,36.822724,10.311749,réel,OpenStreetMap,satellite
+1226680304,restaurant,immeuble,5,restaurant + bar,"carte, bâtiment le plus proche","90, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,468.4,524.2,36.822724,10.311749,réel,OpenStreetMap,satellite
 1226680307,restaurant,immeuble,4,restaurant,supposé,"80, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,426.5,474.3,36.822274,10.311280,réel,OpenStreetMap,satellite
 1226680310,maison,maison,2,,supposé,"86, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,441.2,494.9,36.822460,10.311445,réel,OpenStreetMap,satellite
 1226680312,immeuble,immeuble,4,,supposé,"48, Rue Cheikh Abdelaziz Thaalbi",Casino,375.9,508.9,36.822586,10.310713,réel,OpenStreetMap,satellite
 1226680313,immeuble,immeuble,3,,supposé,"50, Rue Cheikh Abdelaziz Thaalbi",Casino,400.1,539.0,36.822857,10.310984,réel,OpenStreetMap,satellite
 1226680314,immeuble,immeuble,3,,supposé,"52, Rue Cheikh Abdelaziz Thaalbi",Casino,419.1,565.7,36.823098,10.311197,réel,OpenStreetMap,satellite
 1226680315,villa,villa,2,,supposé,"8, Rue El Farabi",Avenue Franklin-Roosevelt,436.1,555.2,36.823003,10.311388,réel,OpenStreetMap,satellite
-1226680316,maison,maison,2,,supposé,"71, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,389.3,487.8,36.822395,10.310863,réel,OpenStreetMap,satellite
+1226680316,café,maison,2,café,"commerce réel, bâtiment le plus proche","71, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,389.3,487.8,36.822395,10.310863,réel,OpenStreetMap,satellite
 1226680317,annexe,annexe,1,,supposé,sans adresse,Avenue Franklin-Roosevelt,387.4,505.1,36.822551,10.310842,déduit,OpenStreetMap,règle du quartier
 1226680318,maison,maison,2,,supposé,"75, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,400.0,504.1,36.822542,10.310983,réel,OpenStreetMap,satellite
 1226680319,immeuble,immeuble,3,,supposé,"73, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,395.1,497.3,36.822481,10.310928,réel,OpenStreetMap,satellite
 1226680320,immeuble,immeuble,2,,supposé,"11, Rue Cheikh Abdelaziz Thaalbi",Casino,351.1,522.3,36.822707,10.310436,réel,OpenStreetMap,satellite
 1226680321,immeuble,immeuble,3,,supposé,"13, Rue Cheikh Abdelaziz Thaalbi",Casino,370.3,544.7,36.822908,10.310651,réel,OpenStreetMap,satellite
 1226680322,café,immeuble,4,café,carte,"69, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,370.0,469.1,36.822227,10.310646,réel,OpenStreetMap,satellite
-1226680323,coiffeur,immeuble,3,coiffeur,supposé,"67, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,356.1,446.4,36.822023,10.310492,réel,OpenStreetMap,satellite
+1226680323,magasin,immeuble,3,magasin,"commerce réel, bâtiment le plus proche","67, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,356.1,446.4,36.822023,10.310492,réel,OpenStreetMap,satellite
 1226680324,immeuble,immeuble,3,,supposé,"46, Rue Cheikh Abdelaziz Thaalbi",Casino,335.8,461.3,36.822157,10.310264,réel,OpenStreetMap,satellite
 1226680325,immeuble,immeuble,3,,supposé,"9, Rue Cheikh Abdelaziz Thaalbi",Casino,316.1,477.3,36.822301,10.310043,réel,OpenStreetMap,satellite
 1226680326,immeuble,immeuble,2,,supposé,"12, Rue Ibn Khaldoun",Casino,308.8,507.6,36.822574,10.309961,réel,OpenStreetMap,satellite
-1226680327,villa,villa,2,,supposé,"4, Avenue Pasteur",Casino,319.7,506.3,36.822562,10.310084,réel,OpenStreetMap,satellite
+1226680327,jardin d'enfants,villa,2,jardin d'enfants,"commerce réel, bâtiment le plus proche","4, Avenue Pasteur",Casino,319.7,506.3,36.822562,10.310084,réel,OpenStreetMap,satellite
 1226680328,immeuble,immeuble,3,,supposé,"10, Rue Ibn Khaldoun",Casino,294.7,488.0,36.822397,10.309803,réel,OpenStreetMap,satellite
 1226680329,immeuble,immeuble,3,,supposé,"8, Rue Ibn Khaldoun",Casino,281.8,472.4,36.822257,10.309659,réel,OpenStreetMap,satellite
 1226680330,immeuble,immeuble,2,,supposé,"44, Rue Cheikh Abdelaziz Thaalbi",Avenue Franklin-Roosevelt,311.0,431.2,36.821886,10.309985,réel,OpenStreetMap,satellite
@@ -411,7 +411,7 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 1226680614,immeuble,immeuble,1,,supposé,"1, Rue Eddakhla",Casino,171.1,774.0,36.824974,10.308417,réel,OpenStreetMap,satellite
 1226680615,immeuble,immeuble,4,,supposé,"1, Rue El Khansa",Casino,250.7,734.4,36.824618,10.309310,réel,OpenStreetMap,satellite
 1226680616,épicerie,immeuble,3,épicerie,supposé,"2, Rue El Khansa",Casino,279.3,713.3,36.824428,10.309631,réel,OpenStreetMap,satellite
-1226680617,agence immobilière,immeuble,3,agence immobilière,supposé,"67, Avenue Habib Bourguiba",Casino,295.4,698.1,36.824291,10.309810,réel,OpenStreetMap,satellite
+1226680617,boulangerie,immeuble,3,boulangerie,"commerce réel, bâtiment le plus proche","67, Avenue Habib Bourguiba",Casino,295.4,698.1,36.824291,10.309810,réel,OpenStreetMap,satellite
 1226680618,école,maison,2,école,"carte, terrain autour","19, Rue Ibn Khaldoun",Casino,393.3,643.3,36.823797,10.310907,réel,OpenStreetMap,satellite
 1226680619,école,immeuble,3,école,"carte, terrain autour","5, Rue El Farabi",Casino,378.5,632.5,36.823699,10.310743,déduit,OpenStreetMap,règle du quartier
 1226680620,école,immeuble,3,école,"carte, terrain autour","3, Rue El Farabi",Casino,362.3,645.7,36.823819,10.310561,déduit,OpenStreetMap,règle du quartier
@@ -423,15 +423,15 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 1226680630,immeuble,immeuble,3,,supposé,"7, Rue de Paris",Casino,324.4,639.0,36.823758,10.310136,réel,OpenStreetMap,satellite
 1226680633,immeuble,immeuble,2,,supposé,"9, Rue Ibn Khaldoun",Casino,316.5,557.3,36.823022,10.310047,réel,OpenStreetMap,satellite
 1226680637,maison,maison,2,,supposé,"11, Rue Ibn Khaldoun",Casino,329.3,571.5,36.823149,10.310191,réel,OpenStreetMap,satellite
-1226680639,entrepôt,immeuble,3,entrepôt,supposé,"63, Avenue Habib Bourguiba",Casino,245.6,630.5,36.823682,10.309253,réel,OpenStreetMap,satellite
+1226680639,magasin,immeuble,3,magasin,"commerce réel, bâtiment le plus proche","63, Avenue Habib Bourguiba",Casino,245.6,630.5,36.823682,10.309253,réel,OpenStreetMap,satellite
 1226680640,laverie,immeuble,4,laverie,supposé,"28, Rue de Marrakech",Casino,262.7,679.7,36.824125,10.309444,réel,OpenStreetMap,satellite
-1226680641,restaurant,immeuble,2,restaurant,supposé,"65, Avenue Habib Bourguiba",Casino,275.3,663.0,36.823974,10.309586,réel,OpenStreetMap,satellite
-1226680642,banque,immeuble,3,banque,carte,"50, Avenue Habib Bourguiba",Casino,247.6,533.3,36.822806,10.309275,réel,OpenStreetMap,satellite
+1226680641,agence de voyages,immeuble,2,agence de voyages,"commerce réel, bâtiment le plus proche","65, Avenue Habib Bourguiba",Casino,275.3,663.0,36.823974,10.309586,réel,OpenStreetMap,satellite
+1226680642,banque,immeuble,3,banque + médecin + restauration rapide + coiffeur,carte,"50, Avenue Habib Bourguiba",Casino,247.6,533.3,36.822806,10.309275,réel,OpenStreetMap,satellite
 1226680644,immeuble,immeuble,3,,supposé,"7, Rue Ibn Khaldoun",Casino,294.6,523.1,36.822714,10.309802,réel,OpenStreetMap,satellite
 1226680645,immeuble,immeuble,3,,supposé,"5, Rue Ibn Khaldoun",Casino,274.4,502.3,36.822526,10.309575,réel,OpenStreetMap,satellite
 1226680647,immeuble,immeuble,2,,supposé,"48, Avenue Habib Bourguiba",Casino,228.9,497.9,36.822487,10.309066,réel,OpenStreetMap,satellite
 1226680648,immeuble,immeuble,2,,supposé,"1, Rue Ibn Sina",Casino,247.3,489.0,36.822406,10.309272,réel,OpenStreetMap,satellite
-1226680649,immeuble,immeuble,2,,supposé,"3, Rue Ibn Khaldoun",Casino,259.9,481.8,36.822342,10.309412,réel,OpenStreetMap,satellite
+1226680649,école,immeuble,2,école,"commerce réel, bâtiment le plus proche","3, Rue Ibn Khaldoun",Casino,259.9,481.8,36.822342,10.309412,réel,OpenStreetMap,satellite
 1226680650,immeuble,immeuble,2,,supposé,"14, Rue Ibn Khaldoun",Casino,338.0,539.5,36.822861,10.310288,réel,OpenStreetMap,satellite
 1226680652,synagogue,bâtiment,3,synagogue,carte,"4, Rue Ibn Khaldoun",Casino,234.7,404.6,36.821646,10.309131,réel,OpenStreetMap,satellite
 1226680653,villa,villa,2,,supposé,"6, Rue Ibn Khaldoun",Casino,270.7,460.0,36.822145,10.309534,réel,OpenStreetMap,satellite
@@ -457,8 +457,8 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 1226680856,marchand de légumes,maison,1,marchand de légumes,supposé,"33, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,142.9,191.6,36.819726,10.308102,réel,OpenStreetMap,satellite
 1226680857,bureau,immeuble,2,bureau,supposé,"20, Rue Cheikh Abdelaziz Thaalbi",Avenue Franklin-Roosevelt,119.4,204.8,36.819845,10.307838,réel,OpenStreetMap,satellite
 1226680859,villa,villa,2,,supposé,"10, Rue Cheikh Abdelaziz Thaalbi",Avenue Franklin-Roosevelt,65.7,145.9,36.819314,10.307237,réel,OpenStreetMap,satellite
-1226680862,immeuble,immeuble,3,,supposé,"35, Avenue Habib Bourguiba","Centre, avenue Habib-Bourguiba",2.2,188.7,36.819700,10.306525,réel,OpenStreetMap,satellite
-1226680863,immeuble,immeuble,4,,supposé,"33, Avenue Habib Bourguiba","Centre, avenue Habib-Bourguiba",-1.5,167.2,36.819507,10.306483,réel,OpenStreetMap,satellite
+1226680862,coiffeur,immeuble,3,coiffeur,"commerce réel, bâtiment le plus proche","35, Avenue Habib Bourguiba","Centre, avenue Habib-Bourguiba",2.2,188.7,36.819700,10.306525,réel,OpenStreetMap,satellite
+1226680863,glacier,immeuble,4,glacier,"commerce réel, bâtiment le plus proche","33, Avenue Habib Bourguiba","Centre, avenue Habib-Bourguiba",-1.5,167.2,36.819507,10.306483,réel,OpenStreetMap,satellite
 1226680864,immeuble,immeuble,3,,supposé,"31, Avenue Habib Bourguiba","Centre, avenue Habib-Bourguiba",-16.8,151.7,36.819367,10.306312,réel,OpenStreetMap,satellite
 1226681278,immeuble,immeuble,3,,supposé,"14, Rue de Marrakech","Centre, avenue Habib-Bourguiba",116.1,423.4,36.821815,10.307802,réel,OpenStreetMap,satellite
 1226681279,café,immeuble,4,café,carte,"51, Avenue Habib Bourguiba","Centre, avenue Habib-Bourguiba",120.2,385.0,36.821469,10.307847,réel,OpenStreetMap,satellite
@@ -474,7 +474,7 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 1226681289,immeuble,immeuble,3,,supposé,"9, Rue de Marrakech",La Goulette Neuve,33.1,310.6,36.820799,10.306871,réel,OpenStreetMap,satellite
 1226681290,villa,villa,2,,supposé,"11, Rue de Marrakech",La Goulette Neuve,44.3,337.5,36.821041,10.306996,réel,OpenStreetMap,satellite
 1226681291,immeuble,immeuble,3,,supposé,sans adresse,La Goulette Neuve,5.3,339.0,36.821055,10.306560,réel,OpenStreetMap,satellite
-1226681292,vêtements,immeuble,3,vêtements,supposé,"41, Avenue Habib Bourguiba","Centre, avenue Habib-Bourguiba",64.4,279.8,36.820521,10.307222,réel,OpenStreetMap,satellite
+1226681292,salle de sport,immeuble,3,salle de sport,"commerce réel, bâtiment le plus proche","41, Avenue Habib Bourguiba","Centre, avenue Habib-Bourguiba",64.4,279.8,36.820521,10.307222,réel,OpenStreetMap,satellite
 1226681293,maison,maison,2,,supposé,sans adresse,La Goulette Neuve,-10.4,256.9,36.820315,10.306384,réel,OpenStreetMap,satellite
 1226681294,immeuble,immeuble,2,,supposé,"6, Rue de l'Avenir",La Goulette Neuve,-31.9,303.2,36.820733,10.306142,réel,OpenStreetMap,satellite
 1226681295,vêtements,immeuble,4,vêtements,supposé,"4, Rue de l'Avenir",La Goulette Neuve,-47.5,280.5,36.820528,10.305967,réel,OpenStreetMap,satellite
@@ -484,7 +484,7 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 1226681299,immeuble,immeuble,2,,supposé,"2, Rue de l'Avenir",La Goulette Neuve,-67.8,254.0,36.820289,10.305741,réel,OpenStreetMap,satellite
 1226681300,immeuble,immeuble,3,,supposé,"1, Rue de l'Avenir",La Goulette Neuve,-87.1,282.0,36.820541,10.305524,réel,OpenStreetMap,satellite
 1226681301,épicerie,maison,1,épicerie,supposé,"3, Rue Abderrahman Mami",La Goulette Neuve,-87.7,193.1,36.819740,10.305518,réel,OpenStreetMap,satellite
-1226681302,villa,villa,1,,supposé,sans adresse,La Goulette Neuve,-77.1,225.6,36.820033,10.305636,réel,OpenStreetMap,satellite
+1226681302,coiffeur,villa,1,coiffeur,"commerce réel, bâtiment le plus proche",sans adresse,La Goulette Neuve,-77.1,225.6,36.820033,10.305636,réel,OpenStreetMap,satellite
 1226681303,maison,maison,1,,supposé,"11, Rue de Tripoli",La Goulette Neuve,-55.5,183.6,36.819655,10.305878,déduit,OpenStreetMap,règle du quartier
 1226681305,maison,maison,2,,supposé,"3, Rue Ibn Hani",La Goulette Neuve,-188.4,177.2,36.819597,10.304388,déduit,OpenStreetMap,règle du quartier
 1226681306,immeuble,immeuble,2,,supposé,"6, Rue du Lac",La Goulette Neuve,-206.2,167.3,36.819507,10.304189,réel,OpenStreetMap,satellite
@@ -523,9 +523,9 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 1226681983,immeuble,immeuble,1,,supposé,"4, Rue Eddakhla",Casino,149.6,747.8,36.824739,10.308176,réel,OpenStreetMap,satellite
 1226681984,immeuble,immeuble,1,,supposé,"1, Rue du Bahreïn",Casino,111.1,732.1,36.824597,10.307745,réel,OpenStreetMap,satellite
 1226681985,villa,villa,2,,supposé,"3, Rue Bechir Sfar",Casino,173.1,719.0,36.824479,10.308440,réel,OpenStreetMap,satellite
-1226681986,immeuble,immeuble,3,,supposé,sans adresse,Casino,217.6,691.9,36.824235,10.308939,réel,OpenStreetMap,satellite
-1226681987,café,immeuble,4,café,supposé,"26, Rue de Marrakech",Casino,208.4,580.1,36.823228,10.308835,réel,OpenStreetMap,satellite
-1226681988,immeuble,immeuble,4,,supposé,"61, Avenue Habib Bourguiba",Casino,211.9,549.5,36.822952,10.308875,réel,OpenStreetMap,satellite
+1226681986,coiffeur,immeuble,3,coiffeur,"commerce réel, bâtiment le plus proche",sans adresse,Casino,217.6,691.9,36.824235,10.308939,réel,OpenStreetMap,satellite
+1226681987,restauration rapide,immeuble,4,restauration rapide,"commerce réel, bâtiment le plus proche","26, Rue de Marrakech",Casino,208.4,580.1,36.823228,10.308835,réel,OpenStreetMap,satellite
+1226681988,coiffeur,immeuble,4,coiffeur + bureau,"commerce réel, bâtiment le plus proche","61, Avenue Habib Bourguiba",Casino,211.9,549.5,36.822952,10.308875,réel,OpenStreetMap,satellite
 1226681989,café,immeuble,2,café,supposé,"59, Avenue Habib Bourguiba",Casino,182.9,526.7,36.822746,10.308550,réel,OpenStreetMap,satellite
 1226681990,immeuble,immeuble,3,,supposé,"21, Rue de Marrakech",Casino,127.9,505.3,36.822553,10.307933,réel,OpenStreetMap,satellite
 1226681991,immeuble,immeuble,2,,supposé,"1, Impasse Ziryab",Casino,101.5,576.0,36.823190,10.307638,réel,OpenStreetMap,satellite
@@ -550,7 +550,7 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 1226682010,villa,villa,2,,supposé,"23, Rue de Marrakech",Casino,152.2,550.2,36.822958,10.308206,réel,OpenStreetMap,satellite
 1226682011,immeuble,immeuble,3,,supposé,"6, Rue El Moutanabbi",Casino,-1.2,483.0,36.822353,10.306486,réel,OpenStreetMap,satellite
 1226682012,immeuble,immeuble,3,,supposé,"13, Rue de l'Avenir",Casino,12.6,468.5,36.822222,10.306641,réel,OpenStreetMap,satellite
-1226682013,café,immeuble,4,café + restaurant,carte,"57, Avenue Habib Bourguiba",Casino,169.2,478.3,36.822310,10.308396,réel,OpenStreetMap,satellite
+1226682013,café,immeuble,4,café + restaurant + magasin,carte,"57, Avenue Habib Bourguiba",Casino,169.2,478.3,36.822310,10.308396,réel,OpenStreetMap,satellite
 1226682014,vêtements,immeuble,3,vêtements,supposé,"1, Rue Chedly Khaznadar",Casino,107.3,462.7,36.822169,10.307702,réel,OpenStreetMap,satellite
 1226682015,maison,maison,2,,supposé,"35, Rue de Marrakech",Casino,223.8,672.7,36.824061,10.309008,réel,OpenStreetMap,satellite
 1226682016,villa,villa,2,,supposé,"24, Rue de Marrakech",Casino,161.4,509.5,36.822591,10.308309,réel,OpenStreetMap,satellite
@@ -611,10 +611,10 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 1226683594,immeuble,immeuble,2,,supposé,"6, Rue du Général Khaireddine",Khereddine,650.2,702.2,36.824327,10.313788,réel,OpenStreetMap,satellite
 1226683595,immeuble,immeuble,1,,supposé,"7, Rue du Général Khaireddine",Khereddine,610.4,696.6,36.824277,10.313342,réel,OpenStreetMap,satellite
 1226683596,pâtisserie,immeuble,3,pâtisserie,supposé,"7, Rue Mohamed Ali",Khereddine,576.7,730.2,36.824580,10.312963,réel,OpenStreetMap,satellite
-1226683597,villa,villa,2,,supposé,sans adresse,Khereddine,551.0,700.4,36.824312,10.312676,réel,OpenStreetMap,satellite
+1226683597,université,villa,2,université,"commerce réel, bâtiment le plus proche",sans adresse,Khereddine,551.0,700.4,36.824312,10.312676,réel,OpenStreetMap,satellite
 1226683598,immeuble,immeuble,3,,supposé,"10, Rue Habib Thameur",Khereddine,545.0,732.3,36.824599,10.312608,réel,OpenStreetMap,satellite
 1226683599,maison,maison,2,,supposé,"12, Rue Habib Thameur",Khereddine,556.0,753.0,36.824785,10.312732,réel,OpenStreetMap,satellite
-1226683600,téléphonie,immeuble,3,téléphonie,supposé,"8, Rue Mohamed Ali",Khereddine,600.2,716.8,36.824459,10.313227,réel,OpenStreetMap,satellite
+1226683600,coiffeur,immeuble,3,coiffeur + salle de sport,"commerce réel, bâtiment le plus proche","8, Rue Mohamed Ali",Khereddine,600.2,716.8,36.824459,10.313227,réel,OpenStreetMap,satellite
 1226683601,immeuble,immeuble,2,,supposé,"4, Rue Habib Thameur",Khereddine,525.1,690.6,36.824223,10.312385,réel,OpenStreetMap,satellite
 1226683602,immeuble,immeuble,2,,supposé,"7, Rue Ferid El Atrach",Khereddine,455.2,721.7,36.824504,10.311602,réel,OpenStreetMap,satellite
 1226683605,maison,maison,1,,supposé,"1, Rue Ferid El Atrach",Khereddine,339.0,808.8,36.825288,10.310299,réel,OpenStreetMap,satellite
@@ -623,7 +623,7 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 1226683608,café,immeuble,3,café,supposé,"2, Rue Abou El Kacem Chebbi",Khereddine,325.1,823.0,36.825416,10.310143,réel,OpenStreetMap,satellite
 1226683609,immeuble,immeuble,3,,supposé,"4, Rue du Canal",Khereddine,300.7,865.0,36.825795,10.309871,réel,OpenStreetMap,satellite
 1226683610,restaurant,immeuble,3,restaurant,carte,"73, Avenue Habib Bourguiba",Khereddine,375.3,845.0,36.825614,10.310706,réel,OpenStreetMap,satellite
-1226683611,restauration rapide,immeuble,5,restauration rapide,carte,"68, Avenue Habib Bourguiba",Khereddine,424.1,831.0,36.825488,10.311254,réel,OpenStreetMap,satellite
+1226683611,restauration rapide,immeuble,5,restauration rapide + salle de sport + magasin + café,carte,"68, Avenue Habib Bourguiba",Khereddine,424.1,831.0,36.825488,10.311254,réel,OpenStreetMap,satellite
 1226683612,immeuble,immeuble,3,,supposé,"66, Avenue Habib Bourguiba",Khereddine,404.6,806.0,36.825263,10.311034,réel,OpenStreetMap,satellite
 1226683613,immeuble,immeuble,3,,supposé,"5, Rue Ali Belhouane",Khereddine,466.9,806.9,36.825271,10.311733,réel,OpenStreetMap,satellite
 1226683614,villa,villa,1,,supposé,"1, Impasse Remada",Khereddine,419.0,778.1,36.825012,10.311196,réel,OpenStreetMap,satellite
@@ -634,7 +634,7 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 1226683619,immeuble,immeuble,3,,supposé,"10, Rue El Mamoun",Khereddine,510.0,792.0,36.825137,10.312216,réel,OpenStreetMap,satellite
 1226683620,villa,villa,1,,supposé,"8, Rue Ali Belhouane",Khereddine,492.8,798.1,36.825192,10.312024,réel,OpenStreetMap,satellite
 1226683621,immeuble,immeuble,3,,supposé,"6, Rue Ali Belhouane",Khereddine,496.0,781.0,36.825038,10.312060,réel,OpenStreetMap,satellite
-1226683622,immeuble,immeuble,3,,supposé,"11, Rue Habib Thameur",Khereddine,521.9,758.9,36.824839,10.312349,réel,OpenStreetMap,satellite
+1226683622,école,immeuble,3,école,"commerce réel, bâtiment le plus proche","11, Rue Habib Thameur",Khereddine,521.9,758.9,36.824839,10.312349,réel,OpenStreetMap,satellite
 1226683623,immeuble,immeuble,2,,supposé,"7, Rue Habib Thameur",Khereddine,509.1,741.5,36.824682,10.312206,réel,OpenStreetMap,satellite
 1226683624,immeuble,immeuble,2,,supposé,"1, Rue Habib Thameur",Khereddine,493.8,693.0,36.824245,10.312034,réel,OpenStreetMap,satellite
 1226683625,immeuble,immeuble,3,,supposé,"9, Rue Ferid El Atrach",Khereddine,474.0,702.9,36.824334,10.311813,réel,OpenStreetMap,satellite
@@ -666,7 +666,7 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 1226683931,annexe,annexe,1,,supposé,"3, Rue du Général Khaireddine",Khereddine,590.6,664.0,36.823983,10.313119,déduit,OpenStreetMap,règle du quartier
 1226683932,maison,maison,1,,supposé,sans adresse,Khereddine,652.8,599.2,36.823400,10.313817,déduit,OpenStreetMap,règle du quartier
 1226683933,café,maison,1,café,"carte, bâtiment le plus proche",sans adresse,Khereddine,657.6,552.8,36.822982,10.313870,déduit,OpenStreetMap,règle du quartier
-1226683934,villa,villa,2,,supposé,sans adresse,Khereddine,668.9,563.6,36.823079,10.313997,réel,OpenStreetMap,satellite
+1226683934,café,villa,2,café,"commerce réel, bâtiment le plus proche",sans adresse,Khereddine,668.9,563.6,36.823079,10.313997,réel,OpenStreetMap,satellite
 1226683938,immeuble,immeuble,3,,supposé,"4, Rue Franklin Roosevelt",Avenue Franklin-Roosevelt,504.7,577.1,36.823200,10.312157,déduit,OpenStreetMap,règle du quartier
 1226683939,immeuble,immeuble,4,,supposé,"2, Impasse de Sélinonte",Petite Sicile,-298.6,-307.2,36.815232,10.303154,réel,OpenStreetMap,satellite
 1226683940,maison,maison,2,,supposé,"4, Rue Hammadi Ben Ammar",Petite Sicile,-402.8,-295.5,36.815337,10.301985,déduit,OpenStreetMap,règle du quartier
@@ -711,7 +711,7 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 1365102776,villa,villa,1,,supposé,"8, Rue Abou Tammam",Khereddine,541.3,948.7,36.826548,10.312567,déduit,OpenStreetMap,règle du quartier
 1365102777,villa,villa,2,,supposé,"8, Impasse Ahmed Kheireddine",Khereddine,529.3,951.4,36.826573,10.312432,réel,OpenStreetMap,satellite
 1365102778,villa,villa,2,,supposé,"20, Rue Ali Belhouane",Khereddine,558.7,908.4,36.826186,10.312762,réel,OpenStreetMap,satellite
-1365102779,villa,villa,2,,supposé,"17, Rue Habib Thameur",Khereddine,574.2,840.9,36.825578,10.312936,réel,OpenStreetMap,satellite
+1365102779,médecin,villa,2,médecin,"commerce réel, bâtiment le plus proche","17, Rue Habib Thameur",Khereddine,574.2,840.9,36.825578,10.312936,réel,OpenStreetMap,satellite
 1365102780,maison,maison,1,,supposé,sans adresse,Khereddine,560.8,849.6,36.825656,10.312785,réel,OpenStreetMap,satellite
 1365102781,café,immeuble,3,café,carte,"11, Rue Mohamed Ali",Khereddine,599.3,774.9,36.824983,10.313217,réel,OpenStreetMap,satellite
 1365102782,entrepôt,immeuble,3,entrepôt,supposé,"15, Rue Mohamed Ali",Khereddine,623.3,816.5,36.825358,10.313486,réel,OpenStreetMap,satellite
@@ -743,19 +743,19 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 1365637989,immeuble,immeuble,4,,supposé,"2, Rue Chedly Khaznadar",Casino,87.9,439.6,36.821961,10.307485,réel,OpenStreetMap,satellite
 1365637990,villa,villa,2,,supposé,"16, Rue de Marrakech",Casino,124.9,448.9,36.822045,10.307900,réel,OpenStreetMap,satellite
 1365637991,villa,villa,2,,supposé,"3, Rue de Paris",Casino,297.7,603.1,36.823435,10.309836,déduit,OpenStreetMap,règle du quartier
-1365637992,restaurant,maison,2,restaurant,supposé,"10, Rue Mohamed Ali",Khereddine,621.4,756.0,36.824812,10.313464,réel,OpenStreetMap,satellite
+1365637992,restauration rapide,maison,2,restauration rapide,"commerce réel, bâtiment le plus proche","10, Rue Mohamed Ali",Khereddine,621.4,756.0,36.824812,10.313464,réel,OpenStreetMap,satellite
 1365637993,immeuble,immeuble,3,,supposé,"14, Rue Haroun Errachid",Khereddine,766.2,770.2,36.824940,10.315088,réel,OpenStreetMap,satellite
 1365637994,immeuble,immeuble,3,,supposé,"14, Rue du Général Khaireddine",Khereddine,715.3,807.4,36.825276,10.314517,réel,OpenStreetMap,satellite
 1365637995,villa,villa,1,,supposé,"20, Rue Haroun Errachid",Khereddine,784.8,810.9,36.825307,10.315296,réel,OpenStreetMap,satellite
 1365637996,immeuble,immeuble,3,,supposé,"13, Rue du Général Khaireddine",Khereddine,649.3,761.2,36.824859,10.313778,réel,OpenStreetMap,satellite
 1365637997,immeuble,immeuble,3,,supposé,"17, Rue du Général Khaireddine",Khereddine,683.6,823.8,36.825424,10.314162,réel,OpenStreetMap,satellite
-1365637998,immeuble,immeuble,3,,supposé,"14, Rue Abou Tammam",Khereddine,700.6,842.4,36.825591,10.314352,réel,OpenStreetMap,satellite
+1365637998,bureau,immeuble,3,bureau,"commerce réel, bâtiment le plus proche","14, Rue Abou Tammam",Khereddine,700.6,842.4,36.825591,10.314352,réel,OpenStreetMap,satellite
 1365637999,maison,maison,2,,supposé,"20, Rue Mohamed Ali",Khereddine,682.0,858.2,36.825733,10.314143,réel,OpenStreetMap,satellite
 1365638000,immeuble,immeuble,4,,supposé,"15, Rue du Général Khaireddine",Khereddine,660.0,781.0,36.825038,10.313897,réel,OpenStreetMap,satellite
 1365638001,salle de sport,immeuble,3,salle de sport,supposé,"14, Rue Mohamed Ali",Khereddine,660.5,804.6,36.825250,10.313903,réel,OpenStreetMap,satellite
 1365638002,immeuble,immeuble,3,,supposé,"19, Rue Habib Thameur",Khereddine,602.4,884.9,36.825974,10.313252,réel,OpenStreetMap,satellite
 1365638003,maison,maison,2,,supposé,"16, Rue Abou El Kacem Chebbi",Khereddine,411.1,964.3,36.826689,10.311107,réel,OpenStreetMap,satellite
-1365638004,poissonnerie,immeuble,4,poissonnerie,supposé,"83, Avenue Habib Bourguiba",Khereddine,441.3,961.6,36.826665,10.311446,réel,OpenStreetMap,satellite
+1365638004,café,immeuble,4,café,"commerce réel, bâtiment le plus proche","83, Avenue Habib Bourguiba",Khereddine,441.3,961.6,36.826665,10.311446,réel,OpenStreetMap,satellite
 1365638005,usine,entrepôt,2,usine,"carte, terrain autour","9, Quai du Large",Le Bac et bord du port,182.2,-1242.1,36.806807,10.308542,réel,OpenStreetMap,satellite
 1365638006,usine,entrepôt,2,usine,"carte, terrain autour","22, Quai du Môle",Le Bac et bord du port,193.7,-1203.8,36.807153,10.308671,réel,OpenStreetMap,satellite
 1365638007,usine,entrepôt,1,usine,"carte, terrain autour","3, Quai du Large",Le Bac et bord du port,-73.8,-1100.7,36.808082,10.305673,déduit,OpenStreetMap,règle du quartier
@@ -796,7 +796,7 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 1365839916,pharmacie,immeuble,4,pharmacie,supposé,"32, Rue Habib Thameur",Khereddine,684.1,962.8,36.826676,10.314167,réel,OpenStreetMap,satellite
 1365839917,villa,villa,1,,supposé,"30, Rue Habib Thameur",Khereddine,671.0,950.3,36.826563,10.314020,réel,OpenStreetMap,satellite
 1365839918,villa,villa,2,,supposé,"28, Rue Habib Thameur",Khereddine,669.2,934.7,36.826423,10.314000,réel,OpenStreetMap,satellite
-1365839919,villa,villa,2,,supposé,"26, Rue Habib Thameur",Khereddine,665.0,923.2,36.826319,10.313954,réel,OpenStreetMap,satellite
+1365839919,vêtements,villa,2,vêtements,"commerce réel, bâtiment le plus proche","26, Rue Habib Thameur",Khereddine,665.0,923.2,36.826319,10.313954,réel,OpenStreetMap,satellite
 1365839920,café,immeuble,3,café,supposé,"25, Rue Habib Thameur",Khereddine,655.4,969.8,36.826739,10.313846,réel,OpenStreetMap,satellite
 1365839921,villa,villa,2,,supposé,"29, Rue Habib Thameur",Khereddine,677.4,1004.8,36.827055,10.314092,réel,OpenStreetMap,satellite
 1365839922,immeuble,immeuble,4,,supposé,"36, Rue Habib Thameur",Khereddine,703.8,992.3,36.826942,10.314388,réel,OpenStreetMap,satellite
@@ -814,7 +814,7 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 1365839934,épicerie,immeuble,3,épicerie,supposé,"2, Impasse Abou Tammam",Khereddine,549.4,996.3,36.826978,10.312658,réel,OpenStreetMap,satellite
 1365839935,immeuble,immeuble,4,,supposé,"15, Rue Ali Belhouane",Khereddine,559.5,985.0,36.826876,10.312771,réel,OpenStreetMap,satellite
 1365841026,coiffeur,maison,1,coiffeur,supposé,"3, Impasse Abou Tammam",Khereddine,538.2,1000.6,36.827016,10.312533,déduit,OpenStreetMap,règle du quartier
-1365841027,téléphonie,immeuble,5,téléphonie,supposé,"78, Avenue Habib Bourguiba",Khereddine,508.6,991.9,36.826938,10.312200,réel,OpenStreetMap,satellite
+1365841027,coiffeur,immeuble,5,coiffeur + restaurant,"commerce réel, bâtiment le plus proche","78, Avenue Habib Bourguiba",Khereddine,508.6,991.9,36.826938,10.312200,réel,OpenStreetMap,satellite
 1365841028,boucherie,maison,2,boucherie,supposé,"74, Avenue Habib Bourguiba",Khereddine,464.9,909.8,36.826198,10.311710,réel,OpenStreetMap,satellite
 1365841029,immeuble,immeuble,4,,supposé,"72, Avenue Habib Bourguiba",Khereddine,452.5,894.9,36.826064,10.311571,réel,OpenStreetMap,satellite
 1365841030,villa,villa,2,,supposé,"1, Impasse Ahmed Kheireddine",Khereddine,482.5,897.5,36.826088,10.311908,réel,OpenStreetMap,satellite
@@ -830,7 +830,7 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 1365841040,boulangerie,immeuble,4,boulangerie,supposé,"77, Avenue Habib Bourguiba",Khereddine,408.0,908.3,36.826185,10.311073,réel,OpenStreetMap,satellite
 1365841041,villa,villa,2,,supposé,sans adresse,Khereddine,419.2,935.5,36.826430,10.311199,réel,OpenStreetMap,satellite
 1365841042,station-service,maison,2,station-service,"carte, terrain autour","79, Avenue Habib Bourguiba",Khereddine,429.5,924.7,36.826333,10.311314,réel,OpenStreetMap,satellite
-1365841043,maison,maison,2,,supposé,"76, Avenue Habib Bourguiba",Khereddine,469.6,927.3,36.826356,10.311763,réel,OpenStreetMap,satellite
+1365841043,magasin,maison,2,magasin,"commerce réel, bâtiment le plus proche","76, Avenue Habib Bourguiba",Khereddine,469.6,927.3,36.826356,10.311763,réel,OpenStreetMap,satellite
 1365841044,maison,maison,2,,supposé,"9, Rue Abou Tammam",Khereddine,594.1,943.5,36.826502,10.313158,réel,OpenStreetMap,satellite
 1365841045,immeuble,immeuble,3,,supposé,"22, Rue Ali Belhouane",Khereddine,588.7,959.8,36.826649,10.313098,réel,OpenStreetMap,satellite
 1365841046,villa,villa,1,,supposé,sans adresse,Khereddine,604.6,958.2,36.826634,10.313276,réel,OpenStreetMap,satellite
@@ -843,7 +843,7 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 1365841053,immeuble,immeuble,3,,supposé,sans adresse,Khereddine,581.9,1053.1,36.827489,10.313022,réel,OpenStreetMap,satellite
 1365841054,agence immobilière,maison,2,agence immobilière,supposé,"6, Rue du Docteur Skolly",Khereddine,571.4,1068.2,36.827626,10.312904,réel,OpenStreetMap,satellite
 1365841055,quincaillerie,immeuble,3,quincaillerie,supposé,"82, Avenue Habib Bourguiba",Khereddine,533.0,1021.7,36.827207,10.312474,réel,OpenStreetMap,satellite
-1365841056,restauration rapide,immeuble,3,restauration rapide,supposé,"80, Avenue Habib Bourguiba",Khereddine,519.8,1010.0,36.827101,10.312326,réel,OpenStreetMap,satellite
+1365841056,bureau,immeuble,3,bureau,"commerce réel, bâtiment le plus proche","80, Avenue Habib Bourguiba",Khereddine,519.8,1010.0,36.827101,10.312326,réel,OpenStreetMap,satellite
 1365841057,annexe,annexe,1,,supposé,sans adresse,Khereddine,530.6,1001.7,36.827026,10.312447,déduit,OpenStreetMap,règle du quartier
 1365841058,pâtisserie,maison,2,pâtisserie,supposé,"84, Avenue Habib Bourguiba",Khereddine,539.5,1040.4,36.827375,10.312547,réel,OpenStreetMap,satellite
 1365841059,restauration rapide,maison,2,restauration rapide,carte,"86, Avenue Habib Bourguiba",Khereddine,545.9,1061.4,36.827564,10.312619,réel,OpenStreetMap,satellite
@@ -875,7 +875,7 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 1365841420,restauration rapide,immeuble,3,restauration rapide,supposé,"27, Rue Ali Belhouane",Khereddine,627.5,1106.8,36.827973,10.313533,réel,OpenStreetMap,satellite
 1365841421,immeuble,immeuble,3,,supposé,"25, Rue Ali Belhouane",Khereddine,632.2,1089.0,36.827813,10.313586,réel,OpenStreetMap,satellite
 1365841422,immeuble,immeuble,3,,supposé,"32, Rue Ali Belhouane",Khereddine,672.0,1090.1,36.827823,10.314032,réel,OpenStreetMap,satellite
-1365841423,immeuble,immeuble,2,,supposé,"34, Rue Ali Belhouane",Khereddine,688.0,1105.3,36.827960,10.314211,réel,OpenStreetMap,satellite
+1365841423,centre culturel,immeuble,2,centre culturel,"commerce réel, bâtiment le plus proche","34, Rue Ali Belhouane",Khereddine,688.0,1105.3,36.827960,10.314211,réel,OpenStreetMap,satellite
 1365841424,maison d'hôtes,maison,2,maison d'hôtes,"carte, bâtiment le plus proche","12, Rue Ibrahim Ibn El Aghleb",Khereddine,689.8,1127.3,36.828158,10.314231,réel,OpenStreetMap,satellite
 1365841425,villa,villa,2,,supposé,sans adresse,Khereddine,705.1,1089.6,36.827818,10.314402,réel,OpenStreetMap,satellite
 1365841426,immeuble,immeuble,3,,supposé,"33, Rue Habib Thameur",Khereddine,711.2,1069.8,36.827640,10.314471,réel,OpenStreetMap,satellite
@@ -885,7 +885,7 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 1365841430,maison,maison,2,,supposé,"5, Rue du Docteur Skolly",Khereddine,670.3,1053.3,36.827491,10.314012,réel,OpenStreetMap,satellite
 1365841431,annexe,annexe,1,,supposé,sans adresse,Khereddine,672.4,1060.6,36.827557,10.314037,déduit,OpenStreetMap,règle du quartier
 1365841432,immeuble,immeuble,3,,supposé,"31, Rue Habib Thameur",Khereddine,699.0,1043.6,36.827404,10.314335,réel,OpenStreetMap,satellite
-1365841433,immeuble,immeuble,3,,supposé,"2, Rue du 13 Août",Khereddine,846.1,964.7,36.826693,10.315983,réel,OpenStreetMap,satellite
+1365841433,coiffeur,immeuble,3,coiffeur,"commerce réel, bâtiment le plus proche","2, Rue du 13 Août",Khereddine,846.1,964.7,36.826693,10.315983,réel,OpenStreetMap,satellite
 1365841434,immeuble,immeuble,2,,supposé,"26, Rue du Général Khaireddine",Khereddine,824.0,976.1,36.826795,10.315735,réel,OpenStreetMap,satellite
 1365841435,immeuble,immeuble,3,,supposé,"3, Rue du 13 Août",Khereddine,851.2,1002.7,36.827036,10.316040,réel,OpenStreetMap,satellite
 1365841436,agence immobilière,immeuble,2,agence immobilière,supposé,"1, Rue du 13 Août",Khereddine,838.1,1012.8,36.827127,10.315894,réel,OpenStreetMap,satellite
@@ -896,7 +896,7 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 1365841441,maison,maison,2,,supposé,"34, Rue Mohamed Ali",Khereddine,780.0,1012.0,36.827119,10.315242,réel,OpenStreetMap,satellite
 1365841442,maison,maison,1,,supposé,"38, Rue Mohamed Ali",Khereddine,805.3,1037.1,36.827345,10.315525,réel,OpenStreetMap,satellite
 1365841443,maison,maison,1,,supposé,"32, Rue Mohamed Ali",Khereddine,768.9,994.1,36.826958,10.315118,réel,OpenStreetMap,satellite
-1365841444,immeuble,immeuble,2,,supposé,"9, Rue du 13 Août",Khereddine,889.2,1047.7,36.827441,10.316466,réel,OpenStreetMap,satellite
+1365841444,salle de sport,immeuble,2,salle de sport,"commerce réel, bâtiment le plus proche","9, Rue du 13 Août",Khereddine,889.2,1047.7,36.827441,10.316466,réel,OpenStreetMap,satellite
 1365841445,immeuble,immeuble,4,,supposé,"25, Rue du Général Khaireddine",Khereddine,838.0,1073.6,36.827675,10.315892,réel,OpenStreetMap,satellite
 1365841446,épicerie,immeuble,3,épicerie,supposé,"42, Rue Mohamed Ali",Khereddine,822.5,1083.3,36.827762,10.315719,réel,OpenStreetMap,satellite
 1365841447,villa,villa,2,,supposé,"29, Rue du Général Khaireddine",Khereddine,852.1,1098.4,36.827898,10.316050,réel,OpenStreetMap,satellite
@@ -906,7 +906,7 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 1365841451,café,maison,2,café,supposé,"27, Rue Mohamed Ali",Khereddine,764.2,1050.2,36.827463,10.315065,réel,OpenStreetMap,satellite
 1365841452,maison,maison,2,,supposé,"40, Rue Habib Thameur",Khereddine,745.1,1060.2,36.827554,10.314851,réel,OpenStreetMap,satellite
 1365841453,immeuble,immeuble,2,,supposé,"38, Rue Habib Thameur",Khereddine,739.8,1039.4,36.827366,10.314792,réel,OpenStreetMap,satellite
-1365841454,immeuble,immeuble,3,,supposé,"9, Rue du Docteur Skolly",Khereddine,720.9,1026.0,36.827245,10.314580,réel,OpenStreetMap,satellite
+1365841454,jardin d'enfants,immeuble,3,jardin d'enfants,"commerce réel, bâtiment le plus proche","9, Rue du Docteur Skolly",Khereddine,720.9,1026.0,36.827245,10.314580,réel,OpenStreetMap,satellite
 1365841455,maison,maison,2,,supposé,"11, Rue du Docteur Skolly",Khereddine,737.7,1016.1,36.827156,10.314768,réel,OpenStreetMap,satellite
 1365841456,tabac,immeuble,3,tabac,supposé,"25, Rue Mohamed Ali",Khereddine,757.3,1021.1,36.827201,10.314988,déduit,OpenStreetMap,règle du quartier
 1365841457,annexe,annexe,1,,supposé,sans adresse,Khereddine,749.7,1023.9,36.827227,10.314903,déduit,OpenStreetMap,règle du quartier
@@ -927,7 +927,7 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 1365842713,villa,villa,1,,supposé,sans adresse,Casino,137.4,538.5,36.822853,10.308040,déduit,OpenStreetMap,règle du quartier
 1365842716,immeuble,immeuble,3,,supposé,"1, Rue de Korbous",La Goulette Neuve,-160.2,58.8,36.818530,10.304704,réel,OpenStreetMap,satellite
 1365842717,maison,maison,1,,supposé,sans adresse,Avenue Franklin-Roosevelt,-37.9,-8.7,36.817922,10.306075,réel,OpenStreetMap,satellite
-1365842718,immeuble,immeuble,1,,supposé,"5, Rue de Damas",La Goulette Neuve,-204.6,-3.8,36.817965,10.304207,réel,OpenStreetMap,satellite
+1365842718,mairie,immeuble,1,mairie,"commerce réel, bâtiment le plus proche","5, Rue de Damas",La Goulette Neuve,-204.6,-3.8,36.817965,10.304207,réel,OpenStreetMap,satellite
 1365842721,villa,villa,2,,supposé,"13, Rue des Écoles",La Goulette Neuve,-169.7,-4.2,36.817962,10.304598,réel,OpenStreetMap,satellite
 1365842722,villa,villa,2,,supposé,sans adresse,La Goulette Neuve,-179.5,2.4,36.818021,10.304488,réel,OpenStreetMap,satellite
 1365842723,immeuble,immeuble,3,,supposé,"4, Avenue du 2 Mars 1934",La Goulette Neuve,-194.3,10.0,36.818090,10.304323,réel,OpenStreetMap,satellite
@@ -939,7 +939,7 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 1365842729,immeuble,immeuble,3,,supposé,"10, Avenue du 2 Mars 1934",La Goulette Neuve,-152.3,67.4,36.818608,10.304793,réel,OpenStreetMap,satellite
 1365842730,restaurant,maison,2,restaurant,supposé,"12, Avenue du 2 Mars 1934",La Goulette Neuve,-144.2,74.2,36.818669,10.304883,réel,OpenStreetMap,satellite
 1365842731,poissonnerie,immeuble,3,poissonnerie,supposé,"3, Rue de Korbous",La Goulette Neuve,-153.3,53.9,36.818485,10.304781,réel,OpenStreetMap,satellite
-1365842732,maison,maison,2,,supposé,"7, Rue de Korbous",La Goulette Neuve,-136.1,36.1,36.818326,10.304975,réel,OpenStreetMap,satellite
+1365842732,restaurant,maison,2,restaurant,"commerce réel, bâtiment le plus proche","7, Rue de Korbous",La Goulette Neuve,-136.1,36.1,36.818326,10.304975,réel,OpenStreetMap,satellite
 1365842733,maison,maison,2,,supposé,"5, Rue de Korbous",La Goulette Neuve,-147.3,43.4,36.818391,10.304850,réel,OpenStreetMap,satellite
 1365842734,maison,maison,2,,supposé,sans adresse,La Goulette Neuve,-138.3,50.9,36.818459,10.304950,réel,OpenStreetMap,satellite
 1365842735,maison,maison,2,,supposé,sans adresse,La Goulette Neuve,-143.1,57.1,36.818515,10.304896,réel,OpenStreetMap,satellite
@@ -964,7 +964,7 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 1365851633,entrepôt,entrepôt,4,,supposé,"1, Rue des Marins",Le Bac et bord du port,-4.5,-966.8,36.809289,10.306450,réel,OpenStreetMap,satellite
 1365851634,maison,maison,1,,supposé,"3, Rue des Marins",Le Bac et bord du port,8.4,-985.5,36.809119,10.306594,déduit,OpenStreetMap,règle du quartier
 1365851635,villa,villa,1,,supposé,"5, Rue des Marins",Le Bac et bord du port,26.2,-979.5,36.809174,10.306793,réel,OpenStreetMap,satellite
-1365851637,usine,entrepôt,2,usine,"carte, terrain autour","4, Quai du Môle",Le Bac et bord du port,20.2,-1130.1,36.807817,10.306726,réel,OpenStreetMap,satellite
+1365851637,usine,entrepôt,2,usine + administration,"carte, terrain autour","4, Quai du Môle",Le Bac et bord du port,20.2,-1130.1,36.807817,10.306726,réel,OpenStreetMap,satellite
 1365851638,usine,entrepôt,3,usine,"carte, terrain autour","6, Quai du Môle",Le Bac et bord du port,44.3,-1150.7,36.807631,10.306997,réel,OpenStreetMap,satellite
 1365851639,usine,entrepôt,1,usine,"carte, terrain autour","8, Quai du Môle",Le Bac et bord du port,37.0,-1138.7,36.807739,10.306915,déduit,OpenStreetMap,règle du quartier
 1365851640,maison,maison,1,,supposé,"6, Avenue des Croisières",Le Bac et bord du port,-55.3,-1033.4,36.808688,10.305880,déduit,OpenStreetMap,règle du quartier
@@ -973,54 +973,54 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 1365851643,café,villa,1,café,"carte, bâtiment le plus proche",sans adresse,Le Bac et bord du port,-1111.9,-596.3,36.812627,10.294037,réel,OpenStreetMap,satellite
 1365851644,annexe,annexe,1,,supposé,sans adresse,Le Bac et bord du port,-1108.3,-583.8,36.812739,10.294079,déduit,OpenStreetMap,règle du quartier
 1365851645,annexe,annexe,1,,supposé,sans adresse,Le Bac et bord du port,-1420.0,-593.8,36.812649,10.290585,déduit,OpenStreetMap,règle du quartier
-1365939224,laverie,immeuble,3,laverie,supposé,"62, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,291.5,320.0,36.820883,10.309768,réel,OpenStreetMap,satellite
+1365939224,restaurant,immeuble,3,restaurant + café,"commerce réel, bâtiment le plus proche","62, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,291.5,320.0,36.820883,10.309768,réel,OpenStreetMap,satellite
 1365939225,agence immobilière,immeuble,4,agence immobilière,supposé,"60, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,284.1,311.2,36.820804,10.309684,réel,OpenStreetMap,satellite
-1365939226,restaurant,immeuble,4,restaurant,supposé,"58, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,275.6,298.4,36.820689,10.309589,réel,OpenStreetMap,satellite
-1365939227,restaurant,immeuble,5,restaurant,carte,"52, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,227.2,248.3,36.820238,10.309046,réel,OpenStreetMap,satellite
+1365939226,restaurant,immeuble,4,restaurant,"commerce réel, bâtiment le plus proche","58, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,275.6,298.4,36.820689,10.309589,réel,OpenStreetMap,satellite
+1365939227,restaurant,immeuble,5,restaurant + café,carte,"52, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,227.2,248.3,36.820238,10.309046,réel,OpenStreetMap,satellite
 1365939228,restaurant,immeuble,5,restaurant,"carte, bâtiment le plus proche","54, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,247.2,257.9,36.820324,10.309271,réel,OpenStreetMap,satellite
 1365940014,immeuble,immeuble,3,,supposé,"76, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,389.1,426.0,36.821839,10.310862,réel,OpenStreetMap,satellite
 1365940015,salle de sport,immeuble,6,salle de sport,supposé,"78, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,402.4,451.2,36.822066,10.311010,réel,OpenStreetMap,satellite
-1365940016,bar,immeuble,4,bar,carte,"59, Avenue de la République",Avenue Franklin-Roosevelt,416.8,445.1,36.822011,10.311171,déduit,OpenStreetMap,règle du quartier
+1365940016,bar,immeuble,4,bar + restaurant,carte,"59, Avenue de la République",Avenue Franklin-Roosevelt,416.8,445.1,36.822011,10.311171,déduit,OpenStreetMap,règle du quartier
 1365940017,annexe,annexe,1,,supposé,"84, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,431.1,490.7,36.822422,10.311332,déduit,OpenStreetMap,règle du quartier
 1367354588,maison,maison,1,,supposé,"7, Rue Hassen Bakkouch",La Goulette Neuve,-255.5,58.6,36.818528,10.303637,déduit,OpenStreetMap,règle du quartier
 1367354589,villa,villa,1,,supposé,sans adresse,La Goulette Neuve,-261.3,63.0,36.818567,10.303571,déduit,OpenStreetMap,règle du quartier
 1367357724,maison,maison,2,,supposé,"4, Rue de Nefta",Front de mer,107.3,47.3,36.818426,10.307702,réel,OpenStreetMap,satellite
 1367357725,villa,villa,2,,supposé,sans adresse,Front de mer,102.7,-1.0,36.817991,10.307651,réel,OpenStreetMap,satellite
-1367357727,immeuble,immeuble,3,,supposé,"12, Rue El Farabi",Front de mer,498.4,500.7,36.822512,10.312086,réel,OpenStreetMap,satellite
-1367357728,immeuble,immeuble,4,,supposé,"10, Rue El Farabi",Avenue Franklin-Roosevelt,483.0,511.4,36.822608,10.311913,réel,OpenStreetMap,satellite
+1367357727,restaurant,immeuble,3,restaurant,"commerce réel, bâtiment le plus proche","12, Rue El Farabi",Front de mer,498.4,500.7,36.822512,10.312086,réel,OpenStreetMap,satellite
+1367357728,médecin,immeuble,4,médecin + hôpital,"commerce réel, bâtiment le plus proche","10, Rue El Farabi",Avenue Franklin-Roosevelt,483.0,511.4,36.822608,10.311913,réel,OpenStreetMap,satellite
 1367357729,immeuble,immeuble,4,,supposé,"63, Avenue de la République",Front de mer,478.1,493.5,36.822447,10.311858,réel,OpenStreetMap,satellite
 1367357730,immeuble,immeuble,4,,supposé,"61, Avenue de la République",Avenue Franklin-Roosevelt,456.5,481.2,36.822336,10.311616,réel,OpenStreetMap,satellite
 1367987489,villa,villa,2,,supposé,"2, Rue de Soliman",Front de mer,-12.0,-157.6,36.816580,10.306366,réel,OpenStreetMap,satellite
 1367987490,immeuble,immeuble,3,,supposé,"4, Rue de Soliman",Front de mer,-7.2,-145.3,36.816691,10.306420,réel,OpenStreetMap,satellite
 1367987491,café,immeuble,3,café,"carte, bâtiment le plus proche","25, Avenue de la République",Front de mer,4.3,-156.1,36.816593,10.306548,réel,OpenStreetMap,satellite
 1367987492,immeuble,immeuble,3,,supposé,"23, Avenue de la République",Front de mer,-1.8,-166.5,36.816500,10.306480,réel,OpenStreetMap,satellite
-1367987493,immeuble,immeuble,4,,supposé,"27, Avenue de la République",Front de mer,10.9,-144.3,36.816700,10.306623,déduit,OpenStreetMap,règle du quartier
+1367987493,café,immeuble,4,café + agence immobilière,"commerce réel, bâtiment le plus proche","27, Avenue de la République",Front de mer,10.9,-144.3,36.816700,10.306623,déduit,OpenStreetMap,règle du quartier
 1367987494,café,immeuble,4,café,carte,"29, Avenue de la République",Front de mer,27.3,-139.4,36.816744,10.306806,déduit,OpenStreetMap,règle du quartier
 1367987495,immeuble,immeuble,3,,supposé,"6, Rue de Soliman",Front de mer,13.4,-129.1,36.816836,10.306651,réel,OpenStreetMap,satellite
 1367987496,pâtisserie,immeuble,4,pâtisserie,supposé,"28, Rue Hassen Bakkouch",Front de mer,27.9,-122.7,36.816894,10.306812,déduit,OpenStreetMap,règle du quartier
 1367987497,café,maison,2,café,carte,"7, Rue d'El Qods",Front de mer,101.6,-28.2,36.817746,10.307639,réel,OpenStreetMap,satellite
 1367987498,immeuble,immeuble,3,,supposé,"33, Avenue de la République",Front de mer,115.3,-7.7,36.817931,10.307792,réel,OpenStreetMap,satellite
 1367987499,immeuble,immeuble,3,,supposé,"31, Avenue de la République",Front de mer,108.0,-17.8,36.817840,10.307711,réel,OpenStreetMap,satellite
-1367987500,café,immeuble,3,café,"carte, bâtiment le plus proche","35, Avenue de la République",Front de mer,116.6,10.9,36.818098,10.307806,réel,OpenStreetMap,satellite
-1367987501,café,villa,2,café,carte,"37, Avenue de la République",Front de mer,141.9,41.0,36.818369,10.308090,réel,OpenStreetMap,satellite
+1367987500,café,immeuble,3,café + restaurant,"carte, bâtiment le plus proche","35, Avenue de la République",Front de mer,116.6,10.9,36.818098,10.307806,réel,OpenStreetMap,satellite
+1367987501,café,villa,2,café + restauration rapide,carte,"37, Avenue de la République",Front de mer,141.9,41.0,36.818369,10.308090,réel,OpenStreetMap,satellite
 1367987502,immeuble,immeuble,4,,supposé,"2, Rue de Djerba",Front de mer,128.7,67.8,36.818611,10.307943,réel,OpenStreetMap,satellite
-1367987504,immeuble,immeuble,2,,supposé,"7, Rue Fattouma Bourguiba",Avenue Franklin-Roosevelt,190.8,175.4,36.819581,10.308638,réel,OpenStreetMap,satellite
+1367987504,café,immeuble,2,café,"commerce réel, bâtiment le plus proche","7, Rue Fattouma Bourguiba",Avenue Franklin-Roosevelt,190.8,175.4,36.819581,10.308638,réel,OpenStreetMap,satellite
 1367987505,maison,maison,2,,supposé,"7, Rue Ibn Rochd",Avenue Franklin-Roosevelt,233.1,232.1,36.820091,10.309112,réel,OpenStreetMap,satellite
-1367987506,restauration rapide,immeuble,7,restauration rapide,supposé,"56, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,257.9,284.4,36.820563,10.309390,réel,OpenStreetMap,satellite
+1367987506,coiffeur,immeuble,7,coiffeur,"commerce réel, bâtiment le plus proche","56, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,257.9,284.4,36.820563,10.309390,réel,OpenStreetMap,satellite
 1367987507,café,immeuble,3,café,carte,"2, Rue des Mouettes",Avenue Franklin-Roosevelt,302.0,330.0,36.820974,10.309884,réel,OpenStreetMap,satellite
 1369404577,immeuble,immeuble,3,,supposé,"53, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,261.6,337.7,36.821043,10.309432,réel,OpenStreetMap,satellite
 1369404578,entrepôt,immeuble,3,entrepôt,supposé,"55, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,270.1,352.9,36.821180,10.309527,réel,OpenStreetMap,satellite
 1369404580,restaurant,immeuble,2,restaurant,carte,"61, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,301.8,386.8,36.821485,10.309883,réel,OpenStreetMap,satellite
 1369404583,immeuble,immeuble,3,,supposé,"8, Rue Chedly Khaznadar",Avenue Franklin-Roosevelt,237.0,338.6,36.821051,10.309156,réel,OpenStreetMap,satellite
 1369404584,immeuble,immeuble,3,,supposé,"30, Rue Cheikh Abdelaziz Thaalbi",Avenue Franklin-Roosevelt,205.7,299.0,36.820694,10.308805,réel,OpenStreetMap,satellite
-1369404585,téléphonie,immeuble,3,téléphonie,supposé,"45, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,208.2,276.6,36.820493,10.308833,réel,OpenStreetMap,satellite
+1369404585,restaurant,immeuble,3,restaurant,"commerce réel, bâtiment le plus proche","45, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,208.2,276.6,36.820493,10.308833,réel,OpenStreetMap,satellite
 1369404586,restaurant,immeuble,4,restaurant,"carte, bâtiment le plus proche","43, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,196.6,260.8,36.820350,10.308703,réel,OpenStreetMap,satellite
 1369404589,immeuble,immeuble,3,,supposé,"24, Rue Cheikh Abdelaziz Thaalbi",Avenue Franklin-Roosevelt,178.2,278.7,36.820512,10.308498,réel,OpenStreetMap,satellite
 1369404591,villa,villa,1,,supposé,"37, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,159.3,220.6,36.819988,10.308285,réel,OpenStreetMap,satellite
 1369404597,immeuble,immeuble,3,,supposé,"12, Rue Cheikh Abdelaziz Thaalbi",Avenue Franklin-Roosevelt,77.9,163.0,36.819469,10.307373,réel,OpenStreetMap,satellite
 1369404601,immeuble,immeuble,3,,supposé,"23, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,88.9,133.8,36.819206,10.307496,réel,OpenStreetMap,satellite
 1369407156,café,maison,2,café,carte,"21, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,80.4,124.0,36.819117,10.307401,réel,OpenStreetMap,satellite
-1369407157,restaurant,immeuble,3,restaurant,carte,"19, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,74.8,110.3,36.818993,10.307338,réel,OpenStreetMap,satellite
+1369407157,restaurant,immeuble,3,restaurant + restauration rapide,carte,"19, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,74.8,110.3,36.818993,10.307338,réel,OpenStreetMap,satellite
 1369407158,maison,maison,2,,supposé,"17, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,63.4,99.5,36.818897,10.307211,réel,OpenStreetMap,satellite
 1369407159,pharmacie,maison,2,pharmacie,supposé,"15, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,57.2,87.6,36.818790,10.307141,réel,OpenStreetMap,satellite
 1369407160,immeuble,immeuble,3,,supposé,"6, Rue Cheikh Abdelaziz Thaalbi",Avenue Franklin-Roosevelt,47.3,113.9,36.819026,10.307030,réel,OpenStreetMap,satellite
@@ -1029,11 +1029,11 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 1369407163,maison,maison,2,,supposé,"7, Rue Abderrahman Mami",Avenue Franklin-Roosevelt,46.7,97.9,36.818882,10.307023,réel,OpenStreetMap,satellite
 1369407164,café,immeuble,3,café,supposé,"26, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,91.3,81.2,36.818731,10.307524,réel,OpenStreetMap,satellite
 1369407165,restaurant,immeuble,3,restaurant,carte,"28, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,106.3,84.6,36.818762,10.307692,réel,OpenStreetMap,satellite
-1369407166,maison,maison,2,,supposé,"6, Rue Fattouma Bourguiba",Avenue Franklin-Roosevelt,174.6,163.6,36.819475,10.308457,réel,OpenStreetMap,satellite
-1369407167,salle de sport,maison,1,salle de sport,supposé,"44, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,165.5,172.4,36.819554,10.308355,réel,OpenStreetMap,satellite
-1369407168,boucherie,immeuble,3,boucherie,supposé,"43, Avenue de la République",Front de mer,156.3,104.2,36.818939,10.308252,réel,OpenStreetMap,satellite
+1369407166,magasin,maison,2,magasin,"commerce réel, bâtiment le plus proche","6, Rue Fattouma Bourguiba",Avenue Franklin-Roosevelt,174.6,163.6,36.819475,10.308457,réel,OpenStreetMap,satellite
+1369407167,restaurant,maison,1,restaurant,"commerce réel, bâtiment le plus proche","44, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,165.5,172.4,36.819554,10.308355,réel,OpenStreetMap,satellite
+1369407168,bureau,immeuble,3,bureau,"commerce réel, bâtiment le plus proche","43, Avenue de la République",Front de mer,156.3,104.2,36.818939,10.308252,réel,OpenStreetMap,satellite
 1369407169,immeuble,immeuble,3,,supposé,"41, Avenue de la République",Front de mer,145.6,87.8,36.818792,10.308132,réel,OpenStreetMap,satellite
-1369407170,restaurant,immeuble,5,restaurant,carte,"67, Avenue de la République",Front de mer,562.8,532.3,36.822797,10.312807,réel,OpenStreetMap,satellite
+1369407170,restaurant,immeuble,5,restaurant + café,carte,"67, Avenue de la République",Front de mer,562.8,532.3,36.822797,10.312807,réel,OpenStreetMap,satellite
 1369407171,immeuble,immeuble,5,,supposé,"65, Avenue de la République",Front de mer,541.9,527.5,36.822753,10.312574,réel,OpenStreetMap,satellite
 1369407172,restaurant,immeuble,4,restaurant,"carte, bâtiment le plus proche","11, Rue El Farabi",Front de mer,526.3,519.3,36.822680,10.312399,réel,OpenStreetMap,satellite
 1369407173,restaurant,immeuble,3,restaurant,supposé,"2, Rue Franklin Roosevelt",Avenue Franklin-Roosevelt,494.3,556.3,36.823013,10.312039,réel,OpenStreetMap,satellite
@@ -1042,11 +1042,11 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 1369407176,villa,villa,1,,supposé,"16, Rue Ibn Khaldoun",Casino,356.3,558.8,36.823035,10.310493,réel,OpenStreetMap,satellite
 1369407178,maison,maison,2,,supposé,"7, Rue El Farabi",Casino,412.4,606.1,36.823461,10.311122,déduit,OpenStreetMap,règle du quartier
 1369407179,immeuble,immeuble,3,,supposé,"8, Rue de Paris",Casino,339.1,616.5,36.823555,10.310300,réel,OpenStreetMap,satellite
-1369407180,immeuble,immeuble,3,,supposé,"5, Rue de Paris",Casino,309.4,616.7,36.823558,10.309968,réel,OpenStreetMap,satellite
+1369407180,jardin d'enfants,immeuble,3,jardin d'enfants + école,"commerce réel, bâtiment le plus proche","5, Rue de Paris",Casino,309.4,616.7,36.823558,10.309968,réel,OpenStreetMap,satellite
 1369407181,immeuble,immeuble,4,,supposé,"58, Avenue Habib Bourguiba",Casino,305.4,644.6,36.823809,10.309923,réel,OpenStreetMap,satellite
 1369407182,bureau,maison,2,bureau,supposé,"56, Avenue Habib Bourguiba",Casino,288.4,612.2,36.823517,10.309732,réel,OpenStreetMap,satellite
 1369407183,maison,maison,1,,supposé,"1, Rue de Paris",Casino,286.1,584.7,36.823269,10.309706,réel,OpenStreetMap,satellite
-1369407184,immeuble,immeuble,3,,supposé,"2, Avenue Pasteur",Casino,283.3,536.7,36.822836,10.309676,réel,OpenStreetMap,satellite
+1369407184,restaurant,immeuble,3,restaurant,"commerce réel, bâtiment le plus proche","2, Avenue Pasteur",Casino,283.3,536.7,36.822836,10.309676,réel,OpenStreetMap,satellite
 1369407185,maison,maison,2,,supposé,"2, Rue de Paris",Casino,297.8,572.5,36.823159,10.309837,réel,OpenStreetMap,satellite
 1369407186,immeuble,immeuble,3,,supposé,"4, Rue de Paris",Casino,313.2,583.0,36.823254,10.310010,réel,OpenStreetMap,satellite
 1369407187,immeuble,immeuble,3,,supposé,"15, Rue Ibn Khaldoun",Casino,350.1,595.1,36.823363,10.310424,réel,OpenStreetMap,satellite
@@ -1055,7 +1055,7 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 1369407190,immeuble,immeuble,4,,supposé,"20, Rue Ibn Khaldoun",Casino,371.8,581.2,36.823237,10.310668,réel,OpenStreetMap,satellite
 1369407867,épicerie,immeuble,3,épicerie,supposé,"70, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,340.3,383.9,36.821459,10.310314,réel,OpenStreetMap,satellite
 1369407868,maison,maison,2,,supposé,"55, Avenue de la République",Avenue Franklin-Roosevelt,351.8,375.0,36.821379,10.310443,réel,OpenStreetMap,satellite
-1369407869,restaurant,immeuble,3,restaurant,carte,"64, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,319.7,350.9,36.821162,10.310083,réel,OpenStreetMap,satellite
+1369407869,restaurant,immeuble,3,restaurant + bar,carte,"64, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,319.7,350.9,36.821162,10.310083,réel,OpenStreetMap,satellite
 1369407870,immeuble,immeuble,3,,supposé,"53, Avenue de la République",Avenue Franklin-Roosevelt,335.8,360.2,36.821246,10.310263,réel,OpenStreetMap,satellite
 1369407871,pharmacie,immeuble,3,pharmacie,supposé,"66, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,328.2,367.0,36.821307,10.310178,réel,OpenStreetMap,satellite
 1369407872,café,immeuble,2,café,supposé,"68, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,335.2,371.8,36.821351,10.310257,réel,OpenStreetMap,satellite
@@ -1069,11 +1069,11 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 1369407880,immeuble,immeuble,3,,supposé,"5, Rue Ibn Rochd",Avenue Franklin-Roosevelt,193.5,277.9,36.820504,10.308668,réel,OpenStreetMap,satellite
 1369407881,immeuble,immeuble,3,,supposé,"47, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,218.9,290.4,36.820617,10.308953,réel,OpenStreetMap,satellite
 1369407882,restaurant,immeuble,4,restaurant,carte,"49, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,231.9,285.2,36.820570,10.309099,déduit,OpenStreetMap,règle du quartier
-1369407883,coiffeur,immeuble,3,coiffeur,supposé,"41, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,181.6,242.8,36.820188,10.308536,réel,OpenStreetMap,satellite
+1369407883,café,immeuble,3,café,"commerce réel, bâtiment le plus proche","41, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,181.6,242.8,36.820188,10.308536,réel,OpenStreetMap,satellite
 1369407884,maison,maison,2,,supposé,sans adresse,"Centre, avenue Habib-Bourguiba",123.2,279.0,36.820515,10.307881,réel,OpenStreetMap,satellite
 1369778920,immeuble,immeuble,5,,supposé,"3, Rue de Palerme",Petite Sicile,-582.0,-157.6,36.816580,10.299977,réel,OpenStreetMap,satellite
 1369778921,immeuble,immeuble,4,,supposé,"2, Rue de Palerme",Petite Sicile,-604.3,-201.0,36.816189,10.299727,réel,OpenStreetMap,satellite
-1369778923,café,immeuble,4,café,carte,"3, Avenue du 1er Juin 1955",Petite Sicile,-569.8,-242.6,36.815814,10.300114,réel,OpenStreetMap,satellite
+1369778923,café,immeuble,4,café + bureau,carte,"3, Avenue du 1er Juin 1955",Petite Sicile,-569.8,-242.6,36.815814,10.300114,réel,OpenStreetMap,satellite
 1369778924,immeuble,immeuble,4,,supposé,"2, Rue de Phénicie",Petite Sicile,-493.8,-201.9,36.816181,10.300966,réel,OpenStreetMap,satellite
 1369778925,villa,villa,2,,supposé,"1, Rue Hammadi Ben Ammar",Petite Sicile,-484.3,-213.9,36.816073,10.301072,réel,OpenStreetMap,satellite
 1369778926,maison,maison,2,,supposé,"3, Rue Hammadi Ben Ammar",Petite Sicile,-477.2,-218.5,36.816031,10.301152,déduit,OpenStreetMap,règle du quartier
@@ -1087,12 +1087,12 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 1369791461,villa,villa,2,,supposé,"5, Rue Ibn Sina",Avenue Franklin-Roosevelt,323.2,412.4,36.821716,10.310122,réel,OpenStreetMap,satellite
 1369791462,pharmacie,immeuble,3,pharmacie,supposé,"44, Avenue Habib Bourguiba","Centre, avenue Habib-Bourguiba",192.8,413.5,36.821726,10.308660,réel,OpenStreetMap,satellite
 1369791463,café,immeuble,2,café,supposé,"1, Rue Ibn Khaldoun",Casino,221.3,441.2,36.821975,10.308980,réel,OpenStreetMap,satellite
-1369791464,immeuble,immeuble,4,,supposé,"46, Avenue Habib Bourguiba",Casino,209.6,454.3,36.822093,10.308849,réel,OpenStreetMap,satellite
+1369791464,magasin,immeuble,4,magasin + bureau + café,"commerce réel, bâtiment le plus proche","46, Avenue Habib Bourguiba",Casino,209.6,454.3,36.822093,10.308849,réel,OpenStreetMap,satellite
 1369791465,restaurant,immeuble,3,restaurant,supposé,"36, Avenue Habib Bourguiba","Centre, avenue Habib-Bourguiba",112.0,287.2,36.820588,10.307756,réel,OpenStreetMap,satellite
 1369791466,boucherie,immeuble,2,boucherie,supposé,"34, Avenue Habib Bourguiba","Centre, avenue Habib-Bourguiba",93.7,259.4,36.820338,10.307550,réel,OpenStreetMap,satellite
-1369791467,immeuble,immeuble,3,,supposé,"1, Rue Fattouma Bourguiba","Centre, avenue Habib-Bourguiba",114.4,252.1,36.820272,10.307783,réel,OpenStreetMap,satellite
+1369791467,vêtements,immeuble,3,vêtements,"commerce réel, bâtiment le plus proche","1, Rue Fattouma Bourguiba","Centre, avenue Habib-Bourguiba",114.4,252.1,36.820272,10.307783,réel,OpenStreetMap,satellite
 1369791468,boulangerie,immeuble,3,boulangerie,supposé,"30, Avenue Habib Bourguiba","Centre, avenue Habib-Bourguiba",65.7,194.3,36.819751,10.307236,réel,OpenStreetMap,satellite
-1369791469,banque,maison,2,banque,supposé,"88, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,452.7,507.4,36.822573,10.311573,réel,OpenStreetMap,satellite
+1369791469,café,maison,2,café + bar,"commerce réel, bâtiment le plus proche","88, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,452.7,507.4,36.822573,10.311573,réel,OpenStreetMap,satellite
 1369791470,immeuble,immeuble,3,,supposé,"23, Rue Cheikh Abdelaziz Thaalbi",Casino,447.3,635.7,36.823728,10.311513,réel,OpenStreetMap,satellite
 1369791471,immeuble,immeuble,3,,supposé,"21, Rue Cheikh Abdelaziz Thaalbi",Casino,440.2,627.6,36.823656,10.311433,réel,OpenStreetMap,satellite
 1369791472,immeuble,immeuble,3,,supposé,"19, Rue Cheikh Abdelaziz Thaalbi",Casino,437.9,620.8,36.823594,10.311407,réel,OpenStreetMap,satellite
@@ -1106,8 +1106,8 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 1369794843,immeuble,immeuble,3,,supposé,"9, Rue Del Jazaier",La Goulette Neuve,-111.6,113.5,36.819022,10.305250,réel,OpenStreetMap,satellite
 1369794844,poissonnerie,immeuble,2,poissonnerie,supposé,"7, Rue de Tripoli",La Goulette Neuve,-91.6,124.3,36.819120,10.305473,réel,OpenStreetMap,satellite
 1369794845,immeuble,immeuble,4,,supposé,"11, Rue Del Jazaier",La Goulette Neuve,-98.6,103.4,36.818932,10.305395,réel,OpenStreetMap,satellite
-1369794846,téléphonie,immeuble,2,téléphonie,supposé,"29, Avenue Habib Bourguiba","Centre, avenue Habib-Bourguiba",-22.0,130.2,36.819173,10.306253,réel,OpenStreetMap,satellite
-1369794847,maison,maison,2,,supposé,"27, Avenue Habib Bourguiba","Centre, avenue Habib-Bourguiba",-33.1,117.7,36.819061,10.306129,réel,OpenStreetMap,satellite
+1369794846,coiffeur,immeuble,2,coiffeur,"commerce réel, bâtiment le plus proche","29, Avenue Habib Bourguiba","Centre, avenue Habib-Bourguiba",-22.0,130.2,36.819173,10.306253,réel,OpenStreetMap,satellite
+1369794847,coiffeur,maison,2,coiffeur + magasin,"commerce réel, bâtiment le plus proche","27, Avenue Habib Bourguiba","Centre, avenue Habib-Bourguiba",-33.1,117.7,36.819061,10.306129,réel,OpenStreetMap,satellite
 1369794848,immeuble,immeuble,3,,supposé,"2, Passage de Cordoue","Centre, avenue Habib-Bourguiba",-33.7,126.4,36.819139,10.306122,réel,OpenStreetMap,satellite
 1369794849,immeuble,immeuble,3,,supposé,"43, Avenue Habib Bourguiba","Centre, avenue Habib-Bourguiba",69.1,293.8,36.820647,10.307275,réel,OpenStreetMap,satellite
 1369794850,villa,villa,2,,supposé,"10, Rue de Marrakech","Centre, avenue Habib-Bourguiba",88.6,382.7,36.821449,10.307492,déduit,OpenStreetMap,règle du quartier
@@ -1193,7 +1193,7 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 9000000023,annexe,annexe,1,,supposé,"4, Quai des Pêcheurs",Le Bac et bord du port,354.6,-968.8,36.809270,10.310474,déduit,satellite (Google),règle du quartier
 9000000024,maison,maison,1,,supposé,"6, Quai des Pêcheurs",Le Bac et bord du port,342.0,-949.5,36.809444,10.310334,déduit,satellite (Microsoft),règle du quartier
 9000000025,maison,maison,2,,supposé,"6, Rue des Marins",Le Bac et bord du port,7.8,-999.5,36.808994,10.306588,réel,satellite (Microsoft),satellite
-9000000026,maison,maison,1,,supposé,"9, Rue des Voiliers",Le Bac et bord du port,13.5,-1017.0,36.808835,10.306651,réel,satellite (Microsoft),satellite
+9000000026,restaurant,maison,1,restaurant,"commerce réel, bâtiment le plus proche","9, Rue des Voiliers",Le Bac et bord du port,13.5,-1017.0,36.808835,10.306651,réel,satellite (Microsoft),satellite
 9000000027,restaurant,maison,1,restaurant,carte,"7, Rue des Voiliers",Le Bac et bord du port,3.9,-1027.8,36.808739,10.306544,réel,satellite (Microsoft),satellite
 9000000028,maison,maison,1,,supposé,"3, Rue des Voiliers",Le Bac et bord du port,10.9,-1039.8,36.808630,10.306622,réel,satellite (Microsoft),satellite
 9000000029,annexe,annexe,1,,supposé,"5, Rue des Voiliers",Le Bac et bord du port,2.6,-1036.5,36.808660,10.306529,déduit,satellite (Microsoft),règle du quartier
@@ -1203,7 +1203,7 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 9000000033,annexe,annexe,1,,supposé,sans adresse,Petite Sicile,-348.3,-276.5,36.815509,10.302597,déduit,satellite (Google),règle du quartier
 9000000034,annexe,annexe,1,,supposé,sans adresse,Petite Sicile,-361.3,-279.5,36.815481,10.302450,déduit,satellite (Google),règle du quartier
 9000000035,annexe,annexe,1,,supposé,"1, Rue de la Mosquée",Petite Sicile,-225.6,-291.9,36.815369,10.303972,déduit,satellite (Google),règle du quartier
-9000000036,immeuble,immeuble,3,,supposé,"7, Rue Hammadi Ben Ammar",Petite Sicile,-356.6,-303.4,36.815266,10.302503,réel,satellite (Google),satellite
+9000000036,magasin,immeuble,3,magasin,"commerce réel, bâtiment le plus proche","7, Rue Hammadi Ben Ammar",Petite Sicile,-356.6,-303.4,36.815266,10.302503,réel,satellite (Google),satellite
 9000000037,villa,villa,2,,supposé,"7, Avenue de la République",Front de mer,-135.1,-338.2,36.814952,10.304986,déduit,satellite (Google),règle du quartier
 9000000038,immeuble,immeuble,3,,supposé,"9, Rue Hammadi Ben Ammar",Petite Sicile,-330.2,-323.0,36.815089,10.302799,réel,satellite (Google),satellite
 9000000039,immeuble,immeuble,3,,supposé,"10, Rue El Karaka",Front de mer,-174.1,-372.0,36.814647,10.304549,réel,satellite (Google),satellite
@@ -1235,7 +1235,7 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 9000000065,annexe,annexe,1,,supposé,sans adresse,Le Bac et bord du port,-1168.8,-596.0,36.812629,10.293401,déduit,satellite (Google),règle du quartier
 9000000066,annexe,annexe,1,,supposé,sans adresse,Le Bac et bord du port,-1179.9,-595.0,36.812638,10.293276,déduit,satellite (Google),règle du quartier
 9000000067,villa,villa,2,,supposé,sans adresse,Le Bac et bord du port,-1140.3,-593.3,36.812653,10.293720,réel,satellite (Microsoft),satellite
-9000000068,maison,maison,2,,supposé,sans adresse,Le Bac et bord du port,-1128.0,-593.2,36.812655,10.293857,réel,satellite (Microsoft),satellite
+9000000068,marché,maison,2,marché,"commerce réel, bâtiment le plus proche",sans adresse,Le Bac et bord du port,-1128.0,-593.2,36.812655,10.293857,réel,satellite (Microsoft),satellite
 9000000069,villa,villa,1,,supposé,"2, Rue du Bac",Le Bac et bord du port,-1310.1,-588.3,36.812698,10.291817,déduit,satellite (Microsoft),règle du quartier
 9000000070,maison,maison,1,,supposé,sans adresse,Le Bac et bord du port,-1437.6,-519.4,36.813319,10.290388,réel,satellite (Microsoft),satellite
 9000000071,immeuble,immeuble,3,,supposé,sans adresse,Le Bac et bord du port,-1274.4,-456.7,36.813885,10.292217,réel,satellite (Microsoft),satellite
@@ -1294,7 +1294,7 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 9000000125,annexe,annexe,1,,supposé,sans adresse,La Goulette Neuve,-84.3,305.9,36.820756,10.305555,déduit,satellite (Google),règle du quartier
 9000000126,annexe,annexe,1,,supposé,sans adresse,La Goulette Neuve,-3.1,322.0,36.820902,10.306466,déduit,satellite (Google),règle du quartier
 9000000127,garage automobile,immeuble,3,garage automobile,supposé,"3, Rue de l'Avenir",La Goulette Neuve,-77.0,293.9,36.820649,10.305637,réel,satellite (Google),satellite
-9000000128,maison,maison,1,,supposé,sans adresse,La Goulette Neuve,-200.9,249.9,36.820252,10.304249,réel,satellite (Microsoft),satellite
+9000000128,école,maison,1,école,"commerce réel, bâtiment le plus proche",sans adresse,La Goulette Neuve,-200.9,249.9,36.820252,10.304249,réel,satellite (Microsoft),satellite
 9000000129,maison,maison,2,,supposé,sans adresse,La Goulette Neuve,-39.6,267.1,36.820407,10.306057,réel,satellite (Google),satellite
 9000000130,annexe,annexe,1,,supposé,"4, Rue Ibn Rochd",Avenue Franklin-Roosevelt,176.3,258.6,36.820331,10.308476,déduit,satellite (Google),règle du quartier
 9000000131,maison,maison,2,,supposé,"28, Rue Cheikh Abdelaziz Thaalbi",Avenue Franklin-Roosevelt,190.3,296.4,36.820671,10.308633,réel,satellite (Google),satellite
@@ -1309,7 +1309,7 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 9000000140,café,immeuble,3,café,supposé,"27, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,110.6,151.3,36.819363,10.307739,réel,satellite (Google),satellite
 9000000141,annexe,annexe,1,,supposé,"4, Avenue de la République",Front de mer,205.8,158.8,36.819431,10.308806,déduit,satellite (Google),règle du quartier
 9000000142,annexe,annexe,1,,supposé,"6, Avenue de la République",Front de mer,209.9,164.6,36.819483,10.308853,déduit,satellite (Google),règle du quartier
-9000000143,café,immeuble,3,café,supposé,"29, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,118.9,165.6,36.819492,10.307833,réel,satellite (Google),satellite
+9000000143,restaurant,immeuble,3,restaurant,"commerce réel, bâtiment le plus proche","29, Avenue Franklin Roosevelt",Avenue Franklin-Roosevelt,118.9,165.6,36.819492,10.307833,réel,satellite (Google),satellite
 9000000144,annexe,annexe,1,,supposé,sans adresse,Avenue Franklin-Roosevelt,98.0,166.6,36.819501,10.307598,déduit,satellite (Google),règle du quartier
 9000000145,maison,maison,2,,supposé,"14, Rue Cheikh Abdelaziz Thaalbi",Avenue Franklin-Roosevelt,89.9,175.3,36.819580,10.307508,réel,satellite (Google),satellite
 9000000146,annexe,annexe,1,,supposé,sans adresse,Avenue Franklin-Roosevelt,103.1,171.0,36.819541,10.307655,déduit,satellite (Google),règle du quartier
@@ -1328,7 +1328,7 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 9000000159,police,annexe,1,police,"carte, terrain autour","2, Digue du Lac",Casino,72.1,876.3,36.825897,10.307308,déduit,satellite (Google),règle du quartier
 9000000160,annexe,annexe,1,,supposé,"6, Rue du Canal",Khereddine,305.1,879.0,36.825921,10.309920,déduit,satellite (Google),règle du quartier
 9000000161,maison,maison,2,,supposé,"8, Rue du Canal",Khereddine,309.8,882.6,36.825953,10.309972,réel,satellite (Google),satellite
-9000000162,restaurant,immeuble,3,restaurant,supposé,"70, Avenue Habib Bourguiba",Khereddine,444.2,872.5,36.825862,10.311479,réel,satellite (Microsoft),satellite
+9000000162,café,immeuble,3,café,"commerce réel, bâtiment le plus proche","70, Avenue Habib Bourguiba",Khereddine,444.2,872.5,36.825862,10.311479,réel,satellite (Microsoft),satellite
 9000000163,annexe,annexe,1,,supposé,sans adresse,Khereddine,361.1,851.9,36.825676,10.310547,déduit,satellite (Google),règle du quartier
 9000000164,immeuble,immeuble,4,,supposé,"23, Rue Haroun Errachid",Khereddine,738.0,819.3,36.825383,10.314771,réel,satellite (Google),satellite
 9000000165,maison,maison,1,,supposé,sans adresse,Khereddine,793.0,826.4,36.825447,10.315387,réel,satellite (Google),satellite
@@ -1391,9 +1391,9 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 9000000222,villa,villa,1,,supposé,sans adresse,Khereddine,742.6,1161.4,36.828466,10.314823,déduit,satellite (Microsoft),règle du quartier
 9000000223,annexe,annexe,1,,supposé,sans adresse,Khereddine,738.1,1164.7,36.828495,10.314772,déduit,satellite (Google),règle du quartier
 9000000224,villa,villa,2,,supposé,"36, Rue Ali Belhouane",Khereddine,706.7,1165.2,36.828500,10.314420,réel,satellite (Microsoft),satellite
-9000000225,banque,immeuble,5,banque,carte,"90, Avenue Habib Bourguiba",Khereddine,608.3,1162.8,36.828478,10.313317,réel,satellite (Microsoft),satellite
+9000000225,banque,immeuble,5,banque + restauration rapide,carte,"90, Avenue Habib Bourguiba",Khereddine,608.3,1162.8,36.828478,10.313317,réel,satellite (Microsoft),satellite
 9000000226,maison,maison,1,,supposé,sans adresse,Khereddine,628.8,1155.9,36.828416,10.313547,déduit,satellite (Google),règle du quartier
-9000000227,villa,villa,2,,supposé,"10, Rue Ibrahim Ibn El Aghleb",Khereddine,646.6,1152.2,36.828382,10.313747,réel,satellite (Microsoft),satellite
+9000000227,restaurant,villa,2,restaurant,"commerce réel, bâtiment le plus proche","10, Rue Ibrahim Ibn El Aghleb",Khereddine,646.6,1152.2,36.828382,10.313747,réel,satellite (Microsoft),satellite
 9000000228,immeuble,immeuble,2,,supposé,"95, Avenue Habib Bourguiba",Khereddine,547.9,1151.6,36.828377,10.312640,réel,satellite (Microsoft),satellite
 9000000229,villa,villa,2,,supposé,"14, Rue de la Gare",Khereddine,477.9,1175.1,36.828589,10.311856,réel,satellite (Microsoft),satellite
 9000000230,maison,maison,1,,supposé,sans adresse,Khereddine,489.9,1173.2,36.828572,10.311991,réel,satellite (Google),satellite
@@ -1426,7 +1426,7 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 9000000257,hôpital,maison,2,hôpital,"carte, terrain autour","51, Rue Mohamed Ali",Khereddine,872.7,1223.5,36.829025,10.316281,réel,satellite (Microsoft),satellite
 9000000258,annexe,annexe,1,,supposé,"9, Rue Imam El Ghazali",Khereddine,778.9,1218.3,36.828978,10.315229,déduit,satellite (Google),règle du quartier
 9000000259,immeuble,immeuble,3,,supposé,"37, Rue Ali Belhouane",Khereddine,712.3,1225.4,36.829042,10.314483,réel,satellite (Microsoft),satellite
-9000000260,restauration rapide,immeuble,3,restauration rapide,supposé,"94, Avenue Habib Bourguiba",Khereddine,653.1,1226.8,36.829055,10.313820,réel,satellite (Microsoft),satellite
+9000000260,café,immeuble,3,café,"commerce réel, bâtiment le plus proche","94, Avenue Habib Bourguiba",Khereddine,653.1,1226.8,36.829055,10.313820,réel,satellite (Microsoft),satellite
 9000000261,café,immeuble,3,café,carte,"103, Avenue Habib Bourguiba",Khereddine,594.8,1220.6,36.828999,10.313166,réel,satellite (Microsoft),satellite
 9000000262,maison,maison,2,,supposé,sans adresse,Khereddine,669.3,1215.0,36.828948,10.314002,réel,satellite (Google),satellite
 9000000263,maison,maison,2,,supposé,sans adresse,Khereddine,675.8,1210.4,36.828907,10.314074,réel,satellite (Google),satellite
@@ -1448,7 +1448,7 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 9000000280,bureau,maison,2,bureau,supposé,"44, Rue Mohamed Ali",Khereddine,833.7,1100.6,36.827917,10.315844,réel,satellite (Microsoft),satellite
 9000000281,immeuble,immeuble,3,,supposé,"37, Rue Habib Thameur",Khereddine,721.9,1101.9,36.827929,10.314591,réel,satellite (Microsoft),satellite
 9000000282,annexe,annexe,1,,supposé,sans adresse,Khereddine,503.3,1095.1,36.827868,10.312140,déduit,satellite (Microsoft),règle du quartier
-9000000283,immeuble,immeuble,3,,supposé,"91, Avenue Habib Bourguiba",Khereddine,524.8,1096.9,36.827884,10.312381,réel,satellite (Microsoft),satellite
+9000000283,café,immeuble,3,café,"commerce réel, bâtiment le plus proche","91, Avenue Habib Bourguiba",Khereddine,524.8,1096.9,36.827884,10.312381,réel,satellite (Microsoft),satellite
 9000000284,maison,maison,2,,supposé,"2, Rue du Docteur Skolly",Khereddine,503.7,1110.8,36.828010,10.312146,réel,satellite (Google),satellite
 9000000285,villa,villa,1,,supposé,"4, Rue du Docteur Skolly",Khereddine,513.7,1108.1,36.827985,10.312258,réel,satellite (Microsoft),satellite
 9000000286,quincaillerie,maison,2,quincaillerie,supposé,"26, Rue Abou El Kacem Chebbi",Khereddine,495.8,1116.5,36.828061,10.312057,réel,satellite (Microsoft),satellite
@@ -1517,7 +1517,7 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 9000000349,immeuble,immeuble,3,,supposé,"1, Rue Ibrahim Ibn El Aghleb",Khereddine,529.8,1254.5,36.829304,10.312438,réel,satellite (Microsoft),satellite
 9000000350,immeuble,immeuble,3,,supposé,"33, Rue Abou El Kacem Chebbi",Khereddine,551.0,1264.3,36.829393,10.312676,réel,satellite (Microsoft),satellite
 9000000351,villa,villa,1,,supposé,"40, Rue Abou El Kacem Chebbi",Khereddine,582.1,1263.5,36.829386,10.313024,réel,satellite (Microsoft),satellite
-9000000352,coiffeur,immeuble,3,coiffeur,"carte, bâtiment le plus proche","96, Avenue Habib Bourguiba",Khereddine,663.5,1255.9,36.829318,10.313936,réel,satellite (Microsoft),satellite
+9000000352,coiffeur,immeuble,3,coiffeur + restaurant + café,"carte, bâtiment le plus proche","96, Avenue Habib Bourguiba",Khereddine,663.5,1255.9,36.829318,10.313936,réel,satellite (Microsoft),satellite
 9000000353,restaurant,immeuble,2,restaurant,carte,"107, Avenue Habib Bourguiba",Khereddine,614.3,1254.6,36.829305,10.313385,réel,satellite (Microsoft),satellite
 9000000354,maison,maison,2,,supposé,"6, Rue Imam El Ghazali",Khereddine,684.7,1250.3,36.829266,10.314174,réel,satellite (Microsoft),satellite
 9000000355,hôpital,maison,1,hôpital,"carte, terrain autour","42, Rue Ali Belhouane",Khereddine,754.6,1254.4,36.829303,10.314957,réel,satellite (Google),satellite
@@ -1526,13 +1526,13 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 9000000358,hôpital,maison,2,hôpital,"carte, terrain autour",sans adresse,Khereddine,779.0,1239.3,36.829168,10.315230,réel,satellite (Microsoft),satellite
 9000000359,immeuble,immeuble,3,,supposé,"8, Rue Imam El Ghazali",Khereddine,693.4,1231.6,36.829098,10.314272,réel,satellite (Microsoft),satellite
 9000000360,immeuble,immeuble,3,,supposé,"7, Rue Imam El Ghazali",Khereddine,764.7,1231.7,36.829099,10.315071,réel,satellite (Google),satellite
-9000000361,villa,villa,1,,supposé,"2, Rue Aziza Othmana",Khereddine,706.2,1296.3,36.829681,10.314415,réel,satellite (Microsoft),satellite
+9000000361,dentiste,villa,1,dentiste + restauration rapide,"commerce réel, bâtiment le plus proche","2, Rue Aziza Othmana",Khereddine,706.2,1296.3,36.829681,10.314415,réel,satellite (Microsoft),satellite
 9000000362,maison,maison,1,,supposé,sans adresse,Khereddine,696.4,1284.9,36.829578,10.314306,déduit,satellite (Google),règle du quartier
-9000000363,immeuble,immeuble,2,,supposé,"4, Rue Imam El Ghazali",Khereddine,606.1,1290.8,36.829632,10.313293,réel,satellite (Microsoft),satellite
+9000000363,vêtements,immeuble,2,vêtements,"commerce réel, bâtiment le plus proche","4, Rue Imam El Ghazali",Khereddine,606.1,1290.8,36.829632,10.313293,réel,satellite (Microsoft),satellite
 9000000364,immeuble,immeuble,3,,supposé,"42, Rue Abou El Kacem Chebbi",Khereddine,595.1,1273.2,36.829473,10.313170,réel,satellite (Microsoft),satellite
-9000000365,restaurant,immeuble,3,restaurant,supposé,"109, Avenue Habib Bourguiba",Khereddine,627.9,1277.1,36.829508,10.313537,réel,satellite (Microsoft),satellite
+9000000365,pâtisserie,immeuble,3,pâtisserie,"commerce réel, bâtiment le plus proche","109, Avenue Habib Bourguiba",Khereddine,627.9,1277.1,36.829508,10.313537,réel,satellite (Microsoft),satellite
 9000000366,immeuble,immeuble,3,,supposé,"35, Rue Abou El Kacem Chebbi",Khereddine,558.5,1274.8,36.829487,10.312759,réel,satellite (Microsoft),satellite
-9000000367,immeuble,immeuble,3,,supposé,"24, Rue de la Gare",Khereddine,524.1,1272.7,36.829468,10.312374,réel,satellite (Microsoft),satellite
+9000000367,hôtel,immeuble,3,hôtel,"commerce réel, bâtiment le plus proche","24, Rue de la Gare",Khereddine,524.1,1272.7,36.829468,10.312374,réel,satellite (Microsoft),satellite
 9000000368,immeuble,immeuble,3,,supposé,"37, Rue Abou El Kacem Chebbi",Khereddine,567.7,1287.5,36.829602,10.312862,réel,satellite (Microsoft),satellite
 9000000369,immeuble,immeuble,3,,supposé,"39, Rue Abou El Kacem Chebbi",Khereddine,570.9,1297.2,36.829689,10.312899,réel,satellite (Microsoft),satellite
 9000000370,maison,maison,1,,supposé,"26, Rue de la Gare",Khereddine,537.2,1296.0,36.829679,10.312520,réel,satellite (Microsoft),satellite
@@ -1547,10 +1547,10 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 9000000379,villa,villa,2,,supposé,"32, Rue de la Gare",Khereddine,551.2,1332.0,36.830003,10.312678,réel,satellite (Microsoft),satellite
 9000000380,usine,annexe,1,usine,"carte, terrain autour",sans adresse,Khereddine,518.7,1341.3,36.830087,10.312314,déduit,satellite (Microsoft),règle du quartier
 9000000381,villa,villa,2,,supposé,"1, Rue Imam El Ghazali",Khereddine,565.2,1348.7,36.830153,10.312835,réel,satellite (Microsoft),satellite
-9000000382,immeuble,immeuble,4,,supposé,"12, Avenue Mohamed V",Khereddine,590.5,1358.7,36.830243,10.313118,réel,satellite (Microsoft),satellite
+9000000382,café,immeuble,4,café,"commerce réel, bâtiment le plus proche","12, Avenue Mohamed V",Khereddine,590.5,1358.7,36.830243,10.313118,réel,satellite (Microsoft),satellite
 9000000383,usine,entrepôt,1,usine,"carte, terrain autour",sans adresse,Khereddine,507.0,1359.2,36.830248,10.312182,réel,satellite (Microsoft),satellite
 9000000384,usine,entrepôt,1,usine,"carte, terrain autour","11, Rue de la Gare",Khereddine,545.9,1387.7,36.830504,10.312618,réel,satellite (Google),satellite
-9000000385,usine,entrepôt,4,usine,"carte, terrain autour","1, Rue Hippocrate",Khereddine,119.2,1394.4,36.830565,10.307836,réel,satellite (Microsoft),satellite
+9000000385,usine,entrepôt,4,usine + école,"carte, terrain autour","1, Rue Hippocrate",Khereddine,119.2,1394.4,36.830565,10.307836,réel,satellite (Microsoft),satellite
 9000000386,usine,annexe,1,usine,"carte, terrain autour","3, Rue Omar Khayyam",Khereddine,77.8,1315.3,36.829853,10.307372,déduit,satellite (Google),règle du quartier
 9000000387,usine,entrepôt,5,usine,"carte, terrain autour",sans adresse,Khereddine,51.5,1323.2,36.829924,10.307077,réel,satellite (Microsoft),satellite
 9000000388,usine,entrepôt,4,usine,"carte, terrain autour",sans adresse,Khereddine,-158.7,1343.4,36.830105,10.304721,réel,satellite (Microsoft),satellite
@@ -1567,14 +1567,14 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 9000000399,usine,entrepôt,4,usine,"carte, terrain autour","2, Rue Ibn Zohr",Khereddine,-121.9,1400.8,36.830623,10.305133,réel,satellite (Microsoft),satellite
 9000000400,usine,entrepôt,6,usine,"carte, terrain autour",sans adresse,Khereddine,-11.2,1397.3,36.830591,10.306375,réel,satellite (Microsoft),satellite
 9000000401,usine,entrepôt,1,usine,"carte, terrain autour","18, Rue de Socrate",Khereddine,9.5,1413.6,36.830738,10.306607,déduit,satellite (Google),règle du quartier
-9000000402,usine,entrepôt,5,usine,"carte, terrain autour",sans adresse,Khereddine,-36.5,1414.8,36.830749,10.306091,réel,satellite (Microsoft),satellite
+9000000402,usine,entrepôt,5,usine + université,"carte, terrain autour",sans adresse,Khereddine,-36.5,1414.8,36.830749,10.306091,réel,satellite (Microsoft),satellite
 9000000403,usine,entrepôt,2,usine,"carte, terrain autour","2, Impasse Euclide",Khereddine,-102.4,1429.6,36.830883,10.305353,réel,satellite (Microsoft),satellite
 9000000404,usine,entrepôt,4,usine,"carte, terrain autour","18, Rue Platon",Khereddine,-280.1,1429.2,36.830879,10.303360,réel,satellite (Microsoft),satellite
 9000000405,usine,entrepôt,5,usine,"carte, terrain autour","16, Rue Platon",Khereddine,-303.5,1448.6,36.831054,10.303099,réel,satellite (Microsoft),satellite
 9000000406,usine,entrepôt,5,usine,"carte, terrain autour","14, Rue Platon",Khereddine,-328.6,1465.3,36.831204,10.302817,réel,satellite (Microsoft),satellite
 9000000407,usine,entrepôt,4,usine,"carte, terrain autour",sans adresse,Khereddine,-194.1,1462.8,36.831181,10.304325,réel,satellite (Microsoft),satellite
 9000000408,usine,entrepôt,3,usine,"carte, terrain autour","2, Rue Pythagore",Khereddine,13.1,1457.5,36.831134,10.306647,réel,satellite (Microsoft),satellite
-9000000409,usine,entrepôt,4,usine,"carte, terrain autour","1, Impasse Euclide",Khereddine,-80.9,1458.1,36.831139,10.305594,réel,satellite (Microsoft),satellite
+9000000409,usine,entrepôt,4,usine + salle des fêtes,"carte, terrain autour","1, Impasse Euclide",Khereddine,-80.9,1458.1,36.831139,10.305594,réel,satellite (Microsoft),satellite
 9000000410,usine,entrepôt,5,usine,"carte, terrain autour","2, Rue Hippocrate",Khereddine,157.8,1450.0,36.831066,10.308269,réel,satellite (Microsoft),satellite
 9000000411,usine,entrepôt,5,usine,"carte, terrain autour","4, Rue Hippocrate",Khereddine,131.3,1453.3,36.831096,10.307971,réel,satellite (Microsoft),satellite
 9000000412,usine,annexe,1,usine,"carte, terrain autour","1, Rue Thalès",Khereddine,51.3,1456.9,36.831128,10.307075,déduit,satellite (Microsoft),règle du quartier
@@ -1599,8 +1599,8 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 9000000431,usine,entrepôt,3,usine,"carte, terrain autour","5, Rue Pythagore",Khereddine,31.6,1495.3,36.831474,10.306854,réel,satellite (Microsoft),satellite
 9000000432,usine,entrepôt,4,usine,"carte, terrain autour",sans adresse,Khereddine,-134.2,1494.2,36.831464,10.304996,réel,satellite (Microsoft),satellite
 9000000433,usine,entrepôt,5,usine,"carte, terrain autour",sans adresse,Khereddine,-243.5,1497.0,36.831490,10.303771,réel,satellite (Microsoft),satellite
-9000000434,usine,entrepôt,5,usine,"carte, terrain autour","2, Impasse Diogène",Khereddine,-353.4,1480.8,36.831343,10.302539,réel,satellite (Microsoft),satellite
-9000000435,usine,entrepôt,4,usine,"carte, terrain autour","16, Rue de Socrate",Khereddine,-165.1,1502.6,36.831540,10.304650,réel,satellite (Microsoft),satellite
+9000000434,usine,entrepôt,5,usine + université,"carte, terrain autour","2, Impasse Diogène",Khereddine,-353.4,1480.8,36.831343,10.302539,réel,satellite (Microsoft),satellite
+9000000435,usine,entrepôt,4,usine + vêtements,"carte, terrain autour","16, Rue de Socrate",Khereddine,-165.1,1502.6,36.831540,10.304650,réel,satellite (Microsoft),satellite
 9000000436,usine,entrepôt,5,usine,"carte, terrain autour","14, Rue de Socrate",Khereddine,-189.7,1519.4,36.831692,10.304374,réel,satellite (Microsoft),satellite
 9000000437,usine,entrepôt,4,usine,"carte, terrain autour",sans adresse,Khereddine,-268.3,1513.6,36.831639,10.303493,réel,satellite (Microsoft),satellite
 9000000438,usine,entrepôt,1,usine,"carte, terrain autour","12, Rue Platon",Khereddine,-365.0,1520.4,36.831700,10.302410,réel,satellite (Microsoft),satellite
@@ -1618,7 +1618,7 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 9000000450,usine,entrepôt,3,usine,"carte, terrain autour",sans adresse,Khereddine,-325.9,1543.4,36.831908,10.302847,réel,satellite (Microsoft),satellite
 9000000451,usine,entrepôt,3,usine,"carte, terrain autour","8, Rue Platon",Khereddine,-426.9,1534.3,36.831825,10.301716,réel,satellite (Microsoft),satellite
 9000000452,usine,entrepôt,1,usine,"carte, terrain autour","10, Rue Platon",Khereddine,-383.3,1536.2,36.831842,10.302204,réel,satellite (Microsoft),satellite
-9000000453,usine,entrepôt,4,usine,"carte, terrain autour","1, Impasse Diogène",Khereddine,-390.5,1507.2,36.831582,10.302123,réel,satellite (Microsoft),satellite
+9000000453,usine,entrepôt,4,usine + agence immobilière,"carte, terrain autour","1, Impasse Diogène",Khereddine,-390.5,1507.2,36.831582,10.302123,réel,satellite (Microsoft),satellite
 9000000454,usine,annexe,1,usine,"carte, terrain autour",sans adresse,Khereddine,-422.7,1509.9,36.831606,10.301763,déduit,satellite (Microsoft),règle du quartier
 9000000455,usine,entrepôt,3,usine,"carte, terrain autour","6, Rue Platon",Khereddine,-475.3,1568.9,36.832137,10.301173,réel,satellite (Microsoft),satellite
 9000000456,usine,entrepôt,5,usine,"carte, terrain autour",sans adresse,Khereddine,-377.0,1578.5,36.832224,10.302274,réel,satellite (Microsoft),satellite
@@ -1650,7 +1650,7 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 9000000482,usine,annexe,1,usine,"carte, terrain autour","3, Rue de Socrate",Khereddine,-546.1,1837.8,36.834561,10.300380,déduit,satellite (Microsoft),règle du quartier
 9000000483,usine,entrepôt,2,usine,"carte, terrain autour","1, Rue Platon",Khereddine,-614.5,1833.9,36.834525,10.299612,réel,satellite (Microsoft),satellite
 9000000484,usine,entrepôt,6,usine,"carte, terrain autour",sans adresse,Khereddine,-395.1,1820.0,36.834400,10.302072,réel,satellite (Microsoft),satellite
-9000000485,usine,entrepôt,2,usine,"carte, terrain autour","9, Rue Platon",Khereddine,-565.7,1797.9,36.834201,10.300159,réel,satellite (Microsoft),satellite
+9000000485,usine,entrepôt,2,usine + magasin,"carte, terrain autour","9, Rue Platon",Khereddine,-565.7,1797.9,36.834201,10.300159,réel,satellite (Microsoft),satellite
 9000000486,usine,entrepôt,5,usine,"carte, terrain autour",sans adresse,Khereddine,-456.3,1790.5,36.834135,10.301386,réel,satellite (Microsoft),satellite
 9000000487,usine,entrepôt,5,usine,"carte, terrain autour",sans adresse,Khereddine,-422.9,1780.1,36.834041,10.301760,réel,satellite (Microsoft),satellite
 9000000488,usine,entrepôt,3,usine,"carte, terrain autour","3, Rue Platon",Khereddine,-627.4,1793.5,36.834161,10.299468,réel,satellite (Microsoft),satellite
@@ -1666,7 +1666,7 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 9000000498,usine,entrepôt,4,usine,"carte, terrain autour","7, Rue de Socrate",Khereddine,-342.9,1736.7,36.833650,10.302657,réel,satellite (Microsoft),satellite
 9000000499,usine,entrepôt,3,usine,"carte, terrain autour","7, Rue Ibn El Nafis",Khereddine,-167.3,1732.4,36.833611,10.304624,réel,satellite (Microsoft),satellite
 9000000500,usine,entrepôt,4,usine,"carte, terrain autour",sans adresse,Khereddine,-263.5,1740.9,36.833687,10.303547,réel,satellite (Microsoft),satellite
-9000000501,usine,entrepôt,4,usine,"carte, terrain autour","5, Rue Ibn El Nafis",Khereddine,-187.2,1746.5,36.833738,10.304402,réel,satellite (Microsoft),satellite
+9000000501,usine,entrepôt,4,usine + jardin d'enfants,"carte, terrain autour","5, Rue Ibn El Nafis",Khereddine,-187.2,1746.5,36.833738,10.304402,réel,satellite (Microsoft),satellite
 9000000502,usine,entrepôt,2,usine,"carte, terrain autour",sans adresse,Khereddine,-295.1,1752.4,36.833791,10.303192,réel,satellite (Microsoft),satellite
 9000000503,usine,entrepôt,4,usine,"carte, terrain autour","2, Rue des Usines",Khereddine,-173.6,1766.2,36.833915,10.304554,réel,satellite (Microsoft),satellite
 9000000504,usine,annexe,1,usine,"carte, terrain autour","13, Rue des Usines",Khereddine,-92.5,1753.9,36.833805,10.305463,déduit,satellite (Microsoft),règle du quartier
@@ -1707,7 +1707,7 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 9000000539,usine,entrepôt,1,usine,"carte, terrain autour",sans adresse,Khereddine,2.7,1713.9,36.833444,10.306530,réel,satellite (Microsoft),satellite
 9000000540,usine,annexe,1,usine,"carte, terrain autour","23, Rue des Usines",Khereddine,-37.4,1712.2,36.833429,10.306081,déduit,satellite (Google),règle du quartier
 9000000541,usine,annexe,1,usine,"carte, terrain autour","19, Rue des Usines",Khereddine,-47.4,1716.8,36.833471,10.305968,déduit,satellite (Microsoft),règle du quartier
-9000000542,usine,entrepôt,5,usine,"carte, terrain autour","11, Rue Ibn El Nafis",Khereddine,-120.0,1711.0,36.833418,10.305155,réel,satellite (Microsoft),satellite
+9000000542,usine,entrepôt,5,usine + jardin d'enfants,"carte, terrain autour","11, Rue Ibn El Nafis",Khereddine,-120.0,1711.0,36.833418,10.305155,réel,satellite (Microsoft),satellite
 9000000543,usine,entrepôt,3,usine,"carte, terrain autour","9, Rue Ibn El Nafis",Khereddine,-145.4,1718.3,36.833484,10.304871,réel,satellite (Microsoft),satellite
 9000000544,usine,entrepôt,3,usine,"carte, terrain autour",sans adresse,Khereddine,-324.0,1711.0,36.833418,10.302869,réel,satellite (Microsoft),satellite
 9000000545,usine,entrepôt,2,usine,"carte, terrain autour",sans adresse,Khereddine,-283.1,1713.0,36.833436,10.303327,réel,satellite (Microsoft),satellite
@@ -1718,7 +1718,7 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 9000000550,usine,entrepôt,4,usine,"carte, terrain autour","10, Rue des Usines",Khereddine,-50.8,1679.8,36.833137,10.305930,réel,satellite (Microsoft),satellite
 9000000551,usine,entrepôt,5,usine,"carte, terrain autour","15, Rue Ibn El Nafis",Khereddine,-84.5,1675.2,36.833095,10.305553,réel,satellite (Microsoft),satellite
 9000000552,usine,entrepôt,4,usine,"carte, terrain autour","13, Rue Ibn El Nafis",Khereddine,-105.5,1689.0,36.833220,10.305318,réel,satellite (Microsoft),satellite
-9000000553,usine,entrepôt,3,usine,"carte, terrain autour","8, Rue Ibn El Nafis",Khereddine,-187.2,1681.2,36.833149,10.304402,réel,satellite (Microsoft),satellite
+9000000553,usine,entrepôt,3,usine + pâtisserie + bureau,"carte, terrain autour","8, Rue Ibn El Nafis",Khereddine,-187.2,1681.2,36.833149,10.304402,réel,satellite (Microsoft),satellite
 9000000554,usine,entrepôt,5,usine,"carte, terrain autour","4, Rue Aristote",Khereddine,-230.5,1677.9,36.833120,10.303917,réel,satellite (Microsoft),satellite
 9000000555,usine,annexe,1,usine,"carte, terrain autour","1, Rue Aristote",Khereddine,-279.5,1675.6,36.833099,10.303367,déduit,satellite (Google),règle du quartier
 9000000556,usine,entrepôt,4,usine,"carte, terrain autour","12, Rue Ibn El Nafis",Khereddine,-165.0,1661.5,36.832972,10.304651,réel,satellite (Microsoft),satellite
@@ -1741,10 +1741,10 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 9000000573,usine,entrepôt,3,usine,"carte, terrain autour",sans adresse,Khereddine,133.6,1630.7,36.832695,10.307998,réel,satellite (Microsoft),satellite
 9000000574,usine,entrepôt,4,usine,"carte, terrain autour",sans adresse,Khereddine,208.3,1635.9,36.832741,10.308834,réel,satellite (Microsoft),satellite
 9000000575,usine,annexe,1,usine,"carte, terrain autour",sans adresse,Khereddine,184.1,1635.9,36.832741,10.308563,déduit,satellite (Microsoft),règle du quartier
-9000000576,usine,entrepôt,4,usine,"carte, terrain autour","19, Rue Ibn El Nafis",Khereddine,-27.4,1642.5,36.832800,10.306193,réel,satellite (Microsoft),satellite
+9000000576,usine,entrepôt,4,usine + café + bureau,"carte, terrain autour","19, Rue Ibn El Nafis",Khereddine,-27.4,1642.5,36.832800,10.306193,réel,satellite (Microsoft),satellite
 9000000577,usine,entrepôt,4,usine,"carte, terrain autour","14, Rue Ibn El Nafis",Khereddine,-140.5,1644.4,36.832818,10.304926,réel,satellite (Microsoft),satellite
 9000000578,usine,entrepôt,4,usine,"carte, terrain autour","8, Rue de Socrate",Khereddine,-337.5,1635.8,36.832741,10.302717,réel,satellite (Microsoft),satellite
-9000000579,usine,entrepôt,5,usine,"carte, terrain autour","9, Rue de Socrate",Khereddine,-220.9,1631.6,36.832703,10.304024,réel,satellite (Microsoft),satellite
+9000000579,usine,entrepôt,5,usine + école,"carte, terrain autour","9, Rue de Socrate",Khereddine,-220.9,1631.6,36.832703,10.304024,réel,satellite (Microsoft),satellite
 9000000580,usine,entrepôt,4,usine,"carte, terrain autour","10, Rue Ibn El Nafis",Khereddine,-194.5,1619.7,36.832595,10.304320,réel,satellite (Microsoft),satellite
 9000000581,usine,entrepôt,4,usine,"carte, terrain autour","6, Rue de Socrate",Khereddine,-358.6,1607.3,36.832484,10.302481,réel,satellite (Microsoft),satellite
 9000000582,usine,entrepôt,4,usine,"carte, terrain autour","16, Rue Ibn El Nafis",Khereddine,-103.9,1618.3,36.832583,10.305335,réel,satellite (Microsoft),satellite
@@ -1754,7 +1754,7 @@ batiment,c_est,forme,niveaux,lieux,certitude,adresse,quartier,x,z,latitude,longi
 9000000586,usine,annexe,1,usine,"carte, terrain autour","10, Rue de Socrate",Khereddine,-240.6,1585.3,36.832285,10.303803,déduit,satellite (Microsoft),règle du quartier
 9000000587,usine,entrepôt,2,usine,"carte, terrain autour","11, Rue de Socrate",Khereddine,-177.3,1593.1,36.832355,10.304513,réel,satellite (Microsoft),satellite
 9000000588,usine,annexe,1,usine,"carte, terrain autour","13, Rue de Socrate",Khereddine,-172.6,1586.0,36.832291,10.304565,déduit,satellite (Microsoft),règle du quartier
-9000000589,usine,entrepôt,3,usine,"carte, terrain autour",sans adresse,Khereddine,-263.5,1572.4,36.832169,10.303546,réel,satellite (Microsoft),satellite
+9000000589,usine,entrepôt,3,usine + café,"carte, terrain autour",sans adresse,Khereddine,-263.5,1572.4,36.832169,10.303546,réel,satellite (Microsoft),satellite
 9000000590,usine,entrepôt,4,usine,"carte, terrain autour","17, Rue de Socrate",Khereddine,-120.5,1568.1,36.832130,10.305149,réel,satellite (Microsoft),satellite
 9000000591,usine,entrepôt,4,usine,"carte, terrain autour","1, Rue Ibn Zohr",Khereddine,-76.3,1567.3,36.832123,10.305645,réel,satellite (Microsoft),satellite
 9000000592,usine,entrepôt,2,usine,"carte, terrain autour","10, Rue du Travail",Khereddine,7.7,1569.1,36.832139,10.306586,réel,satellite (Microsoft),satellite
