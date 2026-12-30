@@ -50,7 +50,7 @@ def rangee(i, L):
         sc.cycles.texture_limit_render = o["tex"]
     racines = ph.charger(fichier, L)
     tous = [m for r in racines.values() for m in ph.membres(r)]
-    niveaux = [float(k) for k in o.get("usure", "0.4").split(",")]        # toute la rangée à 0, 0,4 ou 1 ; plusieurs valeurs : une image, un étage par valeur
+    niveaux = [float(k) for k in o.get("usure", "0.1" if FAM == "ITEM" else "0.4").split(",")]        # toute la rangée à 0, 0,4 ou 1 ; plusieurs valeurs : une image, un étage par valeur
     ph.regler(tous, niveaux[0])
     x, places, haut = -LARG / 2 + 0.05, [], 0.0 if PETITS else 2.2
     for n in L:

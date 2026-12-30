@@ -389,8 +389,11 @@ def materiau(cle):
         _finir(n, b, L, i, c)
         b.inputs["Coat Weight"].default_value, b.inputs["Coat Roughness"].default_value = 1.0, 0.045      # surface lisse et brillante : elle reflète la rue
         b.inputs["Subsurface Weight"].default_value, b.inputs["Subsurface Radius"].default_value, b.inputs["Subsurface Scale"].default_value = 0.35, (1.0, 0.95, 0.85), 0.004      # et la lumière y entre un peu
-        n._l(c, b.inputs["Emission Color"])
-        b.inputs["Emission Strength"].default_value = 0.0                 # éteint le jour ; le jeu allume
+        led = i["cle"] == "TN_Led_Green"                                  # chiffres d'un afficheur : toujours allumés
+        if led:
+            n._l(n.mix(1.0, c, (0.03, 0.30, 0.06), "MULTIPLY"), b.inputs["Base Color"])
+        n._l(n.mix(1.0, c, (0.05, 1.0, 0.20), "MULTIPLY") if led else c, b.inputs["Emission Color"])
+        b.inputs["Emission Strength"].default_value = 2.0 if led else 0.0                 # éteint le jour ; le jeu allume
         m["tn_emission"] = i["emit"]
     else:
         trim = g == "trim"

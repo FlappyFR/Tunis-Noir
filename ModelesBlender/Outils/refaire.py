@@ -38,7 +38,7 @@ MODULES = {
     "FACADE": ["walls", "facades", "g_facades"],
     "FENCE": ["grilles", "fences", "boundary", "balconies", "g_devantures", "g_garde", "g_photos"],
     "GARAGE": ["garages", "g_devantures"],
-    "ITEM": ["g_objets"],
+    "ITEM": ["g_objets", "g_pharmacie"],
     "LAND": ["g_vie"],
     "LIFE": ["g_vie"],
     "PLANT": ["g_photos", "g_plantes"],
@@ -259,6 +259,9 @@ def regler_usure():
         T0[o] = r
     for o in set(L) | set(T0.values()):
         groupes.regler(o)
+        if o.name.startswith("ITEM_"):                                    # objet d'intérieur, à l'abri : presque propre
+            for k in groupes.REGLAGES:
+                o[k] = 0.10
         for k, d in groupes.REGLAGES.items():
             o.id_properties_ui(k).update(min=0.0, max=1.0, soft_min=0.0, soft_max=1.0, default=groupes.NORMALE, description=d)
     for o, r in T0.items():

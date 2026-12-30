@@ -7,7 +7,7 @@ import math
 
 from .neuf import Atelier, ancre
 
-W, N, GR, GA = "TN_Plastic_White", "TN_Plastic_Black", "TN_Plastic_Grey", "TN_Alu_Frame"
+W, N, GR, GA = "TN_Plastic_White", "TN_Plastic_Black", "TN_Plastic_Grey", "TN_Alu_Coffre"
 # caisse enregistreuse : demi-largeur, demi-profondeur, hauteur du coffre, dessous
 CX, CY, CH, CB, EP = 0.205, 0.215, 0.118, 0.014, 0.003
 PENTE = math.degrees(math.atan2(0.055, 0.205))
@@ -59,6 +59,14 @@ def _chiffres(mb, x, z, y, texte, h=0.014):
         x += w * (0.45 if ch == "." else 1.4)
 
 
+def _serrure(mb, r):
+    """Barillet : collerette bombée, rainure d'ombre, rotor en retrait, fente."""
+    mb.lathe([(r, 0.0), (r, 0.002), (r * 0.86, 0.0042), (r * 0.70, 0.0042), (r * 0.68, 0.0016)], GA, seg=20, cap1=False)
+    mb.cyl((0, 0, 0), (0, 0, 0.0018), r * 0.72, N, seg=20)
+    mb.cyl((0, 0, 0), (0, 0, 0.0034), r * 0.60, GA, seg=20)
+    mb.box((-0.0009, -r * 0.42, 0.003), (0.0009, r * 0.42, 0.0037), N)
+
+
 def _tete(mb):
     """Le haut : clavier en pente, bloc de l'imprimante, afficheurs, serrure."""
     b = CH
@@ -70,7 +78,7 @@ def _tete(mb):
         _touches(mb, -0.022, 5, 7, lambda c, r: "TN_Plastic_Blue" if r == 6 else W)
         _touches(mb, 0.088, 3, 7, lambda c, r: "TN_Plastic_Blue" if r == 6 else GR, larges=((0, 0, 3, 2, "TN_Plastic_Green"),))
         mb.box((0.040, 0.160, 0), (0.090, 0.178, 0.001), "TN_Screen_Off")
-        mb.lathe([(0.0125, 0.0), (0.0125, 0.003), (0.010, 0.0045), (0.0, 0.0045)], GA, seg=16)
+        _serrure(mb, 0.0125)
     a = math.degrees(math.atan2(0.024, 0.070))
     with mb.at(0, 0.010, b + 0.095, rx=-a):                                    # face avant du bloc, un peu couchée
         mb.rbox((-0.150, -0.004, 0.012), (-0.050, 0.004, 0.062), GR, r=0.004)
@@ -79,7 +87,7 @@ def _tete(mb):
         mb.box((0.018, -0.0048, 0.017), (0.159, -0.0038, 0.057), "TN_Screen_Off")
         _chiffres(mb, 0.112, 0.030, -0.0048, "0.00")
     n = 7                                                                      # le ticket sort et se recourbe
-    mb.grid([[(x, 0.022 - 0.030 * math.sin(i / n * 1.5), b + 0.128 + 0.040 * math.sin(i / n * 2.0)) for x in (-0.129, -0.100, -0.071)] for i in range(n + 1)], "TN_Paint_White", thick=0.0006)
+    mb.grid([[(x, 0.022 - 0.030 * math.sin(i / n * 1.5), b + 0.128 + 0.040 * math.sin(i / n * 2.0)) for x in (-0.129, -0.100, -0.071)] for i in range(n + 1)], W, thick=0.0006)
     mb.cyl((0.115, 0.115, b + 0.170), (0.115, 0.115, b + 0.215), 0.011, W, seg=14)      # afficheur du client, sur son pied
     with mb.at(0.115, 0.115, b + 0.215, rz=-12):
         mb.rbox((-0.062, -0.017, 0.0), (0.062, 0.017, 0.046), N, r=0.006)
@@ -115,8 +123,7 @@ def caisse_tiroir(mb):
     mb.box((-TW + 0.002, TD - 0.002, 0.0065), (TW - 0.002, TD, 0.062), GA)
     mb.box((-0.012, TD, 0.036), (0.012, TD + 0.014, 0.046), GA)                # loquet
     with mb.at(0, -0.006, 0.030, rx=90):                                       # serrure
-        mb.lathe([(0.0135, 0.0), (0.0135, 0.002), (0.0105, 0.004), (0.0, 0.0035)], GA, seg=20)
-        mb.box((-0.0012, -0.005, 0.0034), (0.0012, 0.005, 0.0042), N)
+        _serrure(mb, 0.0135)
     return [ancre("Point_Bac", "socket", (0, 0.010, 0.0065)), ancre("Point_Glisse", "socket", (0, -0.30, 0))]
 
 
@@ -159,7 +166,7 @@ def liasse(mb, mat, n=6, h=0.011):
 def monnaie(mb, mat, r, e, n=9):
     """Un petit tas de pièces. Pivot : dessous, au centre."""
     from .aides import rnd_de
-    q = rnd_de("monnaie" + mat)
+    q = rnd_de(f"monnaie{r}")
     for i in range(n):
         x, y = q.uniform(-0.018, 0.018), q.uniform(-0.028, 0.028)
         with mb.at(x, y, 0.001 + (i // 4) * e * 1.15, rx=q.uniform(-9, 9), ry=q.uniform(-9, 9)):
@@ -179,7 +186,7 @@ def caisse_fermee(mb):
     _cable(mb)
     mb.rbox((-TW - 0.004, -CY - 0.006, CB + 0.005), (TW + 0.004, -CY, CB + EP + TH + 0.004), W, r=0.003)
     with mb.at(0, -CY - 0.006, CB + EP + 0.030, rx=90):
-        mb.lathe([(0.0135, 0.0), (0.0135, 0.002), (0.0105, 0.004), (0.0, 0.0035)], GA, seg=20)
+        _serrure(mb, 0.0135)
 
 
 def build(kit):
