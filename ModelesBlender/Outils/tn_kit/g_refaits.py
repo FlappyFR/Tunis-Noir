@@ -1023,7 +1023,7 @@ def bassine(mb):
                 V = [(t * math.cos(2 * PI * i / m) * e, t * math.sin(2 * PI * i / m) * e, t * h) for e, h in (((1.0, 0.0), (0.72, 0.62)) if gros else ((1.0, 0.0),)) for i in range(m)] + [(0, 0, 0.86 * t)]
                 h = len(V) - 1 - m
                 with mb.at(q * math.cos(a_), q * math.sin(a_), z, rz=r.uniform(0, 72)):
-                    brut(mb, V, ([(i, (i + 1) % m, m + (i + 1) % m, m + i) for i in range(m)] if gros else []) + [(h + i, h + (i + 1) % m, h + m) for i in range(m)], "TN_Soap_Foam")
+                    brut(mb, V, ([(i, (i + 1) % m, m + (i + 1) % m, m + i) for i in range(m)] if gros else []) + [(h + i, h + (i + 1) % m, h + m) for i in range(m)], "TN_Soap_Foam", lod_max=0)
         with mb.at(0.52, 0.10, 0, rz=25):
             mb.scan("TN_Scan_jerrican", (0.225, 0.29, 0.28))
         with mb.at(0.47, -0.16, 0, rz=-30):

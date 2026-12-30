@@ -60,6 +60,7 @@ Tissus (linge, rideaux, bâches, auvents, parasols) :
 **État au 30 décembre 2026, 06:45. Seuil : 11/16 sans aucun 0** (décidé avec l'utilisateur, qui vérifie après coup : **son avis passe avant la note**). Sa page : `docs/Planches_Realistes/VERIFICATION.html`, refaite par `Outils/planche_verif.py`.
 
 - **21 témoins validés sur 21** (notes dans `docs/Preuves/notes.json`).
+- **L'utilisateur a regardé les 21 et les a tous acceptés** (30 décembre 2026). Il veut aussi vérifier **les 913 pièces** à la fin : une page numérotée, par famille, une image par pièce, variantes de taille côte à côte.
 - PLANT_Palm_Date_H500 : provisoire, on n'y touche pas.
 - Retouchés après leur note, à revoir en image à la reconstruction : climatiseur, corniche, balcon, porte bleue, fontaine, dalle, garage, terrasse.
 

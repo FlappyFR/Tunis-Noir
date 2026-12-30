@@ -286,7 +286,7 @@ def sur_bord(nom, angle, large, pend, rb=0.365, zb=0.1925, ep=0.0165):
         x[:, :2] *= (q / d)[:, None]
         x[:, 2] = np.maximum(zb + b * k, 0.012)
         return x
-    return nappe(nom, depart, lambda u, v: v * T <= tour, ampleur=(1.0, 1.0), borne=borne, raideur=3, souple=0.0, duree=1.6, fin=0.0105, pas=0.013)
+    return nappe(nom, depart, lambda u, v: v * T <= tour, ampleur=(1.0, 1.0), borne=borne, raideur=3, souple=0.35, duree=1.6, fin=0.0105, pas=0.013)
 
 
 def bande(a, haut, ecart):

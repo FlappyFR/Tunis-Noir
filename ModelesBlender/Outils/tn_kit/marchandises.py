@@ -58,10 +58,10 @@ FRUITS = {"Orange": ("TN_Tas_Orange", "TN_Scan_orange", 0.074), "Tomato": ("TN_T
           "Onion": ("TN_Tas_Oignon", "TN_Scan_oignon", 0.068), "Fig": ("TN_Tas_Figue", "TN_Scan_figue_mure", 0.055), "FigueViolette": ("TN_Tas_Figue", "TN_Scan_figue_violette", 0.050), "Melon": (None, "TN_Scan_melon", 0.155), "Watermelon": (None, "TN_Scan_pasteque", 0.21)}
 
 
-def tas(mb, r, x0, y0, x1, y1, z, fruit, bombe=0.04, nx=5, ny=4, libres=0, fin=0):
+def tas(mb, r, x0, y0, x1, y1, z, fruit, bombe=0.04, nx=5, ny=4, libres=0, fin=0, serre=False):
     """Tas de fruits : une nappe bosselée qui porte l'image d'un vrai tas, plus quelques fruits entiers posés dessus."""
     m, seul, q = FRUITS[fruit]
-    plein = libres > 6 and seul                                            # cageot vu de près : de vrais fruits serrés, l'image du tas ne fait plus que le fond
+    plein = serre and seul                                 # cageot vu de près : de vrais fruits serrés, l'image du tas ne fait plus que le fond
     P = []
     for j in range(ny + 1):
         l = []
@@ -71,7 +71,9 @@ def tas(mb, r, x0, y0, x1, y1, z, fruit, bombe=0.04, nx=5, ny=4, libres=0, fin=0
             bord = i in (0, nx) or j in (0, ny)
             l.append((x0 + (x1 - x0) * a, y0 + (y1 - y0) * b, z + (0.35 if libres > 6 else 1.0) * bombe * d + (r.uniform(-0.06, 0.06) * q if not bord and libres > 6 else r.uniform(-0.18, 0.22) * q if not bord else -0.004)))      # presque à plat : une photo de fruits ne se plie pas
         P.append([(px, py, pz - 0.30 * q) for px, py, pz in l] if plein else l)
-    mb.grid(P, m)
+    mb.grid(P, m, **(dict(lod_max=0) if plein else {}))
+    if plein:                                                              # de loin : l'image du tas à sa vraie hauteur, et quelques fruits pour le contour
+        mb.grid([[(px, py, pz + 0.45 * q) for px, py, pz in l] for l in P], m, lod_min=1)
     M, haut = mb.stack[-1].copy(), {"Lemon": 1.25, "Fig": 1.25, "FigueViolette": 1.12, "Pepper": 3.1, "Onion": 0.92, "Tomato": 0.86}.get(fruit, 1.0)
     if seul:
         col = max(1, round((libres * (x1 - x0) / (y1 - y0)) ** 0.5))
@@ -97,22 +99,23 @@ def tas(mb, r, x0, y0, x1, y1, z, fruit, bombe=0.04, nx=5, ny=4, libres=0, fin=0
             with mb.at(x, y, zn + q * (h if plein else r.uniform(0.12, 0.34)), rz=rz, rx=rx):
                 inv = (M.inverted() @ mb.stack[-1]).inverted()
                 sol = tuple(inv @ Vector((x, y, zn - (0.34 if not plein else 0.42 if min(a, 1 - a) < 0.20 or min(b, 1 - b) < 0.24 else 0.14) * q))), tuple(inv.to_3x3() @ Vector((0, 0, 1)))      # sous la nappe, le fruit ne se voit pas ; au milieu du tas, ses voisins cachent son bas
-                mb.scan(seul, (s, s * (0.80 if fruit == "Pepper" else 1.0), s * haut), centre=True, sol=None if plein and h > 0.5 else sol, fin=fin, rond={"Orange": 0.85, "Tomato": 0.35, "Apple": 0.45}.get(fruit, 0.0))
+                loin = dict(lod_max=2 if h > 0.5 else 1 if k % 3 == 0 else 0) if plein else {}
+                mb.scan(seul, (s, s * (0.80 if fruit == "Pepper" else 1.0), s * haut), centre=True, sol=None if plein and h > 0.5 else sol, fin=fin, rond={"Orange": 0.85, "Tomato": 0.35, "Apple": 0.45}.get(fruit, 0.0), **loin)
                 if fruit == "Orange" and r.random() < 0.6:                # le petit bouton vert sec où tenait la queue
                     t, V = r.uniform(0, 1), [(0.0, 0.0, 0.535 * s)]
                     V += [((0.062 if i % 2 == 0 else 0.036) * s * math.cos(PI * i / 5 + t), (0.062 if i % 2 == 0 else 0.036) * s * math.sin(PI * i / 5 + t), 0.512 * s) for i in range(10)]
-                    mb.raw(V, [(0, 1 + i, 1 + (i + 1) % 10) for i in range(10)], ["TN_Leaf_Core"] * 10)
+                    mb.raw(V, [(0, 1 + i, 1 + (i + 1) % 10) for i in range(10)], ["TN_Leaf_Core"] * 10, lod_max=0)
                 if fruit == "Orange" and plein and r.random() < 0.22:     # une feuille restée accrochée, pliée le long de sa nervure
                     t, l = r.uniform(0, 6.28), r.uniform(0.60, 0.85) * s
                     f_ = lambda a, c, z_: (a * l * math.cos(t) - c * l * math.sin(t), a * l * math.sin(t) + c * l * math.cos(t), z_ * s)
                     V = [f_(0, 0, 0.53), f_(0.35, 0.17, 0.60), f_(0.35, 0, 0.555), f_(0.35, -0.17, 0.59), f_(0.72, 0.13, 0.55), f_(0.72, 0, 0.515), f_(0.72, -0.13, 0.54), f_(1.02, 0, 0.43)]
-                    mb.raw(V, [(0, 2, 1), (0, 3, 2), (1, 2, 5, 4), (2, 3, 6, 5), (4, 5, 7), (5, 6, 7)], ["TN_Leaf_Core"] * 6)
+                    mb.raw(V, [(0, 2, 1), (0, 3, 2), (1, 2, 5, 4), (2, 3, 6, 5), (4, 5, 7), (5, 6, 7)], ["TN_Leaf_Core"] * 6, lod_max=0)
                 if queue:                                                 # le pédoncule vert, en étoile, bouche le creux
                     V = [(0.0, 0.0, 0.43 * s)]
                     for i in range(10):
                         t, e = PI * i / 5 + r.uniform(-0.12, 0.12), (0.30 * r.uniform(0.85, 1.15) if i % 2 == 0 else 0.075) * s
                         V.append((e * math.cos(t), e * math.sin(t), (0.50 if i % 2 == 0 else 0.475) * s))
-                    mb.raw(V, [(0, 1 + i, 1 + (i + 1) % 10) for i in range(10)], ["TN_Leaf_Core"] * 10)
+                    mb.raw(V, [(0, 1 + i, 1 + (i + 1) % 10) for i in range(10)], ["TN_Leaf_Core"] * 10, lod_max=0)
 
 
 def gros_fruits(mb, r, x0, y0, x1, y1, z, fruit, rangs=2):

@@ -191,3 +191,4 @@ __pycache__/
 **/_Tissus/*.npy
 **/_Tissus/atlas.json
 **/_Tissus/verrou
+docs/Planches_Realistes/*.jpg

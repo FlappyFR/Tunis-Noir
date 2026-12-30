@@ -102,9 +102,9 @@ namespace TunisNoir.Ville
     /// <summary>Tout décider, pour toute la ville, dans un ordre fixe (docs/BATIMENTS.md, partie 3).</summary>
     public static class Decideur
     {
-        public static CoherenceVille Tout(PlanVille plan, IEnumerable<QuartierArchi> quartiers, IEnumerable<RegleArchi> regles, IEnumerable<Correction> corrections = null, Dictionary<long, SortedDictionary<string, int>> relances = null)
+        public static CoherenceVille Tout(PlanVille plan, IEnumerable<QuartierArchi> quartiers, IEnumerable<RegleArchi> regles, IEnumerable<Correction> corrections = null, Dictionary<long, SortedDictionary<string, int>> relances = null, IEnumerable<CommerceReel> commerces = null)
         {
-            var ville = new CoherenceVille(plan, quartiers, corrections, relances); var pieces = new ChoixPieces(regles); var g = new GrammaireFacade(ville, pieces); var b = new BiographieBatiment(ville, pieces); var t = new ToitsVille(ville);
+            var ville = new CoherenceVille(plan, quartiers, corrections, relances, commerces); var pieces = new ChoixPieces(regles); var g = new GrammaireFacade(ville, pieces); var b = new BiographieBatiment(ville, pieces); var t = new ToitsVille(ville);
             foreach (var f in ville.fiches) { g.Construire(f); Coins(ville, f); b.Raconter(f); t.Poser(f); }
             Adresses(ville); ControlesVille.Corriger(ville); Usages.Decider(ville); return ville;
         }

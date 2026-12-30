@@ -1304,6 +1304,11 @@ def maillage(mb, nom):
             me.uv_layers["UVMap"].active_render = True
     me.polygons.foreach_set("use_smooth", [True] * len(F))
     if loops:
+        for f, p in zip(F, me.polygons):                                  # une lumière tournée à l'envers de sa face fait une fente noire : on reprend celle de la face
+            if f.c["forme"] not in ("nappes", "cards", "card", "scan", "tissu"):
+                for i in p.loop_indices:
+                    if float(np.dot(loops[i], p.normal)) < 0.08:
+                        loops[i] = tuple(p.normal)
         me.normals_split_custom_set(loops)
     me.update()
     return me

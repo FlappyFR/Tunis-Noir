@@ -190,15 +190,15 @@ class Fil:
                 s.material = m
 
 
-def regler(objs, k):
-    """Usure de la pièce entière, de 0 à 1 (le mur d'essai garde la sienne)."""
+def regler(objs, k, salete=None):
+    """Dégradation et saleté de la pièce entière, de 0 à 1 (le mur d'essai garde les siennes)."""
     for o in objs:
         r = o
         while r.parent:
             r = r.parent
         for q in {o, r}:
-            if "usure" in q:
-                q["usure"] = float(k)
+            if "degradation" in q:
+                groupes.regler(q, k, salete)
                 q.update_tag()
     bpy.context.view_layer.update()
 
@@ -268,7 +268,7 @@ def fond(trou, larg=7.0, haut=4.2, ep=0.25):
     masques(me, lambda p: (0, 0, max(0.0, 1 - p.z / 0.55) * 0.75, 0))
     me.materials.append(groupes.mur("Examen_Enduit", "Enduit_Casse", "Brique_Restes", k2=True))
     o = bpy.data.objects.new("Fond_Enduit", me)
-    o["usure"] = groupes.NORMALE
+    groupes.regler(o)
     bpy.context.scene.collection.objects.link(o)
     return o
 
@@ -361,13 +361,13 @@ def photographier(sc, nom, objs, sortie, vues, mur=True, vise=None, dist=3.0, me
             regler(objs, groupes.NORMALE)
         elif v == "usure":                                                # la même pièce à 0, 0,4 et 1 : en haut à 3 m, en bas à 50 cm
             P = []
-            for k in (0.0, 0.4, 1.0):
-                regler(objs, k)
+            for k, s in ((0.0, 0.0), (0.4, 0.4), (1.0, 1.0), (1.0, 0.0), (0.0, 1.0)):      # propre, normal, abandonné ; puis dégradé sans saleté, sale sans dégradation
+                regler(objs, k, s)
                 for c in ("3m", "50cm"):
-                    P.append(ch[:-4] + f"_{c}_{k}.jpg")
-                    temps[f"usure {k} {c}"] = rendre(sc, cams[c], P[-1])
+                    P.append(ch[:-4] + f"_{c}_{k}_{s}.jpg")
+                    temps[f"usure {k} {s} {c}"] = rendre(sc, cams[c], P[-1])
             regler(objs, groupes.NORMALE)
-            assembler(P, 3, ch)
+            assembler(P, 5, ch)
         elif v == "gris":
             with Gris(objs):
                 temps[v] = rendre(sc, cams["50cm"], ch)

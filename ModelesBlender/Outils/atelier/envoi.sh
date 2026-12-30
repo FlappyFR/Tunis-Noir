@@ -1,5 +1,5 @@
 # Découpe le commit local non publié en tranches d'environ 1 Mo, même contenu final ; ne touche ni aux fichiers ni à l'index.
-set -e
+set -e; cd /c/Users/alike/Documents/GitHub/Tunis-Noir
 B=gameplay-personnage-pietons-armes; BASE=$(git rev-parse origin/$B); FIN=$(git rev-parse HEAD)
 [ "$(git rev-parse HEAD^)" = "$BASE" ] && [ "$(git rev-parse --abbrev-ref HEAD)" = "$B" ] || { echo "état inattendu, rien fait"; exit 1; }
 export GIT_INDEX_FILE=$1/index_envoi; rm -f "$GIT_INDEX_FILE"; git read-tree $BASE

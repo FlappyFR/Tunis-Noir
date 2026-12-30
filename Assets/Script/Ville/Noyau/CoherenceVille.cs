@@ -24,11 +24,12 @@ namespace TunisNoir.Ville
         public readonly Dictionary<long, List<long>> voisins = new Dictionary<long, List<long>>(); public readonly Dictionary<long, List<long>> enFace = new Dictionary<long, List<long>>();
         public readonly List<Ilot> ilots = new List<Ilot>(); public readonly Dictionary<long, Ilot> ilotDe = new Dictionary<long, Ilot>();
         public readonly Dictionary<long, Correction> corrections; private readonly List<P2>[] eaux, avenues, tgm; private readonly Dictionary<long, SortedDictionary<string, int>> relances;
-        public readonly HashSet<long> exceptions = new HashSet<long>();
+        public readonly HashSet<long> exceptions = new HashSet<long>(); /// <summary>Les vrais commerces, par bâtiment.</summary>
+        public readonly ILookup<long, CommerceReel> commerces;
 
-        public CoherenceVille(PlanVille plan, IEnumerable<QuartierArchi> q, IEnumerable<Correction> corr = null, Dictionary<long, SortedDictionary<string, int>> relances = null)
+        public CoherenceVille(PlanVille plan, IEnumerable<QuartierArchi> q, IEnumerable<Correction> corr = null, Dictionary<long, SortedDictionary<string, int>> relances = null, IEnumerable<CommerceReel> reels = null)
         {
-            this.plan = plan; this.relances = relances; quartiers = new CarteQuartiers(q, plan); analyse = new AnalyseParcelle(plan);
+            this.plan = plan; commerces = (reels ?? new CommerceReel[0]).ToLookup(r => r.batiment); this.relances = relances; quartiers = new CarteQuartiers(q, plan); analyse = new AnalyseParcelle(plan);
             corrections = (corr ?? new Correction[0]).GroupBy(c => c.id).ToDictionary(g => g.Key, g => g.Last());
             var plages = plan.zones.Where(z => z.genre == "plage").Select(z => { var l = new List<P2>(z.contour); l.Add(l[0]); return l; }).ToArray();
             eaux = plages.Length > 0 ? plages : plan.cote.ToArray(); avenues = plan.voies.Where(v => v.classe <= ClasseVoie.Importante).Select(v => v.ligne).ToArray(); tgm = plan.rails.Select(r => r.ligne).ToArray();

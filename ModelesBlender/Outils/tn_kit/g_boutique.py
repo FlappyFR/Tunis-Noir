@@ -327,7 +327,7 @@ def etal(mb, kind, W=2.0):
                     else:
                         cageot(mb, 0.47, 0.33, 0.12, lattes=3 if (i + 2 * j) % 5 == 1 else 2)
                     e = {(0, 1): 0.075, (1, 2): 0.080, (2, 1): 0.082}.get((i, j), 0.10)      # certaines sont déjà bien entamées
-                    mar.tas(mb, r, -0.225, -0.155, 0.225, 0.155, e, f, 0.045 if e == 0.10 else 0.018, 6, 4, 12 if i else 15, 1 if i else 0)      # rangs du fond : fruits un peu plus légers
+                    mar.tas(mb, r, -0.225, -0.155, 0.225, 0.155, e, f, 0.045 if e == 0.10 else 0.018, 6, 4, 12 if i else 15, 1 if i else 0, serre=True)      # rangs du fond : fruits un peu plus légers
         for x in (-W / 2 + 0.03, 0, W / 2 - 0.03):
             mb.beam((x, -0.72, 0), (x, -0.72, 0.44), 0.05, 0.05, "TN_Wood_Planks")
             mb.beam((x, 0.36, 0), (x, 0.36, 0.86), 0.05, 0.05, "TN_Wood_Planks")
@@ -483,7 +483,7 @@ def charrette(mb, kind):
     mb.box((0.10, -0.38, 0.38), (0.20, 0.38, 0.62), m)
     r = rnd_de(kind)
     if kind == "Figues":
-        mar.tas(mb, r, -0.715, -0.385, 0.715, 0.385, 0.80, "Fig", 0.13, 11, 6, 9)
+        mar.tas(mb, r, -0.715, -0.385, 0.715, 0.385, 0.80, "Fig", 0.13, 11, 6, 44, 1)
     elif kind == "Mais":
         mb.box((-0.65, -0.33, 0.70), (0.10, 0.33, 0.84), D)
         mb.box((-0.62, -0.30, 0.822), (0.07, 0.30, 0.826), "TN_Charbon")

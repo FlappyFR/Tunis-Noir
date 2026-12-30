@@ -257,15 +257,17 @@ def regler_usure():
             r = bpy.data.objects.get(o.name.split(".LOD")[0], o)
         T0[o] = r
     for o in set(L) | set(T0.values()):
-        o["usure"] = groupes.NORMALE
-        o.id_properties_ui("usure").update(min=0.0, max=1.0, soft_min=0.0, soft_max=1.0, default=groupes.NORMALE, description="0 : propre. 0,4 : normal. 1 : abandonne")
+        groupes.regler(o)
+        for k, d in groupes.REGLAGES.items():
+            o.id_properties_ui(k).update(min=0.0, max=1.0, soft_min=0.0, soft_max=1.0, default=groupes.NORMALE, description=d)
     for o, r in T0.items():
         if r is not o:
-            d = o.driver_add('["usure"]').driver
-            d.type = "SUM"
-            v = d.variables.new()
-            v.type = "SINGLE_PROP"
-            v.targets[0].id, v.targets[0].data_path = r, '["usure"]'
+            for k in groupes.REGLAGES:
+                d = o.driver_add(f'["{k}"]').driver
+                d.type = "SUM"
+                v = d.variables.new()
+                v.type = "SINGLE_PROP"
+                v.targets[0].id, v.targets[0].data_path = r, f'["{k}"]'
 
 
 def main():

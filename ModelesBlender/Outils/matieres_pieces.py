@@ -140,16 +140,16 @@ def _finir(n, b, L, i, c, fort=1.0, poussiere=None):
         n._l(geo.outputs["Normal"], xyz.inputs[0])
         pale = n.math("ADD", n.math("ADD", 0.20, n.math("MULTIPLY", n.pas(xyz.outputs[2], 0.05, 0.80), 0.09)), n.math("MULTIPLY", bruit(n, 2.3, canal=1), 0.12))      # le dessus pâlit, ce qui pend reste vif ; jamais de taches à bord net
         c = n.mix(n.math("MULTIPLY", pale, n.mixf(I["Base"], 0.35, 1.0)), c, n.mix(1.0, n.mix(0.18, c, (0.62, 0.58, 0.52)), (1.18, 1.14, 1.08), "MULTIPLY"))
-        c = n.mix(n.math("MULTIPLY", n.pas(bruit(n, 0.42, canal=1, fil=0.13), 0.47, 0.80), n.math("MULTIPLY", I["Douce"], 0.42)), c, n.mix(1.0, c, (0.50, 0.45, 0.37), "MULTIPLY"))
+        c = n.mix(n.math("MULTIPLY", n.pas(bruit(n, 0.42, canal=1, fil=0.13), 0.47, 0.80), n.math("MULTIPLY", I["Sale douce"], 0.42)), c, n.mix(1.0, c, (0.50, 0.45, 0.37), "MULTIPLY"))
         creux = _plis(n, "Creux", "jpg")                                 # la poussière et l'eau sale restent au fond des plis, la crête passe au soleil
         tendu = n.pas(bruit(n, 1.9, canal=1), 0.10, 0.95)                # ici la toile est tendue, là elle fait des plis : jamais une tôle ondulée
-        c = n.mix(n.math("MULTIPLY", n.math("MULTIPLY", n.math("SUBTRACT", 1.0, n.pas(creux, 0.80, 1.0)), n.mixf(tendu, 0.03, 0.13)), I["Douce"]), c, n.mix(1.0, c, (0.62, 0.58, 0.52), "MULTIPLY"))
+        c = n.mix(n.math("MULTIPLY", n.math("MULTIPLY", n.math("SUBTRACT", 1.0, n.pas(creux, 0.80, 1.0)), n.mixf(tendu, 0.03, 0.13)), I["Sale douce"]), c, n.mix(1.0, c, (0.62, 0.58, 0.52), "MULTIPLY"))
         tache = bruit(n, 1.15, canal=2)                                  # auréoles de pluie : un bord brun net, l'intérieur à peine plus sombre
         bord_ = n.math("SUBTRACT", 1.0, n.pas(n.math("ABSOLUTE", n.math("SUBTRACT", tache, 0.66)), 0.004, 0.022))
         aur = n.math("ADD", n.math("MULTIPLY", bord_, 0.34), n.math("MULTIPLY", n.pas(tache, 0.655, 0.675), 0.13))
-        c = n.mix(n.math("MULTIPLY", aur, I["Douce"], borne=True), c, n.mix(1.0, c, (0.52, 0.44, 0.35), "MULTIPLY"))
+        c = n.mix(n.math("MULTIPLY", aur, I["Sale douce"], borne=True), c, n.mix(1.0, c, (0.52, 0.44, 0.35), "MULTIPLY"))
         fond_ = n.math("SUBTRACT", 1.0, n.pas(_plis(n, "Froisse", "png", 0.60), 0.18, 0.46))      # crasse au creux des plis cassés
-        c = n.mix(n.math("MULTIPLY", n.math("MULTIPLY", fond_, n.mixf(tendu, 0.12, 0.34)), I["Douce"]), c, n.mix(1.0, c, (0.60, 0.55, 0.48), "MULTIPLY"))
+        c = n.mix(n.math("MULTIPLY", n.math("MULTIPLY", fond_, n.mixf(tendu, 0.12, 0.34)), I["Sale douce"]), c, n.mix(1.0, c, (0.60, 0.55, 0.48), "MULTIPLY"))
     lin = s == "tissu" and i["cle"].startswith("TN_Linen_")
     if lin:                                                              # linge de lessive : gorgé d'eau en bas, plus foncé et luisant ; il sèche vers le haut
         tc, xyz = n._n("ShaderNodeTexCoord"), n._n("ShaderNodeSeparateXYZ")
@@ -170,7 +170,7 @@ def _finir(n, b, L, i, c, fort=1.0, poussiere=None):
     elif s == "mineral" and i["genre"] == "trim":                         # enduit et pierre : filets d'eau sale sous les saillies
         voile, filets = groupes.coulures(n)
         eau_ = n.math("ADD", n.math("MULTIPLY", filets, 0.80), n.math("MULTIPLY", voile, 0.24))      # filets nets, dans un voile gris plus large
-        trace = n.math("MULTIPLY", I["Douce"], eau_, borne=True)
+        trace = n.math("MULTIPLY", I["Sale douce"], eau_, borne=True)
         c = n.mix(trace, c, n.mix(1.0, c, (0.52, 0.48, 0.42), "MULTIPLY"))
     u = grp(n, groupes.usure_piece())
     n._l(c, u.inputs["Couleur"])
@@ -303,7 +303,7 @@ def _traverser(n, b, o, part=0.50):
     n._l(b.inputs["Normal"].links[0].from_socket, y.inputs["Normal"])
     n._l(y.outputs[0], b.inputs["Normal"])
     c = b.inputs["Base Color"].links[0].from_socket                       # la crasse reste dans les ourlets et les coutures, là où la toile est double
-    q = n.math("MULTIPLY", n.math("SUBTRACT", 1.0, n.pas(t.outputs[0], 0.30, 0.75)), n.math("MULTIPLY", grp(n, groupes.intensite()).outputs["Douce"], n.mixf(bruit(n, 0.5, canal=2), 0.10, 0.60)), borne=True)
+    q = n.math("MULTIPLY", n.math("SUBTRACT", 1.0, n.pas(t.outputs[0], 0.30, 0.75)), n.math("MULTIPLY", grp(n, groupes.intensite()).outputs["Sale douce"], n.mixf(bruit(n, 0.5, canal=2), 0.10, 0.60)), borne=True)
     n._l(n.mix(q, c, n.mix(1.0, c, (0.56, 0.50, 0.42), "MULTIPLY")), b.inputs["Base Color"])
     d, m = n._n("ShaderNodeBsdfTranslucent"), n._n("ShaderNodeMixShader")
     n._l(b.inputs["Base Color"].links[0].from_socket, d.inputs["Color"])
@@ -341,7 +341,7 @@ def materiau(cle):
     m["tn_semantic"] = cle
     if g == "verre":
         L = Lecture(n, "Verre", K2)
-        sale = n.math("MULTIPLY", L("Salete"), grp(n, groupes.intensite()).outputs["Douce"], borne=True)      # crasse et pluie sèche : carte à part, réglée par l'usure de l'objet
+        sale = n.math("MULTIPLY", L("Salete"), grp(n, groupes.intensite()).outputs["Sale douce"], borne=True)      # crasse et pluie sèche : carte à part, réglée par l'usure de l'objet
         depoli = cle == "TN_Glass_Frosted"
         if depoli:                                                       # verre de lanterne : la pluie ne laisse qu'un voile
             sale = n.math("MULTIPLY", sale, 0.28)
@@ -364,10 +364,8 @@ def materiau(cle):
         n._l(x.outputs[0], b.inputs["Normal"])
         b.inputs["IOR"].default_value = 1.33
         if cle == "TN_Water_Soap":                                       # eau de lessive : claire ; la mousse est en vraies bulles
-            for q in ("Roughness", "Normal"):                             # surface lisse qui reflète : les rides sont dans la forme
-                for l in list(b.inputs[q].links):
-                    m.node_tree.links.remove(l)
-            b.inputs["Roughness"].default_value = 0.03
+            n._l(n.math("MULTIPLY", L("Rugosite"), 0.12, borne=True), b.inputs["Roughness"])      # surface lisse qui reflète, à peine ridée
+            x.inputs["Strength"].default_value = 0.06
             b.inputs["Alpha"].default_value = 0.46                        # à peine laiteuse : on voit le fond et le linge sous l'eau
             b.inputs["Specular IOR Level"].default_value = 1.0
     elif g == "carte":
@@ -477,8 +475,8 @@ def scan(cle):
         n._l(tc.outputs["Object"], xyz.inputs[0])
         h = n.math("ADD", xyz.outputs[2], n.math("MULTIPLY", n.math("SUBTRACT", bruit(n, 0.5, canal=1), 0.5), 0.12))
         mouille = n.math("SUBTRACT", 1.0, n.pas(h, 0.47, 0.53))
-        algue = n.math("MULTIPLY", n.math("SUBTRACT", 1.0, n.pas(h, 0.43, 0.49)), n.math("MULTIPLY", I["Douce"], 0.55), borne=True)
-        sel = n.math("MULTIPLY", n.math("MULTIPLY", n.pas(h, 0.51, 0.54), n.math("SUBTRACT", 1.0, n.pas(h, 0.55, 0.61))), n.math("MULTIPLY", I["Douce"], 0.35), borne=True)
+        algue = n.math("MULTIPLY", n.math("SUBTRACT", 1.0, n.pas(h, 0.43, 0.49)), n.math("MULTIPLY", I["Sale douce"], 0.55), borne=True)
+        sel = n.math("MULTIPLY", n.math("MULTIPLY", n.pas(h, 0.51, 0.54), n.math("SUBTRACT", 1.0, n.pas(h, 0.55, 0.61))), n.math("MULTIPLY", I["Sale douce"], 0.35), borne=True)
         c = n.mix(sel, c, (0.58, 0.56, 0.52))
         c = n.mix(mouille, c, n.mix(1.0, c, (0.46, 0.45, 0.43), "MULTIPLY"))
         c = n.mix(algue, c, (0.050, 0.070, 0.022))
@@ -503,8 +501,8 @@ def scan(cle):
         geo, nz = n._n("ShaderNodeNewGeometry"), n._n("ShaderNodeSeparateXYZ")
         n._l(geo.outputs["Normal"], nz.inputs[0])
         br = bruit(n, 0.7, canal=1)
-        c = n.mix(n.math("MULTIPLY", n.pas(br, 0.35, 0.95), n.math("MULTIPLY", I["Force"], 0.22), borne=True), c, n.mix(1.0, c, (0.50, 0.44, 0.35), "MULTIPLY"))
-        d = n.math("MULTIPLY", n.math("MULTIPLY", n.pas(nz.outputs[2], 0.30, 0.95), n.mixf(br, 0.6, 1.0)), n.math("MULTIPLY", I["Force"], 0.15))
+        c = n.mix(n.math("MULTIPLY", n.pas(br, 0.35, 0.95), n.math("MULTIPLY", I["Sale"], 0.22), borne=True), c, n.mix(1.0, c, (0.50, 0.44, 0.35), "MULTIPLY"))
+        d = n.math("MULTIPLY", n.math("MULTIPLY", n.pas(nz.outputs[2], 0.30, 0.95), n.mixf(br, 0.6, 1.0)), n.math("MULTIPLY", I["Sale"], 0.15))
         c, r = n.mix(d, c, (0.33, 0.285, 0.215)), n.mixf(n.math("MULTIPLY", d, 1.8, borne=True), r, 0.92)
     n._l(c, b.inputs["Base Color"])
     n._l(r, b.inputs["Roughness"])

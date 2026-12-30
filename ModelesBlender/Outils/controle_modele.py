@@ -238,10 +238,10 @@ def piece(e, b, objs):
     for x in L:
         if not x.data.polygons:
             continue
-        k = x.get("usure")
-        if k is None or not 0 <= k <= 1:
-            R.append(f"réglage d'usure absent : {x.name}")
-        elif x is not o and not (x.animation_data and x.animation_data.drivers):
+        k = [x.get(q) for q in ("degradation", "salete")]
+        if any(q is None or not 0 <= q <= 1 for q in k):
+            R.append(f"réglage de dégradation ou de saleté absent : {x.name}")
+        elif x is not o and not (x.animation_data and len(x.animation_data.drivers) >= 2):
             R.append(f"usure qui ne suit pas la pièce : {x.name}")
         if not x.data.uv_layers.active:
             R.append(f"UV absentes : {x.name}")

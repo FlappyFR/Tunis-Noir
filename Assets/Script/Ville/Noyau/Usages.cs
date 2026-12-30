@@ -9,11 +9,30 @@ namespace TunisNoir.Ville
 
     /// <summary>D'où vient l'information, du plus sûr au moins sûr. Equipe : noté à la main. Carte : écrit dans OpenStreetMap. Proche : un point de la carte à moins de 15 m. Terrain : le terrain autour. Suppose : inventé d'après la rue et la taille.</summary>
     public enum OrigineLieu { Equipe, Carte, Proche, Terrain, Suppose, /// <summary>Un document dit qu'il est dans cette rue, pas dans quel bâtiment.</summary>
-        Document }
+        Document, /// <summary>Une liste de vrais commerces ouverts (docs/Cartes/commerces_ouverts.csv) : le genre est vrai, le bâtiment est le plus proche.</summary>
+        Annuaire }
 
     /// <summary>Une chose qu'on trouve dans un bâtiment : une banque, un café, une école.</summary>
     public class UsageLieu { public string genre; public OrigineLieu origine; /// <summary>L'objet d'OpenStreetMap, ou rien.</summary>
         public string source = ""; }
+
+    /// <summary>Un vrai lieu ouvert, sans son nom (docs/Cartes/commerces_ouverts.csv). bon : à moins de 8 m du bâtiment ; moyen : moins de 15 m ; faible : ignoré.</summary>
+    public class CommerceReel
+    {
+        public long batiment; public string genre = ""; public bool sur;
+        /// <summary>Seules les trois premières colonnes servent : bâtiment, genre, sûreté.</summary>
+        public static List<CommerceReel> Lire(IEnumerable<string> lignes, List<string> fautes = null)
+        {
+            var l = new List<CommerceReel>();
+            foreach (var s in lignes.Skip(1))
+            {
+                var c = s.Split(','); if (c.Length < 3 || c[0].Trim() == "" || c[0].StartsWith("#")) continue; string genre = c[1].Trim().ToLowerInvariant(), surete = c[2].Trim();
+                if (!long.TryParse(c[0], out long id) || !Usages.Existe(genre) || surete is not ("bon" or "moyen" or "faible")) { fautes?.Add("ligne non comprise : " + s); continue; }
+                if (surete != "faible") l.Add(new CommerceReel { batiment = id, genre = genre, sur = surete == "bon" });
+            }
+            return l;
+        }
+    }
 
     /// <summary>Ce qu'est chaque bâtiment : sa forme (maison, immeuble…) et ce qu'on y trouve. Aucun vrai nom, seulement le genre.</summary>
     public static class Usages
@@ -34,7 +53,7 @@ namespace TunisNoir.Ville
         /// <summary>Une forme de bâtiment, pas un lieu où l'on va.</summary>
         public static bool EstUneForme(string genre) => Famille(genre) is FamilleLieu.Logement or FamilleLieu.Annexe || genre == "entrepôt";
         public static string Nom(FamilleLieu f) => f switch { FamilleLieu.Argent => "Banque et argent", FamilleLieu.Hotel => "Hôtel", FamilleLieu.Sante => "Santé", FamilleLieu.Ecole => "École", FamilleLieu.Securite => "Police et douane", FamilleLieu.Port => "Port et mer", FamilleLieu.Culte => "Lieu de culte", FamilleLieu.Histoire => "Histoire", FamilleLieu.Loisirs => "Sport et loisirs", FamilleLieu.Annexe => "Annexe et abri", _ => f.ToString() };
-        public static string Dire(OrigineLieu o) => o switch { OrigineLieu.Equipe => "noté par l'équipe", OrigineLieu.Carte => "carte", OrigineLieu.Proche => "carte, bâtiment le plus proche", OrigineLieu.Terrain => "carte, terrain autour", OrigineLieu.Document => "document, bâtiment à confirmer", _ => "supposé" };
+        public static string Dire(OrigineLieu o) => o switch { OrigineLieu.Equipe => "noté par l'équipe", OrigineLieu.Carte => "carte", OrigineLieu.Proche => "carte, bâtiment le plus proche", OrigineLieu.Terrain => "carte, terrain autour", OrigineLieu.Document => "document, bâtiment à confirmer", OrigineLieu.Annuaire => "commerce réel, bâtiment le plus proche", _ => "supposé" };
 
         /// <summary>Le genre précis d'un lieu de la carte, d'après ses étiquettes. type : la grande catégorie déjà trouvée par LieuxSpeciaux.</summary>
         public static string Preciser(string type, Func<string, string> o)
@@ -80,12 +99,14 @@ namespace TunisNoir.Ville
         {
             foreach (var f in v.fiches)
             {
-                var b = v.plan.Batiment(f.id); Forme(f, b); f.usages.Clear(); string x = b["building"];
+                var b = v.plan.Batiment(f.id); Forme(f, b); f.usages.Clear(); string x = b["building"]; bool petit = f.forme is "annexe" or "abri" or "garage privé"; var reels = v.commerces[f.id].Where(r => r.sur || !petit).ToList();
                 foreach (var l in LieuxSpeciaux.Dans(v.plan, f.id)) f.usages.Add(new UsageLieu { genre = l.genre, origine = l.sur ? OrigineLieu.Carte : OrigineLieu.Proche, source = l.source });
                 // Un café dans un grand hall du port : c'est d'abord un bâtiment du port
                 if (f.usages.Count > 0 && b.Aire > 1000 && (Famille(f.usages[0].genre) is FamilleLieu.Restauration or FamilleLieu.Divers) && LieuxSpeciaux.Autour(v.plan, f.id) is LieuSpecial p && p.genre == "port") f.usages.Insert(0, new UsageLieu { genre = "bâtiment du port", origine = OrigineLieu.Terrain, source = p.source });
-                if (f.usages.Count == 0) { string dit = x switch { "commercial" or "retail" or "supermarket" => "magasin", "office" => "bureau", "train_station" => "gare", _ => null }; if (dit != null) f.usages.Add(new UsageLieu { genre = dit, origine = OrigineLieu.Carte }); }
+                if (f.usages.Count == 0 && reels.Count == 0) { string dit = x switch { "commercial" or "retail" or "supermarket" => "magasin", "office" => "bureau", "train_station" => "gare", _ => null }; if (dit != null) f.usages.Add(new UsageLieu { genre = dit, origine = OrigineLieu.Carte }); }
                 if (f.usages.Count == 0 && LieuxSpeciaux.De(v.plan, f.id) is LieuSpecial t && CompteDedans(t)) f.usages.Add(new UsageLieu { genre = t.genre == "port" ? "bâtiment du port" : t.genre, origine = OrigineLieu.Terrain, source = t.source });
+                // Les vrais commerces s'ajoutent à la carte et passent avant ce qui est supposé. La forme et la façade ne changent pas : le lieu est au rez-de-chaussée
+                foreach (var r in reels.OrderByDescending(r => r.sur)) if (!f.usages.Any(u => u.genre == r.genre)) f.usages.Add(new UsageLieu { genre = r.genre, origine = OrigineLieu.Annuaire });
                 if (f.usages.Count == 0 && f.metier != "" && f.forme is not ("annexe" or "abri" or "garage privé")) f.usages.Add(new UsageLieu { genre = Metier(f.metier), origine = OrigineLieu.Suppose });
                 if (v.corrections.TryGetValue(f.id, out var c)) { if (c.type != "") f.formeOrigine = OrigineLieu.Equipe; Imposer(f, c.usage); }
             }

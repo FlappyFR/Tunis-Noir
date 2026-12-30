@@ -148,16 +148,32 @@ def intensite():
     return commun("Intensite", _intensite)
 
 
+REGLAGES = {"degradation": "Peinture écaillée, rouille, coulures. 0 : propre. 0,4 : normal. 1 : abandonné", "salete": "Poussière, crasse, eau. 0 : propre. 0,4 : normal. 1 : abandonné"}
+
+
+def regler(o, k=None, salete=None):
+    """Pose les deux réglages d'un objet (0 à 1). Un seul nombre : le même pour les deux."""
+    k = NORMALE if k is None else float(k)
+    o["degradation"], o["salete"] = k, k if salete is None else float(salete)
+
+
 def _intensite():
-    g, a, z = _groupe("Intensite", [], [(k, "Float") for k in ("Force", "Douce", "Base", "Plus", "Seuil")])
+    """Dégradation : Force, Douce, Base, Plus, Seuil. Saleté : Sale (0 ; 1,35 à 0,4 ; 2,2 à 1), Sale douce (0 ; 1,25 ; 1,6)."""
+    g, a, z = _groupe("Intensite", [], [(k, "Float") for k in ("Force", "Douce", "Base", "Plus", "Seuil", "Sale", "Sale douce")])
     n = N(g)
     t = n._n("ShaderNodeAttribute")
-    t.attribute_type, t.attribute_name = "OBJECT", "usure"
+    t.attribute_type, t.attribute_name = "OBJECT", "salete"
+    s = n.math("ADD", t.outputs["Fac"], 0.0, borne=True)
+    b, q = n.math("MULTIPLY", s, 1 / NORMALE, borne=True), n.math("DIVIDE", n.math("SUBTRACT", s, NORMALE), 1 - NORMALE, borne=True)
+    n._l(n.math("MULTIPLY_ADD", q, 0.85, n.math("MULTIPLY", b, 1.35)), z.inputs["Sale"])
+    n._l(n.math("MULTIPLY_ADD", q, 0.35, n.math("MULTIPLY", b, 1.25)), z.inputs["Sale douce"])
+    t = n._n("ShaderNodeAttribute")
+    t.attribute_type, t.attribute_name = "OBJECT", "degradation"
     i = n.math("ADD", t.outputs["Fac"], 0.0, borne=True)
     base = n.math("MULTIPLY", i, 1 / NORMALE, borne=True)
     plus = n.math("DIVIDE", n.math("SUBTRACT", i, NORMALE), 1 - NORMALE, borne=True)
-    for k, v in (("Base", base), ("Plus", plus), ("Force", n.math("MULTIPLY_ADD", plus, 1.2, base)), ("Douce", n.math("MULTIPLY_ADD", plus, 0.6, base)),
-                 ("Seuil", n.math("MAXIMUM", n.math("MULTIPLY_ADD", i, -1.3, 1.02), n.math("MULTIPLY_ADD", i, -0.4167, 0.6667)))):
+    for k, v in (("Base", base), ("Plus", plus), ("Force", n.math("MULTIPLY_ADD", plus, 0.9, n.math("MULTIPLY", base, 1.3))), ("Douce", n.math("MULTIPLY_ADD", plus, 0.4, n.math("MULTIPLY", base, 1.2))),
+                 ("Seuil", n.math("MAXIMUM", n.math("MULTIPLY_ADD", i, -1.38, 1.02), n.math("MULTIPLY_ADD", i, -0.3633, 0.6133)))):
         n._l(v, z.inputs[k])
     return g
 
@@ -217,6 +233,7 @@ def _usure():
     n, i = N(g), a.outputs
     I = grp(n, intensite()).outputs
     force = n.math("MULTIPLY", i["Force"], I["Force"])
+    sale = n.math("MULTIPLY", i["Force"], I["Sale"])
     vc = n._n("ShaderNodeVertexColor")
     vc.layer_name = COUCHE
     sep = n._n("ShaderNodeSeparateColor")
@@ -224,10 +241,10 @@ def _usure():
     grain = n.math("ADD", n.math("MULTIPLY", i["Bruit"], 0.75), n.math("MULTIPLY", n.math("SUBTRACT", 1.0, i["Hauteur"]), 0.25))
     prev, rug = i["Couleur"], i["Rugosite"]
     # G saleté des creux : brune, mate ; B humidité : plus sombre, un peu plus lisse ; R usure : la matière nue apparaît
-    for canal, teinte, force, dr, lo in ((1, (0.42, 0.38, 0.32), 0.85, 0.12, 0.30), (2, (0.40, 0.385, 0.36), 0.88, -0.36, 0.42)):
-        m = n.math("MULTIPLY", sep.outputs[canal], force)
+    for canal, teinte, part, dr, lo in ((1, (0.42, 0.38, 0.32), 0.85, 0.12, 0.30), (2, (0.40, 0.385, 0.36), 0.88, -0.36, 0.42)):
+        m = n.math("MULTIPLY", sep.outputs[canal], n.math("MULTIPLY", sale, part))
         x = n.math("ADD", m, n.math("MULTIPLY", n.math("SUBTRACT", grain, 0.5), 1.0 if canal == 1 else 1.9))
-        f = n.math("MULTIPLY", n.pas(x, lo, 0.95 if canal == 1 else 0.80), n.math("MULTIPLY", n.pas(m, 0.03, 0.35), force))
+        f = n.math("MULTIPLY", n.pas(x, lo, 0.95 if canal == 1 else 0.80), n.math("MULTIPLY", n.pas(m, 0.03, 0.35), part))
         if canal == 2:                                                   # auréole de sel au bord de la tache humide
             sel = n.math("MULTIPLY", n.math("MULTIPLY", n.pas(x, 0.26, 0.40), n.math("SUBTRACT", 1.0, n.pas(x, 0.40, 0.56))), n.math("MULTIPLY", m, i["Sel"]), borne=True)
             prev = n.mix(sel, prev, (0.70, 0.67, 0.60))
@@ -242,7 +259,7 @@ def _usure():
     geo = n._n("ShaderNodeNewGeometry")
     xyz = n._n("ShaderNodeSeparateXYZ")
     n._l(geo.outputs["Normal"], xyz.inputs[0])
-    d = n.math("MULTIPLY", n.math("MULTIPLY", n.pas(xyz.outputs[2], 0.35, 0.95), n.pas(i["Bruit"], 0.25, 0.70)), n.math("MULTIPLY", i["Poussiere"], I["Douce"]))
+    d = n.math("MULTIPLY", n.math("MULTIPLY", n.pas(xyz.outputs[2], 0.35, 0.95), n.pas(i["Bruit"], 0.25, 0.70)), n.math("MULTIPLY", i["Poussiere"], I["Sale douce"]))
     prev = n.mix(d, prev, (0.46, 0.40, 0.31))
     rug = n.mixf(d, rug, 0.92)
     n._l(prev, z.inputs["Couleur"])
@@ -321,16 +338,16 @@ def _usure_piece():
     prev = n.mix(f, prev, n.mix(coeur, i["Dessous"], n.mix(1.0, i["Dessous"], (0.52, 0.47, 0.50), "MULTIPLY")))
     rug = n.mixf(f, rug, n.math("SUBTRACT", i["Dessous rugosite"], n.math("MULTIPLY", i["Frotte"], 0.22)))
     # crasse des creux
-    m = n.math("MULTIPLY", sep.outputs[1], n.math("MULTIPLY", i["Crasse"], I["Force"]))
+    m = n.math("MULTIPLY", sep.outputs[1], n.math("MULTIPLY", i["Crasse"], I["Sale"]))
     c = n.math("MULTIPLY", n.pas(n.math("ADD", m, n.math("MULTIPLY", n.math("SUBTRACT", br, 0.5), 0.45)), 0.05, 0.95), n.pas(m, 0.02, 0.30))
     prev = n.mix(c, prev, n.mix(1.0, prev, (0.36, 0.32, 0.26), "MULTIPLY"))
     rug = n.math("ADD", rug, n.math("MULTIPLY", c, 0.14), borne=True)
     # eau et éclaboussures en bas
-    m = n.math("MULTIPLY", sep.outputs[2], n.math("MULTIPLY", i["Humide"], I["Force"]))
+    m = n.math("MULTIPLY", sep.outputs[2], n.math("MULTIPLY", i["Humide"], I["Sale"]))
     c = n.math("MULTIPLY", n.pas(n.math("ADD", m, n.math("MULTIPLY", n.math("SUBTRACT", br, 0.5), 0.9)), 0.12, 0.95), n.pas(m, 0.02, 0.30))
     prev = n.mix(c, prev, n.mix(1.0, prev, (0.44, 0.40, 0.34), "MULTIPLY"))
     # film de poussière
-    d = n.math("MULTIPLY", n.math("MULTIPLY", n.pas(xyz.outputs[2], 0.30, 0.95), n.mixf(i["Bruit"], 0.6, 1.0)), n.math("MULTIPLY", i["Poussiere"], I["Force"]))
+    d = n.math("MULTIPLY", n.math("MULTIPLY", n.pas(xyz.outputs[2], 0.30, 0.95), n.mixf(i["Bruit"], 0.6, 1.0)), n.math("MULTIPLY", i["Poussiere"], I["Sale"]))
     prev = n.mix(d, prev, (0.33, 0.285, 0.215))
     rug = n.mixf(n.math("MULTIPLY", d, 1.8, borne=True), rug, 0.92)
     n._l(prev, z.inputs["Couleur"])
@@ -653,5 +670,5 @@ def decal(zone, origine, axe_u=(1, 0, 0), axe_v=(0, 0, 1), ech=1.0, longueur=Non
         uv.data[i].uv = c
     me.materials.append(matiere_decals())
     o = bpy.data.objects.new(me.name, me)
-    o["usure"] = NORMALE
+    regler(o)
     return o

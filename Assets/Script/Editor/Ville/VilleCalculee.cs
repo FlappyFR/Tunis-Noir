@@ -11,7 +11,7 @@ using UnityEngine;
 /// <summary>La carte et le sol de La Goulette, calculés une fois par session de l'éditeur (docs/BATIMENTS.md, partie 1 ; docs/TERRAIN.md, partie 2).</summary>
 public static class VilleCalculee
 {
-    public const string Carte = "docs/Cartes/", Osm = Carte + "osm/", Points = Carte + "points_hauteur.csv", Corrections = Carte + "corrections.csv", Garages = Carte + "garages.csv", Noms = Carte + "noms_rues.csv", Mesures = Carte + "mesures_rues.csv", Zones = Carte + "complements/zones.csv", Hauteurs = Carte + "complements/hauteurs.csv", Manquants = Carte + "complements/batiments_manquants.geojson", Dependance = "TunisNoir/Ville/carte", Fiches = "Assets/Ville/Fiches/";
+    public const string Carte = "docs/Cartes/", Osm = Carte + "osm/", Points = Carte + "points_hauteur.csv", Corrections = Carte + "corrections.csv", Garages = Carte + "garages.csv", Commerces = Carte + "commerces_ouverts.csv", Noms = Carte + "noms_rues.csv", Mesures = Carte + "mesures_rues.csv", Zones = Carte + "complements/zones.csv", Hauteurs = Carte + "complements/hauteurs.csv", Manquants = Carte + "complements/batiments_manquants.geojson", Dependance = "TunisNoir/Ville/carte", Fiches = "Assets/Ville/Fiches/";
     private static PlanVille plan; private static SolVille sol; private static CoherenceVille ville; private static string empreinte = "";
 
     /// <summary>Les carrés savent ainsi qu'ils doivent se refaire quand la carte ou une hauteur change.</summary>
@@ -36,9 +36,10 @@ public static class VilleCalculee
     /// <summary>Ce que l'équipe a changé, carré par carré. Les bâtiments verrouillés et les relances viennent de là.</summary>
     public static Dictionary<long, FicheBatiment> Sauvees() { var d = new Dictionary<long, FicheBatiment>(); if (Directory.Exists(Fiches)) foreach (var f in Directory.GetFiles(Fiches, "*.carre")) foreach (var b in FicheBatiment.Lire(File.ReadLines(f))) d[b.id] = b; return d; }
     /// <summary>Toutes les décisions, pour toute la ville : elles dépendent des voisins.</summary>
-    public static CoherenceVille Ville() { var p = Plan(); if (ville != null) return ville; p.complements = LireComplements(); var relances = Sauvees().Where(x => x.Value.relances.Count > 0).ToDictionary(x => x.Key, x => x.Value.relances); return ville = Decideur.Tout(p, FichesQuartiers.Lire(), FichesQuartiers.Regles(), LireCorrections(), relances); }
+    public static CoherenceVille Ville() { var p = Plan(); if (ville != null) return ville; p.complements = LireComplements(); var relances = Sauvees().Where(x => x.Value.relances.Count > 0).ToDictionary(x => x.Key, x => x.Value.relances); return ville = Decideur.Tout(p, FichesQuartiers.Lire(), FichesQuartiers.Regles(), LireCorrections(), relances, LireCommerces()); }
     public static void OublierLesDecisions() => ville = null;
 
+    public static List<CommerceReel> LireCommerces() { var fautes = new List<string>(); var l = CommerceReel.Lire(File.Exists(Commerces) ? File.ReadAllLines(Commerces) : new string[0], fautes); foreach (var f in fautes) Debug.LogWarning("Commerces : " + f); return l; }
     public static List<Correction> LireCorrections()
     {
         var l = new List<Correction>(); if (!File.Exists(Corrections)) return l; var I = CultureInfo.InvariantCulture;
