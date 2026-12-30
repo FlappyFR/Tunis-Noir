@@ -3,6 +3,8 @@ import json
 import math
 import os
 
+from mathutils import Vector
+
 from .aides import rnd_de
 
 PI = math.pi
@@ -52,11 +54,11 @@ def poisson(mb, p, L, rz=0.0, espece=None, rx=0.0):
 
 
 # fruit -> (matière du tas, objet seul, sa taille)
-FRUITS = {"Orange": ("TN_Tas_Orange", "TN_Scan_orange", 0.074), "Tomato": ("TN_Tas_Tomate", "TN_Scan_tomate", 0.070), "Lemon": ("TN_Tas_Citron", "TN_Scan_citron", 0.060), "Pepper": ("TN_Tas_Piment", None, 0.05), "Apple": ("TN_Tas_Pomme", "TN_Scan_pomme", 0.072),
-          "Onion": ("TN_Tas_Oignon", None, 0.07), "Fig": ("TN_Tas_Figue", "TN_Scan_figue_mure", 0.055), "Melon": (None, "TN_Scan_melon", 0.155), "Watermelon": (None, "TN_Scan_pasteque", 0.21)}
+FRUITS = {"Orange": ("TN_Tas_Orange", "TN_Scan_orange", 0.074), "Tomato": ("TN_Tas_Tomate", "TN_Scan_tomate", 0.070), "Lemon": ("TN_Tas_Citron", "TN_Scan_citron", 0.060), "Pepper": ("TN_Tas_Piment", "TN_Scan_piment", 0.042), "Apple": ("TN_Tas_Pomme", "TN_Scan_pomme", 0.072),
+          "Onion": ("TN_Tas_Oignon", "TN_Scan_oignon", 0.068), "Fig": ("TN_Tas_Figue", "TN_Scan_figue_mure", 0.055), "FigueViolette": ("TN_Tas_Figue", "TN_Scan_figue_violette", 0.050), "Melon": (None, "TN_Scan_melon", 0.155), "Watermelon": (None, "TN_Scan_pasteque", 0.21)}
 
 
-def tas(mb, r, x0, y0, x1, y1, z, fruit, bombe=0.04, nx=5, ny=4, libres=0):
+def tas(mb, r, x0, y0, x1, y1, z, fruit, bombe=0.04, nx=5, ny=4, libres=0, fin=0):
     """Tas de fruits : une nappe bosselée qui porte l'image d'un vrai tas, plus quelques fruits entiers posés dessus."""
     m, seul, q = FRUITS[fruit]
     P = []
@@ -66,17 +68,31 @@ def tas(mb, r, x0, y0, x1, y1, z, fruit, bombe=0.04, nx=5, ny=4, libres=0):
             a, b = i / nx, j / ny
             d = (1 - (2 * a - 1) ** 4) * (1 - (2 * b - 1) ** 4)
             bord = i in (0, nx) or j in (0, ny)
-            l.append((x0 + (x1 - x0) * a, y0 + (y1 - y0) * b, z + bombe * d + (r.uniform(-0.18, 0.22) * q if not bord else -0.012)))
+            l.append((x0 + (x1 - x0) * a, y0 + (y1 - y0) * b, z + (0.35 if libres > 6 else 1.0) * bombe * d + (r.uniform(-0.06, 0.06) * q if not bord and libres > 6 else r.uniform(-0.18, 0.22) * q if not bord else -0.004)))      # presque à plat : une photo de fruits ne se plie pas
         P.append(l)
     mb.grid(P, m)
+    M, haut = mb.stack[-1].copy(), {"Lemon": 1.25, "Fig": 1.25, "FigueViolette": 1.12, "Pepper": 3.1, "Onion": 0.92, "Tomato": 0.86}.get(fruit, 1.0)
     if seul:
         col = max(1, round((libres * (x1 - x0) / (y1 - y0)) ** 0.5))
         for k in range(libres):                                          # fruits entiers à demi enfoncés, bien répartis : ce sont eux qui font le contour du tas
-            a = 0.13 + 0.74 * ((k % col) + 0.5 + r.uniform(-0.28, 0.28)) / col
-            b = 0.16 + 0.68 * ((k // col) + 0.5 + r.uniform(-0.28, 0.28)) / math.ceil(libres / col)
+            a = 0.09 + 0.82 * ((k % col) + 0.5 + r.uniform(-0.20, 0.20) + 0.25 * (1 if (k // col) % 2 else -1)) / col
+            b = 0.12 + 0.76 * ((k // col) + 0.5 + r.uniform(-0.20, 0.20)) / math.ceil(libres / col)
             d = (1 - (2 * a - 1) ** 4) * (1 - (2 * b - 1) ** 4)
-            with mb.at(x0 + (x1 - x0) * a, y0 + (y1 - y0) * b, z + bombe * d + q * r.uniform(0.10, 0.26), rz=r.uniform(0, 360), rx=r.uniform(-50, 50)):
-                mb.scan(seul, (q, q, q * (1.25 if fruit in ("Lemon", "Fig") else 1.0 if fruit != "Orange" else 1.02)), centre=True)
+            x, y, zn = x0 + (x1 - x0) * a, y0 + (y1 - y0) * b, z + bombe * d
+            s = q * r.uniform(0.90, 1.08)
+            # tomate et oignon : posés sur leur queue, on ne voit pas le creux ; piment : couché
+            queue = fruit == "Tomato" and r.random() < 0.45
+            rx = {"Tomato": 0 if queue else 180, "Onion": 180 * r.randint(0, 1), "Pepper": 90, "Lemon": 90}.get(fruit, 0) + r.uniform(-14, 14) * (1 if fruit in ("Pepper", "Tomato") else 2.4)
+            rz = r.uniform(65, 115) if fruit == "Pepper" else r.uniform(0, 360)
+            sol = (tuple(M @ Vector((x, y, zn - (0.34 * q if libres <= 6 else 0.52 * q)))), tuple(M.to_3x3() @ Vector((0, 0, 1))))      # sous la nappe, le fruit ne se voit pas
+            with mb.at(x, y, zn + q * r.uniform(0.12, 0.34), rz=rz, rx=rx):
+                mb.scan(seul, (s, s * (0.80 if fruit == "Pepper" else 1.0), s * haut), centre=True, sol=sol, fin=fin)
+                if queue:                                                 # le pédoncule vert, en étoile, bouche le creux
+                    V = [(0.0, 0.0, 0.43 * s)]
+                    for i in range(10):
+                        t, e = PI * i / 5 + r.uniform(-0.12, 0.12), (0.30 * r.uniform(0.85, 1.15) if i % 2 == 0 else 0.075) * s
+                        V.append((e * math.cos(t), e * math.sin(t), (0.50 if i % 2 == 0 else 0.475) * s))
+                    mb.raw(V, [(0, 1 + i, 1 + (i + 1) % 10) for i in range(10)], ["TN_Leaf_Core"] * 10)
 
 
 def gros_fruits(mb, r, x0, y0, x1, y1, z, fruit, rangs=2):
@@ -90,7 +106,7 @@ def gros_fruits(mb, r, x0, y0, x1, y1, z, fruit, rangs=2):
                 y = y0 + (j + 0.5 + 0.5 * k * (ny > 1)) * (y1 - y0) / ny
                 s = q * r.uniform(0.90, 1.04)
                 with mb.at(x, y, z + q * (0.46 + 0.68 * k), rz=r.uniform(0, 360), rx=90 + r.uniform(-25, 25)):
-                    mb.scan(seul, (s, s, s * (1.22 if fruit == "Melon" else 1.18)), centre=True)
+                    mb.scan(seul, fin=1 if fruit == "Melon" else 0, taille=(s, s, s * (1.22 if fruit == "Melon" else 1.18)), centre=True)
 
 
 def pain_rond(mb, x, y, z, d, r):

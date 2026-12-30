@@ -1,0 +1,4 @@
+# piece.sh FAM:NOM ... : refait seulement ces pièces dans un fichier d'essai et les photographie (petit, rapide). Un seul Blender à la fois.
+cd /c/Users/alike/Documents/GitHub/Tunis-Noir/ModelesBlender; B="/c/Program Files/Blender Foundation/Blender 5.3/blender.exe"; W=C:/Users/alike/AppData/Local/Temp/claude/s/518255803894/scratchpad/ess; mkdir -p /c/Users/alike/AppData/Local/Temp/claude/s/518255803894/scratchpad/ess
+for x in "$@"; do f=${x%%:*}; n=${x#*:}; "$B" -b --factory-startup -P Outils/refaire.py -- $f "--noms=^$n$" --sortie=$W/$n.blend > /c/Users/alike/AppData/Local/Temp/claude/s/518255803894/scratchpad/ess/$n.log 2>&1; grep "PIECE\|Error\|Traceback" /c/Users/alike/AppData/Local/Temp/claude/s/518255803894/scratchpad/ess/$n.log
+TN_GPU=1 TN_EEVEE=${EEVEE:-0} "$B" -b --factory-startup -P Outils/photographier.py -- $W/$n.blend $n --sortie=$W --vues=${VUES:-50cm,3m} --px=${PX:-560} --ech=${ECH:-14} 2>&1 | grep "PHOTO\|Error:\|Traceback"; done

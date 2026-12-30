@@ -20,8 +20,8 @@ def _r(nom):
     return random.Random(zlib.crc32(("traces" + nom).encode()))
 
 
-def poser(nom, cat, lo, hi, meta, tags, ancres, parties):
-    """Rend l'objet des traces, ou None. lo, hi : boîte de la pièce dans son repère (mur à y = 0)."""
+def poser(nom, cat, lo, hi, meta, tags, ancres, parties, ech=(1.0, 1.0, 1.0)):
+    """Rend l'objet des traces, ou None. lo, hi : boîte de la pièce dans son repère (mur à y = 0). ech : retour aux dimensions de la liste, appliqué aussi aux coulures posées sur la pièce."""
     r = _r(nom)
     D = []
 
@@ -63,10 +63,10 @@ def poser(nom, cat, lo, hi, meta, tags, ancres, parties):
         d("coulure_fine", r.choice((lo[0] + 0.30, hi[0] - 0.42)), lo[2], 0.26, r.uniform(0.35, 0.6))
         rideau(lo[0] + 0.02, hi[0] - 0.02, lo[2], r.uniform(0.22, 0.36))
     for x, y, z, w, h in EAU.get(nom, ()):
-        d("coulure_fine", x, z, w, h, y)
+        d("coulure_fine", x * ech[0], z * ech[2], w, h, y * ech[1])
     mur = len(D)
     for x, y, z, w, h in SUR_PIECE.get(nom, ()):
-        d(r.choice(("rouille_a", "rouille_b", "rouille_c")), x, z, w, h, y)
+        d(r.choice(("rouille_a", "rouille_b", "rouille_c")), x * ech[0], z * ech[2], w, h, y * ech[1])
     if not D:
         return None
     # un seul maillage

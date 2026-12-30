@@ -5,8 +5,8 @@
   1.0
  ],
  "pixels": [
-  256,
-  256
+  512,
+  512
  ],
  "profondeur_mm": 0.0,
  "cartes": [
@@ -19,7 +19,7 @@
   "https://polyhaven.com/a/food_apple_01 (CC0)"
  ],
  "triangles_source": 7012,
- "triangles": 81,
+ "triangles": 157,
  "dims": [
   0.098,
   0.096,

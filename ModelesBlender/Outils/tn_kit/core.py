@@ -535,16 +535,25 @@ class MB:
                         self.fnor[fi] = [n4[x] for x in ordre]
 
     @_prim
-    def scan(self, cle, taille=None, fin=0, centre=False):
-        """Objet scanné et allégé (Scans/<nom>.blend), ramené à la taille voulue (largeur, profondeur, hauteur). fin=1 : prend le niveau plus léger. centre : l'origine est au milieu."""
+    def scan(self, cle, taille=None, fin=0, centre=False, sol=None):
+        """Objet scanné et allégé (Scans/<nom>.blend), ramené à la taille voulue (largeur, profondeur, hauteur). fin=1 : prend le niveau plus léger. centre : l'origine est au milieu. sol = (point, normale) : ce qui est entièrement dessous est caché, on l'enlève."""
         if self.mode == "collision":
             return
         P, F, U, N = min((lire_scan(SCANS[cle][0], k) for k in range(min(2, self.lod + fin) + 1)), key=lambda q: len(q[1]))
         lo, hi = [min(p[k] for p in P) for k in range(3)], [max(p[k] for p in P) for k in range(3)]
         e = [(taille[k] / (hi[k] - lo[k]) if taille else 1.0) for k in range(3)]
         c = [(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, (lo[2] + hi[2]) / 2 if centre else lo[2]]
-        b = self._add([tuple((p[k] - c[k]) * e[k] for k in range(3)) for p in P])
+        Q = [tuple((p[k] - c[k]) * e[k] for k in range(3)) for p in P]
         R = self.stack[-1].to_3x3()
+        if sol:
+            o, h = Vector(sol[0]), Vector(sol[1])
+            haut = [(self.stack[-1] @ Vector(q) - o).dot(h) > 0 for q in Q]
+            G = [k for k, f in enumerate(F) if any(haut[i] for i in f)]
+            F, U, N = [F[k] for k in G], [U[k] for k in G], [N[k] for k in G]
+            garde = sorted({i for f in F for i in f})
+            rang = {i: k for k, i in enumerate(garde)}
+            Q, F = [Q[i] for i in garde], [tuple(rang[i] for i in f) for f in F]
+        b = self._add(Q)
         for f, u, n in zip(F, U, N):
             self.face([b + i for i in f], cle, smooth=True)
             self.fuv[len(self.f) - 1] = u

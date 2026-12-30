@@ -1,0 +1,29 @@
+{
+ "nom": "Scan_oignon",
+ "taille_m": [
+  1.0,
+  1.0
+ ],
+ "pixels": [
+  512,
+  512
+ ],
+ "profondeur_mm": 0.0,
+ "cartes": [
+  "Couleur",
+  "Normal",
+  "Rugosite",
+  "Occlusion"
+ ],
+ "sources": [
+  "https://polyhaven.com/a/yellow_onion (CC0)"
+ ],
+ "triangles_source": 5444,
+ "triangles": 156,
+ "dims": [
+  0.072,
+  0.069,
+  0.086
+ ],
+ "note": "une image pour l'objet entier, recopiée depuis le modèle scanné"
+}

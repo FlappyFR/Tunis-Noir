@@ -36,6 +36,8 @@ PLUS = {
     "TN_Shutter_Steel": dict(base="Trim_Metal_Nu"), "TN_Shutter_Steel_Blue": dict(base="Trim_Metal_Peint", teinte=(0.20, 0.36, 0.55)), "TN_Shutter_Steel_White": dict(base="Trim_Metal_Peint"), "TN_Shutter_Rusty": dict(base="Trim_Rouille"),
     "TN_Alu_Coffre": dict(base="Trim_Metal_Nu", classe="lisse", teinte=(0.90, 0.91, 0.93), rug=-0.16),
     "TN_Shutter_Alu": dict(base="Trim_Metal_Peint"), "TN_Shutter_PVC": dict(base="Trim_Lisse", classe="lisse"),
+    "TN_Metal_Clim": dict(rug=-0.17),                                     # laque d'usine : satinée, elle garde un reflet
+    "TN_Plastic_Blue": dict(rug=-0.13),
     "TN_Agave": dict(rug=0.12), "TN_Cactus": dict(rug=0.18),
 }
 FAIT = {}
@@ -145,8 +147,8 @@ def _finir(n, b, L, i, c, fort=1.0, poussiere=None):
     des, gain, dr, eca, halo, cra, eau, pou = USE[s]
     trace = filets = None
     if s in ("metal", "lisse") and i["cle"] not in ("TN_Screen_Off",):       # panneaux lisses dehors : traînées de pluie
-        voile, filets = groupes.coulures(n, i["genre"] == "trim")
-        trace = n.math("MULTIPLY", I["Douce"], n.math("MULTIPLY", n.math("ADD", n.math("MULTIPLY", voile, 0.25), n.math("MULTIPLY", filets, 0.75)), {"lumiere": 1.15}.get(i["genre"], 0.26 if "Shutter" in i["cle"] else 0.62 if max(i["teinte"]) > 0.3 else 0.30)), borne=True)      # lames bombées : la coulure s'y casse en carrés, on la garde légère
+        voile, filets = groupes.coulures(n, i["genre"] == "trim", i["genre"] == "lumiere")
+        trace = n.math("MULTIPLY", I["Douce"], n.math("MULTIPLY", n.math("ADD", n.math("MULTIPLY", voile, 0.08 if i["genre"] == "lumiere" else 0.25), n.math("MULTIPLY", filets, 0.75)), {"lumiere": 1.15}.get(i["genre"], 0.26 if "Shutter" in i["cle"] else 0.62 if max(i["teinte"]) > 0.3 else 0.30)), borne=True)      # lames bombées : la coulure s'y casse en carrés, on la garde légère
         c = n.mix(trace, c, n.mix(1.0, n.mix(0.10 if s == "lisse" else 0.24, c, (0.42, 0.33, 0.22) if s == "lisse" else (0.40, 0.21, 0.10)), (0.56, 0.50, 0.41), "MULTIPLY"))      # sur le fer peint, l'eau descend avec de la rouille
     elif s == "mineral" and i["genre"] == "trim":                         # enduit et pierre : filets d'eau sale sous les saillies
         voile, filets = groupes.coulures(n)
@@ -156,7 +158,11 @@ def _finir(n, b, L, i, c, fort=1.0, poussiere=None):
     u = grp(n, groupes.usure_piece())
     n._l(c, u.inputs["Couleur"])
     r = L("Rugosite")
+    if i["cle"] == "TN_Alu_Coffre":
+        r = n.mixf(0.60, r, 0.50)
     r = n.math("ADD", r, i["rug"], borne=True) if i["rug"] else r
+    if i["genre"] == "lumiere":                                          # essuyé par endroits, voilé de poussière ailleurs
+        r = n.math("ADD", r, n.math("MULTIPLY", n.math("SUBTRACT", bruit(n, 1.3, canal=1), 0.4), 0.30), borne=True)
     if i["base"].startswith("Tas_") and "Brique" not in i["base"]:        # peau de fruit : satinée, pas vernie
         r = n.math("ADD", n.math("MULTIPLY", r, 0.6), 0.40, borne=True)
     n._l(n.math("ADD", r, n.math("MULTIPLY", trace, 0.45), borne=True) if trace else r, u.inputs["Rugosite"])
@@ -207,7 +213,7 @@ def _finir(n, b, L, i, c, fort=1.0, poussiere=None):
     if i["base"].startswith("Tas_") and "Brique" not in i["base"]:
         pou, eau = 0.015, 0.0
     if i["genre"] == "lumiere":                                           # la pluie lave le plexiglas : peu de crasse au milieu
-        cra, eau, pou = cra * 0.10, 0.0, pou * 0.4                  # pas de nuages bruns : la crasse tient dans les joints et descend en filets
+        cra, eau, pou = cra * 0.45, 0.0, pou * 0.4                  # pas de nuages bruns : la crasse tient dans les joints et descend en filets
     for k, v in (("Dessous rugosite", dr), ("Ecaille", eca * fort), ("Halo", halo if i["base"] not in SANS_PEINTURE else 0.2), ("Crasse", cra), ("Humide", eau), ("Poussiere", pou if poussiere is None else poussiere)):
         u.inputs[k].default_value = v
     n._l(u.outputs["Couleur"], b.inputs["Base Color"])
@@ -215,7 +221,7 @@ def _finir(n, b, L, i, c, fort=1.0, poussiere=None):
     x = n._n("ShaderNodeNormalMap")
     fruit = i["base"].startswith("Tas_") and "Brique" not in i["base"]
     x.inputs["Strength"].default_value = 0.72 if fruit else 1.0
-    relief = n.mix(0.88, L("Normal"), (0.5, 0.5, 1.0)) if i["genre"] == "lumiere" else n.mix(0.30, L("Normal"), (0.5, 0.5, 1.0)) if i["cle"] == "TN_Metal_Clim" else n.mix(0.82, L("Normal"), (0.5, 0.5, 1.0)) if i["cle"] == "TN_Alu_Coffre" else L("Normal")      # plexiglas et tôle laquée d'usine : plaques lisses
+    relief = n.mix(0.72, L("Normal"), (0.5, 0.5, 1.0)) if i["genre"] == "lumiere" else n.mix(0.30, L("Normal"), (0.5, 0.5, 1.0)) if i["cle"] == "TN_Metal_Clim" else n.mix(0.82, L("Normal"), (0.5, 0.5, 1.0)) if i["cle"] == "TN_Alu_Coffre" else L("Normal")      # plexiglas et tôle laquée d'usine : plaques lisses
     n._l(relief, x.inputs["Color"])
     if fond is not None:                                                  # sous l'écaille, on touche la rouille, le bois ou le mortier : deux repères différents, on mélange les directions
         y = n._n("ShaderNodeMix")
@@ -283,6 +289,8 @@ def _traverser(n, b, o):
 
 def _teinter(n, L, i):
     c = L("Couleur")
+    if i["cle"] == "TN_Alu_Coffre":                                       # profilé d'aluminium anodisé : le métal nu photographié est trop taché, on n'en garde que des nuances
+        c = n.mix(0.80, c, (0.62, 0.62, 0.62))
     t = _lin(i["teinte"])
     if i["cle"] == "TN_Metal_Brass":                                      # laiton terni : le scan de métal nu, jauni
         c = n.mix(1.0, c, (0.50, 0.375, 0.19), "MULTIPLY")
@@ -412,6 +420,8 @@ def scan(cle):
         gris = n.math("MINIMUM", n.math("DIVIDE", bw.outputs[0], _clarte(nom)), 1.45)
         if nom == "canape":                                              # cuir uni : la poussière et les frottements viennent de l'image de bruit
             gris = n.mixf(bruit(n, 0.55, canal=0), 0.55, 1.5)
+        if cle == "TN_Scan_tomate":                                      # peau de tomate : unie, sans les points ni les stries de la pomme scannée
+            gris = n.mixf(0.28, 1.0, gris)
         d = n.mix(1.0, groupes.n_gris(n, gris), _lin(teinte), "MULTIPLY")
         if vert:                                                         # seule la peinture verte change : autocollants et rouille restent
             q = n._n("ShaderNodeSeparateColor")
@@ -422,6 +432,24 @@ def scan(cle):
     c = n.mix(1.0, c, groupes.n_gris(n, oc), "MULTIPLY")
     I = grp(n, groupes.intensite()).outputs
     r, me = L("Rugosite"), L("Metal")
+    if nom == "rocher":                                                  # rocaille d'une fontaine (eau à 42 cm du sol) : pierre mouillée, voile d'algues, dépôt de calcaire au-dessus
+        tc, xyz = n._n("ShaderNodeTexCoord"), n._n("ShaderNodeSeparateXYZ")
+        n._l(tc.outputs["Object"], xyz.inputs[0])
+        h = n.math("ADD", xyz.outputs[2], n.math("MULTIPLY", n.math("SUBTRACT", bruit(n, 0.5, canal=1), 0.5), 0.12))
+        mouille = n.math("SUBTRACT", 1.0, n.pas(h, 0.47, 0.53))
+        algue = n.math("MULTIPLY", n.math("SUBTRACT", 1.0, n.pas(h, 0.43, 0.49)), n.math("MULTIPLY", I["Douce"], 0.55), borne=True)
+        sel = n.math("MULTIPLY", n.math("MULTIPLY", n.pas(h, 0.51, 0.54), n.math("SUBTRACT", 1.0, n.pas(h, 0.55, 0.61))), n.math("MULTIPLY", I["Douce"], 0.35), borne=True)
+        c = n.mix(sel, c, (0.58, 0.56, 0.52))
+        c = n.mix(mouille, c, n.mix(1.0, c, (0.46, 0.45, 0.43), "MULTIPLY"))
+        c = n.mix(algue, c, (0.050, 0.070, 0.022))
+        r = n.mixf(mouille, r, 0.22)
+    if nom == "jerrican":                                                # bidon et bouchon de plastique : rien de métallique
+        me = None
+        r = n.math("ADD", r, 0.10, borne=True)
+    if nom == "oignon":                                                  # pelure sèche : mate, à peine satinée
+        r = n.math("ADD", n.math("MULTIPLY", r, 0.5), 0.42, borne=True)
+    if cle == "TN_Scan_tomate":                                          # une tomate essuyée brille, sa voisine garde de la poussière
+        r = n.math("ADD", r, n.math("MULTIPLY", bruit(n, 0.33, canal=1), 0.30), borne=True)
     if L("Usure"):                                                       # rouille et éclats sortis de la photo (separer_scans.py) : la rouille commune, là où le masque le dit
         tc, xyz, co = n._n("ShaderNodeTexCoord"), n._n("ShaderNodeSeparateXYZ"), n._n("ShaderNodeCombineXYZ")
         n._l(tc.outputs["Object"], xyz.inputs[0])

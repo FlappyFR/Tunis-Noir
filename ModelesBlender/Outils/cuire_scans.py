@@ -39,12 +39,13 @@ S = {
     "sac": dict(src="trashbag", forme="voxel", grain=0.022, cage=0.035, tris=300, px=1024),
     "chaise": dict(src="plastic_monobloc_chair_01", tris=880, px=1024),
     "chaise_b": dict(src="plastic_monobloc_chair_01", tris=440, px=1024),
-    "citron": dict(src="lemon", tris=76, px=256), "pomme": dict(src="food_apple_01", tris=84, px=256), "figue": dict(src="food_avocado_01", obj=r"^food_avocado_01$", tris=76, px=256),
+    "citron": dict(src="lemon", moyen=0.7, tris=160, px=512), "pomme": dict(src="food_apple_01", moyen=0.7, tris=160, px=512), "figue": dict(src="food_avocado_01", obj=r"^food_avocado_01$", moyen=0.7, tris=150, px=512),
+    "oignon": dict(src="yellow_onion", moyen=0.7, tris=160, px=512),
     "pasteque": dict(src="food_lime_01", rayures=9, tris=140, px=512), "pain": dict(src="hamburger_buns", obj=r"_02$", tris=84, px=256),
     "ballon": dict(src="dirty_football", tris=320, px=1024), "pot_a": dict(src="ceramic_vase_01", tris=240, px=512), "pot_b": dict(src="ceramic_vase_02", tris=240, px=512), "pot_c": dict(src="ceramic_vase_04", tris=240, px=512),
     "pot_bleu": dict(src="antique_ceramic_vase_01", tris=360, px=1024), "jerrican": dict(src="plastic_jerrycan", tris=460, px=1024), "balai": dict(src="wooden_broom", obj=r"^wooden_broom(_handle)?$", forme="voxel", grain=0.0045, cage=0.012, miette=0.0, tris=420, px=1024),
     "canon": dict(src="cannon_01", tris=2400, px=2048, miette=0.02), "panier": dict(src="wicker_basket_01", forme="voxel", grain=0.013, cage=0.020, miette=0.0, tris=460, px=1024), "panier_b": dict(src="wicker_basket_02", obj=r"_base$", tris=360, px=1024),
-    "pelle": dict(src="rusted_spade_01", tris=260, px=1024), "caillou": dict(src="rock_09", tris=60, px=512), "caillou_b": dict(src="stone_01", tris=60, px=512),
+    "pelle": dict(src="rusted_spade_01", tris=260, px=1024), "caillou": dict(src="rock_09", tris=60, px=512), "rocher": dict(src="rock_09", moyen=0.45, tris=300, px=1024), "caillou_b": dict(src="stone_01", tris=60, px=512),
     "caisse_plastique": dict(src="plastic_crate_02", tris=560, px=1024, miette=0.0), "etagere": dict(src="steel_frame_shelves_01", tris=640, px=1024, miette=0.0, cage=0.008),
     "borne": dict(src="fire_hydrant", obj=r"_aged$", forme="voxel", grain=0.010, cage=0.03, tris=800, px=1024),
 }
@@ -353,7 +354,7 @@ def un(nom):
     if bas.data.has_custom_normals:
         bpy.ops.mesh.customdata_custom_splitnormals_clear()
     bas.data.uv_layers.new(name="UVMap")
-    bpy.ops.object.shade_smooth_by_angle(angle=math.radians(38))
+    bpy.ops.object.shade_smooth_by_angle(angle=math.radians(180 if "moyen" in c else 38))      # fruit : aucune arête, l'ombrage reste rond
     bpy.ops.object.mode_set(mode="EDIT")
     bpy.ops.mesh.select_all(action="SELECT")
     bpy.ops.uv.smart_project(angle_limit=math.radians(62), island_margin=0.006, area_weight=0.0, correct_aspect=True, scale_to_bounds=False)
@@ -429,7 +430,7 @@ def un(nom):
     bas.data.materials.clear()
     haut.select_set(False)
     L = [bas]
-    for k, f in ((1, 0.5), (2, 0.18)):
+    for k, f in ((1, c.get("moyen", 0.5)), (2, 0.18)):
         o = bas.copy()
         o.data = bas.data.copy()
         o.name = f"{nom}.{k}"

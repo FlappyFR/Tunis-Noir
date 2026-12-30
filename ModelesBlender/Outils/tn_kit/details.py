@@ -26,7 +26,7 @@ def groupe_clim(mb, w, h, d, fer):
         mb.grid([[(x, y, z) for x, y in rg] for z in (z0, z1 - 0.024)], B)
     a0, a1, b0, b1 = -X + 0.003 + r, X - 0.003 - r, z0, z1 - 0.024
     # face percée d'un rond : l'anneau rejoint le rectangle, sans coupe inutile
-    n = 64 if mb.lod == 0 else 20
+    n = 88 if mb.lod == 0 else 20
     C = [(xc + R * math.cos(2 * math.pi * i / n), zc + R * math.sin(2 * math.pi * i / n)) for i in range(n)]
     x2 = xc + R + 0.030
 
@@ -100,9 +100,10 @@ def groupe_clim(mb, w, h, d, fer):
            [(i, (i + 1) % 14, 14 + (i + 1) % 14, 14 + i) for i in range(14)] + [(14 + i, 14 + (i + 1) % 14, 28) for i in range(14)], ["TN_Concrete"] * 28, lod_max=1)
     r = random.Random("clim%.2f" % w)                                      # coulures posées sur la tôle : sous les ouïes, le panneau et les vis, là où l'eau s'arrête puis repart
     mb.box((xt - 0.060, y1 - 0.006, 0.150), (xt + 0.030, y1 + 0.006, 0.310), G, lod_max=0)      # platine des robinets
-    mb.box((a1 - 0.105, yf - 0.0046, b1 - 0.150), (a1 - 0.030, yf - 0.0036, b1 - 0.075), "TN_Alu_Frame", lod_max=0)      # plaque du fabricant, muette
-    S = [(x2 + 0.034 + (a1 - x2 - 0.050) * u, yf - 0.0008, b0 + 0.075 + i * 0.036, r.uniform(0.018, 0.042), r.uniform(0.05, 0.11)) for i, u in ((4, 0.55), (3, 0.80), (1, 0.38), (1, 0.62), (0, 0.86), (0, 0.22))]
-    S += [(x2 + 0.030 + (a1 - x2 - 0.042) * u, yf - 0.0008, b0 + (b1 - b0) * 0.52, r.uniform(0.05, 0.08), r.uniform(0.05, 0.10)) for u in (0.10, 0.90)]      # sous les deux coins du panneau, où l'eau s'accroche
+    mb.box((a1 - 0.105, yf - 0.0046, b1 - 0.150), (a1 - 0.030, yf - 0.0036, b1 - 0.075), "TN_Alu_Frame", lod_max=0)      # plaque du fabricant, muette : un bandeau bleu, aucun nom
+    mb.box((a1 - 0.101, yf - 0.0052, b1 - 0.106), (a1 - 0.034, yf - 0.0045, b1 - 0.080), "TN_Plastic_Blue", lod_max=0)
+    S = [(x2 + 0.034 + (a1 - x2 - 0.050) * u, yf - 0.0008, b0 + 0.075 + i * 0.036, r.uniform(0.010, 0.019), r.uniform(0.09, 0.15)) for i, u in ((4, 0.55), (3, 0.80), (1, 0.38), (1, 0.62), (0, 0.86), (0, 0.22))]
+    S += [(x2 + 0.030 + (a1 - x2 - 0.042) * u, yf - 0.0008, b0 + (b1 - b0) * 0.52, r.uniform(0.016, 0.026), r.uniform(0.09, 0.15)) for u in (0.105, 0.44, 0.93)]      # sous les deux coins du panneau, où l'eau s'accroche
     S += [(x, yf - 0.0008, z, 0.016, r.uniform(0.06, 0.13)) for x, z in ((a0 + 0.012, b1 - 0.018), (x2 + 0.014, b1 - 0.018), (a1 - 0.010, b1 - 0.018))]
     S += [(xc + R * 0.5, yf - 0.0008, zc - R * 0.90, 0.026, 0.11)]
     return S

@@ -5,8 +5,8 @@
   1.0
  ],
  "pixels": [
-  256,
-  256
+  512,
+  512
  ],
  "profondeur_mm": 0.0,
  "cartes": [
@@ -19,7 +19,7 @@
   "https://polyhaven.com/a/lemon (CC0)"
  ],
  "triangles_source": 4012,
- "triangles": 74,
+ "triangles": 156,
  "dims": [
   0.069,
   0.068,

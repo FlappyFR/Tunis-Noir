@@ -479,23 +479,23 @@ def bords(n):
     return tuple(s.outputs[k] for k in range(3))
 
 
-def coulures(n, trim=False):
+def coulures(n, trim=False, vitre=False):
     """Traînées de pluie et salissures larges des grands panneaux lisses : image de bruit étirée vers le bas, prise dans le repère de l'objet (un panneau plat n'a pas de points où peindre un masque)."""
     tc, sp = n._n("ShaderNodeTexCoord"), n._n("ShaderNodeSeparateXYZ")
     n._l(tc.outputs["Object"], sp.inputs[0])
     x = n.math("ADD", sp.outputs[0], n.math("MULTIPLY", sp.outputs[1], 0.83))
     co = n._n("ShaderNodeCombineXYZ")                                    # l'eau dévie en descendant : les filets ondulent, jamais une bande tracée à la règle
     n._l(n.math("DIVIDE", x, 0.55), co.inputs[0])
-    n._l(n.math("DIVIDE", sp.outputs[2], 0.55), co.inputs[1])
+    n._l(n.math("DIVIDE", sp.outputs[2], 3.6 if vitre else 1.9), co.inputs[1])      # la déviation change lentement en descendant : trop vive, le filet se replie en nuage
     t = n._n("ShaderNodeTexImage")
     t.image = bpy.data.images.load(os.path.join(RACINE, "Matieres", "_Bruit", "Bruit.png"), check_existing=True)
     t.image.colorspace_settings.name = "Non-Color"
     n._l(co.outputs[0], t.inputs[0])
     devie = n._n("ShaderNodeSeparateColor")
     n._l(t.outputs[0], devie.inputs[0])
-    x = n.math("ADD", x, n.math("MULTIPLY", n.math("SUBTRACT", devie.outputs[0], 0.5), 0.09))
+    x = n.math("ADD", x, n.math("MULTIPLY", n.math("SUBTRACT", devie.outputs[0], 0.5), 0.022 if vitre else 0.055))
     r = []
-    for e, fil, canal in ((0.62, 0.30, 1), (0.85, 0.045, 0), (0.34, 0.030, 2)):
+    for e, fil, canal in ((0.62, 0.30, 1), (0.40 if vitre else 0.85, 0.045, 0), (0.17 if vitre else 0.34, 0.030, 2)):
         co = n._n("ShaderNodeCombineXYZ")
         n._l(n.math("DIVIDE", x, e), co.inputs[0])
         n._l(n.math("MULTIPLY", sp.outputs[2], fil / e), co.inputs[1])

@@ -1,0 +1,29 @@
+Tu es un juge indépendant et strict de modèles 3D pour un jeu vidéo réaliste. Tu ne connais pas l'auteur.
+Ouvre UNIQUEMENT les 6 images du dossier indiqué, avec l'outil Read, et rien d'autre (aucune recherche, aucun autre fichier) :
+- 2_50cm.jpg : la pièce vue à 50 cm ;
+- 3_3m.jpg : vue à 3 m ;
+- 4_15m.jpg : vue à 15 m ;
+- 5_gris.jpg : même cadrage que l'image 2, couleur remplacée par un gris uni (on ne juge que le relief et la brillance ; le mur garde sa couleur) ;
+- 11_propre_50cm.jpg : la même pièce et le même cadrage que l'image 2, réglage d'usure à 0 (version propre) ;
+- photo.jpg : une vraie pièce du même genre, dans la rue. Elle est petite et floue ; sa couleur, sa taille et sa variante peuvent être différentes. Elle sert à comparer le réalisme, pas la ressemblance exacte.
+
+Les images 2 à 5 montrent la pièce avec l'usure réglée à 0,4 (état normal dans le jeu).
+RÈGLE DE NOTATION :
+- Le critère « Usure » se juge SEULEMENT sur les images à 0,4. Ne reproche jamais à la version propre d'être propre.
+- Les sept autres critères se jugent sur LES DEUX versions, à 0,4 et propre. Si les deux ne méritent pas la même note, donne la plus basse et dis laquelle pèche.
+
+Ne note PAS le décor : mur d'essai, sol, mannequin gris de 1,75 m, cube gris, panneau gris.
+
+Note chaque critère 0, 1 ou 2 :
+| Critère | 0 | 2 |
+| Silhouette | contour de jeu ancien, facettes visibles, formes trop simples | contour juste, courbes rondes, épaisseurs vraies |
+| Matière | couleur unie ou plastique, on ne sait pas ce que c'est | on reconnaît la matière du premier coup |
+| Relief | plat, l'image 5 ne montre rien | creux, joints, écailles ou plis se lisent dans l'image 5 |
+| Arêtes | tranchantes comme un rasoir partout | cassées, usées, elles accrochent la lumière |
+| Brillance | la même partout | elle change selon l'usure, l'eau, la saleté |
+| Usure | absente, ou posée au hasard partout | elle a une cause : eau, frottement, soleil, choc |
+| Échelle | taille fausse ou grain trop gros / trop petit | tailles justes à côté du mannequin, grain juste |
+| Répétition | un motif se répète et se voit | aucune répétition visible |
+
+Sois honnête dans les deux sens : ne sois ni gentil, ni sévère par principe. Un 1 veut dire « correct mais un défaut se voit ».
+Réponds en français, court : un tableau (critère, note, raison en une phrase), le total sur 16, puis les 3 plus gros défauts de la pièce avec leur position précise dans l'image.

@@ -346,17 +346,17 @@ def phare(mb):
 
 def monument(mb, kind):
     if kind == "Ancre":                                                        # ancre dans un bassin rond, rond-point
-        mb.lathe([(2.46, 0), (2.46, 0.075), (2.42, 0.09)], "TN_Marble_White", seg=40, cap0=False, cap1=False)      # socle, parement de carreaux, margelle arrondie
-        mb.lathe([(2.41, 0.085), (2.41, 0.50)], "TN_Tile_Blue", seg=40, cap0=False, cap1=False)
-        mb.lathe([(2.41, 0.495), (2.485, 0.51), (2.50, 0.53), (2.50, 0.60), (2.485, 0.62), (2.17, 0.62), (2.15, 0.60), (2.15, 0.50)], "TN_Marble_White", seg=40, cap0=False, cap1=False)
-        mb.lathe([(2.155, 0.505), (2.155, 0.20)], "TN_Tile_Blue", seg=40, cap0=False, cap1=False)
+        mb.lathe([(2.46, 0), (2.46, 0.075), (2.42, 0.09)], "TN_Marble_White", seg=72, cap0=False, cap1=False)      # socle, parement de carreaux, margelle arrondie
+        mb.lathe([(2.41, 0.085), (2.41, 0.50)], "TN_Tile_Blue", seg=72, cap0=False, cap1=False)
+        mb.lathe([(2.41, 0.495), (2.485, 0.51), (2.50, 0.53), (2.50, 0.60), (2.485, 0.62), (2.17, 0.62), (2.15, 0.60), (2.15, 0.50)], "TN_Marble_White", seg=72, cap0=False, cap1=False)
+        mb.lathe([(2.155, 0.505), (2.155, 0.20)], "TN_Tile_Blue", seg=72, cap0=False, cap1=False)
         mb.lathe([(2.16, 0.42), (0.0, 0.42)], "TN_Water", seg=32, cap0=False, cap1=False)
         r = rnd_de("rocher ancre")                                             # rocaille : blocs posés les uns sur les autres
         for i in range(17):
             a, q = 2.39996 * i, (0.78, 0.50, 0.12)[(i > 7) + (i > 13)]
             s = r.uniform(0.62, 0.80)
             with mb.at(q * math.cos(a), q * math.sin(a), (0.20, 0.50, 0.74)[(i > 7) + (i > 13)], rz=r.uniform(0, 360), rx=r.uniform(-12, 12)):
-                ref.tesson(mb, r, s, s * 0.75, r.uniform(0.34, 0.44), "TN_Stone_Cut", 6, 0.70)
+                mb.scan("TN_Scan_rocher", (s, s * r.uniform(0.70, 0.90), r.uniform(0.34, 0.46)))
         import mathutils
         mb.stack.append(mb.stack[-1] @ mathutils.Matrix.Translation((0, 0, 0.85)) @ mathutils.Matrix.Rotation(math.radians(16), 4, "Y") @ mathutils.Matrix.Scale(1.9, 4))
         ref.ancre_marine(mb, 0.135, "TN_Metal_Dark", "TN_Metal_Dark")

@@ -102,6 +102,16 @@
       "note": 12,
       "recu": true,
       "manque": "noté propre et à 0,4 : stries de pinceau sur la tôle, coulure du panneau sans cause et trop droite, brillance trop égale et mate"
+    },
+    {
+      "note": 11,
+      "recu": false,
+      "manque": "grande tôle trop unie, plaques de rouille sans coulure dessous, cercle de grille un peu cassé et fils plats"
+    },
+    {
+      "note": 11,
+      "recu": false,
+      "manque": "tache de rouille large et coupée net sous la trappe, cercle de grille à facettes, tôle laquée trop mate et unie"
     }
   ],
   "AWN_Folding_W240": [
@@ -241,6 +251,11 @@
       "note": 11,
       "recu": false,
       "manque": "bande sombre déchiquetée dans l'anneau du milieu, facettes sur l'anneau de droite, volutes trop lisses et trop régulières"
+    },
+    {
+      "note": 12,
+      "recu": true,
+      "manque": "stries étirées sur les grandes volutes, collier central en boîte, rouille de la lisse sans cause"
     }
   ],
   "FENCE_Gate_DoubleCircles_GD300x200": [
@@ -294,6 +309,11 @@
       "note": 9,
       "recu": false,
       "manque": "tambour et coudes à facettes, relief grossier sur volant et moyeu, ciment mal raccordé au tambour"
+    },
+    {
+      "note": 11,
+      "recu": false,
+      "manque": "couronne dentée en gros blocs, facettes sur volant et moyeu, carter et cuve trop nus, jaune propre qui fait plastique"
     }
   ],
   "PORT_Gear_Anchor": [
@@ -301,6 +321,11 @@
       "note": 11,
       "recu": false,
       "manque": "texture étirée en biais sur l'arc, jonction verge et arc brute, pattes trop simples"
+    },
+    {
+      "note": 12,
+      "recu": true,
+      "manque": "bout des pattes coupé en bloc, jonction verge et bras trop franche, taches sans cause claire"
     }
   ],
   "SIGN_LightBox_W260": [
@@ -308,6 +333,44 @@
       "note": 11,
       "recu": false,
       "manque": "le panneau ne se lit pas comme du plexiglas, aluminium trop bosselé, taches en nuages au lieu de coulures"
+    },
+    {
+      "note": 11,
+      "recu": false,
+      "manque": "cadre taché même propre, grande coulure trop large et coupée net, plaques trop vides pour du plexiglas"
+    }
+  ],
+  "SHOP_Stall_Fruit": [
+    {
+      "note": 8,
+      "recu": false,
+      "manque": "fruits du dessus à facettes, fruits du dessous aplatis en écailles, tomates plastique avec taches noires au pédoncule"
+    },
+    {
+      "note": 10,
+      "recu": false,
+      "manque": "fruits du dessous en galettes, tomates à facettes, oignons trop luisants, trous noirs sur quelques fruits, cageots tous alignés"
+    }
+  ],
+  "LIFE_WashBasin": [
+    {
+      "note": 10,
+      "recu": false,
+      "manque": "linge en plaque rigide, bassine nue et mate, bouchon du bidon en cuivre, trait noir sur le savon ; photo de près prise trop bas (caméra corrigée depuis)"
+    }
+  ],
+  "LAND_Monument_AnchorFountain": [
+    {
+      "note": 11,
+      "recu": false,
+      "manque": "rochers en blocs cubiques, pattes de l'ancre à facettes, pas de ligne d'eau ni de coulures (ancre décrite par erreur comme rouillée au juge : elle est peinte en noir)"
+    }
+  ],
+  "RUIN_CollapsedSlab": [
+    {
+      "note": 8,
+      "recu": false,
+      "manque": "tranche de dalle en pans plats collés avec coutures, morceau de gauche et briques trop simples, tas en cône lisse coupé net au sol"
     }
   ]
 }

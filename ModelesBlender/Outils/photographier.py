@@ -53,7 +53,23 @@ def ouvrir(px=1000, ech=48):
     else:
         p.compute_device_type = "NONE"
         sc.cycles.device = "CPU"
+    sc.render.use_persistent_data = os.environ.get("TN_GARDE", "0") == "1"      # garde la scène en mémoire d'une photo à l'autre
+    if os.environ.get("TN_EEVEE") == "1":                                 # photos d'essai rapides ; les photos du juge restent en Cycles
+        eevee(sc, ech)
     return sc
+
+
+def eevee(sc, ech):
+    for nom in ("BLENDER_EEVEE", "BLENDER_EEVEE_NEXT"):
+        try:
+            sc.render.engine = nom
+            break
+        except TypeError:
+            continue
+    e = sc.eevee
+    for k, v in (("taa_render_samples", ech), ("use_raytracing", True), ("use_shadows", True), ("use_fast_gi", True), ("shadow_ray_count", 2), ("shadow_step_count", 8)):
+        if hasattr(e, k):
+            setattr(e, k, v)
 
 
 def cadrer(cam, cible, dist, lens=None):
@@ -316,6 +332,12 @@ def photographier(sc, nom, objs, sortie, vues, mur=True, vise=None, dist=3.0, me
         v = viser(corps or objs, lo, hi)
         if v:
             cadrer(cams["50cm"], v, 0.5)
+            if v[2] < 0.24 and lo.z < 0.05 and hi.z < 0.6:                 # petit objet posé au sol : on se baisse, on ne se couche pas ; à ras de terre le sol disparaît
+                a = math.radians(32)
+                c = cams["50cm"]
+                z = max(v[2], lo.z + (hi.z - lo.z) * 0.55)
+                c.location = Vector((v[0], v[1] - 0.5 * math.cos(a), z + 0.5 * math.sin(a)))
+                c.rotation_euler = (math.radians(90) - a, 0, 0)
     cadrer(cams["15m"], (cx, 0, 1.7 if hi.z < 4 else cz), 15.0)
     cadrer(cams["60m"], (cx, 0, 1.7 if hi.z < 4 else cz), 60.0)
     os.makedirs(sortie, exist_ok=True)
@@ -327,13 +349,13 @@ def photographier(sc, nom, objs, sortie, vues, mur=True, vise=None, dist=3.0, me
     bpy.data.objects["Cube_1m"].location = (max(xs + 0.45, hi.x + 0.9), avant - 1.1, 0)
     bpy.data.objects["Panneau_Gris_18"].location = (xs - 0.05, avant - 0.62, 0.22)
     for v in vues:
-        ch = os.path.join(sortie, {"50cm": "2_50cm", "3m": "3_3m", "15m": "4_15m", "gris": "5_gris", "fil": "6_fil_de_fer", "sans": "7_sans_relief", "usure": "10_usure", "propre": "11_propre", "depl": "8_deplacement", "60m": "9_60m"}[v] + ".jpg")
+        ch = os.path.join(sortie, {"50cm": "2_50cm", "3m": "3_3m", "15m": "4_15m", "gris": "5_gris", "fil": "6_fil_de_fer", "sans": "7_sans_relief", "usure": "10_usure", "propre": "11_propre", "propre50": "11_propre", "propre3": "11_propre", "depl": "8_deplacement", "60m": "9_60m"}[v] + ".jpg")
         R.hide_render = v not in ("3m", "15m", "60m")
         if v in ("50cm", "3m", "15m", "60m"):
             temps[v] = rendre(sc, cams[v], ch)
-        elif v == "propre":                                               # la base sans usure, mêmes cadrages : le juge note tout sauf l'usure sur les deux
+        elif v in ("propre", "propre50", "propre3"):                                               # la base sans usure, mêmes cadrages : le juge note tout sauf l'usure sur les deux
             regler(objs, 0.0)
-            for c in ("50cm", "3m"):
+            for c in {"propre50": ("50cm",), "propre3": ("3m",)}.get(v, ("50cm", "3m")):
                 R.hide_render = c == "50cm"
                 temps["propre " + c] = rendre(sc, cams[c], ch[:-4] + f"_{c}.jpg")
             regler(objs, groupes.NORMALE)

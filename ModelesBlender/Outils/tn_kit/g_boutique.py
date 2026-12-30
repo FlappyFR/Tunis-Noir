@@ -302,7 +302,7 @@ def caisse(mb, f):
     if f in ("Melon", "Watermelon"):
         mar.gros_fruits(mb, r, -0.235, -0.155, 0.235, 0.155, 0.015, f, 2 if f == "Melon" else 1)
     elif f:
-        mar.tas(mb, r, -0.236, -0.156, 0.236, 0.156, 0.135, f, 0.05, 6, 4, 6 if f != "Pepper" else 0)
+        mar.tas(mb, r, -0.236, -0.156, 0.236, 0.156, 0.135, f, 0.05, 6, 4, 6)
 
 
 def _bac(mb, L, W, H, mat, e=0.01):
@@ -319,14 +319,17 @@ def etal(mb, kind, W=2.0):
         for i in range(3):
             y, z = -0.55 + i * 0.36, 0.45 + i * 0.18
             for j in range(4):
-                f = ("Orange", "Tomato", "Lemon", "Pepper", "Apple", "Onion", "Pepper", "Orange", "Lemon", "Fig", "Tomato", "Apple")[i * 4 + j]
-                with mb.at(-W / 2 + 0.25 + j * 0.5, y, z, rx=14):
+                f = ("Orange", "Tomato", "Lemon", "Pepper", "Apple", "Onion", "Pepper", "Orange", "Lemon", "FigueViolette", "Tomato", "Apple")[i * 4 + j]
+                with mb.at(-W / 2 + 0.25 + j * 0.5 + (r.uniform(-0.006, 0.006) if 0 < j < 3 else 0.0), y + (r.uniform(-0.012, 0.012) if i == 1 else 0.0), z, rx=14 + (r.uniform(-1.5, 1.5) if i == 1 else 0.0), rz=r.uniform(-1.6, 1.6) if 0 < j < 3 else 0.0):      # posés à la main
                     cageot(mb, 0.47, 0.33, 0.12)
-                    mar.tas(mb, r, -0.225, -0.155, 0.225, 0.155, 0.10, f, 0.055, 6, 4, 9 if f != "Pepper" else 0)
+                    mar.tas(mb, r, -0.225, -0.155, 0.225, 0.155, 0.10, f, 0.045, 6, 4, 12 if i else 15, 1 if i else 0)      # rangs du fond : fruits un peu plus légers
         for x in (-W / 2 + 0.03, 0, W / 2 - 0.03):
             mb.beam((x, -0.72, 0), (x, -0.72, 0.44), 0.05, 0.05, "TN_Wood_Planks")
             mb.beam((x, 0.36, 0), (x, 0.36, 0.86), 0.05, 0.05, "TN_Wood_Planks")
             mb.beam((x, -0.74, 0.41), (x, 0.38, 0.80), 0.045, 0.05, "TN_Wood_Planks")
+            mb.beam((x, -0.70, 0.17), (x, 0.35, 0.185), 0.035, 0.045, "TN_Wood_Planks")
+        for y, z in ((-0.70, 0.375), (0.34, 0.215)):                          # traverses clouées aux pieds
+            mb.beam((-W / 2 + 0.05, y, z), (W / 2 - 0.05, y, z + 0.006), 0.03, 0.05, "TN_Wood_Planks")
     elif kind == "Poisson":                                                    # table à glace carrelée
         mb.box((-W / 2, -0.40, 0), (W / 2, 0.40, 0.72), "TN_Tile_White")
         with mb.at(0, 0, 0.78, rx=9):

@@ -159,18 +159,18 @@ def add(self, family, variant, mb, tags=(), meta=None, anchors=(), subdir=None, 
             S = Matrix.Diagonal([float(q[c].replace(",", ".")) / max(1e-3, b - a) for c, a, b in zip(("Largeur_m", "Profondeur_m", "Hauteur_m"), lo, hi)] + [1.0])
             mb.ops = [(n, x, k, S @ M) for n, x, k, M in mb.ops]
         mb = rejouer()
-    b = budget_de(nom, family)
+    b, ech = budget_de(nom, family), (1.0, 1.0, 1.0)
     i, t = niveau_pour(nom, lambda: [(nom, rejouer())], b)
     if family not in PARTAGE and (not SANS_LIMITE.match(nom) or "Turret" in nom):               # la simplification a pu rogner un rond ou un bord : retour aux dimensions de la liste
         lo, hi = rejouer().bounds()
         E = [float(T.tri[nom][c].replace(",", ".")) / max(1e-3, v - u) for c, u, v in zip(("Largeur_m", "Profondeur_m", "Hauteur_m"), lo, hi)]
         if any(abs(x - 1) > 0.004 for x in E) and all(0.85 < x < 1.18 for x in E):
-            S = Matrix.Diagonal(E + [1.0])
+            S, ech = Matrix.Diagonal(E + [1.0]), E
             mb.ops = [(n, x, k, S @ M) for n, x, k, M in mb.ops]
             niveau_pour(nom, lambda: [(nom, rejouer())], b)
     o = _add(self, family, variant, rejouer(), tags, meta, anchors, subdir, lod_source)
     if family not in PARTAGE:
-        suite(self, nom, i, b, t0)
+        suite(self, nom, i, b, t0, ech)
     return o
 
 
@@ -220,7 +220,7 @@ def rideau(nom, asm, meta):
         aides.pli(mb, 0.01, w - 0.01, h * r.uniform(0.35, 0.7), h - 0.01, y, "TN_Fabric_Linen", amp=0.004, jeu=0.008)
 
 
-def suite(kit, nom, niv, budget, t0):
+def suite(kit, nom, niv, budget, t0, ech=(1.0, 1.0, 1.0)):
     """Traces sur le mur, mesures, contrôle des dimensions."""
     e = kit.entries[-1]
     o = kit.objects[nom]
@@ -230,11 +230,11 @@ def suite(kit, nom, niv, budget, t0):
     rel = max((abs(a - b) / max(b, 0.05) for a, b in zip(e["size"], dims)))
     if e["meta"].get("coulures"):                                         # portail : pas de mur derrière, mais ses propres coulures
         traces.SUR_PIECE[nom] = e["meta"]["coulures"]
-    if CTX["mur"] or traces.SUR_PIECE.get(nom):
+    if CTX["mur"] or traces.SUR_PIECE.get(nom) or traces.EAU.get(nom):
         if CTX["cat"] == "BALC":
             P = [o.matrix_world @ v.co - o.matrix_world.translation for v in o.data.vertices] if o.type == "MESH" else []
             e["meta"]["_sous_dalle"] = round(min((p.z for p in P if p.x < e["bounds_min"][0] + 0.03), default=e["bounds_min"][2]), 3)
-        t = traces.poser(nom, CTX["cat"], e["bounds_min"], e["bounds_max"], e["meta"], set(e["tags"]) | ({"fer"} if any("Metal" in m for m in e["materials"]) else set()), e["anchors"], {p["name"] for p in e.get("parts", [])})
+        t = traces.poser(nom, CTX["cat"], e["bounds_min"], e["bounds_max"], e["meta"], set(e["tags"]) | ({"fer"} if any("Metal" in m for m in e["materials"]) else set()), e["anchors"], {p["name"] for p in e.get("parts", [])}, ech)
         if t:
             t.parent = o
             for c in o.users_collection:
