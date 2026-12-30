@@ -321,8 +321,8 @@ def _usure_piece():
     # la peinture elle-même : satinée à l'abri, farineuse et pâlie au soleil, lustrée où l'on touche, craquelée près des éclats
     farine = n.math("MULTIPLY", n.math("ADD", n.pas(n.mixf(0.18, i["Voile"], i["Grain"]), 0.0, 1.0), n.math("MULTIPLY", ciel, 0.4)), i["Satine"], borne=True)
     vecu = n.mixf(I["Base"], 0.40, 1.0)                                  # à 0 : propre, mais pas neuf      # voile flou : jamais de taches à bord net
-    prev = n.mix(n.math("MULTIPLY", farine, n.math("MULTIPLY", vecu, 0.11)), prev, n.mix(0.16, n.mix(1.0, prev, (1.22, 1.20, 1.16), "MULTIPLY"), (0.60, 0.60, 0.58)))
-    rug = n.math("MAXIMUM", n.math("ADD", rug, n.math("MULTIPLY", n.math("SUBTRACT", farine, 0.46), n.math("MULTIPLY", vecu, 0.86)), borne=True), n.mixf(i["Satine"], 0.0, 0.20))      # du satiné encore brillant au mat brûlé par le soleil
+    prev = n.mix(n.math("MULTIPLY", farine, n.math("MULTIPLY", vecu, 0.07)), prev, n.mix(0.16, n.mix(1.0, prev, (1.22, 1.20, 1.16), "MULTIPLY"), (0.60, 0.60, 0.58)))
+    rug = n.math("MAXIMUM", n.math("ADD", rug, n.math("MULTIPLY", n.math("SUBTRACT", farine, 0.46), n.math("MULTIPLY", vecu, 0.16)), borne=True), n.mixf(i["Satine"], 0.0, 0.20))      # du satiné encore brillant au mat brûlé par le soleil
     main = n.math("MULTIPLY", n.math("ADD", n.pas(use, 0.45, 0.80), n.math("MULTIPLY", i["Frotte"], 0.6)), i["Satine"], borne=True)
     rug = n.math("SUBTRACT", rug, n.math("MULTIPLY", main, 0.26), borne=True)
     prev = n.mix(n.math("MULTIPLY", n.math("MULTIPLY", i["Craquelures"], n.pas(p, 0.04, 0.30)), 0.55), prev, n.mix(1.0, prev, (0.42, 0.38, 0.34), "MULTIPLY"))

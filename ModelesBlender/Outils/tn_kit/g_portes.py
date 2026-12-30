@@ -430,7 +430,7 @@ def marches(mb, W, n, mat, nez="TN_Marble_White", g=0.30, c=0.165, cotes=False, 
             mb.box((-e + 0.01, -d - 0.008, i * c + 0.01), (W + e - 0.01, -d, (i + 1) * c - 0.035), "TN_Tile_Deco")
 
 
-def marches_rondes(mb, R, n, mat="TN_Tile_Cement"):
+def marches_rondes(mb, R, n, mat="TN_Tile_Floor"):
     c = 0.165
     for i in range(n):
         r = R + (n - 1 - i) * 0.3
@@ -451,7 +451,7 @@ def escalier(mb, W=1.0, n=17, g=0.27, c=0.1765, rail=True):
     for i in range(n):
         x = i * g
         mb.box((x, -W, i * c + 0.0), (x + g + 0.02, 0, (i + 1) * c), "TN_Concrete")
-        mb.box((x - 0.02, -W - 0.01, (i + 1) * c), (x + g, 0, (i + 1) * c + 0.02), "TN_Tile_Cement")
+        mb.box((x - 0.02, -W - 0.01, (i + 1) * c), (x + g, 0, (i + 1) * c + 0.02), "TN_Marble_White")
     L = n * g
     H = n * c
     mb.prism([(0.0, 0.0), (L, 0.0), (L, H - 0.004)], -W + 0.03, -0.0, "TN_WallPaint")          # massif plein jusque dans les marches : plus bas, il laissait des trous en triangle
@@ -503,7 +503,7 @@ def build(kit):
     from .neuf import Atelier, teintes
     s = Atelier(kit, "Steps", etages="rdc", collision="boxes")
     for n in (1, 2, 3, 4):
-        for nom, m, kw in (("Plain", "TN_Concrete", dict(nez="TN_Concrete")), ("Zellige", "TN_Concrete", dict(nez="TN_Tile_Cement", bleu=True)), ("Terrazzo", "TN_Tile_Cement", dict(cotes=True))):
+        for nom, m, kw in (("Plain", "TN_Concrete", dict(nez="TN_Concrete")), ("Zellige", "TN_Concrete", dict(nez="TN_Marble_White", bleu=True)), ("Terrazzo", "TN_Tile_Floor", dict(cotes=True))):
             for W in (1.2, 2.0):
                 if (n == 4 and nom != "Plain") or (n == 1 and nom == "Terrazzo"):
                     continue

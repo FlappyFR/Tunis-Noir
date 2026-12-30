@@ -18,7 +18,7 @@ T = {
     "Wall_Peeling": ("cracked_concrete_wall", 1.4, 9, None, 0, {}), "Wall_Damaged": ("damaged_plaster", 1.85, 14, None, 0, dict(sat=0.8)),
     "Stone_Rubble": ("Anc_Stone_Rubble", 2.0, 40, None, 0, dict(sat=0.8)), "Stone_Cladding": ("Anc_Stone_Cladding", 1.9, 12, None, 0, {}),
     "Marble_Dark": ("Anc_Marble_Dark", 1.6, 0.2, 0.24, 0, {}), "Granite": ("Anc_Granite", 1.0, 0.2, 0.32, 0, {}),
-    "Tile_Deco": ("Anc_Tile_Deco", 0.8, 2.0, 0.22, 0, {}), "Tile_Deco_B": ("Anc_Tile_Deco_B", 0.8, 2.0, 0.22, 0, {}), "Tile_Deco_C": ("Anc_Tile_Deco_C", 0.8, 2.0, 0.22, 0, {}), "Tile_Deco_D": ("Anc_Tile_Deco_D", 0.8, 2.0, 0.22, 0, {}),
+    "Tile_Deco": ("Anc_Tile_Deco", 1.3, 2.0, 0.22, 0, dict(carreaux=8, trait=1.5)), "Tile_Deco_B": ("Anc_Tile_Deco_B", 1.2, 2.0, 0.22, 0, dict(carreaux=8, trait=1.0)), "Tile_Deco_C": ("Anc_Tile_Deco_C", 1.2, 2.0, 0.22, 0, dict(carreaux=8, trait=1.4)), "Tile_Deco_D": ("Anc_Tile_Deco_D", 1.2, 2.0, 0.22, 0, dict(carreaux=8, trait=1.3)),
     "Glaze": ("Anc_Tile_White", 0.6, 1.2, 0.18, 1, {}), "Tile_Floor": ("terrazzo_tiles", 2.0, 1.5, 0.38, 0, {}),
     "Tile_Cement": ("Tiles131", 1.5, 1.5, 0.45, 0, {}), "Tile_Checker": ("Anc_Tile_Checker", 1.6, 2.0, 0.30, 0, {}), "Tile_Facade": ("Anc_Tile_Facade", 2.0, 4, 0.40, 0, {}), "Tile_Sky": ("Anc_Tile_Sky", 1.0, 2.0, 0.20, 0, {}),
     "Roof_Clay": ("clay_roof_tiles_02", None, 45, 0.82, 0, {}), "Roof_Glazed": ("clay_roof_tiles_02", None, 45, 0.30, 1, {}), "Terracotta": ("Anc_Terracotta", 0.6, 1.2, 0.80, 1, {}),
@@ -91,6 +91,22 @@ def une(nom):
     k.c = k.c * (0.95 + 0.10 * z)[..., None]
     if nom in ("Corrugated", "Fence_Mesh", "Grille_Curtain"):
         k.m = np.clip(1.15 - 2.2 * (k.c.max(-1) - k.c.min(-1)) / (k.c.max(-1) + 1e-4), 0, 1) * 0.85
+    if o.get("carreaux"):                                                # faïence peinte à la main : bleu cobalt profond, chaque carreau a sa cuisson, quelques-uns sont passés, joints encrassés
+        c = o["carreaux"]
+        e = np.clip((k.c.max(-1) - k.c.min(-1)) / (k.c.max(-1) + 1e-4) * o["trait"], 0, 1)[..., None]      # le trait bleu, sans le fond
+        fond = np.array([0.80, 0.77, 0.68], F) * np.clip(k.c @ LUM / 0.80, 0.55, 1.08)[..., None]
+        bleu = np.array([0.012, 0.050, 0.235], F) * (0.75 + 0.7 * fin)[..., None]
+        k.c = (fond * (1 - e) + bleu * e).astype(F)
+        y, x = np.meshgrid(np.arange(H) * c // H, np.arange(W) * c // W, indexing="ij")
+        h_ = lambda q: np.random.default_rng(q).random((c, c)).astype(F)[y, x]
+        k.c = k.c * (0.86 + 0.20 * h_(41))[..., None] * (1 + (h_(42)[..., None] - 0.5) * np.array([0.05, 0.0, -0.07], F))
+        passe = (h_(43) > 0.93)[..., None] * 0.35                        # carreau remplacé ou délavé
+        k.c = k.c * (1 - passe) + np.array([0.55, 0.54, 0.50], F) * passe
+        fx, fy = np.arange(W) * c / W % 1, np.arange(H) * c / H % 1
+        b = np.minimum(np.minimum(fx, 1 - fx)[None, :], np.minimum(fy, 1 - fy)[:, None]) * W / c / px * 1000      # distance au joint, en mm
+        j = np.exp(-b / 2.2) * (0.55 + 0.45 * z)
+        k.c = (k.c * (1 - j[..., None]) + np.array([0.30, 0.27, 0.22], F) * j[..., None]).astype(F)
+        k.r = np.clip(k.r + 0.55 * j + 0.10 * (h_(44) - 0.5), 0.08, 0.95).astype(F)
     livrer(nom, k, px, [src], op, tx, ty, metal=nom in ("Corrugated", "Fence_Mesh", "Grille_Curtain"))
 
 
