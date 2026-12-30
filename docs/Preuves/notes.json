@@ -14,6 +14,11 @@
       "note": 11,
       "recu": false,
       "manque": "noté propre et à 0,4 : veinage trop gros et trop mou, brillance trop égale, écailles semées au milieu des lames, bague de tringle à facettes"
+    },
+    {
+      "note": 13,
+      "recu": true,
+      "manque": "écailles au milieu des lames sans cause claire, relief mou en version propre, bois nu aussi brillant que la peinture"
     }
   ],
   "DOOR_ArchedBlue_D2150x240": [
@@ -31,6 +36,11 @@
       "note": 12,
       "recu": false,
       "manque": "courbes à facettes de près (arc d'enduit, éventail), texture coupée net sur le montant gauche, panneaux du bas trop intacts"
+    },
+    {
+      "note": 13,
+      "recu": true,
+      "manque": "clous à cinq pans, reflets blancs dans les fentes du bois, arêtes trop nettes en version propre"
     }
   ],
   "WIN_TallWhite_WM120x130": [
@@ -53,6 +63,11 @@
       "note": 12,
       "recu": true,
       "manque": "noté propre et à 0,4 : vide noir régulier autour des vantaux, pas de paumelle, montants à fil épais et mou, coulures de vitre en traits courts"
+    },
+    {
+      "note": 13,
+      "recu": true,
+      "manque": "veines trop marquées sur la peinture propre, appui trop droit et lisse, bois mat partout"
     }
   ],
   "RAIL_Grille_Window_Curved_WM120x130": [
@@ -70,6 +85,11 @@
       "note": 12,
       "recu": false,
       "manque": "ventre des barreaux encore anguleux, rouille à bord net sans halo ni coulure, barreaux trop propres et trop droits"
+    },
+    {
+      "note": 13,
+      "recu": true,
+      "manque": "grandes plaques de rouille d'un seul côté, traverses trop droites, satiné uniforme en version propre"
     }
   ],
   "DET_AC_Split_Large": [
@@ -112,6 +132,11 @@
       "note": 11,
       "recu": false,
       "manque": "tache de rouille large et coupée net sous la trappe, cercle de grille à facettes, tôle laquée trop mate et unie"
+    },
+    {
+      "note": 12,
+      "recu": true,
+      "manque": "grain trop gros sur l'étiquette bleue et les pales, tôle propre trop mate, une coulure coupée net en haut"
     }
   ],
   "AWN_Folding_W240": [
@@ -129,6 +154,21 @@
       "note": 10,
       "recu": false,
       "manque": "plis flous seulement dessinés dans la surface, trame invisible de près, coutures sans fil, barre avant trop droite"
+    },
+    {
+      "note": 9,
+      "recu": false,
+      "manque": "les bras et la barre traversent la toile, festons anguleux, toile trop lisse de près"
+    },
+    {
+      "note": 10,
+      "recu": false,
+      "manque": "toile trop lisse sans couture ni ourlet, bord sans épaisseur, tube trop chromé avec des nuages ternes"
+    },
+    {
+      "note": 9,
+      "recu": false,
+      "manque": "plis mous et toile floue, lambrequin plus vif et festons anguleux, moiré du tissage"
     }
   ],
   "BALC_Corbels_W300_D100": [
@@ -146,6 +186,11 @@
       "note": 12,
       "recu": false,
       "manque": "consoles trop simples, bandeau trop propre et sans coulure, mouchetis régulier, contours trop droits"
+    },
+    {
+      "note": 11,
+      "recu": true,
+      "manque": "fente noire entre les moulures, taches sombres sans cause, console aux arêtes trop nettes"
     }
   ],
   "FACADE_Band_Cornice_Modillions_W300": [
@@ -163,6 +208,11 @@
       "note": 11,
       "recu": false,
       "manque": "brillance uniforme, mouchetis brun semé sans cause, contours droits comme une règle, pas de coulures sous le larmier"
+    },
+    {
+      "note": 12,
+      "recu": true,
+      "manque": "deux traînées sombres sans source sur la frise, fente noire en haut à droite, bords trop intacts"
     }
   ],
   "GARAGE_Front_BlueShutter_SH280x270": [
@@ -222,6 +272,16 @@
       "note": 11,
       "recu": false,
       "manque": "facettes au bord du chapeau et des montants, peinture trop lisse façon plastique, chapeau et crosses trop simples"
+    },
+    {
+      "note": 10,
+      "recu": false,
+      "manque": "dents de la couronne en plaques grossières, grain de la fonte trop gros, verre laiteux avec tache sans cause"
+    },
+    {
+      "note": 11,
+      "recu": true,
+      "manque": "fleurons à facettes vives, peinture trop uniforme, verre laiteux et ampoule sans douille"
     }
   ],
   "ROOF_Parapet_MerlonsFrieze_Stepped_W100": [
@@ -229,6 +289,11 @@
       "note": 9,
       "recu": false,
       "manque": "zigzag en saillie au lieu d'être peint à plat, émail mat, merlons identiques et trop nets"
+    },
+    {
+      "note": 11,
+      "recu": true,
+      "manque": "merlons identiques et trop droits, émail peu brillant, traits en relief sur un seul bord des bandes bleues"
     }
   ],
   "RAIL_Hearts_Seg050": [
@@ -273,6 +338,11 @@
       "note": 12,
       "recu": true,
       "manque": "noté propre et à 0,4 : coulures sans source et floues, tôle propre qui fait bois peint, soudures trop simples"
+    },
+    {
+      "note": 11,
+      "recu": true,
+      "manque": "soudures en chapelets identiques, coulure centrale sans source et en relief, version propre trop lisse"
     }
   ],
   "PLANT_Palm_Date_H500": [
@@ -314,6 +384,11 @@
       "note": 11,
       "recu": false,
       "manque": "couronne dentée en gros blocs, facettes sur volant et moyeu, carter et cuve trop nus, jaune propre qui fait plastique"
+    },
+    {
+      "note": 11,
+      "recu": true,
+      "manque": "bord du ciment en marches d'escalier et sans épaisseur, dents de la couronne coupantes, cuve trop lisse en version propre"
     }
   ],
   "PORT_Gear_Anchor": [
@@ -338,6 +413,11 @@
       "note": 11,
       "recu": false,
       "manque": "cadre taché même propre, grande coulure trop large et coupée net, plaques trop vides pour du plexiglas"
+    },
+    {
+      "note": 11,
+      "recu": true,
+      "manque": "aspect du montant coupé net à mi-hauteur, coulures trop floues, façade sans relief"
     }
   ],
   "SHOP_Stall_Fruit": [
@@ -350,6 +430,11 @@
       "note": 10,
       "recu": false,
       "manque": "fruits du dessous en galettes, tomates à facettes, oignons trop luisants, trous noirs sur quelques fruits, cageots tous alignés"
+    },
+    {
+      "note": 10,
+      "recu": false,
+      "manque": "fruits du dessous aplatis en galettes, tomates à facettes, tas pas assez plein, cageots identiques"
     }
   ],
   "LIFE_WashBasin": [
@@ -357,6 +442,16 @@
       "note": 10,
       "recu": false,
       "manque": "linge en plaque rigide, bassine nue et mate, bouchon du bidon en cuivre, trait noir sur le savon ; photo de près prise trop bas (caméra corrigée depuis)"
+    },
+    {
+      "note": 10,
+      "recu": false,
+      "manque": "linge dans l'eau en dômes lisses, drap sans ourlet, rebord de bassine plat à segments, bassine trop neuve"
+    },
+    {
+      "note": 9,
+      "recu": false,
+      "manque": "linge trempé en monticules sans plis ni bords, linge du bord raide comme du skaï, eau plate sans mousse"
     }
   ],
   "LAND_Monument_AnchorFountain": [
@@ -364,6 +459,11 @@
       "note": 11,
       "recu": false,
       "manque": "rochers en blocs cubiques, pattes de l'ancre à facettes, pas de ligne d'eau ni de coulures (ancre décrite par erreur comme rouillée au juge : elle est peinte en noir)"
+    },
+    {
+      "note": 11,
+      "recu": true,
+      "manque": "margelle en marbre à auréoles floues, carrelage trop uniforme et mat, pas de calcaire sous la margelle"
     }
   ],
   "RUIN_CollapsedSlab": [
@@ -371,6 +471,17 @@
       "note": 8,
       "recu": false,
       "manque": "tranche de dalle en pans plats collés avec coutures, morceau de gauche et briques trop simples, tas en cône lisse coupé net au sol"
+    },
+    {
+      "note": 10,
+      "recu": false,
+      "manque": "tas en nappe au bord net qui flotte, chant supérieur trop propre, brique orange fausse"
+    },
+    {
+      "note": 11,
+      "zeros": 0,
+      "recu": true,
+      "manque": "dent triangulaire sous la dalle, coin droit au pied du tas, morceau de gauche qui flottait (corrigé après la note, à revoir)"
     }
   ]
 }

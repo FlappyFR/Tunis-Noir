@@ -890,6 +890,7 @@ def _biseauter(F):
         nor = {b: np.array(b.normal) for b in bm.faces}
         if cl == "mineral":                                              # bord grignoté : chaque point du pan recule un peu dans sa face, parfois d'un vrai éclat
             plan = {}
+            etroit = {b: b.calc_area() / max(a.calc_length() for a in b.edges) for b in bm.faces}      # largeur de chaque face
             for b in bm.faces:
                 if b not in pans:
                     P = np.array([v.co for v in b.verts])
@@ -917,6 +918,7 @@ def _biseauter(F):
                         CTX["coups"].add(tuple(np.round(p + d / l * s, 3) + 0.0))
                     elif c0 - g_ - 1e-3 < p[ax] < c0 + d_ + 1e-3:
                         s = 0.0
+                s = min(s, 0.30 * min(etroit[g] for g in gr))            # filet étroit : ses deux bords ne se croisent jamais, sinon la face se retourne et devient noire
                 v.co = p + d / l * s
             for b, (o, M) in plan.items():
                 for l in b.loops:
@@ -971,7 +973,7 @@ def _biseauter(F):
                 for v in b.verts:
                     gr = [q for q in v.link_faces if q not in pans]
                     q = max(gr, key=lambda q: float(nor[q] @ nor[b])) if gr else None
-                    N.append(coin(v, q) if q else nor[b])
+                    N.append(coin(v, q) if q and float(nor[q] @ nor[b]) > 0.2 else nor[b])
                 m = f.m[4:] if f.m.startswith("MUR:") else f.m
                 a = _axe(P)
                 h = np.cross(nor[b], a)

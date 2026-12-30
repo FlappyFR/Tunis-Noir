@@ -61,6 +61,7 @@ FRUITS = {"Orange": ("TN_Tas_Orange", "TN_Scan_orange", 0.074), "Tomato": ("TN_T
 def tas(mb, r, x0, y0, x1, y1, z, fruit, bombe=0.04, nx=5, ny=4, libres=0, fin=0):
     """Tas de fruits : une nappe bosselée qui porte l'image d'un vrai tas, plus quelques fruits entiers posés dessus."""
     m, seul, q = FRUITS[fruit]
+    plein = libres > 6 and seul                                            # cageot vu de près : de vrais fruits serrés, l'image du tas ne fait plus que le fond
     P = []
     for j in range(ny + 1):
         l = []
@@ -69,14 +70,23 @@ def tas(mb, r, x0, y0, x1, y1, z, fruit, bombe=0.04, nx=5, ny=4, libres=0, fin=0
             d = (1 - (2 * a - 1) ** 4) * (1 - (2 * b - 1) ** 4)
             bord = i in (0, nx) or j in (0, ny)
             l.append((x0 + (x1 - x0) * a, y0 + (y1 - y0) * b, z + (0.35 if libres > 6 else 1.0) * bombe * d + (r.uniform(-0.06, 0.06) * q if not bord and libres > 6 else r.uniform(-0.18, 0.22) * q if not bord else -0.004)))      # presque à plat : une photo de fruits ne se plie pas
-        P.append(l)
+        P.append([(px, py, pz - 0.30 * q) for px, py, pz in l] if plein else l)
     mb.grid(P, m)
     M, haut = mb.stack[-1].copy(), {"Lemon": 1.25, "Fig": 1.25, "FigueViolette": 1.12, "Pepper": 3.1, "Onion": 0.92, "Tomato": 0.86}.get(fruit, 1.0)
     if seul:
         col = max(1, round((libres * (x1 - x0) / (y1 - y0)) ** 0.5))
+        if plein:
+            lx = q * (haut if fruit == "Pepper" else 1.0) * 0.96
+            n1, n2 = max(2, round((x1 - x0) * 0.95 / lx)), max(2, round((y1 - y0) * 0.95 / (q * 0.90)))
+            PL = [((i + 0.5 + (0.22 if j % 2 else -0.22) + r.uniform(-0.10, 0.10)) / n1, (j + 0.5 + r.uniform(-0.10, 0.10)) / n2, r.uniform(-0.06, 0.12)) for j in range(n2) for i in range(n1)]
+            PL += [(r.uniform(0.18, 0.82), r.uniform(0.25, 0.75), 0.66) for _ in range(3)]      # quelques-uns posés par-dessus
+            libres = len(PL)
         for k in range(libres):                                          # fruits entiers à demi enfoncés, bien répartis : ce sont eux qui font le contour du tas
             a = 0.09 + 0.82 * ((k % col) + 0.5 + r.uniform(-0.20, 0.20) + 0.25 * (1 if (k // col) % 2 else -1)) / col
             b = 0.12 + 0.76 * ((k // col) + 0.5 + r.uniform(-0.20, 0.20)) / math.ceil(libres / col)
+            if plein:
+                a, b, h = PL[k]
+                a, b = min(0.93, max(0.07, a)), min(0.90, max(0.10, b))
             d = (1 - (2 * a - 1) ** 4) * (1 - (2 * b - 1) ** 4)
             x, y, zn = x0 + (x1 - x0) * a, y0 + (y1 - y0) * b, z + bombe * d
             s = q * r.uniform(0.90, 1.08)
@@ -84,9 +94,9 @@ def tas(mb, r, x0, y0, x1, y1, z, fruit, bombe=0.04, nx=5, ny=4, libres=0, fin=0
             queue = fruit == "Tomato" and r.random() < 0.45
             rx = {"Tomato": 0 if queue else 180, "Onion": 180 * r.randint(0, 1), "Pepper": 90, "Lemon": 90}.get(fruit, 0) + r.uniform(-14, 14) * (1 if fruit in ("Pepper", "Tomato") else 2.4)
             rz = r.uniform(65, 115) if fruit == "Pepper" else r.uniform(0, 360)
-            sol = (tuple(M @ Vector((x, y, zn - (0.34 * q if libres <= 6 else 0.52 * q)))), tuple(M.to_3x3() @ Vector((0, 0, 1))))      # sous la nappe, le fruit ne se voit pas
-            with mb.at(x, y, zn + q * r.uniform(0.12, 0.34), rz=rz, rx=rx):
-                mb.scan(seul, (s, s * (0.80 if fruit == "Pepper" else 1.0), s * haut), centre=True, sol=sol, fin=fin)
+            sol = (tuple(M @ Vector((x, y, zn - (0.34 * q if not plein else 0.50 * q)))), tuple(M.to_3x3() @ Vector((0, 0, 1))))      # sous la nappe, le fruit ne se voit pas
+            with mb.at(x, y, zn + q * (h if plein else r.uniform(0.12, 0.34)), rz=rz, rx=rx):
+                mb.scan(seul, (s, s * (0.80 if fruit == "Pepper" else 1.0), s * haut), centre=True, sol=None if plein and h > 0.5 else sol, fin=fin)
                 if queue:                                                 # le pédoncule vert, en étoile, bouche le creux
                     V = [(0.0, 0.0, 0.43 * s)]
                     for i in range(10):

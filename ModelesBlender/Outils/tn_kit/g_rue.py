@@ -321,6 +321,11 @@ def _lanterne(mb, x, y, z, mat=OCRE, s=1.0):
         mb.lathe([(0.025 * s, hl + 0.2 * s), (0.035 * s, hl + 0.24 * s), (0.0, hl + 0.32 * s)], mat, seg=8, cap0=False)
 
 
+def brut_(mb, V, F, mat):
+    from .aides import brut
+    brut(mb, V, F, mat)
+
+
 def _lanterne_ronde(mb, x, y, z, mat=OCRE, s=1.0):
     """Lanterne de l'avenue : coupe de verre évasée tenue par six côtes, couronne et toit à étages."""
     k = lambda L: [(r * s, h * s * 1.12) for r, h in L]
@@ -342,9 +347,16 @@ def _lanterne_ronde(mb, x, y, z, mat=OCRE, s=1.0):
             for i in range(14):
                 with mb.at(0, 0, 0, rz=360 * (i + 0.5) / 14):
                     R, z0, e = 0.180 * s, 0.334 * s * 1.12, 0.005 * s
-                    L = [(-0.026, 0.0), (0.026, 0.0), (0.021, 0.016), (0.012, 0.022), (0.009, 0.036), (0.0, 0.044), (-0.009, 0.036), (-0.012, 0.022), (-0.021, 0.016)]
-                    mb.raw([(R + e + 0.10 * b * s, a * s, z0 + b * s) for a, b in L] + [(R - e + 0.10 * b * s, a * s, z0 + b * s) for a, b in L],
-                           [tuple(range(9)), tuple(reversed(range(9, 18)))] + [(j, 9 + j, 9 + (j + 1) % 9, (j + 1) % 9) for j in range(9)], [mat] * 11)
+                    D = [(0.019, 0.0), (0.0235, 0.007), (0.0225, 0.015), (0.0155, 0.0205), (0.0150, 0.027), (0.0125, 0.0345), (0.0065, 0.041)]      # feuille moulée : deux lobes, une pointe ronde, le milieu bombé
+                    L = D + [(0.0, 0.0445)] + [(-a, b) for a, b in reversed(D)]
+                    m = len(L)
+                    V = [(R + 0.10 * b * s, a * s, z0 + b * s) for a, b in L] + [(R + e * 0.8 + 0.10 * b * s, a * 0.80 * s, z0 + (0.0 if b == 0 else 0.0015 + b * 0.93) * s) for a, b in L]
+                    V += [(R + e * 1.7 + 0.10 * b * s, 0.0, z0 + b * s) for b in (0.0, 0.016, 0.034)]
+                    c0, c1, c2 = 2 * m, 2 * m + 1, 2 * m + 2
+                    F = [tuple(reversed(range(m)))] + [(j, j + 1, m + j + 1, m + j) for j in range(m - 1)]
+                    F += [(m + j, m + j + 1, c0 if j == 0 else c1 if j < 4 else c2) for j in range(m // 2)] + [(m + j, m + j + 1, c2 if j < m - 5 else c1 if j < m - 2 else c0) for j in range(m // 2, m - 1)]
+                    F += [(c0, m + 1, c1), (c1, m + 4, c2), (c1, c2, 2 * m - 5), (c0, c1, 2 * m - 2)]
+                    brut_(mb, V, F, mat)
         mb.lathe(k([(0.014, 0.0), (0.014, 0.10)]), mat, seg=8, cap0=False)
         mb.lathe(k([(0.014, 0.10), (0.018, 0.112), (0.027, 0.128), (0.033, 0.146), (0.0345, 0.163), (0.032, 0.182), (0.025, 0.199), (0.014, 0.210), (0.0, 0.215)]), "TN_Light_Emissive", seg=20, cap0=False)      # ampoule
 
@@ -719,6 +731,7 @@ def fontaine_place(mb):
     mb.lathe([(1.5, 0), (1.5, 0.48), (1.58, 0.50), (1.58, 0.58), (1.30, 0.58), (1.30, 0.30)], "TN_Tile_Deco", seg=8, smooth=False, cap1=False)
     mb.lathe([(1.60, 0.50), (1.60, 0.59), (1.28, 0.59), (1.28, 0.50)], "TN_Marble_White", seg=8, smooth=False, cap0=False, cap1=False)
     mb.lathe([(1.32, 0.42), (0.0, 0.42)], "TN_Water", seg=8, smooth=False, cap0=False, cap1=False)
+    mb.lathe([(1.32, 0.30), (0.0, 0.30)], "TN_Tile_Blue", seg=8, smooth=False, cap0=False, cap1=False)      # fond, vu à travers l'eau du jeu
     mb.lathe([(0.22, 0.2), (0.22, 0.5), (0.12, 0.58), (0.11, 0.95), (0.20, 1.02), (0.58, 1.12), (0.62, 1.17), (0.55, 1.15), (0.10, 1.08), (0.07, 1.35), (0.13, 1.42), (0.26, 1.48), (0.24, 1.50), (0.04, 1.48), (0.03, 1.62), (0.0, 1.66)], "TN_Marble_White", seg=16, cap0=False)
     mb.lathe([(0.52, 1.145), (0.0, 1.145)], "TN_Water", seg=14, cap0=False, cap1=False)
 

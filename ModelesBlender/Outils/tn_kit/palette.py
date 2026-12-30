@@ -206,6 +206,7 @@ MATIERES = {
     "TN_Fabric_Linen": _m("M_Fabric_Linen", "Fabric_Linen", (0.86, 0.80, 0.70), rug=0.9),
     "TN_Fabric_Pink": _m("M_Fabric_Pink", "Fabric_Linen", (0.80, 0.42, 0.48), rug=0.9),
     "TN_Fabric_Sky": _m("M_Fabric_Sky", "Fabric_Linen", (0.45, 0.66, 0.80), rug=0.9),
+    "TN_Linen_White": _m("M_Linen_White", "Fabric_Canvas", (0.74, 0.73, 0.69), rug=0.5), "TN_Linen_Red": _m("M_Linen_Red", "Fabric_Canvas", (0.56, 0.10, 0.09), rug=0.5),      # linge mouillé
     "TN_Towel": _m("M_Fabric_Towel", "Fabric_Towel", (0.80, 0.30, 0.16), rug=0.95),
     "TN_Rug": _m("M_Rug", "Rug", rug=0.95), "TN_Rug_Pattern": _m("M_Rug_Pattern", "Rug_Pattern", rug=0.95),
     # --- vannerie, corde, carton --- #
@@ -227,7 +228,7 @@ MATIERES = {
     "TN_Leaf_Dead": _m("M_Leaf_Dead", "Leaf_Oval", (1.05, 0.50, 0.55), rug=0.9),
     "TN_Petal_White": _m("M_Petal_White", "Flower", (1.15, 1.18, 1.25), rug=0.7),
     "TN_Agave": _m("M_Agave", "Plastic_Dark", (0.24, 0.36, 0.27), rug=0.55), "TN_Cactus": _m("M_Cactus", "Plastic_Dark", (0.20, 0.33, 0.14), rug=0.65),
-    "TN_Soil": _m("M_Soil", "Sand", (0.38, 0.27, 0.20), rug=0.95), "TN_Huile": _m("M_Huile", None, (0.62, 0.42, 0.10), rug=0.05, alpha=0.8), "TN_The": _m("M_The", None, (0.55, 0.38, 0.10), rug=0.05, alpha=0.8), "TN_Charbon": _m("M_Charbon", "Ice", (0.20, 0.19, 0.185), rug=0.9), "TN_Water": _m("M_Water", None, (0.12, 0.30, 0.32), rug=0.05, alpha=0.6),
+    "TN_Soil": _m("M_Soil", "Sand", (0.38, 0.27, 0.20), rug=0.95), "TN_Water_Soap": _m("M_Water_Soap", None, (0.45, 0.53, 0.55), rug=0.08, alpha=0.9), "TN_Huile": _m("M_Huile", None, (0.62, 0.42, 0.10), rug=0.05, alpha=0.8), "TN_The": _m("M_The", None, (0.55, 0.38, 0.10), rug=0.05, alpha=0.8), "TN_Charbon": _m("M_Charbon", "Ice", (0.20, 0.19, 0.185), rug=0.9), "TN_Water": _m("M_Water", None, (0.12, 0.30, 0.32), rug=0.05, alpha=0.6),
     # --- nourriture (étals) : relief et grain d'une peau, couleur unie --- #
     "TN_Food_Orange": _m("M_Food_Orange", "Plastic_Dark", (0.90, 0.38, 0.05), rug=0.5), "TN_Food_Red": _m("M_Food_Red", "Plastic_Dark", (0.62, 0.06, 0.05), rug=0.35),
     "TN_Food_Green": _m("M_Food_Green", "Plastic_Dark", (0.20, 0.38, 0.08), rug=0.5), "TN_Food_Yellow": _m("M_Food_Yellow", "Plastic_Dark", (0.86, 0.66, 0.10), rug=0.5),
@@ -246,7 +247,7 @@ for _r in RAMEAUX:                                                      # rameau
 # objets scannés (cuire_scans.py) : clé -> (scan, couleur de remplacement, seulement la peinture verte)
 SCANS = {"TN_Scan_" + n: (n, None, False) for n in ("clim", "clim_rouille", "fut", "carton", "ciment", "tele", "pneu", "ardoise", "sac", "chaise", "chaise_b", "borne", "citron", "pomme", "figue", "oignon", "pasteque", "pain", "ballon", "pot_a", "pot_b", "pot_c", "pot_bleu", "jerrican", "balai", "canon", "panier", "panier_b", "pelle", "caillou", "caillou_b", "rocher", "caisse_plastique", "etagere", "poissons", "journaux", "cartes", "produits")}
 SCANS.update({"TN_Scan_canape": ("canape", (0.31, 0.19, 0.13), False), "TN_Scan_armoire": ("armoire", (0.60, 0.61, 0.58), True), "TN_Scan_armoire_Creme": ("armoire", (0.84, 0.82, 0.74), True)})
-SCANS.update({"TN_Scan_orange": ("citron", (0.98, 0.55, 0.08), False), "TN_Scan_melon": ("citron", (0.93, 0.76, 0.22), False), "TN_Scan_tomate": ("pomme", (0.78, 0.15, 0.09), False), "TN_Scan_figue_mure": ("figue", (0.84, 0.43, 0.16), False), "TN_Scan_figue_violette": ("figue", (0.30, 0.15, 0.24), False), "TN_Scan_oignon": ("oignon", (0.74, 0.43, 0.17), False), "TN_Scan_piment": ("figue", (0.17, 0.33, 0.11), False)})
+SCANS.update({"TN_Scan_gravat": ("rocher", (0.52, 0.49, 0.44), False), "TN_Scan_orange": ("citron", (0.98, 0.55, 0.08), False), "TN_Scan_melon": ("citron", (0.93, 0.76, 0.22), False), "TN_Scan_tomate": ("pomme", (0.78, 0.15, 0.09), False), "TN_Scan_figue_mure": ("figue", (0.84, 0.43, 0.16), False), "TN_Scan_figue_violette": ("figue", (0.30, 0.15, 0.24), False), "TN_Scan_oignon": ("oignon", (0.74, 0.43, 0.17), False), "TN_Scan_piment": ("figue", (0.17, 0.33, 0.11), False)})
 SCANS.update({f"TN_Scan_pot_{c}": (n, t, False) for c, n, t in (("vert", "pot_a", (0.16, 0.36, 0.24)), ("ocre", "pot_b", (0.80, 0.52, 0.20)), ("terre", "pot_c", (0.72, 0.38, 0.24)), ("ciel", "pot_a", (0.30, 0.55, 0.74)))})
 SCANS.update({f"TN_Scan_jerrican_{c}": ("jerrican", t, False) for c, t in (("Jaune", (0.86, 0.66, 0.12)), ("Bleu", (0.16, 0.34, 0.62)))})
 for _n in ("chaise", "chaise_b"):

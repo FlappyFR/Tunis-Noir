@@ -104,19 +104,25 @@ def toile(mb, x0, x1, prof, mat, creux=0.0, lambrequin=0.0, feston=0, part=1.0, 
     d = lambda u: lambrequin * (1.0 if not feston else 0.72 + 0.28 * abs(math.sin(PI * u * feston)))
     s = 1 if P[0][0] >= yb else -1                                       # le bord avant regarde du côté de la rue
     b = ts.nappe("lambrequin", lambda u, v: (x0 + (x1 - x0) * u, yb - s * (0.012 * v + 0.012 * v * math.sin(2 * PI * u * W / 0.42 + ph[0] + 0.8 * math.sin(5 * u))), zb - d(u) * v),
-                 lambda u, v: v == 0.0, ampleur=(1.025, 1.0), ourlets="hbgd", borne=lambda x: np.stack([x[:, 0], np.clip(x[:, 1], yb - 0.034, yb + 0.034), x[:, 2]], 1), raideur=1.6, pas=0.10)
+                 lambda u, v: v == 0.0, ampleur=(1.025, 1.0), ourlets="hbgd", borne=lambda x: np.stack([x[:, 0], np.clip(x[:, 1], yb - 0.034, yb + 0.034), x[:, 2]], 1), raideur=1.6, pas=0.10, fin=0.02 if feston else None)
     if mb.lod == 0:
-        nc = feston * 4 if feston else max(6, round(W / 0.1))
-        while nc * 4 + (nc * 2 if feston else 0) > 0.42 * 600 * part and nc > feston * 2:
+        nc = feston * 10 if feston else max(6, round(W / 0.1))
+        while nc * 4 + (nc * 2 if feston else 0) > (0.75 if feston else 0.42) * 600 * part and nc > feston * 2:
             nc -= feston or 1
         pris = nc * 4 + (nc * 2 if feston else 0)
         mb.tissu(b, mat, part=0.2 * part, colonnes=nc, rangs=2, vent="lambrequin")
         if feston:                                                        # galon cousu qui suit chaque feston, d'une autre toile
-            mb.tissu(ts.bande(b, lambda u: 1 - 0.018 / d(u), 0.0030), "TN_Fabric_White" if mat != "TN_Fabric_White" else "TN_Fabric_Beige", part=0.05, colonnes=nc, rangs=1, vent="lambrequin", lod_max=0)
-        mb.tissu(a, mat, part=min(0.8 * part, part - pris / 600))
+            mb.tissu(ts.bande(b, lambda u: 1 - 0.018 / d(u), 0.0065), "TN_Fabric_White" if mat != "TN_Fabric_White" else "TN_Fabric_Beige", part=0.05, colonnes=nc, rangs=1, vent="lambrequin", lod_max=0)
+        pa = 0.8 * part if feston else min(0.8 * part, part - pris / 600)
+        mb.tissu(a, mat, part=pa, vent="toile")
+        if W > 1.0 and lambrequin:                                        # ourlets des côtés et recouvrement des lés : ce qui dit que la toile est cousue
+            nl = max(2, round(W / 0.8))
+            for u0, u1 in [(0.0, 0.038 / W), (1 - 0.038 / W, 1.0)] + [(k / nl - 0.011 / W, k / nl + 0.011 / W) for k in range(1, nl)]:
+                mb.tissu(ts.couture(a, u0, u1), mat, part=0.05, colonnes=2, rangs=ts.decoupe(a, 0, pa)[1], vent="toile", lod_max=0)
     else:
         mb.tissu(b, mat, part=0.2 * part, vent="lambrequin")
         mb.tissu(a, mat, part=0.8 * part)
+    return a
 
 
 def _pente(P):

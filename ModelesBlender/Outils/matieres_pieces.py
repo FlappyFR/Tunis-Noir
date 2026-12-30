@@ -34,10 +34,10 @@ PLUS = {
     "TN_Plaster_Patch": dict(gain=1.18), "TN_Concrete": dict(gain=1.05), "TN_Wood_Dark": dict(gain=0.62), "TN_Wood_Raw": dict(gain=1.25), "TN_Plastic_White": dict(teinte=(0.88, 0.86, 0.80)),
     # rideaux et volets roulants : les lames sont de vraies tôles bombées, elles prennent la bande de leur matière (rouille aux creux, reflets le long de la lame)
     "TN_Shutter_Steel": dict(base="Trim_Metal_Nu"), "TN_Shutter_Steel_Blue": dict(base="Trim_Metal_Peint", teinte=(0.20, 0.36, 0.55)), "TN_Shutter_Steel_White": dict(base="Trim_Metal_Peint"), "TN_Shutter_Rusty": dict(base="Trim_Rouille"),
-    "TN_Alu_Coffre": dict(base="Trim_Metal_Nu", classe="lisse", teinte=(0.90, 0.91, 0.93), rug=-0.16),
+    "TN_Alu_Coffre": dict(base="Trim_Metal_Nu", classe="lisse", teinte=(0.84, 0.85, 0.86), rug=0.05),
     "TN_Shutter_Alu": dict(base="Trim_Metal_Peint"), "TN_Shutter_PVC": dict(base="Trim_Lisse", classe="lisse"),
     "TN_Metal_Clim": dict(rug=-0.17),                                     # laque d'usine : satinée, elle garde un reflet
-    "TN_Plastic_Blue": dict(rug=-0.13),
+    "TN_Plastic_Blue": dict(rug=-0.13), "TN_Linen_White": dict(rug=-0.16), "TN_Linen_Red": dict(rug=-0.16),      # linge mouillé : plus foncé, il luit
     "TN_Agave": dict(rug=0.12), "TN_Cactus": dict(rug=0.18),
 }
 FAIT = {}
@@ -84,7 +84,7 @@ USE = {
     "plante": (None, 1.0, 0.9, 0.0, 0.0, 0.70, 0.0, 0.05), "brut": (None, 1.0, 0.9, 0.0, 0.0, 0.65, 0.40, 0.18),
 }
 EPAISSEUR = {"metal": 0.0010, "bois": 0.0015, "mineral": 0.0030}            # mètres : plusieurs couches de peinture, un enduit de 3 mm
-LIQUIDES = {"TN_Water": (0.02, 0.07, 0.07), "TN_Huile": (0.34, 0.15, 0.02), "TN_The": (0.25, 0.13, 0.02)}
+LIQUIDES = {"TN_Water": (0.02, 0.07, 0.07), "TN_Water_Soap": (0.17, 0.25, 0.27), "TN_Huile": (0.34, 0.15, 0.02), "TN_The": (0.25, 0.13, 0.02)}
 SANS_PEINTURE = {"Trim_Metal_Nu", "Trim_Rouille", "Trim_Bois_Brut", "Trim_Beton", "Trim_Pierre", "Trim_Marbre"}
 PAR_NATURE = {"Trim_Rouille", "Trim_Bois_Brut", "Trim_Beton", "Trim_Pierre", "Trim_Marbre", "Shutter_Rusty", "Corrugated_Old"}      # rien dessous : rouillé, brut ou massif par nature
 SANS_ROUILLE = {"TN_Metal_Brass", "TN_Net"}
@@ -118,7 +118,7 @@ def _plis(n, carte, ext, k=1.0):
     return t.outputs[0]
 
 
-FORGE = {"TN_Metal_Dark": (0.105, 0.031, 0.00058), "TN_Metal_Brown": (0.075, 0.022, 0.00070), "TN_Metal_Gold": (0.075, 0.022, 0.00052)}      # taille des creux et du grain (m, pour une image), profondeur (m)
+FORGE = {"TN_Metal_Dark": (0.105, 0.031, 0.00058), "TN_Metal_Brown": (0.075, 0.022, 0.00070), "TN_Metal_Gold": (0.045, 0.014, 0.00026)}      # taille des creux et du grain (m, pour une image), profondeur (m)
 
 
 def _finir(n, b, L, i, c, fort=1.0, poussiere=None):
@@ -134,16 +134,22 @@ def _finir(n, b, L, i, c, fort=1.0, poussiere=None):
         f.node.label = "Occlusion finale"
     s = sorte(i)
     I = grp(n, groupes.intensite()).outputs                               # usure de l'objet, de 0 (propre) à 1
-    toile = s == "tissu" and i["base"].startswith("Fabric_") and i["base"] != "Fabric_Towel"
+    toile = s == "tissu" and i["base"].startswith("Fabric_") and i["base"] != "Fabric_Towel" and "Linen" not in i["cle"]
     if toile:                                                            # toile dehors : passée au soleil par plages, coulures de pluie dans la pente
         geo, xyz = n._n("ShaderNodeNewGeometry"), n._n("ShaderNodeSeparateXYZ")
         n._l(geo.outputs["Normal"], xyz.inputs[0])
-        pale = n.math("ADD", n.math("MULTIPLY", n.pas(xyz.outputs[2], 0.05, 0.80), 0.26), n.math("MULTIPLY", bruit(n, 2.3, canal=1), 0.12))      # le dessus pâlit, ce qui pend reste vif ; jamais de taches à bord net
+        pale = n.math("ADD", n.math("ADD", 0.20, n.math("MULTIPLY", n.pas(xyz.outputs[2], 0.05, 0.80), 0.09)), n.math("MULTIPLY", bruit(n, 2.3, canal=1), 0.12))      # le dessus pâlit, ce qui pend reste vif ; jamais de taches à bord net
         c = n.mix(n.math("MULTIPLY", pale, n.mixf(I["Base"], 0.35, 1.0)), c, n.mix(1.0, n.mix(0.18, c, (0.62, 0.58, 0.52)), (1.18, 1.14, 1.08), "MULTIPLY"))
         c = n.mix(n.math("MULTIPLY", n.pas(bruit(n, 0.42, canal=1, fil=0.13), 0.47, 0.80), n.math("MULTIPLY", I["Douce"], 0.42)), c, n.mix(1.0, c, (0.50, 0.45, 0.37), "MULTIPLY"))
         creux = _plis(n, "Creux", "jpg")                                 # la poussière et l'eau sale restent au fond des plis, la crête passe au soleil
         tendu = n.pas(bruit(n, 1.9, canal=1), 0.10, 0.95)                # ici la toile est tendue, là elle fait des plis : jamais une tôle ondulée
         c = n.mix(n.math("MULTIPLY", n.math("MULTIPLY", n.math("SUBTRACT", 1.0, n.pas(creux, 0.80, 1.0)), n.mixf(tendu, 0.03, 0.13)), I["Douce"]), c, n.mix(1.0, c, (0.62, 0.58, 0.52), "MULTIPLY"))
+        tache = bruit(n, 1.15, canal=2)                                  # auréoles de pluie : un bord brun net, l'intérieur à peine plus sombre
+        bord_ = n.math("SUBTRACT", 1.0, n.pas(n.math("ABSOLUTE", n.math("SUBTRACT", tache, 0.66)), 0.004, 0.022))
+        aur = n.math("ADD", n.math("MULTIPLY", bord_, 0.34), n.math("MULTIPLY", n.pas(tache, 0.655, 0.675), 0.13))
+        c = n.mix(n.math("MULTIPLY", aur, I["Douce"], borne=True), c, n.mix(1.0, c, (0.52, 0.44, 0.35), "MULTIPLY"))
+        fond_ = n.math("SUBTRACT", 1.0, n.pas(_plis(n, "Froisse", "png", 0.60), 0.18, 0.46))      # crasse au creux des plis cassés
+        c = n.mix(n.math("MULTIPLY", n.math("MULTIPLY", fond_, n.mixf(tendu, 0.12, 0.34)), I["Douce"]), c, n.mix(1.0, c, (0.60, 0.55, 0.48), "MULTIPLY"))
     des, gain, dr, eca, halo, cra, eau, pou = USE[s]
     trace = filets = None
     if s in ("metal", "lisse") and i["cle"] not in ("TN_Screen_Off",):       # panneaux lisses dehors : traînées de pluie
@@ -221,7 +227,7 @@ def _finir(n, b, L, i, c, fort=1.0, poussiere=None):
     x = n._n("ShaderNodeNormalMap")
     fruit = i["base"].startswith("Tas_") and "Brique" not in i["base"]
     x.inputs["Strength"].default_value = 0.72 if fruit else 1.0
-    relief = n.mix(0.72, L("Normal"), (0.5, 0.5, 1.0)) if i["genre"] == "lumiere" else n.mix(0.30, L("Normal"), (0.5, 0.5, 1.0)) if i["cle"] == "TN_Metal_Clim" else n.mix(0.82, L("Normal"), (0.5, 0.5, 1.0)) if i["cle"] == "TN_Alu_Coffre" else L("Normal")      # plexiglas et tôle laquée d'usine : plaques lisses
+    relief = n.mix(0.72, L("Normal"), (0.5, 0.5, 1.0)) if i["genre"] == "lumiere" else n.mix(0.45, L("Normal"), (0.5, 0.5, 1.0)) if i["cle"] == "TN_Metal_Clim" else n.mix(0.60, L("Normal"), (0.5, 0.5, 1.0)) if i["cle"].startswith("TN_Plastic_") else n.mix(0.82, L("Normal"), (0.5, 0.5, 1.0)) if i["cle"] == "TN_Alu_Coffre" else L("Normal")      # plexiglas et tôle laquée d'usine : plaques lisses
     n._l(relief, x.inputs["Color"])
     if fond is not None:                                                  # sous l'écaille, on touche la rouille, le bois ou le mortier : deux repères différents, on mélange les directions
         y = n._n("ShaderNodeMix")
@@ -252,7 +258,7 @@ def _finir(n, b, L, i, c, fort=1.0, poussiere=None):
     if toile:                                                            # vrais plis, relevés sur une toile simulée
         y = n._n("ShaderNodeBump")
         y.inputs["Strength"].default_value, y.inputs["Distance"].default_value = 1.0, groupes.fiche("_Plis")["profondeur_mm"] / 1000 * PLIS
-        n._l(n.math("ADD", n.math("ADD", n.math("MULTIPLY", n.math("SUBTRACT", _plis(n, "Hauteur", "png"), 0.35), n.mixf(tendu, 0.18, 0.60)), n.math("MULTIPLY", n.math("SUBTRACT", _plis(n, "Hauteur", "png", 0.42), 0.35), n.mixf(tendu, 0.05, 0.18))), n.math("MULTIPLY", bruit(n, 0.62, canal=1, fil=0.8), 0.40)), y.inputs["Height"])      # grands plis, et plis fins qui partent des points d'attache
+        n._l(n.math("ADD", n.math("ADD", n.math("MULTIPLY", n.math("SUBTRACT", _plis(n, "Hauteur", "png"), 0.35), n.mixf(tendu, 0.18, 0.60)), n.math("MULTIPLY", n.math("SUBTRACT", _plis(n, "Froisse", "png", 0.60), 0.5), n.mixf(tendu, 0.55, 1.15))), n.math("MULTIPLY", bruit(n, 0.62, canal=1, fil=0.8), 0.40)), y.inputs["Height"])      # grands plis mous, et plis cassés à arêtes
         n._l(x_sortie, y.inputs["Normal"])
         x_sortie = y.outputs[0]
     n._l(x_sortie, b.inputs["Normal"])
@@ -278,6 +284,9 @@ def _traverser(n, b, o):
     n._l(t.outputs[0], y.inputs["Height"])
     n._l(b.inputs["Normal"].links[0].from_socket, y.inputs["Normal"])
     n._l(y.outputs[0], b.inputs["Normal"])
+    c = b.inputs["Base Color"].links[0].from_socket                       # la crasse reste dans les ourlets et les coutures, là où la toile est double
+    q = n.math("MULTIPLY", n.math("SUBTRACT", 1.0, n.pas(t.outputs[0], 0.30, 0.75)), n.math("MULTIPLY", grp(n, groupes.intensite()).outputs["Douce"], n.mixf(bruit(n, 0.5, canal=2), 0.10, 0.60)), borne=True)
+    n._l(n.mix(q, c, n.mix(1.0, c, (0.56, 0.50, 0.42), "MULTIPLY")), b.inputs["Base Color"])
     d, m = n._n("ShaderNodeBsdfTranslucent"), n._n("ShaderNodeMixShader")
     n._l(b.inputs["Base Color"].links[0].from_socket, d.inputs["Color"])
     n._l(y.outputs[0], d.inputs["Normal"])
@@ -317,10 +326,10 @@ def materiau(cle):
         sale = n.math("MULTIPLY", L("Salete"), grp(n, groupes.intensite()).outputs["Douce"], borne=True)      # crasse et pluie sèche : carte à part, réglée par l'usure de l'objet
         depoli = cle == "TN_Glass_Frosted"
         if depoli:                                                       # verre de lanterne : la pluie ne laisse qu'un voile
-            sale = n.math("MULTIPLY", sale, 0.50)
+            sale = n.math("MULTIPLY", sale, 0.28)
         n._l(n.mix(sale, (0.93, 0.96, 0.95) if not depoli else (0.92, 0.89, 0.80), (0.52, 0.48, 0.40)), b.inputs["Base Color"])
-        n._l(n.math("ADD", n.math("MULTIPLY_ADD", sale, 0.75, L("Rugosite")), 0.14 if depoli else 0.0, borne=True), b.inputs["Roughness"])
-        n._l(n.math("SUBTRACT", 0.80 if depoli else 1.0, n.math("MULTIPLY", sale, 0.90), borne=True), b.inputs["Transmission Weight"])      # verre opale : blanc laiteux, l'ampoule se devine
+        n._l(n.math("ADD", n.math("MULTIPLY_ADD", sale, 0.75, L("Rugosite")), 0.07 if depoli else 0.0, borne=True), b.inputs["Roughness"])
+        n._l(n.math("SUBTRACT", 0.90 if depoli else 1.0, n.math("MULTIPLY", sale, 0.90), borne=True), b.inputs["Transmission Weight"])      # verre opale : blanc laiteux, l'ampoule se devine
         b.inputs["IOR"].default_value = 1.5
         x = n._n("ShaderNodeNormalMap")
         x.inputs["Strength"].default_value = 0.35 if not depoli else 0.25   # vieux verre étiré : le reflet ondule à peine
@@ -336,6 +345,10 @@ def materiau(cle):
         n._l(L("Normal"), x.inputs["Color"])
         n._l(x.outputs[0], b.inputs["Normal"])
         b.inputs["IOR"].default_value = 1.33
+        if cle == "TN_Water_Soap":                                       # eau de lessive : trouble, avec des îlots de mousse
+            f = n.math("MULTIPLY", n.pas(bruit(n, 0.90, canal=0), 0.46, 0.66), 0.75)
+            n._l(n.mix(f, LIQUIDES[cle], (0.78, 0.80, 0.80)), b.inputs["Base Color"])
+            n._l(n.mixf(f, 0.05, 0.62), b.inputs["Roughness"])
     elif g == "carte":
         plante = "Leaf" in i["base"] or i["base"].startswith("Ram_") or i["base"] == "Flower"
         L = Lecture(n, i["base"], K2, echelle=(i["taille"] or JEUX[i["jeu"]]["taille"]) / groupes.fiche(i["base"])["taille_m"][0])
@@ -432,7 +445,7 @@ def scan(cle):
     c = n.mix(1.0, c, groupes.n_gris(n, oc), "MULTIPLY")
     I = grp(n, groupes.intensite()).outputs
     r, me = L("Rugosite"), L("Metal")
-    if nom == "rocher":                                                  # rocaille d'une fontaine (eau à 42 cm du sol) : pierre mouillée, voile d'algues, dépôt de calcaire au-dessus
+    if cle == "TN_Scan_rocher":                                                  # rocaille d'une fontaine (eau à 42 cm du sol) : pierre mouillée, voile d'algues, dépôt de calcaire au-dessus
         tc, xyz = n._n("ShaderNodeTexCoord"), n._n("ShaderNodeSeparateXYZ")
         n._l(tc.outputs["Object"], xyz.inputs[0])
         h = n.math("ADD", xyz.outputs[2], n.math("MULTIPLY", n.math("SUBTRACT", bruit(n, 0.5, canal=1), 0.5), 0.12))

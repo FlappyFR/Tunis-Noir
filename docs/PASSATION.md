@@ -57,30 +57,14 @@ Tissus (linge, rideaux, bâches, auvents, parasols) :
 
 **« Reçu au contrôle » n'est pas « validé »** : le contrôle regarde la technique, le juge regarde le réalisme.
 
-| Modèle témoin | Dernière note | Ce qu'il faut faire |
-|---|---|---|
-| GARAGE_Front_BlueShutter_SH280x270 | 12 | validé |
-| TERR_Set_StrawSky_4 | 12 | validé |
-| DET_AC_Split_Large | 12 | retouché depuis (coulures) : renoter, photos déjà refaites |
-| FENCE_Gate_DoubleCircles_GD300x200 | 12 | retouché depuis (coulures, métal) : photos + note |
-| WIN_TallWhite_WM120x130 | 12 | retouché depuis : photos + note |
-| SHUT_PersienneFlap_WM120x130 | 11 | photos + note |
-| RAIL_Hearts_Seg050 | 11 | corrigé (métal battu, anneaux) : photos + note |
-| STREET_Lamp_CastIron_3 | 11 | corrigé (fonte, couronne, attaches) : photos + note |
-| PORT_Gear_Anchor | 11 | corrigé (grain, jonction, pattes), **bon en image d'essai** : photos + note |
-| SIGN_LightBox_W260 | 11 | reflets et aluminium corrigés, vus en image. **Reste les taches en nuages bruns** à droite du panneau : à remplacer par des coulures avant de renoter |
-| SITE_ConcreteMixer | 9 | corrigé (cuve ronde, volant, ciment, boulons), **bon en image d'essai** : photos + note |
-| FACADE_Band_Cornice_Modillions_W300 | 11 (ancienne règle) | corrigé (moulures ondulées, traces d'eau) : photos + note |
-| BALC_Corbels_W300_D100 | 12 (ancienne règle) | corrigé de même : photos + note |
-| DOOR_ArchedBlue_D2150x240 | 12 (ancienne règle) | photos + note |
-| RAIL_Grille_Window_Curved_WM120x130 | 12 (ancienne règle) | photos + note |
-| AWN_Folding_W240 | 10 (ancienne règle) | photos + note |
-| ROOF_Parapet_MerlonsFrieze_Stepped_W100 | 9 (ancienne règle) | corrigé : photos + note |
-| SHOP_Stall_Fruit | jamais noté | **photos prêtes : noter** |
-| LIFE_WashBasin | jamais noté | il manque le lot « propre », puis noter |
-| LAND_Monument_AnchorFountain | jamais noté | reconstruit après ses photos : photos + note |
-| RUIN_CollapsedSlab | jamais noté | bord de dalle corrigé, **pas encore vu en image** : photos + note |
-| PLANT_Palm_Date_H500 | 8 | provisoire, on n'y touche pas |
+**État au 30 décembre 2026, 06:10. Seuil : 11/16 sans aucun 0** (décidé avec l'utilisateur, qui vérifie après coup : **son avis passe avant la note**). Sa page : `docs/Planches_Realistes/VERIFICATION.html`, refaite par `Outils/planche_verif.py`.
+
+- **18 témoins validés sur 21** (notes dans `docs/Preuves/notes.json`).
+- **SHOP_Stall_Fruit** (10) : vrais fruits entiers, photos en cours.
+- **LIFE_WashBasin** (9) : linge simulé (`tissu.froisse`, `tissu.sur_bord`), eau savonneuse `TN_Water_Soap`, photos en cours.
+- **AWN_Folding_W240** (9) : plis cassés, festons ronds, auréoles, photos en cours.
+- PLANT_Palm_Date_H500 : provisoire, on n'y touche pas.
+- Retouchés après leur note, à revoir en image à la reconstruction : climatiseur, corniche, balcon, porte bleue, fontaine, dalle, garage, terrasse.
 
 L'historique complet, avec les défauts relevés, est dans `Docs/Preuves/notes.json`.
 
@@ -105,10 +89,10 @@ Le PC n'a qu'une puce graphique intégrée (AMD). Une photo Cycles prend 13 à 2
 ## 6. La suite, dans l'ordre
 
 1. Faire noter SHOP_Stall_Fruit et DET_AC_Split_Large (photos prêtes).
-2. Finir les photos officielles : `bash $T/lot3.sh 2300`. Le script reprend tout seul là où il en était, d'après `faites.txt`.
-3. Faire noter, corriger, renoter jusqu'à 12 sans aucun 0.
+2. Photos : `bash $T/lot5.sh FAMILLE:NOM …` (cinq photos pour le juge, 800 px, 24 échantillons ; un verrou empêche deux Blender en même temps ; reprend d'après `f4.txt`). Les trois autres preuves après validation : `VUES=fil,sans,propre3`.
+3. Faire noter, corriger, renoter jusqu'à **11** sans aucun 0.
 4. Donner à l'utilisateur une **nouvelle heure de fin** : promise après ce tour de notes.
-5. Couper le réglage d'usure en deux. Cela change `Usure.blend` : relancer `faire_usure.py`, puis **toute** la bibliothèque et le contrôle.
+5. Couper le réglage d'usure en deux : **le changement est écrit et essayé sur une copie**, `atelier/etape5.py`, à lancer quand aucun Blender ne tourne. Cela change `Usure.blend` : relancer `faire_usure.py`, puis **toute** la bibliothèque et le contrôle.
 6. Étendre à toutes les familles, planches dans `Docs/Planches_Realistes/`, corriger les plus faibles.
 7. Ajouter les **imperfections** décrites dans `Docs/JOURNAL.md` (« Imperfections à ajouter »).
 8. **Commerces réels** : `Docs/Cartes/commerces_ouverts.csv` (253 lieux, sans noms) n'est **pas encore lu par Unity**. À brancher dans `Usages.Decider`, après la carte et avant les corrections de l'équipe, en gardant la forme du bâtiment (commerce au rez-de-chaussée, logements au-dessus). Ignorer « faible ». L'utilisateur peut répondre rue par rue à partir de `Docs/Cartes/A_VERIFIER.md` : noter ses réponses dans `Docs/Cartes/corrections.csv`.

@@ -1,0 +1,12 @@
+{
+ "nom": "_Plis froissés",
+ "taille_m": [
+  1.111,
+  1.111
+ ],
+ "profondeur_mm": 21.19,
+ "sources": [
+  "simulation de tissu (cuire_froisse.py)"
+ ],
+ "note": "répétée en miroir"
+}

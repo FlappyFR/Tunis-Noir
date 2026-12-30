@@ -351,6 +351,7 @@ def monument(mb, kind):
         mb.lathe([(2.41, 0.495), (2.485, 0.51), (2.50, 0.53), (2.50, 0.60), (2.485, 0.62), (2.17, 0.62), (2.15, 0.60), (2.15, 0.50)], "TN_Marble_White", seg=72, cap0=False, cap1=False)
         mb.lathe([(2.155, 0.505), (2.155, 0.20)], "TN_Tile_Blue", seg=72, cap0=False, cap1=False)
         mb.lathe([(2.16, 0.42), (0.0, 0.42)], "TN_Water", seg=32, cap0=False, cap1=False)
+        mb.raw([(2.17 * math.cos(2 * PI * i / 32), 2.17 * math.sin(2 * PI * i / 32), 0.20) for i in range(32)], [tuple(range(32))], ["TN_Tile_Blue"])      # fond du bassin : l'eau du jeu sera transparente
         r = rnd_de("rocher ancre")                                             # rocaille : blocs posés les uns sur les autres
         for i in range(17):
             a, q = 2.39996 * i, (0.78, 0.50, 0.12)[(i > 7) + (i > 13)]

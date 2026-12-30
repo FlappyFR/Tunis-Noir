@@ -53,7 +53,7 @@ def ouvrir(px=1000, ech=48):
     else:
         p.compute_device_type = "NONE"
         sc.cycles.device = "CPU"
-    sc.render.use_persistent_data = os.environ.get("TN_GARDE", "0") == "1"      # garde la scène en mémoire d'une photo à l'autre
+    sc.cycles.denoising_use_gpu = os.environ.get("TN_DEBRUIT_GPU", "0") == "1"
     if os.environ.get("TN_EEVEE") == "1":                                 # photos d'essai rapides ; les photos du juge restent en Cycles
         eevee(sc, ech)
     return sc

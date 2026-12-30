@@ -7,6 +7,7 @@ import math
 from mathutils import Matrix, Vector
 
 from .aides import brut, cercle, fer, rnd_de
+from . import tissu as ts
 from .core import MB
 
 PI = math.pi
@@ -59,7 +60,7 @@ def _n2(r):
     return lambda x, y: sum(a * math.sin(x * p + y * q + d) for p, q, d, a in L) / s
 
 
-def monticule(mb, nom, RX, RY, h, mat, n=26, m=8, rude=0.06, pointe=1.0, z0=0.0, crete=0.0):
+def monticule(mb, nom, RX, RY, h, mat, n=26, m=8, rude=0.06, pointe=1.0, z0=0.0, crete=0.0, dechire=0.0):
     """Tas de matière : pente régulière, sommet arrondi, pied qui s'étale, bords et surface irréguliers. Image posée vue de dessus, en mètres."""
     r = rnd_de("mont" + nom)
     b, c = _n2(r), _n2(r)
@@ -71,6 +72,7 @@ def monticule(mb, nom, RX, RY, h, mat, n=26, m=8, rude=0.06, pointe=1.0, z0=0.0,
             t = i / mm
             a = 2 * PI * j / nn
             q = t ** 0.92 * (1 + (pied[(j * (n // nn)) % n] - 1) * t)
+            q *= 1 + dechire * max(0.0, t - 0.45) / 0.55 * c(5.1 * math.cos(a) + 2.0 * t, 5.1 * math.sin(a))      # pied qui s'éparpille : jamais un disque
             x, y = RX * q * math.cos(a), RY * q * math.sin(a)
             dx = crete * RX * (1 - t)
             z = h * (1 - math.sqrt(t * t + 0.018) / math.sqrt(1.018)) ** (1.18 * pointe) * (1 + 0.10 * c(x * 0.9, y * 0.9) * (1 - t))
@@ -150,11 +152,12 @@ def eparpille(mb, nom, RX, RY, h, n, t0, t1, mats, plat=0.45, bord=0.15):
         a, q = 2.39996 * i + r.uniform(-0.3, 0.3), math.sqrt((i + 0.6) / n) * (1 + bord)
         s = r.uniform(t0, t1) * r.choice((0.5, 0.7, 1.0, 1.15)) * (1.15 - 0.35 * q)
         z = max(0.0, h * (1 - q) - 0.25 * s) if q < 1 else 0.0
+        m = mats[i % len(mats)]
+        if m.startswith("TN_Scan_"):                                          # vraie pierre scannée, posée à plat : rien ne descend sous le sol
+            with mb.at(RX * q * math.cos(a), RY * q * math.sin(a), z, rz=r.uniform(0, 360)):
+                mb.scan(m, (s, s * r.uniform(0.65, 0.95), s * r.uniform(0.45, 0.70)), fin=1 if s > 0.11 else 2)
+            continue
         with mb.at(RX * q * math.cos(a), RY * q * math.sin(a), z, rz=r.uniform(0, 360), rx=r.uniform(-24, 24) * (q < 1), ry=r.uniform(-24, 24) * (q < 1)):
-            m = mats[i % len(mats)]
-            if m.startswith("TN_Scan_"):                                      # vraie pierre scannée
-                mb.scan(m, (s, s * r.uniform(0.65, 0.95), s * r.uniform(0.45, 0.70)))
-                continue
             if m in ("TN_Brique_Stries", "TN_Brick_Old") and s > 0.05:    # demi-brique : on reconnaît ses faces d'usine
                 k = max(s, 0.09)
                 tesson(mb, r, k, min(0.105, k * 0.62), min(0.062, k * 0.42), m, brique=True)
@@ -379,7 +382,7 @@ def tranche(mb, contour, e, dessus, coeur, nom, casse, pas=0.16, rude=0.035):
     r = rnd_de("tranche" + nom)
     g, h = _n2(r), _n2(r)
     pas = (0.075, 0.15, 0.30)[mb.lod]
-    H = ((1.0, 0.84, 0.80, 0.52, 0.24, 0.0), (1.0, 0.82, 0.45, 0.0), (1.0, 0.0))[mb.lod]      # chape sous les carreaux, puis béton
+    H = ((1.0, 0.925, 0.80, 0.52, 0.24, 0.0), (1.0, 0.92, 0.45, 0.0), (1.0, 0.0))[mb.lod]      # chape sous les carreaux, puis béton
     S, s = [], 0.0
     N = len(contour)
     nor = []
@@ -403,8 +406,8 @@ def tranche(mb, contour, e, dessus, coeur, nom, casse, pas=0.16, rude=0.035):
             w = 0.0 if u >= s else u                                          # la boucle se referme sur elle-même
             z = q * e
             d = 1.5 * g(w * 2.3, 1.7) + 0.8 * h(w * 7.0, z * 9.0) + 0.55 * g(w * 17.0, z * 21.0 + 5.0)      # grandes morsures, creux moyens, grain
-            d = (d * rude - (0.030 if q < 0.82 else 0.0) * (0.6 + 0.8 * abs(h(w * 3.1, 4.0)))) * c      # le béton a lâché sous la chape
-            dz = c * 0.05 * e * h(w * 9.0, q * 3.0) if 0 < q < 1 else 0.0
+            d = (d * rude - (0.030 if q < 0.82 else 0.012 if q < 0.95 else 0.0) * (0.6 + 0.8 * abs(h(w * 3.1, 4.0)))) * c      # le béton a lâché sous la chape
+            dz = c * 0.05 * e * h(w * 9.0, q * 3.0) if 0 < q < 1 else c * 0.38 * e * max(0.0, h(w * 4.3, 2.0) + 0.35 * g(w * 13.0, 3.0) - 0.10) if q == 0 else 0.0      # le dessous a sauté par plaques
             l.append((x + nx * d, y + ny * d, z + dz))
         rangs.append(l)
     n = len(S) - 1
@@ -413,7 +416,7 @@ def tranche(mb, contour, e, dessus, coeur, nom, casse, pas=0.16, rude=0.035):
         F = [(g_ * (n + 1) + i + 1, g_ * (n + 1) + i, (g_ + 1) * (n + 1) + i, (g_ + 1) * (n + 1) + i + 1) for i in range(n)]
         U = [[(S[k % (n + 1)][4], V[k][2] * 1.15) for k in f] for f in F]
         for m in sorted({coeur, "TN_Concrete"}):
-            Q = [i for i in range(n) if (coeur if S[i][5] and H[g_] < 0.85 else "TN_Concrete") == m]
+            Q = [i for i in range(n) if (coeur if S[i][5] and H[g_] < 0.95 else "TN_Concrete") == m]
             if Q:
                 pris = sorted({k for i in Q for k in F[i]})
                 num = {k: q for q, k in enumerate(pris)}
@@ -429,10 +432,14 @@ def dalle_tombee(mb):
     """Plancher effondré : un grand pan appuyé sur ses gravats, un morceau brisé devant, fers à béton tordus."""
     def f(mb):
         r = rnd_de("dalle tombée")
-        monticule(mb, "dalle", 0.95, 1.0, 0.62, "TN_Rubble", 34, 10, rude=0.30)
-        D = ("TN_Scan_caillou_b", "TN_Brique_Stries", "TN_Scan_caillou", "TN_Scan_caillou_b", "TN_Brick_Old", "TN_Scan_caillou")
+        monticule(mb, "dalle", 0.95, 1.0, 0.62, "TN_Rubble", 48, 10, rude=0.30, dechire=0.20)
+        D = ("TN_Scan_gravat", "TN_Scan_gravat", "TN_Scan_gravat", "TN_Scan_gravat", "TN_Scan_gravat", "TN_Brick_Old", "TN_Scan_gravat")
         eparpille(mb, "dalle", 1.0, 1.0, 0.45, 26, 0.14, 0.30, D)
-        eparpille(mb, "dalle pied", 1.08, 1.10, 0.10, 30, 0.04, 0.10, D[:4], bord=0.12)      # menus débris : le tas ne s'arrête pas net
+        eparpille(mb, "dalle pied", 1.00, 1.04, 0.03, 44, 0.035, 0.10, ("TN_Scan_gravat",) * 7 + ("TN_Brick_Old",), bord=0.26)      # menus débris : le tas ne s'arrête pas net
+        for i in range(90 if mb.lod == 0 else 0):                             # miettes au ras du sol, tout autour du pied
+            a, q, s = r.uniform(0, 2 * PI), 0.90 + abs(r.gauss(0, 0.17)), r.uniform(0.018, 0.050)
+            with mb.at(0.95 * q * math.cos(a), q * math.sin(a), 0.0, rz=r.uniform(0, 360)):
+                tesson(mb, r, s, s * r.uniform(0.6, 0.9), s * r.uniform(0.45, 0.8), "TN_Rubble", pans=5)
         with mb.at(-0.75, 0.05, 0.05, ry=-23):                                # grand pan, un bord au sol
             c = [(0.0, -0.95), (2.35, -0.92), (2.62, -0.35), (2.30, 0.20), (2.55, 0.90), (0.9, 1.0), (0.0, 0.92)]
             tranche(mb, c, 0.17, "TN_Tile_Cement", "TN_Rubble", "grande", (True, True, True, True, True, False, False))
@@ -441,7 +448,7 @@ def dalle_tombee(mb):
                 x = 2.30 + 0.12 * math.sin(i * 1.9)
                 a, b = r.uniform(-0.10, 0.10), r.uniform(-0.05, 0.28)
                 mb.sweep([(x - 0.10, y, 0.05), (x + 0.16, y + a * 0.2, 0.055), (x + 0.34, y + a * 0.8, 0.02 + b * 0.35), (x + r.uniform(0.44, 0.62), y + a * 2.0, b)], 0.0075, "TN_Rust", seg=5)
-        with mb.at(-1.62, -0.10, 0.145, rx=4, ry=11, rz=8):                    # morceau brisé
+        with mb.at(-1.62, -0.10, 0.062, rx=2, ry=3, rz=8):                    # morceau brisé
             c = [(-0.45, -0.62), (0.40, -0.70), (0.52, 0.05), (0.30, 0.66), (-0.38, 0.52), (-0.56, 0.0)]
             tranche(mb, c, 0.17, "TN_Tile_Cement", "TN_Rubble", "petite", (True,) * 6)
             for i in range(3):
@@ -987,26 +994,14 @@ def linge(mb, nom, RX, RY, h, mat, z):
 def bassine(mb):
     def f(mb):
         mb.lathe([(0.250, 0.006), (0.256, 0.0), (0.262, 0.001), (0.267, 0.006), (0.270, 0.014), (0.296, 0.070), (0.302, 0.073), (0.305, 0.080), (0.327, 0.128), (0.333, 0.131), (0.336, 0.138), (0.343, 0.160),      # deux jonctions moulées
-                  (0.352, 0.186), (0.376, 0.190), (0.383, 0.197), (0.378, 0.205), (0.350, 0.203), (0.341, 0.190), (0.326, 0.158), (0.262, 0.022), (0.0, 0.016)], "TN_Plastic_Blue", seg=48, cap0=True, cap1=False)
-        mb.lathe([(0.322, 0.150), (0.0, 0.150)], "TN_Water", seg=48, cap0=False, cap1=False)
-        with mb.at(-0.06, 0.04, 0):
-            linge(mb, "a", 0.20, 0.16, 0.075, "TN_Towel", 0.135)
-        with mb.at(0.13, -0.09, 0):
-            linge(mb, "b", 0.13, 0.11, 0.05, "TN_Fabric_Red", 0.140)
-        # linge mouillé qui pend : il sort de l'eau, épouse le bord roulé, puis tombe en plis qui naissent au bord et s'ouvrent vers le bas
-        L, n = [], 24 if mb.lod == 0 else 10 if mb.lod == 1 else 5
-        for q, z, t in ((0.290, 0.146, 0.0), (0.332, 0.176, 0.0), (0.354, 0.2065, 0.0), (0.378, 0.2095, 0.0), (0.3885, 0.200, 0.03), (0.3895, 0.183, 0.14), (0.3885, 0.160, 0.32), (0.387, 0.135, 0.52), (0.385, 0.110, 0.72), (0.383, 0.086, 0.90), (0.382, 0.072, 1.0)):
-            l = []
-            for j in range(n + 1):
-                s = 2 * j / n - 1
-                a = -0.98 + s * (0.215 + 0.045 * t) + 0.018 * t * math.sin(5.0 * s + 1.0)      # froncé au bord, plus large en bas
-                p = 0.62 * math.sin(8.3 * s + 0.9) + 0.38 * math.sin(14.7 * s + 2.4)
-                e = 0.0165 * t ** 0.8 * (p + 0.55) * (0.75 + 0.25 * math.sin(2.1 * s + 0.7))      # plis creusés, jamais dans la bassine
-                w = q + max(-0.006, e)
-                bas = t * (0.017 * math.sin(2.6 * s + 0.5) + 0.006 * p - 0.022 * s)      # ourlet de travers, un coin plus bas
-                l.append((w * math.cos(a), w * math.sin(a), z + bas))
-            L.append(l)
-        mb.grid(L[::-1], "TN_Fabric_Red")
+                  (0.350, 0.182), (0.360, 0.1835), (0.371, 0.183), (0.379, 0.1865), (0.383, 0.194), (0.380, 0.2015), (0.371, 0.2055), (0.360, 0.2055), (0.350, 0.201), (0.341, 0.188), (0.326, 0.158), (0.262, 0.022), (0.0, 0.016)], "TN_Plastic_Blue", seg=80, cap0=True, cap1=False)
+        m, n = ((9, 40), (4, 24), (1, 14))[mb.lod]                       # eau savonneuse : à peine ridée, plus haute contre le plastique
+        O = [[(0.322 * i / m * math.cos(2 * PI * j / n), 0.322 * i / m * math.sin(2 * PI * j / n), 0.150 + (0.0011 * math.sin(38 * i / m + 3 * math.sin(2 * PI * j / n)) + 0.0009 * math.sin(6 * PI * j / n + 9 * i / m)) * (0 < i < m) + 0.0015 * (i == m)) for j in range(n + 1)] for i in range(m + 1)]
+        mb.grid(O[::-1], "TN_Water_Soap")
+        for a, x, y, z, t, mat, rz in ((ts.froisse("m3", 0.55, 0.45, 0.80, 0.21, 0.045, raideur=14, gravite=4.0, amp=0.024, fond=0.134), -0.07, 0.05, -0.016, 2.0, "TN_Linen_White", 20), (ts.froisse("m4", 0.55, 0.45, 0.70, 0.21, 0.045, raideur=14, gravite=4.0, amp=0.024, fond=0.134), 0.09, -0.06, -0.012, 1.9, "TN_Linen_Red", -35)):
+            with mb.at(x, y, z, rz=rz):
+                mb.tissu(a, mat, part=t)
+        mb.tissu(ts.sur_bord("bassine bord", -0.98, 0.30, 0.17), "TN_Linen_Red", part=2.7)      # il sort de l'eau, passe sur le bord roulé, puis pend
         with mb.at(0.52, 0.10, 0, rz=25):
             mb.scan("TN_Scan_jerrican", (0.225, 0.29, 0.28))
         with mb.at(0.47, -0.16, 0, rz=-30):

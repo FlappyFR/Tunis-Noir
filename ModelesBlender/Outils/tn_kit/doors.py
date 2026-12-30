@@ -151,7 +151,7 @@ def studs(mb, pts, step=0.14, s=0.03, y=LY0, mat="TN_Metal_Dark"):
         for i in range(n):
             t = i / n
             x, z = ax + (bx - ax) * t, az + (bz - az) * t
-            mb.dome((x, y, z), s * 0.55, mat, normal=(0, -1, 0), h=0.014, seg=6, steps=1)  # clou à tête bombée
+            mb.dome((x, y, z), s * 0.55, mat, normal=(0, -1, 0), h=0.014, seg=10, steps=2)  # clou à tête bombée
 
 
 def panneau(mb, x0, x1, z0, z1, y, e, mat, biais=0.016):

@@ -342,9 +342,9 @@ def bassine_terrasse(mb, kind):
 def store_banne(mb, W, av, mat, feston=True, coffre=True):
     x0, x1 = -W / 2, W / 2
     p = [(-0.06, 0.02), (-av * 0.35, -0.02 - av * 0.12), (-av * 0.7, -0.02 - av * 0.27), (-av, -0.02 - av * 0.42)]
-    toile(mb, x0, x1, p, mat, creux=0.045, lambrequin=0.22, feston=round(W * 3) if feston else 0)      # vrais plis : la toile est simulée entre le coffre et la barre
+    a = toile(mb, x0, x1, p, mat, creux=0.028, lambrequin=0.22, feston=round(W * 3) if feston else 0)      # vrais plis : la toile est simulée entre le coffre et la barre
     zb = p[-1][1]
-    mb.sweep([(x0 + W * i / 6, -av + 0.020, zb - 0.024 - 0.014 * math.sin(PI * i / 6)) for i in range(7)], 0.018, "TN_Alu_Frame", seg=6)      # barre de charge glissée dans l'ourlet : on n'en voit que les bouts
+    mb.sweep([(x0 + W * i / 6, -av + 0.058, zb - 0.030 - 0.014 * math.sin(PI * i / 6)) for i in range(7)], 0.018, "TN_Alu_Frame", seg=6)      # barre de charge glissée dans l'ourlet : on n'en voit que les bouts
     if coffre:                                                            # coffre d'aluminium laqué : tube, joues, gouttière au-dessus de la toile, vis
         mb.cyl((x0 - 0.024, -0.07, 0.05), (x1 + 0.024, -0.07, 0.05), 0.056, "TN_Alu_Coffre", seg=16)
         for s, q in ((-1, x0 - 0.03), (1, x1 + 0.03)):
@@ -355,9 +355,19 @@ def store_banne(mb, W, av, mat, feston=True, coffre=True):
             mb.cyl((q - 0.020, -0.07, 0.05), (q + 0.020, -0.07, 0.05), 0.0595, "TN_Alu_Coffre", seg=16, lod_max=0)
     for x in (x0 + 0.12, x1 - 0.12):                                            # bras articulés
         s = 1 if x < 0 else -1
-        c = (x + s * 0.45, -av * 0.5, -0.43)                                      # le coude passe sous la toile, même quand elle pend
-        mb.beam((x, -0.04, -0.15), c, 0.03, 0.03, "TN_Metal_White")
-        mb.beam(c, (x, -av + 0.03, zb - 0.045), 0.026, 0.026, "TN_Metal_White")
+        T = a.P.reshape(-1, 3)
+        dessous = lambda q: min([z for u, v, z in T if abs(u - q[0]) < 0.06 and abs(v - q[1]) < 0.06] or [9.0])      # la toile est mesurée : les bras passent toujours dessous
+        A, B = (x, -0.04, -0.15), (x, -av + 0.058, zb - 0.095)
+        zc = -0.40
+        while zc > -0.80:
+            c = (x + s * 0.45, -av * 0.5, zc)
+            if all(P0[2] + (P1[2] - P0[2]) * t < dessous([P0[k] + (P1[k] - P0[k]) * t for k in range(3)]) - 0.030 for P0, P1 in ((A, c), (c, B)) for t in (0.2, 0.4, 0.6, 0.8, 1.0) if not (P1 is B and t > 0.7)):
+                break
+            zc -= 0.02
+        mb.beam(A, c, 0.03, 0.03, "TN_Metal_White")
+        mb.beam(c, B, 0.026, 0.026, "TN_Metal_White")
+        mb.cyl((c[0], c[1], c[2] - 0.026), (c[0], c[1], c[2] + 0.024), 0.021, "TN_Metal_White", seg=12)      # coude articulé
+        mb.beam(B, (B[0], B[1], zb - 0.036), 0.030, 0.022, "TN_Metal_White")      # chape qui tient la barre
         mb.box((x - 0.04, -0.05, -0.2), (x + 0.04, 0, 0.06), "TN_Metal_White")
 
 

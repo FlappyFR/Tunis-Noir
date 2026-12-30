@@ -96,7 +96,7 @@ def matiere(m):
         return MATIERES[m.name]
     R, cartes, px = [], {}, None
     s = m.get("tn_semantic", "")
-    genre = "scan" if "Scan_" in s else "verre" if "Glass" in s or s in ("TN_Water", "TN_The", "TN_Huile") else "trace" if "trace" in s.lower() or not s else "mur" if m.name.endswith("_Grand") else "normal"
+    genre = "scan" if "Scan_" in s else "verre" if "Glass" in s or s in ("TN_Water", "TN_Water_Soap", "TN_The", "TN_Huile") else "trace" if "trace" in s.lower() or not s else "mur" if m.name.endswith("_Grand") else "normal"
     for nt, n in noeuds(m.node_tree):
         if n.type in CALCULES:
             R.append(f"nœud calculé : {n.type}")
@@ -116,7 +116,7 @@ def matiere(m):
                     q = n.inputs[0].links[0].from_node
                     if q.type == "MAPPING":
                         px = n.image.size[0] * abs(q.inputs["Scale"].default_value[0])
-    if s not in ("TN_Water", "TN_The", "TN_Huile"):                       # l'usure est à part : réglage de l'objet, lu dans le fichier commun
+    if s not in ("TN_Water", "TN_Water_Soap", "TN_The", "TN_Huile"):                       # l'usure est à part : réglage de l'objet, lu dans le fichier commun
         G = {n.node_tree.name: n.node_tree for nt, n in noeuds(m.node_tree) if n.type == "GROUP" and n.node_tree}
         if "Intensite" not in G:
             R.append("usure non réglable")

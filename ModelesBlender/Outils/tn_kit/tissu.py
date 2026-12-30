@@ -171,7 +171,7 @@ def _colonne(x, n):
     return np.asarray([x(k / (n - 1)) for k in range(n)], float) if callable(x) else np.full(n, float(x))
 
 
-def nappe(nom, depart, fixe, ampleur=(1.0, 1.0), borne=None, raideur=1.0, coutures=(), ourlets="hbgd", souple=1.0, serre=False, cassure=None, bas=None, duree=3.0, pas=None, gravite=9.81):
+def nappe(nom, depart, fixe, ampleur=(1.0, 1.0), borne=None, raideur=1.0, coutures=(), ourlets="hbgd", souple=1.0, serre=False, cassure=None, bas=None, duree=3.0, pas=None, gravite=9.81, fin=None):
     """depart(u, v) -> point 3D au départ (et des accroches) : ses longueurs sont celles du tissu, à l'ampleur près ((largeur, hauteur), nombres ou fonctions de v et de u).
     fixe(u, v) -> vrai si le point est accroché. u de gauche à droite, v du haut vers le bas, 0 à 1. coutures : positions u des lés.
     cassure : rang v gardé net à la découpe. bas : hauteur du point le plus bas, tenue exactement."""
@@ -180,8 +180,8 @@ def nappe(nom, depart, fixe, ampleur=(1.0, 1.0), borne=None, raideur=1.0, coutur
     lv = lambda A: np.linalg.norm(np.diff(A, axis=0), axis=-1)
     A = g(25, 49)
     l, h = float(lu(A).sum(1).max()), float(lv(A).sum(0).max())
-    fin = 0.034 if max(l, h) < 2.5 else 0.066
-    nx, ny = (int(min(64, max(8, round(d / fin)))) + 1 for d in (l, h))
+    fin = fin or (0.034 if max(l, h) < 2.5 else 0.066)                       # maille simulée ; plus serrée pour un petit linge chiffonné
+    nx, ny = (int(min(64 if fin in (0.034, 0.066) else 160, max(8, round(d / fin)))) + 1 for d in (l, h))
     P = g(ny, nx)
     F = np.array([[bool(fixe(u, v)) for u in np.linspace(0, 1, nx)] for v in np.linspace(0, 1, ny)])
     au, av = _colonne(ampleur[0], ny), _colonne(ampleur[1], nx)
@@ -226,6 +226,65 @@ def nappe(nom, depart, fixe, ampleur=(1.0, 1.0), borne=None, raideur=1.0, coutur
     return a
 
 
+def froisse(nom, L, H, serre, rayon, bosse, raideur=8, duree=1.0, gravite=3.0, amp=0.02, fond=0.118):
+    """Linge chiffonné tombé dans une bassine (centre 0, 0) : trop de tissu pour la place, il fait de vrais plis. L, H : le linge à plat."""
+    r = _hasard(nom)
+    O = [(r.uniform(0, 6.28), r.uniform(14, 40), r.uniform(0, 6.28)) for _ in range(9)]
+
+    def depart(u, v):
+        x, y = (u - 0.5) * L, (v - 0.5) * H
+        z = sum(math.sin((x * math.cos(t) + y * math.sin(t)) * f + p) for t, f, p in O)
+        return x * serre, y * serre, 0.145 + bosse * math.exp(-2 * serre ** 2 * (x * x + y * y) / rayon ** 2) + amp * z / 3
+
+    def borne(x):
+        d = np.hypot(x[:, 0], x[:, 1])
+        m = np.minimum(1, rayon / np.maximum(d, 1e-6))
+        x = x.copy()
+        x[:, :2] *= m[:, None]
+        x[:, 2] = np.maximum(x[:, 2], fond + bosse * np.exp(-2.2 * (d * m / rayon) ** 2))
+        return x
+    return nappe(nom, depart, lambda u, v: False, ampleur=(1.18, 1.18), borne=borne, raideur=raideur, souple=0.0, duree=duree, gravite=gravite, fin=0.0125, pas=0.016)
+
+
+def sur_bord(nom, angle, large, pend, rb=0.365, zb=0.1925, ep=0.0165):
+    """Linge mouillé à cheval sur le bord roulé d'une bassine : froncé sur le bord, il pend en plis libres dehors."""
+    r = _hasard(nom)
+    p = r.uniform(0, 6.28, 4)
+    C = [(0.285, 0.140), (0.318, 0.158), (0.340, 0.186), (0.349, 0.203), (0.360, 0.2095), (0.374, 0.2085), (0.385, 0.2010), (0.3895, 0.190)]      # le tour du bord, épousé
+    l = [0.0]
+    for a, b in zip(C, C[1:]):
+        l.append(l[-1] + math.dist(a, b))
+    tour = l[-1]
+    T = tour + pend
+
+    def depart(u, v):
+        s, w = v * T, (u - 0.5) * large
+        if s <= tour:
+            k = max(i for i in range(len(l) - 1) if l[i] <= s + 1e-9)
+            t = min(1.0, (s - l[k]) / (l[k + 1] - l[k]))
+            q, z = C[k][0] + (C[k + 1][0] - C[k][0]) * t, C[k][1] + (C[k + 1][1] - C[k][1]) * t
+        else:
+            q, z = C[-1][0], C[-1][1] - (s - tour)
+        pli = max(0.0, 0.55 * math.sin(w * 112 + p[0] + 1.3 * v) + 0.35 * math.sin(w * 187 + p[1] - 2 * v) + 0.25 * math.sin(w * 61 + p[2]))      # crêtes seulement : le creux touche le plastique
+        n = 0.0135 * pli * (0.45 + 0.55 * min(1.0, s / tour))
+        e = max(0.0, min(1.0, (s / tour - 0.35) / 0.5))                    # crête vers le haut sur le bord, vers l'extérieur ensuite
+        a = angle + w / 0.385 + 0.05 * (v - 0.4) * math.sin(p[3])
+        q, z = q + n * e, z + n * (1 - e)
+        return q * math.cos(a), q * math.sin(a), z
+
+    def borne(x):
+        x = x.copy()
+        d = np.hypot(x[:, 0], x[:, 1]) + 1e-9
+        a, b = d - rb, x[:, 2] - zb
+        m = np.hypot(a, b) + 1e-9
+        k = np.maximum(1, (ep + 0.006) / m)
+        q = np.maximum(rb + a * k, np.where(x[:, 2] < zb - 0.006, 0.352, 0))
+        x[:, :2] *= (q / d)[:, None]
+        x[:, 2] = np.maximum(zb + b * k, 0.012)
+        return x
+    return nappe(nom, depart, lambda u, v: v * T <= tour, ampleur=(1.0, 1.0), borne=borne, raideur=3, souple=0.0, duree=1.6, fin=0.0105, pas=0.013)
+
+
 def bande(a, haut, ecart):
     """Ruban cousu au bas d'une nappe : même forme, même vent, un peu devant. haut(u) : où il commence."""
     b = Nappe()
@@ -242,6 +301,26 @@ def bande(a, haut, ecart):
         setattr(b, c, np.array(L))
     b.F = np.zeros((3, nx), bool)
     b.cle, b.serre, b.cassure = a.cle + "_galon", False, None
+    return b
+
+
+def couture(a, u0, u1, ecart=0.0042):
+    """Bande cousue de haut en bas d'une nappe (ourlet, recouvrement de deux lés) : même forme, même vent, un peu bombée."""
+    b = Nappe()
+    b.__dict__.update(a.__dict__)
+    ny, nx = a.P.shape[:2]
+    N = _normales(a.P)
+    for c in ("P", "Q", "T", "R"):
+        A = getattr(a, c)
+        L = []
+        for k, e in ((0, 0.0014), (1, ecart), (2, 0.0014)):
+            x = (u0 + (u1 - u0) * k / 2) * (nx - 1)
+            i = min(int(x), nx - 2)
+            f = x - i
+            L.append((A[:, i] + (N[:, i] * e if c == "P" else 0)) * (1 - f) + (A[:, i + 1] + (N[:, i + 1] * e if c == "P" else 0)) * f)
+        setattr(b, c, np.stack(L, 1))
+    b.F = np.zeros((ny, 3), bool)
+    b.cle, b.serre, b.cassure = a.cle + "_couture", False, None
     return b
 
 

@@ -87,3 +87,15 @@ La matière commune du fer peint gardait des piqûres et des traînées du scan 
 - fumée et graisse, traces de feu.
 
 Les impacts de balles existent déjà dans Unity : on n'y touche pas.
+
+### Tour de notes des témoins (30 décembre 2026)
+
+- **Seuil à 11/16 sans aucun 0**, demandé par l'utilisateur pour aller plus vite. En échange, il vérifie tout après coup sur `docs/Planches_Realistes/VERIFICATION.html`.
+- **Cinq photos par modèle au lieu de huit** pour le juge. Les trois autres sont faites après validation.
+- **Ce qui coûte du temps** : les pièces qui remplissent toute l'image (climatiseur, enseigne, garage), trois fois plus lentes. Débruiter avec la carte graphique ne gagne rien.
+- **Verrou sur la file** (`lot5.sh`) : trois Blender ont tourné ensemble une à deux minutes, à cause d'une attente mal écrite. Ce n'est plus possible.
+- **Fentes noires des moulures** : en grignotant les arêtes, les deux bords d'un filet étroit pouvaient se croiser et retourner la face. Corrigé dans `finition.py`, à contrôler avec `atelier/fente.py`.
+- **Auvent** : les bras traversaient la toile. Leur coude se règle maintenant sur la toile mesurée.
+- **Plis cassés** (`cuire_froisse.py`) : une toile de 1,2 m simulée dans un cadre trop petit. Sert à toutes les toiles.
+- **Linge mouillé** : vraie simulation, à la place de bosses calculées.
+- **Eau** : la bassine a sa matière, `TN_Water_Soap`. `TN_Water` (fontaine) ne change pas : l'utilisateur écrira son propre script d'eau dans Unity.

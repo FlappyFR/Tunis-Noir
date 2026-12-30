@@ -64,7 +64,7 @@ def groupe_clim(mb, w, h, d, fer):
         for i, q in enumerate((0.045, 0.45 * R, 0.80 * R, 0.93 * R)):
             m, o = math.radians(120 * k + 18), (0.42, 0.46, 0.44, 0.34)[i]
             P.append([(xc + q * math.cos(m + o * t), yf + 0.060 - 0.026 * t, zc + q * math.sin(m + o * t)) for t in (-1, 0, 1)])
-        mb.grid(P, "TN_Metal_Dark", thick=0.003, lod_max=0)
+        mb.grid(P, N, thick=0.003, lod_max=0)
         mb.grid([[p[0], p[0], p[2]] for p in (P[0], P[0], P[-1], P[-1])], N, lod_min=1)
     g = R + 0.002
     q = 8 if mb.lod == 0 else 2                                            # fils soudés en coupole : la grille a du ventre, même vue de côté

@@ -621,9 +621,10 @@ def matiere_decals(k2=True, fort=False):
     L = Lecture(n, "Decals_Mur", k2, dossier="Trims")
     n._l(L("Couleur"), b.inputs["Base Color"])
     n._l(L("Rugosite"), b.inputs["Roughness"])
-    op = n.math("MULTIPLY", n.math("POWER", L("Opacite"), 0.55), 1.15, borne=True) if fort else L("Opacite")
+    op = n.math("MULTIPLY", n.math("POWER", L("Opacite"), 0.80), 1.25, borne=True) if fort else L("Opacite")
     n._l(n.math("MULTIPLY", op, grp(n, intensite()).outputs["Douce"], borne=True), b.inputs["Alpha"])      # traces sur le mur : elles suivent l'usure de la pièce
     x = n._n("ShaderNodeNormalMap")
+    x.inputs["Strength"].default_value = 0.12 if fort else 1.0            # une coulure de rouille est une tache : pas d'épaisseur sur la tôle
     n._l(L("Normal"), x.inputs["Color"])
     n._l(x.outputs[0], b.inputs["Normal"])
     return m
