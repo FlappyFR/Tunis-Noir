@@ -122,13 +122,15 @@ def gros_fruits(mb, r, x0, y0, x1, y1, z, fruit, rangs=2):
     """Melons ou pastèques, un par un, calés dans la caisse."""
     _, seul, q = FRUITS[fruit]
     nx, ny = max(1, round((x1 - x0) / (q * 1.02))), max(1, round((y1 - y0) / (q * 0.98)))
+    if fruit == "Watermelon":                             # arrondi par défaut, et le grand axe en travers : serrées, elles traversaient les planches
+        nx, ny = max(1, int((x1 - x0) / (q * 1.10))), max(1, int((y1 - y0) / (q * 1.25)))
     for k in range(rangs):
         for i in range(nx - k):
             for j in range(max(1, ny - k)):
                 x = x0 + (i + 0.5 + 0.5 * k) * (x1 - x0) / nx
                 y = y0 + (j + 0.5 + 0.5 * k * (ny > 1)) * (y1 - y0) / ny
                 s = q * r.uniform(0.90, 1.04)
-                with mb.at(x, y, z + q * (0.46 + 0.68 * k), rz=r.uniform(0, 360), rx=90 + r.uniform(-25, 25)):
+                with mb.at(x, y, z + q * (0.46 + 0.68 * k), rz=r.uniform(0, 360) if fruit == "Melon" else 180 * r.randint(0, 1) + r.uniform(-7, 7), rx=90 + r.uniform(-25, 25) * (1.0 if fruit == "Melon" else 0.4)):
                     mb.scan(seul, fin=1 if fruit == "Melon" else 0, taille=(s, s, s * (1.22 if fruit == "Melon" else 1.18)), centre=True)
 
 

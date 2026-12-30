@@ -216,9 +216,10 @@ def build(kit):
     # Bouteille de gaz butane
     mb = MB()
     with mb.at(0, -0.25, 0):
-        mb.lathe([(0.14, 0.0), (0.15, 0.02), (0.15, 0.05), (0.13, 0.06), (0.15, 0.08), (0.15, 0.45),
-                  (0.1, 0.52), (0.05, 0.54), (0.05, 0.6)], "TN_Tank_Plastic", seg=14)
-        mb.lathe([(0.08, 0.54), (0.09, 0.56), (0.09, 0.64), (0.08, 0.66)], "TN_Metal_Galva", seg=10)
+        rond = lambda pr, n, m: mb.grid([[(q * math.cos(2 * math.pi * j / n), q * math.sin(2 * math.pi * j / n), z) for j in range(n + 1)] for q, z in pr], m, entier=True)
+        rond([(0.128, 0.0), (0.138, 0.004), (0.138, 0.046), (0.132, 0.052), (0.137, 0.062), (0.147, 0.078), (0.15, 0.10), (0.15, 0.40), (0.146, 0.436), (0.133, 0.470), (0.111, 0.498), (0.082, 0.518), (0.05, 0.530), (0.026, 0.534)], 28, "TN_Tank_Plastic")   # pied, corps, dôme embouti
+        rond([(0.026, 0.530), (0.026, 0.585), (0.018, 0.590), (0.0005, 0.590)], 12, "TN_Metal_Galva")           # robinet
+        rond([(0.086, 0.512), (0.09, 0.53), (0.09, 0.652), (0.086, 0.66), (0.081, 0.652), (0.081, 0.53)], 24, "TN_Metal_Galva")   # collerette
     add("GasBottle", mb, ["gas", "balcony_prop", "ground_prop"], dict(placement="floor"))
 
     # --- Éclairage / boîtes / numéros ------------------------------------ #

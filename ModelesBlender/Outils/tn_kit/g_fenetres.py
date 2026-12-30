@@ -137,8 +137,11 @@ def st_onion(asm, w, h):
     """Baie en accolade des façades néo-mauresques."""
     zi = h - w * 0.52
     casement(asm, w, h, 2, mat="TN_Wood_Sky")
-    k = 0.52 / 0.76
-    a = [(min(max(x, 0.0), w), zi + (z - zi) * k) for x, z in arc("Oignon", w / 2, zi, w, 16)]
+    H, D1, D2 = w * 0.52, ((1.0, 0.0), (1.0, 0.36), (0.84, 0.60), (0.52, 0.72)), ((0.52, 0.72), (0.27, 0.81), (0.07, 0.86), (0.0, 1.0))      # ventre rond, puis pointe qui se creuse
+    bez = lambda q, t: tuple(sum(c * p[k] for c, p in zip(((1 - t) ** 3, 3 * t * (1 - t) ** 2, 3 * t * t * (1 - t), t ** 3), q)) for k in (0, 1))
+    g = [bez(D1, i / 8) for i in range(8)] + [bez(D2, i / 6) for i in range(7)]
+    a = [(w / 2 * (1 - 0.985 * x), zi + H * z) for x, z in g]
+    a += [(w - x, z) for x, z in reversed(a[:-1])]
     inf = asm.part("Infill", collision=None)
     inf.slab([(0, zi)] + a[: len(a) // 2 + 1] + [(w / 2, h), (0, h)], -0.001, FY0 - 0.002, "TN_WallPaint")
     inf.slab([(w, zi), (w, h), (w / 2, h)] + a[len(a) // 2:], -0.001, FY0 - 0.002, "TN_WallPaint")

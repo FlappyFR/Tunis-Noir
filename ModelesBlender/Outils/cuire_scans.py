@@ -31,7 +31,7 @@ S = {
     "fut": dict(src="barrel_03", tris=640, px=1024),
     "carton": dict(src="cardboard_box_01", tris=280, px=1024),
     "ciment": dict(src="cement_bag", retouche=CIMENT, cage=0.04, tris=98, px=1024),
-    "canape": dict(src="sofa_02", cage=0.03, tris=870, px=2048),
+    "canape": dict(src="sofa_02", cage=0.03, tris=2900, px=2048),
     "tele": dict(src="Television_01", effacer=[(.426, .386, .444, .461), (.848, .886, .866, .957), (.152, .288, .183, .352)], cage=0.03, tris=640, px=1024),
     "pneu": dict(src="old_tyre", forme="tore", tris=360, px=1024),
     "ardoise": dict(src="standing_chalkboard_01", tris=440, px=1024),

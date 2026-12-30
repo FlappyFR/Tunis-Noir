@@ -415,7 +415,7 @@ def membres(o):
 
 def murale(nom):
     """Pièce accrochée à un mur (les autres sont posées au sol)."""
-    return nom.split("_")[0] in ("WIN", "SHUT", "DOOR", "GARAGE", "BALC", "DET", "AWN", "FACADE") or nom.startswith(("RAIL_Grille", "SIGN_Wall", "SIGN_Shop"))
+    return nom != "DET_GasBottle" and nom.split("_")[0] in ("WIN", "SHUT", "DOOR", "GARAGE", "BALC", "DET", "AWN", "FACADE") or nom.startswith(("RAIL_Grille", "SIGN_Wall", "SIGN_Shop"))
 
 
 FENETRES = {"WS60x60": "CasementSingle", "WN80x120": "WoodBlue", "WM120x130": "TallWhite", "WL160x130": "WoodBlue", "WT100x200": "TallWhite", "PF140x220": "FrenchCasement", "WXL240x130": "Sliding3"}
@@ -454,6 +454,8 @@ def poser(o, nom, meta, fond_mur=True):
     else:
         H = hi.z - lo.z
         z = {"BALC": 1.7, "AWN": 2.3 - lo.z, "SIGN": -lo.z if "ABoard" in nom else 2.2 - lo.z, "FACADE": max(0.0, 1.4 - H / 2) - lo.z if H < 1.5 else -lo.z, "RAIL": 0.9 if "Grille" in nom else 0.0}.get(cat, 1.3 - H / 2 - lo.z if cat == "DET" else 0.0)
+        if nom == "DET_GasBottle":                                        # posée par terre, pas accrochée
+            z = -lo.z
         o.location = (-(lo.x + hi.x) / 2, 0, max(z, -lo.z))
     bpy.context.view_layer.update()
     mur = None

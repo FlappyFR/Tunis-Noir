@@ -114,5 +114,8 @@ Les impacts de balles existent déjà dans Unity : on n'y touche pas.
 - **Limite des tissus** relevée avec l'accord de l'utilisateur : bassine 6 300 / 1 800 / 120 triangles, 1 300 pour auvents, charrettes, kiosque et store.
 - **Page des 913 pièces** : complète, relue catégorie par catégorie. Étiquette « prêt » ou « à refaire » selon l'âge des photos par rapport au modèle (`planche_toutes.py`).
 - **Mémoire** : un rendu de planche prend 1,9 à 2,4 Go. `planches.sh` attend 3,5 Go libres et s'arrête sous 3,3 Go au lieu de lancer quand même.
-- **Corrigé dans le code, familles pas encore refaites** (ROOF, SHOP, STREET : à refaire avec les numéros que l'utilisateur enverra) : linteau du cabanon à tuiles, coupole verte plus ronde, oranges entières dans la caisse, bornes en béton et en boule plus lisses. Essayé pièce par pièce, images regardées.
 - **Unity** : ville à recalculer et 228 commerces à essayer quand l'utilisateur ne joue plus (mémoire).
+- **ROOF, SHOP, STREET reconstruites** : 180 pièces sur 180 reçues au contrôle, photos refaites (linteau, coupole verte, oranges, bornes).
+- **L'utilisateur ne vérifie pas les 913 pièces** (trop long). À la place : `docs/Planches_Realistes/SELECTION.html`, 20 pièces à 50 cm et 3 m (`planche_verif.py --choix`) ; chaque remarque s'applique à toutes les pièces du même genre.
+- **Corrigé pièce par pièce, familles à refaire après son avis** (SHOP, LIFE, WIN, DET) : caisse de pastèques, brasero et théière, fenêtre en bulbe, bouteille de gaz, canapé (scan allégé moins fort, 2693 triangles).
+- **À voir** : rectangle d'enduit clair autour de la fenêtre en bulbe (doit prendre la couleur de la façade dans Unity) ; kiosque à journaux vide ; croix de pharmacie photographiée par la tranche.
