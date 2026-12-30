@@ -1,0 +1,3770 @@
+{
+ "AWN_Basket_W160": {
+  "verdict": "douteuse",
+  "defaut": "La toile a des plis anguleux à facettes, comme du papier froissé et non une toile tendue."
+ },
+ "AWN_Folding_W240": {
+  "verdict": "douteuse",
+  "defaut": "Les plis sont des taches floues peintes sur une toile plate, et le lambrequin est séparé par une cassure nette."
+ },
+ "AWN_Folding_W360": {
+  "verdict": "douteuse",
+  "defaut": "Les plis sont des taches floues peintes sur une toile plate, et le lambrequin est séparé par une cassure nette."
+ },
+ "AWN_GlassMarquee_W200": {
+  "verdict": "douteuse",
+  "defaut": "Le verre est gris et opaque : on dirait de la tôle."
+ },
+ "AWN_Reed_W240": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "AWN_ShadeSail_W400": {
+  "verdict": "douteuse",
+  "defaut": "La toile a un aspect marbré flou, sans couture ni tissage visible."
+ },
+ "AWN_SheetLeanTo_W300": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "AWN_Terrace_W400": {
+  "verdict": "douteuse",
+  "defaut": "Le dessus paraît translucide comme du plastique alors que le lambrequin est en toile épaisse."
+ },
+ "AWN_Terrace_W600": {
+  "verdict": "douteuse",
+  "defaut": "Le dessus paraît translucide comme du plastique alors que le lambrequin est en toile épaisse."
+ },
+ "AWN_Terrace_Winter_W400": {
+  "verdict": "douteuse",
+  "defaut": "Les bâches sont des plans parfaitement plats et flous, sans pli ni fixation, sous un dessus translucide."
+ },
+ "AWN_Torn_W300": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "BALC_Balconette_W160_D050": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "BALC_Balconette_W300_D060": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "BALC_Chamfered_W300_D100": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "BALC_Consoles_W180_D100": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "BALC_Consoles_W300_D100": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "BALC_Continuous_W600_D090": {
+  "verdict": "douteuse",
+  "defaut": "Trois consoles seulement pour six mètres, l'ensemble paraît sous-porté."
+ },
+ "BALC_Corbels_W300_D100": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "BALC_Corner_L200_D100": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "BALC_Deep_W300_D150": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "BALC_EdgeBeam_W300_D100": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "BALC_French_PF140x220": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "BALC_HalfMoon_W190": {
+  "verdict": "douteuse",
+  "defaut": "Barreaux très fins et gradins du dessous en disques empilés à arêtes vives."
+ },
+ "BALC_Loggia_W300_D120": {
+  "verdict": "douteuse",
+  "defaut": "Joints droits visibles entre l'arc et les montants, enduits de teintes différentes."
+ },
+ "BALC_MuretClaustra_W300_D100": {
+  "verdict": "douteuse",
+  "defaut": "Claustra réduit à des trous carrés percés dans un mur plat, sans motif ni relief."
+ },
+ "BALC_MuretSolid_W300_D100": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "BALC_Narrow_W150_D050": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "BALC_Narrow_W300_D050": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "BALC_Planter_W240_D100": {
+  "verdict": "douteuse",
+  "defaut": "Bac vide, sans terre ni plante visible, façade unie qui se confond avec le mur."
+ },
+ "BALC_Prow_W300_D110": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "BALC_Rounded_W300_D110": {
+  "verdict": "douteuse",
+  "defaut": "Angle arrondi à grandes facettes, avec une cassure nette de teinte entre les pans."
+ },
+ "BALC_Rounded_W300_D120": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "BALC_SideFinsCovered_W300_D100": {
+  "verdict": "douteuse",
+  "defaut": "Dalle du haut d'une teinte ocre différente du reste, joints droits entre les panneaux."
+ },
+ "BALC_SideFins_W300_D100": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "BALC_Simple_W150_D100": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "BALC_Simple_W300_D100": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "BALC_WoodBrackets_W240_D090": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "DET_AC_Split_Large": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "DET_AC_Split_Small": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "DET_AC_Window": {
+  "verdict": "douteuse",
+  "defaut": "Simple boîte à fentes, sans façade ni commandes, trop propre à côté de ses supports rouillés."
+ },
+ "DET_Awning_Concrete": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "DET_Awning_Metal": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "DET_Awning_ShopFabric": {
+  "verdict": "douteuse",
+  "defaut": "Plis peints dans l'image sur une toile plate, flous et sans lien avec la tension du tissu."
+ },
+ "DET_Awning_Tiled": {
+  "verdict": "douteuse",
+  "defaut": "Tuiles orange toutes identiques et trop propres, sans mousse ni salissure."
+ },
+ "DET_Cable_Horizontal_3m": {
+  "verdict": "douteuse",
+  "defaut": "Trois câbles parfaitement droits et parallèles, colliers à écart égal."
+ },
+ "DET_Cable_Sagging_3m": {
+  "verdict": "douteuse",
+  "defaut": "Câbles attachés à deux cubes de béton nus, sans crochet ni isolateur, courbe en segments visibles."
+ },
+ "DET_Cable_Vertical_3m": {
+  "verdict": "douteuse",
+  "defaut": "Trois câbles parfaitement droits et parallèles, colliers à écart égal."
+ },
+ "DET_Conduit_3m": {
+  "verdict": "douteuse",
+  "defaut": "Longue barre blanche presque unie, sans fixation ni salissure visible."
+ },
+ "DET_Dish_Wall_Large": {
+  "verdict": "douteuse",
+  "defaut": "Disque lisse sans rebord, tête de réception réduite à un cube au bout d'une tige."
+ },
+ "DET_Dish_Wall_Small": {
+  "verdict": "douteuse",
+  "defaut": "Disque lisse sans rebord, tête de réception réduite à un cube au bout d'une tige."
+ },
+ "DET_DoorBell": {
+  "verdict": "douteuse",
+  "defaut": "Un trait oblique traverse le boîtier et le bouton est un simple trou noir."
+ },
+ "DET_DoorCurtain": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "DET_DoorCurtain_Strips": {
+  "verdict": "douteuse",
+  "defaut": "Lanières parfaitement droites et rigides, sans mouvement ni croisement, couleurs trop vives."
+ },
+ "DET_DoorMat": {
+  "verdict": "invisible",
+  "defaut": "Vu par la tranche seulement : le dessus du paillasson ne se voit pas."
+ },
+ "DET_DrainPipe_3m": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "DET_DrainPipe_Offset": {
+  "verdict": "ratee",
+  "defaut": "Morceaux de tube mal raccordés, coude cassé avec un écart visible entre les tronçons."
+ },
+ "DET_ElectricMeterBox": {
+  "verdict": "douteuse",
+  "defaut": "Boîte presque unie, hublot noir opaque sans compteur lisible."
+ },
+ "DET_ExhaustDuct_Zinc_H400": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "DET_ExhaustVent_Kitchen": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "DET_Gargoyle_Spout": {
+  "verdict": "ratee",
+  "defaut": "Cylindre plein à facettes, sans trou au bout : l'eau ne peut pas en sortir."
+ },
+ "DET_GasBottle": {
+  "verdict": "douteuse",
+  "defaut": "Col en cylindre fermé, sans poignée ni robinet visibles, bleu uniforme."
+ },
+ "DET_GasWaterHeater": {
+  "verdict": "douteuse",
+  "defaut": "Tuyaux du bas coupés dans le vide et façade très simple."
+ },
+ "DET_HouseNumber_Plate": {
+  "verdict": "douteuse",
+  "defaut": "Aucun numéro : le centre est un carré blanc vide posé en relief sur le motif."
+ },
+ "DET_Intercom_Panel": {
+  "verdict": "douteuse",
+  "defaut": "Plaque de haut-parleur en métal froissé, sans trous, étiquettes vides et boutons dépareillés."
+ },
+ "DET_Mailbox": {
+  "verdict": "douteuse",
+  "defaut": "La fente est une barre rouillée en relief, pas une ouverture."
+ },
+ "DET_Planter_Box": {
+  "verdict": "douteuse",
+  "defaut": "Simple caisse bleue sans terre ni plante visible, grandes taches floues."
+ },
+ "DET_ShopSign_Board": {
+  "verdict": "douteuse",
+  "defaut": "Panneau vide et uni, sans cadre, texte ni fixation."
+ },
+ "DET_StreetLamp_Wall": {
+  "verdict": "douteuse",
+  "defaut": "Tête en cylindre court et plat, sans ampoule ni verre visible, forme peu lisible."
+ },
+ "DET_WallLight_Bar": {
+  "verdict": "douteuse",
+  "defaut": "Barre noire au relief bosselé, la partie lumineuse ne se voit presque pas."
+ },
+ "DET_WallLight_Lantern": {
+  "verdict": "douteuse",
+  "defaut": "Un cylindre gris opaque remplace l'ampoule et le verre paraît détaché du chapeau."
+ },
+ "DET_WaterMeterBox": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "DET_WaterPipe_Valve": {
+  "verdict": "douteuse",
+  "defaut": "Coude à angle vif sans raccord et aucun collier de fixation au mur."
+ },
+ "DET_WindowCage": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "DOOR_ArchedBlue_D2150x240": {
+  "verdict": "douteuse",
+  "defaut": "Grosses taches sombres aux bords nets dans le bleu, qui font camouflage au lieu de peinture passée."
+ },
+ "DOOR_ArchedBlue_D3180x280": {
+  "verdict": "douteuse",
+  "defaut": "Grosses taches sombres aux bords nets dans le bleu, qui font camouflage au lieu de peinture passée."
+ },
+ "DOOR_ArchedWood_D1100x220": {
+  "verdict": "douteuse",
+  "defaut": "L'arc blanc en saillie s'arrête dans le vide au-dessus des côtés, sans appui."
+ },
+ "DOOR_Armored_D1100x220": {
+  "verdict": "douteuse",
+  "defaut": "Grandes taches sombres façon camouflage sur le panneau."
+ },
+ "DOOR_DecoSurround_D1100x220": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "DOOR_DoubleWoodGlazed_D2150x240": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "DOOR_GlazedAlu_D1100x220": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "DOOR_HalfGlazed_D1100x220": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "DOOR_HallGlazed_D2150x240": {
+  "verdict": "douteuse",
+  "defaut": "La saleté du verre forme une frange blanche épaisse, comme de la fourrure, tout autour des vitres."
+ },
+ "DOOR_HallGlazed_D3180x280": {
+  "verdict": "douteuse",
+  "defaut": "La saleté du verre forme une frange blanche épaisse, comme de la fourrure, tout autour des vitres."
+ },
+ "DOOR_IronFlower_D1100x220": {
+  "verdict": "douteuse",
+  "defaut": "Les fleurs en fer semblent posées sur la vitre, sans barreau qui les relie au cadre."
+ },
+ "DOOR_Keyhole_D2150x240": {
+  "verdict": "douteuse",
+  "defaut": "L'arc dépasse du panneau carrelé, et deux carrelages d'échelles différentes se heurtent derrière lui."
+ },
+ "DOOR_LouvredBlue_D1100x220": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "DOOR_LouvredBlue_D2150x240": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "DOOR_MetalDouble_D2150x240": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "DOOR_MetalGrille_D1100x220": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "DOOR_ModernFlush_D1100x220": {
+  "verdict": "douteuse",
+  "defaut": "Une barre de tirage et une béquille se chevauchent, et le bois a de grosses taches sombres."
+ },
+ "DOOR_PanelFanlight_D2150x240": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "DOOR_PanelWood_D1100x220": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "DOOR_PlankOld_D1100x220": {
+  "verdict": "douteuse",
+  "defaut": "L'écharpe diagonale est un bâton mince qui ne rejoint pas les traverses."
+ },
+ "DOOR_PlankOld_DR80x200": {
+  "verdict": "douteuse",
+  "defaut": "L'écharpe diagonale est un bâton mince qui ne rejoint pas les traverses."
+ },
+ "DOOR_RoofSheet_DR80x200": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "DOOR_ScrollDouble_D2150x240": {
+  "verdict": "douteuse",
+  "defaut": "Grandes taches noires aux bords nets sur les panneaux bas, effet camouflage."
+ },
+ "DOOR_ScrollDouble_D3180x280": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "DOOR_SheetMetal_D1100x220": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "DOOR_Step_Plain_N1_W120": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "DOOR_Step_Plain_N1_W200": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "DOOR_Step_Plain_N2_W120": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "DOOR_Step_Plain_N2_W200": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "DOOR_Step_Plain_N3_W120": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "DOOR_Step_Plain_N3_W200": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "DOOR_Step_Plain_N4_W120": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "DOOR_Step_Plain_N4_W200": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "DOOR_Step_Ramp_W120": {
+  "verdict": "douteuse",
+  "defaut": "Pente très raide pour une rampe, et surface couverte de taches uniformes façon camouflage."
+ },
+ "DOOR_Step_Round_N2_R090": {
+  "verdict": "douteuse",
+  "defaut": "L'arrondi est à facettes, et le motif des carreaux change et se coupe d'une marche à l'autre."
+ },
+ "DOOR_Step_Round_N3_R090": {
+  "verdict": "douteuse",
+  "defaut": "L'arrondi est à facettes, et le motif des carreaux change et se coupe d'une marche à l'autre."
+ },
+ "DOOR_Step_Stair_Straight_H300": {
+  "verdict": "douteuse",
+  "defaut": "Les marches ressemblent à des blocs séparés posés sur le mur, lui-même couvert de grandes taches répétées."
+ },
+ "DOOR_Step_Terrazzo_N2_W120": {
+  "verdict": "douteuse",
+  "defaut": "Les contremarches montrent des carreaux orange et noirs au motif coupé au hasard, pas du terrazzo."
+ },
+ "DOOR_Step_Terrazzo_N2_W200": {
+  "verdict": "douteuse",
+  "defaut": "Les contremarches montrent des carreaux orange et noirs au motif coupé au hasard, pas du terrazzo."
+ },
+ "DOOR_Step_Terrazzo_N3_W120": {
+  "verdict": "douteuse",
+  "defaut": "Les contremarches montrent des carreaux orange et noirs au motif coupé au hasard, pas du terrazzo."
+ },
+ "DOOR_Step_Terrazzo_N3_W200": {
+  "verdict": "douteuse",
+  "defaut": "Les contremarches montrent des carreaux orange et noirs au motif coupé au hasard, pas du terrazzo."
+ },
+ "DOOR_Step_Zellige_N1_W120": {
+  "verdict": "douteuse",
+  "defaut": "Le nez des marches montre des morceaux orange et noirs coupés au hasard, sans accord avec le zellige bleu."
+ },
+ "DOOR_Step_Zellige_N1_W200": {
+  "verdict": "douteuse",
+  "defaut": "Le nez des marches montre des morceaux orange et noirs coupés au hasard, sans accord avec le zellige bleu."
+ },
+ "DOOR_Step_Zellige_N2_W120": {
+  "verdict": "douteuse",
+  "defaut": "Le nez des marches montre des morceaux orange et noirs coupés au hasard, sans accord avec le zellige bleu."
+ },
+ "DOOR_Step_Zellige_N2_W200": {
+  "verdict": "douteuse",
+  "defaut": "Le nez des marches montre des morceaux orange et noirs coupés au hasard, sans accord avec le zellige bleu."
+ },
+ "DOOR_Step_Zellige_N3_W120": {
+  "verdict": "douteuse",
+  "defaut": "Le nez des marches montre des morceaux orange et noirs coupés au hasard, sans accord avec le zellige bleu."
+ },
+ "DOOR_Step_Zellige_N3_W200": {
+  "verdict": "douteuse",
+  "defaut": "Le nez des marches montre des morceaux orange et noirs coupés au hasard, sans accord avec le zellige bleu."
+ },
+ "DOOR_StuddedKhoukha_D2150x240": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "DOOR_SunDouble_D2150x240": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "DOOR_TallScroll_D3180x280": {
+  "verdict": "douteuse",
+  "defaut": "Taches horizontales floues sur les panneaux, qui ne suivent ni le bois ni l'usure."
+ },
+ "DOOR_TechLouvre_DR80x200": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "DOOR_Traditional_D2150x240": {
+  "verdict": "douteuse",
+  "defaut": "L'arc déborde des montants, et le bord d'un panneau rectangulaire se voit derrière lui."
+ },
+ "DOOR_WhiteLattice_D1100x220": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "DOOR_WroughtIron_D1100x220": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_Arcade_Horseshoe_Ceramic_W300": {
+  "verdict": "ratee",
+  "defaut": "L'arc traverse la frise bleue avec une tache sombre au sommet et déborde du mur sur les côtés."
+ },
+ "FACADE_Arcade_Horseshoe_Columns_W300": {
+  "verdict": "douteuse",
+  "defaut": "L'encadrement de l'arc déborde du mur de chaque côté et sa courbe montre des facettes."
+ },
+ "FACADE_Arcade_Horseshoe_Piers_W300": {
+  "verdict": "douteuse",
+  "defaut": "Courbe de l'arc à facettes visibles, soubassement en bloc lisse sans joint."
+ },
+ "FACADE_Arcade_Horseshoe_Voussoirs_W300": {
+  "verdict": "douteuse",
+  "defaut": "Claveaux à segments droits, l'arc est nettement polygonal."
+ },
+ "FACADE_Arcade_Onion_Ceramic_W300": {
+  "verdict": "ratee",
+  "defaut": "La pointe de l'arc perce la frise bleue avec un triangle sombre, courbe cassée en segments droits."
+ },
+ "FACADE_Arcade_Onion_Columns_W300": {
+  "verdict": "douteuse",
+  "defaut": "Courbe de l'arc en segments droits, coudes anguleux en bas qui débordent presque du mur."
+ },
+ "FACADE_Arcade_Onion_Piers_W300": {
+  "verdict": "douteuse",
+  "defaut": "Courbe de l'arc en segments droits avec des coudes anguleux."
+ },
+ "FACADE_Arcade_Pointed_Ceramic_W300": {
+  "verdict": "ratee",
+  "defaut": "Le sommet de l'arc entre dans la frise bleue et y laisse une tache sombre."
+ },
+ "FACADE_Arcade_Pointed_Columns_W300": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_Arcade_Pointed_Piers_W300": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_Arcade_Pointed_Voussoirs_W300": {
+  "verdict": "douteuse",
+  "defaut": "Carreaux bleus coupés net en biais sans bordure, contour de l'arc à facettes."
+ },
+ "FACADE_Arcade_Round_Ceramic_W300": {
+  "verdict": "douteuse",
+  "defaut": "Motif de carreaux posé droit sur l'arc sans suivre la courbe, coupé au bord."
+ },
+ "FACADE_Arcade_Round_Columns_W300": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_Arcade_Round_Piers_W300": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_Arcade_Round_Voussoirs_W300": {
+  "verdict": "douteuse",
+  "defaut": "Carreaux bleus coupés net en biais sans bordure, aspect de texture plaquée."
+ },
+ "FACADE_Arcade_Segmental_Ceramic_W300": {
+  "verdict": "douteuse",
+  "defaut": "Bande de carreaux très mince, coupée par la courbe sans suivre l'arc."
+ },
+ "FACADE_Arcade_Segmental_Columns_W300": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_Arcade_Segmental_Piers_W300": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_Band_Cornice30_Corner": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_Band_Cornice30_W050": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_Band_Cornice30_W100": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_Band_Cornice30_W150": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_Band_Cornice30_W300": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_Band_Cornice_Ceramic_W100": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_Band_Cornice_Ceramic_W300": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_Band_Cornice_Dentils_W100": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_Band_Cornice_Dentils_W300": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_Band_Cornice_Genoise_W100": {
+  "verdict": "douteuse",
+  "defaut": "Tuiles grises comme du ciment, la terre cuite ne se reconnaît pas."
+ },
+ "FACADE_Band_Cornice_Genoise_W300": {
+  "verdict": "douteuse",
+  "defaut": "Tuiles grises comme du ciment et toutes identiques, la terre cuite ne se reconnaît pas."
+ },
+ "FACADE_Band_Cornice_GreenTiles_W100": {
+  "verdict": "douteuse",
+  "defaut": "Les tuiles vertes ressemblent à une tôle nervurée, sans rangs ni recouvrement."
+ },
+ "FACADE_Band_Cornice_GreenTiles_W300": {
+  "verdict": "douteuse",
+  "defaut": "Les tuiles vertes ressemblent à une tôle nervurée régulière, sans rangs ni recouvrement."
+ },
+ "FACADE_Band_Cornice_Modillions_W100": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_Band_Cornice_Modillions_W300": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_Band_Cornice_Ogee_W100": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_Band_Cornice_Ogee_W300": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_Band_Cornice_Stepped_W100": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_Band_Cornice_Stepped_W300": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_Band_Double25_Corner": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_Band_Double25_W050": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_Band_Double25_W100": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_Band_Double25_W150": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_Band_Double25_W300": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_Band_Flat20_Corner": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_Band_Flat20_W050": {
+  "verdict": "douteuse",
+  "defaut": "Texture floue de près, taches grises sans relief."
+ },
+ "FACADE_Band_Flat20_W100": {
+  "verdict": "douteuse",
+  "defaut": "Coupure verticale nette entre pierre orangée et pierre blanche, comme un raccord de texture."
+ },
+ "FACADE_Band_Flat20_W150": {
+  "verdict": "douteuse",
+  "defaut": "Coupure verticale nette entre pierre orangée et pierre blanche, comme un raccord de texture."
+ },
+ "FACADE_Band_Flat20_W300": {
+  "verdict": "douteuse",
+  "defaut": "Coupure verticale nette entre pierre orangée et pierre blanche, comme un raccord de texture."
+ },
+ "FACADE_Band_Flush10_W050": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_Band_Flush10_W100": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_Band_Flush10_W150": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_Band_Flush10_W300": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_Band_Frieze_Diamonds_W100": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_Band_Frieze_Diamonds_W300": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_Band_Frieze_Stars_W100": {
+  "verdict": "douteuse",
+  "defaut": "Le quadrillage des carreaux passe au travers des étoiles sans s'accorder au motif."
+ },
+ "FACADE_Band_Frieze_Stars_W300": {
+  "verdict": "douteuse",
+  "defaut": "Étoiles sans le centre jaune de la version W100 et quadrillage qui les traverse."
+ },
+ "FACADE_Band_Frieze_Waves_W100": {
+  "verdict": "douteuse",
+  "defaut": "La vague est un zigzag anguleux en relief qui dépasse aux deux bouts."
+ },
+ "FACADE_Band_Frieze_Waves_W300": {
+  "verdict": "douteuse",
+  "defaut": "La vague est un zigzag anguleux en relief posé sur les carreaux, sans lien avec leurs joints."
+ },
+ "FACADE_Band_Moulded35_Corner": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_Band_Moulded35_W050": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_Band_Moulded35_W100": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_Band_Moulded35_W150": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_Band_Moulded35_W300": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_Band_Tiled20_Corner": {
+  "verdict": "invisible",
+  "defaut": "Vue par la tranche, une dizaine de pixels de large : impossible à juger."
+ },
+ "FACADE_Band_Tiled20_W050": {
+  "verdict": "douteuse",
+  "defaut": "Motif mauve pâle, minuscule et plat, sans joints ni reflet de céramique."
+ },
+ "FACADE_Band_Tiled20_W100": {
+  "verdict": "douteuse",
+  "defaut": "Motif mauve pâle, minuscule et plat, sans joints ni reflet de céramique."
+ },
+ "FACADE_Band_Tiled20_W150": {
+  "verdict": "douteuse",
+  "defaut": "Motif mauve pâle, minuscule et plat, sans joints ni reflet de céramique."
+ },
+ "FACADE_Band_Tiled20_W300": {
+  "verdict": "douteuse",
+  "defaut": "Motif mauve pâle, minuscule et très répété, sans joints ni reflet de céramique."
+ },
+ "FACADE_Bay_Canted_W240": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_Bay_GlazedLoggia_W300": {
+  "verdict": "douteuse",
+  "defaut": "Saleté des vitres trop épaisse, en halo blanc flou sur tout le tour."
+ },
+ "FACADE_Bay_Oriental_W200": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_Bay_Projecting_W300": {
+  "verdict": "douteuse",
+  "defaut": "Grosse boîte percée d'un trou carré nu, sans cadre ni appui, raccord d'enduit visible au-dessus."
+ },
+ "FACADE_Bay_Rounded_W200": {
+  "verdict": "douteuse",
+  "defaut": "L'arrondi est à pans plats, avec une coupure de texture à chaque arête."
+ },
+ "FACADE_Blocked_Block_D1100x220": {
+  "verdict": "douteuse",
+  "defaut": "Aucun joint vertical : on lit des planches de béton, pas des parpaings."
+ },
+ "FACADE_Blocked_Block_SH280x270": {
+  "verdict": "douteuse",
+  "defaut": "Aucun joint vertical : on lit un rideau de lames en béton, pas des parpaings."
+ },
+ "FACADE_Blocked_Block_WL160x130": {
+  "verdict": "douteuse",
+  "defaut": "Aucun joint vertical : on lit des planches de béton, pas des parpaings."
+ },
+ "FACADE_Blocked_Block_WM120x130": {
+  "verdict": "douteuse",
+  "defaut": "Aucun joint vertical : on lit des planches de béton, pas des parpaings."
+ },
+ "FACADE_Blocked_Brick_D1100x220": {
+  "verdict": "douteuse",
+  "defaut": "Briques orange vif très propres et uniformes, brique manquante en haut sur un vide noir net."
+ },
+ "FACADE_Blocked_Brick_PF140x220": {
+  "verdict": "douteuse",
+  "defaut": "Briques orange vif très propres et uniformes, sans mortier débordant ni salissure."
+ },
+ "FACADE_Blocked_Brick_WL160x130": {
+  "verdict": "douteuse",
+  "defaut": "Briques orange vif très propres et uniformes, le fond se voit par le trou du haut."
+ },
+ "FACADE_Blocked_Brick_WM120x130": {
+  "verdict": "douteuse",
+  "defaut": "Briques orange vif très propres et uniformes, le fond se voit par le trou du haut."
+ },
+ "FACADE_Blocked_Brick_WS60x60": {
+  "verdict": "douteuse",
+  "defaut": "Briques orange vif très propres, sans salissure ni mortier débordant."
+ },
+ "FACADE_Blocked_Planks_D1100x220": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_Blocked_Planks_WL160x130": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_Blocked_Planks_WM120x130": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_Blocked_Planks_WN80x120": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_Blocked_Plaster_D1100x220": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_Blocked_Plaster_WM120x130": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_Blocked_Sheet_D1100x220": {
+  "verdict": "douteuse",
+  "defaut": "Ondulations très serrées et rouille brune uniforme : on lit des lattes de bois plutôt qu'une tôle."
+ },
+ "FACADE_Blocked_Sheet_SH280x270": {
+  "verdict": "douteuse",
+  "defaut": "Taches blanchâtres floues répétées et ondes si serrées que la tôle se lit comme des lattes de bois."
+ },
+ "FACADE_Blocked_Sheet_WL160x130": {
+  "verdict": "douteuse",
+  "defaut": "Taches blanchâtres floues répétées et ondes si serrées que la tôle se lit comme des lattes de bois."
+ },
+ "FACADE_Blocked_Sheet_WM120x130": {
+  "verdict": "douteuse",
+  "defaut": "Taches blanchâtres floues répétées et ondes si serrées que la tôle se lit comme des lattes de bois."
+ },
+ "FACADE_BriseSoleil_BlueFins_W300": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_BriseSoleil_ConcreteGrid_W300": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_BriseSoleil_Horizontal_W100": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_BriseSoleil_Vertical_W100": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_BriseSoleil_WoodSlats_W300": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_Ceramic_Lozenge_90": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_Ceramic_Medallion_60": {
+  "verdict": "douteuse",
+  "defaut": "Motif des carreaux minuscule et délavé, très différent du grand médaillon."
+ },
+ "FACADE_Ceramic_Medallion_90": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_Claustra_Slots_W100": {
+  "verdict": "douteuse",
+  "defaut": "Joints verticaux en haut et en bas qui donnent l'air de planches clouées plutôt que de béton moulé."
+ },
+ "FACADE_Claustra_Square_W100": {
+  "verdict": "douteuse",
+  "defaut": "Joints verticaux en haut et en bas qui donnent l'air de planches clouées plutôt que de béton moulé."
+ },
+ "FACADE_Column_Concrete_H260": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_Column_Concrete_H340": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_Column_Doric_H300": {
+  "verdict": "douteuse",
+  "defaut": "Cannelures presque invisibles et facettes sur le fût et le chapiteau."
+ },
+ "FACADE_Column_Marble_H260": {
+  "verdict": "douteuse",
+  "defaut": "Chapiteau sommaire, fait de blocs anguleux, sans sculpture lisible."
+ },
+ "FACADE_Column_Marble_H340": {
+  "verdict": "douteuse",
+  "defaut": "Chapiteau sommaire, fait de blocs anguleux, sans sculpture lisible."
+ },
+ "FACADE_Column_Round_H270": {
+  "verdict": "douteuse",
+  "defaut": "Chapiteau et base à facettes, base qui fond mollement dans le fût."
+ },
+ "FACADE_Column_Round_H300": {
+  "verdict": "douteuse",
+  "defaut": "Chapiteau et base à facettes, base qui fond mollement dans le fût."
+ },
+ "FACADE_Column_Square_H300": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_Column_TiledPillar_H260": {
+  "verdict": "douteuse",
+  "defaut": "Carreaux pâles à petit motif identique partout, sans usure, sous un enduit sale."
+ },
+ "FACADE_Column_TiledPillar_H340": {
+  "verdict": "douteuse",
+  "defaut": "Carreaux pâles à petit motif identique partout, sans usure, sous un enduit sale."
+ },
+ "FACADE_Column_Twin_H260": {
+  "verdict": "douteuse",
+  "defaut": "Chapiteau sommaire, fait de blocs anguleux, sans sculpture lisible."
+ },
+ "FACADE_Column_Twin_H340": {
+  "verdict": "douteuse",
+  "defaut": "Chapiteau sommaire, fait de blocs anguleux, sans sculpture lisible."
+ },
+ "FACADE_Column_Twisted_H260": {
+  "verdict": "ratee",
+  "defaut": "Torsade à grosses facettes et contour en zigzag, forme de vieux jeu."
+ },
+ "FACADE_Column_Twisted_H340": {
+  "verdict": "ratee",
+  "defaut": "Torsade à grosses facettes et contour en zigzag, forme de vieux jeu."
+ },
+ "FACADE_Console_Carved_L": {
+  "verdict": "douteuse",
+  "defaut": "Volute simplifiée, blocs lisses sans vraie sculpture."
+ },
+ "FACADE_Console_Carved_S": {
+  "verdict": "ratee",
+  "defaut": "De près, simple empilement de boîtes et d'un cylindre lisse, aucune sculpture."
+ },
+ "FACADE_Corner_EdgeTrim": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_Corner_Pilaster_Accent": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_Corner_Pilaster_Tiled": {
+  "verdict": "douteuse",
+  "defaut": "Petit motif pâle répété à l'identique, carreaux sans usure ni casse."
+ },
+ "FACADE_Corner_Quoins_Stone": {
+  "verdict": "douteuse",
+  "defaut": "Pierre à fil rayé qui ressemble à du bois, avec des fentes vides entre les blocs."
+ },
+ "FACADE_Eyebrow_Curved_WM120x130": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_Eyebrow_Curved_WN80x120": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_Hood_Arched_W160": {
+  "verdict": "douteuse",
+  "defaut": "Arc à facettes et appuis en simples blocs mal raccordés à l'arc."
+ },
+ "FACADE_Hood_Sloped_WL160x130": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_Hood_Sloped_WM120x130": {
+  "verdict": "douteuse",
+  "defaut": "Taches rectangulaires à bords nets sur le chant de la dalle."
+ },
+ "FACADE_Hood_Wave_W160": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_Medallion_Ring_D060": {
+  "verdict": "douteuse",
+  "defaut": "Anneau fait de segments droits, contour polygonal visible."
+ },
+ "FACADE_Medallion_Ring_D100": {
+  "verdict": "douteuse",
+  "defaut": "Anneau fait de segments droits, contour polygonal visible."
+ },
+ "FACADE_Oculus_Vent_D040": {
+  "verdict": "douteuse",
+  "defaut": "Cadre en segments droits mal alignés, contour polygonal visible de près."
+ },
+ "FACADE_Panel_Tiles_W080": {
+  "verdict": "douteuse",
+  "defaut": "Petit motif pâle répété à l'identique, carreaux sans usure ni casse."
+ },
+ "FACADE_Panel_TreeVase_Arched_W120": {
+  "verdict": "ratee",
+  "defaut": "Dessin de l'arbre en polygones grossiers (oranges et feuilles hexagonales), avec des bouts de motif bleu égarés."
+ },
+ "FACADE_Panel_TreeVase_W120": {
+  "verdict": "ratee",
+  "defaut": "Dessin de l'arbre en polygones grossiers (oranges et feuilles hexagonales), avec des bouts de motif bleu égarés."
+ },
+ "FACADE_Pediment_D1100x220": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_Pediment_RoofRound_W200": {
+  "verdict": "douteuse",
+  "defaut": "Arc à facettes visibles et médaillon au motif pâle simplement coupé en rond."
+ },
+ "FACADE_Pediment_RoofRound_W300": {
+  "verdict": "douteuse",
+  "defaut": "Arc à facettes visibles et médaillon au motif pâle simplement coupé en rond."
+ },
+ "FACADE_Pediment_RoofScroll_W200": {
+  "verdict": "douteuse",
+  "defaut": "Pomme de couronnement taillée à grosses facettes."
+ },
+ "FACADE_Pediment_RoofScroll_W300": {
+  "verdict": "douteuse",
+  "defaut": "Pomme de couronnement taillée à grosses facettes."
+ },
+ "FACADE_Pediment_RoofSquare_W200": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_Pediment_RoofSquare_W300": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_Pediment_RoofTriangle_W200": {
+  "verdict": "douteuse",
+  "defaut": "Les deux rampants ne se rejoignent pas proprement : encoche ouverte au sommet."
+ },
+ "FACADE_Pediment_RoofTriangle_W300": {
+  "verdict": "douteuse",
+  "defaut": "Les deux rampants ne se rejoignent pas proprement : encoche ouverte au sommet."
+ },
+ "FACADE_Pilaster_Flat_H300": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_Pilaster_Fluted_H300": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_Pilaster_Fluted_H400": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_Pilaster_Gilded_H300": {
+  "verdict": "ratee",
+  "defaut": "Chapiteau en grosses pyramides à facettes, brun sombre : ni feuillage ni dorure reconnaissables."
+ },
+ "FACADE_Pilaster_Gilded_H400": {
+  "verdict": "ratee",
+  "defaut": "Chapiteau en grosses pyramides à facettes, brun sombre : ni feuillage ni dorure reconnaissables."
+ },
+ "FACADE_Pilaster_Quoined_H300": {
+  "verdict": "douteuse",
+  "defaut": "Pierre à fil rayé et coulures qui ressemble à du bois, blocs trop lisses."
+ },
+ "FACADE_Pilaster_Quoined_H400": {
+  "verdict": "douteuse",
+  "defaut": "Pierre à fil rayé et coulures qui ressemble à du bois, blocs trop lisses."
+ },
+ "FACADE_Pilaster_Tiled_H300": {
+  "verdict": "douteuse",
+  "defaut": "Petit motif pâle répété à l'identique, carreaux sans usure ni casse."
+ },
+ "FACADE_Pilaster_Tiled_H400": {
+  "verdict": "douteuse",
+  "defaut": "Petit motif pâle répété à l'identique, carreaux sans usure ni casse."
+ },
+ "FACADE_Plinth_StoneRubble_W300": {
+  "verdict": "douteuse",
+  "defaut": "Blocs lisses et réguliers à fil de bois, loin d'un soubassement en moellons."
+ },
+ "FACADE_Portico_Pier_H300": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_Portico_Top_W300": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_Rustication_W100": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_Rustication_W300": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_Screen_Circles_100x100": {
+  "verdict": "douteuse",
+  "defaut": "Cercles à facettes, contour polygonal visible."
+ },
+ "FACADE_Screen_Crosses_100x100": {
+  "verdict": "douteuse",
+  "defaut": "Barres espacées irrégulièrement, le motif de croix ne se lit pas."
+ },
+ "FACADE_Screen_Diamonds_100x100": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_Screen_Honeycomb_100x100": {
+  "verdict": "douteuse",
+  "defaut": "Motif coupé : des branches s'arrêtent dans le vide avant le cadre."
+ },
+ "FACADE_Screen_Scales_100x100": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_Screen_Stars_100x100": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_Surround_Arched_WM120x130": {
+  "verdict": "douteuse",
+  "defaut": "Arc à facettes et carreaux pâles au petit motif répété."
+ },
+ "FACADE_Surround_Arched_WN80x120": {
+  "verdict": "douteuse",
+  "defaut": "Arc à facettes et carreaux pâles au petit motif répété."
+ },
+ "FACADE_Surround_BluePaint_D1100x220": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_Surround_BluePaint_D2150x240": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_Surround_BluePaint_PF140x220": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_Surround_BluePaint_WL160x130": {
+  "verdict": "douteuse",
+  "defaut": "Taches sombres coupées net et rupture de teinte aux angles de la bande peinte."
+ },
+ "FACADE_Surround_BluePaint_WM120x130": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_Surround_BluePaint_WN80x120": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_Surround_BluePaint_WS60x60": {
+  "verdict": "douteuse",
+  "defaut": "Taches sombres coupées net et rupture de teinte aux angles de la bande peinte."
+ },
+ "FACADE_Surround_Box_WL160x130": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_Surround_Box_WM120x130": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_Surround_Box_WN80x120": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_Surround_Flat_PF140x220": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_Surround_Flat_WL160x130": {
+  "verdict": "douteuse",
+  "defaut": "Taches coupées en rectangles nets sur le linteau et rupture de teinte aux angles."
+ },
+ "FACADE_Surround_Flat_WM120x130": {
+  "verdict": "douteuse",
+  "defaut": "Taches coupées en rectangles nets sur le linteau et rupture de teinte aux angles."
+ },
+ "FACADE_Surround_Flat_WN80x120": {
+  "verdict": "douteuse",
+  "defaut": "Taches coupées en rectangles nets sur le linteau et rupture de teinte aux angles."
+ },
+ "FACADE_Surround_Keystone_PF140x220": {
+  "verdict": "douteuse",
+  "defaut": "Clé de voûte à fil de bois, qui semble rapportée sur l'encadrement blanc."
+ },
+ "FACADE_Surround_Keystone_WM120x130": {
+  "verdict": "douteuse",
+  "defaut": "Clé de voûte à fil de bois, qui semble rapportée sur l'encadrement blanc."
+ },
+ "FACADE_Surround_Onion_D1100x220": {
+  "verdict": "douteuse",
+  "defaut": "Arc fait de segments presque droits avec des cassures visibles, courbe pas fluide."
+ },
+ "FACADE_Surround_Onion_D2150x240": {
+  "verdict": "douteuse",
+  "defaut": "Arc fait de segments presque droits avec des cassures visibles, courbe pas fluide."
+ },
+ "FACADE_Surround_Onion_WM120x130": {
+  "verdict": "douteuse",
+  "defaut": "Arc fait de segments presque droits avec des cassures visibles, courbe pas fluide."
+ },
+ "FACADE_Surround_Onion_WN80x120": {
+  "verdict": "douteuse",
+  "defaut": "Arc fait de segments presque droits avec des cassures visibles, courbe pas fluide."
+ },
+ "FACADE_Surround_StoneKey_D1100x220": {
+  "verdict": "douteuse",
+  "defaut": "Montants d'un seul tenant à fil rayé : la pierre se lit comme du bois."
+ },
+ "FACADE_Surround_StoneKey_D2150x240": {
+  "verdict": "douteuse",
+  "defaut": "Montants d'un seul tenant à fil rayé : la pierre se lit comme du bois."
+ },
+ "FACADE_Surround_StoneKey_PF140x220": {
+  "verdict": "douteuse",
+  "defaut": "Montants d'un seul tenant à fil rayé : la pierre se lit comme du bois."
+ },
+ "FACADE_Surround_StoneKey_WM120x130": {
+  "verdict": "douteuse",
+  "defaut": "Montants d'un seul tenant à fil rayé : la pierre se lit comme du bois."
+ },
+ "FACADE_Surround_StoneKey_WN80x120": {
+  "verdict": "douteuse",
+  "defaut": "Montants d'un seul tenant à fil rayé : la pierre se lit comme du bois."
+ },
+ "FACADE_Surround_Stone_D1100x220": {
+  "verdict": "douteuse",
+  "defaut": "Pierre à fil rayé et coulures qui ressemble à du bois, blocs trop lisses."
+ },
+ "FACADE_Surround_Stone_WM120x130": {
+  "verdict": "douteuse",
+  "defaut": "Pierre à fil rayé et coulures qui ressemble à du bois, blocs trop lisses."
+ },
+ "FACADE_Surround_Zellige_D1100x220": {
+  "verdict": "douteuse",
+  "defaut": "Petit motif pâle répété à l'identique, aucun carreau usé, taché ou cassé."
+ },
+ "FACADE_Surround_Zellige_D2150x240": {
+  "verdict": "douteuse",
+  "defaut": "Petit motif pâle répété à l'identique, aucun carreau usé, taché ou cassé."
+ },
+ "FACADE_Surround_Zellige_PF140x220": {
+  "verdict": "douteuse",
+  "defaut": "Petit motif pâle répété à l'identique, aucun carreau usé, taché ou cassé."
+ },
+ "FACADE_Surround_Zellige_WL160x130": {
+  "verdict": "douteuse",
+  "defaut": "Petit motif pâle répété à l'identique, aucun carreau usé, taché ou cassé."
+ },
+ "FACADE_Surround_Zellige_WM120x130": {
+  "verdict": "douteuse",
+  "defaut": "Petit motif pâle répété à l'identique, aucun carreau usé, taché ou cassé."
+ },
+ "FACADE_Surround_Zellige_WN80x120": {
+  "verdict": "douteuse",
+  "defaut": "Petit motif pâle répété à l'identique, aucun carreau usé, taché ou cassé."
+ },
+ "FACADE_TileHood_Clay_W120": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_TileHood_Clay_W180": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_TileHood_Clay_W300": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FACADE_TileHood_Green_W120": {
+  "verdict": "douteuse",
+  "defaut": "Quadrillage de carrelage plaqué sur les tuiles, qui ne se lisent plus comme des tuiles vernissées."
+ },
+ "FACADE_TileHood_Green_W180": {
+  "verdict": "douteuse",
+  "defaut": "Quadrillage de carrelage plaqué sur les tuiles, qui ne se lisent plus comme des tuiles vernissées."
+ },
+ "FACADE_TileHood_Green_W300": {
+  "verdict": "douteuse",
+  "defaut": "Quadrillage de carrelage plaqué sur les tuiles, qui ne se lisent plus comme des tuiles vernissées."
+ },
+ "FACADE_TilePanel_D1100x220": {
+  "verdict": "douteuse",
+  "defaut": "Petit motif pâle répété à l'identique, aucun carreau usé, taché ou cassé."
+ },
+ "FACADE_TilePanel_D2150x240": {
+  "verdict": "douteuse",
+  "defaut": "Petit motif pâle répété à l'identique, aucun carreau usé, taché ou cassé."
+ },
+ "FENCE_BarbedWire_W250": {
+  "verdict": "invisible",
+  "defaut": "Fils presque invisibles à cette distance, seuls les trois supports se voient."
+ },
+ "FENCE_ChainLink_Panel_W250_H180": {
+  "verdict": "douteuse",
+  "defaut": "Le grillage disparaît dans sa moitié basse et scintille, sans fil lisible."
+ },
+ "FENCE_ChainLink_PostCorner_H200": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FENCE_ChainLink_Post_H200": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FENCE_CorrugatedOld_Panel_W200": {
+  "verdict": "douteuse",
+  "defaut": "Ondulations très serrées et rouille uniforme : on lit des lattes de bois plutôt qu'une tôle."
+ },
+ "FENCE_Gate_DoubleBars_GD300x200": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FENCE_Gate_DoubleCircles_GD300x200": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FENCE_Gate_DoubleGreenLattice_GD300x200": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FENCE_Gate_DoubleScroll_GD300x200": {
+  "verdict": "douteuse",
+  "defaut": "Volutes à segments droits visibles, trop fines et mal reliées aux barres."
+ },
+ "FENCE_Gate_DoubleSheet_GD300x200": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FENCE_Gate_DoubleWhiteWave_GD300x200": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FENCE_Gate_DoubleWoodBlue_GD300x200": {
+  "verdict": "douteuse",
+  "defaut": "Traverses diagonales trop minces, qui s'arrêtent dans le vide au milieu."
+ },
+ "FENCE_Gate_PedestrianBars_GP100x200": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FENCE_Gate_PedestrianPattern_GP100x200": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FENCE_Gate_PedestrianScroll_GP100x200": {
+  "verdict": "douteuse",
+  "defaut": "Volutes très fines, isolées dans un grand vide et mal reliées au cadre."
+ },
+ "FENCE_Gate_PedestrianSun_GP100x200": {
+  "verdict": "douteuse",
+  "defaut": "Le soleil n'occupe que le bas, la moitié haute du portillon est vide."
+ },
+ "FENCE_Gate_Sliding_GS350x180": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FENCE_PalmFronds_W200": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FENCE_Reed_Panel_W200": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FENCE_WeldedMesh_Panel_W250_H150": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FENCE_WeldedMesh_Post_H160": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FENCE_WhitePickets_W200": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "FENCE_WoodPost_H210": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "GARAGE_Folding_G1260x240": {
+  "verdict": "douteuse",
+  "defaut": "Les grandes taches bleu clair en nuages ne ressemblent pas à une vraie usure de peinture, et les vitres sont des carrés beiges opaques."
+ },
+ "GARAGE_Front_BlueShutter_SH280x270": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "GARAGE_Front_BlueShutter_SW360x270": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "GARAGE_Front_BrownGrille_SH280x270": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "GARAGE_Front_BrownGrille_SW360x270": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "GARAGE_Front_CafeFolding_SH280x270": {
+  "verdict": "douteuse",
+  "defaut": "La saleté des vitres est un halo blanc flou identique sur chaque carreau."
+ },
+ "GARAGE_Front_CafeFolding_SW360x270": {
+  "verdict": "douteuse",
+  "defaut": "La saleté des vitres est un halo blanc flou répété sur les quatre vantaux."
+ },
+ "GARAGE_Front_Hanout_SH280x270": {
+  "verdict": "douteuse",
+  "defaut": "Grandes taches sombres en nuages sur la peinture bleue, qui ne suivent ni les planches ni l'usure."
+ },
+ "GARAGE_Front_OldWood_SH280x270": {
+  "verdict": "douteuse",
+  "defaut": "Taches vert foncé en nuages sur les panneaux, sans lien avec l'usure du bois."
+ },
+ "GARAGE_Front_RustyShutter_SH280x270": {
+  "verdict": "douteuse",
+  "defaut": "Rouille orange uniforme et très saturée, qui change d'une lame à l'autre et fait penser à des briques."
+ },
+ "GARAGE_Front_StoneVault_SH280x270": {
+  "verdict": "douteuse",
+  "defaut": "L'arc est visiblement à facettes et la pierre est lisse, avec des joints réduits à de fins traits."
+ },
+ "GARAGE_Front_WhiteShutter_SH280x270": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "GARAGE_Front_WhiteShutter_SW360x270": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "GARAGE_RollUp_G1260x240": {
+  "verdict": "douteuse",
+  "defaut": "L'usure en grosses taches grises et blanches est décalée d'une lame à l'autre et fait un effet de camouflage."
+ },
+ "GARAGE_Sectional_G1260x240": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "GARAGE_ShopGrille_SH280x270": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "GARAGE_ShopShutter_SH280x270": {
+  "verdict": "douteuse",
+  "defaut": "L'usure en taches grises et blanches, coupée d'une lame à l'autre, fait un effet de camouflage."
+ },
+ "GARAGE_SwingWicket_G1260x240": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "GARAGE_Swing_G1260x240": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "GARAGE_Tilting_G1260x240": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "ITEM_CashRegister_Body": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "ITEM_CashRegister_Closed": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "ITEM_CashRegister_Drawer": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "ITEM_CashRegister_Key": {
+  "verdict": "invisible",
+  "defaut": "Trop petite sur l'image, même de près, pour juger."
+ },
+ "ITEM_CashRegister_Tray": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "ITEM_Cash_Coins_Brass": {
+  "verdict": "invisible",
+  "defaut": "Trop petite sur l'image, même de près, pour juger."
+ },
+ "ITEM_Cash_Coins_Silver": {
+  "verdict": "invisible",
+  "defaut": "Trop petite sur l'image, même de près, pour juger."
+ },
+ "ITEM_Cash_Notes_Blue": {
+  "verdict": "ratee",
+  "defaut": "Simple bloc de couleur unie : ni dessin, ni tranche de papier, on ne reconnaît pas des billets."
+ },
+ "ITEM_Cash_Notes_Green": {
+  "verdict": "ratee",
+  "defaut": "Simple bloc de couleur unie : ni dessin, ni tranche de papier, on ne reconnaît pas des billets."
+ },
+ "ITEM_Cash_Notes_Red": {
+  "verdict": "ratee",
+  "defaut": "Simple bloc de couleur unie : ni dessin, ni tranche de papier, on ne reconnaît pas des billets."
+ },
+ "ITEM_Medicine_Blister": {
+  "verdict": "douteuse",
+  "defaut": "Très peu de comprimés, et ni aluminium ni impression visible."
+ },
+ "ITEM_Medicine_BloodPressure": {
+  "verdict": "douteuse",
+  "defaut": "Le brassard est un anneau rigide parfait, pas du tissu."
+ },
+ "ITEM_Medicine_Box_Blue": {
+  "verdict": "douteuse",
+  "defaut": "Boîte blanche avec un seul aplat de couleur, sans texte ni logo."
+ },
+ "ITEM_Medicine_Box_Green": {
+  "verdict": "douteuse",
+  "defaut": "Boîte blanche avec un seul aplat de couleur, sans texte ni logo."
+ },
+ "ITEM_Medicine_Box_Orange": {
+  "verdict": "douteuse",
+  "defaut": "Boîte blanche avec un seul aplat de couleur, sans texte ni logo."
+ },
+ "ITEM_Medicine_Box_Red": {
+  "verdict": "douteuse",
+  "defaut": "Boîte blanche avec un seul aplat de couleur, sans texte ni logo."
+ },
+ "ITEM_Medicine_PillJar": {
+  "verdict": "ratee",
+  "defaut": "L'étiquette est coupée en dents de scie : elle rentre dans le flacon."
+ },
+ "ITEM_Medicine_Syrup": {
+  "verdict": "ratee",
+  "defaut": "L'étiquette est coupée en dents de scie : elle rentre dans le flacon."
+ },
+ "ITEM_Pharmacy_Counter_W180": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "ITEM_Pharmacy_DrawerColumn": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "ITEM_Pharmacy_Drawer_Empty": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "ITEM_Pharmacy_Drawer_Full": {
+  "verdict": "invisible",
+  "defaut": "Le contenu du tiroir est caché par la façade, seuls quelques bords dépassent."
+ },
+ "ITEM_Pharmacy_Fridge_Body": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "ITEM_Pharmacy_Fridge_Door": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "ITEM_Pharmacy_Row_A": {
+  "verdict": "douteuse",
+  "defaut": "Boîtes et flacons blancs sans texte ni marque, répétés à l'identique."
+ },
+ "ITEM_Pharmacy_Row_B": {
+  "verdict": "douteuse",
+  "defaut": "Boîtes et flacons blancs sans texte ni marque, répétés à l'identique."
+ },
+ "ITEM_Pharmacy_Row_C": {
+  "verdict": "douteuse",
+  "defaut": "Boîtes et flacons blancs sans texte ni marque, répétés à l'identique."
+ },
+ "ITEM_Pharmacy_Shelf_Empty": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "ITEM_Pharmacy_Shelf_Full": {
+  "verdict": "douteuse",
+  "defaut": "Boîtes et flacons blancs sans texte ni marque, répétés à l'identique."
+ },
+ "LAND_BellGable_W300": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "LAND_Fort_Cannon": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "LAND_Fort_Gate_W500": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "LAND_Fort_Tower_R340": {
+  "verdict": "douteuse",
+  "defaut": "Pierre brillante comme mouillée, pierres ocre répétées, créneaux qui débordent du mur."
+ },
+ "LAND_Fort_Turret": {
+  "verdict": "douteuse",
+  "defaut": "Meurtrières en rectangles noirs plats, sans épaisseur."
+ },
+ "LAND_Fort_Wall_W400": {
+  "verdict": "douteuse",
+  "defaut": "Répétition nette : les mêmes pierres ocre reviennent en grille."
+ },
+ "LAND_Lighthouse_H880": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "LAND_Minaret_Balcony": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "LAND_Minaret_Lantern": {
+  "verdict": "douteuse",
+  "defaut": "Ouverture bouchée par un panneau noir plat, arc à facettes."
+ },
+ "LAND_Minaret_Shaft_H500": {
+  "verdict": "douteuse",
+  "defaut": "Mêmes fissures répétées sur la façade, et faïence plaquée, coupée au bord des arcs."
+ },
+ "LAND_Monument_AnchorFountain": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "LAND_Monument_Bandstand": {
+  "verdict": "douteuse",
+  "defaut": "Toit en grands pans lisses à taches floues, sans joints ni plaques."
+ },
+ "LAND_Monument_FlagMast": {
+  "verdict": "ratee",
+  "defaut": "La boule du sommet flotte au-dessus du mât, avec un vide visible."
+ },
+ "LAND_Monument_Obelisk": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "LAND_Monument_StoneStage": {
+  "verdict": "douteuse",
+  "defaut": "Piliers en simples blocs à chapeau bleu, sans moulure, étrangers au reste de la scène."
+ },
+ "LAND_Station_CatenaryPole": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "LAND_Station_LevelCrossing": {
+  "verdict": "douteuse",
+  "defaut": "Feux en disques rouges plats, sans visière ni verre."
+ },
+ "LAND_Station_Platform_W400": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "LAND_Station_Shelter_W600": {
+  "verdict": "douteuse",
+  "defaut": "Peinture bleue à grosses taches type camouflage, toit en simple dalle."
+ },
+ "LAND_Station_Track_W300": {
+  "verdict": "douteuse",
+  "defaut": "Ballast en bloc à faces planes avec cailloux peints, traverses presque noyées."
+ },
+ "LIFE_BroomBucket": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "LIFE_CableSpool": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "LIFE_CardGame": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "LIFE_CardboardBoxes": {
+  "verdict": "douteuse",
+  "defaut": "Les trois cartons portent les mêmes plis et la même sangle, bords mous comme gonflés."
+ },
+ "LIFE_DoorstepShoes": {
+  "verdict": "invisible",
+  "defaut": "Moins de 20 pixels de haut : trop petit pour juger."
+ },
+ "LIFE_Football": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "LIFE_Jerrycans": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "LIFE_KanounBrazier": {
+  "verdict": "douteuse",
+  "defaut": "Bord du brasero et anse de la théière à facettes visibles de près."
+ },
+ "LIFE_MarketTrolley": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "LIFE_OldSofa": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "LIFE_OldTelevision": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "LIFE_OldWashingMachine": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "LIFE_Pallets": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "LIFE_StreetGoal": {
+  "verdict": "douteuse",
+  "defaut": "Filet parfaitement plat et tendu, comme un grillage, sans creux ni affaissement."
+ },
+ "LIFE_Tyres": {
+  "verdict": "douteuse",
+  "defaut": "Contour du pneu debout à facettes visibles."
+ },
+ "LIFE_WashBasin": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "LIFE_WaterJar": {
+  "verdict": "douteuse",
+  "defaut": "Anses anguleuses à facettes et terre cuite trop uniforme."
+ },
+ "PLANT_Agave": {
+  "verdict": "douteuse",
+  "defaut": "Feuilles lisses et raides comme du plastique, sans épines ni variation de couleur."
+ },
+ "PLANT_Agave_Flowering_H350": {
+  "verdict": "ratee",
+  "defaut": "La hampe est un poteau nu coupé net, avec quelques bâtons et de petites boules de fleurs clairsemées."
+ },
+ "PLANT_Bougainvillea_Canopy_W300": {
+  "verdict": "douteuse",
+  "defaut": "Masse en boudin compact, sans tiges visibles, avec des cartes de feuilles bleutées qui ressortent."
+ },
+ "PLANT_Bougainvillea_W240": {
+  "verdict": "douteuse",
+  "defaut": "Silhouette en cornet posée sur des tiges raides et nues, peu naturelle."
+ },
+ "PLANT_Bougainvillea_W360": {
+  "verdict": "douteuse",
+  "defaut": "Silhouette en triangle renversé sur trois piquets droits, avec des cartes de feuilles vues par la tranche en haut à gauche."
+ },
+ "PLANT_Cycas": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "PLANT_Hedge_Green_W200": {
+  "verdict": "ratee",
+  "defaut": "Trous dans le feuillage qui laissent voir le bloc vert uni à l'intérieur, et le bas ne touche pas le sol."
+ },
+ "PLANT_Hedge_Low_W200": {
+  "verdict": "douteuse",
+  "defaut": "La haie flotte au-dessus du sol, sans pied ni tiges."
+ },
+ "PLANT_Hedge_Oleander_W200": {
+  "verdict": "ratee",
+  "defaut": "Le bloc intérieur vert foncé se voit entre les touffes et sur le côté, la haie flotte et les fleurs sont de simples pétales isolés."
+ },
+ "PLANT_Palm_Date_H350": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "PLANT_Palm_Date_H500": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "PLANT_Palm_Date_H700": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "PLANT_Palm_Date_Leaning_H550": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "PLANT_Palm_Date_Wild_H450": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "PLANT_Palm_Dwarf": {
+  "verdict": "douteuse",
+  "defaut": "La touffe est suspendue sur une pointe minuscule et semble flotter au-dessus du sol."
+ },
+ "PLANT_Palm_Headless_H400": {
+  "verdict": "douteuse",
+  "defaut": "Le sommet se termine par de petits blocs carrés plantés en couronne, peu crédibles."
+ },
+ "PLANT_Palm_Stump_H090": {
+  "verdict": "ratee",
+  "defaut": "Des blocs anguleux sont plantés en couronne au sommet, en forme de vieux jeu, et la base décolle du sol à droite."
+ },
+ "PLANT_Palm_Washingtonia_H1000": {
+  "verdict": "douteuse",
+  "defaut": "La jupe de palmes sèches est un paquet orange trop saturé, détaché de la couronne, avec des morceaux noirs sur le bord."
+ },
+ "PLANT_Palm_Washingtonia_H700": {
+  "verdict": "douteuse",
+  "defaut": "La jupe sèche orange vif forme un paquet séparé, et le tronc nu apparaît dans un vide sous la couronne."
+ },
+ "PLANT_Potted_Aloe": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "PLANT_Potted_Basil": {
+  "verdict": "douteuse",
+  "defaut": "Feuillage en boule sombre et indistincte, on ne reconnaît pas du basilic."
+ },
+ "PLANT_Potted_Cactus": {
+  "verdict": "douteuse",
+  "defaut": "Cactus lisse et brillant comme du plastique, sans épines visibles."
+ },
+ "PLANT_Potted_Geranium": {
+  "verdict": "douteuse",
+  "defaut": "Les fleurs sont des pointes rouges dressées, pas des bouquets ronds de géranium."
+ },
+ "PLANT_Potted_Hanging": {
+  "verdict": "douteuse",
+  "defaut": "Le feuillage forme une couronne sous le pot, sans lien visible avec la terre du pot."
+ },
+ "PLANT_Potted_Jasmine": {
+  "verdict": "douteuse",
+  "defaut": "Le feuillage forme une colonne bosselée et massive, avec très peu de fleurs."
+ },
+ "PLANT_Potted_OilCan": {
+  "verdict": "douteuse",
+  "defaut": "Le bidon est un simple bloc jaune sans détail, on ne reconnaît pas un bidon d'huile."
+ },
+ "PLANT_Potted_Olive": {
+  "verdict": "douteuse",
+  "defaut": "Houppier en boule faite de grandes cartes anguleuses visibles sur le contour."
+ },
+ "PLANT_Potted_Palm": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "PLANT_Potted_WindowBox": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "PLANT_PricklyPear_H120": {
+  "verdict": "ratee",
+  "defaut": "Raquettes à facettes visibles, lisses et sans épines, assemblées en arceau : forme de vieux jeu."
+ },
+ "PLANT_PricklyPear_H180": {
+  "verdict": "ratee",
+  "defaut": "Raquettes plates à contour anguleux, lisses et sans épines, qui se touchent à peine : forme de vieux jeu."
+ },
+ "PLANT_Tree_Araucaria_H900": {
+  "verdict": "douteuse",
+  "defaut": "Étages de branches trop réguliers et sommet en piquet nu au-dessus du dernier étage."
+ },
+ "PLANT_Tree_BareWinter_H400": {
+  "verdict": "ratee",
+  "defaut": "Les branches sont des moignons courts et les rameaux feuillus flottent autour sans y être attachés."
+ },
+ "PLANT_Tree_Cypress_H600": {
+  "verdict": "douteuse",
+  "defaut": "Le noyau noir se voit sur les bords et le sommet est tronqué au lieu d'être en pointe."
+ },
+ "PLANT_Tree_FalsePepper_H500": {
+  "verdict": "douteuse",
+  "defaut": "Une branche pendante flotte à gauche, détachée du houppier, et les cartes de feuilles sont très grandes."
+ },
+ "PLANT_Tree_FicusBall_H260": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "PLANT_Tree_FicusCube_H280": {
+  "verdict": "douteuse",
+  "defaut": "Un creux dans le feuillage laisse voir la surface sombre et lisse à l'intérieur, en bas à gauche."
+ },
+ "PLANT_Tree_Ficus_H550": {
+  "verdict": "douteuse",
+  "defaut": "Houppier en grosses boules séparées, sans branches visibles, avec des cartes vues par la tranche."
+ },
+ "PLANT_Tree_Fig_H350": {
+  "verdict": "douteuse",
+  "defaut": "Feuilles plaquées comme du lierre sur des boules, sans branches entre le tronc et le houppier."
+ },
+ "PLANT_Tree_Hibiscus_H200": {
+  "verdict": "douteuse",
+  "defaut": "Les fleurs sont de petites taches rouges sans forme de fleur d'hibiscus."
+ },
+ "PLANT_Tree_Mimosa_H420": {
+  "verdict": "douteuse",
+  "defaut": "Houppier en boules collées sur le tronc, sans branches visibles."
+ },
+ "PLANT_Tree_Oleander_H260": {
+  "verdict": "ratee",
+  "defaut": "Les fleurs sont des ovales roses isolés, dont certains flottent hors du feuillage."
+ },
+ "PLANT_Tree_Olive_H380": {
+  "verdict": "douteuse",
+  "defaut": "Tronc lisse en tube et houppier en boules sans branches, loin du tronc noueux d'un olivier."
+ },
+ "PLANT_Tree_OrangeTree_H280": {
+  "verdict": "douteuse",
+  "defaut": "Aucune orange visible et houppier en boules : on ne reconnaît pas un oranger."
+ },
+ "PLANT_Vine_Canopy_W300": {
+  "verdict": "douteuse",
+  "defaut": "Feuillage en boudin bosselé et compact, sans sarments visibles."
+ },
+ "PLANT_Vine_Wall_W240": {
+  "verdict": "douteuse",
+  "defaut": "Silhouette en cornet massif posée sur une tige minuscule, sans sarments visibles."
+ },
+ "PLANT_Weeds_DeadLeaves": {
+  "verdict": "invisible",
+  "defaut": "Trop petite et trop rasante sur l'image pour juger."
+ },
+ "PLANT_Weeds_Dry": {
+  "verdict": "ratee",
+  "defaut": "Touffes de larges lames brunes épaisses, qui ressemblent à des plumes et non à de l'herbe sèche."
+ },
+ "PLANT_Weeds_IcePlant": {
+  "verdict": "douteuse",
+  "defaut": "Feuillage en petites touffes ordinaires, sans les feuilles charnues de la plante, avec un vide sous la masse."
+ },
+ "PLANT_Weeds_Pavement": {
+  "verdict": "douteuse",
+  "defaut": "Brins clairsemés et raides croisés en X, sans base commune."
+ },
+ "PLANT_Weeds_Reeds": {
+  "verdict": "douteuse",
+  "defaut": "Cannes droites et raides comme des baguettes, avec des feuilles rectilignes qui partent dans tous les sens."
+ },
+ "PLANT_Weeds_Tuft": {
+  "verdict": "douteuse",
+  "defaut": "Brins larges d'un vert vif uniforme, touffe trop simple."
+ },
+ "PORT_Beach_BathHut": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "PORT_Beach_Deckchair": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "PORT_Beach_LifeguardChair": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "PORT_Beach_ReedBar": {
+  "verdict": "douteuse",
+  "defaut": "Bord du toit de paille en plis anguleux, sans brins qui dépassent."
+ },
+ "PORT_Beach_Shower": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "PORT_Beach_TowelBag": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "PORT_Float_ChannelBuoy": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "PORT_Float_Floats": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "PORT_Float_LifeRing": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "PORT_Gear_Anchor": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "PORT_Gear_FishBoxes": {
+  "verdict": "douteuse",
+  "defaut": "Caisses lisses et neuves, sans trous, poignées ni usure."
+ },
+ "PORT_Gear_FishingRods": {
+  "verdict": "douteuse",
+  "defaut": "Cannes en bâtons droits qui tiennent debout seules, moulinet réduit à un petit bloc."
+ },
+ "PORT_Gear_QuayCrane": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "PORT_Gear_RopeCoil": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "PORT_Net_Drying": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "PORT_Net_Pile": {
+  "verdict": "ratee",
+  "defaut": "Monticule lisse qui ressemble à un rocher : aucune maille ni pli de filet."
+ },
+ "PORT_Net_Trap": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "PORT_OctopusPots": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "PORT_Pontoon_W200": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "PORT_Quay_Bollard": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "PORT_Quay_Ladder": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "PORT_Quay_Stone_W200": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "PORT_Quay_TyreFender": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "RAIL_AtticVases_Seg050": {
+  "verdict": "douteuse",
+  "defaut": "Vase et balustres à facettes nettes, peu de côtés, arrondi absent."
+ },
+ "RAIL_Balusters_Seg050": {
+  "verdict": "ratee",
+  "defaut": "La main courante flotte : un vide net la sépare du haut des balustres, qui sont en plus à facettes."
+ },
+ "RAIL_BlueCircles_Seg050": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "RAIL_Bombe_Seg050": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "RAIL_Claustra_Seg050": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "RAIL_Cover_Reed_W200": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "RAIL_Cover_Rug_W200": {
+  "verdict": "douteuse",
+  "defaut": "Tapis raide et plat comme une planche, sans pli ni tombé."
+ },
+ "RAIL_Cover_Tarp_W200": {
+  "verdict": "douteuse",
+  "defaut": "Plis surtout peints et flous sur une bâche presque plate, bords raides."
+ },
+ "RAIL_Decorative_Seg050": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "RAIL_Diamond_Seg050": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "RAIL_Glass_Seg050": {
+  "verdict": "douteuse",
+  "defaut": "Verre à traînées opaques qui se lit comme du métal brossé plutôt que du verre."
+ },
+ "RAIL_Grille_Door_Double_D2150x240": {
+  "verdict": "invisible",
+  "defaut": "Porte cachée dans le mur d'essai : seules les charnières et la serrure dépassent."
+ },
+ "RAIL_Grille_Door_Single_D1100x220": {
+  "verdict": "invisible",
+  "defaut": "Porte cachée dans le mur d'essai : seules les charnières et la serrure dépassent."
+ },
+ "RAIL_Grille_Window_Basket_WL160x130": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "RAIL_Grille_Window_Basket_WM120x130": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "RAIL_Grille_Window_Basket_WN80x120": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "RAIL_Grille_Window_Circles_WL160x130": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "RAIL_Grille_Window_Circles_WM120x130": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "RAIL_Grille_Window_Circles_WN80x120": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "RAIL_Grille_Window_Curved_WM120x130": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "RAIL_Grille_Window_Curved_WN80x120": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "RAIL_Grille_Window_Diamond_WL160x130": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "RAIL_Grille_Window_Diamond_WM120x130": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "RAIL_Grille_Window_Flat_WL160x130": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "RAIL_Grille_Window_Flat_WM120x130": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "RAIL_Grille_Window_Flat_WN80x120": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "RAIL_Grille_Window_Flowers_WL160x130": {
+  "verdict": "douteuse",
+  "defaut": "Cercles et pétales anguleux, segments droits visibles."
+ },
+ "RAIL_Grille_Window_Flowers_WM120x130": {
+  "verdict": "douteuse",
+  "defaut": "Cercles et pétales anguleux, segments droits visibles."
+ },
+ "RAIL_Grille_Window_Flowers_WN80x120": {
+  "verdict": "douteuse",
+  "defaut": "Pétales anguleux, segments droits visibles."
+ },
+ "RAIL_Grille_Window_Hearts_WM120x130": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "RAIL_Grille_Window_Hearts_WT100x200": {
+  "verdict": "douteuse",
+  "defaut": "Motif étiré : grand vide au centre et petits anneaux isolés, le cœur ne se lit plus."
+ },
+ "RAIL_Grille_Window_Honeycomb_WM120x130": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "RAIL_Grille_Window_Honeycomb_WN80x120": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "RAIL_Grille_Window_MeshGreen_WL160x130": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "RAIL_Grille_Window_MeshGreen_WM120x130": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "RAIL_Grille_Window_Scrolls_WM120x130": {
+  "verdict": "douteuse",
+  "defaut": "Volutes réduites à des anneaux ouverts, qui semblent posés entre les barres sans attache."
+ },
+ "RAIL_Grille_Window_Sun_WL160x130": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "RAIL_Grille_Window_Sun_WM120x130": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "RAIL_Grille_Window_Sun_WN80x120": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "RAIL_Grille_Window_Waves_WM120x130": {
+  "verdict": "douteuse",
+  "defaut": "Les vagues sont des zigzags à angles vifs, pas des courbes."
+ },
+ "RAIL_Grille_Window_Waves_WN80x120": {
+  "verdict": "douteuse",
+  "defaut": "Les vagues sont des zigzags à angles vifs, pas des courbes."
+ },
+ "RAIL_Hearts_Seg050": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "RAIL_HorizontalTubes_Seg050": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "RAIL_LowWallBars_Seg050": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "RAIL_Masonry_Seg050": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "RAIL_Post_04_H100": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "RAIL_Post_05_H100": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "RAIL_Post_05_H104": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "RAIL_Post_09_H105": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "RAIL_Post_20_H100": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "RAIL_Post_20_H105": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "RAIL_Post_20_H108": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "RAIL_Post_22_H108": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "RAIL_Post_24_H110": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "RAIL_Scrolls_Seg050": {
+  "verdict": "ratee",
+  "defaut": "Les anneaux flottent entre les deux lisses sans les toucher, et rien ne porte la main courante."
+ },
+ "RAIL_Sun_Seg050": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "RAIL_TileClaustra_Seg050": {
+  "verdict": "douteuse",
+  "defaut": "Tuiles orange uniformes, d'aspect plastique, avec des bouts d'arc suspendus sur les côtés."
+ },
+ "RAIL_VerticalBars_Seg050": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "RAIL_Wave_Seg050": {
+  "verdict": "douteuse",
+  "defaut": "La vague est un creux en V anguleux, couronnement bleu à facettes."
+ },
+ "RAIL_WhiteTubes_Seg050": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "RAIL_WoodCross_Seg050": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "RAIL_Zellige_Seg050": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "ROOF_AerialMast": {
+  "verdict": "douteuse",
+  "defaut": "Antennes réduites à de simples barres horizontales, brins presque illisibles."
+ },
+ "ROOF_Chimney_Flue": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "ROOF_Chimney_Masonry": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "ROOF_Chimney_Vent": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "ROOF_Clothesline": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "ROOF_Dish_Stand": {
+  "verdict": "douteuse",
+  "defaut": "Parabole vue comme un disque plat, sans creux ni rebord lisible."
+ },
+ "ROOF_Dome_Drum_R110": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "ROOF_Dome_Koubba_220": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "ROOF_Dome_Ribbed_Green_R140": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "ROOF_Dome_Square_R160": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "ROOF_Extension_Room": {
+  "verdict": "douteuse",
+  "defaut": "Vitres noires opaques à traînées floues, sans reflet ni profondeur."
+ },
+ "ROOF_Extension_Unfinished": {
+  "verdict": "douteuse",
+  "defaut": "Briques trop régulières et uniformes, l'appareillage se répète sur tout le mur."
+ },
+ "ROOF_FireWall_Gable_W600": {
+  "verdict": "douteuse",
+  "defaut": "Mêmes taches répétées à intervalle régulier, et couronnement en bande orange lisse."
+ },
+ "ROOF_GableRoof_Clay_W400": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "ROOF_GableRoof_Clay_W600": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "ROOF_GableRoof_Clay_W800": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "ROOF_HipRoof_Clay_W400": {
+  "verdict": "douteuse",
+  "defaut": "Le pan de gauche se lit comme une surface brune striée, sans tuiles."
+ },
+ "ROOF_HipRoof_Clay_W600": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "ROOF_HipRoof_Clay_W800": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "ROOF_HipRoof_GreenTile_300": {
+  "verdict": "douteuse",
+  "defaut": "Deux bandes horizontales coupent les tuiles, et le pan de gauche n'est que strié."
+ },
+ "ROOF_Life_Clutter_BlockPile": {
+  "verdict": "douteuse",
+  "defaut": "Trous des parpaings en carrés noirs plats, empilement trop parfait."
+ },
+ "ROOF_Life_Clutter_Mattress": {
+  "verdict": "ratee",
+  "defaut": "Cylindre lisse et rigide qui ressemble à un rouleau de tôle, pas à un matelas."
+ },
+ "ROOF_Life_Clutter_TilePile": {
+  "verdict": "ratee",
+  "defaut": "Quatre blocs pleins granuleux : on ne reconnaît aucune tuile."
+ },
+ "ROOF_Life_Laundry_Clothes_W300": {
+  "verdict": "douteuse",
+  "defaut": "Vêtements raides, manches pliées comme du papier."
+ },
+ "ROOF_Life_Laundry_Sheets_W300": {
+  "verdict": "douteuse",
+  "defaut": "Draps rectangulaires et raides, chemise pliée comme du papier."
+ },
+ "ROOF_Life_Laundry_Street_W400": {
+  "verdict": "douteuse",
+  "defaut": "Linge en rectangles plats à bords droits, plis surtout peints."
+ },
+ "ROOF_Life_Laundry_Window_W160": {
+  "verdict": "douteuse",
+  "defaut": "Pièce rouge lisse et brillante comme du plastique, linge à bords droits."
+ },
+ "ROOF_PV_Panels": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "ROOF_Parapet_Balustrade_Corner": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "ROOF_Parapet_Balustrade_Seg050": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "ROOF_Parapet_Claustra_Corner": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "ROOF_Parapet_Claustra_Seg050": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "ROOF_Parapet_Cornice_Corner": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "ROOF_Parapet_Cornice_Seg050": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "ROOF_Parapet_High_Corner": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "ROOF_Parapet_High_Seg050": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "ROOF_Parapet_Low_Corner": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "ROOF_Parapet_Low_Seg050": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "ROOF_Parapet_MerlonsFrieze_Fortress_W100": {
+  "verdict": "douteuse",
+  "defaut": "Merlons identiques, blocs lisses posés sur la frise sans raccord d'enduit."
+ },
+ "ROOF_Parapet_MerlonsFrieze_Pointed_W100": {
+  "verdict": "douteuse",
+  "defaut": "Les deux merlons sont identiques et semblent simplement posés sur la frise."
+ },
+ "ROOF_Parapet_MerlonsFrieze_Rounded_W100": {
+  "verdict": "douteuse",
+  "defaut": "Arrondi des merlons à facettes visibles, merlons identiques."
+ },
+ "ROOF_Parapet_MerlonsFrieze_Stepped_W100": {
+  "verdict": "douteuse",
+  "defaut": "Merlons en cubes empilés, très géométriques et identiques."
+ },
+ "ROOF_Parapet_Merlons_Fortress_W100": {
+  "verdict": "douteuse",
+  "defaut": "Deux simples cubes presque lisses, sans relief ni usure lisible."
+ },
+ "ROOF_Parapet_Merlons_Pointed_W100": {
+  "verdict": "douteuse",
+  "defaut": "Deux blocs identiques presque lisses, sans relief ni usure lisible."
+ },
+ "ROOF_Parapet_Merlons_Rounded_W100": {
+  "verdict": "douteuse",
+  "defaut": "Deux blocs identiques presque lisses, sans relief ni usure lisible."
+ },
+ "ROOF_Parapet_Merlons_Stepped_W100": {
+  "verdict": "douteuse",
+  "defaut": "Cubes empilés identiques, enduit presque lisse."
+ },
+ "ROOF_Parapet_Rail_Corner": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "ROOF_Parapet_Rail_Seg050": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "ROOF_Parapet_Stepped_Corner": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "ROOF_Parapet_Stepped_Seg050": {
+  "verdict": "douteuse",
+  "defaut": "Gradins faits de cubes empilés, joints nets entre les blocs au lieu d'un enduit continu."
+ },
+ "ROOF_Parapet_Unfinished_Corner": {
+  "verdict": "douteuse",
+  "defaut": "Briques orange trop propres et uniformes, bords coupés net au milieu des briques."
+ },
+ "ROOF_Parapet_Unfinished_Seg050": {
+  "verdict": "douteuse",
+  "defaut": "Briques orange trop propres et uniformes, dessus parfaitement droit pour un mur inachevé."
+ },
+ "ROOF_Pergola_Canvas_W300": {
+  "verdict": "douteuse",
+  "defaut": "La toile est une plaque plate et rigide, à peine visible, sans creux ni attaches."
+ },
+ "ROOF_Pergola_Concrete_W400": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "ROOF_Pergola_Corrugated": {
+  "verdict": "douteuse",
+  "defaut": "Structure presque noire et uniforme, tôle réduite à un trait, matière peu lisible."
+ },
+ "ROOF_Pergola_Reed_W300": {
+  "verdict": "douteuse",
+  "defaut": "La couverture de roseaux est une plaque mince et régulière, sans brins qui dépassent."
+ },
+ "ROOF_Pergola_White_W300": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "ROOF_Pergola_Wood": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "ROOF_PigeonLoft": {
+  "verdict": "douteuse",
+  "defaut": "Façade d'un seul panneau sans planches, trous carrés noirs parfaitement réguliers."
+ },
+ "ROOF_RebarStub": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "ROOF_RoofHVAC": {
+  "verdict": "ratee",
+  "defaut": "Un cube enduit avec un disque sombre dessus : aucune grille ni tôle, on ne reconnaît pas un appareil de ventilation."
+ },
+ "ROOF_RoofHatch": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "ROOF_Skylight_Dome": {
+  "verdict": "douteuse",
+  "defaut": "Dôme à grandes facettes, opaque et brun, qui ne se lit pas comme du plastique ou du verre."
+ },
+ "ROOF_Skylight_Gabled_W160": {
+  "verdict": "ratee",
+  "defaut": "Pignons ouverts sur le vide et vitrage brun opaque qui ressemble à de la tôle rouillée."
+ },
+ "ROOF_Slab_050x050": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "ROOF_Slab_100x100": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "ROOF_Slab_100x100_Drain": {
+  "verdict": "douteuse",
+  "defaut": "L'évacuation n'est qu'un petit rectangle sombre posé sur la dalle, à peine lisible."
+ },
+ "ROOF_Slab_150x050": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "ROOF_Slab_150x150": {
+  "verdict": "douteuse",
+  "defaut": "Une entaille sombre se voit en bas du côté gauche, comme un morceau de chant manquant."
+ },
+ "ROOF_Slab_300x050": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "ROOF_Slab_300x100": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "ROOF_Slab_300x150": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "ROOF_Slab_300x300": {
+  "verdict": "douteuse",
+  "defaut": "Une entaille sombre se voit en bas du côté gauche, comme un morceau de chant manquant."
+ },
+ "ROOF_SolarHeater": {
+  "verdict": "douteuse",
+  "defaut": "Le capteur porte des cellules de panneau électrique, faux pour un chauffe-eau solaire."
+ },
+ "ROOF_SolarWaterHeater": {
+  "verdict": "douteuse",
+  "defaut": "Cellules de panneau électrique sur un chauffe-eau, et ballon en cylindre lisse sans embouts ni raccords."
+ },
+ "ROOF_StairHead_Domed": {
+  "verdict": "douteuse",
+  "defaut": "Joints verticaux nets entre les panneaux de façade, de part et d'autre de la porte."
+ },
+ "ROOF_StairHead_Flat": {
+  "verdict": "douteuse",
+  "defaut": "Joints verticaux nets entre les panneaux de façade et mêmes éclats d'enduit que les autres édicules."
+ },
+ "ROOF_StairHead_Tiled": {
+  "verdict": "douteuse",
+  "defaut": "Joints verticaux nets entre les panneaux de façade et mêmes éclats d'enduit que les autres édicules."
+ },
+ "ROOF_StairRoom_A": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "ROOF_StairRoom_B": {
+  "verdict": "douteuse",
+  "defaut": "Rectangle d'enduit nettement plus sombre sous la fenêtre, à bords droits, comme un panneau rapporté."
+ },
+ "ROOF_TV_Antenna": {
+  "verdict": "douteuse",
+  "defaut": "Seulement deux barres courtes en croix, le râteau d'une vraie antenne ne se lit pas."
+ },
+ "ROOF_Tank_Concrete": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "ROOF_Tank_Pair": {
+  "verdict": "douteuse",
+  "defaut": "Deux cuves strictement identiques, avec les mêmes reflets et des petits tuyaux coupés net."
+ },
+ "ROOF_Tank_Stand": {
+  "verdict": "douteuse",
+  "defaut": "Épaule de la cuve à facettes visibles et tuyau blanc raide qui s'arrête au sol."
+ },
+ "ROOF_Trellis_W300": {
+  "verdict": "douteuse",
+  "defaut": "Treillis vu comme une plaque grise sans épaisseur ni plante sur quatre tubes nus."
+ },
+ "ROOF_VentStack_Masonry": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "ROOF_WaterTank_Horizontal": {
+  "verdict": "douteuse",
+  "defaut": "Cylindre à facettes visibles, sans fonds bombés ni raccords, sur des pieds trop fins."
+ },
+ "ROOF_WaterTank_Pair": {
+  "verdict": "douteuse",
+  "defaut": "Deux cuves identiques à épaules facettées, sans raccord visible."
+ },
+ "ROOF_WaterTank_Vertical": {
+  "verdict": "douteuse",
+  "defaut": "Bourrelets lisses et très brillants, presque sans salissure : aspect de jouet."
+ },
+ "RUIN_BrokenColumn": {
+  "verdict": "ratee",
+  "defaut": "Cassure en pointes lisses et géométriques, comme un crayon taillé, sans béton arraché."
+ },
+ "RUIN_CollapsedSlab": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "RUIN_FallenBeams": {
+  "verdict": "douteuse",
+  "defaut": "Poutres du haut en équilibre, l'empilement semble tenir en l'air."
+ },
+ "RUIN_Rubble_Large": {
+  "verdict": "douteuse",
+  "defaut": "Dôme lisse à texture plaquée, débris posés dessus et bord net comme un tapis."
+ },
+ "RUIN_Rubble_Small": {
+  "verdict": "douteuse",
+  "defaut": "Dôme lisse à texture plaquée, débris posés dessus et bord net comme un tapis."
+ },
+ "RUIN_ShedFrame_W600": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "RUIN_StoneArch_W260": {
+  "verdict": "douteuse",
+  "defaut": "Pas de claveaux autour de l'arc, pierres coupées par l'ouverture et sommet en créneaux trop réguliers."
+ },
+ "SHOP_Cart_Corn": {
+  "verdict": "douteuse",
+  "defaut": "Roues polygonales et deux épis géants sans grains lisibles sur un plateau presque vide."
+ },
+ "SHOP_Cart_Lemonade": {
+  "verdict": "douteuse",
+  "defaut": "Roues nettement polygonales, marmites simples cylindres."
+ },
+ "SHOP_Cart_PricklyPear": {
+  "verdict": "douteuse",
+  "defaut": "Roues polygonales et fruits orange en boules, on ne reconnaît pas des figues de Barbarie."
+ },
+ "SHOP_Crate_FishIce": {
+  "verdict": "douteuse",
+  "defaut": "Glace à peine visible et marques sombres étranges, comme des déchirures, sur la face de la caisse."
+ },
+ "SHOP_Crate_Fruit": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "SHOP_Crate_Melon": {
+  "verdict": "douteuse",
+  "defaut": "Melons à facettes qui ressemblent à de gros citrons."
+ },
+ "SHOP_Crate_Watermelon": {
+  "verdict": "ratee",
+  "defaut": "Des morceaux de pastèque déformés traversent les planches et les fruits du dessus s'interpénètrent."
+ },
+ "SHOP_Crate_Wood_Empty": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "SHOP_Fixture_BirdCage": {
+  "verdict": "douteuse",
+  "defaut": "Barreaux trop rares et épais, anneau polygonal, barres du toit qui ne rejoignent pas proprement le cadre."
+ },
+ "SHOP_Fixture_CounterCafe": {
+  "verdict": "douteuse",
+  "defaut": "Carrelage très répété, parfaitement plat et sans joints visibles."
+ },
+ "SHOP_Fixture_CounterWood": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "SHOP_Fixture_DrinksFridge": {
+  "verdict": "douteuse",
+  "defaut": "Vitre couverte d'un voile gris en traînées, les bouteilles se devinent à peine."
+ },
+ "SHOP_Fixture_FirewoodBundles": {
+  "verdict": "douteuse",
+  "defaut": "Liens en gros cercles anguleux qui flottent autour des fagots sans les serrer."
+ },
+ "SHOP_Fixture_GasBottles": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "SHOP_Fixture_IceCreamFreezer": {
+  "verdict": "douteuse",
+  "defaut": "Affichettes de plats génériques au lieu de glaces, collées sur une caisse très simple."
+ },
+ "SHOP_Fixture_Mannequin": {
+  "verdict": "ratee",
+  "defaut": "Buste et épaules en blocs anguleux, robe rigide à facettes : forme de vieux jeu."
+ },
+ "SHOP_Fixture_PastryCase": {
+  "verdict": "douteuse",
+  "defaut": "Vitre laiteuse et pâtisseries en petits blocs méconnaissables."
+ },
+ "SHOP_Fixture_Scale": {
+  "verdict": "douteuse",
+  "defaut": "Boîte simple avec un écran noir vide et des plaques de rouille exagérées."
+ },
+ "SHOP_Fixture_Shelves": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "SHOP_Fixture_WaterPacks": {
+  "verdict": "ratee",
+  "defaut": "Bouteilles grises opaques comme du ciment et bande bleue unie : on ne lit pas de l'eau."
+ },
+ "SHOP_Stall_Bambalouni": {
+  "verdict": "douteuse",
+  "defaut": "Carrelage mauve plat et répété, coupé net aux bords, et crochet coudé démesuré."
+ },
+ "SHOP_Stall_Baskets": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "SHOP_Stall_BeachToys": {
+  "verdict": "douteuse",
+  "defaut": "Bouées empilées sur le mât qui se traversent et semblent flotter sans attache."
+ },
+ "SHOP_Stall_Bread": {
+  "verdict": "douteuse",
+  "defaut": "Étagère presque vide, pains tous identiques, baguettes minuscules."
+ },
+ "SHOP_Stall_Clothes": {
+  "verdict": "douteuse",
+  "defaut": "Vêtements en lames plates et raides, épaules sans forme."
+ },
+ "SHOP_Stall_Fish": {
+  "verdict": "douteuse",
+  "defaut": "Poissons courts et tronqués, dressés dans la glace, difficiles à reconnaître."
+ },
+ "SHOP_Stall_Fruit": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "SHOP_Stall_Newspapers": {
+  "verdict": "douteuse",
+  "defaut": "Mêmes trois ou quatre unes répétées, avec des images sans sens (poisson, texture grise)."
+ },
+ "SHOP_Stall_Pottery": {
+  "verdict": "douteuse",
+  "defaut": "Grands vases à facettes, au col déchiqueté."
+ },
+ "SHOP_Stall_Rugs": {
+  "verdict": "douteuse",
+  "defaut": "Tapis parfaitement plats et raides, sans plis ni franges, l'orange tout uni."
+ },
+ "SHOP_Stall_Spices": {
+  "verdict": "douteuse",
+  "defaut": "Sacs lisses et gonflés comme de la pâte, tas d'épices à cassures anguleuses."
+ },
+ "SHOP_Tray_JasmineSeller": {
+  "verdict": "ratee",
+  "defaut": "Les bouquets de jasmin sont des petits cônes lisses sur tige, on lit des abat-jour."
+ },
+ "SHUT_Board_WM120x130": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "SHUT_Board_WN80x120": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "SHUT_CanvasBlind_PF140x220": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "SHUT_CanvasBlind_WL160x130": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "SHUT_CanvasBlind_WM120x130": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "SHUT_CanvasBlind_WXL240x130": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "SHUT_FoldingSteel_PF140x220": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "SHUT_FoldingSteel_WL160x130": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "SHUT_FoldingSteel_WM120x130": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "SHUT_Italian_PF140x220": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "SHUT_Italian_WL160x130": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "SHUT_Italian_WM120x130": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "SHUT_Mashrabiya_WM120x130": {
+  "verdict": "douteuse",
+  "defaut": "Le treillis est un simple quadrillage droit et irrégulier, sans le bois tourné d'une moucharabieh."
+ },
+ "SHUT_PanelledBlue_WM120x130": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "SHUT_PanelledBlue_WN80x120": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "SHUT_PanelledBlue_WT100x200": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "SHUT_PersienneBrown_WL160x130": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "SHUT_PersienneBrown_WT100x200": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "SHUT_PersienneFlap_PF140x220": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "SHUT_PersienneFlap_WM120x130": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "SHUT_PersienneFlap_WN80x120": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "SHUT_PersienneFlap_WT100x200": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "SHUT_Persiennes_PF140x220": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "SHUT_Persiennes_WM120x130": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "SHUT_Persiennes_WN80x120": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "SHUT_ReedBlind_PF140x220": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "SHUT_ReedBlind_WL160x130": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "SHUT_ReedBlind_WM120x130": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "SHUT_RollerAlu_WM120x130": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "SHUT_RollerAlu_WXL240x130": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "SHUT_RollerPVC_PF140x220": {
+  "verdict": "douteuse",
+  "defaut": "Les coulisses en métal noir rouillé ne vont pas avec un volet en PVC blanc propre."
+ },
+ "SHUT_RollerPVC_WL160x130": {
+  "verdict": "douteuse",
+  "defaut": "Les coulisses en métal noir rouillé ne vont pas avec un volet en PVC blanc propre."
+ },
+ "SHUT_RollerPVC_WM120x130": {
+  "verdict": "douteuse",
+  "defaut": "Les coulisses en métal noir rouillé ne vont pas avec un volet en PVC blanc propre."
+ },
+ "SHUT_RollerPVC_WN80x120": {
+  "verdict": "douteuse",
+  "defaut": "Les coulisses en métal noir rouillé ne vont pas avec un volet en PVC blanc propre."
+ },
+ "SIGN_Banner_W500": {
+  "verdict": "douteuse",
+  "defaut": "Le tissu reste plat : les plis et les taches sont peints et font une marbrure brune peu crédible."
+ },
+ "SIGN_Billboard_W400": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "SIGN_Ceramic_W160": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "SIGN_Chalkboard_ABoard": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "SIGN_Fascia_W240": {
+  "verdict": "douteuse",
+  "defaut": "Le fond bleu est couvert de grandes taches nuageuses, et des carrés blancs dépassent dans les coins du cadre."
+ },
+ "SIGN_Fascia_W360": {
+  "verdict": "douteuse",
+  "defaut": "Le fond bleu est couvert de taches nuageuses, et des carrés blancs dépassent dans les coins du cadre."
+ },
+ "SIGN_FeatherFlag": {
+  "verdict": "ratee",
+  "defaut": "Mât en segments cassés, écarté de la toile en haut, et voile anguleuse et plate comme du carton."
+ },
+ "SIGN_Fish_W160": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "SIGN_GiantCan": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "SIGN_LightBox_W160": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "SIGN_LightBox_W260": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "SIGN_PaintedWood_W200": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "SIGN_Projecting_BarberPole": {
+  "verdict": "douteuse",
+  "defaut": "Aucune spirale rouge, blanche et bleue : on voit un tube beige taché, on ne reconnaît pas une enseigne de barbier."
+ },
+ "SIGN_Projecting_Panel": {
+  "verdict": "invisible",
+  "defaut": "Vue presque par la tranche, la face ne peut pas être jugée."
+ },
+ "SIGN_Projecting_PharmacyCross": {
+  "verdict": "douteuse",
+  "defaut": "Croix faite de blocs bruts, avec un bout de bras blanc sans rapport avec le reste."
+ },
+ "SIGN_Projecting_Round": {
+  "verdict": "invisible",
+  "defaut": "Vue presque par la tranche, la face ne peut pas être jugée."
+ },
+ "SIGN_Projecting_Shield": {
+  "verdict": "invisible",
+  "defaut": "Vue presque par la tranche, la face ne peut pas être jugée."
+ },
+ "SIGN_Road_Beach": {
+  "verdict": "douteuse",
+  "defaut": "Le soleil est un polygone à facettes et les vagues sont des lignes brisées."
+ },
+ "SIGN_Road_Bend": {
+  "verdict": "douteuse",
+  "defaut": "Le symbole du virage est un trait brisé en trois morceaux, sans courbe ni flèche."
+ },
+ "SIGN_Road_Crossing": {
+  "verdict": "ratee",
+  "defaut": "Le piéton est une quille posée sur trois carrés, on ne reconnaît pas un passage piéton."
+ },
+ "SIGN_Road_Danger": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "SIGN_Road_Direction": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "SIGN_Road_GiveWay": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "SIGN_Road_Hospital": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "SIGN_Road_MandatoryRight": {
+  "verdict": "douteuse",
+  "defaut": "Des lignes horizontales parasites traversent le disque, comme des planches, et son bord est à facettes."
+ },
+ "SIGN_Road_NoEntry": {
+  "verdict": "douteuse",
+  "defaut": "Des lignes horizontales parasites traversent le disque rouge, comme des planches."
+ },
+ "SIGN_Road_NoParking": {
+  "verdict": "douteuse",
+  "defaut": "Des lignes horizontales parasites traversent le disque et la barre dépasse en relief sur l'anneau."
+ },
+ "SIGN_Road_NoStopping": {
+  "verdict": "douteuse",
+  "defaut": "Des lignes horizontales parasites traversent le disque et les barres dépassent sur l'anneau."
+ },
+ "SIGN_Road_Parking": {
+  "verdict": "douteuse",
+  "defaut": "La lettre P est faite de segments droits anguleux, avec un raccord visible."
+ },
+ "SIGN_Road_Roundabout": {
+  "verdict": "ratee",
+  "defaut": "Les trois flèches sont des traits brisés sans pointe, et des lignes horizontales traversent le disque."
+ },
+ "SIGN_Road_School": {
+  "verdict": "ratee",
+  "defaut": "Les enfants sont deux quilles noires sans bras ni jambes, le symbole est méconnaissable."
+ },
+ "SIGN_Road_SpeedLimit": {
+  "verdict": "douteuse",
+  "defaut": "Des lignes horizontales parasites marquent l'anneau rouge, dont le bord est à facettes."
+ },
+ "SIGN_Road_Stop": {
+  "verdict": "douteuse",
+  "defaut": "Deux lignes horizontales parasites coupent la face du panneau."
+ },
+ "SIGN_Roof_LetterFrame_W400": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "SIGN_StreetPlate_Ceramic": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "SIGN_StreetPlate_Enamel": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "SIGN_Totem_Column": {
+  "verdict": "douteuse",
+  "defaut": "Le panneau clair a une matière de plâtre fissuré, fausse pour une enseigne."
+ },
+ "SIGN_Totem_FuelPrices": {
+  "verdict": "douteuse",
+  "defaut": "Le grand caisson du haut est un bloc blanc nu, sans cadre ni joints."
+ },
+ "SIGN_Totem_RoundLit": {
+  "verdict": "douteuse",
+  "defaut": "Le contour du disque est à facettes et la tache brune forme une bande verticale floue."
+ },
+ "SITE_BrickPallet": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "SITE_CementBags": {
+  "verdict": "douteuse",
+  "defaut": "Sacs tous identiques, empilés en deux colonnes parfaites sans affaissement."
+ },
+ "SITE_ConcreteMixer": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "SITE_GravelPile": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "SITE_Hoarding_W200": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "SITE_Ladder": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "SITE_PlankStack": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "SITE_Props": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "SITE_RebarBundle": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "SITE_RoofHoist": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "SITE_SandPile": {
+  "verdict": "douteuse",
+  "defaut": "Sommet plat et anguleux, surface à gros copeaux qui ne lit pas comme du sable fin."
+ },
+ "SITE_Scaffold_W250": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "SITE_Skip": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "SITE_TrafficCone": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "SITE_Wheelbarrow": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "STREET_ATM_Wall": {
+  "verdict": "ratee",
+  "defaut": "Façade sombre comme de la pierre sale, écran vide, tablette blanche nue avec un clavier illisible : on ne reconnaît pas un distributeur."
+ },
+ "STREET_Barrier_Chicane": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "STREET_Barrier_Crowd": {
+  "verdict": "ratee",
+  "defaut": "Les deux petits pieds en V sont détachés du cadre : un vide se voit entre eux et la traverse basse."
+ },
+ "STREET_Barrier_Lifting": {
+  "verdict": "douteuse",
+  "defaut": "Le caisson orange est une simple boîte, sans trappe, axe ni mécanisme visible."
+ },
+ "STREET_Barrier_Waterfront_W200": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "STREET_Bench_Concrete": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "STREET_Bench_CurvedWall": {
+  "verdict": "douteuse",
+  "defaut": "La courbe est faite de grands pans plats verticaux, facettes très visibles."
+ },
+ "STREET_Bench_Slats": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "STREET_Bench_Stone": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "STREET_Bench_Zellige": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "STREET_Bin_Basket": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "STREET_Bin_Container": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "STREET_Bin_Drum": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "STREET_Bin_WheelieBin": {
+  "verdict": "douteuse",
+  "defaut": "Forme trop simple : cuve et couvercle lisses, pas de poignée ni de charnière visible."
+ },
+ "STREET_Bollard_CastIron": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "STREET_Bollard_Chain": {
+  "verdict": "douteuse",
+  "defaut": "La chaîne est un tube blanc lisse, sans aucun maillon."
+ },
+ "STREET_Bollard_Concrete": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "STREET_Bollard_Hoop": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "STREET_Bollard_Sphere": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "STREET_Bollard_StoneHat": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "STREET_Bunting_W500": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "STREET_BusShelter_Glass": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "STREET_BusShelter_Masonry": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "STREET_Cabinet_Electric": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "STREET_Cabinet_Telecom": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "STREET_Clock_Post": {
+  "verdict": "douteuse",
+  "defaut": "Le cadran n'a pas d'aiguilles."
+ },
+ "STREET_Drain": {
+  "verdict": "invisible",
+  "defaut": "Vue trop rasante : le dessus n'est presque pas visible, impossible de juger."
+ },
+ "STREET_Fountain_Octagon": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "STREET_Fuel_Canopy_W720": {
+  "verdict": "douteuse",
+  "defaut": "Grands volumes nus, et peinture bleue en taches nuageuses qui ressemble à du camouflage."
+ },
+ "STREET_Fuel_Pump": {
+  "verdict": "ratee",
+  "defaut": "Tuyaux en segments cassés à angles vifs, pistolets réduits à des blocs noirs, afficheur vide."
+ },
+ "STREET_Hydrant": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "STREET_Kerb_W200": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "STREET_Kiosk_IceCream": {
+  "verdict": "douteuse",
+  "defaut": "Le panneau bleu a de grosses taches nuageuses, pas une usure de peinture crédible."
+ },
+ "STREET_Kiosk_News": {
+  "verdict": "douteuse",
+  "defaut": "Le même journal, avec le même œil, est répété en rayon, et la peinture verte est tachée en nuages."
+ },
+ "STREET_Lamp_Bollard": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "STREET_Lamp_CastIron_1": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "STREET_Lamp_CastIron_2": {
+  "verdict": "douteuse",
+  "defaut": "Le mât central dépasse entre les deux bras et s'arrête net, sans embout, comme s'il manquait une lanterne."
+ },
+ "STREET_Lamp_CastIron_3": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "STREET_Lamp_Floodlights_H900": {
+  "verdict": "ratee",
+  "defaut": "Les quatre projecteurs flottent au-dessus de la barre, sans aucune fixation visible."
+ },
+ "STREET_Lamp_Globe_H300": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "STREET_Lamp_RoadDouble_H800": {
+  "verdict": "douteuse",
+  "defaut": "Coupure nette de matière et de diamètre entre le mât écaillé et la crosse, et tête en simple boîte."
+ },
+ "STREET_Lamp_Road_H700": {
+  "verdict": "douteuse",
+  "defaut": "Coupure nette de matière et de diamètre entre le mât écaillé et la crosse, et tête en simple boîte."
+ },
+ "STREET_Lamp_Saucer_H360": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "STREET_Lamp_StringLights_W500": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "STREET_Lamp_Wall": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "STREET_Manhole": {
+  "verdict": "invisible",
+  "defaut": "Vue trop rasante : le dessus n'est presque pas visible, impossible de juger."
+ },
+ "STREET_PhoneBooth": {
+  "verdict": "ratee",
+  "defaut": "Le téléphone semble flotter au milieu de la cabine, sans paroi ni support visible."
+ },
+ "STREET_Planter_LongZellige": {
+  "verdict": "douteuse",
+  "defaut": "Carrelage au motif très répété et sans usure, qui continue à l'intérieur du bac."
+ },
+ "STREET_Planter_Round": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "STREET_Planter_SquareWhiteBlue": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "STREET_Planter_TreeSurround": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "STREET_Pole_Concrete": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "STREET_Pole_Transformer": {
+  "verdict": "douteuse",
+  "defaut": "Isolateurs orange vif en cônes anguleux empilés, et aucun câble ni fixation sur le transformateur."
+ },
+ "STREET_Pole_Wood": {
+  "verdict": "douteuse",
+  "defaut": "Les isolateurs ressemblent à des cristaux métalliques à facettes, pas à de la porcelaine ou du verre."
+ },
+ "STREET_PostBox": {
+  "verdict": "douteuse",
+  "defaut": "Boîte très simple, étiquette blanche vide, ni porte, ni serrure, ni inscription."
+ },
+ "STREET_TrafficLight": {
+  "verdict": "douteuse",
+  "defaut": "Pas de visières, et contours des feux en polygones visibles."
+ },
+ "STREET_TrafficLight_Mast": {
+  "verdict": "douteuse",
+  "defaut": "Pas de visières, contours des feux en polygones, et le second feu est simplement empilé sur le mât droit."
+ },
+ "STREET_Trash_Bag": {
+  "verdict": "douteuse",
+  "defaut": "Forme pointue et dure, comme un rocher brillant, sans nœud ni col de sac."
+ },
+ "STREET_Trash_BagPile": {
+  "verdict": "douteuse",
+  "defaut": "Les sacs se ressemblent tous et s'empilent debout, sans s'écraser sous leur poids."
+ },
+ "TERR_Chicha": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "TERR_Parasol_Beach": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "TERR_Parasol_Round": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "TERR_Parasol_Square": {
+  "verdict": "douteuse",
+  "defaut": "Plis de tissu froissé peints sur la toile, trop grands et sans lien avec les baleines, coins déchiquetés."
+ },
+ "TERR_Parasol_Thatch_Beach": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "TERR_Seat_BarStool": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "TERR_Seat_Bistro": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "TERR_Seat_Folding": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "TERR_Seat_Plastic": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "TERR_Seat_PlasticStack": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "TERR_Seat_Sedari": {
+  "verdict": "ratee",
+  "defaut": "Les coussins sont des plaques rigides à coins ronds, posées debout, sans rembourrage."
+ },
+ "TERR_Seat_Stool": {
+  "verdict": "douteuse",
+  "defaut": "Assise à facettes visibles et pieds simplement collés dessous, sans traverse."
+ },
+ "TERR_Seat_Straw": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "TERR_Seat_Wicker": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "TERR_Service_Coffee": {
+  "verdict": "douteuse",
+  "defaut": "Tasses sans anse visible, tachées d'éclats sombres, et cendrier peu reconnaissable."
+ },
+ "TERR_Service_FishMeal": {
+  "verdict": "ratee",
+  "defaut": "Poisson gris informe, pain en blocs orange à facettes et bouteille grise opaque."
+ },
+ "TERR_Service_TeaTray": {
+  "verdict": "douteuse",
+  "defaut": "Théière à facettes avec un bec en tube plié, verres gris opaques et plateau anguleux."
+ },
+ "TERR_Set_Bistro_2": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "TERR_Set_PlasticRound_4": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "TERR_Set_Restaurant_4": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "TERR_Set_StrawSky_4": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "TERR_Table_BrassTray": {
+  "verdict": "douteuse",
+  "defaut": "Le plateau se lit comme du bois brun, pas comme du laiton."
+ },
+ "TERR_Table_High": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "TERR_Table_LongWood": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "TERR_Table_MarbleBistro": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "TERR_Table_Picnic": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "TERR_Table_PlasticRound": {
+  "verdict": "douteuse",
+  "defaut": "Plateau blanc uni sur des pieds en bâtons, le plastique moulé ne se lit pas."
+ },
+ "TERR_Table_Tablecloth": {
+  "verdict": "douteuse",
+  "defaut": "Nappe raide aux bords coupés net, avec un morceau sombre qui perce près du coin."
+ },
+ "TERR_Table_WoodSky": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "WIN_Arched_WM120x130": {
+  "verdict": "douteuse",
+  "defaut": "Clé de voûte coupée en deux par l'arc, les morceaux ne se raccordent pas."
+ },
+ "WIN_Arched_WN80x120": {
+  "verdict": "douteuse",
+  "defaut": "Clé de voûte coupée en deux par l'arc, les morceaux ne se raccordent pas."
+ },
+ "WIN_Barred_WL160x130": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "WIN_Barred_WM120x130": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "WIN_Barred_WN80x120": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "WIN_Barred_WS60x60": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "WIN_BrownFrench_PF140x220": {
+  "verdict": "douteuse",
+  "defaut": "Saleté de la vitre en halo blanc flou tout autour, identique d'un vantail à l'autre, comme du givre."
+ },
+ "WIN_BrownSliding_WL160x130": {
+  "verdict": "douteuse",
+  "defaut": "Saleté de la vitre en halo blanc flou tout autour, identique d'un vantail à l'autre, comme du givre."
+ },
+ "WIN_BrownSliding_WM120x130": {
+  "verdict": "douteuse",
+  "defaut": "Saleté de la vitre en halo blanc flou tout autour, identique d'un vantail à l'autre, comme du givre."
+ },
+ "WIN_BrownSliding_WXL240x130": {
+  "verdict": "douteuse",
+  "defaut": "Saleté de la vitre en halo blanc flou tout autour, identique d'un vantail à l'autre, comme du givre."
+ },
+ "WIN_CasementDouble_WL160x130": {
+  "verdict": "douteuse",
+  "defaut": "Saleté de la vitre en halo blanc flou tout autour, identique d'un vantail à l'autre, comme du givre."
+ },
+ "WIN_CasementDouble_WM120x130": {
+  "verdict": "douteuse",
+  "defaut": "Saleté de la vitre en halo blanc flou tout autour, identique d'un vantail à l'autre, comme du givre."
+ },
+ "WIN_CasementSingle_WN80x120": {
+  "verdict": "douteuse",
+  "defaut": "Saleté de la vitre en halo blanc flou tout autour, identique d'un vantail à l'autre, comme du givre."
+ },
+ "WIN_CasementSingle_WS60x60": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "WIN_FrenchCasement_PF140x220": {
+  "verdict": "douteuse",
+  "defaut": "Saleté de la vitre en halo blanc flou tout autour, identique d'un vantail à l'autre, comme du givre."
+ },
+ "WIN_FrenchSliding_PF140x220": {
+  "verdict": "douteuse",
+  "defaut": "Saleté de la vitre en halo blanc flou tout autour, identique d'un vantail à l'autre, comme du givre."
+ },
+ "WIN_GlassBlocks_WB100x50": {
+  "verdict": "ratee",
+  "defaut": "Pavés bruns, plats et opaques, sans reflet ni transparence : on voit du carrelage, pas du verre."
+ },
+ "WIN_GlassBlocks_WN80x120": {
+  "verdict": "ratee",
+  "defaut": "Pavés bruns, plats et opaques, sans reflet ni transparence : on voit du carrelage, pas du verre."
+ },
+ "WIN_GlassBlocks_WS60x60": {
+  "verdict": "ratee",
+  "defaut": "Pavés bruns, plats et opaques, sans reflet ni transparence : on voit du carrelage, pas du verre."
+ },
+ "WIN_GlassBlocks_WT100x200": {
+  "verdict": "ratee",
+  "defaut": "Pavés bruns, plats et opaques, sans reflet ni transparence : on voit du carrelage, pas du verre."
+ },
+ "WIN_Jalousie_WN80x120": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "WIN_Jalousie_WS60x60": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "WIN_Lattice_WL160x130": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "WIN_Lattice_WM120x130": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "WIN_LowBarred_WB100x50": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "WIN_Oculus_WS60x60": {
+  "verdict": "douteuse",
+  "defaut": "Contour du carré de mur rapporté visible autour du hublot."
+ },
+ "WIN_Onion_WM120x130": {
+  "verdict": "douteuse",
+  "defaut": "Carré d'enduit plus clair visible autour de l'arc, raccord net avec le mur."
+ },
+ "WIN_PVCTiltTurn_WL160x130": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "WIN_PVCTiltTurn_WM120x130": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "WIN_PVCTiltTurn_WN80x120": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "WIN_Pane_Square_BrokenA": {
+  "verdict": "douteuse",
+  "defaut": "Fissures à angle droit, en partie comme des joints de briques, au lieu de rayonner depuis l'impact."
+ },
+ "WIN_Pane_Square_BrokenB": {
+  "verdict": "ratee",
+  "defaut": "Fissures horizontales et verticales comme un mur de briques, rien d'un verre brisé."
+ },
+ "WIN_Pane_Square_Cracked": {
+  "verdict": "ratee",
+  "defaut": "Fissures horizontales et verticales comme un mur de briques, rien d'un verre brisé."
+ },
+ "WIN_Pane_Tall_BrokenA": {
+  "verdict": "douteuse",
+  "defaut": "Fissures à angle droit, en partie comme des joints de briques, au lieu de rayonner depuis l'impact."
+ },
+ "WIN_Pane_Tall_BrokenB": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "WIN_Pane_Tall_Cracked": {
+  "verdict": "douteuse",
+  "defaut": "Fissures à angle droit, en partie comme des joints de briques, au lieu de rayonner depuis l'impact."
+ },
+ "WIN_Pane_Wide_BrokenA": {
+  "verdict": "douteuse",
+  "defaut": "Fissures à angle droit, en partie comme des joints de briques, au lieu de rayonner depuis l'impact."
+ },
+ "WIN_Pane_Wide_BrokenB": {
+  "verdict": "ratee",
+  "defaut": "Fissures horizontales et verticales comme un mur de briques, rien d'un verre brisé."
+ },
+ "WIN_Pane_Wide_Cracked": {
+  "verdict": "ratee",
+  "defaut": "Fissures horizontales et verticales comme un mur de briques, rien d'un verre brisé."
+ },
+ "WIN_SegmentBarred_WL160x130": {
+  "verdict": "douteuse",
+  "defaut": "Carré d'enduit plus clair visible autour de l'arc, raccord net avec le mur."
+ },
+ "WIN_SegmentBarred_WM120x130": {
+  "verdict": "douteuse",
+  "defaut": "Carré d'enduit plus clair visible autour de l'arc, raccord net avec le mur."
+ },
+ "WIN_SegmentBarred_WN80x120": {
+  "verdict": "douteuse",
+  "defaut": "Carré d'enduit plus clair visible autour de l'arc, raccord net avec le mur."
+ },
+ "WIN_Sliding2_WL160x130": {
+  "verdict": "douteuse",
+  "defaut": "Saleté de la vitre en halo blanc flou tout autour, identique d'un vantail à l'autre, comme du givre."
+ },
+ "WIN_Sliding2_WM120x130": {
+  "verdict": "douteuse",
+  "defaut": "Saleté de la vitre en halo blanc flou tout autour, identique d'un vantail à l'autre, comme du givre."
+ },
+ "WIN_Sliding3_WL160x130": {
+  "verdict": "douteuse",
+  "defaut": "Saleté de la vitre en halo blanc flou tout autour, identique d'un vantail à l'autre, comme du givre."
+ },
+ "WIN_Sliding3_WXL240x130": {
+  "verdict": "douteuse",
+  "defaut": "Saleté de la vitre en halo blanc flou tout autour, identique d'un vantail à l'autre, comme du givre."
+ },
+ "WIN_SunBarred_WL160x130": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "WIN_SunBarred_WM120x130": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "WIN_TallBlue_PF140x220": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "WIN_TallBlue_WT100x200": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "WIN_TallWhite_WM120x130": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "WIN_TallWhite_WT100x200": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "WIN_Transom_WL160x130": {
+  "verdict": "douteuse",
+  "defaut": "Saleté étirée à l'horizontale sur les côtés de la grande vitre, comme une texture tirée."
+ },
+ "WIN_Transom_WXL240x130": {
+  "verdict": "douteuse",
+  "defaut": "Saleté étirée à l'horizontale sur les côtés de la grande vitre, comme une texture tirée."
+ },
+ "WIN_WoodBlue_WL160x130": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "WIN_WoodBlue_WM120x130": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "WIN_WoodBlue_WN80x120": {
+  "verdict": "bonne",
+  "defaut": ""
+ },
+ "WIN_WoodGreen_WM120x130": {
+  "verdict": "douteuse",
+  "defaut": "Saleté de la vitre en halo blanc flou tout autour, identique d'un vantail à l'autre, comme du givre."
+ },
+ "WIN_WoodGreen_WN80x120": {
+  "verdict": "douteuse",
+  "defaut": "Saleté de la vitre en halo blanc flou tout autour, identique d'un vantail à l'autre, comme du givre."
+ },
+ "WIN_WoodGreen_WT100x200": {
+  "verdict": "douteuse",
+  "defaut": "Saleté de la vitre en halo blanc flou tout autour, identique d'un vantail à l'autre, comme du givre."
+ }
+}

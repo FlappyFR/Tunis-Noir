@@ -30,7 +30,7 @@ def flacon(mb, x, y, z, r, h, corps, bouchon=W, etiquette=True, seg=14):
         mb.lathe([(r * 0.92, 0), (r, h * 0.03), (r, h * 0.66), (r * 0.86, h * 0.75), (r * 0.42, h * 0.82), (r * 0.42, h * 0.86)], corps, seg=seg)
         mb.lathe([(r * 0.50, h * 0.85), (r * 0.52, h * 0.87), (r * 0.52, h * 0.99), (r * 0.48, h)], bouchon, seg=seg)
         if etiquette:
-            mb.lathe([(r * 1.012, h * 0.14), (r * 1.012, h * 0.58)], W, seg=seg, cap0=False, cap1=False)
+            mb.lathe([(r + 0.0009, h * 0.14), (r + 0.0009, h * 0.58)], W, seg=seg, cap0=False, cap1=False)
 
 
 def rangee(mb, larg, prof, haut, graine):
