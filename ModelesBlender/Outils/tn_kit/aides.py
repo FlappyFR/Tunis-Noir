@@ -334,3 +334,20 @@ def souple(pts, n=6):
             t = i / n
             out.append(tuple(0.5 * (2 * q + (r - p) * t + (2 * p - 5 * q + 4 * r - s) * t * t + (3 * q - p - 3 * r + s) * t ** 3) for p, q, r, s in zip(a, b, c, d)))
     return out + [tuple(pts[-1])]
+
+
+def echarpe(mb, bas, haut, l, y0, y1, mat):
+    """Écharpe de porte ou de portail : planche diagonale coupée à plat contre les traverses. bas, haut : coins (x, z) ; l : largeur vue."""
+    (xa, za), (xb, zb) = bas, haut
+    k = l * math.hypot(xb - xa, zb - za) / abs(zb - za) * (1 if xb > xa else -1)
+    P = [(xa, za), (xa + k, za), (xb, zb), (xb - k, zb)]
+    mb.slab(P if k > 0 else P[::-1], y0, y1, mat)
+
+
+def c_forge(mb, cx, zb, zt, r, s, w, mat, y=0.0, tours=1.1):
+    """Fer en C : dos droit contre cx, une volute en haut et une en bas, posées sur les lisses zb et zt."""
+    x = cx + s * (r + w / 2)
+    d = 180 if s > 0 else 0
+    H = volute(x, zt - r - w / 2, r, -s, tours, d, 24)[::2]
+    B = volute(x, zb + r + w / 2, r, s, tours, d, 24)[::2]
+    fer(mb, H[::-1] + B, w, mat, y=y, d=w)

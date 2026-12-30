@@ -5,7 +5,7 @@ import random
 from mathutils import Matrix, Vector
 
 from . import balconies, garages, windows
-from .aides import brut, cadre, cercle, fer, pot, rnd_de, volute
+from .aides import brut, c_forge, cadre, cercle, echarpe, fer, pot, rnd_de, volute
 from .balconies import INSET, RH, SLAB, drip_edge, rail_anchor, slab_rect, std_anchors
 from .boundary import DARK, SEGL, WT, _coping, _gonds, _pyramid
 from .core import MB, SEG, arc_points, rail_cap, transformed
@@ -635,6 +635,45 @@ def _motif_barres_vague(mb, x0, z0, x1, z1, y):
     fer(mb, [(x0 + (x1 - x0) * k / 10, (z0 + z1) / 2 + 0.16 * math.sin(2 * PI * k / 10)) for k in range(11)], 0.022, "TN_Metal_White", y=y - 0.014, d=0.01)
 
 
+def _portail_volutes(mb, x0, z0, x1, z1, y):
+    """Grille de portail : barreaux, frise de fers en C entre deux lisses, anneaux sous la traverse haute. Tout se touche."""
+    w = 0.014
+    n = max(2, round((x1 - x0) / 0.30))
+    q = (x1 - x0) / n
+    r = q / 4 - w * 0.75
+    zb, zt = z0 + 0.34 * (z1 - z0), z0 + 0.70 * (z1 - z0)
+    za = z1 - q / 2 - w
+    for z in (zb, zt, za):
+        mb.beam((x0, y, z), (x1, y, z), 0.022, 0.016, D)
+    for i in range(1, n):
+        mb.beam((x0 + i * q, y, z0), (x0 + i * q, y, z1), w, w, D)
+    for i in range(n):
+        cx = x0 + (i + 0.5) * q
+        for a, b in ((z0, zb), (zt, za)):
+            mb.beam((cx, y, a), (cx, y, b), w, w, D)
+        for s in (1, -1):
+            c_forge(mb, cx, zb + 0.011, zt - 0.011, r, s, w * 0.85, D, y)
+            fer(mb, cercle(cx + s * q / 4, (za + z1) / 2, q / 4 - w / 2, 14), 0.012, D, y=y, d=0.012)
+        mb.box((cx - 0.016, y - 0.012, (zb + zt) / 2 - 0.018), (cx + 0.016, y + 0.012, (zb + zt) / 2 + 0.018), D, lod_max=1)
+
+
+def _portail_soleil(mb, x0, z0, x1, z1, y):
+    """Soleil levant en bas, soleil renversé en haut, disque au milieu relié aux montants."""
+    from mathutils import Matrix as M
+    _soleil(mb, x0, z0, x1, z1, y, 9)
+    cx, zm, R = (x0 + x1) / 2, (z0 + z1) / 2, (x1 - x0) / 2 * 0.96
+    with mb.xf(M.Translation((cx, 0, z1)) @ M.Rotation(math.pi, 4, "Y") @ M.Translation((-cx, 0, -z0))):
+        _soleil(mb, x0, z0, x1, z1, y, 9)
+    q = max(0.10, (z1 - z0) / 2 - R - 0.006)
+    fer(mb, cercle(cx, zm, q, 18), 0.014, D, y=y, d=0.012)
+    fer(mb, cercle(cx, zm, q * 0.45, 12), 0.012, D, y=y, d=0.012)
+    for k in range(8):
+        a = math.pi * k / 4 + math.pi / 8
+        mb.beam((cx + q * 0.45 * math.cos(a), y, zm + q * 0.45 * math.sin(a)), (cx + q * math.cos(a), y, zm + q * math.sin(a)), 0.010, 0.010, D)
+    for s in (1, -1):
+        mb.beam((cx + s * q, y, zm), (x1 if s > 0 else x0, y, zm), 0.014, 0.012, D)
+
+
 def g_bois_bleu(asm, w, h, state=None):
     """Portail de bois plein bleu à écharpes (cours, entrepôts, garages de pêcheurs)."""
     m = w / 2
@@ -647,7 +686,8 @@ def g_bois_bleu(asm, w, h, state=None):
             lf.box((a + i * (b - a) / n + 0.004, -0.02, 0.05), (a + (i + 1) * (b - a) / n - 0.004, 0.005, h - 0.02), p)
         for z in (0.2, h * 0.5, h - 0.3):
             lf.box((a + 0.02, 0.005, z), (b - 0.02, 0.035, z + 0.11), p)
-        lf.beam((a + 0.06 if s > 0 else b - 0.06, 0.02, 0.31), (b - 0.06 if s > 0 else a + 0.06, 0.02, h * 0.5), 0.10, 0.03, p)
+        for za, zb in ((0.31, h * 0.5), (h * 0.5 + 0.11, h - 0.3)):             # une écharpe par panneau, du bas côté gonds vers le haut
+            echarpe(lf, (a + 0.05 if s > 0 else b - 0.05, za), (b - 0.05 if s > 0 else a + 0.05, zb), 0.10, 0.005, 0.034, p)
         for z in (0.3, h - 0.35):
             lf.box((a if s > 0 else b - 0.6, -0.028, z), (a + 0.6 if s > 0 else b, -0.02, z + 0.05), D)
     t = {"HalfOpen": 45, "Open": 95}.get(state)
@@ -662,9 +702,9 @@ def g_bois_bleu(asm, w, h, state=None):
 
 
 PORTAILS = [
-    ("PedestrianSun", _portail(lambda mb, *a: _soleil(mb, a[0], a[1], a[2], a[3], a[4], 9), D, 1), ["GP100x200"], ["gate", "pedestrian", "portillon", "sun"]),
-    ("PedestrianScroll", _portail(lambda mb, *a: _volutes(mb, *a, n=1), D, 1), ["GP100x200"], ["gate", "pedestrian", "portillon", "wrought"]),
-    ("DoubleScroll", _portail(lambda mb, *a: _volutes(mb, *a, n=2), D, 2), ["GD300x200"], ["gate", "double", "car", "wrought"]),
+    ("PedestrianSun", _portail(_portail_soleil, D, 1), ["GP100x200"], ["gate", "pedestrian", "portillon", "sun"]),
+    ("PedestrianScroll", _portail(_portail_volutes, D, 1), ["GP100x200"], ["gate", "pedestrian", "portillon", "wrought"]),
+    ("DoubleScroll", _portail(_portail_volutes, D, 2), ["GD300x200"], ["gate", "double", "car", "wrought"]),
     ("DoubleWhiteWave", _portail(_motif_barres_vague, "TN_Metal_White", 2), ["GD300x200"], ["gate", "double", "car", "bars", "identity"]),
     ("DoubleGreenLattice", _portail(lambda mb, *a: _treillis(mb, *a, pas=0.2, mat="TN_Metal_Green"), "TN_Metal_Green", 2), ["GD300x200"], ["gate", "double", "car", "lattice"]),
     ("DoubleWoodBlue", g_bois_bleu, ["GD300x200"], ["gate", "double", "car", "wood", "identity"]),

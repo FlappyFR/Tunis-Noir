@@ -196,7 +196,10 @@ def claustra(mb, pattern):
                 x += sw + g
             z += sh + g
             r += 1
-    mb.wall(W, holes, mat="TN_Concrete", h=H, t=t, y0=0.0)
+    za, zb = z0 - 0.03, z1 + 0.08                                      # bandes pleines d'un seul bloc en bas et en haut ; joints cachés sous les appuis
+    mb.box((0, 0, 0), (W, t, za), "TN_Concrete")
+    mb.box((0, 0, zb), (W, t, H), "TN_Concrete")
+    mb.wall(W, [(x, z - za, a, b) for x, z, a, b in holes], mat="TN_Concrete", h=zb - za, t=t, y0=0.0, z0=za)
     mb.box((-0.02, -0.03, z0 - 0.06), (W + 0.02, 0.0, z0), "TN_Plaster_Trim")   # appui
     mb.box((-0.02, -0.03, z1 + 0.05), (W + 0.02, 0.0, z1 + 0.11), "TN_Plaster_Trim")
 
@@ -211,6 +214,10 @@ def projecting_bay(mb):
     mb.box((W - t, -D + t, 0.2), (W, 0, H), "TN_WallPaint")
     mb.box((-0.05, -D - 0.05, 0.0), (W + 0.05, 0, 0.2), "TN_Plaster_Trim")   # dalle basse
     mb.box((-0.08, -D - 0.1, H), (W + 0.08, 0, H + 0.15), "TN_Plaster_Trim")  # corniche
+    a, b, za, zb = hx, hx + o["w"], 0.2 + o["sill"], 0.2 + o["sill"] + o["h"]
+    for p, q in (((a - 0.12, za), (a, zb)), ((b, za), (b + 0.12, zb)), ((a - 0.12, zb), (b + 0.12, zb + 0.12))):      # encadrement et appui de la baie
+        mb.box((p[0], -D - 0.03, p[1]), (q[0], -D, q[1]), "TN_Plaster_Trim")
+    mb.box((a - 0.18, -D - 0.09, za - 0.06), (b + 0.18, -D, za), "TN_Plaster_Trim")
     for x in (0.25, W - 0.45):                                         # consoles sous la dalle
         mb.prism([(0.0, -0.6), (0.0, 0.0), (-D + 0.05, 0.0)], x, x + 0.2, "TN_Plaster_Trim", plane="YZ")
     return [dict(name="Opening0_WL", type="opening", pos=(hx, -D, 0.2 + o["sill"]),
@@ -228,20 +235,7 @@ def pilaster(mb):
 
 def plinth_stone(mb):
     """Soubassement plaqué en moellons de pierre (0.9 m), 3 m, joints en creux."""
-    s, j = "TN_Stone", 0.015
-    widths = [(0.45, 0.6, 0.35, 0.5, 0.4, 0.7), (0.55, 0.4, 0.65, 0.3, 0.5, 0.6), (0.38, 0.52, 0.45, 0.62, 0.55, 0.48)]
-    for r, row in enumerate(widths):
-        z0, z1 = r * 0.3, (r + 1) * 0.3
-        x, k = 0.0, 0
-        while x < 3.0 - 1e-6:
-            bw = row[k % len(row)]
-            x1 = min(3.0, x + bw)
-            if 3.0 - x1 < 0.15:
-                x1 = 3.0
-            proud = 0.04 + 0.012 * ((k + r) % 3)
-            mb.box((x + j / 2, -proud, z0 + j / 2), (x1 - j / 2, 0, z1 - j / 2), s)
-            x, k = x1, k + 1
-    mb.box((0, -0.03, 0.0), (3.0, 0, 0.9), "TN_Concrete")              # fond des joints
+    mb.box((0, -0.064, 0.0), (3.0, 0, 0.9), "TN_Stone_Rubble")          # vrais moellons photographiés, avec leur relief
     mb.box((0, -0.07, 0.9), (3.0, 0, 0.95), "TN_Plaster_Trim")         # couvertine
 
 
@@ -358,7 +352,15 @@ def column(mb, kind, Hc):
     mb.box((-0.21, -0.21, Hc - 0.07), (0.21, 0.21, Hc), m)                     # abaque
     prof = [(0.18, 0.08), (0.18, 0.12), (0.155, 0.16), (r, 0.2), (r * 1.04, Hc * 0.35),
             (r * 0.9, Hc - 0.24), (r * 0.9, Hc - 0.2), (0.15, Hc - 0.16), (0.19, Hc - 0.09), (0.19, Hc - 0.07)]
-    mb.lathe(prof, m, seg=16 if kind == "Doric" else 12, smooth=kind != "Doric", cap0=False, cap1=False)
+    if kind == "Doric":                                                        # vingt cannelures creusées à arêtes vives, entre base et chapiteau tournés
+        mb.lathe(prof[:4], m, seg=28, cap0=False, cap1=False)
+        mb.lathe(prof[5:], m, seg=28, cap0=False, cap1=False)
+        rows = []
+        for q, z, c in ((r, 0.2, 0.0), (r * 1.01, 0.26, 1.0), (r * 1.04, Hc * 0.35, 1.0), (r * 0.91, Hc - 0.30, 1.0), (r * 0.9, Hc - 0.24, 0.0)):
+            rows.append([((q - 0.016 * c * (k % 2)) * math.cos(math.pi * k / 20), (q - 0.016 * c * (k % 2)) * math.sin(math.pi * k / 20), z) for k in range(41)])
+        mb.grid(rows, m, smooth=False)
+        return
+    mb.lathe(prof, m, seg=28, cap0=False, cap1=False)
 
 
 def build(kit):

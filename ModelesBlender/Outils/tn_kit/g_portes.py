@@ -3,7 +3,7 @@ treillis blanc, soleil, planches, tôle de terrasse, persienne, hall vitré, fer
 import math
 
 from . import doors
-from .aides import cercle, fer, volute
+from .aides import cercle, echarpe, fer, volute
 from .core import MB, T, arc_points, arch_infill
 from .doors import DY0, DY1, threshold, LY0, LY1, LYM, Z0, arch_top, arched_planks, frame, glass_in, knocker, leaf, lever, metal_leaf, panneau, raised_panels, sash_rails, studs
 from .neuf import arc, bandeau_arc
@@ -202,7 +202,12 @@ def _motif_fleurs(mb, x0, z0, x1, z1, y):
     n = max(2, round((z1 - z0) / 0.36))
     r = min((x1 - x0) * 0.32, (z1 - z0) / n * 0.42)
     for i in range(n):
-        _fleur(mb, cx, z0 + (i + 0.5) * (z1 - z0) / n, r, y)
+        zf = z0 + (i + 0.5) * (z1 - z0) / n
+        _fleur(mb, cx, zf, r, y)
+        for a, b in ((x0 + 0.05, cx - r), (cx + r, x1 - 0.05)):                 # la fleur est soudée aux montants et au fer du milieu
+            mb.beam((a, y, zf), (b, y, zf), 0.012, 0.012, D)
+        mb.beam((cx, y, z0 if i == 0 else zf - (z1 - z0) / n + r * 0.87), (cx, y, zf - r * 0.87), 0.012, 0.012, D)
+    mb.beam((cx, y, zf + r * 0.87), (cx, y, z1), 0.012, 0.012, D)
     for x in (x0 + 0.05, x1 - 0.05):
         mb.beam((x, y, z0), (x, y, z1), 0.012, 0.012, D)
 
@@ -247,7 +252,7 @@ def st_plank_old(asm, w, h):
     for z in (0.25, zt - 0.3):
         mb.box((x0 + 0.03, LY1 - 0.01, z), (x1 - 0.03, LY1 + 0.012, z + 0.12), "TN_Wood_Planks")
         mb.box((x0 + 0.01, LY0 - 0.002, z + 0.03), (x0 + (x1 - x0) * 0.72, LY0 + 0.01, z + 0.085), D)
-    mb.beam((x0 + 0.08, LY1, 0.37), (x1 - 0.08, LY1, zt - 0.3), 0.11, 0.022, "TN_Wood_Planks")
+    echarpe(mb, (x0 + 0.05, 0.37), (x1 - 0.05, zt - 0.3), 0.11, LY1 - 0.01, LY1 + 0.012, "TN_Wood_Planks")
     mb.box((x1 - 0.2, LY0 - 0.01, 1.0), (x1 - 0.02, LY0 + 0.01, 1.05), D)               # verrou à cadenas
     mb.rbox((x1 - 0.13, LY0 - 0.04, 0.90), (x1 - 0.07, LY0 - 0.012, 0.97), "TN_Metal_Brass", r=0.01, seg=2)
     mb.sweep([(x1 - 0.12, LY0 - 0.026, 0.965), (x1 - 0.12, LY0 - 0.026, 1.01), (x1 - 0.10, LY0 - 0.026, 1.03), (x1 - 0.08, LY0 - 0.026, 1.01), (x1 - 0.08, LY0 - 0.026, 0.965)], 0.005, "TN_Metal_Galva", seg=6)
@@ -318,18 +323,19 @@ def st_keyhole(asm, w, h):
     """Porte bleue sous arc outrepassé, tympan et encadrement de céramique (maisons néo-mauresques)."""
     fw = 0.06
     zi = 1.72
-    la = w * 0.80
+    la = w * 0.72
     x0 = (w - la) / 2
     inf = asm.part("Infill", collision=lambda: [((0, 0, 0), (x0, T, h)), ((w - x0, 0, 0), (w, T, h))])
-    pts = [(0, 0), (x0, 0), (x0, zi)] + arc("Outrepasse", w / 2, zi, la, 16)[1:-1] + [(w - x0, zi), (w - x0, 0), (w, 0), (w, h), (0, h)]
+    pts = [(0, 0), (x0, 0), (x0, zi)] + [(x, min(z, h - 0.004)) for x, z in arc("Outrepasse", w / 2, zi, la, 16)[1:-1]] + [(w - x0, zi), (w - x0, 0), (w, 0), (w, h), (0, h)]
     inf.slab(pts, 0.0, T, "TN_WallPaint")
     sur = asm.part("Surround", collision=None)
-    bandeau_arc(sur, w / 2, zi, la, "Outrepasse", 0.11, -0.035, 0.0, "TN_Stone_Cut", z0=0.0, n=16)
-    for a, b in (((-0.16, 0), (0.0, h + 0.16)), ((w, 0), (w + 0.16, h + 0.16)), ((0.0, h), (w, h + 0.16))):
+    bandeau_arc(sur, w / 2, zi, la, "Outrepasse", 0.095, -0.035, 0.0, "TN_Stone_Cut", z0=0.0, n=16)
+    for a, b in (((-0.16, 0), (0.0, h + 0.47)), ((w, 0), (w + 0.16, h + 0.47)), ((0.0, h), (w, h + 0.47))):
         sur.box((a[0], -0.02, a[1]), (b[0], 0, b[1]), "TN_Tile_Deco")
     fr = asm.part("Frame", collision=lambda: [((x0, DY0, zi), (w - x0, DY1, h - 0.1))])
     fr.box((x0, DY0, zi - 0.03), (w - x0, DY1, zi + 0.05), "TN_Wood_Dark")
-    fr.slab([(x0, zi + 0.05)] + [p for p in arc("Outrepasse", w / 2, zi, la, 16) if p[1] > zi + 0.06] + [(w - x0, zi + 0.05)], DY0 + 0.03, DY1 - 0.03, "TN_Tile_Deco_B")
+    A = [q for q in arc("Outrepasse", w / 2, zi, la, 24) if q[1] > zi + 0.06]
+    fr.slab([(x0, zi + 0.05)] + A + [(w - x0, zi + 0.05)], -0.026, DY1 - 0.03, "TN_Door_Paint")      # tympan de bois plein, au nu du mur : il ferme l'arc jusqu'en haut
     doors.threshold(asm, w)
     m = w / 2
     for side, a, b in (("L", x0 + 0.004, m - 0.003), ("R", m + 0.003, w - x0 - 0.004)):
@@ -340,7 +346,7 @@ def st_keyhole(asm, w, h):
         studs(mb, [(cx - r, cz), (cx, cz + r * 1.6), (cx + r, cz), (cx, cz - r * 1.6), (cx - r, cz)], step=0.08)
     knocker(_vantail(asm, "Leaf_R"), m + 0.15, 1.1, mat="TN_Metal_Brass")
     lever(asm, "Leaf_R", m + 0.06, toward=1, mat=D)
-    return dict(leaves=2, overhang_x=0.16, overhang_top=0.16, passage=round(la, 2))
+    return dict(leaves=2, overhang_x=0.16, overhang_top=0.47, passage=round(la, 2))
 
 
 def st_tech_louvre(asm, w, h):
@@ -438,8 +444,10 @@ def marches_rondes(mb, R, n, mat="TN_Tile_Floor"):
         mb.prism([(0, 0)] + p, i * c, (i + 1) * c, mat, plane="XY")
 
 
-def rampe(mb, W=1.2, L=1.6, h=0.32):
+def rampe(mb, W=1.2, L=2.6, h=0.30):
     mb.prism([(0, 0), (0, h), (-0.3, h), (-0.3 - L, 0.0)], 0, W, "TN_Concrete", plane="YZ")
+    for x in (0.0, W - 0.08):                                                   # chasse-roues
+        mb.prism([(0, h - 0.01), (0, h + 0.06), (-0.3, h + 0.06), (-0.3 - L * 0.93, h * 0.07 + 0.06), (-0.3 - L * 0.93, h * 0.07 - 0.01), (-0.3, h - 0.01)], x, x + 0.08, "TN_Concrete", plane="YZ")
     for x in (0.04, W - 0.04):
         for y, z in ((-0.15, h), (-0.3 - L * 0.9, h * 0.1)):
             mb.tube((x, y, z), (x, y, z + 0.9), 0.02, "TN_Metal_Galva", step=0.4)
@@ -450,7 +458,7 @@ def escalier(mb, W=1.0, n=17, g=0.27, c=0.1765, rail=True):
     """Escalier droit extérieur le long d'un mur, monte vers +X, limon plein."""
     for i in range(n):
         x = i * g
-        mb.box((x, -W, i * c + 0.0), (x + g + 0.02, 0, (i + 1) * c), "TN_Concrete")
+        mb.box((x, -W + 0.03, i * c), (x + g + (0.02 if i < n - 1 else 0), 0, (i + 1) * c), "TN_WallPaint")
         mb.box((x - 0.02, -W - 0.01, (i + 1) * c), (x + g, 0, (i + 1) * c + 0.02), "TN_Marble_White")
     L = n * g
     H = n * c

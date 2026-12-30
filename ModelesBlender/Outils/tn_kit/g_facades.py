@@ -511,15 +511,19 @@ def loggia_vitree(mb, W=3.0, D=1.0, h=2.8, mat="TN_Alu_Brown"):
 
 def bow_rond(mb, R=1.0, h=2.9):
     """Bow-window arrondi (style paquebot)."""
-    n = 8
+    n = 16
     P = [(R - R * math.cos(PI * i / n), -R * 0.75 * math.sin(PI * i / n)) for i in range(n + 1)]
     for z0, z1, m, k in ((-0.15, 0.0, TRIM, 0.05), (0.0, 0.9, MUR, 0), (h - 0.45, h, MUR, 0), (h, h + 0.08, TRIM, 0.05)):
         q = [((x - R) * (1 + k / R) + R, y * (1 + k / R)) for x, y in P]
-        mb.prism(q, z0, z1, m, plane="XY")
+        if m == MUR:                                                            # paroi courbe d'une seule nappe : l'enduit suit l'arrondi sans raccord
+            mb.grid([[(x, y, z) for x, y in q] for z in (z0, z1)], m, thick=0.12)
+        else:
+            mb.prism(q, z0, z1, m, plane="XY")
     for i, ((x0, y0), (x1, y1)) in enumerate(zip(P, P[1:])):
         L = math.hypot(x1 - x0, y1 - y0)
         with mb.at(x0, y0, 0, rz=math.degrees(math.atan2(y1 - y0, x1 - x0))):
-            mb.box((-0.025, 0.02, 0.9), (0.025, 0.08, h - 0.45), "TN_Alu_Frame")
+            if i % 2 == 0:
+                mb.box((-0.025, 0.02, 0.9), (0.025, 0.08, h - 0.45), "TN_Alu_Frame")
             for z in (0.9, h - 0.5):
                 mb.box((0.02, 0.02, z), (L - 0.02, 0.08, z + 0.05), "TN_Alu_Frame")
             mb.box((0.02, 0.047, 0.95), (L - 0.02, 0.053, h - 0.5), "TN_Glass")
@@ -581,15 +585,28 @@ def claustra(mb, kind, s=1.0, e=0.12, mat=MUR):
             for k in range(n):
                 fer(mb, cercle(i0 + r * (2 * i + 1), i0 + r * (2 * k + 1), r - 0.012, 12), 0.030, mat, y=e / 2, d=e * 0.8)
     elif kind == "NidAbeille":
-        r = 0.165
-        dx, dz = r * 1.5, r * math.sqrt(3)
-        for i in range(4):
-            for k in range(4):
-                cx, cz = i0 + 0.10 + i * dx, i0 + 0.03 + k * dz + (dz / 2 if i % 2 else 0)
-                p = [(cx + r * math.cos(PI / 3 * j), cz + r * math.sin(PI / 3 * j)) for j in range(4)]   # trois côtés : pas de doublons
-                p = [(min(max(x, i0), i1), min(max(z, i0), i1)) for x, z in p]
-                fer(mb, p, 0.026, mat, y=e / 2, d=e * 0.8)
-                q = [(min(max(x, i0), i1), min(max(z, i0), i1)) for x, z in ((cx - r, cz), (cx - r * 1.5 - 0.0, cz))]
+        r = L / 5.2                                                             # vrai nid d'abeille : chaque côté une seule fois, coupé dans le cadre
+        dz, vus = r * math.sqrt(3), set()
+        for i in range(-1, 5):
+            for k in range(-1, 5):
+                cx, cz = 0.5 + (i - 1.5) * r * 1.5 - r * 0.75, 0.5 + (k - 1.5) * dz + (dz / 2 if i % 2 else 0)
+                S = [(cx + r * math.cos(PI / 3 * j), cz + r * math.sin(PI / 3 * j)) for j in range(6)]
+                for p, q in zip(S, S[1:] + S[:1]):
+                    m = (round(p[0] + q[0], 3), round(p[1] + q[1], 3))
+                    if m in vus:
+                        continue
+                    vus.add(m)
+                    t0, t1 = 0.0, 1.0
+                    for o, e_ in ((0, i0 - 0.008), (1, i0 - 0.008)):
+                        for sg, lim in ((1, e_), (-1, i1 + 0.008)):               # coupe contre les quatre bords
+                            u, v = sg * (p[o] - lim), sg * (q[o] - lim)
+                            if u < 0 and v < 0:
+                                t0, t1 = 1.0, 0.0
+                            elif u * v < 0:
+                                t = u / (u - v)
+                                t0, t1 = (max(t0, t), t1) if u < 0 else (t0, min(t1, t))
+                    if t1 - t0 > 0.02:
+                        fer(mb, [(p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t) for t in (t0, t1)], 0.030, mat, y=e / 2, d=e * 0.8)
     elif kind == "Losanges":
         n = 3
         for i in range(-n + 1, n):
@@ -625,10 +642,14 @@ def claustra(mb, kind, s=1.0, e=0.12, mat=MUR):
         q = L / n
         for i in range(n):
             for k in range(n):
-                cx, cz = i0 + q * (i + 0.5), i0 + q * (k + 0.5)
-                mb.box((cx - 0.02, 0.01, cz - q / 2), (cx + 0.02, e - 0.01, cz + q / 2), mat)
-                mb.box((cx - q / 2, 0.02, cz - 0.02), (cx - 0.02, e - 0.02, cz + 0.02), mat)
-                mb.box((cx + 0.02, 0.02, cz - 0.02), (cx + q / 2, e - 0.02, cz + 0.02), mat)
+                x, z, c = i0 + q * i, i0 + q * k, q * 0.33                          # chaque case est percée d'une croix : quatre coins pleins, un voile entre les cases
+                for a, a_ in ((0, c), (q - c, q)):
+                    for g, g_ in ((0, c), (q - c, q)):
+                        mb.box((x + a, 0.012, z + g), (x + a_, e - 0.012, z + g_), mat)
+                if i:
+                    mb.box((x - 0.024, 0.022, z + c), (x + 0.024, e - 0.022, z + q - c), mat)
+                if k:
+                    mb.box((x + c, 0.022, z - 0.024), (x + q - c, e - 0.022, z + 0.024), mat)
 
 
 def brise_soleil(mb, kind, W=3.0, h=H):

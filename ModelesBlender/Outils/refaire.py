@@ -233,6 +233,8 @@ def suite(kit, nom, niv, budget, t0, ech=(1.0, 1.0, 1.0)):
     o = kit.objects[nom]
     q = T.tri[nom]
     dims = [float(q[c].replace(",", ".")) for c in ("Largeur_m", "Profondeur_m", "Hauteur_m")]
+    if nom in trier.TAILLE_VOULUE:
+        dims = list(trier.TAILLE_VOULUE[nom][0] or dims)
     ecart = max(abs(a - b) for a, b in zip(e["size"], dims))
     rel = max((abs(a - b) / max(b, 0.05) for a, b in zip(e["size"], dims)))
     if e["meta"].get("coulures"):                                         # portail : pas de mur derrière, mais ses propres coulures

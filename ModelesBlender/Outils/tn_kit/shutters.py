@@ -11,7 +11,7 @@ vers +Y). Le volet se pose sur la MÊME ancre d'ouverture que la fenêtre ; il n
 Mouvements (tn_motion) : hinge autour de Z, négatif = vers l'extérieur (-Y) pour le vantail gauche ;
 roulant : voir garages.py (scale / spin / slide couplés).
 """
-from mathutils import Matrix
+from mathutils import Matrix, Vector
 
 from .core import MB, OPENINGS, latch
 from .garages import roller_parts, rot_about, build_family, STATE_T
@@ -144,7 +144,7 @@ def st_board(asm, w, h, state=None):
 # --------------------------------------------------------------------------- #
 # Moucharabieh en saillie
 # --------------------------------------------------------------------------- #
-def lattice(mb, u0, u1, v0, v1, put, step=0.07, bar=0.018, damaged=False):
+def lattice(mb, u0, u1, v0, v1, put, step=0.07, bar=0.018, damaged=False, perle=None):
     """Treillis à mailles carrées dans le rectangle (u, v) ; put(u, v) -> point 3D.
     Barreaux SUBDIVISÉS (déformables). Endommagé : un tiers des barreaux bas absents."""
     nu = max(2, round((u1 - u0) / step))
@@ -162,6 +162,13 @@ def lattice(mb, u0, u1, v0, v1, put, step=0.07, bar=0.018, damaged=False):
     for j in range(1, nv):
         v = v0 + (v1 - v0) * j / nv
         mb.rod(put(u0, v), put(u1, v), bar, bar * 0.8, "TN_Wood_Dark", step=0.2, lod_max=1, bouts=False)
+    if perle:                                                      # bois tourné : une perle à chaque croisement, une olive au milieu des barreaux debout
+        for i in range(1, nu):
+            for j in range(1, nv):
+                u, v = u0 + (u1 - u0) * i / nu, v0 + (v1 - v0) * j / nv
+                if not (damaged and i % 3 == 0 and v < v0 + (v1 - v0) * 0.45):
+                    c = Vector(put(u, v)) + Vector(perle) * bar * 0.35
+                    mb.dome(tuple(c), step * 0.27, "TN_Wood_Dark", normal=perle, h=step * 0.20, seg=8, steps=2, lod_max=0)
     # LOD2 : le treillis devient une plaque mince
     p0, p1 = put(u0, v0), put(u1, v1)
     lo = [min(a, b) for a, b in zip(p0, p1)]
@@ -200,13 +207,13 @@ def st_mashrabiya(asm, w, h, state=None):
     yf = -D + 0.025
     lf = asm.part("Lattice_Front", collision=None)
     for (a, b) in ((x0 + 0.05, gx0 - 0.03), (gx1 + 0.03, x1 - 0.05)):
-        lattice(lf, a, b, 0.05, h - 0.05, lambda u, v: (u, yf, v), damaged=dam)
-    lattice(lf, gx0 - 0.03, gx1 + 0.03, 0.05, gz0 - 0.03, lambda u, v: (u, yf, v), damaged=dam)
-    lattice(lf, gx0 - 0.03, gx1 + 0.03, gz1 + 0.03, h - 0.05, lambda u, v: (u, yf, v))
+        lattice(lf, a, b, 0.05, h - 0.05, lambda u, v: (u, yf, v), damaged=dam, bar=0.012, perle=(0, -1, 0))
+    lattice(lf, gx0 - 0.03, gx1 + 0.03, 0.05, gz0 - 0.03, lambda u, v: (u, yf, v), damaged=dam, bar=0.012, perle=(0, -1, 0))
+    lattice(lf, gx0 - 0.03, gx1 + 0.03, gz1 + 0.03, h - 0.05, lambda u, v: (u, yf, v), bar=0.012, perle=(0, -1, 0))
     for side, xs in (("L", x0 + 0.025), ("R", x1 - 0.025)):
         ls = asm.part(f"Lattice_{side}", collision=None)
         lattice(ls, -D + 0.05, -0.05, 0.05, h - 0.05, lambda u, v, xs=xs: (xs, u, v),
-                damaged=dam and side == "L")
+                damaged=dam and side == "L", bar=0.012, perle=(-1 if side == "L" else 1, 0, 0))
     pv = (gx0, -D + 0.02, gz1)
     g = asm.part("Wicket", pivot=pv, motion=dict(type="hinge", axis="X", min=-70, max=0,
                                                  note="top-hung flap, opens outward"))
@@ -214,7 +221,7 @@ def st_mashrabiya(asm, w, h, state=None):
     g.box((gx0, -D + 0.005, gz1 - 0.03), (gx1, -D + 0.035, gz1), W_)
     g.box((gx0, -D + 0.005, gz0 + 0.03), (gx0 + 0.03, -D + 0.035, gz1 - 0.03), W_)
     g.box((gx1 - 0.03, -D + 0.005, gz0 + 0.03), (gx1, -D + 0.035, gz1 - 0.03), W_)
-    lattice(g, gx0 + 0.03, gx1 - 0.03, gz0 + 0.03, gz1 - 0.03, lambda u, v: (u, -D + 0.02, v), step=0.06)
+    lattice(g, gx0 + 0.03, gx1 - 0.03, gz0 + 0.03, gz1 - 0.03, lambda u, v: (u, -D + 0.02, v), step=0.06, bar=0.012, perle=(0, -1, 0))
     poses, drop = {}, set()
     t = STATE_T.get(state, 0.0)
     if t:

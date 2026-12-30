@@ -308,13 +308,10 @@ def st_traditional(asm, w, h):
     spring = h - r
     frame(asm, w, h, fw, "TN_Wood_Dark", arch=(r, spring, r))
     inf = asm.part("Infill", collision=None)
-    arch_infill(inf, w, h, DY0 - 0.04, T, mat="TN_Stone")             # écoinçons sur toute l'épaisseur
+    arch_infill(inf, w, h, 0.0, T, mat="TN_WallPaint")         # écoinçons de la couleur du mur
+    from .neuf import bandeau_arc
     sur = asm.part("Surround", collision=None)
-    pts = arc_points(r, spring, r + 0.12, 180, 0, 18)
-    for a, b in zip(pts, pts[1:]):
-        sur.beam((a[0], -0.03, a[1]), (b[0], -0.03, b[1]), 0.24, 0.06, "TN_Stone")
-    sur.box((-0.24, -0.06, 0), (0, 0, spring), "TN_Stone")
-    sur.box((w, -0.06, 0), (w + 0.24, 0, spring), "TN_Stone")
+    bandeau_arc(sur, r, spring, w, "Plein", 0.24, -0.06, 0.0, "TN_Stone_Cut", z0=0.0, n=28)      # arc et montants d'une seule venue
     rl = r - fw
     m = w / 2
     for side, a, b in (("L", fw, m - 0.003), ("R", m + 0.003, w - fw)):
@@ -345,8 +342,8 @@ def st_modern_flush(asm, w, h):
     mb.box((fw, LY0, Z0), (lx1, LY1, h - fw), "TN_Wood_Dark")
     for z in (0.55, 1.65):
         mb.box((fw + 0.05, LY0 - 0.004, z), (lx1 - 0.05, LY0, z + 0.012), "TN_Alu_Dark")  # filets
-    mb.cyl((lx1 - 0.1, LY0 - 0.07, 0.6), (lx1 - 0.1, LY0 - 0.07, 1.6), 0.018, "TN_Metal_Galva", seg=8)
-    for z in (0.7, 1.5):
+    mb.cyl((lx1 - 0.1, LY0 - 0.07, 1.20), (lx1 - 0.1, LY0 - 0.07, 1.90), 0.018, "TN_Metal_Galva", seg=8)
+    for z in (1.28, 1.82):                                             # barre de tirage au-dessus de la béquille
         mb.box((lx1 - 0.11, LY0 - 0.07, z - 0.01), (lx1 - 0.09, LY0, z + 0.01), "TN_Metal_Galva")
     lever(asm, "Leaf_L", lx1 - 0.06)
     return dict(leaves=1, glass_type=dict(Glass_S="frosted"))
