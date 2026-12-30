@@ -136,3 +136,8 @@ Les impacts de balles existent déjà dans Unity : on n'y touche pas.
 - **Laissé tel quel** : la 406 (10 matières un peu sous 3 %, demande de ne pas toucher à l'apparence des véhicules), et avec l'étiquette `HorsControle` les cheveux, le fond du trou et le sachet noir, dont la texture est noire. Les shaders de la ville ne passent pas dans l'outil : leurs couleurs sont dans leur palette.
 - **Étape 4, soleil et ciel** : `CielTunis` calcule la course, la force et la couleur ; `JourEtNuit` et `CielMeteo` s'en servent (pas de second gestionnaire). Heures du tableau vérifiées à 2 minutes près. Couvert × 0,25, sable × 0,4.
 - **Choix** : le ciel et l'ambiance restent calculés à chaque image, et non 4 fois par seconde : c'est ce que faisait déjà la météo, et cela ne coûte rien.
+- **Étape 5, ombres** : distances, cascades et bords par qualité ; plus d'ombre au-delà de 25 m sous 30 cm (`PetitesOmbres`). Contact : même image, **4 ms de moins** par image.
+- **Ombres simplifiées** : entre 40 et 150 m, la ville projette le volume du bâtiment ; de près, ses vrais murs, pour l'ombre des embrasures. `OutilOmbreSimple` sert aux autres modèles. Pas encore vu sur de vraies façades : l'avenue est en blocs gris.
+- **PNJ et voitures** : une voiture projette l'ombre de son niveau de détail du moment ; les personnages n'ont pas de version allégée.
+- **Étape 6, exposition** : `ExpositionJeu` est seul à toucher `Post Exposure`. Les yeux qui s'habituent (`LumiereConduite`) marchent aussi à pied, la chaleur de la canicule passe par lui. Neutral, halos, grain 0,08, tramage. Réglage `luminosite` dans `OptionsDuJoueur`.
+- **Essais** : le banc coupe `ExpositionJeu`, comme il coupait déjà le jour et la nuit ; les essais `Lum…` le rendent.

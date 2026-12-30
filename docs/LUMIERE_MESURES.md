@@ -13,3 +13,22 @@ L'éditeur ajoute son propre travail : l'**écart** est utile, la valeur absolue
 | Tri et objets cachés, vers le sud | 14,97 → 16,10 ms | 11,34 → 12,52 ms |
 
 Il ralentit tout sur ce PC : il reste coupé. Pour l'essayer sur une autre carte, il faut **BatchRendererGroup Variants** sur Keep All **et** le rendu du téléphone (`Telephone_Renderer`) en Forward+. S'il en manque un, Unity l'ignore sans prévenir, et la mesure ne veut rien dire.
+
+## Les ombres et le contact (parties 3 et 12)
+
+| Avenue, 9 h, qualité Moyenne | Carte sans → avec | Coût | Budget |
+| --- | --- | --- | --- |
+| Toutes les ombres du soleil (100 m) | 9,76 → 10,33 ms | **0,5 ms** | 1,5 ms |
+| Contact, réglage d'avant (normales, taille entière) | 5,94 → 10,38 ms | 4,4 ms | 0,4 ms |
+| **Contact gardé**, demi-taille, points moyens | 6,07 → 6,68 ms | 0,6 ms | 0,4 ms |
+| Contact, demi-taille, peu de points (taches noires) | 6,07 → 6,51 ms | 0,44 ms | 0,4 ms |
+| Ombres simplifiées des bâtiments | 10,49 → 10,54 ms | aucun écart mesurable | |
+
+L'ancien réglage redessinait toute la ville une fois de plus pour ses normales. À l'œil, les deux images sont presque pareilles.
+Les ombres simplifiées ne gagnent rien aujourd'hui : l'avenue est encore en blocs gris, déjà simples. À remesurer quand les façades y seront.
+
+## L'image (partie 8)
+
+| Midi, scène `Essai` | Carte sans → avec | Coût |
+| --- | --- | --- |
+| Exposition, courbe Neutral, halos, grain et tramage | 6,62 → 7,36 ms | **0,7 ms** |

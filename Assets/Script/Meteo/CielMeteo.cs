@@ -20,10 +20,12 @@ public class CielMeteo : MonoBehaviour
     /// <summary>Lumière du jour, 0 la nuit, 1 en plein soleil : les phares des autres s'allument sous 0,6.</summary>
     public static float Clarte { get; private set; } = 1f;
     public static Color Brouillard { get; private set; }
+    /// <summary>Luminosité que la canicule ajoute à l'image. Posée par ExpositionJeu.</summary>
+    public static float Chaleur { get; private set; }
     /// <summary>Il reste tant de l'arc-en-ciel, de 0 à 1.</summary>
     public static float ArcEnCiel { get; private set; }
 
-    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] private static void Vider() { Instance = null; Actif = true; Eclair = ArcEnCiel = 0f; Direct = Clarte = 1f; }
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] private static void Vider() { Instance = null; Actif = true; Eclair = ArcEnCiel = Chaleur = 0f; Direct = Clarte = 1f; }
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)] private static void Creer() { Instance = new GameObject("Ciel de la météo").AddComponent<CielMeteo>(); DontDestroyOnLoad(Instance.gameObject); }
 
     private static readonly int AstreId = Shader.PropertyToID("_Astre"), LuneId = Shader.PropertyToID("_Lune"), BrouillardId = Shader.PropertyToID("_Brouillard"), NuagesId = Shader.PropertyToID("_Nuages"), ReglageId = Shader.PropertyToID("_Reglage"), TeinteId = Shader.PropertyToID("_Teinte");
@@ -162,7 +164,7 @@ public class CielMeteo : MonoBehaviour
         if (soleil != null) { soleil.shadowStrength = ombresAvant; soleil.cookie = null; }
         if (nappe != null) nappe.enabled = false;
         if (volume != null && volume.enabled) { volume.enabled = false; EffetsImage.Demander(this, false); }
-        (Direct, Clarte, ArcEnCiel, soleil) = (1f, 1f, 0f, null);
+        (Direct, Clarte, ArcEnCiel, Chaleur, soleil) = (1f, 1f, 0f, 0f, null);
         DynamicGI.UpdateEnvironment();
     }
 
@@ -288,6 +290,7 @@ public class CielMeteo : MonoBehaviour
     {
         float eau = EtatMeteo.Passage(0.5f, 12f, e.pluie), chaud = EtatMeteo.Passage(36f, 42f, e.temperature) * clair * (1f - e.poussiere);
         float force = Mathf.Max(eau, e.poussiere, chaud, orage, e.neige);
+        Chaleur = 0.12f * chaud;
         bool oui = force > 0.01f;
         if (volume == null)
         {
@@ -305,6 +308,5 @@ public class CielMeteo : MonoBehaviour
         couleurs.colorFilter.Override(f);
         couleurs.saturation.Override(-14f * eau - 10f * e.poussiere - 16f * chaud);
         couleurs.contrast.Override(-6f * e.poussiere - 7f * chaud);
-        couleurs.postExposure.Override(0.12f * chaud);
     }
 }

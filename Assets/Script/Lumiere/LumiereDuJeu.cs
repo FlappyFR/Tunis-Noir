@@ -51,6 +51,17 @@ public class LumiereDuJeu : MonoBehaviour
         u.supportsHDR = true;
         u.hdrColorBufferPrecision = q.hdr64 ? HDRColorBufferPrecision._64Bits : HDRColorBufferPrecision._32Bits;
         u.msaaSampleCount = 1;
+        soleil = null;
+    }
+
+    private Light soleil;
+    // Les bords doux se règlent sur la lumière elle-même : URP n'a pas de réglage général modifiable
+    private void Update()
+    {
+        var l = RenderSettings.sun;
+        if (l == null || l == soleil) return;
+        soleil = l;
+        l.GetUniversalAdditionalLightData().softShadowQuality = Qualite.bords;
     }
 
     /// <summary>La part de la dernière cascade qui s'efface, pour que l'ombre finisse sur les derniers mètres voulus.</summary>

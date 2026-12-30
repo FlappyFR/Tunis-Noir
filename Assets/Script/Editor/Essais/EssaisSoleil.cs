@@ -122,8 +122,7 @@ public static class EssaisSoleil
         }
         await b.Attendre(1.5f);
         reste = LumiereConduite.Exposition; if (reste == 0f) justes++;
-        bool volume = false; foreach (var v in Object.FindObjectsByType<UnityEngine.Rendering.Volume>()) volume |= v.name == "Yeux qui s'habituent" && v.isActiveAndEnabled;
-        b.Vrai("après 20 tunnels, la luminosité est exactement celle du départ", reste == 0f && !volume, $"{reste}");
+        b.Vrai("après 20 tunnels, la luminosité est exactement celle du départ", reste == 0f && ExpositionJeu.Total == 0f, $"{reste}");
         LumiereConduite.Adaptation = false; h.transform.position = o + new Vector3(0f, h.transform.position.y, 285f); Physics.SyncTransforms(); await b.Attendre(0.6f);
         b.Vrai("coupée seule", LumiereConduite.Exposition == 0f); LumiereConduite.Adaptation = true;
         Object.Destroy(roule); await b.Image();

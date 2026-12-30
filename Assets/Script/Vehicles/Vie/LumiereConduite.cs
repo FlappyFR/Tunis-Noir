@@ -1,10 +1,10 @@
 using UnityEngine;
 using UnityEngine.Rendering;
-using UnityEngine.Rendering.Universal;
 
 /// <summary>
 /// Le soleil et les yeux (docs/VIE_DE_LA_VOITURE.md, partie 5) : éblouissement face au soleil bas, réflexes du conducteur (yeux plissés, pare-soleil),
-/// et image trop claire ou trop sombre un instant à la sortie et à l'entrée d'un tunnel. Seulement en voiture. Lit la conduite, n'y touche jamais.
+/// et image trop claire ou trop sombre un instant à la sortie et à l'entrée d'un tunnel, d'une ruelle couverte ou d'une pièce, en voiture comme à pied.
+/// Calcule seulement : c'est ExpositionJeu qui change l'image. Lit la conduite, n'y touche jamais.
 /// </summary>
 [DefaultExecutionOrder(68)] // après PoidsConducteur et RegardConducteur, avant CorpsConducteur
 [AddComponentMenu("")] // créé tout seul
@@ -43,14 +43,11 @@ public class LumiereConduite : MonoBehaviour
     private ReposAuVolant repos;
     private float contreJour, voile, libre = 1f, libreVoile = 1f, prochainSoleil, prochainCiel, ciel = 1f, ouvert = 1f, habitue = 1f, face, dehors, prochainGeste;
     private bool plisse, baisse, occupee;
-    private Volume volume;
-    private VolumeProfile profil;
-    private ColorAdjustments couleurs;
     private MeshRenderer ecran;
 
     private void OnEnable() => RenderPipelineManager.beginCameraRendering += AvantLImage;
     private void OnDisable() { RenderPipelineManager.beginCameraRendering -= AvantLImage; Shader.SetGlobalVector(SoleilId, Vector4.zero); }
-    private void OnDestroy() { if (volume != null) Destroy(volume.gameObject); if (profil != null) Destroy(profil); if (ecran != null) { Destroy(ecran.GetComponent<MeshFilter>().sharedMesh); Destroy(ecran.sharedMaterial); } }
+    private void OnDestroy() { if (ecran != null) { Destroy(ecran.GetComponent<MeshFilter>().sharedMesh); Destroy(ecran.sharedMaterial); } }
 
     private void LateUpdate()
     {
@@ -157,7 +154,7 @@ public class LumiereConduite : MonoBehaviour
 
     private void SHabituer(Camera cam, ReglagesVieVoiture r, float dt)
     {
-        bool utile = Adaptation && voiture != null && cam != null;
+        bool utile = Adaptation && cam != null;
         if (utile)
         {
             if (Time.time >= prochainCiel)
@@ -180,15 +177,6 @@ public class LumiereConduite : MonoBehaviour
         else habitue = Vers(habitue, ouvert, dt / 0.5f);
         // La nuit, dehors et dedans se valent
         Exposition = habitue == ouvert ? 0f : Mathf.Clamp((ouvert - habitue) * r.expositionMaximale, -r.expositionMaximale, r.expositionMaximale) * (1f - HalosFeux.Nuit);
-        bool oui = Exposition != 0f;
-        if (volume == null)
-        {
-            if (!oui) return;
-            volume = EffetsImage.Volume("Yeux qui s'habituent", null, EffetsImage.Neutre + 1f, out profil);
-            couleurs = profil.Add<ColorAdjustments>();
-        }
-        if (volume.enabled != oui) { volume.enabled = oui; EffetsImage.Demander(this, oui); }
-        if (oui) couleurs.postExposure.Override(Exposition);
     }
 
     // ------------------------------------------------------------------

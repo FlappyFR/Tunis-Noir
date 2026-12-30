@@ -24,6 +24,8 @@ public class OptionsDuJoueur
     public int densiteMeteo = 100;
     /// <summary>De 0 à 10.</summary>
     public int volumeMeteo = 10;
+    /// <summary>Luminosité de l'image, de -10 à 10.</summary>
+    public int luminosite;
 
     private const string Cle = "conduite";
     public static OptionsDuJoueur Actuelles { get; private set; } = new OptionsDuJoueur();
