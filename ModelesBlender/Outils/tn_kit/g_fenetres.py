@@ -162,10 +162,13 @@ def st_glass_blocks(asm, w, h, mat="TN_Glass_Frosted"):
         z = min(max(k * h / nz, j / 2), h - j / 2)
         fr.box((0, 0.05, z - j / 2), (w, 0.11, z + j / 2), "TN_Plaster_Trim")
     v = asm.part("Blocks", collision=None)
+    v.box((0, 0.092, 0), (w, 0.120, h), "TN_Glass_Edge")               # le fond clair des pavés : il renvoie la lumière
     for i in range(nx):
         for k in range(nz):
             a, b, c, d = i * w / nx + j / 2, (i + 1) * w / nx - j / 2, k * h / nz + j / 2, (k + 1) * h / nz - j / 2
-            v.box((a, 0.04, c), (b, 0.12, d), mat)
+            e = 0.016                                                    # face bombée : bord fondu, creux, puis coussin
+            P = [[(a + p, y, c + p), (b - p, y, c + p), (b - p, y, d - p), (a + p, y, d - p)] for p, y in ((0, 0.054), (e * 1.3, 0.040))]
+            v.raw([q for r in P for q in r], [(4 * r + s, 4 * r + (s + 1) % 4, 4 * r + 4 + (s + 1) % 4, 4 * r + 4 + s) for r in range(1) for s in range(4)] + [(4, 5, 6, 7)], ["TN_Glass"] * 5)
     return dict(casse="par pavé : remplacer Blocks par un trou local, pas de vitre")
 
 

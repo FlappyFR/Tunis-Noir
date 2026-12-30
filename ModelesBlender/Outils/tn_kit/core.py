@@ -207,9 +207,9 @@ class MB:
     def _seg(self, seg, rayon=None):
         from . import reglages
         if rayon and seg > 4:                                              # assez de côtés pour rester à 2 mm du vrai rond
-            vrai = math.pi / math.acos(max(0.2, 1 - reglages.FLECHE / max(rayon, 0.004)))
+            vrai = math.pi / math.acos(max(0.2, 1 - reglages.FLECHE * (0.35 if reglages.FIN else 1.0) / max(rayon, 0.004)))
             c = reglages.COUPE_ROND
-            seg = max(5, round(min(max(seg, vrai), 32 if seg <= 32 else 56) * c), min(round(vrai), 12 if rayon > 0.09 else 8 if rayon > 0.03 else 7 if rayon > 0.012 and c > 0.85 else 5))
+            seg = max(5, round(min(max(seg, vrai), (44 if reglages.FIN else 32) if seg <= 32 else 56) * c), min(round(vrai), 12 if rayon > 0.09 else 8 if rayon > 0.03 else 7 if rayon > 0.012 and c > 0.85 else 5))
         else:
             seg = min(seg, reglages.COTES) if seg <= 14 else max(8, round(seg * reglages.RONDEUR))
         r = LOD_RULES[self.lod]
@@ -904,7 +904,7 @@ class MB:
         tol = reglages.TOLERANCE * (1 + 3 * self.lod)
         if n_tours(P) > 0.45:                                              # volute, rond : douze côtés par tour au moins de près
             demi = 0.5 * max(max(p.x for p in P) - min(p.x for p in P), max(p.y for p in P) - min(p.y for p in P))
-            tol = min(tol, reglages.ROND * (1 + 1.6 * self.lod) * demi)
+            tol = min(tol, reglages.ROND * (0.5 if reglages.FIN else 1.0) * (1 + 1.6 * self.lod) * demi)
         r0, c0 = 0.0, None
         if ferme:                                                          # rond parfait : ses côtés restent égaux
             c0 = sum(P[:-1], Vector((0.0, 0.0))) / (len(P) - 1)
@@ -1345,6 +1345,8 @@ def cm(v):
 
 
 def arc_points(cx, cz, r, a0, a1, n):
+    from . import reglages
+    n = reglages.pas_arc(n)
     return [(cx + r * math.cos(math.radians(a0 + (a1 - a0) * i / n)),
              cz + r * math.sin(math.radians(a0 + (a1 - a0) * i / n))) for i in range(n + 1)]
 

@@ -378,9 +378,11 @@ def colonne(mb, kind, h=3.0, r=0.14):
 
 # --- arcades --------------------------------------------------------------------- #
 def arcade(mb, kind, W=3.0, h=4.0, e=0.4, colonnes=False, deco="Trim"):
-    w = W - 0.9 if not colonnes else W - 0.5
+    w = W - 0.9 if not colonnes else W - 0.8 if kind in ("Outrepasse", "Oignon") else W - 0.5      # un arc à ventre déborde de ses naissances
     ht = haut_arc(kind, w)
     zi = min(2.4, h - ht - 0.45)
+    if deco == "Ceramique":                                                     # la bande de carreaux passe tout entière sous la frise
+        zi = min(zi, h - 0.33 - ht * (w + 0.36) / w)
     boites = mur_arc(mb, 0, W, zi - 0.02 if colonnes else 0, h, 0, e, w, zi, kind, MUR, n=24)
     if colonnes:
         for x in (0.0, W):

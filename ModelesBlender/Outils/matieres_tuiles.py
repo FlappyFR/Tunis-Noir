@@ -163,7 +163,7 @@ def Verre():
     bord = np.exp(-b / 0.035) * (0.35 + 0.9 * n1) * (0.6 + 0.7 * n2)
     filet = np.rot90(bruit(W, H, 9, 9, 4, 0.55, 90.0)) * pas(0.40, 0.75, np.rot90(bruit(W, H, 60, 10, 3, 0.5, 30.0))) * np.clip(1.15 - 0.9 * y, 0, 1)      # longues coulures parties du haut, de plus en plus pâles
     coin = np.exp(-np.hypot(np.minimum(x, 1 - x), 1 - y) / 0.10) * (0.4 + 0.9 * n1)      # poussière amassée dans les angles du bas
-    sale = np.clip(0.40 * bord + 0.025 * A[0] + 0.02 * A[1] * n1 + 0.012 * A[2] + 0.035 * pas(0.50, 0.85, filet) + 0.16 * coin + 0.012 * n1, 0, 0.8).astype(F)
+    sale = np.clip(0.085 * bord * pas(0.30, 0.75, n1) + 0.025 * A[0] + 0.02 * A[1] * n1 + 0.012 * A[2] + 0.035 * pas(0.50, 0.85, filet) + 0.11 * coin + 0.012 * n1, 0, 0.8).astype(F)
     h = (bruit(H, W, 700, 11, 2) - 0.5) * 0.9 + (bruit(H, W, 230, 12, 2) - 0.5) * 0.10
     k = Couche(np.repeat((0.16 + 0.10 * n2 * sale)[..., None], 3, -1).astype(F) * np.array([1.0, 0.92, 0.78], F), joindre(normale_de(h, N, 0.9), normale_de(sale * 0.05, N, 0.6)), h, np.clip(0.025 + 0.012 * n1, 0.02, 0.8), 1 - 0.3 * np.clip(bord, 0, 1))
     livrer("Verre", k, N, ["SurfaceImperfections012", "SurfaceImperfections013", "SurfaceImperfections018"], None, 1.0, 1.0, plus={"Salete": sale})

@@ -10,8 +10,14 @@ NIVEAUX = [(10, 1.0, 0.6, 0.006, 0, 0.0008)] * 3 + [(8, 0.8, 0.6, 0.012, 0, 0.00
 
 
 FLECHE = 0.0022     # écart permis entre un tube et le vrai rond (m) : le nombre de côtés suit le rayon
+FIN = False         # courbes fines : essayé en premier, gardé si le budget le permet (LOD0 seulement)
 COUPE_ROND = 1.0    # part gardée quand le budget serre
 ROND = 0.006       # écart permis sur une volute, en part de son rayon : 29 côtés par tour, 21, 16, 12 puis 10 quand le budget serre
+
+
+def pas_arc(n):
+    """Un arc à nombre pair de segments est doublé en courbes fines ; un nombre impair est voulu (claveaux)."""
+    return min(2 * n, 48) if FIN and n >= 8 and n % 2 == 0 else n
 
 
 def niveau(i):

@@ -597,6 +597,8 @@ def _deplier(F):
         if len(L) > 2 and np.ptp(Q[:, 2]) > 0.5 and np.hypot(np.ptp(Q[:, 0]), np.ptp(Q[:, 1])) > 0.5:
             for j in range(-3, 4):
                 nus.setdefault(k[:-1] + (k[-1] + j,), []).append(rg)
+    eclats = [f.p for f in F if f.m == "TN_Glass" and f.c["forme"] == "slab"] if any(f.m == "TN_Glass_Edge" and f.c["forme"] == "slab" for f in F) else []
+    casse = (np.concatenate(eclats).min(0), np.concatenate(eclats).max(0)) if len(eclats) > 11 else None
     for f in F:
         i = mp.info(f.m)
         g = i["genre"]
@@ -624,7 +626,15 @@ def _deplier(F):
         if g == "verre" or g == "eau":                                   # une image par vitre
             a, b = _plan(n)
             u, v = P @ a, P @ b
+            if casse is not None:                                        # vitre brisée : une seule image pour toute la vitre, pas une par éclat
+                q = [(P[:, k] - casse[0][k]) / max(casse[1][k] - casse[0][k], 1e-5) for k in np.sort(np.argsort(casse[1] - casse[0])[1:])]
+                f.uv = np.clip(np.stack(q, 1), 0, 1)
+                out.append(f)
+                continue
             f.uv = np.stack([(u - u.min()) / max(np.ptp(u), 1e-5), (v - v.min()) / max(np.ptp(v), 1e-5)], 1)
+            c = P.mean(0)
+            if int(np.floor(abs(c[0]) * 7.3 + abs(c[1]) * 5.1 + abs(c[2]) * 3.7)) % 2:      # un vantail sur deux retourné : jamais deux fois la même crasse côte à côte
+                f.uv[:, 0] = 1 - f.uv[:, 0]
             if min(np.ptp(u), np.ptp(v)) < 0.02:
                 f.uv = f.uv * 0.02 + 0.49
             out.append(f)

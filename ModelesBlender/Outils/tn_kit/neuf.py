@@ -45,6 +45,8 @@ def ancre(nom, typ, pos, rot_z=0.0, **props):
 # Arcs : points (x, z) de gauche à droite, naissances à z = zi, ouverture centrée sur cx, largeur w
 # --------------------------------------------------------------------------- #
 def arc(kind, cx, zi, w, n=16):
+    from . import reglages
+    n = reglages.pas_arc(n)
     r = w / 2
     if kind.startswith("Anse"):                           # anse de panier : largeur w, flèche donnée (Anse0.38)
         f = float(kind[4:])
@@ -71,10 +73,12 @@ def arc(kind, cx, zi, w, n=16):
     if kind == "Oignon":                                  # accolade / bulbe (portes et baies néo-mauresques)
         m = n // 2
         g = []
+        A = ((1.0, 0.0), (1.13, 0.16), (1.0, 0.42), (0.5, 0.585)), ((0.5, 0.585), (0.25, 0.6675), (0.07, 0.70), (0.0, 0.79))      # deux courbes qui se suivent sans coude : le ventre, puis la pointe
         for i in range(m + 1):
-            t = i / m
-            x = r * (1 + 0.10 * math.sin(PI * min(1, t * 2.2)) if t < 0.45 else 1) * (1 - t ** 2.2)
-            g.append((cx - x, zi + w * 0.72 * (t ** 0.85 if t < 0.8 else 0.8 ** 0.85 + (t - 0.8) * 1.35)))
+            t = 2 * i / m
+            c, t = (A[0], t) if t < 1 else (A[1], t - 1)
+            b = ((1 - t) ** 3, 3 * t * (1 - t) ** 2, 3 * t * t * (1 - t), t ** 3)
+            g.append((cx - r * sum(k * p[0] for k, p in zip(b, c)), zi + w * sum(k * p[1] for k, p in zip(b, c))))
         return g + [(2 * cx - x, z) for x, z in reversed(g[:-1])]
     raise KeyError(kind)
 

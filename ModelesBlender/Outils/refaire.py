@@ -99,7 +99,8 @@ def niveau_pour(nom, fabriques, budget):
     """La forme la plus fine qui tient dans le budget, sans jamais faire disparaître une partie entière."""
     reglages.PLAFOND = (9.0, 9.0)
     tous = None
-    for i in range(len(reglages.NIVEAUX)):
+    for i in [-1, *range(len(reglages.NIVEAUX))]:
+        reglages.FIN, i = i < 0, max(i, 0)
         reglages.niveau(i)
         CTX["lame_cassee"], CTX["niveau"] = None, i
         L = fabriques()
@@ -111,6 +112,8 @@ def niveau_pour(nom, fabriques, budget):
             reglages.niveau(i)
             L = fabriques()
         t = finition.compter(L)
+        if reglages.FIN and t > budget * 0.90:
+            continue
         if t <= budget * 0.97:
             break
         if i == 1 and CTX["coupe"] and t > budget * 1.5:                 # trop lourd : les coupes de masques sautent d'abord
@@ -124,11 +127,14 @@ _replay = core.MB.replay
 
 
 def replay(self, lod=0, *a, **k):
+    fin = reglages.FIN
     if lod:
+        reglages.FIN = False
         reglages.niveau(CTX["niveau"] + (1 if lod == 1 else 3))
     try:
         return _replay(self, lod, *a, **k)
     finally:
+        reglages.FIN = fin
         reglages.niveau(CTX.get("niveau", 0))
 
 
