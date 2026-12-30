@@ -26,7 +26,7 @@ def groupe_clim(mb, w, h, d, fer):
         mb.grid([[(x, y, z) for x, y in rg] for z in (z0, z1 - 0.024)], B)
     a0, a1, b0, b1 = -X + 0.003 + r, X - 0.003 - r, z0, z1 - 0.024
     # face percée d'un rond : l'anneau rejoint le rectangle, sans coupe inutile
-    n = 40 if mb.lod == 0 else 20
+    n = 64 if mb.lod == 0 else 20
     C = [(xc + R * math.cos(2 * math.pi * i / n), zc + R * math.sin(2 * math.pi * i / n)) for i in range(n)]
     x2 = xc + R + 0.030
 
@@ -51,7 +51,8 @@ def groupe_clim(mb, w, h, d, fer):
     mb.box((x2 + 0.030, yf - 0.004, b0 + (b1 - b0) * 0.52), (a1 - 0.012, yf, b1 - 0.045), B)
     for i in range(5):                                                     # ouïes embouties
         z = b0 + 0.075 + i * 0.036
-        mb.box((x2 + 0.034, yf - 0.005, z), (a1 - 0.016, yf, z + 0.011), B, lod_max=0)
+        mb.box((x2 + 0.036, yf - 0.0012, z - 0.012), (a1 - 0.018, yf, z), N, lod_max=0)      # la fente, noire
+        mb.prism([(x2 + 0.034, z), (a1 - 0.016, z), (a1 - 0.022, z + 0.013), (x2 + 0.040, z + 0.013)], yf - 0.009, yf, B, lod_max=0)      # la lèvre emboutie qui la couvre
     # bouche : lèvre roulée, fourreau, fond noir, hélice, grille
     L = lambda q, y: [(xc + q * math.cos(2 * math.pi * i / n), y, zc + q * math.sin(2 * math.pi * i / n)) for i in range(n + 1)]
     mb.grid([L(R + 0.016, yf), L(R + 0.010, yf - 0.007), L(R + 0.001, yf - 0.006), L(R - 0.004, yf + 0.010), L(R - 0.004, yf + 0.095)], B)
@@ -98,12 +99,13 @@ def groupe_clim(mb, w, h, d, fer):
     mb.raw([(x, 0.0, z) for x, z in A] + [(c + 0.62 * (x - c), -0.020, -0.918 + 0.62 * (z + 0.918)) for x, z in A] + [(c, -0.026, -0.918)],
            [(i, (i + 1) % 14, 14 + (i + 1) % 14, 14 + i) for i in range(14)] + [(14 + i, 14 + (i + 1) % 14, 28) for i in range(14)], ["TN_Concrete"] * 28, lod_max=1)
     r = random.Random("clim%.2f" % w)                                      # coulures posées sur la tôle : sous les ouïes, le panneau et les vis, là où l'eau s'arrête puis repart
-    S = [(x2 + 0.034 + (a1 - x2 - 0.050) * u, yf - 0.0008, b0 + 0.075 + i * 0.036, r.uniform(0.05, 0.10), r.uniform(0.045, 0.085)) for i, u in ((4, 0.55), (3, 0.80), (1, 0.38), (1, 0.62), (0, 0.86), (0, 0.22))]
-    S += [(x2 + 0.030 + (a1 - x2 - 0.042) * u, yf - 0.0008, b0 + (b1 - b0) * 0.52, r.uniform(0.05, 0.09), r.uniform(0.05, 0.09)) for u in (0.18, 0.62)]
-    S += [(x, yf - 0.0008, z, 0.030, r.uniform(0.05, 0.11)) for x, z in ((a0 + 0.012, b1 - 0.018), (x2 + 0.014, b1 - 0.018), (a1 - 0.010, b1 - 0.018))]
-    S += [(xc + R * 0.5, yf - 0.0008, zc - R * 0.90, 0.07, 0.10)]
-    return S
     mb.box((xt - 0.060, y1 - 0.006, 0.150), (xt + 0.030, y1 + 0.006, 0.310), G, lod_max=0)      # platine des robinets
+    mb.box((a1 - 0.105, yf - 0.0046, b1 - 0.150), (a1 - 0.030, yf - 0.0036, b1 - 0.075), "TN_Alu_Frame", lod_max=0)      # plaque du fabricant, muette
+    S = [(x2 + 0.034 + (a1 - x2 - 0.050) * u, yf - 0.0008, b0 + 0.075 + i * 0.036, r.uniform(0.018, 0.042), r.uniform(0.05, 0.11)) for i, u in ((4, 0.55), (3, 0.80), (1, 0.38), (1, 0.62), (0, 0.86), (0, 0.22))]
+    S += [(x2 + 0.030 + (a1 - x2 - 0.042) * u, yf - 0.0008, b0 + (b1 - b0) * 0.52, r.uniform(0.05, 0.08), r.uniform(0.05, 0.10)) for u in (0.10, 0.90)]      # sous les deux coins du panneau, où l'eau s'accroche
+    S += [(x, yf - 0.0008, z, 0.016, r.uniform(0.06, 0.13)) for x, z in ((a0 + 0.012, b1 - 0.018), (x2 + 0.014, b1 - 0.018), (a1 - 0.010, b1 - 0.018))]
+    S += [(xc + R * 0.5, yf - 0.0008, zc - R * 0.90, 0.026, 0.11)]
+    return S
 
 
 def build(kit):

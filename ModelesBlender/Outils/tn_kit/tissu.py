@@ -340,4 +340,8 @@ def relever(a, nx, ny):
         return (g(0, 0) * (1 - t_) + g(0, 1) * t_) * (1 - s_) + (g(1, 0) * (1 - t_) + g(1, 1) * t_) * s_
     n = lire(N)
     n /= np.linalg.norm(n, axis=-1, keepdims=True) + 1e-12
-    return lire(P), n, lire(a.Q), lire(a.T), lire(a.R)
+    R = lire(a.R)
+    for y, x in np.argwhere(a.F):                                         # le point le plus proche d'une pince ne bouge pas du tout
+        y, x = int(np.argmin(np.abs(fy - y))), int(np.argmin(np.abs(fx - x)))
+        R[y, x] = 0.0
+    return lire(P), n, lire(a.Q), lire(a.T), R

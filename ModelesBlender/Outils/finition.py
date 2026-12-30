@@ -1117,6 +1117,12 @@ def _masques(V, N, F, idx, lod):
         u = 0.12 + 0.26 * r["use"]
         if f.c["inf"]["classe"] == "metal" and CTX["sol"]:               # la rouille monte du sol
             u = max(u, 0.95 * max(0.0, 1 - (z - zh) / 0.32))
+        if f.c["forme"] == "ruban" and f.c["inf"]["classe"] == "metal":  # fer cintré à chaud : la peinture y tient moins bien que sur une barre droite
+            u = max(u, 0.40 + 0.26 * r["use"])
+        if CTX["cat"] == "SHUT" and f.c["inf"]["classe"] == "bois":      # volet : l'eau descend de lame en lame, la peinture lâche surtout en bas
+            u = 0.05 + 0.14 * r["use"] + 0.42 * max(0.0, 1 - (z - z0) / 0.55)
+        if CTX["cat"] == "TERR" and f.c["inf"]["classe"] == "bois" and z - zh > 0.52:      # dossier : les mains et les vestes polissent les traverses
+            u = max(u, 0.46 + 0.30 * r["use"])
         if CTX["vif"][i] and f.c["inf"]["classe"] in ("metal", "bois", "mineral"):
             u = max(u, 0.56 + 0.12 * r["use"])
         if f.c["inf"]["classe"] == "bois" and CTX["sol"]:               # pieds de meuble : la serpillière et les chaussures mangent le bas

@@ -76,7 +76,7 @@ def _lin(c):
 
 # sorte de matière -> (dessous : matière d'usure commune, gain, rugosité ; écailles, halo, crasse, eau, poussière)
 USE = {
-    "metal": ("Rouille", 1.0, 0.90, 0.46, 0.45, 0.55, 0.25, 0.16), "bois": ("Bois", 1.0, 0.93, 0.50, 0.0, 0.60, 0.45, 0.16),
+    "metal": ("Rouille", 1.0, 0.90, 0.46, 0.45, 0.55, 0.14, 0.16), "bois": ("Bois", 1.0, 0.93, 0.50, 0.0, 0.60, 0.45, 0.16),
     "mineral": ("Mortier", 1.0, 0.90, 0.34, 0.0, 0.38, 0.55, 0.22), "lisse": (None, 1.0, 0.7, 0.0, 0.0, 0.60, 0.18, 0.18),
     "carreau": (None, 1.0, 0.85, 0.30, 0.0, 0.42, 0.10, 0.14), "tissu": (None, 1.0, 0.95, 0.0, 0.0, 0.50, 0.25, 0.14),
     "plante": (None, 1.0, 0.9, 0.0, 0.0, 0.70, 0.0, 0.05), "brut": (None, 1.0, 0.9, 0.0, 0.0, 0.65, 0.40, 0.18),
@@ -212,7 +212,7 @@ def _finir(n, b, L, i, c, fort=1.0, poussiere=None):
     x = n._n("ShaderNodeNormalMap")
     fruit = i["base"].startswith("Tas_") and "Brique" not in i["base"]
     x.inputs["Strength"].default_value = 0.72 if fruit else 1.0
-    relief = n.mix(0.88, L("Normal"), (0.5, 0.5, 1.0)) if i["genre"] == "lumiere" else n.mix(0.80, L("Normal"), (0.5, 0.5, 1.0)) if i["cle"] == "TN_Metal_Clim" else L("Normal")      # plexiglas et tôle laquée d'usine : plaques lisses
+    relief = n.mix(0.88, L("Normal"), (0.5, 0.5, 1.0)) if i["genre"] == "lumiere" else n.mix(0.30, L("Normal"), (0.5, 0.5, 1.0)) if i["cle"] == "TN_Metal_Clim" else L("Normal")      # plexiglas et tôle laquée d'usine : plaques lisses
     n._l(relief, x.inputs["Color"])
     if fond is not None:                                                  # sous l'écaille, on touche la rouille, le bois ou le mortier : deux repères différents, on mélange les directions
         y = n._n("ShaderNodeMix")
@@ -297,10 +297,10 @@ def materiau(cle):
         sale = n.math("MULTIPLY", L("Salete"), grp(n, groupes.intensite()).outputs["Douce"], borne=True)      # crasse et pluie sèche : carte à part, réglée par l'usure de l'objet
         depoli = cle == "TN_Glass_Frosted"
         if depoli:                                                       # verre de lanterne : la pluie ne laisse qu'un voile
-            sale = n.math("MULTIPLY", sale, 0.28)
+            sale = n.math("MULTIPLY", sale, 0.50)
         n._l(n.mix(sale, (0.93, 0.96, 0.95) if not depoli else (0.92, 0.89, 0.80), (0.52, 0.48, 0.40)), b.inputs["Base Color"])
-        n._l(n.math("ADD", n.math("MULTIPLY_ADD", sale, 0.75, L("Rugosite")), 0.38 if depoli else 0.0, borne=True), b.inputs["Roughness"])
-        n._l(n.math("SUBTRACT", 0.52 if depoli else 1.0, n.math("MULTIPLY", sale, 0.90), borne=True), b.inputs["Transmission Weight"])      # verre opale : blanc laiteux, l'ampoule se devine
+        n._l(n.math("ADD", n.math("MULTIPLY_ADD", sale, 0.75, L("Rugosite")), 0.14 if depoli else 0.0, borne=True), b.inputs["Roughness"])
+        n._l(n.math("SUBTRACT", 0.80 if depoli else 1.0, n.math("MULTIPLY", sale, 0.90), borne=True), b.inputs["Transmission Weight"])      # verre opale : blanc laiteux, l'ampoule se devine
         b.inputs["IOR"].default_value = 1.5
         x = n._n("ShaderNodeNormalMap")
         x.inputs["Strength"].default_value = 0.35 if not depoli else 0.25   # vieux verre étiré : le reflet ondule à peine

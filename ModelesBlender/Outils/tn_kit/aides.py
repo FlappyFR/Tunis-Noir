@@ -110,10 +110,10 @@ def toile(mb, x0, x1, prof, mat, creux=0.0, lambrequin=0.0, feston=0, part=1.0, 
         while nc * 4 + (nc * 2 if feston else 0) > 0.42 * 600 * part and nc > feston * 2:
             nc -= feston or 1
         pris = nc * 4 + (nc * 2 if feston else 0)
-        mb.tissu(b, mat, part=1.0, colonnes=nc, rangs=2, vent="lambrequin")
+        mb.tissu(b, mat, part=0.2 * part, colonnes=nc, rangs=2, vent="lambrequin")
         if feston:                                                        # galon cousu qui suit chaque feston, d'une autre toile
-            mb.tissu(ts.bande(b, lambda u: 1 - 0.018 / d(u), 0.0030), "TN_Fabric_White" if mat != "TN_Fabric_White" else "TN_Fabric_Beige", colonnes=nc, rangs=1, vent="lambrequin")
-        mb.tissu(a, mat, part=part - pris / 600)
+            mb.tissu(ts.bande(b, lambda u: 1 - 0.018 / d(u), 0.0030), "TN_Fabric_White" if mat != "TN_Fabric_White" else "TN_Fabric_Beige", part=0.05, colonnes=nc, rangs=1, vent="lambrequin", lod_max=0)
+        mb.tissu(a, mat, part=min(0.8 * part, part - pris / 600))
     else:
         mb.tissu(b, mat, part=0.2 * part, vent="lambrequin")
         mb.tissu(a, mat, part=0.8 * part)
@@ -149,7 +149,7 @@ def pli(mb, x0, x1, z0, z1, y, mat, n=8, amp=0.03, lignes=4, bas=None, thick=0.0
     jeu = jeu or amp * 1.7
     tol = 0.51 * (0.034 if max(W, H) < 2.4 else 0.066) / W
     fronce = pinces is None
-    ondes = max(1.0, W / (0.30 if fronce else 0.36))
+    ondes = max(1.0, W / (0.24 if fronce else 0.36))
     trop = 1.0 if fronce else 1.0 + min(0.10, 2.4 * (0.8 * jeu * PI * ondes / W) ** 2)      # tissu en trop entre les pinces : c'est lui qui fait les plis, dans la profondeur permise
     if not fronce:
         amp = max(amp, 0.75 * jeu)

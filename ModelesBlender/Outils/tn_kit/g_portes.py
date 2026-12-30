@@ -49,11 +49,12 @@ def _volutes(mb, x0, z0, x1, z1, y, n=2, mat=D, bas=True, rond=True, soin=False)
         cx = x0 + (i + 0.5) * q
         for s in (1, -1):
             for zc, sens, a0 in ((z1 - r - 0.004, s, 90),) + (((z0 + r + 0.004, -s, 270),) if bas else ()):
-                P = volute(cx + s * (r + 0.01), zc, r, sens, 1.25, a0, 44 if soin else 18)
-                fer(mb, P, 0.012, mat, y=y, d=0.012, fin=0.45 if soin else 1.0)
+                P = volute(cx + s * (r + 0.01), zc, r, sens, 1.25, a0, 64 if soin else 18)
+                fer(mb, P, 0.012, mat, y=y, d=0.012, fin=0.26 if soin else 1.0)
                 if soin and mb.lod == 0:                                  # bout forgé en noyau, cordon de soudure sur la lisse
-                    mb.cyl((P[-1][0], y - 0.0085, P[-1][1]), (P[-1][0], y + 0.0085, P[-1][1]), 0.0105, mat, seg=10)
-                    mb.dome((P[0][0], y - 0.004, P[0][1]), 0.0105, mat, normal=(0, -1, 0), h=0.005, seg=7, steps=1)
+                    mb.cyl((P[-1][0], y - 0.0085, P[-1][1]), (P[-1][0], y + 0.0085, P[-1][1]), 0.0105, mat, seg=18)
+                    mb.dome((P[-1][0], y - 0.0085, P[-1][1]), 0.0098, mat, normal=(0, -1, 0), h=0.003, seg=18, steps=1)
+                    mb.dome((P[0][0], y - 0.004, P[0][1]), 0.0105, mat, normal=(0, -1, 0), h=0.005, seg=12, steps=2)
         if soin:                                                          # colliers qui serrent les deux volutes sur le montant
             for zc in (z1 - r - 0.004,) + ((z0 + r + 0.004,) if bas else ()):
                 mb.box((cx - 0.021, y - 0.0115, zc - 0.009), (cx + 0.021, y + 0.0115, zc + 0.009), mat, lod_max=1)
@@ -469,7 +470,7 @@ def rideau_tissu(mb, w=1.0, h=2.15, mat="TN_Fabric_Stripes"):
     mb.cyl((-0.06, -0.05, h), (w + 0.06, -0.05, h), 0.012, "TN_Metal_Galva", seg=8)
     for x in (-0.04, w + 0.04):
         mb.box((x - 0.012, -0.06, h - 0.02), (x + 0.012, 0, h + 0.02), "TN_Metal_Galva")
-    pli(mb, 0.0, w, 0.06, h, -0.05, mat, n=9, amp=0.025, lignes=5)
+    pli(mb, 0.0, w, 0.06, h, -0.05, mat, amp=0.036)
 
 
 def rideau_perles(mb, w=0.9, h=2.1):

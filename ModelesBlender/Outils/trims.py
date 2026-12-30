@@ -189,9 +189,10 @@ def bois_peint():
         l = k.c @ LUM
         k.c = np.repeat(np.clip(0.70 + (l - 0.70) * 0.55 * (1 - ecl), 0.52, 0.80)[..., None], 3, -1)
         poil = B(5, 8, 4, 0.7, 26.0) - 0.5
-        k.h = k.h * 0.26 + w.h * 0.40 + poil * 0.10                         # la peinture bouche une partie du fil : on le devine, ce n'est pas du bois flotté
-        k.n = joindre(joindre(adoucir(k.n, 0.48 ), adoucir(w.n, 0.42)), normale_de(np.pad(poil * 0.10, ((2, 2), (0, 0)), "edge"), PX, 1.0)[2:-2])
-        k.r = np.clip(0.44 + 0.16 * (fin - 0.5) + 0.28 * (zone - 0.5) + 0.04 * bord, 0.24, 0.72)
+        gros = lisser(np.pad(k.h, ((24, 24), (0, 0)), "edge"), 7.0)[24:-24]  # les bosses molles du scan partent, le fil fin reste
+        k.h = (k.h - gros) * 0.30 + w.h * 0.26 + poil * 0.12                # la peinture bouche une partie du fil : on le devine, ce n'est pas du bois flotté
+        k.n = joindre(adoucir(w.n, 0.24), normale_de(np.pad(k.h, ((2, 2), (0, 0)), "edge"), PX, 0.9)[2:-2])
+        k.r = np.clip(0.43 + 0.16 * (fin - 0.5) + 0.42 * (zone - 0.5) + 0.12 * poil - 0.08 * bord, 0.20, 0.76)      # par endroits la peinture brille encore, ailleurs le soleil l'a matée ; l'arête est polie
         k.c = k.c * (0.95 + 0.10 * zone)[..., None]
         k.o = np.clip(w.o * 0.5 + 0.5, 0, 1) * np.clip(occlusion(np.pad(k.h, ((30, 30), (0, 0)), "edge"), PX, 0.8)[30:-30], 0, 1)
         k.c = k.c * (0.78 + 0.22 * k.o)[..., None]
@@ -240,11 +241,16 @@ def metal_peint():
     sat = (q.c.max(-1) - q.c.min(-1)) / (q.c.max(-1) + 1e-4)
     q.m = pas(np.percentile(sat, 60), np.percentile(sat, 93), sat)
     rou.t.moyenne((104, 65, 42))
+    fines = Tuile("Anc_Aluminium", 6, 0.08)                              # vraies rayures fines d'un scan d'aluminium : elles ne servent qu'à la brillance
+    fl = fines.t.c @ LUM
+    fines.t.m = np.clip((fl - large(fl, 8)) / (fl.std() + 1e-6), -2.5, 2.5).astype(F)
 
     def faire(H, g, bord):
         B = lambda taille, gr, o=4, rug=0.55, et=1.0: bruit(max(H, 96), N, taille, g + gr, o, rug, et)[:H]
+        poil, passe = B(3.2, 11, 3, 0.6, 26.0), B(46, 12, 2, 0.5, 6.0)      # traits de pinceau dans le sens de la barre, par passes qui se recouvrent
+        peau, raye = B(5, 13, 2, 0.5), fines.prendre(H, g + 14).m           # peau d'orange de la laque ; rayures
         b, e, k, q = rou.prendre(H, g + 1), eca.prendre(H, g + 2), pei.prendre(H, g + 3), pic.prendre(H, g + 7)
-        zone, fin, pin = B(230, 4, 4, 0.6, 1.6), B(20, 5, 5, 0.72), B(14, 6, 2, 0.5, 4.0)
+        zone, fin, pin = B(230, 4, 4, 0.6, 1.6), B(20, 5, 5, 0.72), B(26, 6, 2, 0.5, 1.2)
         b.c = b.c * 0.6 + e.c * 0.4
         b.n = joindre(b.n, adoucir(e.n, 0.7))
         b.h = b.h + (fin - 0.5) * 0.5
@@ -253,9 +259,12 @@ def metal_peint():
         k.m, k.p = np.zeros_like(k.h), np.ones_like(k.h)
         bosse = B(170, 9, 2, 0.45, 1.5)                                   # la tôle a vécu : creux larges de 10 à 20 cm, un ou deux millimètres, on ne les voit qu'au reflet
         k.n = joindre(k.n, normale_de(np.pad((bosse - 0.5) * 2.6, ((2, 2), (0, 0)), "edge"), PX, 1.0)[2:-2])
-        k.h = k.h + (pin - 0.5) * 0.40                                    # couches de peinture épaisses, au pinceau
-        k.n = joindre(k.n, adoucir(normale_de(np.pad((pin - 0.5) * 0.40, ((2, 2), (0, 0)), "edge"), PX, 1.0)[2:-2], 1.0))
-        k.r = np.clip(0.31 + 0.36 * (zone - 0.5) + 0.10 * (fin - 0.5) + 0.04 * bord, 0.16, 0.62)      # laque : reflets nets, plus ternes par zones
+        trait = (peau - 0.5) * 0.09                                       # mm : laque lisse, à peine d'orange ; les traits de pinceau faisaient bois peint
+        k.h = k.h + trait
+        k.n = joindre(k.n, normale_de(np.pad(trait, ((2, 2), (0, 0)), "edge"), PX, 1.0)[2:-2])
+        k.h = k.h + (pin - 0.5) * 0.12                                    # couches de peinture épaisses, au pinceau
+        k.n = joindre(k.n, adoucir(normale_de(np.pad((pin - 0.5) * 0.12, ((2, 2), (0, 0)), "edge"), PX, 1.0)[2:-2], 1.0))
+        k.r = np.clip(0.31 + 0.34 * (zone - 0.5) + 0.12 * (fin - 0.5) + 0.05 * raye - 0.09 * bord, 0.13, 0.66)      # laque : chaque passe de pinceau et chaque rayure prend la lumière à sa façon ; l'arête est polie par les mains
         s = k                                                             # base propre : la rouille vient de la matière d'usure commune (Usure.blend), jamais d'ici
         s.o = np.clip(s.o * occlusion(np.pad(s.h, ((30, 30), (0, 0)), "edge"), PX, 0.8)[30:-30], 0, 1)
         return s

@@ -366,7 +366,7 @@ def corbeille(mb, W, mat, av=0.8, h=0.7):
     def forme(u, v):                                                      # u : tour de la capote, v : du mur vers le bord
         a, s_ = PI / 2 * (1 - v), math.sin(PI * u)
         return (-W / 2 * math.cos(PI * u), -av * s_ * math.cos(a), h * math.sin(a) * (0.25 + 0.75 * s_))
-    c = ts.nappe("corbeille", forme, lambda u, v: u in (0.0, 1.0) or v in (0.0, 1.0) or min(abs(u - q) for q in (0.25, 0.5, 0.75)) < 0.011, ampleur=(1.004, 1.003), coutures=(0.25, 0.5, 0.75), ourlets="gd", souple=0.3, raideur=3.0)
+    c = ts.nappe("corbeille", forme, lambda u, v: not 0.09 < u < 0.91 or v in (0.0, 1.0) or min(abs(u - q) for q in (0.25, 0.5, 0.75)) < 0.011, ampleur=(1.002, 1.002), coutures=(0.25, 0.5, 0.75), ourlets="gd", souple=0.3, raideur=3.0)
     mb.tissu(c, mat, part=0.7)
     nn = 24
     haut = [(-W / 2 * math.cos(PI * j / nn), -av * math.sin(PI * j / nn), 0.0) for j in range(nn + 1)]

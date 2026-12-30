@@ -73,8 +73,13 @@ def _leaves(asm, w, h, state, fill, mat, penture=0.3):
     lq.cyl((m + 0.02, HY - 0.012, h * 0.08), (m + 0.02, HY - 0.012, h * 0.92), 0.006, DARK, seg=8)
     lq.sweep([(m + 0.02, HY - 0.012, h * 0.45), (m + 0.02, HY - 0.03, h * 0.45 + 0.01),
               (m + 0.02, HY - 0.036, h * 0.45 + 0.09)], 0.006, DARK, seg=8, r_end=0.005)
-    for zz in (h * 0.2, h * 0.7):
-        lq.rbox((m + 0.008, HY - 0.006, zz), (m + 0.032, HY, zz + 0.03), DARK, r=0.008)
+    for zz, s_ in ((h * 0.08, -1), (h * 0.92, 1)):                         # bouts de tringle arrondis
+        lq.dome((m + 0.02, HY - 0.012, zz), 0.006, DARK, normal=(0, 0, s_), seg=8, steps=2)
+    for zz in (h * 0.2, h * 0.7):                                          # guides : platine vissée et collier autour de la tringle
+        lq.box((m + 0.004, HY - 0.004, zz - 0.012), (m + 0.036, HY, zz + 0.042), DARK)
+        lq.cyl((m + 0.02, HY - 0.012, zz), (m + 0.02, HY - 0.012, zz + 0.03), 0.0095, DARK, seg=12)
+        for d_ in (-0.004, 0.034):
+            lq.dome((m + 0.020, HY - 0.004, zz + d_), 0.0035, DARK, seg=6, steps=1)
     poses = {}
     if state in ("HalfOpen", "Open"):
         ang = 90 if state == "HalfOpen" else 172

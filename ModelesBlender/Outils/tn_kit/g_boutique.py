@@ -55,18 +55,18 @@ def chaise(mb, kind, mat=None, k=0):
             else:
                 mb.beam((-0.175, 0.205 + i * 0.012, z), (0.175, 0.205 + i * 0.012, z), 0.014, 0.05, m)
         q, h = 0.207, 0.468                                                    # paille tressée : quatre triangles qui se rejoignent au milieu, creusé par l'usage
-        creux = r.uniform(0.020, 0.034)
+        creux = r.uniform(0.030, 0.048)
         A = [(q - 0.010, h - 0.040), (q, h - 0.026), (q, h - 0.012), (q - 0.012, h - 0.001), (q * 0.62, h - 0.40 * creux), (q * 0.28, h - 0.88 * creux)]      # le bourrelet passe autour du cadre, le milieu s'est creusé
         if mb.lod:
             A = [A[0], A[2], A[4]]
-        n = 16 if mb.lod == 0 else 4                                           # quatre côtés, coins ronds : la paille tourne autour du cadre
+        n = 32 if mb.lod == 0 else 4                                           # quatre côtés, coins ronds : la paille tourne autour du cadre
         def tour(a, i):
-            x = [(-1, -1), (1, -1), (1, 1), (-1, 1)]
-            j, t = divmod(i, n // 4)
-            t = t * 4 / n
-            (xa, ya), (xb, yb) = x[j], x[(j + 1) % 4]
-            k = 0.90 if t == 0 and mb.lod == 0 else 1.0
-            return a * k * (xa + (xb - xa) * t), a * k * (ya + (yb - ya) * t)
+            t = math.radians(-135 + 360 * i / n)                           # carré aux coins ronds ; chaque toron de jonc fait une petite bosse au bord
+            c, s_ = math.cos(t), math.sin(t)
+            if mb.lod:
+                return a * (1 if c > 0 else -1), a * (1 if s_ > 0 else -1)
+            k = a / (abs(c) ** 6 + abs(s_) ** 6) ** (1 / 6) * (1 - (0.008 if i % 2 else 0.0) * (a > 0.15))
+            return k * c, k * s_
         V = [(*tour(a, i), z) for a, z in A for i in range(n)] + [(0, 0.01, h - creux)]
         long = [0.0]
         for (a, z), (b, w) in zip(A, A[1:]):
@@ -85,8 +85,8 @@ def chaise(mb, kind, mat=None, k=0):
                 else:
                     F.append((p0, p1, len(V) - 1))
                     U.append([(lg(p0, j), long[r_]), (lg(p1, j), long[r_]), (q, long[r_] + A[-1][0])])
-        fin = 2.4                                                              # brins de 2 mm, comme du vrai jonc tordu
-        mb.image([(V, F, [[(fin * b + 0.13 * k, 0.55 * fin * a + 0.31 * (f // (n // 4) % 4)) for a, b in uv] for f, uv in enumerate(U)])], "TN_Thatch", lisse=True)
+        fin = 2.0                                                              # torons de 4 à 5 mm, enroulés en travers du cadre : ils passent par-dessus le bord et filent vers le milieu
+        mb.image([(V, F, [[(fin * a + 0.31 * (f // (n // 4) % 4), 0.55 * fin * b + 0.13 * k) for a, b in uv] for f, uv in enumerate(U)])], "TN_Thatch", lisse=True)
     elif kind == "Bistrot":                                                    # fer noir, dossier en volutes
         m = mat or D
         for a in (45, 135, 225, 315):
@@ -198,11 +198,11 @@ def parasol(mb, mat, R=1.25, h=2.35, carre=False, pied=True, paille=False):
             t = 0.05 + 0.95 * min(1.0, v / c0)
             a = 2 * PI * (i + u) / k + a0
             s = math.cos(PI / k) / math.cos(PI / k - 2 * PI / k * u) if carre else 1 - 0.045 * math.sin(PI * u)
-            z = h - 0.42 * t ** 1.45
+            z = h - 0.42 * t ** 1.45 - (0.035 * t * math.sin(PI * u) if carre else 0.0)
             return (R * t * s * math.cos(a), R * t * s * math.sin(a), z - max(0.0, v - c0) / (1 - c0) * 0.15)
         return f
     for i in range(k):                                                    # un pan de toile par baleine, cousu au suivant ; trois tirages différents, jamais deux voisins pareils
-        e = ts.nappe(f"pan{i % 3}", pan(0), lambda u, v: v == 0.0 or (u in (0.0, 1.0) and v <= c0 + 0.01), ampleur=(1.02, 1.004), ourlets="bgd", cassure=c0, raideur=1.5)
+        e = ts.nappe(f"pan{i % 3}", pan(0), lambda u, v: v == 0.0 or (u in (0.0, 1.0) and v <= c0 + 0.01) or (carre and abs(v - c0) < 0.013), ampleur=(1.012 if carre else 1.02, 1.004), ourlets="bgd", cassure=c0, raideur=1.5)
         with mb.at(rz=360.0 * i / k):
             mb.tissu(e, mat, part=1 / k)
     for i in range(k):

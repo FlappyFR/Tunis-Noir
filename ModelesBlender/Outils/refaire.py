@@ -228,7 +228,9 @@ def suite(kit, nom, niv, budget, t0):
     dims = [float(q[c].replace(",", ".")) for c in ("Largeur_m", "Profondeur_m", "Hauteur_m")]
     ecart = max(abs(a - b) for a, b in zip(e["size"], dims))
     rel = max((abs(a - b) / max(b, 0.05) for a, b in zip(e["size"], dims)))
-    if CTX["mur"]:
+    if e["meta"].get("coulures"):                                         # portail : pas de mur derrière, mais ses propres coulures
+        traces.SUR_PIECE[nom] = e["meta"]["coulures"]
+    if CTX["mur"] or traces.SUR_PIECE.get(nom):
         if CTX["cat"] == "BALC":
             P = [o.matrix_world @ v.co - o.matrix_world.translation for v in o.data.vertices] if o.type == "MESH" else []
             e["meta"]["_sous_dalle"] = round(min((p.z for p in P if p.x < e["bounds_min"][0] + 0.03), default=e["bounds_min"][2]), 3)

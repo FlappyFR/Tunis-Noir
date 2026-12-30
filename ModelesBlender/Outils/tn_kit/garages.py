@@ -63,26 +63,31 @@ def roller_slats(mb, x0, x1, z0, z1, y, pitch=0.08, depth=0.02, mat="TN_Shutter_
     if pitch < 0.06:
         P = [(0.0, 1.0), (0.10, 0.36), (0.50, 0.0), (0.90, 0.36), (1.0, 1.0)]
     else:
-        P = [(0.0, 1.0), (0.07, 0.42), (0.30, 0.06), (0.66, 0.0), (0.92, 0.36), (1.0, 1.0)]
+        P = [(0.0, 1.0), (0.025, 0.50), (0.085, 0.42), (0.115, 0.58), (0.32, 0.06), (0.66, 0.0), (0.92, 0.36), (1.0, 1.0)]
     import random
     r = random.Random(f"{x0:.3f}|{x1:.3f}|{z0:.3f}|{mat}")
     choc = (z0 + r.uniform(0.35, 0.75), x0 + (x1 - x0) * r.uniform(0.22, 0.78), 0.16, 0.24)      # un coup de pied ancien : trois ou quatre lames enfoncées au même endroit
     xs = [0.0, 0.16, 0.34, 0.5, 0.66, 0.84, 1.0]
+    coude = (r.uniform(0.62, 0.80) * H + z0, x0 + (x1 - x0) * r.uniform(0.15, 0.85), 0.05, 0.13)      # et une lame pliée, plus haut
+    chocs = ((choc, 1.9), (coude, 1.1))
     for nv, m, prof in ((0, n, P), (1, n, [P[0], P[len(P) // 2], P[-1]]), (2, max(2, n // 3), [P[0], P[len(P) // 2], P[-1]])):
         p = H / m
         for i in range(m):
             za = z0 + i * p
-            jx, jy, jz = ((r.gauss(0, 0.0022), r.uniform(-0.0024, 0.0024), r.gauss(0, 0.0016)) if nv == 0 and 0 < i < m - 1 else (0.0, 0.0, 0.0))      # lames fatiguées : l'une pend d'un côté, l'autre sort un peu de l'alignement
-            touche = nv == 0 and pitch >= 0.06 and x1 - x0 > 1.2 and abs(za + p / 2 - choc[0]) < 0.17
+            jx, jy, jz = ((r.gauss(0, 0.0036), r.uniform(-0.0040, 0.0040), r.gauss(0, 0.0022)) if nv == 0 and 0 < i < m - 1 else (0.0, 0.0, 0.0))      # lames fatiguées : l'une pend d'un côté, l'autre sort un peu de l'alignement
+            coup = next(((c_, k_) for c_, k_ in chocs if abs(za + p / 2 - c_[0]) < 2.1 * c_[2] + 0.02), None)
+            touche = nv == 0 and pitch >= 0.06 and x1 - x0 > 1.2 and coup is not None
+            ch, prf = coup or (choc, 0.0)
             rangs = []
+            ga, dr = (r.uniform(-0.0065, 0.0065), r.uniform(-0.0065, 0.0065)) if nv == 0 and not touche else (0.0, 0.0)      # chaque lame est vrillée à sa façon : les reflets ne s'alignent plus
             for t, d in prof:
                 z = za + t * p
                 if touche:
-                    c = [choc[1] + (u - 0.5) * 0.9 for u in xs]
+                    c = [ch[1] + (u - 0.5) * 3.6 * ch[3] for u in xs]
                     c = [x0] + [min(x1 - 0.02, max(x0 + 0.02, q)) for q in c] + [x1]
-                    rangs.append([(q, y + f * d + depth * 0.62 * math.exp(-((q - choc[1]) / choc[3]) ** 2 - ((z - choc[0]) / choc[2]) ** 2), z - 0.006 * math.exp(-((q - choc[1]) / choc[3]) ** 2 - ((z - choc[0]) / choc[2]) ** 2)) for q in c])
+                    rangs.append([(q, y + f * d + depth * prf * math.exp(-((q - ch[1]) / ch[3]) ** 2 - ((z - ch[0]) / ch[2]) ** 2), z - 0.012 * math.exp(-((q - ch[1]) / ch[3]) ** 2 - ((z - ch[0]) / ch[2]) ** 2)) for q in c])
                 else:
-                    rangs.append([(x0, y + f * d + (jy if 0 < t < 1 else 0), z + (jz + jx if 0 < t < 1 else 0)), (x1, y + f * d + (jy if 0 < t < 1 else 0), z + (jz - jx if 0 < t < 1 else 0))])
+                    rangs.append([(x0, y + f * d + (max(-f * d, jy + ga * (t - 0.5)) if 0 < t < 1 else 0), z + (jz + jx if 0 < t < 1 else 0)), (x1, y + f * d + (max(-f * d, jy + dr * (t - 0.5)) if 0 < t < 1 else 0), z + (jz - jx if 0 < t < 1 else 0))])
             if nv:                                                        # le niveau allégé garde un rang sur (nv + 1) : on répète pour garder le bombé
                 rangs = [q for q in rangs[:-1] for _ in range(nv + 1)] + [rangs[-1]]
             mb.grid(rangs, mat, lod_min=nv, lod_max=nv)

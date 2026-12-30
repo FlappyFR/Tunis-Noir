@@ -9,6 +9,11 @@
       "note": 13,
       "recu": true,
       "manque": "quelques écailles sans cause en pleine lame, brillance encore trop égale, tringle trop lisse"
+    },
+    {
+      "note": 11,
+      "recu": false,
+      "manque": "noté propre et à 0,4 : veinage trop gros et trop mou, brillance trop égale, écailles semées au milieu des lames, bague de tringle à facettes"
     }
   ],
   "DOOR_ArchedBlue_D2150x240": [
@@ -43,6 +48,11 @@
       "note": 13,
       "recu": true,
       "manque": "jeu noir un peu large autour des vantaux, appui de marbre trop lisse, arêtes et brillance encore régulières"
+    },
+    {
+      "note": 12,
+      "recu": false,
+      "manque": "noté propre et à 0,4 : vide noir régulier autour des vantaux, pas de paumelle, montants à fil épais et mou, coulures de vitre en traits courts"
     }
   ],
   "RAIL_Grille_Window_Curved_WM120x130": [
@@ -82,6 +92,16 @@
       "note": 11,
       "recu": false,
       "manque": "rouille qui ne coule pas d'un morceau à l'autre, tôle bosselée comme de l'enduit, tuyaux coupés net, grille plate"
+    },
+    {
+      "note": 11,
+      "recu": false,
+      "manque": "noté propre et à 0,4 : bague du ventilateur à facettes, coulures larges et pâles mal reliées à la rouille, façade trop lisse, lames sans vraie fente"
+    },
+    {
+      "note": 12,
+      "recu": false,
+      "manque": "noté propre et à 0,4 : stries de pinceau sur la tôle, coulure du panneau sans cause et trop droite, brillance trop égale et mate"
     }
   ],
   "AWN_Folding_W240": [
@@ -160,6 +180,16 @@
       "note": 12,
       "recu": false,
       "manque": "noté propre et à 0,4 : petits creux peints dans la couleur qui font plâtre, reflets répétés d'une lame à l'autre, lames trop parfaites"
+    },
+    {
+      "note": 11,
+      "recu": false,
+      "manque": "peinture nuageuse et trop lisse, sans grain fin ; lames toutes droites et pareilles ; taches de rouille et reflets alignés d'une lame à l'autre ; écailles en contour gravé"
+    },
+    {
+      "note": 12,
+      "recu": false,
+      "manque": "noté propre et à 0,4 : stries de la tôle propre qui font bois peint, reflets alignés d'une lame à l'autre, joints sans épaisseur de tôle, coffre trop plat"
     }
   ],
   "STREET_Lamp_CastIron_3": [
@@ -167,6 +197,11 @@
       "note": 10,
       "recu": false,
       "manque": "cercles à facettes de près, fonte trop lisse et trop propre, verre brouillé et montants sans assemblage"
+    },
+    {
+      "note": 10,
+      "recu": false,
+      "manque": "noté propre et à 0,4 : facettes à 50 cm sur chapeau et bourrelet, verre crème sans vie, montants coupés net, pas de grain de fonte"
     }
   ],
   "ROOF_Parapet_MerlonsFrieze_Stepped_W100": [
@@ -181,6 +216,11 @@
       "note": 11,
       "recu": false,
       "manque": "volutes et anneaux à facettes, aucune attache entre les fers, volutes trop propres et bouts coupés net"
+    },
+    {
+      "note": 11,
+      "recu": false,
+      "manque": "noté propre et à 0,4 : boules et volutes à facettes, rouille coupée net au bout de la lisse, surfaces trop lisses"
     }
   ],
   "FENCE_Gate_DoubleCircles_GD300x200": [
@@ -188,6 +228,16 @@
       "note": 12,
       "recu": false,
       "manque": "cercles à facettes, aucune soudure, rouille sans coulure ni concentration en bas, grande tôle trop vide et trop mate"
+    },
+    {
+      "note": 10,
+      "recu": false,
+      "manque": "version propre lisse et neutre, ni soudure ni pinceau ; mêmes éclats sur les deux vantaux ; peu de coulures ; cercles intacts à côté de barres rouillées"
+    },
+    {
+      "note": 12,
+      "recu": false,
+      "manque": "noté propre et à 0,4 : coulures sans source et floues, tôle propre qui fait bois peint, soudures trop simples"
     }
   ],
   "PLANT_Palm_Date_H500": [
@@ -207,6 +257,16 @@
       "note": 10,
       "recu": false,
       "manque": "brins de paille trop gros comme de l'écorce, assise en plaque aux coins vifs, traverses du dossier presque neuves"
+    },
+    {
+      "note": 11,
+      "recu": false,
+      "manque": "paille qui ressemble à du bois, assise anguleuse, traverses du dossier trop neuves"
+    },
+    {
+      "note": 12,
+      "recu": false,
+      "manque": "noté propre et à 0,4 : bourrelet d'assise à pans, texture étirée sur le chant des traverses, assise neuve alors que le bois est usé"
     }
   ]
 }

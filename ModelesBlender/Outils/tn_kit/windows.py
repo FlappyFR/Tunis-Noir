@@ -48,10 +48,9 @@ def frame_geo(mb, w, h, fw=0.05, y0=FY0, y1=FY1, mat=ALU, bottom=True):
     """Dormant profilé : corps, rejingot extérieur et butée intérieure qui recouvrent le jeu de l'ouvrant,
     joint de battement noir."""
     lip = 0.004 if y1 - y0 < 0.07 else 0.007
-    ring(mb, 0, 0, w, h, [(y0, y1, 0.0, 0.62 * fw, mat),
-                          (y0, y0 + lip, 0.62 * fw, fw + 0.006, mat),
-                          (y1 - lip, y1, 0.62 * fw, fw + 0.004, mat),
-                          (y0 + lip, y0 + lip + 0.002, 0.64 * fw, fw + 0.004, GASKET)], bottom)
+    ring(mb, 0, 0, w, h, [(y0, y1, 0.0, fw - 0.003, mat),               # corps plein jusqu'au vantail : 3 mm de jeu, même si la feuillure saute à l'allègement
+                          (y0 + 0.0015, y0 + lip, fw - 0.003, fw + 0.006, mat),
+                          (y1 - lip, y1 - 0.0015, fw - 0.003, fw + 0.004, mat)], bottom)
 
 
 def frame_boxes(w, h, fw=0.05, bottom=True):

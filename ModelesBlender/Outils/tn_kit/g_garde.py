@@ -1,5 +1,6 @@
 """Nouveaux garde-corps, balcons, devantures, clôtures et portails de La Goulette."""
 import math
+import random
 
 from mathutils import Matrix
 
@@ -96,7 +97,7 @@ def r_coeur(S, I, L=SEG):
         x = (i + 0.5) * L / 3
         fer(I, cercle(x, 0.906, 0.079, 40), 0.010, D, d=0.012, fin=0.4)
         for z in (0.8225, 0.9885):                                        # soudures en haut et en bas
-            I.dome((x, -0.004, z), 0.010, D, normal=(0, -1, 0), h=0.005, seg=7, steps=1)
+            I.dome((x, -0.004, z), 0.010, D, normal=(0, -1, 0), h=0.005, seg=12, steps=2)
         if i:
             I.box((x - L / 6 - 0.011, -0.0085, 0.899), (x - L / 6 + 0.011, 0.0085, 0.913), D, lod_max=0)      # bague entre deux ronds
 
@@ -544,6 +545,7 @@ def c_piquets(mb, h=1.0):
 def _portail(motif, mat, leaves, plein=0.55):
     """Portail de fer battant à motif ; vantaux nommés Leaf_L / Leaf_R ou Leaf."""
     def fn(asm, w, h, state=None):
+        coulures = []                                                     # filets de rouille posés sur la tôle (traces.py)
         _gonds(asm, (0.0, w) if leaves == 2 else (0.0,), (0.3, h - 0.35))
         m = w / 2
         noms = [("Leaf_L", 0.01, m - 0.005, 0.0, 1), ("Leaf_R", m + 0.005, w - 0.01, w, -1)] if leaves == 2 else [("Leaf", 0.01, w - 0.01, 0.0, 1)]
@@ -558,6 +560,24 @@ def _portail(motif, mat, leaves, plein=0.55):
                     lf.box((u0, -0.011, v0), (u1, 0.011, v1), mat, lod_max=1)
                 xm, zm, d = (x0 + x1) / 2, (z0 + z1) / 2, 0.45 * (z1 - z0 - 0.044)
                 lf.raw([(xm - 1.7 * d, -0.004, zm), (xm, -0.004, zm - d), (xm + 1.7 * d, -0.004, zm), (xm, -0.004, zm + d), (xm, -0.022, zm)], [(0, 1, 4), (1, 2, 4), (2, 3, 4), (3, 0, 4)], [mat] * 4, lod_max=1)      # pointe de diamant
+                soudures = []
+                r = random.Random(f"soudure{nom}{w:.2f}")
+                bx0, bx1, bz0, bz1 = a + 0.05, b - 0.05, 0.10, plein               # cordons de soudure : par points le long du cadre, pleins aux coins des fers plats
+                for (xa, za), (xb, zb) in (((bx0, bz0), (bx1, bz0)), ((bx0, bz1), (bx1, bz1)), ((bx0, bz0), (bx0, bz1)), ((bx1, bz0), (bx1, bz1))):
+                    L = math.hypot(xb - xa, zb - za)
+                    for k in range(max(2, round(L / 0.22))):
+                        t, l = (k + r.uniform(0.25, 0.75)) / max(2, round(L / 0.22)), r.uniform(0.022, 0.045) / L
+                        P = [(xa + (xb - xa) * u, -0.0055 + r.uniform(-0.0008, 0.0008), za + (zb - za) * u) for u in (t - l, t - l / 3, t + l / 3, t + l)]
+                        if za == zb == bz1 and x0 < P[1][0] < x1:       # la coulure part de la soudure : c'est là que la peinture lâche et que l'eau s'arrête
+                            soudures.append(xa + (xb - xa) * t)
+                        for u in (-0.75, -0.25, 0.25, 0.75):              # vaguelettes du cordon
+                            lf.dome((xa + (xb - xa) * (t + u * l), -0.0050, za + (zb - za) * (t + u * l)), 0.0062, mat, h=0.0046, seg=6, steps=1)
+                        lf.sweep(P, 0.0040, mat, seg=5, lod_max=0)
+                for xa, za, sx, sz in ((x0, z0, 1, 1), (x1, z0, -1, 1), (x0, z1, 1, -1), (x1, z1, -1, -1)):
+                    lf.sweep([(xa + sx * 0.022 * u, -0.0112, za + sz * 0.022 * u + r.uniform(-0.001, 0.001)) for u in (0.20, 0.4, 0.6, 0.80)], 0.0030, mat, seg=5, lod_max=0)
+                # coulures de rouille : sous la traverse et sous les fers plats
+                coulures.extend([(x, -0.0052, plein - 0.002, r.uniform(0.060, 0.105), r.uniform(0.12, 0.26)) for x in soudures]
+                                                             + [(r.uniform(x0 + 0.03, x1 - 0.03), -0.0052, z1 - 0.023, r.uniform(0.050, 0.085), r.uniform(0.08, 0.20)) for _ in range(2)])
             motif(lf, a + 0.05, plein + 0.04, b - 0.05, h - 0.07, 0.0)
             for z in (0.3, h - 0.35):
                 lf.cyl((hx, 0.0, z), (hx, 0.0, z + 0.1), 0.016, mat, seg=8)
@@ -575,7 +595,7 @@ def _portail(motif, mat, leaves, plein=0.55):
                 L = b - a
                 ex, ey = hx + s * L * math.cos(math.radians(t)), L * math.sin(math.radians(t))
                 boxes.append(((min(hx, ex) - 0.03, -0.03, 0.0), (max(hx, ex) + 0.03, ey + 0.03, h)))
-        return dict(leaves=leaves, opens="toward +Y (property side)"), dict(poses=poses, collision_boxes=boxes)
+        return dict(leaves=leaves, opens="toward +Y (property side)", coulures=coulures if not t else []), dict(poses=poses, collision_boxes=boxes)
     return fn
 
 

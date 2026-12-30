@@ -67,6 +67,9 @@ def _haute(asm, w, h, mat, nz=4, imposte=True):
         for i in (1, 2, 3):
             x = fw + (w - 2 * fw) * i / 4
             fr.box((x - 0.011, 0.088, zt + 0.06), (x + 0.011, 0.112, h - fw), mat)
+    for hx in (fw, w - fw):                                               # paumelles, côté pièce
+        for z in (fw + 0.12, zt - 0.2):
+            fr.cyl((hx, 0.125, z), (hx, 0.125, z + 0.08), 0.0065, "TN_Metal_Brass", seg=8)
     m = w / 2
     for nom, a, b, piv, mo in (("Sash_L", fw, m, fw, (0, 95)), ("Sash_R", m, w - fw, w - fw, (-95, 0))):
         add_sash(asm, nom, a, fw, b, zt, 0.08, 0.12, sfw, pivot=(piv, 0.12, fw), motion=dict(type="hinge", axis="Z", min=mo[0], max=mo[1]), mat=mat)

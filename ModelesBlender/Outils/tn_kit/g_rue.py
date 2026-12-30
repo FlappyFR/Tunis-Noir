@@ -323,17 +323,18 @@ def _lanterne_ronde(mb, x, y, z, mat=OCRE, s=1.0):
     """Lanterne de l'avenue : coupe de verre évasée tenue par six côtes, couronne et toit à étages."""
     k = lambda L: [(r * s, h * s * 1.12) for r, h in L]
     with mb.at(x, y, z):
-        mb.lathe(k([(0.028, -0.12), (0.046, -0.095), (0.030, -0.065), (0.075, -0.015), (0.098, 0.0), (0.098, 0.022)]), mat, seg=20 if mb.lod == 0 else 12, cap0=False)
-        mb.lathe(k([(0.090, 0.022), (0.128, 0.15), (0.150, 0.30)]), "TN_Glass_Frosted", seg=18 if mb.lod == 0 else 12, cap0=False, cap1=False)
+        mb.lathe(k([(0.028, -0.12), (0.046, -0.095), (0.030, -0.065), (0.075, -0.015), (0.098, 0.0), (0.098, 0.022)]), mat, seg=32 if mb.lod == 0 else 12, cap0=False)
+        mb.lathe(k([(0.090, 0.022), (0.128, 0.15), (0.150, 0.30)]), "TN_Glass_Frosted", seg=32 if mb.lod == 0 else 12, cap0=False, cap1=False)
         for i in range(6):                                                  # côtes de fonte devant le verre
             a = 2 * PI * i / 6
             c, d = math.cos(a), math.sin(a)
-            q = k([(0.097, 0.004), (0.114, 0.082), (0.132, 0.155), (0.144, 0.23), (0.154, 0.305)] if mb.lod == 0 else [(0.094, 0.015), (0.132, 0.15), (0.154, 0.305)])
+            q = k([(0.092, -0.004), (0.114, 0.082), (0.132, 0.155), (0.144, 0.23), (0.154, 0.312)] if mb.lod == 0 else [(0.094, 0.015), (0.132, 0.15), (0.154, 0.305)])
             mb.sweep([(r * c, r * d, h) for r, h in q], 0.0075 * s, mat, seg=4)
-            r, h = q[0]
-            mb.dome((r * c * 1.03, r * d * 1.03, h + 0.006 * s), 0.0085 * s, mat, normal=(c, d, 0), h=0.005 * s, seg=6, steps=1)      # vis qui tient la côte sur la bague
+            r = 0.099 * s                                                  # patte plate et vis qui tiennent la côte sur la bague
+            mb.beam((r * c, r * d, 0.001 * s), (r * c, r * d, 0.023 * s), 0.020 * s, 0.006 * s, mat, lod_max=0)
+            mb.dome((r * c * 1.035, r * d * 1.035, 0.012 * s), 0.006 * s, mat, normal=(c, d, 0), h=0.004 * s, seg=8, steps=1)      # vis qui tient la côte sur la bague
         mb.lathe(k([(0.146, 0.295), (0.184, 0.300), (0.192, 0.312), (0.191, 0.330), (0.180, 0.341), (0.158, 0.345), (0.150, 0.375), (0.159, 0.384), (0.150, 0.402), (0.124, 0.420), (0.100, 0.432), (0.084, 0.442), (0.088, 0.466), (0.076, 0.484), (0.044, 0.505),
-                    (0.026, 0.525), (0.037, 0.542), (0.034, 0.558), (0.014, 0.580), (0.0, 0.625)]), mat, seg=20 if mb.lod == 0 else 12)      # bord roulé, gorge, dôme galbé, bouton
+                    (0.026, 0.525), (0.037, 0.542), (0.034, 0.558), (0.014, 0.580), (0.0, 0.625)]), mat, seg=36 if mb.lod == 0 else 12)      # bord roulé, gorge, dôme galbé, bouton
         mb.lathe(k([(0.014, 0.0), (0.014, 0.10)]), mat, seg=5, cap0=False)
         mb.lathe(k([(0.014, 0.10), (0.032, 0.14), (0.034, 0.17), (0.022, 0.205), (0.0, 0.215)]), "TN_Light_Emissive", seg=8, cap0=False)      # ampoule
 
