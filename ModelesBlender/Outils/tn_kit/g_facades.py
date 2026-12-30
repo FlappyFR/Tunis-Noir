@@ -381,7 +381,7 @@ def arcade(mb, kind, W=3.0, h=4.0, e=0.4, colonnes=False, deco="Trim"):
     w = W - 0.9 if not colonnes else W - 0.5
     ht = haut_arc(kind, w)
     zi = min(2.4, h - ht - 0.45)
-    boites = mur_arc(mb, 0, W, zi - 0.02 if colonnes else 0, h, 0, e, w, zi, kind, MUR, n=16)
+    boites = mur_arc(mb, 0, W, zi - 0.02 if colonnes else 0, h, 0, e, w, zi, kind, MUR, n=24)
     if colonnes:
         for x in (0.0, W):
             with mb.at(x, e / 2, 0):
@@ -394,7 +394,7 @@ def arcade(mb, kind, W=3.0, h=4.0, e=0.4, colonnes=False, deco="Trim"):
             mb.box((x0, -0.03, zi - 0.10), (x1, e + 0.03, zi), TRIM)            # imposte
             mb.box((x0, -0.02, 0), (x1, 0, 0.5), "TN_Stone_Cut")
     if deco == "Trim":
-        bandeau_arc(mb, W / 2, zi, w, kind, 0.12, -0.03, 0.0, TRIM, n=16)
+        bandeau_arc(mb, W / 2, zi, w, kind, 0.12, -0.03, 0.0, TRIM, n=24)
     elif deco == "Claveaux":                                                    # claveaux bicolores
         a, b = arc(kind, W / 2, zi, w, 13), None
         k = (w + 0.5) / w
@@ -404,7 +404,7 @@ def arcade(mb, kind, W=3.0, h=4.0, e=0.4, colonnes=False, deco="Trim"):
             if max(P[1], Q[1]) < h:
                 mb.prism([p, P, Q, q], -0.02, 0.0, "TN_Stone_Cut" if i % 2 else "TN_Tile_Blue")
     elif deco == "Ceramique":
-        bandeau_arc(mb, W / 2, zi, w, kind, 0.18, -0.02, 0.0, "TN_Tile_Deco", n=16)
+        bandeau_arc(mb, W / 2, zi, w, kind, 0.18, -0.02, 0.0, "TN_Tile_Deco", n=24)
         mb.box((0, -0.02, h - 0.30), (W, 0, h - 0.05), "TN_Tile_Blue")
     corniche(mb, 0, W, [(0.04, h - 0.05), (0.08, h - 0.03), (0.08, h)], TRIM)
     return boites

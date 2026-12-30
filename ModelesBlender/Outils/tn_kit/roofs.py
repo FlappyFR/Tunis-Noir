@@ -181,7 +181,7 @@ def build_structures(kit):
     # Extension non finie : poteaux béton, remplissage brique, fers en attente
     mb = MB()
     W, D, Hh = 4.5, 3.0, 2.8
-    wall_with_openings(mb, W, [(1.8, 0.9, 1.2, 1.3)], mat="TN_Brick", h=Hh)
+    wall_with_openings(mb, W, [(2.7, 0.9, 1.2, 1.3)], mat="TN_Brick", h=Hh)
     with mb.at(W, 0, 0, rz=90):
         wall_with_openings(mb, D, [], mat="TN_Brick", h=Hh)
     with mb.at(0, D, 0, rz=270):

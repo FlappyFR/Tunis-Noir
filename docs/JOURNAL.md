@@ -103,3 +103,12 @@ Les impacts de balles existent déjà dans Unity : on n'y touche pas.
 - **Orange** : le rendu délave un orange trop vif vers le rose. Partir d'une teinte plus jaune et plus sombre.
 - **Bassine** : dix notes avant 11. Ce qui a débloqué : un motif de tissu, des bords de linge sous l'eau, une eau claire. Répéter de petites retouches ne faisait rien gagner.
 - **GitHub** : connexion à environ 22 Ko/s en envoi, un envoi de plus de 1 Mo peut être coupé (erreur 408). Découper en petits commits (`atelier/envoi.sh`).
+- **Facettes retournées** : la lumière de quelques petites faces sous les avancées était à l'envers. `finition.py` reprend celle de la face ; plus aucune sur les 205 façades.
+- **Traits en éventail** : une plaque de pierre découpée en longs triangles reçoit une arête usée sur chacun. Dessiner de vraies pierres d'arc, pas une plaque trouée.
+- **Usure à 0,4** : renforcée, elle se confondait avec le neuf.
+- **Planches** : environ 30 secondes par image. `planche.py --petits=1` agrandit les pièces de moins de 60 cm ; `planche_toutes.py` fait la page numérotée.
+- **Relecture des planches** : le budget de triangles abîmait quelques pièces (socle à 8 pans réduit à 4, vitrine vidée de ses gâteaux, arbre sans feuilles). Regarder `niveau` dans le journal de construction : à 7 ou plus, vérifier l'image et relever le budget dans `trier.py` seulement si la perte se voit.
+- **Formes à pans voulus** : jusqu'à 8 côtés, `core.py` ne les simplifie plus.
+- **Murs à deux tons** : un linteau ou un angle dans le même plan qu'un grand mur prend maintenant la matière du mur (`finition.py`).
+- **Arcades et claustras** : elles sont elles-mêmes le mur ; le mur d'essai au même endroit les cachait sur les photos. Les fenêtres murées ont maintenant un vrai trou derrière elles.
+- **Limite des tissus** relevée avec l'accord de l'utilisateur : bassine 6 300 / 1 800 / 120 triangles, 1 300 pour auvents, charrettes, kiosque et store.

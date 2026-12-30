@@ -795,7 +795,7 @@ class MB:
     @_prim
     def lathe(self, profile, mat, seg=16, smooth=True, cap0=True, cap1=True):
         """Révolution d'un profil [(rayon, z), ...] autour de l'axe Z local."""
-        seg = self._seg(seg, max(p[0] for p in profile) if smooth else None) if smooth or seg > 4 else seg
+        seg = self._seg(seg, max(p[0] for p in profile) if smooth else None) if smooth or seg > 8 else seg      # huit pans voulus restent huit pans : simplifiés, un tambour devenait carré
         rings = []
         for r, z in profile:
             r = max(r, 1e-4)

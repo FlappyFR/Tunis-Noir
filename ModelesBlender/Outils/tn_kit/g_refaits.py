@@ -371,7 +371,7 @@ def gravats(mb, grand):
     R, Q, h, n = (0.66, 0.54, 0.40, 22) if not grand else (1.65, 1.40, 0.82, 44)
 
     def f(mb):
-        monticule(mb, "gravats%d" % grand, R, Q, h, "TN_Rubble", 24 if not grand else 30, 6 if not grand else 8, rude=0.19)
+        monticule(mb, "gravats%d" % grand, R, Q, h, "TN_Rubble", 24 if not grand else 30, 6 if not grand else 8, rude=0.19, dechire=0.16)
         eparpille(mb, "gravats%d" % grand, R, Q, h * 0.92, n, 0.13 if not grand else 0.20, 0.26 if not grand else 0.46, CASSE)
     cale(mb, (3.6067, 3.0509, 0.913) if grand else (1.482, 1.2537, 0.4572), f)
 

@@ -444,7 +444,7 @@ def poser(o, nom, meta, fond_mur=True):
     cat = nom.split("_")[0]
     z = 0.0
     trou = None
-    ouvre = meta.get("w") and meta.get("h") and (cat in ("WIN", "DOOR", "GARAGE", "SHUT") or "Grille" in nom)
+    ouvre = meta.get("w") and meta.get("h") and (cat in ("WIN", "DOOR", "GARAGE", "SHUT") or "Grille" in nom or "Blocked_" in nom)
     if ouvre:
         z = next((v for k, v in APPUI.items() if meta.get("opening") == k), 0.9 if cat in ("WIN", "SHUT") or "Grille_Window" in nom else 0.0)
         if cat == "SHUT" and meta["h"] > 1.9:
@@ -457,7 +457,7 @@ def poser(o, nom, meta, fond_mur=True):
         o.location = (-(lo.x + hi.x) / 2, 0, max(z, -lo.z))
     bpy.context.view_layer.update()
     mur = None
-    if fond_mur and murale(nom):
+    if fond_mur and murale(nom) and (ouvre or cat != "FACADE" or hi.y < 0.05):      # arcade, claustra : la pièce est elle-même le mur
         mur = fond(trou, larg=max(7.0, hi.x - lo.x + 4), haut=max(4.2, o.location.z + hi.z + 1.8))
     return membres(o), mur
 

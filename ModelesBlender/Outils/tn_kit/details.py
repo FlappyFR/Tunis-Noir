@@ -259,10 +259,14 @@ def build(kit):
     mb = MB()
     with mb.at(0, 0, 0, rx=18):
         mb.box((-0.85, -0.75, 0.0), (0.85, 0.0, 0.05), "TN_Wood_Dark")
-        mb.box((-0.87, -0.79, 0.05), (0.87, 0.0, 0.10), "TN_Roof_Clay")                 # rangs de tuiles : normal + height map
-        for i in range(9):                                                              # bout des tuiles au bord avant
-            x = -0.78 + i * 0.195
-            mb.cyl((x, -0.82, 0.075), (x, -0.70, 0.085), 0.062, "TN_Terracotta", seg=8)
+        mb.box((-0.87, -0.765, 0.05), (0.87, 0.0, 0.062), "TN_Terracotta")               # fond : les tuiles de courant
+        r = random.Random("auvent tuiles")
+        for y0, y1 in ((-0.29, 0.0), (-0.56, -0.26), (-0.83, -0.53)):                   # vraies tuiles creuses, trois rangs qui se recouvrent
+            for i in range(9):
+                x, d, s = -0.78 + i * 0.195, r.uniform(-0.006, 0.006), r.uniform(-0.007, 0.007)
+                u = y0 if y0 < -0.8 else y0 + d
+                mb.grid([[(x + s * (1 - t) + R_ * math.cos(math.pi * j / 6), y, z + R_ * math.sin(math.pi * j / 6)) for j in range(7)]
+                         for t, y, R_, z in ((0.0, u, 0.066, 0.034), (1.0, y1, 0.052, 0.048))], "TN_Terracotta", thick=0.011)
     for x in (-0.7, 0.7):
         mb.beam((x, -0.01, -0.5), (x, -0.68, -0.22), 0.04, 0.04, "TN_Wood_Dark")
     add("Awning_Tiled", mb, ["awning", "tile", "traditional"], dict(width=1.7, placement="above_door"))

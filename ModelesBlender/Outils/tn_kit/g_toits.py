@@ -1,5 +1,6 @@
 """Toits et terrasses : édicules, coupoles, pergolas, lanterneaux, réservoirs, linge, cheminées ; auvents de toile."""
 import math
+from mathutils import Vector
 
 from . import roofs
 from .aides import brut, cadre, fer, pli, rnd_de, toile, tole
@@ -29,11 +30,32 @@ def toit_pans(mb, W, D_, h, mat="TN_Roof_Clay", deb=0.3, pignon=False):
         _pan(mb, (v[1], v[2], v[5]), e, mat)
         _pan(mb, (v[3], v[0], v[4]), e, mat)
     t = "TN_Terracotta" if mat == "TN_Roof_Clay" else mat
-    mb.cyl((A[0], ym, h + 0.02), (B[0], ym, h + 0.02), 0.09, t, seg=8)                     # faîtage
+    _faitage(mb, (A[0], ym, h + 0.02), (B[0], ym, h + 0.02), 0.09, t)
     if not pignon:
         for c, s in ((v[0], A), (v[1], B), (v[2], B), (v[3], A)):
-            mb.cyl((c[0], c[1], 0.04), (s[0], s[1], h + 0.02), 0.075, t, seg=8)
+            _faitage(mb, (c[0], c[1], 0.04), (s[0], s[1], h + 0.02), 0.075, t)
     mb.box((x0 + 0.05, y0 + 0.05, -0.10), (x1 - 0.05, y1 - 0.05, -0.0), "TN_Wood_Brown")
+
+
+def _faitage(mb, a, b, r, mat):
+    """Faîtière ou arêtier : tuiles rondes posées l'une sur l'autre, du bas vers le haut ; le premier bout est plein, scellé au mortier."""
+    a, b = Vector(a), Vector(b)
+    L = (b - a).length
+    d = (b - a) / L
+    dr = d.cross(Vector((0, 0, 1))).normalized()
+    u = dr.cross(d)
+    n = max(2, round(L / 0.40))
+    if mb.mode == "collision":
+        mb.cyl(tuple(a), tuple(b), r, mat, seg=8)
+        return
+    mb.cyl(tuple(a), tuple(a + d * L / n), r, mat, seg=8)
+    mb.cyl(tuple(b - d * L / n), tuple(b), r * 0.86, mat, seg=8)
+    for i in range(1, n):
+        R = []
+        for t, k in ((-0.05, 1.0), (L / n, 0.86)):
+            c = a + d * min(L, L * i / n + t)
+            R.append([tuple(c + (dr * -math.cos(q) + u * math.sin(q)) * r * k) for q in [math.radians(-15 + 210 * j / 6) for j in range(7)]])
+        mb.grid(R, mat)
 
 
 def _pan(mb, q, e, mat):

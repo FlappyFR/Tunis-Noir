@@ -196,12 +196,15 @@ def maillage(o, plante):
 
 
 TISSU_MAX = (600, 165, 40)                                                # triangles de tissu par niveau ; au LOD2, deux triangles par morceau au moins
+TISSU_ACCORD = ((("LIFE_WashBasin",), (6300, 1800, 120)),                 # accord de l'utilisateur, 30 décembre 2026
+                (("AWN_", "SHOP_Cart_", "STREET_Kiosk_IceCream", "DET_Awning_ShopFabric"), (1300, 165, 40)))
 PLI_PROFOND = 90                                                          # mm : un vrai pli a une profondeur, la toile plate de la liste n'en avait pas
 
 
 def tissu(nom, objs):
     """Tissus simulés : nombre de triangles par niveau, couleurs du vent, place dans la carte d'épaisseur. (raisons, vrai si la pièce en a)"""
     R, oui = [], False
+    limite = next((m for noms, m in TISSU_ACCORD if nom.startswith(noms)), TISSU_MAX)
     for lod in range(3):
         o = objs.get(nom if lod == 0 else f"{nom}.LOD{lod}")
         L = [x for x in ([o] + list(o.children_recursive) if o else []) if x.type == "MESH" and x.data and ".UCX" not in x.name and (".LOD" in x.name) == (lod > 0)]
@@ -220,8 +223,8 @@ def tissu(nom, objs):
                     haut, bas = max(haut, *c), min(bas, *c)
         if n:
             oui = True
-            if n > TISSU_MAX[lod]:
-                R.append(f"trop de tissu au LOD{lod} : {n}/{TISSU_MAX[lod]}")
+            if n > limite[lod]:
+                R.append(f"trop de tissu au LOD{lod} : {n}/{limite[lod]}")
             if bas > 0.02 or haut < 0.2 and lod == 0:
                 R.append(f"vent : accroche {bas:.2f}, bord libre {haut:.2f} au LOD{lod}")
     return R, oui

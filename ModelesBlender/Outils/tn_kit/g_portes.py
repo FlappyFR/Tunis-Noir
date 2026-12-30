@@ -454,7 +454,7 @@ def escalier(mb, W=1.0, n=17, g=0.27, c=0.1765, rail=True):
         mb.box((x - 0.02, -W - 0.01, (i + 1) * c), (x + g, 0, (i + 1) * c + 0.02), "TN_Tile_Cement")
     L = n * g
     H = n * c
-    mb.prism([(g, 0.0), (L, 0.0), (L, H - c), (g, 0.02)], -W + 0.03, -0.0, "TN_WallPaint")          # massif plein sous les marches
+    mb.prism([(0.0, 0.0), (L, 0.0), (L, H - 0.004)], -W + 0.03, -0.0, "TN_WallPaint")          # massif plein jusque dans les marches : plus bas, il laissait des trous en triangle
     if rail:
         for i in range(0, n + 1, 4):
             x = min(i, n - 1) * g + g / 2

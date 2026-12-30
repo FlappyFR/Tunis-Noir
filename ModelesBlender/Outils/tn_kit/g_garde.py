@@ -2,7 +2,7 @@
 import math
 import random
 
-from mathutils import Matrix
+from mathutils import Matrix, Vector
 
 from . import balconies, garages, windows
 from .aides import brut, cadre, cercle, fer, pot, rnd_de, volute
@@ -194,8 +194,8 @@ def b_demi_lune(mb, R=0.95):
     mb.sweep([(x, y, 0.06) for x, y in c], 0.010, D, seg=6)
     for x, y in c:
         dx, dy = (x - R) * 0.10, y * 0.13
-        for a, b in (((x, y, 0.0), (x + dx * 0.7, y + dy * 0.7, 0.22)), ((x + dx * 0.7, y + dy * 0.7, 0.22), (x + dx, y + dy, 0.42)), ((x + dx, y + dy, 0.42), (x + dx * 0.3, y + dy * 0.3, 0.72)), ((x + dx * 0.3, y + dy * 0.3, 0.72), (x, y, 1.0))):
-            mb.rod(a, b, 0.012, 0.012, D)
+        ventre = [math.sin(PI * (i / 9) ** 0.75) ** 1.4 for i in range(10)]                # ventre cintré d'un seul fer, plus de coudes
+        mb.sweep([(x + dx * v, y + dy * v, i / 9) for i, v in enumerate(ventre)], 0.0068, D, seg=6)
 
 
 def b_loggia(mb, W=3.0, D_=1.2, h=3.0):
@@ -397,7 +397,22 @@ def d_arcade_magasin(asm, w, h, state=None):
     k = rr / r
     pts = [(w / 2 - r * math.cos(PI * i / 14), zi + rr * math.sin(PI * i / 14)) for i in range(15)]
     f = asm.part("ShopFront", collision=lambda: [((0, 0, 0), (0.25, 0.25, h)), ((w - 0.25, 0, 0), (w, 0.25, h))])
-    f.slab([(0, 0), (0.25, 0), (0.25, zi - 0.01)] + pts[1:-1] + [(w - 0.25, zi - 0.01), (w - 0.25, 0), (w, 0), (w, h), (0, h)], 0.0, 0.25, "TN_Stone_Cut")
+    c = Vector((w / 2, zi))                                               # vraies pierres d'arc, taillées jusqu'au bord du cadre : une plaque découpée en triangles montrait des traits en éventail
+    n = 13
+
+    def bord(q):
+        d = Vector(q) - c
+        t = min((w / 2) / abs(d.x) if abs(d.x) > 1e-6 else 1e9, (h - zi) / d.y if d.y > 1e-6 else 1e9)
+        return c + d * t
+    A = [(w / 2 - r * math.cos(PI * i / n), zi + rr * math.sin(PI * i / n)) for i in range(n + 1)]
+    B = [bord(q) for q in A]
+    for a, b, bo, ao in zip(A, A[1:], B[1:], B):
+        coin = [(0.0, h)] if ao.x < 1e-4 and bo.y > h - 1e-4 else [(w, h)] if ao.y > h - 1e-4 and bo.x > w - 1e-4 else []
+        f.prism([a, b, tuple(bo)] + coin + [tuple(ao)], 0.0, 0.25, "TN_Stone_Cut")
+    k_ = max(2, round(zi / 0.42))
+    for x in (0.0, w - 0.25):
+        for i in range(k_):
+            f.box((x, 0.0, zi * i / k_), (x + 0.25, 0.25, zi * (i + 1) / k_), "TN_Stone_Cut")
     m = "TN_Door_Paint"
     for s, a, b, hx in (("L", 0.26, w / 2 - 0.004, 0.26), ("R", w / 2 + 0.004, w - 0.26, w - 0.26)):
         L = s == "L"
@@ -499,9 +514,15 @@ def m_beton(mb, h=2.0):
 
 
 def c_canisse(mb, h=1.8):
-    mb.sheet(0, SEGL, [(0.0, 0.03 + (h - 0.03) * i / 5) for i in range(6)], "TN_Reed", stepx=0.3, thick=0.012)
+    mb.sheet(0, SEGL, [(0.0, 0.03 + (h - 0.11) * i / 5) for i in range(6)], "TN_Reed", stepx=0.3, thick=0.012)
+    r = rnd_de("canisse")
+    n = 40
+    for i in range(n):                                                    # cannes entières devant la nappe : bouts inégaux, un peu de travers
+        x = 0.012 + (SEGL - 0.024) * (i + 0.5) / n + r.uniform(-0.012, 0.012)
+        t = min(SEGL - 0.008, max(0.008, x + r.uniform(-0.022, 0.022)))
+        mb.tube((x, -0.004, 0.03 + r.uniform(0, 0.03)), (t, -0.004, h if i == 17 else h - r.uniform(0.0, 0.13)), r.uniform(0.0045, 0.0065), "TN_Reed", seg=4, lod_max=0)
     for z in (0.3, h - 0.25):
-        mb.tube((0, 0.02, z), (SEGL, 0.02, z), 0.008, "TN_Metal_Galva", seg=5, step=0.6)
+        mb.tube((0, 0.016, z), (SEGL, 0.016, z), 0.006, "TN_Metal_Galva", seg=5, step=0.6)
 
 
 def c_tole(mb, h=2.0):
@@ -514,20 +535,25 @@ def c_poteau_bois(mb, h=2.1):
 
 def c_palme(mb, h=1.7):
     """Clôture de palmes sèches des paillotes de plage."""
-    from .aides import FEUILLES
-    r = rnd_de("palmes")
-    its = []
-    for i in range(60):
-        x, dz = r.uniform(0, SEGL), r.uniform(-0.1, 0.12)
-        uv = r.choice([q for q in FEUILLES["Leaf_Blade"] if q[3] - q[1] > 0.6])
-        hh = h + dz
-        w = hh * (uv[2] - uv[0]) / (uv[3] - uv[1]) * 2.2
-        t = r.uniform(-0.18, 0.18)
-        y = r.uniform(-0.05, 0.05)
-        its.append((((x - w / 2, y, 0), (x + w / 2, y, 0), (x + w / 2 + t, y + 0.02, hh), (x - w / 2 + t, y + 0.02, hh)), uv))
-    mb.cards(its, "TN_Leaf_Dry_Palm")
-    for z in (0.35, 1.2):
-        mb.tube((0, 0.0, z), (SEGL, 0.0, z), 0.018, "TN_Wood_Planks", seg=6, step=0.7)
+    from .g_refaits import cale
+
+    def f(mb):
+        r = rnd_de("palmes")
+        n = 26
+        for i in range(n):                                                # vraies palmes sèches photographiées, debout, serrées entre deux perches
+            x = SEGL * (i + 0.5) / n + r.uniform(-0.04, 0.04)
+            y = (-0.03, 0.0, 0.03)[i % 3] + r.uniform(-0.008, 0.008)
+            L = h * r.uniform(0.94, 1.08)
+            W, t, co, v = L * r.uniform(0.27, 0.34), r.uniform(-0.16, 0.16), r.uniform(-0.05, 0.05), r.uniform(0.012, 0.03)
+            R = []
+            for j in range(5):
+                q = j / 4
+                cx, z = x + t * q * q + co * math.sin(PI * q), L * q
+                R.append([(cx - W / 2, y + v, z), (cx, y, z), (cx + W / 2, y + v, z)])
+            mb.nappes([([list(c) for c in zip(*R)], (0.0, 0.004, 1.0, 1 / 3 - 0.004), False, r.uniform(0.25, 0.75))], "TN_Ram_Palme")
+        for z in (0.35, 1.2):
+            mb.tube((0, -0.05, z), (SEGL, -0.05, z), 0.014, "TN_Wood_Planks", seg=6, step=0.7)
+    cale(mb, (2.4015, 0.1173, 1.8101), f, bas=(-0.2007, -0.0587, 0.0))
 
 
 def c_piquets(mb, h=1.0):

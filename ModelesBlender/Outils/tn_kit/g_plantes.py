@@ -301,7 +301,8 @@ def agave(mb, nom="agave", R=0.75, mat="TN_Agave", hampe=False, n=20):
             l = 0.45 * (1 - 0.6 * i / 10)
             e = (l * math.cos(a), l * math.sin(a), z + 0.12)
             mb.sweep([(0.01, 0.02, z), e], 0.012, "TN_Bark", seg=4, r_end=0.006)
-            mb.dome((e[0], e[1], e[2]), 0.09 * (1 - 0.05 * i), "TN_Food_Yellow", normal=(0, 0, 1), h=0.07, seg=7, steps=2)
+            q = 0.10 * (1 - 0.05 * i)                                       # bouquet de petites fleurs dressées, posé à plat au bout du rameau
+            rameaux(mb, "TN_Ram_Mimosa", [(e[0] + q * 0.45 * math.cos(b), e[1] + q * 0.45 * math.sin(b), e[2]) for b in (a, a + 2.1, a + 4.2)], [(0.5 * math.cos(b), 0.5 * math.sin(b), 1) for b in (a, a + 2.1, a + 4.2)], 0.19 * (1 - 0.05 * i), r, 1.0, 0.25, rangs=2)
 
 
 def figuier(mb, nom="figuier", h=1.8, n=32):
@@ -417,9 +418,9 @@ def haie(mb, nom, mat="TN_Ram_Haie", fleur=None, W=2.0, h=1.2, e=0.5):
         f = r.random()
         x = r.uniform(0.02, W - 0.02)
         if f < 0.36:
-            q, v = (x, -e / 2 * r.uniform(0.75, 1), r.uniform(0.05, h)), (0, -1, 0.35)
+            q, v = (x, -e / 2 * r.uniform(0.75, 1), 0.05 + (h - 0.05) * r.random() ** 1.35), (0, -1, 0.35)
         elif f < 0.72:
-            q, v = (x, e / 2 * r.uniform(0.75, 1), r.uniform(0.05, h)), (0, 1, 0.35)
+            q, v = (x, e / 2 * r.uniform(0.75, 1), 0.05 + (h - 0.05) * r.random() ** 1.35), (0, 1, 0.35)
         else:
             q, v = (x, r.uniform(-e / 2, e / 2), h * r.uniform(0.92, 1.0)), (0, 0, 1)
         p.append(q)

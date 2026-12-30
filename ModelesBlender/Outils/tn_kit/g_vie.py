@@ -299,8 +299,8 @@ def fort(mb, kind):
             with mb.at(0, 0, 7.2, rz=36 * i):
                 mb.box((-0.45, -2.72, 0), (0.45, -2.2, 0.7), PIERRE)
     elif kind == "Porte":                                                      # porte du fort, arc et bossages
-        mur_arc(mb, 0.0, 5.0, 0.0, 6.0, 0.0, 1.2, 2.8, 2.6, "Plein", PIERRE)
-        pts = arc("Plein", 2.5, 2.6, 2.8, 14)
+        mur_arc(mb, 0.0, 5.0, 0.0, 6.0, 0.0, 1.2, 2.8, 2.6, "Plein", PIERRE, n=21)
+        pts = arc("Plein", 2.5, 2.6, 2.8, 21)
         for i, (a, b) in enumerate(zip(pts, pts[1:])):
             k = 1.28
             o = lambda q: (2.5 + (q[0] - 2.5) * k, 2.6 + (q[1] - 2.6) * k)
@@ -313,8 +313,8 @@ def fort(mb, kind):
         mb.box((-0.05, -0.12, 5.7), (5.05, 0.0, 5.95), GRES)
         mb.box((1.9, -0.06, 4.75), (3.1, 0.0, 5.5), "TN_Marble_White")
     elif kind == "Echauguette":
-        mb.lathe([(0.05, -1.1), (0.55, -0.3), (0.75, 0.0), (0.75, 2.1), (0.85, 2.15), (0.85, 2.25)], PIERRE, seg=12)
-        mb.lathe([(0.80, 2.25), (0.62, 2.70), (0.30, 3.0), (0.0, 3.1)], PIERRE, seg=12, cap0=False)
+        mb.lathe([(0.05, -1.1), (0.55, -0.3), (0.75, 0.0), (0.75, 2.1), (0.85, 2.15), (0.85, 2.25)], PIERRE, seg=28)
+        mb.lathe([(0.80 * math.cos(PI / 2 * i / 7), 2.25 + 0.85 * math.sin(PI / 2 * i / 7)) for i in range(8)], PIERRE, seg=28, cap0=False)
         for i in range(3):
             with mb.at(0, 0, 0, rz=-60 + 60 * i):
                 mb.box((-0.07, -0.76, 0.9), (0.07, -0.68, 1.6), "TN_Plastic_Black")
@@ -340,7 +340,14 @@ def phare(mb):
     mb.lathe([(0.53, 6.95), (0.53, 8.05)], "TN_Glass", seg=12, smooth=False, cap0=False, cap1=False)
     mb.lathe([(0.12, 6.82), (0.12, 7.2), (0.22, 7.3), (0.24, 7.55), (0.20, 7.75), (0.0, 7.8)], "TN_Light_Emissive", seg=12)
     mb.lathe([(0.72, 8.05), (0.70, 8.14), (0.25, 8.55), (0.10, 8.65), (0.10, 8.78), (0.0, 8.85)], "TN_Paint_Red", seg=16)
-    mb.box((-0.42, -1.12, 0.55), (0.42, -0.90, 2.5), "TN_Paint_Blue")
+    for x in (-0.42, 0.34):                                                # porte en planches dans un cadre de pierre
+        mb.box((x, -1.12, 0.55), (x + 0.08, -0.86, 2.42), "TN_Stone_Cut")
+    mb.box((-0.42, -1.12, 2.42), (0.42, -0.80, 2.5), "TN_Stone_Cut")
+    for i in range(5):
+        mb.box((-0.34 + 0.136 * i, -1.075, 0.57), (-0.34 + 0.136 * (i + 1) - 0.004, -0.90, 2.42), "TN_Door_Paint")
+    for z in (0.95, 2.0):
+        mb.box((-0.33, -1.087, z), (0.18, -1.075, z + 0.05), "TN_Metal_Dark")
+    mb.box((0.25, -1.10, 1.42), (0.28, -1.075, 1.56), "TN_Metal_Dark")
     return [ancre("Feu", "light", (0, 0, 7.5))]
 
 

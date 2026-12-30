@@ -4,9 +4,9 @@ R=/c/Users/alike/Documents/GitHub/Tunis-Noir; W=$(cygpath -m $R/ModelesBlender)/
 libre() { powershell.exe -NoProfile -Command "[int]((Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory/1024)" | tr -d '\r'; }
 until mkdir $T/verrou 2>/dev/null; do sleep 2; done; trap "rmdir $T/verrou" EXIT
 for f in ${@:-AWN RUIN SITE LIFE LAND GARAGE PORT TERR FENCE SIGN RAIL BALC SHUT DET STREET PLANT ROOF DOOR WIN SHOP FACADE}; do
-  case $f in DET|LIFE) x=260;; SHOP|RAIL|SIGN) x=200;; *) x=150;; esac; t0=$(date +%s)
-  while :; do for i in $(seq 60); do [ "$(libre)" -ge 3000 ] && break; sleep 15; done
-    TN_GPU=1 "$B" -b --factory-startup -P Outils/planche.py -- $W/$f.blend --sortie=$S --ech=20 --pxm=$x --suite=1 > $T/pl.txt 2>&1
+  case $f in DET|LIFE) x=260 k=2048;; SHOP|RAIL|SIGN) x=200 k=2048;; *) x=150 k=1024;; esac; t0=$(date +%s)
+  while :; do for i in $(seq 60); do [ "$(libre)" -ge 4500 ] && break; sleep 15; done
+    TN_GPU=1 "$B" -b --factory-startup -P Outils/planche.py -- $W/$f.blend --sortie=$S --ech=20 --pxm=$x --tex=$k --suite=1 $PLUS > $T/pl.txt 2>&1
     grep -q "^PLANCHE " $T/pl.txt || { grep "Error" $T/pl.txt; break; }; done
   echo "$(date +%H:%M) $f $(( $(date +%s)-t0 )) s $(grep '^PLANCHES' $T/pl.txt)"; "$P" -X utf8 Outils/planche_toutes.py > /dev/null
 done; "$P" -X utf8 Outils/planche_toutes.py; echo TOUT FINI

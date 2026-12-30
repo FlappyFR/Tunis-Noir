@@ -577,6 +577,13 @@ def _deplier(F):
     _decaler(F)
     F = _rubans(_profils(F))
     _plats(F)
+    nus = {}                                                             # plans qui portent un grand pan d'enduit : ce qui affleure dans le même plan prend la même matière, sinon un linteau ou un angle fait un rectangle collé
+    plan = lambda f, n: (f.m, *np.round(n, 2).tolist(), round(float(f.p[0] @ n) / 0.002))
+    for f in F:
+        if f.uv is None and len(f.p) == 4 and mp.info(f.m)["base"] == "Trim_Enduit" and _rectangle(f.p) and min(np.linalg.norm(f.p[1] - f.p[0]), np.linalg.norm(f.p[2] - f.p[1])) > 0.5:
+            n = _normale(f.p)
+            if abs(n[2]) < 0.05:
+                nus.setdefault(plan(f, n), []).append(f.c["rang"])
     for f in F:
         i = mp.info(f.m)
         g = i["genre"]
@@ -590,7 +597,7 @@ def _deplier(F):
             continue
         if g in ("carte", "scan") or (g in ("tuile", "interieur") and isinstance(f.uv, tuple)):
             if isinstance(f.uv, tuple):
-                f.uv = f.uv[1] if f.m not in ("TN_Bark", "TN_Palm_Bark", "TN_Palm_Trunk") else f.uv[1][:, ::-1] * np.array([1, 1])      # écorce : le haut de la photo suit le tronc
+                f.uv = f.uv[1] if f.m not in ("TN_Bark", "TN_Palm_Bark", "TN_Palm_Trunk") and not (f.m == "TN_Reed" and f.c["forme"] in ("tube", "sweep", "rod")) else f.uv[1][:, ::-1] * np.array([1, 1])      # écorce : le haut de la photo suit le tronc
             else:
                 a, b = _plan(n)
                 f.uv = np.stack([P @ a, P @ b], 1)
@@ -661,7 +668,7 @@ def _deplier(F):
             f.uv, f.m, f.grand = np.stack([P @ a, P @ b], 1), "MUR:" + f.m, True
             out.append(f)
             continue
-        grand = i["classe"] == "mineral" and i["base"] == "Trim_Enduit" and rect and min(d1, d2) > 0.5
+        grand = i["classe"] == "mineral" and i["base"] == "Trim_Enduit" and rect and (min(d1, d2) > 0.5 or f.uv is None and plan(f, n) in nus)
         if grand:                                                        # grande face d'enduit : la matière de mur du palier 1
             nu, nv = max(1, round(d1 / 0.6)), max(1, round(d2 / 0.6))
             a, b = _plan(n)
