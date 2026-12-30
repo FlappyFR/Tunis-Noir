@@ -293,8 +293,8 @@ def fronton(mb, W, kind):
         mb.box((W * 0.75, 0, 0.12), (W, 0.2, 0.40), MUR)
         mb.box((W * 0.25 + 0.18, -0.015, 0.27), (W * 0.75 - 0.18, 0, 0.62), "TN_Tile_Blue")
     elif kind == "Rond":
-        a = arc("Plein", W / 2, 0.12, W * 0.62, 14)
-        mb.slab([(0, 0.12), (W, 0.12), (W, 0.34)] + [(W * 0.5 + W * 0.31, 0.34)] + [p for p in reversed(a) if p[1] > 0.34] + [(W * 0.5 - W * 0.31, 0.34), (0, 0.34)], 0.0, 0.2, MUR)
+        a = arc("Plein", W / 2, 0.34, W * 0.54, 14)                                   # même centre que la moulure : le mur monte jusque sous elle, sans jour
+        mb.slab([(0, 0.12), (W, 0.12), (W, 0.34)] + [(x, max(z, 0.34)) for x, z in reversed(a)] + [(0, 0.34)], 0.0, 0.2, MUR)
         bandeau_arc(mb, W / 2, 0.34, W * 0.52, "Plein", 0.07, -0.05, 0.0, TRIM, n=14)
         with mb.at(W / 2, 0, 0.62, rx=90):
             mb.lathe([(0.2, 0.0), (0.2, 0.03), (0.0, 0.03)], "TN_Tile_Deco", seg=16, smooth=False)

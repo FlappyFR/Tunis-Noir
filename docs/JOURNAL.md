@@ -112,3 +112,6 @@ Les impacts de balles existent déjà dans Unity : on n'y touche pas.
 - **Murs à deux tons** : un linteau ou un angle dans le même plan qu'un grand mur prend maintenant la matière du mur (`finition.py`).
 - **Arcades et claustras** : elles sont elles-mêmes le mur ; le mur d'essai au même endroit les cachait sur les photos. Les fenêtres murées ont maintenant un vrai trou derrière elles.
 - **Limite des tissus** relevée avec l'accord de l'utilisateur : bassine 6 300 / 1 800 / 120 triangles, 1 300 pour auvents, charrettes, kiosque et store.
+- **Page des 913 pièces** : complète, relue catégorie par catégorie. Étiquette « prêt » ou « à refaire » selon l'âge des photos par rapport au modèle (`planche_toutes.py`).
+- **Mémoire** : un rendu de planche prend 1,9 à 2,4 Go. `planches.sh` attend 3,5 Go libres et s'arrête sous 3,3 Go au lieu de lancer quand même.
+- **À reprendre à la prochaine série** : rectangle clair au-dessus de la porte de `ROOF_StairHead_Tiled` ; contour des coupoles blanches encore un peu anguleux.

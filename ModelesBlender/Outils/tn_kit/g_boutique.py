@@ -432,7 +432,7 @@ def etal(mb, kind, W=2.0):
         for i in range(8):
             a, z, R = i * 2.4, 0.6 + 0.19 * i, 0.20 if i % 3 else 0.26
             with mb.at(0.13 * math.cos(a), 0.13 * math.sin(a), z, rz=math.degrees(a)):
-                mb.sweep([(0.05, R * math.cos(2 * PI * k / 12), R * math.sin(2 * PI * k / 12) - R * 0.6) for k in range(12)], 0.06, T[i % 6], seg=7, closed=True)
+                mb.sweep([(0.05, R * math.cos(2 * PI * k / 24), R * math.sin(2 * PI * k / 24) - R * 0.6) for k in range(24)], 0.06, T[i % 6], seg=10, closed=True)
     elif kind == "Paniers":
         for i in range(7):
             with mb.at((i % 3 - 1) * 0.40, (i // 3) * 0.36 - 0.3, 0 if i < 6 else 0.0):
@@ -561,13 +561,13 @@ def meuble(mb, kind):
                 m = ("TN_Croute", "TN_Epice_Curcuma", "TN_Croute", "TN_Epice_Menthe", "TN_Epice_Sel")[(i + k) % 5]
                 if (i + k) % 3 == 0:                                             # petits pains dorés
                     for j in range(3):
-                        mar.pain_rond(mb, -0.625 + i * 0.152, -0.09 + k * 0.06 + j * 0.135, z + 0.012, 0.115, r)
+                        mar.pain_rond(mb, -0.625 + i * 0.152, -0.09 + k * 0.06 + j * 0.135, z + 0.012 + j * 0.05, 0.115, r)
                     continue
                 mb.box((-0.695 + i * 0.152, -0.17 + k * 0.06, z + 0.012), (-0.555 + i * 0.152, 0.24 + k * 0.03, z + 0.018), "TN_Metal_Galva")
                 for j in range(3):
                     for a in range(2):
                         x, y = -0.688 + i * 0.152 + a * 0.066, -0.155 + k * 0.06 + j * 0.128 + r.uniform(-0.004, 0.004)
-                        mb.prism([(x, y), (x + 0.058, y + 0.022), (x + 0.058, y + 0.098), (x, y + 0.076)], z + 0.018, z + 0.046 + 0.008 * (j % 2), m, plane="XY")
+                        mb.prism([(x, y), (x + 0.058, y + 0.022), (x + 0.058, y + 0.098), (x, y + 0.076)], z + 0.018, z + 0.046 + 0.05 * j, m, plane="XY")                      # en gradins : on voit chaque rang de face
     elif kind == "Rayonnage":
         for x in (-0.6, 0.6):                                                    # montants percés en cornière
             for y in (-0.18, 0.15):

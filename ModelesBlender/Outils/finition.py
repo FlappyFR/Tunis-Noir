@@ -583,7 +583,9 @@ def _deplier(F):
         if f.uv is None and len(f.p) == 4 and mp.info(f.m)["base"] == "Trim_Enduit" and _rectangle(f.p) and min(np.linalg.norm(f.p[1] - f.p[0]), np.linalg.norm(f.p[2] - f.p[1])) > 0.5:
             n = _normale(f.p)
             if abs(n[2]) < 0.05:
-                nus.setdefault(plan(f, n), []).append(f.c["rang"])
+                k = plan(f, n)
+                for j in (-1, 0, 1):                                      # deux faces au même endroit tombent parfois de part et d'autre de l'arrondi
+                    nus.setdefault(k[:-1] + (k[-1] + j,), []).append(f.c["rang"])
     for f in F:
         i = mp.info(f.m)
         g = i["genre"]
