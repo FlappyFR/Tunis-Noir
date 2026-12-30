@@ -131,3 +131,4 @@ Les impacts de balles existent déjà dans Unity : on n'y touche pas.
 - **Étape 1, qualité** : `CapacitesRendu`, trois fiches `Resources/Reglages/Lumiere`, `LumiereDuJeu` qui les pose sur URP et rend tout en partant. Forward+, HDR, Linear et DirectX 12 étaient déjà là.
 - **Attend Unity 6.7** (le projet est en 6000.6.12) : rebonds (partie 4), reflets dans l'image (partie 5), AgX, contact précis, DLSS. Un seul endroit les ouvre : `CapacitesRendu`.
 - **Mesures** : dans l'éditeur, en 1920 × 1080, avec et sans, faute de pouvoir construire le jeu pendant que l'éditeur est ouvert. Résultats dans `docs/LUMIERE_MESURES.md`.
+- **Étape 2, tri par la carte graphique** : mesuré, plus lent de 1 à 2 ms sur ce PC, donc coupé. Les deux premières mesures étaient fausses (Unity le refusait en silence) ; l'essai `LumTri` vérifie maintenant qu'il tourne.
