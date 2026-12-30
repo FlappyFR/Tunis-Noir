@@ -71,15 +71,17 @@ public class CielMeteo : MonoBehaviour
         float couvert = EtatMeteo.Passage(55f, 95f, e.nuages), voile = Mathf.Max(couvert, e.brume * 0.85f, e.poussiere * 0.9f), orage = Orageux(e);
 
         // La lumière : sous les nuages, elle vient de partout et ne fait plus d'ombre nette
-        Direct = e.lumiere * (1f - 0.88f * voile);
+        // Couvert : le quart du soleil. Vent de sable : 40 % (docs/LUMIERE.md, partie 2)
+        Direct = e.lumiere * (1f - Mathf.Lerp(0.5455f, 0.123f, e.poussiere) * voile);
         soleil.intensity *= Direct;
-        soleil.shadowStrength = Mathf.Lerp(ombresAvant, 0.25f, voile);
+        soleil.shadowStrength = Mathf.Lerp(Mathf.Lerp(ombresAvant, 0.25f, voile), 0.12f, e.poussiere);
         if (e.poussiere > 0f) soleil.color *= Color.Lerp(Color.white, new Color(1f, 0.66f, 0.36f), e.poussiere);
         Color t = Color.Lerp(Color.white, new Color(0.90f, 0.96f, 1.06f), EtatMeteo.Passage(0.5f, 12f, e.pluie) + couvert * 0.4f);
         t = Color.Lerp(t, new Color(0.92f, 0.86f, 1.08f), orage * 0.7f);
         t = Color.Lerp(t, new Color(1.18f, 0.88f, 0.55f), e.poussiere);
         if (e.neige > 0f) t = Color.Lerp(t, new Color(0.88f, 0.97f, 1.18f), e.neige);
-        float diffus = e.lumiere * Mathf.Lerp(1f, 1.45f, voile) + Eclair * (0.7f - clair * 0.4f);
+        // Couvert : l'ambiance monte à 1,3. Sous la grosse pluie, le ciel est trop épais pour ça
+        float diffus = e.lumiere * Mathf.Lerp(Mathf.Lerp(1f, 1.45f, voile), 2.36f, couvert * (1f - EtatMeteo.Passage(1f, 30f, e.pluie)) * (1f - e.neige)) + Eclair * (0.7f - clair * 0.4f);
         // La nuit, un ciel couvert renvoie un peu la lumière de la ville : on distingue toujours quelqu'un à 15 m
         diffus = Mathf.Lerp(Mathf.Max(diffus, 0.85f), diffus, clair);
         RenderSettings.ambientSkyColor *= t * diffus; RenderSettings.ambientEquatorColor *= t * diffus; RenderSettings.ambientGroundColor *= t * diffus; RenderSettings.ambientLight *= t * diffus;
