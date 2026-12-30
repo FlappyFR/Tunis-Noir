@@ -117,5 +117,8 @@ Les impacts de balles existent déjà dans Unity : on n'y touche pas.
 - **Unity** : ville à recalculer et 228 commerces à essayer quand l'utilisateur ne joue plus (mémoire).
 - **ROOF, SHOP, STREET reconstruites** : 180 pièces sur 180 reçues au contrôle, photos refaites (linteau, coupole verte, oranges, bornes).
 - **L'utilisateur ne vérifie pas les 913 pièces** (trop long). À la place : `docs/Planches_Realistes/SELECTION.html`, 20 pièces à 50 cm et 3 m (`planche_verif.py --choix`) ; chaque remarque s'applique à toutes les pièces du même genre.
-- **Corrigé pièce par pièce, familles à refaire après son avis** (SHOP, LIFE, WIN, DET) : caisse de pastèques, brasero et théière, fenêtre en bulbe, bouteille de gaz, canapé (scan allégé moins fort, 2693 triangles).
-- **À voir** : rectangle d'enduit clair autour de la fenêtre en bulbe (doit prendre la couleur de la façade dans Unity) ; kiosque à journaux vide ; croix de pharmacie photographiée par la tranche.
+- **Notes par agents, à la demande de l'utilisateur** (20 pièces parmi les plus risquées, seuil 11/16 sans zéro) : 8 reçues au premier passage, **14 sur 20 après correction**. Notes dans `docs/Preuves/notes.json`.
+- **Sous la barre** : balcon à claustras 10 et brasero 10 (retouchés après la note, pas renotés), enseigne 10, parasol de paille 9, bougainvillier 9 (plantes gardées), vieux canapé 8.
+- **Corrections communes** : murs percés d'un seul enduit (`finition.py`, `core.py`), clous de porte allégés pour survivre à la simplification, festons arrondis et poteaux reculés, canapé arrondi avant cuisson, kiosque meublé.
+- **13 familles reconstruites** (BALC DOOR WIN FACADE ROOF RAIL SHOP STREET TERR AWN DET LIFE SIGN) : toutes les pièces reçues au contrôle. Photos de la grande page à refaire pour ces familles, sauf AWN et BALC.
+- **Vitre** : trame très légère dans le reflet des photos d'essai, cause pas trouvée (ni l'image de relief, ni l'agrandissement de la photo de rue). À regarder dans Unity.

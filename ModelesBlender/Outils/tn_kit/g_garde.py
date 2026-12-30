@@ -72,7 +72,9 @@ def r_tubes_blancs(S, I, L=SEG):
 
 def r_zellige(S, I, L=SEG):
     S.box((0, -0.07, 0), (L, 0.07, 0.88), MUR)
-    S.box((0.04, -0.082, 0.16), (L - 0.04, -0.07, 0.74), "TN_Tile_Deco_B")
+    S.box((0, -0.080, 0.20), (L, -0.07, 0.80), "TN_Tile_Deco_B")               # carreaux de 10 cm entiers, d'un poteau à l'autre
+    for z in (0.17, 0.80):
+        S.box((0, -0.084, z), (L, -0.07, z + 0.03), "TN_Tile_Blue")           # listel qui ferme le panneau
     S.box((0, -0.10, 0.88), (L, 0.10, 0.95), TRIM)
     S.box((0, -0.075, 0.95), (L, 0.075, RH), "TN_Tile_Blue")
 

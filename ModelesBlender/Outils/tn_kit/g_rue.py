@@ -10,6 +10,7 @@ from mathutils import Vector
 from .aides import brut, cadre, cercle, courbe, fer, pli, rnd_de, volute
 from .core import MB, arc_points
 from . import g_refaits as ref
+from . import marchandises as mar
 from .neuf import Atelier, ancre, teintes
 
 PI = math.pi
@@ -30,6 +31,14 @@ def bandeau(mb, W, h, fond, bord, e=0.10):
         mb.box((-W / 2 + W * i / n + (0.002 if i else 0), -e, 0), (-W / 2 + W * (i + 1) / n - (0.002 if i < n - 1 else 0), 0, h), fond)
     for a, b in (((-W / 2 - 0.02, 0 - 0.02), (W / 2 + 0.02, 0.02)), ((-W / 2 - 0.02, h - 0.02), (W / 2 + 0.02, h + 0.02)), ((-W / 2 - 0.02, 0.02), (-W / 2 + 0.02, h - 0.02)), ((W / 2 - 0.02, 0.02), (W / 2 + 0.02, h - 0.02))):
         mb.box((a[0], -e - 0.015, a[1]), (b[0], 0, b[1]), bord)
+    for i in range(n):                                                    # chaque tôle est tenue par des vis à tête ronde, et le cadre par des équerres
+        xa, xb = -W / 2 + W * i / n + 0.05, -W / 2 + W * (i + 1) / n - 0.05
+        for x in (xa, 0.5 * (xa + xb), xb):
+            for z in (0.05, h - 0.05):
+                mb.dome((x, -e, z), 0.009, "TN_Metal_Galva", normal=(0, -1, 0), h=0.005, seg=6, steps=1, lod_max=0)
+    for x in (-W / 2 - 0.02, W / 2 + 0.02 - 0.09):
+        for z in (-0.02, h + 0.02 - 0.09):
+            mb.box((x, -e - 0.018, z), (x + 0.09, -e - 0.015, z + 0.09), bord, lod_max=0)
     return [_texte(0, -e - 0.002, h / 2, W - 0.2, h - 0.12)]
 
 
@@ -685,6 +694,26 @@ def kiosque(mb, kind):
             mb.quads([tuple(q)], "TN_Shutter_Steel_White")
         mb.lathe([(R * 1.02, 2.1), (R * 1.02, 2.3), (R * 1.45, 2.34), (R * 1.45, 2.42), (R * 0.55, 2.85), (R * 0.5, 2.95), (0.12, 3.2), (0.05, 3.4), (0.0, 3.45)], "TN_Metal_Green", seg=6, smooth=False)
         mb.box((-0.6, -R * 0.87 - 0.35, 0.95), (0.6, -R * 0.87 + 0.05, 1.0), "TN_Metal_White")
+        A, debut = R * math.cos(PI / 6), len(mb.ops)
+        for i in range(6):                                                      # chaque pan : plinthe, corniche, cadre mouluré autour du panneau, tôle rivetée
+            with mb.at(0, 0, 0, rz=60 * i + 30 + 90):
+                mb.box((-0.545, -A - 0.030, 0), (0.545, -A + 0.02, 0.13), "TN_Metal_Green")
+                mb.box((-0.545, -A - 0.034, 0.885), (0.545, -A + 0.02, 0.945), "TN_Metal_Green")
+                for a, b in (((-0.47, 0.20), (0.47, 0.235)), ((-0.47, 0.785), (0.47, 0.82)), ((-0.47, 0.235), (-0.435, 0.785)), ((0.435, 0.235), (0.47, 0.785))):
+                    mb.box((a[0], -A - 0.014, a[1]), (b[0], -A + 0.005, b[1]), "TN_Metal_Green")
+                if i != 4:                                                      # panneau du haut : cadre et traverse
+                    for a, b in (((-0.49, 0.95), (0.49, 0.99)), ((-0.49, 2.05), (0.49, 2.10)), ((-0.49, 1.50), (0.49, 1.54))):
+                        mb.box((a[0], -A - 0.004, a[1]), (b[0], -A + 0.024, b[1]), "TN_Metal_Green")
+        for z in (1.32, 1.66):                                                  # rayons du fond
+            mb.box((-0.50, A - 0.30, z), (0.50, A - 0.05, z + 0.02), "TN_Wood_Planks")
+        r = rnd_de("kiosque")
+        for k, x in enumerate((-0.36, 0.0, 0.36)):                              # piles sur la tablette, journaux debout sur les rayons
+            with mb.at(0, 0, 0, rz=0):
+                mar.journal(mb, x, -R * 0.87 - 0.16, 1.0, k, r, pile=True)
+            for q, z in enumerate((1.34, 1.68)):
+                mar.journal(mb, x + r.uniform(-0.02, 0.02), A - 0.17, z, k + q + 1, r)
+        for op in mb.ops[debut:]:                                               # de loin, le volume du kiosque suffit
+            op[2]["lod_max"] = 0
     elif kind == "Glaces":
         mb.box((-1.0, -0.7, 0.12), (1.0, 0.7, 1.05), "TN_Metal_White")
         mb.box((-1.0, -0.705, 0.3), (1.0, -0.7, 0.85), "TN_Metal_Painted")

@@ -413,11 +413,11 @@ def auvent_poteaux(mb, W, av, mat, h=2.6, pente=0.35, cotes=False):
     n = max(6, round(W * 2.5))
     p = [(0.0, h + pente), (-av * 0.33, h + pente * 0.66), (-av * 0.66, h + pente * 0.33), (-av, h)]
     k = max(2, round(W / 2.2) + 1)
-    toile(mb, 0, W, p, mat, creux=0.05, lambrequin=0.28, feston=round(W * 2), appuis=[(0.05 + (W - 0.1) * i / (k - 1)) / W for i in range(k)])
+    toile(mb, 0, W, p, mat, creux=0.05, lambrequin=0.28, feston=round(W * 2), part=(1.1 if W < 5 else 0.98) if mb.lod == 0 else (0.62 if W < 5 else 0.95), appuis=[(0.05 + (W - 0.1) * i / (k - 1)) / W for i in range(k)])
     for i in range(k):
         x = 0.05 + (W - 0.1) * i / (k - 1)
-        mb.tube((x, -av + 0.02, 0), (x, -av + 0.02, h), 0.025, "TN_Metal_White", step=0.6)
-        mb.box((x - 0.08, -av - 0.06, 0), (x + 0.08, -av + 0.1, 0.012), "TN_Metal_White")
+        mb.tube((x, -av + 0.115, 0), (x, -av + 0.115, h), 0.025, "TN_Metal_White", step=0.6)
+        mb.box((x - 0.08, -av + 0.035, 0), (x + 0.08, -av + 0.195, 0.012), "TN_Metal_White")
         mb.tube((x, -av + 0.02, h - 0.02), (x, 0, h + pente - 0.03), 0.016, "TN_Metal_White", step=0.9)
     mb.tube((0, -av + 0.02, h), (W, -av + 0.02, h), 0.02, "TN_Metal_White", step=0.9)
     mb.tube((0, -0.02, h + pente - 0.02), (W, -0.02, h + pente - 0.02), 0.02, "TN_Metal_White", step=0.9)

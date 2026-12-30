@@ -217,9 +217,13 @@ def build(kit):
     mb = MB()
     with mb.at(0, -0.25, 0):
         rond = lambda pr, n, m: mb.grid([[(q * math.cos(2 * math.pi * j / n), q * math.sin(2 * math.pi * j / n), z) for j in range(n + 1)] for q, z in pr], m, entier=True)
-        rond([(0.128, 0.0), (0.138, 0.004), (0.138, 0.046), (0.132, 0.052), (0.137, 0.062), (0.147, 0.078), (0.15, 0.10), (0.15, 0.40), (0.146, 0.436), (0.133, 0.470), (0.111, 0.498), (0.082, 0.518), (0.05, 0.530), (0.026, 0.534)], 28, "TN_Tank_Plastic")   # pied, corps, dôme embouti
+        rond([(0.128, 0.0), (0.138, 0.004), (0.138, 0.046), (0.132, 0.052), (0.137, 0.062), (0.147, 0.078), (0.15, 0.10), (0.15, 0.262), (0.1535, 0.266), (0.1535, 0.274), (0.15, 0.278), (0.15, 0.40), (0.146, 0.436), (0.133, 0.470), (0.111, 0.498), (0.082, 0.518), (0.05, 0.530), (0.026, 0.534)], 28, "TN_Metal_Painted")   # pied, corps soudé en deux moitiés, dôme embouti
         rond([(0.026, 0.530), (0.026, 0.585), (0.018, 0.590), (0.0005, 0.590)], 12, "TN_Metal_Galva")           # robinet
-        rond([(0.086, 0.512), (0.09, 0.53), (0.09, 0.652), (0.086, 0.66), (0.081, 0.652), (0.081, 0.53)], 24, "TN_Metal_Galva")   # collerette
+        for a0 in (20, 200):                                              # collerette en deux arceaux : on y passe la main, le robinet se voit
+            A = [math.radians(a0 + 140 * j / 10) for j in range(11)]
+            mb.grid([[(q * math.cos(a), q * math.sin(a), z) for a in A] for q, z in ((0.092, 0.508), (0.094, 0.53), (0.094, 0.645), (0.090, 0.66), (0.084, 0.645), (0.084, 0.53))], "TN_Metal_Painted", entier=True)
+        mb.cyl((0.0, 0.0, 0.565), (0.052, 0.0, 0.565), 0.011, "TN_Metal_Brass", seg=8)
+        mb.cyl((0.0, 0.0, 0.588), (0.0, 0.0, 0.612), 0.026, "TN_Metal_Dark", seg=10)      # volant du robinet
     add("GasBottle", mb, ["gas", "balcony_prop", "ground_prop"], dict(placement="floor"))
 
     # --- Éclairage / boîtes / numéros ------------------------------------ #

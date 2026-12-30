@@ -185,8 +185,20 @@ def parasol(mb, mat, R=1.25, h=2.35, carre=False, pied=True, paille=False):
     mb.tube((0, 0, 0 if not pied else 0.1), (0, 0, h), 0.02 if not paille else 0.045, m, step=0.6)
     k = 8 if not carre else 4
     if paille:                                                                  # paillote de plage
-        mb.lathe([(R, h - 0.62), (R * 0.55, h - 0.24), (0.0, h + 0.05)], "TN_Thatch", seg=14, cap0=False)
-        mb.lathe([(0.0, h - 0.03), (R * 0.55, h - 0.30), (R, h - 0.66), (R * 0.99, h - 0.80), (R * 1.03, h - 0.80), (R, h - 0.62)], "TN_Thatch", seg=14, cap0=False, cap1=False)
+        r = rnd_de("paillote")
+        def rang(q0, z0, q1, z1, frange):                                       # une couche de paille : cône, jupe courte, puis des mèches serrées qui se chevauchent
+            mb.lathe([(q1 * 1.004, z1 - 0.035), (q1, z1), (0.5 * (q0 + q1), 0.5 * (z0 + z1) + 0.018), (q0, z0)], "TN_Thatch", seg=32, cap0=False, cap1=False)
+            n = max(24, round(q1 * 105))
+            for j in range(n):
+                c, l = 2 * PI * (j + r.uniform(-0.35, 0.35)) / n, frange * r.choice((0.45, 0.7, 0.85, 1.0, 1.25))
+                d, q = PI / n * r.uniform(1.1, 1.7), q1 * 1.004 + r.uniform(0.001, 0.007)
+                e, t, dc = q + r.uniform(-0.012, 0.016), d * r.uniform(0.15, 0.55), r.uniform(-0.5, 0.5) * d
+                mb.quads([((q * math.cos(c - d), q * math.sin(c - d), z1 - 0.004), (q * math.cos(c + d), q * math.sin(c + d), z1 - 0.004), (e * math.cos(c + dc + t), e * math.sin(c + dc + t), z1 - 0.035 - l), (e * math.cos(c + dc - t), e * math.sin(c + dc - t), z1 - 0.035 - l * r.uniform(0.8, 1.1)))], "TN_Thatch")
+        rang(R * 0.60, h - 0.27, R * 0.98, h - 0.60, 0.13)                       # du bas vers le haut : chaque couche recouvre la suivante
+        rang(R * 0.24, h - 0.07, R * 0.68, h - 0.305, 0.065)
+        rang(0.012, h + 0.05, R * 0.33, h - 0.085, 0.05)
+        n = 22                                                                  # dessous, vu de la serviette
+        mb.grid([[(q * math.cos(-2 * PI * j / n), q * math.sin(-2 * PI * j / n), z) for j in range(n + 1)] for q, z in ((R * 0.985, h - 0.635), (R * 0.55, h - 0.30), (0.03, h - 0.03))], "TN_Thatch", entier=True)
         for i in range(6):
             a = 2 * PI * i / 6
             mb.cyl((0, 0, h - 0.15), (R * 0.95 * math.cos(a), R * 0.95 * math.sin(a), h - 0.62), 0.02, m, seg=5)

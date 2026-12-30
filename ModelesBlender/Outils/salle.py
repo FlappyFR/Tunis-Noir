@@ -146,6 +146,7 @@ def creer():
     bg = next(n for n in nt.nodes if n.type == "BACKGROUND")
     env = nt.nodes.new("ShaderNodeTexEnvironment")
     env.image = bpy.data.images.load(os.path.join(SOURCES, "palermo_sidewalk", "palermo_sidewalk.hdr"))
+    env.interpolation = "Cubic"                                          # agrandie dans une vitre, l'image montrait ses pixels comme une trame de tissu
     mp = nt.nodes.new("ShaderNodeMapping")
     tc = nt.nodes.new("ShaderNodeTexCoord")
     mp.inputs["Rotation"].default_value = (0, 0, math.radians(-20))

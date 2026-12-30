@@ -586,6 +586,17 @@ def _deplier(F):
                 k = plan(f, n)
                 for j in range(-3, 4):                                    # à 6 mm près : _decaler bouge chaque bloc d'un ou deux millimètres
                     nus.setdefault(k[:-1] + (k[-1] + j,), []).append(f.c["rang"])
+    perces = {}                                                          # mur percé (claustra, meneaux) : des bandes étroites, mais un seul enduit ; lues à part, elles montraient une fente à chaque trou
+    for f in F:
+        if f.uv is None and not f.lisse and len(f.p) == 4 and f.c["forme"] == "wall" and mp.info(f.m)["base"] == "Trim_Enduit":
+            n = _normale(f.p)
+            if abs(n[2]) < 0.05:
+                perces.setdefault((f.c["rang"], plan(f, n)), []).append(f)
+    for (rg, k), L in perces.items():
+        Q = np.concatenate([f.p for f in L])
+        if len(L) > 2 and np.ptp(Q[:, 2]) > 0.5 and np.hypot(np.ptp(Q[:, 0]), np.ptp(Q[:, 1])) > 0.5:
+            for j in range(-3, 4):
+                nus.setdefault(k[:-1] + (k[-1] + j,), []).append(rg)
     for f in F:
         i = mp.info(f.m)
         g = i["genre"]

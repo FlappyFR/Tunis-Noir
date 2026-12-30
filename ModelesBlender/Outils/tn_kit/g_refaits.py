@@ -1139,14 +1139,16 @@ def kanoun(mb):
 
     def f(mb):
         r = rnd_de("kanoun")
-        n = 28
+        n = 42
         P = [(0.0, 0.004), (0.118, 0.0), (0.126, 0.010), (0.118, 0.030), (0.098, 0.062), (0.104, 0.086), (0.142, 0.130), (0.174, 0.172), (0.190, 0.205), (0.187, 0.216), (0.174, 0.216), (0.158, 0.186), (0.128, 0.150), (0.0, 0.140)]
-        mb.grid([[(q * math.cos(2 * PI * j / n), q * math.sin(2 * PI * j / n), z + (0.012 * (j % 7 in (0, 1, 2)) if 8 <= i <= 10 else 0.0)) for j in range(n + 1)] for i, (q, z) in enumerate(P)], "TN_Terracotta", entier=True)
-        for i in range(17):                                                   # morceaux de charbon
-            a, q = 2.39996 * i, 0.128 * math.sqrt((i + 0.4) / 17)
-            s = r.uniform(0.034, 0.052)
+        mb.grid([[(q * math.cos(2 * PI * j / n), q * math.sin(2 * PI * j / n), z + (0.0022 * (1 + math.sin(6 * PI * j / n + 0.7)) if 8 <= i <= 10 else 0.0)) for j in range(n + 1)] for i, (q, z) in enumerate(P[:11])], "TN_Terracotta", entier=True)       # bord ondulé au doigt
+        mb.grid([[(q * math.cos(2 * PI * j / n), q * math.sin(2 * PI * j / n), z + b * 0.0022 * (1 + math.sin(6 * PI * j / n + 0.7))) for j in range(n + 1)] for q, z, b in ((0.174, 0.216, 1), (0.167, 0.203, 0.5), (0.156, 0.182, 0))], "TN_Charbon", entier=True)      # paroi noircie par le feu
+        mb.grid([[(q * math.cos(2 * PI * j / 21), q * math.sin(2 * PI * j / 21), z + (r.uniform(-0.004, 0.005) if 0 < i < 4 and j else 0.0)) for j in range(21)] + [(q, 0.0, z)] for i, (q, z) in enumerate([(0.160, 0.188), (0.146, 0.168), (0.120, 0.154), (0.060, 0.150), (0.0, 0.149)])], "TN_Concrete", entier=True)      # lit de cendre
+        for i in range(24):                                                   # morceaux de charbon
+            a, q = 2.39996 * i, 0.128 * math.sqrt((i + 0.4) / 24)
+            s = r.uniform(0.022, 0.050)
             with mb.at(q * math.cos(a), q * math.sin(a), 0.143 + 0.012 * (1 - q / 0.13), rz=r.uniform(0, 360), rx=r.uniform(-25, 25), ry=r.uniform(-25, 25)):
-                tesson(mb, r, s, s * 0.75, s * 0.7, "TN_Charbon" if i % 4 else "TN_Concrete", 5, 0.6, sol=False)
+                tesson(mb, r, s, s * 0.75, s * 0.7, "TN_Charbon" if i % 4 else "TN_Concrete", 7, 0.72, sol=False)
         with mb.at(0.0, 0.0, 0.176, rz=-14):                                   # théière
             mb.lathe([(0.0, 0.002), (0.046, 0.0), (0.056, 0.008), (0.068, 0.028), (0.071, 0.050), (0.064, 0.076), (0.048, 0.098), (0.038, 0.106), (0.041, 0.110), (0.039, 0.114), (0.024, 0.127), (0.010, 0.133), (0.007, 0.138), (0.012, 0.146), (0.010, 0.153), (0.0, 0.156)], E, seg=20, cap0=False, cap1=False)
             bec = [(-0.056, 0.036, 0.018), (-0.074, 0.043, 0.0155), (-0.088, 0.056, 0.0125), (-0.098, 0.074, 0.0105), (-0.107, 0.095, 0.0088), (-0.120, 0.116, 0.0075)]       # bec en col de cygne, rond

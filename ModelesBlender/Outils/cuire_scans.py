@@ -31,7 +31,7 @@ S = {
     "fut": dict(src="barrel_03", tris=640, px=1024),
     "carton": dict(src="cardboard_box_01", tris=280, px=1024),
     "ciment": dict(src="cement_bag", retouche=CIMENT, cage=0.04, tris=98, px=1024),
-    "canape": dict(src="sofa_02", cage=0.03, tris=2900, px=2048),
+    "canape": dict(src="sofa_02", cage=0.03, tris=2900, px=2048, arrondi=2),
     "tele": dict(src="Television_01", effacer=[(.426, .386, .444, .461), (.848, .886, .866, .957), (.152, .288, .183, .352)], cage=0.03, tris=640, px=1024),
     "pneu": dict(src="old_tyre", forme="tore", tris=360, px=1024),
     "ardoise": dict(src="standing_chalkboard_01", tris=440, px=1024),
@@ -41,7 +41,7 @@ S = {
     "chaise_b": dict(src="plastic_monobloc_chair_01", tris=440, px=1024),
     "citron": dict(src="lemon", moyen=0.7, tris=160, px=512), "pomme": dict(src="food_apple_01", moyen=0.7, tris=160, px=512), "figue": dict(src="food_avocado_01", obj=r"^food_avocado_01$", moyen=0.7, tris=150, px=512),
     "oignon": dict(src="yellow_onion", moyen=0.7, tris=160, px=512),
-    "pasteque": dict(src="food_lime_01", rayures=9, tris=140, px=512), "pain": dict(src="hamburger_buns", obj=r"_02$", tris=84, px=256),
+    "pasteque": dict(src="food_lime_01", rayures=9, tris=640, px=1024), "pain": dict(src="hamburger_buns", obj=r"_02$", tris=84, px=256),
     "ballon": dict(src="dirty_football", tris=320, px=1024), "pot_a": dict(src="ceramic_vase_01", tris=240, px=512), "pot_b": dict(src="ceramic_vase_02", tris=240, px=512), "pot_c": dict(src="ceramic_vase_04", tris=240, px=512),
     "pot_bleu": dict(src="antique_ceramic_vase_01", tris=360, px=1024), "jerrican": dict(src="plastic_jerrycan", tris=460, px=1024), "balai": dict(src="wooden_broom", obj=r"^wooden_broom(_handle)?$", forme="voxel", grain=0.0045, cage=0.012, miette=0.0, tris=420, px=1024),
     "canon": dict(src="cannon_01", tris=2400, px=2048, miette=0.02), "panier": dict(src="wicker_basket_01", forme="voxel", grain=0.013, cage=0.020, miette=0.0, tris=460, px=1024), "panier_b": dict(src="wicker_basket_02", obj=r"_base$", tris=360, px=1024),
@@ -287,6 +287,10 @@ def un(nom):
         bpy.ops.object.join()
     haut = bpy.context.view_layer.objects.active
     bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+    if c.get("arrondi"):                                                # modèle de départ trop anguleux : arrondi avant de cuire
+        m = haut.modifiers.new("arrondi", "SUBSURF")
+        m.levels = m.render_levels = c["arrondi"]
+        bpy.ops.object.modifier_apply(modifier="arrondi")
     P = np.array([v.co for v in haut.data.vertices])
     d = Vector((-(P[:, 0].min() + P[:, 0].max()) / 2, -(P[:, 1].min() + P[:, 1].max()) / 2, -P[:, 2].min()))
     haut.data.transform(__import__("mathutils").Matrix.Translation(d))

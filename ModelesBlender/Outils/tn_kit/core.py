@@ -966,6 +966,8 @@ class MB:
         streak = [(hx, hz, hw, min(STREAK_LEN, hz)) for hx, hz, hw, hh_ in holes if hz > 0.05]
         cuts = [] if self.mode == "collision" else sorted(
             {c for c in [DAMP_CUT] + [hz - L for _, hz, _, L in streak] if 0.05 < c < h - 0.05})
+        if len(holes) > 3 and self.mode != "collision" and self.lod == 0 and mat == "TN_WallPaint":                     # claustra : les bandes se coupent aux mêmes hauteurs, leurs bords se soudent et le raccord disparaît
+            cuts = sorted({*cuts, *[c for _, hz, _, hh_ in holes for c in (hz, hz + hh_) if 0.05 < c < h - 0.05]})
         rects = []
         for xa, xb in zip(xs, xs[1:]):
             if xb - xa < 1e-6:

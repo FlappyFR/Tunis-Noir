@@ -153,6 +153,7 @@ def build_balconies(kit):
         mb.wall(W, holes, mat="TN_WallPaint", h=hm, t=t, y0=-D)
         mb.box((0, -D + t, 0), (t, 0, hm), "TN_WallPaint")
         mb.box((W - t, -D + t, 0), (W, 0, hm), "TN_WallPaint")
+        mb.box((-0.012, -D - 0.014, -0.012), (W + 0.012, -D + 0.01, 0.045), "TN_Plaster_Trim")       # bandeau : couvre le joint entre le muret et la dalle
         mb.box((-0.02, -D - 0.03, hm), (W + 0.02, -D + t + 0.02, hm + 0.06), "TN_Plaster_Trim")
         for x0 in (-0.02, W - t - 0.02):
             mb.box((x0, -D + t + 0.02, hm), (x0 + t + 0.04, 0, hm + 0.06), "TN_Plaster_Trim")
