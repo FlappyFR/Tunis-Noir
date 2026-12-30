@@ -14,7 +14,7 @@ S = os.path.join(R, "Sources")
 LUM = np.array([0.2126, 0.7152, 0.0722], F)
 # nom -> (source, taille m, profondeur mm, rugosité moyenne ou None, neutre, réglages)
 T = {
-    "Brick": ("Anc_Brick", 1.5, 10, None, 0, dict(sat=0.7)), "Brick_Old": ("Anc_Brick_Old", 1.2, 16, None, 0, dict(sat=0.7)),
+    "Brick": ("Tas_Brique_Stries", 0.9, 9, 0.90, 0, dict(brique=1)), "Brick_Old": ("Anc_Brick_Old", 1.2, 16, None, 0, dict(sat=0.7)),
     "Wall_Peeling": ("cracked_concrete_wall", 1.4, 9, None, 0, {}), "Wall_Damaged": ("damaged_plaster", 1.85, 14, None, 0, dict(sat=0.8)),
     "Stone_Rubble": ("Anc_Stone_Rubble", 2.0, 40, None, 0, dict(sat=0.8)), "Stone_Cladding": ("Anc_Stone_Cladding", 1.9, 12, None, 0, {}),
     "Marble_Dark": ("Anc_Marble_Dark", 1.6, 0.2, 0.24, 0, {}), "Granite": ("Anc_Granite", 1.0, 0.2, 0.32, 0, {}),
@@ -23,7 +23,7 @@ T = {
     "Tile_Cement": ("Tiles131", 1.5, 1.5, 0.45, 0, {}), "Tile_Checker": ("Anc_Tile_Checker", 1.6, 2.0, 0.30, 0, {}), "Tile_Facade": ("Anc_Tile_Facade", 2.0, 4, 0.40, 0, {}), "Tile_Sky": ("Anc_Tile_Sky", 1.0, 2.0, 0.20, 0, {}),
     "Roof_Clay": ("clay_roof_tiles_02", None, 45, 0.82, 0, {}), "Roof_Glazed": ("clay_roof_tiles_02", None, 45, 0.30, 1, {}), "Terracotta": ("Anc_Terracotta", 0.6, 1.2, 0.80, 1, {}),
     "Shutter_Steel": ("painted_metal_shutter", 2.0, 14, 0.48, 1, {}), "Shutter_Rusty": ("rusted_shutter", 1.8, 14, 0.75, 0, {}),
-    "Corrugated": ("corrugated_iron", 1.12, 18, None, 0, {}), "Corrugated_Old": ("rusty_corrugated_iron", None, 18, 0.75, 0, {}),
+    "Corrugated": ("corrugated_iron", 1.12, 18, None, 0, {}), "Corrugated_Old": ("corrugated_iron", 1.12, 18, None, 0, dict(rouillee=1)),
     "Grille_Curtain": ("Anc_Grille_Curtain", 0.4, 2, 0.45, 1, {}), "Fence_Mesh": ("Anc_Fence_Mesh", 0.6, 3, 0.5, 0, {}), "Fence_Welded": ("Anc_Fence_Welded", 1.0, 3, 0.5, 1, {}),
     "Roof_Membrane": ("bitumen", 4.0, 4, 0.88, 0, {}), "Solar_Panel": ("Anc_Solar_Panel", 1.3, 0.5, 0.14, 0, {}), "Rubber": ("Anc_Rubber", 0.75, 0.6, 0.80, 1, {}),
     "Fabric_Canvas": ("Anc_Fabric_Canvas", 0.4, 0.6, 0.90, 1, {}), "Fabric_Stripes": ("Anc_Fabric_Stripes", 1.0, 0.6, 0.90, 0, {}), "Fabric_Check": ("Anc_Fabric_Check", 0.5, 0.6, 0.92, 0, dict(sat=0.62)), "Fabric_Check_Blue": ("Anc_Fabric_Check_Blue", 0.5, 0.6, 0.92, 0, dict(sat=0.42)),
@@ -89,6 +89,52 @@ def une(nom):
         k.c = (np.repeat((np.clip(l / m, 0.12, 1.7) * 0.62)[..., None], 3, -1) * (1 - rouille[..., None]) + k.c * rouille[..., None]).astype(F)
         k.p = 1 - rouille
     k.c = k.c * (0.95 + 0.10 * z)[..., None]
+    if o.get("rouillee"):                                                # vieille tôle : galvanisé terni, rouille par plaques qui coule dans le creux des ondes
+        q = source(S, "rust_coarse_01", H, W, px, 1.6, taille_m=0.9, periode=(False, False))
+        g, m2 = bruit(H, W, W / 3, 4, 71), bruit(H, W, W / 24, 5, 72)
+        coule = bruit(H // 16, W, W / 40, 4, 73)
+        coule = np.repeat(coule, 16, 0)[:H]                              # étiré dans le sens de l'eau
+        t = pas(0.47, 0.66, 0.50 * g + 0.26 * m2 + 0.24 * coule)
+        zinc = k.c * np.array([0.60, 0.60, 0.585], F)
+        rq = q.c * np.array([1.0, 0.86, 0.78], F) * (0.65 + 0.6 * m2)[..., None]
+        halo = pas(0.36, 0.55, 0.50 * g + 0.26 * m2 + 0.24 * coule) * 0.45                # autour, le zinc jaunit
+        zinc = zinc * (1 - halo[..., None]) + zinc * np.array([1.0, 0.72, 0.48], F) * halo[..., None]
+        k.c = (zinc * (1 - t[..., None]) + rq * t[..., None]).astype(F)
+        k.r = np.clip(0.55 + 0.33 * t + 0.10 * (z - 0.5), 0.2, 0.96).astype(F)
+        k.n = k.n * (1 - 0.35 * t[..., None]) + q.n * 0.35 * t[..., None]
+        k.n = (k.n / np.linalg.norm(k.n, axis=-1, keepdims=True)).astype(F)
+    if o.get("brique"):                                                  # brique creuse rouge de 30 x 15, un rang sur deux décalé, mortier gris qui bave, terre cuite plus ou moins cuite
+        k0 = source(S, src, H, W, px, prof, taille_m=tx, periode=(True, True))      # déjà raccordée d'un bord à l'autre : pas de fondu, il traversait un rang
+        k.c, k.n, k.h, k.r, k.o = k0.c, k0.n, k0.h, k0.r.copy(), k0.o
+        nx, ny = 3, 4
+        bw, bh = W // nx, H // ny
+        for v in range(1, ny, 2):
+            for c_ in ("c", "n", "h", "r", "o"):
+                a = getattr(k, c_)
+                a[v * bh:(v + 1) * bh] = np.roll(a[v * bh:(v + 1) * bh], bw // 2, 1)
+        y, x = np.meshgrid(np.arange(H), np.arange(W), indexing="ij")
+        v = np.minimum(y // bh, ny - 1)
+        u = (x + (v % 2) * (W - bw // 2)) % W
+        n_ = u // bw
+        h_ = lambda q: np.random.default_rng(q).random((ny, nx + 1)).astype(F)[v, n_]
+        teinte = np.array([[0.34, 0.130, 0.072], [0.37, 0.155, 0.088], [0.29, 0.105, 0.060]], F)[(h_(5) * 2.99).astype(int)]
+        lum = k.c @ LUM
+        k.c = teinte * (lum / lum.mean() * (0.86 + 0.28 * h_(6)) * (0.86 + 0.28 * bruit(H, W, W / 7, 5, 85)))[..., None]
+        dx, dy = np.minimum(u % bw, bw - u % bw) / px * 1000, np.minimum(y % bh, bh - y % bh) / px * 1000
+        g = bruit(H, W, W / 30, 4, 81)
+        d = np.minimum(dx, dy) - 3.0 - 9.0 * g                           # demi-joint de 3 à 12 mm, bord irrégulier
+        j = 1 - pas(-1.0, 1.6, d)
+        m = source(S, "brushed_concrete", H, W, px, 2.0, taille_m=1.2, periode=(False, False))
+        ml = m.c @ LUM
+        mort = np.array([0.40, 0.375, 0.335], F) * (ml / ml.mean() * (0.88 + 0.24 * fin))[..., None]
+        bave = pas(0.60, 0.80, bruit(H, W, W / 9, 5, 83)) * pas(40.0, 5.0, np.minimum(dx, dy)) * 0.65      # bavures de mortier et poussière de ciment
+        j = np.maximum(j, bave)
+        k.c = (k.c * (1 - j[..., None]) + mort * j[..., None]).astype(F)
+        k.h = (np.where(np.minimum(dx, dy) < 14, np.maximum(k.h, np.median(k.h) - 0.0), k.h) * (1 - j) + (np.median(k.h) - 3.0 + 5.0 * (g - 0.5) + 2 * bave) * j).astype(F)
+        k.o = np.clip(k.o * (1 - j) + j * 0.92, 0, 1).astype(F)
+        gx, gy = np.gradient(k.h, axis=1) * px / 1000, np.gradient(k.h, axis=0) * px / 1000
+        nn = np.stack([-gx, gy, np.ones_like(gx)], -1)
+        k.n = (nn / np.linalg.norm(nn, axis=-1, keepdims=True)).astype(F)
     if nom in ("Corrugated", "Fence_Mesh", "Grille_Curtain"):
         k.m = np.clip(1.15 - 2.2 * (k.c.max(-1) - k.c.min(-1)) / (k.c.max(-1) + 1e-4), 0, 1) * 0.85
     if o.get("carreaux"):                                                # faïence peinte à la main : bleu cobalt profond, chaque carreau a sa cuisson, quelques-uns sont passés, joints encrassés

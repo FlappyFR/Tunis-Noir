@@ -1,22 +1,22 @@
 {
  "nom": "Corrugated_Old",
  "taille_m": [
-  2.0,
-  2.0
+  1.12,
+  1.12
  ],
  "pixels": [
   2048,
   2048
  ],
- "pixels_par_m_2k": 1024,
- "profondeur_mm": 19.3,
+ "pixels_par_m_2k": 1829,
+ "profondeur_mm": 18.9,
  "clarte": {
-  "moyenne": 52
+  "moyenne": 95
  },
  "rugosite": {
-  "moyenne": 0.82,
-  "p5": 0.72,
-  "p95": 0.93
+  "moyenne": 0.73,
+  "p5": 0.5,
+  "p95": 0.91
  },
  "cartes": [
   "Couleur",
@@ -26,7 +26,7 @@
   "Rugosite"
  ],
  "sources": [
-  "rusty_corrugated_iron"
+  "corrugated_iron"
  ],
  "note": ""
 }

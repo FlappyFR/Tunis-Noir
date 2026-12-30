@@ -115,7 +115,7 @@ def roller_parts(asm, x0, x1, ztop, zbot, y, box, guides, slat_mat="TN_Shutter_S
         b.box((bx0, by0, bz0), (bx1, by1, bz1), cm)
     g = asm.part("Guides", collision=None)
     for gx0, gx1 in guides:
-        g.box((gx0, y - 0.02, zbot), (gx1, y + depth + 0.02, ztop), DARK)
+        g.box((gx0, y - 0.02, zbot), (gx1, y + depth + 0.02, ztop), slat_mat if slat_mat == "TN_Shutter_PVC" else DARK)
     ax_y, ax_z = (by0 + by1) / 2, (bz0 + bz1) / 2
     L = x1 - x0
     run = ztop - zbot - 0.05
@@ -155,7 +155,7 @@ def roller_parts(asm, x0, x1, ztop, zbot, y, box, guides, slat_mat="TN_Shutter_S
     bar = asm.part("BottomBar", pivot=(x0, y, zfinal), collision=None,
                    motion=dict(type="slide", axis="Z", min=0, max=round(run, 3), coupled="Curtain"))
     if bottom_fn is None:
-        bar.box((x0, y - 0.005, zfinal), (x1, y + depth + 0.01, zfinal + 0.05), DARK)
+        bar.box((x0, y - 0.005, zfinal), (x1, y + depth + 0.01, zfinal + 0.05), slat_mat if slat_mat == "TN_Shutter_PVC" else DARK)
         if lock:
             cx = (x0 + x1) / 2
             bar.box((cx - 0.05, y - 0.015, zfinal + 0.01), (cx + 0.05, y - 0.005, zfinal + 0.04), DARK)

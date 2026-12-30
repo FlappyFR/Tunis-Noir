@@ -25,10 +25,16 @@ def muree(mb, oid, kind):
                 mb.box((x, 0.03, h - 0.06), (x + w / max(2, int(w / 0.3)) - 0.012, 0.13, h - r.uniform(0.0, 0.03)), "TN_Brick")
     elif kind == "Block":
         mb.box((0, 0.02, 0), (w, 0.17, h), "TN_Concrete")
-        for i in range(int(h / 0.21)):                                          # joints qui bavent
-            z = 0.2 + i * 0.21
-            if z < h - 0.05:
-                mb.box((0, 0.008, z), (w, 0.02, z + 0.018), "TN_Plaster_Patch")
+        rangs = max(1, round(h / 0.21))
+        e = h / rangs
+        for i in range(rangs):                                                  # parpaings posés en quinconce : joints couchés, joints debout, mortier qui bave
+            if i:
+                mb.box((0, 0.010 + r.uniform(0, 0.004), i * e - r.uniform(0.007, 0.012)), (w, 0.02, i * e + r.uniform(0.006, 0.010)), "TN_Plaster_Patch")
+            x = 0.20 if i % 2 else 0.40
+            while x < w - 0.06:
+                l, y = r.uniform(0.006, 0.010), 0.0135 + r.uniform(0, 0.003)
+                mb.quads([((x - l, y, i * e + 0.006), (x + l, y, i * e + 0.006), (x + l * r.uniform(0.7, 1.3), y, (i + 1) * e - 0.006), (x - l * r.uniform(0.7, 1.3), y, (i + 1) * e - 0.006))], "TN_Plaster_Patch")
+                x += 0.40
     elif kind == "Planks":
         z = 0.02
         while z < h - 0.12:
@@ -143,7 +149,10 @@ def genoise(mb, W):
         for i in range(n):
             x = (i + (0.5 if k else 0.25)) * W / n
             A = [(x + 0.066 * math.cos(PI + PI * q / 4), z + 0.060 + 0.060 * math.sin(PI + PI * q / 4)) for q in range(5)]      # tuile canal vue par le bout, bourrée de mortier
-            mb.raw([(u, -s, v) for u, v in A] + [(u, 0.0, v) for u, v in A], [(q, q + 5, q + 6, q + 1) for q in range(4)] + [tuple(range(5))], ["TN_Terracotta"] * 4 + ["TN_Concrete"])
+            B = [(x + (u - x) * 0.74, z + 0.060 + (v - z - 0.060) * 0.72) for u, v in A]      # l'épaisseur de terre cuite se voit, le mortier est au fond
+            mb.raw([(u, -s, v) for u, v in A] + [(u, 0.0, v) for u, v in A] + [(u, -s, v) for u, v in B] + [(u, -s + 0.022, v) for u, v in B],
+                   [(q, q + 5, q + 6, q + 1) for q in range(4)] + [(q, q + 1, q + 11, q + 10) for q in range(4)] + [(q + 10, q + 11, q + 16, q + 15) for q in range(4)] + [(15, 16, 17, 18, 19)],
+                   ["TN_Terracotta"] * 12 + ["TN_Plaster_Patch"])
 
 
 def auvent_vert(mb, W):
@@ -151,9 +160,8 @@ def auvent_vert(mb, W):
     mb.box((0, -0.10, 0.0), (W, 0, 0.06), TRIM)
     brut(mb, [(0, -0.30, 0.05), (W, -0.30, 0.05), (W, 0, 0.30), (0, 0, 0.30), (0, -0.30, 0.09), (W, -0.30, 0.09), (W, 0, 0.36), (0, 0, 0.36)],
          [(0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (2, 3, 7, 6), (1, 2, 6, 5), (0, 4, 7, 3)], "TN_Glaze_Green")
-    n = round(W / 0.2)
-    for i in range(n):
-        mb.cyl(((i + 0.5) * W / n, -0.31, 0.075), ((i + 0.5) * W / n, -0.02, 0.33), 0.035, "TN_Glaze_Green", seg=6)
+    from .aides import tuiles_canal
+    tuiles_canal(mb, W, (-0.315, 0.072), (-0.01, 0.335), "TN_Glaze_Green", pas=0.165, rangs=2, R=0.056, graine="vert")
 
 
 def merlons(mb, kind, frise=True, W=1.0):
@@ -210,10 +218,11 @@ def frise(mb, W, kind):
                 rr = 0.105 if k % 2 == 0 else 0.066
                 p.append((cx + rr * math.cos(PI * k / 8), 0.15 + rr * math.sin(PI * k / 8)))
             mb.slab(p, -0.029, -0.02, "TN_Tile_Green")
-            mb.cyl((cx, -0.034, 0.15), (cx, -0.02, 0.15), 0.035, "TN_Tile_Yellow", seg=8)
+            mb.cyl((cx, -0.034, 0.15), (cx, -0.02, 0.15), 0.035, "TN_Tile_Yellow", seg=16)
         else:                                                                 # Vagues
-            v = [(cx - 0.125 + 0.25 * t / 8, 0.15 + 0.06 * math.sin(2 * PI * t / 8)) for t in range(9)]
-            fer(mb, v, 0.035, "TN_Tile_Blue", y=-0.024, d=0.01)
+            if i == 0:                                                        # une seule vague d'un bout à l'autre, à fleur des carreaux
+                m = 14 * n
+                fer(mb, [(W * t / m, 0.15 + 0.06 * math.sin(2 * PI * t / 14)) for t in range(m + 1)], 0.035, "TN_Tile_Blue", y=-0.021, d=0.006)
 
 
 # --- panneaux de céramique et médaillons -------------------------------------- #
@@ -299,27 +308,27 @@ def fronton(mb, W, kind):
         mb.box((W * 0.75, 0, 0.12), (W, 0.2, 0.40), MUR)
         mb.box((W * 0.25 + 0.18, -0.015, 0.27), (W * 0.75 - 0.18, 0, 0.62), "TN_Tile_Blue")
     elif kind == "Rond":
-        a = arc("Plein", W / 2, 0.34, W * 0.54, 14)                                   # même centre que la moulure : le mur monte jusque sous elle, sans jour
+        a = arc("Plein", W / 2, 0.34, W * 0.54, 28)                                   # même centre que la moulure : le mur monte jusque sous elle, sans jour
         mb.slab([(0, 0.12), (W, 0.12), (W, 0.34)] + [(x, max(z, 0.34)) for x, z in reversed(a)] + [(0, 0.34)], 0.0, 0.2, MUR)
-        bandeau_arc(mb, W / 2, 0.34, W * 0.52, "Plein", 0.07, -0.05, 0.0, TRIM, n=14)
+        bandeau_arc(mb, W / 2, 0.34, W * 0.52, "Plein", 0.07, -0.05, 0.0, TRIM, n=28)
         with mb.at(W / 2, 0, 0.62, rx=90):
-            mb.lathe([(0.2, 0.0), (0.2, 0.03), (0.0, 0.03)], "TN_Tile_Deco", seg=16, smooth=False)
+            mb.lathe([(0.2, 0.0), (0.2, 0.03), (0.0, 0.03)], "TN_Tile_Deco", seg=36, smooth=False)
     elif kind == "Triangle":
         mb.slab([(0, 0.12), (W, 0.12), (W / 2, 0.12 + W * 0.26)], 0.0, 0.2, MUR)
-        for s in (0, 1):
-            p0, p1 = ((0, -0.05, 0.16), (W / 2, -0.05, 0.16 + W * 0.26)) if s == 0 else ((W, -0.05, 0.16), (W / 2, -0.05, 0.16 + W * 0.26))
-            mb.beam(p0, p1, 0.10, 0.12, TRIM)
+        t = 0.068                                                              # les deux rampants, d'un seul morceau : ils se rejoignent en onglet au sommet
+        for a, b, y0, y1 in ((-t, t, -0.10, 0.0), (t * 0.35, t, -0.13, -0.10)):
+            mb.slab([(0, 0.16 + a), (W / 2, 0.16 + W * 0.26 + a), (W, 0.16 + a), (W, 0.16 + b), (W / 2, 0.16 + W * 0.26 + b), (0, 0.16 + b)], y0, y1, TRIM)
     elif kind == "Volutes":
         for s in (1, -1):
             c = W / 2
-            pts = [(c - s * (W / 2 - 0.05), 0.12)] + [(c - s * (W * 0.42 - W * 0.32 * t), 0.14 + 0.62 * t ** 1.8) for t in [k / 8 for k in range(9)]]
+            pts = [(c - s * (W / 2 - 0.05), 0.12)] + [(c - s * (W * 0.42 - W * 0.32 * t), 0.14 + 0.62 * t ** 1.8) for t in [k / 16 for k in range(17)]]
             fer(mb, pts, 0.10, TRIM, y=0.02, d=0.18)
-            fer(mb, volute(c - s * (W * 0.10 + 0.02), 0.70, 0.11, s, 1.4, 90, 12), 0.05, TRIM, y=-0.0, d=0.2)
+            fer(mb, volute(c - s * (W * 0.10 + 0.02), 0.70, 0.11, s, 1.4, 90, 24), 0.05, TRIM, y=-0.0, d=0.2)
         mb.slab([(W * 0.08, 0.12), (W * 0.92, 0.12)] + [(W / 2 + (W * 0.42 - W * 0.32 * t), 0.12 + 0.60 * t ** 1.8) for t in [k / 6 for k in range(7)]]
                 + [(W / 2 - (W * 0.42 - W * 0.32 * t), 0.12 + 0.60 * t ** 1.8) for t in [k / 6 for k in range(6, -1, -1)]], 0.02, 0.2, MUR)
 
         with mb.at(W / 2, 0.1, 0.72):
-            mb.lathe([(0.10, 0), (0.12, 0.05), (0.05, 0.10), (0.11, 0.20), (0.12, 0.28), (0.05, 0.36), (0.0, 0.40)], TRIM, seg=12)
+            mb.lathe([(0.10, 0), (0.12, 0.02), (0.12, 0.05), (0.07, 0.075), (0.045, 0.10), (0.055, 0.125), (0.095, 0.16), (0.118, 0.205), (0.120, 0.25), (0.100, 0.295), (0.060, 0.330), (0.028, 0.355), (0.020, 0.385), (0.0, 0.40)], TRIM, seg=24)
 
 
 # --- pilastres et colonnes ------------------------------------------------------- #
@@ -377,9 +386,12 @@ def colonne(mb, kind, h=3.0, r=0.14):
                 else:
                     mb.cyl((0, 0, 0.26), (0, 0, h - 0.46), r, pierre, seg=14)
                 mb.lathe([(r, h - 0.46), (r * 1.2, h - 0.44), (r * 1.2, h - 0.41), (r * 1.02, h - 0.38), (r * 1.15, h - 0.28), (r * 1.62, h - 0.16)], TRIM, seg=14, cap0=False, cap1=False)
-                for k in range(4):                                             # feuilles du chapiteau hafside
-                    with mb.at(0, 0, 0, rz=45 + 90 * k):
-                        mb.box((r * 1.05, -0.03, h - 0.38), (r * 1.55, 0.03, h - 0.17), TRIM)
+                from .aides import feuille
+                for k in range(8):                                             # chapiteau hafside : quatre grandes feuilles aux angles, quatre petites entre elles
+                    g = k % 2 == 1
+                    with mb.at(0, 0, 0, rz=45 * k):
+                        with mb.at(0, -r * (1.04 if g else 1.02), h - 0.39):
+                            feuille(mb, 0.13 if g else 0.10, 0.215 if g else 0.15, 0.115 if g else 0.060, TRIM)
     mb.box((-L, -0.24, h - 0.16), (L, 0.24, h), TRIM if kind != "Beton" else "TN_Concrete")
 
 
@@ -521,12 +533,10 @@ def casquette(mb, W, D, mat="TN_Roof_Clay", consoles=2, bois=True):
     p = 0.42
     z1 = D * p
     brut(mb, [(0, -D, 0), (W, -D, 0), (W, 0, z1), (0, 0, z1), (0, -D, 0.05), (W, -D, 0.05), (W, 0, z1 + 0.05), (0, 0, z1 + 0.05)],
-         [(0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (2, 3, 7, 6), (1, 2, 6, 5), (0, 4, 7, 3)], mat)
-    n = max(4, round(W / 0.19))
-    t = "TN_Terracotta" if mat == "TN_Roof_Clay" else mat
-    for i in range(n):
-        x = (i + 0.5) * W / n
-        mb.cyl((x, -D - 0.02, 0.055), (x, -D * 0.72, 0.055 + D * 0.28 * p), 0.052, t, seg=6)
+         [(0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (2, 3, 7, 6), (1, 2, 6, 5), (0, 4, 7, 3)], "TN_Terracotta" if mat == "TN_Roof_Clay" else "TN_Glaze_Green")
+    from .aides import tuiles_canal
+    t = "TN_Terracotta" if mat == "TN_Roof_Clay" else "TN_Glaze_Green"
+    tuiles_canal(mb, W, (-D - 0.02, 0.048), (-0.005, 0.048 + (D + 0.015) * p), t, pas=0.175, rangs=3 if W < 2.5 else 2, R=0.062, graine=t)
     m = "TN_Wood_Dark" if bois else TRIM
     for i in range(consoles):
         x = 0.12 + (W - 0.24) * i / max(1, consoles - 1)

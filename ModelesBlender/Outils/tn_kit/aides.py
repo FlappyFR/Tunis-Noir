@@ -299,6 +299,32 @@ def coussin(mb, w, h, e, mat, k=2.6, n=8, rentre=0.05):
     mb.grid(f(1), mat)
 
 
+def feuille(mb, w, h, avance, mat, thick=0.008):
+    """Feuille d'acanthe debout devant y = 0, pied en z = 0 : nervure, bords ondulés, pointe qui s'enroule vers l'avant."""
+    R = [(0.0, 0.80, 0.0), (0.22, 1.0, 0.12), (0.45, 0.88, 0.20), (0.66, 0.96, 0.38), (0.84, 0.66, 0.66), (0.96, 0.36, 0.92), (0.93, 0.12, 1.0)]
+    mb.grid([[(w / 2 * b * e, -avance * c - 0.12 * w * (1 - abs(e)), h * t) for e in (-1, -0.5, 0, 0.5, 1)] for t, b, c in R], mat, thick=thick)
+
+
+def tuiles_canal(mb, W, bas, haut, mat, pas=0.19, rangs=2, R=0.066, graine="tuiles"):
+    """Vraies tuiles creuses en rangs qui se recouvrent, de bas = (y, z) à haut = (y, z), sur la largeur W."""
+    r = rnd_de(f"{graine}{W}")
+    n = max(3, round(W / pas))
+    dy, dz = haut[0] - bas[0], haut[1] - bas[1]
+    L = math.hypot(dy, dz)
+    ny, nz = -dz / L, dy / L                                              # perpendiculaire au pan, vers le haut
+    if nz < 0:
+        ny, nz = -ny, -nz
+    for k in range(rangs):
+        a, b = max(0.0, k / rangs - (0.05 / L if k else 0)), (k + 1) / rangs
+        for i in range(n):
+            x, d, s = (i + 0.5) * W / n, r.uniform(-0.012, 0.012) * (k > 0), r.uniform(-0.005, 0.005) * (0 < i < n - 1)
+            q = min(R, W / n * 0.42)
+            rows = []
+            for t, q_, e in ((a + d / L, q, 0.014), (b, q * 0.82, 0.002)):
+                rows.append([(x + s * (t - a) + q_ * math.cos(math.pi * j / 5), bas[0] + dy * t + ny * (e + q_ * 0.85 * math.sin(math.pi * j / 5)), bas[1] + dz * t + nz * (e + q_ * 0.85 * math.sin(math.pi * j / 5))) for j in range(6)])
+            mb.grid(rows, mat, thick=0.010 if k == 0 else 0.0)
+
+
 def souple(pts, n=6):
     """Courbe sans coude qui passe par tous les points (tuyau, câble, profil)."""
     P = [tuple(2 * a - b for a, b in zip(pts[0], pts[1]))] + [tuple(p) for p in pts] + [tuple(2 * a - b for a, b in zip(pts[-1], pts[-2]))]
