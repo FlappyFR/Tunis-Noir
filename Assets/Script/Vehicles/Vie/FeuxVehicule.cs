@@ -363,6 +363,7 @@ public class FeuxVehicule : MonoBehaviour
         {
             if (n <= 0f) return;
             l = new GameObject("Faisceau").AddComponent<Light>();
+            GroupesLumiere.Mettre(l, GroupesLumiere.Tous);
             l.transform.SetParent(transform, false);
             (l.type, l.color, l.shadows, l.shadowNearPlane) = (LightType.Spot, new Color(1f, 0.94f, 0.83f), i == 0 ? LightShadows.Hard : LightShadows.None, 0.3f);
         }

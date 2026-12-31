@@ -62,6 +62,7 @@ public class LumiereDuJeu : MonoBehaviour
         if (l == null || l == soleil) return;
         soleil = l;
         l.GetUniversalAdditionalLightData().softShadowQuality = Qualite.bords;
+        GroupesLumiere.Mettre(l, GroupesLumiere.Tous);
     }
 
     /// <summary>La part de la dernière cascade qui s'efface, pour que l'ombre finisse sur les derniers mètres voulus.</summary>

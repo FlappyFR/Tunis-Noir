@@ -141,3 +141,7 @@ Les impacts de balles existent déjà dans Unity : on n'y touche pas.
 - **PNJ et voitures** : une voiture projette l'ombre de son niveau de détail du moment ; les personnages n'ont pas de version allégée.
 - **Étape 6, exposition** : `ExpositionJeu` est seul à toucher `Post Exposure`. Les yeux qui s'habituent (`LumiereConduite`) marchent aussi à pied, la chaleur de la canicule passe par lui. Neutral, halos, grain 0,08, tramage. Réglage `luminosite` dans `OptionsDuJoueur`.
 - **Essais** : le banc coupe `ExpositionJeu`, comme il coupait déjà le jour et la nuit ; les essais `Lum…` le rendent.
+- **Étape 7, ambiance** : trois couleurs dans toutes les scènes, le sol à 60 % du ciel. `ZoneInterieure` : ambiance à 15 %, objet par objet (la pièce reste sombre vue de la rue), passage de 1,5 m, image éclaircie de 0,8. `GroupesLumiere` : une lampe d'intérieur n'éclaire que sa pièce, sauf porte ouverte.
+- **À savoir pour poser une pièce** : la boîte couvre l'intérieur et son plâtre, pas le mur de façade, sinon la façade s'assombrit côté rue.
+- **Contact** : intensité ramenée de 0,4 à 0,24, il faisait un trait noir dans les coins.
+- **Rayons** (étape 10) et **reflets dans l'image** : sautés, Unity 6000.6 ne les a pas.

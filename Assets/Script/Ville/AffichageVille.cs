@@ -14,11 +14,14 @@ public class AffichageVille : MonoBehaviour
     [SerializeField] private ReglagesVille reglages;
     public ReglagesVille Reglages { get => reglages; set { reglages = value; Vider(); } }
     public static AffichageVille Active { get; private set; }
+    /// <summary>Entre 40 et 150 m, c'est le volume du bâtiment qui projette l'ombre, pas ses murs percés (docs/LUMIERE.md, partie 12). De tout près, les vrais murs : l'ombre des embrasures se voit.</summary>
+    public static bool OmbreSimple { get; set; } = true;
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] private static void Remettre() => OmbreSimple = true;
 
-    private sealed class Rendu { public GameObject o; public Transform t; public MeshFilter f; public MeshRenderer r; public byte classe; public Material seule; public Material[] plusieurs; }
+    private sealed class Rendu { public GameObject o; public Transform t; public MeshFilter f; public MeshRenderer r; public byte classe; public ShadowCastingMode ombre; public Material seule; public Material[] plusieurs; }
     private sealed class Bati
     {
-        public BatimentDuCarre d; public Carre c; public Bounds monde; public float diagonale, distance = float.MaxValue; public Rendu murs, vitres, simple, simpleVitres, volume; public bool collision, enAttente;
+        public BatimentDuCarre d; public Carre c; public Bounds monde; public float diagonale, distance = float.MaxValue; public Rendu murs, vitres, simple, simpleVitres, volume, ombre; public bool collision, enAttente;
         public readonly List<Rendu> objets = new List<Rendu>(), pieces = new List<Rendu>(); public int objetsVoulus, piecesVoulues; public bool dedans; public int NombreObjets, NombrePieces;
         public bool Prets => pieces.Count >= NombrePieces;
     }
@@ -126,7 +129,7 @@ public class AffichageVille : MonoBehaviour
 
     private void Partir(Vector2Int place)
     {
-        var c = carres[place]; Retenir(place); carres.Remove(place); foreach (var b in c.batis) { Rendre(b.objets); Rendre(b.pieces); Rendre(ref b.murs); Rendre(ref b.vitres); Rendre(ref b.simple); Rendre(ref b.simpleVitres); Rendre(ref b.volume); aPoser.Remove(b); aHeurter.Remove(b); BatimentsCharges--; }
+        var c = carres[place]; Retenir(place); carres.Remove(place); foreach (var b in c.batis) { Rendre(b.objets); Rendre(b.pieces); Rendre(ref b.murs); Rendre(ref b.vitres); Rendre(ref b.simple); Rendre(ref b.ombre); Rendre(ref b.simpleVitres); Rendre(ref b.volume); aPoser.Remove(b); aHeurter.Remove(b); BatimentsCharges--; }
         Rendre(ref c.sol); if (c.racine != null) Jeter(c.racine); ChargeurVille.Rendre(place);
     }
 
@@ -143,13 +146,13 @@ public class AffichageVille : MonoBehaviour
                 bool detail = pres < d1 && b.Prets, dedans = loin < d0; if (dedans != b.dedans) { b.dedans = dedans; foreach (var r in b.pieces) Habiller(r, b); }
                 Voir(ref b.murs, b, b.d.murs, detail, dedans ? reglages.facade : reglages.facadePres, ShadowCastingMode.On); Voir(ref b.vitres, b, b.d.vitres, detail, dedans ? reglages.vitre : reglages.vitrePres, ShadowCastingMode.Off);
                 // Tant que les pièces ne sont pas toutes posées, la version simple reste entière : jamais de trou à la place d'une fenêtre
-                bool simple = pres < s1 && (!detail || loin > d0), plein = !detail && loin < reglages.simple; Voir(ref b.simple, b, b.d.simple, simple, plein ? reglages.facade : reglages.facadeSimple, ShadowCastingMode.On); Voir(ref b.simpleVitres, b, b.d.simpleVitres, simple, plein ? reglages.vitre : reglages.vitreSimple, ShadowCastingMode.Off);
+                bool simple = pres < s1 && (!detail || loin > d0), plein = !detail && loin < reglages.simple; Voir(ref b.simple, b, b.d.simple, simple, plein ? reglages.facade : reglages.facadeSimple, OmbreSimple && !detail && b.d.volume != null ? ShadowCastingMode.Off : ShadowCastingMode.On); Voir(ref b.ombre, b, b.d.volume, OmbreSimple && simple && !detail, reglages.bloc, ShadowCastingMode.ShadowsOnly); Voir(ref b.simpleVitres, b, b.d.simpleVitres, simple, plein ? reglages.vitre : reglages.vitreSimple, ShadowCastingMode.Off);
                 Voir(ref b.volume, b, b.d.volume, loin > reglages.simple && pres < v1, reglages.facadeVolume, ShadowCastingMode.On);
             }
     }
     private void Voir(ref Rendu r, Bati b, Mesh m, bool oui, Material mat, ShadowCastingMode ombre)
     {
-        if (!oui || m == null) { if (r != null) Rendre(ref r); return; } if (r == null) { r = Prendre(m, mat, b.c.d.Origine, 0f, 1f, b.d.valeur, ombre, reserve); return; } Vetir(r, mat);
+        if (!oui || m == null) { if (r != null) Rendre(ref r); return; } if (r == null) { r = Prendre(m, mat, b.c.d.Origine, 0f, 1f, b.d.valeur, ombre, reserve); return; } Vetir(r, mat); if (r.ombre != ombre) r.r.shadowCastingMode = r.ombre = ombre;
     }
 
     // ----- Les pièces -----
@@ -184,7 +187,7 @@ public class AffichageVille : MonoBehaviour
         if (r == null) { var o = new GameObject("Pièce") { hideFlags = HideFlags.DontSave }; r = new Rendu { o = o, t = o.transform, f = o.AddComponent<MeshFilter>(), r = o.AddComponent<MeshRenderer>() }; r.r.lightProbeUsage = LightProbeUsage.Off; r.r.reflectionProbeUsage = ReflectionProbeUsage.BlendProbes; r.r.motionVectorGenerationMode = MotionVectorGenerationMode.Camera; r.t.SetParent(parent, false); }
         else if (r.t.parent != parent) r.t.SetParent(parent, false);
         r.t.SetLocalPositionAndRotation(p, Quaternion.Euler(0f, angle, 0f)); r.t.localScale = new Vector3(longueur, 1f, 1f); r.f.sharedMesh = m; Vetir(r, mat);
-        r.r.shadowCastingMode = ombre; r.r.SetShaderUserValue(valeur); r.r.enabled = true; return r;
+        r.r.shadowCastingMode = r.ombre = ombre; r.r.SetShaderUserValue(valeur); r.r.enabled = true; return r;
     }
     private void Rendre(ref Rendu r) { if (r == null) return; if (r.o != null) { r.r.enabled = false; r.f.sharedMesh = null; if (r.t.parent != reserve) r.t.SetParent(reserve, false); libres.Push(r); } r = null; }
     private void Rendre(List<Rendu> l) { PiecesPosees -= l.Count; foreach (var r in l) { var q = r; Rendre(ref q); } l.Clear(); }

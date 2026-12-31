@@ -24,6 +24,10 @@ public class JourEtNuit : MonoBehaviour
     /// <summary>Vers le vrai soleil, même sous l'horizon.</summary>
     public Vector3 VersLeSoleil { get; private set; }
 
+    // L'ambiance sans rebonds calculés : le ciel, l'horizon, et un sol de la teinte claire des murs, à 60 % de la force du ciel (docs/LUMIERE.md, partie 4)
+    private static readonly Color CielClair = new Color(0.55f, 0.60f, 0.68f), HorizonClair = new Color(0.45f, 0.44f, 0.42f), TeinteDesMurs = new Color(1f, 0.93f, 0.82f);
+    private AmbientMode mode0;
+
     private Light soleil;
     private Quaternion rotation0;
     private float force0, decalage, ambiance0, reflets0, angleDuCiel = 999f;
@@ -66,6 +70,7 @@ public class JourEtNuit : MonoBehaviour
         Place(10f, 1, out _, out float azimut);
         decalage = Mathf.Atan2(d.x, d.z) * Mathf.Rad2Deg - azimut;
         if (Mathf.Abs(Mathf.DeltaAngle(decalage, 0f)) < 4f) decalage = 0f; // une scène orientée au nord : le vrai soleil, sans correction
+        mode0 = RenderSettings.ambientMode;
         cielDOrigine = RenderSettings.skybox;
         if (cielDOrigine != null && cielDOrigine.HasProperty("_Exposure")) ciel = new Material(cielDOrigine) { name = "Ciel (copie)", hideFlags = HideFlags.HideAndDontSave };
     }
@@ -101,22 +106,27 @@ public class JourEtNuit : MonoBehaviour
         soleil.intensity = CielTunis.Force(h);
         soleil.useColorTemperature = false;
         soleil.color = Mathf.CorrelatedColorTemperatureToRGB(CielTunis.Couleur(h)).gamma;
-        Color teinte = Color.Lerp(new Color(0.075f, 0.095f, 0.15f), Color.Lerp(Color.white, new Color(1f, 0.82f, 0.68f), rouge), clair);
-        (RenderSettings.ambientSkyColor, RenderSettings.ambientEquatorColor, RenderSettings.ambientGroundColor, RenderSettings.ambientLight) = (ciel0 * teinte, horizon0 * teinte, sol0 * teinte, lumiere0 * teinte);
+        Color teinte = Color.Lerp(new Color(0.20f, 0.24f, 0.33f), Color.Lerp(Color.white, new Color(1f, 0.82f, 0.68f), rouge), clair);
+        RenderSettings.ambientMode = AmbientMode.Trilight;
+        Color haut = CielClair * teinte;
+        (RenderSettings.ambientSkyColor, RenderSettings.ambientEquatorColor, RenderSettings.ambientGroundColor, RenderSettings.ambientLight) = (haut, HorizonClair * teinte, Sol(haut), haut);
         RenderSettings.reflectionIntensity = reflets0 * Mathf.Lerp(0.05f, 1f, clair);
-        if (RenderSettings.ambientMode == AmbientMode.Skybox) RenderSettings.ambientIntensity = ambiance0 * Mathf.Lerp(0.6f, 1f, clair);
         if (ciel == null || CielPris) return;
         if (RenderSettings.skybox != ciel) RenderSettings.skybox = ciel;
         ciel.SetFloat("_Exposure", cielDOrigine.GetFloat("_Exposure") * Mathf.Lerp(0.035f, 1f, clair));
-        // L'ambiance prise dans le ciel ne se refait que quand il a vraiment changé
+        // Les reflets pris dans le ciel ne se refont que quand il a vraiment changé
         if (Mathf.Abs(h - angleDuCiel) < (h is > -12f and < 15f ? 1.5f : 6f)) return;
         angleDuCiel = h;
-        if (RenderSettings.ambientMode == AmbientMode.Skybox) DynamicGI.UpdateEnvironment();
+        DynamicGI.UpdateEnvironment();
     }
+
+    /// <summary>La lumière que le sol et les murs renvoient : 60 % de celle du ciel, dans la teinte des murs.</summary>
+    public static Color Sol(Color ciel) { Color c = ciel.linear; float f = 0.6f * (0.2126f * c.r + 0.7152f * c.g + 0.0722f * c.b) / (0.2126f * TeinteDesMurs.r + 0.7152f * TeinteDesMurs.g + 0.0722f * TeinteDesMurs.b); c = (TeinteDesMurs * f).gamma; c.a = 1f; return c; }
 
     private void Rendre()
     {
         applique = false;
+        RenderSettings.ambientMode = mode0;
         (soleil.transform.rotation, soleil.intensity, soleil.color, soleil.useColorTemperature) = (rotation0, force0, couleur0, temperature0);
         (RenderSettings.ambientSkyColor, RenderSettings.ambientEquatorColor, RenderSettings.ambientGroundColor, RenderSettings.ambientLight) = (ciel0, horizon0, sol0, lumiere0);
         (RenderSettings.ambientIntensity, RenderSettings.reflectionIntensity, angleDuCiel) = (ambiance0, reflets0, 999f);

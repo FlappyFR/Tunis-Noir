@@ -83,7 +83,7 @@ public class CielMeteo : MonoBehaviour
         t = Color.Lerp(t, new Color(1.18f, 0.88f, 0.55f), e.poussiere);
         if (e.neige > 0f) t = Color.Lerp(t, new Color(0.88f, 0.97f, 1.18f), e.neige);
         // Couvert : l'ambiance monte à 1,3. Sous la grosse pluie, le ciel est trop épais pour ça
-        float diffus = e.lumiere * Mathf.Lerp(Mathf.Lerp(1f, 1.45f, voile), 2.36f, couvert * (1f - EtatMeteo.Passage(1f, 30f, e.pluie)) * (1f - e.neige)) + Eclair * (0.7f - clair * 0.4f);
+        float diffus = e.lumiere * Mathf.Lerp(Mathf.Lerp(1f, 1.45f, voile), 2.05f, couvert * (1f - EtatMeteo.Passage(1f, 30f, e.pluie)) * (1f - e.neige)) + Eclair * (0.7f - clair * 0.4f);
         // La nuit, un ciel couvert renvoie un peu la lumière de la ville : on distingue toujours quelqu'un à 15 m
         diffus = Mathf.Lerp(Mathf.Max(diffus, 0.85f), diffus, clair);
         RenderSettings.ambientSkyColor *= t * diffus; RenderSettings.ambientEquatorColor *= t * diffus; RenderSettings.ambientGroundColor *= t * diffus; RenderSettings.ambientLight *= t * diffus;

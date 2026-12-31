@@ -70,6 +70,7 @@ public class HalosFeux : MonoBehaviour
             var l = new GameObject("Lumière de voiture " + (i + 1)).AddComponent<Light>();
             l.transform.SetParent(transform, false);
             (l.shadows, l.enabled) = (LightShadows.None, false);
+            GroupesLumiere.Mettre(l, GroupesLumiere.Tous);
             vraies[i] = new Vraie { lumiere = l };
         }
     }
