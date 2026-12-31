@@ -76,5 +76,6 @@ public class SondesDeReflet : MonoBehaviour
     {
         (s.mode, s.refreshMode, s.timeSlicingMode) = (ReflectionProbeMode.Realtime, ReflectionProbeRefreshMode.ViaScripting, ReflectionProbeTimeSlicingMode.IndividualFaces);
         (s.resolution, s.size, s.shadowDistance, s.hdr, s.nearClipPlane, s.clearFlags) = (cote, taille, 0f, true, 0.15f, ReflectionProbeClearFlags.Skybox);
+        s.cullingMask &= ~(1 << Etoiles.Couche); // le soleil, la lune et les étoiles sont déjà dans la lumière : jamais comptés deux fois
     }
 }

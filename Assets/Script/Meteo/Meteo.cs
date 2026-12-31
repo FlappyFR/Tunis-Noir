@@ -27,7 +27,7 @@ public static class Meteo
 
     /// <summary>Le beau temps d'avant la météo.</summary>
     public static EtatMeteo Neutre => FicheNeutre();
-    private static EtatMeteo FicheNeutre() => new EtatMeteo { ciel = Ciel.GrandSoleil, nuages = 5f, vent = 10f, direction = 90f, temperature = 24f, humidite = 50f, visibilite = 10000f, lumiere = 1f, pietons = 1f, voitures = 1f, vue = 1f, ouie = 1f };
+    private static EtatMeteo FicheNeutre() => new EtatMeteo { ciel = Ciel.GrandSoleil, de = Ciel.GrandSoleil, vers = Ciel.GrandSoleil, passage = 1f, nuages = 5f, vent = 10f, direction = 90f, temperature = 24f, humidite = 50f, visibilite = 10000f, lumiere = 1f, pietons = 1f, voitures = 1f, vue = 1f, ouie = 1f };
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void Vider() { actuel = Temps.Doux; Change = null; MeteoChangee = null; actif = true; Etat = Neutre; verrou = new Verrou(); coupee = false; }

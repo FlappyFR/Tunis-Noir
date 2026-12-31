@@ -18,7 +18,7 @@ MonoBehaviour:
   pluie: 0
   neige: 0
   vent: 10
-  visibilite: 8000
+  visibilite: 10000
   ecart: 0
   lumiere: 1
   poussiere: 0

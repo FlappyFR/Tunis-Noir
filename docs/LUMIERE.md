@@ -3,6 +3,7 @@
 Ce fichier décrit toute la lumière du jeu : le soleil, les ombres, la lumière qui rebondit (ray tracing), les reflets, les lampes de la ville, l'air, et ce que la lumière change pour le joueur et les PNJ.
 
 - Regarde d'abord ce qui existe déjà : version d'Unity, fichiers de réglage URP, volumes, lumières de la scène, `HeureJeu`, `Meteo`, `FeuxVehicule`, `LumieresNuit`, `LumiereConduite`.
+- `METEO.md` décide du temps, de la visibilité et de la force de la lumière selon le temps : ses valeurs remplacent celles d'ici. `CIEL.md` décide de ce qu'on voit dans le ciel, et du jour caché de chaque saison.
 - Le code doit pouvoir servir à toute la ville et à tous les véhicules. Une lampe se règle dans une fiche, pas dans le code.
 
 ## L'idée
@@ -243,7 +244,7 @@ Les meilleures notes gagnent. Divise la note par 3 pour une lampe hors de l'imag
 
 ### Quand elles s'allument
 
-- **Lampadaires :** quand le soleil passe sous -2°. Chacun a son décalage, jusqu'à 6 minutes de jeu, tiré de son nombre personnel. La rue s'allume donc par morceaux.
+- **Lampadaires :** quand le soleil passe sous -2°. Chacun a son décalage, jusqu'à 15 s réelles, tiré de son nombre personnel. La rue s'allume donc par morceaux.
 - Un sur 25 est éteint, un sur 60 hésite. **Toujours les mêmes :** on finit par connaître le coin sombre.
 - **Commerces :** selon leurs horaires.
 - **Fenêtres :** un seul shader pour toute la façade. Chaque fenêtre a son heure de coucher et de lever. À 21 h, environ 60 % sont allumées ; à 1 h, 10 % ; à 5 h, 15 %.
@@ -404,8 +405,9 @@ Chaque immeuble a son compteur, dans l'entrée ou sur la façade. `CompteurElect
 | 3 | Il reste devant le compteur, un manche à la main, ou il appelle la police |
 
 - La personne qui descend est un vrai habitant : elle peut reconnaître le joueur, avec l'éclairement du moment.
-- Un commerce éteint ferme son rideau s'il reste plus de 5 minutes de jeu sans courant.
+- Un commerce éteint ferme son rideau s'il reste plus de 2 minutes réelles sans courant.
 - Immeuble vide : rien ne se passe, et tout reste éteint.
+- Il passe par `ReseauElectrique`, avec une demande pour **un seul immeuble**. Si ce service de `METEO_2.md` n'existe pas encore, crée seulement cette fonction. Aucun autre script n'éteint les lumières de la ville.
 - Pendant une coupure de quartier, le compteur ne fait plus rien.
 - L'éclairage public ne dépend d'aucun immeuble : pour lui, il faut casser la lampe.
 
@@ -413,7 +415,7 @@ Chaque immeuble a son compteur, dans l'entrée ou sur la façade. `CompteurElect
 
 Quand il fait plus de 30 °C, les PNJ marchent du côté **ombragé** de la rue, les vieux déplacent leur chaise, et les chats dorment sous les voitures.
 
-- Pour chaque trottoir, 5 points lancent un rayon vers le soleil, toutes les 10 minutes de jeu. Un résultat par trottoir, partagé par tous.
+- Pour chaque trottoir, 5 points lancent un rayon vers le soleil, toutes les 30 s. Un résultat par trottoir, partagé par tous.
 - Un PNJ change de côté s'il gagne au moins 40 % d'ombre et si la traversée n'allonge pas trop son trajet.
 - En hiver, sous 14 °C, c'est l'inverse : ils cherchent le soleil.
 
@@ -421,7 +423,7 @@ Quand il fait plus de 30 °C, les PNJ marchent du côté **ombragé** de la rue,
 
 Chacun est petit, indépendant, et peut être coupé seul.
 
-- **La coupure de courant.** Un soir de canicule, tout un quartier s'éteint d'un coup, avec un soupir général. Ne restent que les phares, les téléphones et des bougies aux fenêtres. Après 5 à 20 minutes de jeu, tout revient, et quelqu'un applaudit. Une fois tous les 10 jours au plus, sauf pendant une mission.
+- **La coupure de courant.** `METEO.md` décide quand elle arrive et combien de temps elle dure, `METEO_2.md` décrit ce qu'on vit. Ici, une seule chose : `GestionnaireLampes` éteint et rallume les lampes d'un quartier quand `ReseauElectrique` le dit.
 - **La rue de mariage.** Des guirlandes au-dessus de la chaussée, une seule vraie lumière chaude tous les 10 m.
 - **Le bleu de la télé.** Un soir de match, le même bleu change au même instant dans tous les cafés et toutes les fenêtres de la rue.
 - **Les yeux des chats.** Ils brillent dans les phares ou la lampe, quand le chat regarde la lumière.
@@ -440,13 +442,13 @@ Chacun est petit, indépendant, et peut être coupé seul.
 | Air, halos, cônes | 0,3 ms | 0,5 ms | 0,7 ms |
 | **Total** | **2,5 ms** | **5,7 ms** | **7,8 ms** |
 
-Une image dure 33 ms à 30 images par seconde, et 16,7 ms à 60. Ce sont des **limites à ne pas dépasser**, pas des mesures : mesure sur le PC de test, dans un jeu construit, pas dans l'éditeur, **sans** la réduction de taille de la partie 12. Ce qu'elle fait gagner vient en plus.
+L'objectif de `CLAUDE.md` est de **60 images par seconde, même sur un PC modeste**, soit 16,7 ms par image pour tout le jeu. Ce sont des **limites à ne pas dépasser**, pas des mesures : mesure sur le PC de test, dans un jeu construit, pas dans l'éditeur, **sans** la réduction de taille de la partie 12. Ce qu'elle fait gagner vient en plus.
 
 Au premier lancement, le jeu choisit seul :
 
-- **Haute** si `SystemInfo.supportsRayTracing` répond oui et que 20 s de scène de nuit tiennent 60 images par seconde ;
-- **Moyenne** si elles tiennent 45 images par seconde ;
-- **Basse** sinon.
+- **Haute** si `SystemInfo.supportsRayTracing` répond oui et que 20 s de scène de nuit tiennent 75 images par seconde, donc avec de la marge ;
+- **Moyenne** si elles en tiennent 60 ;
+- **Basse** sinon, avec la réduction de taille de la partie 12 jusqu'à retrouver 60.
 
 Quand le budget est dépassé, coupe dans cet ordre : taille de l'image jusqu'à 50 %, cônes, reflets dans l'image, nombre de lampes, qualité des rebonds. **Les ombres du soleil partent en dernier.**
 
@@ -567,7 +569,7 @@ Le ciel de nuit et la brume font facilement des bandes. Active **Dithering** sur
 | `TailleImage` | Service unique | Taille calculée, reconstruction, adaptation |
 | `ControleMatieres` | Éditeur | Clarté des matières |
 | `OutilOmbreSimple` | Éditeur | Version simplifiée pour les ombres |
-| `CielTunis` | Service unique | Course du soleil, lune, couleurs, ambiance, brume |
+| `CielMeteo` | Service unique, partagé | Course du soleil, lune, couleurs, ambiance, brume. Voir `CIEL.md` |
 | `FicheLampe` | ScriptableObject | Couleur, force, portée, horaires, particularité |
 | `LampeVille` | MonoBehaviour | Une lampe : allumée, éteinte, cassée |
 | `GestionnaireLampes` | Service unique | Notes, niveaux, réserve de lumières |

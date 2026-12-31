@@ -33,9 +33,9 @@ public class Eclairement : MonoBehaviour
     private static bool LampeAllumee { get { var j = JoueurDansLaRue.Lire(); return j.existe && !j.enVoiture && j.racine.TryGetComponent<Lampe>(out var l) && l.Lumiere != null && l.Lumiere.isActiveAndEnabled; } }
 
     /// <summary>Ce que donne le ciel seul : 0,5 en plein jour, 0,05 la nuit, 15 % dans une pièce.</summary>
-    public static float Ambiance(Vector3 p) => Mathf.Lerp(0.05f, 0.5f, Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(-7f, 12f, JourEtNuit.DeLaScene != null ? JourEtNuit.DeLaScene.Hauteur : 45f))) * Mathf.Lerp(1f, ZoneInterieure.Ambiance, ZoneInterieure.De(p));
+    public static float Ambiance(Vector3 p) => Mathf.Lerp(CielMeteo.Nuit, 0.5f, Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(-7f, 12f, JourEtNuit.DeLaScene != null ? JourEtNuit.DeLaScene.Hauteur : 45f))) * Mathf.Lerp(1f, ZoneInterieure.Ambiance, ZoneInterieure.De(p));
     /// <summary>La force du soleil divisée par deux ; 0 la nuit.</summary>
-    public static float Soleil { get { var j = JourEtNuit.DeLaScene; return j == null || j.Hauteur <= -1f ? 0f : CielTunis.Force(j.Hauteur) * CielMeteo.Direct * 0.5f; } }
+    public static float Soleil { get { var j = JourEtNuit.DeLaScene; return j == null || j.Hauteur <= -1f ? 0f : Astres.Force(j.Hauteur) * CielMeteo.Direct * CielMeteo.Passe * 0.5f; } }
     public static float Lampe_(float force, float distance, float portee) { float x = 1f - distance / portee; return x <= 0f ? 0f : force * x * x; }
 
     /// <summary>Pour quelqu'un d'autre : sans rayon vers les lampes. auSoleil : le soleil le touche.</summary>

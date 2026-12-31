@@ -14,7 +14,7 @@ public class CompteurElectrique : MonoBehaviour
     [Tooltip("La boîte de l'immeuble, en mètres, autour de « milieu ».")] public Vector3 taille = new Vector3(12f, 12f, 12f);
     [Tooltip("Le milieu de l'immeuble. Vide : le boîtier.")] public Transform milieu;
     [Tooltip("Ceux qui y habitent. Vide : personne ne descend.")] public List<PedestrianAI> habitants = new List<PedestrianAI>();
-    [Tooltip("Un commerce : il ferme son rideau après 5 minutes de jeu sans courant.")] public bool commerce;
+    [Tooltip("Un commerce : il ferme son rideau après 2 minutes réelles sans courant.")] public bool commerce;
 
     public enum Etape { Normal, Attend, Descend, Remet, Ecoute, Garde, Remonte }
     public static readonly List<CompteurElectrique> Tous = new List<CompteurElectrique>();
@@ -56,7 +56,7 @@ public class CompteurElectrique : MonoBehaviour
     {
         if (nuit != Nuit) { nuit = Nuit; FoisCetteNuit = 0; }
         Manier();
-        if (Coupe) { Eteindre(true); if (commerce && !ferme && HeureJeu.Total - coupeA > 5d / 60d) { ferme = true; RideauFerme?.Invoke(this); } }
+        if (Coupe && commerce && !ferme && HeureJeu.Total - coupeA > 120d / 150d) { ferme = true; RideauFerme?.Invoke(this); }
         Habiter();
     }
 
@@ -87,7 +87,7 @@ public class CompteurElectrique : MonoBehaviour
     public void Basculer(GameObject auteur)
     {
         // Pendant une coupure de quartier, il ne fait plus rien
-        if (Courant.Coupe(transform.position)) return;
+        if (ReseauElectrique.Coupe(transform.position)) return;
         if (Coupe) { Remettre(); return; }
         Coupe = true; coupeA = HeureJeu.Total; ferme = false; FoisCetteNuit++; Eteindre(true);
         Change?.Invoke(this, true);
@@ -103,8 +103,7 @@ public class CompteurElectrique : MonoBehaviour
 
     private void Eteindre(bool oui)
     {
-        var b = Boite;
-        foreach (var l in LampeVille.Toutes) if (l.fiche != null && !l.fiche.publique && b.Contains(l.transform.position)) l.SansCourant = oui;
+        if (oui) ReseauElectrique.CouperImmeuble(this, Boite); else ReseauElectrique.RetablirImmeuble(this);
     }
 
     // ------------------------------------------------------------------

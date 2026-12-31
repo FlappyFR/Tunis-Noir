@@ -12,8 +12,8 @@ public class EvenementsLumiere : MonoBehaviour
     private static readonly int TeleId = Shader.PropertyToID("_TeleMatch");
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] private static void Vider() { TeleEnsemble = true; Reaction = null; }
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)] private static void Creer() => DontDestroyOnLoad(new GameObject("Moments de lumière").AddComponent<EvenementsLumiere>().gameObject);
-    private void OnEnable() => Courant.Change += Coupure;
-    private void OnDisable() => Courant.Change -= Coupure;
+    private void OnEnable() => ReseauElectrique.Change += Coupure;
+    private void OnDisable() => ReseauElectrique.Change -= Coupure;
     private void Update() => Shader.SetGlobalFloat(TeleId, NuitDeVille.Match && TeleEnsemble ? LampeVille.Tele(0) : -1f);
 
     private void Coupure(string quartier, bool coupe)

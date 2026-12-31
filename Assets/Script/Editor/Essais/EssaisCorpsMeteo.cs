@@ -61,17 +61,17 @@ public static class EssaisCorpsMeteo
             int jour = 40; while (!CaniculeMeteo.Panne(jour, q, out _, out _)) jour++;
             CaniculeMeteo.Panne(jour, q, out double debut, out float minutes);
             EssaisCiel.Mettre(Ciel.Canicule, (float)(debut - jour * 24d) - 0.05f, jour); await b.Image(3);
-            CaniculeMeteo.Prevoir(jour); int deux = CaniculeMeteo.Prevoir(jour); bool avant = Courant.Coupee(q);
-            await b.Jusqua(() => Courant.Coupee(q), 20f);
-            b.Vrai("le quartier perd le courant à l'heure dite, prévu une seule fois", !avant && deux == 0 && Courant.Coupee(q) && Mathf.Abs((float)(HeureJeu.Total - debut)) < 0.05f, $"{minutes:0.0} min");
+            CaniculeMeteo.Prevoir(jour); int deux = CaniculeMeteo.Prevoir(jour); bool avant = ReseauElectrique.Coupee(q);
+            await b.Jusqua(() => ReseauElectrique.Coupee(q), 20f);
+            b.Vrai("le quartier perd le courant à l'heure dite, prévu une seule fois", !avant && deux == 0 && ReseauElectrique.Coupee(q) && Mathf.Abs((float)(HeureJeu.Total - debut)) < 0.05f, $"{minutes:0.0} min");
             var clim = Object.FindAnyObjectByType<Climatiseur>(); int g0 = clim.Gouttes; await b.Attendre(2.5f); int sans = clim.Gouttes - g0;
-            Courant.Retablir(q); await b.Image(3); await b.Attendre(4f);
+            ReseauElectrique.Retablir(q); await b.Image(3); await b.Attendre(4f);
             b.Vrai("le climatiseur goutte, sauf sans courant", sans == 0 && clim.Gouttes - g0 >= 2, $"{sans}, {clim.Gouttes - g0}");
             var rideau = RideauDeFer.Tous.First(r => (r.transform.position - Ici(7.5f, 2.5f, 50f)).sqrMagnitude < 4f);
             HeureJeu.Regler(jour, 14f); await b.Jusqua(() => rideau.Baisse >= 0.499f, 6f); b.Egal("le rideau à demi baissé", rideau.Baisse, 0.5f, 0.01f);
             b.Vrai("l'eau manque dans les quartiers mal entretenus seulement", CaniculeMeteo.EauCoupee(q) == Quartier.DrainageDe(q) < CaniculeMeteo.DrainageSansEau, $"{Quartier.DrainageDe(q):0}");
         }
-        finally { Courant.Retablir(Quartier.De(Ici(0f, 1f, 50f))); foreach (var q in Quartier.Noms) Courant.Retablir(q); Finir(); }
+        finally { ReseauElectrique.Retablir(Quartier.De(Ici(0f, 1f, 50f))); foreach (var q in Quartier.Noms) ReseauElectrique.Retablir(q); Finir(); }
     }
 
     [Essai(G, 602)]

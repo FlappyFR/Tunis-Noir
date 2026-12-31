@@ -1,19 +1,8 @@
-// Le ciel de Tunis à toute heure et par tous les temps (docs/METEO.md, partie 10). Les nuages viennent de vraies photos de ciel ; la lumière, l'heure et la quantité viennent du jeu.
+// Le ciel de Tunis à toute heure et par tous les temps (docs/CIEL.md). Le bleu, les couchers et l'heure bleue viennent des tables de l'air ; les nuages, de l'image calculée carreau par carreau.
+// Ni disque du soleil, ni lune, ni étoiles ici : ils sont dessinés à part, pour ne pas être comptés deux fois dans les reflets.
 Shader "Hidden/TunisNoir/Ciel"
 {
-    Properties
-    {
-        _Epars ("Nuages épars", 2D) = "black" {}
-        _Couvert ("Ciel couvert", 2D) = "gray" {}
-        _Orage ("Ciel d'orage", 2D) = "gray" {}
-        _LuneImage ("Lune", 2D) = "white" {}
-    }
-    HLSLINCLUDE
-    #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
-    TEXTURE2D(_Epars); TEXTURE2D(_Couvert); TEXTURE2D(_Orage); TEXTURE2D(_LuneImage);
-    SAMPLER(sampler_LinearRepeatU_ClampV);
-    #include "Nuage.hlsl"
-    ENDHLSL
+    Properties { _VoieLactee ("Voie lactée (NASA)", 2D) = "black" {} _VoileHaut ("Voile haut (photo)", 2D) = "black" {} }
     SubShader
     {
         Tags { "Queue"="Background" "RenderType"="Background" "PreviewType"="Skybox" }
@@ -23,83 +12,67 @@ Shader "Hidden/TunisNoir/Ciel"
             HLSLPROGRAM
             #pragma vertex vert
             #pragma fragment frag
-            #pragma target 3.5
-            float4 _Astre;      // vers le soleil, hauteur en degrés
-            float4 _Lune;       // vers la lune, force
-            float4 _Brouillard; // couleur de l'horizon, épaisseur (1 = on voit loin)
-            float4 _Nuages;     // épars, couvert, noirceur, éclair
-            float4 _Reglage;    // tour du ciel, clarté, sable, arc-en-ciel
-            float4 _Teinte;     // couleur ajoutée au ciel couvert
-            struct A { float4 p : POSITION; };
-            struct V { float4 p : SV_POSITION; float3 d : TEXCOORD0; };
+            #pragma target 4.5
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            #include "CielCommun.hlsl"
+            TEXTURE2D(_VoieLactee); TEXTURE2D(_VoileHaut); SAMPLER(sampler_LinearMirror_Voile);
+            float versionCiel;
+            float4 _CielSoleilNuages; // couleur de l'astre sur les nuages, éclairs réduits
+            float4 _CielMoyen;        // couleur moyenne du ciel, noirceur
+            float4 _CielLune;         // vers l'astre qui éclaire les nuages, arc-en-ciel
+            float4 _CielEtoiles0, _CielEtoiles1, _CielEtoiles2; // du ciel de la scène à celui des étoiles ; w : Voie lactée
+            float4 _CielEclair;       // où est l'éclair (x, z), force, rayon
+            float4 _CielHaut;         // chemin du voile haut (x, z), étirement, halo
+            float _CielRayons;        // rayons entre les nuages
+            float4 _CielPluie;        // averse lointaine : sens (x, z), largeur, force
+            struct A { float4 p : POSITION; }; struct V { float4 p : SV_POSITION; float3 d : TEXCOORD0; };
             V vert(A i) { V o; o.p = TransformObjectToHClip(i.p.xyz); o.d = i.p.xyz; return o; }
-            float Point3(float3 p) { p = frac(p * 0.3183099 + 0.1); p *= 17.0; return frac(p.x * p.y * p.z * (p.x + p.y + p.z)); }
 
             half4 frag(V i) : SV_Target
             {
-                float3 d = normalize(i.d);
-                float y = max(d.y, 0), h = _Astre.w;
-                float jour = smoothstep(-5, 14, h), soir = smoothstep(-11, -1, h) * (1 - smoothstep(4, 20, h)), nuit = 1 - smoothstep(-13, -3, h);
-                float devant = saturate(dot(normalize(float3(d.x, 0.0001, d.z)), normalize(float3(_Astre.x, 0.0001, _Astre.z))) * 0.5 + 0.5);
-                // Ciel clair : profond en haut, pâle à l'horizon, chaud du côté du soleil quand il est bas
-                float3 zenith = lerp(float3(0.0035, 0.006, 0.015), float3(0.07, 0.19, 0.47), jour) + soir * float3(0.02, 0.025, 0.06);
-                float3 horizon = lerp(float3(0.011, 0.017, 0.033), float3(0.46, 0.62, 0.80), jour);
-                horizon = lerp(horizon, lerp(float3(0.24, 0.19, 0.27), float3(0.98, 0.45, 0.17), devant * devant) * lerp(0.35, 1, smoothstep(-9, 2, h)), soir * 0.85);
-                float3 c = lerp(zenith, horizon, pow(1 - y, 5));
-                c = lerp(c, horizon, 0.35 * exp(-y * 9));
-                float s = dot(d, _Astre.xyz);
-                float3 feu = lerp(float3(1, 0.42, 0.14), float3(1, 0.95, 0.85), smoothstep(-1, 18, h));
-                float leve = smoothstep(-2.5, 0.5, h);
-                c += feu * leve * (0.22 * pow(saturate(s), 24) + 0.35 * pow(saturate(s), 400));
-                float disque = smoothstep(0.99992, 0.99997, s) * leve;
-
-                // La lune et les étoiles
-                float dehors = 0; float3 astres = 0;
-                if (nuit > 0.01 && d.y > 0)
+                float3 d = normalize(i.d), h = Horizon(d); float voile = VoileBas(d);
+                if (voile >= 0.999) return half4(h, versionCiel * 0 + 1);
+                float3 c = CielClair(d);
+                // La Voie lactée, au fond
+                if (_CielEtoiles0.w > 0.002 && d.y > 0)
                 {
-                    float3 g = floor(d * 210); float n = Point3(g);
-                    float3 cg = normalize((g + 0.5) / 210);
-                    float e = smoothstep(0.0016, 0.0002, length(d - cg)) * step(0.988, n);
-                    astres = e * lerp(float3(0.75, 0.82, 1), float3(1, 0.9, 0.75), frac(n * 917)) * lerp(0.15, 0.9, frac(n * 4801)) * smoothstep(0.02, 0.3, y) * nuit;
+                    float3 e = float3(dot(_CielEtoiles0.xyz, d), dot(_CielEtoiles1.xyz, d), dot(_CielEtoiles2.xyz, d)); float2 uv = float2(0.5 - atan2(e.y, e.x) / TWO_PI, 0.5 + asin(clamp(e.z, -1, 1)) / PI);
+                    float3 v = SAMPLE_TEXTURE2D_LOD(_VoieLactee, sampler_LinearRepeatU_ClampV_Ciel, uv, 0).rgb; c += max(0, v - 0.006) * _CielEtoiles0.w * smoothstep(0.02, 0.35, d.y);
                 }
-                float lm = dot(d, _Lune.xyz);
-                if (_Lune.w > 0 && lm > 0.99)
+                c += Lueur(d);
+                float3 a = _CielLune.xyz; float cs = dot(d, a);
+                // Le voile haut : une vraie photo de cirrus, à 9 km, qui glisse
+                if (_CielVoile.w > 0.003 && d.y > 0)
                 {
-                    float3 cote = normalize(cross(float3(0, 1, 0), _Lune.xyz)), haut = cross(_Lune.xyz, cote);
-                    float2 q = float2(dot(d, cote), dot(d, haut)) / 0.0125; float r2 = dot(q, q);
-                    astres *= step(1, r2);
-                    if (r2 < 1) { float3 m = float3(q, sqrt(1 - r2)); float2 uv = float2(0.5 + atan2(m.x, m.z) / TWO_PI, 0.5 + asin(m.y) / PI); dehors = smoothstep(1, 0.93, r2); astres += SAMPLE_TEXTURE2D_LOD(_LuneImage, sampler_LinearRepeatU_ClampV, uv, 0).rgb * 1.7 * dehors * _Lune.w; }
-                    astres += float3(0.5, 0.6, 0.8) * 0.12 * pow(saturate((lm - 0.99) * 100), 6) * _Lune.w;
+                    float2 p0 = (Traversee(d, 9000) - _CielHaut.xy), plis = (SAMPLE_TEXTURE2D_LOD(_CarteNuages, sampler_LinearRepeat_Nuages, p0 / 48000, 2).ra - 0.5) * 0.35, p = p0 / 26000 + plis, p2 = float2(p0.x * 0.6 - p0.y * 0.8, p0.x * 0.8 + p0.y * 0.6) / 41000 - plis.yx; if (_CielHaut.z < 0.99) { float2 w = normalize(_CielHaut.xy + 1e-3); p = float2(dot(p, w) * _CielHaut.z, dot(p, float2(-w.y, w.x))); p2 = float2(dot(p2, w) * _CielHaut.z, dot(p2, float2(-w.y, w.x))); } float flou = 2.2 + 3 * saturate(0.16 - d.y) / 0.16;
+                    float3 f = SAMPLE_TEXTURE2D_LOD(_VoileHaut, sampler_LinearMirror_Voile, p + 0.21, flou).rgb, f2 = SAMPLE_TEXTURE2D_LOD(_VoileHaut, sampler_LinearMirror_Voile, p2 + 0.63, flou + 1).rgb;
+                    float k = saturate(1.05 - 1.7 * saturate((f.b - f.r) / max(f.b, 0.02))); k *= smoothstep(0.1, 0.9, saturate(1.05 - 1.7 * saturate((f2.b - f2.r) / max(f2.b, 0.02)))); k = pow(k, lerp(2, 0.8, _CielVoile.w)) * saturate(_CielVoile.w * 1.5) * smoothstep(0.02, 0.22, d.y); // la photo donne la finesse, le temps donne la quantité
+                    c = lerp(c, _CielMoyen.rgb * 0.9 + _CielSoleilNuages.rgb * (0.30 + 0.35 * pow(saturate(cs), 6)), k * 0.75);
                 }
-
-                // Les nuages, sur la voûte
-                float2 uv = float2(atan2(d.x, d.z) / TWO_PI + _Reglage.x, asin(saturate(y)) / HALF_PI);
-                float3 eclaire = lerp(lerp(float3(0.02, 0.026, 0.045), float3(0.95, 0.95, 0.96), jour), lerp(float3(0.32, 0.25, 0.33), float3(1.05, 0.55, 0.32), devant), soir * 0.75);
-                float3 ombre = lerp(float3(0.008, 0.011, 0.02), float3(0.42, 0.47, 0.55), jour) + soir * float3(0.06, 0.04, 0.07);
-                float3 e1 = SAMPLE_TEXTURE2D_LOD(_Epars, sampler_LinearRepeatU_ClampV, uv, 0).rgb;
-                float masque = Nuage(e1, _Nuages.x) * smoothstep(0.0, 0.06, y);
-                c = lerp(c, lerp(ombre, eclaire, smoothstep(0.12, 0.85, dot(e1, 0.333))), masque * 0.96);
-                float couvre = _Nuages.y;
-                float2 uv2 = float2(uv.x * 1.0 + _Reglage.x * 0.7, uv.y);
-                float g1 = dot(SAMPLE_TEXTURE2D_LOD(_Couvert, sampler_LinearRepeatU_ClampV, uv2, 0).rgb, 0.333), g2 = dot(SAMPLE_TEXTURE2D_LOD(_Orage, sampler_LinearRepeatU_ClampV, uv2 + float2(0.31, 0), 0).rgb, 0.333);
-                float gris = lerp(g1, g2 * 0.8, _Nuages.z);
-                float3 plafond = lerp(ombre, eclaire, saturate(gris * 1.05)) * lerp(0.86, 0.5, _Nuages.z) * _Teinte.rgb;
-                plafond += _Nuages.w * float3(0.75, 0.8, 1) * (0.35 + 0.9 * gris);
-                c = lerp(c, plafond, couvre);
-                c *= _Reglage.y;
-                float cache = saturate(max(masque, couvre) * 1.02);
-                c += (astres + disque * feu * 12 * (1 - _Reglage.z)) * (1 - cache);
-
+                // Le halo de 22° : il annonce la pluie
+                if (_CielHaut.w > 0) { float g = (degrees(acos(clamp(cs, -1, 1))) - 21.6) / 1.9; c += _CielSoleilNuages.rgb * (_CielHaut.w * 0.16 * (g < 0 ? exp(-g * g * 5) : exp(-g * 1.4))) * lerp(float3(1.2, 0.95, 0.8), 1, saturate(g + 0.5)); }
+                // Les nuages : la forme a deux secondes, la lumière est de cette image
+                float4 n = LireNuages(d);
+                if (n.a < 0.999)
+                {
+                    float phase = 0.62 + 0.85 * pow(saturate(cs), 5) + 1.9 * pow(saturate(cs), 60), loin = JusquA(max(d.y, 0), _CielNuages.x);
+                    float3 k = _CielSoleilNuages.rgb * n.r * phase + _CielMoyen.rgb * n.g * _CielMoyen.w + ORANGE * (_CielVoile.z * 0.55 * n.b);
+                    // L'éclair allume le nuage de l'intérieur, dans sa zone seulement
+                    if (_CielEclair.z > 0) { float2 q = Traversee(d, _CielNuages.x + 1500) - _CielEclair.xy; k += float3(0.72, 0.80, 1.0) * (_CielEclair.z * exp(-dot(q, q) / (_CielEclair.w * _CielEclair.w)) * (1 - n.a) * (0.5 + n.b)); }
+                    float air = exp(-loin / 42000); c = lerp(c, h, (1 - n.a) * (1 - air)) * 1; c = c * lerp(1, n.a, air) + k * air;
+                }
+                // Les rideaux de pluie sous un nuage lointain
+                if (_CielPluie.w > 0 && d.y > 0)
+                {
+                    float2 v = normalize(d.xz), t = _CielPluie.xy; float x = (t.x * v.y - t.y * v.x) / _CielPluie.z, y = degrees(asin(d.y)); 
+                    if (dot(v, t) > 0 && abs(x) < 1) { float s = InterleavedGradientNoise(float2(0, 0), 0) * 0 + 0.72 + 0.28 * sin(x * 34 + y * 1.1) * sin(x * 13 + 2 - y * 0.5); c = lerp(c, h * 0.62, _CielPluie.w * s * smoothstep(1, 0.35, abs(x)) * smoothstep(7.5, 5, y)); }
+                }
+                // Les rayons entre les nuages, le soir : la part du chemin vers le soleil qui n'est pas cachée
+                if (_CielRayons > 0 && cs > 0) { float r = 0; [unroll] for (int j = 1; j <= 8; j++) r += LireNuages(normalize(lerp(d, a, j / 9.0))).a; c += _CielSoleilNuages.rgb * (_CielRayons * pow(cs, 6) * 0.22 * smoothstep(0.1, 0.9, r / 8)); }
                 // Arc-en-ciel : 42° autour du point opposé au soleil
-                if (_Reglage.w > 0) { float a = degrees(acos(clamp(dot(d, -_Astre.xyz), -1, 1))); float t = (a - 40.2) / 2.3; if (t > 0 && t < 1) c += _Reglage.w * sin(PI * t) * saturate(float3(smoothstep(0.5, 0.95, t), 1 - abs(t - 0.5) * 3, smoothstep(0.55, 0.05, t))) * 0.35; }
-
-                // L'air entre nous et le ciel
-                float voile = exp(-max(d.y, 0) * _Brouillard.w);
-                voile = max(voile, saturate(1 - _Brouillard.w * 0.9));
-                c = lerp(c, _Brouillard.rgb, voile * (d.y < 0 ? 1 : smoothstep(14, 5, _Brouillard.w) * 0.35 + 0.65));
-                // Le soleil pâle derrière le sable ou la brume : un disque qu'on regarde en face
-                c += disque * _Reglage.z * float3(0.28, 0.25, 0.2) * leve;
-                return half4(c, 1);
+                if (_CielLune.w > 0) { float g = degrees(acos(clamp(dot(d, -_CielAstre.xyz), -1, 1))), t = (g - 40.2) / 2.3; if (t > 0 && t < 1) c += _CielLune.w * sin(PI * t) * saturate(float3(smoothstep(0.5, 0.95, t), 1 - abs(t - 0.5) * 3, smoothstep(0.55, 0.05, t))) * 0.35; }
+                c = lerp(c, h, voile);
+                return half4(max(0, c), 1);
             }
             ENDHLSL
         }

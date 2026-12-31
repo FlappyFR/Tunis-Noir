@@ -8,7 +8,7 @@ public partial class PanneauMeteo
         Ajouter("Buée", () => { var b = LaVoiture(); return b == null ? $"vapeur {(Meteo.Actif ? VapeurBouche.Force(Meteo.Etat.temperature) : 0f):0.00}, {VapeurBouche.Suivies} bouches" : $"{b.Valeur:0.00}, {b.Personnes} à bord{(b.Ventilation ? ", ventilation" : "")}{(b.Cache ? ", on ne voit plus qui est dedans" : "")}"; });
         AjouterBouton("Boire", () => { if (CorpsMeteo.DuJoueur != null) CorpsMeteo.DuJoueur.Boire(); });
         AjouterBouton("Embuer la voiture", () => { var b = LaVoiture(); if (b != null) { b.Valeur = 0.49f; b.Ventilation = false; } });
-        AjouterBouton("Panne de canicule", () => { var j = JoueurDansLaRue.Lire(); if (j.existe) Courant.Couper(Quartier.De(j.tete), HeureJeu.Total, 2f, "trop de climatiseurs"); });
+        AjouterBouton("Panne de canicule", () => { var j = JoueurDansLaRue.Lire(); if (j.existe) ReseauElectrique.Couper(Quartier.De(j.tete), HeureJeu.Total, 2f, "trop de climatiseurs"); });
     }
     private static Buee LaVoiture() { var j = JoueurDansLaRue.Lire(); return j.existe && j.enVoiture ? j.vehicule.GetComponent<Buee>() : null; }
 }

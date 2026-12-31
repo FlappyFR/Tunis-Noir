@@ -13,7 +13,7 @@ public static partial class EssaisLumiere
         b.Vrai("quand elle va bien, la taille remonte tous les 5 s, jusqu'à celle du niveau", n == 4 && ecart >= 4.9f && Mathf.Abs(r.Taille - 0.67f) < 0.001f, $"{n} fois, {ecart:0.0} s, {r.Taille:0.00}");
         n = 0; for (float f = 0f; f < 20f; f += 0.03f) if (r.Image(0.03f, 0.008f, 0.03f, 1f / 60f, 0.67f)) n++;
         b.Egal("processeur trop lent : rien ne change", n, 0);
-        b.Vrai("choix de la qualité", ChoixDeQualite.Choisir(true, 61f) == NiveauLumiere.Haute && ChoixDeQualite.Choisir(false, 90f) == NiveauLumiere.Moyenne && ChoixDeQualite.Choisir(true, 50f) == NiveauLumiere.Moyenne && ChoixDeQualite.Choisir(true, 40f) == NiveauLumiere.Basse);
+        b.Vrai("choix de la qualité", ChoixDeQualite.Choisir(true, 76f) == NiveauLumiere.Haute && ChoixDeQualite.Choisir(false, 90f) == NiveauLumiere.Moyenne && ChoixDeQualite.Choisir(true, 61f) == NiveauLumiere.Moyenne && ChoixDeQualite.Choisir(true, 50f) == NiveauLumiere.Basse);
 
         var h = await EssaisVoiture.Auto(b, SceneEssai.StoreRouge + new Vector3(0f, 0.06f, -40f)); var o = OptionsDuJoueur.Actuelles; var vecteurs = h.GetComponent<VecteursVehicule>();
         try

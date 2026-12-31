@@ -286,8 +286,8 @@ public static class ConsequencesMeteo
     private static void Regarder()
     {
         double t = HeureJeu.Total;
-        foreach (var p in Courant.Pannes) if (p.de <= t && t - p.de >= 5d * 60d / 150d && longues.Add(p.quartier)) Annoncer("longue coupure", p.quartier, 0f, 2f);
-        if (longues.Count > 0) longues.RemoveWhere(q => !Courant.Coupee(q));
+        foreach (var p in ReseauElectrique.Pannes) if (p.de <= t && t - p.de >= 5d * 60d / 150d && longues.Add(p.quartier)) Annoncer("longue coupure", p.quartier, 0f, 2f);
+        if (longues.Count > 0) longues.RemoveWhere(q => !ReseauElectrique.Coupee(q));
         var j = JoueurDansLaRue.Lire();
         bool dehors = Meteo.Actif && (EnCours(SuiteMeteo.PluieAttendue) || longues.Count > 0 && j.existe && longues.Contains(Quartier.De(j.tete)) && !FrequentationMeteo.SeGate(Meteo.Etat));
         MondeDehors = dehors ? 1.2f : 1f;

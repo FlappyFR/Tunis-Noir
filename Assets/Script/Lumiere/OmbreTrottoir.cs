@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-/// <summary>Le côté à l'ombre d'une rue (docs/LUMIERE.md, partie 9) : cinq rayons par trottoir toutes les dix minutes de jeu, un résultat partagé par tous. À poser au milieu de la chaussée, l'avant le long de la rue.</summary>
+/// <summary>Le côté à l'ombre d'une rue (docs/LUMIERE.md, partie 9) : cinq rayons par trottoir toutes les 30 s, un résultat partagé par tous. À poser au milieu de la chaussée, l'avant le long de la rue.</summary>
 [DisallowMultipleComponent]
 public class OmbreTrottoir : MonoBehaviour
 {
@@ -19,7 +19,7 @@ public class OmbreTrottoir : MonoBehaviour
 
     private void Mesurer()
     {
-        if (System.Math.Abs(HeureJeu.Total - fait) < 10d / 60d) return;
+        if (System.Math.Abs(HeureJeu.Total - fait) < 30d / 150d) return;
         fait = HeureJeu.Total; Ombre[0] = Ombre[1] = 0f;
         var s = RenderSettings.sun; if (s == null || Eclairement.Soleil <= 0f) return;
         for (int c = 0; c < 2; c++) for (int i = 0; i < Points; i++)

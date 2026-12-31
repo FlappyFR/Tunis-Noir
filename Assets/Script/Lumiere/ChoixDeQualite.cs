@@ -11,9 +11,9 @@ public class ChoixDeQualite : MonoBehaviour
     /// <summary>Images par seconde de la mesure de nuit.</summary>
     public static float Ips { get; private set; }
 
-    public static NiveauLumiere Choisir(bool rayons, float ips) => rayons && ips >= 60f ? NiveauLumiere.Haute : ips >= 45f ? NiveauLumiere.Moyenne : NiveauLumiere.Basse;
+    public static NiveauLumiere Choisir(bool rayons, float ips) => rayons && ips >= 75f ? NiveauLumiere.Haute : ips >= 60f ? NiveauLumiere.Moyenne : NiveauLumiere.Basse;
 
-    private float temps; private int images;
+    private float temps, travail; private int images;
 
     private void Update()
     {
@@ -23,8 +23,9 @@ public class ChoixDeQualite : MonoBehaviour
         if (o.qualiteMesuree > 0) { LumiereDuJeu.Choisir((NiveauLumiere)Mathf.Clamp(o.qualiteMesuree - 1, 0, 2)); return; }
         if (!JourEtNuit.Actif || !JourEtNuit.FaitNuit || Time.timeScale <= 0f || !Application.isFocused || Time.unscaledDeltaTime > 0.25f) return;
         temps += Time.unscaledDeltaTime; images++;
+        // Le temps vraiment passé à calculer : un écran à 60 images ne montrerait jamais 75
+        float ms = Mathf.Max(TailleImage.Carte, TailleImage.Processeur); travail += ms > 0f ? ms * 0.001f : Time.unscaledDeltaTime;
         if (temps < Duree) return;
-        // 59,5 : un écran à 60 images ne montre jamais tout à fait 60
-        Ips = images / temps; o.qualiteMesuree = 1 + (int)Choisir(SystemInfo.supportsRayTracing, Ips >= 59.5f ? Mathf.Max(60f, Ips) : Ips);
+        Ips = images / travail; o.qualiteMesuree = 1 + (int)Choisir(SystemInfo.supportsRayTracing, Ips);
     }
 }

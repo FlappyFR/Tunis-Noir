@@ -78,8 +78,8 @@ public class LampeVille : MonoBehaviour, IShotReceiver
         jourDuCalcul = HeureJeu.Jour;
         int jour = Climat.JourDeLAnnee(jourDuCalcul);
         // Le matin il monte, l'après-midi il descend
-        float Chercher(double sous, double dessus) { for (int i = 0; i < 24; i++) { double m = (sous + dessus) * 0.5; if (CielTunis.Place(m, jour).hauteur > SoleilDuSoir) dessus = m; else sous = m; } return (float)((sous + dessus) * 0.5); }
-        matin = Chercher(0d, CielTunis.Midi); soir = Chercher(24d, CielTunis.Midi);
+        float Chercher(double sous, double dessus) { for (int i = 0; i < 24; i++) { double m = (sous + dessus) * 0.5; if (Astres.Place(m, jour).hauteur > SoleilDuSoir) dessus = m; else sous = m; } return (float)((sous + dessus) * 0.5); }
+        matin = Chercher(0d, Astres.Midi); soir = Chercher(24d, Astres.Midi);
         return (soir, matin);
     }
 
@@ -103,7 +103,8 @@ public class LampeVille : MonoBehaviour, IShotReceiver
         {
             prochain = Time.time + 0.2f + Numero % 7 * 0.01f;
             bool v = Voulue();
-            if (v && Courant.Coupe(quartier ??= Quartier.De(transform.position), transform.position)) v = false;
+            if (v && !fiche.publique && ReseauElectrique.ImmeubleCoupe(transform.position)) v = false; // l'éclairage public ne dépend d'aucun immeuble
+            if (v && ReseauElectrique.Coupe(quartier ??= Quartier.De(transform.position), transform.position)) v = false;
             if (v != Allumee) { if (v) Allumer(); else Eteindre(); }
             connue = true;
         }
@@ -116,7 +117,7 @@ public class LampeVille : MonoBehaviour, IShotReceiver
         Allumee = true;
         // Déjà la nuit depuis longtemps, ou premier regard sur elle : elle est chaude
         float depuis = Mathf.Repeat(HeureJeu.Heure - Bornes().soir, 24f);
-        allumeeA = Time.timeAsDouble - (Time.timeSinceLevelLoad < 2f || depuis > 0.5f && depuis < 14f && !Courant.Coupee(quartier) && !connue ? 1000d : 0d);
+        allumeeA = Time.timeAsDouble - (Time.timeSinceLevelLoad < 2f || depuis > 0.5f && depuis < 14f && !ReseauElectrique.Coupee(quartier) && !connue ? 1000d : 0d);
         Vivre();
         LumiereDeNuit.Inscrire(Lampe);
     }

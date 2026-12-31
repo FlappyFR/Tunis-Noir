@@ -47,7 +47,7 @@ public static class Foudre
         D = new Donnees { enCours = true, debut = debut, greleDe = Hasard.De("grele", n) < 0.25f ? debut + (20d + 40d * Hasard.De("grele quand", n)) * Seconde : -1d };
         if (Hasard.De("coupure", n) >= 0.35f) return;
         var quartiers = new List<string> { Quartier.Ailleurs }; quartiers.AddRange(Quartier.Noms);
-        Courant.Couper(quartiers[Hasard.Entier("coupure ou", quartiers.Count, n)], debut + (30d + 90d * Hasard.De("coupure quand", n)) * Seconde, 3f + 5f * Hasard.De("coupure duree", n), "orage");
+        ReseauElectrique.Couper(quartiers[Hasard.Entier("coupure ou", quartiers.Count, n)], debut + (30d + 90d * Hasard.De("coupure quand", n)) * Seconde, 3f + 5f * Hasard.De("coupure duree", n), "orage");
     }
 
     /// <summary>Un éclair, à cette distance (km). Négatif : au hasard. Rend le retard du tonnerre, en secondes.</summary>
@@ -73,7 +73,7 @@ public static class Foudre
 
         private void Update()
         {
-            Courant.Rafraichir();
+            ReseauElectrique.Rafraichir();
             float dt = Time.deltaTime;
             var e = Meteo.Etat;
             bool orage = Meteo.Actif && e.orage;

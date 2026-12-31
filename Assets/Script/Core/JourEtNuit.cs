@@ -4,7 +4,7 @@ using UnityEngine.Rendering;
 
 /// <summary>
 /// Le soleil suit HeureJeu : les ombres tournent, le ciel rougit, la nuit tombe, la lune prend le relais. Se place tout seul dans chaque scène
-/// qui a un soleil. À 10 h, la lumière vient du même côté que dans la scène d'origine. Aucune météo ici. La course, la force et la couleur viennent de CielTunis.
+/// qui a un soleil. À 10 h, la lumière vient du même côté que dans la scène d'origine. Aucune météo ici. La course, la force et la couleur viennent de Astres.
 /// </summary>
 [DefaultExecutionOrder(-990)] // juste après l'horloge
 [DisallowMultipleComponent]
@@ -23,6 +23,12 @@ public class JourEtNuit : MonoBehaviour
     internal Material CielDOrigine => cielDOrigine;
     /// <summary>Vers le vrai soleil, même sous l'horizon.</summary>
     public Vector3 VersLeSoleil { get; private set; }
+    /// <summary>Vers la lune, même couchée, sa hauteur en degrés, et sa force (0 le jour, à la nouvelle lune ou couchée).</summary>
+    public Vector3 VersLaLune { get; private set; }
+    public float HauteurLune { get; private set; }
+    public float ClairDeLune { get; private set; }
+    /// <summary>Le nord de la scène, en degrés autour de la verticale (docs/CIEL.md, partie 3).</summary>
+    public float Nord => decalage;
 
     // L'ambiance sans rebonds calculés : le ciel, l'horizon, et un sol de la teinte claire des murs, à 60 % de la force du ciel (docs/LUMIERE.md, partie 4)
     private static readonly Color CielClair = new Color(0.55f, 0.60f, 0.68f), HorizonClair = new Color(0.45f, 0.44f, 0.42f), TeinteDesMurs = new Color(1f, 0.93f, 0.82f);
@@ -78,14 +84,14 @@ public class JourEtNuit : MonoBehaviour
     /// <summary>Vraie place du soleil à Tunis à cette heure-là : hauteur et azimut depuis le nord, en degrés.</summary>
     public static void Place(float heure, int jour, out float hauteur, out float azimut)
     {
-        var (h, a) = CielTunis.Place(heure, Climat.JourDeLAnnee(jour));
+        var (h, a) = Astres.Place(heure, Climat.JourDeLAnnee(jour));
         (hauteur, azimut) = ((float)h, (float)a);
     }
 
     /// <summary>Lever et coucher du soleil ce jour-là, en heures.</summary>
     public static (float lever, float coucher) LeverEtCoucher(int jour)
     {
-        var (lever, coucher) = CielTunis.LeverEtCoucher(Climat.JourDeLAnnee(jour));
+        var (lever, coucher) = Astres.LeverEtCoucher(Climat.JourDeLAnnee(jour));
         return ((float)lever, (float)coucher);
     }
 
@@ -96,16 +102,18 @@ public class JourEtNuit : MonoBehaviour
         Place(HeureJeu.Heure, HeureJeu.Jour, out float h, out float azimut);
         Hauteur = h;
         VersLeSoleil = -(Quaternion.Euler(h, azimut + decalage + 180f, 0f) * Vector3.forward);
+        int jourAn = Climat.JourDeLAnnee(HeureJeu.Jour); var (hl, al) = Astres.Lune(HeureJeu.Heure, jourAn, Lune.Age);
+        HauteurLune = (float)hl; VersLaLune = -(Quaternion.Euler(HauteurLune, (float)al + decalage + 180f, 0f) * Vector3.forward); ClairDeLune = Astres.ClairDeLune(h, HauteurLune, Lune.Age);
         applique = true;
         bool nuit = FaitNuit ? h < 1f : h < -1.5f;
         if (nuit != FaitNuit) { FaitNuit = nuit; NuitChange?.Invoke(nuit); }
 
         float clair = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(-9f, 8f, h)), rouge = 1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(1f, 22f, h));
-        // Une seule lumière : le soleil, puis la lune à l'opposé. Elle change de côté pendant qu'elle est à zéro
-        soleil.transform.rotation = CielTunis.Lune(h) ? Quaternion.Euler(Mathf.Clamp(20f - h * 0.6f, 25f, 60f), azimut + decalage, 0f) : Quaternion.Euler(Mathf.Max(h, 1.2f), azimut + decalage + 180f, 0f);
-        soleil.intensity = CielTunis.Force(h);
+        // Une seule lumière : le soleil, puis la vraie lune. Elle change de côté pendant qu'elle est à zéro
+        soleil.transform.rotation = Astres.Lune(h) ? Quaternion.Euler(Mathf.Max(HauteurLune, 3f), (float)al + decalage + 180f, 0f) : Quaternion.Euler(Mathf.Max(h, 1.2f), azimut + decalage + 180f, 0f);
+        soleil.intensity = Astres.Lune(h) ? ClairDeLune : Astres.Force(h);
         soleil.useColorTemperature = false;
-        soleil.color = Mathf.CorrelatedColorTemperatureToRGB(CielTunis.Couleur(h)).gamma;
+        soleil.color = Mathf.CorrelatedColorTemperatureToRGB(Astres.Couleur(h)).gamma;
         Color teinte = Color.Lerp(new Color(0.20f, 0.24f, 0.33f), Color.Lerp(Color.white, new Color(1f, 0.82f, 0.68f), rouge), clair);
         RenderSettings.ambientMode = AmbientMode.Trilight;
         Color haut = CielClair * teinte;

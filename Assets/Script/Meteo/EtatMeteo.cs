@@ -13,6 +13,9 @@ public struct EtatMeteo
 {
     /// <summary>Le nom du moment, pour l'affichage.</summary>
     public Ciel ciel;
+    /// <summary>Le temps qu'on quitte, celui qui arrive, et où en est le passage, de 0 à 1. Le ciel seul s'en sert : ses nuages arrivent du côté du vent.</summary>
+    public Ciel de, vers;
+    public float passage;
     /// <summary>0 à 100 %.</summary>
     public float nuages;
     /// <summary>Millimètres par heure. La neige compte à part.</summary>
@@ -53,7 +56,7 @@ public struct EtatMeteo
         float tot = Passage(0f, 0.5f, p), tard = Passage(0.5f, 1f, p), ciel = gate ? tot : tard, eau = gate ? tard : tot, vent = Passage(0.15f, 0.65f, p), jour = Passage(0.3f, 0.8f, p), gens = Passage(0.2f, 1f, p);
         return new EtatMeteo
         {
-            ciel = p < 0.5f ? a.ciel : b.ciel, nuages = Mathf.Lerp(a.nuages, b.nuages, ciel), pluie = Mathf.Lerp(a.pluie, b.pluie, eau), neige = Mathf.Lerp(a.neige, b.neige, eau),
+            ciel = p < 0.5f ? a.ciel : b.ciel, de = a.ciel, vers = b.ciel, passage = p, nuages = Mathf.Lerp(a.nuages, b.nuages, ciel), pluie = Mathf.Lerp(a.pluie, b.pluie, eau), neige = Mathf.Lerp(a.neige, b.neige, eau),
             vent = Mathf.Lerp(a.vent, b.vent, vent), direction = Mathf.Repeat(Mathf.LerpAngle(a.direction, b.direction, vent), 360f), poussiere = Mathf.Lerp(a.poussiere, b.poussiere, jour), brume = Mathf.Lerp(a.brume, b.brume, jour),
             temperature = Mathf.Lerp(a.temperature, b.temperature, Passage(0f, 1f, p)), humidite = Mathf.Lerp(a.humidite, b.humidite, ciel), orage = eau >= 0.5f ? b.orage : a.orage,
             // La visibilité se mélange en « épaisseur d'air » : sinon elle tomberait d'un coup à la fin

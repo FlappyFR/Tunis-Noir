@@ -7,7 +7,7 @@ public static class EssaisOrage
 {
     private const string G = "Orage";
     private static Vector3 Ici(float x, float y, float z) => EssaisPluie.Ici(x, y, z);
-    private static void Rendre() { foreach (var p in Courant.Pannes.ToArray()) Courant.Retablir(p.quartier); EssaisPluie.Rendre(); }
+    private static void Rendre() { foreach (var p in ReseauElectrique.Pannes.ToArray()) ReseauElectrique.Retablir(p.quartier); EssaisPluie.Rendre(); }
 
     [Essai(G, 570)]
     public static async Awaitable GreleEtCoupures(Banc b)
@@ -19,11 +19,11 @@ public static class EssaisOrage
             for (int i = 0; i < n; i++)
             {
                 double debut = 24d * i + 13d + i % 8;
-                Foudre.Commencer(debut); var g = Foudre.D.greleDe; var p = Courant.Pannes.LastOrDefault(x => x.de > debut);
+                Foudre.Commencer(debut); var g = Foudre.D.greleDe; var p = ReseauElectrique.Pannes.LastOrDefault(x => x.de > debut);
                 if (g >= 0d) { greles++; tot &= g > debut && g < debut + 1d; }
                 if (p != null) { coupures++; float m = (float)((p.fin - p.de) * 150d / 60d); (court, longue) = (Mathf.Min(court, m), Mathf.Max(longue, m)); }
-                double fin = p?.fin ?? 0d; Courant.Retablir(p?.quartier ?? "");
-                if (i % 50 == 0) { Foudre.Commencer(debut); var q = Courant.Pannes.LastOrDefault(x => x.de > debut); pareil &= Foudre.D.greleDe == g && (q?.fin ?? 0d) == fin; Courant.Retablir(q?.quartier ?? ""); }
+                double fin = p?.fin ?? 0d; ReseauElectrique.Retablir(p?.quartier ?? "");
+                if (i % 50 == 0) { Foudre.Commencer(debut); var q = ReseauElectrique.Pannes.LastOrDefault(x => x.de > debut); pareil &= Foudre.D.greleDe == g && (q?.fin ?? 0d) == fin; ReseauElectrique.Retablir(q?.quartier ?? ""); }
             }
             b.Egal("il grêle une fois sur quatre", greles * 100f / n, 25f, 3.5f);
             b.Egal("35 orages sur cent coupent le courant", coupures * 100f / n, 35f, 4f);
@@ -87,10 +87,10 @@ public static class EssaisOrage
             HeureJeu.Regler(HeureJeu.Jour, (float)(pluie % 24d) + 0.8f); await b.Attendre(0.5f);
             b.Vrai("l'orage est là", Meteo.Etat.orage && Foudre.D.enCours);
             // Sauvegarder en plein orage
-            var d = Foudre.D; Courant.Couper("la ville", HeureJeu.Total, 5f, "essai"); await b.Image(2);
-            string avant = $"{d.debut:0.000000} {d.greleDe:0.000000} {d.eclairs} {Courant.Coupee("la ville")} {SolMouille.D.humidite:0.000} {SolMouille.D.plein:0.00}";
-            EtatTelephone.Enregistrer(); Foudre.D.debut = 0d; Courant.Retablir("la ville"); SolMouille.Secher(); EtatTelephone.Charger(); await b.Image(2);
-            d = Foudre.D; string apres = $"{d.debut:0.000000} {d.greleDe:0.000000} {d.eclairs} {Courant.Coupee("la ville")} {SolMouille.D.humidite:0.000} {SolMouille.D.plein:0.00}";
+            var d = Foudre.D; ReseauElectrique.Couper("la ville", HeureJeu.Total, 5f, "essai"); await b.Image(2);
+            string avant = $"{d.debut:0.000000} {d.greleDe:0.000000} {d.eclairs} {ReseauElectrique.Coupee("la ville")} {SolMouille.D.humidite:0.000} {SolMouille.D.plein:0.00}";
+            EtatTelephone.Enregistrer(); Foudre.D.debut = 0d; ReseauElectrique.Retablir("la ville"); SolMouille.Secher(); EtatTelephone.Charger(); await b.Image(2);
+            d = Foudre.D; string apres = $"{d.debut:0.000000} {d.greleDe:0.000000} {d.eclairs} {ReseauElectrique.Coupee("la ville")} {SolMouille.D.humidite:0.000} {SolMouille.D.plein:0.00}";
             b.Vrai("recharger en plein orage : même orage, même coupure, même eau", avant == apres, $"{avant} | {apres}");
         }
         finally { Foudre.Tonnerre -= T; Rendre(); }
@@ -104,12 +104,12 @@ public static class EssaisOrage
             await b.Placer(Ici(2f, 0.05f, 12f), 0f);
             await EssaisPluie.Temps(b, Ciel.Orage, 22f);
             string q = Quartier.De(Ici(4.6f, 6f, 12f));
-            foreach (var x in Courant.Pannes.ToArray()) Courant.Retablir(x.quartier); // celle que cet orage a peut-être tirée au sort
+            foreach (var x in ReseauElectrique.Pannes.ToArray()) ReseauElectrique.Retablir(x.quartier); // celle que cet orage a peut-être tirée au sort
             List<LumiereDeNuit> rue = Object.FindObjectsByType<LumiereDeNuit>(FindObjectsInactive.Exclude).Where(l => Quartier.De(l.transform.position) == q && l.name != "Fenêtre de chambre").ToList(); // les chambres dorment dès 20 h 30
             await b.Attendre(1.2f);
             b.Vrai("la nuit, les lampadaires éclairent", rue.Count > 3 && rue.All(l => l.Allumee), rue.Count);
             b.OuvrirPlanche(560, 420, 3, 1); b.PhotoVue();
-            Courant.Couper(q, HeureJeu.Total, 3f, "essai"); await b.Image(3);
+            ReseauElectrique.Couper(q, HeureJeu.Total, 3f, "essai"); await b.Image(3);
             b.Egal("coupure : tout s'éteint d'un coup", rue.Count(l => l.Allumee), 0);
             b.PhotoVue();
             Foudre.Declencher(0.7f, 20f); await b.Image(2);

@@ -27,8 +27,8 @@ public static class CaniculeMeteo
         foreach (var q in tous)
         {
             if (!Panne(jour, q, out double debut, out float minutes) || debut + minutes * 60d / 150d <= HeureJeu.Total) continue;
-            bool deja = false; foreach (var p in Courant.Pannes) deja |= p.quartier == q && System.Math.Abs(p.de - debut) < 0.001d;
-            if (!deja) { Courant.Couper(q, debut, minutes, "trop de climatiseurs").cote = -1; n++; } // toujours du même côté de l'avenue
+            bool deja = false; foreach (var p in ReseauElectrique.Pannes) deja |= p.quartier == q && System.Math.Abs(p.de - debut) < 0.001d;
+            if (!deja) { ReseauElectrique.Couper(q, debut, minutes, "trop de climatiseurs").cote = -1; n++; } // toujours du même côté de l'avenue
         }
         return n;
     }

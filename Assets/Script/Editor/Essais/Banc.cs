@@ -354,7 +354,7 @@ public sealed class Banc
     public void Photo(Vector3 depuis, Vector3 cible, float champ = 30f) =>
         PhotoMonde(Joueur.transform.TransformPoint(depuis), Joueur.transform.TransformPoint(cible), champ);
 
-    public void PhotoMonde(Vector3 depuis, Vector3 cible, float champ = 30f)
+    public void PhotoMonde(Vector3 depuis, Vector3 cible, float champ = 30f, bool effets = false)
     {
         if (appareil == null)
         {
@@ -365,6 +365,7 @@ public sealed class Banc
         // Une caméra éteinte ne « voit » personne : sans cela, les corps auraient une image de retard sur ce qu'ils tiennent
         foreach (var s in UnityEngine.Object.FindObjectsByType<SkinnedMeshRenderer>()) s.forceMatrixRecalculationPerRender = true;
         appareil.fieldOfView = champ;
+        UnityEngine.Rendering.Universal.CameraExtensions.GetUniversalAdditionalCameraData(appareil).renderPostProcessing = effets;
         appareil.transform.position = depuis;
         appareil.transform.LookAt(cible);
         Prendre(appareil);

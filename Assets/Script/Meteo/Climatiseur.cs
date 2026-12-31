@@ -11,7 +11,7 @@ public class Climatiseur : MonoBehaviour
     {
         if (Time.time < prochaine) return;
         prochaine = Time.time + Random.Range(0.9f, 1.8f);
-        if (!Meteo.Actif || Meteo.Etat.temperature < 34f || !OeilDuJoueur.Pres(transform.position, 20f) || Courant.Coupe(transform.position)) return;
+        if (!Meteo.Actif || Meteo.Etat.temperature < 34f || !OeilDuJoueur.Pres(transform.position, 20f) || ReseauElectrique.Coupe(transform.position)) return;
         if (!Physics.Raycast(transform.position + Vector3.down * 0.3f, Vector3.down, out var sol, 8f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore)) return;
         Gouttes++;
         Vector2 a = Random.insideUnitCircle * 0.05f;

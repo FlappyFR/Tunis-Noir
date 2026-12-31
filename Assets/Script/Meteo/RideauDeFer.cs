@@ -37,7 +37,7 @@ public class RideauDeFer : MonoBehaviour
             if (v != voulu) { voulu = v; retard = Time.time + (Impose ? 0.05f : 1f) * Hasard.De(name, Mathf.RoundToInt(transform.position.x * 10f), Mathf.RoundToInt(transform.position.z * 10f)) * 20f; } // chacun à son heure
         }
         float but = voulu ? tordu ? 0.88f : 1f : CaniculeMeteo.MiClos ? 0.5f : 0f; // à demi baissé contre la chaleur
-        if (Baisse == but || Time.time < retard || electrique && Courant.Coupe(transform.position)) return;
+        if (Baisse == but || Time.time < retard || electrique && ReseauElectrique.Coupe(transform.position)) return;
         if (Baisse is 0f or 0.5f or 0.88f or 1f) SonsDuJeu.Jouer(SonsDeMeteo.ParDefaut.rideau, transform.position, 3f, 40f, 0.8f, null, 1f, RangSon.Autres);
         Baisse = Mathf.MoveTowards(Baisse, but, Time.deltaTime / 3.5f);
         Poser();

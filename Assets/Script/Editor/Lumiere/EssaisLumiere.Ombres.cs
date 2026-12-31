@@ -15,7 +15,7 @@ public static partial class EssaisLumiere
         try
         {
             // L'heure où le soleil est à 10°, le soir
-            float heure = 12f; while (heure < 20f && CielTunis.Place(heure, Climat.JourDeLAnnee(1)).hauteur > 10.0) heure += 0.002f;
+            float heure = 12f; while (heure < 20f && Astres.Place(heure, Climat.JourDeLAnnee(1)).hauteur > 10.0) heure += 0.002f;
             HeureJeu.Regler(1, heure); await b.Image(3);
             var s = JourEtNuit.DeLaScene.Soleil;
             b.Egal("le soleil est à 10°", JourEtNuit.DeLaScene.Hauteur, 10f, 0.2f);

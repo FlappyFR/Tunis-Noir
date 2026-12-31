@@ -25,7 +25,7 @@ public static class EssaisVent
             b.Egal("autour de la force annoncée", somme / N, 0.95f, 0.06f);
             b.Vrai("sans à-coup", saut < 0.08f, saut);
             await b.Placer(Ici(2f, 0.05f, 62f), 0f); await EssaisPluie.Temps(b, Ciel.GrandSoleil);
-            b.Vrai("rien par beau temps", VentMeteo.Moment == 1f && !MurDeSable.Montre && ReagitAuSillage.EnMouvement == 0);
+            b.Vrai("rien par beau temps", VentMeteo.Moment == 1f && !MurDeSable.Montre && ReagitAuSillage.EnMouvement == 0, $"rafale {VentMeteo.Moment:0.00}, mur {MurDeSable.Montre}, objets qui bougent {ReagitAuSillage.EnMouvement}");
             await EssaisPluie.Temps(b, Ciel.VentFort); await b.Attendre(1f);
             // Derrière un immeuble, le vent est coupé
             Vector3 dos = Meteo.Etat.VersOu; var centre = Ici(11.8f, 1.5f, 44f); var abri = centre + dos * 14f; bool mur = Physics.Raycast(abri, -dos, 16f);
@@ -141,8 +141,8 @@ public static class EssaisVent
             b.Vrai("après, les tissus tombent et on se reconnaît", TissuVisage.Portes == 0 && !ApparenceDuJoueur.VisageCache, TissuVisage.Portes);
             await b.Jusqua(() => rideau.Baisse <= 0f, 30f); b.Vrai("le rideau remonte", rideau.Baisse <= 0f);
             // Pendant une coupure de courant, il reste où il est
-            Courant.Couper(Quartier.De(rideau.transform.position), HeureJeu.Total, 6f, "essai"); rideau.Impose = true; await b.Attendre(6f); bool bloque = rideau.Baisse == 0f;
-            Courant.Retablir(Quartier.De(rideau.transform.position)); await b.Jusqua(() => rideau.Baisse >= 1f, 30f); b.Vrai("électrique, il attend le courant", bloque && rideau.Baisse >= 1f); rideau.Impose = false;
+            ReseauElectrique.Couper(Quartier.De(rideau.transform.position), HeureJeu.Total, 6f, "essai"); rideau.Impose = true; await b.Attendre(6f); bool bloque = rideau.Baisse == 0f;
+            ReseauElectrique.Retablir(Quartier.De(rideau.transform.position)); await b.Jusqua(() => rideau.Baisse >= 1f, 30f); b.Vrai("électrique, il attend le courant", bloque && rideau.Baisse >= 1f); rideau.Impose = false;
         }
         finally { Finir(); }
     }

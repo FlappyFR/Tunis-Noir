@@ -50,7 +50,7 @@ public static class EssaisCiel
 
         Mettre(Ciel.GrandSoleil, 14f); await b.Image(3); float plein = RenderSettings.sun.intensity, nettes = RenderSettings.sun.shadowStrength;
         Mettre(Ciel.Couvert, 14f); await b.Image(3);
-        b.Vrai("couvert : aucune ombre nette", RenderSettings.sun.shadowStrength < 0.3f && Mathf.Abs(RenderSettings.sun.intensity / plein - 0.25f) < 0.02f && nettes > 0.9f, $"{RenderSettings.sun.intensity:0.00} contre {plein:0.00}");
+        b.Vrai("couvert : aucune ombre nette", RenderSettings.sun.shadowStrength < 0.3f && RenderSettings.sun.intensity < plein * 0.2f && nettes > 0.9f, $"{RenderSettings.sun.intensity:0.00} contre {plein:0.00}");
         Mettre(Ciel.Nuageux, 14f); await b.Image(3);
         b.Vrai("nuageux : des ombres de nuages sur la rue", RenderSettings.sun.cookie != null);
 

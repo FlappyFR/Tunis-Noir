@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 
 public static partial class EssaisLumiere
 {
-    private static float HeureDuSoleil(float hauteur) { JeuNormal(true, 12f); int j = Climat.JourDeLAnnee(40); double a = 13d, z = 19.5d; for (int i = 0; i < 30; i++) { double m = (a + z) * 0.5; if (CielTunis.Place(m, j).hauteur > hauteur) a = m; else z = m; } return (float)a; }
+    private static float HeureDuSoleil(float hauteur) { JeuNormal(true, 12f); int j = Climat.JourDeLAnnee(40); double a = 13d, z = 19.5d; for (int i = 0; i < 30; i++) { double m = (a + z) * 0.5; if (Astres.Place(m, j).hauteur > hauteur) a = m; else z = m; } return (float)a; }
     private static Vector3 Terrain => SceneEssai.CoinLumiere + new Vector3(-6f, 0.05f, -45f);
     private static GameObject Mur(Transform g, Vector3 ou, Vector3 face, Vector3 taille) { var m = GameObject.CreatePrimitive(PrimitiveType.Cube); m.transform.SetParent(g); m.transform.SetPositionAndRotation(ou + Vector3.up * taille.y * 0.5f, Quaternion.LookRotation(face)); m.transform.localScale = taille; return m; }
 

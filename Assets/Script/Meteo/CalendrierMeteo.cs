@@ -180,7 +180,7 @@ public sealed class CalendrierMeteo
         foreach (var p in D.passages)
         {
             double u = Math.Max(0d, Math.Min(1d, (total - p.debut) / 48d)), w = parSaison[(int)p.vers];
-            if (tour > 0d) while (w < v) w += tour; // l'année n'avance que dans un sens
+            if (tour > 0d) w = v + ((w - v) % tour + tour * 1.5d) % tour - tour * 0.5d; // par le chemin le plus court : de 288 à 15, on passe par 365
             v += (w - v) * u * u * (3d - 2d * u);
         }
         return v;

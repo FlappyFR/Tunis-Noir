@@ -14,7 +14,7 @@ public static class EssaisSuites
         Time.captureDeltaTime = 1f / 60f;
         ConsequencesMeteo.ConsequenceMeteo -= Noter;
         foreach (var t in Object.FindObjectsByType<QuartierDEssai>(FindObjectsInactive.Include)) Object.DestroyImmediate(t.gameObject);
-        Courant.Retablir(Q); Courant.Retablir("l'avenue d'essai");
+        ReseauElectrique.Retablir(Q); ReseauElectrique.Retablir("l'avenue d'essai");
         GensDEssai.Vider(); EssaisPluie.Rendre();
     }
     private class QuartierDEssai : MonoBehaviour { }
@@ -87,15 +87,15 @@ public static class EssaisSuites
             b.Vrai("taxi × 1,5 sous la pluie, × 2 sous l'orage, aucun sous le déluge ; livraison × 1,5, livreur trempé", taxi == 1f && pluie == 1.5f && sousLOrage == 2f && float.IsInfinity(rien) && livre == 1.5f && trempe);
 
             // Une longue coupure rapproche ; celle de la canicule choisit son côté
-            await Jour(b, Ciel.Nuageux, 0f, 24f, 12f); Courant.Couper(Q, HeureJeu.Total, 8f, "essai"); await b.Image(3);
+            await Jour(b, Ciel.Nuageux, 0f, 24f, 12f); ReseauElectrique.Couper(Q, HeureJeu.Total, 8f, "essai"); await b.Image(3);
             await Passer(b, 1.5d); await b.Attendre(1.2f); bool tot = recues.Exists(r => r.quoi == "longue coupure");
             await Passer(b, 0.7d); await b.Attendre(1.2f); var l = recues.Find(r => r.quoi == "longue coupure");
             b.Vrai("coupure de plus de 5 min : entraide + 2, tout le monde dehors", !tot && l.entraide == 2f && l.quartier == Q && FrequentationMeteo.OnReste, FrequentationMeteo.Pietons);
-            Courant.Retablir(Q); await b.Attendre(1.2f); b.Vrai("le courant revient, ils rentrent", !FrequentationMeteo.OnReste);
+            ReseauElectrique.Retablir(Q); await b.Attendre(1.2f); b.Vrai("le courant revient, ils rentrent", !FrequentationMeteo.OnReste);
 
             var o = new GameObject("Quartier d'essai", typeof(QuartierDEssai)); o.transform.position = Ici(0f, 0f, 60f); var av = o.AddComponent<Quartier>(); av.Definir("l'avenue d'essai", new Vector3(30f, 60f, 60f), 45f, true);
-            Courant.Couper("l'avenue d'essai", HeureJeu.Total, 4f, "trop de climatiseurs").cote = -1; await b.Image(3);
-            b.Vrai("la canicule coupe toujours le même côté de l'avenue", Courant.Coupe(Ici(-6f, 1f, 60f)) && !Courant.Coupe(Ici(6f, 1f, 60f)));
+            ReseauElectrique.Couper("l'avenue d'essai", HeureJeu.Total, 4f, "trop de climatiseurs").cote = -1; await b.Image(3);
+            b.Vrai("la canicule coupe toujours le même côté de l'avenue", ReseauElectrique.Coupe(Ici(-6f, 1f, 60f)) && !ReseauElectrique.Coupe(Ici(6f, 1f, 60f)));
 
             // Aider les travaux : l'orage suivant montre le résultat
             async Awaitable<float> Eau() { Inondation.De(Q).eau = 0f; EssaisCiel.Mettre(Ciel.Deluge, 12f); SolMouille.Secher(); await b.Image(2); HeureJeu.Avancer(1d); await b.Image(2); return Inondation.Eau(Q); }

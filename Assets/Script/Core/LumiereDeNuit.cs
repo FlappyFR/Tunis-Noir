@@ -62,7 +62,7 @@ public class LumiereDeNuit : MonoBehaviour
     {
         bool v = JourEtNuit.FaitNuit && (!(eteintA >= 0f && Mathf.Repeat(HeureJeu.Heure - eteintA, 24f) < 12f) || NuitDeNeige.Reveille(transform.position));
         // Une coupure : tout s'éteint d'un coup, et revient par morceaux
-        if (v && !autonome && Courant.Coupe(quartier ??= Quartier.De(transform.position), transform.position)) { voulue = false; if (Allumee) Montrer(false); return; }
+        if (v && !autonome && ReseauElectrique.Coupe(quartier ??= Quartier.De(transform.position), transform.position)) { voulue = false; if (Allumee) Montrer(false); return; }
         if (v != voulue) { voulue = v; retard = Random.Range(0f, 0.8f); }
         if (voulue == Allumee) return;
         if ((retard -= Time.deltaTime) <= 0f) Montrer(voulue);
