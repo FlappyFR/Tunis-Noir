@@ -69,10 +69,6 @@ public static class EssaisGrimper
             b.Vrai($"{l.h} m : il finit au bon endroit", Mathf.Abs(b.Pos.y - attendu) < 0.04f && b.Pos.z > Murs.z + l.z, $"hauteur {b.Pos.y:0.00} m, z {b.Pos.z - Murs.z:0.00} m");
             b.Vrai($"{l.h} m : les mains sur le bord, à moins de 2 cm", tenu > 5 && pire < 0.02f, $"{pire * 100f:0.0} cm, {tenu} images, {detail}");
         }
-        await b.Placer(Mur(6, 0.7f));
-        await b.Taper(Key.Space);
-        b.Vrai("2,8 m : aucun geste", !g.EnCours);
-        await b.Jusqua(() => b.Moteur.AuSol && b.Etats.Corps == null, 3f);
         // La place derrière
         await b.Placer(Mur(8, 0.7f));
         await b.Taper(Key.Space);
@@ -83,6 +79,71 @@ public static class EssaisGrimper
         await b.Jusqua(() => !g.EnCours, 3f);
         await b.Attendre(0.4f);
         b.Vrai("plafond bas : il finit accroupi", b.Moteur.EstAccroupi && Mathf.Abs(b.Pos.y - 1.4f) < 0.04f, $"hauteur {b.Pos.y:0.00} m");
+    }
+
+    /// <summary>Un mur provisoire, à l'écart, dont l'arête est en z = 0 ; il le regarde.</summary>
+    private static GameObject MurProvisoire(float h, float x)
+    {
+        var m = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        m.transform.position = new Vector3(x, h * 0.5f, 101.5f);
+        m.transform.localScale = new Vector3(4f, h, 3f);
+        Physics.SyncTransforms();
+        return m;
+    }
+
+    [Essai("GrimperMur", 304)]
+    public static async Awaitable PiedContreLeMur(Banc b)
+    {
+        var g = Le<Grimper>(b);
+        var prises = Le<PrisesAuBord>(b);
+        foreach (var (h, elan) in new[] { (2.6f, false), (3.2f, false), (3.2f, true) })
+        {
+            string nom = $"{h} m" + (elan ? ", en courant" : "");
+            var m = MurProvisoire(h, 20f);
+            await b.Placer(new Vector3(20f, 0f, elan ? 92f : 99.3f));
+            if (elan) { b.Appuyer(Key.W, Key.LeftShift); await b.Jusqua(() => b.Pos.z > 98.7f, 4f); }
+            await b.Taper(Key.Space);
+            b.ToutRelacher();
+            b.Vrai(nom + " : il pose un pied contre le mur", g.EnCours && g.Actuel == Geste.AppuiMur, g.EnCours ? g.Actuel.ToString() : "aucun geste");
+            float pied = 0f, mains = 0f, t0 = Time.time, saut = 0f;
+            int pousse = 0, tenu = 0;
+            Vector3 avant = b.Joueur.GetComponent<Squelette>().Bassin.position;
+            while (g.EnCours && Time.time - t0 < 4f)
+            {
+                await b.FinImage();
+                if (!g.EnCours) break;
+                if (g.PousseeDuPied > 0.98f) { pousse++; pied = Mathf.Max(pied, prises.EcartDuPied(1)); }
+                mains = Mathf.Max(mains, EcartDesMains(b, h, 100f, out int n)); if (n > 0) tenu++;
+                Vector3 ici = b.Joueur.GetComponent<Squelette>().Bassin.position;
+                saut = Mathf.Max(saut, (ici - avant).magnitude / Mathf.Max(Time.deltaTime, 0.001f)); avant = ici;
+            }
+            b.Vrai(nom + " : le pied ne glisse pas sur le mur", pousse > 3 && pied < 0.06f, $"{pied * 100f:0.0} cm, {pousse} images");
+            b.Vrai(nom + " : les mains sur le bord", tenu > 5 && mains < 0.02f, $"{mains * 100f:0.0} cm, {tenu} images, {detail}");
+            b.Vrai(nom + " : debout en haut", Mathf.Abs(b.Pos.y - h) < 0.04f && b.Pos.z > 100f, $"hauteur {b.Pos.y:0.00} m en {Time.time - t0:0.0} s, bassin au plus vite {saut:0.0} m/s");
+            Object.Destroy(m);
+            await b.Image(2);
+        }
+        var haut = MurProvisoire(3.6f, 20f);
+        await b.Placer(new Vector3(20f, 0f, 99.3f));
+        await b.Taper(Key.Space);
+        b.Vrai("3,6 m : trop haut, aucun geste", !g.EnCours);
+        await b.Jusqua(() => b.Moteur.AuSol && b.Etats.Corps == null, 3f);
+        Object.Destroy(haut);
+        var toit = MurProvisoire(2.9f, 20f);
+        var auvent = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        (auvent.transform.position, auvent.transform.localScale) = (new Vector3(20f, 2.5f, 99f), new Vector3(4f, 0.1f, 1.9f));
+        Physics.SyncTransforms();
+        await b.Placer(new Vector3(20f, 0f, 99.3f));
+        await b.Taper(Key.Space);
+        b.Vrai("un auvent au-dessus de lui : il ne grimpe pas à travers", !g.EnCours);
+        await b.Jusqua(() => b.Moteur.AuSol && b.Etats.Corps == null, 3f);
+        Object.Destroy(toit); Object.Destroy(auvent);
+        // Photos
+        var mp = MurProvisoire(3.1f, 20f);
+        await b.Placer(new Vector3(20f, 0f, 99.35f));
+        await b.Taper(Key.Space);
+        await b.Film("appui_mur", 24, 0.075f, 90f, 4.6f);
+        Object.Destroy(mp);
     }
 
     [Essai(G, 301)]

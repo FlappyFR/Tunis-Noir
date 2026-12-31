@@ -13,12 +13,14 @@ public class Grimper : MonoBehaviour
     [Header("Hauteurs (mètres)")]
     [SerializeField] private float hauteurPas = 0.6f;
     [SerializeField] private float hauteurMonter = 1f, hauteurHisser = 1.6f, hauteurAttraper = 2.4f;
+    [Tooltip("Plus haut que son saut : il pose un pied contre le mur et pousse pour atteindre le bord.")] [SerializeField] private float hauteurAppuiMur = 3.3f;
     [Tooltip("Moins épais que cela : il l'enjambe.")] [SerializeField] private float epaisseurEnjamber = 0.6f;
     [Header("Durées (secondes)")]
     [SerializeField] private float dureeEnjamber = 0.6f;
-    [SerializeField] private float dureeMonter = 0.7f, dureeHisser = 1.1f, dureeAttraper = 0.5f, dureeRemonter = 1.3f;
+    [SerializeField] private float dureeMonter = 0.7f, dureeHisser = 1.1f, dureeAttraper = 0.5f, dureeRemonter = 1.3f, dureeAppuiMur = 0.62f;
     [Header("Souffle")]
     [SerializeField] private float souffleHisser = -12f;
+    [SerializeField] private float souffleAppuiMur = -18f;
     [Tooltip("Il ne passe pas par-dessus si le vide de l'autre côté est plus profond.")] [SerializeField] private float videMaximum = 3f;
 
     /// <summary>Un geste commence.</summary>
@@ -76,13 +78,16 @@ public class Grimper : MonoBehaviour
     private bool Choisir(in Bord b)
     {
         float h = b.hauteur;
-        if (h <= moteur.Reglages.marcheMaximum || h > hauteurAttraper) return false;
+        if (h <= moteur.Reglages.marcheMaximum || h > hauteurAppuiMur) return false;
         if (h <= hauteurMonter && b.epaisseur < epaisseurEnjamber && b.placeDerriere && b.derriere.y >= transform.position.y - videMaximum) return Enjamber(b);
         if (!b.accroupi || b.epaisseur < 0.08f) return false;
         if (h <= hauteurPas) return Monter(b, Geste.MonterPas, dureeMonter);
         if (h <= hauteurMonter) return Monter(b, Geste.Monter, dureeMonter);
         if (h <= hauteurHisser) return Monter(b, Geste.SeHisser, dureeHisser);
-        return Attraper(b);
+        if (h <= hauteurAttraper) return Attraper(b);
+        // Rien au-dessus de sa tête pendant qu'il monte
+        if (moteur.Rayon(transform.position + Vector3.up * 1.4f, Vector3.up, h - 0.9f, out _) || moteur.Rayon(b.point + b.normale * 0.3f + Vector3.down * 0.5f, Vector3.up, 0.9f, out _)) return false;
+        return Attraper(b, true);
     }
 
     // ------------------------------------------------------------------
@@ -122,17 +127,29 @@ public class Grimper : MonoBehaviour
     }
 
     /// <summary>1,6 à 2,4 m : il saute, attrape le bord, puis se hisse sans s'arrêter.</summary>
-    private bool Attraper(in Bord b)
+    private bool Attraper(in Bord b, bool piedAuMur = false)
     {
-        if (!Preparer(b, Geste.AttraperBord, dureeAttraper + dureeRemonter, 0f, 0.9f)) return false;
-        moteur.Souffle.Changer(souffleHisser * CorpsMeteo.Bord(b.point));
+        var g = piedAuMur ? Geste.AppuiMur : Geste.AttraperBord;
+        float dureeAttraper = piedAuMur ? dureeAppuiMur : this.dureeAttraper;
+        if (!Preparer(b, g, dureeAttraper + dureeRemonter, 0f, 0.9f)) return false;
+        moteur.Souffle.Changer((piedAuMur ? souffleAppuiMur : souffleHisser) * CorpsMeteo.Bord(b.point));
+        // Le vrai mur, là où le pied droit va pousser
+        Vector3 surLeCote = b.point + b.Droite * 0.1f;
+        surLeCote.y = transform.position.y + Mathf.Lerp(0.85f, 1.15f, Mathf.InverseLerp(hauteurAttraper, hauteurAppuiMur, b.hauteur));
+        bool touche = moteur.Rayon(surLeCote + b.normale * 0.5f, -b.normale, 0.75f, out var mur);
+        aUnAppui = piedAuMur && touche && Mathf.Abs(mur.normal.y) < 0.5f;
+        appuiDuPied = mur.point;
         remonteEnsuite = true;
         vitesse = mesures.duree / dureeAttraper;
         yArrivee = Mathf.Max(transform.position.y, b.point.y - suspension.Portee);
         trajet.Commencer(transform, moteur.Vitesse, mesures, b, -b.normale, yArrivee, 0f, fin, vitesse, 0.2f);
-        corps.Jouer(Geste.AttraperBord, 0.1f, vitesse, 0f);
+        corps.Jouer(g, 0.1f, vitesse, 0f);
         return true;
     }
+    private Vector3 appuiDuPied;
+    private bool aUnAppui;
+    /// <summary>Son pied pousse contre le mur, de 0 à 1.</summary>
+    public float PousseeDuPied { get; private set; }
 
     /// <summary>Suspendu, il remonte sur le bord. elan : d'un seul mouvement, 0,5 s plus vite. g : le même geste depuis l'eau.</summary>
     public bool Remonter(in Bord b, bool elan, Geste g = Geste.SuspenduRemonter)
@@ -188,7 +205,9 @@ public class Grimper : MonoBehaviour
         {
             var (p, r) = trajet.A(t);
             transform.SetPositionAndRotation(p, r);
-            if (Actuel == Geste.AttraperBord)
+            PousseeDuPied = Actuel == Geste.AppuiMur && aUnAppui ? Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.13f, 0.22f, t)) * Mathf.SmoothStep(1f, 0f, Mathf.InverseLerp(0.44f, 0.56f, t)) : 0f;
+            if (PousseeDuPied > 0f) prises.PousserDuPied(1, appuiDuPied, PousseeDuPied);
+            if (Actuel == Geste.AttraperBord || Actuel == Geste.AppuiMur)
             {
                 // Les pieds quittent le sol au moment de la détente
                 if (t >= fin - 0.0001f && remonteEnsuite) Enchainer();

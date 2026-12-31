@@ -65,6 +65,13 @@ public class PrisesAuBord : MonoBehaviour
         tient[cote] = true;
     }
 
+    /// <summary>Le pied pousse sur ce point du mur et n'en bouge plus. À redemander à chaque image.</summary>
+    public void PousserDuPied(int cote, Vector3 surLeMur, float force) => (appui[cote], forceAppui[cote]) = (surLeMur, force);
+    private readonly Vector3[] appui = new Vector3[2];
+    private readonly float[] forceAppui = new float[2];
+    /// <summary>Distance entre la plante du pied et son appui sur le mur, à l'image affichée, en mètres (mesure des tests).</summary>
+    public float EcartDuPied(int cote) => Vector3.Distance(corps.Jambes[cote].pointe.position, appui[cote]);
+
     /// <summary>Distance entre la base des doigts et le vrai bord, à l'image affichée, en mètres (mesure des tests).</summary>
     public float Ecart(int cote)
     {
@@ -144,7 +151,7 @@ public class PrisesAuBord : MonoBehaviour
     {
         poidsPieds = Mathf.MoveTowards(poidsPieds, contreLeMur && chercheLeMur ? 1f : 0f, Time.deltaTime / 0.2f);
         PiedsAuMur = false;
-        if (!contreLeMur) { piedsConnus = false; return; }
+        if (!contreLeMur) { piedsConnus = false; forceAppui[0] = forceAppui[1] = 0f; return; }
         for (int c = 0; c < 2; c++)
         {
             var j = corps.Jambes[c];
@@ -165,12 +172,23 @@ public class PrisesAuBord : MonoBehaviour
             if (!piedsConnus) { pied[c] = voulu - transform.position; vPied[c] = Vector3.zero; }
             pied[c] = Vector3.SmoothDamp(pied[c], voulu - transform.position, ref vPied[c], 0.03f, float.PositiveInfinity, Time.deltaTime);
             voulu = pied[c] + transform.position;
+            float pousse = forceAppui[c];
+            forceAppui[c] = 0f;
+            // Il pousse sur le mur : la plante est dessus, le talon en retrait et plus bas
+            Vector3 semelle = (Vector3.up * 0.8f - bord.normale * 0.6f).normalized;
+            if (pousse > 0f)
+            {
+                voulu = Vector3.Lerp(voulu, appui[c] + bord.normale * 0.03f - semelle * longueurPied, pousse);
+                pied[c] = voulu - transform.position;
+                PiedsAuMur = true;
+            }
             if ((voulu - cheville).sqrMagnitude > 1e-6f)
             {
                 Quaternion r = j.bas.rotation;
                 Squelette.DeuxOs(j, voulu, transform.forward);
                 j.bas.rotation = r;
             }
+            if (pousse > 0f) j.bas.rotation = Quaternion.Slerp(Quaternion.identity, Quaternion.FromToRotation(j.pointe.position - j.bas.position, semelle), pousse) * j.bas.rotation;
             Vector3 dehors = Dehors(j.milieu.position, marge) - j.milieu.position;
             if (dehors.sqrMagnitude > 1e-6f) TournerLeGenou(j, dehors);
         }

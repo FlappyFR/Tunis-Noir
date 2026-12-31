@@ -21,7 +21,8 @@ public class SautAgressif : MonoBehaviour
     [SerializeField] private float duree = 0.55f, vitesseSortie = 5.5f, hauteurDuCorps = 1f;
     [Tooltip("Correction de la direction à la sortie, en degrés.")] [SerializeField] private float correctionSortie = 30f;
     [Tooltip("Roulade automatique après une chute.")] [SerializeField] private float distanceChute = 4.7f, dureeChute = 0.95f, vitesseSortieChute = 4.6f;
-    [Tooltip("En sortant d'une voiture, il est déjà lancé vers l'avant.")] [SerializeField] private float dureeDehors = 0.84f;
+    [Tooltip("En sortant d'une voiture : il file sur le flanc avec la vitesse de la voiture.")] [SerializeField] private float dureeDehors = 0.84f;
+    [Tooltip("En sortant d'une voiture : temps de ralentissement après la roulade, au pas puis à 30 km/h, en secondes.")] [SerializeField] private Vector2 elanDehors = new Vector2(0.9f, 2.2f);
     [Tooltip("La même, tombé sans élan : plus courte et moins vive.")] [SerializeField] private float distanceSansElan = 2.1f, vitesseSortieSansElan = 2.8f;
     [Tooltip("Un obstacle plus haut que cela est percuté de l'épaule. Plus bas, il s'appuie dessus.")] [SerializeField] private float obstacleBas = 1.1f;
 
@@ -44,7 +45,7 @@ public class SautAgressif : MonoBehaviour
     private bool voulu;
     private float finDuDernier = float.NegativeInfinity, debutVol, vitesseEntree, distanceVoulue, dureeVoulue, sortie, yawSortie;
     private Vector3 bord, normaleObstacle;
-    private float vitesseRecul;
+    private float vitesseRecul, elan;
 
     private void Awake()
     {
@@ -207,6 +208,7 @@ public class SautAgressif : MonoBehaviour
         vitesseEntree = moteur.VitesseSol;
         distanceVoulue = reprise ? distance : LongueurDeChute;
         dureeVoulue = roulade.Duree = reprise ? duree : dureeChute;
+        elan = moteur.Reglages.elanApresRoulade;
         sortie = reprise ? vitesseSortie : Mathf.Lerp(vitesseSortieSansElan, vitesseSortieChute, PartDElan);
         if (!etats.Demander(roulade)) return false;
         saut.Blesser(hauteur, 0.5f);
@@ -229,15 +231,16 @@ public class SautAgressif : MonoBehaviour
         if (v < 0.5f || PlaceLibre(transform.position, direction, distance, out _) < Mathf.Min(distance, 1.2f + v * 0.35f)) return false;
         vitesseEntree = v;
         dureeVoulue = roulade.Duree = dureeDehors;
-        sortie = Mathf.Clamp(v * 0.55f, 1.2f, vitesseSortieChute);
-        distanceVoulue = Mathf.Max(1.8f, (v * 0.45f + sortie * 0.55f) * dureeVoulue);
+        sortie = Mathf.Clamp(v * 0.65f, 1.2f, 5.5f);
+        elan = Mathf.Lerp(elanDehors.x, elanDehors.y, Mathf.InverseLerp(1.5f, 8.3f, v)); // plus la voiture allait vite, plus il fait de pas
+        distanceVoulue = Mathf.Max(1.8f, (v * 0.5f + sortie * 0.5f) * dureeVoulue); // l'élan de la voiture
         if (!etats.Demander(roulade)) return false;
         DistanceRoulee = 0f;
         yawSortie = 0f;
-        corps.Jouer(Geste.Roulade, 0.14f, 1f, 0.3f);
+        corps.Jouer(Geste.RouladeTorpille, 0.14f, 1f, 0.08f);
         moteur.ChangerHauteur(hauteurDuCorps);
-        mains.FixerAuSol(0, 0.06f, 0.14f, 0.05f);
-        mains.FixerAuSol(1, 0.08f, 0.14f, 0.05f);
+        mains.FixerAuSol(0, 0f, 0.14f, 0.05f);
+        mains.FixerAuSol(1, 0.02f, 0.14f, 0.05f);
         return true;
     }
 
@@ -279,7 +282,7 @@ public class SautAgressif : MonoBehaviour
         if (!moteur.PlaceDebout()) moteur.AccroupiVoulu = true;
         if (interrompue) { corps.FinirLeGeste(0.15f); return; }
         moteur.ImposerVitesse(transform.forward * sortie, moteur.VitesseVerticale);
-        moteur.GarderLElan(moteur.Reglages.elanApresRoulade);
+        moteur.GarderLElan(elan);
         // Il sort sur le pied gauche et reprend sa course pendant que le buste finit de se redresser
         corps.FinirLeGeste(0.3f);
         corps.CalerLaPhase(0.02f);

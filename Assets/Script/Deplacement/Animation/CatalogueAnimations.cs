@@ -15,11 +15,13 @@ public enum Geste
     Accroupi = 30, AccroupiMarche = 31, AccroupiRapide = 32, EntrerAccroupi = 33, SortirAccroupi = 34,
     ViseeAvant = 40, ViseeAvantDroite = 41, ViseeDroite = 42, ViseeArriereDroite = 43,
     ViseeArriere = 44, ViseeArriereGauche = 45, ViseeGauche = 46, ViseeAvantGauche = 47,
+    RouladeTorpille = 48, // projeté d'une voiture : il tourne sur le flanc
     SautDepart = 50, SautEnLair = 51, ReceptionSouple = 52, ReceptionFlechie = 53, ReceptionLourde = 54, Roulade = 55,
     VolAllonge = 56, RouladeReprise = 57, SautCourseG = 58, SautCourseD = 59, // en course : appel du pied gauche ou droit
     Enjamber = 60, Monter = 61, SeHisser = 62, AttraperBord = 63,
     EchelleMonter = 64, EchelleDescendre = 65, EchelleEntrer = 66, EchelleSortir = 67,
     MonterPas = 68, // un seul grand pas, pour un obstacle de moins de 60 cm
+    AppuiMur = 69, // un pied contre le mur pour atteindre un bord trop haut
     DescendreMain = 70, DescendreAssis = 71, DescendreSuspendre = 72,
     SuspenduAttente = 73, SuspenduGauche = 74, SuspenduDroite = 75, SuspenduRemonter = 76,
     RattraperBord = 77, DoigtsGlissent = 78, RemonterElan = 79,

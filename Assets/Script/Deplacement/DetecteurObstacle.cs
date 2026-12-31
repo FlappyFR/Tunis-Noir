@@ -40,6 +40,7 @@ public class DetecteurObstacle : MonoBehaviour
     [Tooltip("Distance de mesure, en mètres. En sprint, la deuxième valeur.")] [SerializeField] private float portee = 0.8f;
     [SerializeField] private float porteeSprint = 1.5f;
     [Tooltip("Hauteur d'où part le rayon vers le bas.")] [SerializeField] private float hauteurDeMesure = 2.6f;
+    [Tooltip("Rien trouvé : deuxième mesure depuis plus haut, pour un mur où il faut poser un pied.")] [SerializeField] private float hauteurDuMur = 3.6f;
     [Tooltip("Angle maximal entre le regard du corps et le mur, en degrés.")] public float angleMaximum = 60f;
 
     [Header("Vide devant")]
@@ -81,7 +82,7 @@ public class DetecteurObstacle : MonoBehaviour
         if (pres == float.PositiveInfinity) return false;
         Vector3 normale = new Vector3(mur.normal.x, 0f, mur.normal.z).normalized;
         if (Vector3.Angle(direction, -normale) > angleMaximum) return false;
-        if (!Arete(mur.point, normale, pieds.y, hauteurDeMesure, out bord)) return false;
+        if (!Arete(mur.point, normale, pieds.y, hauteurDeMesure, out bord) && !Arete(mur.point, normale, pieds.y, hauteurDuMur, out bord)) return false;
         bord.objet = mur.collider;
         MesurerLeDessus(ref bord);
         Dernier = bord;
