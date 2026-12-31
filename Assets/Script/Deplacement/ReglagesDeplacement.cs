@@ -30,6 +30,11 @@ public class ReglagesDeplacement : ScriptableObject
     [Header("Accélérer, s'arrêter, tourner")]
     [Tooltip("En m/s².")] public float acceleration = 10f;
     [Tooltip("En m/s².")] public float freinage = 14f;
+    [Tooltip("L'effort monte pendant ce temps au départ, puis se relâche pendant le même temps avant la vitesse voulue, en secondes. 0 = d'un coup.")]
+    [Range(0f, 0.5f)] public float douceurDepart = 0.2f;
+    [Tooltip("La même chose quand il ralentit.")] [Range(0f, 0.5f)] public float douceurArret = 0.18f;
+    [Tooltip("De la course à la marche : il ralentit moins fort, et fait un pas de plus sur son élan. En m/s².")] public float freinageVersLaMarche = 8f;
+    [Tooltip("Fondu entre deux allures (arrêt, marche, trot, sprint, accroupi), en secondes.")] [Range(0.1f, 0.6f)] public float fonduDesAllures = 0.28f;
     [Tooltip("Temps pour revenir du sprint au trot quand le souffle est à 0, en secondes.")]
     public float retourAuTrotEssouffle = 0.5f;
     [Tooltip("En sprint, une direction plus éloignée que cet angle fait freiner, pivoter et repartir.")]

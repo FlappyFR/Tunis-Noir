@@ -34,7 +34,7 @@ Les captures viennent surtout de [LAFAN1](https://github.com/ubisoft/ubisoft-laf
 
 <!-- LISTE AUTOMATIQUE : ne pas modifier entre ces deux lignes -->
 
-99 gestes ont une animation.
+101 gestes ont une animation.
 
 | Geste | Animation | Origine | Durée | Vitesse d'origine | Statut | Autre possibilité |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -73,14 +73,15 @@ Les captures viennent surtout de [LAFAN1](https://github.com/ubisoft/ubisoft-laf
 | ViseeArriereGauche | ViseeArriereGauche | [LAFAN1 aiming1_subject4 311-358 en miroir](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 1.57 s | 0.66 m/s | provisoire |  |
 | ViseeGauche | ViseeGauche | [LAFAN1 walk1_subject1 6694-6742](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 1.60 s | 0.75 m/s | provisoire |  |
 | ViseeAvantGauche | ViseeAvantGauche | [LAFAN1 aiming2_subject2 2287-2321](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 1.13 s | 1.06 m/s | provisoire |  |
+| RouladeTorpille | RouladeTorpille | [LAFAN1 pushAndStumble1_subject3 5459-5522](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 1.08 s |  | provisoire |  |
 | SautDepart | SautDepart | [LAFAN1 jumps1_subject5 6138-6156](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 0.60 s |  | provisoire |  |
 | SautEnLair | SautEnLair | Poses clés faites pour le projet, départ LAFAN1 obstacles2_subject1 | 0.90 s |  | provisoire |  |
 | ReceptionSouple | ReceptionSouple | [LAFAN1 jumps1_subject5 6152-6167](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 0.50 s |  | provisoire |  |
 | ReceptionFlechie | ReceptionFlechie | [LAFAN1 obstacles2_subject1 6303-6344](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 1.37 s |  | provisoire |  |
 | ReceptionLourde | ReceptionLourde | [LAFAN1 obstacles4_subject4 5217-5272](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 1.55 s |  | provisoire |  |
-| Roulade | Roulade | [LAFAN1 pushAndStumble1_subject3 5459-5522](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 1.08 s |  | provisoire |  |
+| Roulade | Roulade | CMU 127_23 1-60 | 1.20 s |  | provisoire |  |
 | VolAllonge | VolAllonge | [LAFAN1 pushAndStumble1_subject3 5648-5664](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 0.53 s |  | provisoire |  |
-| RouladeReprise | RouladeReprise | [LAFAN1 pushAndStumble1_subject3 5664-5716](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 0.80 s |  | provisoire |  |
+| RouladeReprise | RouladeReprise | [Quaternius UAL Roll_RM 13-36](https://quaternius.com/packs/universalanimationlibrary.html) | 0.80 s |  | provisoire |  |
 | SautCourseG | SautCourseG | [LAFAN1 obstacles2_subject2 5085-5109 en miroir](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 0.80 s |  | provisoire |  |
 | SautCourseD | SautCourseD | [LAFAN1 obstacles2_subject2 5085-5109](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 0.80 s |  | provisoire |  |
 | Enjamber | Enjamber | Poses clés faites pour le projet, départ LAFAN1 obstacles2_subject2 en miroir | 0.62 s |  | provisoire |  |
@@ -89,6 +90,7 @@ Les captures viennent surtout de [LAFAN1](https://github.com/ubisoft/ubisoft-laf
 | AttraperBord | AttraperBord | Poses clés faites pour le projet, départ LAFAN1 sprint1_subject4 | 0.50 s |  | provisoire |  |
 | EchelleMonter | EchelleMonter | Poses clés faites pour le projet, départ LAFAN1 sprint1_subject4 | 1.20 s |  | provisoire |  |
 | MonterPas | MonterPas | [LAFAN1 obstacles1_subject5 2364-2391](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 0.70 s |  | provisoire |  |
+| AppuiMur | AppuiMur | Poses clés faites pour le projet, départ LAFAN1 sprint1_subject4 | 0.62 s |  | provisoire |  |
 | DescendreMain | DescendreMain | [LAFAN1 obstacles1_subject2 5187-5214](https://github.com/ubisoft/ubisoft-laforge-animation-dataset) | 0.70 s |  | provisoire |  |
 | DescendreAssis | DescendreAssis | Poses clés faites pour le projet, départ LAFAN1 sprint1_subject4 | 1.05 s |  | provisoire |  |
 | DescendreSuspendre | DescendreSuspendre | Poses clés faites pour le projet, départ LAFAN1 sprint1_subject4 | 1.52 s |  | provisoire |  |

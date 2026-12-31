@@ -36,15 +36,19 @@ public static class EssaisAllures
     public static async Awaitable Arrets(Banc b)
     {
         foreach (int images in new[] { 60, 30, 144 })
-        foreach (var (nom, k, distance, duree) in new[] { ("sprint", Key.LeftShift, 1.51f, 0.65f), ("trot", Key.None, 0.57f, 0.40f) })
+        foreach (var (nom, k) in new[] { ("sprint", Key.LeftShift), ("trot", Key.None) })
         {
             await b.Placer(Vector3.zero);
             Time.captureDeltaTime = 1f / images;
             if (k != Key.None) b.Appuyer(k);
             b.Appuyer(Key.W);
             float vMax = b.Moteur.Reglages.Ligne(k == Key.None ? Allure.Trot : Allure.Sprint).vitesse;
-            await b.Jusqua(() => b.Moteur.VitesseSol > 0.01f, 1f);
-            float t = await b.Jusqua(() => b.Moteur.VitesseSol >= vMax - 0.001f, 3f);
+            var r = b.Moteur.Reglages;
+            float duree = CourbeAllure.Passage(vMax, r.acceleration, r.douceurDepart).temps, distance = CourbeAllure.Passage(vMax, r.freinage, r.douceurArret).distance;
+            await b.Jusqua(() => b.Moteur.DirectionVoulue != Vector3.zero, 1f);
+            float secousse = 0f, effort = 0f;
+            float t = await b.Jusqua(() => { secousse = Mathf.Max(secousse, Mathf.Abs(b.Moteur.Effort - effort)); effort = b.Moteur.Effort; return b.Moteur.VitesseSol >= vMax - 0.001f; }, 3f);
+            if (images == 144) b.Vrai($"{nom} : l'effort monte et se relâche en douceur", secousse < r.acceleration * 0.2f, $"{secousse:0.00} m/s² d'une image à l'autre");
             b.Egal($"{nom} atteint, à {images} images/s", t, duree, 0.05f);
             await b.Attendre(0.3f);
             b.ToutRelacher();
@@ -54,6 +58,36 @@ public static class EssaisAllures
             await b.Jusqua(() => b.Moteur.VitesseSol <= 0f, 3f);
             b.Egal($"arrêt après un {nom}, à {images} images/s", Vector3.Distance(a, b.Pos), distance, 0.05f);
         }
+    }
+
+    [Essai("Passages2", 27)]
+    public static async Awaitable DeLaCourseALaMarche(Banc b)
+    {
+        var r = b.Moteur.Reglages;
+        foreach (var (nom, sprint, v) in new[] { ("sprint", true, r.sprint.vitesse), ("trot", false, r.trot.vitesse) })
+        {
+            await b.Placer(Vector3.zero);
+            b.Appuyer(Key.W); if (sprint) b.Appuyer(Key.LeftShift);
+            await b.Attendre(1.5f);
+            b.Relacher(Key.LeftShift);
+            await b.Taper(Key.LeftAlt);
+            Vector3 depart = b.Pos;
+            float t = await b.Jusqua(() => b.Moteur.VitesseSol <= r.marche.vitesse + 0.01f, 3f), d = Vector3.Distance(depart, b.Pos);
+            // Chemin du même ralentissement avec le freinage normal
+            float ecart = v - r.marche.vitesse, avant = CourbeAllure.Passage(ecart, r.freinage, r.douceurArret).distance + r.marche.vitesse * CourbeAllure.Passage(ecart, r.freinage, r.douceurArret).temps;
+            b.Vrai($"{nom} puis marche : environ un pas de plus", d - avant > 0.4f && d - avant < 2.2f, $"{d - avant:0.00} m de plus, {t:0.00} s en tout");
+            await b.Taper(Key.LeftAlt);
+            b.ToutRelacher();
+        }
+        // Photos : arrêt, trot, sprint, marche, arrêt
+        await b.Placer(Vector3.zero);
+        b.Appuyer(Key.W);
+        await b.Film("passages_depart", 16, 0.067f, 90f, 4.6f);
+        b.Appuyer(Key.LeftShift); await b.Attendre(1f); b.Relacher(Key.LeftShift);
+        await b.Taper(Key.LeftAlt);
+        await b.Film("passages_course_marche", 16, 0.085f, 90f, 4.6f);
+        b.ToutRelacher();
+        await b.Film("passages_arret", 8, 0.085f, 90f, 4.6f);
     }
 
     [Essai(G, 22)]

@@ -102,10 +102,17 @@ public class MoteurDeplacement : MonoBehaviour
     private void SuivreLaLancee()
     {
         if (!SurSaLancee) return;
-        float arret = VitesseSol * VitesseSol / (2f * Reglages.freinage) + 0.35f;
+        float arret = CourbeAllure.DistanceDArret(VitesseSol, 0f, Reglages.freinage, Reglages.douceurArret) + 0.35f;
         if (DirectionVoulue.sqrMagnitude > 0.0001f || FaceVers != Vector3.zero || !AuSol || Glisse || contreUnMur || VitesseSol <= finDeLancee
             || !Rayon(transform.position + transform.forward * arret + Vector3.up * 0.5f, Vector3.down, 0.5f + Reglages.marcheMaximum + 0.1f, out _)) dureeLancee = 0f;
     }
+
+    /// <summary>Accélération du moment, en m/s² (négative : il freine). Elle ne change jamais d'un coup.</summary>
+    public float Effort => effort;
+    private float effort;
+    private int imageMarchee;
+    /// <summary>Chemin qu'il lui faut encore pour s'arrêter, s'il freine maintenant.</summary>
+    public float DistanceDArret => CourbeAllure.DistanceDArret(VitesseSol, Mathf.Min(0f, effort), Reglages.freinage, Reglages.douceurArret);
 
     private CharacterController corps;
     private bool pilote;
@@ -322,7 +329,7 @@ public class MoteurDeplacement : MonoBehaviour
         float precedente = float.NaN;
         int ressauts = 0;
         // Plus il va vite, plus il regarde loin : il ralentit et règle son pas avant la première marche
-        int loin = 6 + Mathf.CeilToInt(VitesseSol * 0.15f / 0.12f);
+        int loin = 6 + Mathf.CeilToInt(VitesseSol * (0.15f + Reglages.douceurArret) / 0.12f);
         for (int i = -3; i <= loin; i++)
         {
             if (!Rayon(pieds + sens * (i * 0.12f) + Vector3.up * 0.9f, Vector3.down, 1.8f, out var h) || h.normal.y < 0.98f) { precedente = float.NaN; continue; }
@@ -447,9 +454,8 @@ public class MoteurDeplacement : MonoBehaviour
     {
         float v = VitesseSol, cible = VitesseCible;
         if (v < 0.01f) return Vector3.zero;
-        float a = Mathf.Max(0.1f, Rythme(v, cible)), change = Mathf.Min(duree, Mathf.Abs(cible - v) / a);
-        float fin = Mathf.MoveTowards(v, cible, a * change);
-        float distance = (v + fin) * 0.5f * change + fin * (duree - change);
+        float e = effort;
+        CourbeAllure.Avancer(v, cible, ref e, Mathf.Max(0.1f, Rythme(v, cible, out float montee)), montee, duree, out float distance);
         return vitesse / v * (distance * (SurEscalier ? 1f : Mathf.Cos(Pente * Mathf.Deg2Rad)));
     }
 
@@ -458,6 +464,8 @@ public class MoteurDeplacement : MonoBehaviour
         float cible = VitesseCible;
         bool bouge = DirectionVoulue.sqrMagnitude > 0.0001f;
         float avant = VitesseSol, yaw = transform.eulerAngles.y;
+        if (Time.frameCount - imageMarchee > 1) effort = 0f; // il sort d'un geste ou d'un saut
+        imageMarchee = Time.frameCount;
         Vector3 deplacement;
 
         if (FaceVers.sqrMagnitude > 0.0001f)
@@ -467,7 +475,10 @@ public class MoteurDeplacement : MonoBehaviour
             Tourner(Quaternion.LookRotation(new Vector3(FaceVers.x, 0f, FaceVers.z)).eulerAngles.y, 600f, dt);
             Vector3 voulue = bouge ? DirectionVoulue.normalized * cible : Vector3.zero;
             Vector3 ancienne = vitesse;
-            vitesse = Vector3.MoveTowards(vitesse, voulue, Rythme(avant, cible) * dt);
+            // Même courbe, sur ce qui sépare la vitesse actuelle de la voulue, dans n'importe quelle direction
+            float ecartVitesse = (voulue - ancienne).magnitude, rythme = Rythme(avant, cible, out float montee);
+            effort = -Mathf.Abs(effort);
+            vitesse = Vector3.MoveTowards(voulue, ancienne, CourbeAllure.Avancer(ecartVitesse, 0f, ref effort, rythme, montee, dt, out _));
             deplacement = (ancienne + vitesse) * 0.5f;
         }
         else
@@ -492,9 +503,10 @@ public class MoteurDeplacement : MonoBehaviour
             if (bouge) Tourner(yaw + ecart, rotationMax, dt);
             else Rotation = 0f;
 
-            float nouvelle = Mathf.MoveTowards(avant, cible, Rythme(avant, cible) * dt);
+            float rythme = Rythme(avant, cible, out float montee);
+            float nouvelle = CourbeAllure.Avancer(avant, cible, ref effort, rythme, montee, dt, out float chemin);
             vitesse = transform.forward * nouvelle;
-            deplacement = transform.forward * ((avant + nouvelle) * 0.5f); // moyenne : la distance d'arrêt ne dépend pas du nombre d'images
+            deplacement = transform.forward * (chemin / dt); // la distance d'arrêt ne dépend pas du nombre d'images
         }
 
         // Le long de la pente : la vitesse mesurée est bien celle du sol
@@ -509,13 +521,18 @@ public class MoteurDeplacement : MonoBehaviour
         VitesseVerticale = 0f;
     }
 
-    private float Rythme(float avant, float cible)
+    // montee : temps pour que l'effort arrive à ce maximum
+    private float Rythme(float avant, float cible, out float montee)
     {
+        montee = Reglages.douceurDepart;
         if (cible >= avant) return Reglages.acceleration;
+        montee = 0f;
         if (SurSaLancee) return 2f * Mathf.Sqrt(vitesseLancee * avant) / dureeLancee; // vitesse = départ × (1 - t / durée)² : il freine de moins en moins
         // À bout de souffle : il ralentit jusqu'au trot en 0,5 s au lieu de freiner sec
         if (Souffle.Epuise && avant > Reglages.trot.vitesse && Allure == Allure.Trot)
             return (Reglages.sprint.vitesse - Reglages.trot.vitesse) / Mathf.Max(0.05f, Reglages.retourAuTrotEssouffle);
+        if (Allure == Allure.Marche && !EnDemiTour && avant > Reglages.marche.vitesse) { montee = Reglages.douceurDepart; return Reglages.freinageVersLaMarche * Mathf.Lerp(0.42f, 1f, Mathf.InverseLerp(Reglages.marche.vitesse, Reglages.sprint.vitesse, avant)); }
+        montee = EnDemiTour ? 0.06f : Reglages.douceurArret; // demi-tour en sprint : il plante le pied
         return Reglages.freinage;
     }
 

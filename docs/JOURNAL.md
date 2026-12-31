@@ -169,3 +169,13 @@ Les impacts de balles existent déjà dans Unity : on n'y touche pas.
 - **Vérifié à la fin** : ciel, lumière, météo, orage, vent, neige, inondation, route mouillée. **Pas relancés**, à la demande : saluts, nage, portes, téléphone, radio, armes, La Goulette et le reste, que ce travail n'a pas touchés.
 - **Reste à corriger** : la nuit de neige a un sol trop bleu sous un ciel brun. `OmbreQuiTrahit` (un garde remarque l'ombre) échoue de temps en temps, 2 fois sur 7, cause non trouvée. Pluie : 1,6 à 1,9 ms pour 1,5. Déluge avec 25 passants : 19,5 ms pour 16,7 (18 à 22 avant). Lumière en qualité basse la nuit : 3,1 ms pour 2,5. Vent à 130 km/h (`Vent`) : à relancer son ouvert.
 - **Pas vérifié** : liste « Tests » de `CIEL.md` et de `LUMIERE.md` non cochée ligne par ligne ; panneau F6 et boutons de photos à essayer en jouant.
+
+## 31 décembre 2026 : retours en jouant (caméra, gestes, fluidité)
+
+- **Caméra à pied** : 15 % plus proche partout, sauf en visée. **Messages** « monter dans la voiture » et « la voiture s'arrête » retirés.
+- **Genoux** : ils ne partent plus sur le côté à l'arrêt (16 cm, ramené à 0,5 cm).
+- **Roulade** : deux animations provisoires. En course, plongeon puis roulade avant (Quaternius, CC0). Après une chute de plus de 2,5 m, même sans courir : pieds d'abord, puis roulade au contact du sol (CMU). Pas la place devant, ou pas de sol au bout : il se reçoit sur ses pieds, une main au sol. Cela remplace la règle « 3 à 5 m, en sprint » de `DEPLACEMENT.md`.
+- **Élan** : sans toucher au stick, il fait deux pas de plus en plus lents après une roulade. Un ordre, un mur ou un vide l'arrête.
+- **Sortie d'une voiture qui roule** : roulade sur le flanc ; distance et nombre de pas selon la vitesse. Au-delà de 30 km/h, il s'effondre, comme avant.
+- **Grimper** : de 2,4 à 3,3 m, il pose un pied contre le mur, pousse, attrape le bord et se hisse. Le pied est tenu sur le vrai mur. Coûte 18 de souffle.
+- **Allures** : `CourbeAllure`, l'effort monte et se relâche en 0,2 s au lieu d'arriver d'un coup ; fondu de 0,28 s entre les animations. L'arrêt est donc un peu plus long que dans `DEPLACEMENT.md` (sprint 2,1 m au lieu de 1,5). Réglages : `douceurDepart`, `douceurArret`, `fonduDesAllures`. De la course à la marche, un pas de plus (`freinageVersLaMarche`).

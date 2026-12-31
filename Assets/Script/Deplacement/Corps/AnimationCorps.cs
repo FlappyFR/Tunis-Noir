@@ -27,6 +27,7 @@ public class AnimationCorps : MonoBehaviour
         public AnimationClipPlayable lecture;
         public int entree;
         public float poids, voulu;
+        public float part; // avance régulière du fondu ; poids en est la version douce au début et à la fin
         public float temps;
     }
 
@@ -114,7 +115,8 @@ public class AnimationCorps : MonoBehaviour
         graphe.SetTimeUpdateMode(DirectorUpdateMode.GameTime);
         melangeur = AnimationMixerPlayable.Create(graphe, 0);
         AnimationPlayableOutput.Create(graphe, "Corps", animator).SetSourcePlayable(melangeur);
-        Prendre(Geste.Attente).poids = 1f;
+        var debout = Prendre(Geste.Attente);
+        debout.part = debout.poids = 1f;
         Appliquer();
         graphe.Play();
         Catalogue.Modifie += Rebrancher;
@@ -234,7 +236,7 @@ public class AnimationCorps : MonoBehaviour
             bool avant = geste.temps < fin;
             geste.temps += dt * VitesseDuGeste;
             if (geste.mouvement.mesures.boucle) geste.temps = Mathf.Repeat(geste.temps, fin);
-            foreach (var p in liste) p.poids = p == geste ? 1f : 0f;
+            foreach (var p in liste) p.part = p.poids = p == geste ? 1f : 0f;
             PartEnMarche = 0f;
             Rythme = Foulee = FacteurDuPas = 1f;
             var g = geste;
@@ -247,7 +249,8 @@ public class AnimationCorps : MonoBehaviour
             float total = 0f;
             foreach (var p in liste)
             {
-                p.poids = Mathf.MoveTowards(p.poids, p.voulu, dt / 0.18f);
+                p.part = Mathf.MoveTowards(p.part, p.voulu, dt / Fondu);
+                p.poids = p.part * p.part * (3f - 2f * p.part);
                 total += p.poids;
             }
             if (total > 0.0001f) foreach (var p in liste) p.poids /= total;
@@ -270,6 +273,8 @@ public class AnimationCorps : MonoBehaviour
         }
     }
 
+    private float Fondu => Mathf.Max(0.05f, moteur.Reglages.fonduDesAllures);
+
     private void Vouloir(Geste g, float poids)
     {
         if (poids <= 0.0001f) return;
@@ -289,7 +294,7 @@ public class AnimationCorps : MonoBehaviour
         if (!moteur.AuSol)
         {
             // Une petite marche ou le début d'une chute : la pose reste figée, le saut a ses propres gestes
-            foreach (var p in liste) p.voulu = p.poids;
+            foreach (var p in liste) p.voulu = p.part;
             return;
         }
         if (DepartOuArret(dt, v)) return;
@@ -359,7 +364,7 @@ public class AnimationCorps : MonoBehaviour
         float enMarche = v < 0.04f ? 0f : Mathf.Clamp01(v / (vRef * facteurMin));
         foreach (var p in liste) p.voulu *= enMarche;
         Vouloir(accroupi ? Geste.Accroupi : attente, 1f - enMarche);
-        PartEnMarche = Mathf.MoveTowards(PartEnMarche, enMarche, dt / 0.18f);
+        PartEnMarche = Mathf.MoveTowards(PartEnMarche, enMarche, dt / Fondu);
 
         // Accélérer allonge surtout les pas, et un peu leur rythme
         float facteur = enMarche > 0f ? v / (vRef * enMarche) : 1f;
@@ -413,15 +418,15 @@ public class AnimationCorps : MonoBehaviour
         if (allure != Allure.Immobile && allureAvant == Allure.Immobile && v < 0.8f && Mathf.Abs(moteur.Rotation) < 250f)
         {
             var g = Prendre(allure == Allure.Marche ? Geste.DepartMarche : Geste.DepartTrot);
-            if (g != null) { Commencer(g, true, 0.12f); g.temps = DebutDuMouvement(g.mouvement.mesures); distanceTransition = 0f; }
+            if (g != null) { Commencer(g, true, 0.2f); g.temps = DebutDuMouvement(g.mouvement.mesures); distanceTransition = 0f; }
         }
         else if (allure == Allure.Immobile && allureAvant != Allure.Immobile && vitesseAvant > 0.9f)
         {
             var g = Prendre(vitesseAvant > 5f ? Geste.ArretSprint : vitesseAvant > 2f ? Geste.ArretTrot : Geste.ArretMarche);
             if (g != null)
             {
-                distanceArret = v * v / (2f * moteur.Reglages.freinage);
-                Commencer(g, false, 0.18f);
+                distanceArret = moteur.DistanceDArret;
+                Commencer(g, false, 0.26f);
                 g.temps = TempsAvantArret(g.mouvement.mesures, distanceArret, 0f);
                 tempsArret = 0f;
             }
@@ -447,16 +452,16 @@ public class AnimationCorps : MonoBehaviour
         }
         else
         {
-            if (allure != Allure.Immobile) { Melanger(0.12f); transition = null; return false; }
+            if (allure != Allure.Immobile) { Melanger(0.2f); transition = null; return false; }
             tempsArret += dt;
-            if (v > 0.05f) transition.temps = Mathf.Max(transition.temps, TempsAvantArret(m, v * v / (2f * moteur.Reglages.freinage), transition.temps));
+            if (v > 0.05f) transition.temps = Mathf.Max(transition.temps, TempsAvantArret(m, moteur.DistanceDArret, transition.temps));
             else transition.temps += dt;
             if (transition.temps >= m.duree - 0.05f) { Melanger(0.45f); transition = null; return false; }
         }
         PartEnMarche = 0f;
         Rythme = Foulee = FacteurDuPas = 1f;
         transition.voulu = 1f;
-        foreach (var p in liste) p.poids = p == transition ? 1f : 0f;
+        foreach (var p in liste) p.part = p.poids = p == transition ? 1f : 0f;
         return true;
     }
 
@@ -587,7 +592,7 @@ public class AnimationCorps : MonoBehaviour
         if (p == null) return false;
         Melanger(melange);
         p.temps = 0f;
-        foreach (var q in liste) q.poids = q == p ? 1f : 0f; // le raccord se charge du passage d'une pose à l'autre
+        foreach (var q in liste) q.part = q.poids = q == p ? 1f : 0f; // le raccord se charge du passage d'une pose à l'autre
         attente = g;
         return true;
     }
@@ -600,7 +605,7 @@ public class AnimationCorps : MonoBehaviour
         if (geste == null && transition == null && PartEnMarche <= 0f)
         {
             Melanger(melange);
-            foreach (var q in liste) q.poids = q == p ? 1f : 0f;
+            foreach (var q in liste) q.part = q.poids = q == p ? 1f : 0f;
         }
         attente = Geste.Attente;
     }
