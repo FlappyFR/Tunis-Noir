@@ -185,6 +185,13 @@ def materiel(mb, kind):
         for i, (x, y, z) in enumerate(((-0.32, 0, 0), (0.32, 0, 0), (-0.32, 0, 0.16), (0.32, 0, 0.16), (-0.30, 0, 0.32), (0.32, 0, 0.32), (-0.31, 0, 0.48))):
             with mb.at(x, y, z, rz=r.uniform(-4, 4)):
                 _bac(mb, 0.58, 0.38, 0.155, ("TN_Plastic_Blue", "TN_Plastic_White", "TN_Plastic_Green")[i % 3])
+                m = ("TN_Plastic_Blue", "TN_Plastic_White", "TN_Plastic_Green")[i % 3]
+                for s in (-1, 1):                                               # poignées ajourées, fentes d'égouttage, raidisseurs
+                    mb.box((min(s * 0.288, s * 0.2912), -0.055, 0.094), (max(s * 0.288, s * 0.2912), 0.055, 0.122), "TN_Plastic_Black", lod_max=1)
+                    for k in range(7):
+                        x = -0.24 + k * 0.08
+                        mb.box((x - 0.026, min(s * 0.188, s * 0.1912), 0.030), (x + 0.026, max(s * 0.188, s * 0.1912), 0.042), "TN_Plastic_Black", lod_max=0)
+                        mb.box((x + 0.036, min(s * 0.190, s * 0.198), 0.004), (x + 0.044, max(s * 0.190, s * 0.198), 0.130), m, lod_max=0)
     elif kind == "Chariot":                                                    # remorque à bateau
         for s in (-1, 1):
             mb.beam((-1.7, s * 0.08, 0.38), (0.4, s * 0.55, 0.38), 0.06, 0.06, G)
@@ -201,9 +208,28 @@ def materiel(mb, kind):
     elif kind == "Potence":                                                    # petite grue de quai
         ref.grue_quai(mb)
     elif kind == "Cannes":                                                     # cannes à pêche appuyées, seau
+        for x in (-0.40, 0.40):                                                 # râtelier de bois où les cannes sont calées
+            mb.beam((x, 0.12, 0.0), (x, -0.30, 0.95), 0.045, 0.035, "TN_Wood_Raw")
+            mb.beam((x, -0.42, 0.0), (x, -0.27, 0.90), 0.045, 0.035, "TN_Wood_Raw")
+        mb.box((-0.44, -0.315, 0.86), (0.44, -0.265, 0.90), "TN_Wood_Raw")
+        mb.box((-0.44, 0.02, 0.10), (0.44, 0.06, 0.15), "TN_Wood_Raw")
         for i, x in enumerate((-0.28, 0.0, 0.26)):
-            mb.sweep([(x, 0.05, 0.0), (x + 0.05, -0.55, 1.3), (x + 0.10, -1.35, 2.5)], 0.016, ("TN_Plastic_Black", "TN_Wood_Raw", "TN_Plastic_Blue")[i], seg=5, r_end=0.004)
-            mb.cyl((x - 0.03, -0.12, 0.42), (x + 0.05, -0.12, 0.42), 0.04, D, seg=8)
+            m = ("TN_Plastic_Black", "TN_Wood_Raw", "TN_Plastic_Blue")[i]
+            C = [(x, 0.05, 0.0), (x + 0.018, -0.17, 0.50), (x + 0.042, -0.43, 1.10), (x + 0.070, -0.75, 1.72), (x + 0.10, -1.35, 2.5)]
+            mb.sweep(C, 0.013, m, seg=8, r_end=0.0025)
+            mb.sweep([(x, 0.05, 0.0), (x + 0.007, -0.04, 0.20)], 0.019, "TN_Rubber" if i != 1 else "TN_Rope", seg=8)      # poignée
+            mb.sweep([(x + 0.012, -0.10, 0.345), (x + 0.016, -0.145, 0.445)], 0.018, "TN_Rubber" if i != 1 else "TN_Rope", seg=8)
+            with mb.at(x + 0.014, -0.045, 0.40):                                  # moulinet : pied, bâti, bobine et fil, pick-up, manivelle
+                mb.beam((0, -0.07, 0.0), (0, 0.0, -0.01), 0.014, 0.008, G)
+                mb.cyl((-0.018, 0.012, -0.012), (0.018, 0.012, -0.012), 0.026, D, seg=12)
+                with mb.at(0, 0.012, 0.014):
+                    mb.lathe([(0.0, 0.0), (0.027, 0.0), (0.027, 0.005), (0.021, 0.008), (0.021, 0.030), (0.027, 0.033), (0.027, 0.038), (0.0, 0.040)], G if i else D, seg=14)
+                mb.sweep([(-0.031, 0.012, 0.010), (-0.028, 0.040, 0.034), (0.0, 0.050, 0.040), (0.028, 0.040, 0.034), (0.031, 0.012, 0.010)], 0.0018, G, seg=4, lod_max=0)
+                mb.sweep([(0.018, 0.012, -0.012), (0.045, 0.012, -0.012), (0.050, 0.020, -0.050)], 0.0035, G, seg=5, lod_max=1)
+                mb.cyl((0.050, 0.020, -0.052), (0.072, 0.020, -0.052), 0.008, "TN_Plastic_Black", seg=8, lod_max=1)
+            for a, b, t, q in ((1, 2, 0.35, 0.015), (2, 3, 0.05, 0.012), (2, 3, 0.75, 0.009), (3, 4, 0.40, 0.007), (3, 4, 0.98, 0.005)):      # anneaux et fil
+                c = [C[a][k] + (C[b][k] - C[a][k]) * t for k in range(3)]
+                mb.sweep([(c[0] + q * math.cos(w), c[1] + 0.012 + q * 0.6 + q * 0.75 * math.sin(w), c[2] + 0.006 + q * 0.6 * math.sin(w)) for w in [2 * PI * k / 8 for k in range(8)]], 0.0012, G, seg=3, closed=True, lod_max=0)
         with mb.at(0.62, 0.0, 0):
             mb.lathe([(0.11, 0), (0.145, 0.28), (0.15, 0.28), (0.135, 0.26), (0.105, 0.02), (0.0, 0.02)], "TN_Plastic_Blue", seg=14, cap1=False)
             mb.sweep([(-0.145, 0, 0.27), (-0.10, 0.02, 0.42), (0.10, 0.02, 0.42), (0.145, 0, 0.27)], 0.005, G, seg=4)

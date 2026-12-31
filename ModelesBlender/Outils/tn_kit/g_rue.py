@@ -138,19 +138,39 @@ def poisson(mb, L=1.6):
 
 def totem(mb, kind):
     if kind == "Rond":
-        mb.cyl((0, 0, 0), (0, 0, 2.6), 0.05, G, seg=10)
-        mb.cyl((0, -0.08, 3.05), (0, 0.08, 3.05), 0.5, "TN_Metal_White", seg=22)
-        mb.cyl((0, -0.085, 3.05), (0, 0.085, 3.05), 0.44, "TN_Light_Emissive", seg=22)
+        mb.box((-0.17, -0.085, 0), (0.17, 0.085, 0.02), G)
+        for sx in (-0.13, 0.13):
+            for sy in (-0.058, 0.058):
+                mb.cyl((sx, sy, 0.02), (sx, sy, 0.042), 0.014, G, seg=6, lod_max=1)
+        mb.cyl((0, 0, 0), (0, 0, 2.62), 0.05, G, seg=16)
+        mb.box((-0.11, -0.05, 2.53), (0.11, 0.05, 2.60), G)
+        mb.cyl((0, -0.08, 3.05), (0, 0.08, 3.05), 0.5, "TN_Alu_Frame", seg=40)        # caisson rond : ceinture d'aluminium, deux faces opales, jonc
+        mb.cyl((0, -0.085, 3.05), (0, 0.085, 3.05), 0.478, "TN_Light_Emissive", seg=40)
         z = 3.05
     elif kind == "Colonne":
         mb.box((-0.45, -0.12, 0), (0.45, 0.12, 0.15), "TN_Concrete")
-        mb.box((-0.4, -0.09, 0.15), (0.4, 0.09, 2.6), "TN_Alu_Panel_Blue")
-        mb.box((-0.33, -0.095, 1.2), (0.33, -0.09, 2.45), BLANC)
+        for z0, z1 in ((0.15, 1.098), (1.102, 2.6)):                               # deux tôles laquées, joint creux entre elles, profils d'angle
+            mb.box((-0.392, -0.086, z0), (0.392, 0.086, z1), "TN_Alu_Panel_Blue")
+        for x in (-0.4, 0.4):
+            mb.box((x - 0.014 if x > 0 else x, -0.09, 0.15), (x if x > 0 else x + 0.014, 0.09, 2.6), "TN_Alu_Frame")
+        mb.box((-0.41, -0.10, 2.6), (0.41, 0.10, 2.625), "TN_Alu_Frame")
+        for s in (-1, 1):                                                         # face d'affichage : plexiglas opale dans son cadre
+            y0, y1 = sorted((s * 0.086, s * 0.091))
+            mb.box((-0.33, y0, 1.2), (0.33, y1, 2.45), "TN_Light_Emissive")
+            for a, b in (((-0.35, 1.18), (0.35, 1.205)), ((-0.35, 2.445), (0.35, 2.47)), ((-0.35, 1.205), (-0.325, 2.445)), ((0.325, 1.205), (0.35, 2.445))):
+                y0, y1 = sorted((s * 0.086, s * 0.096))
+                mb.box((a[0], y0, a[1]), (b[0], y1, b[1]), "TN_Alu_Frame", lod_max=1)
         z = 1.82
     else:                                                                       # Station-service : prix vierges
         for x in (-0.6, 0.6):
             mb.box((x - 0.06, -0.06, 0), (x + 0.06, 0.06, 4.6), G)
-        mb.box((-0.75, -0.14, 3.4), (0.75, 0.14, 4.6), "TN_Metal_White")
+        mb.box((-0.74, -0.13, 3.41), (0.74, 0.13, 4.59), "TN_Light_Emissive")          # grand caisson : faces opales, cadre, montant au milieu, bandeau de couleur
+        for a, b in (((-0.75, 3.4), (0.75, 3.45)), ((-0.75, 4.55), (0.75, 4.6)), ((-0.75, 3.45), (-0.70, 4.55)), ((0.70, 3.45), (0.75, 4.55))):
+            mb.box((a[0], -0.14, a[1]), (b[0], 0.14, b[1]), "TN_Alu_Frame")
+        mb.box((-0.70, -0.134, 3.45), (0.70, 0.134, 3.66), "TN_Alu_Panel_Blue")
+        mb.box((-0.70, -0.136, 3.66), (0.70, 0.136, 3.68), "TN_Alu_Frame", lod_max=1)
+        for x in (-0.6, 0.6):
+            mb.box((x - 0.12, -0.12, 0), (x + 0.12, 0.12, 0.02), G)
         for i in range(4):
             mb.box((-0.62, -0.13, 1.5 + i * 0.45), (0.62, 0.13, 1.88 + i * 0.45), "TN_Plastic_Black")
             mb.box((0.05, -0.136, 1.56 + i * 0.45), (0.56, -0.13, 1.82 + i * 0.45), "TN_Light_Emissive")
@@ -165,8 +185,19 @@ def chevalet(mb):
 
 
 def banderole(mb, W=5.0, h=0.7):
-    pts = [(-W / 2 + W * i / 10, 0.06 * math.sin(i * 1.3), -0.10 * math.sin(PI * i / 10)) for i in range(11)]
-    mb.grid([[(x, y, z - h) for x, y, z in pts], [(x, y * 1.5, z - h / 2) for x, y, z in pts], pts], "TN_Fabric_White", thick=0.003)
+    n = 40
+    pts = [(-W / 2 + W * i / n, 0.05 * math.sin(i * 0.33), -0.10 * math.sin(PI * i / n)) for i in range(n + 1)]
+    rows = []                                                             # toile tendue entre ses quatre cordes : plis en éventail depuis les coins, ventre au milieu, bas qui flotte
+    for k in range(7):
+        t = k / 6
+        l = []
+        for i, (x, y, z) in enumerate(pts):
+            u = i / n
+            c = math.exp(-7 * min(u, 1 - u))
+            pl = 0.022 * c * math.sin(16 * t + 26 * min(u, 1 - u)) + 0.014 * math.sin(38 * u + 3 * t) * math.sin(PI * u) * (1.2 - t)
+            l.append((x, y * (1.0 + 0.5 * math.sin(PI * t)) + pl * math.sin(PI * (0.15 + 0.7 * t)), z - h * (1 - t) + 0.02 * math.sin(PI * u * 3) * (1 - t) * math.sin(PI * u)))
+        rows.append(l)
+    mb.grid(rows, "TN_Fabric_White", thick=0.003)
     for dz, s in ((-0.022, 1), (-h + 0.022, -1)):                         # ourlets haut et bas, œillets de laiton
         mb.grid([[(x, y * (1.0 if s > 0 else 1.0) - 0.004, z + dz - 0.018) for x, y, z in pts], [(x, y - 0.0045, z + dz + 0.018) for x, y, z in pts]], "TN_Fabric_White")
         for x in (-W / 2 + 0.03, 0.0, W / 2 - 0.03):
@@ -421,20 +452,35 @@ def lampadaire_fonte(mb, bras=1, h=3.6, mat=OCRE):
                     N_ = Vector((T_.z, 0, -T_.x)) * (1 if T_.x * s > 0 else -1)      # feuille d'acanthe, côté bas de la crosse
                     mb.sweep([tuple(M + N_ * 0.016 + T_ * 0.012), tuple(M + N_ * 0.040 + T_ * 0.045), tuple(M + N_ * 0.044 + T_ * 0.080), tuple(M + N_ * 0.030 + T_ * 0.100)], 0.0105, mat, seg=8, r_end=0.004)
             _lanterne_ronde(mb, s * 0.52, 0, h - 0.20, mat)
+        if bras == 2:                                                       # deux bras : le fût finit par un vase et une pomme de pin
+            mb.lathe([(0.034, h - 0.13), (0.060, h - 0.10), (0.060, h - 0.08), (0.036, h - 0.05), (0.052, h - 0.01), (0.060, h + 0.03), (0.050, h + 0.08), (0.028, h + 0.12), (0.0, h + 0.145)], mat, seg=14, cap0=False, cap1=False)
     return [ancre(f"Lampe{i}", "light", p) for i, p in enumerate({1: [(0, 0, h + 0.2)], 2: [(-0.52, 0, h), (0.52, 0, h)], 3: [(0, 0, h + 0.2), (-0.52, 0, h), (0.52, 0, h)]}[bras])]
 
 
 def candelabre(mb, h=7.0, double=False, mat=G):
     """Candélabre routier à crosse."""
     mb.box((-0.16, -0.16, 0), (0.16, 0.16, 0.03), mat)
-    mb.sweep([(0, 0, 0.0), (0, 0, h * 0.33), (0, 0, h * 0.66), (0, 0, h - 0.6)], 0.085, mat, seg=10, r_end=0.05)
-    mb.box((-0.07, -0.10, 0.5), (0.07, -0.05, 0.95), mat)
+    mb.lathe([(0.105, 0.03), (0.105, 0.10), (0.090, 0.13)], mat, seg=14, cap0=False, cap1=False)      # embase soudée et ses écrous
+    for sx in (-0.125, 0.125):
+        for sy in (-0.125, 0.125):
+            mb.cyl((sx, sy, 0.03), (sx, sy, 0.055), 0.016, mat, seg=6, lod_max=1)
+    mb.sweep([(0, 0, 0.0), (0, 0, h * 0.33), (0, 0, h * 0.66), (0, 0, h - 0.6)], 0.085, mat, seg=14, r_end=0.050)
+    mb.lathe([(0.052, h - 0.66), (0.058, h - 0.64), (0.058, h - 0.56), (0.044, h - 0.52)], mat, seg=14, cap0=False, cap1=False)      # manchon : la crosse s'emboîte dans le mât
+    mb.box((-0.055, -0.092, 0.5), (0.055, -0.05, 0.95), mat)                          # trappe et sa serrure
+    mb.cyl((0.035, -0.092, 0.72), (0.035, -0.098, 0.72), 0.010, "TN_Metal_Dark", seg=8, lod_max=0)
     an = []
     for s in ((-1, 1) if double else (-1,)):
-        mb.sweep([(0, 0, h - 0.65), (0, s * 0.12, h - 0.2), (0, s * 0.6, h), (0, s * 1.4, h + 0.08)], 0.04, mat, seg=8, r_end=0.03)
+        from .aides import souple
+        mb.sweep([tuple(q) for q in souple([(0, 0, h - 0.62), (0, s * 0.03, h - 0.42), (0, s * 0.16, h - 0.19), (0, s * 0.48, h - 0.02), (0, s * 0.95, h + 0.055), (0, s * 1.42, h + 0.08)], 3)], 0.044, mat, seg=10, r_end=0.030)
         y = s * 1.7
-        mb.rbox((-0.13, y - 0.32, h + 0.02), (0.13, y + 0.32, h + 0.14), "TN_Metal_Grey", r=0.05, seg=2, plane="XY")
-        mb.box((-0.10, y - 0.26, h + 0.005), (0.10, y + 0.26, h + 0.02), "TN_Light_Emissive")
+        L = [(-0.36, 0.030, 0.075, 0.105), (-0.30, 0.055, 0.040, 0.125), (-0.12, 0.105, 0.020, 0.150), (0.12, 0.130, 0.014, 0.150), (0.27, 0.105, 0.020, 0.125), (0.33, 0.050, 0.045, 0.095), (0.345, 0.004, 0.066, 0.074)]
+        rows = []                                                                 # tête profilée : du raccord de crosse au nez arrondi
+        for v, l, zb, zt in L:
+            zm = (zb + zt) / 2
+            rows.append([(l * math.cos(a) * (1.0 if math.sin(a) > 0 else 1.0), y + s * v, h + zm + (zt - zb) / 2 * math.sin(a)) for a in [2 * PI * k / 12 * (-s) for k in range(13)]])
+        mb.grid(rows, "TN_Metal_Grey")
+        mb.rbox((-0.092, y - 0.20 + s * 0.06, h + 0.002), (0.092, y + 0.20 + s * 0.06, h + 0.024), "TN_Light_Emissive", r=0.05, seg=4, plane="XY")      # vasque
+        mb.box((-0.060, y - s * 0.335 - 0.05, h + 0.045), (0.060, y - s * 0.335 + 0.05, h + 0.062), mat, lod_max=1)      # bride de serrage
         an.append(ancre(f"Lampe{len(an)}", "light", (0, y, h)))
     return an
 
@@ -498,13 +544,19 @@ def banc(mb, kind, L=1.8):
         for x in (-L / 2 + 0.2, L / 2 - 0.2):
             mb.prism([(-0.18, 0), (0.18, 0), (0.24, 0.32), (-0.24, 0.32)], x - 0.06, x + 0.06, "TN_Concrete", plane="YZ")
     else:                                                                       # Muret-banc arrondi de la promenade
-        rows = 14
-        R = 1.8
-        for i in range(rows):
-            a = -0.5 + i / rows
-            with mb.at(R * math.sin(a + 0.5 / rows), R - R * math.cos(a + 0.5 / rows), 0, rz=math.degrees(a + 0.5 / rows)):
-                mb.box((-0.068 * R / 1.8 - 0.002, -0.22, 0), (0.068 * R / 1.8 + 0.002, 0.22, 0.38), MUR)
-                mb.box((-0.075 * R / 1.8, -0.26, 0.38), (0.075 * R / 1.8, 0.26, 0.45), "TN_Paint_Blue")
+        R, n = 1.8, 28                                                          # assise et muret d'une seule nappe chacun, sans facettes ni joints
+        A = [-0.5 + i / n for i in range(n + 1)]
+        P = lambda q, a, z: (q * math.sin(a), R - q * math.cos(a), z)
+        for q0, q1, z0, z1, m, e in ((R - 0.22, R + 0.22, 0.0, 0.38, MUR, 0.0), (R - 0.26, R + 0.26, 0.38, 0.45, "TN_Paint_Blue", 0.02)):
+            B = [-0.5 - e] + A[1:-1] + [0.5 + e]
+            b = 0.012 if e else 0.0                                              # arête du dessus arrondie
+            prof = [(q1, z0), (q1, z1 - b)] + ([(q1 - b, z1)] if b else []) + ([(q0 + b, z1)] if b else [(q0, z1)]) + ([(q0, z1 - b)] if b else []) + [(q0, z0)]
+            mb.grid([[P(q, a, z) for a in B] for q, z in prof], m)
+            for a, sens in ((B[0], 1), (B[-1], -1)):
+                f = [P(q, a, z) for q, z in prof]
+                mb.quads([tuple(f[k] for k in ((0, 1, len(f) - 2, len(f) - 1) if len(f) > 4 else (0, 1, 2, 3))[::sens])], m)
+                if len(f) > 4:
+                    mb.quads([tuple(f[k] for k in (1, 2, 3, 4)[::sens])], m)
 
 
 def bac(mb, kind):
@@ -519,9 +571,12 @@ def bac(mb, kind):
         mb.box((-0.37, -0.37, 0.08), (0.37, 0.37, 0.50), "TN_Soil")
     elif kind == "Long":
         for a, b in (((-1.0, -0.25), (1.0, -0.17)), ((-1.0, 0.17), (1.0, 0.25)), ((-1.0, -0.17), (-0.92, 0.17)), ((0.92, -0.17), (1.0, 0.17))):
-            mb.box((a[0], a[1], 0), (b[0], b[1], 0.5), "TN_Tile_Deco_B")
+            mb.box((a[0] + 0.012, a[1] + 0.012, 0), (b[0] - 0.012, b[1] - 0.012, 0.5), MUR)      # murets enduits dedans ; dehors, soubassement et frise de carreaux
             mb.box((a[0] - 0.01, a[1] - 0.01, 0.5), (b[0] + 0.01, b[1] + 0.01, 0.55), TRIM)
-        mb.box((-0.92, -0.17, 0), (0.92, 0.17, 0.46), "TN_Soil")
+        for z0, z1, m, e in ((0.0, 0.10, "TN_Stone_Cut", 0.0), (0.10, 0.43, "TN_Tile_Deco_B", 0.004), (0.43, 0.5, "TN_Tile_Blue", 0.0)):
+            for a, b in (((-1.0 + e, -0.25 + e), (1.0 - e, -0.236)), ((-1.0 + e, 0.236), (1.0 - e, 0.25 - e)), ((-1.0 + e, -0.236), (-0.986, 0.236)), ((0.986, -0.236), (1.0 - e, 0.236))):
+                mb.box((a[0], a[1], z0), (b[0], b[1], z1), m)
+        mb.grid([[(-0.92 + 1.84 * i / 12, -0.17 + 0.34 * k / 4, 0.45 + 0.022 * math.sin(i * 2.1 + k * 1.7) * math.sin(PI * k / 4)) for i in range(13)] for k in range(5)], "TN_Soil")
     else:                                                                       # Tour d'arbre : bordure carrée au sol
         for a, b in (((-0.6, -0.6), (0.6, -0.5)), ((-0.6, 0.5), (0.6, 0.6)), ((-0.6, -0.5), (-0.5, 0.5)), ((0.5, -0.5), (0.6, 0.5))):
             mb.box((a[0], a[1], 0), (b[0], b[1], 0.14), "TN_Paint_White")
@@ -788,6 +843,11 @@ def kiosque(mb, kind):
         from .aides import toile
         toile(mb, -1.2, 1.2, [(0.0, 2.5), (-0.5, 2.36), (-1.0, 2.2)], "TN_Fabric_Stripes", creux=0.03, lambrequin=0.18, feston=8, part=0.66)
         toile(mb, 1.2, -1.2, [(0.0, 2.5), (0.95, 2.2)], "TN_Fabric_Stripes", creux=0.03, part=0.34)
+        for i, m in enumerate(("TN_Fabric_Pink", "TN_Fabric_Beige", "TN_Food_Green", "TN_Food_Orange", "TN_Fabric_White", "TN_Food_Bread")):      # bacs d'inox et glaces en vagues
+            x0 = -0.93 + i * 0.31
+            mb.box((x0, -0.60, 1.10), (x0 + 0.29, -0.12, 1.125), "TN_Metal_Galva")
+            mb.grid([[(x0 + 0.015 + 0.26 * u / 6, -0.585 + 0.45 * v / 8, 1.125 + 0.055 * math.sin(PI * u / 6) ** 0.6 * math.sin(PI * v / 8) ** 0.5 + 0.012 * math.sin(v * 2.4 + u) * math.sin(PI * u / 6)) for u in range(7)] for v in range(9)], m)
+        mb.grid([[(x, y, z) for x in (-0.95, 0.95)] for y, z in ((-0.72, 1.10), (-0.70, 1.28), (-0.62, 1.42), (-0.50, 1.48))], "TN_Glass", thick=0.006)
         for x in (-0.8, 0.8):
             mb.cyl((x - 0.03, -0.4, 0.16), (x + 0.03, -0.4, 0.16), 0.16, "TN_Rubber", seg=12)
             mb.cyl((x - 0.03, 0.4, 0.16), (x + 0.03, 0.4, 0.16), 0.16, "TN_Rubber", seg=12)
@@ -803,11 +863,30 @@ def barriere(mb, kind):
         for x in (-0.85, 0.85):
             mb.sweep([(x, -0.3, 0.016), (x, -0.22, 0.05), (x, -0.05, 0.185), (x, 0.0, 0.198), (x, 0.05, 0.185), (x, 0.22, 0.05), (x, 0.3, 0.016)], 0.016, G, seg=8)      # pied cintré, soudé sous la traverse
     elif kind == "Levante":
-        mb.box((-0.18, -0.15, 0), (0.18, 0.15, 1.0), "TN_Metal_Yellow")
+        mb.box((-0.21, -0.18, 0), (0.21, 0.18, 0.025), "TN_Metal_Dark")              # coffre : socle boulonné, porte à serrure, ouïes, capot en pente, feu
+        for x in (-0.19, 0.19):
+            for y in (-0.16, 0.16):
+                mb.cyl((x, y, 0.025), (x, y, 0.045), 0.011, G, seg=6, lod_max=1)
+        mb.box((-0.18, -0.15, 0.025), (0.18, 0.15, 0.965), "TN_Metal_Yellow")
+        mb.prism([(-0.165, 0.965), (0.165, 0.965), (0.165, 0.982), (0.0, 1.0), (-0.165, 0.982)], -0.195, 0.195, "TN_Metal_Yellow", plane="YZ")
+        mb.box((-0.150, -0.156, 0.075), (0.150, -0.150, 0.70), "TN_Metal_Yellow", lod_max=1)
+        mb.cyl((0.115, -0.156, 0.40), (0.115, -0.163, 0.40), 0.014, G, seg=12, lod_max=1)
+        for i in range(6):
+            mb.box((-0.10, -0.1575, 0.12 + i * 0.022), (0.10, -0.1555, 0.130 + i * 0.022), "TN_Plastic_Black", lod_max=0)
+        mb.cyl((0, 0, 1.0), (0, 0, 1.012), 0.045, "TN_Plastic_Black", seg=14)
+        mb.dome((0, 0, 1.012), 0.038, "TN_Food_Orange", h=0.055, seg=14, steps=3)
+        mb.cyl((0, -0.200, 0.90), (0, -0.150, 0.90), 0.060, G, seg=18)                # axe, moyeu et bride qui tiennent la lisse
+        mb.cyl((0, -0.262, 0.90), (0, -0.200, 0.90), 0.034, "TN_Metal_Dark", seg=14)
+        mb.box((-0.11, -0.262, 0.845), (0.20, -0.248, 0.955), "TN_Metal_Dark")
         for i in range(8):
-            mb.box((0.18 + i * 0.45, -0.03, 0.85), (0.18 + (i + 1) * 0.45, 0.03, 0.95), "TN_Metal_Red" if i % 2 else "TN_Metal_White")
-        mb.box((-0.55, -0.06, 0.78), (-0.18, 0.06, 1.02), "TN_Metal_Dark")
-        mb.beam((3.72, 0, 0), (3.72, 0, 0.84), 0.05, 0.05, G)
+            mb.box((0.05 + i * 0.4663, -0.248, 0.862), (0.05 + (i + 1) * 0.4663, -0.196, 0.938), "TN_Metal_Red" if i % 2 else "TN_Metal_White")
+        mb.box((3.78, -0.250, 0.858), (3.79, -0.194, 0.942), "TN_Rubber")
+        mb.box((-0.55, -0.262, 0.80), (-0.11, -0.196, 1.0), "TN_Metal_Dark")          # contrepoids
+        mb.box((3.62, -0.30, 0), (3.82, -0.14, 0.015), G)                            # fourche d'appui
+        mb.box((3.695, -0.247, 0.015), (3.745, -0.197, 0.80), G)
+        for y in (-0.262, -0.186):
+            mb.box((3.695, y - 0.004, 0.77), (3.745, y + 0.004, 0.90), G)
+        mb.box((3.695, -0.262, 0.77), (3.745, -0.186, 0.785), G)
     elif kind == "Herse":
         for i in range(12):
             a = PI / 4 + (i % 2) * PI / 2

@@ -115,6 +115,8 @@ MATIERES = {
     "TN_Plastic_Black": _m("M_Plastic_Dark", "Plastic_Dark", (0.05, 0.05, 0.05), rug=0.6),
     "TN_Tank_Plastic": _m("M_Plastic_Tank", "Plastic_Tank", (0.10, 0.24, 0.50), rug=0.5),
     "TN_Solar_Panel": _m("M_Solar_Panel", "Solar_Panel", metal=0.3, rug=0.15),
+    "TN_Neon": _m("M_Neon", None, (0.90, 0.96, 1.0), rug=0.3, emit=9.0),      # tube blanc froid des meubles réfrigérés
+    "TN_Frigo_Fond": _m("M_Frigo_Fond", None, (0.86, 0.91, 0.94), rug=0.4, emit=0.45),      # fond de vitrine allumée
     "TN_Light_Emissive": _m("M_Light_Emissive", None, (1.0, 0.86, 0.62), rug=0.3, emit=3.0),
     "TN_Led_Green": _m("M_Led_Green", None, (0.05, 0.85, 0.18), rug=0.3, emit=0.9),
     "TN_Plastic_Grey": _m("M_Plastic_Grey", "Plastic", (0.48, 0.49, 0.50), rug=0.5),
@@ -170,6 +172,7 @@ MATIERES = {
     "TN_Metal_Brown": _m("M_Metal_Brown", "Metal_Painted", (0.33, 0.20, 0.08), rug=0.5),
     "TN_Metal_Gold": _m("M_Metal_Gold", "Metal_Dark", (0.80, 0.56, 0.20), metal=1.0, rug=0.35),
     "TN_Metal_Brass": _m("M_Metal_Brass", "Metal_Dark", (0.72, 0.52, 0.24), metal=1.0, rug=0.4),
+    "TN_Laiton": _m("M_Laiton", "Aluminium", (0.93, 0.68, 0.27), metal=1.0, rug=0.24),      # laiton poli des plateaux : plus clair et plus brillant que la quincaillerie
     "TN_Rust": _m("M_Rust", "Rust", rug=0.9),
     "TN_Shutter_Steel": _m("M_Shutter_Steel", "Shutter_Steel", (0.62, 0.64, 0.64), metal=0.35, rug=0.5),
     "TN_Shutter_Steel_Blue": _m("M_Shutter_Steel_Blue", "Shutter_Steel", (0.12, 0.30, 0.55), rug=0.5),

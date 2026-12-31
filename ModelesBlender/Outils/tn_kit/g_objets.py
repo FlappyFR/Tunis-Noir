@@ -153,14 +153,54 @@ def caisse_bac(mb):
 
 
 def liasse(mb, mat, n=6, h=0.011):
-    """Une pile de billets un peu désordonnée, qu'on prend. Pivot : dessous, au centre."""
+    """Une pile de billets un peu désordonnée, qu'on prend. Pivot : dessous, au centre. Dessin inventé : aucun vrai billet copié."""
     from .aides import rnd_de
     r = rnd_de("liasse" + mat)
+    P = "TN_Fabric_Linen"                                                      # le papier ; la couleur n'est que l'encre
     for i in range(n):
         with mb.at(r.uniform(-0.0015, 0.0015), r.uniform(-0.002, 0.002), h * i / n, rz=r.uniform(-1.8, 1.8)):
             L = [-0.071 + 0.142 * j / 6 for j in range(7)]
             c = 0.0025 * (i + 1) / n
-            mb.grid([[(x, y, c * (y / 0.071) ** 2) for x in (-0.034, 0.034)] for y in L], mat, thick=h / n * 0.93)
+            mb.grid([[(x, y, c * (y / 0.071) ** 2) for x in (-0.034, 0.034)] for y in L], P, thick=h / n * 0.93)
+            if i < n - 1:
+                continue
+            z = lambda y: c * (y / 0.071) ** 2 + h / n * 0.5 + 0.00035
+            def encre(pts, m=mat, dz=0.0):                                     # aplat d'encre qui suit la courbure du billet
+                mb.raw([(x, y, z(y) + dz) for x, y in pts], [tuple(range(len(pts)))], [m])
+            def rect(x0, y0, x1, y1, m=mat, dz=0.0):
+                k = max(1, round((y1 - y0) / 0.024))
+                for j in range(k):
+                    a, b = y0 + (y1 - y0) * j / k, y0 + (y1 - y0) * (j + 1) / k
+                    encre([(x0, a), (x1, a), (x1, b), (x0, b)], m, dz)
+            for s in (-1, 1):                                                  # double filet du bord, bandeaux des bouts
+                rect(min(s * 0.0295, s * 0.0310), -0.068, max(s * 0.0295, s * 0.0310), 0.068)
+                rect(-0.0295, min(s * 0.056, s * 0.068), 0.0295, max(s * 0.056, s * 0.068))
+            for k in range(11):                                                # guilloches : filets ondulés
+                x = -0.026 + k * 0.0052
+                for j in range(8):
+                    a, b = -0.052 + j * 0.013, -0.052 + (j + 1) * 0.013
+                    u, v = (0.0016 * math.sin(q * 160 + k * 0.7) for q in (a, b))
+                    encre([(x + u, a), (x + u + 0.0008, a), (x + v + 0.0008, b), (x + v, b)])
+            R = lambda q, e=1.0: [(q * 0.82 * math.cos(2 * math.pi * k / 24) * (1 + 0.05 * (k % 2) * e), 0.012 + q * math.sin(2 * math.pi * k / 24) * (1 + 0.05 * (k % 2) * e)) for k in range(24)]
+            encre(R(0.0245), mat, 0.0002)                                      # médaillon : minaret carré et vagues, dessin à nous
+            encre(R(0.0215, 0), P, 0.0004)
+            rect(-0.0045, -0.004, 0.0045, 0.017, mat, 0.0006)
+            rect(-0.0060, 0.017, 0.0060, 0.0188, mat, 0.0006)
+            rect(-0.0028, 0.0188, 0.0028, 0.0245, mat, 0.0006)
+            encre([(-0.0034, 0.0245), (0.0034, 0.0245), (0.0, 0.0300)], mat, 0.0006)
+            for k in range(3):
+                rect(-0.013 + k * 0.001, -0.0068 - k * 0.0022, 0.013 - k * 0.001, -0.0058 - k * 0.0022, mat, 0.0006)
+            v = {"TN_Linen_Red": "20", "TN_Fabric_Blue": "10", "TN_Fabric_Green": "50"}.get(mat, "10")
+            S = {"0": "abcdef", "1": "bc", "2": "abged", "5": "afgcd"}
+            for x0, y0, t in ((-0.026, -0.0535, 0.0125), (0.0135, 0.0578, 0.0085), (-0.026, 0.0578, 0.0085), (0.0135, -0.0665, 0.0085)):      # la valeur, en grand et aux coins
+                w, e, m = t * 0.5, t * 0.16, mat if t > 0.01 else P
+                if t > 0.01:
+                    rect(x0 - 0.002, y0 - 0.002, x0 + 2.6 * w + 0.001, y0 + t + 0.002, P, 0.0003)
+                g = {"a": (0, t - e, w, t), "d": (0, 0, w, e), "b": (w - e, t / 2, w, t), "c": (w - e, 0, w, t / 2), "e": (0, 0, e, t / 2), "f": (0, t / 2, e, t), "g": (0, t / 2 - e / 2, w, t / 2 + e / 2)}
+                for q, ch in enumerate(v):
+                    for s in S[ch]:
+                        a, b, cc, d = g[s]
+                        rect(x0 + q * w * 1.4 + a, y0 + b, x0 + q * w * 1.4 + cc, y0 + d, m, 0.0005)
 
 
 def monnaie(mb, mat, r, e, n=9):
@@ -170,13 +210,26 @@ def monnaie(mb, mat, r, e, n=9):
     for i in range(n):
         x, y = q.uniform(-0.018, 0.018), q.uniform(-0.028, 0.028)
         with mb.at(x, y, 0.001 + (i // 4) * e * 1.15, rx=q.uniform(-9, 9), ry=q.uniform(-9, 9)):
-            mb.cyl((0, 0, 0), (0, 0, e), r, mat, seg=16)
+            mb.lathe([(r * 0.95, 0), (r, e * 0.15), (r, e * 0.85), (r * 0.95, e), (r * 0.86, e), (r * 0.83, e * 0.80), (0.0, e * 0.80)], mat, seg=24, cap1=False)      # listel relevé, champ creux
+            mb.lathe([(r * 0.40, e * 0.80), (r * 0.36, e * 0.98), (0.0, e * 1.02)], mat, seg=8, cap0=False, cap1=False, lod_max=0)      # motif frappé
 
 
 def cle(mb):
     """Pivot : le bout qui entre dans la serrure, la clé pointe vers +y."""
     mb.box((-0.0035, -0.004, -0.0008), (0.0035, 0.018, 0.0008), GA)
-    mb.rbox((-0.011, -0.026, -0.001), (0.011, -0.004, 0.001), GA, r=0.008, plane="XY")
+    A, B = [], []                                                              # anneau percé
+    for k in range(20):
+        a = 2 * math.pi * k / 20
+        A.append((0.011 * math.cos(a), -0.015 + 0.011 * math.sin(a)))
+        B.append((0.0036 * math.cos(a), -0.0195 + 0.0036 * math.sin(a)))
+    V = [(x, y, z) for z in (-0.001, 0.001) for q in (A, B) for x, y in q]
+    F = []
+    for k in range(20):
+        j = (k + 1) % 20
+        F += [(k, 20 + k, 20 + j, j), (40 + k, 40 + j, 60 + j, 60 + k), (k, j, 40 + j, 40 + k), (20 + k, 60 + k, 60 + j, 20 + j)]
+    mb.raw(V, F, [GA] * len(F))
+    for k, d in enumerate((0.0009, 0.0016, 0.0006, 0.0013)):                   # dents taillées
+        mb.box((0.0035, 0.004 + k * 0.0034, -0.0008), (0.0035 + d, 0.0062 + k * 0.0034, 0.0008), GA)
 
 
 def caisse_fermee(mb):

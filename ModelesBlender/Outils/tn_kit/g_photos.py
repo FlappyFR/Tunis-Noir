@@ -110,13 +110,15 @@ def fagots(mb):
     """Fagots d'olivier devant un four à pain."""
     r = rnd_de("fagots")
     for k, (x, z) in enumerate(((-0.42, 0.17), (0.0, 0.17), (0.42, 0.17), (-0.21, 0.47), (0.21, 0.47))):
-        for i in range(12):
-            a, q = i * 2.4, 0.14 * math.sqrt((i + 0.5) / 12)
+        for i in range(21):
+            a, q = i * 2.39996, 0.128 * math.sqrt((i + 0.3) / 20.5)
             x0, z0 = x + q * math.cos(a), z + q * math.sin(a)
-            mb.sweep([(x0, -0.42 + r.uniform(-0.06, 0.06), z0), (x0 + r.uniform(-0.03, 0.03), 0, z0 + r.uniform(-0.02, 0.02)), (x0 + r.uniform(-0.04, 0.04), 0.42 + r.uniform(-0.06, 0.06), z0)], r.uniform(0.018, 0.034), "TN_Bark", seg=5)
-        for y in (-0.2, 0.2):
-            mb.sweep([(x + 0.165 * math.cos(2 * PI * i / 10), y, z + 0.165 * math.sin(2 * PI * i / 10)) for i in range(10)], 0.007, "TN_Rope", seg=4, closed=True)
-
+            mb.sweep([(x0, -0.42 + r.uniform(-0.06, 0.06), z0), (x0 + r.uniform(-0.03, 0.03), 0, z0 + r.uniform(-0.02, 0.02)), (x0 + r.uniform(-0.04, 0.04), 0.42 + r.uniform(-0.06, 0.06), z0)], r.uniform(0.024, 0.033), "TN_Bark", seg=5)
+        for y in (-0.2, 0.2):                                                    # la corde serre le fagot : elle suit les bâtons du bord, nœud et bouts dessus
+            mb.sweep([(x + (0.152 + 0.007 * math.sin(i * 1.9 + k)) * math.cos(2 * PI * i / 20), y + 0.006 * math.sin(i * 0.8), z + (0.152 + 0.007 * math.sin(i * 1.9 + k)) * math.sin(2 * PI * i / 20)) for i in range(20)], 0.0065, "TN_Rope", seg=5, closed=True)
+            mb.dome((x, y - 0.004, z + 0.152), 0.016, "TN_Rope", h=0.013, seg=7, steps=2)
+            for s in (-1, 1):
+                mb.sweep([(x, y, z + 0.158), (x + s * 0.035, y + 0.012, z + 0.166), (x + s * 0.070, y + 0.020, z + 0.140)], 0.005, "TN_Rope", seg=4, lod_max=1)
 
 def lampadaire_soucoupe(mb, h=3.6):
     mb.lathe([(0.13, 0), (0.13, 0.05), (0.05, 0.10)], "TN_Metal_White", seg=12)
@@ -312,12 +314,13 @@ def sur_rambarde(mb, kind, W=2.0):
                 mb.sweep([(x, -0.065, z), (x + 0.02, -0.02, z + 0.02), (x, 0.02, z)], 0.004, "TN_Rope", seg=4)
         return
     if kind == "Tapis":
-        rows = [[(x, y, z) for x in [0.1 + (W - 0.2) * j / 8 for j in range(9)]] for y, z in ((-0.07 - 0.03, 0.05), (-0.09, 0.45), (-0.05, 0.92), (0.0, 1.03), (0.05, 0.92), (0.06, 0.55))]
-        rows = [[(x, y + 0.012 * math.sin(x * 7 + z * 3), z) for x, y, z in q] for q in rows]
+        rows = [[(x, y, z) for x in [0.1 + (W - 0.2) * j / 20 for j in range(21)]] for y, z in ((-0.07 - 0.03, 0.05), (-0.095, 0.25), (-0.09, 0.45), (-0.075, 0.68), (-0.05, 0.92), (0.0, 1.03), (0.05, 0.92), (0.06, 0.55))]
+        onde = lambda x, y, z: y + (0.012 * math.sin(x * 7 + z * 3) + (0.016 * max(0.0, 1.0 - z) * (1 + math.sin(x * 10.5 + 1.3 * z)) if y < 0 else 0.0))
+        rows = [[(x, onde(x, y, z), z + 0.012 * (z < 0.1) * (1 + math.sin(x * 5))) for x, y, z in q] for q in rows]
         mb.grid(rows, "TN_Rug", thick=0.012)
         for a, b, m in ((0.03, 0.10, "TN_Fabric_Linen"), (0.18, 0.23, "TN_Fabric_Blue"), (0.30, 0.33, "TN_Fabric_Linen"), (0.72, 0.75, "TN_Fabric_Linen"), (0.82, 0.87, "TN_Fabric_Blue")):
-            y = lambda x, z: (-0.10 + 0.01 * (z - 0.05) / 0.4 if z < 0.45 else -0.09 + 0.04 * (z - 0.45) / 0.47) + 0.012 * math.sin(x * 7 + z * 3) - 0.010
-            mb.grid([[(x, y(x, z), z) for x in [0.1 + (W - 0.2) * j / 8 for j in range(9)]] for z in (a, b)], m, thick=0.003)
+            y = lambda x, z: (-0.10 + 0.01 * (z - 0.05) / 0.4 if z < 0.45 else -0.09 + 0.04 * (z - 0.45) / 0.47) + 0.012 * math.sin(x * 7 + z * 3) + 0.016 * (1.0 - z) * (1 + math.sin(x * 10.5 + 1.3 * z)) - 0.010
+            mb.grid([[(x, y(x, z), z) for x in [0.1 + (W - 0.2) * j / 20 for j in range(21)]] for z in (a, b)], m, thick=0.003)
         return
     pli(mb, 0.0, W, 0.05, 1.02, -0.05, "TN_Fabric_Green", amp=0.045, pinces=[i / 7 for i in range(8)], jeu=0.066)
 

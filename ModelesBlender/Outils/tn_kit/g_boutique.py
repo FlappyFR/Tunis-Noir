@@ -116,7 +116,15 @@ def chaise(mb, kind, mat=None, k=0):
     elif kind == "Tabouret":
         m = mat or "TN_Wood_Planks"
         _pieds(mb, 0.24, 0.24, 0.42, 0.016, m, 0.03, False)
-        mb.cyl((0, 0, 0.42), (0, 0, 0.455), 0.17, m, seg=14)
+        q = lambda z: 0.12 + 0.03 * (1 - z / 0.42)                               # traverses assemblées dans les pieds, deux hauteurs
+        for z, s in ((0.15, 0), (0.21, 1)):
+            for t in (-1, 1):
+                a, b_ = ((-q(z), t * q(z), z), (q(z), t * q(z), z)) if s else ((t * q(z), -q(z), z), (t * q(z), q(z), z))
+                mb.cyl(a, b_, 0.010, m, seg=8)
+        for t in (-1, 1):                                                       # ceinture sous l'assise
+            mb.box((-0.115, t * 0.115 - 0.010, 0.375), (0.115, t * 0.115 + 0.010, 0.42), m)
+            mb.box((t * 0.115 - 0.010, -0.105, 0.375), (t * 0.115 + 0.010, 0.105, 0.42), m)
+        mb.lathe([(0.160, 0.42), (0.168, 0.425), (0.17, 0.434), (0.17, 0.446), (0.164, 0.454), (0.150, 0.455), (0.08, 0.451), (0.0, 0.450)], m, seg=36, cap1=False)      # assise tournée, un peu creusée
     elif kind == "TabouretBar":
         m = mat or "TN_Metal_Red"
         mb.lathe([(0.20, 0), (0.20, 0.02), (0.03, 0.05), (0.025, 0.70)], G, seg=14)
@@ -136,7 +144,18 @@ def chaise(mb, kind, mat=None, k=0):
 def table(mb, kind):
     if kind == "Plastique":
         _pieds(mb, 0.52, 0.52, 0.68, 0.025, "TN_Plastic_White", 0.06)
-        mb.cyl((0, 0, 0.68), (0, 0, 0.72), 0.45, "TN_Plastic_White", seg=22)
+        W_ = "TN_Plastic_White"                                                  # plateau moulé : rebord roulé, gorge, trou du parasol, nervures dessous
+        mb.lathe([(0.030, 0.700), (0.030, 0.712), (0.036, 0.714), (0.405, 0.714), (0.412, 0.711), (0.420, 0.711), (0.428, 0.718), (0.440, 0.720), (0.448, 0.714), (0.450, 0.700), (0.448, 0.682), (0.442, 0.682), (0.440, 0.700), (0.030, 0.700)], W_, seg=48, cap0=False, cap1=False)
+        for i in range(8):
+            with mb.at(rz=45 * i + 22.5):
+                mb.box((0.05, -0.003, 0.684), (0.440, 0.003, 0.701), W_, lod_max=0)
+        for i in range(12):                                                     # étoile en relief du moule
+            with mb.at(rz=30 * i):
+                mb.prism([(0.09, 0.714), (0.385, 0.714), (0.375, 0.7165), (0.10, 0.7165)], -0.003, 0.003, W_, lod_max=0)
+        for i in range(4):                                                      # manchons où s'emboîtent les pieds
+            a = PI / 4 + i * PI / 2
+            with mb.at(0.26 * math.sqrt(2) * math.cos(a), 0.26 * math.sqrt(2) * math.sin(a), 0):
+                mb.lathe([(0.033, 0.60), (0.036, 0.605), (0.044, 0.700)], W_, seg=14, cap0=False, cap1=False)
     elif kind == "Bleue":
         _pieds(mb, 0.60, 0.60, 0.70, 0.028, "TN_Wood_Sky", 0.0, False)
         mb.box((-0.35, -0.35, 0.70), (0.35, 0.35, 0.74), "TN_Wood_Sky")
@@ -146,18 +165,27 @@ def table(mb, kind):
         mb.cyl((0, 0, 0.69), (0, 0, 0.715), 0.32, "TN_Marble_White", seg=22)
     elif kind == "Nappe":                                                      # restaurant : nappe à carreaux
         _pieds(mb, 0.70, 0.70, 0.70, 0.022, D, 0.0)
-        W, n, h = 0.42, 6, 0.735
-        mb.box((-W, -W, h - 0.03), (W, W, h), "TN_Fabric_Check")
-        r = rnd_de("nappe")
-        t = []
-        for k, (a, b) in enumerate((((-W, -W), (W, -W)), ((W, -W), (W, W)), ((W, W), (-W, W)), ((-W, W), (-W, -W)))):
+        W, h = 0.42, 0.735
+        mb.box((-W + 0.006, -W + 0.006, h - 0.03), (W - 0.006, W - 0.006, h - 0.003), "TN_Wood_Planks")
+        n, tours = 14, []                                                       # une seule toile : dessus, arête arrondie, retombée à plis et pointes aux coins
+        for k, (a, c) in enumerate((((-W, -W), (W, -W)), ((W, -W), (W, W)), ((W, W), (-W, W)), ((-W, W), (-W, -W)))):
             for i in range(n):
                 u = i / n
-                t.append((a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u))
-        t.append(t[0])
-        haut = [(x, y, h - 0.004) for x, y in t]
-        bas = [(x * (1.05 + 0.05 * math.sin(i * 2.2)), y * (1.05 + 0.05 * math.sin(i * 2.2)), h - 0.24 - 0.05 * (i % n == 0)) for i, (x, y) in enumerate(t)]
-        mb.grid([bas, haut], "TN_Fabric_Check", thick=0.003, smooth=False)
+                tours.append((a[0] + (c[0] - a[0]) * u, a[1] + (c[1] - a[1]) * u, u, k))
+        def bord(t, x, y, u, k):                                                # t : 0 en haut, 1 en bas
+            coin = max(0.0, 1 - min(u, 1 - u) * 5.0)
+            pli = 0.016 * math.sin(u * 2 * PI * 3 + k * 1.3) * (1 - coin) + 0.050 * coin
+            nx, ny = ((0, -1), (1, 0), (0, 1), (-1, 0))[k]
+            if u == 0.0:                                                        # pointe du coin : dans la diagonale
+                px, py = ((0, -1), (1, 0), (0, 1), (-1, 0))[k - 1]
+                nx, ny = (nx + px) * 0.7071, (ny + py) * 0.7071
+            d = 0.005 + (0.010 + pli) * t ** 0.8
+            return (x + nx * d, y + ny * d, h - 0.004 - (0.235 + 0.075 * coin ** 1.5 + 0.006 * math.sin(k * 2 + u * 9)) * t)
+        T_ = tours + tours[:1]
+        lig = [[bord(t, *q) for q in T_] for t in (1.0, 0.72, 0.42, 0.18, 0.04)]
+        lig.append([(x * 0.992, y * 0.992, h) for x, y, _, _ in T_])
+        mb.grid(lig, "TN_Fabric_Check", thick=0.0025)
+        mb.grid([[(-W * 0.994 + 2 * W * 0.994 * i / 4, -W * 0.994 + 2 * W * 0.994 * j / 4, h) for i in range(5)] for j in range(5)], "TN_Fabric_Check", thick=0.0025)
     elif kind == "Longue":
         for x in (-0.75, 0.75):
             for s in (-1, 1):
@@ -168,7 +196,15 @@ def table(mb, kind):
         for a in range(4):
             c, s = math.cos(a * PI / 2 + PI / 4), math.sin(a * PI / 2 + PI / 4)
             mb.beam((c * 0.22, s * 0.22, 0), (-c * 0.16, -s * 0.16, 0.38), 0.022, 0.022, "TN_Wood_Brown")
-        mb.lathe([(0.0, 0.385), (0.33, 0.385), (0.36, 0.42), (0.35, 0.42), (0.32, 0.395), (0.0, 0.395)], "TN_Metal_Brass", seg=22, cap0=False, cap1=False)
+        mb.lathe([(0.0, 0.385), (0.325, 0.385), (0.335, 0.390), (0.352, 0.412), (0.358, 0.418), (0.360, 0.420), (0.356, 0.4235), (0.349, 0.421), (0.332, 0.400), (0.322, 0.395), (0.265, 0.3945), (0.262, 0.3965), (0.256, 0.3965), (0.253, 0.3945), (0.135, 0.3945), (0.132, 0.3965), (0.126, 0.3965), (0.123, 0.3945), (0.0, 0.3945)], "TN_Laiton", seg=48, cap0=False, cap1=False)
+        for i in range(24):                                                     # rosace et frise martelées en relief
+            with mb.at(rz=15 * i):
+                q = (0.292, 0.012, 0.0085) if i % 2 else (0.292, 0.018, 0.0055)
+                mb.raw([(q[0] - q[1], 0, 0.3947), (q[0], -q[2], 0.3947), (q[0] + q[1], 0, 0.3947), (q[0], q[2], 0.3947), (q[0], 0, 0.3972)], [(0, 1, 4), (1, 2, 4), (2, 3, 4), (3, 0, 4)], ["TN_Laiton"] * 4, lod_max=0)
+                if i % 2 == 0:
+                    mb.raw([(0.140, 0, 0.3947), (0.190, -0.014, 0.3947), (0.245, 0, 0.3947), (0.190, 0.014, 0.3947), (0.190, 0, 0.3975)], [(0, 1, 4), (1, 2, 4), (2, 3, 4), (3, 0, 4)], ["TN_Laiton"] * 4, lod_max=0)
+                if i % 3 == 0:
+                    mb.raw([(0.020, 0, 0.3947), (0.065, -0.013, 0.3947), (0.115, 0, 0.3947), (0.065, 0.013, 0.3947), (0.065, 0, 0.3975)], [(0, 1, 4), (1, 2, 4), (2, 3, 4), (3, 0, 4)], ["TN_Laiton"] * 4, lod_max=0)
     elif kind == "Pique":                                                      # table de pique-nique, bancs liés
         for x in (-0.65, 0.65):
             mb.beam((x, -0.70, 0), (x, -0.25, 0.72), 0.09, 0.045, "TN_Wood_Planks")
@@ -444,9 +480,19 @@ def etal(mb, kind, W=2.0):
             mb.beam((x, -0.3, 0), (x, 0.0, 1.6), 0.04, 0.04, "TN_Wood_Planks")
             mb.beam((x, 0.3, 0), (x, 0.0, 1.6), 0.04, 0.04, "TN_Wood_Planks")
         mb.cyl((-1.0, 0, 1.6), (1.0, 0, 1.6), 0.025, "TN_Wood_Planks", seg=8)
-        for x0, m in ((-0.85, "TN_Rug_Pattern"), (0.05, "TN_Rug")):
-            rows = [[(x0 + 0.8 * j / 3, y, z) for j in range(4)] for y, z in ((-0.30, 0.25), (-0.16, 0.95), (-0.03, 1.60), (0.0, 1.635), (0.03, 1.60), (0.14, 1.0), (0.26, 0.35))]
+        for x0, w, m, g in ((-0.88, 0.84, "TN_Rug_Pattern", 0.0), (0.06, 0.80, "TN_Rug", 2.0)):
+            C = [(-0.33, 0.16), (-0.27, 0.42), (-0.20, 0.72), (-0.13, 1.05), (-0.065, 1.38), (-0.030, 1.58), (0.0, 1.637), (0.030, 1.58), (0.065, 1.38), (0.13, 1.05), (0.20, 0.72), (0.27, 0.40)]
+            rows = []
+            for y, z in C:                                                        # tapis souple : il retombe en grandes ondes, ses bords ne sont pas droits
+                k = max(0.0, 1.55 - z)
+                rows.append([(x0 + w * j / 10 + 0.012 * k * math.sin(2.5 * z + g), y + (1 if y > 0 else -1) * 0.028 * k * math.sin(PI * 2.4 * j / 10 + g + 0.8 * z), z + 0.012 * k * math.sin(j * 0.9 + g)) for j in range(11)])
             mb.grid(rows, m, thick=0.012)
+            for rang, dz in ((rows[0], -1), (rows[-1], -1)):                       # franges nouées
+                for j in range(20):
+                    u = (j + 0.5) / 2.0
+                    a, e = rang[int(u)], rang[min(10, int(u) + 1)]
+                    p = [a[q] + (e[q] - a[q]) * (u - int(u)) for q in range(3)]
+                    mb.sweep([(p[0], p[1], p[2] + 0.004), (p[0] + r.uniform(-0.006, 0.006), p[1] + r.uniform(-0.006, 0.006), p[2] - 0.065)], 0.0045, "TN_Rope", seg=3, r_end=0.007, lod_max=0)
     elif kind == "Vetements":
         for x in (-0.75, 0.75):
             mb.beam((x, -0.28, 0.02), (x, 0.28, 0.02), 0.03, 0.03, G)
@@ -461,10 +507,21 @@ def etal(mb, kind, W=2.0):
         mb.tube((0, 0, 0), (0, 0, 2.1), 0.02, G, step=0.6)
         mb.lathe([(0.25, 0), (0.25, 0.03), (0.03, 0.05)], D, seg=12)
         T = ("TN_Plastic_Orange", "TN_Plastic_Blue", "TN_Plastic_Yellow", "TN_Plastic_Red", "TN_Plastic_Green", "TN_Plastic_White")
-        for i in range(8):
-            a, z, R = i * 2.4, 0.6 + 0.19 * i, 0.20 if i % 3 else 0.26
-            with mb.at(0.13 * math.cos(a), 0.13 * math.sin(a), z, rz=math.degrees(a)):
-                mb.sweep([(0.05, R * math.cos(2 * PI * k / 24), R * math.sin(2 * PI * k / 24) - R * 0.6) for k in range(24)], 0.06, T[i % 6], seg=10, closed=True)
+        z = 0.10
+        for i in range(9):                                                        # bouées enfilées sur le mât, posées l'une sur l'autre, un peu de travers
+            R = (0.26, 0.24, 0.26, 0.22, 0.24, 0.20, 0.22, 0.20, 0.18)[i]
+            with mb.at(r.uniform(-0.05, 0.05), r.uniform(-0.05, 0.05), z, rx=r.uniform(-5, 5), ry=r.uniform(-5, 5)):
+                mb.sweep([(R * math.cos(2 * PI * k / 24), R * math.sin(2 * PI * k / 24), 0) for k in range(24)], 0.058, T[i % 6], seg=10, closed=True)
+                mb.cyl((R + 0.050, 0, 0), (R + 0.066, 0, 0.004), 0.007, "TN_Plastic_White", seg=8, lod_max=0)      # valve
+            z += 0.108
+        mb.tube((-0.27, 0, 2.02), (0.27, 0, 2.02), 0.010, G, step=0.3)                # traverse : deux bouées et un ballon pendus à des ficelles
+        for x, R, m in ((-0.22, 0.17, "TN_Plastic_Orange"), (0.22, 0.15, "TN_Plastic_Green")):
+            mb.sweep([(x, 0, 2.02), (x, 0, 1.90)], 0.003, "TN_Rope", seg=4)
+            with mb.at(x, 0, 1.90 - R - 0.045, rz=r.uniform(50, 70)):
+                mb.sweep([(R * math.cos(2 * PI * k / 24), 0, R * math.sin(2 * PI * k / 24)) for k in range(24)], 0.048, m, seg=10, closed=True)
+        mb.sweep([(0, -0.03, 2.02), (0, -0.05, 1.45)], 0.003, "TN_Rope", seg=4)
+        for k, m in ((1, "TN_Plastic_Yellow"), (-1, "TN_Plastic_Blue")):
+            mb.dome((0, -0.14, 1.33), 0.12, m, normal=(0, 0, k), h=0.12, seg=16, steps=5)
     elif kind == "Paniers":
         for i in range(7):
             with mb.at((i % 3 - 1) * 0.40, (i // 3) * 0.36 - 0.3, 0 if i < 6 else 0.0):
@@ -545,7 +602,10 @@ def meuble(mb, kind):
     if kind == "Frigo":                                                        # vitrine à boissons, porte de verre
         cadre(mb, -0.33, 0.12, 0.33, 1.95, -0.32, 0.30, 0.04, "TN_Metal_Red")
         mb.box((-0.33, -0.32, 0), (0.33, 0.30, 0.12), "TN_Plastic_Black")
-        mb.box((-0.29, 0.26, 0.16), (0.29, 0.30, 1.91), "TN_Plastic_White")
+        mb.box((-0.29, 0.26, 0.16), (0.29, 0.30, 1.91), "TN_Frigo_Fond")
+        for s in (-1, 1):                                                       # parois claires et tubes debout de chaque côté de la porte
+            mb.box((min(s * 0.286, s * 0.290), -0.28, 0.16), (max(s * 0.286, s * 0.290), 0.26, 1.66), "TN_Frigo_Fond")
+            mb.box((min(s * 0.262, s * 0.284), -0.312, 0.18), (max(s * 0.262, s * 0.284), -0.296, 1.64), "TN_Neon")
         mb.box((-0.29, -0.325, 0.16), (0.29, -0.318, 1.66), "TN_Glass")
         mb.box((-0.33, -0.33, 1.70), (0.33, -0.32, 1.93), "TN_Light_Emissive")
         mb.box((0.24, -0.36, 0.8), (0.27, -0.325, 1.2), "TN_Plastic_Black")
@@ -554,21 +614,39 @@ def meuble(mb, kind):
             mb.box((-0.29, -0.28, z), (0.29, 0.26, z + 0.01), G)
             for i in range(7):
                 with mb.at(-0.24 + i * 0.08, -0.22, z + 0.01):
-                    mb.lathe([(0.03, 0), (0.032, 0.15), (0.013, 0.21), (0.013, 0.24)], ("TN_Plastic_Red", "TN_Plastic_Orange", "TN_Plastic_Green", "TN_Plastic_Yellow")[(k + i // 3) % 4], seg=8)
+                    m = ("TN_Plastic_Red", "TN_Food_Orange", "TN_Plastic_Green", "TN_Food_Yellow")[(k + i // 3) % 4]
+                    if k == 3:                                                    # rang de canettes
+                        for dz in (0.0, 0.118):
+                            mb.lathe([(0.026, dz), (0.032, dz + 0.007), (0.032, dz + 0.106), (0.027, dz + 0.114), (0.0, dz + 0.112)], m, seg=12)
+                    else:
+                        mb.lathe([(0.030, 0), (0.033, 0.008), (0.033, 0.055), (0.031, 0.075), (0.033, 0.100), (0.033, 0.150), (0.024, 0.190), (0.013, 0.222), (0.013, 0.236)], m, seg=12)
+                        mb.lathe([(0.0336, 0.082), (0.0336, 0.142)], "TN_Plastic_White", seg=12, cap0=False, cap1=False, lod_max=0)
+                        mb.cyl((0, 0, 0.234), (0, 0, 0.250), 0.0145, "TN_Plastic_White" if m != "TN_Food_Yellow" else "TN_Plastic_Blue", seg=10)
     elif kind == "Congelateur":
         mb.rbox((-0.65, -0.33, 0.08), (0.65, 0.33, 0.82), "TN_Plastic_White", r=0.04, seg=2)
         mb.box((-0.58, -0.26, 0.055), (0.58, 0.26, 0.09), "TN_Plastic_Black")
         mb.box((-0.652, -0.334, 0.66), (0.652, -0.330, 0.72), "TN_Plastic_Blue")
         for i in range(9):                                                       # ouïes du moteur
             mb.box((0.36, -0.336, 0.14 + i * 0.018), (0.58, -0.330, 0.148 + i * 0.018), "TN_Plastic_Black")
-        for i, k in enumerate((1, 11, 8)):                                        # affichettes collées
-            q = [(-0.52 + i * 0.27 + a * 0.20, -0.3325, 0.30 + b * 0.24 + 0.012 * (i % 2) * a) for a, b in ((0, 0), (1, 0), (1, 1), (0, 1))]
-            u0, v0, u1, v1 = mar._case(k)
-            mb.image([(q, [(0, 1, 2, 3)], [[(u0, v0), (u1, v0), (u1, v1), (u0, v1)]])], "TN_Scan_produits", lisse=False)
+        for i, (m, q) in enumerate((("TN_Fabric_Pink", 0.030), ("TN_Croute", 0.026), ("TN_Food_Orange", 0.030), ("TN_Fabric_White", 0.026))):      # décor : cornets et boules découpés, collés sur la cuve
+            x, z = -0.50 + i * 0.20, 0.36
+            mb.slab([(x, z), (x + 0.038, z + 0.13), (x - 0.038, z + 0.13)], -0.3325, -0.330, "TN_Croute")
+            for dx, dz in ((-0.024, 0.145), (0.024, 0.145), (0.0, 0.182)):
+                mb.cyl((x + dx, -0.334 + 0.0006 * (dz > 0.15), z + dz), (x + dx, -0.330, z + dz), 0.034, m, seg=14)
         for sx in (-0.55, 0.55):
             for sy in (-0.22, 0.22):
                 mb.cyl((sx - 0.015, sy, 0.03), (sx + 0.015, sy, 0.03), 0.03, "TN_Rubber", seg=8)
-        mb.box((-0.61, -0.29, 0.60), (0.61, 0.29, 0.70), "TN_Dirt_Ice")
+        mb.box((-0.61, -0.29, 0.56), (0.61, 0.29, 0.60), "TN_Dirt_Ice")
+        for i in range(12):                                                        # rangées de pots, d'esquimaux et de cornets, vues à travers les vitres
+            for k in range(5):
+                x, y = -0.555 + i * 0.101, -0.235 + k * 0.115
+                m = ("TN_Plastic_Red", "TN_Fabric_Pink", "TN_Plastic_Yellow", "TN_Plastic_Blue", "TN_Plastic_Green", "TN_Plastic_White")[(i // 2 + k // 2) % 6]
+                if (i // 4 + k // 3) % 2:
+                    mb.cyl((x, y, 0.60), (x, y, 0.665 + r.uniform(0, 0.012)), 0.040, m, seg=10, lod_max=1)
+                    mb.cyl((x, y, 0.668), (x, y, 0.684), 0.043, "TN_Plastic_White", seg=10, lod_max=0)
+                else:
+                    with mb.at(x, y, 0.60, rz=r.uniform(-14, 14)):
+                        mb.box((-0.028, -0.048, 0), (0.028, 0.048, 0.055 + r.uniform(0, 0.02)), m, lod_max=1)
         with mb.at(0, 0, 0.83, rx=4):
             for x in (-0.31, 0.31):
                 mb.box((x - 0.30, -0.30, 0.0 + 0.012 * (x > 0)), (x + 0.30, 0.30, 0.008 + 0.012 * (x > 0)), "TN_Glass")
@@ -585,6 +663,8 @@ def meuble(mb, kind):
     elif kind == "Vitrine":                                                    # vitrine à gâteaux
         mb.box((-0.75, -0.35, 0), (0.75, 0.35, 0.55), "TN_Metal_White")
         mb.box((-0.75, 0.31, 0.55), (0.75, 0.35, 1.25), "TN_Metal_White")
+        mb.box((-0.73, 0.304, 0.57), (0.73, 0.311, 1.24), "TN_Frigo_Fond")
+        mb.box((-0.72, -0.075, 1.226), (0.72, -0.050, 1.246), "TN_Neon")        # tube sous le marbre
         mb.box((-0.75, -0.12, 1.25), (0.75, 0.35, 1.29), "TN_Marble_White")
         q = [(-0.75, -0.35, 0.55), (0.75, -0.35, 0.55), (0.75, -0.12, 1.25), (-0.75, -0.12, 1.25)]
         brut(mb, q + [(x, y + 0.006, z) for x, y, z in q], [(0, 1, 2, 3), (7, 6, 5, 4), (1, 0, 4, 5), (2, 1, 5, 6), (3, 2, 6, 7), (0, 3, 7, 4)], "TN_Glass")
@@ -599,8 +679,18 @@ def meuble(mb, kind):
                 mb.box((-0.695 + i * 0.152, -0.17 + k * 0.06, z + 0.012), (-0.555 + i * 0.152, 0.24 + k * 0.03, z + 0.018), "TN_Metal_Galva")
                 for j in range(3):
                     for a in range(2):
-                        x, y = -0.688 + i * 0.152 + a * 0.066, -0.155 + k * 0.06 + j * 0.128 + r.uniform(-0.004, 0.004)
-                        mb.prism([(x, y), (x + 0.058, y + 0.022), (x + 0.058, y + 0.098), (x, y + 0.076)], z + 0.018, z + 0.046 + 0.05 * j, m, plane="XY")                      # en gradins : on voit chaque rang de face
+                        x, y = -0.659 + i * 0.152 + a * 0.068, -0.100 + k * 0.06 + j * 0.125 + r.uniform(-0.004, 0.004)
+                        z1 = z + 0.018
+                        if (i + k) % 3 == 1:                                      # baklawa : losange feuilleté, pistache au milieu
+                            for q, (h0, h1, m_) in enumerate(((0, 0.012, "TN_Croute"), (0.012, 0.020, "TN_Epice_Menthe"), (0.020, 0.032, "TN_Croute"))):
+                                e_ = 0.002 if q == 1 else 0.0
+                                mb.prism([(x - 0.030 + e_, y), (x, y - 0.050 + e_), (x + 0.030 - e_, y), (x, y + 0.050 - e_)], z1 + h0, z1 + h1, m_, plane="XY")
+                            mb.dome((x, y, z1 + 0.032), 0.009, "TN_Epice_Menthe", h=0.008, seg=7, steps=2, lod_max=0)
+                        else:                                                     # tartelette : pâte cannelée, crème, fruit
+                            with mb.at(x, y, z1):
+                                mb.lathe([(0.022, 0.0), (0.031, 0.020), (0.028, 0.021), (0.0, 0.017)], "TN_Croute", seg=14, cap1=False)
+                                mb.lathe([(0.026, 0.019), (0.022, 0.029), (0.012, 0.034), (0.010, 0.040), (0.0, 0.046)], m if m != "TN_Croute" else "TN_Epice_Sel", seg=12, cap0=False, cap1=False)
+                                mb.dome((0, 0, 0.043), 0.009, "TN_Food_Red" if j % 2 else "TN_Food_Orange", h=0.010, seg=8, steps=2, lod_max=0)
     elif kind == "Rayonnage":
         for x in (-0.6, 0.6):                                                    # montants percés en cornière
             for y in (-0.18, 0.15):
@@ -660,27 +750,42 @@ def meuble(mb, kind):
                 mb.sweep([(a, b, k * 0.31 + 0.05) for a, b in q], 0.002, "TN_Plastic_White", seg=4, closed=True)
                 mb.grid([[(x0 + 0.05 + 0.18 * i / 6, y, k * 0.31 + 0.30 + 0.03 * math.sin(PI * i / 6)) for i in range(7)] for y in (-0.015, 0.010)], "TN_Plastic_White", thick=0.002)
     elif kind == "Balance":
-        mb.rbox((-0.15, -0.17, 0), (0.15, 0.17, 0.10), "TN_Metal_White", r=0.02, seg=1)
-        mb.box((-0.17, -0.13, 0.12), (0.17, 0.15, 0.135), G)
-        mb.cyl((0, 0, 0.10), (0, 0, 0.12), 0.03, G, seg=8)
-        mb.box((-0.07, -0.175, 0.03), (0.07, -0.17, 0.08), "TN_Plastic_Black")
+        mb.rbox((-0.15, -0.17, 0.008), (0.15, 0.17, 0.10), "TN_Plastic_White", r=0.018, seg=3)
+        for x in (-0.11, 0.11):
+            for y in (-0.13, 0.13):
+                mb.cyl((x, y, 0.0), (x, y, 0.010), 0.014, "TN_Rubber", seg=10)
+        mb.cyl((0, 0, 0.10), (0, 0, 0.12), 0.03, G, seg=14)
+        mb.rbox((-0.17, -0.11, 0.12), (0.17, 0.15, 0.126), G, r=0.02, seg=3)      # plateau d'inox à bord relevé
+        mb.sweep([(-0.165, -0.105, 0.129), (0.165, -0.105, 0.129), (0.165, 0.145, 0.129), (-0.165, 0.145, 0.129)], 0.005, G, seg=6, closed=True)
+        mb.rbox((-0.135, -0.1735, 0.050), (0.020, -0.169, 0.090), "TN_Plastic_Black", r=0.004)      # afficheurs : chiffres lumineux
+        S = {"0": "abcdef", "1": "bc", "2": "abged", "4": "fgbc", "5": "afgcd", "7": "abc", "8": "abcdefg"}
+        P7 = dict(a=(0, 1, 1, 1), b=(1, 1, 1, .5), c=(1, .5, 1, 0), d=(0, 0, 1, 0), e=(0, .5, 0, 0), f=(0, 1, 0, .5), g=(0, .5, 1, .5))
+        for k, c in enumerate("1240850"):
+            x = -0.128 + k * 0.0205
+            for s in S[c]:
+                u0, v0, u1, v1 = P7[s]
+                mb.box((x + min(u0, u1) * 0.010, -0.1742, 0.058 + min(v0, v1) * 0.022), (x + max(u0, u1) * 0.010 + 0.0022, -0.1734, 0.058 + max(v0, v1) * 0.022 + 0.0022), "TN_Plastic_Red", lod_max=0)
+        for i in range(5):                                                         # touches
+            for k in range(3):
+                mb.box((0.034 + i * 0.021, -0.1745, 0.030 + k * 0.021), (0.050 + i * 0.021, -0.169, 0.046 + k * 0.021), "TN_Plastic_Red" if (i, k) == (4, 0) else "TN_Plastic_Blue" if i == 4 else "TN_Metal_Grey", lod_max=1)
     elif kind == "Cage":                                                       # cage à oiseaux bleue et blanche en fil de fer
-        a = 0.15
-        for z in (0.02, 0.24):
-            mb.sweep([(-a, -a, z), (a, -a, z), (a, a, z), (-a, a, z)], 0.006, "TN_Paint_White", seg=4, closed=True)
-        n = 7
+        a, n = 0.15, 11
+        for z in (0.02, 0.13, 0.24):
+            mb.sweep([(-a, -a, z), (a, -a, z), (a, a, z), (-a, a, z)], 0.0032, "TN_Paint_White", seg=4, closed=True)
         for i in range(n):
             u = -a + 2 * a * i / n
             for p in ((u, -a), (a, u), (-u, a), (-a, -u)):
-                k = 1 - max(0, 0)
-                mb.rod((p[0], p[1], 0.02), (p[0], p[1], 0.24), 0.0035, 0.0035, "TN_Paint_White")
-                mb.rod((p[0], p[1], 0.24), (p[0] * 0.45, p[1] * 0.45, 0.36), 0.0035, 0.0035, "TN_Paint_Blue")
-                if i % 2 == 0:
-                    mb.rod((p[0] * 0.45, p[1] * 0.45, 0.36), (0, 0, 0.42), 0.0035, 0.0035, "TN_Paint_Blue")
-        mb.box((-a, -a, 0), (a, a, 0.015), "TN_Wood_Sky")
-        mb.cyl((-a, 0, 0.12), (a, 0, 0.12), 0.005, "TN_Wood", seg=5)
-        mb.sweep([(0.03 * math.cos(2 * PI * k / 8), 0, 0.45 + 0.03 * math.sin(2 * PI * k / 8)) for k in range(8)], 0.004, G, seg=4, closed=True)
-
+                mb.rod((p[0], p[1], 0.015), (p[0], p[1], 0.24), 0.0024, 0.0024, "TN_Paint_White")
+                if i % 2 == 0:                                                   # le toit : chaque fil se courbe et rejoint le même noyau
+                    mb.sweep([(p[0] * k, p[1] * k, z) for k, z in ((1.0, 0.24), (0.90, 0.305), (0.62, 0.365), (0.30, 0.400), (0.05, 0.415))], 0.0016, "TN_Paint_Blue", seg=4)
+        mb.sweep([(-a * 0.62, -a * 0.62, 0.365), (a * 0.62, -a * 0.62, 0.365), (a * 0.62, a * 0.62, 0.365), (-a * 0.62, a * 0.62, 0.365)], 0.0022, "TN_Paint_Blue", seg=4, closed=True)
+        mb.dome((0, 0, 0.410), 0.014, "TN_Paint_Blue", h=0.014, seg=10, steps=2)
+        for x0, y0, x1, y1 in ((-a, -a, a, -a + 0.008), (-a, a - 0.008, a, a), (-a, -a, -a + 0.008, a), (a - 0.008, -a, a, a)):
+            mb.box((x0, y0, 0.0), (x1, y1, 0.035), "TN_Wood_Sky")
+        mb.box((-a, -a, 0), (a, a, 0.008), "TN_Wood_Sky")
+        mb.cyl((-a, 0, 0.12), (a, 0, 0.12), 0.005, "TN_Wood", seg=8)
+        mb.lathe([(0.018, 0.015), (0.022, 0.040), (0.020, 0.040), (0.016, 0.018)], "TN_Ceramic_White", seg=12, cap1=False)      # mangeoire
+        mb.sweep([(0.03 * math.cos(2 * PI * k / 18), 0, 0.45 + 0.03 * math.sin(2 * PI * k / 18)) for k in range(18)], 0.0035, G, seg=6, closed=True)
 
 def build(kit):
     t = Atelier(kit, "Terrace", etages="rdc", placement="terrace", poids=2.0)

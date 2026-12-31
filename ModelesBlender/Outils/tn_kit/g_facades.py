@@ -187,7 +187,7 @@ def merlons(mb, kind, frise=True, W=1.0):
         elif kind == "Pointe":
             pts = [(-0.18, 0), (0.18, 0), (0.18, 0.2), (0.0, 0.38), (-0.18, 0.2)]
         elif kind == "Rond":
-            pts = [(-0.18, 0), (0.18, 0), (0.18, 0.16)] + [(0.18 * math.cos(PI * k / 8), 0.16 + 0.18 * math.sin(PI * k / 8)) for k in range(1, 8)] + [(-0.18, 0.16)]
+            pts = [(-0.18, 0), (0.18, 0), (0.18, 0.16)] + [(0.18 * math.cos(PI * k / 16), 0.16 + 0.18 * math.sin(PI * k / 16)) for k in range(1, 16)] + [(-0.18, 0.16)]
         else:                                                                 # Fort : merlon droit de rempart
             pts = [(-0.17, 0), (0.17, 0), (0.17, 0.42), (-0.17, 0.42)]
         if kind == "Gradins" and mb.lod < 2:                                  # maçonnés à la main : gradins inégaux, un coin cassé, jamais deux pareils
@@ -199,7 +199,17 @@ def merlons(mb, kind, frise=True, W=1.0):
             u = 1 if i else -1
             coin = [(x, zz - 0.024), (x - u * 0.007, zz - 0.013), (x - u * 0.022, zz)]
             pts[k:k + 1] = coin if i else coin[::-1]
+        elif mb.lod < 2:                                                      # deux merlons jamais pareils : l'un un peu plus bas et de travers, une arête mangée
+            pts = [(x + (0.006 * zz / 0.4 if i else -0.004 * zz / 0.4), zz * (0.985 if i else 1.0)) for x, zz in pts]
+            if kind == "Fort":
+                u = 1 if i else -1
+                k = 2 if i else 3
+                x, zz = pts[k]
+                coin = [(x, zz - 0.045), (x - u * 0.010, zz - 0.020), (x - u * 0.034, zz - 0.006), (x - u * 0.050, zz)]
+                pts[k:k + 1] = coin if i else coin[::-1]
         mb.slab([(cx + x, z + zz) for x, zz in pts], 0.0, e - 0.02, MUR)
+        w = max(x for x, _ in pts) + 0.012                                    # pied enduit : le merlon sort du mur, il n'est pas posé dessus
+        mb.prism([(-0.012, z), (e - 0.008, z), (e - 0.02, z + 0.030), (0.0, z + 0.030)], cx - w, cx + w, MUR, plane="YZ", lod_max=1)
 
 
 def frise(mb, W, kind):

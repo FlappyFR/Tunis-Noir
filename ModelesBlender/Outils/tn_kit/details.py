@@ -121,10 +121,29 @@ def build(kit):
 
     # Climatiseur de fenêtre (caisson traversant, posé sur l'appui)
     mb = MB()
-    mb.rbox((-0.33, -0.45, 0), (0.33, 0.1, 0.42), "TN_Plastic_White", r=0.025, seg=4)
-    for i in range(10):
-        z = 0.06 + i * 0.033
-        mb.box((-0.3, -0.455, z), (0.3, -0.448, z + 0.012), "TN_Metal_Dark")
+    mb.box((-0.325, -0.425, 0.0), (0.325, 0.1, 0.415), "TN_Metal_White")                 # caisson de tôle
+    mb.rbox((-0.33, -0.45, 0), (0.33, -0.42, 0.42), "TN_Plastic_White", r=0.018, seg=4)     # façade moulée
+    mb.box((-0.30, -0.4515, 0.045), (0.155, -0.4485, 0.30), "TN_Plastic_Black")           # reprise d'air : ailettes inclinées devant un fond noir
+    for i in range(12):
+        z = 0.052 + i * 0.0205
+        mb.prism([(-0.452, z), (-0.459, z + 0.003), (-0.459, z + 0.012), (-0.452, z + 0.015)], -0.30, 0.155, "TN_Plastic_White", plane="YZ", lod_max=1)
+    mb.box((-0.30, -0.4515, 0.325), (0.155, -0.4485, 0.39), "TN_Plastic_Black")           # soufflage : volets debout
+    for i in range(9):
+        x = -0.285 + i * 0.053
+        mb.box((x, -0.460, 0.325), (x + 0.006, -0.451, 0.39), "TN_Plastic_White", lod_max=1)
+    mb.box((-0.30, -0.459, 0.354), (0.155, -0.455, 0.360), "TN_Plastic_White", lod_max=1)
+    mb.rbox((0.18, -0.4545, 0.05), (0.305, -0.449, 0.385), "TN_Metal_Grey", r=0.008)       # commandes : deux boutons crantés et leur index, voyant
+    for z in (0.305, 0.205):
+        mb.cyl((0.2425, -0.4545, z), (0.2425, -0.472, z), 0.026, "TN_Plastic_Black", seg=16)
+        mb.box((0.2395, -0.4745, z - 0.004), (0.2455, -0.471, z + 0.024), "TN_Plastic_White", lod_max=0)
+        for k in range(7):
+            a = math.pi * (k / 6 * 1.4 - 0.2)
+            mb.box((0.2425 + 0.036 * math.cos(a) - 0.0015, -0.4552, z + 0.036 * math.sin(a) - 0.0015), (0.2425 + 0.036 * math.cos(a) + 0.0015, -0.4545, z + 0.036 * math.sin(a) + 0.0015), "TN_Plastic_White", lod_max=0)
+    mb.cyl((0.2425, -0.4545, 0.10), (0.2425, -0.457, 0.10), 0.005, "TN_Plastic_Red", seg=8, lod_max=0)
+    for s in (-1, 1):                                                                  # ouïes de côté et vis du caisson
+        for i in range(8):
+            mb.box((s * 0.325 - 0.0015, -0.33 + i * 0.03, 0.12), (s * 0.325 + 0.0015, -0.318 + i * 0.03, 0.30), "TN_Plastic_Black", lod_max=0)
+    mb.sweep([(-0.20, -0.36, 0.0), (-0.20, -0.36, -0.05), (-0.20, -0.30, -0.10), (-0.20, -0.08, -0.13), (-0.20, -0.02, -0.33)], 0.007, "TN_Plastic_White", seg=8)      # évacuation d'eau
     mb.beam((-0.25, -0.02, -0.35), (-0.25, -0.43, 0.0), 0.03, 0.03, "TN_Metal_Galva")
     mb.beam((0.25, -0.02, -0.35), (0.25, -0.43, 0.0), 0.03, 0.03, "TN_Metal_Galva")
     add("AC_Window", mb, ["ac", "window_unit", "old"], dict(placement="window_sill", min_wear=0.3))
@@ -187,8 +206,15 @@ def build(kit):
     add("Gargoyle_Spout", mb, ["pipe", "roof_drain", "spout"], dict(placement="parapet_base"))
 
     mb = MB()
-    mb.box((-0.06, -0.05, 0), (0.06, 0.0, 3.0), "TN_Plastic_White")
-    mb.box((-0.065, -0.055, 1.48), (0.065, 0.0, 1.52), "TN_Plastic_White")
+    mb.box((-0.06, -0.042, 0), (0.06, 0.0, 3.0), "TN_Plastic_White")                       # goulotte : corps, couvercle clipsé en deux longueurs, joint
+    for z0, z1 in ((0.0, 1.499), (1.501, 3.0)):
+        mb.box((-0.052, -0.05, z0), (0.052, -0.042, z1), "TN_Plastic_White")
+    for z in (0.02, 1.47, 2.92):
+        mb.box((-0.065, -0.055, z), (0.065, 0.0, z + 0.06), "TN_Plastic_White")
+    for z in (0.75, 2.25):                                                             # colliers métalliques vissés
+        mb.box((-0.064, -0.0535, z), (0.064, 0.0, z + 0.022), "TN_Metal_Galva")
+        mb.dome((0.0, -0.0535, z + 0.011), 0.006, "TN_Metal_Galva", normal=(0, -1, 0), h=0.0015, seg=6, steps=1, lod_max=0)
+    mb.rbox((-0.045, -0.055, 1.10), (0.045, -0.048, 1.24), "TN_Plastic_White", r=0.008)       # boîte de dérivation, câble qui en sort
     add("Conduit_3m", mb, ["conduit", "gaine", "electric", "tileable"], dict(length=3.0, axis="Z"))
 
     mb = MB()
@@ -259,8 +285,12 @@ def build(kit):
     add("WallLight_Lantern", mb, ["light", "entrance"], dict(z_default=2.3, emissive=True))
 
     mb = MB()
-    mb.rbox((-0.15, -0.06, 0), (0.15, 0.0, 0.06), "TN_Metal_Dark", r=0.025, plane="XY", seg=4)
-    mb.rbox((-0.13, -0.05, -0.006), (0.13, -0.01, 0.0), "TN_Light_Emissive", r=0.015, plane="XY")
+    mb.rbox((-0.045, -0.018, -0.006), (0.045, 0.0, 0.06), "TN_Metal_Dark", r=0.008)          # platine, bras, réglette à diffuseur opale
+    mb.box((-0.012, -0.045, 0.004), (0.012, -0.018, 0.022), "TN_Metal_Dark")
+    mb.box((-0.15, -0.060, 0.026), (0.15, -0.026, 0.042), "TN_Metal_Dark")
+    mb.sweep([(-0.142, -0.043, 0.0125), (0.142, -0.043, 0.0125)], 0.016, "TN_Light_Emissive", seg=14)
+    for s in (-1, 1):
+        mb.cyl((s * 0.142, -0.043, 0.0125), (s * 0.150, -0.043, 0.0125), 0.017, "TN_Metal_Dark", seg=14)
     add("WallLight_Bar", mb, ["light", "modern"], dict(z_default=2.5, emissive=True))
 
     mb = MB()
@@ -344,8 +374,14 @@ def build(kit):
     add("Planter_Box", mb, ["planter", "balcony_prop"], dict(placement="railing_or_sill"))
 
     mb = MB()
-    mb.box((-1.0, -0.04, 0), (1.0, 0.0, 0.6), "TN_Sign")
-    mb.box((-1.03, -0.05, -0.03), (1.03, -0.035, 0.63), "TN_Plastic_White")
+    mb.box((-1.0, -0.036, 0), (1.0, 0.0, 0.6), "TN_Metal_White")                           # panneau de tôle dans un cadre d'aluminium, filet peint, vis ; le texte est posé par le jeu
+    for a, b in (((-1.03, -0.03), (1.03, 0.012)), ((-1.03, 0.588), (1.03, 0.63)), ((-1.03, 0.012), (-0.988, 0.588)), ((0.988, 0.012), (1.03, 0.588))):
+        mb.box((a[0], -0.05, a[1]), (b[0], 0.0, b[1]), "TN_Alu_Frame")
+    for a, b in (((-0.94, 0.055), (0.94, 0.072)), ((-0.94, 0.528), (0.94, 0.545)), ((-0.94, 0.072), (-0.923, 0.528)), ((0.923, 0.072), (0.94, 0.528))):
+        mb.box((a[0], -0.0372, a[1]), (b[0], -0.036, b[1]), "TN_Paint_Blue", lod_max=1)
+    for x in (-1.009, -0.35, 0.35, 1.009):
+        for z in (-0.009, 0.609):
+            mb.dome((x, -0.05, z), 0.008, "TN_Metal_Galva", normal=(0, -1, 0), h=0.004, seg=6, steps=1, lod_max=0)
     add("ShopSign_Board", mb, ["sign", "shop", "commercial"], dict(width=2.0, text_slot=True))
 
     # --- ajouts v0.2 ------------------------------------------------------- #
@@ -361,17 +397,37 @@ def build(kit):
     with mb.at(0.0, -0.12, 1.05):
         mb.lathe([(0.12, 0.0), (0.12, 0.03), (0.02, 0.09)], "TN_Metal_Galva", seg=12, cap1=False)
     for x in (-0.08, 0.0, 0.08):
-        mb.cyl((x, -0.08, 0.0), (x, -0.08, -0.35), 0.011, "TN_Metal_Galva" if x else "TN_Metal_Painted", seg=6)
+        m_ = "TN_Metal_Brass" if x else "TN_Metal_Painted"                            # tuyaux qui rentrent dans le mur, écrous, robinet de gaz
+        mb.sweep([(x, -0.08, 0.0), (x, -0.08, -0.30), (x, -0.074, -0.325), (x, -0.055, -0.338), (x, 0.0, -0.339)], 0.011, m_, seg=10)
+        mb.cyl((x, -0.08, -0.028), (x, -0.08, 0.0), 0.017, "TN_Metal_Brass", seg=6)
+        mb.cyl((x, -0.006, -0.339), (x, 0.0, -0.339), 0.024, "TN_Metal_Galva", seg=14)
+    mb.cyl((0.0, -0.08, -0.17), (0.0, -0.08, -0.12), 0.018, "TN_Metal_Brass", seg=10)
+    mb.box((-0.006, -0.112, -0.151), (0.006, -0.098, -0.095), "TN_Plastic_Red")
+    mb.rbox((-0.155, -0.2255, 0.24), (0.155, -0.2195, 0.585), "TN_Plastic_White", r=0.02)      # capot embouti, fenêtre de flamme, ouïes hautes et basses
+    mb.rbox((-0.035, -0.2275, 0.30), (0.035, -0.2250, 0.335), "TN_Plastic_Black", r=0.008)
+    for i in range(9):
+        for z in (0.025, 0.545):
+            mb.box((-0.10 + i * 0.024, -0.2272 if z > 0.1 else -0.2212, z), (-0.092 + i * 0.024, -0.2190, z + 0.022), "TN_Plastic_Black", lod_max=0)
     add("GasWaterHeater", mb, ["water_heater", "gas", "plumbing", "balcony_prop"],
         dict(z_default=1.4, flue_top=1.14))
 
     # Interphone / platine de rue
     mb = MB()
     mb.rbox((-0.07, -0.03, 0.0), (0.07, 0.0, 0.26), "TN_Alu_Dark", r=0.012)
-    mb.rbox((-0.05, -0.034, 0.17), (0.05, -0.03, 0.23), "TN_Metal_Galva", r=0.01)   # haut-parleur
+    for i in range(7):                                                                # haut-parleur : trous percés dans la platine, œil de caméra
+        for k in range(4):
+            if (i + k) % 2 == 0:
+                mb.cyl((-0.024 + i * 0.008, -0.0306, 0.175 + k * 0.008), (-0.024 + i * 0.008, -0.029, 0.175 + k * 0.008), 0.0026, "TN_Plastic_Black", seg=6, lod_max=0)
+    mb.cyl((0.0, -0.030, 0.226), (0.0, -0.034, 0.226), 0.013, "TN_Metal_Galva", seg=14)
+    mb.dome((0.0, -0.034, 0.226), 0.009, "TN_Plastic_Black", normal=(0, -1, 0), h=0.004, seg=10, steps=2)
+    for x in (-0.058, 0.058):
+        for z in (0.012, 0.248):
+            mb.dome((x, -0.03, z), 0.004, "TN_Metal_Galva", normal=(0, -1, 0), h=0.002, seg=6, steps=1, lod_max=0)
     for i in range(4):
         z = 0.03 + i * 0.035
         mb.rbox((-0.05, -0.034, z), (0.03, -0.031, z + 0.025), "TN_Plastic_White", r=0.004)  # étiquette
+        r_ = random.Random(i)                                                         # nom écrit à la main, illisible exprès
+        mb.sweep([(-0.043 + 0.0052 * q, -0.0341, z + 0.0125 + r_.uniform(-0.0045, 0.0045)) for q in range(12 - i % 3 * 2)], 0.0006, "TN_Plastic_Blue", seg=3, lod_max=0)
         mb.cyl((0.042, -0.03, z + 0.0125), (0.042, -0.037, z + 0.0125), 0.008, "TN_Metal_Galva", seg=10)
     add("Intercom_Panel", mb, ["intercom", "entrance", "ground_only", "number"], dict(z_default=1.3))
 
@@ -386,11 +442,13 @@ def build(kit):
     # Lampadaire public en applique (bras + lanterne)
     mb = MB()
     mb.rbox((-0.06, -0.03, 0.0), (0.06, 0.0, 0.25), "TN_Metal_Dark", r=0.02)        # platine
-    mb.sweep([(0.0, -0.03, 0.12), (0.0, -0.2, 0.2), (0.0, -0.5, 0.31), (0.0, -0.75, 0.37), (0.0, -0.9, 0.38),
-              (0.0, -1.05, 0.36)], 0.02, "TN_Metal_Dark", seg=10)              # crosse cintrée
+    mb.sweep([(0.0, -0.03, 0.12), (0.0, -0.2, 0.2), (0.0, -0.5, 0.31), (0.0, -0.75, 0.37), (0.0, -0.95, 0.40),
+              (0.0, -1.11, 0.388)], 0.02, "TN_Metal_Dark", seg=10)              # crosse cintrée
     mb.sweep([(0.0, -0.03, 0.02), (0.0, -0.25, 0.14), (0.0, -0.5, 0.3)], 0.012, "TN_Metal_Dark", seg=8)  # jambe de force
-    mb.rbox((-0.14, -1.25, 0.26), (0.14, -0.9, 0.36), "TN_Metal_Dark", r=0.06, plane="XY", seg=5)  # tête
-    mb.rbox((-0.12, -1.23, 0.24), (0.12, -0.92, 0.26), "TN_Glass_Frosted", r=0.05, plane="XY", seg=5)
-    mb.rbox((-0.1, -1.21, 0.255), (0.1, -0.94, 0.262), "TN_Light_Emissive", r=0.04, plane="XY", seg=4)
+    with mb.at(0.0, -1.11, 0.0):                                                      # réflecteur émaillé en cloche : blanc dedans, ampoule nue visible dessous
+        mb.lathe([(0.0, 0.392), (0.030, 0.392), (0.040, 0.360), (0.048, 0.335), (0.083, 0.312), (0.118, 0.272), (0.137, 0.243), (0.140, 0.236)], "TN_Metal_Dark", seg=24, cap0=False, cap1=False)
+        mb.lathe([(0.140, 0.236), (0.133, 0.240), (0.114, 0.268), (0.080, 0.305), (0.030, 0.320), (0.0, 0.321)], "TN_Metal_White", seg=24, cap0=False, cap1=False)
+        mb.cyl((0.0, 0.0, 0.285), (0.0, 0.0, 0.322), 0.018, "TN_Ceramic_White", seg=12)
+        mb.lathe([(0.013, 0.286), (0.018, 0.272), (0.033, 0.248), (0.035, 0.232), (0.027, 0.213), (0.0, 0.203)], "TN_Light_Emissive", seg=14, cap0=False)
     add("StreetLamp_Wall", mb, ["light", "street", "public"], dict(z_default=4.5, emissive=True))
 

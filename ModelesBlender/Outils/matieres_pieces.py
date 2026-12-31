@@ -51,7 +51,7 @@ def info(cle):
         g, b, c = "scan", "Scan", "scan"
     elif cle in ("TN_Glass", "TN_Glass_Frosted", "TN_Glass_Edge"):
         g, b, c = "verre", "Verre", "verre"
-    elif cle in ("TN_Light_Emissive", "TN_Led_Green"):
+    elif cle in ("TN_Light_Emissive", "TN_Led_Green", "TN_Neon", "TN_Frigo_Fond"):
         g, b, c = "lumiere", "Trim_Lisse", "lisse"
     elif cle == "TN_Screen_Off":
         g, b, c = "trim", "Trim_Lisse", "lisse"
@@ -393,7 +393,7 @@ def materiau(cle):
         if led:
             n._l(n.mix(1.0, c, (0.03, 0.30, 0.06), "MULTIPLY"), b.inputs["Base Color"])
         n._l(n.mix(1.0, c, (0.05, 1.0, 0.20), "MULTIPLY") if led else c, b.inputs["Emission Color"])
-        b.inputs["Emission Strength"].default_value = 2.0 if led else 0.0                 # éteint le jour ; le jeu allume
+        b.inputs["Emission Strength"].default_value = 2.0 if led else {"TN_Neon": 9.0, "TN_Frigo_Fond": 0.45}.get(i["cle"], 0.0)                 # éteint le jour ; le jeu allume
         m["tn_emission"] = i["emit"]
     else:
         trim = g == "trim"

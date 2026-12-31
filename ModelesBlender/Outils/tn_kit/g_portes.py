@@ -3,7 +3,7 @@ treillis blanc, soleil, planches, tôle de terrasse, persienne, hall vitré, fer
 import math
 
 from . import doors
-from .aides import cercle, echarpe, fer, volute
+from .aides import cercle, echarpe, fer, rnd_de, volute
 from .core import MB, T, arc_points, arch_infill
 from .doors import DY0, DY1, threshold, LY0, LY1, LYM, Z0, arch_top, arched_planks, frame, glass_in, knocker, leaf, lever, metal_leaf, panneau, raised_panels, sash_rails, studs
 from .neuf import arc, bandeau_arc
@@ -485,11 +485,18 @@ def rideau_perles(mb, w=0.9, h=2.1):
     """Rideau de lanières de plastique multicolores (épiceries, cafés)."""
     mb.box((-0.03, -0.05, h), (w + 0.03, -0.01, h + 0.04), "TN_Wood_Brown")
     mats = ("TN_Plastic_Blue", "TN_Plastic_White", "TN_Plastic_Red", "TN_Plastic_Yellow", "TN_Plastic_Green")
-    n = 22
-    for i in range(n):
-        x = (i + 0.5) * w / n
-        dy = 0.008 * math.sin(i * 2.4)
-        mb.sheet(x - 0.014, x + 0.014, [(-0.03 + dy, h - (h - 0.06) * k / 4) for k in range(5)][::-1], mats[i % 5], stepx=0.05, thick=0.002)
+    r, n = rnd_de("lanieres"), 30
+    for i in range(n):                                                            # lanières souples : chacune se vrille, penche et croise sa voisine
+        x, a, b, c = (i + 0.5) * w / n, r.uniform(-0.5, 0.5), r.uniform(-1.3, 1.3), r.uniform(-0.035, 0.035)
+        bas = r.uniform(0.02, 0.09)
+        rows = []
+        for k in range(8):
+            t = 1 - k / 7
+            q = a + (b - a) * t
+            xx = min(max(x + c * t * t + 0.008 * math.sin(3 * t + i), 0.0), w)
+            y = -0.030 + (0.004 if i % 2 else -0.004) + 0.004 * t * math.sin(2.2 * t + i * 1.7)
+            rows.append([(xx + s * 0.016 * math.cos(q), y + s * 0.016 * math.sin(q), h - (h - bas) * t) for s in (-1, 1)])
+        mb.grid(rows, mats[(i * 2 + i // 7) % 5], thick=0.0012)
 
 
 def paillasson(mb, w=0.6, d=0.4):
@@ -497,8 +504,14 @@ def paillasson(mb, w=0.6, d=0.4):
 
 
 def judas_sonnette(mb):
-    mb.rbox((-0.03, -0.012, -0.045), (0.03, 0, 0.045), "TN_Plastic_White", r=0.012, seg=2)
-    mb.dome((0, -0.012, 0), 0.012, "TN_Plastic_Black", h=0.006, seg=8, steps=1)
+    mb.rbox((-0.03, -0.009, -0.045), (0.03, 0, 0.045), "TN_Plastic_White", r=0.010, seg=4)
+    mb.rbox((-0.025, -0.012, -0.040), (0.025, -0.009, 0.040), "TN_Plastic_White", r=0.008, seg=4)
+    with mb.at(0, -0.012, -0.010, rx=90):                                         # bague de laiton, bouton bombé au fond de sa cuvette
+        mb.lathe([(0.0175, 0.0), (0.0175, 0.0025), (0.0135, 0.0030), (0.0125, 0.0008)], "TN_Metal_Brass", seg=20, cap0=False, cap1=False)
+        mb.lathe([(0.0120, 0.0), (0.0118, 0.0030), (0.0070, 0.0048), (0.0, 0.0054)], "TN_Ceramic_White", seg=16, cap0=False, cap1=False)
+    mb.rbox((-0.018, -0.0128, 0.017), (0.018, -0.0118, 0.031), "TN_Metal_Galva", r=0.002)      # porte-nom
+    for z in (-0.034, 0.036):
+        mb.dome((0, -0.012, z), 0.0028, "TN_Metal_Galva", normal=(0, -1, 0), h=0.0014, seg=6, steps=1)
 
 
 def build(kit):

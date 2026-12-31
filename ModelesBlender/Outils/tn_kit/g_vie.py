@@ -78,7 +78,15 @@ def objet(mb, kind):
             mb.cyl((x, 0, 0), (x, 0, 1.6), 0.035, "TN_Metal_White", seg=8)
             mb.cyl((x, 0, 1.6), (x, 0.7, 0), 0.022, "TN_Metal_White", seg=7)
         mb.cyl((-1.235, 0, 1.6), (1.235, 0, 1.6), 0.035, "TN_Metal_White", seg=8)
-        mb.quads([((-1.2, 0.7, 0), (1.2, 0.7, 0), (1.2, 0.02, 1.58), (-1.2, 0.02, 1.58))], "TN_Net")
+        def filet(u, t):                                                       # filet noué aux montants : il creuse au milieu et traîne en bas
+            x = -1.2 + 2.4 * u
+            c = math.sin(PI * u)
+            return (x + 0.02 * math.sin(9 * t + 5 * u), 0.02 + 0.68 * t + 0.16 * c * math.sin(PI * min(1, t * 1.15)) + 0.012 * math.sin(14 * u + 6 * t), max(0.006, 1.58 * (1 - t) - 0.13 * c * math.sin(PI * t) + 0.05 * abs(math.sin(PI * 5 * u)) * (t < 0.01) * -1))
+        mb.grid([[filet(i / 14, 1 - j / 8) for i in range(15)] for j in range(9)], "TN_Net")
+        for x, s in ((-1.2, 1), (1.2, -1)):                                    # côtés
+            mb.grid([[(x + s * 0.05 * math.sin(PI * a / 4) * math.sin(PI * j / 6), 0.70 * (1 - j / 6) * a / 4 + 0.0, 1.58 * j / 6) for a in range(5)] for j in range(7)], "TN_Net")
+        for i in range(9):                                                     # attaches de ficelle
+            mb.sweep([(-1.1 + i * 0.275 + 0.042 * math.cos(q), 0.0 + 0.042 * math.sin(q) * 0.2, 1.6 + 0.042 * math.sin(q)) for q in (0, 1.05, 2.1, 3.14, 4.2, 5.25)], 0.004, "TN_Rope", seg=4, closed=True, lod_max=0)
     elif kind == "Bassine":
         ref.bassine(mb)
     elif kind == "Kanoun":                                                     # brasero de terre et théière
@@ -187,9 +195,9 @@ def chantier(mb, kind):
     elif kind == "Briques":
         ref.palette_briques(mb, lambda m: objet(m, "Palette"))
     elif kind == "Ciment":
-        for k in range(4):
+        for k in range(4):                                                     # sacs jetés les uns sur les autres : décalés, retournés, écrasés par ceux du dessus
             for i in range(2):
-                with mb.at((i - 0.5) * 0.55 + r.uniform(-0.03, 0.03), r.uniform(-0.03, 0.03), k * 0.13, rz=r.uniform(-5, 5)):
+                with mb.at((i - 0.5) * 0.55 + (0.055 if k % 2 else -0.035) * (1 if i else 0.6) + r.uniform(-0.02, 0.02), r.uniform(-0.045, 0.045), k * 0.126 - 0.004 * k, rz=r.uniform(-9, 9) + 180 * ((i + k) % 2), ry=r.uniform(-2.5, 2.5) + (3.5 if i else -3.5) * (k > 1), rx=r.uniform(-2, 2)):
                     sac_ciment(mb)
         with mb.at(0.75, -0.1, 0, rz=30):
             sac_ciment(mb)
@@ -278,9 +286,23 @@ def ruine(mb, kind):
     elif kind == "Charpente":                                                  # poutres et tuiles tombées
         ref.charpente_tombee(mb)
     elif kind == "Arche":                                                      # arc de pierre isolé
-        mur_arc(mb, 0.0, 2.6, 0.0, 3.0, 0.0, 0.45, 1.6, 1.7, "Plein", "TN_Stone_Rubble")
-        for i in range(5):
-            mb.box((0.1 + i * 0.5, 0.05, 3.0), (0.45 + i * 0.5, 0.4, 3.0 + r.uniform(0.05, 0.3)), "TN_Stone_Rubble")
+        mur_arc(mb, 0.0, 2.6, 0.0, 3.0, 0.055, 0.40, 1.6, 1.7, "Plein", "TN_Stone_Rubble")
+        pts = arc("Plein", 1.3, 1.7, 1.6, 13)
+        for i, (a, b) in enumerate(zip(pts, pts[1:])):                          # claveaux taillés, un peu inégaux, clé plus haute
+            k = 1.36 + (0.10 if i == 6 else 0.03 * ((i * 5) % 3 - 1))
+            o = lambda q: (1.3 + (q[0] - 1.3) * k, 1.7 + (q[1] - 1.7) * k)
+            e = 0.002
+            mb.slab([a, b, o(b), o(a)], 0.024 - 0.008 * (i % 3), 0.43, GRES)
+        for s in (0, 1):                                                       # piédroits en besace et sommier
+            for k in range(4):
+                w = 0.44 if k % 2 else 0.30
+                x = (0.5 - w, 0.5) if s == 0 else (2.1, 2.1 + w)
+                mb.box((x[0], 0.022, k * 0.40 + 0.004), (x[1], 0.43, k * 0.40 + 0.396), GRES)
+            mb.box((0.02 if s == 0 else 2.06, 0.0, 1.60), (0.54 if s == 0 else 2.58, 0.45, 1.70), GRES)
+        x = 0.0
+        for i, (w, h) in enumerate(((0.34, 0.16), (0.46, 0.24), (0.40, 0.11), (0.52, 0.22), (0.30, 0.08), (0.36, 0.05))):      # arase ruinée : assise brisée, de plus en plus basse
+            mb.box((x + 0.004, 0.065 + 0.01 * (i % 2), 3.0), (min(2.6, x + w) - 0.004, 0.395 - 0.012 * (i % 3), 3.0 + h * (0.98 if i != 1 else 1.0)), "TN_Stone_Rubble")
+            x += w
 
 
 # --------------------------------------------------------------------------- #
@@ -297,7 +319,8 @@ def fort(mb, kind):
         mb.lathe([(3.4, 0), (2.7, 6.0), (2.85, 6.08), (2.85, 6.2), (2.7, 6.28), (2.7, 7.2)], PIERRE, seg=20)
         for i in range(10):
             with mb.at(0, 0, 7.2, rz=36 * i):
-                mb.box((-0.45, -2.72, 0), (0.45, -2.2, 0.7), PIERRE)
+                A = [math.radians(-90 - 9.6 + 19.2 * k / 4) for k in range(5)]      # merlon qui suit l'arrondi de la tour
+                mb.prism([(2.70 * math.cos(a), 2.70 * math.sin(a)) for a in A] + [(2.2 * math.cos(a), 2.2 * math.sin(a)) for a in A[::-1]], 0, 0.7, PIERRE, plane="XY")
     elif kind == "Porte":                                                      # porte du fort, arc et bossages
         mur_arc(mb, 0.0, 5.0, 0.0, 6.0, 0.0, 1.2, 2.8, 2.6, "Plein", PIERRE, n=21)
         pts = arc("Plein", 2.5, 2.6, 2.8, 21)
@@ -317,7 +340,9 @@ def fort(mb, kind):
         mb.lathe([(0.80 * math.cos(PI / 2 * i / 7), 2.25 + 0.85 * math.sin(PI / 2 * i / 7)) for i in range(8)], PIERRE, seg=28, cap0=False)
         for i in range(3):
             with mb.at(0, 0, 0, rz=-60 + 60 * i):
-                mb.box((-0.07, -0.76, 0.9), (0.07, -0.68, 1.6), "TN_Plastic_Black")
+                mb.box((-0.045, -0.757, 0.98), (0.045, -0.68, 1.55), "TN_Plastic_Black")
+                for a, b in (((-0.17, 0.86), (0.17, 0.98)), ((-0.17, 1.55), (0.17, 1.70)), ((-0.17, 0.98), (-0.045, 1.55)), ((0.045, 0.98), (0.17, 1.55))):      # meurtrière : quatre pierres ébrasées autour de la fente
+                    mb.box((a[0], -0.80, a[1]), (b[0], -0.66, b[1]), GRES)
     elif kind == "Canon":
         ref.canon(mb)
 
@@ -384,7 +409,21 @@ def monument(mb, kind):
                     t = k / 9
                     x, y = 2.4 * (c + (math.cos(b) - c) * t), 2.4 * (s + (math.sin(b) - s) * t)
                     mb.rod((x, y, 1.1), (x, y, 1.75), 0.016, 0.016, "TN_Metal_White")
-        mb.lathe([(2.55, 3.5), (2.75, 3.58), (2.75, 3.74), (1.4, 4.45), (0.45, 4.9), (0.42, 5.1), (0.0, 5.45)], "TN_Metal_Green", seg=8, smooth=False)
+        toit = [(2.55, 3.5), (2.75, 3.58), (2.75, 3.74), (1.4, 4.45), (0.45, 4.9), (0.42, 5.1), (0.0, 5.45)]
+        mb.lathe(toit, "TN_Metal_Green", seg=8, smooth=False)
+        for i in range(8):                                                      # arêtiers et joints debout du zinc, lambrequin découpé sous la rive
+            a, b = 2 * PI * i / 8, 2 * PI * (i + 1) / 8
+            for k in range(5):
+                t = k / 5
+                q = lambda R, z: (R * (math.cos(a) + (math.cos(b) - math.cos(a)) * t), R * (math.sin(a) + (math.sin(b) - math.sin(a)) * t), z + 0.006)
+                bout = (0.45, 4.9) if k == 0 else (1.4, 4.45) if k in (1, 4) else (0.95, 4.664)
+                P = [q(2.715, 3.745), q(1.4, 4.45)] + ([q(*bout)] if bout != (1.4, 4.45) else [])
+                e = 0.045 if k == 0 else 0.022
+                for m, n in zip(P, P[1:]):
+                    mb.beam(m, n, e, e, "TN_Metal_Green")
+                m, n = [tuple(2.70 * (u + (w - u) * (k + d) / 5) for u, w in ((math.cos(a), math.cos(b)), (math.sin(a), math.sin(b)))) for d in (0.04, 0.96)]
+                h = tuple((x + y) / 2 for x, y in zip(m, n))
+                mb.raw([(m[0], m[1], 3.56), (n[0], n[1], 3.56), (n[0], n[1], 3.46), (h[0], h[1], 3.36), (m[0], m[1], 3.46)], [(0, 4, 3, 2, 1), (0, 1, 2, 3, 4)], ["TN_Metal_White"] * 2, lod_max=1)
         with mb.at(0, -2.75, 0):
             for i in range(4):
                 mb.box((-0.8, -1.2 + i * 0.3, 0), (0.8, -0.0, 0.22 * (i + 1)), "TN_Stone_Cut")
@@ -394,8 +433,14 @@ def monument(mb, kind):
         for i in range(3):
             mb.box((-1.5, -2.6 - 0.32 * (3 - i), 0), (1.5, -2.6 - 0.32 * (2 - i), 0.21 * (i + 1)), "TN_Marble_White")
         for s in (-1, 1):
-            mb.box((s * 3.7 - 0.25, 1.9, 0.85), (s * 3.7 + 0.25, 2.4, 3.6), MUR)
-            mb.box((s * 3.7 - 0.32, 1.83, 3.6), (s * 3.7 + 0.32, 2.47, 3.72), "TN_Paint_Blue")
+            X = s * 3.7                                                        # piliers de pierre : socle, fût à tables creuses, astragale, corniche à deux ressauts, boule
+            for w, z0, z1, m in ((0.32, 0.85, 1.10, GRES), (0.28, 1.10, 1.16, TRIM), (0.23, 1.16, 3.20, "TN_Stone_Cladding"), (0.26, 3.20, 3.27, TRIM), (0.23, 3.27, 3.45, "TN_Stone_Cladding"), (0.28, 3.45, 3.53, TRIM), (0.32, 3.53, 3.62, TRIM)):
+                mb.box((X - w, 2.15 - w, z0), (X + w, 2.15 + w, z1), m)
+            for z0, z1 in ((1.28, 1.34), (3.02, 3.08)):
+                mb.box((X - 0.18, 2.15 - 0.245, z0), (X + 0.18, 2.15 - 0.23, z1), TRIM, lod_max=1)
+            for d in (-0.18, 0.13):
+                mb.box((X + d, 2.15 - 0.245, 1.34), (X + d + 0.05, 2.15 - 0.23, 3.02), TRIM, lod_max=1)
+            brut(mb, [(X - 0.30, 1.85, 3.62), (X + 0.30, 1.85, 3.62), (X + 0.30, 2.45, 3.62), (X - 0.30, 2.45, 3.62), (X, 2.15, 3.72)], [(0, 1, 4), (1, 2, 4), (2, 3, 4), (3, 0, 4), (3, 2, 1, 0)], TRIM)
     elif kind == "Mat":                                                        # mât et drapeau rouge au croissant
         mb.lathe([(0.7, 0), (0.7, 0.2), (0.45, 0.22), (0.45, 0.42), (0.12, 0.44), (0.10, 0.9)], "TN_Marble_White", seg=8, smooth=False)
         mb.sweep([(0, 0, 0.4), (0, 0, 4.0), (0, 0, 8.5)], 0.055, "TN_Metal_White", seg=9, r_end=0.03)
@@ -474,9 +519,29 @@ def gare(mb, kind):
         mb.box((0, 0.55, 0.95), (4.0, 0.65, 0.953), "TN_Paint_Yellow")
         return
     if kind == "Voie":                                                         # 3 m de voie métrique, ballast
-        mb.prism([(-1.3, -0.25), (1.3, -0.25), (0.95, 0.0), (-0.95, 0.0)], 0, 3.0, "TN_Rubble", plane="YZ")
+        r = rnd_de("ballast")                                                   # ballast bosselé, creusé entre les traverses, pierres libres sur le dessus et les talus
+        prof = [(-1.3, -0.25), (-1.12, -0.13), (-0.95, -0.03), (-0.62, -0.02), (-0.30, -0.035), (0.0, -0.045), (0.30, -0.035), (0.62, -0.02), (0.95, -0.03), (1.12, -0.13), (1.3, -0.25)]
+        n = 20
+        mb.grid([[(3.0 * i / n, y, z + (0.0 if j in (0, 10) else (r.uniform(-0.018, 0.018) if 0 < i < n else 0.0))) for i in range(n + 1)] for j, (y, z) in enumerate(prof)], "TN_Rubble")
+        for x in (0.0, 3.0):
+            mb.raw([(x, y, z) for y, z in prof], [tuple(range(11))[::1 if x == 0 else -1]], ["TN_Rubble"])
+        for i in range(90):
+            y = r.uniform(-1.2, 1.2)
+            z = -0.035 if abs(y) < 0.95 else -0.03 - (abs(y) - 0.95) * 0.63
+            q = r.uniform(0.022, 0.042)
+            c = (r.uniform(0.05, 2.95), y, z)
+            t = r.uniform(0, 6)
+            V = [(c[0] + q * r.uniform(0.7, 1.2) * math.cos(t + PI * k / 2.5), c[1] + q * r.uniform(0.7, 1.2) * math.sin(t + PI * k / 2.5), c[2] - 0.01) for k in range(5)]
+            V += [(c[0] + (x - c[0]) * 0.55 + r.uniform(-0.006, 0.006), c[1] + (yy - c[1]) * 0.55, c[2] + q * r.uniform(0.5, 0.95)) for x, yy, _ in V]
+            mb.raw(V, [(k, (k + 1) % 5, 5 + (k + 1) % 5, 5 + k) for k in range(5)] + [(5, 6, 7, 8, 9)], ["TN_Rubble"] * 6, lod_max=0)
         for i in range(5):
             mb.box((i * 0.6 + 0.19, -0.85, -0.10), (i * 0.6 + 0.41, 0.85, 0.05), B)
+            for s in (-1, 1):                                                   # selles et tirefonds
+                y = s * 0.535
+                mb.box((i * 0.6 + 0.20, y - 0.13, 0.05), (i * 0.6 + 0.40, y + 0.13, 0.066), "TN_Rust", lod_max=1)
+                for d in (-0.095, 0.095):
+                    for e in (0.25, 0.35):
+                        mb.cyl((i * 0.6 + e, y + d, 0.066), (i * 0.6 + e, y + d, 0.092), 0.014, "TN_Rust", seg=6, lod_max=0)
         for s in (-1, 1):
             y = s * 0.535
             mb.box((0, y - 0.06, 0.05), (3.0, y + 0.06, 0.065), "TN_Rust")
@@ -506,7 +571,10 @@ def gare(mb, kind):
     for s in (-1, 1):
         with mb.at(0, 0.20, 2.55, ry=s * 28):
             mb.box((-0.55, -0.02, -0.06), (0.55, 0.0, 0.06), "TN_Metal_White")
-        mb.cyl((s * 0.20, 0.20, 2.05), (s * 0.20, 0.14, 2.05), 0.10, "TN_Plastic_Red", seg=14)
+        with mb.at(s * 0.20, 0.20, 2.05, rx=90):                                # feu : corps noir, verre bombé strié, visière
+            mb.lathe([(0.115, 0.0), (0.115, 0.045), (0.098, 0.050)], "TN_Plastic_Black", seg=20, cap0=False, cap1=False)
+            mb.lathe([(0.098, 0.046), (0.088, 0.060), (0.060, 0.072), (0.030, 0.078), (0.0, 0.080)], "TN_Plastic_Red", seg=20, cap0=False, cap1=False)
+        mb.grid([[(s * 0.20 + 0.116 * math.cos(a), y, 2.05 + 0.116 * math.sin(a)) for a in [PI * (1.12 - 1.24 * k / 12) for k in range(13)]] for y in (0.05, 0.20)], "TN_Plastic_Black", thick=0.004)
     mb.box((-0.36, 0.20, 1.92), (0.36, 0.24, 2.18), "TN_Plastic_Black")
 
 
