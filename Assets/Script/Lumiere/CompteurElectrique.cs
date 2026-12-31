@@ -119,7 +119,8 @@ public class CompteurElectrique : MonoBehaviour
         float t = Time.time - depuis; Vector3 devant = transform.position + transform.forward * 0.9f; devant.y = p.transform.position.y; Vector3 vers = transform.position - p.transform.position;
         switch (Actuelle)
         {
-            case Etape.Attend: if (t >= Delai) { Aller(Etape.Descend); Eclairer(true); } break;
+            case Etape.Attend: // dans le noir, il attend chez lui au lieu de flâner de l'autre côté de l'immeuble
+                p.Aller(chezLui, 1.4f, 0.6f); if (t >= Delai) { Aller(Etape.Descend); Eclairer(true); } break;
             case Etape.Descend: // bloqué en route : il finit par y arriver, l'immeuble ne reste pas dans le noir
                 if (p.Aller(devant, 1.4f, 0.8f, vers) || t > 60f) Aller(Etape.Remet); break;
             case Etape.Remet:

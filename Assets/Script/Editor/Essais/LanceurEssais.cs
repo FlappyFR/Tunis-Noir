@@ -82,6 +82,7 @@ public static class LanceurEssais
             foreach (var (methode, essai) in tests)
             {
                 banc.TestEnCours = methode.Name;
+                if (!essai.Groupe.StartsWith("Goulette") && SceneManager.GetActiveScene().path == SceneGoulette.Chemin) await RevenirDansEssai(banc);
                 TelephoneNeuf();
                 // Les essais d'avant FLOU_DE_VITESSE comparent le corps à la place calculée de la voiture : ils se passent du décalage d'affichage
                 // Le petit défaut de la voiture d'essai fausserait les autres mesures (un phare à 94 %, par exemple)
@@ -120,6 +121,18 @@ public static class LanceurEssais
         Climat.Oublier();
         Meteo.Actif = false; // ceux de la météo la rendent
         Messagerie.Recaler(); Portefeuille.Recaler(); Climat.Recaler(); MessagerieChut.Recaler(); CanauxDeChut.Recaler();
+    }
+
+    // Un essai précédent est resté dans la ville : les autres comptent sur la scène d'essai
+    private static async Awaitable RevenirDansEssai(Banc b)
+    {
+        b.Debrancher();
+        EditorSceneManager.LoadSceneInPlayMode(Scene, new LoadSceneParameters(LoadSceneMode.Single));
+        for (int i = 0; i < 6; i++) await Awaitable.NextFrameAsync();
+        Trouver(b);
+        b.Brancher();
+        HeureJeu.Regler(1, 10f);
+        await b.Image(2);
     }
 
     private static void Trouver(Banc b)
