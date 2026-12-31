@@ -62,7 +62,7 @@ public class LampeVille : MonoBehaviour, IShotReceiver
         Montrer(0f, Color.black);
     }
     private void Retrouver() => cassure = d.lampes.Find(c => c.numero == Numero);
-    private void OnEnable() { Toutes.Add(this); prochain = 0f; }
+    private void OnEnable() { Toutes.Add(this); prochain = 0f; connue = false; }
     private void OnDisable() { Toutes.Remove(this); Eteindre(); }
 
     // ------------------------------------------------------------------
@@ -105,16 +105,18 @@ public class LampeVille : MonoBehaviour, IShotReceiver
             bool v = Voulue();
             if (v && Courant.Coupe(quartier ??= Quartier.De(transform.position), transform.position)) v = false;
             if (v != Allumee) { if (v) Allumer(); else Eteindre(); }
+            connue = true;
         }
         if (Allumee) Vivre();
     }
 
+    private bool connue; // on l'a déjà regardée une fois
     private void Allumer()
     {
         Allumee = true;
         // Déjà la nuit depuis longtemps, ou premier regard sur elle : elle est chaude
         float depuis = Mathf.Repeat(HeureJeu.Heure - Bornes().soir, 24f);
-        allumeeA = Time.timeAsDouble - (Time.timeSinceLevelLoad < 2f || depuis > 0.5f && depuis < 14f && !Courant.Coupee(quartier) && ecrit < 0f ? 1000d : 0d);
+        allumeeA = Time.timeAsDouble - (Time.timeSinceLevelLoad < 2f || depuis > 0.5f && depuis < 14f && !Courant.Coupee(quartier) && !connue ? 1000d : 0d);
         Vivre();
         LumiereDeNuit.Inscrire(Lampe);
     }

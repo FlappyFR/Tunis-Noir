@@ -111,7 +111,9 @@ public class CielMeteo : MonoBehaviour
             RenderSettings.fog = true;
             RenderSettings.fogMode = FogMode.ExponentialSquared;
             RenderSettings.fogColor = horizon.gamma;
-            RenderSettings.fogDensity = 1.978f / Mathf.Max(20f, e.visibilite);
+            // Un soir de canicule, l'air est lourd : 3 km (docs/LUMIERE.md, partie 7)
+            float vue = e.ciel == Ciel.Canicule ? Mathf.Lerp(e.visibilite, Mathf.Min(e.visibilite, 3000f), EtatMeteo.Passage(15f, 18f, HeureJeu.Heure)) : e.visibilite;
+            RenderSettings.fogDensity = 1.978f / Mathf.Max(20f, vue);
         }
 
         // Le ciel

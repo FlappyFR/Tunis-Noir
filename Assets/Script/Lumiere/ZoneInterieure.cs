@@ -69,6 +69,8 @@ public class ZoneInterieure : MonoBehaviour
         foreach (var l in FindObjectsByType<Light>(FindObjectsInactive.Include))
             if (l.type != LightType.Directional && Dedans(l.transform.position)) { lampes.Add(l); GroupesLumiere.Mettre(l, GroupesLumiere.Interieur); }
         foreach (var l in LampeVille.Toutes) if (Dedans(l.transform.position)) { villes.Add(l.Lampe); (l.Lampe.zone, l.Lampe.groupe) = (this, GroupesLumiere.Interieur); }
+        // Son reflet à elle : sans lui, un objet brillant y montrerait le ciel
+        if (GetComponentInChildren<SondeFixe>() == null) { var s = new GameObject("Reflet de la pièce").AddComponent<SondeFixe>(); s.transform.SetParent(transform, false); (s.taille, s.piece) = (taille, true); }
     }
 
     private void LateUpdate()

@@ -148,6 +148,9 @@ public class GestionnaireLampes : MonoBehaviour
             (v.color, v.range) = (l.couleur, l.portee);
         }
         foreach (var l in LumiereDeNuit.Allumees) if (!l.choisie) l.neuve = false;
+        // Un cône qu'on devine sous les vieux lampadaires
+        float air = HalosFeux.Nuit * ConesDeLumiere.Air;
+        if (air > 0.05f) foreach (var l in reelles) if (l.ville != null && l.ville.fiche.cone > 0f && l.lumiere == null && l.part > 0f && l.solConnu) { float haut = Mathf.Max(1f, l.Place.y - l.sol.y); ConesDeLumiere.Ajouter(l.Place, Quaternion.LookRotation(Vector3.down, Vector3.forward), haut, 0.12f, haut * 0.6f, l.Couleur, l.ville.fiche.cone * l.part * air); }
     }
 
     private bool Preter(LumiereDeNuit.Lampe l)

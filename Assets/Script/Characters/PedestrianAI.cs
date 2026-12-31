@@ -503,6 +503,15 @@ public class PedestrianAI : MonoBehaviour, ICibleVivante, IGuetteur
         if (Time.time > pauseEnd) PickDestination();
     }
 
+    // Par forte chaleur, le trottoir à l'ombre ; en hiver, celui au soleil
+    private Vector3 CoteVoulu(Vector3 ou)
+    {
+        Vector3 mieux = ClampToArea(OmbreTrottoir.Choisir(ou, transform.position));
+        if (mieux == ou || !FindGround(mieux, out float sol)) return ou;
+        mieux.y = sol;
+        return mieux;
+    }
+
     private void PickDestination()
     {
         state = State.Walking;
@@ -526,12 +535,12 @@ public class PedestrianAI : MonoBehaviour, ICibleVivante, IGuetteur
             Vector3 to = candidate + Vector3.up * 1f - eye;
             if (!CastBlocked(eye, 0.25f, to.normalized, to.magnitude))
             {
-                destination = candidate;
+                destination = CoteVoulu(candidate);
                 return;
             }
         }
 
-        if (hasFallback) destination = fallback;
+        if (hasFallback) destination = CoteVoulu(fallback);
         else StartPause(); // nulle part où aller : il attend
     }
 

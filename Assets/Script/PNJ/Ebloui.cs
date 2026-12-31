@@ -2,7 +2,8 @@ using System;
 using UnityEngine;
 
 /// <summary>
-/// Une lampe en plein visage : il lève la main devant ses yeux, les plisse, détourne la tête pendant une seconde, puis il s'énerve.
+/// Une lampe en plein visage : il lève la main devant ses yeux, les plisse, détourne la tête pendant deux secondes, puis il s'énerve. Ensuite, six secondes sans effet.
+/// Le soleil bas en face le gêne tant qu'il regarde par là. En sortant du noir, il plisse les yeux une seconde. SourcesEblouissantes le prévient.
 /// Ajouté tout seul à la première lumière.
 /// </summary>
 [DefaultExecutionOrder(57)] // après le regard, avant MainsIK
@@ -19,6 +20,26 @@ public class Ebloui : MonoBehaviour
 
     /// <summary>Il se protège les yeux en ce moment.</summary>
     public bool EnCours => Time.time < jusqua;
+    public const float Duree = 2f, Repos = 6f, Bloom = 1.5f;
+    /// <summary>Le soleil dans les yeux, en ce moment.</summary>
+    public bool Soleil => Time.time < soleilJusqua;
+    /// <summary>Il ne reconnaît personne.</summary>
+    public bool NeVoitRien => EnCours || Soleil;
+    /// <summary>Il sort du noir.</summary>
+    public bool SortDuNoir => Time.time < noirJusqua;
+    private float soleilJusqua, noirJusqua, lOmbreDepuis = -1f; private bool genee;
+
+    /// <summary>À redemander tant qu'il regarde le soleil bas. Aucun repos : c'est à lui de se tourner.</summary>
+    public void ParLeSoleil(Vector3 vers) { if (EnCours) return; source = vers; soleilJusqua = Time.time + 0.45f; }
+
+    /// <summary>Est-il au soleil ? Resté dans l'ombre deux secondes puis au soleil : il plisse les yeux une seconde.</summary>
+    public void Lumiere(bool auSoleil, bool jour)
+    {
+        if (!jour) { lOmbreDepuis = -1f; return; }
+        if (!auSoleil) { if (lOmbreDepuis < 0f) lOmbreDepuis = Time.time; return; }
+        if (lOmbreDepuis >= 0f && Time.time - lOmbreDepuis > 2f) noirJusqua = Time.time + 1f;
+        lOmbreDepuis = -1f;
+    }
     /// <summary>Combien de fois on l'a ébloui.</summary>
     public int Fois { get; private set; }
 
@@ -39,8 +60,8 @@ public class Ebloui : MonoBehaviour
         this.auteur = auteur;
         derniere = Time.time;
         if (EnCours || Time.time < repos) return;
-        jusqua = Time.time + 1f;
-        repos = jusqua + 3f;
+        jusqua = Time.time + Duree;
+        repos = jusqua + Repos;
         enerve = true;
         Fois++;
         main = arme != null && arme.EstArme ? 0 : 1; // la main qui ne tient pas l'arme
@@ -48,6 +69,8 @@ public class Ebloui : MonoBehaviour
 
     private void Update()
     {
+        // Ébloui, il vise mal
+        if (arme != null && NeVoitRien != genee) { if (!genee && arme.GeneDuBloom < Bloom) { arme.GeneDuBloom = Bloom; genee = true; } else if (genee) { if (Mathf.Approximately(arme.GeneDuBloom, Bloom)) arme.GeneDuBloom = 1f; genee = false; } }
         if (!enerve || EnCours) return;
         enerve = false;
         if (!corps.Debout || auteur == null) return;
@@ -60,8 +83,8 @@ public class Ebloui : MonoBehaviour
 
     private void LateUpdate()
     {
-        bool encore = EnCours && corps.Debout && corps.Squelette.Valide;
-        plisse = Mathf.MoveTowards(plisse, encore || Time.time - derniere < 0.4f ? 0.65f : 0f, Time.deltaTime / 0.12f);
+        bool encore = NeVoitRien && corps.Debout && corps.Squelette.Valide;
+        plisse = Mathf.MoveTowards(plisse, encore || SortDuNoir || Time.time - derniere < 0.4f ? 0.65f : 0f, Time.deltaTime / 0.12f);
         if (yeux != null) yeux.Plisse = plisse;
         if (!encore) return;
         Vector3 tete = corps.Squelette.Tete.position + Vector3.up * 0.09f, vers = (source - tete).normalized;

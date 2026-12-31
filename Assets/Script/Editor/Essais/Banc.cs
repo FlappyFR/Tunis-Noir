@@ -146,6 +146,7 @@ public sealed class Banc
         branche = this;
         cadence = Application.targetFrameRate;
         Application.targetFrameRate = 60; // le PC ne chauffe pas pour rien
+        TailleImage.Actif = ChoixDeQualite.Actif = false; // les essais mesurent la pleine taille
         ExpositionJeu.Actif = false; // l'image brute ; ceux de la lumière la rendent
         JourEtNuit.Actif = false; // la même lumière pour tous les essais ; ceux du soleil la rendent
         // Jamais la vraie partie du joueur : les essais ont leur propre dossier

@@ -77,7 +77,8 @@ public static class EssaisRueMeteo
             GensDEssai.Balle(victime.Corps, ZoneDuCorps.Cuisse, 0, tireur: b.Arme.gameObject);
             var acte = LaRue.Journal.LastOrDefault(); var t = acte?.temoins.FirstOrDefault(x => x.qui == temoin.gameObject) ?? default;
             b.Vrai("un vrai témoin, à 10 m", t.qui != null, acte == null ? "aucun acte" : string.Join(", ", acte.temoins.Select(x => $"{x.qui.name} {x.certitude:0}")));
-            b.Egal("sa certitude", t.certitude, 40f, 2f);
+            // Sur le joueur, l'éclairement mesuré remplace la règle de la nuit (docs/LUMIERE.md, partie 9)
+            b.Egal("sa certitude", t.certitude, (40f + ReglagesRue.ParDefaut.certitudeDeNuit) * Eclairement.Facteur, 2f);
         }
         finally { GensDEssai.Vider(); EssaisPluie.Rendre(); }
     }

@@ -19,9 +19,9 @@ public class LumiereDuJeu : MonoBehaviour
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] private static void Vider() { instance = null; Change = null; Niveau = NiveauLumiere.Moyenne; }
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)] private static void Creer() { instance = new GameObject("Lumière du jeu").AddComponent<LumiereDuJeu>(); DontDestroyOnLoad(instance.gameObject); }
 
-    private struct Avant { public float distance, bord; public int cascades, taille; public HDRColorBufferPrecision hdr; public bool imageHdr; public int msaa; }
+    private struct Avant { public float distance, bord; public int cascades, taille; public HDRColorBufferPrecision hdr; public bool imageHdr, reflets; public int msaa; }
     private UniversalRenderPipelineAsset rendu;
-    private Avant avant;
+    private Avant avant; private bool refletsLus;
 
     private void Awake() => Appliquer();
     private void OnDestroy() => Rendre();
@@ -43,6 +43,7 @@ public class LumiereDuJeu : MonoBehaviour
             rendu = u;
             avant = new Avant { distance = u.shadowDistance, bord = u.cascadeBorder, cascades = u.shadowCascadeCount, taille = u.mainLightShadowmapResolution, hdr = u.hdrColorBufferPrecision, imageHdr = u.supportsHDR, msaa = u.msaaSampleCount };
         }
+        if (!refletsLus) (avant.reflets, refletsLus) = (QualitySettings.realtimeReflectionProbes, true);
         var q = Qualite;
         u.shadowDistance = q.distance;
         u.shadowCascadeCount = q.cascades;
@@ -51,6 +52,7 @@ public class LumiereDuJeu : MonoBehaviour
         u.supportsHDR = true;
         u.hdrColorBufferPrecision = q.hdr64 ? HDRColorBufferPrecision._64Bits : HDRColorBufferPrecision._32Bits;
         u.msaaSampleCount = 1;
+        QualitySettings.realtimeReflectionProbes = true; // sans quoi Unity ignore les sondes en silence
         soleil = null;
     }
 
@@ -73,6 +75,8 @@ public class LumiereDuJeu : MonoBehaviour
         if (rendu == null) return;
         (rendu.shadowDistance, rendu.cascadeBorder, rendu.shadowCascadeCount, rendu.mainLightShadowmapResolution) = (avant.distance, avant.bord, avant.cascades, avant.taille);
         (rendu.hdrColorBufferPrecision, rendu.supportsHDR, rendu.msaaSampleCount) = (avant.hdr, avant.imageHdr, avant.msaa);
+        if (refletsLus) QualitySettings.realtimeReflectionProbes = avant.reflets;
+        refletsLus = false;
         rendu = null;
     }
 }

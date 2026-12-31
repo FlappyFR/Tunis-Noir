@@ -43,3 +43,21 @@ Les ombres simplifiées ne gagnent rien aujourd'hui : l'avenue est encore en blo
 | Taches au sol des autres | | 0,3 à 0,6 ms | |
 
 Le budget est **dépassé** sur ce PC (carte graphique intégrée). Le processeur prend aussi 1 à 2 ms de plus. Quand une lampe passe de vraie à simulée, le sol garde sa clarté : 0,178 et 0,168.
+
+## Les reflets et l'air (parties 5 et 7)
+
+| Nuit, scène `Essai` | Carte sans → avec | Coût | Budget |
+| --- | --- | --- | --- |
+| Sonde de la voiture, une face par image | 21,46 → 21,51 ms | aucun écart mesurable | 0,8 ms |
+| Douze cônes | 13,81 → 14,95 ms, puis 17,59 → 15,51 ms | entre 0 et 1,1 ms, mesure trop instable | 0,5 ms |
+
+## L'image réduite puis reconstruite (partie 12) : gardée
+
+| Image à 67 %, STP | Carte sans → avec | Gain |
+| --- | --- | --- |
+| Avenue de La Goulette, à pied | 6,44 → 4,90 ms | **1,5 ms** |
+| Avenue de La Goulette, au volant | 14,07 → 11,29 ms | **2,8 ms** |
+| Avenue, à 50 % | 6,27 → 4,81 ms | 1,5 ms, pas mieux qu'à 67 % |
+| Scène `Essai` presque vide, au volant | 12,92 → 14,21 ms | perte de 1,3 à 2 ms |
+
+La reconstruction a un prix fixe : elle fait perdre du temps dans une scène vide, et en gagner en ville. À l'œil, l'image à 67 % est plus propre que l'ancienne, sans lissage : le nom sur le coffre redevient lisible.

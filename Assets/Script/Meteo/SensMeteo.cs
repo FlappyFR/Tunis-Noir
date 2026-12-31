@@ -17,6 +17,6 @@ public static class SensMeteo
     public static void Tonner(float kilometres) { if (Meteo.Actif && kilometres < 3f) finDuTonnerre = Time.time + 1.5f; }
 
     /// <summary>Ce qu'un témoin a vu, de 10 à 100. À 10 m, la nuit, sous l'orage : 40. gene : celle de l'endroit (vitres embuées) ; la plus grande compte.</summary>
-    public static float Certitude(float metres, float vue, bool nuit, float bonus = 0f, float gene = 0f) =>
-        Mathf.Min(100f, Mathf.Clamp(100f - metres / (vue * Vue) * 60f - Mathf.Max(Gene, gene) - (nuit ? ReglagesRue.ParDefaut.certitudeDeNuit : 0f), 10f, 100f) + bonus);
+    public static float Certitude(float metres, float vue, bool nuit, float bonus = 0f, float gene = 0f, float facteur = 1f) =>
+        Mathf.Min(100f, Mathf.Clamp((100f - metres / (vue * Vue) * 60f - Mathf.Max(Gene, gene) - (nuit ? ReglagesRue.ParDefaut.certitudeDeNuit : 0f)) * facteur, 10f, 100f) + bonus);
 }

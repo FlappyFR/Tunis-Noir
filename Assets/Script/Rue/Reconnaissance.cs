@@ -53,7 +53,7 @@ public partial class Reconnaissance : MonoBehaviour
     public GesteSocial Gestes => gestes;
     public string NomDuJoueur => ReglagesRue.ParDefaut.nomDuJoueur != "" ? ReglagesRue.ParDefaut.nomDuJoueur : surnomDuJoueur;
     /// <summary>Distance à laquelle il reconnaît le joueur en ce moment (m). 0 : visage caché.</summary>
-    public float DistanceDeReconnaissance => ApparenceDuJoueur.VisageCache ? 0f : Familiarite.Distance(Lien.valeur, false, FaitNuit) * SensMeteo.Vue;
+    public float DistanceDeReconnaissance => ApparenceDuJoueur.VisageCache ? 0f : Familiarite.Distance(Lien.valeur) * Eclairement.Facteur * SensMeteo.Vue;
     /// <summary>Le temps ou une mission lui donne un autre poste : où, et vers où il regarde. Nul : le sien.</summary>
     public (Vector3 ou, Vector3 face, float vitesse)? PosteImpose { get; set; }
     /// <summary>Il se tient à son poste, le sien ou celui qu'on lui a donné.</summary>
@@ -163,10 +163,11 @@ public partial class Reconnaissance : MonoBehaviour
         voit = loin < Mathf.Max(portee, R.voitPasser) + 6f && Voit(j);
         // Il est sorti de sa vue quelques secondes, ou le temps a sauté : c'est un nouveau passage
         if (Depuis(perduDepuis) > 3d) { passage = false; if (voitureVue != "") { Familiarite.VoirLaVoiture(Lien, voitureVue); voitureVue = ""; } }
+        if (TryGetComponent<Ebloui>(out var yeux) && yeux.NeVoitRien) return; // ébloui, il ne reconnaît personne
         if (!voit || loin > Mathf.Max(portee, R.voitPasser) + 4f) return;
         perduDepuis = RepliquesDeRue.Horloge;
         if (ApparenceDuJoueur.VisageCache) return;
-        if (loin < Mathf.Max(portee, FaitNuit ? R.voitPasser * 0.5f : R.voitPasser)) { Familiarite.Voir(Lien); if (j.enVoiture) voitureVue = j.voiture; }
+        if (loin < Mathf.Max(portee, R.voitPasser * Eclairement.Facteur)) { Familiarite.Voir(Lien); if (j.enVoiture) voitureVue = j.voiture; }
         if (passage || Actuelle != Phase.Tranquille || loin > portee) return;
         Reconnaitre(j);
     }
@@ -174,7 +175,7 @@ public partial class Reconnaissance : MonoBehaviour
     private string voitureVue = ""; // retenue quand elle est passée : avant cela, elle est encore nouvelle
 
     private float Portee(in JoueurDansLaRue j) =>
-        ApparenceDuJoueur.VisageCache || j.embuee && !Familiarite.ConnaitLaVoiture(Lien, j.voiture) ? 0f : Familiarite.Distance(Lien.valeur, j.enVoiture && Familiarite.ConnaitLaVoiture(Lien, j.voiture), FaitNuit) * SensMeteo.Vue
+        ApparenceDuJoueur.VisageCache || j.embuee && !Familiarite.ConnaitLaVoiture(Lien, j.voiture) ? 0f : Familiarite.Distance(Lien.valeur, j.enVoiture && Familiarite.ConnaitLaVoiture(Lien, j.voiture)) * Eclairement.Facteur * SensMeteo.Vue
         * (1f - Parapluie.GeneDe(j.enVoiture || j.racine == null ? null : j.racine.gameObject, corps.Squelette.Tete.position) / 100f); // la toile lui cache le visage
 
     private static readonly RaycastHit[] touches = new RaycastHit[12];

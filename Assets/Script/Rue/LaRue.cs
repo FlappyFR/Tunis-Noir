@@ -171,7 +171,9 @@ public static class LaRue
 
     private static void ChercherLesTemoins(ActeDeRue a)
     {
-        bool nuit = Reconnaissance.FaitNuit;
+        // Le joueur : son éclairement remplace la règle de la nuit
+        bool mesure = Eclairement.EnMarche && EstLeJoueur(a.auteur), nuit = !mesure && Reconnaissance.FaitNuit;
+        float lumiere = mesure ? Eclairement.Facteur : 1f;
         float vue = R.vue * SensMeteo.Vue; // pluie, brume et sable rapprochent tout le monde
         Vector3 fait = a.lieu + Vector3.up * 1.2f, auteur = a.auteur.transform.position + Vector3.up * 1.5f;
         foreach (var z in ZonesDuCorps.Tous)
@@ -180,13 +182,14 @@ public static class LaRue
             Vector3 oeil = z.transform.position + Vector3.up * 1.6f;
             float loin = Vector3.Distance(oeil, auteur);
             if (Mathf.Min(loin, Vector3.Distance(oeil, fait)) > vue || !Voit(z.transform, oeil, auteur, a) && !Voit(z.transform, oeil, fait, a)) continue;
-            a.temoins.Add(new Temoin { qui = z.gameObject, certitude = SensMeteo.Certitude(loin, R.vue, nuit, 0f, Mathf.Max(Buee.GeneDe(a.auteur), Parapluie.GeneDe(a.auteur, oeil))), visage = loin < 15f * SensMeteo.Vue, arme = loin < 25f * SensMeteo.Vue });
+            if (z.TryGetComponent<Ebloui>(out var yeux) && yeux.NeVoitRien) continue;
+            a.temoins.Add(new Temoin { qui = z.gameObject, certitude = SensMeteo.Certitude(loin, R.vue, nuit, 0f, Mathf.Max(Buee.GeneDe(a.auteur), Parapluie.GeneDe(a.auteur, oeil)), lumiere), visage = loin < 15f * SensMeteo.Vue, arme = loin < 25f * SensMeteo.Vue });
         }
         // La victime encore consciente a tout vu, et de près
         if (a.victime.EstVivant && a.victime.Sante.Issue != Issue.Mort && a.acte != Acte.LaisserPartir)
         {
             float loin = Vector3.Distance(a.lieu, a.auteur.transform.position);
-            a.temoins.Add(new Temoin { qui = a.victime.gameObject, certitude = SensMeteo.Certitude(loin, R.vue, nuit, R.certitudeDuSurvivant), visage = true, voix = true, arme = true });
+            a.temoins.Add(new Temoin { qui = a.victime.gameObject, certitude = SensMeteo.Certitude(loin, R.vue, nuit, R.certitudeDuSurvivant, 0f, lumiere), visage = true, voix = true, arme = true });
         }
     }
 

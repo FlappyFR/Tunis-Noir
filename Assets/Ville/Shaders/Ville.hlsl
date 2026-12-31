@@ -14,7 +14,7 @@ TEXTURE2D(_Palette);                                   // 0 à 127 les murs, 128
 TEXTURE2D(_CarteAbri); SAMPLER(sampler_CarteAbri); float4 _CarteAbriInfo;
 float _HumiditeSol, _SableSol; float4 _NeigeSol;
 #include "Loin.hlsl"
-float4 _VilleCoupures[8], _VilleCoupuresSens[8]; int _VilleCoupuresNombre;
+float _TeleMatch; float4 _VilleCoupures[8], _VilleCoupuresSens[8]; int _VilleCoupuresNombre;
 float4 _VilleReglages;   // creux dessinés (0 ou 1)
 
 CBUFFER_START(UnityPerMaterial)

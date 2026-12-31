@@ -142,7 +142,7 @@ public class Lampe : MonoBehaviour
             if (d > 40f * SensMeteo.Vue) continue;
             Vector3 face = c.Squelette.Tete.rotation * Quaternion.Inverse(c.Squelette.ReposTete) * Vector3.forward;
             // En plein visage, à moins de 5 m
-            if (d < 5f && Vector3.Angle(sens, ecart) < R.cone.x * 0.3f && Vector3.Dot(face, -ecart / d) > 0.3f && Libre(source, tete, c.transform))
+            if (d < 5f && (!Eclairement.EnMarche || Eclairement.Chez(tete, false) < 0.3f) && Vector3.Angle(sens, ecart) < R.cone.x * 0.3f && Vector3.Dot(face, -ecart / d) > 0.3f && Libre(source, tete, c.transform))
             {
                 Ebloui.De(c).Eblouir(source, gameObject);
                 LumiereVue?.Invoke(new LumiereRemarquee { qui = c.gameObject, porteur = gameObject, lieu = source, directe = true });

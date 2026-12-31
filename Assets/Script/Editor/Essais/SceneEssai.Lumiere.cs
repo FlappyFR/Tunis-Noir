@@ -21,6 +21,15 @@ public static partial class SceneEssai
         Poser("Mur du store", g, new Vector3(0f, 0f, 0.15f), new Vector3(5f, 4f, 0.3f), chaux);
         var toile = Bloc("Toile", g, new Vector3(0f, 2.6f, -0.8f), new Vector3(3.6f, 0.03f, 1.7f), rouge);
         toile.transform.localRotation = Quaternion.Euler(-15f, 0f, 0f);
+        var tissu = Matiere("Toile du store", new Color(0.6f, 0.10f, 0.08f));
+        tissu.shader = Shader.Find("Tunis Noir/Tissu");
+        tissu.SetFloat("_Passage", 0.35f);
+        UnityEditor.EditorUtility.SetDirty(tissu);
+        toile.GetComponent<Renderer>().sharedMaterial = tissu;
+        var reflet = new GameObject("Reflet de la rue").AddComponent<SondeFixe>();
+        reflet.transform.SetParent(g, false);
+        reflet.transform.localPosition = new Vector3(0f, 2.5f, -6f);
+        reflet.taille = new Vector3(40f, 9f, 18f);
 
         // La pièce : murs de 20 cm dehors, plâtre dedans
         var p = new GameObject("Pièce sombre").transform;

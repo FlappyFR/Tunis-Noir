@@ -334,7 +334,7 @@ public static class EssaisLampe
             b.FermerPlanche("lampe_ebloui");
             float mains = Vector3.Distance(pres.GetComponent<MainsIK>().PaumeReelle(1), tete);
             b.Vrai($"Sa main est devant ses yeux ({mains * 100f:0} cm)", mains < 0.24f);
-            await b.Jusqua(() => SousTitres.Actuel != "", 1.5f);
+            await b.Jusqua(() => SousTitres.Actuel != "", 2.6f);
             b.Vrai($"Puis il s'énerve : « {SousTitres.Actuel} »", SousTitres.Actuel != "");
             await b.Attendre(0.3f); await b.FinImage(); b.Ecran("lampe_phrase"); await b.Attendre(0.3f);
             b.Vrai("Remarqué à 31 m, la nuit", vus.Any(v => v.qui == loin.gameObject && v.directe));

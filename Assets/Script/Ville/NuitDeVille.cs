@@ -23,6 +23,12 @@ public static class NuitDeVille
                 if (q.DeuxCotes) { bool gauche = Courant.Coupe(q.Nom, b.center - d), droite = Courant.Coupe(q.Nom, b.center + d); if (!gauche && !droite) continue; cote = gauche && droite ? 0f : gauche ? -1f : 1f; }
                 coupures[n] = new Vector4(b.center.x, b.center.z, b.extents.x, b.extents.z); sens[n++] = new Vector4(d.x, d.z, cote, 0f);
             }
+        // Un immeuble dont on a coupé le compteur
+        if (Application.isPlaying) foreach (var c in CompteurElectrique.Tous)
+            {
+                if (n == coupures.Length) break; if (!c.Coupe) continue; var b = c.Boite;
+                coupures[n] = new Vector4(b.center.x, b.center.z, b.extents.x, b.extents.z); sens[n++] = new Vector4(1f, 0f, 0f, 0f);
+            }
         Shader.SetGlobalInt(NombreId, n); if (n > 0) { Shader.SetGlobalVectorArray(CoupureId, coupures); Shader.SetGlobalVectorArray(SensId, sens); }
     }
 }

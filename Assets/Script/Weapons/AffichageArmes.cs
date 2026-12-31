@@ -162,7 +162,7 @@ public class AffichageArmes : MonoBehaviour
         if (egout == null) inventaire.TryGetComponent(out egout);
         if (billets == null) inventaire.TryGetComponent(out billets);
         if (chut == null) inventaire.TryGetComponent(out chut);
-        string voulu = inventaire.ArmeAPortee ? $"E : ramasser le {inventaire.ArmeProche.Nom}" : soin != null && soin.Message != "" ? soin.Message : egout != null && egout.Message != "" ? egout.Message : billets != null && billets.Message != "" ? billets.Message : chut != null ? chut.Message : "";
+        string voulu = inventaire.ArmeAPortee ? $"E : ramasser le {inventaire.ArmeProche.Nom}" : soin != null && soin.Message != "" ? soin.Message : egout != null && egout.Message != "" ? egout.Message : CompteurElectrique.Message != "" ? CompteurElectrique.Message : billets != null && billets.Message != "" ? billets.Message : chut != null ? chut.Message : "";
         if (voulu != messageAffiche) message.text = messageAffiche = voulu;
 
         bool enMain = inventaire.APied && arme.AUneArme && (roue == null || !roue.Ouverte);

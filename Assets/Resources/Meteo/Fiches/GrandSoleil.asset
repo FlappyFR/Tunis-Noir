@@ -18,7 +18,7 @@ MonoBehaviour:
   pluie: 0
   neige: 0
   vent: 10
-  visibilite: 10000
+  visibilite: 8000
   ecart: 0
   lumiere: 1
   poussiere: 0
@@ -31,6 +31,8 @@ MonoBehaviour:
   passage: 60
   pietons: 1
   voitures: 1
+  aMidi: {x: 1, y: 1}
+  leSoir: {x: 1, y: 1}
   vue: 1
   ouie: 1
   gene: 0

@@ -63,6 +63,9 @@ public class FeuxVehicule : MonoBehaviour
     private float phase, demarre = -9f, retardNuit, roule, hesiteDepuis = -9f, prochaineHesitation, pique;
     private int eclats;
 
+    /// <summary>La dernière voiture que le joueur a conduite.</summary>
+    public static FeuxVehicule DuJoueur => duJoueur;
+    public bool AuVolant => c != null && c.Voiture.HasDriver;
     public bool Phares { get; private set; }
     public bool PleinsPhares { get; private set; }
     public bool Detresse { get; private set; }
@@ -345,6 +348,13 @@ public class FeuxVehicule : MonoBehaviour
         void Veut(int n, Vector3 ou, Quaternion sens, Color teinte, float force, float portee, float angle, float interet, Texture forme = null, bool ombre = false) =>
             HalosFeux.Demander(new HalosFeux.Demande { cle = cle + n, place = ou, sens = sens, couleur = teinte, force = force, portee = portee, angle = angle, interet = interet * pres, forme = forme, ombre = ombre });
         Bounds b = boite;
+        // De pleins phares dans l'œil
+        if (PleinsPhares && Phares && devant > 0f && loin < 80f && OeilDuJoueur.Camera != null)
+        {
+            Vector3 phare = monde.MultiplyPoint3x4(new Vector3(b.center.x, HauteurPhares, b.max.z + 0.05f)), versLui = (OeilDuJoueur.Camera.transform.position - phare).normalized;
+            float face = Mathf.InverseLerp(0.9f, 0.995f, Vector3.Dot(caisse * Vector3.forward, versLui));
+            if (face > 0f) RefletsDObjectif.Phare(phare, face * nuit);
+        }
         if (!joueur && devant > 0f)
             Veut(1, monde.MultiplyPoint3x4(new Vector3(b.center.x, HauteurPhares, b.max.z + 0.05f)), caisse * Quaternion.Euler(Plongee(r), 0f, 0f), new Color(1f, 0.94f, 0.83f), r.puissanceDesPhares.x * 1.5f * devant, r.porteeDesPhares.x, r.ouvertureDesPhares, (Annonce(loin, monde, caisse) ? 60f : 6f) * devant, r.faisceaux[0], annonce);
         Vector3 derriere = monde.MultiplyPoint3x4(new Vector3(b.center.x, HauteurFeux - 0.12f, b.min.z - 0.1f));
@@ -388,6 +398,7 @@ public class FeuxVehicule : MonoBehaviour
         l.transform.SetPositionAndRotation(monde.MultiplyPoint3x4(ou + Vector3.forward * 0.12f), caisse * Quaternion.Euler(Plongee(r), 0f, 0f));
         (l.innerSpotAngle, l.spotAngle, l.range, l.cookie) = (r.ouvertureDesPhares * 0.95f, r.ouvertureDesPhares, PleinsPhares ? r.porteeDesPhares.y : r.porteeDesPhares.x, r.faisceaux[PleinsPhares ? 1 : 0]);
         l.intensity = n * (PleinsPhares ? r.puissanceDesPhares.y : r.puissanceDesPhares.x);
+        if (HalosFeux.Nuit > 0.05f) ConesDeLumiere.Ajouter(l.transform.position, l.transform.rotation, 7f, 0.09f, 1.5f, l.color, 0.05f * n * HalosFeux.Nuit * ConesDeLumiere.Air, 3f);
     }
 
     // Le tableau de bord éclaire faiblement les mains et le menton du conducteur

@@ -28,6 +28,14 @@ public class OptionsDuJoueur
     public int luminosite;
     /// <summary>Néons, lampes fatiguées et gyrophares ne clignotent plus.</summary>
     public bool lumieresFixes;
+    /// <summary>Qualité de la lumière : 0 automatique, 1 basse, 2 moyenne, 3 haute.</summary>
+    public int qualiteLumiere;
+    /// <summary>Ce que l'automatique a trouvé la première fois, de 1 à 3. 0 : pas encore mesuré.</summary>
+    public int qualiteMesuree;
+    /// <summary>Taille calculée avant reconstruction : 0 automatique, 100 coupée, sinon le pourcentage.</summary>
+    public int tailleDeLImage;
+    /// <summary>Le reflet qui suit la voiture.</summary>
+    public bool reflets = true;
 
     private const string Cle = "conduite";
     public static OptionsDuJoueur Actuelles { get; private set; } = new OptionsDuJoueur();

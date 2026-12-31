@@ -73,7 +73,7 @@ public class FicheMeteo : ScriptableObject
         void G(float pi, float vo, float v = 1f, float o = 1f, float g = 0f) => (pietons, voitures, vue, ouie, gene) = (pi, vo, v, o, g);
         switch (c)
         {
-            case Ciel.GrandSoleil: T("Grand soleil", 5f, 0f, 10f, 10000f, 0f, 1f, 50f); break;
+            case Ciel.GrandSoleil: T("Grand soleil", 5f, 0f, 10f, 8000f, 0f, 1f, 50f); break;
             case Ciel.Nuageux: T("Nuageux", 50f, 0f, 15f, 8000f, -1f, 0.85f, 60f); break;
             case Ciel.Couvert: T("Couvert", 95f, 0f, 20f, 5000f, -3f, 0.55f, 70f); G(0.95f, 1f); break;
             case Ciel.Brume: T("Brume", 40f, 0f, 3f, 250f, -2f, 0.6f, 95f); brume = 1f; Q(2f, 4f, 5f, 7f); G(0.8f, 0.9f, 0.5f, 0.9f, 20f); break;
@@ -82,7 +82,7 @@ public class FicheMeteo : ScriptableObject
             case Ciel.Orage: T("Orage", 100f, 40f, 60f, 500f, -9f, 0.25f, 92f); orage = spectaculaire = true; passage = 90f; Q(1f, 3f, 13f, 21f); G(0.15f, 0.6f, 0.5f, 0.5f, 20f); break;
             case Ciel.Deluge: T("Déluge", 100f, 80f, 45f, 250f, -8f, 0.2f, 97f); spectaculaire = true; passage = 90f; Q(1f, 2f); G(0.05f, 0.25f, 0.35f, 0.4f, 30f); break;
             case Ciel.VentFort: T("Vent fort", 30f, 0f, 70f, 8000f, -3f, 0.95f, 50f); Q(4f, 12f); G(0.7f, 0.95f, 1f, 0.7f); break;
-            case Ciel.VentDeSable: T("Vent de sable", 40f, 0f, 65f, 150f, 7f, 0.45f, 18f); poussiere = 1f; spectaculaire = true; passage = 120f; Q(2f, 5f, 11f, 16f); G(0.1f, 0.4f, 0.35f, 0.5f, 40f); break;
+            case Ciel.VentDeSable: T("Vent de sable", 40f, 0f, 65f, 300f, 7f, 0.45f, 18f); poussiere = 1f; spectaculaire = true; passage = 120f; Q(2f, 5f, 11f, 16f); G(0.1f, 0.4f, 0.35f, 0.5f, 40f); break;
             case Ciel.Canicule: T("Canicule", 0f, 0f, 8f, 6000f, 9f, 1.05f, 25f); (aMidi, leSoir) = (new Vector2(0.25f, 0.7f), new Vector2(1.3f, 1f)); break;
             case Ciel.Neige: T("Neige", 100f, 0f, 5f, 600f, -9f, 1.4f, 85f); neige = 1f; G(1.3f, 0.3f, 0.8f, 0.6f); break;
         }
