@@ -66,21 +66,30 @@ def pile_chaises(mb):
 
 
 def mannequin(mb):
-    m = "TN_Plastic_White"
-    mb.lathe([(0.16, 0), (0.16, 0.015), (0.0, 0.02)], G, seg=16, cap0=True, cap1=False)
-    mb.cyl((0, 0, 0.02), (0, 0, 0.82), 0.012, G, seg=7)
-    mb.lathe([(0.0, 0.80), (0.13, 0.82), (0.155, 0.90), (0.115, 1.08), (0.15, 1.28), (0.16, 1.36), (0.07, 1.44), (0.05, 1.47), (0.05, 1.52), (0.0, 1.53)][-6:], m, seg=14, cap0=False, cap1=False)
-    for s in (-1, 1):
-        mb.dome((s * 0.15, 0, 1.36), 0.055, m, normal=(s, 0, 0.3), h=0.05, seg=8, steps=3)
-    pts = [(0.165, 0.60), (0.15, 0.85), (0.165, 0.92), (0.128, 1.08), (0.165, 1.28), (0.172, 1.38), (0.085, 1.445)]
-    n = 42
-    rows = []
+    """Buste de couture d'une seule peau (cou, épaules, poitrine), robe à godets et bretelles."""
     from .aides import souple
-    prof = souple([(0.300, 0.44, 0.040), (0.262, 0.60, 0.026), (0.205, 0.78, 0.012)] + [(q, z, a) for (q, z), a in zip(pts[2:], (0.004, 0.002, 0.0, 0.0, 0.0))], 2)
-    for i, (q, z, a) in enumerate(prof):                                                      # robe : godets qui s'ouvrent vers le bas, taille et poitrine arrondies
-        e = 0.86 - 0.14 * min(1, max(0, (z - 0.85) / 0.15))                                                              # un corps est plus large que profond
-        rows.append([((q + a * math.sin(7 * 2 * PI * k / n + 0.25 * i)) * math.cos(2 * PI * k / n), e * (q + a * math.sin(7 * 2 * PI * k / n + 0.25 * i)) * math.sin(2 * PI * k / n), z + 0.012 * (i == 0) * math.sin(3 * 2 * PI * k / n)) for k in range(n + 1)])
-    mb.grid(rows, "TN_Fabric_Red")
+    m, n = "TN_Plastic_White", 28
+    mb.lathe([(0.16, 0), (0.16, 0.015), (0.0, 0.02)], G, seg=16, cap0=True, cap1=False)
+    mb.cyl((0, 0, 0.02), (0, 0, 0.90), 0.012, G, seg=8)
+
+    def tour(x, y, z, dy=0.0, godet=0.0, ph=0.0, carre=1.0, nn=n):
+        L = []
+        for k in range(nn + 1):
+            a = 2 * PI * (k % nn) / nn
+            c, s = math.cos(a), math.sin(a)
+            g = godet * math.sin(7 * a + ph)
+            L.append(((x + g) * math.copysign(abs(c) ** carre, c), dy + (y + g) * math.copysign(abs(s) ** carre, s), z))
+        return L
+    # demi-largeur, demi-profondeur, hauteur, avancée : taille, poitrine, aisselles, épaules, cou
+    corps = souple([(0.118, 0.088, 1.06, 0.0), (0.150, 0.112, 1.22, -0.012), (0.158, 0.104, 1.30, -0.006), (0.178, 0.080, 1.355, 0.0), (0.150, 0.066, 1.395, 0.006), (0.072, 0.054, 1.425, 0.008), (0.050, 0.050, 1.460, 0.006), (0.052, 0.052, 1.520, 0.0)], 2)
+    mb.grid([tour(x, y, z, d, carre=0.9 if 1.25 < z < 1.41 else 1.0) for x, y, z, d in corps], m)
+    mb.lathe([(0.052, 1.520), (0.046, 1.530), (0.0, 1.533)], m, seg=16, cap0=False, cap1=False)
+    robe = souple([(0.300, 0.270, 0.44, 0.030), (0.255, 0.225, 0.60, 0.022), (0.200, 0.170, 0.78, 0.010), (0.165, 0.135, 0.92, 0.003), (0.123, 0.093, 1.07, 0.0), (0.156, 0.120, 1.22, 0.0), (0.163, 0.110, 1.285, 0.0)], 2)
+    mb.grid([tour(x, y, z, -0.012 if z > 1.15 else 0.0, g, 0.25 * i, nn=42) for i, (x, y, z, g) in enumerate(robe)], "TN_Fabric_Red", entier=True)
+    for s in (-1, 1):                                                           # bretelles, posées sur l'épaule
+        for x in (0.088,):
+            B = souple([(s * x, -0.112, 1.270), (s * x, -0.090, 1.345), (s * (x + 0.004), -0.045, 1.408), (s * (x + 0.004), 0.030, 1.414), (s * x, 0.082, 1.345), (s * x, 0.094, 1.270)], 2)
+            mb.grid([[(px - 0.013, py, pz) for px, py, pz in B], [(px + 0.013, py, pz) for px, py, pz in B]], "TN_Fabric_Red", thick=0.003)
 
 
 def oriflamme(mb):

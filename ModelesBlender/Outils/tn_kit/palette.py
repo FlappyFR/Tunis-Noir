@@ -187,6 +187,7 @@ MATIERES = {
     "TN_Laiton": _m("M_Laiton", "Aluminium", (0.93, 0.68, 0.27), metal=1.0, rug=0.24),      # laiton poli des plateaux : plus clair et plus brillant que la quincaillerie
     "TN_Rust": _m("M_Rust", "Rust", rug=0.9),
     "TN_Shutter_Steel": _m("M_Shutter_Steel", "Shutter_Steel", (0.62, 0.64, 0.64), metal=0.35, rug=0.5),
+    "TN_Shutter_Steel_Yellow": _m("M_Shutter_Steel_Yellow", "Shutter_Steel", (0.72, 0.50, 0.12), rug=0.5),
     "TN_Shutter_Steel_Blue": _m("M_Shutter_Steel_Blue", "Shutter_Steel", (0.12, 0.30, 0.55), rug=0.5),
     "TN_Shutter_Steel_White": _m("M_Shutter_Steel_White", "Shutter_Steel", (0.90, 0.90, 0.88), rug=0.5),
     "TN_Shutter_Rusty": _m("M_Shutter_Rusty", "Shutter_Rusty", rug=0.8),

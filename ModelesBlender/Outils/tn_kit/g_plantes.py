@@ -78,9 +78,9 @@ def palmier(mb, h=5.0, r0=0.21, n=44, L=2.6, nom="p", chaux=True, sec=9, ecorce=
     r = rnd_de(nom)
     k = 6
     ax = [(penche * (i / k) ** 1.6 + 0.04 * math.sin(i * 2.1), 0.03 * math.sin(i * 1.3), h * i / k) for i in range(k + 1)]
-    ax[0] = (0, 0, -0.05)
+    ax[0] = (0, 0, -0.02)
     mb.sweep(ax, r0 * 1.12, ecorce, seg=10, r_end=r0 * 0.92)
-    mb.lathe([(r0 * 1.42, -0.04), (r0 * 1.36, 0.03), (r0 * 1.22, 0.11), (r0 * 1.08, 0.24)], "TN_Palm_Chaux" if chaux else ecorce, seg=12, cap0=False, cap1=False)      # le pied s'évase
+    mb.lathe([(r0 * 1.44, -0.05), (r0 * 1.36, 0.03), (r0 * 1.22, 0.11), (r0 * 1.08, 0.24)], "TN_Palm_Chaux" if chaux else ecorce, seg=12, cap0=False, cap1=False)      # le pied s'évase
     zc = min(1.3, h * 0.3) if chaux else 0.10
 
     def axe(z):
@@ -96,7 +96,9 @@ def palmier(mb, h=5.0, r0=0.21, n=44, L=2.6, nom="p", chaux=True, sec=9, ecorce=
         for i in range(7):
             a = 2 * PI * i / 7 + r.uniform(-0.2, 0.2)
             rr = r0 * 0.8
-            mb.beam((c[0] + rr * math.cos(a), c[1] + rr * math.sin(a), h - 0.15), (c[0] + rr * 1.8 * math.cos(a), c[1] + rr * 1.8 * math.sin(a), h + 0.12), 0.07, 0.03, ecorce)
+            q, z1, u = r.uniform(1.25, 1.75), h + r.uniform(-0.02, 0.12), (-math.sin(a), math.cos(a))      # moignons de palmes coupées : plats, plus étroits au bout, cintrés
+            P_ = [(rr, h - 0.18, 0.060), (rr * (1 + (q - 1) * 0.55), h - 0.18 + (z1 - h + 0.18) * 0.45, 0.046), (rr * q, z1, 0.032)]
+            mb.grid([[(c[0] + d * math.cos(a) + s * w * u[0], c[1] + d * math.sin(a) + s * w * u[1], z + 0.012 * abs(s)) for s in (1, 0, -1)] for d, z, w in P_], ecorce, thick=0.024)
         return
     mb.dome((c[0], c[1], h - 0.10), r0 * 1.3, ecorce, normal=(0, 0, 1), h=0.45, seg=10, steps=3)
     for i in range(n):
@@ -386,13 +388,18 @@ def agave(mb, nom="agave", R=0.75, mat="TN_Agave", hampe=False, n=20):
             p = p + dirv * L / 4
         mb.grid(rows, mat, thick=0.014)
     if hampe:
-        mb.sweep([(0, 0, 0.1), (0.03, 0, 1.6), (0.0, 0.04, 3.4)], 0.05, "TN_Bark", seg=6, r_end=0.02)
-        for i in range(10):
-            a, z = i * 2.4, 2.1 + 0.13 * i
-            l = 0.45 * (1 - 0.6 * i / 10)
-            e = (l * math.cos(a), l * math.sin(a), z + 0.12)
-            mb.sweep([(0.01, 0.02, z), e], 0.012, "TN_Bark", seg=4, r_end=0.006)
-            q = 0.10 * (1 - 0.05 * i)                                       # bouquet de petites fleurs dressées, posé à plat au bout du rameau
+        mb.sweep([(0, 0, 0.1), (0.02, 0, 0.9), (0.03, 0.01, 1.8), (0.02, 0.03, 2.7), (0.0, 0.04, 3.42)], 0.052, "TN_Bark", seg=8, r_end=0.014)
+        for i in range(8):                                                      # bractées serrées sur la tige
+            a, z = i * 2.4 + 0.7, 0.55 + 0.19 * i
+            mb.grid([[(0.05 * math.cos(b) + 0.02, 0.05 * math.sin(b), z) for b in (a - 0.6, a, a + 0.6)], [(0.066 * math.cos(b) + 0.02, 0.066 * math.sin(b), z + 0.16) for b in (a - 0.06, a, a + 0.06)]], "TN_Bark")
+        nb = 20
+        for i in range(nb):                                                     # candélabre : branches serrées, plus courtes vers la pointe, relevées au bout
+            u = i / nb
+            a, z = i * 2.4, 2.02 + 1.34 * u
+            l = 0.50 * (1 - 0.78 * u) * r.uniform(0.88, 1.08)
+            e = (l * math.cos(a), l * math.sin(a), z + 0.10 + 0.05 * (1 - u))
+            mb.sweep([(0.01, 0.02, z), (e[0] * 0.6, e[1] * 0.6, z + 0.03), e], 0.013, "TN_Bark", seg=4, r_end=0.007)
+            q = 0.15 * (1 - 0.35 * u)                                           # plateau de fleurs dressées au bout du rameau
             rameaux(mb, "TN_Ram_Mimosa", [(e[0] + q * 0.45 * math.cos(b), e[1] + q * 0.45 * math.sin(b), e[2]) for b in (a, a + 2.1, a + 4.2)], [(0.5 * math.cos(b), 0.5 * math.sin(b), 1) for b in (a, a + 2.1, a + 4.2)], 0.19 * (1 - 0.05 * i), r, 1.0, 0.25, rangs=2)
 
 
@@ -410,12 +417,16 @@ def figuier(mb, nom="figuier", h=1.8, n=32):
         k = 14
         for cote in (-1, 1):
             bord = [c + d * (s * 0.5 * math.cos(2 * PI * i / k)) + larg * (s * 0.33 * math.sin(2 * PI * i / k) * (1 + 0.18 * math.cos(2 * PI * i / k))) for i in range(k + 1)]
-            mil = [c + (b - c) * 0.6 + nv * cote * 0.032 for b in bord]
-            fin = [c + nv * cote * 0.040 for _ in bord]
-            rows = [bord, mil]
+            mil = [c + (b - c) * 0.74 + nv * cote * 0.027 for b in bord]
+            fin = [c + (b - c) * 0.28 + nv * cote * 0.040 for b in bord]
+            rows = [bord, mil, fin]
             mb.grid(rows if cote > 0 else rows[::-1], "TN_Cactus")
-            cv = [tuple(q) for q in mil[:-1]]
+            cv = [tuple(q) for q in fin[:-1]]
             mb.raw(cv, [tuple(range(k)) if cote > 0 else tuple(range(k - 1, -1, -1))], ["TN_Cactus"])
+            for x, y in ((0.0, 0.62), (-0.55, 0.25), (0.55, 0.25), (0.0, -0.1), (-0.45, -0.45), (0.45, -0.45)):      # touffes d'épines
+                o = c + d * (s * 0.5 * y) + larg * (s * 0.33 * x) + nv * cote * (0.036 if abs(x) + abs(y) < 0.3 else 0.026)
+                g = 0.0035
+                mb.raw([tuple(o + larg * g), tuple(o + d * g), tuple(o - larg * g - d * g), tuple(o + nv * cote * 0.030 + d * 0.008)], [(0, 1, 3), (1, 2, 3), (2, 0, 3)] if cote > 0 else [(1, 0, 3), (2, 1, 3), (0, 2, 3)], ["TN_Reed"] * 3, lod_max=0)
         fait += 1
         haut = p + d * s * 0.94
         if haut.z < h * 0.85:
@@ -517,9 +528,9 @@ def haie(mb, nom, mat="TN_Ram_Haie", fleur=None, W=2.0, h=1.2, e=0.5):
         f = r.random()
         x = r.uniform(0.02, W - 0.02)
         if f < 0.36:
-            q, v = (x, -e / 2 * r.uniform(0.55, 1), 0.06 + (h - 0.10) * r.random() ** 1.2), (0, -1, 0.35)
+            q, v = (x, -e / 2 * r.uniform(0.55, 1), 0.01 + (h - 0.05) * r.random() ** 1.35), (0, -1, 0.35)
         elif f < 0.72:
-            q, v = (x, e / 2 * r.uniform(0.55, 1), 0.06 + (h - 0.10) * r.random() ** 1.2), (0, 1, 0.35)
+            q, v = (x, e / 2 * r.uniform(0.55, 1), 0.01 + (h - 0.05) * r.random() ** 1.35), (0, 1, 0.35)
         else:
             q, v = (x, r.uniform(-e / 2, e / 2), h * r.uniform(0.92, 1.0)), (0, 0, 1)
         p.append(q)
@@ -529,7 +540,7 @@ def haie(mb, nom, mat="TN_Ram_Haie", fleur=None, W=2.0, h=1.2, e=0.5):
         k = [i for i in range(len(p)) if i % 4 == 0]
         for i in k:
             fleur5(mb, r, Vector(p[i]) + Vector(d[i]).normalized() * 0.13, Vector(d[i]) + Vector((0, 0, 0.3)), 0.06, fleur)
-    mb.box((0.06, -e * 0.16, 0.10), (W - 0.06, e * 0.16, h * 0.74), "TN_Leaf_Core")
+    mb.box((0.06, -e * 0.16, 0.0), (W - 0.06, e * 0.16, h * 0.74), "TN_Leaf_Core")
     for i in range(6):                                                          # pieds
         x = (i + 0.5) * W / 6 + r.uniform(-0.05, 0.05)
         tronc(mb, [(x, r.uniform(-0.04, 0.04), -0.03), (x + r.uniform(-0.06, 0.06), 0, 0.16), (x + r.uniform(-0.1, 0.1), 0, h * 0.5)], 0.020, 0.010, "TN_Bark", seg=5)

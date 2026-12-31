@@ -28,7 +28,7 @@ def _porte(asm, nom, x0, x1, z0, z1, y, mat, state, gauche=True, plein=0.35):
 
 def d_rouge(asm, w, h, state=None):
     """Vitrine à cadre rouge : porte en retrait entre deux vitrines en biais, imposte à petits carreaux, soubassement carrelé."""
-    M, zt, zb, r = "TN_Wood_Red", h - 0.52, 0.55, 0.55
+    M, zt, zb, r = "TN_Wood_Red", h - 0.52, 0.55, 0.34
     f = asm.part("ShopFront", collision=lambda: [((0, 0, 0), (w * 0.34, 0.2, h)), ((w * 0.66, 0, 0), (w, 0.2, h))])
     a, b = w * 0.32, w * 0.68                                                   # la porte est au fond, large de b - a
     cadre(f, 0, 0, w, h, 0.0, 0.10, 0.08, M, bas=False)
@@ -48,6 +48,7 @@ def d_rouge(asm, w, h, state=None):
         f.prism([(P[0][0] - 0.02, 0.06), (P[0][0] + 0.02, 0.06), (P[1][0] + 0.02, r), (P[1][0] - 0.02, r)], 0.0, zb, "TN_Tile_White", plane="XY")
         for z in (zb, zt - 0.05):
             f.prism([(P[0][0] - 0.025, 0.06), (P[0][0] + 0.025, 0.06), (P[1][0] + 0.025, r), (P[1][0] - 0.025, r)], z, z + 0.05, M, plane="XY")
+        f.prism([(e - 0.003, 0.06), (e + 0.003, 0.06), (k + 0.003, r), (k - 0.003, r)], zb + 0.05, zt - 0.05, "TN_Glass", plane="XY")      # joue vitrée
         f.box((k - 0.035, r - 0.04, 0.0), (k + 0.035, r + 0.04, zt), M)
     f.box((a, r - 0.04, 2.12), (b, r + 0.04, 2.18), M)
     f.box((0.08, 0.10, zt), (w - 0.08, r + 0.04, zt + 0.02), "TN_Paint_White")  # plafond du renfoncement
@@ -71,12 +72,15 @@ def d_sculptee(asm, w, h, state=None):
     for i in range(n):
         a, b = max(i * e, 0.075), min((i + 1) * e, w - 0.075)
         L, cx = b - a - 0.06, (a + b) / 2
-        A = arc("Segment", cx, zi + 0.10, L, 18)
+        A = arc("Segment", cx, zi + 0.10, L, 24)
         m = max(z for _, z in A)
         k = min(1.0, (zt - 0.08 - zi - 0.10) / max(1e-3, m - zi - 0.10))
         A = [(x, zi + 0.10 + (z - zi - 0.10) * k) for x, z in A]
-        F = [(x, z + (0.030 if j % 2 else 0.0)) for j, (x, z) in enumerate(A)]  # bord festonné
-        f.slab([(a, zi), (a + 0.03, zi)] + F + [(b - 0.03, zi), (b, zi), (b, zt), (a, zt)], 0.045, 0.085, M)
+        bas = [z - 0.028 * abs(math.sin(PI * j / 4)) for j, (_, z) in enumerate(A)]      # bord festonné : un lobe tous les quatre points
+        X = [x for x, _ in A]
+        f.grid([[(x, 0.065, z + (zt - z) * q) for x, z in zip(X, bas)] for q in (0.0, 0.25, 0.6, 1.0)], M, thick=0.040, smooth=False, entier=True)
+        for x0, x1 in ((a, a + 0.032), (b - 0.032, b)):
+            f.box((x0, 0.045, zi), (x1, 0.085, zt), M)
         fer(f, [(x, z + 0.045) for x, z in A if z < zt - 0.05], 0.018, C, y=0.040, d=0.014)
         for s in (-1, 1):
             fer(f, volute(cx + s * L * 0.40, zt - 0.10, 0.060, s, 1.3, 180 if s > 0 else 0), 0.014, C, y=0.040, d=0.012)
@@ -189,14 +193,15 @@ def d_carrelage_noir(asm, w, h, state=None):
         f.box((x - 0.015, -0.085, zt + 0.22), (x + 0.015, -0.03, zt + 0.25), D)
     c = asm.part("Curtain", pivot=(0, 0.06, zt), motion=dict(type="slide", axis="Z", min=0, max=zt * 0.9))
     a, b = p, w - p
-    r = 26
     L = []
-    for i in range(r + 1):
-        z = 0.03 + (zt - 0.03) * i / r
-        y = 0.045 + (0.012 if i % 2 else -0.004)
-        L.append([(x, y - 0.045 * math.exp(-(((x - (a + (b - a) * 0.38)) / 0.35) ** 2 + ((z - 0.55) / 0.32) ** 2)), z) for x in [a + (b - a) * j / 8 for j in range(9)]])      # bosse d'un coup de voiture
-    c.grid(L, "TN_Metal_Yellow", thick=0.004, smooth=False, lod_max=1)
-    c.box((a, 0.04, 0.03), (b, 0.055, zt), "TN_Metal_Yellow", lod_min=2)
+    n = 21
+    for i in range(n):                                                          # lames bombées, une gorge entre deux ; enfoncées en bas à gauche
+        for q, d in ((0.02, 0.006), (0.18, -0.006), (0.55, -0.011), (0.92, -0.004)):
+            z = 0.03 + (zt - 0.03) * (i + q) / n
+            L.append([(x, 0.040 + d - 0.045 * math.exp(-(((x - (a + (b - a) * 0.38)) / 0.35) ** 2 + ((z - 0.55) / 0.32) ** 2)), z) for x in [a + (b - a) * j / 7 for j in range(8)]])
+    c.grid(L, "TN_Shutter_Steel_Yellow", smooth=False, lod_max=1, entier=True)
+    c.box((a, 0.054, 0.03), (b, 0.060, zt), "TN_Shutter_Steel_Yellow", lod_max=1)
+    c.box((a, 0.04, 0.03), (b, 0.055, zt), "TN_Shutter_Steel_Yellow", lod_min=2)
     c.box((a, 0.015, 0.0), (b, 0.065, 0.05), D)
     for x in (a, b - 0.04):
         f.box((x, 0.01, 0), (x + 0.04, 0.09, zt), D)

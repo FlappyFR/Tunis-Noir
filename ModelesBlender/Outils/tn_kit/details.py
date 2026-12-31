@@ -280,7 +280,7 @@ def build(kit):
             a = math.pi / 3 * i
             mb.rod((0.060 * math.cos(a), 0.060 * math.sin(a), 0.0), (0.081 * math.cos(a), 0.081 * math.sin(a), 0.158), 0.006, 0.006, "TN_Metal_Dark")
         mb.lathe([(0.084, 0.150), (0.084, 0.160), (0.0, 0.162)], "TN_Metal_Dark", seg=6, smooth=False)
-        mb.lathe([(0.012, 0.150), (0.013, 0.120), (0.024, 0.095), (0.029, 0.072), (0.024, 0.050), (0.0, 0.040)], "TN_Light_Emissive", seg=12)      # ampoule
+        mb.lathe([(0.0, 0.040), (0.024, 0.050), (0.029, 0.072), (0.024, 0.095), (0.013, 0.120), (0.012, 0.150)], "TN_Light_Emissive", seg=12)      # ampoule
         mb.lathe([(0.1, 0.160), (0.098, 0.168), (0.055, 0.205), (0.030, 0.218), (0.012, 0.226), (0.012, 0.24)], "TN_Metal_Dark", seg=6, smooth=False)
     add("WallLight_Lantern", mb, ["light", "entrance"], dict(z_default=2.3, emissive=True))
 

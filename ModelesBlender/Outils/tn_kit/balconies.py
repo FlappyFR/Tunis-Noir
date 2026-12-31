@@ -156,7 +156,7 @@ def build_balconies(kit):
                             for d in (-1, 1):                                  # quatre branches, arrêtées sur l'anneau
                                 mb.beam((cx + d * q * 0.52, -D + t / 2, cz + s * d * q * 0.52), (cx + d * q, -D + t / 2, cz + s * d * q), 0.070, 0.024, "TN_Plaster_Trim")
                         R = [[(cx + k * math.cos(2 * math.pi * a / 12), y, cz + k * math.sin(2 * math.pi * a / 12)) for a in range(12)] for k, y in ((q * 0.78, -D + 0.022), (q * 0.78, -D + t - 0.022), (q * 0.55, -D + t - 0.022), (q * 0.55, -D + 0.022))]
-                        mb.raw([p for r in R for p in r], [(r * 12 + a, r * 12 + (a + 1) % 12, (r + 1) % 4 * 12 + (a + 1) % 12, (r + 1) % 4 * 12 + a) for r in range(4) for a in range(12)], ["TN_Plaster_Trim"] * 48)
+                        mb.raw([p for r in R for p in r], [((r + 1) % 4 * 12 + a, (r + 1) % 4 * 12 + (a + 1) % 12, r * 12 + (a + 1) % 12, r * 12 + a) for r in range(4) for a in range(12)], ["TN_Plaster_Trim"] * 48)
                 for u in range(1, nx):                                         # joints entre les carreaux
                     mb.box((x0 + u * c - 0.008, -D + 0.028, 0.36), (x0 + u * c + 0.008, -D + t - 0.028, 0.36 + nz * c), "TN_Plaster_Trim")
                 for v in range(1, nz):
@@ -284,6 +284,8 @@ def rail_balusters(S, I, L=SEG):
     S.box((0, -0.1, RH - 0.1), (L, 0.1, RH), "TN_Plaster_Trim")
     prof = [(0.05, 0.0), (0.05, 0.04), (0.035, 0.06), (0.06, 0.25), (0.07, 0.35), (0.04, 0.55),
             (0.03, 0.63), (0.045, 0.66), (0.045, 0.70)]
+    from .aides import souple
+    prof = prof[:2] + souple(prof[2:-2], 2) + prof[-2:]                         # ventre tourné sans arête
     prof = [(q, z * (RH - 0.22) / 0.70) for q, z in prof]                  # le balustre porte la main courante, sans jour
     for x in (L / 4, 3 * L / 4):
         with I.at(x, 0, 0.12):

@@ -698,6 +698,13 @@ def g_bois_bleu(asm, w, h, state=None):
             echarpe(lf, (a + 0.05 if s > 0 else b - 0.05, za), (b - 0.05 if s > 0 else a + 0.05, zb), 0.10, 0.005, 0.034, p)
         for z in (0.3, h - 0.35):
             lf.box((a if s > 0 else b - 0.6, -0.028, z), (a + 0.6 if s > 0 else b, -0.02, z + 0.05), D)
+        if s > 0:                                                               # anneau de tirage côté rue, barre de fermeture côté cour
+            lf.cyl((b - 0.10, -0.02, 1.08), (b - 0.10, -0.030, 1.08), 0.035, D, seg=14)
+            lf.sweep([(b - 0.10 + 0.045 * math.cos(PI * k / 8), -0.040, 1.04 + 0.045 * math.sin(PI * k / 8)) for k in range(16)], 0.006, D, seg=6, closed=True)
+            lf.beam((b - 0.10, -0.028, 1.085), (b - 0.10, -0.046, 1.085), 0.014, 0.014, D)
+            lf.box((b - 0.55, 0.036, 1.115), (b + 0.02, 0.050, 1.155), D)
+            for x in (b - 0.45, b - 0.12):
+                lf.box((x - 0.02, 0.005, 1.10), (x + 0.02, 0.054, 1.17), D)
     t = {"HalfOpen": 45, "Open": 95}.get(state)
     poses, boxes = {}, [((0.0, -0.04, 0.0), (w, 0.04, h))]
     if t:
