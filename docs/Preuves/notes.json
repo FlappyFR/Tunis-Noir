@@ -838,5 +838,105 @@
       "recu": true,
       "manque": "lames à facettes ; volutes en relief sur les carreaux noirs ; éclats orange sur tous les joints"
     }
+  ],
+  "FENCE_Wall_DiscCross_H152_W200": [
+    {
+      "note": 10,
+      "zeros": 0,
+      "recu": false,
+      "manque": "taches en nuages ; relief trop mou ; soubassement en simple boîte"
+    },
+    {
+      "note": 9,
+      "zeros": 0,
+      "recu": false,
+      "manque": "moulure du socle coupée net ; taches en nuages ; panneau trop lisse"
+    },
+    {
+      "note": 11,
+      "zeros": 0,
+      "recu": true,
+      "manque": "moulure du socle coupée net ; pointe de diamant mal finie ; haut trop lisse"
+    }
+  ],
+  "FENCE_Wall_GreenRidge_H190_W200": [
+    {
+      "note": 11,
+      "zeros": 0,
+      "recu": true,
+      "manque": "taches en nuages ; carreaux passés tous pareils ; facettes des tuiles"
+    }
+  ],
+  "FENCE_Wall_LowScrollGrille_W200": [
+    {
+      "note": 13,
+      "zeros": 0,
+      "recu": true,
+      "manque": "taches en nuages ; tiges galbées en segments ; lisse sans montant à droite"
+    }
+  ],
+  "STREET_Barrier_SidewalkHoop": [
+    {
+      "note": 10,
+      "zeros": 0,
+      "recu": false,
+      "manque": "traverse sans soudure ; rouille arrêtée net au montant ; tube trop lisse"
+    },
+    {
+      "note": 12,
+      "zeros": 0,
+      "recu": true,
+      "manque": "écailles sans épaisseur ; soudure en anneau ; peinture trop uniforme en haut"
+    }
+  ],
+  "STREET_Bollard_Yellow": [
+    {
+      "note": 12,
+      "zeros": 0,
+      "recu": true,
+      "manque": "raccords des bandes trop nets ; fût sans rayure ; aplat jaune uni"
+    }
+  ],
+  "STREET_Drain_KerbInlet": [
+    {
+      "note": 11,
+      "zeros": 0,
+      "recu": true,
+      "manque": "taches en nuages ; raccord brut au coin ; grille propre trop brillante"
+    }
+  ],
+  "STREET_Kerb_RedWhite_W200": [
+    {
+      "note": 11,
+      "zeros": 0,
+      "recu": true,
+      "manque": "arrondi en marches ; taches en nuages ; rouge plastique en version propre"
+    },
+    {
+      "note": 10,
+      "zeros": 0,
+      "recu": false,
+      "manque": "plastique en version propre ; forme trop parfaite ; taches en nuages"
+    },
+    {
+      "note": 10,
+      "zeros": 0,
+      "recu": false,
+      "manque": "joint mal fini avec une pointe ; aspect plastique ; couture sur le dessus"
+    }
+  ],
+  "STREET_Sign_Direction": [
+    {
+      "note": 8,
+      "zeros": 1,
+      "recu": false,
+      "manque": "grain de crépi au lieu de tôle ; éclats couleur béton ; tache sans origine"
+    },
+    {
+      "note": 12,
+      "zeros": 0,
+      "recu": true,
+      "manque": "faces trop mates ; cadre bosselé ; rondelles à facettes"
+    }
   ]
 }

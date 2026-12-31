@@ -243,7 +243,7 @@ def _usure():
     # G saleté des creux : brune, mate ; B humidité : plus sombre, un peu plus lisse ; R usure : la matière nue apparaît
     for canal, teinte, part, dr, lo in ((1, (0.42, 0.38, 0.32), 0.85, 0.12, 0.30), (2, (0.40, 0.385, 0.36), 0.88, -0.36, 0.42)):
         m = n.math("MULTIPLY", sep.outputs[canal], n.math("MULTIPLY", sale, part))
-        x = n.math("ADD", m, n.math("MULTIPLY", n.math("SUBTRACT", grain, 0.5), 1.0 if canal == 1 else 1.9))
+        x = n.math("ADD", m, n.math("MULTIPLY", n.math("SUBTRACT", grain, 0.5), 0.55 if canal == 1 else 0.62))      # la hauteur d'eau commande, le bruit ne fait qu'onduler son bord
         f = n.math("MULTIPLY", n.pas(x, lo, 0.95 if canal == 1 else 0.80), n.math("MULTIPLY", n.pas(m, 0.03, 0.35), part))
         if canal == 2:                                                   # auréole de sel au bord de la tache humide
             sel = n.math("MULTIPLY", n.math("MULTIPLY", n.pas(x, 0.26, 0.40), n.math("SUBTRACT", 1.0, n.pas(x, 0.40, 0.56))), n.math("MULTIPLY", m, i["Sel"]), borne=True)
@@ -339,12 +339,12 @@ def _usure_piece():
     rug = n.mixf(f, rug, n.math("SUBTRACT", i["Dessous rugosite"], n.math("MULTIPLY", i["Frotte"], 0.22)))
     # crasse des creux
     m = n.math("MULTIPLY", sep.outputs[1], n.math("MULTIPLY", i["Crasse"], I["Sale"]))
-    c = n.math("MULTIPLY", n.pas(n.math("ADD", m, n.math("MULTIPLY", n.math("SUBTRACT", br, 0.5), 0.45)), 0.05, 0.95), n.pas(m, 0.02, 0.30))
+    c = n.math("MULTIPLY", n.pas(n.math("ADD", m, n.math("MULTIPLY", n.math("SUBTRACT", br, 0.5), 0.26)), 0.05, 0.95), n.pas(m, 0.02, 0.30))
     prev = n.mix(c, prev, n.mix(1.0, prev, (0.36, 0.32, 0.26), "MULTIPLY"))
     rug = n.math("ADD", rug, n.math("MULTIPLY", c, 0.14), borne=True)
     # eau et éclaboussures en bas
     m = n.math("MULTIPLY", sep.outputs[2], n.math("MULTIPLY", i["Humide"], I["Sale"]))
-    c = n.math("MULTIPLY", n.pas(n.math("ADD", m, n.math("MULTIPLY", n.math("SUBTRACT", br, 0.5), 0.9)), 0.12, 0.95), n.pas(m, 0.02, 0.30))
+    c = n.math("MULTIPLY", n.pas(n.math("ADD", m, n.math("MULTIPLY", n.math("SUBTRACT", br, 0.5), 0.34)), 0.16, 0.95), n.pas(m, 0.02, 0.30))      # une bande qui monte du sol, à peine ondulée : trop de bruit la découpait en nuages
     prev = n.mix(c, prev, n.mix(1.0, prev, (0.44, 0.40, 0.34), "MULTIPLY"))
     # film de poussière
     d = n.math("MULTIPLY", n.math("MULTIPLY", n.pas(xyz.outputs[2], 0.30, 0.95), n.mixf(i["Bruit"], 0.6, 1.0)), n.math("MULTIPLY", i["Poussiere"], I["Sale"]))
