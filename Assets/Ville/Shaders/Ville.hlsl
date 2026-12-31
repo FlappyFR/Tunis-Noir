@@ -83,7 +83,7 @@ float Courant(float3 w) { float c = _VilleTemps.z; for (int k = 0; k < _VilleCou
 // ----- La nuit : qui est chez soi (partie 12). Rien d'autre que l'heure et le numéro du logement -----
 float PartAllumee(float h)
 {
-    h = frac(h / 24) * 24; if (h < 1) return lerp(0.25, 0.12, h); if (h < 5.5) return 0.04; if (h < 6.5) return lerp(0.04, 0.35, h - 5.5); if (h < 7.5) return 0.35; if (h < 8.5) return lerp(0.35, 0.05, h - 7.5);
-    if (h < 17) return 0.05; if (h < 19) return lerp(0.05, 0.70, (h - 17) * 0.5); if (h < 22.5) return 0.70; if (h < 23.5) return lerp(0.70, 0.25, h - 22.5); return 0.25;
+    h = frac(h / 24) * 24; if (h < 1) return lerp(0.25, 0.10, h); if (h < 4) return 0.10; if (h < 5) return lerp(0.10, 0.15, h - 4); if (h < 6.5) return lerp(0.15, 0.35, (h - 5) / 1.5); if (h < 7.5) return 0.35; if (h < 8.5) return lerp(0.35, 0.05, h - 7.5);
+    if (h < 17) return 0.05; if (h < 19) return lerp(0.05, 0.60, (h - 17) * 0.5); if (h < 22.5) return 0.60; if (h < 23.5) return lerp(0.60, 0.25, h - 22.5); return 0.25;
 }
 #endif

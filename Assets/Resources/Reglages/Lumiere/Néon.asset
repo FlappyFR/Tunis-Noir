@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c16b39be57ce9ef448f525e89d292a11, type: 3}
+  m_Name: "N\xE9on"
+  m_EditorClassIdentifier: Assembly-CSharp::FicheLampe
+  genre: 2
+  kelvins: 5500
+  teinte: {r: 1, g: 1, b: 1, a: 1}
+  force: 0.6
+  intensite: 7
+  portee: 8
+  ouverture: 0
+  publique: 0
+  chauffe: 0
+  tremble: 0.12
+  tele: 0
+  horaire: {x: 7, y: 23}
+  eclat: 3
+  cone: 0

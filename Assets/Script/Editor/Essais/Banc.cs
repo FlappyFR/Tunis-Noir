@@ -412,9 +412,13 @@ public sealed class Banc
         if (planche == null || prochaine >= colonnes * lignes) return;
         var rt = RenderTexture.GetTemporary(largeur, hauteur, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
         var ancienne = cam.targetTexture;
-        cam.targetTexture = rt;
+        // URP dessine dans le format de l'image demandée : en 8 bits, tout ce qui brille serait plafonné
+        var large = RenderTexture.GetTemporary(largeur, hauteur, 24, RenderTextureFormat.ARGBHalf);
+        cam.targetTexture = large;
         cam.Render();
         cam.targetTexture = ancienne;
+        Graphics.Blit(large, rt);
+        RenderTexture.ReleaseTemporary(large);
         RenderTexture.active = rt;
         planche.ReadPixels(new Rect(0, 0, largeur, hauteur), prochaine % colonnes * largeur, (lignes - 1 - prochaine / colonnes) * hauteur);
         RenderTexture.active = null;

@@ -342,16 +342,32 @@ public class FeuxVehicule : MonoBehaviour
         if (nuit < 0.05f && !ResonanceRue.Couvert) return;
         long cle = (long)GetEntityId().GetHashCode() * 8;
         float pres = 1f / (6f + loin);
-        void Veut(int n, Vector3 ou, Quaternion sens, Color teinte, float force, float portee, float angle, float interet, Texture forme = null) =>
-            HalosFeux.Demander(new HalosFeux.Demande { cle = cle + n, place = ou, sens = sens, couleur = teinte, force = force, portee = portee, angle = angle, interet = interet * pres, forme = forme });
+        void Veut(int n, Vector3 ou, Quaternion sens, Color teinte, float force, float portee, float angle, float interet, Texture forme = null, bool ombre = false) =>
+            HalosFeux.Demander(new HalosFeux.Demande { cle = cle + n, place = ou, sens = sens, couleur = teinte, force = force, portee = portee, angle = angle, interet = interet * pres, forme = forme, ombre = ombre });
         Bounds b = boite;
         if (!joueur && devant > 0f)
-            Veut(1, monde.MultiplyPoint3x4(new Vector3(b.center.x, HauteurPhares, b.max.z + 0.05f)), caisse * Quaternion.Euler(Plongee(r), 0f, 0f), new Color(1f, 0.94f, 0.83f), r.puissanceDesPhares.x * 1.5f * devant, r.porteeDesPhares.x, r.ouvertureDesPhares, 6f * devant, r.faisceaux[0]);
+            Veut(1, monde.MultiplyPoint3x4(new Vector3(b.center.x, HauteurPhares, b.max.z + 0.05f)), caisse * Quaternion.Euler(Plongee(r), 0f, 0f), new Color(1f, 0.94f, 0.83f), r.puissanceDesPhares.x * 1.5f * devant, r.porteeDesPhares.x, r.ouvertureDesPhares, (Annonce(loin, monde, caisse) ? 60f : 6f) * devant, r.faisceaux[0], annonce);
         Vector3 derriere = monde.MultiplyPoint3x4(new Vector3(b.center.x, HauteurFeux - 0.12f, b.min.z - 0.1f));
         if (recul > 0f) Veut(2, derriere, caisse * Quaternion.Euler(28f, 180f, 0f), new Color(1f, 0.97f, 0.9f), 9f * recul, 7f, 120f, 5f * recul);
         else if (rouge > 0f) Veut(3, derriere, caisse * Quaternion.Euler(24f, 180f, 0f), new Color(1f, 0.07f, 0.04f), 1.5f * rouge, 5f, 150f, 2f * rouge + 0.4f);
         if (oDevant > 0f) Veut(4, ouDevant + caisse * Vector3.forward * 0.16f, Quaternion.identity, new Color(1f, 0.45f, 0.05f), 0.4f * Mathf.Min(1f, oDevant), 2.4f, 0f, 1.2f);
         if (oDerriere > 0f) Veut(5, ouDerriere - caisse * Vector3.forward * 0.16f, Quaternion.identity, new Color(1f, 0.45f, 0.05f), 0.4f * Mathf.Min(1f, oDerriere), 2.4f, 0f, 1.2f);
+    }
+
+    // Ses phares touchent un mur que la caméra voit : on verra la lumière avant la voiture (docs/LUMIERE.md, partie 6)
+    private bool annonce; private float prochaineAnnonce;
+    private bool Annonce(float loin, Matrix4x4 monde, Quaternion caisse)
+    {
+        if (Time.time < prochaineAnnonce) return annonce;
+        prochaineAnnonce = Time.time + 0.2f + Mathf.Abs(GetEntityId().GetHashCode() % 7) * 0.01f;
+        annonce = false;
+        var cam = OeilDuJoueur.Camera;
+        if (loin > 60f || cam == null) return false;
+        Vector3 de = monde.MultiplyPoint3x4(new Vector3(boite.center.x, HauteurPhares, boite.max.z + 0.3f)), oeil = cam.transform.position;
+        if (!Physics.Raycast(de, caisse * Vector3.forward, out var mur, 40f, ~0, QueryTriggerInteraction.Ignore) || Mathf.Abs(mur.normal.y) > 0.5f) return false;
+        Vector3 vu = cam.WorldToViewportPoint(mur.point), ici = mur.point + mur.normal * 0.1f;
+        if (vu.z <= 0f || vu.x < -0.05f || vu.x > 1.05f || vu.y < -0.05f || vu.y > 1.05f) return false;
+        return annonce = !Physics.Linecast(ici, oeil + (ici - oeil).normalized * 4f, ~0, QueryTriggerInteraction.Ignore);
     }
 
     // Les deux phares du joueur : de vrais faisceaux, attachés à la caisse qu'on voit. Un seul porte des ombres
@@ -362,9 +378,7 @@ public class FeuxVehicule : MonoBehaviour
         if (l == null)
         {
             if (n <= 0f) return;
-            l = new GameObject("Faisceau").AddComponent<Light>();
-            GroupesLumiere.Mettre(l, GroupesLumiere.Tous);
-            l.transform.SetParent(transform, false);
+            l = GestionnaireLampes.Prioritaire("Faisceau", transform);
             (l.type, l.color, l.shadows, l.shadowNearPlane) = (LightType.Spot, new Color(1f, 0.94f, 0.83f), i == 0 ? LightShadows.Hard : LightShadows.None, 0.3f);
         }
         l.enabled = n > 0.001f;

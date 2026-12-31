@@ -6,7 +6,7 @@ public static partial class EssaisLumiere
     internal static float Clarte(Banc b, Rect ou)
     {
         var rt = RenderTexture.GetTemporary(192, 108, 24, RenderTextureFormat.ARGB32); var avant = b.Oeil.targetTexture;
-        b.Oeil.targetTexture = rt; b.Oeil.Render(); b.Oeil.targetTexture = avant;
+        var large = RenderTexture.GetTemporary(192, 108, 24, RenderTextureFormat.ARGBHalf); b.Oeil.targetTexture = large; b.Oeil.Render(); b.Oeil.targetTexture = avant; Graphics.Blit(large, rt); RenderTexture.ReleaseTemporary(large);
         var t = new Texture2D(192, 108, TextureFormat.RGB24, false); var act = RenderTexture.active; RenderTexture.active = rt;
         t.ReadPixels(new Rect(0, 0, 192, 108), 0, 0); t.Apply(); RenderTexture.active = act; RenderTexture.ReleaseTemporary(rt);
         float s = 0f; int n = 0;

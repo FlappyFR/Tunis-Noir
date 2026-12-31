@@ -116,9 +116,7 @@ public class Lampe : MonoBehaviour
     private void Fabriquer()
     {
         var flash = main.Objet.transform.Find("Flash");
-        Lumiere = new GameObject("Lampe").AddComponent<Light>();
-        GroupesLumiere.Mettre(Lumiere, GroupesLumiere.Tous);
-        Lumiere.transform.SetParent(flash != null ? flash : main.Objet.transform, false);
+        Lumiere = GestionnaireLampes.Prioritaire("Lampe", flash != null ? flash : main.Objet.transform);
         (Lumiere.type, Lumiere.spotAngle, Lumiere.innerSpotAngle, Lumiere.range, Lumiere.intensity, Lumiere.color) = (LightType.Spot, R.cone.x, R.cone.y, R.porteeLampe, R.forceLampe, R.couleurLampe);
         (Lumiere.shadows, Lumiere.shadowNearPlane, Lumiere.shadowBias, Lumiere.shadowNormalBias, Lumiere.renderMode) = (LightShadows.Soft, 0.1f, 0.03f, 0.2f, LightRenderMode.ForcePixel);
         Lumiere.GetUniversalAdditionalLightData().additionalLightsShadowResolutionTier = UniversalAdditionalLightData.AdditionalLightsShadowResolutionTierHigh;

@@ -32,3 +32,14 @@ Les ombres simplifiées ne gagnent rien aujourd'hui : l'avenue est encore en blo
 | Midi, scène `Essai` | Carte sans → avec | Coût |
 | --- | --- | --- |
 | Exposition, courbe Neutral, halos, grain et tramage | 6,62 → 7,36 ms | **0,7 ms** |
+
+## Les lampes (partie 6)
+
+| Nuit, 300 lampes dans la scène `Essai` | Carte sans → avec | Coût | Budget |
+| --- | --- | --- | --- |
+| Vraies lampes, ombres et taches ensemble | 6,99 → 8,58 ms | **1,6 ms** (jusqu'à 3,1 ms selon le passage) | 1 ms |
+| 4 ombres au lieu de 0 | | 0,15 à 0,5 ms | |
+| 32 vraies au lieu de 16 | | 0 à 0,2 ms | |
+| Taches au sol des autres | | 0,3 à 0,6 ms | |
+
+Le budget est **dépassé** sur ce PC (carte graphique intégrée). Le processeur prend aussi 1 à 2 ms de plus. Quand une lampe passe de vraie à simulée, le sol garde sa clarté : 0,178 et 0,168.

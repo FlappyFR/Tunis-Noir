@@ -26,6 +26,8 @@ public class OptionsDuJoueur
     public int volumeMeteo = 10;
     /// <summary>Luminosité de l'image, de -10 à 10.</summary>
     public int luminosite;
+    /// <summary>Néons, lampes fatiguées et gyrophares ne clignotent plus.</summary>
+    public bool lumieresFixes;
 
     private const string Cle = "conduite";
     public static OptionsDuJoueur Actuelles { get; private set; } = new OptionsDuJoueur();

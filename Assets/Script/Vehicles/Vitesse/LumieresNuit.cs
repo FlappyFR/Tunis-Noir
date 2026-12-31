@@ -37,8 +37,7 @@ public class LumieresNuit : MonoBehaviour
     {
         for (int i = 0; i < passages.Length; i++)
         {
-            var l = new GameObject("Balayage " + (i + 1)).AddComponent<Light>();
-            l.transform.SetParent(transform, false);
+            var l = GestionnaireLampes.Prioritaire("Balayage " + (i + 1), transform);
             (l.type, l.spotAngle, l.innerSpotAngle, l.shadows, l.enabled) = (LightType.Spot, 78f, 30f, LightShadows.None, false);
             passages[i] = new Passage { lumiere = l };
         }
@@ -110,17 +109,17 @@ public class LumieresNuit : MonoBehaviour
         }
         foreach (var p in passages)
         {
-            if (p.lampe == null || p.lampe.lumiere == null) { p.lumiere.enabled = false; p.part = 0f; continue; }
+            if (p.lampe == null || p.lampe.Perdue || !p.lampe.allumee) { p.lumiere.enabled = false; p.part = 0f; continue; }
             float d = Proche(p.lampe, toit);
             p.part = Mathf.SmoothStep(0f, 1f, 1f - d / r.porteeDuBalayage) * HalosFeux.Nuit;
             // Posée tout près, sur la ligne entre la lampe et le toit : elle n'éclaire que la voiture, et glisse quand la voiture avance
-            Vector3 vers = p.lampe.lumiere.transform.position - toit;
+            Vector3 vers = p.lampe.Place - toit;
             float loin = vers.magnitude, pres = Mathf.Min(loin, 2.7f);
             vers /= Mathf.Max(0.01f, loin);
             p.lumiere.transform.SetPositionAndRotation(toit + vers * pres, Quaternion.LookRotation(-vers, c.transform.forward));
             // La même lumière au toit que la vraie lampe, ramenée à cette distance
-            float force = Mathf.Min(p.lampe.lumiere.intensity, 60f) * pres * pres / Mathf.Max(16f, loin * loin);
-            (p.lumiere.color, p.lumiere.range, p.lumiere.intensity, p.lumiere.enabled) = (p.lampe.lumiere.color, 4.6f, force * p.part * r.forceDuBalayage, p.part > 0.01f);
+            float force = Mathf.Min(p.lampe.Intensite, 60f) * pres * pres / Mathf.Max(16f, loin * loin);
+            (p.lumiere.color, p.lumiere.range, p.lumiere.intensity, p.lumiere.enabled) = (p.lampe.Couleur, 4.6f, force * p.part * r.forceDuBalayage, p.part > 0.01f);
         }
     }
 
@@ -135,13 +134,14 @@ public class LumieresNuit : MonoBehaviour
     // Vue de dessus ; une lampe trop haute ou plus basse que le toit n'éclaire pas la voiture
     private static float Proche(LumiereDeNuit.Lampe l, Vector3 toit)
     {
-        if (l.lumiere == null || !l.dehors) return float.MaxValue;
-        Vector3 e = l.lumiere.transform.position - toit;
+        if (l.Perdue || !l.dehors) return float.MaxValue;
+        Vector3 e = l.Place - toit;
         if (e.y < 1f || e.y > 12f) return float.MaxValue;
         e.y = 0f;
         return e.magnitude;
     }
 
+    private const float Lointaine = 900f;
     // Les halos des lampadaires et des enseignes : l'œil les voit comme ceux des phares
     private void LesLampes(Camera cam)
     {
@@ -150,11 +150,13 @@ public class LumieresNuit : MonoBehaviour
         Vector3 ici = cam.transform.position;
         foreach (var l in LumiereDeNuit.Allumees)
         {
-            if (l.lumiere == null || !l.dehors) continue;
-            Vector3 p = l.lumiere.transform.position;
+            if (l.Perdue || !l.dehors || l.zone != null) continue;
+            Vector3 p = l.Place;
             float d = (p - ici).sqrMagnitude, max = r.porteeDesLampes * r.porteeDesLampes;
-            if (d > max) continue;
-            HalosFeux.Ajouter(p, Vector3.down, l.lumiere.color * (0.9f * HalosFeux.Nuit * (1f - d / max)), r.haloDesLampes, -1f);
+            if (d > Lointaine * Lointaine) continue;
+            // Au-delà de la portée des halos, il reste un simple point lumineux
+            float n = Mathf.Max(1f - d / max, 0.22f * (1f - d / (Lointaine * Lointaine))) * (l.ville != null ? l.ville.Niveau : 1f);
+            HalosFeux.Ajouter(p, Vector3.down, l.Couleur * (0.9f * HalosFeux.Nuit * n), r.haloDesLampes, -1f);
         }
     }
 }

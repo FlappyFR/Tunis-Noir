@@ -53,6 +53,8 @@ public class ZoneInterieure : MonoBehaviour
     private float prochain;
     private Light passe;
     private LightShadows ombresAvant;
+    private readonly List<LumiereDeNuit.Lampe> villes = new List<LumiereDeNuit.Lampe>();
+    private LumiereDeNuit.Lampe passeVille;
     private static readonly Collider[] touches = new Collider[64];
     private static int image = -1;
 
@@ -66,6 +68,7 @@ public class ZoneInterieure : MonoBehaviour
             if (Dedans(r.bounds.center) && r.GetComponentInParent<Rigidbody>() == null && r.GetComponentInParent<CharacterController>() == null) { murs.Add(r); GroupesLumiere.Mettre(r, GroupesLumiere.Interieur); }
         foreach (var l in FindObjectsByType<Light>(FindObjectsInactive.Include))
             if (l.type != LightType.Directional && Dedans(l.transform.position)) { lampes.Add(l); GroupesLumiere.Mettre(l, GroupesLumiere.Interieur); }
+        foreach (var l in LampeVille.Toutes) if (Dedans(l.transform.position)) { villes.Add(l.Lampe); (l.Lampe.zone, l.Lampe.groupe) = (this, GroupesLumiere.Interieur); }
     }
 
     private void LateUpdate()
@@ -169,8 +172,15 @@ public class ZoneInterieure : MonoBehaviour
 
     private void Ouvrir()
     {
-        Light l = null; float mieux = float.MaxValue;
-        if (Ouverte) foreach (var x in lampes) foreach (var o in ouvertures) if (x != null && o != null && x.isActiveAndEnabled) { float d = (x.transform.position - o.position).sqrMagnitude; if (d < mieux) (mieux, l) = (d, x); }
+        Light l = null; LumiereDeNuit.Lampe w = null; float mieux = float.MaxValue;
+        if (Ouverte) foreach (var x in villes) foreach (var o in ouvertures) if (o != null && x.allumee) { float d = (x.place - o.position).sqrMagnitude; if (d < mieux) (mieux, w) = (d, x); }
+        if (w != passeVille)
+        {
+            if (passeVille != null) { (passeVille.groupe, passeVille.ombreVoulue) = (GroupesLumiere.Interieur, false); GestionnaireLampes.Regrouper(passeVille); }
+            passeVille = w;
+            if (w != null) { (w.groupe, w.ombreVoulue) = (GroupesLumiere.Tous, true); GestionnaireLampes.Regrouper(w); }
+        }
+        if (w == null && Ouverte) foreach (var x in lampes) foreach (var o in ouvertures) if (x != null && o != null && x.isActiveAndEnabled) { float d = (x.transform.position - o.position).sqrMagnitude; if (d < mieux) (mieux, l) = (d, x); }
         if (l == passe) return;
         if (passe != null) { GroupesLumiere.Mettre(passe, GroupesLumiere.Interieur); passe.shadows = ombresAvant; }
         passe = l;

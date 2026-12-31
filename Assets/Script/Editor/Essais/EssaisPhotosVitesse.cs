@@ -16,7 +16,7 @@ public static partial class EssaisPhotosVitesse
         public Ecran()
         {
             cam = OeilDuJoueur.Camera;
-            rt = new RenderTexture(1920, 1080, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
+            rt = new RenderTexture(1920, 1080, 24, RenderTextureFormat.ARGBHalf); // comme à l'écran : URP prend le format de l'image demandée
             OeilDuJoueur.Imposer(cam);
             cam.targetTexture = rt;
         }
@@ -24,9 +24,12 @@ public static partial class EssaisPhotosVitesse
         {
             var t = new Texture2D(rt.width, rt.height, TextureFormat.RGB24, false);
             var avant = RenderTexture.active;
-            RenderTexture.active = rt;
+            var nette = RenderTexture.GetTemporary(rt.width, rt.height, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
+            Graphics.Blit(rt, nette);
+            RenderTexture.active = nette;
             t.ReadPixels(new Rect(0, 0, rt.width, rt.height), 0, 0);
             RenderTexture.active = avant;
+            RenderTexture.ReleaseTemporary(nette);
             System.IO.Directory.CreateDirectory("Logs/Photos");
             System.IO.File.WriteAllBytes($"Logs/Photos/{nom}.jpg", t.EncodeToJPG(90));
             Object.Destroy(t);

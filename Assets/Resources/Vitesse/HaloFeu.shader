@@ -29,7 +29,7 @@ Shader "Hidden/TunisNoir/HaloFeu"
                 float4 clip = TransformWorldToHClip(c + v * min(0.22, d * 0.2)); // devant sa propre vitre
                 float px = i.coin.z * abs(UNITY_MATRIX_P._m11) * _ScreenParams.y * 0.5 / d;
                 float mini = _Minimum * _ScreenParams.y / 1080.0, taille = max(px, mini);
-                float reste = lerp(0.7, 1.0, saturate(px / taille)) * (1 - smoothstep(_Portee.x, _Portee.y, d));
+                float reste = lerp(0.7, 1.0, saturate(px / taille)) * (i.sens.w < 0 ? 1 : 1 - smoothstep(_Portee.x, _Portee.y, d)); /* une lampe de la rue se voit de très loin */
                 // Étiré dans le sens de son mouvement à l'écran, comme le flou étale une lampe opaque
                 float2 dir = float2(1, 0); float demi = 0;
                 if (_HaloEtire > 0)

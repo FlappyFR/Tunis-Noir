@@ -9,7 +9,7 @@ using UnityEngine;
 [AddComponentMenu("")] // créé tout seul
 public class HalosFeux : MonoBehaviour
 {
-    public const int Maximum = 400, Vraies = 4;
+    public const int Maximum = 1000, Vraies = 4;
     /// <summary>Halos autour des lampes.</summary>
     public static bool Actif { get; set; } = true;
     /// <summary>Lumières qui éclairent vraiment la rue, en plus des phares du joueur.</summary>
@@ -19,7 +19,7 @@ public class HalosFeux : MonoBehaviour
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] private static void Remettre() { instance = null; Actif = Eclaire = true; }
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)] private static void Creer() { instance = new GameObject("Feux des voitures").AddComponent<HalosFeux>(); DontDestroyOnLoad(instance.gameObject); }
 
-    public struct Demande { public long cle; public Vector3 place; public Quaternion sens; public Color couleur; public float force, portee, angle, interet; public Texture forme; }
+    public struct Demande { public long cle; public Vector3 place; public Quaternion sens; public Color couleur; public float force, portee, angle, interet; public Texture forme; /* un phare caché au coin d'une rue : son ombre annonce la voiture */ public bool ombre; }
     private class Vraie { public Light lumiere; public long cle; public float part; public bool gardee; }
 
     private readonly List<Vector3> points = new List<Vector3>();
@@ -67,10 +67,7 @@ public class HalosFeux : MonoBehaviour
         rendu.motionVectorGenerationMode = MotionVectorGenerationMode.Camera;
         for (int i = 0; i < Vraies; i++)
         {
-            var l = new GameObject("Lumière de voiture " + (i + 1)).AddComponent<Light>();
-            l.transform.SetParent(transform, false);
-            (l.shadows, l.enabled) = (LightShadows.None, false);
-            GroupesLumiere.Mettre(l, GroupesLumiere.Tous);
+            var l = GestionnaireLampes.Prioritaire("Lumière de voiture " + (i + 1), transform);
             vraies[i] = new Vraie { lumiere = l };
         }
     }
@@ -120,6 +117,7 @@ public class HalosFeux : MonoBehaviour
             l.type = d.angle > 0f ? LightType.Spot : LightType.Point;
             if (d.angle > 0f) { l.spotAngle = d.angle; l.innerSpotAngle = d.angle * (d.forme != null ? 0.95f : 0.35f); }
             l.cookie = d.forme;
+            var ombre = d.ombre ? LightShadows.Soft : LightShadows.None; if (l.shadows != ombre) l.shadows = ombre;
             (l.color, l.range, l.intensity, l.enabled) = (d.couleur, d.portee, d.force * choisie.part, true);
         }
         foreach (var v in vraies)

@@ -216,7 +216,7 @@ public class CielMeteo : MonoBehaviour
     // ------------------------------------------------------------------
 
     private readonly Vector4[] lampes = new Vector4[16], teintes = new Vector4[16];
-    private readonly List<(float d, Light l)> proches = new List<(float, Light)>();
+    private readonly List<(float d, LumiereDeNuit.Lampe l)> proches = new List<(float, LumiereDeNuit.Lampe)>();
     private float prochainesLampes;
 
     private void Epaisseur(in EtatMeteo e, Color horizon, float clair)
@@ -238,17 +238,17 @@ public class CielMeteo : MonoBehaviour
             prochainesLampes = Time.unscaledTime + 0.5f;
             proches.Clear();
             Vector3 o = cam.transform.position;
-            if (halo > 0.02f) foreach (var x in LumiereDeNuit.Allumees) if (x.dehors && x.lumiere != null) { float d = (x.lumiere.transform.position - o).sqrMagnitude; if (d < 14400f) proches.Add((d, x.lumiere)); }
+            if (halo > 0.02f) foreach (var x in LumiereDeNuit.Allumees) if (x.dehors && x.zone == null && !x.Perdue) { float d = (x.Place - o).sqrMagnitude; if (d < 14400f) proches.Add((d, x)); }
             proches.Sort((a, b) => a.d.CompareTo(b.d));
         }
         int n = Mathf.Min(16, proches.Count);
         for (int i = 0; i < n; i++)
         {
             var l = proches[i].l;
-            if (l == null || !l.isActiveAndEnabled) { lampes[i] = teintes[i] = Vector4.zero; continue; }
-            Vector3 p = l.transform.position;
-            lampes[i] = new Vector4(p.x, p.y, p.z, l.range);
-            teintes[i] = l.color.linear * (l.useColorTemperature ? Mathf.CorrelatedColorTemperatureToRGB(l.colorTemperature) : Color.white) * (0.05f * Mathf.Min(1.5f, Mathf.Sqrt(Mathf.Max(0f, l.intensity)) * 0.4f));
+            if (l.Perdue || !l.allumee) { lampes[i] = teintes[i] = Vector4.zero; continue; }
+            Vector3 p = l.Place;
+            lampes[i] = new Vector4(p.x, p.y, p.z, l.Portee);
+            teintes[i] = l.Couleur.linear * (l.lumiere != null && l.lumiere.useColorTemperature ? Mathf.CorrelatedColorTemperatureToRGB(l.lumiere.colorTemperature) : Color.white) * (0.05f * Mathf.Min(1.5f, Mathf.Sqrt(Mathf.Max(0f, l.Intensite)) * 0.4f));
         }
         Shader.SetGlobalVectorArray("_LampesMeteo", lampes); Shader.SetGlobalVectorArray("_LampesMeteoCouleur", teintes); Shader.SetGlobalInt("_LampesMeteoNombre", n);
         // Elle se déchire d'abord en hauteur : la nappe reste quand le haut s'éclaircit

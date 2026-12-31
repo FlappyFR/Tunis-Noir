@@ -145,3 +145,7 @@ Les impacts de balles existent déjà dans Unity : on n'y touche pas.
 - **À savoir pour poser une pièce** : la boîte couvre l'intérieur et son plâtre, pas le mur de façade, sinon la façade s'assombrit côté rue.
 - **Contact** : intensité ramenée de 0,4 à 0,24, il faisait un trait noir dans les coins.
 - **Rayons** (étape 10) et **reflets dans l'image** : sautés, Unity 6000.6 ne les a pas.
+- **Étape 8, lampes** : `LampeVille` et cinq fiches ; `GestionnaireLampes` garde 32 vraies lampes au plus, les autres deviennent une tache au sol, puis un point. 1 lampe sur 25 en panne, 1 sur 60 hésite, une lampe cassée le reste 3 jours. `Gyrophare` est prêt, sans police pour s'en servir.
+- **Étape 9, phare au coin de rue** : la lumière d'une voiture cachée arrive sur le mur avant elle, avec les ombres.
+- **Choix** : aucune lampe posée dans la vraie ville, cela viendra avec la carte. Les fenêtres existaient déjà dans le shader de la ville : seules les heures ont été réglées.
+- **Reste** : l'appareil photo du téléphone travaille en 8 bits, les taches au sol y sont plus pâles.
