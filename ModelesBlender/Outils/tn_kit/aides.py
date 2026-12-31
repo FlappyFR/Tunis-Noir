@@ -305,7 +305,7 @@ def feuille(mb, w, h, avance, mat, thick=0.008):
     mb.grid([[(w / 2 * b * e, -avance * c - 0.12 * w * (1 - abs(e)), h * t) for e in (-1, -0.5, 0, 0.5, 1)] for t, b, c in R], mat, thick=thick)
 
 
-def tuiles_canal(mb, W, bas, haut, mat, pas=0.19, rangs=2, R=0.066, graine="tuiles"):
+def tuiles_canal(mb, W, bas, haut, mat, pas=0.19, rangs=2, R=0.066, graine="tuiles", arc=5):
     """Vraies tuiles creuses en rangs qui se recouvrent, de bas = (y, z) à haut = (y, z), sur la largeur W."""
     r = rnd_de(f"{graine}{W}")
     n = max(3, round(W / pas))
@@ -321,7 +321,7 @@ def tuiles_canal(mb, W, bas, haut, mat, pas=0.19, rangs=2, R=0.066, graine="tuil
             q = min(R, W / n * 0.42)
             rows = []
             for t, q_, e in ((a + d / L, q, 0.014), (b, q * 0.82, 0.002)):
-                rows.append([(x + s * (t - a) + q_ * math.cos(math.pi * j / 5), bas[0] + dy * t + ny * (e + q_ * 0.85 * math.sin(math.pi * j / 5)), bas[1] + dz * t + nz * (e + q_ * 0.85 * math.sin(math.pi * j / 5))) for j in range(6)])
+                rows.append([(x + s * (t - a) + q_ * math.cos(math.pi * j / arc), bas[0] + dy * t + ny * (e + q_ * 0.85 * math.sin(math.pi * j / arc)), bas[1] + dz * t + nz * (e + q_ * 0.85 * math.sin(math.pi * j / arc))) for j in range(arc + 1)])
             mb.grid(rows, mat, thick=0.010 if k == 0 else 0.0)
 
 

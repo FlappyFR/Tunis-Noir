@@ -68,8 +68,8 @@ def mur_crete_tuiles(mb, H=1.75):
         mb.box((0, min(s * WT / 2, s * (WT / 2 + 0.012)), H - 0.52), (SEGL, max(s * WT / 2, s * (WT / 2 + 0.012)), H - 0.28), "TN_Tile_Deco")
     mb.prism([(-WT / 2 - 0.10, H), (WT / 2 + 0.10, H), (WT / 2 + 0.10, H + 0.025), (0.0, H + 0.135), (-WT / 2 - 0.10, H + 0.025)], 0.0, SEGL, TRIM, plane="YZ")
     for s in (-1, 1):
-        tuiles_canal(mb, SEGL, (s * (WT / 2 + 0.13), H + 0.018), (0.0, H + 0.150), "TN_Tile_Green", pas=0.20, rangs=1, R=0.058, graine=f"crete{s}")
-    mb.sweep([(SEGL * i / 8, 0, H + 0.158) for i in range(9)], 0.045, "TN_Tile_Green", seg=10)
+        tuiles_canal(mb, SEGL, (s * (WT / 2 + 0.13), H + 0.018), (0.0, H + 0.150), "TN_Tile_Green", pas=0.20, rangs=1, R=0.058, graine=f"crete{s}", arc=11)
+    mb.sweep([(SEGL * i / 8, 0, H + 0.158) for i in range(9)], 0.045, "TN_Tile_Green", seg=16)
 
 
 def arceau(mb):
@@ -111,6 +111,8 @@ def avaloir(mb):
         mb.box((x - 0.013, y0 + 0.035, -0.040), (x + 0.013, y1 - 0.035, -0.004), "TN_Metal_Dark")
     mb.box((a + 0.035, (y0 + y1) / 2 - 0.014, -0.045), (b - 0.035, (y0 + y1) / 2 + 0.014, -0.012), "TN_Metal_Dark")
     mb.box((a, y0, -0.16), (b, y1, -0.15), "TN_Plastic_Black")
+    for g, d in (((a - 0.06, y0 - 0.06), (b + 0.06, y0)), ((a - 0.06, y0), (a, y1)), ((b, y0), (b + 0.06, y1))):      # parois de la fosse et margelle à fleur de chaussée
+        mb.box((g[0], g[1], -0.16), (d[0], d[1], 0.0), B)
 
 
 def bordure_peinte(mb, L=2.0):

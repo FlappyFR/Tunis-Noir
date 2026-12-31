@@ -787,6 +787,12 @@
       "zeros": 0,
       "recu": false,
       "manque": "trait sombre sur la dalle ; bouts de volutes coupés net ; dalle trop lisse et trop simple"
+    },
+    {
+      "note": 11,
+      "zeros": 0,
+      "recu": true,
+      "manque": "volutes à facettes et bouts coupés net ; rouille mal répartie ; bandeaux et consoles trop nets"
     }
   ],
   "GARAGE_Front_Bank_SW360x270": [
@@ -801,6 +807,12 @@
       "zeros": 0,
       "recu": false,
       "manque": "vitre de la porte comme peinte ; taches en nuages sans lien avec les joints ; pierres trop semblables"
+    },
+    {
+      "note": 13,
+      "zeros": 0,
+      "recu": true,
+      "manque": "marbre trop plat ; bords de plaques sans éclat ; brillance du marbre uniforme"
     }
   ],
   "GARAGE_Front_RedCorner_SW360x270": [
