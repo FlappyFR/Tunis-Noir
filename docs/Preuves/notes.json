@@ -923,6 +923,12 @@
       "zeros": 0,
       "recu": false,
       "manque": "joint mal fini avec une pointe ; aspect plastique ; couture sur le dessus"
+    },
+    {
+      "note": 11,
+      "zeros": 0,
+      "recu": true,
+      "manque": "rouge plastique en version propre ; contact au sol trop net ; éclats peu creusés"
     }
   ],
   "STREET_Sign_Direction": [

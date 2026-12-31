@@ -141,14 +141,15 @@ def bordure_peinte(mb, L=2.0):
             x = a + (b - a) * (x / 0.48 if x < 1 else 1.0)
             c = r.choice((0.0, 0.002, 0.004, 0.011)) if k not in (0, 7) else r.uniform(0.003, 0.012)      # ce que les chocs ont enlevé à l'arête
             R = 0.030 + c
-            rows.append([(x, 0.075 + d, 0.0), (x, 0.075 + d, 0.150 + h)] + [(x, -0.075 + d + R - R * math.sin(PI / 2 * q / 6), 0.150 + h - R + R * math.cos(PI / 2 * q / 6)) for q in range(7)] + [(x, -0.080 + d, 0.0)])
+            rows.append([(x, 0.075 + d, 0.0), (x, 0.075 + d, 0.150 + h)] + [(x, -0.075 + d + R - R * math.sin(PI / 2 * q / 6), 0.150 + h - R + R * math.cos(PI / 2 * q / 6) - 0.0030 * (k % 2) * (q == 0) - 0.0020 * (k % 2) * (q == 1)) for q in range(7)] + [(x, -0.080 + d - 0.006 * (k % 2) - r.uniform(0.0, 0.003), 0.0)])      # pied bosselé, pris dans la chaussée
         teinte = "TN_Paint_Red" if i % 2 else BL
-        peau = [[q[0], q[1][:2] + (0.070,), (q[1][0], q[1][1], q[1][2] - 0.012), (q[1][0], q[1][1] - 0.004, q[1][2] - 0.003), (q[1][0], q[1][1] - 0.014, q[1][2]), (q[1][0], 0.01, q[1][2])] + q[2:-1] + [(q[0][0], (q[-2][1] + q[-1][1]) / 2, 0.055), q[-1]] for q in rows]
-        mb.grid([[q[k] for q in peau] for k in range(len(peau[0]) - 1, -1, -1)], teinte, entier=True)      # face, arrondi, dessus et dos d'une seule peau
-        for q, s in ((peau[0], -1), (peau[-1], 1)):                             # bouts pleins, au nu de la peau
-            c = (q[0][0], 0.0, 0.07)
-            F = [(0, k + 1, k + 2)[::s] for k in range(len(q) - 1)] + [(0, len(q), 1)[::s]]
-            mb.raw([c] + q, F, [teinte] * len(F))
+        peau = [[(q[1][0], q[1][1] - 0.012, q[1][2])] + q[2:] for q in rows]
+        mb.grid([[q[k] for q in peau] for k in range(len(peau[0]) - 1, -1, -1)], teinte, entier=True)      # dessus, arrondi et face d'une seule peau
+        dos = [[(q[0][0], y, z) for y, z in ((q[1][1] - 0.012, q[1][2]), (q[1][1] - 0.0035, q[1][2] - 0.0035), (q[1][1], q[1][2] - 0.012), (q[0][1], 0.0))] for q in (rows[0], rows[-1])]
+        mb.grid([[q[k] for q in dos] for k in range(4)], teinte, entier=True)
+        for q, e, s in ((peau[0], dos[0], -1), (peau[-1], dos[1], 1)):          # bouts pleins, un seul polygone
+            c = [e[3], e[2], e[1]] + q
+            mb.raw(c, [tuple(range(len(c)))[::s]], [teinte])
         if i:                                                                   # mortier : le même profil, en retrait d'un centimètre
             mb.prism([(0.064, 0.0), (0.064, 0.138), (-0.036, 0.138), (-0.052, 0.131), (-0.061, 0.115), (-0.066, 0.0)], a - 0.012, a + 0.002, "TN_Concrete", plane="YZ")
 
