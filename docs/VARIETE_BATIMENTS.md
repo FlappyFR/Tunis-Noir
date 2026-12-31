@@ -1,7 +1,7 @@
 # Plus de modèles pour les bâtiments
 
 But : que deux façades voisines ne se ressemblent plus. À faire **avant** les objets de décor.
-Source : les 97 images de `Pictures\References\Batiments\la goulette` (vues le 31/12/2026). Photos jamais copiées ici, ni utilisées comme textures. Aucune marque ni nom de commerce dans le jeu.
+Source : les 112 images de `Pictures\References\Batiments\la goulette` (vues le 31/12/2026). Photos jamais copiées ici, ni utilisées comme textures. Aucune marque ni nom de commerce dans le jeu.
 
 État : liste relevée sur les images, rien de construit. Les nombres peuvent changer avec l'avis de l'utilisateur.
 
@@ -75,3 +75,18 @@ Créneaux à gradins sur frise bleue ; acrotère à balustres dans une fenêtre 
 ## 8. Différences au hasard dans le jeu
 
 Volet ouvert, fermé ou à moitié ; rideau ; carreau cassé ; climatiseur ; linge ; parabole ; coulures sous l'appui ; numéro peint ; affiches ; couleur reprise d'un seul côté de l'immeuble.
+
+## 9. Ajouts du 31/12 (15 images de plus)
+
+- **Fenêtres** : grille blanche à fers ondulés croisés, en saillie ; fenêtre d'escalier en claustra losange ; grande baie en demi-lune à barreaux ; baie d'angle courbe à vitres teintées turquoise ; petite fenêtre turquoise à trois carreaux, cadre gris épais ; volet bombé à cadre cintré ; volet bleu derrière grille à barres droites.
+- **Portes et portails** : portail bleu à deux vantaux bombés et volutes découpées (deux largeurs) ; portillon plein peint ; portail vert ajouré à cercles ; porte de service grise, imposte à fers ondulés.
+- **Murs de clôture** : claustra en X à disque central dans un cadre ; grille basse à volutes sur muret ; crête de tuiles vertes et grille à pointes courbes ; faïence en bande de chaque côté du portail ; coffrets d'eau et d'électricité, boîte aux lettres.
+- **Balcons** : colonnes doubles à chapiteau et garde-corps bombé ; loggia à balustres et mur carrelé ; balustres sur bande de tuiles rouges ; balcon courbe à volutes noires.
+- **Toits et maisons** : pavillon ancien à toit de tuiles et débord sur jambes de bois ; escalier extérieur à garde-corps quadrillé ; auvent de béton incliné ; bande de tuiles bleues.
+- **Chantiers** : ossature à deux niveaux ouverte ; façade à moitié en brique, enduit arrêté net.
+- **Rue** : arceaux de trottoir, avaloir à grille, bordure rouge et blanche écaillée, panneau de direction, bornes jaunes.
+
+## Argent (dossier `dinars`)
+
+Repris : les couleurs par valeur (5 vert, 10 bleu, 20 rouge, 50 ocre), les thèmes (aqueduc, poteries, arcades), les pièces à douze côtés et à deux métaux.
+Pas repris : portraits, nom de la banque, armoiries, dessin exact. La monnaie du jeu reste inventée.

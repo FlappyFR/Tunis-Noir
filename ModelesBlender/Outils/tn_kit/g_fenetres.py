@@ -229,6 +229,9 @@ STYLES = [
     ("BrownFrench", st_brown_french, ["PF"], ["french_window", "sliding", "aluminium", "eighties"], ("Intact",)),
     ("SunBarred", st_sun_barred, ["WM", "WL"], ["sliding", "grille", "sun", "security"], ("Intact",)),
 ]
+from . import g_fenetres2 as _f2                                          # deuxième relevé (photos rapprochées)
+
+STYLES += _f2.STYLES
 
 
 # --------------------------------------------------------------------------- #

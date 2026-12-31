@@ -164,59 +164,59 @@ def b_arrondi(mb, W=3.0, D_=1.1, r=0.55):
     p = [(0, 0), (0, -D_ + r)] + [(r - r * math.cos(PI / 2 * i / 6), -D_ + r - r * math.sin(PI / 2 * i / 6)) for i in range(1, 6)] + [(r, -D_), (W - r, -D_)] + \
         [(W - r + r * math.sin(PI / 2 * i / 6), -D_ + r - r * math.cos(PI / 2 * i / 6)) for i in range(1, 6)] + [(W, -D_ + r), (W, 0)]
     _dalle(mb, p, mat=MUR)
-    e = 0.10
-    n = len(p)
-    for i in range(n - 1):                                                     # allège pleine qui suit le contour
-        (x0, y0), (x1, y1) = p[i], p[i + 1]
-        if y0 == 0 and y1 == 0:
-            continue
-        L = math.hypot(x1 - x0, y1 - y0)
-        with mb.at(x0, y0, 0, rz=math.degrees(math.atan2(y1 - y0, x1 - x0))):
-            mb.box((-0.012, 0, 0), (L + 0.012, e, 0.75), MUR)
-            mb.box((-0.02, -0.02, 0.75), (L + 0.02, e + 0.02, 0.80), TRIM)
+    e, m = 0.10, 14
+    def tour(d):                                                               # le contour, rentré de d : un seul muret lisse, plus de pans raccordés
+        c = lambda i: PI / 2 * i / m
+        return [(d, 0.0), (d, -D_ * 0.25), (d, -D_ + r)] + [(r - (r - d) * math.cos(c(i)), -D_ + r - (r - d) * math.sin(c(i))) for i in range(1, m)] + [(r, -D_ + d), (W / 2, -D_ + d), (W - r, -D_ + d)] + \
+            [(W - r + (r - d) * math.sin(c(i)), -D_ + r - (r - d) * math.cos(c(i))) for i in range(1, m)] + [(W - d, -D_ + r), (W - d, -D_ * 0.25), (W - d, 0.0)]
+    mb.grid([[(x, y, z) for x, y in tour(e / 2)] for z in (0.0, 0.38, 0.75)], MUR, thick=e)
+    mb.grid([[(x, y, 0.775) for x, y in tour(d)] for d in (-0.02, e / 2, e + 0.02)], TRIM, thick=0.05)
+    p = tour(0.0)
     for z in (0.25, 0.40, 0.55):
-        mb.sweep([(x, y - 0.012 if y < -0.02 else y, z) for x, y in p[1:-1]], 0.016, "TN_Paint_Blue", seg=6)
-    mb.sweep([(x + (0.05 if x < W / 2 else -0.05), y + (0.05 if y < -0.1 else 0), 1.0) for x, y in p], 0.02, "TN_Metal_White", seg=8)
-    for q in p[1:-1:3]:
-        x, y = q[0] + (0.05 if q[0] < W / 2 else -0.05), q[1] + 0.05
+        mb.sweep([(x, y, z) for x, y in p[1:-1]], 0.016, "TN_Paint_Blue", seg=6)
+    mb.sweep([(x, y, 1.0) for x, y in tour(0.05)], 0.02, "TN_Metal_White", seg=8)
+    q_ = tour(0.05)
+    for x, y in q_[1:2] + q_[2:-2:5] + q_[-2:-1]:
         mb.tube((x, y, 0.8), (x, y, 1.0), 0.012, "TN_Metal_White", seg=6)
 
 
 def b_demi_lune(mb, R=0.95):
     """Balconnet en demi-lune à barreaux bombés."""
-    n = 14
+    n = 24
     p = [(R - R * math.cos(PI * i / n), -R * 0.85 * math.sin(PI * i / n)) for i in range(n + 1)]
-    _dalle(mb, p, -0.12, 0.0, TRIM)
-    q = [((x - R) * 0.86 + R, y * 0.86) for x, y in p]
-    _dalle(mb, q, -0.20, -0.12, TRIM)
-    q = [((x - R) * 0.6 + R, y * 0.6) for x, y in p]
-    _dalle(mb, q, -0.34, -0.20, TRIM)
+    _dalle(mb, [((x - R) * 0.985 + R, y * 0.985) for x, y in p], -0.05, 0.0, TRIM)
+    prof = [(0.975, -0.004), (1.0, -0.012), (1.0, -0.045), (0.985, -0.058), (0.955, -0.066), (0.95, -0.085), (0.955, -0.110), (0.935, -0.140), (0.89, -0.180), (0.80, -0.228), (0.67, -0.272), (0.50, -0.306), (0.36, -0.318), (0.34, -0.330), (0.18, -0.340)]
+    mb.grid([[((x - R) * k + R, y * k, z) for x, y in p] for k, z in prof], TRIM, thick=0.010)      # cul-de-lampe mouluré d'une seule courbe : plus de disques empilés
     c = [((x - R) * 0.95 + R, y * 0.95) for x, y in p]
     mb.sweep([(x, y, 1.0) for x, y in c], 0.022, D, seg=8)
     mb.sweep([(x, y, 0.06) for x, y in c], 0.010, D, seg=6)
     for x, y in c:
         dx, dy = (x - R) * 0.10, y * 0.13
         ventre = [math.sin(PI * (i / 9) ** 0.75) ** 1.4 for i in range(10)]                # ventre cintré d'un seul fer, plus de coudes
-        mb.sweep([(x + dx * v, y + dy * v, i / 9) for i, v in enumerate(ventre)], 0.0068, D, seg=6)
+        mb.sweep([(x + dx * v, y + dy * v, i / 9) for i, v in enumerate(ventre)], 0.0085, D, seg=6)
 
 
 def b_loggia(mb, W=3.0, D_=1.2, h=3.0):
     """Balcon entre deux joues pleines, arc surbaissé en façade."""
     slab_rect(mb, W, D_, MUR)
     for x in (0, W - 0.15):
-        mb.box((x, -D_, 0), (x + 0.15, 0, h), MUR)
+        mb.box((x, -D_ + 0.15, 0), (x + 0.15, 0, h), MUR)
     zi = h - 0.75
-    a = arc("Segment", W / 2, zi, W - 0.30, 12)
-    mb.slab([(0.15, h), (0.15, zi - 0.01)] + a[1:-1] + [(W - 0.15, zi - 0.01), (W - 0.15, h)], -D_, -D_ + 0.15, MUR)
-    mb.box((0, -D_, h), (W, 0, h + 0.12), MUR)
+    a = arc("Segment", W / 2, zi, W - 0.30, 20)
+    mb.slab([(0, 0), (0.15, 0), (0.15, zi - 0.01)] + a[1:-1] + [(W - 0.15, zi - 0.01), (W - 0.15, 0), (W, 0), (W, h + 0.12), (0, h + 0.12)], -D_, -D_ + 0.15, MUR)      # façade d'un seul tenant : montants, arc et rive sans joint
+    mb.box((0, -D_ + 0.15, h), (W, 0, h + 0.12), MUR)
     return [rail_anchor("RailFront", (0.15, -D_ + INSET, 0.015), "+X", W - 0.3)]
 
 
 def b_filant(mb, W=6.0, D_=0.9):
     slab_rect(mb, W, D_)
     drip_edge(mb, W, D_)
-    for x in (0.0, W / 2 - 0.075, W - 0.15):
-        mb.prism([(0, -0.6), (0, -SLAB), (-D_ * 0.8, -SLAB), (-D_ * 0.8, -0.24)], x, x + 0.15, MUR, plane="YZ")
+    n = max(2, round(W / 1.0))
+    for i in range(n + 1):                                                     # une console par mètre, dessous en quart de rond
+        x = i * (W - 0.15) / n
+        q, b = D_ * 0.8, -0.26
+        mb.prism([(0, -SLAB), (-q, -SLAB), (-q, b)] + [(-q + 0.05 + (q - 0.12) * math.sin(PI / 2 * k / 6), -0.53 + (0.53 + b) * math.cos(PI / 2 * k / 6)) for k in range(7)] + [(-0.07, -0.6), (0, -0.6)], x, x + 0.15, MUR, plane="YZ")
+        mb.box((x - 0.0 if i == 0 else x - 0.012, -q - 0.012, -SLAB - 0.035), (x + 0.15 + (0.012 if i < n else 0.0), 0, -SLAB), TRIM)
     return std_anchors(W, D_)
 
 
@@ -263,7 +263,14 @@ def b_jardiniere(mb, W=2.4, D_=1.0):
     mb.box((-0.03, -D_ - 0.32, -0.20), (W + 0.03, -D_ - 0.0, -0.12), MUR)
     for a, b in (((-0.03, -D_ - 0.32), (W + 0.03, -D_ - 0.24)), ((-0.03, -D_ - 0.08), (W + 0.03, -D_)), ((-0.03, -D_ - 0.24), (0.05, -D_ - 0.08)), ((W - 0.05, -D_ - 0.24), (W + 0.03, -D_ - 0.08))):
         mb.box((a[0], a[1], -0.12), (b[0], b[1], 0.30), MUR)
-    mb.box((0.05, -D_ - 0.24, -0.12), (W - 0.05, -D_ - 0.08, 0.24), "TN_Soil")
+    mb.box((0.05, -D_ - 0.24, -0.12), (W - 0.05, -D_ - 0.08, 0.22), "TN_Soil")
+    r = rnd_de("terreau")
+    mb.grid([[(0.05 + (W - 0.10) * k / 24, y, 0.235 + h_ * 0.05 + r.uniform(-0.012, 0.012)) for k in range(25)] for y, h_ in ((-D_ - 0.24, 0), (-D_ - 0.19, 1), (-D_ - 0.13, 1), (-D_ - 0.08, 0))], "TN_Soil")      # terreau bombé
+    for k in range(4):                                                         # tables en relief et trous d'écoulement : le bac se détache du mur
+        a, b = 0.08 + k * (W - 0.10) / 4, (k + 1) * (W - 0.10) / 4 - 0.02 + 0.06
+        for (u, v), (s, t) in (((a, -0.05), (b, -0.03)), ((a, 0.20), (b, 0.22)), ((a, -0.03), (a + 0.02, 0.20)), ((b - 0.02, -0.03), (b, 0.20))):
+            mb.box((u, -D_ - 0.3215, v), (s, -D_ - 0.315, t), TRIM, lod_max=1)
+        mb.cyl(((a + b) / 2, -D_ - 0.321, -0.085), ((a + b) / 2, -D_ - 0.312, -0.085), 0.011, "TN_Plastic_Black", seg=8, lod_max=0)
     return std_anchors(W, D_) + [ancre("Plantes", "planter", (0.05, -D_ - 0.16, 0.24), length=W - 0.1)]
 
 

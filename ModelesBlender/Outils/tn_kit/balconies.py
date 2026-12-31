@@ -129,7 +129,7 @@ def build_balconies(kit):
         for x0 in (0.0, W - 0.15):
             mb.box((x0, -D, -SLAB), (x0 + 0.15, 0, hh if covered else 1.1), "TN_WallPaint")
         if covered:
-            mb.box((0, -D - 0.05, hh), (W, 0, hh + 0.15), "TN_WallPaint_Accent")
+            mb.box((0, -D - 0.05, hh), (W, 0, hh + 0.15), "TN_WallPaint")
         add(f"SideFins{'Covered' if covered else ''}_W300_D100", mb,
             ["balcony", "fins"] + (["covered"] if covered else []),
             dict(width=W, depth=D, covered=covered),
@@ -145,11 +145,22 @@ def build_balconies(kit):
         drip_edge(mb, W, D)
         holes = []
         if kind == "Claustra":
-            n, s_ = 11, 0.14
-            g = (W - 0.5 - n * s_) / (n - 1)
-            for i in range(n):
-                for z in (0.4, 0.6):
-                    holes.append((0.25 + i * (s_ + g), z, s_, s_))
+            c, nx, nz = 0.19, 4, 2                                             # trois baies garnies de vrais claustras : anneau et croix dans chaque carreau
+            for i in range(3):
+                x0 = (W - 3 * nx * c) / 4 * (i + 1) + i * nx * c
+                holes.append((x0, 0.36, nx * c, nz * c))
+                for u in range(nx):
+                    for v in range(nz):
+                        cx, cz, q = x0 + (u + 0.5) * c, 0.36 + (v + 0.5) * c, c * 0.5
+                        for s in (-1, 1):
+                            for d in (-1, 1):                                  # quatre branches, arrêtées sur l'anneau
+                                mb.beam((cx + d * q * 0.52, -D + t / 2, cz + s * d * q * 0.52), (cx + d * q, -D + t / 2, cz + s * d * q), 0.070, 0.024, "TN_Plaster_Trim")
+                        R = [[(cx + k * math.cos(2 * math.pi * a / 12), y, cz + k * math.sin(2 * math.pi * a / 12)) for a in range(12)] for k, y in ((q * 0.78, -D + 0.022), (q * 0.78, -D + t - 0.022), (q * 0.55, -D + t - 0.022), (q * 0.55, -D + 0.022))]
+                        mb.raw([p for r in R for p in r], [(r * 12 + a, r * 12 + (a + 1) % 12, (r + 1) % 4 * 12 + (a + 1) % 12, (r + 1) % 4 * 12 + a) for r in range(4) for a in range(12)], ["TN_Plaster_Trim"] * 48)
+                for u in range(1, nx):                                         # joints entre les carreaux
+                    mb.box((x0 + u * c - 0.008, -D + 0.028, 0.36), (x0 + u * c + 0.008, -D + t - 0.028, 0.36 + nz * c), "TN_Plaster_Trim")
+                for v in range(1, nz):
+                    mb.box((x0, -D + 0.028, 0.36 + v * c - 0.008), (x0 + nx * c, -D + t - 0.028, 0.36 + v * c + 0.008), "TN_Plaster_Trim")
         mb.wall(W, holes, mat="TN_WallPaint", h=hm, t=t, y0=-D)
         mb.box((0, -D + t, 0), (t, 0, hm), "TN_WallPaint")
         mb.box((W - t, -D + t, 0), (W, 0, hm), "TN_WallPaint")

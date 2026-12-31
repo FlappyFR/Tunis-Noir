@@ -97,7 +97,17 @@ def pergola(mb, W=3.0, D_=2.5, h=2.4, couverture=None, mat="TN_Wood_White"):
         x = 0.05 + (W - 0.10) * i / n
         mb.box((x - 0.025, -D_ - 0.2, h + 0.14), (x + 0.025, 0.1, h + 0.24), mat)
     if couverture == "Reed":
-        mb.sheet(-0.1, W + 0.1, [(-D_ - 0.1 + (D_ + 0.15) * i / 5, h + 0.25) for i in range(6)], "TN_Reed", stepx=0.5, thick=0.015)
+        mb.sheet(-0.1, W + 0.1, [(-D_ - 0.1 + (D_ + 0.15) * i / 5, h + 0.25) for i in range(6)], "TN_Reed", stepx=0.5, thick=0.022)
+        r = rnd_de("cannes")                                                     # cannes qui dépassent, ligatures, quelques-unes soulevées
+        for i in range(56):
+            x = -0.08 + (W + 0.16) * i / 55 + r.uniform(-0.012, 0.012)
+            q = r.uniform(0.0, 0.10)
+            mb.cyl((x, -D_ - 0.10 - q, h + 0.262 - 0.25 * q), (x + r.uniform(-0.02, 0.02), -D_ + 0.05, h + 0.272), 0.0065, "TN_Reed", seg=5, lod_max=1)
+            if i % 7 == 3:
+                mb.cyl((x, -D_ * r.uniform(0.5, 0.9), h + 0.280), (x + r.uniform(-0.12, 0.12), 0.03, h + 0.285 + r.uniform(0, 0.02)), 0.007, "TN_Reed", seg=5, lod_max=1)
+        for k in range(4):
+            y = -D_ + 0.05 + k * (D_ - 0.1) / 3
+            mb.box((-0.1, y - 0.012, h + 0.274), (W + 0.1, y + 0.012, h + 0.284), "TN_Rope", lod_max=1)
     elif couverture == "Toile":
         toile(mb, 0.0, W, [(0.05, h + 0.27), (-D_ * 0.33, h + 0.25), (-D_ * 0.66, h + 0.25), (-D_ - 0.1, h + 0.27)], "TN_Fabric_White", creux=0.05, appuis=[i / n for i in range(n + 1)])
 
@@ -109,12 +119,20 @@ def treille(mb, W=3.0, D_=2.5, h=2.3):
             mb.tube((x, y, 0), (x, y, h), 0.025, "TN_Metal_Green", step=0.6)
     for y in (-D_ + 0.03, -0.03):
         mb.tube((0, y, h), (W, y, h), 0.02, "TN_Metal_Green", step=0.6)
-    for i in range(7):
+    for x in (0.03, W - 0.03):                                                 # longerons, contrefiches, platines : la treille se tient
+        mb.tube((x, -D_, h - 0.03), (x, 0, h - 0.03), 0.018, "TN_Metal_Green", step=0.6)
+        for y, s in ((-D_ + 0.03, 1), (-0.03, -1)):
+            mb.tube((x, y, h - 0.38), (x, y + s * 0.34, h - 0.03), 0.012, "TN_Metal_Green", step=0.8)
+            mb.box((x - 0.03 if x > 0.1 else 0.0, y - 0.03, 0), (x + 0.03 if x < W - 0.1 else W, y + 0.03, 0.008), "TN_Metal_Green", lod_max=1)
+    r = rnd_de("treille")
+    for i in range(7):                                                         # fils tendus, un peu détendus, tourillonnés au bout
         x = i * W / 6
-        mb.tube((x, -D_, h + 0.02), (x, 0, h + 0.02), 0.006, G, seg=4, step=0.8)
-    for i in range(1, 5):
-        y = -D_ * i / 5
-        mb.tube((0, y, h + 0.03), (W, y, h + 0.03), 0.004, G, seg=4, step=0.8)
+        c = r.uniform(0.004, 0.022)
+        mb.sweep([(x, -D_ * (1 - j / 6), h + 0.024 - c * math.sin(PI * j / 6)) for j in range(7)], 0.005, G, seg=4)
+    for i in range(1, 6):
+        y = -D_ * i / 6
+        c = r.uniform(0.004, 0.026)
+        mb.sweep([(W * j / 8, y, h + 0.030 - c * math.sin(PI * j / 8)) for j in range(9)], 0.004, G, seg=4)
     return [ancre("Vigne", "plant", (W / 2, -D_ / 2, h))]
 
 
@@ -123,8 +141,7 @@ def edicule(mb, W=2.4, D_=2.6, h=2.5, toit="Plat", porte="PlankOld"):
     from . import doors
     from .g_portes import STYLES
     x = (W - 0.8) / 2
-    for a, b in (((0, 0), (x, h)), ((x + 0.8, 0), (W, h)), ((x, 2.0), (x + 0.8, h))):
-        mb.box((a[0], 0, a[1]), (b[0], 0.2, b[1]), MUR)
+    mb.slab([(0, 0), (x, 0), (x, 2.0), (x + 0.8, 2.0), (x + 0.8, 0), (W, 0), (W, h), (0, h)], 0.0, 0.2, MUR)      # une seule façade percée : plus de joint de part et d'autre de la porte
     mb.box((0, 0.2, 0), (0.2, D_, h), MUR)
     mb.box((W - 0.2, 0.2, 0), (W, D_, h), MUR)
     mb.box((0.2, D_ - 0.2, 0), (W - 0.2, D_, h), MUR)
@@ -161,9 +178,13 @@ def chateau_eau(mb, mat="TN_Tank_Plastic", n=1, pied=True):
                 mb.box((a[0], a[1], z), (b[0], b[1], z + 0.05), D)
             z += 0.05
         with mb.at(x, 0, z):
-            mb.lathe([(0.50, 0), (0.52, 0.05), (0.52, 0.35), (0.50, 0.37), (0.52, 0.39), (0.52, 0.72), (0.50, 0.74), (0.52, 0.76), (0.50, 1.0), (0.30, 1.14), (0.22, 1.15), (0.22, 1.19), (0.0, 1.20)], mat, seg=18)
-        mb.tube((x + 0.5, 0, z + 0.08), (x + 0.66, 0, z + 0.08), 0.016, "TN_Plastic_White", seg=6)
-        mb.tube((x + 0.66, 0, z + 0.08), (x + 0.66, 0, 0), 0.016, "TN_Plastic_White", seg=6, step=0.5)
+            mb.lathe([(0.50, 0), (0.52, 0.05), (0.52, 0.35), (0.50, 0.37), (0.52, 0.39), (0.52, 0.72), (0.50, 0.74), (0.52, 0.76), (0.505, 0.98), (0.485, 1.03), (0.44, 1.075), (0.36, 1.115), (0.27, 1.14), (0.22, 1.15), (0.22, 1.155), (0.235, 1.157), (0.235, 1.185), (0.225, 1.195), (0.0, 1.20)], mat, seg=32)
+        q = -0.012 if i else 0.010                                                # sortie d'eau : écrou, vanne à papillon, coude, descente bridée ; jamais deux pareilles
+        mb.cyl((x + 0.50, 0, z + 0.08), (x + 0.545, 0, z + 0.08), 0.030, "TN_Plastic_Black", seg=6)
+        mb.sweep([(x + 0.52, 0, z + 0.08), (x + 0.625, 0, z + 0.08), (x + 0.652, 0, z + 0.068), (x + 0.660, 0, z + 0.040), (x + 0.660, q, (z + 0.04) * 0.5), (x + 0.660, 0, 0.0)], 0.016, "TN_Plastic_White", seg=8)
+        mb.cyl((x + 0.565, 0, z + 0.08), (x + 0.60, 0, z + 0.08), 0.022, "TN_Metal_Brass", seg=10)
+        mb.box((x + 0.560, -0.006, z + 0.104), (x + 0.606, 0.006, z + 0.110), "TN_Plastic_Red")
+        mb.sweep([(x - 0.12, -0.44, z + 1.02), (x - 0.12, -0.545, z + 1.02), (x - 0.12, -0.56, z + 0.99), (x - 0.12, -0.545, z + 0.45), (x - 0.12, -0.55, 0.02)], 0.010, "TN_Plastic_Black", seg=6)      # arrivée
 
 
 def cuve_beton(mb):
@@ -234,9 +255,9 @@ def lanterneau(mb, W=1.6, D_=2.2):
     for s in (0, 1):
         x0, x1 = (0.0, W / 2) if s == 0 else (W, W / 2)
         q = [(x0, 0, 0.375), (x0, D_, 0.375), (x1, D_, 0.375 + h), (x1, 0, 0.375 + h)]
-        brut(mb, q + [(a, b, c + 0.006) for a, b, c in q], [(3, 2, 1, 0), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)], "TN_Glass_Edge")
+        brut(mb, q + [(a, b, c + 0.006) for a, b, c in q], [(3, 2, 1, 0), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)], "TN_Glass")
     for y in (0.012, D_ - 0.018):                                              # pignons vitrés, montant au milieu
-        mb.slab([(0.03, 0.375), (W - 0.03, 0.375), (W / 2, 0.355 + h)], y, y + 0.006, "TN_Glass_Edge")
+        mb.slab([(0.03, 0.375), (W - 0.03, 0.375), (W / 2, 0.355 + h)], y, y + 0.006, "TN_Glass")
         mb.box((W / 2 - 0.015, y - 0.01, 0.36), (W / 2 + 0.015, y + 0.016, 0.36 + h), "TN_Metal_White")
         mb.box((0.02, y - 0.01, 0.35), (W - 0.02, y + 0.016, 0.38), "TN_Metal_White")
 
@@ -316,15 +337,32 @@ def linge_fenetre(mb, w=1.6):
 
 
 def pigeonnier(mb):
-    mb.box((0, 0, 0.5), (1.6, 1.0, 1.7), "TN_Wood_Planks")
+    r = rnd_de("pigeonnier")
+    B_ = "TN_Wood_Planks"
+    mb.box((0.03, 0.03, 0.5), (1.57, 0.97, 1.68), "TN_Plastic_Black")            # l'ombre de l'intérieur, derrière les planches
+    trous = [(0.2 + i * 0.4, 0.8 + k * 0.45) for k in range(2) for i in range(4)]
+    z = 0.5
+    while z < 1.69:                                                             # planches clouées à la main : largeurs inégales, jours, bouts de travers
+        h = min(1.70, z + r.uniform(0.085, 0.125))
+        a, b, y = r.uniform(-0.012, 0.004), 1.6 - r.uniform(-0.012, 0.004), r.uniform(0.0, 0.007)
+        coupes = [(x - 0.075, x + 0.075) for x, zt in trous if zt < h - 0.01 and zt + 0.17 > z + 0.01]
+        x = a
+        for c, d in sorted(coupes) + [(b, b)]:
+            if c > x:
+                mb.box((x, y, z + 0.004), (c, y + 0.03, h), B_)
+            x = max(x, d)
+        for X in (0.0, 1.57):
+            mb.box((X + r.uniform(0, 0.004), 0.03 + r.uniform(-0.01, 0.01), z + 0.004), (X + 0.03, 0.97 + r.uniform(-0.01, 0.01), h), B_)
+        mb.box((a, 0.97, z + 0.004), (b, 1.0, h), B_)
+        z = h
     for x in (0.08, 1.52):
         for y in (0.08, 0.92):
-            mb.box((x - 0.04, y - 0.04, 0), (x + 0.04, y + 0.04, 0.5), "TN_Wood_Planks")
-    for i in range(4):
-        for k in range(2):
-            x, z = 0.2 + i * 0.4, 0.8 + k * 0.45
-            mb.box((x - 0.08, -0.012, z), (x + 0.08, 0.0, z + 0.18), "TN_Plastic_Black")
-            mb.box((x - 0.11, -0.12, z - 0.03), (x + 0.11, 0.0, z - 0.01), "TN_Wood_Planks")
+            mb.box((x - 0.04, y - 0.04, 0), (x + 0.04, y + 0.04, 0.5), B_)
+    mb.box((0.0, 0.0, 0.46), (1.6, 1.0, 0.50), B_)
+    for n, (x, z) in enumerate(trous):                                          # planche d'envol sur deux tasseaux
+        mb.box((x - 0.11 + r.uniform(-0.01, 0.01), -0.12, z - 0.03), (x + 0.11, 0.0, z - 0.01), B_)
+        for s in (-0.07, 0.07):
+            mb.prism([(0.0, z - 0.03), (-0.09, z - 0.03), (0.0, z - 0.10)], x + s - 0.009, x + s + 0.009, B_, plane="YZ", lod_max=1)
     with mb.at(0, 0, 1.7, rx=8):
         mb.box((-0.1, -0.15, 0), (1.7, 1.15, 0.03), "TN_Corrugated_Old")
 
@@ -336,11 +374,14 @@ def antennes(mb):
     for z, L, rz in ((3.0, 1.3, 20), (2.3, 1.0, 140)):
         with mb.at(0, 0, z, rz=rz):
             mb.beam((-0.2, 0, 0), (L - 0.2, 0, 0), 0.02, 0.02, "TN_Alu_Frame")
+            mb.box((0.03, -0.045, -0.05), (0.13, 0.045, -0.012), "TN_Plastic_Black")                     # boîtier et câble
+            mb.sweep([(0.08, 0, -0.05), (0.05, 0.01, -0.12), (0.024, 0, -0.22), (0.022, 0, -0.75)], 0.004, "TN_Plastic_Black", seg=5)
+            mb.sweep([(0.08, -0.17, 0.012), (0.08, 0.17, 0.012), (0.08, 0.17, 0.045), (0.08, -0.17, 0.045)], 0.006, "TN_Alu_Frame", seg=5, closed=True)
             n = 9
             for i in range(n):
                 x = -0.15 + i * (L - 0.1) / n
                 q = 0.36 - 0.018 * i
-                mb.beam((x, -q, 0), (x, q, 0), 0.008, 0.008, "TN_Alu_Frame")
+                mb.cyl((x, -q, 0.012), (x + (0.03 if i == 6 else 0), q, 0.012 - (0.05 if i == 6 else 0)), 0.0065, "TN_Alu_Frame", seg=6)
     for k in range(3):
         a = 2 * PI * k / 3
         mb.tube((0, 0, 2.0), (0.9 * math.cos(a), 0.9 * math.sin(a), 0.02), 0.003, G, seg=4, step=2)
@@ -349,11 +390,16 @@ def antennes(mb):
 def bassine_terrasse(mb, kind):
     r = rnd_de(kind)
     if kind == "Parpaings":
-        for i in range(9):
-            with mb.at((i % 3) * 0.42 + r.uniform(-0.02, 0.02), 0, (i // 3) * 0.2, rz=r.uniform(-4, 4)):
-                mb.box((0, 0, 0), (0.4, 0.2, 0.2), "TN_Concrete")
-                for x in (0.06, 0.23):
-                    mb.box((x, -0.002, 0.04), (x + 0.11, 0.0, 0.16), "TN_Plastic_Black")
+        for i in range(9):                                                       # vrais parpaings creux : deux alvéoles traversantes, un cassé en haut
+            k = i // 3
+            casse = i == 8
+            with mb.at((i % 3) * 0.42 + r.uniform(-0.025, 0.025) + (0.05 if k == 1 else 0.0) * (i % 3 != 2), r.uniform(-0.012, 0.012), k * 0.2, rz=r.uniform(-5, 5)):
+                L = 0.27 if casse else 0.4
+                mb.box((0, 0, 0), (L, 0.2, 0.034), "TN_Concrete")
+                mb.box((0, 0, 0.166), (L - (0.05 if casse else 0), 0.2, 0.2), "TN_Concrete")
+                for a, b in ((0, 0.034), (0.183, 0.217)) + (() if casse else ((0.366, 0.4),)):
+                    mb.box((a, 0, 0.034), (b, 0.2, 0.166), "TN_Concrete")
+                mb.box((0.034, 0.15, 0.034), (L - 0.034, 0.165, 0.166), "TN_Concrete")
     elif kind == "Carreaux":
         for i in range(4):
             h = 0.08 + 0.09 * r.random() * 3

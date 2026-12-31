@@ -29,7 +29,7 @@ from mathutils import Matrix, Vector
 
 GLASS_T = 0.004
 BITE = 0.01
-CRACK = 0.0009                     # demi-largeur d'une fissure (visible à 3 m)
+CRACK = 0.0016                     # demi-largeur d'une fissure (visible à 3 m)
 STATES = ("Intact",)               # état des vitres posées dans les fenêtres / portes / vitrines
 FRACTURES = ("Cracked", "Shattered")
 IMPACTS = {"C": (0.5, 0.5), "UL": (0.27, 0.73), "UR": (0.73, 0.73), "LL": (0.27, 0.27), "LR": (0.73, 0.27)}
