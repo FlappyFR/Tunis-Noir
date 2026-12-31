@@ -216,7 +216,7 @@ public static class FabriqueAnimations
         if (!fiche.autre && place.clip != null && place.clip != clip) place = e.autre;
         place.clip = clip;
         place.source = fiche.source;
-        place.lien = fiche.source.StartsWith("LAFAN1") ? "https://github.com/ubisoft/ubisoft-laforge-animation-dataset" : "";
+        place.lien = fiche.source.StartsWith("LAFAN1") ? "https://github.com/ubisoft/ubisoft-laforge-animation-dataset" : fiche.source.StartsWith("Quaternius") ? "https://quaternius.com/packs/universalanimationlibrary.html" : "";
         place.provisoire = true;
         MesureAnimations.Mesurer(place);
     }

@@ -158,7 +158,7 @@ if __name__=='__main__':
     for r in R:
         if choix and r['geste'] not in choix: continue
         q,h,tr=fabriquer(r,P)
-        entetes.append(dict(geste=r['geste'],nom=r.get('nom',r['geste']),boucle=bool(r.get('boucle')),n=len(q),fps=60,source=("Poses clés faites pour le projet, départ LAFAN1 "+r['base'][0] if 'cles' in r else (f"CMU {r['prise'][4:]}" if r['prise'].startswith('cmu_') else f"LAFAN1 {r['prise']}")+f" {r['debut']}-{r['fin']}")+(' en miroir' if r.get('miroir') else ''),autre=bool(r.get('autre')),
+        entetes.append(dict(geste=r['geste'],nom=r.get('nom',r['geste']),boucle=bool(r.get('boucle')),n=len(q),fps=60,source=("Poses clés faites pour le projet, départ LAFAN1 "+r['base'][0] if 'cles' in r else (f"Quaternius UAL {r['prise'].split('_',1)[1]}" if r['prise'].startswith('ual') else f"CMU {r['prise'][4:]}" if r['prise'].startswith('cmu_') else f"LAFAN1 {r['prise']}")+f" {r['debut']}-{r['fin']}")+(' en miroir' if r.get('miroir') else ''),autre=bool(r.get('autre')),
             # grimper et descendre : place du bord (z, y) dans le trajet, et moments ou chaque main est posee dessus
             bord=r.get('bord',[]),mainGauche=r.get('appuis',{}).get('G',[]),mainDroite=r.get('appuis',{}).get('D',[])))
         tr=tr.copy(); tr[:,0]*=-1; tr[:,3]=-np.degrees(tr[:,3])
