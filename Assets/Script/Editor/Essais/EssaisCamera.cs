@@ -14,20 +14,20 @@ public static class EssaisCamera
     {
         await b.Placer(Vector3.zero);
         await b.Attendre(1f);
-        b.Egal("immobile : distance", b.Vue.Distance, 2.6f, 0.03f); b.Egal("immobile : champ", b.Oeil.fieldOfView, 55f, 0.3f);
+        b.Egal("immobile : distance", b.Vue.Distance, 2.2f, 0.03f); b.Egal("immobile : champ", b.Oeil.fieldOfView, 55f, 0.3f);
         b.Appuyer(Key.W); await b.Attendre(1.5f);
-        b.Egal("trot : distance", b.Vue.Distance, 3f, 0.03f); b.Egal("trot : champ", b.Oeil.fieldOfView, 58f, 0.3f);
+        b.Egal("trot : distance", b.Vue.Distance, 2.55f, 0.03f); b.Egal("trot : champ", b.Oeil.fieldOfView, 58f, 0.3f);
         b.Appuyer(Key.LeftShift);
         await b.Image(3);
         float d0 = b.Vue.Distance;
-        float t = await b.Jusqua(() => b.Vue.Distance > Mathf.Lerp(d0, 3.6f, 0.95f), 3f);
+        float t = await b.Jusqua(() => b.Vue.Distance > Mathf.Lerp(d0, 3.05f, 0.95f), 3f);
         b.Egal("s'éloigner prend 0,4 s", t, 0.4f, 0.12f);
         await b.Attendre(1f);
-        b.Egal("sprint : distance", b.Vue.Distance, 3.6f, 0.03f); b.Egal("sprint : champ", b.Oeil.fieldOfView, 64f, 0.3f);
+        b.Egal("sprint : distance", b.Vue.Distance, 3.05f, 0.03f); b.Egal("sprint : champ", b.Oeil.fieldOfView, 64f, 0.3f);
         b.ToutRelacher(); await b.Attendre(0.8f);
         await b.Taper(Key.LeftCtrl); await b.Attendre(1f);
-        b.Egal("accroupi : distance", b.Vue.Distance, 2.3f, 0.03f);
-        b.Egal("accroupi : hauteur du point", b.Oeil.transform.position.y - Mathf.Sin(10f * Mathf.Deg2Rad) * 2.3f, 1.10f, 0.04f);
+        b.Egal("accroupi : distance", b.Vue.Distance, 1.95f, 0.03f);
+        b.Egal("accroupi : hauteur du point", b.Oeil.transform.position.y - Mathf.Sin(10f * Mathf.Deg2Rad) * 1.95f, 1.10f, 0.04f);
         await b.Taper(Key.LeftCtrl);
         float cote = b.Joueur.transform.InverseTransformPoint(b.Oeil.transform.position).x;
         b.Vrai("par-dessus l'épaule droite", cote > 0.3f, cote.ToString("0.00"));
@@ -120,9 +120,9 @@ public static class EssaisCamera
         b.Appuyer(Key.W);
         await b.Jusqua(() => b.Pos.z > 60f, 5f);
         float x = Mathf.Abs(b.Joueur.transform.InverseTransformPoint(b.Oeil.transform.position).x);
-        b.Vrai("dans la ruelle : resserrée en y entrant", b.Vue.DansUneRuelle && b.Vue.Distance < 2.05f && x < 0.2f, $"distance {b.Vue.Distance:0.00}, décalage {x:0.00}");
+        b.Vrai("dans la ruelle : resserrée en y entrant", b.Vue.DansUneRuelle && b.Vue.Distance < 1.75f && x < 0.2f, $"distance {b.Vue.Distance:0.00}, décalage {x:0.00}");
         await b.Jusqua(() => b.Pos.z > 76f, 8f);
-        b.Egal("sortie de la ruelle : distance normale", b.Vue.Distance, 3f, 0.1f);
+        b.Egal("sortie de la ruelle : distance normale", b.Vue.Distance, 2.55f, 0.1f);
 
         // Mur collé à l'épaule droite : elle passe à gauche, et ne revient qu'après une seconde de place libre
         await b.Placer(new Vector3(0.1f, 0f, 62f));

@@ -27,10 +27,6 @@ public class PlayerVehicleInteraction : MonoBehaviour, IOccupant
     [Tooltip("Couches qui empêchent de sortir d'un côté (un mur, une autre voiture...).")]
     [SerializeField] private LayerMask obstacleLayers = ~0;
 
-    [Header("Affichage")]
-    [Tooltip("Affiche « E : monter » près d'une portière (texte provisoire, en attendant une vraie interface).")]
-    [SerializeField] private bool showPrompt = true;
-
     [Header("Geste rapide")]
     [Tooltip("Deux appuis en moins de ce temps : il se dépêche.")]
     [SerializeField] private float doubleAppui = 0.4f;
@@ -50,7 +46,6 @@ public class PlayerVehicleInteraction : MonoBehaviour, IOccupant
     private InputAction interactAction;
     private EnterableVehicle nearbyVehicle;
     private bool exitRequested;
-    private GUIStyle promptStyle;
     private CorpsConducteur seated;
     private EntreeSortie geste;
     private CommandesJoueur commandes;
@@ -479,21 +474,4 @@ public class PlayerVehicleInteraction : MonoBehaviour, IOccupant
         }
     }
 
-    private void OnGUI()
-    {
-        if (!showPrompt || Event.current.type != EventType.Repaint) return;
-
-        string text = null;
-        if (!IsInVehicle && !geste.Occupe && nearbyVehicle != null && !WeaponUsesInteract) text = "E : monter dans la voiture";
-        else if (IsInVehicle && exitRequested) text = "La voiture s'arrête...";
-        if (text == null) return;
-
-        if (promptStyle == null)
-        {
-            promptStyle = new GUIStyle(GUI.skin.box) { fontSize = 22, alignment = TextAnchor.MiddleCenter };
-            promptStyle.normal.textColor = Color.white;
-        }
-        var size = new Vector2(380f, 44f);
-        GUI.Box(new Rect((Screen.width - size.x) * 0.5f, Screen.height - size.y - 60f, size.x, size.y), text, promptStyle);
-    }
 }

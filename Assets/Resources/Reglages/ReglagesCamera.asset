@@ -13,27 +13,27 @@ MonoBehaviour:
   m_Name: ReglagesCamera
   m_EditorClassIdentifier: Assembly-CSharp::ReglagesCamera
   marche:
-    distance: 2.6
+    distance: 2.2
     hauteur: 1.55
     decalage: 0.45
     champ: 55
   trot:
-    distance: 3
+    distance: 2.55
     hauteur: 1.55
     decalage: 0.4
     champ: 58
   sprint:
-    distance: 3.6
+    distance: 3.05
     hauteur: 1.5
     decalage: 0.3
     champ: 64
   accroupi:
-    distance: 2.3
+    distance: 1.95
     hauteur: 1.1
     decalage: 0.45
     champ: 55
   auJuge:
-    distance: 2.2
+    distance: 1.9
     hauteur: 1.55
     decalage: 0.5
     champ: 55
@@ -43,22 +43,22 @@ MonoBehaviour:
     decalage: 0.5
     champ: 40
   aCouvert:
-    distance: 2.2
+    distance: 1.9
     hauteur: 1.45
     decalage: 0.6
     champ: 52
   suspendu:
-    distance: 3.2
+    distance: 2.7
     hauteur: 1.4
     decalage: 0
     champ: 58
   nage:
-    distance: 3.4
+    distance: 2.9
     hauteur: 0.6
     decalage: 0
     champ: 58
   sousLEau:
-    distance: 2.8
+    distance: 2.4
     hauteur: 0.6
     decalage: 0
     champ: 58
@@ -75,7 +75,7 @@ MonoBehaviour:
   debutTransparence: 0.8
   finTransparence: 0.4
   largeurRuelle: 1.8
-  distanceRuelle: 1.9
+  distanceRuelle: 1.6
   decalageRuelle: 0.15
   avanceRuelle: 2
   dureeEpaule: 0.25

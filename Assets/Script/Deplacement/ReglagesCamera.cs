@@ -25,16 +25,16 @@ public class ReglagesCamera : ScriptableObject
     }
 
     [Header("Une ligne par situation")]
-    public Ligne marche = new Ligne(2.6f, 1.55f, 0.45f, 55f);
-    public Ligne trot = new Ligne(3f, 1.55f, 0.40f, 58f);
-    public Ligne sprint = new Ligne(3.6f, 1.50f, 0.30f, 64f);
-    public Ligne accroupi = new Ligne(2.3f, 1.10f, 0.45f, 55f);
-    public Ligne auJuge = new Ligne(2.2f, 1.55f, 0.50f, 55f);
+    public Ligne marche = new Ligne(2.2f, 1.55f, 0.45f, 55f);
+    public Ligne trot = new Ligne(2.55f, 1.55f, 0.40f, 58f);
+    public Ligne sprint = new Ligne(3.05f, 1.50f, 0.30f, 64f);
+    public Ligne accroupi = new Ligne(1.95f, 1.10f, 0.45f, 55f);
+    public Ligne auJuge = new Ligne(1.9f, 1.55f, 0.50f, 55f);
     public Ligne enVisee = new Ligne(1.4f, 1.60f, 0.50f, 40f);
-    public Ligne aCouvert = new Ligne(2.2f, 1.45f, 0.60f, 52f);
-    public Ligne suspendu = new Ligne(3.2f, 1.40f, 0f, 58f);
-    public Ligne nage = new Ligne(3.4f, 0.60f, 0f, 58f);
-    public Ligne sousLEau = new Ligne(2.8f, 0.60f, 0f, 58f);
+    public Ligne aCouvert = new Ligne(1.9f, 1.45f, 0.60f, 52f);
+    public Ligne suspendu = new Ligne(2.7f, 1.40f, 0f, 58f);
+    public Ligne nage = new Ligne(2.9f, 0.60f, 0f, 58f);
+    public Ligne sousLEau = new Ligne(2.4f, 0.60f, 0f, 58f);
 
     [Header("Suivre")]
     [Tooltip("Retard à l'horizontale, en secondes.")] public float retardHorizontal = 0.08f;
@@ -52,7 +52,7 @@ public class ReglagesCamera : ScriptableObject
     [Tooltip("En dessous, le personnage devient peu à peu transparent.")] public float debutTransparence = 0.8f;
     [Tooltip("En dessous, le personnage disparaît.")] public float finTransparence = 0.4f;
     [Tooltip("Largeur d'une ruelle, en mètres : en dessous, la caméra se resserre.")] public float largeurRuelle = 1.8f;
-    public float distanceRuelle = 1.9f;
+    public float distanceRuelle = 1.6f;
     public float decalageRuelle = 0.15f;
     [Tooltip("La ruelle est mesurée aussi loin devant le personnage.")] public float avanceRuelle = 2f;
     [Tooltip("Changement d'épaule, en secondes.")] public float dureeEpaule = 0.25f;

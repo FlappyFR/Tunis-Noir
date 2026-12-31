@@ -61,6 +61,7 @@ public class PiedsIK : MonoBehaviour
     private float yBassin, vitesseBassin, yRacine, vitesseMontee;
     private Vector3 positionAvant;
     private bool initialise;
+    private float genoux; // 1 = debout à l'arrêt : les genoux restent au-dessus des pieds
 
     private void Awake()
     {
@@ -219,6 +220,8 @@ public class PiedsIK : MonoBehaviour
             enPlus = Mathf.Max(enPlus, (hanche.y - p.cible.y - hauteur) * contact * (verrou ? 1f : w));
         }
         Bassin -= Mathf.Min(enPlus, 0.2f);
+        bool tranquille = actif && moteur.Allure == Allure.Immobile && !moteur.EstAccroupi && animationCorps.PartEnMarche <= 0f && animationCorps.GesteEnCours == null && (etats == null || etats.Corps == null);
+        genoux = Mathf.MoveTowards(genoux, tranquille ? 1f : 0f, dt / 0.25f);
         if (actif) Bassin -= animationCorps.Amorti;
         corps.Bassin.position += Vector3.up * Bassin;
 
@@ -227,6 +230,7 @@ public class PiedsIK : MonoBehaviour
             var p = Pieds[c];
             var j = corps.Jambes[c];
             Quaternion rotation = j.bas.rotation;
+            if (genoux > 0f) GenouAuDessusDuPied(j, genoux);
             p.manque = Squelette.DeuxOs(j, p.cible, transform.forward + transform.up * 0.2f);
             if (p.Impose) rotation = transform.rotation * corps.Repos(j.bas);
             // Semelle parallèle au sol
@@ -235,6 +239,17 @@ public class PiedsIK : MonoBehaviour
             if (angle > 0.1f && !float.IsInfinity(axe.x)) rotation = Quaternion.AngleAxis(Mathf.Min(angle, corps.Reglages.inclinaisonPied) * w, axe) * rotation;
             j.bas.rotation = rotation;
         }
+    }
+
+    // Debout à l'arrêt, la jambe est presque tendue : dans l'animation, le sens du pli ne veut plus rien dire et le genou part d'un côté à l'autre.
+    // On le ramène dans le sens de la pointe du pied, en tournant la jambe sur elle-même.
+    private static void GenouAuDessusDuPied(Squelette.Membre j, float part)
+    {
+        Vector3 a = j.haut.position, axe = (j.bas.position - a).normalized, pli = Vector3.ProjectOnPlane(j.milieu.position - a, axe), voulu = Vector3.ProjectOnPlane(j.pointe.position - j.bas.position, axe);
+        if (pli.sqrMagnitude < 1e-8f || voulu.sqrMagnitude < 1e-6f) return;
+        Quaternion tour = Quaternion.AngleAxis(Vector3.SignedAngle(pli, voulu, axe) * part, axe), bas = j.bas.rotation;
+        j.haut.rotation = tour * j.haut.rotation;
+        j.bas.rotation = bas;
     }
 
     // Hauteur du sol qui porte le corps : le pied posé le plus bas. Le pied levé ne compte pas,
