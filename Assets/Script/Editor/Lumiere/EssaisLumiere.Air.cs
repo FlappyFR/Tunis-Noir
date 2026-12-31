@@ -28,7 +28,7 @@ public static partial class EssaisLumiere
         var g = new GameObject("Essai de l'air").transform; Vector3 p = SceneEssai.PieceSombre;
         try
         {
-            foreach (var (c, v) in new[] { (Ciel.GrandSoleil, 8000f), (Ciel.VentDeSable, 300f) }) { EssaisCiel.Mettre(c, 12f); await b.Image(3); b.Egal($"{c} : visibilité", 1.978f / RenderSettings.fogDensity, v, v * 0.35f); }
+            foreach (var (c, v) in new[] { (Ciel.GrandSoleil, 10000f), (Ciel.VentDeSable, 150f) }) { EssaisCiel.Mettre(c, 12f); await b.Image(3); b.Egal($"{c} : visibilité", 1.978f / RenderSettings.fogDensity, v, v * 0.35f); }
             // Un trou dans le mur de la pièce, face au soleil du soir (ouest)
             JeuNormal(true, 17.5f); await b.Image(5); var s = RenderSettings.sun.transform.forward;
             var trou = new GameObject("Trou").AddComponent<RayonDeJour>(); trou.transform.SetParent(g); trou.transform.SetPositionAndRotation(SceneEssai.CoinLumiere + new Vector3(3f, 2.2f, -6f), Quaternion.LookRotation(s)); (trou.force, trou.longueur) = (0.15f, 4f);

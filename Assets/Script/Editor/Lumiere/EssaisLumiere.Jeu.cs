@@ -47,7 +47,7 @@ public static partial class EssaisLumiere
             for (float t = 0f; t < 2f; t += Time.deltaTime) { p.Aller(garde, 0f, 1f, cote); await b.Image(); }
             b.Vrai("de dos : il ne remarque rien", guet.Fois == 0);
             for (float t = 0f; t < 3f && guet.Fois == 0; t += Time.deltaTime) { p.Aller(garde, 0f, 1f, -cote); await b.Image(); }
-            b.Vrai("de face : il remarque l'ombre sans voir le joueur", guet.Fois == 1 && recu == 1, $"{guet.Actuelle}");
+            b.Vrai("de face : il remarque l'ombre sans voir le joueur", guet.Fois == 1 && recu == 1, $"{guet.Actuelle}, ombre {OmbrePortee.Existe}, soleil entre les nuages {CielMeteo.Passe:0.00}");
             b.OuvrirPlanche(960, 540, 2, 1); b.PhotoMonde(garde + cote * 4f + Vector3.up * 3f, Vector3.Lerp(b.Pos, ou, 0.5f), 70f);
             float loin = Vector3.Distance(p.transform.position, ou); await b.Jusqua(() => Vector3.Distance(p.transform.position, ou) < 2.2f, 8f);
             b.Vrai("puis il vient vérifier", Vector3.Distance(p.transform.position, ou) < 2.2f, $"de {loin:0.0} à {Vector3.Distance(p.transform.position, ou):0.0} m, {guet.Actuelle}"); b.PhotoMonde(garde + cote * 4f + Vector3.up * 3f, Vector3.Lerp(b.Pos, ou, 0.5f), 70f); b.FermerPlanche("lum_ombre_trahit");
