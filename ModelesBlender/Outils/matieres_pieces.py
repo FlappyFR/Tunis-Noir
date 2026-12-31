@@ -30,7 +30,7 @@ J.update({"Concrete": ("trim", "Trim_Beton", "mineral"), "Plaster_Patch": ("trim
 # réglages propres à une clé : base, teinte, rugosité ajoutée, force de salissure
 PLUS = {
     "TN_Charbon": dict(rug=0.55), "TN_Metal_Gold": dict(teinte=(0.275, 0.212, 0.140), rug=0.10), "TN_Metal_Brass": dict(base="Trim_Metal_Nu", teinte=(0.66, 0.50, 0.27)), "TN_Fish": dict(base="Trim_Lisse", rug=-0.08),
-    "TN_Metal_Galva": dict(teinte=(0.80, 0.80, 0.79)), "TN_Alu_Frame": dict(teinte=(0.86, 0.86, 0.84), rug=0.02), "TN_Alu_Dark": dict(teinte=(0.20, 0.20, 0.205)), "TN_Metal_Dark": dict(teinte=(0.075, 0.075, 0.08)),
+    "TN_Metal_Galva": dict(teinte=(0.80, 0.80, 0.79)), "TN_Alu_Frame": dict(teinte=(0.86, 0.86, 0.84), rug=0.02), "TN_Alu_Anodized": dict(base="Trim_Metal_Nu", teinte=(0.13, 0.13, 0.135)), "TN_Alu_Dark": dict(teinte=(0.20, 0.20, 0.205)), "TN_Metal_Dark": dict(teinte=(0.075, 0.075, 0.08)),
     "TN_Plaster_Patch": dict(gain=1.18), "TN_Concrete": dict(gain=1.05), "TN_Wood_Dark": dict(gain=0.62), "TN_Wood_Raw": dict(gain=1.25), "TN_Plastic_White": dict(teinte=(0.88, 0.86, 0.80)),
     # rideaux et volets roulants : les lames sont de vraies tôles bombées, elles prennent la bande de leur matière (rouille aux creux, reflets le long de la lame)
     "TN_Shutter_Steel": dict(base="Trim_Metal_Nu"), "TN_Shutter_Steel_Yellow": dict(base="Trim_Metal_Peint", teinte=(0.78, 0.56, 0.18)), "TN_Shutter_Steel_Blue": dict(base="Trim_Metal_Peint", teinte=(0.20, 0.36, 0.55)), "TN_Shutter_Steel_White": dict(base="Trim_Metal_Peint"), "TN_Shutter_Rusty": dict(base="Trim_Rouille"),

@@ -1071,12 +1071,12 @@ RAIL_WoodTop_Seg050;RAIL;Nouveau;0,5;0,07;1,0002;0;1500;nouveau modèle de base,
 RAIL_DiamondScroll_Seg050;RAIL;Nouveau;0,5082;0,05;0,94;0;1500;nouveau modèle de base, photos rapprochées
 RAIL_DiscClaustra_Seg050;RAIL;Nouveau;0,5004;0,18;1,0;0;1500;nouveau modèle de base, photos rapprochées
 RAIL_BrickBalusters_Seg050;RAIL;Nouveau;0,5;0,2;1,0;0;1500;nouveau modèle de base, photos rapprochées
-BALC_CurvedScroll_W240_D095;BALC;Nouveau;2,5;1,007;1,201;0;1500;nouveau modèle de base, photos rapprochées
+BALC_CurvedScroll_W240_D095;BALC;Nouveau;9;9;9;0;1500;nouveau modèle de base, photos rapprochées
 BALC_TwinColumns_W300_D125;BALC;Nouveau;3,12;1,3106;3,96;0;1500;nouveau modèle de base, photos rapprochées
 GARAGE_Front_RedCorner_SH280x270;GARAGE;Nouveau;2,7999;0,4355;2,7204;0;2900;nouveau modèle de base, photos rapprochées
 GARAGE_Front_RedCorner_SW360x270;GARAGE;Nouveau;3,6006;0,4348;2,7205;0;2900;nouveau modèle de base, photos rapprochées
 GARAGE_Front_Carved_SH280x270;GARAGE;Nouveau;2,801;0,391;2,7007;0;2900;nouveau modèle de base, photos rapprochées
-GARAGE_Front_Bank_SW360x270;GARAGE;Nouveau;3,6004;0,9027;2,72;0;2900;nouveau modèle de base, photos rapprochées
+GARAGE_Front_Bank_SW360x270;GARAGE;Nouveau;9;9;9;0;2900;nouveau modèle de base, photos rapprochées
 GARAGE_Front_BlackTile_SH280x270;GARAGE;Nouveau;2,8;0,2656;2,7008;0;2900;nouveau modèle de base, photos rapprochées
 ROOF_Parapet_BalusterWindow_W200;ROOF;Nouveau;2,0;0,28;1,25;0;1500;nouveau modèle de base, photos rapprochées
 ROOF_Pergola_ConcreteStepped_W360;ROOF;Nouveau;4,3;3,24;2,94;0;1500;nouveau modèle de base, photos rapprochées
@@ -1086,3 +1086,11 @@ FACADE_Band_Cornice_RedTiles_W100;FACADE;Nouveau;1,0;0,4336;0,3534;0;1500;nouvea
 FACADE_Band_Cornice_RedTiles_W300;FACADE;Nouveau;3,0;0,4336;0,355;0;1500;nouveau modèle de base, photos rapprochées
 DET_Awning_ConcreteSloped_W180;DET;Nouveau;1,8;0,75;0,6;0;1500;nouveau modèle de base, photos rapprochées
 DET_Downpipe_MeterBox_H300;DET;Nouveau;0,686;0,227;3,0;0;1500;nouveau modèle de base, photos rapprochées
+FENCE_Wall_DiscCross_H152_W200;FENCE;Nouveau;2,0;0,26;1,52;0;1500;nouveau modèle de base, photos rapprochées
+FENCE_Wall_LowScrollGrille_W200;FENCE;Nouveau;2,005;0,26;1,435;0;1500;nouveau modèle de base, photos rapprochées
+FENCE_Wall_GreenRidge_H190_W200;FENCE;Nouveau;2,0;0,5248;1,953;0;1500;nouveau modèle de base, photos rapprochées
+STREET_Barrier_SidewalkHoop;STREET;Nouveau;0,93;0,13;0,824;0;1500;nouveau modèle de base, photos rapprochées
+STREET_Bollard_Yellow;STREET;Nouveau;0,24;0,24;0,935;0;1500;nouveau modèle de base, photos rapprochées
+STREET_Drain_KerbInlet;STREET;Nouveau;0,9;0,84;0,32;0;1500;nouveau modèle de base, photos rapprochées
+STREET_Kerb_RedWhite_W200;STREET;Nouveau;1,994;0,1581;0,15;0;1500;nouveau modèle de base, photos rapprochées
+STREET_Sign_Direction;STREET;Nouveau;2,28;0,0865;2,962;0;1500;nouveau modèle de base, photos rapprochées

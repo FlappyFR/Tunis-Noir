@@ -103,6 +103,7 @@ MATIERES = {
     "TN_Tile_Roof_Green": _m("M_Tile_Roof", "Roof_Glazed", (0.13, 0.42, 0.24), rug=0.35),
     "TN_Alu_Frame": _m("M_Aluminium", "Aluminium", (0.92, 0.92, 0.91), rug=0.4),
     "TN_Alu_Coffre": _m("M_Aluminium_Brut", "Aluminium", (0.80, 0.81, 0.82), rug=0.3),
+    "TN_Alu_Anodized": _m("M_Alu_Anodized", "Metal_Painted", (0.10, 0.10, 0.105), rug=0.4),
     "TN_Alu_Dark": _m("M_Aluminium_Dark", "Aluminium_Dark", (0.24, 0.24, 0.25), metal=0.7, rug=0.4),
     "TN_Glass": _m("M_Glass", None, (0.86, 0.91, 0.89), rug=0.02, alpha=0.12),
     "TN_Glass_Frosted": _m("M_Glass_Frosted", None, (0.88, 0.90, 0.90), rug=0.45, alpha=0.65),

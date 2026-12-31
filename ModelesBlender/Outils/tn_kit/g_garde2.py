@@ -102,28 +102,45 @@ def _nez(mb, p, W, D_, prof, mat):
 
 
 def b_courbe_volutes(mb, W=2.4, D_=0.95):
-    """Balcon courbe : dalle moulurée, garde-corps noir ventru à volutes entre les fers."""
-    p = _plan(W, D_)
-    mb.prism(p, -SLAB, 0.0, "TN_Concrete", plane="XY")
-    _nez(mb, p, W, D_, [(0.006, -SLAB - 0.03), (0.020, -SLAB), (0.045, -0.075), (0.050, -0.030), (0.030, 0.004)], TRIM)
-    q = [(W / 2 + (x - W / 2) * 0.95, y * 0.94) for x, y in p]
-    mb.sweep([(x, y, 1.0) for x, y in q], 0.021, D, seg=8)
+    """Balcon courbe : dalle moulurée, garde-corps noir à volutes entre les fers. Tout suit la même courbe, pas de travée droite."""
+    p = _plan(W, D_, 48)
+    mb.prism(p[::2], -SLAB, -0.004, "TN_Concrete", plane="XY")
+    k = lambda x, y, e: (W / 2 + (x - W / 2) * (1 + 2 * e / W), y * (1 + e / D_))
+    for m, prof in (("TN_Marble_White", [(0.030, -0.036), (0.052, -0.032), (0.058, -0.018), (0.052, -0.004), (0.030, 0.002), (-0.10, 0.002)]),      # dalle de marbre à nez rond
+                    ("TN_Paint_White", [(0.018, -0.100), (0.034, -0.098), (0.034, -0.036)]),                         # bandeau droit
+                    ("TN_Paint_White", [(-0.050, -SLAB - 0.055), (-0.046, -SLAB - 0.030), (-0.030, -0.128), (-0.004, -0.108), (0.018, -0.100)])):      # gorge dessous
+        mb.grid([[(*k(x, y, e), z) for x, y in p] for e, z in prof], m, entier=True)
+    for x in (W * 0.27, W * 0.73):                                             # consoles à deux courbes
+        c = [(0.0, -0.62), (-0.05, -0.62), (-0.085, -0.575), (-0.075, -0.52), (-0.10, -0.44), (-0.17, -0.36), (-0.29, -0.30), (-0.42, -0.275), (-0.50, -0.255), (-0.525, -0.215), (-0.50, -SLAB - 0.02), (0.0, -SLAB - 0.02)]
+        mb.prism(c, x - 0.065, x + 0.065, "TN_Paint_White", plane="YZ")
+        for s in (-1, 1):
+            mb.cyl((x + s * 0.065, -0.455, -0.225), (x + s * 0.075, -0.455, -0.225), 0.035, "TN_Paint_White", seg=14)
+    q = [(W / 2 + (x - W / 2) * 0.95, y * 0.94) for x, y in _plan(W, D_, 96)]
+    s = [0.0]
+    for a, b in zip(q, q[1:]):
+        s.append(s[-1] + math.hypot(b[0] - a[0], b[1] - a[1]))
+
+    def sur(d):                                                                 # point de la courbe à la distance d du mur
+        d = min(max(d, 0.0), s[-1])
+        i = max(1, next((n for n, v in enumerate(s) if v >= d), len(s) - 1))
+        u = (d - s[i - 1]) / max(1e-6, s[i] - s[i - 1])
+        return tuple(q[i - 1][c] + (q[i][c] - q[i - 1][c]) * u for c in (0, 1))
+    n = 9
+    e = s[-1] / n
+    mb.sweep([(*sur(s[-1] * i / 36), 1.0) for i in range(37)], 0.021, D, seg=8)
     for z in (0.07, 0.80):
-        mb.sweep([(x, y, z) for x, y in q], 0.009, D, seg=5)
-    for i in range(0, len(q), 2):
-        x, y = q[i]
+        mb.sweep([(*sur(s[-1] * i / 27), z) for i in range(28)], 0.009, D, seg=4)
+    for i in range(n + 1):
+        x, y = sur(i * e)
         mb.rod((x, y, 0.0), (x, y, 1.0), 0.014, 0.014, D)
-    for i in range(0, len(q) - 2, 2):                                          # une paire de volutes par travée, posée le long de la courbe
-        (x0, y0), (x1, y1) = q[i], q[i + 2]
-        L = math.hypot(x1 - x0, y1 - y0)
-        ux, uy = (x1 - x0) / L, (y1 - y0) / L
-        r = min(0.085, L * 0.40)
-        for zc, s in ((0.70 - r * 0.2, 1), (0.17 + r * 0.2, -1)):                # deux volutes par travée, reliées par un fer droit
-            mb.sweep([(x0 + ux * u, y0 + uy * u, z) for u, z in volute(L / 2, zc, r, s, 1.25, 90 * s, 20)], 0.0065, D, seg=4)
-        mb.sweep([(x0 + ux * L / 2, y0 + uy * L / 2, z) for z in (0.17 + r * 0.95, 0.70 - r * 0.95)], 0.0065, D, seg=4)
-        if L > 0.12:
-            k = min(0.085, L * 0.42)
-            mb.sweep([(x0 + ux * (L / 2 + k * math.cos(PI * a / 8)), y0 + uy * (L / 2 + k * math.cos(PI * a / 8)), 0.90 + k * math.sin(PI * a / 8)) for a in range(16)], 0.0060, D, seg=4, closed=True)
+        mb.box((x - 0.018, y - 0.018, 0.0), (x + 0.018, y + 0.018, 0.012), D)      # platine scellée
+    r, c = min(0.095, e * 0.36), min(0.086, e * 0.36)
+    for i in range(n):
+        m = (i + 0.5) * e
+        for zc, sg in ((0.70 - r * 0.2, 1), (0.17 + r * 0.2, -1)):
+            mb.sweep([(*sur(m + u), z) for u, z in volute(0.0, zc, r, sg, 1.15, 90 * sg, 28)], 0.0065, D, seg=4)
+        mb.sweep([(*sur(m), z) for z in (0.17 + r * 0.87, 0.70 - r * 0.87)], 0.0065, D, seg=4)
+        mb.sweep([(*sur(m + c * math.cos(2 * PI * a / 18)), 0.895 + c * math.sin(2 * PI * a / 18)) for a in range(18)], 0.0060, D, seg=4, closed=True)
 
 
 def b_colonnes(mb, W=3.0, D_=1.25, h=3.0):

@@ -56,8 +56,19 @@ def pergola_beton(mb, W=3.6, D_=2.6, h=2.5):
 def balcon_minaret(mb, R=1.55, r=0.95):
     """Balcon octogonal de minaret : encorbellement en trois rangs, dalle, garde-corps à panneaux ajourés. Fût de rayon r au centre."""
     O = lambda q: [(q * math.cos(math.radians(22.5 + 45 * i)), q * math.sin(math.radians(22.5 + 45 * i))) for i in range(8)]
-    for i, (q, z0, z1) in enumerate(((r + 0.14, 0.0, 0.14), (r + 0.30, 0.14, 0.30), (R - 0.06, 0.30, 0.46), (R + 0.04, 0.46, 0.60))):
-        mb.prism(O(q), z0, z1, BL if i % 2 else MUR, plane="XY")
+    a, b = r + 0.10, R - 0.16
+    prof = [(r + 0.05, 0.0), (r + 0.05, 0.045), (r + 0.085, 0.060), (r + 0.085, 0.085), (a, 0.095)]
+    prof += [(a + (b - a) * (1 - math.cos(math.pi / 2 * k / 7)), 0.095 + 0.245 * math.sin(math.pi / 2 * k / 7)) for k in range(1, 8)]      # gorge qui s'évase
+    prof += [(b + 0.03, 0.345), (b + 0.03, 0.375)] + [(b + 0.03 + 0.09 * math.sin(math.pi / 2 * k / 4), 0.465 - 0.09 * math.cos(math.pi / 2 * k / 4)) for k in range(1, 5)]
+    prof += [(R + 0.030, 0.470), (R + 0.040, 0.480), (R + 0.040, 0.585), (R + 0.028, 0.600)]
+    with mb.at(0, 0, 0, rz=22.5):
+        mb.lathe(prof, MUR, seg=8, smooth=False)
+    cc = math.cos(math.radians(22.5))
+    for i in range(8):                                                          # trois corbeaux par face, sous la gorge
+        with mb.at(0, 0, 0, rz=45 * i):
+            for k in (-1, 0, 1):
+                x, d = k * 0.27, a * cc
+                mb.prism([(-d, 0.11), (-d - 0.03, 0.11), (-d - 0.05, 0.16), (-d - 0.12, 0.215), (-d - 0.22, 0.27), (-(b + 0.02) * cc, 0.315), (-(b + 0.02) * cc, 0.345), (-d, 0.345)], x - 0.045, x + 0.045, BL, plane="YZ")
     z0, z1 = 0.60, 1.55
     co = math.cos(math.radians(22.5))
     for i in range(8):

@@ -2,7 +2,7 @@
 import math
 
 from . import windows
-from .aides import cadre, fer, volute
+from .aides import cadre, fer, rnd_de, volute
 from .garages import rot_about
 from .neuf import arc
 
@@ -121,7 +121,7 @@ def distributeur(asm, x, z0):
     G, N = "TN_Metal_Grey", "TN_Plastic_Black"
     a = asm.part("ATM", pivot=(x, 0.0, z0))
     W, H = 0.62, 1.02
-    a.rbox((x - W / 2, -0.030, z0), (x + W / 2, 0.02, z0 + H), G, r=0.030, seg=3)
+    a.rbox((x - W / 2, -0.030, z0), (x + W / 2, 0.02, z0 + H), G, r=0.030, seg=7)
     a.box((x - W / 2 + 0.03, 0.02, z0 + 0.03), (x + W / 2 - 0.03, 0.62, z0 + H - 0.03), G, lod_max=0)
     a.box((x - W / 2 + 0.05, -0.034, z0 + 0.50), (x + W / 2 - 0.05, -0.030, z0 + H - 0.06), N)
     a.prism([(-0.030, z0 + H - 0.05), (-0.150, z0 + H - 0.08), (-0.150, z0 + H - 0.06), (-0.030, z0 + H - 0.01)], x - W / 2 + 0.02, x + W / 2 - 0.02, G, plane="YZ")      # casquette
@@ -144,19 +144,33 @@ def distributeur(asm, x, z0):
     d.cyl((x + 0.20, -0.042, z0 + 0.16), (x + 0.20, -0.048, z0 + 0.16), 0.016, "TN_Metal_Galva", seg=14)
 
 
+def plaques(f, x0, x1, z0, z1, nx, nz, mat="TN_Marble_White", y=0.0):
+    """Parement agrafé : plaques posées une à une, joints creux de cinq millimètres, chacune à sa profondeur."""
+    r = rnd_de(f"plaques{x0:.2f}{z0:.2f}")
+    f.box((x0, y + 0.018, z0), (x1, 0.18, z1), "TN_Concrete")
+    dx, dz = (x1 - x0) / nx, (z1 - z0) / nz
+    for i in range(nx):
+        for k in range(nz):
+            f.box((x0 + i * dx + (0.0025 if i else 0), y + r.uniform(0.0, 0.0025), z0 + k * dz + (0.0025 if k else 0)), (x0 + (i + 1) * dx - (0.0025 if i < nx - 1 else 0), y + 0.020, z0 + (k + 1) * dz - (0.0025 if k < nz - 1 else 0)), mat)
+
+
 def d_banque(asm, w, h, state=None):
     """Banque : dalles de pierre, baies sombres étroites derrière des lames verticales, porte vitrée, distributeur."""
-    S, A = "TN_Stone_Tile", "TN_Alu_Dark"
+    A = "TN_Alu_Anodized"
     zt = h - 0.45
     x1, x2 = w * 0.36, w * 0.68                                                 # distributeur | porte | baie
     f = asm.part("ShopFront", collision=lambda: [((0, 0, 0), (x1, 0.2, h)), ((x2, 0, 0), (w, 0.2, h))])
     ax, az = x1 / 2, 0.72
-    for g, d in (((0, 0), (ax - 0.30, zt)), ((ax + 0.30, 0), (x1, zt)), ((ax - 0.30, 0), (ax + 0.30, az + 0.02)), ((ax - 0.30, az + 1.0), (ax + 0.30, zt))):
-        f.box((g[0], 0.0, g[1]), (d[0], 0.18, d[1]), S)
-    f.box((0, -0.05, zt), (w, 0.18, h), S)
+    a, b, z0, z1 = ax - 0.30, ax + 0.30, az + 0.02, az + 1.0
+    plaques(f, 0, a, 0, zt, 1, 5)
+    plaques(f, b, x1, 0, zt, 1, 5)
+    plaques(f, a, b, 0, z0, 1, 2)
+    plaques(f, a, b, z1, zt, 1, 1)
+    plaques(f, 0, w, zt, h - 0.045, 6, 1, y=-0.05)
+    f.box((0, -0.085, h - 0.045), (w, 0.18, h), "TN_Marble_White")              # couronnement en saillie
     f.box((0, -0.062, zt), (w, -0.05, zt + 0.035), A)
-    f.box((x2, 0.0, 0), (w, 0.18, 0.40), S)
-    f.box((x2, 0.0, 0.40), (x2 + 0.10, 0.18, zt), S)
+    plaques(f, x2, w, 0, 0.40, 2, 1)
+    plaques(f, x2, x2 + 0.10, 0.40, zt, 1, 4)
     distributeur(asm, ax, az)
     f.box((ax - 0.40, -0.20, az + 1.12), (ax + 0.40, 0.0, az + 1.15), A)        # petite marquise et sa réglette
     f.box((ax - 0.30, -0.15, az + 1.105), (ax + 0.30, -0.12, az + 1.12), "TN_Neon")
