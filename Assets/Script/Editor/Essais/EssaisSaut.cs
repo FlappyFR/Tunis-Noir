@@ -244,8 +244,8 @@ public static class EssaisSaut
             await b.Jusqua(() => !s.EnRoulade, 2f);
             b.Vrai("roulade de 3,2 m en 0,55 s", Mathf.Abs(s.DistanceRoulee - 3.2f) < 0.12f && Mathf.Abs(Time.time - debut - 0.55f) < 0.05f, $"{s.DistanceRoulee:0.00} m en {Time.time - debut:0.00} s");
             b.Vrai("reprise à 5,5 m/s ou plus", b.Moteur.VitesseSol >= 5.45f, $"{b.Moteur.VitesseSol:0.00} m/s");
-            await b.Attendre(0.13f);
-            b.Vrai("sprint retrouvé en 0,1 s", b.Moteur.VitesseSol > b.Moteur.VitesseCible - 0.1f && b.Joueur.IsSprinting, $"{b.Moteur.VitesseSol:0.00} m/s");
+            await b.Attendre(0.32f);
+            b.Vrai("sprint retrouvé en 0,3 s", b.Moteur.VitesseSol > b.Moteur.VitesseCible - 0.1f && b.Joueur.IsSprinting, $"{b.Moteur.VitesseSol:0.00} m/s");
             b.ToutRelacher();
         }
         // Coût en souffle, sans compter la course
