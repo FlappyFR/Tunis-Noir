@@ -136,7 +136,7 @@ def st_yellow(asm, w, h):
     """Encadrement épais couleur sable et grille droite : écoles et bâtiments publics."""
     casement(asm, w, h, 2, mat="TN_Wood_Green", sill=False)
     tr = asm.part("Trim", collision=None)
-    l, S = 0.24, "TN_Paint_Ochre"
+    l, S = 0.24, "TN_Paint_Sand"
     n = [(-l, -l), (w + l, -l), (w + l, h + l), (-l, h + l)]
     for q, y in ((l, -0.030), (l * 0.55, -0.050)):                              # deux ressauts
         for a, c in (((-q, 0), (0, h)), ((w, 0), (w + q, h)), ((-q, h), (w + q, h + q)), ((-q, -q), (w + q, 0))):

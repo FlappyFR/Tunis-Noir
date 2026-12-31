@@ -518,8 +518,9 @@ def build(kit):
 
 
 def build_volets(kit):
+    from .g_volets2 import VOLETS as deux
     from .neuf import teintes
-    build_family(kit, "Shutters", VOLETS, interior_depth=0.0, couleurs={
+    build_family(kit, "Shutters", VOLETS + deux, interior_depth=0.0, couleurs={
         "PersienneFlap": teintes("TN_Wood_Sky", "TN_Wood_Green", "TN_Wood_White", "TN_Wood_Brown", "TN_Wood_Red"),
         "CanvasBlind": teintes("TN_Fabric_Stripes", "TN_Fabric_Beige", "TN_Fabric_Green", "TN_Fabric_Blue", "TN_Fabric_White")})
     from .assembly import add_parties

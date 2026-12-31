@@ -516,7 +516,8 @@ def judas_sonnette(mb):
 
 def build(kit):
     garde, ho = doors.STYLES, doors.build
-    doors.STYLES = STYLES
+    from .g_portes2 import STYLES as deux
+    doors.STYLES = STYLES + deux
     try:
         doors.build(kit)
     finally:

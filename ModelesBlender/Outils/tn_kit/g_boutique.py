@@ -182,9 +182,11 @@ def table(mb, kind):
             d = 0.005 + (0.010 + pli) * t ** 0.8
             return (x + nx * d, y + ny * d, h - 0.004 - (0.235 + 0.075 * coin ** 1.5 + 0.006 * math.sin(k * 2 + u * 9)) * t)
         T_ = tours + tours[:1]
-        lig = [[bord(t, *q) for q in T_] for t in (1.0, 0.72, 0.42, 0.18, 0.04)]
-        lig.append([(x * 0.992, y * 0.992, h) for x, y, _, _ in T_])
-        mb.grid(lig, "TN_Fabric_Check", thick=0.0025)
+        for k in range(4):                                                      # un pan par côté : les carreaux tombent droit au lieu de filer en biais autour de la table
+            C = T_[k * n:(k + 1) * n + 1]
+            lig = [[bord(t, *q) for q in C] for t in (1.0, 0.72, 0.42, 0.18, 0.04)]
+            lig.append([(x * 0.992, y * 0.992, h) for x, y, _, _ in C])
+            mb.grid(lig, "TN_Fabric_Check", thick=0.0025)
         mb.grid([[(-W * 0.994 + 2 * W * 0.994 * i / 4, -W * 0.994 + 2 * W * 0.994 * j / 4, h) for i in range(5)] for j in range(5)], "TN_Fabric_Check", thick=0.0025)
     elif kind == "Longue":
         for x in (-0.75, 0.75):

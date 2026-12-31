@@ -163,12 +163,13 @@ def b_arrondi(mb, W=3.0, D_=1.1, r=0.55):
     """Balcon aux angles arrondis, trois filets (paquebot)."""
     p = [(0, 0), (0, -D_ + r)] + [(r - r * math.cos(PI / 2 * i / 6), -D_ + r - r * math.sin(PI / 2 * i / 6)) for i in range(1, 6)] + [(r, -D_), (W - r, -D_)] + \
         [(W - r + r * math.sin(PI / 2 * i / 6), -D_ + r - r * math.cos(PI / 2 * i / 6)) for i in range(1, 6)] + [(W, -D_ + r), (W, 0)]
-    _dalle(mb, p, mat=MUR)
     e, m = 0.10, 14
+    _dalle(mb, [(W / 2 + (x - W / 2) * (1 - 0.03 / W), y * (1 - 0.015 / D_)) for x, y in p], mat=MUR)
     def tour(d):                                                               # le contour, rentré de d : un seul muret lisse, plus de pans raccordés
         c = lambda i: PI / 2 * i / m
         return [(d, 0.0), (d, -D_ * 0.25), (d, -D_ + r)] + [(r - (r - d) * math.cos(c(i)), -D_ + r - (r - d) * math.sin(c(i))) for i in range(1, m)] + [(r, -D_ + d), (W / 2, -D_ + d), (W - r, -D_ + d)] + \
             [(W - r + (r - d) * math.sin(c(i)), -D_ + r - (r - d) * math.cos(c(i))) for i in range(1, m)] + [(W - d, -D_ + r), (W - d, -D_ * 0.25), (W - d, 0.0)]
+    mb.grid([[(x, y, z) for x, y in tour(0.012)] for z in (-SLAB, 0.0)], MUR, thick=0.024)      # nez de dalle lisse : les pans du polygone ne se voient plus
     mb.grid([[(x, y, z) for x, y in tour(e / 2)] for z in (0.0, 0.38, 0.75)], MUR, thick=e)
     mb.grid([[(x, y, 0.775) for x, y in tour(d)] for d in (-0.02, e / 2, e + 0.02)], TRIM, thick=0.05)
     p = tour(0.0)
@@ -752,5 +753,6 @@ def build(kit):
 
 def build_portes(kit):
     from .boundary import GATE_OPENINGS
-    build_family(kit, "Gates", PORTAILS, interior_depth=0.0, openings=GATE_OPENINGS)
+    from .g_portails2 import PORTAILS as deux
+    build_family(kit, "Gates", PORTAILS + deux, interior_depth=0.0, openings=GATE_OPENINGS)
     build_family(kit, "ShopFronts", DEVANTURES)

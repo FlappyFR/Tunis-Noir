@@ -748,8 +748,8 @@ def build(kit):
             f(f"Blocked_{kind}_{oid}", lambda mb, o=oid, k=kind: muree(mb, o, k), ["blocked", "infill", f"opening_{oid}"] + (["nappe"] if kind == "Sheet" else []),
               placement="opening_anchor", opening=oid, w=ouv(oid)[0], h=ouv(oid)[1], standing="pauvre", poids=0.5)
     c = Atelier(kit, "Claddings")
-    for nom, mat, e, autres in (("Slab", "TN_Stone_Cut", 0.03, ("TN_Granite", "TN_Marble_White", "TN_Marble_Dark", "TN_Stone_Cladding", "TN_Wood_Brown")), ("StoneRubble", "TN_Stone_Rubble", 0.08, ("TN_Brick_Old",)),
-                                ("Tiles", "TN_Tile_Facade", 0.02, ("TN_Tile_Deco", "TN_Tile_Deco_B", "TN_Tile_Deco_C", "TN_Tile_Deco_D", "TN_Tile_Blue", "TN_Tile_White", "TN_Tile_Sky", "TN_Wall_Roughcast"))):
+    for nom, mat, e, autres in (("Slab", "TN_Stone_Cut", 0.03, ("TN_Granite", "TN_Marble_White", "TN_Marble_Dark", "TN_Stone_Cladding", "TN_Wood_Brown", "TN_Stone_Tile")), ("StoneRubble", "TN_Stone_Rubble", 0.08, ("TN_Brick_Old", "TN_Wall_Stone_Bare", "TN_Wall_Hollow_Block", "TN_Wall_Worn")),
+                                ("Tiles", "TN_Tile_Facade", 0.02, ("TN_Tile_Deco", "TN_Tile_Deco_B", "TN_Tile_Deco_C", "TN_Tile_Deco_D", "TN_Tile_Blue", "TN_Tile_White", "TN_Tile_Sky", "TN_Wall_Roughcast", "TN_Tile_Black", "TN_Tile_Mosaic", "TN_Brick_Pink", "TN_Wall_Stucco", "TN_Wall_Ribbed", "TN_Wall_Red_Old"))):
         for W in (1.0, 3.0):
             c(f"{nom}_W{int(W * 100)}", lambda mb, W=W, m=mat, e=e: parement(mb, W, H, m, e), ["cladding", "module"], width=W, height=H, collision="none", couleurs=teintes(mat, *autres))
     for W in (1.0, 3.0):

@@ -247,9 +247,9 @@ def st_arched(asm, w, h):
     tr = asm.part("Trim", collision=None)
     r = w / 2
     from .neuf import bandeau_arc
-    bandeau_arc(tr, r, h - r, w, "Plein", 0.11, -0.040, 0.0, "TN_Plaster_Trim", n=20)
-    for x in (-0.115, w - 0.005):                                          # l'archivolte repose sur deux petites impostes
-        tr.box((x, -0.052, h - r - 0.055), (x + 0.12, 0.0, h - r), "TN_Plaster_Trim")
+    bandeau_arc(tr, r, h - r, w, "Plein", 0.08, -0.040, 0.0, "TN_Plaster_Trim", n=20)
+    for x in (-0.08, w - 0.005):                                          # l'archivolte repose sur deux petites impostes
+        tr.box((x, -0.052, h - r - 0.055), (x + 0.085, 0.0, h - r), "TN_Plaster_Trim")
     tr.slab([(r - 0.050, h - 0.004), (r + 0.050, h - 0.004), (r + 0.074, h + 0.14), (r - 0.074, h + 0.14)], -0.068, 0.0, "TN_Stone_Cut")      # clé d'un seul bloc, en avant de l'arc
     return dict(overhang_x=0.11, overhang_top=0.14)
 

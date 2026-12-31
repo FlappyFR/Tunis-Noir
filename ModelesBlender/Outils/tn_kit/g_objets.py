@@ -176,9 +176,11 @@ def liasse(mb, mat, n=6, h=0.011):
                 for q in range(k):
                     encre([(a + (b - a) * q / k, v0), (a + (b - a) * (q + 1) / k, v0), (a + (b - a) * (q + 1) / k, v1), (a + (b - a) * q / k, v1)], m, dz)
             val = VALEURS.get(mat, "10")
+            rect(-0.0705, -0.0335, 0.0705, 0.0335, mat, -0.0002)               # le papier est teinté sur toute la face
+            rect(0.0495, -0.0295, 0.0680, 0.0295, P, 0.0001)                   # bande claire du filigrane
             for s in (-1, 1):                                                  # filets du bord, bandes de couleur
-                rect(-0.068, min(s * 0.0295, s * 0.0310), 0.068, max(s * 0.0295, s * 0.0310))
-            rect(-0.068, -0.0295, -0.060, 0.0295)
+                rect(-0.068, min(s * 0.0295, s * 0.0310), 0.068, max(s * 0.0295, s * 0.0310), P)
+            rect(-0.068, -0.0295, -0.060, 0.0295, P)
             rect(0.034, -0.0295, 0.041, 0.0295)
             for k in range(9):                                                 # fil de sécurité argenté
                 rect(0.0455, -0.028 + k * 0.0064, 0.0480, -0.0246 + k * 0.0064, GA, 0.0002)
@@ -187,7 +189,7 @@ def liasse(mb, mat, n=6, h=0.011):
                 for q in range(9):
                     a, b = -0.058 + q * 0.010, -0.058 + (q + 1) * 0.010
                     s, t = (0.0018 * math.sin(e * 150 + k * 0.7) for e in (a, b))
-                    encre([(a, y + s), (b, y + t), (b, y + t + 0.0006), (a, y + s + 0.0006)])
+                    encre([(a, y + s), (b, y + t), (b, y + t + 0.0006), (a, y + s + 0.0006)], P)
             rect(-0.020, -0.0215, 0.032, 0.0215, P, 0.0002)                    # réserve claire et vignette, propre à chaque valeur
             E = 0.0004
             if val == "5":                                                     # aqueduc : piles, arcs, conduite
@@ -239,7 +241,7 @@ def monnaie(mb, mat, r, e, n=9, pans=0, coeur=None):
     q = rnd_de(f"monnaie{r}")
     for i in range(n):
         x, y = q.uniform(-0.018, 0.018), q.uniform(-0.028, 0.028)
-        with mb.at(x, y, 0.001 + (i // 4) * e * 1.15, rx=q.uniform(-9, 9), ry=q.uniform(-9, 9), rz=q.uniform(0, 90)):
+        with mb.at(x, y, 0.001 + (i // 4) * e * 1.15, rx=q.uniform(-9, 9), ry=q.uniform(-9, 9), rz=37 * i):
             k = r * 0.66 if coeur else 0.0
             mb.lathe([(r * 0.96, 0), (r, e * 0.5), (r * 0.96, e), (r * 0.85, e), (r * 0.82, e * 0.80), (k, e * 0.80)], mat, seg=pans or 14, smooth=not pans, cap1=False)      # tranche bombée, listel relevé, champ creux
             if coeur:

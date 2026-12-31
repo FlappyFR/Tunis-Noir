@@ -3,7 +3,7 @@
 But : que deux façades voisines ne se ressemblent plus. À faire **avant** les objets de décor.
 Source : les 112 images de `Pictures\References\Batiments\la goulette` (vues le 31/12/2026). Photos jamais copiées ici, ni utilisées comme textures. Aucune marque ni nom de commerce dans le jeu.
 
-État : liste relevée sur les images, rien de construit. Les nombres peuvent changer avec l'avis de l'utilisateur.
+État au 31/12 : 10 matières scannées faites et vues, 11 fenêtres faites et vues (22 tailles), 4 volets, 6 portes et 3 portails écrits, à revoir en photo. Rien n’est encore noté par le juge.
 
 ## 1. Matières (elles comptent plus que les formes)
 

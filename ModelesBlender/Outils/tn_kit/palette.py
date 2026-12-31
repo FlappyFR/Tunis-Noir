@@ -18,6 +18,11 @@ def _j(src, id_, taille, neutre=False, k4=False, prof=0.2, rot=False, detoure=Fa
 PH, AC = "polyhaven", "ambientcg"
 JEUX = {
     # murs
+    "Wall_Worn": _j(PH, "worn_plaster_wall", 1.8, prof=0.8), "Wall_Stone_Bare": _j(PH, "plaster_stone_wall_02", 2.12, prof=3.0),
+    "Wall_Stucco": _j(PH, "white_stucco_02", 1.8, True, prof=0.5), "Wall_Ribbed": _j(PH, "ribbed_concrete_wall", 2.0, True, prof=2.5),
+    "Brick_Thin": _j(PH, "exterior_wall_cladding", 2.0, True, prof=0.8), "Wall_Hollow_Block": _j(PH, "ribbed_block_wall", 1.9, prof=1.0),
+    "Wall_Red_Old": _j(PH, "red_plaster_weathered", 2.0, prof=0.3), "Tile_Mosaic": _j(PH, "rounded_square_tiled_wall", 2.0, prof=0.3),
+    "Stone_Tile": _j(PH, "stone_tile_wall", 2.0, True, prof=0.3), "Wood_Crackled": _j(PH, "wood_peeling_paint_weathered", 0.76, prof=0.1, rot=True),
     "Wall_Plaster": _j(AC, "Plaster001", 2.0, True, True, 0.4),
     "Wall_Plaster_Accent": _j(AC, "Plaster007", 2.4, True, True, 0.4),
     "Wall_Peeling": _j(PH, "cracked_concrete_wall", 1.6, False, True, 1.0),
@@ -130,6 +135,13 @@ MATIERES = {
     "TN_Wall_Blue_Grey": _m("M_Wall_Blue_Grey", "Wall_Plaster_Accent", (0.53, 0.63, 0.70), rug=0.85),
     "TN_Wall_Peeling": _m("M_Wall_Peeling", "Wall_Peeling", rug=0.9),
     "TN_Wall_Damaged": _m("M_Wall_Damaged", "Wall_Damaged", rug=0.9),
+    # deuxième relevé de matières (docs/VARIETE_BATIMENTS.md)
+    "TN_Wall_Worn": _m("M_Wall_Worn", "Wall_Worn", rug=0.9), "TN_Wall_Stone_Bare": _m("M_Wall_Stone_Bare", "Wall_Stone_Bare", rug=0.92),
+    "TN_Wall_Stucco": _m("M_Wall_Stucco", "Wall_Stucco", (0.86, 0.79, 0.66), rug=0.92), "TN_Wall_Ribbed": _m("M_Wall_Ribbed", "Wall_Ribbed", (0.47, 0.42, 0.37), rug=0.9),
+    "TN_Brick_Pink": _m("M_Brick_Pink", "Brick_Thin", (0.70, 0.55, 0.48), rug=0.8), "TN_Wall_Hollow_Block": _m("M_Wall_Hollow_Block", "Wall_Hollow_Block", rug=0.93),
+    "TN_Wall_Red_Old": _m("M_Wall_Red_Old", "Wall_Red_Old", rug=0.9), "TN_Tile_Mosaic": _m("M_Tile_Mosaic", "Tile_Mosaic", rug=0.35),
+    "TN_Stone_Tile": _m("M_Stone_Tile", "Stone_Tile", (0.84, 0.77, 0.66), rug=0.4), "TN_Wood_Crackled": _m("M_Wood_Crackled", "Wood_Crackled", rug=0.8),
+    "TN_Tile_Black": _m("M_Tile_Black", "Tile_White", (0.035, 0.035, 0.04), rug=0.15), "TN_Paint_Sand": _m("M_Paint_Sand", "Plaster_Trim", (0.86, 0.74, 0.50), rug=0.8),
     "TN_Wall_Roughcast": _m("M_Wall_Roughcast", "Wall_Roughcast", (0.92, 0.89, 0.82), rug=0.9),
     "TN_Paint_Blue": _m("M_Paint_Blue", "Plaster_Trim", (0.09, 0.30, 0.62), rug=0.7),
     "TN_Paint_Red": _m("M_Paint_Red", "Plaster_Trim", (0.70, 0.09, 0.08), rug=0.7),

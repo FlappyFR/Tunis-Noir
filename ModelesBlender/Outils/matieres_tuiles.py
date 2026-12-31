@@ -15,6 +15,11 @@ LUM = np.array([0.2126, 0.7152, 0.0722], F)
 # nom -> (source, taille m, profondeur mm, rugosité moyenne ou None, neutre, réglages)
 T = {
     "Brick": ("Tas_Brique_Stries", 0.9, 9, 0.90, 0, dict(brique=1)), "Brick_Old": ("Anc_Brick_Old", 1.2, 16, None, 0, dict(sat=0.7)),
+    "Wall_Worn": ("worn_plaster_wall", 1.8, 9, None, 0, dict(sat=0.6)), "Wall_Stone_Bare": ("plaster_stone_wall_02", 2.12, 40, None, 0, {}),
+    "Wall_Stucco": ("white_stucco_02", 1.8, 6, 0.92, 1, {}), "Wall_Ribbed": ("ribbed_concrete_wall", 2.0, 30, 0.90, 1, {}),
+    "Brick_Thin": ("exterior_wall_cladding", 2.0, 8, 0.82, 1, {}), "Wall_Hollow_Block": ("ribbed_block_wall", 1.9, 12, None, 0, dict(sat=0.45)),
+    "Wall_Red_Old": ("red_plaster_weathered", 2.0, 4, None, 0, {}), "Tile_Mosaic": ("rounded_square_tiled_wall", 2.0, 2.5, 0.35, 0, {}),
+    "Stone_Tile": ("stone_tile_wall", 2.0, 3, 0.45, 1, {}), "Wood_Crackled": ("wood_peeling_paint_weathered", 0.76, 1.5, 0.80, 0, {}),
     "Wall_Peeling": ("cracked_concrete_wall", 1.4, 9, None, 0, {}), "Wall_Damaged": ("damaged_plaster", 1.85, 14, None, 0, dict(sat=0.8)),
     "Stone_Rubble": ("Anc_Stone_Rubble", 2.0, 40, None, 0, dict(sat=0.8)), "Stone_Cladding": ("Anc_Stone_Cladding", 1.9, 12, None, 0, {}),
     "Marble_Dark": ("Anc_Marble_Dark", 1.6, 0.2, 0.24, 0, {}), "Granite": ("Anc_Granite", 1.0, 0.2, 0.32, 0, {}),
