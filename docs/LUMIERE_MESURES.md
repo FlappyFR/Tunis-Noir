@@ -61,3 +61,22 @@ Le budget est **dépassé** sur ce PC (carte graphique intégrée). Le processeu
 | Scène `Essai` presque vide, au volant | 12,92 → 14,21 ms | perte de 1,3 à 2 ms |
 
 La reconstruction a un prix fixe : elle fait perdre du temps dans une scène vide, et en gagner en ville. À l'œil, l'image à 67 % est plus propre que l'ancienne, sans lissage : le nom sur le coffre redevient lisible.
+
+## Le ciel (CIEL.md), 31 décembre 2026
+
+Mesuré dans l'éditeur, scène `Essai`, temps nuageux à 17 h. Temps de la carte graphique, sans puis avec.
+
+| Qualité | Nuages et leur ombre | Soleil, étoiles, voile, avions | Total | Budget |
+| --- | --- | --- | --- | --- |
+| Basse | 6,43 → 6,80 (+0,4) puis, refait, −0,1 et −0,2 | +0,0 à +0,2 | −0,1 à +0,6 | 0,3 : à la limite |
+| Moyenne | 6,58 → 7,02 (+0,44) | 6,81 → 6,95 (+0,14) | +0,6 | 0,6 : tenu, de justesse |
+| Haute | 7,05 → 7,25 (+0,20) | 6,72 → 7,14 (+0,41) | +0,6 | 1,2 : tenu |
+
+D'une mesure à l'autre, l'écart est d'environ 0,3 ms (d'autres programmes tournaient) : en qualité basse, le budget est plus petit que cet écart, on ne peut donc pas dire qu'il est tenu.
+
+## Toute la lumière, avenue, par niveau
+
+| Qualité | 9 h | 22 h | Budget |
+| --- | --- | --- | --- |
+| Basse | 1,84 | 3,07 | 2,5 : **dépassé la nuit** |
+| Moyenne | 1,28 | 5,13 | 5,7 : tenu |
