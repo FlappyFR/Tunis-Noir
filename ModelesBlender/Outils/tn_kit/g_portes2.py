@@ -184,7 +184,6 @@ def st_service_wave(asm, w, h):
         g, k = (a + b) / 2, (z0 + z1) / 2
         mb.raw([(a + 0.04, LY0 + 0.012, z0), (b - 0.04, LY0 + 0.012, z0), (b - 0.04, LY0 + 0.012, z1), (a + 0.04, LY0 + 0.012, z1), (g, LY0 - 0.004, k)], [(0, 1, 4), (1, 2, 4), (2, 3, 4), (3, 0, 4)], [M] * 4)
     mb.box((b - 0.10, LY0 - 0.030, 0.98), (b - 0.03, LY0, 1.12), D)              # serrure en applique et cadenas de renfort
-    mb.sweep([(b - 0.13, LY0, 1.30), (b - 0.13, LY0 - 0.04, 1.30), (b - 0.13, LY0 - 0.04, 1.44), (b - 0.13, LY0, 1.44)], 0.007, D, seg=6)
     return dict(leaves=1)
 
 

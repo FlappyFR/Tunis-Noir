@@ -22,8 +22,7 @@ def _bombe(leaves, mat, decor, fleche=0.24, plein=0.62):
             for u, v in ((a, a + c), (b - c, b)):
                 lf.slab([(u, 0.05), (v, 0.05), (v, haut(v)), (u, haut(u))], -0.02, 0.02, mat)
             X = [a + c + (b - a - 2 * c) * i / n for i in range(n + 1)]
-            for p, q in zip(X, X[1:]):
-                lf.slab([(p, haut(p) - c), (q, haut(q) - c), (q, haut(q)), (p, haut(p))], -0.02, 0.02, mat)
+            lf.grid([[(x, -0.02, haut(x) - c) for x in X], [(x, -0.02, haut(x)) for x in X]], mat, thick=0.04)
             for z in (0.05, plein):
                 lf.box((a + c, -0.018, z), (b - c, 0.018, z + 0.045), mat)
             lf.box((a + c, -0.004, 0.095), (b - c, 0.004, plein), mat)
@@ -56,7 +55,7 @@ def _volutes_bleues(mb, a, b, z0, haut, mat, p0, p1):
     cz, r = (z0 + zs) / 2, min(L / 4, (zs - z0) / 4) * 0.94
     for s in (-1, 1):
         for t in (-1, 1):
-            fer(mb, volute(cx + s * L * 0.25, cz + t * r * 1.03, r, s * t, 1.7, 90 * t), 0.024, mat, y=0.0, d=0.010)
+            fer(mb, volute(cx + s * L * 0.25, cz + t * r * 1.03, r, s * t, 1.7, 90 * t, 48), 0.024, mat, y=0.0, d=0.010, fin=0.35)
         mb.beam((cx + s * L * 0.25 + s * r, 0, cz), (b if s > 0 else a, 0, cz), 0.018, 0.012, mat)
         mb.beam((cx + s * (L * 0.25 - r), 0, cz), (cx + s * 0.06, 0, cz), 0.018, 0.012, mat)
     mb.slab([(cx - 0.075, cz), (cx, cz - 0.13), (cx + 0.075, cz), (cx, cz + 0.13)], -0.010, 0.010, mat)
@@ -73,12 +72,17 @@ def _volutes_bleues(mb, a, b, z0, haut, mat, p0, p1):
             mb.box((g[0], -0.012, g[1]), (d[0], -0.004, d[1]), mat)
 
 
+def _feuille(mb, a, b, z0, haut, y, e, mat):
+    """Tôle d'une seule pièce sous la courbe. Des sommets à l'intérieur : sinon tout est « bord » pour l'usure et la tôle rouille en entier."""
+    X = [a, a + 0.05] + [a + 0.05 + (b - a - 0.10) * i / 6 for i in range(1, 6)] + [b - 0.05, b]
+    mb.grid([[(x, y, z0) for x in X], [(x, y, z0 + 0.05) for x in X]] + [[(x, y, z0 + 0.05 + (haut(x) - z0 - 0.10) * k) for x in X] for k in (0.5, 1.0)] + [[(x, y, haut(x) + 0.004) for x in X]], mat, thick=e, entier=True)
+
+
 def _losanges(mb, a, b, z0, haut, mat, p0, p1):
     """Tôle claire derrière des losanges allongés de fer noir."""
     N = 10
     X = [a + (b - a) * i / N for i in range(N + 1)]
-    for p, q in zip(X, X[1:]):
-        mb.slab([(p, z0), (q, z0), (q, haut(q) + 0.004), (p, haut(p) + 0.004)], 0.008, 0.012, "TN_Metal_Yellow")
+    _feuille(mb, a, b, z0, haut, 0.008, 0.004, "TN_Metal_White")
     n = max(2, round((b - a) / 0.24))
     g = (b - a) / n
     for i in range(n):
@@ -96,8 +100,7 @@ def _tole(mb, a, b, z0, haut, mat, p0, p1):
     """Portillon plein : tôle pliée en deux tables, trou de boîte aux lettres."""
     N = 10
     X = [a + (b - a) * i / N for i in range(N + 1)]
-    for p, q in zip(X, X[1:]):
-        mb.slab([(p, z0), (q, z0), (q, haut(q) + 0.004), (p, haut(p) + 0.004)], -0.004, 0.004, mat)
+    _feuille(mb, a, b, z0, haut, -0.004, 0.008, mat)
     q, e = 0.09, 0.020
     Y = [a + q + (b - a - 2 * q) * i / 8 for i in range(9)]
     fer(mb, [(a + q, z0 + q), (b - q, z0 + q)] + [(x, haut(x) - q) for x in Y[::-1]] + [(a + q, z0 + q)], e, mat, y=-0.009, d=0.010)

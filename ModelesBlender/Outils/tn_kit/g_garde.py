@@ -722,7 +722,8 @@ PORTAILS = [
 def build(kit):
     from .assembly import add_parties
     from .balconies import poteau
-    for style, fn, tags, (s, hh, mat) in RAILS:
+    from . import g_garde2 as g2
+    for style, fn, tags, (s, hh, mat) in RAILS + g2.RAILS:
         S, I = MB(), MB()
         fn(S, I)
         meta = dict(style=style, length=SEG, height=RH, tileable=True, max_stretch=0.2)
@@ -739,6 +740,8 @@ def build(kit):
     b("French_PF", b_francais, ["balcony", "french", "wrought"], opening="PF", w=1.4, h=2.2, collision="none")
     b("Corner_L200_D100", b_angle, ["balcony", "corner"], width=2.0, depth=1.0)
     b("Planter_W240_D100", b_jardiniere, ["balcony", "planter"], width=2.4, depth=1.0)
+    b("CurvedScroll_W240_D095", g2.b_courbe_volutes, ["balcony", "curved", "wrought", "identity"], width=2.4, depth=0.95)
+    b("TwinColumns_W300_D125", g2.b_colonnes, ["balcony", "curved", "balustrade", "columns", "entrance"], width=3.0, depth=1.25)
     m = Atelier(kit, "BoundaryWalls", etages="rdc")
     for nom, fn, tags in (("WhiteBlue_H160", m_bleu, ["identity"]), ("WaveTop_H150", m_vague, ["wave"]), ("BrickRaw_H180", m_brique, ["raw", "brick"]), ("Collapsed_H160", m_ruine, ["ruin"]),
                           ("Circles_H170", m_claustra, ["claustra"]), ("Zellige_H150", m_zellige, ["ceramic"]), ("ConcretePanels_H200", m_beton, ["precast", "tgm"])):
