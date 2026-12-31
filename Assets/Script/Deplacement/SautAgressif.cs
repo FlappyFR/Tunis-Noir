@@ -2,7 +2,7 @@ using UnityEngine;
 
 /// <summary>
 /// Deuxième appui sur saut en plein sprint : le corps plonge vers l'avant, roule sur l'épaule et reprend sa course (docs/DEPLACEMENT.md, partie 3).
-/// Sert aussi à la roulade automatique d'une chute de 3 à 5 m en courant.
+/// Sert aussi à la roulade automatique qui amortit une chute de plus de 2,5 m.
 /// </summary>
 [DefaultExecutionOrder(-6)] // juste après Saut
 [RequireComponent(typeof(Saut))]
@@ -20,7 +20,9 @@ public class SautAgressif : MonoBehaviour
     [SerializeField] private float distance = 3.2f;
     [SerializeField] private float duree = 0.55f, vitesseSortie = 5.5f, hauteurDuCorps = 1f;
     [Tooltip("Correction de la direction à la sortie, en degrés.")] [SerializeField] private float correctionSortie = 30f;
-    [Tooltip("Roulade automatique après une chute.")] [SerializeField] private float distanceChute = 4.1f, dureeChute = 0.84f, vitesseSortieChute = 4.6f;
+    [Tooltip("Roulade automatique après une chute.")] [SerializeField] private float distanceChute = 4.7f, dureeChute = 0.95f, vitesseSortieChute = 4.6f;
+    [Tooltip("En sortant d'une voiture, il est déjà lancé vers l'avant.")] [SerializeField] private float dureeDehors = 0.84f;
+    [Tooltip("La même, tombé sans élan : plus courte et moins vive.")] [SerializeField] private float distanceSansElan = 2.1f, vitesseSortieSansElan = 2.8f;
     [Tooltip("Un obstacle plus haut que cela est percuté de l'épaule. Plus bas, il s'appuie dessus.")] [SerializeField] private float obstacleBas = 1.1f;
 
     public float DelaiDoubleAppui => delaiDoubleAppui;
@@ -131,7 +133,7 @@ public class SautAgressif : MonoBehaviour
         moteur.ImposerVitesse(direction * Mathf.Max(vitesseVol * 0.5f, moteur.VitesseSol), moteur.VitesseVerticale);
         transform.rotation = Quaternion.LookRotation(direction);
         // Assez de place pour rouler ? Décidé tant qu'il peut encore ramener ses jambes
-        if (saut.TempsAvantLeSol > 0.18f && moteur.PrevoirReception(out Vector3 sol)) Plonge = PlaceLibre(sol, out _) >= distance;
+        if (saut.TempsAvantLeSol > 0.18f && moteur.PrevoirReception(out Vector3 sol)) Plonge = PlaceLibre(sol, direction, distance, out _) >= distance;
     }
 
     /// <summary>Retour au sol pendant le saut agressif (appelé par Saut).</summary>
@@ -140,7 +142,7 @@ public class SautAgressif : MonoBehaviour
         etats.Terminer(vol);
         finDuDernier = Time.time;
         if (hauteur >= moteur.Reglages.chuteEffondrement) { saut.SEffondrer(hauteur); return; }
-        float libre = PlaceLibre(transform.position, out RaycastHit obstacle);
+        float libre = PlaceLibre(transform.position, direction, distance, out RaycastHit obstacle);
         if (libre >= distance && Plonge && Rouler(Geste.RouladeReprise, hauteur)) return;
         if (libre < 1.1f && obstacle.collider != null)
         {
@@ -169,36 +171,53 @@ public class SautAgressif : MonoBehaviour
     }
 
     // Distance libre devant, à hauteur de roulade
-    private float PlaceLibre(Vector3 pieds, out RaycastHit obstacle)
+    private float PlaceLibre(Vector3 pieds, Vector3 sens, float longueur, out RaycastHit obstacle)
     {
         float r = moteur.Corps.radius * 0.9f;
         Vector3 bas = pieds + Vector3.up * (moteur.Reglages.marcheMaximum + r + 0.05f), haut = pieds + Vector3.up * Mathf.Max(moteur.Reglages.marcheMaximum + r + 0.05f, hauteurDuCorps - r);
-        return moteur.Capsule(bas, haut, r, direction, distance + 0.35f, out obstacle) ? obstacle.distance : distance + 0.35f;
+        return moteur.Capsule(bas, haut, r, sens, longueur + 0.35f, out obstacle) ? obstacle.distance : longueur + 0.35f;
     }
 
     // ------------------------------------------------------------------
     // La roulade
     // ------------------------------------------------------------------
 
+    // Sens et longueur de la roulade qui amortit une chute : dans l'élan s'il avance, droit devant lui sinon
+    private Vector3 SensDeChute => moteur.VitesseSol > 0.5f && Vector3.Angle(moteur.Vitesse, transform.forward) < 60f ? moteur.Vitesse.normalized : transform.forward;
+    private float PartDElan => Mathf.InverseLerp(1f, 5f, moteur.VitesseSol);
+    private float LongueurDeChute => Mathf.Lerp(distanceSansElan, distanceChute, PartDElan);
+
+    /// <summary>A-t-il la place d'amortir une chute en roulant, s'il se reçoit ici ? Rien devant lui, et du sol jusqu'au bout.</summary>
+    public bool PeutRouler(Vector3 pieds)
+    {
+        Vector3 sens = SensDeChute;
+        float loin = LongueurDeChute;
+        if (PlaceLibre(pieds, sens, loin, out _) < loin) return false;
+        for (int i = 1; i <= 3; i++)
+            if (!moteur.Rayon(pieds + sens * (loin * i / 3f) + Vector3.up * 1f, Vector3.down, 2.5f, out _)) return false; // un toit étroit, un balcon : il reste sur ses pieds
+        return true;
+    }
+
     /// <summary>Roule vers l'avant. Faux s'il n'y a pas la place.</summary>
     public bool Rouler(Geste geste, float hauteur)
     {
         bool reprise = geste == Geste.RouladeReprise;
-        direction = moteur.VitesseSol > 0.5f ? moteur.Vitesse.normalized : transform.forward;
-        if (!reprise && PlaceLibre(transform.position, out _) < distance) return false;
+        if (!reprise && !PeutRouler(transform.position)) return false;
+        direction = reprise ? (moteur.VitesseSol > 0.5f ? moteur.Vitesse.normalized : transform.forward) : SensDeChute;
         vitesseEntree = moteur.VitesseSol;
-        distanceVoulue = reprise ? distance : distanceChute;
+        distanceVoulue = reprise ? distance : LongueurDeChute;
         dureeVoulue = roulade.Duree = reprise ? duree : dureeChute;
-        sortie = reprise ? vitesseSortie : vitesseSortieChute;
+        sortie = reprise ? vitesseSortie : Mathf.Lerp(vitesseSortieSansElan, vitesseSortieChute, PartDElan);
         if (!etats.Demander(roulade)) return false;
         saut.Blesser(hauteur, 0.5f);
         DistanceRoulee = 0f;
         yawSortie = 0f;
+        // Après un plongeon, les mains sont déjà devant. Après une chute, les pieds touchent d'abord, puis il bascule sur les mains.
         corps.Jouer(geste, 0.1f, 1f, 0f);
+        float mainsA = reprise ? 0f : 0.36f;
         moteur.ChangerHauteur(hauteurDuCorps);
-        // Les mains touchent en premier, sur le vrai sol
-        mains.FixerAuSol(0, 0f, reprise ? 0.09f : 0.14f, 0.05f);
-        mains.FixerAuSol(1, 0.02f, reprise ? 0.09f : 0.14f, 0.05f);
+        mains.FixerAuSol(0, mainsA, reprise ? 0.09f : 0.14f, 0.05f);
+        mains.FixerAuSol(1, mainsA + 0.02f, reprise ? 0.09f : 0.14f, 0.05f);
         return true;
     }
 
@@ -207,18 +226,18 @@ public class SautAgressif : MonoBehaviour
     {
         direction = Vector3.ProjectOnPlane(vitesse, Vector3.up).normalized;
         float v = Vector3.ProjectOnPlane(vitesse, Vector3.up).magnitude;
-        if (v < 0.5f || PlaceLibre(transform.position, out _) < Mathf.Min(distance, 1.2f + v * 0.35f)) return false;
+        if (v < 0.5f || PlaceLibre(transform.position, direction, distance, out _) < Mathf.Min(distance, 1.2f + v * 0.35f)) return false;
         vitesseEntree = v;
-        dureeVoulue = roulade.Duree = dureeChute;
+        dureeVoulue = roulade.Duree = dureeDehors;
         sortie = Mathf.Clamp(v * 0.55f, 1.2f, vitesseSortieChute);
         distanceVoulue = Mathf.Max(1.8f, (v * 0.45f + sortie * 0.55f) * dureeVoulue);
         if (!etats.Demander(roulade)) return false;
         DistanceRoulee = 0f;
         yawSortie = 0f;
-        corps.Jouer(Geste.Roulade, 0.14f, 1f, 0.08f);
+        corps.Jouer(Geste.Roulade, 0.14f, 1f, 0.3f);
         moteur.ChangerHauteur(hauteurDuCorps);
-        mains.FixerAuSol(0, 0f, 0.14f, 0.05f);
-        mains.FixerAuSol(1, 0.02f, 0.14f, 0.05f);
+        mains.FixerAuSol(0, 0.06f, 0.14f, 0.05f);
+        mains.FixerAuSol(1, 0.08f, 0.14f, 0.05f);
         return true;
     }
 
@@ -260,6 +279,7 @@ public class SautAgressif : MonoBehaviour
         if (!moteur.PlaceDebout()) moteur.AccroupiVoulu = true;
         if (interrompue) { corps.FinirLeGeste(0.15f); return; }
         moteur.ImposerVitesse(transform.forward * sortie, moteur.VitesseVerticale);
+        moteur.GarderLElan(moteur.Reglages.elanApresRoulade);
         // Il sort sur le pied gauche et reprend sa course pendant que le buste finit de se redresser
         corps.FinirLeGeste(0.3f);
         corps.CalerLaPhase(0.02f);

@@ -118,10 +118,22 @@ public static class EssaisSaut
         b.ToutRelacher();
     }
 
+    // Après une roulade, sans toucher à rien : il avance encore de deux pas en ralentissant, puis s'arrête
+    private static async Awaitable Elan(Banc b, string nom, float minimum)
+    {
+        var agressif = b.Joueur.GetComponent<SautAgressif>();
+        await b.Jusqua(() => !agressif.EnRoulade, 2f);
+        Vector3 depart = b.Pos;
+        float v = b.Moteur.VitesseSol, t0 = Time.time, saccade = 0f, avant = v;
+        await b.Jusqua(() => { if (b.Moteur.SurSaLancee) saccade = Mathf.Max(saccade, (avant - b.Moteur.VitesseSol) / Mathf.Max(Time.deltaTime, 0.001f)); avant = b.Moteur.VitesseSol; return b.Moteur.VitesseSol < 0.02f; }, 3f);
+        float d = Vector3.Distance(depart, b.Pos);
+        b.Vrai(nom + " : il garde son élan, puis s'arrête", d > minimum && d < 3f && b.Moteur.VitesseSol < 0.02f, $"{d:0.00} m en {Time.time - t0:0.00} s, sorti à {v:0.0} m/s, freinage {saccade:0.0} m/s²");
+    }
+
     [Essai(G, 84)]
     public static async Awaitable Chutes(Banc b)
     {
-        foreach (var (plateforme, sprint, attendu, nom) in new[] { (1, false, 0f, "2 m"), (2, false, 12f, "4 m, sans élan"), (2, true, 6f, "4 m, en sprint (roulade)") })
+        foreach (var (plateforme, sprint, attendu, nom) in new[] { (1, false, 0f, "2 m"), (2, false, 6f, "4 m, sans élan (roulade)"), (2, true, 6f, "4 m, en sprint (roulade)") })
         {
             await b.Placer(Bord(plateforme, sprint ? 9f : 1.2f));
             float vie = b.Sante.PointsDeVie;
@@ -129,21 +141,36 @@ public static class EssaisSaut
             b.Appuyer(Key.W); if (sprint) b.Appuyer(Key.LeftShift);
             await b.Jusqua(() => !b.Moteur.AuSol, 3f);
             if (!sprint) b.Relacher(Key.W);
-            await b.Jusqua(() => b.Moteur.AuSol, 2f);
+            bool avantLeSol = false;
+            await b.Jusqua(() => { if (!b.Moteur.AuSol) avantLeSol |= b.Joueur.GetComponent<AnimationCorps>().GesteEnCours == Geste.Roulade; return b.Moteur.AuSol; }, 2f);
+            b.Vrai(nom + " : la roulade ne commence pas en l'air", !avantLeSol);
             await b.Image(2);
             bool roule = agressif.EnRoulade;
             b.Egal("dégâts d'une chute de " + nom, vie - b.Sante.PointsDeVie, attendu, 0.4f);
-            if (sprint) b.Vrai("roulade automatique", roule);
+            b.Egal("roulade automatique, " + nom, roule, plateforme == 2);
+            if (plateforme == 2 && !sprint) await Elan(b, "chute sans élan", 0.7f);
             if (sprint) { await b.Attendre(1.1f); b.Vrai("il reprend sa course", b.Moteur.VitesseSol > 5.5f && !agressif.EnRoulade, $"{b.Moteur.VitesseSol:0.0} m/s"); }
             b.ToutRelacher();
         }
-        // Sur ses pieds, sans élan : une main au sol
+        // Roulade de reprise, puis plus aucune touche
+        await b.Placer(new Vector3(-40f, 0f, 0f));
+        b.Appuyer(Key.W); b.Appuyer(Key.LeftShift); await b.Attendre(1f);
+        await b.Taper(Key.Space); await b.Attendre(0.08f); await b.Taper(Key.Space);
+        await b.Jusqua(() => b.Joueur.GetComponent<SautAgressif>().EnRoulade, 2f);
+        b.ToutRelacher();
+        await Elan(b, "roulade en course", 1.5f);
+        // Pas la place de rouler : sur ses pieds, une main au sol
+        var mur = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        mur.transform.position = Bord(2, -2.8f);
+        mur.transform.localScale = new Vector3(5f, 12f, 0.4f); // trop haut pour qu'il s'y rattrape
+        Physics.SyncTransforms();
         await b.Placer(Bord(2, 0.6f)); b.Appuyer(Key.W); await b.Jusqua(() => !b.Moteur.AuSol, 2f); b.Relacher(Key.W);
         await b.Jusqua(() => b.Moteur.AuSol, 2f); await b.Attendre(0.5f); await b.FinImage();
         var main = b.Joueur.GetComponent<MainsIK>().Mains[1];
         var os = b.Joueur.GetComponent<Squelette>().Bras[1];
         b.Vrai("réception lourde : la main droite est posée au sol", main.Poids > 0.95f && main.Manque < 0.03f && os.pointe.position.y - b.Pos.y < 0.08f, $"poids {main.Poids:0.00}, manque {main.Manque * 100f:0.0} cm, doigts à {(os.pointe.position.y - b.Pos.y) * 100f:0.0} cm");
         await b.Attendre(1.2f);
+        Object.Destroy(mur);
         b.Vrai("puis il se relève", b.Etats.Corps == null);
         // Plus de 5 m
         await b.Placer(Bord(4, 0.6f)); b.Appuyer(Key.W); await b.Jusqua(() => !b.Moteur.AuSol, 2f); b.ToutRelacher();

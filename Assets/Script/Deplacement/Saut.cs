@@ -11,7 +11,7 @@ using UnityEngine;
 public class Saut : MonoBehaviour
 {
     [Tooltip("Plus vite que cela, il saute d'un pied sur l'autre. Sinon, à pieds joints.")] [SerializeField] private float vitesseSautCouru = 1.9f;
-    [Tooltip("Plus vite que cela, une chute de 3 à 5 m se finit en roulade.")] [SerializeField] private float vitesseRoulade = 5f;
+
 
     // Moment de l'animation « ReceptionLourde » où la main droite arrive au sol
     private const float mainAuSol = 0.52f;
@@ -214,8 +214,8 @@ public class Saut : MonoBehaviour
         }
 
         const float preparation = 0.26f, foulee = 0.16f;
-        bool lourde = moteur.HauteurDeDepart - sol.y >= moteur.Reglages.chuteSansDegat, roule = lourde && moteur.VitesseSol > vitesseRoulade;
-        bool rapide = !lourde && moteur.VitesseSol > vitesseSautCouru;
+        bool lourde = moteur.HauteurDeDepart - sol.y >= moteur.Reglages.chuteSansDegat, roule = Roule(moteur.HauteurDeDepart - sol.y, sol);
+        bool rapide = !lourde && !roule && moteur.VitesseSol > vitesseSautCouru;
         if (rapide && TempsAvantLeSol <= foulee) PoserLaFoulee();
         else if (aSaute && total < 0.95f) Suivre(gesteSaut, 0.12f, Mathf.Lerp(tDecollage, tFin, ecoule / total * (coureur ? 1f : 0.95f)));
         else if (TempsAvantLeSol > preparation)
@@ -228,8 +228,8 @@ public class Saut : MonoBehaviour
             // Les jambes cherchent le sol
             float p = 1f - TempsAvantLeSol / preparation;
             float chute = moteur.HauteurDeDepart - sol.y;
-            if (roule) Suivre(Geste.Roulade, 0.18f, 0f);
-            else if (!rapide)
+            // La roulade ne commence qu'au contact : en l'air, ce sont toujours les pieds qui arrivent en premier
+            if (!rapide)
             {
                 // Haut ou très haut : les jambes sont presque tendues au moment du contact, elles plient ensuite
                 var g = chute >= 1f ? Geste.ReceptionFlechie : Geste.ReceptionSouple;
@@ -237,6 +237,9 @@ public class Saut : MonoBehaviour
             }
         }
     }
+
+    // Assez haut pour devoir amortir, et la place de rouler devant lui
+    private bool Roule(float hauteur, Vector3 pieds) => hauteur >= moteur.Reglages.chuteRoulade && hauteur < moteur.Reglages.chuteEffondrement && agressif != null && agressif.PeutRouler(pieds);
 
     // En courant, il retombe sur un pied, déjà dans la foulée qui suit
     private void PoserLaFoulee()
@@ -300,7 +303,7 @@ public class Saut : MonoBehaviour
         Atterrir(hauteur, true);
     }
 
-    /// <summary>Réception normale. roulade : une chute de 3 à 5 m en courant se finit en roulade.</summary>
+    /// <summary>Réception normale. roulade : une chute de plus de 2,5 m se finit en roulade, s'il a la place.</summary>
     public void Atterrir(float hauteur, bool roulade)
     {
         var r = moteur.Reglages;
@@ -308,7 +311,7 @@ public class Saut : MonoBehaviour
         aSaute = false;
         etats.Terminer(etat);
         if (hauteur >= r.chuteEffondrement) { SEffondrer(hauteur); return; }
-        if (hauteur >= r.chuteSansDegat && roulade && agressif != null && moteur.VitesseSol >= vitesseRoulade && agressif.Rouler(Geste.Roulade, hauteur)) return;
+        if (roulade && Roule(hauteur, transform.position) && agressif.Rouler(Geste.Roulade, hauteur)) return;
 
         float degats = Blesser(hauteur, 1f);
         // Un saut demandé juste avant de toucher le sol part tout de suite

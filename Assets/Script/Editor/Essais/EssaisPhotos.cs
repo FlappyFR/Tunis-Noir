@@ -86,6 +86,21 @@ public static class EssaisPhotos
     [Essai("PhotosSaut", 403)] public static async Awaitable Chute2m(Banc b) => await Sauts(b, "chute_2m", new Vector3(108f, 2.02f, 6.2f), 0.3f, false, 0f, 16, 0.08f, Key.None);
     [Essai("PhotosSaut", 404)] public static async Awaitable Chute2mTrot(Banc b) => await Sauts(b, "chute_2m_trot", new Vector3(108f, 2.02f, 2f), 0.5f, false, 0f, 16, 0.07f, Key.None);
     [Essai("PhotosSaut", 405)] public static async Awaitable Chute4mRoulade(Banc b) => await Sauts(b, "chute_4m_roulade", new Vector3(116f, 4.02f, -4f), 0.8f, true, 0f, 24, 0.08f, Key.None);
+    [Essai("PhotosElan", 411)]
+    public static async Awaitable ElanApresRoulade(Banc b)
+    {
+        await b.Placer(new Vector3(116f, 4.02f, 6.4f));
+        if (b.Inventaire.CaseEnMain != 0) { b.Inventaire.Choisir(0); await b.Attendre(1f); }
+        b.Appuyer(Key.W); await b.Jusqua(() => !b.Moteur.AuSol, 3f); b.Relacher(Key.W);
+        await b.Film("elan_sans_course", 32, 0.075f, 90f, 4.6f, 8, 230, 0.9f, 34f);
+        await b.Placer(Vector3.zero);
+        b.Appuyer(Key.W); b.Appuyer(Key.LeftShift); await b.Attendre(1f);
+        await b.Taper(Key.Space); await b.Attendre(0.08f); await b.Taper(Key.Space);
+        await b.Jusqua(() => b.Joueur.GetComponent<SautAgressif>().EnRoulade, 2f);
+        b.ToutRelacher();
+        await b.Film("elan_course", 24, 0.075f, 90f, 4.6f, 8, 230, 0.9f, 34f);
+    }
+
     [Essai("PhotosSaut", 407)]
     public static async Awaitable Chute4mPres(Banc b)
     {

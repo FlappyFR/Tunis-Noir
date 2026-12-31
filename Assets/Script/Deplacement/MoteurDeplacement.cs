@@ -90,6 +90,23 @@ public class MoteurDeplacement : MonoBehaviour
     /// <summary>Résultat du dernier PrevoirReception : temps avant de toucher le sol.</summary>
     public float TempsPrevu { get; private set; }
 
+    /// <summary>Il avance encore sur sa lancée, sans ordre du joueur.</summary>
+    public bool SurSaLancee => dureeLancee > 0f;
+    private float dureeLancee, vitesseLancee;
+
+    /// <summary>Sans ordre du joueur, il s'arrêtera en douceur pendant ce temps au lieu de freiner sec. Le moindre ordre lui rend la main.</summary>
+    public void GarderLElan(float duree) => (dureeLancee, vitesseLancee) = VitesseSol > finDeLancee ? (duree, VitesseSol) : (0f, 0f);
+    private const float finDeLancee = 1f; // plus lent que cela, le dernier pas est l'arrêt normal
+
+    // La lancée s'arrête si le joueur commande, s'il vise, contre un mur ou devant un vide
+    private void SuivreLaLancee()
+    {
+        if (!SurSaLancee) return;
+        float arret = VitesseSol * VitesseSol / (2f * Reglages.freinage) + 0.35f;
+        if (DirectionVoulue.sqrMagnitude > 0.0001f || FaceVers != Vector3.zero || !AuSol || Glisse || contreUnMur || VitesseSol <= finDeLancee
+            || !Rayon(transform.position + transform.forward * arret + Vector3.up * 0.5f, Vector3.down, 0.5f + Reglages.marcheMaximum + 0.1f, out _)) dureeLancee = 0f;
+    }
+
     private CharacterController corps;
     private bool pilote;
     private Vector3 vitesse;
@@ -130,7 +147,7 @@ public class MoteurDeplacement : MonoBehaviour
     public void Arreter()
     {
         vitesse = Vector3.zero;
-        VitesseVerticale = Rotation = rotationLissee = tempsSansSol = 0f;
+        VitesseVerticale = Rotation = rotationLissee = tempsSansSol = dureeLancee = 0f;
         DirectionVoulue = Vector3.zero;
         EnDemiTour = Glisse = false;
         AuSol = true;
@@ -177,6 +194,7 @@ public class MoteurDeplacement : MonoBehaviour
         if (dt <= 0f) return;
 
         if (Pilote) return;
+        SuivreLaLancee();
         ChoisirAllure();
         ChangerDeHauteur(dt);
         SonderLeSol();
@@ -198,7 +216,8 @@ public class MoteurDeplacement : MonoBehaviour
 
         bool rapide = AllureVoulue == Allure.Sprint && Souffle.PeutSprinter && !SprintInterdit;
         Allure nouvelle;
-        if (!bouge) nouvelle = Allure.Immobile;
+        if (!bouge && SurSaLancee) nouvelle = EstAccroupi ? Allure.Accroupi : Allure.Trot;
+        else if (!bouge) nouvelle = Allure.Immobile;
         else if (EstAccroupi) nouvelle = rapide ? Allure.AccroupiRapide : Allure.Accroupi;
         else if (rapide && FaceVers == Vector3.zero) nouvelle = Allure.Sprint;
         else nouvelle = AllureVoulue == Allure.Marche ? Allure.Marche : Allure.Trot;
@@ -493,6 +512,7 @@ public class MoteurDeplacement : MonoBehaviour
     private float Rythme(float avant, float cible)
     {
         if (cible >= avant) return Reglages.acceleration;
+        if (SurSaLancee) return 2f * Mathf.Sqrt(vitesseLancee * avant) / dureeLancee; // vitesse = départ × (1 - t / durée)² : il freine de moins en moins
         // À bout de souffle : il ralentit jusqu'au trot en 0,5 s au lieu de freiner sec
         if (Souffle.Epuise && avant > Reglages.trot.vitesse && Allure == Allure.Trot)
             return (Reglages.sprint.vitesse - Reglages.trot.vitesse) / Mathf.Max(0.05f, Reglages.retourAuTrotEssouffle);

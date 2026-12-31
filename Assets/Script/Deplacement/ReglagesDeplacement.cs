@@ -79,6 +79,8 @@ public class ReglagesDeplacement : ScriptableObject
     [Tooltip("Correction de la trajectoire en l'air, en m/s².")] public float controleEnLair = 3f;
     public float vitesseChuteMaximum = 50f;
     [Tooltip("Chute à partir de laquelle on est blessé, en mètres.")] public float chuteSansDegat = 3f;
+    [Tooltip("Chute à partir de laquelle il roule pour amortir le choc, s'il a la place devant lui, en mètres.")] public float chuteRoulade = 2.5f;
+    [Tooltip("Après une roulade, sans ordre du joueur, il fait encore deux pas : il ralentit de plus en plus doucement, en ce temps, en secondes.")] public float elanApresRoulade = 1.7f;
     [Tooltip("Dégâts = ce nombre × (hauteur - 3)².")] public float degatsParMetreCarre = 12f;
     [Tooltip("Au-delà, le corps s'effondre.")] public float chuteEffondrement = 5f;
 
