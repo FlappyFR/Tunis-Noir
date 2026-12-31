@@ -758,4 +758,5 @@ def build_portes(kit):
     from .boundary import GATE_OPENINGS
     from .g_portails2 import PORTAILS as deux
     build_family(kit, "Gates", PORTAILS + deux, interior_depth=0.0, openings=GATE_OPENINGS)
-    build_family(kit, "ShopFronts", DEVANTURES)
+    from .g_devantures2 import DEVANTURES as front2
+    build_family(kit, "ShopFronts", DEVANTURES + front2)

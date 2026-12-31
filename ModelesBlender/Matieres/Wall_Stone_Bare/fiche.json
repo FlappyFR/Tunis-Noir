@@ -1,0 +1,32 @@
+{
+ "nom": "Wall_Stone_Bare",
+ "taille_m": [
+  2.12,
+  2.12
+ ],
+ "pixels": [
+  2048,
+  2048
+ ],
+ "pixels_par_m_2k": 966,
+ "profondeur_mm": 50.8,
+ "clarte": {
+  "moyenne": 132
+ },
+ "rugosite": {
+  "moyenne": 0.91,
+  "p5": 0.87,
+  "p95": 0.95
+ },
+ "cartes": [
+  "Couleur",
+  "Hauteur",
+  "Normal",
+  "Occlusion",
+  "Rugosite"
+ ],
+ "sources": [
+  "plaster_stone_wall_02"
+ ],
+ "note": ""
+}

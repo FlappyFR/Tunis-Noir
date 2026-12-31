@@ -1073,3 +1073,8 @@ RAIL_DiscClaustra_Seg050;RAIL;Nouveau;0,5004;0,18;1,0;0;1500;nouveau modèle de 
 RAIL_BrickBalusters_Seg050;RAIL;Nouveau;0,5;0,2;1,0;0;1500;nouveau modèle de base, photos rapprochées
 BALC_CurvedScroll_W240_D095;BALC;Nouveau;2,5;1,007;1,201;0;1500;nouveau modèle de base, photos rapprochées
 BALC_TwinColumns_W300_D125;BALC;Nouveau;3,12;1,3106;3,96;0;1500;nouveau modèle de base, photos rapprochées
+GARAGE_Front_RedCorner_SH280x270;GARAGE;Nouveau;2,7999;0,6454;2,7204;0;2900;nouveau modèle de base, photos rapprochées
+GARAGE_Front_RedCorner_SW360x270;GARAGE;Nouveau;3,6006;0,6454;2,7205;0;2900;nouveau modèle de base, photos rapprochées
+GARAGE_Front_Carved_SH280x270;GARAGE;Nouveau;2,801;0,391;2,7007;0;2900;nouveau modèle de base, photos rapprochées
+GARAGE_Front_Bank_SW360x270;GARAGE;Nouveau;3,6004;0,9027;2,72;0;2900;nouveau modèle de base, photos rapprochées
+GARAGE_Front_BlackTile_SH280x270;GARAGE;Nouveau;2,8;0,2656;2,7008;0;2900;nouveau modèle de base, photos rapprochées

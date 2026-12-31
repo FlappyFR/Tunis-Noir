@@ -1,0 +1,32 @@
+{
+ "nom": "Tile_Mosaic",
+ "taille_m": [
+  2.0,
+  2.0
+ ],
+ "pixels": [
+  2048,
+  2048
+ ],
+ "pixels_par_m_2k": 1024,
+ "profondeur_mm": 2.9,
+ "clarte": {
+  "moyenne": 119
+ },
+ "rugosite": {
+  "moyenne": 0.38,
+  "p5": 0.19,
+  "p95": 0.78
+ },
+ "cartes": [
+  "Couleur",
+  "Hauteur",
+  "Normal",
+  "Occlusion",
+  "Rugosite"
+ ],
+ "sources": [
+  "rounded_square_tiled_wall"
+ ],
+ "note": ""
+}

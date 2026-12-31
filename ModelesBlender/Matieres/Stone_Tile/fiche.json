@@ -1,0 +1,33 @@
+{
+ "nom": "Stone_Tile",
+ "taille_m": [
+  2.0,
+  2.0
+ ],
+ "pixels": [
+  2048,
+  2048
+ ],
+ "pixels_par_m_2k": 1024,
+ "profondeur_mm": 3.6,
+ "clarte": {
+  "moyenne": 204
+ },
+ "rugosite": {
+  "moyenne": 0.45,
+  "p5": 0.38,
+  "p95": 0.53
+ },
+ "cartes": [
+  "Couleur",
+  "Hauteur",
+  "Normal",
+  "Occlusion",
+  "Rugosite",
+  "Teinte"
+ ],
+ "sources": [
+  "stone_tile_wall"
+ ],
+ "note": ""
+}

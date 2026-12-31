@@ -1,0 +1,32 @@
+{
+ "nom": "Wall_Worn",
+ "taille_m": [
+  1.8,
+  1.8
+ ],
+ "pixels": [
+  2048,
+  2048
+ ],
+ "pixels_par_m_2k": 1138,
+ "profondeur_mm": 10.7,
+ "clarte": {
+  "moyenne": 109
+ },
+ "rugosite": {
+  "moyenne": 0.96,
+  "p5": 0.92,
+  "p95": 0.97
+ },
+ "cartes": [
+  "Couleur",
+  "Hauteur",
+  "Normal",
+  "Occlusion",
+  "Rugosite"
+ ],
+ "sources": [
+  "worn_plaster_wall"
+ ],
+ "note": ""
+}

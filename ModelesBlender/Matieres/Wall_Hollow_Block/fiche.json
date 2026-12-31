@@ -1,0 +1,32 @@
+{
+ "nom": "Wall_Hollow_Block",
+ "taille_m": [
+  1.9,
+  1.9
+ ],
+ "pixels": [
+  2048,
+  2048
+ ],
+ "pixels_par_m_2k": 1078,
+ "profondeur_mm": 19.2,
+ "clarte": {
+  "moyenne": 116
+ },
+ "rugosite": {
+  "moyenne": 0.95,
+  "p5": 0.92,
+  "p95": 0.97
+ },
+ "cartes": [
+  "Couleur",
+  "Hauteur",
+  "Normal",
+  "Occlusion",
+  "Rugosite"
+ ],
+ "sources": [
+  "ribbed_block_wall"
+ ],
+ "note": ""
+}

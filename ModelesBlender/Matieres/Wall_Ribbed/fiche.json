@@ -1,0 +1,33 @@
+{
+ "nom": "Wall_Ribbed",
+ "taille_m": [
+  2.0,
+  2.0
+ ],
+ "pixels": [
+  2048,
+  2048
+ ],
+ "pixels_par_m_2k": 1024,
+ "profondeur_mm": 31.4,
+ "clarte": {
+  "moyenne": 203
+ },
+ "rugosite": {
+  "moyenne": 0.94,
+  "p5": 0.86,
+  "p95": 0.97
+ },
+ "cartes": [
+  "Couleur",
+  "Hauteur",
+  "Normal",
+  "Occlusion",
+  "Rugosite",
+  "Teinte"
+ ],
+ "sources": [
+  "ribbed_concrete_wall"
+ ],
+ "note": ""
+}

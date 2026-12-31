@@ -1,0 +1,33 @@
+{
+ "nom": "Wood_Crackled",
+ "taille_m": [
+  0.76,
+  0.76
+ ],
+ "pixels": [
+  2048,
+  2048
+ ],
+ "pixels_par_m_2k": 2695,
+ "profondeur_mm": 1.8,
+ "clarte": {
+  "moyenne": 67
+ },
+ "rugosite": {
+  "moyenne": 0.8,
+  "p5": 0.72,
+  "p95": 0.88
+ },
+ "cartes": [
+  "Couleur",
+  "Hauteur",
+  "Normal",
+  "Occlusion",
+  "Opacite",
+  "Rugosite"
+ ],
+ "sources": [
+  "wood_peeling_paint_weathered"
+ ],
+ "note": ""
+}
